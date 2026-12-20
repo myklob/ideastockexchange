@@ -1,0 +1,2132 @@
+{
+ "key": "hispanic-americans",
+ "research": {
+  "name": "Hispanic Americans",
+  "aka": [
+   "Latinos",
+   "Hispanics",
+   "Latino Americans",
+   "Hispanic adults",
+   "Latino adults",
+   "Latinx"
+  ],
+  "definition": "Hispanic Americans are people living in the United States who identify their origin or descent as Hispanic or Latino, with family roots in Mexico, Puerto Rico, Cuba, Central and South America and other Spanish-speaking places; Pew notes that Hispanics may be of any race. They are an ethnic group, not a racial group, so they overlap with White, Black and other racial groups rather than standing beside them. They are also not the same as immigrants: 44% of Latino adults were immigrants in 2024, and in 2023, 82% of Latino adults had full legal status, most of them as U.S.-born citizens.",
+  "size": "About 68 million people as of July 1, 2024, or 20% of the U.S. population.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The Census Bureau counted about 68 million Hispanic residents of the United States as of July 1, 2024, 20% of the total population and the nation's largest racial or ethnic minority.",
+   "source_title": "Hispanic Heritage Month 2025 (Facts for Features)",
+   "publisher": "U.S. Census Bureau",
+   "year": "2024",
+   "url": "https://www.census.gov/newsroom/facts-for-features/2025/hispanic-heritage-month.html",
+   "quote": "The Hispanic population of the United States as of July 1, 2024, making it the nation's largest racial or ethnic minority"
+  },
+  "organised": "Hispanic Americans are not one organized body. National advocacy groups such as UnidosUS speak in public for Latino communities, and UnidosUS with 15 other national organizations sponsored the 2026 Midterm Election Voter Poll of Hispanic voters. Churches matter: in October 2025, 40% of Latino adults were Catholic, 25% Protestant and 28% religiously unaffiliated, per Pew. Most identify first by family origin, with 53% most often using a country-of-origin label rather than Hispanic, Latino or American.",
+  "speaks_for": "No one speaks for all Hispanic adults. UnidosUS and allied national Latino organizations state positions on the record, such as their December 2026 call on Congress to lower costs and reform immigration and their welcome of the withdrawal of a proposed English-only Head Start rule. Elected officials of both parties also claim to speak for Hispanic voters. Pew Research Center's bilingual National Survey of Latinos is the main independent record of the group's own views.",
+  "record_note": "The record is strong on immigration, the economy and voting: Pew's October 2025 National Survey of Latinos interviewed 4,923 Latino adults in English and Spanish, and Pew's validated voter studies check vote reports against official records. It is weaker elsewhere. Pew compares Latinos with all U.S. adults only on some questions, so several ties use White adults or all registered voters as the comparison. Some figures are old (parents' views of college from 2015, college barriers from 2021, Spanish-language views from 2022). Pew's 2024 Latino voter sample was 691. UnidosUS polls are commissioned by advocacy groups, and their Rio Grande Valley subsample was only 176 voters. No figures were found for Venezuelan Americans on their own.",
+  "comparison": "U.S. adults, and non-Hispanic or White adults where the source gives them; for voting questions, all registered voters or all validated voters.",
+  "needs": [
+   {
+    "need": "Hispanic adults need protection from the deportation of relatives and close friends who have built their lives in the United States.",
+    "rung": "safety",
+    "value": "family security",
+    "measured_by": "Share of Hispanic adults who worry that they, a family member or a close friend could be deported",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Hispanic adults than of U.S. adults say the Trump administration is doing too much to deport immigrants living in the country illegally.",
+    "shared_with_most": false,
+    "prevalence": "71%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's October 2025 National Survey of Latinos, 71% of Hispanic adults said the Trump administration was doing too much to deport immigrants living in the country illegally, against 53% of U.S. adults.",
+      "question": "When it comes to deporting immigrants who are living in the U.S. illegally, is the Trump administration doing too much, about the right amount or too little?",
+      "group_reading": "71% say too much",
+      "comparison_reading": "53% say too much",
+      "comparison_group": "U.S. adults",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "U.S. adults overall are less likely than Latinos to say the administration is doing too much on deporting immigrants living in the country illegally (53% vs. 71%, respectively)."
+     },
+     {
+      "kind": "survey",
+      "finding": "In October 2025, 52% of Hispanic adults said they worried a lot or some that they, a family member or a close friend could be deported, up from 42% in March 2025, and 22% knew someone deported or detained in the past year.",
+      "question": "Regardless of your own legal status, how much do you worry that you, a family member or a close friend could be deported?",
+      "group_reading": "52% worry a lot or some",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "About half of Latinos (52%) now express this concern, higher than the 42% who said the same in March."
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 74% of Hispanic adults said they had seen or heard of immigration arrests or raids by ICE in their local area in the past six months, against 50% of White adults.",
+      "question": "In the past six months, have you seen or heard of ICE conducting immigration arrests or raids in your local area?",
+      "group_reading": "74% have seen or heard of ICE activity",
+      "comparison_reading": "50% have seen or heard of ICE activity",
+      "comparison_group": "White adults",
+      "source_title": "74% of U.S. Latinos Say They've Seen or Heard About ICE Activity in Their Local Area",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+      "quote": "Nearly three-quarters of U.S. Latinos (74%) say they've seen or heard of Immigration and Customs Enforcement (ICE)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Hispanic adults still back some deportation: in October 2025, 68% said at least some immigrants living in the country illegally should be deported, including 13% who said all should be.",
+      "quote": "This includes 13% who say all should be deported and 55% who say some should be. Meanwhile, 31% say none should be deported.",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     },
+     {
+      "point": "Hispanic Republicans are split, with about as many saying the administration is doing the right amount on deportations as saying it is doing too much.",
+      "quote": "Among Latino Republicans, about equal shares now say the administration is doing too much and the right amount on deportations (47% and 42%, respectively).",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need to go about daily life without being stopped and made to prove their citizenship or immigration status.",
+    "rung": "safety",
+    "value": "equal treatment",
+    "measured_by": "Share of Hispanic adults stopped by authorities and asked about their status in the past six months",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Hispanic adults than of White adults oppose letting law enforcement check immigration status during everyday encounters such as traffic stops.",
+    "shared_with_most": false,
+    "prevalence": "63%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Pew survey of February and March 2025, 63% of Hispanic adults opposed allowing law enforcement to check the immigration status of people they meet in day-to-day activities such as traffic stops, against 33% of White adults.",
+      "question": "Should law enforcement be allowed to check the immigration status of people they encounter during day-to-day activities, such as traffic stops?",
+      "group_reading": "63% oppose",
+      "comparison_reading": "33% oppose",
+      "comparison_group": "White adults",
+      "source_title": "Latinos worry more than other U.S. adults about deportations",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/",
+      "quote": "A majority of Hispanic adults (63%) oppose allowing law enforcement to check the immigration status ... of people they encounter during day-to-day activities, such as traffic stops. ... Smaller shares of Black (54%), Asian (54%) and White (33%) adults say this."
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 7% of Hispanic adults said they had been stopped and asked about their citizenship or immigration status in the past six months, against 1% of White adults.",
+      "question": "In the past six months, have you been stopped by authorities and asked about your U.S. citizenship or immigration status?",
+      "group_reading": "7% stopped",
+      "comparison_reading": "1% stopped",
+      "comparison_group": "White adults",
+      "source_title": "74% of U.S. Latinos Say They've Seen or Heard About ICE Activity in Their Local Area",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+      "quote": "Hispanic adults (7%) are about as likely as Black (5%) and Asian adults (5%) to say they've been stopped in this way. ... White adults (1%) are the least likely to say this."
+     },
+     {
+      "kind": "survey",
+      "finding": "In October 2025, 43% of Hispanic adults said they were at least somewhat worried about being asked to prove their citizenship or immigration status during daily activities, up from 31% in March 2025.",
+      "question": "How worried are you about being asked to prove your U.S. citizenship or immigration status during your day-to-day activities?",
+      "group_reading": "43% at least somewhat worried",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "In the October survey, 43% say they are at least somewhat worried about being asked to prove their U.S. citizenship or immigration status during their day-to-day activities, up from 31% in March."
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap narrows by party: only 42% of Latino Republicans opposed status checks in the same 2025 survey.",
+      "source_title": "Latinos worry more than other U.S. adults about deportations",
+      "url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/"
+     },
+     {
+      "point": "Few Hispanic adults report actually being stopped: 7% in the six months before November 2026, and U.S.-born Latinos were as likely as immigrants to report a stop in 2025.",
+      "source_title": "74% of U.S. Latinos Say They've Seen or Heard About ICE Activity in Their Local Area",
+      "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need health coverage and medical care that their households can afford.",
+    "rung": "safety",
+    "value": "health",
+    "measured_by": "Hispanic uninsured rate and share reporting difficulty affording health care costs",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of Hispanic adults than of White adults report difficulty affording health care costs.",
+    "shared_with_most": false,
+    "prevalence": "55%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the KFF Health Tracking Poll of May 2025, 55% of Hispanic adults reported difficulty affording health care costs, against 39% of White adults.",
+      "question": "How difficult is it for you to afford health care costs?",
+      "group_reading": "55% report difficulty",
+      "comparison_reading": "39% report difficulty",
+      "comparison_group": "White adults",
+      "source_title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
+      "quote": "a slight majority of Hispanic adults (55%) and half of Black adults (49%) report difficulty affording health care costs compared to about four in ten White adults (39%)"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 18.4% of Hispanic people under age 65 were uninsured, up from 17.9% in 2023, against 9.8% of all people under 65 and 6.8% of White people under 65.",
+      "question": "Uninsured rate, population under age 65",
+      "group_reading": "18.4% uninsured",
+      "comparison_reading": "9.8% uninsured",
+      "comparison_group": "All people under age 65",
+      "source_title": "Health Coverage by Race and Ethnicity",
+      "publisher": "KFF",
+      "year": "2024",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/",
+      "quote": "Hispanic people experienced the largest increase in uninsured rates between 2023 and 2024 (17.9% to 18.4%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's May 2026 Survey of Health Access and Caregiving, 34% of Hispanic adults said they had skipped or postponed health care in the past 12 months, against 28% of all adults.",
+      "question": "In the past 12 months, have you skipped or postponed getting health care you needed?",
+      "group_reading": "34% skipped or postponed care",
+      "comparison_reading": "28% skipped or postponed care",
+      "comparison_group": "U.S. adults",
+      "source_title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
+      "quote": "About three in ten (28%) adults say in the past 12 months they have skipped or postponed getting health care ... Hispanic adults (34%), adults with lower incomes (32%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Latino voters are split on how much health care matters: in 2024, 62% of Latino Trump supporters called it very important to their vote, against 78% of Latino Harris supporters.",
+      "quote": "For Latino Trump supporters, the top issue after the economy is violent crime (73%), followed by immigration (71%), health care (62%), gun policy (55%) and foreign policy (54%).",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+     },
+     {
+      "point": "Part of the coverage gap may reflect legal status and income rather than a stronger wish for coverage; Pew estimates 18% of Latino adults were unauthorized immigrants in 2023.",
+      "quote": "Meanwhile, 18% of Latino adults were unauthorized immigrants, a group that includes those without full legal status.",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need a realistic path to owning a home at prices their incomes can carry.",
+    "rung": "safety",
+    "value": "stability",
+    "measured_by": "Hispanic homeownership rate against the national rate",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "Hispanic householders are less likely than U.S. householders to own the home they live in.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the third quarter of 2026, 48.1% of Hispanic householders owned their homes, against 65.5% of all U.S. householders and 75.1% of non-Hispanic White householders.",
+      "question": "Homeownership rate by race and ethnicity of householder",
+      "group_reading": "48.1% own",
+      "comparison_reading": "65.5% own",
+      "comparison_group": "All U.S. householders",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "publisher": "U.S. Census Bureau",
+      "year": "2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+      "quote": "Table 7. Homeownership Rates by Race and Ethnicity of Householder: 2022 to 2026 ... Hispanic (of any race) ... 2026 Third Quarter ... 48.1"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's August and September 2024 survey, 77% of Latino registered voters said they were very concerned about the cost of housing, up from 71% in 2022.",
+      "question": "How concerned are you about the cost of housing?",
+      "group_reading": "77% very concerned",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+      "quote": "77% say they are very concerned about the cost of housing, up from 71% in 2022."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's October 2025 National Survey of Latinos, Hispanic adults most often described the American dream as financial stability, economic opportunity or owning a home.",
+      "question": "In your own words, what does the American dream mean to you?",
+      "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+      "quote": "Hispanics most often describe the American dream in terms of financial stability, economic opportunity or homeownership."
+     }
+    ],
+    "against": [
+     {
+      "point": "A lower ownership rate shows the need is met less often, not that it moves Hispanic adults more; age explains part of the gap, since the Hispanic median age was 31.2 in 2024 and only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+     },
+     {
+      "point": "No survey was found comparing how concerned Hispanic adults and all U.S. adults are about housing costs, so the extra weight is not shown directly."
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need prices for food, housing and gasoline that their paychecks can cover.",
+    "rung": "physiological",
+    "value": "economic security",
+    "measured_by": "Share calling the economy very important and share rating personal finances only fair or poor",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of Latino registered voters as of all registered voters said the economy was very important to their 2024 vote.",
+    "shared_with_most": true,
+    "prevalence": "85%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's August and September 2024 survey, 85% of Latino registered voters said the economy was very important to their presidential vote, against 81% of all registered voters.",
+      "question": "How important is the economy to your vote in the 2024 presidential election?",
+      "group_reading": "85% very important",
+      "comparison_reading": "81% very important",
+      "comparison_group": "All registered voters",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+      "quote": "On issues, 85% of Latino voters say the economy is very important to their vote in this year's presidential election, followed by health care (71%), violent crime (62%), gun policy (62%), immigration (59%) and Supreme Court appointments (58%)."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey of registered voters, 81% of all registered voters said the economy would be very important to their presidential vote.",
+      "question": "How important is the economy to your vote in the 2024 presidential election?",
+      "group_reading": "81% of all registered voters say very important",
+      "comparison_group": "All registered voters",
+      "source_title": "Issues and the 2024 election",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/politics/2024/09/09/issues-and-the-2024-election/",
+      "quote": "About eight-in-ten registered voters (81%) say the economy will be very important to their vote in the 2024 presidential election."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the BSP Research poll of Hispanic voters in the 2026 midterms, half said they had nothing left over financially or were struggling to make ends meet.",
+      "question": "Which best describes your household's financial situation?",
+      "group_reading": "About 50% nothing left over or struggling",
+      "source_title": "In a Historic Night for Hispanic Candidates and Voters, Anger Over The Economy and Immigration Overreach Fuel Record Latino Turnout",
+      "publisher": "UnidosUS",
+      "year": "2026",
+      "url": "https://unidosus.org/press-releases/in-a-historic-night-for-hispanic-candidates-and-voters-anger-over-the-economy-and-immigration-overreach-fuel-record-latino-turnout/",
+      "quote": "Half of Latino voters say they have nothing left over financially or are struggling to make ends meet."
+     }
+    ],
+    "against": [
+     {
+      "point": "The economy may weigh more on Hispanic adults than the shared rating suggests, because Hispanic adults rate their own finances worse than U.S. adults do (63% against 54% only fair or poor in October 2025).",
+      "quote": "Hispanics are also more likely to rate their current situation negatively than Americans overall (63% vs. 54%).",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic workers need to take a day or two off for illness or family without losing their pay or their jobs.",
+    "rung": "safety",
+    "value": "job security",
+    "measured_by": "Share of workers worried about losing their job if they take unexpected time off",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of Latino workers than of all U.S. workers say they would worry about losing their job if they took unexpected time off.",
+    "shared_with_most": false,
+    "prevalence": "31%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's October 2025 National Survey of Latinos, 31% of Latino workers said they would be extremely or very worried about losing their job if they had to take a day or two off unexpectedly, against 15% of all U.S. workers.",
+      "question": "If you needed to unexpectedly take a day or two off from your current job, how worried would you be about losing your job?",
+      "group_reading": "31% extremely or very worried",
+      "comparison_reading": "15% extremely or very worried",
+      "comparison_group": "All U.S. workers",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "31% of Latinos say they'd be worried about losing their job if they had to take time off, compared with 15% among all U.S. adults."
+     },
+     {
+      "kind": "survey",
+      "finding": "In October 2025, 36% of Hispanic workers said they would be extremely or very worried about losing pay if they had to take unexpected time off.",
+      "question": "If you needed to unexpectedly take a day or two off from your current job, how worried would you be about losing pay?",
+      "group_reading": "36% extremely or very worried",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "Some 36% would be extremely or very worried about losing pay while they take time off, and 31% would be extremely or very worried about losing their job."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Latino workers are not much worried: 47% say they would not be worried much or at all, though that is below the 67% of all U.S. workers who say the same.",
+      "quote": "47% of Latinos say they wouldn't be worried much or at all, compared with 67% among all U.S. adults.",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     },
+     {
+      "point": "The gap may reflect the kind of jobs held rather than ethnicity: part-time Latino workers were much more worried about losing pay than full-time workers (47% against 31%), and only one survey measures this."
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need the legal freedom to decide about pregnancy, including access to abortion in most cases.",
+    "rung": "self-actualization",
+    "value": "personal autonomy",
+    "measured_by": "Share saying abortion should be legal in all or most cases",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "About the same share of Hispanic adults as of U.S. adults say abortion should be legal in all or most cases.",
+    "shared_with_most": true,
+    "prevalence": "56%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2026 survey, 56% of Hispanic adults said abortion should be legal in all or most cases, against 60% of U.S. adults.",
+      "question": "Should abortion be legal in all cases, legal in most cases, illegal in most cases or illegal in all cases?",
+      "group_reading": "56% legal in all or most cases",
+      "comparison_reading": "60% legal in all or most cases",
+      "comparison_group": "U.S. adults",
+      "source_title": "Public Opinion on Abortion (fact sheet)",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/religion/fact-sheet/public-opinion-on-abortion/",
+      "quote": "Currently, 60% say abortion should be legal in all or most cases ... Views on abortion by race and ethnicity, 2026"
+     }
+    ],
+    "against": [
+     {
+      "point": "Abortion ranks low among Latino voters' issues: in 2024, 49% of Latino registered voters called it very important to their vote, the second-lowest of ten issues, and 40% of Latino Trump supporters did.",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+     },
+     {
+      "point": "Hispanic adults are 4 points less likely than U.S. adults to favor legal abortion, and no recent figures split Latino Catholics from Latino evangelical Protestants on the question, so a religious divide may be hidden inside the average."
+     }
+    ]
+   },
+   {
+    "need": "Hispanic parents need affordable routes for their children to earn college degrees without giving up work that supports the family.",
+    "rung": "esteem",
+    "value": "opportunity",
+    "measured_by": "Share of Hispanic adults 25 and older with a bachelor's degree",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "In 2015, a larger share of Hispanic parents than of White parents said it was extremely or very important that their children earn a college degree.",
+    "shared_with_most": false,
+    "prevalence": "86%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a 2015 Pew survey, 86% of Hispanic parents with children under 18 said it was extremely or very important that their children earn a college degree, against 67% of White parents.",
+      "question": "How important is it to you that your children earn a college degree?",
+      "group_reading": "86% extremely or very important",
+      "comparison_reading": "67% extremely or very important",
+      "comparison_group": "White parents with children under 18",
+      "source_title": "Hispanic, black parents see college degree as key for children's success",
+      "publisher": "Pew Research Center",
+      "year": "2015",
+      "url": "https://www.pewresearch.org/short-reads/2016/02/24/hispanic-black-parents-see-college-degree-as-key-for-childrens-success/",
+      "quote": "Today, 86% of Hispanic parents and 79% of black parents with children under 18 say it is either extremely or very important ... By comparison, about two-thirds (67%) of white parents say the same."
+     },
+     {
+      "kind": "survey",
+      "finding": "In an October 2021 Pew survey, 71% of Latinos without a bachelor's degree said needing to work to help support family was a reason, and 69% said they could not afford a four-year degree.",
+      "question": "Reasons for not having a bachelor's degree, among adults not enrolled in school",
+      "group_reading": "71% need to work to support family; 69% could not afford it",
+      "source_title": "Hispanic enrollment reaches new high at four-year colleges in the U.S., but affordability remains an obstacle",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2022/10/07/hispanic-enrollment-reaches-new-high-at-four-year-colleges-in-the-u-s-but-affordability-remains-an-obstacle/",
+      "quote": "about seven-in-ten Latinos (71%) say a major or minor reason why is that they need to work to help support family ... 69% say they couldn't afford a four-year degree."
+     },
+     {
+      "kind": "statistics",
+      "finding": "As reported by Pew in 2022, about 79% of Hispanic adults 25 and older did not have a bachelor's degree, against 62% of all U.S. adults 25 and older.",
+      "question": "Share of adults 25 and older without a bachelor's degree",
+      "group_reading": "79% without a bachelor's degree",
+      "comparison_reading": "62% without a bachelor's degree",
+      "comparison_group": "U.S. adults ages 25 and older",
+      "source_title": "Hispanic enrollment reaches new high at four-year colleges in the U.S., but affordability remains an obstacle",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2022/10/07/hispanic-enrollment-reaches-new-high-at-four-year-colleges-in-the-u-s-but-affordability-remains-an-obstacle/",
+      "quote": "Overall, a 62% majority of U.S. adults ages 25 and older do not have a bachelor's degree ... including about eight-in-ten Hispanics (79%)."
+     }
+    ],
+    "against": [
+     {
+      "point": "The parent comparison is from 2015 and no newer survey with the same comparison was found, so the gap may have changed."
+     },
+     {
+      "point": "Latino voters split by party on education: in October 2026, Latino voters backing Democratic House candidates were 27 points more likely than those backing Republicans to call education very important.",
+      "source_title": "The Economy Is the Top Issue for Latino Voters in the 2026 Midterms",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults need an immigration system that keeps the border orderly and gives long-settled immigrants a legal way to stay.",
+    "rung": "safety",
+    "value": "order and fairness",
+    "measured_by": "Share of Hispanic voters calling immigration very important and backing a combined approach of border security and an earned path to citizenship",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "About the same share of Latino registered voters as of all registered voters said immigration was very important to their 2024 vote.",
+    "shared_with_most": true,
+    "prevalence": "59%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's August and September 2024 survey, 59% of Latino registered voters said immigration was very important to their presidential vote, against 61% of all registered voters.",
+      "question": "How important is immigration to your vote in the 2024 presidential election?",
+      "group_reading": "59% very important",
+      "comparison_reading": "61% very important",
+      "comparison_group": "All registered voters",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+      "quote": "On issues, 85% of Latino voters say the economy is very important to their vote in this year's presidential election, followed by health care (71%), violent crime (62%), gun policy (62%), immigration (59%) and Supreme Court appointments (58%)."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey of registered voters, 61% of all registered voters said immigration was very important to their vote.",
+      "question": "How important is immigration to your vote in the 2024 presidential election?",
+      "group_reading": "61% of all registered voters say very important",
+      "comparison_group": "All registered voters",
+      "source_title": "Issues and the 2024 election",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/politics/2024/09/09/issues-and-the-2024-election/",
+      "quote": "About six-in-ten voters (61%) today say immigration is very important to their vote."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the BSP Research poll of Hispanic voters in the 2026 midterms, 90% supported a balanced immigration system that includes an earned path to citizenship for long-term residents, legal immigration routes and border security.",
+      "question": "Support for a balanced immigration system with an earned path to citizenship, legal immigration and border security",
+      "group_reading": "90% support",
+      "source_title": "In a Historic Night for Hispanic Candidates and Voters, Anger Over The Economy and Immigration Overreach Fuel Record Latino Turnout",
+      "publisher": "UnidosUS",
+      "year": "2026",
+      "url": "https://unidosus.org/press-releases/in-a-historic-night-for-hispanic-candidates-and-voters-anger-over-the-economy-and-immigration-overreach-fuel-record-latino-turnout/",
+      "quote": "90% of Latino voters support a balanced immigration system"
+     }
+    ],
+    "against": [
+     {
+      "point": "Latino voters were split on how much immigration matters: in 2024, 71% of Latino Trump supporters called it very important, against 51% of Latino Harris supporters.",
+      "quote": "Among Trump's Latino supporters, the economy (93%), violent crime (73%) and immigration (71%) are the three most-cited issues important to their vote.",
+      "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+     },
+     {
+      "point": "The 90% figure comes from a poll commissioned by advocacy organizations, and its question bundles several policies together, so it may overstate agreement on any one of them."
+     }
+    ]
+   },
+   {
+    "need": "Hispanic households need relief from gasoline and home energy bills that take a growing share of their budgets.",
+    "rung": "physiological",
+    "value": "affordability",
+    "measured_by": "Share of Hispanic adults having trouble paying energy or utility bills",
+    "conflict": "climate and energy",
+    "status": "likely",
+    "scenario": "If gasoline and home energy prices keep rising over the next few years, Hispanic households would need relief on fuel and utility costs more than most households.",
+    "reasoning": "In October 2025, trouble paying an energy or utility bill was the most common hardship Latinos reported, at 36%. By October 2026, 80% of Latino voters were very concerned about energy and gas prices, up from 48% that January.",
+    "would_confirm": "A survey showing a larger share of Hispanic adults than of U.S. adults having trouble paying energy bills or cutting other spending to pay for fuel.",
+    "tie_claim": "A larger share of Hispanic adults than of U.S. adults have trouble paying energy or utility bills.",
+    "shared_with_most": false,
+    "prevalence": "36%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's October 2025 National Survey of Latinos, 36% of Hispanic adults said they had trouble paying an energy or other utility bill in the past year, the most common hardship asked about.",
+      "question": "In the past year, have you had trouble paying an energy or other utility bill?",
+      "group_reading": "36% had trouble",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "At least one-in-four also say they've struggled to afford daily necessities such as: Electricity or other utilities (36%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's survey of September and October 2026, 80% of Latino registered voters said they were very concerned about energy and gas prices, up from 48% in January 2026.",
+      "question": "How concerned are you about the price of energy and gasoline?",
+      "group_reading": "80% very concerned",
+      "source_title": "The Economy Is the Top Issue for Latino Voters in the 2026 Midterms",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/",
+      "quote": "Eight-in-ten (80%) say they are very concerned about this, up from 48% in January."
+     }
+    ],
+    "against": [
+     {
+      "point": "No comparison with all U.S. adults was found, and concern swings with prices: only 48% of Latino voters were very concerned about energy and gas prices in January 2026.",
+      "source_title": "The Economy Is the Top Issue for Latino Voters in the 2026 Midterms",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic adults in mixed-status families need legal protection that keeps spouses and parents of U.S. citizens from being deported.",
+    "rung": "belonging",
+    "value": "family unity",
+    "measured_by": "Share of Hispanic adults who know someone deported or detained, and support for deporting spouses and parents of U.S. citizens",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If deportations expand to immigrants married to U.S. citizens or raising U.S.-born children, Hispanic adults in mixed-status families would need legal protection that keeps those families together.",
+    "reasoning": "In 2025 few Latinos supported deporting immigrants married to U.S. citizens or with U.S.-born children, and 22% knew someone deported or detained in the past year. Because 18% of Latino adults were unauthorized in 2023 while most are citizens, many families mix the two.",
+    "would_confirm": "A survey showing a larger share of Hispanic adults than of U.S. adults opposing the deportation of spouses and parents of U.S. citizens, or a rise in Hispanic families seeking relief from removal on family grounds.",
+    "tie_claim": "A larger share of Hispanic adults than of U.S. adults oppose deporting immigrants who are married to U.S. citizens.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a March 2025 Pew survey, Latinos broadly supported deporting immigrants who had committed violent crimes, but relatively few supported deporting those married to a U.S. citizen or with U.S.-born children.",
+      "question": "Which groups of immigrants living in the U.S. illegally should be deported?",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "Latinos expressed broad support for deporting those who have committed violent crimes. Meanwhile, relatively few supported deporting those married to a U.S. citizen or who have U.S.-born children."
+     },
+     {
+      "kind": "survey",
+      "finding": "In October 2025, 22% of Hispanic adults personally knew someone who had been deported or detained by the federal government for immigration reasons in the past year.",
+      "question": "Do you personally know someone who has been deported or detained for immigration reasons in the last year?",
+      "group_reading": "22% know someone",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "Some 22% of Hispanics personally know someone who's been deported or detained by the U.S. federal government for immigration reasons in the last year."
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Pew estimates that in 2023, 54% of Latino adults were U.S.-born citizens, 15% naturalized citizens, 13% lawful immigrants without citizenship and 18% unauthorized immigrants.",
+      "question": "Legal status of U.S. Latino adults, 2023",
+      "group_reading": "18% unauthorized; 82% full legal status",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+      "quote": "Pew Research Center estimates that in 2023, the vast majority of U.S. Latino adults (82%) had full legal status as U.S.-born citizens (54%), immigrants with naturalized citizenship (15%) or lawful immigrants without citizenship (13%)."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Latino adults (82% in 2023) have full legal status, and only 35% of Hispanic Republicans worried in 2025 that they or someone close could be deported, so the need may be concentrated in immigrant and Democratic-leaning households.",
+      "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic parents need early education that teaches children English without stripping away the Spanish spoken at home.",
+    "rung": "belonging",
+    "value": "heritage",
+    "measured_by": "Availability of dual-language programs to Hispanic children and Hispanic parents' satisfaction with them",
+    "conflict": "education and schools",
+    "status": "likely",
+    "scenario": "If federally funded early education programs move to English-only instruction, Hispanic parents of children who speak Spanish at home would need dual-language options.",
+    "reasoning": "In 2022, 85% of Latino adults said it was at least somewhat important for future generations of U.S. Latinos to speak Spanish. In December 2026, UnidosUS welcomed the withdrawal of a proposed English-only instruction rule for Head Start.",
+    "would_confirm": "A survey showing a larger share of Hispanic parents than of other U.S. parents preferring dual-language instruction, or Hispanic families leaving programs that drop it.",
+    "tie_claim": "A larger share of Hispanic parents than of other U.S. parents want dual-language instruction for their young children.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's August 2022 National Survey of Latinos, 75% of Latino adults said they could carry on a conversation in Spanish, and 85% said it was at least somewhat important for future generations of U.S. Latinos to speak Spanish.",
+      "question": "How important is it that future generations of Latinos in the United States speak Spanish?",
+      "group_reading": "85% at least somewhat important",
+      "source_title": "Latinos' Views of and Experiences With the Spanish Language",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/RE_2023.09.20_Latinos-Speaking-Spanish_Report.pdf",
+      "quote": "Most U.S. Latinos speak Spanish: 75% say they are able to carry on a conversation in Spanish pretty well or very well. And most Latinos (85%) say it is at least somewhat important for future generations of Latinos in the United States to speak Spanish."
+     },
+     {
+      "kind": "platform",
+      "finding": "In December 2026, UnidosUS welcomed the withdrawal of a proposed English-only instruction requirement for Head Start and said children can learn English without losing their home language.",
+      "source_title": "UnidosUS Welcomes Withdrawal of English-Only Head Start Mandate, Warns of Changes That Threaten Program Quality",
+      "publisher": "UnidosUS",
+      "year": "2026",
+      "url": "https://unidosus.org/press-releases/unidosus-welcomes-withdrawal-of-english-only-head-start-mandate-warns-of-changes-that-threaten-program-quality/",
+      "quote": "learning English does not have to come at the expense of losing their home language."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's October 2025 National Survey of Latinos, 29% of Hispanic adults said they had been criticized for speaking Spanish in public.",
+      "question": "Have you been criticized for speaking Spanish in public?",
+      "group_reading": "29% criticized",
+      "source_title": "U.S. Hispanics Are Divided on Whether Their Identity Helps or Hurts Them in America",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2026/07/09/u-s-hispanics-are-divided-on-whether-their-identity-helps-or-hurts-them-in-america/",
+      "quote": "criticized for speaking Spanish in public (29%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Spanish fades across generations: in 2022, 65% of third- or higher-generation Latinos said they could not carry on a conversation well in Spanish, and 78% of Latinos said speaking Spanish is not necessary to be Hispanic.",
+      "quote": "Close to two-thirds (65%) of third- or higher-generation Latinos say they cannot carry on a conversation well in Spanish.",
+      "source_title": "Latinos' Views of and Experiences With the Spanish Language",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/RE_2023.09.20_Latinos-Speaking-Spanish_Report.pdf"
+     },
+     {
+      "point": "The organizational evidence is a platform statement by an advocacy group, not a survey of Hispanic parents, and no survey compares Hispanic and other parents on dual-language instruction."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Hispanic adults hold that the Trump administration's policies in his second term have harmed Hispanics.",
+    "rejected_by": "Most Hispanic adults who voted for Trump in 2024: 34% of them call the policies harmful to Hispanics and 41% call them helpful.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 78% of Hispanic adults said the Trump administration's policies were harmful to Hispanics and 10% said they were helpful, up from 69% who called his first-term policies harmful in 2019.",
+     "question": "Have the Trump administration's policies been helpful, harmful or had no particular effect on Hispanics?",
+     "group_reading": "78% harmful",
+     "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+     "quote": "When asked about how the Trump administration's policies impact Hispanics overall, far more say they harm Hispanics than help them (78% vs. 10%)."
+    }
+   },
+   {
+    "story": "Many Hispanic adults hold that the situation of Hispanics in the United States got worse during 2025.",
+    "rejected_by": "Hispanic adults who voted for Trump in 2024, of whom 31% say the situation worsened and 40% say it stayed about the same.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In October 2025, 68% of Hispanic adults said the situation of U.S. Hispanics was worse than a year earlier, the first time a majority said so in nearly two decades of Pew surveys.",
+     "question": "Compared with one year ago, is the situation of Hispanics in this country today better, worse or about the same?",
+     "group_reading": "68% worse",
+     "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+     "quote": "About two-thirds (68%) say the situation of U.S. Hispanics today is worse than it was a year ago, while 9% say it's better and 22% say it's about the same."
+    }
+   },
+   {
+    "story": "Many Hispanic adults hold that they live better than their parents did and that their children will live better still.",
+    "rejected_by": "Most non-Hispanic U.S. adults, of whom 44% say they live better than their parents and 29% expect their children to be better off.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 57% of Latinos said their standard of living was better than their parents' and 53% expected their children's to be better than their own, against 44% and 29% of other U.S. adults.",
+     "question": "Is your standard of living better or worse than your parents'? Will your children's standard of living be better or worse than yours?",
+     "group_reading": "57% better than parents; 53% expect children to be better off",
+     "comparison_reading": "44% better than parents; 29% expect children to be better off",
+     "comparison_group": "Non-Hispanic U.S. adults",
+     "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+     "quote": "More also say their children's standard of living will be better than their own (53%) as opposed to worse (14%)."
+    }
+   },
+   {
+    "story": "Many Hispanic adults hold that immigrants who commit violent crimes should be deported but that spouses of U.S. citizens and parents of U.S.-born children should not.",
+    "rejected_by": "The 31% of Hispanic adults who say no immigrant living in the country illegally should be deported, and the 13% who say all should be.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a March 2025 Pew survey, Latinos broadly supported deporting immigrants who had committed violent crimes, while relatively few supported deporting those married to U.S. citizens or with U.S.-born children.",
+     "question": "Which groups of immigrants living in the U.S. illegally should be deported?",
+     "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+     "quote": "Latinos expressed broad support for deporting those who have committed violent crimes. Meanwhile, relatively few supported deporting those married to a U.S. citizen or who have U.S.-born children."
+    }
+   },
+   {
+    "story": "Many Hispanic adults hold that hard work, motivation and access to the right opportunities are what it takes to achieve the American dream.",
+    "rejected_by": "The 27% of Hispanic adults who say the American dream does not exist at all.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, among Latinos who believe the American dream exists, 81% called hard work and motivation a major factor in achieving it and 76% said the same of access to the right opportunities, against 35% for luck.",
+     "question": "How much do each of the following contribute to achieving the American dream?",
+     "group_reading": "81% hard work and motivation; 76% access to opportunities",
+     "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+     "quote": "Latinos largely agree that hard work, motivation and access to the right opportunities are important to achieving the American dream."
+    }
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Appeals to the cost of living and the state of the economy weigh more with Hispanic Democrats than with other Democrats.",
+    "weighed_less_by": "Democratic voters as a whole, who in 2024 put health care and Supreme Court appointments ahead of the economy.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's August and September 2024 survey, 80% of Latino Harris supporters called the economy very important to their vote, against 68% of all Harris supporters.",
+     "question": "How important is the economy to your vote in the 2024 presidential election?",
+     "group_reading": "80% very important",
+     "comparison_reading": "68% very important",
+     "comparison_group": "All Harris supporters",
+     "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+     "quote": "Among Latino Harris supporters, the economy is the top issue, with a higher share saying this than among all Harris supporters (80% vs. 68%)."
+    }
+   },
+   {
+    "premise": "Arguments about immigration policy weigh more in the votes of Hispanic Democrats than in the votes of other Democrats.",
+    "weighed_less_by": "Democratic voters as a whole, 39% of whom called immigration very important in 2024.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's August and September 2024 survey, 51% of Latino Harris supporters called immigration very important to their vote, against 39% of all Harris supporters.",
+     "question": "How important is immigration to your vote in the 2024 presidential election?",
+     "group_reading": "51% very important",
+     "comparison_reading": "39% very important",
+     "comparison_group": "All Harris supporters",
+     "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+     "quote": "On immigration, Latino Harris backers are more likely than all Harris backers to say the issue is very important to their vote (51% vs. 39%)."
+    }
+   },
+   {
+    "premise": "Appeals to a college degree as the route to getting ahead carried more weight with Hispanic parents than with White parents in 2015.",
+    "weighed_less_by": "White parents, about two-thirds of whom called a college degree for their children extremely or very important in 2015.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2015 Pew survey, 86% of Hispanic parents said it was extremely or very important that their children earn a college degree, against 67% of White parents.",
+     "question": "How important is it to you that your children earn a college degree?",
+     "group_reading": "86% extremely or very important",
+     "comparison_reading": "67% extremely or very important",
+     "comparison_group": "White parents with children under 18",
+     "source_title": "Hispanic, black parents see college degree as key for children's success",
+     "publisher": "Pew Research Center",
+     "year": "2015",
+     "url": "https://www.pewresearch.org/short-reads/2016/02/24/hispanic-black-parents-see-college-degree-as-key-for-childrens-success/",
+     "quote": "Today, 86% of Hispanic parents and 79% of black parents with children under 18 say it is either extremely or very important ... By comparison, about two-thirds (67%) of white parents say the same."
+    }
+   },
+   {
+    "premise": "Appeals to progress across generations, that each generation will live better than the last, carry more weight with Hispanic adults than with other U.S. adults.",
+    "weighed_less_by": "Non-Hispanic U.S. adults, fewer than a third of whom expect their children to be better off.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 53% of Latinos expected their children's standard of living to be better than their own, against 29% of other U.S. adults.",
+     "question": "Will your children's standard of living be better or worse than yours?",
+     "group_reading": "53% better",
+     "comparison_reading": "29% better",
+     "comparison_group": "Non-Hispanic U.S. adults",
+     "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+     "quote": "44% say their standard of living is better than that of their parents, and 29% expect their kids will be better off."
+    }
+   },
+   {
+    "premise": "Arguments from firsthand experience of immigration enforcement in one's own area carry more weight with Hispanic adults, who are more likely to have seen it.",
+    "weighed_less_by": "White adults, half of whom had seen or heard of ICE activity nearby by November 2026.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In November 2026, 74% of Hispanic adults had seen or heard of ICE arrests or raids in their local area in the past six months, against 50% of White adults, and in 2025 Hispanic adults who had seen such activity were far more likely than those who had not to say it made their area feel less safe (58% against 32%).",
+     "question": "In the past six months, have you seen or heard of ICE conducting immigration arrests or raids in your local area?",
+     "group_reading": "74% have seen or heard of ICE activity",
+     "comparison_reading": "50% have seen or heard of ICE activity",
+     "comparison_group": "White adults",
+     "source_title": "74% of U.S. Latinos Say They've Seen or Heard About ICE Activity in Their Local Area",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+     "quote": "Nearly three-quarters of U.S. Latinos (74%) say they've seen or heard of Immigration and Customs Enforcement (ICE)"
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Law enforcement should not be allowed to check immigration status during everyday encounters such as traffic stops.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a Pew survey of February and March 2025, 63% of Hispanic adults opposed letting law enforcement check immigration status during everyday encounters, against 33% of White adults, 66% of whom said such checks should be allowed.",
+     "question": "Should law enforcement be allowed to check the immigration status of people they encounter during day-to-day activities, such as traffic stops?",
+     "group_reading": "63% oppose",
+     "comparison_reading": "33% oppose; 66% say checks should be allowed",
+     "comparison_group": "White adults",
+     "source_title": "Latinos worry more than other U.S. adults about deportations",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/",
+     "quote": "A majority of Hispanic adults (63%) oppose allowing law enforcement to check the immigration status ... of people they encounter during day-to-day activities, such as traffic stops. ... Smaller shares of Black (54%), Asian (54%) and White (33%) adults say this."
+    }
+   },
+   {
+    "conclusion": "Federal deportation efforts in 2026 made local communities feel less safe to the people living in them.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In November 2026, 51% of Hispanic adults said the Trump administration's deportation efforts made them feel less safe in their local area, against 27% of White adults.",
+     "question": "Are the Trump administration's efforts to deport immigrants living in the U.S. illegally making you feel more safe or less safe in your local area, or have they not made a difference?",
+     "group_reading": "51% less safe",
+     "comparison_reading": "27% less safe",
+     "comparison_group": "White adults",
+     "source_title": "74% of U.S. Latinos Say They've Seen or Heard About ICE Activity in Their Local Area",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+     "quote": "In the more recent survey, 51% of Hispanics say efforts by the Trump administration to deport immigrants ... Hispanic adults are more likely than Asian (39%), Black (36%) and White adults (27%)"
+    }
+   },
+   {
+    "conclusion": "Children growing up today will have a better standard of living than their parents have.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 53% of Latinos expected their children's standard of living to be better than their own, against 29% of other U.S. adults.",
+     "question": "Will your children's standard of living be better or worse than yours?",
+     "group_reading": "53% better",
+     "comparison_reading": "29% better",
+     "comparison_group": "Non-Hispanic U.S. adults",
+     "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+     "quote": "More also say their children's standard of living will be better than their own (53%) as opposed to worse (14%)."
+    }
+   },
+   {
+    "conclusion": "Adults today have a better standard of living than their parents had.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 57% of Latinos said their standard of living was better than their parents', against 44% of other U.S. adults.",
+     "question": "Is your standard of living better or worse than your parents' was?",
+     "group_reading": "57% better",
+     "comparison_reading": "44% better",
+     "comparison_group": "Non-Hispanic U.S. adults",
+     "source_title": "Latinos Are Split on Whether the American Dream Is Achievable",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2026/09/01/latinos-are-split-on-whether-the-american-dream-is-achievable/",
+     "quote": "44% say their standard of living is better than that of their parents, and 29% expect their kids will be better off."
+    }
+   },
+   {
+    "conclusion": "Kamala Harris was a better choice than Donald Trump for president in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated 2024 voters, 51% of Hispanic voters chose Harris and 48% Trump, while 55% of White voters chose Trump.",
+     "question": "Vote for president in 2024, among voters with a record of voting in official files",
+     "group_reading": "51% Harris",
+     "comparison_reading": "55% Trump",
+     "comparison_group": "White voters",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/voting-patterns-in-the-2024-election/",
+     "quote": "A 55% majority of White voters cast ballots for Trump in 2024."
+    }
+   },
+   {
+    "conclusion": "Health care costs are difficult to afford.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the KFF Health Tracking Poll of May 2025, 55% of Hispanic adults reported difficulty affording health care costs, against 39% of White adults.",
+     "question": "How difficult is it for you to afford health care costs?",
+     "group_reading": "55% report difficulty",
+     "comparison_reading": "39% report difficulty",
+     "comparison_group": "White adults",
+     "source_title": "Americans' Challenges with Health Care Costs",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
+     "quote": "a slight majority of Hispanic adults (55%) and half of Black adults (49%) report difficulty affording health care costs compared to about four in ten White adults (39%)"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Hispanic voters moved toward the Republican candidate between 2020 and 2024: Trump's share of validated Hispanic voters rose from 36% to 48%, while the Democratic share fell from 61% to 51%.",
+    "predicts": [
+     4,
+     8
+    ],
+    "contradicts": [
+     0
+    ],
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's validated voter studies, Hispanic voters chose Biden over Trump 61% to 36% in 2020 and Harris over Trump only 51% to 48% in 2024.",
+     "question": "Vote for president, among voters with a record of voting in official files",
+     "group_reading": "2024: 51% Harris, 48% Trump; 2020: 61% Biden, 36% Trump",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/",
+     "quote": "Among Hispanic voters, Trump battled to near parity in 2024 (51% Harris, 48% Trump) after losing to Joe Biden 61%-36%"
+    }
+   },
+   {
+    "did": "In AP VoteCast, Latino voters gave Trump 42% in 2024, up from 35% in 2020, with Latino men (47%) more likely than Latino women (38%) to vote for him.",
+    "predicts": [
+     4
+    ],
+    "contradicts": [
+     0
+    ],
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP VoteCast found Trump's support among Latino voters grew from 35% in 2020 to 42% in 2024, while Harris won 56%.",
+     "question": "Vote for president, AP VoteCast survey of voters",
+     "group_reading": "42% Trump in 2024; 35% in 2020",
+     "source_title": "How key groups of Americans voted in 2024, according to AP VoteCast",
+     "publisher": "PBS NewsHour, reporting AP VoteCast",
+     "year": "2024",
+     "url": "https://www.pbs.org/newshour/politics/interactive-how-key-groups-of-americans-voted-in-2024-according-to-ap-votecast",
+     "quote": "Trump's support grew from 35 percent in 2020 to 42 percent in 2024."
+    }
+   },
+   {
+    "did": "Voters in Starr County, Texas, a border county ProPublica describes as 97% Latino, gave Trump 55.6% of ballots cast in 2024 while giving Democrat Henry Cuellar 59.3% in the U.S. House race on the same ballot.",
+    "predicts": [
+     8
+    ],
+    "contradicts": [
+     0
+    ],
+    "evidence": {
+     "kind": "record",
+     "finding": "Starr County's official 2024 results show Trump with 9,487 votes (55.61%) to Harris's 6,862 (40.22%), and Democrat Henry Cuellar with 10,108 votes (59.25%) for the U.S. House.",
+     "question": "Official general election results, November 5, 2024",
+     "group_reading": "Trump 55.61%; Cuellar (Democrat, House) 59.25%",
+     "source_title": "Summary Results Report, General Election, November 5, 2024, Starr County",
+     "publisher": "Starr County Elections, archived by the Texas Secretary of State",
+     "year": "2024",
+     "url": "https://newtools.cira.state.tx.us/upload/page/6487/docs/Starr%202024/Starr-OfficialResultsNov52024.pdf",
+     "quote": "REP Donald J. Trump/JD Vance 9,487 55.61% ... DEM Kamala D. Harris/Tim Walz 6,862 40.22% ... DEM Henry Cuellar 10,108 59.25%"
+    }
+   },
+   {
+    "did": "Hispanic voters swung back toward Democrats in the 2026 midterms, giving Democratic House candidates 67% of their votes, 11 points above Harris's 2024 share as measured by the same pollster.",
+    "predicts": [
+     0,
+     4,
+     9
+    ],
+    "contradicts": [],
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the BSP Research 2026 Midterm Election Voter Poll of about 3,000 Hispanic voters for UnidosUS and allied groups, Democratic House candidates won 67% of the Latino vote, and 68% of Latino voters opposed the $240 billion appropriation for ICE.",
+     "question": "Vote for U.S. House in 2026, among Hispanic voters who cast a ballot",
+     "group_reading": "67% Democratic House candidates",
+     "source_title": "In a Historic Night for Hispanic Candidates and Voters, Anger Over The Economy and Immigration Overreach Fuel Record Latino Turnout",
+     "publisher": "UnidosUS",
+     "year": "2026",
+     "url": "https://unidosus.org/press-releases/in-a-historic-night-for-hispanic-candidates-and-voters-anger-over-the-economy-and-immigration-overreach-fuel-record-latino-turnout/",
+     "quote": "Democratic House candidates won 67% of the Latino vote, a 10-point improvement over Kamala Harris's 56% showing in 2024."
+    }
+   },
+   {
+    "did": "Hispanic adult citizens vote less often than White adult citizens: 41% voted in none of the 2020, 2022 and 2024 elections, against 20% of White adult citizens.",
+    "predicts": [],
+    "contradicts": [],
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's validated voter studies, 41% of Hispanic adult citizens did not vote in any of the 2020, 2022 and 2024 elections, against 20% of White adult citizens, and 25% of Hispanic adult citizens voted in all three, against 48% of White adult citizens.",
+     "question": "Turnout across the 2020, 2022 and 2024 general elections, checked against official voter files",
+     "group_reading": "41% voted in none of the three",
+     "comparison_reading": "20% voted in none of the three",
+     "comparison_group": "White adult citizens",
+     "source_title": "Voter turnout, 2020-2024",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/voter-turnout-2020-2024/",
+     "quote": "Hispanics are about twice as likely as White adults to have not voted at all in these three elections (41% for Hispanics, 20% for White adults)."
+    }
+   }
+  ],
+  "splits": [
+   {
+    "split": "Religion divides Hispanic voters: Latino Protestants leaned toward Trump in 2024 while Latino Catholics and the religiously unaffiliated leaned toward Harris, and in October 2025, 55% of Latino evangelical Protestants disapproved of the Trump administration's immigration approach, against 70% of Latino Catholics.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's August and September 2024 survey, 65% of Latino Protestant registered voters planned to vote for Trump, while 65% of Hispanic Catholic voters and 67% of religiously unaffiliated Hispanic voters backed Harris.",
+     "question": "If the 2024 presidential election were held today, who would you vote for?",
+     "group_reading": "65% of Latino Protestant voters for Trump",
+     "comparison_reading": "65% of Hispanic Catholic voters for Harris",
+     "comparison_group": "Hispanic Catholic registered voters",
+     "source_title": "In Tight U.S. Presidential Race, Latino Voters' Preferences Mirror 2020",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf",
+     "quote": "65% of Latino Protestants say they plan to vote for Trump, while Harris has majority support among Hispanic Catholics (65%) and religiously unaffiliated Hispanics (67%)."
+    }
+   },
+   {
+    "split": "Origin divides Hispanic adults on immigration enforcement: Cubans are the least critical of the Trump administration's approach and Central Americans and Mexicans the most, and about a third of Central Americans know someone recently deported or detained, against 15% of Puerto Ricans, who are U.S. citizens by birth.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, about two-thirds of Central Americans and Mexicans disapproved of the Trump administration's approach to immigration, against 63% of South Americans, 58% of Puerto Ricans and 50% of Cubans.",
+     "question": "Do you approve or disapprove of the Trump administration's approach to immigration?",
+     "group_reading": "About two-thirds of Mexicans and Central Americans disapprove",
+     "comparison_reading": "50% of Cubans disapprove",
+     "comparison_group": "Cuban Americans",
+     "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+     "quote": "Across Hispanic origin groups, about two-thirds of Central Americans and Mexicans disapprove of the administration's approach to immigration. By comparison, 63% of South Americans, 58% of Puerto Ricans and 50% of Cubans say the same."
+    }
+   },
+   {
+    "split": "Immigrant generation divides Hispanic adults on language and on deportation: in 2022, 93% of immigrant Latinos could hold a conversation in Spanish against 34% of the third or higher generation, and in 2025 U.S.-born Latinos were more likely than immigrants to support deporting all immigrants living in the country illegally (17% against 7%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's August 2022 National Survey of Latinos, close to two-thirds (65%) of third- or higher-generation Latinos said they could not carry on a conversation well in Spanish, while 93% of foreign-born Latinos said they could.",
+     "question": "How well can you carry on a conversation in Spanish, both understanding and speaking?",
+     "group_reading": "34% of third- or higher-generation Latinos can converse in Spanish",
+     "comparison_reading": "93% of foreign-born Latinos can converse in Spanish",
+     "comparison_group": "Foreign-born Latinos",
+     "source_title": "Latinos' Views of and Experiences With the Spanish Language",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/RE_2023.09.20_Latinos-Speaking-Spanish_Report.pdf",
+     "quote": "Close to two-thirds (65%) of third- or higher-generation Latinos say they cannot carry on a conversation well in Spanish."
+    }
+   },
+   {
+    "split": "Party divides Hispanic adults on mass deportation: Hispanic Republicans are more than five times as likely as Hispanic Democrats to support deporting all immigrants living in the country illegally.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's October 2025 National Survey of Latinos, 28% of Hispanic Republicans supported deporting all immigrants living in the country illegally, against 5% of Hispanic Democrats, 41% of whom said none should be deported.",
+     "question": "Should all, some or none of the immigrants living in the U.S. illegally be deported?",
+     "group_reading": "28% of Hispanic Republicans say all",
+     "comparison_reading": "5% of Hispanic Democrats say all",
+     "comparison_group": "Hispanic Democrats",
+     "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf",
+     "quote": "56% of Hispanic Republicans support deporting some immigrants who are living in the country illegally, and 28% support deporting all."
+    }
+   },
+   {
+    "split": "Hispanic voters along the Texas border have swung harder than Hispanic voters nationally: Trump drew 29% in the Rio Grande Valley in 2016 and carried all four of its counties in 2024, while in the 2026 midterms a small poll of Rio Grande Valley Latino voters found them backing Democratic House candidates 71% to 28%.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In 2024 Trump won 14 of the 18 Texas counties within 20 miles of the border and flipped Starr County by 16 points, a 76-point swing from his 60-point loss there in 2016.",
+     "question": "2024 presidential results in Texas border counties",
+     "source_title": "Donald Trump's near sweep of Texas border counties",
+     "publisher": "ProPublica",
+     "year": "2024",
+     "url": "https://www.propublica.org/article/donald-trump-near-sweep-texas-border-counties",
+     "quote": "Hamilton celebrated that Trump flipped Starr by 16 points this year, a 76-point swing from his 60-point deficit there in 2016."
+    }
+   }
+  ],
+  "not_found": [
+   "No recent survey compares how much weight Hispanic adults and all U.S. adults give violent crime; the only recent figure is that 62% of Latino registered voters called violent crime very important to their 2024 vote.",
+   "No survey reporting the views of Venezuelan Americans on their own was found; Pew counts them among South Americans.",
+   "No current count of each Hispanic origin group (Mexican, Puerto Rican, Cuban, Salvadoran, Venezuelan) is given here.",
+   "No figure comparing the naturalization rate of Hispanic immigrants with that of other immigrants was found; Pew estimates 15% of Latino adults were naturalized citizens in 2023.",
+   "The Census Bureau's own 2024 turnout figure for Hispanic citizens could not be opened; the turnout figure available is Pew's estimate that 47% of voting-eligible Hispanics voted in 2024.",
+   "No recent survey splitting Latino Catholics from Latino evangelical Protestants on abortion was found.",
+   "No Equis Research poll results or KFF Survey of Immigrants findings on Hispanic adults could be opened.",
+   "No survey compares Hispanic adults with all U.S. adults on concern about housing costs or gasoline and energy prices.",
+   "No survey compares Hispanic parents with other parents on preference for dual-language instruction, and no recent survey compares them on the importance of a college degree."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Census Bureau Hispanic Heritage Month 2025 facts-for-features page gives 68 million Hispanic residents as of July 1, 2024 (Vintage 2024 estimates), the nation's largest racial or ethnic minority, 20% of the total population. Quote matches the page text."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 33: 71% of Latinos vs. 53% of U.S. adults say the administration is doing too much on deportations. National Survey of Latinos fielded Oct. 6-16, 2025. Quote is exact."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p. 35: 52% of Latino adults worry a lot or some that they, a family member or close friend could be deported, up from 42% in March 2025; p. 36: 22% personally know someone deported or detained by the federal government for immigration reasons in the last year. Quote is exact."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Pew short read of Nov. 23, 2026 (survey Nov. 9-15, 2026): 74% of Hispanic adults vs. 50% of White adults have seen or heard of ICE arrests or raids in their local area in the past six months (up from 59% and 38% in October 2025). The page says 'seen or heard about', not 'seen or heard of'; otherwise the quote matches. No all-adult figure is given."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p. 33: nearly seven-in-ten Hispanics say at least some immigrants in the country illegally should be deported, 13% all and 55% some (68%), with 31% saying none. Quote is exact."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Pew report p. 32: among Latino Republicans, 47% say too much and 42% the right amount on deportations, October 2025. Quote is exact."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew short read of Apr. 30, 2025 (survey Feb. 24 to Mar. 2, 2025): 63% of Hispanic adults oppose letting law enforcement check immigration status of people encountered in day-to-day activities such as traffic stops; smaller shares of Black (54%), Asian (54%) and White (33%) adults say this."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Pew short read of Nov. 23, 2026 (survey Nov. 9-15, 2026): Hispanic adults 7%, Black 5%, Asian 5%, White 1% say they were stopped and questioned about citizenship or immigration status in the past six months. Quote matches."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 39: in the October 2025 survey 43% say they are at least somewhat worried about being asked to prove their citizenship or immigration status during day-to-day activities, up from 31% in March. Quote is exact."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew short read of Apr. 30, 2025: 'About half or more of all major Latino subgroups hold this view, except Latino Republicans. Among them, 42% oppose allowing law enforcement to check for immigration status during daily activities.' No quote was supplied; this is the supporting text."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "corrected",
+    "note": "The 7% is on the cited page, but the page gives no comparison of U.S.-born and immigrant Latinos. That comparison is in Pew's Nov. 24, 2025 report, p. 40: in October 2025, 5% of Latinos had been stopped and questioned about their status, U.S.-born 6% and immigrants 4%. The finding is rewritten to what the cited page says.",
+    "finding": "In November 2026, 7% of Hispanic adults said they had been stopped by authorities and questioned about their U.S. citizenship or immigration status in the past six months, about as many as Black and Asian adults (5% each), against 1% of White adults.",
+    "group_reading": "7% stopped and questioned",
+    "comparison_reading": "5% of Black adults and 5% of Asian adults stopped and questioned",
+    "quote": "Similar to last year, Hispanic adults (7%) are about as likely as Black (5%) and Asian adults (5%) to say they've been stopped in this way.",
+    "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF brief (updated Oct. 23, 2026) attributes this to the KFF Health Tracking Poll of May 2025 (fielded May 5-26, 2025): Hispanic 55%, Black 49%, White 39% report difficulty affording health care costs. Quote matches."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "KFF analysis of the 2024 American Community Survey, people under 65: Hispanic uninsured rate rose from 17.9% to 18.4% (the largest increase of any group), White 6.8%, all under 65 rose from 9.5% to 9.8%. Quote is exact."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "corrected",
+    "note": "The figures and survey are right (KFF Survey of Health Access and Caregiving, May 4-26, 2026), but the question is about skipping or postponing needed care because of the cost, which the finding left out.",
+    "finding": "In KFF's May 2026 Survey of Health Access and Caregiving, 34% of Hispanic adults said they had skipped or postponed needed health care in the past 12 months because of the cost, against 28% of all adults.",
+    "group_reading": "34% skipped or postponed care because of cost",
+    "comparison_reading": "28% skipped or postponed care because of cost",
+    "quote": "About three in ten (28%) adults say in the past 12 months they have skipped or postponed getting health care they needed because of the cost. Uninsured adults under age 65 (62%), young adults under age 30 (40%), Hispanic adults (34%), adults with lower incomes (32%), and women (31%) are among the most likely to report that they put off needed care in the past year because of the cost.",
+    "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 24, 2024 (survey Aug. 26 to Sept. 2, 2024), p. 8: health care very important to 78% of Latino Harris supporters and 62% of Latino Trump supporters (71% of all Latino registered voters). Quote is exact."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, pp. 12 and 34: Pew estimates that in 2023, 18% of Latino adults were unauthorized immigrants, based on augmented 2023 ACS data. Quote is exact. The link to the coverage gap is the researcher's own inference."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Census CPS/HVS release CB26-161, Oct. 28, 2026, Table 7: third quarter 2026 homeownership rates of 65.5% for the United States, 75.1% for non-Hispanic White alone and 48.1% for Hispanic (of any race) householders."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 24, 2024, p. 11: 77% of Latino registered voters are very concerned about the cost of housing, up from 71% in 2022 (survey Aug. 26 to Sept. 2, 2024). Quote is exact."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 1, 2026, based on the National Survey of Latinos fielded Oct. 6-16, 2025. The open-ended question was asked of Hispanic adults. Quote is exact."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "corrected",
+    "note": "The HVS release supports the 36.6% figure but says nothing about Hispanic median age. The 31.2 median age for 2024 (up from 30.9 in 2023) is on the Census Bureau's Hispanic Heritage Month 2025 page (https://www.census.gov/newsroom/facts-for-features/2025/hispanic-heritage-month.html), so the age argument needs both rows. The finding is limited here to what the cited release says.",
+    "finding": "In the third quarter of 2026, 36.6% of U.S. householders under age 35 owned their homes, the lowest rate of any age group, against 79.1% of householders 65 and older and 65.5% of all householders.",
+    "group_reading": "36.6% of householders under 35 own",
+    "comparison_reading": "65.5% of all householders own",
+    "quote": "The third quarter 2026 homeownership rate was highest for those householders aged 65 years and over (79.1 percent) and lowest for those householders under 35 years of age (36.6 percent).",
+    "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+    "kind": "statistics"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "corrected",
+    "note": "The cited Latino-voter report gives 85% for Latino registered voters but never gives the 81% figure for all registered voters. That figure is on Pew's separate page from the same survey wave (ATP Wave 153, Aug. 26 to Sept. 2, 2024), item n4.e1. The report does compare subgroups: Latino and all Trump supporters both 93%, Latino Harris supporters 80% vs. all Harris supporters 68% (p. 9).",
+    "finding": "In Pew's August and September 2024 survey, 85% of Latino registered voters said the economy was very important to their presidential vote, the top issue of the 10 asked about.",
+    "group_reading": "85% very important",
+    "comparison_reading": "",
+    "quote": "On issues, 85% of Latino voters say the economy is very important to their vote in this year's presidential election, followed by health care (71%), violent crime (62%), gun policy (62%), immigration (59%) and Supreme Court appointments (58%).",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Pew page of Sept. 9, 2024 (ATP Wave 153, the same survey as the Latino-voter report): 81% of registered voters say the economy will be very important to their vote. The page gives no Hispanic breakdown."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "UnidosUS release of Nov. 4, 2026: the 2026 Midterm Election Voter Poll, whose Hispanic portion BSP Research fielded Oct. 20 to Nov. 3, 2026, among about 3,000 Latino midterm voters. Quote matches. It gives no comparison with other voters, and the release comes from an advocacy group although the survey firm did the fieldwork."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 24: Hispanics are more likely than Americans overall to rate their current financial situation negatively (63% vs. 54%). The 63% is from October 2025; the report does not say which survey the 54% comes from. Quote is exact."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p. 26, under 'Among workers': 31% of Latinos would be worried about losing their job if they had to take time off, compared with 15% among all U.S. adults. The section is about workers, and the 31% is the extremely or very worried share. Quote is exact."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p. 26: 36% of Hispanic workers would be extremely or very worried about losing pay and 31% about losing their job if they had to take a day or two off unexpectedly (October 2025). Quote is exact."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "corrected",
+    "note": "The figures are right, but 47% is not 'most': fewer than half of Latino workers say they would not be worried much or at all.",
+    "finding": "In October 2025, 47% of Latino workers said they would not be worried much or at all about losing their job if they had to take time off unexpectedly, fewer than the 67% of all U.S. workers who said the same.",
+    "group_reading": "47% not worried much or at all",
+    "comparison_reading": "67% not worried much or at all",
+    "quote": "47% of Latinos say they wouldn't be worried much or at all, compared with 67% among all U.S. adults.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Pew fact sheet, survey of Jan. 20-26, 2026: 60% of U.S. adults and 56% of Hispanic adults say abortion should be legal in all or most cases (42% of Hispanic adults say illegal). The chart is headed 'Views on abortion by race and ethnicity, 2026'."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 Latino voters report (Aug. 26-Sept. 2, 2024), p. 8 chart: abortion is very important to 49% of Latino registered voters. Racial and ethnic inequality is also at 49%, so abortion is tied for second-lowest of ten issues, with climate change lowest at 45%. 40% of Latino Trump supporters and 55% of Latino Harris supporters called abortion very important."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Pew short read of Feb. 24, 2016 says: 'Today, 86% of Hispanic parents and 79% of black parents with children under 18 say it is either extremely or very important ... By comparison, about two-thirds (67%) of white parents say the same.' The data come from Pew's 2015 Parenting in America survey (report dated Dec. 17, 2015)."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Pew short read of Oct. 7, 2022, survey of Oct. 18-24, 2021. Among Latinos without a bachelor's degree who are not enrolled in school, 71% say needing to work to help support family is a major or minor reason they lack a degree, and 69% say they couldn't afford a four-year degree. The finding leaves out the 'not enrolled in school' limit on who was asked, which narrows the group but does not change the meaning."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "Same Pew short read: 'a 62% majority of U.S. adults ages 25 and older do not have a bachelor's degree ... including about eight-in-ten Hispanics (79%).' The article does not name the data year. The finding's wording 'as reported by Pew in 2022' is accurate."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Pew, Oct. 16, 2026, survey of Sept. 28-Oct. 4, 2026. Latinos backing their Democratic candidate are '31 percentage points more likely than Republican voters' to call one issue very important, 'and 27 points more likely to say the same about education.' The article gives no separate party percentages for education."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 Latino voters PDF, p. 4, carries the quote exactly: immigration (59%). That report is ATP Wave 153 (Aug. 26-Sept. 2, 2024). The 61% figure for all registered voters is not in this PDF. It comes from Pew's companion report on the same Wave 153 survey (n8.e1 url), so the comparison is like for like."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Pew, 'Issues and the 2024 election' (Sept. 9, 2024), ATP Wave 153: 'About six-in-ten voters (61%) today say immigration is very important to their vote.' The figure is up 9 points from 2020."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "UnidosUS press release of Nov. 4, 2026, reporting the BSP Research 2026 Midterm Election Voter Poll of about 3,050 Latino voters who cast ballots, fielded Oct. 20 to Nov. 2-3, 2026. The release says '90% of Latino voters support a balanced immigration system' that includes an earned path to citizenship for long-term residents, accountable interior enforcement, legal immigration channels and border security. The finding omits interior enforcement, but its 'includes' wording still holds. The poll was released by an advocacy group."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 Latino voters PDF, p. 4, carries the quote verbatim. The p. 8 chart shows immigration very important to 71% of Latino Trump supporters and 51% of Latino Harris supporters."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, National Survey of Latinos of Oct. 6-16, 2025, p. 24: 'At least one-in-four also say they've struggled to afford daily necessities such as: Electricity or other utilities (36%)'. The chart reads 'Had trouble paying energy or other utility bill 36'. Utilities is the top item among the necessities, but in the full list of nine challenges it ties with borrowing money from family or friends (36%). 'Most common' therefore holds only as a tie."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Pew, Oct. 16, 2026, survey of Sept. 28-Oct. 4, 2026: 'The price of gas and energy is now one of the top economic concerns among Latino voters ahead of the midterms. Eight-in-ten (80%) say they are very concerned about this, up from 48% in January.'"
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "The same Pew page gives 48% in January 2026 and no figure for all voters or all U.S. adults on gas and energy prices."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 33: 'A Center survey conducted in March 2025 asked which groups of immigrants who are living in the country illegally should be deported. Latinos expressed broad support for deporting those who have committed violent crimes. Meanwhile, relatively few supported deporting those married to a U.S. citizen or who have U.S.-born children.'"
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 36, National Survey of Latinos of Oct. 6-16, 2025: 'Some 22% of Hispanics personally know someone who's been deported or detained by the U.S. federal government for immigration reasons in the last year.'"
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 34, carries the quote verbatim: 82% had full legal status (54% U.S.-born citizens, 15% naturalized, 13% lawful without citizenship), and 18% were unauthorized. The figures are Pew estimates from augmented 2023 ACS data."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, p. 12 gives 82% with full legal status in 2023. P. 12 also says 'the share of Latino Republicans who say they worry that they or someone close to them could be deported is little changed ... (35% say this today)'. P. 35 gives 64% of Hispanic Democrats. The closing clause about where the need is concentrated is the critic's inference, not a sourced figure."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 20, 2023, National Survey of Latinos of Aug. 1-14, 2022, p. 4, carries the quote verbatim: 75% can converse in Spanish pretty or very well, and 85% say it is at least somewhat important for future generations to speak Spanish."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "UnidosUS press release of Dec. 11, 2026: HHS withdrew the proposed English-only instruction requirement for Head Start in its final rule 'Reducing Federal Burden for Head Start Programs'. Janet Murguia's statement says 'learning English does not have to come at the expense of losing their home language' and that all children benefit from dual language programs. The source is an organisation's statement, so 'platform' is the right kind."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Pew, July 9, 2026, National Survey of Latinos of Oct. 6-16, 2025: 'A quarter or more say they were criticized for speaking Spanish in public (29%)'. The page gives no separate time frame for this item. It sits beside a 12-month discrimination measure. Hispanic Democrats are at 33% and Hispanic Republicans at 25%, and there is no non-Hispanic comparison."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 20, 2023, p. 4 carries the quote verbatim, giving 65% of third- or higher-generation Latinos. P. 6 says 78% of Latino adults say it is not necessary to speak Spanish to be considered Latino."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew report of Nov. 24, 2025, page 7: 78% of Hispanic adults say the Trump administration's policies harm Hispanics and 10% say they help. In 2019, 69% called the first administration's policies harmful. The data come from the National Survey of Latinos, Oct. 6-16, 2025. The quote matches."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Report page 7: 68% say worse, 9% better, 22% about the same. The report says this is the first time most Hispanics have said their situation worsened in nearly two decades of Pew Hispanic surveys. A footnote warns that the older phone surveys are not directly comparable. The survey ran Oct. 6-16, 2025."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The Sept. 1, 2026 Pew article gives 57% better than parents (23% worse) and 53% expect their children to be better off (14% worse). For other U.S. adults, which the article defines as non-Hispanic adults in the same Oct. 6-16, 2025 survey, the figures are 44% and 29%."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Report page 33 cites a Center survey conducted in March 2025, and the quoted sentences appear there word for word. The page gives no figures for the March items."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Among Latinos who believe the American dream exists (excluding those who say it does not exist), 81% name hard work and motivation and 76% name access to the right opportunities as major factors. 35% name luck and chance. Data from the October 2025 National Survey of Latinos."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Report of Sept. 24, 2024, page 9: 80% of Latino Harris supporters call the economy very important, against 68% of all Harris supporters. The base is Latino registered voters, and the survey ran Aug. 26 to Sept. 2, 2024. The quote matches."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Same report, page 9: 51% of Latino Harris backers call immigration very important, against 39% of all Harris backers. Page 4 adds that this was the second-lowest of the 10 issues for Latino Harris supporters."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew short read of Feb. 24, 2016: 86% of Hispanic and 79% of Black parents with children under 18 say it is extremely or very important that their children earn a college degree. 67% of White parents say the same. The data come from the 2015 parenting survey (report dated Dec. 17, 2015)."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The Sept. 1, 2026 article gives 53% of Latinos and 29% of other (non-Hispanic) U.S. adults expecting their children to be better off. Both figures come from the October 2025 survey."
+   },
+   {
+    "id": "a4",
+    "verdict": "corrected",
+    "note": "The cited Nov. 23, 2026 short read gives 74% of Hispanic adults and 50% of White adults (non-Hispanic, single race), from a survey of Nov. 9-15, 2026. It does not contain the 2025 comparison of 58% against 32%. That figure is real, but it comes from the Nov. 24, 2025 report (Oct. 2025 National Survey of Latinos, report page 39). It should be filed as its own finding with that report's address. The 58% that does appear in the 2026 short read is a different measure: Hispanic immigrants against U.S.-born Hispanics (58% vs. 46%) feeling less safe.",
+    "finding": "In a Pew survey conducted Nov. 9-15, 2026, 74% of Hispanic adults said they had seen or heard of ICE arrests or raids in their local area in the past six months, up from 59% in October 2025, against 50% of White adults.",
+    "group_reading": "74% have seen or heard of ICE activity",
+    "comparison_reading": "50% have seen or heard of ICE activity",
+    "quote": "Nearly three-quarters of U.S. Latinos (74%) say they've seen or heard of Immigration and Customs Enforcement (ICE)",
+    "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+    "kind": "survey"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew short read of Apr. 30, 2025 (survey Feb. 24 to Mar. 2, 2025): 63% of Hispanic adults oppose letting law enforcement check immigration status during day-to-day encounters such as traffic stops. 33% of White adults oppose, and 66% of White adults say such checks should be allowed."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "In the Nov. 2026 survey, 51% of Hispanics say the administration's deportation efforts make them feel less safe in their local area. The other groups are 39% of Asian adults (English speakers only), 36% of Black adults and 27% of White adults."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Same figures as a3: 53% of Latinos and 29% of non-Hispanic U.S. adults, from the October 2025 survey reported Sept. 1, 2026."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "57% of Latinos say their standard of living is better than their parents', against 44% of other (non-Hispanic) U.S. adults, from the October 2025 survey."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew's validated voter report (June 26, 2025) gives Trump 48% of Hispanic voters and the Democratic candidate 51%. It says 'A 55% majority of White voters cast ballots for Trump in 2024.'"
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "The KFF brief (updated Oct. 23, 2026) gives 55% of Hispanic, 49% of Black and 39% of White adults reporting difficulty affording health care costs. It credits the KFF Health Tracking Poll of May 2025 (May 5-26)."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew, June 26, 2025: 'Among Hispanic voters, Trump battled to near parity in 2024 (51% Harris, 48% Trump) after losing to Joe Biden 61%-36% in 2020.'"
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "PBS NewsHour, reporting AP VoteCast: Trump's support among Latino voters grew from 35% in 2020 to 42% in 2024. Harris took 56%, against Biden's 63% in 2020. Latino men backed Trump at 47% and Latino women at 38%."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The official Starr County summary for Nov. 5, 2024 (generated 11/15/2024) shows Trump/Vance 9,487 (55.61%), Harris/Walz 6,862 (40.22%), and for U.S. Representative District 28, Cuellar 10,108 (59.25%) and Furman 4,532 (26.57%)."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The UnidosUS release of Nov. 4, 2026 reports the BSP Research 2026 Midterm Election Voter Poll of 3,050 Hispanic voters (3,014 in the methodology section), run by 16 national organizations. Democratic House candidates won 67%, and 68% oppose the $240 billion ICE appropriation. Two details in the 'what' line do not match the release. It calls the gain over Harris's 56% a 10-point improvement, although 67 minus 56 is 11. It also does not say who measured the 56%, so 'as measured by the same pollster' is not shown."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Pew, June 26, 2025: 41% of Hispanic and 20% of White adult citizens voted in none of the 2020, 2022 and 2024 elections. 25% of Hispanic and 48% of non-Hispanic White adult citizens voted in all three."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Report of Sept. 24, 2024, page 7: among Latino registered voters (Aug. 26 to Sept. 2, 2024), 65% of Protestants would vote for Trump or lean Trump. 65% of Catholics and 67% of the religiously unaffiliated back Harris. The 'what' line's October 2025 figures (55% of evangelical Protestants and 70% of Catholics disapproving) also match page 31 of the November 2025 report."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Report of Nov. 24, 2025, page 31: about two-thirds of Central Americans and Mexicans disapprove of the administration's approach to immigration, against 63% of South Americans, 58% of Puerto Ricans and 50% of Cubans. Page 36 backs the 'what' line's figure of about a third of Central Americans knowing someone recently deported or detained, against 15% of Puerto Ricans."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew Spanish-language report (survey Aug. 1-14, 2022), page 4: 65% of third- or higher-generation Latinos cannot carry on a conversation well in Spanish. 93% of foreign born and 34% of third- or higher-generation Latinos can. In this report 'foreign born' includes people born in Puerto Rico, who are U.S. citizens. The 'what' line's 17% vs. 7% on deporting all is backed by page 33 of the November 2025 report."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Report of Nov. 24, 2025, page 33: 28% of Hispanic Republicans support deporting all (56% some, 16% none). 5% of Hispanic Democrats support deporting all (53% some, 41% none)."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "ProPublica and Texas Tribune, Nov. 6, 2024: Trump won 14 of the 18 counties within 20 miles of the border. The article says 'Hamilton celebrated that Trump flipped Starr by 16 points this year, a 76-point swing from his 60-point deficit there in 2016.' Hamilton is Wayne Hamilton of Project Red TX. The article was written on election-night figures. The official county canvass (see r2) gives 55.61% to 40.22%, a 15.4-point margin, so 'about 15 points' would be more exact."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than a need for protection.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than a need particular to Hispanic adults.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Hispanic adults' greater difficulty affording health care shows the need is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the need goes unmet more often, not that Hispanic adults want homes more than other householders do.",
+    "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as the need for affordable food, housing and gasoline that the need names.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Latino workers' greater worry about losing a job over unexpected time off may reflect the kind of jobs they hold rather than the group itself, since part-time Latino workers worry more than full-time Latino workers (37% against 29%), and 47% of Latino workers would not be worried much or at all.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing need.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "The 86% reading for Hispanic parents comes from a 2015 survey now more than a decade old, and Black parents (79%) answered nearly the same way, so the gap separates Hispanic parents from White parents rather than from U.S. parents in general.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2016/02/24/hispanic-black-parents-see-college-degree-as-key-for-childrens-success/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on the system the need describes.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than a need that moves Hispanic households more.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "In Pew's March 2025 survey relatively few Americans overall (5%) supported deporting immigrants in the country illegally who are married to a U.S. citizen, and no source on the page gives a Hispanic figure on that item, so the evidence does not show Hispanic adults oppose such deportations more than U.S. adults do.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/views-on-deportations-and-arrests-of-immigrants-in-the-u-s-illegally/"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "Spanish fades across generations of Hispanic Americans, with 65% of third- or higher-generation Latinos unable to carry on a conversation well in Spanish and only 32% of them calling it extremely or very important for future generations to speak it, and no source compares Hispanic parents with other U.S. parents on dual-language instruction.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/RE_2023.09.20_Latinos-Speaking-Spanish_Report.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Census Bureau Hispanic Heritage Month 2025 facts-for-features page gives 68 million Hispanic residents as of July 1, 2024 (Vintage 2024 estimates), the nation's largest racial or ethnic minority, 20% of the total population. Quote matches the page text."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 33: 71% of Latinos vs. 53% of U.S. adults say the administration is doing too much on deportations. National Survey of Latinos fielded Oct. 6-16, 2025. Quote is exact."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p. 35: 52% of Latino adults worry a lot or some that they, a family member or close friend could be deported, up from 42% in March 2025; p. 36: 22% personally know someone deported or detained by the federal government for immigration reasons in the last year. Quote is exact."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Pew short read of Nov. 23, 2026 (survey Nov. 9-15, 2026): 74% of Hispanic adults vs. 50% of White adults have seen or heard of ICE arrests or raids in their local area in the past six months (up from 59% and 38% in October 2025). The page says 'seen or heard about', not 'seen or heard of'; otherwise the quote matches. No all-adult figure is given."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p. 33: nearly seven-in-ten Hispanics say at least some immigrants in the country illegally should be deported, 13% all and 55% some (68%), with 31% saying none. Quote is exact."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Pew report p. 32: among Latino Republicans, 47% say too much and 42% the right amount on deportations, October 2025. Quote is exact."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew short read of Apr. 30, 2025 (survey Feb. 24 to Mar. 2, 2025): 63% of Hispanic adults oppose letting law enforcement check immigration status of people encountered in day-to-day activities such as traffic stops; smaller shares of Black (54%), Asian (54%) and White (33%) adults say this."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Pew short read of Nov. 23, 2026 (survey Nov. 9-15, 2026): Hispanic adults 7%, Black 5%, Asian 5%, White 1% say they were stopped and questioned about citizenship or immigration status in the past six months. Quote matches."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 39: in the October 2025 survey 43% say they are at least somewhat worried about being asked to prove their citizenship or immigration status during day-to-day activities, up from 31% in March. Quote is exact."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew short read of Apr. 30, 2025: 'About half or more of all major Latino subgroups hold this view, except Latino Republicans. Among them, 42% oppose allowing law enforcement to check for immigration status during daily activities.' No quote was supplied; this is the supporting text."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "corrected",
+     "note": "The 7% is on the cited page, but the page gives no comparison of U.S.-born and immigrant Latinos. That comparison is in Pew's Nov. 24, 2025 report, p. 40: in October 2025, 5% of Latinos had been stopped and questioned about their status, U.S.-born 6% and immigrants 4%. The finding is rewritten to what the cited page says.",
+     "finding": "In November 2026, 7% of Hispanic adults said they had been stopped by authorities and questioned about their U.S. citizenship or immigration status in the past six months, about as many as Black and Asian adults (5% each), against 1% of White adults.",
+     "group_reading": "7% stopped and questioned",
+     "comparison_reading": "5% of Black adults and 5% of Asian adults stopped and questioned",
+     "quote": "Similar to last year, Hispanic adults (7%) are about as likely as Black (5%) and Asian adults (5%) to say they've been stopped in this way.",
+     "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF brief (updated Oct. 23, 2026) attributes this to the KFF Health Tracking Poll of May 2025 (fielded May 5-26, 2025): Hispanic 55%, Black 49%, White 39% report difficulty affording health care costs. Quote matches."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "KFF analysis of the 2024 American Community Survey, people under 65: Hispanic uninsured rate rose from 17.9% to 18.4% (the largest increase of any group), White 6.8%, all under 65 rose from 9.5% to 9.8%. Quote is exact."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "corrected",
+     "note": "The figures and survey are right (KFF Survey of Health Access and Caregiving, May 4-26, 2026), but the question is about skipping or postponing needed care because of the cost, which the finding left out.",
+     "finding": "In KFF's May 2026 Survey of Health Access and Caregiving, 34% of Hispanic adults said they had skipped or postponed needed health care in the past 12 months because of the cost, against 28% of all adults.",
+     "group_reading": "34% skipped or postponed care because of cost",
+     "comparison_reading": "28% skipped or postponed care because of cost",
+     "quote": "About three in ten (28%) adults say in the past 12 months they have skipped or postponed getting health care they needed because of the cost. Uninsured adults under age 65 (62%), young adults under age 30 (40%), Hispanic adults (34%), adults with lower incomes (32%), and women (31%) are among the most likely to report that they put off needed care in the past year because of the cost.",
+     "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 24, 2024 (survey Aug. 26 to Sept. 2, 2024), p. 8: health care very important to 78% of Latino Harris supporters and 62% of Latino Trump supporters (71% of all Latino registered voters). Quote is exact."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, pp. 12 and 34: Pew estimates that in 2023, 18% of Latino adults were unauthorized immigrants, based on augmented 2023 ACS data. Quote is exact. The link to the coverage gap is the researcher's own inference."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Census CPS/HVS release CB26-161, Oct. 28, 2026, Table 7: third quarter 2026 homeownership rates of 65.5% for the United States, 75.1% for non-Hispanic White alone and 48.1% for Hispanic (of any race) householders."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 24, 2024, p. 11: 77% of Latino registered voters are very concerned about the cost of housing, up from 71% in 2022 (survey Aug. 26 to Sept. 2, 2024). Quote is exact."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 1, 2026, based on the National Survey of Latinos fielded Oct. 6-16, 2025. The open-ended question was asked of Hispanic adults. Quote is exact."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "corrected",
+     "note": "The HVS release supports the 36.6% figure but says nothing about Hispanic median age. The 31.2 median age for 2024 (up from 30.9 in 2023) is on the Census Bureau's Hispanic Heritage Month 2025 page (https://www.census.gov/newsroom/facts-for-features/2025/hispanic-heritage-month.html), so the age argument needs both rows. The finding is limited here to what the cited release says.",
+     "finding": "In the third quarter of 2026, 36.6% of U.S. householders under age 35 owned their homes, the lowest rate of any age group, against 79.1% of householders 65 and older and 65.5% of all householders.",
+     "group_reading": "36.6% of householders under 35 own",
+     "comparison_reading": "65.5% of all householders own",
+     "quote": "The third quarter 2026 homeownership rate was highest for those householders aged 65 years and over (79.1 percent) and lowest for those householders under 35 years of age (36.6 percent).",
+     "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+     "kind": "statistics"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "corrected",
+     "note": "The cited Latino-voter report gives 85% for Latino registered voters but never gives the 81% figure for all registered voters. That figure is on Pew's separate page from the same survey wave (ATP Wave 153, Aug. 26 to Sept. 2, 2024), item n4.e1. The report does compare subgroups: Latino and all Trump supporters both 93%, Latino Harris supporters 80% vs. all Harris supporters 68% (p. 9).",
+     "finding": "In Pew's August and September 2024 survey, 85% of Latino registered voters said the economy was very important to their presidential vote, the top issue of the 10 asked about.",
+     "group_reading": "85% very important",
+     "comparison_reading": "",
+     "quote": "On issues, 85% of Latino voters say the economy is very important to their vote in this year's presidential election, followed by health care (71%), violent crime (62%), gun policy (62%), immigration (59%) and Supreme Court appointments (58%).",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Pew page of Sept. 9, 2024 (ATP Wave 153, the same survey as the Latino-voter report): 81% of registered voters say the economy will be very important to their vote. The page gives no Hispanic breakdown."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "UnidosUS release of Nov. 4, 2026: the 2026 Midterm Election Voter Poll, whose Hispanic portion BSP Research fielded Oct. 20 to Nov. 3, 2026, among about 3,000 Latino midterm voters. Quote matches. It gives no comparison with other voters, and the release comes from an advocacy group although the survey firm did the fieldwork."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 24: Hispanics are more likely than Americans overall to rate their current financial situation negatively (63% vs. 54%). The 63% is from October 2025; the report does not say which survey the 54% comes from. Quote is exact."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p. 26, under 'Among workers': 31% of Latinos would be worried about losing their job if they had to take time off, compared with 15% among all U.S. adults. The section is about workers, and the 31% is the extremely or very worried share. Quote is exact."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p. 26: 36% of Hispanic workers would be extremely or very worried about losing pay and 31% about losing their job if they had to take a day or two off unexpectedly (October 2025). Quote is exact."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "corrected",
+     "note": "The figures are right, but 47% is not 'most': fewer than half of Latino workers say they would not be worried much or at all.",
+     "finding": "In October 2025, 47% of Latino workers said they would not be worried much or at all about losing their job if they had to take time off unexpectedly, fewer than the 67% of all U.S. workers who said the same.",
+     "group_reading": "47% not worried much or at all",
+     "comparison_reading": "67% not worried much or at all",
+     "quote": "47% of Latinos say they wouldn't be worried much or at all, compared with 67% among all U.S. adults.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than a need for protection.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than a need particular to Hispanic adults.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Hispanic adults' greater difficulty affording health care shows the need is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the need goes unmet more often, not that Hispanic adults want homes more than other householders do.",
+     "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as the need for affordable food, housing and gasoline that the need names.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Latino workers' greater worry about losing a job over unexpected time off may reflect the kind of jobs they hold rather than the group itself, since part-time Latino workers worry more than full-time Latino workers (37% against 29%), and 47% of Latino workers would not be worried much or at all.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Pew fact sheet, survey of Jan. 20-26, 2026: 60% of U.S. adults and 56% of Hispanic adults say abortion should be legal in all or most cases (42% of Hispanic adults say illegal). The chart is headed 'Views on abortion by race and ethnicity, 2026'."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 Latino voters report (Aug. 26-Sept. 2, 2024), p. 8 chart: abortion is very important to 49% of Latino registered voters. Racial and ethnic inequality is also at 49%, so abortion is tied for second-lowest of ten issues, with climate change lowest at 45%. 40% of Latino Trump supporters and 55% of Latino Harris supporters called abortion very important."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Pew short read of Feb. 24, 2016 says: 'Today, 86% of Hispanic parents and 79% of black parents with children under 18 say it is either extremely or very important ... By comparison, about two-thirds (67%) of white parents say the same.' The data come from Pew's 2015 Parenting in America survey (report dated Dec. 17, 2015)."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Pew short read of Oct. 7, 2022, survey of Oct. 18-24, 2021. Among Latinos without a bachelor's degree who are not enrolled in school, 71% say needing to work to help support family is a major or minor reason they lack a degree, and 69% say they couldn't afford a four-year degree. The finding leaves out the 'not enrolled in school' limit on who was asked, which narrows the group but does not change the meaning."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "Same Pew short read: 'a 62% majority of U.S. adults ages 25 and older do not have a bachelor's degree ... including about eight-in-ten Hispanics (79%).' The article does not name the data year. The finding's wording 'as reported by Pew in 2022' is accurate."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Pew, Oct. 16, 2026, survey of Sept. 28-Oct. 4, 2026. Latinos backing their Democratic candidate are '31 percentage points more likely than Republican voters' to call one issue very important, 'and 27 points more likely to say the same about education.' The article gives no separate party percentages for education."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 Latino voters PDF, p. 4, carries the quote exactly: immigration (59%). That report is ATP Wave 153 (Aug. 26-Sept. 2, 2024). The 61% figure for all registered voters is not in this PDF. It comes from Pew's companion report on the same Wave 153 survey (n8.e1 url), so the comparison is like for like."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Pew, 'Issues and the 2024 election' (Sept. 9, 2024), ATP Wave 153: 'About six-in-ten voters (61%) today say immigration is very important to their vote.' The figure is up 9 points from 2020."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "UnidosUS press release of Nov. 4, 2026, reporting the BSP Research 2026 Midterm Election Voter Poll of about 3,050 Latino voters who cast ballots, fielded Oct. 20 to Nov. 2-3, 2026. The release says '90% of Latino voters support a balanced immigration system' that includes an earned path to citizenship for long-term residents, accountable interior enforcement, legal immigration channels and border security. The finding omits interior enforcement, but its 'includes' wording still holds. The poll was released by an advocacy group."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 Latino voters PDF, p. 4, carries the quote verbatim. The p. 8 chart shows immigration very important to 71% of Latino Trump supporters and 51% of Latino Harris supporters."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, National Survey of Latinos of Oct. 6-16, 2025, p. 24: 'At least one-in-four also say they've struggled to afford daily necessities such as: Electricity or other utilities (36%)'. The chart reads 'Had trouble paying energy or other utility bill 36'. Utilities is the top item among the necessities, but in the full list of nine challenges it ties with borrowing money from family or friends (36%). 'Most common' therefore holds only as a tie."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Pew, Oct. 16, 2026, survey of Sept. 28-Oct. 4, 2026: 'The price of gas and energy is now one of the top economic concerns among Latino voters ahead of the midterms. Eight-in-ten (80%) say they are very concerned about this, up from 48% in January.'"
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "The same Pew page gives 48% in January 2026 and no figure for all voters or all U.S. adults on gas and energy prices."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 33: 'A Center survey conducted in March 2025 asked which groups of immigrants who are living in the country illegally should be deported. Latinos expressed broad support for deporting those who have committed violent crimes. Meanwhile, relatively few supported deporting those married to a U.S. citizen or who have U.S.-born children.'"
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 36, National Survey of Latinos of Oct. 6-16, 2025: 'Some 22% of Hispanics personally know someone who's been deported or detained by the U.S. federal government for immigration reasons in the last year.'"
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 34, carries the quote verbatim: 82% had full legal status (54% U.S.-born citizens, 15% naturalized, 13% lawful without citizenship), and 18% were unauthorized. The figures are Pew estimates from augmented 2023 ACS data."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, p. 12 gives 82% with full legal status in 2023. P. 12 also says 'the share of Latino Republicans who say they worry that they or someone close to them could be deported is little changed ... (35% say this today)'. P. 35 gives 64% of Hispanic Democrats. The closing clause about where the need is concentrated is the critic's inference, not a sourced figure."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 20, 2023, National Survey of Latinos of Aug. 1-14, 2022, p. 4, carries the quote verbatim: 75% can converse in Spanish pretty or very well, and 85% say it is at least somewhat important for future generations to speak Spanish."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "UnidosUS press release of Dec. 11, 2026: HHS withdrew the proposed English-only instruction requirement for Head Start in its final rule 'Reducing Federal Burden for Head Start Programs'. Janet Murguia's statement says 'learning English does not have to come at the expense of losing their home language' and that all children benefit from dual language programs. The source is an organisation's statement, so 'platform' is the right kind."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Pew, July 9, 2026, National Survey of Latinos of Oct. 6-16, 2025: 'A quarter or more say they were criticized for speaking Spanish in public (29%)'. The page gives no separate time frame for this item. It sits beside a 12-month discrimination measure. Hispanic Democrats are at 33% and Hispanic Republicans at 25%, and there is no non-Hispanic comparison."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 20, 2023, p. 4 carries the quote verbatim, giving 65% of third- or higher-generation Latinos. P. 6 says 78% of Latino adults say it is not necessary to speak Spanish to be considered Latino."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing need.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "The 86% reading for Hispanic parents comes from a 2015 survey now more than a decade old, and Black parents (79%) answered nearly the same way, so the gap separates Hispanic parents from White parents rather than from U.S. parents in general.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2016/02/24/hispanic-black-parents-see-college-degree-as-key-for-childrens-success/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on the system the need describes.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than a need that moves Hispanic households more.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "In Pew's March 2025 survey relatively few Americans overall (5%) supported deporting immigrants in the country illegally who are married to a U.S. citizen, and no source on the page gives a Hispanic figure on that item, so the evidence does not show Hispanic adults oppose such deportations more than U.S. adults do.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/views-on-deportations-and-arrests-of-immigrants-in-the-u-s-illegally/"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "Spanish fades across generations of Hispanic Americans, with 65% of third- or higher-generation Latinos unable to carry on a conversation well in Spanish and only 32% of them calling it extremely or very important for future generations to speak it, and no source compares Hispanic parents with other U.S. parents on dual-language instruction.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/RE_2023.09.20_Latinos-Speaking-Spanish_Report.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew report of Nov. 24, 2025, page 7: 78% of Hispanic adults say the Trump administration's policies harm Hispanics and 10% say they help. In 2019, 69% called the first administration's policies harmful. The data come from the National Survey of Latinos, Oct. 6-16, 2025. The quote matches."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Report page 7: 68% say worse, 9% better, 22% about the same. The report says this is the first time most Hispanics have said their situation worsened in nearly two decades of Pew Hispanic surveys. A footnote warns that the older phone surveys are not directly comparable. The survey ran Oct. 6-16, 2025."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The Sept. 1, 2026 Pew article gives 57% better than parents (23% worse) and 53% expect their children to be better off (14% worse). For other U.S. adults, which the article defines as non-Hispanic adults in the same Oct. 6-16, 2025 survey, the figures are 44% and 29%."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Report page 33 cites a Center survey conducted in March 2025, and the quoted sentences appear there word for word. The page gives no figures for the March items."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Among Latinos who believe the American dream exists (excluding those who say it does not exist), 81% name hard work and motivation and 76% name access to the right opportunities as major factors. 35% name luck and chance. Data from the October 2025 National Survey of Latinos."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Report of Sept. 24, 2024, page 9: 80% of Latino Harris supporters call the economy very important, against 68% of all Harris supporters. The base is Latino registered voters, and the survey ran Aug. 26 to Sept. 2, 2024. The quote matches."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Same report, page 9: 51% of Latino Harris backers call immigration very important, against 39% of all Harris backers. Page 4 adds that this was the second-lowest of the 10 issues for Latino Harris supporters."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew short read of Feb. 24, 2016: 86% of Hispanic and 79% of Black parents with children under 18 say it is extremely or very important that their children earn a college degree. 67% of White parents say the same. The data come from the 2015 parenting survey (report dated Dec. 17, 2015)."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The Sept. 1, 2026 article gives 53% of Latinos and 29% of other (non-Hispanic) U.S. adults expecting their children to be better off. Both figures come from the October 2025 survey."
+    },
+    {
+     "id": "a4",
+     "verdict": "corrected",
+     "note": "The cited Nov. 23, 2026 short read gives 74% of Hispanic adults and 50% of White adults (non-Hispanic, single race), from a survey of Nov. 9-15, 2026. It does not contain the 2025 comparison of 58% against 32%. That figure is real, but it comes from the Nov. 24, 2025 report (Oct. 2025 National Survey of Latinos, report page 39). It should be filed as its own finding with that report's address. The 58% that does appear in the 2026 short read is a different measure: Hispanic immigrants against U.S.-born Hispanics (58% vs. 46%) feeling less safe.",
+     "finding": "In a Pew survey conducted Nov. 9-15, 2026, 74% of Hispanic adults said they had seen or heard of ICE arrests or raids in their local area in the past six months, up from 59% in October 2025, against 50% of White adults.",
+     "group_reading": "74% have seen or heard of ICE activity",
+     "comparison_reading": "50% have seen or heard of ICE activity",
+     "quote": "Nearly three-quarters of U.S. Latinos (74%) say they've seen or heard of Immigration and Customs Enforcement (ICE)",
+     "url": "https://www.pewresearch.org/short-reads/2026/11/23/74-of-us-latinos-say-theyve-seen-or-heard-about-ice-activity-in-their-local-area/",
+     "kind": "survey"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew short read of Apr. 30, 2025 (survey Feb. 24 to Mar. 2, 2025): 63% of Hispanic adults oppose letting law enforcement check immigration status during day-to-day encounters such as traffic stops. 33% of White adults oppose, and 66% of White adults say such checks should be allowed."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "In the Nov. 2026 survey, 51% of Hispanics say the administration's deportation efforts make them feel less safe in their local area. The other groups are 39% of Asian adults (English speakers only), 36% of Black adults and 27% of White adults."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Same figures as a3: 53% of Latinos and 29% of non-Hispanic U.S. adults, from the October 2025 survey reported Sept. 1, 2026."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "57% of Latinos say their standard of living is better than their parents', against 44% of other (non-Hispanic) U.S. adults, from the October 2025 survey."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew's validated voter report (June 26, 2025) gives Trump 48% of Hispanic voters and the Democratic candidate 51%. It says 'A 55% majority of White voters cast ballots for Trump in 2024.'"
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "The KFF brief (updated Oct. 23, 2026) gives 55% of Hispanic, 49% of Black and 39% of White adults reporting difficulty affording health care costs. It credits the KFF Health Tracking Poll of May 2025 (May 5-26)."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew, June 26, 2025: 'Among Hispanic voters, Trump battled to near parity in 2024 (51% Harris, 48% Trump) after losing to Joe Biden 61%-36% in 2020.'"
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "PBS NewsHour, reporting AP VoteCast: Trump's support among Latino voters grew from 35% in 2020 to 42% in 2024. Harris took 56%, against Biden's 63% in 2020. Latino men backed Trump at 47% and Latino women at 38%."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The official Starr County summary for Nov. 5, 2024 (generated 11/15/2024) shows Trump/Vance 9,487 (55.61%), Harris/Walz 6,862 (40.22%), and for U.S. Representative District 28, Cuellar 10,108 (59.25%) and Furman 4,532 (26.57%)."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The UnidosUS release of Nov. 4, 2026 reports the BSP Research 2026 Midterm Election Voter Poll of 3,050 Hispanic voters (3,014 in the methodology section), run by 16 national organizations. Democratic House candidates won 67%, and 68% oppose the $240 billion ICE appropriation. Two details in the 'what' line do not match the release. It calls the gain over Harris's 56% a 10-point improvement, although 67 minus 56 is 11. It also does not say who measured the 56%, so 'as measured by the same pollster' is not shown."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Pew, June 26, 2025: 41% of Hispanic and 20% of White adult citizens voted in none of the 2020, 2022 and 2024 elections. 25% of Hispanic and 48% of non-Hispanic White adult citizens voted in all three."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Report of Sept. 24, 2024, page 7: among Latino registered voters (Aug. 26 to Sept. 2, 2024), 65% of Protestants would vote for Trump or lean Trump. 65% of Catholics and 67% of the religiously unaffiliated back Harris. The 'what' line's October 2025 figures (55% of evangelical Protestants and 70% of Catholics disapproving) also match page 31 of the November 2025 report."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Report of Nov. 24, 2025, page 31: about two-thirds of Central Americans and Mexicans disapprove of the administration's approach to immigration, against 63% of South Americans, 58% of Puerto Ricans and 50% of Cubans. Page 36 backs the 'what' line's figure of about a third of Central Americans knowing someone recently deported or detained, against 15% of Puerto Ricans."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew Spanish-language report (survey Aug. 1-14, 2022), page 4: 65% of third- or higher-generation Latinos cannot carry on a conversation well in Spanish. 93% of foreign born and 34% of third- or higher-generation Latinos can. In this report 'foreign born' includes people born in Puerto Rico, who are U.S. citizens. The 'what' line's 17% vs. 7% on deporting all is backed by page 33 of the November 2025 report."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Report of Nov. 24, 2025, page 33: 28% of Hispanic Republicans support deporting all (56% some, 16% none). 5% of Hispanic Democrats support deporting all (53% some, 41% none)."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "ProPublica and Texas Tribune, Nov. 6, 2024: Trump won 14 of the 18 counties within 20 miles of the border. The article says 'Hamilton celebrated that Trump flipped Starr by 16 points this year, a 76-point swing from his 60-point deficit there in 2016.' Hamilton is Wayne Hamilton of Project Red TX. The article was written on election-night figures. The official county canvass (see r2) gives 55.61% to 40.22%, a 15.4-point margin, so 'about 15 points' would be more exact."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

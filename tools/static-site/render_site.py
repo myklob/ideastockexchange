@@ -5480,11 +5480,26 @@ def source_line(e, x):
 
 # a common noun that opens a comparison reading or group was capitalised as if it began a sentence; inside the line
 # it does not ("against 35% (adults who are not parents)", "against no change"), and a proper name keeps its capital
-COMMON_OPENER = re.compile(r'(\(|\bagainst )(All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households|Workers|Voters|'
-                           r'Residents|Children|Those|Other|Others|Experienced|Registered|Younger|Older|No)\b')
+COMMON_WORDS = (r'All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households|Workers|Voters|Residents|Children|Those|'
+                r'Other|Others|Experienced|Registered|Younger|Older|No|About|Around|Nearly|Roughly|Almost|Approximately|'
+                r'Over|Under|Just|Only|More|Most|Fewer|Less|Some|Half|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|'
+                r'Non[\w-]*|Whether|Which|What|How|Share|Shares|Percent|Percentage|Median|Average|Every|Each|Any|'
+                r'Homeowners|Renters|Owners|Employees|Teens|Married|Unmarried|Single|Wealthy|Retired|Immigrants|Tenants|'
+                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents')
+# words that open a name of an organisation ("Gun Owners of America", "Students for Fair Admissions", "Urban
+# Institute", "Veterans Affairs") are left out, so a name keeps its capital
+COMMON_OPENER = re.compile(rf'(\(|\bagainst |\bof )({COMMON_WORDS})\b')
+COMMON_LEAD = re.compile(rf'^({COMMON_WORDS})\b')
 
 
-def in_line(t): return COMMON_OPENER.sub(lambda m: m.group(1) + m.group(2).lower(), (t or '').strip())
+def in_line(t): return COMMON_OPENER.sub(lambda m: m.group(1) + m.group(2)[:1].lower() + m.group(2)[1:], (t or '').strip())
+
+
+def lower_lead(t):
+    """A typed name or measure set inside a sentence ("Compared with workers not in a union", "measure: whether ...")
+    starts lower case unless its first word is a name."""
+    t = (t or '').strip()
+    return COMMON_LEAD.sub(lambda m: m.group(1)[:1].lower() + m.group(1)[1:], t)
 
 
 def shown_product(*vs):
@@ -5503,7 +5518,7 @@ def asked(x, col):
     q = (x.get(col) or '').strip()
     if not q: return ''
     if re.search(r'[?.]["”’]?$', q): return f', on “{esc(strip_period(q))}”'
-    return f'; measure: {esc(q)}'
+    return f'; measure: {esc(lower_lead(q))}'
 
 
 def figures(t): return [f.rstrip('.,') for f in re.findall(r'\d[\d,.]*', t or '')]
@@ -5527,13 +5542,14 @@ def need_cell(H, c, n):
     elif n['tie'] and not n['unfit']:
         # a need with no figure typed says so, so a missing line is not read as a fault of the page
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
-        lines.append('Measured (typed): none' + ('; the findings are filed under the tie' if (ev.get('for') or ev.get('against')) else ''))
+        lines.append('Measured (typed): no figure sets the group against its comparison'
+                     + ('; the figures found are on the page of the claim below' if (ev.get('for') or ev.get('against')) else ''))
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-        if (x.get('unfit_why') or '').strip(): lines.append(f'Why it does not show this need (typed): {esc(x["unfit_why"])}')
+        if (x.get('unfit_why') or '').strip(): lines.append(f'Why the tie does not show this need (typed): {esc(x["unfit_why"])}')
     elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why the need would follow (typed): {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
@@ -5601,7 +5617,7 @@ def render_group(c, gkey, title):
     o.append(f'<p class="kind">Group</p><h1>{esc(name)}</h1>')
     meta = []
     if (g.get('also') or '').strip(): meta.append('Also called ' + esc(strip_period(g['also'])))
-    if (g.get('compare') or '').strip(): meta.append('Compared with ' + esc(strip_period(g['compare'])))
+    if (g.get('compare') or '').strip(): meta.append('Compared with ' + esc(lower_lead(strip_period(g['compare']))))
     if meta: o.append('<p class="meta">' + '. '.join(meta) + '.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for a, t in GROUP_PARTS if has[a]) + '</p>')
 

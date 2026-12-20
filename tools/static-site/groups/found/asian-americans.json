@@ -1,0 +1,2106 @@
+{
+ "key": "asian-americans",
+ "research": {
+  "name": "Asian Americans",
+  "aka": [
+   "Asian adults",
+   "Asian American adults",
+   "Americans of Asian descent"
+  ],
+  "definition": "Asian Americans are people in the United States who trace their ancestry to East, Southeast or South Asia, and the six largest origin groups are Chinese, Indian, Filipino, Vietnamese, Korean and Japanese Americans. About two in three Asian adults in the United States are immigrants. They are not one organised body and span many languages, religions and income levels. Many polls count them together with Native Hawaiians and Pacific Islanders as \"AAPI\" adults, a wider population, and this page says so wherever a figure includes it.",
+  "size": "About 24.8 million people in 2023, counting everyone who identifies as Asian, alone or with another race.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Pew Research Center's analysis of Census Bureau data counted 24.8 million Asian Americans in 2023, up from 11.9 million in 2000.",
+   "group_reading": "24.8 million Asian Americans in 2023",
+   "source_title": "Key facts about Asians in the U.S.",
+   "publisher": "Pew Research Center",
+   "year": "2023",
+   "url": "https://www.pewresearch.org/short-reads/2025/05/01/key-facts-about-asians-in-the-us/",
+   "quote": "The number of Asian Americans grew from 11.9 million in 2000 to 24.8 million in 2023."
+  },
+  "organised": "Asian Americans have no single membership body. They organise through origin-specific community, business and religious associations, civil rights groups such as Asian Americans Advancing Justice-AAJC, anti-hate groups such as Stop AAPI Hate and The Asian American Foundation, and research groups such as AAPI Data.",
+  "speaks_for": "No organisation speaks for all Asian Americans. On the record, AAPI Data runs the Asian American Voter Survey and monthly polls with the AP-NORC Center, Stop AAPI Hate and The Asian American Foundation publish surveys on hate and belonging, and Pew Research Center's 2022-23 survey of 7,006 Asian adults is the largest independent poll of the group.",
+  "record_note": "The strongest evidence is Pew Research Center's 2022-23 survey of 7,006 Asian adults, taken in several languages, but most of its findings carry no comparison with U.S. adults. Most comparisons come from AAPI Data/AP-NORC polls of about 1,000 to 1,200 adults that include Native Hawaiians and Pacific Islanders and set them against separate general-population polls fielded days or weeks apart. Reports from advocacy groups (Stop AAPI Hate, The Asian American Foundation) give little or no comparison. The only comparison of fear of attack with other groups dates from 2021, and the San Francisco recall evidence is precinct-level only.",
+  "comparison": "U.S. adults from the same survey or a matched general-population poll; where a source gives no all-adult figure, White, Black and Hispanic adults.",
+  "needs": [
+   {
+    "need": "Asian American adults need to go about daily life without being threatened or attacked because of their race.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "In 2021, a larger share of Asian adults than of White, Black or Hispanic adults said they feared someone might threaten or physically attack them.",
+    "value": "Physical safety",
+    "measured_by": "The share of Asian adults who fear being threatened or attacked, and the share who report a hate act each year.",
+    "shared_with_most": false,
+    "prevalence": "32%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Pew Research Center survey in April 2021, 32% of Asian adults said they feared someone might threaten or physically attack them, against 21% of Black, 16% of Hispanic and 8% of White adults.",
+      "group_reading": "32% of Asian adults",
+      "comparison_group": "Black, Hispanic and White adults",
+      "comparison_reading": "21% of Black, 16% of Hispanic and 8% of White adults",
+      "question": "Whether they fear someone might threaten or physically attack them",
+      "source_title": "One-third of Asian Americans fear threats, physical attacks and most say violence against them is rising",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/",
+      "quote": "About a third (32%) say they fear someone might threaten or physically attack them ... a greater share than among Black adults (21%), Hispanic adults (16%) or White adults (8%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2022-23 survey of 7,006 Asian adults, 32% said they know another Asian person in the U.S. who has been threatened or attacked since the COVID-19 pandemic began.",
+      "group_reading": "32% of Asian adults",
+      "question": "Whether they know another Asian person in the U.S. who has been threatened or attacked since the pandemic",
+      "source_title": "Discrimination Experiences Shape Most Asian Americans' Lives",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+      "quote": "32% of Asian adults say they know another Asian person in the U.S. who has been threatened or attacked"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a Stop AAPI Hate survey run with NORC at the University of Chicago, 49% of Asian American and Pacific Islander adults said they experienced a hate act in 2025, a level steady for three years.",
+      "group_reading": "49% of Asian American and Pacific Islander adults",
+      "question": "Whether they experienced a hate act in 2025",
+      "source_title": "The State of Anti-AA/PI Hate in 2025",
+      "publisher": "Stop AAPI Hate",
+      "year": "2025",
+      "url": "https://stopaapihate.org/2026/05/01/state-of-hate-may26/",
+      "quote": "About half (49%) of AA/PI adults experienced a hate act in 2025"
+     }
+    ],
+    "against": [
+     {
+      "point": "The only comparison of Asian adults with other groups on fear of attack was taken in April 2021, near the peak of pandemic-era incidents, and may not hold today.",
+      "source_title": "One-third of Asian Americans fear threats, physical attacks and most say violence against them is rising",
+      "url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/"
+     },
+     {
+      "point": "Stop AAPI Hate is an advocacy group, and its 2025 report gives no comparison with other U.S. adults.",
+      "source_title": "The State of Anti-AA/PI Hate in 2025",
+      "url": "https://stopaapihate.org/2026/05/01/state-of-hate-may26/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need to be treated as full members of American society rather than as foreigners in their own country.",
+    "rung": "belonging",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Asian American and Pacific Islander adults than of U.S. adults say being born in the United States is not important to being truly American.",
+    "value": "Belonging",
+    "measured_by": "The share of Asian adults who report being treated as foreigners, and the share of U.S. adults who tie being American to birthplace.",
+    "shared_with_most": false,
+    "prevalence": "78%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2022-23 survey, 78% of Asian adults said they had been treated as a foreigner in some way, including many born in the United States.",
+      "group_reading": "78% of Asian adults",
+      "question": "Whether they have experienced incidents of being treated as a foreigner",
+      "source_title": "Discrimination Experiences Shape Most Asian Americans' Lives",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+      "quote": "78% of Asian adults have been treated as a foreigner in some way, even if they are U.S. born."
+     },
+     {
+      "kind": "survey",
+      "finding": "In The Asian American Foundation's STAATUS Index 2026, 77% of Asian American and Pacific Islander adults said being born in the U.S. is not important to being truly American, while 50% of U.S. adults said it is important.",
+      "group_reading": "77% of Asian American and Pacific Islander adults say birthplace is not important",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "50% of U.S. adults say birthplace is important",
+      "question": "Whether being born in the U.S. is important to being truly American",
+      "source_title": "STAATUS Index 2026",
+      "publisher": "The Asian American Foundation",
+      "year": "2026",
+      "url": "https://www.taaf.org/our-work/staatus-index-2026",
+      "quote": "50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not."
+     }
+    ],
+    "against": [
+     {
+      "point": "The STAATUS comparison sets two opposite answers side by side rather than both groups' answers to one option, and the page gives no survey dates.",
+      "source_title": "STAATUS Index 2026",
+      "url": "https://www.taaf.org/our-work/staatus-index-2026"
+     },
+     {
+      "point": "Pew's figure on being treated as a foreigner has no comparison group, so it shows the experience is common among Asian adults but not that it moves them more than others.",
+      "source_title": "Discrimination Experiences Shape Most Asian Americans' Lives",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need immigration enforcement that does not threaten immigrant families who have settled in the United States.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Asian American, Native Hawaiian and Pacific Islander adults than of U.S. adults said in 2025 that Donald Trump, in his second term, had gone too far in deporting immigrants living in the U.S. illegally.",
+    "value": "Family security",
+    "measured_by": "The share who say deportation policy has gone too far, and the share who report fearing detention or deportation.",
+    "shared_with_most": false,
+    "prevalence": "67%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in September 2025, 67% of Asian American, Native Hawaiian and Pacific Islander adults said Donald Trump had gone too far in deporting immigrants living in the U.S. illegally, against 49% of U.S. adults in an AP-NORC poll days later.",
+      "group_reading": "67% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "49%",
+      "question": "When it comes to deporting immigrants living in the U.S. illegally, would you say Donald Trump has gone too far, been about right, or not gone far enough?",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "AAPI adults are more likely than the general public to say Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally (67% vs. 49%)."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Stop AAPI Hate's survey of 2025, 30% of Asian American and Pacific Islander adults said they experienced or feared detention or deportation.",
+      "group_reading": "30% of Asian American and Pacific Islander adults",
+      "question": "Whether they experienced or feared detention or deportation in 2025",
+      "source_title": "The State of Anti-AA/PI Hate in 2025",
+      "publisher": "Stop AAPI Hate",
+      "year": "2025",
+      "url": "https://stopaapihate.org/2026/05/01/state-of-hate-may26/",
+      "quote": "30% experienced or feared detention or deportation"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the September 2025 AAPI Data/AP-NORC poll, only 24% of Asian American, Native Hawaiian and Pacific Islander adults favored deporting immigrants in the country illegally who have lived in the U.S. for more than a decade.",
+      "group_reading": "24% of Asian American, Native Hawaiian and Pacific Islander adults favor it",
+      "question": "Whether they favor deporting immigrants living in the U.S. illegally who have lived here for more than 10 years",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "fewer favor deporting all immigrants living in the United States illegally (35%), those who express views that the federal government does not agree with (30%), or those who have lived in the U.S. for more than a decade (24%)."
+     }
+    ],
+    "against": [
+     {
+      "point": "The view splits by party: 90% of AAPI Democrats but 21% of AAPI Republicans said Trump had gone too far on deportations.",
+      "quote": "And while support falls largely along party lines, more AAPI Democrats say Trump has gone too far than Republicans who feel his policies have been about right.",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+     },
+     {
+      "point": "AAPI adults born abroad are more likely than those born in the U.S. to favor deporting all immigrants in the country illegally (39% vs 28%).",
+      "quote": "are more likely to favor deporting all immigrants who are in the country illegally (39% vs. 28%)",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need family-sponsored visas that let immigrant families reunite in the United States.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "likely",
+    "tie_claim": "Asian Americans are the only major racial or ethnic group in the United States whose eligible voters are more often naturalized citizens than U.S.-born citizens.",
+    "scenario": "If Congress or the administration cuts the number of family-sponsored visas, Asian immigrants would lose one of the main ways they bring relatives to the United States.",
+    "reasoning": "Most Asian adults in the United States are immigrants, and 28% of Asian immigrants say they came to be with family. A cut to family visas would therefore fall on Asian American households more than on most U.S. households.",
+    "would_confirm": "A survey showing Asian American adults oppose cutting family-sponsored visas at a higher rate than U.S. adults, or a fall in family visa petitions filed by Asian Americans after a cut.",
+    "value": "Family unity",
+    "measured_by": "Family-sponsored visa numbers and wait times for relatives of Asian American citizens and residents.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2022-23 survey, 82% of Asian immigrants said making it easier for U.S. citizens or legal residents to sponsor a family member should be an important goal of immigration policy.",
+      "group_reading": "82% of Asian immigrants",
+      "question": "Whether making it easier to sponsor a family member should be an important goal of immigration policy",
+      "source_title": "Why Asian Immigrants Come to the U.S. and How They View Life Here",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/10/09/why-asian-immigrants-come-to-the-u-s-and-how-they-view-life-here/",
+      "quote": "82% say it is an important goal to make it easier for U.S. citizens or legal residents to sponsor a family member"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In Pew Research Center's analysis of Census data, 56% of Asian American eligible voters were naturalized citizens, the only major racial or ethnic group whose eligible voters are mostly naturalized.",
+      "group_reading": "56% of Asian American eligible voters are naturalized citizens",
+      "source_title": "Key facts about Asian American eligible voters in 2024",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/short-reads/2024/01/10/key-facts-about-asian-american-eligible-voters-in-2024/",
+      "quote": "Asian Americans are the only major racial or ethnic group where more of its eligible voters are naturalized citizens than U.S.-born citizens"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in March 2025, half of Asian American, Native Hawaiian and Pacific Islander adults opposed reducing family-sponsored visas or temporary work visas such as the H-1B.",
+      "group_reading": "About half of Asian American, Native Hawaiian and Pacific Islander adults oppose the cuts",
+      "question": "Whether they favor reducing family-sponsored visas or temporary work visas such as the H-1B",
+      "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/",
+      "quote": "half oppose reducing the number of family-sponsored visas available for immigrants living in the country legally to bring their relatives to the United States or reducing the number of temporary work visas, such as H-1B visas, available for foreign workers."
+     }
+    ],
+    "against": [
+     {
+      "point": "Only about half of AAPI adults, not a large majority, opposed cutting family-sponsored visas in March 2025.",
+      "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+      "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/"
+     },
+     {
+      "point": "No survey compares Asian American adults with U.S. adults on family-sponsored visas, so the gap is inferred from the group's immigrant makeup rather than measured."
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need U.S. rivalry with China handled without suspicion or blame falling on Americans of Asian descent.",
+    "rung": "safety",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "likely",
+    "tie_claim": "In 2021, a larger share of Asian adults than of U.S. adults said violence against Asian Americans was increasing.",
+    "scenario": "If tensions between the United States and China grow into a trade war or a military crisis, Asian Americans could again face the kind of blame and harassment many reported during the COVID-19 pandemic.",
+    "reasoning": "During the pandemic, 81% of Asian adults said violence against them was rising, and 32% came to know an Asian person who had been threatened or attacked. A new crisis tied to China could bring the same blame back on Asian Americans of every origin.",
+    "would_confirm": "A rise in reported hate acts against Asian Americans, or in the share of Asian adults who fear attack, during a U.S.-China crisis.",
+    "value": "Safety from blame",
+    "measured_by": "Reported hate acts against Asian Americans and survey readings of fear during periods of U.S.-China tension.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In April 2021, 81% of Asian adults said violence against Asian Americans was increasing, against 56% of all U.S. adults.",
+      "group_reading": "81% of Asian adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "56%",
+      "question": "Whether violence against Asian Americans is increasing",
+      "source_title": "One-third of Asian Americans fear threats, physical attacks and most say violence against them is rising",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/",
+      "quote": "The vast majority of Asian adults (81%) also say violence against them is increasing ... far surpassing the share of all U.S. adults (56%) who say the same."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center surveys in 2022-23, 20% of Asian adults held a favorable view of China, against 14% of the U.S. public.",
+      "group_reading": "20% of Asian adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "14%",
+      "question": "Favorable or unfavorable view of China",
+      "source_title": "Most Asian Americans View Their Ancestral Homelands Favorably, Except Chinese Americans",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/",
+      "quote": "For example, 20% of Asian Americans have a favorable view of China, as does 14% of the American public."
+     }
+    ],
+    "against": [
+     {
+      "point": "Asian Americans differ sharply on China: 41% of Chinese Americans view China favorably against 14% of other Asian adults, and Taiwanese Americans are the most negative, so the group holds no single stake in relations with China.",
+      "source_title": "Most Asian Americans View Their Ancestral Homelands Favorably, Except Chinese Americans",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/"
+     },
+     {
+      "point": "The 2021 figures come from the height of the pandemic and say nothing directly about how Asian Americans would fare in a future crisis with China.",
+      "source_title": "One-third of Asian Americans fear threats, physical attacks and most say violence against them is rising",
+      "url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need college admissions they can trust to treat every applicant fairly.",
+    "rung": "esteem",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "About the same share of Asian adults as of U.S. adults say race or ethnicity should not be a factor in college admissions decisions.",
+    "value": "Fairness",
+    "measured_by": "The share who say race should not factor into admissions, and admission outcomes by group.",
+    "shared_with_most": true,
+    "prevalence": "76%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2022-23 survey, 76% of Asian adults said race or ethnicity should not factor into college admissions decisions, while in a December 2022 Pew survey only 17% of U.S. adults said admissions should take race into account.",
+      "group_reading": "76% of Asian adults say race should not factor",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "17% of U.S. adults say admissions should take race into account",
+      "question": "Whether race or ethnicity should be a factor in college admissions decisions",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+      "quote": "about three-quarters of all Asian adults (76%) say race or ethnicity should not factor into college admissions decisions. ... Regardless, only 17% say college admissions should take race into account."
+     }
+    ],
+    "against": [
+     {
+      "point": "In Pew's March 2022 survey of U.S. adults, fewer Asian adults (63%) than White adults (79%) said race or ethnicity should not factor into admissions, so Asian adults are not more opposed than others and may be less so.",
+      "quote": "By comparison, 68% of Hispanic adults say this, as do about six-in-ten Asian American (63%) and Black (59%) adults.",
+      "source_title": "U.S. public continues to view grades, test scores as top factors in college admissions",
+      "url": "https://www.pewresearch.org/short-reads/2022/04/26/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/"
+     },
+     {
+      "point": "U.S.-born Asian adults are much less likely than Asian immigrants to say race should not be considered (64% vs 80%).",
+      "quote": "more Asian immigrants (80%) than those who are U.S. born (64%) say race and ethnicity should not be considered in admissions.",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need programs that open college and job opportunities to people held back by discrimination.",
+    "rung": "esteem",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "Among adults who have heard of affirmative action, a larger share of Asian adults than of U.S. adults say it is a good thing.",
+    "value": "Equal opportunity",
+    "measured_by": "The share who call affirmative action a good thing, and access to selective colleges and jobs by group.",
+    "shared_with_most": false,
+    "prevalence": "53%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Among adults who have heard of affirmative action, 53% of Asian adults in Pew's 2022-23 survey said it is a good thing, against 36% of U.S. adults in a December 2022 Pew survey.",
+      "group_reading": "53% of Asian adults who have heard of it",
+      "comparison_group": "U.S. adults who have heard of it",
+      "comparison_reading": "36%",
+      "question": "Whether affirmative action is a good thing or a bad thing",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+      "quote": "About half of Asian adults who have heard of affirmative action (53%) say it is a good thing. ... with 36% saying it is a good thing and 29% saying it is a bad thing in a December 2022 survey."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same Pew survey, 56% of U.S.-born Asian adults and 52% of Asian immigrants who had heard of affirmative action called it a good thing.",
+      "group_reading": "56% of U.S.-born and 52% of immigrant Asian adults",
+      "question": "Whether affirmative action is a good thing or a bad thing",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+      "quote": "More than half of those born in the U.S. (56%) and about half of immigrants (52%) say affirmative action is a good thing."
+     }
+    ],
+    "against": [
+     {
+      "point": "Support varies by origin: 60% of Indian adults but 45% of Chinese adults who have heard of affirmative action call it a good thing.",
+      "quote": "Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/"
+     },
+     {
+      "point": "The same survey found 76% of Asian adults say race should not factor into college admissions, so support for affirmative action in general does not carry over to admissions.",
+      "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American families need public schools whose most demanding programs admit students by clear academic standards.",
+    "rung": "self-actualization",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "In the February 2022 San Francisco school board recall, precincts with higher Asian voter turnout gave the recall higher support.",
+    "value": "Academic merit",
+    "measured_by": "Votes and turnout in heavily Asian precincts on school board races, and admission rules at selective public schools.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "The neighborhoods around Lowell High School, where the school board had moved admissions from merit-based to a lottery, accounted for seven of the 10 precincts with the highest votes to recall board member Alison Collins in February 2022.",
+      "group_reading": "Seven of the 10 top recall precincts were in the Lowell area",
+      "question": "Precinct results of the February 2022 San Francisco school board recall",
+      "source_title": "Lowell High School neighborhood was key to the school board recall's smashing success",
+      "publisher": "The San Francisco Standard",
+      "year": "2022",
+      "url": "https://sfstandard.com/2022/02/16/lowell-high-school-neighborhood-was-key-to-the-school-board-recalls-smashing-success",
+      "quote": "The Lowell area, including the Lakeshore and Merced Manor neighborhoods in the southwest corner of San Francisco, accounted for seven of the 10 precincts with the highest percentage of votes to recall Alison Collins."
+     },
+     {
+      "kind": "news",
+      "finding": "The San Francisco Standard found that the precincts with the highest recall support in February 2022 had higher than average Asian populations.",
+      "group_reading": "Top recall precincts had higher than average Asian populations",
+      "source_title": "Lowell High School neighborhood was key to the school board recall's smashing success",
+      "publisher": "The San Francisco Standard",
+      "year": "2022",
+      "url": "https://sfstandard.com/2022/02/16/lowell-high-school-neighborhood-was-key-to-the-school-board-recalls-smashing-success",
+      "quote": "Another common thread among top recall precincts were higher than average Asian populations."
+     },
+     {
+      "kind": "news",
+      "finding": "A precinct analysis for the Chinese American Voters Education Committee found that higher Asian turnout went with higher support for the February 2022 recall.",
+      "group_reading": "Precincts with higher Asian turnout gave higher recall support",
+      "source_title": "Asian turnout for the school board recall election was up, but not decisive",
+      "publisher": "Mission Local",
+      "year": "2022",
+      "url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/",
+      "quote": "statistically, the higher the Asian voter turnout, the higher the recall support."
+     }
+    ],
+    "against": [
+     {
+      "point": "Asian American and Pacific Islander voters cast only 22.8% of ballots in the recall, and no individual-level data show how they voted.",
+      "quote": "only 22.8 percent of those casting ballots in the Feb. 15 election were Asian American and Pacific Islander (AAPI) voters.",
+      "source_title": "Asian turnout for the school board recall election was up, but not decisive",
+      "url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/"
+     },
+     {
+      "point": "Nationally, Pew found in 2022 that the drop since 2019 in the share of adults calling test scores a major admissions factor was particularly pronounced among Asian Americans.",
+      "quote": "particularly pronounced among Asian Americans",
+      "source_title": "U.S. public continues to view grades, test scores as top factors in college admissions",
+      "url": "https://www.pewresearch.org/short-reads/2022/04/26/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need health care they can afford, including lower prescription drug prices.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of Asian American, Native Hawaiian and Pacific Islander adults than of U.S. adults named health care reform as a problem for the federal government to work on in 2024.",
+    "value": "Health",
+    "measured_by": "The share naming health care as a top priority, and insurance coverage and drug costs among Asian adults.",
+    "shared_with_most": false,
+    "prevalence": "23%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in November 2023, 23% of Asian American, Native Hawaiian and Pacific Islander adults named health care reform as a problem for the government to work on in 2024, against 17% of U.S. adults.",
+      "group_reading": "23% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "17%",
+      "question": "Which problems would you like the government to be working on in 2024? (up to five)",
+      "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2023",
+      "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf",
+      "quote": "Healthcare reform is also a leading issue, with nearly a quarter (23%) of AAPI adults prioritizing it as a top concern, compared with 17% of the general population."
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in September 2025, 85% of Asian American, Native Hawaiian and Pacific Islander adults supported federal caps on prescription drug prices.",
+      "group_reading": "85% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "question": "Whether they favor the federal government capping prescription drug prices",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "Most AAPI adults support the capping of prescription drug prices by the federal government (85%), providing free daycare to children (71%), and requiring the inclusion of affordable units in new housing (70%)."
+     }
+    ],
+    "against": [
+     {
+      "point": "Young adults drive the gap: 32% of AAPI adults under 30 named health care reform, against 16% of those 60 and older.",
+      "quote": "AAPI adults under 30 are more likely to prioritize health care reform (32% vs. 16%), student debt (29% vs. 9%), housing costs (17% vs. 7%), and the Israel-Palestine conflict (23% vs. 9%) than those aged 60 and older.",
+      "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+      "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf"
+     },
+     {
+      "point": "The U.S. adult figure comes from a separate AP-NORC poll fielded about three weeks later, and the 6-point gap is close to the AAPI poll's margin of error of 4.4 points.",
+      "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+      "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need prices for everyday goods and services that do not outrun their incomes.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of Asian American, Native Hawaiian and Pacific Islander adults as of U.S. adults named inflation as a problem for the federal government to work on in 2024.",
+    "value": "Economic security",
+    "measured_by": "The share naming inflation as a top concern, and price growth against household income.",
+    "shared_with_most": true,
+    "prevalence": "31%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in November 2023, 31% of Asian American, Native Hawaiian and Pacific Islander adults named inflation as a problem for the government to work on in 2024, against 30% of U.S. adults.",
+      "group_reading": "31% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "30%",
+      "question": "Which problems would you like the government to be working on in 2024? (up to five)",
+      "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2023",
+      "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf",
+      "quote": "AAPI communities' economic concerns closely echo the general population, with 31% expressing worry about inflation, nearly the same as the general population."
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in September 2025, 89% of Asian American, Native Hawaiian and Pacific Islander adults said inflation is extremely or very important to them personally.",
+      "group_reading": "89% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "question": "How important are the following issues to you personally?",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "Ninety-two percent say the economy is extremely or very important, 89% say the same about inflation, and 79% about jobs."
+     }
+    ],
+    "against": [
+     {
+      "point": "Concern about inflation splits by party: among Asian American registered voters in Pew's 2022-23 survey, Republicans were about 26 points more likely than Democrats to name it as their community's top issue.",
+      "source_title": "Asian American voters prioritize candidates' policy positions over their racial identity",
+      "url": "https://www.pewresearch.org/short-reads/2023/09/26/asian-american-voters-prioritize-candidates-policy-positions-over-their-racial-identity/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need U.S. policy in the Middle East that protects civilians and delivers humanitarian aid.",
+    "rung": "self-actualization",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "tie_claim": "A larger share of Asian American, Native Hawaiian and Pacific Islander adults than of U.S. adults said in 2025 that U.S. humanitarian aid to Palestinians should be a priority.",
+    "value": "Humanitarian concern",
+    "measured_by": "The share who want humanitarian aid to Palestinians made a priority, and the U.S. aid delivered.",
+    "shared_with_most": false,
+    "prevalence": "65%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In September 2025, 65% of Asian American, Native Hawaiian and Pacific Islander adults said U.S. humanitarian aid to Palestinians should be a priority, against 45% of U.S. adults in an AP-NORC poll of the general public.",
+      "group_reading": "65% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "45%",
+      "question": "Whether U.S. humanitarian aid to Palestinians should be a priority",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%) and U.S. involvement in brokering a ceasefire between Israel and Hamas (64% vs. 51%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In September 2025, 66% of Asian American, Native Hawaiian and Pacific Islander adults said Israel's military response in Gaza had gone too far, against 49% of U.S. adults.",
+      "group_reading": "66% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "49%",
+      "question": "Whether Israel's military response in Gaza has gone too far",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "Two-thirds of AAPI adults say Israel's military response in Gaza has gone too far, compared with about half of the general public (66% vs. 49%)."
+     }
+    ],
+    "against": [
+     {
+      "point": "Few AAPI adults rank the conflict high for themselves: 37% call it extremely or very important to them personally.",
+      "quote": "When it comes to the Israeli-Palestinian conflict, only 37% say it is an extremely or very important issue to them personally.",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+     },
+     {
+      "point": "Concern is concentrated among the young: in November 2023, 23% of AAPI adults aged 18 to 29 named the Israel-Palestine conflict as a priority, against 9% of those 60 and older.",
+      "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+      "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need skilled-worker visas such as the H-1B to remain a workable path to jobs and permanent residence in the United States.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "likely",
+    "tie_claim": "Workers born in India received a larger share of approved H-1B petitions in fiscal year 2023 than workers born in all other countries combined.",
+    "scenario": "If the $100,000 payment required since September 2025 for new H-1B petitions stays in force, or H-1B numbers are cut, fewer Asian professionals will be able to come to the United States and settle.",
+    "reasoning": "Workers born in India received 72% and workers born in China about 12% of approved H-1B petitions in fiscal year 2023. Costs or cuts on H-1B visas therefore fall mostly on Asian workers and the Asian American families and employers they join.",
+    "would_confirm": "A fall in H-1B petitions for workers born in India and China, or a survey showing Asian American adults oppose H-1B limits more than U.S. adults do.",
+    "value": "Opportunity",
+    "measured_by": "H-1B approvals by country of birth and the cost of filing a new petition.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Of the H-1B petitions approved in fiscal year 2023, 72% were for workers born in India and about 12% for workers born in China.",
+      "group_reading": "72% of approved H-1B petitions went to workers born in India",
+      "comparison_group": "Workers born in all other countries",
+      "comparison_reading": "28% of approved petitions, including about 12% for workers born in China",
+      "source_title": "Characteristics of H-1B Specialty Occupation Workers, Fiscal Year 2023 Annual Report to Congress",
+      "publisher": "U.S. Citizenship and Immigration Services",
+      "year": "2023",
+      "url": "https://www.uscis.gov/sites/default/files/document/reports/OLA_Signed_H-1B_Characteristics_Congressional_Report_FY2023.pdf",
+      "quote": "Of the H-1B petitions approved in FY 2023, 72 percent were for beneficiaries whose country of birth was India. The second most common country of birth was China, accounting for approximately 12 percent of all beneficiaries."
+     },
+     {
+      "kind": "record",
+      "finding": "A presidential proclamation dated September 19, 2025, restricted the entry of new H-1B workers unless their petitions come with a payment of $100,000.",
+      "source_title": "Restriction on Entry of Certain Nonimmigrant Workers",
+      "publisher": "The White House",
+      "year": "2025",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/09/restriction-on-entry-of-certain-nonimmigrant-workers/",
+      "quote": "is restricted, except for those aliens whose petitions are accompanied or supplemented by a payment of $100,000"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2022-23 survey, 86% of Asian immigrants said attracting highly skilled immigrants should be an important goal of immigration policy.",
+      "group_reading": "86% of Asian immigrants",
+      "question": "Whether attracting highly skilled immigrants should be an important goal for immigration policy",
+      "source_title": "Why Asian Immigrants Come to the U.S. and How They View Life Here",
+      "publisher": "Pew Research Center",
+      "year": "2022-2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/10/09/why-asian-immigrants-come-to-the-u-s-and-how-they-view-life-here/",
+      "quote": "86% say attracting highly skilled immigrants to the U.S. should be an important goal for immigration policy."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most H-1B workers are foreign nationals rather than Asian Americans, so their numbers measure a stake of future immigrants more than of the group itself."
+     },
+     {
+      "point": "Only about half of AAPI adults opposed cutting temporary work visas such as the H-1B in March 2025, and no survey compares that view with U.S. adults.",
+      "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+      "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/"
+     }
+    ]
+   },
+   {
+    "need": "Asian American adults need protection from violent crime in the places they live and work.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "About the same share of Asian American, Native Hawaiian and Pacific Islander adults as of U.S. adults said in 2025 that they support deporting immigrants living in the U.S. illegally who have been convicted of a violent crime.",
+    "value": "Public safety",
+    "measured_by": "Support for removing people convicted of violent crimes, and rates of violent crime against Asian Americans.",
+    "shared_with_most": true,
+    "prevalence": "80%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an AAPI Data/AP-NORC poll in March 2025, about 8 in 10 Asian American, Native Hawaiian and Pacific Islander adults supported deporting immigrants in the country illegally who have been convicted of a violent crime, about the same as U.S. adults.",
+      "group_reading": "About 8 in 10 Asian American, Native Hawaiian and Pacific Islander adults",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "About 8 in 10",
+      "question": "Whether they support deporting immigrants living in the U.S. illegally who have been convicted of a violent crime",
+      "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/",
+      "quote": "About 8 in 10 adults among both AAPI and general population support deporting all immigrants living in the United States illegally who have been convicted of a violent crime."
+     },
+     {
+      "kind": "survey",
+      "finding": "In September 2025, 73% of Asian American, Native Hawaiian and Pacific Islander adults said crime is an extremely or very important issue to them personally.",
+      "group_reading": "73% of Asian American, Native Hawaiian and Pacific Islander adults",
+      "question": "How important are the following issues to you personally?",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+      "quote": "A majority also say crime (73%), trade negotiations (68%), immigration (63%), and foreign policy (59%) are important."
+     }
+    ],
+    "against": [
+     {
+      "point": "Agreement on this one policy does not mean agreement on crime policy: AAPI adults were more likely than U.S. adults to disapprove of Donald Trump's handling of crime in September 2025 (63% vs 53%).",
+      "quote": "Compared with the general public, more AAPI adults disapprove of how he is handling trade with other countries (75% vs. 63%)",
+      "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+      "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+     },
+     {
+      "point": "Support differs by age within the group: about 9 in 10 AAPI adults aged 45 and older back these deportations, against two-thirds of those aged 18 to 29.",
+      "quote": "About 9 in 10 AAPI adults aged 45 and older support this policy, compared with two-thirds of adults age 18-29.",
+      "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+      "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Asian Americans held in 2021 that violence against Asian Americans was increasing.",
+    "rejected_by": "Fewer U.S. adults accepted it: 56% said the same in 2021.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In April 2021, 81% of Asian adults said violence against Asian Americans was increasing, against 56% of all U.S. adults.",
+     "group_reading": "81% of Asian adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "56%",
+     "question": "Whether violence against Asian Americans is increasing",
+     "source_title": "One-third of Asian Americans fear threats, physical attacks and most say violence against them is rising",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/",
+     "quote": "The vast majority of Asian adults (81%) also say violence against them is increasing ... far surpassing the share of all U.S. adults (56%) who say the same."
+    }
+   },
+   {
+    "story": "Many Asian Americans hold that discrimination against Asians living in the United States is a major problem.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2022-23 survey of 7,006 Asian adults, 57% said discrimination against Asians living in the U.S. is a major problem.",
+     "group_reading": "57% of Asian adults",
+     "question": "How big a problem discrimination against Asians living in the U.S. is",
+     "source_title": "Discrimination Experiences Shape Most Asian Americans' Lives",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+     "quote": "Today, 57% of Asian adults see discrimination against Asians living in the U.S. as a major problem."
+    }
+   },
+   {
+    "story": "Many Asian Americans hold that too little attention is paid to race and racial issues concerning Asian Americans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2022-23 survey, 63% of Asian adults said too little attention is paid to race and racial issues concerning Asian Americans.",
+     "group_reading": "63% of Asian adults",
+     "question": "Whether too much, too little or about the right amount of attention is paid to race and racial issues concerning Asian Americans",
+     "source_title": "Discrimination Experiences Shape Most Asian Americans' Lives",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+     "quote": "And 63% say too little attention is paid to race and racial issues concerning Asian Americans."
+    }
+   },
+   {
+    "story": "Many Asian immigrants hold that the U.S. immigration system needs large changes.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2022-23 survey, 59% of Asian immigrants said the nation's immigration system needs large changes.",
+     "group_reading": "59% of Asian immigrants",
+     "question": "How much the U.S. immigration system needs to change",
+     "source_title": "Why Asian Immigrants Come to the U.S. and How They View Life Here",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2024/10/09/why-asian-immigrants-come-to-the-u-s-and-how-they-view-life-here/",
+     "quote": "More than half of Asian immigrants say the nation's immigration system needs large changes (59%)."
+    }
+   },
+   {
+    "story": "Many Asian American, Native Hawaiian and Pacific Islander adults hold that the federal government cannot make real progress on the country's problems.",
+    "rejected_by": "Few reject it in either group: 71% of U.S. adults also had little or no confidence.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an AAPI Data/AP-NORC poll in November 2023, 69% of Asian American, Native Hawaiian and Pacific Islander adults had little or no confidence that the federal government could make progress on the country's problems in 2024, against 71% of U.S. adults.",
+     "group_reading": "69% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "71%",
+     "question": "How confident are you in the ability of the federal government to make progress on the important problems and issues facing the country in 2024?",
+     "source_title": "AAPI Communities' Top Issue Priorities for the Coming Year",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2023",
+     "url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf",
+     "quote": "Sixty-nine percent have little or no confidence that the federal government can make any progress on problems facing the country in 2024, while 29% are moderately confident, and only 3% are highly confident."
+    }
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Being born in the United States is not what makes a person truly American.",
+    "weighed_less_by": "Half of U.S. adults, who say being born in the U.S. is important to being truly American.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In The Asian American Foundation's STAATUS Index 2026, 77% of Asian American and Pacific Islander adults said being born in the U.S. is not important to being truly American, while 50% of U.S. adults said it is important.",
+     "group_reading": "77% of Asian American and Pacific Islander adults say birthplace is not important",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "50% of U.S. adults say birthplace is important",
+     "question": "Whether being born in the U.S. is important to being truly American",
+     "source_title": "STAATUS Index 2026",
+     "publisher": "The Asian American Foundation",
+     "year": "2026",
+     "url": "https://www.taaf.org/our-work/staatus-index-2026",
+     "quote": "50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not."
+    }
+   },
+   {
+    "premise": "U.S. policy in a war abroad should put humanitarian aid to civilians first.",
+    "weighed_less_by": "U.S. adults overall, of whom 45% made humanitarian aid to Palestinians a priority in September 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In September 2025, 65% of Asian American, Native Hawaiian and Pacific Islander adults said U.S. humanitarian aid to Palestinians should be a priority, against 45% of U.S. adults.",
+     "group_reading": "65% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "45%",
+     "question": "Whether U.S. humanitarian aid to Palestinians should be a priority",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%) and U.S. involvement in brokering a ceasefire between Israel and Hamas (64% vs. 51%)"
+    }
+   },
+   {
+    "premise": "Deporting immigrants who have built lives in the United States does more harm than good.",
+    "weighed_less_by": "U.S. adults overall, and AAPI Republicans, 64% of whom said in 2025 that Trump's deportation policies were about right.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In September 2025, 67% of Asian American, Native Hawaiian and Pacific Islander adults said Donald Trump had gone too far in deporting immigrants living in the U.S. illegally, against 49% of U.S. adults.",
+     "group_reading": "67% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "49%",
+     "question": "When it comes to deporting immigrants living in the U.S. illegally, would you say Donald Trump has gone too far, been about right, or not gone far enough?",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "AAPI adults are more likely than the general public to say Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally (67% vs. 49%)."
+    }
+   },
+   {
+    "premise": "Climate change is a direct threat to a person's own health and life.",
+    "weighed_less_by": "U.S. adults in a recent AP-NORC poll, a smaller share of whom said climate change has had or will have a major impact on their lives or health.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an AAPI Data/AP-NORC poll in March 2025, 21% of Asian American, Native Hawaiian and Pacific Islander adults said climate change had already had a major impact on their health and 53% expected it to, a larger share than in a recent poll of U.S. adults.",
+     "group_reading": "21% say a major impact already; 53% expect one",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "A smaller share (figure not given on the page)",
+     "question": "Whether climate change has had or will have a major impact on their lives or health",
+     "source_title": "Most AAPI Adults Disapprove of Current Trump Administration Priorities and Policies",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/",
+     "quote": "AAPI adults are more likely to say that climate change has had or will have a major impact on their lives or health."
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Affirmative action is a good thing.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults who have heard of affirmative action, 53% of Asian adults in Pew's 2022-23 survey said it is a good thing, against 36% of U.S. adults in a December 2022 Pew survey.",
+     "group_reading": "53% of Asian adults who have heard of it",
+     "comparison_group": "U.S. adults who have heard of it",
+     "comparison_reading": "36%",
+     "question": "Whether affirmative action is a good thing or a bad thing",
+     "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+     "quote": "About half of Asian adults who have heard of affirmative action (53%) say it is a good thing. ... with 36% saying it is a good thing and 29% saying it is a bad thing in a December 2022 survey."
+    }
+   },
+   {
+    "conclusion": "Donald Trump, in his second term, has gone too far in deporting immigrants living in the United States illegally.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In September 2025, 67% of Asian American, Native Hawaiian and Pacific Islander adults said Trump had gone too far in deporting immigrants living in the U.S. illegally, against 49% of U.S. adults.",
+     "group_reading": "67% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "49%",
+     "question": "When it comes to deporting immigrants living in the U.S. illegally, would you say Donald Trump has gone too far, been about right, or not gone far enough?",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "AAPI adults are more likely than the general public to say Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally (67% vs. 49%)."
+    }
+   },
+   {
+    "conclusion": "Israel's military response in Gaza has gone too far.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In September 2025, 66% of Asian American, Native Hawaiian and Pacific Islander adults said Israel's military response in Gaza had gone too far, against 49% of U.S. adults.",
+     "group_reading": "66% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "49%",
+     "question": "Whether Israel's military response in Gaza has gone too far",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "Two-thirds of AAPI adults say Israel's military response in Gaza has gone too far, compared with about half of the general public (66% vs. 49%)."
+    }
+   },
+   {
+    "conclusion": "U.S. humanitarian aid to Palestinians should be a priority.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In September 2025, 65% of Asian American, Native Hawaiian and Pacific Islander adults said U.S. humanitarian aid to Palestinians should be a priority, against 45% of U.S. adults.",
+     "group_reading": "65% of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "45%",
+     "question": "Whether U.S. humanitarian aid to Palestinians should be a priority",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%) and U.S. involvement in brokering a ceasefire between Israel and Hamas (64% vs. 51%)"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Turnout among non-Hispanic Asian American citizens rose from 49% in 2016 to 59% in 2020, the largest increase of any racial or ethnic group.",
+    "predicts": [],
+    "contradicts": [],
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Census Bureau survey data show 59% of non-Hispanic Asian citizens reported voting in 2020, up from 49% in 2016, while 67% of all citizens 18 and older voted.",
+     "group_reading": "59% of non-Hispanic Asian citizens",
+     "comparison_group": "All citizens 18 and older",
+     "comparison_reading": "67%",
+     "source_title": "Record High Turnout in 2020 General Election",
+     "publisher": "U.S. Census Bureau",
+     "year": "2020",
+     "url": "https://www.census.gov/library/stories/2021/04/record-high-turnout-in-2020-general-election.html",
+     "quote": "The largest increase was for non-Hispanic Asians (Figure 2). ... 59% reported voting in 2020, compared to 49% in 2016."
+    }
+   },
+   {
+    "did": "Asian American voters backed Kamala Harris over Donald Trump by 57% to 40% in 2024, a narrower margin than their 70% to 30% vote for Joe Biden in 2020.",
+    "predicts": [
+     2
+    ],
+    "contradicts": [],
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among validated voters in Pew Research Center's study of the 2024 election, 57% of Asian voters backed Harris and 40% backed Trump, against 70% to 30% for Biden in 2020.",
+     "group_reading": "57% Harris, 40% Trump",
+     "comparison_group": "Asian voters in 2020",
+     "comparison_reading": "70% Biden, 30% Trump",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/",
+     "quote": "While a majority of Asian voters (57%) backed Harris, 40% supported Trump. ... This was a narrower margin than Biden's in 2020 (70% to 30%)."
+    }
+   },
+   {
+    "did": "Chinese American voters in San Francisco turned out at a rate 10.5 percent above the citywide rate in the February 2022 recall that removed three school board members.",
+    "predicts": [
+     7
+    ],
+    "contradicts": [],
+    "evidence": {
+     "kind": "news",
+     "finding": "A turnout analysis reported by Mission Local found Chinese American turnout in the February 2022 school board recall ran 10.5 percent above the citywide rate.",
+     "group_reading": "Chinese American turnout 10.5 percent above citywide",
+     "comparison_group": "All San Francisco voters",
+     "source_title": "Asian turnout for the school board recall election was up, but not decisive",
+     "publisher": "Mission Local",
+     "year": "2022",
+     "url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/",
+     "quote": "with the Chinese community's turnout 10.5 percent higher than the citywide turnout"
+    }
+   },
+   {
+    "did": "Immigrants born in India, the Philippines and Vietnam were three of the five largest groups of new U.S. citizens in fiscal year 2024.",
+    "predicts": [
+     1,
+     3
+    ],
+    "contradicts": [],
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Of 818,500 people naturalized in fiscal year 2024, 6.1% were born in India, 5.0% in the Philippines and 4.1% in Vietnam, behind only Mexico among single countries, with the Dominican Republic fourth.",
+     "group_reading": "India 6.1%, the Philippines 5.0%, Vietnam 4.1% of new citizens",
+     "source_title": "Naturalization Statistics",
+     "publisher": "U.S. Citizenship and Immigration Services",
+     "year": "2024",
+     "url": "https://www.uscis.gov/citizenship-resource-center/naturalization-statistics",
+     "quote": "Mexico was the lead country, with 13.1% of all naturalizations, followed by India (6.1%), the Philippines (5.0%), the Dominican Republic (4.9%), and Vietnam (4.1%)."
+    }
+   }
+  ],
+  "splits": [
+   {
+    "split": "Vietnamese American registered voters lean Republican, unlike most of the other large Asian origin groups.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2022-23 survey, 62% of Asian registered voters identified with or leaned to the Democratic Party, while 51% of Vietnamese registered voters were Republicans or leaned Republican.",
+     "group_reading": "51% of Vietnamese registered voters Republican or lean Republican",
+     "comparison_group": "All Asian registered voters",
+     "comparison_reading": "62% Democratic or lean Democratic",
+     "source_title": "Asian Americans: A Survey Data Snapshot",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2024/08/06/asian-americans-a-survey-data-snapshot/",
+     "quote": "Around six-in-ten Asian registered voters in the U.S. (62%) identify as Democrats or lean to the Democratic Party ... 51% of Vietnamese registered voters are Republicans or lean to the GOP"
+    }
+   },
+   {
+    "split": "Asian immigrants are more likely than U.S.-born Asian adults to oppose considering race in college admissions.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2022-23 survey, 80% of Asian immigrants and 64% of U.S.-born Asian adults said race and ethnicity should not be considered in admissions.",
+     "group_reading": "80% of Asian immigrants",
+     "comparison_group": "U.S.-born Asian adults",
+     "comparison_reading": "64%",
+     "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+     "quote": "more Asian immigrants (80%) than those who are U.S. born (64%) say race and ethnicity should not be considered in admissions."
+    }
+   },
+   {
+    "split": "Origin groups differ on affirmative action, with Indian adults the most favorable and Chinese adults the least.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among Asian adults who have heard of affirmative action, 60% of Indian, 50% of Korean, 48% of Vietnamese and 45% of Chinese adults called it a good thing in Pew's 2022-23 survey.",
+     "group_reading": "60% of Indian adults",
+     "comparison_group": "Chinese adults",
+     "comparison_reading": "45%",
+     "source_title": "Asian Americans Hold Mixed Views Around Affirmative Action",
+     "publisher": "Pew Research Center",
+     "year": "2022-2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/",
+     "quote": "Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults"
+    }
+   },
+   {
+    "split": "Poverty rates differ widely by origin, from 6% among Indian Americans to 19% among Burmese Americans in 2022.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In Pew Research Center's analysis of 2022 Census data, about 10% of Asian Americans lived in poverty, with rates of 19% among Burmese and 17% among Hmong Americans against 7% among Filipino and 6% among Indian Americans.",
+     "group_reading": "19% of Burmese and 17% of Hmong Americans",
+     "comparison_group": "Filipino and Indian Americans",
+     "comparison_reading": "7% and 6%",
+     "source_title": "Key facts about Asian Americans living in poverty",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/short-reads/2024/03/27/key-facts-about-asian-americans-living-in-poverty/",
+     "quote": "Burmese (19%) and Hmong Americans (17%) were among the Asian origin groups with the highest poverty rates in 2022."
+    }
+   },
+   {
+    "split": "Asian adults born abroad are less likely than those born in the United States to lean Democratic.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the September 2025 AAPI Data/AP-NORC poll, Asian American, Native Hawaiian and Pacific Islander adults born abroad leaned less Democratic and were more likely than the U.S.-born to favor deporting all immigrants in the country illegally (39% vs 28%).",
+     "group_reading": "39% of foreign-born AAPI adults favor deporting all",
+     "comparison_group": "U.S.-born AAPI adults",
+     "comparison_reading": "28%",
+     "source_title": "Trump Receives Worse Marks with AAPI Adults than General Public on Key Issues",
+     "publisher": "AP-NORC Center for Public Affairs Research and AAPI Data",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf",
+     "quote": "AAPI adults who were born outside the United States tend to be older and less likely to lean Democratic than those who were born in the United States."
+    }
+   }
+  ],
+  "not_found": [
+   "No figure for Asian American citizens' turnout in the 2024 presidential election could be opened in a readable form.",
+   "No survey compares Asian American adults with U.S. adults on family-sponsored visas, H-1B visas or green card backlogs.",
+   "No data on how long Asian-born applicants wait for green cards were found.",
+   "No survey from 2022 or later compares Asian adults' fear of being threatened or attacked with that of U.S. adults.",
+   "No individual-level record shows how Asian American voters cast ballots in the 2022 San Francisco school board recall; only precinct patterns are available.",
+   "No survey compares Asian American adults with U.S. adults on test-based admission to selective public high schools.",
+   "Party leanings by origin group were found only for Vietnamese Americans.",
+   "AP VoteCast 2024 results for Asian voters could not be opened.",
+   "The full 2024 Asian American Voter Survey report could not be opened, so its items on immigration, affirmative action and China are not used here."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew's 2025 key facts page says the number of Asian Americans grew from 11.9 million in 2000 to 24.8 million in 2023, and that the count includes everyone who identifies as Asian, alone or with another race, based on Census Bureau data."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew's short read (survey April 5-11, 2021) gives 32% of Asian adults against 21% Black, 16% Hispanic and 8% White adults; the quote appears. Caveat for readers: the sample held only 352 Asian adults, interviewed in English only, which Pew says may not represent all Asian Americans."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "corrected",
+    "note": "The figure, sample and dates are right (7,006 Asian adults, July 5, 2022 to Jan. 27, 2023), but the finding drops the qualifier in Pew's sentence: the person known was threatened or attacked because of their race or ethnicity, not for any reason.",
+    "finding": "In Pew Research Center's 2022-23 survey of 7,006 Asian adults, 32% said they know another Asian person in the U.S. who has been threatened or attacked because of their race or ethnicity since the COVID-19 pandemic began.",
+    "group_reading": "32% of Asian adults",
+    "comparison_reading": "",
+    "quote": "32% of Asian adults say they know another Asian person in the U.S. who has been threatened or attacked because of their race or ethnicity since the beginning of the COVID-19 pandemic",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+    "kind": "survey"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "The page heading says 49% of AA/PI adults experienced a hate act in 2025, a level held steady for three consecutive years, and names NORC at the University of Chicago as partner. The executive summary gives 53% in 2024 and 49% in 2023, statistically similar, from a survey of 1,378 AA/PI adults run in January 2026."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Pew's comparison of fear of attack across Asian, Black, Hispanic and White adults is from April 5-11, 2021. The later Pew 2022-23 survey covers Asian adults only. 'The only comparison' holds for the sources on this page. The 2021 Asian sample was 352 English-speaking adults."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "The Stop AAPI Hate page and executive summary report only on AA/PI adults, with no figures for U.S. adults overall, and the organisation describes itself as a coalition whose work includes policy and advocacy."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew says 78% of Asian adults have been treated as a foreigner in some way, even if they are U.S. born, and that about equal shares of U.S.-born and immigrant Asian adults report such experiences. The report gives no comparison with other racial groups."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The TAAF page says 50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not. The page's chart also gives the same-option reading: 50% of all U.S. adults and 77% of AAPIs say birthplace is not at all or not very important (White 50%, Black 37%, Hispanic 51%). No field dates are given."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "note": "Half right. The page gives no field dates, but its first half is wrong: the page's own chart shows both groups' answers to the same option (not important: 77% of AAPIs, 50% of all U.S. adults; important: 23% and 50%). Only the headline sentence pairs opposite answers. The corrected doubt keeps what holds.",
+    "finding": "The Asian American Foundation's STAATUS Index 2026 page gives no field dates, margin of error or AAPI sample size, saying only that it surveyed 1,778 U.S. adults.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "We surveyed 1,778 U.S. adults across the country to uncover the most pressing issues AAPIs are facing today.",
+    "url": "https://www.taaf.org/our-work/staatus-index-2026"
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "The Pew report compares Asian adults only by nativity (U.S.-born versus immigrant) on being treated as a foreigner and gives no figure for any other racial or ethnic group."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "The AAPI Data/AP-NORC issue brief (October 2025) says 67% vs. 49%. The AAPI poll ran September 2-9, 2025 (1,027 AAPI adults) and the AP-NORC general poll September 11-15, 2025 (1,183 adults), so 'days later' is right. The question asks whether Trump has gone too far, been about right, or not gone far enough."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "corrected",
+    "note": "The figure appears, but the finding has it as respondents speaking of themselves. In the source it is listed among 'the top impacts' under a heading counting AA/PI adults who said they or an AA/PI person they know personally were affected, and the sentence before it explicitly includes people they know. So the 30% may include acquaintances. The survey covered 1,378 AA/PI adults and ran in January 2026.",
+    "finding": "In Stop AAPI Hate's survey of 1,378 Asian American and Pacific Islander adults, run with NORC in January 2026, 30% experienced or feared detention or deportation, one of the impacts the report counts for respondents or AA/PI people they know personally.",
+    "group_reading": "30% of Asian American and Pacific Islander adults experienced or feared detention or deportation (themselves or people they know, as the report frames it)",
+    "comparison_reading": "",
+    "quote": "30% experienced or feared detention or deportation, and 28% considered leaving the U.S. or prepared to do so.",
+    "url": "https://stopaapihate.org/2026/05/01/state-of-hate-may26/",
+    "kind": "survey"
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Page 2 of the brief has the quoted sentence, and the chart on page 9 shows 24% of AAPI adults favor and 57% oppose deporting immigrants in the country illegally who have lived here more than 10 years (September 2-9, 2025)."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The quoted sentence is on page 6. The chart on page 7 shows 90% of AAPI Democrats and 21% of AAPI Republicans saying Trump has gone too far (59% of AAPI independents)."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "The brief says AAPI adults born outside the U.S. are more likely than those born in the U.S. to favor deporting all immigrants in the country illegally (39% vs. 28%). The direction is right: 39% is the foreign-born group."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew lists the 82% under 'Among Asian immigrants', so it is about immigrants and not all Asian adults. The survey ran July 5, 2022 to Jan. 27, 2023 and included 5,036 immigrants."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew gives 56% naturalized and 44% U.S.-born among Asian American eligible voters in 2022 and says Asian Americans are the only major racial or ethnic group whose eligible voters are more often naturalized than U.S.-born."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "AP-NORC says half oppose reducing family-sponsored visas or H-1B-type temporary work visas, as one combined figure with no exact percentage. The poll ran March 4-10, 2025 with 1,182 AANHPI adults."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "The source gives only 'half' opposing, and the figure covers family visas and H-1B work visas together."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew's short read (April 5-11, 2021) gives 81% of Asian adults against 56% of all U.S. adults saying violence against Asian Americans is increasing. The Asian sample was 352 English-speaking adults."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Pew says 20% of Asian Americans and 14% of the American public view China favorably. The Asian survey ran July 2022 to January 2023, and the public figure comes from separate Pew surveys in 2023, so '2022-23' covers both."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "note": "The 41% vs. 14% figure is right. But the page does not show that Taiwanese Americans are 'the most negative': it gives only favorable shares for a few origin groups (Chinese 41%, Filipino 19%, Indian 10%, Korean 8%, Taiwanese 2%), with no unfavorable shares by origin and no Japanese or Vietnamese figures in the text.",
+    "finding": "Asian Americans differ sharply on China: 41% of Chinese Americans view China favorably against 14% of other Asian adults, and only 2% of Taiwanese adults do, the lowest share among the origin groups Pew names, so the group holds no single stake in relations with China.",
+    "group_reading": "41% of Chinese Americans, 2% of Taiwanese adults view China favorably",
+    "comparison_reading": "14% of other Asian adults",
+    "quote": "a larger share of Chinese Americans have a positive opinion of China than other Asian adults, 41% vs. 14% ... smaller shares of Indian (10%), Korean (8%) and Taiwanese adults (2%) say the same.",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/",
+    "kind": "survey"
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "The 2021 figures are from a survey run April 5-11, 2021. The rest is reasoning, not a checkable fact."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew gives 76% of Asian adults (2022-23 survey) and 'only 17% say college admissions should take race into account' from its December 5-11, 2022 survey of U.S. adults. The same page's chart text says 82% of all adults say admissions should not consider race, and its methods note says 85% of English-speaking Asian Americans in that December survey said race should not be considered. The finding compares opposite answers from two surveys."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Pew's April 2022 short read (survey March 7-13, 2022) gives 79% of White, 68% of Hispanic, 63% of Asian American and 59% of Black adults saying race or ethnicity should not factor into admissions. The 'so' clause is inference. Pew's later multilingual survey found 76% of Asian adults saying so."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Pew says more Asian immigrants (80%) than U.S.-born Asian adults (64%) say race and ethnicity should not be considered in admissions."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Pew gives 53% of Asian adults who have heard of affirmative action calling it a good thing (2022-23 survey), and 36% good versus 29% bad among U.S. adults who have heard of it in a December 5-11, 2022 survey. Both figures are among those who had heard of it. The two surveys differ."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Pew says more than half of U.S.-born (56%) and about half of immigrant (52%) Asian adults who have heard of affirmative action call it a good thing."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Pew says Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults to call affirmative action a good thing, among those who have heard of it."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The 76% figure is on the same Pew page, which presents mixed views: about half call affirmative action good, but three-quarters say race should not factor into admissions. The 'does not carry over' clause is inference."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "SF Standard, Anna Tong and Han Li, Feb 16, 2022: the Lowell area (Lakeshore, Merced Manor) accounted for seven of the 10 precincts with the highest percentage of votes to recall Alison Collins; the article says the board moved Lowell's admissions from merit-based to lottery. The source says highest percentage of recall votes, which is what the finding means."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Same SF Standard article: 'Another common thread among top recall precincts were higher than average Asian populations.' Quote matches."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "corrected",
+    "note": "Attribution is off. Mission Local (Yujie Zhou, Mar 15, 2022) reports the analysis as David Lee's own; it names Lee as SF State political science lecturer and executive director of the Chinese American Voters Education Committee, and does not say the analysis was done for the committee. The finding itself (higher Asian turnout, higher recall support, an aggregate precinct correlation) is right.",
+    "finding": "A precinct analysis by David Lee, a San Francisco State University political science lecturer and executive director of the Chinese American Voters Education Committee, found that in the February 2022 San Francisco school board recall, the higher a precinct's Asian voter turnout, the higher its support for the recall.",
+    "group_reading": "Precincts with higher Asian turnout gave higher recall support",
+    "comparison_reading": "",
+    "quote": "statistically, the higher the Asian voter turnout, the higher the recall support.",
+    "url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/",
+    "kind": "news"
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Mission Local: 'only 22.8 percent of those casting ballots in the Feb. 15 election were Asian American and Pacific Islander (AAPI) voters.' The second half rests on the article's line that 'the data to confirm the AAPI community's overwhelming support of the recall remains unavailable to the public'; Lee's finding is a precinct-level correlation, not individual data."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Pew short read, Apr 26, 2022: all adults saying standardized test scores should be a major factor fell from 47% (2019) to 39%, and 'while there have been declines across racial and ethnic groups in the shares who say standardized test scores should be a major factor... this decline is particularly pronounced among Asian Americans.' Pew gives no Asian figure for test scores; its Asian figures (77% to 65%) are for high school grades."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "AAPI Data/AP-NORC brief, Jan 2024, p.6: quote matches (23% AAPI vs 17% general population). The AAPI poll ran Nov 6-15, 2023 (n=1,115, MOE 4.4); the 17% for U.S. adults comes from a separate AP-NORC poll, Nov 30-Dec 4, 2023 (n=1,074). Question: problems you would like the government to be working on in 2024, up to five; shares are among those who named at least one problem."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "AAPI Data/AP-NORC report, Oct 2025, p.2: quote matches. The poll ran Sept 2-9, 2025, n=1,027, MOE 5.0. Chart item: capping prescription drug prices charged by prescription drug companies, asked as a government policy; 85% favor. No general-public figure is given."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Jan 2024 brief, p.1: quote matches (32% vs 16% for health care reform, under 30 vs 60 and older). The chart on p.7 shows AAPI over 60 at 16% against U.S. adults overall at 17%."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Jan 2024 brief: AAPI poll Nov 6-15, 2023, MOE +/-4.4; U.S. adult figures from an AP-NORC poll Nov 30-Dec 4, 2023, about three weeks later. The footnote says the question was asked of AAPI adults in November 2023 and U.S. adults in November-December 2023."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Jan 2024 brief, p.3-4: quote matches; chart shows 31% AAPI adults vs 30% U.S. adults overall. As with n8.e0, the U.S. figure is from the separate AP-NORC poll of Nov 30-Dec 4, 2023."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.2 and p.6 chart: quote matches; 89% extremely or very important for inflation (Sept 2-9, 2025, n=1,027). No general-public figure is given for this item."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Pew short read, Sept 26, 2023: 'Asian Republican voters are more likely than their Democratic counterparts to view inflation as the most important issue' facing their community; the chart text gives a 26-point difference. Survey July 5, 2022 to Jan 27, 2023; registered voters within a sample of 7,006 Asian adults. Pew adds that inflation is the most cited top issue for both groups."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.3: quote matches (65% vs 45%), with the U.S. figure from a September 2025 AP-NORC poll of U.S. adults. The question asked how important it is for the U.S. to provide humanitarian relief to Palestinians in Gaza; 65% said extremely or very important (p.21)."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.3 and p.20 chart: 66% vs 49% said Israel's military response in Gaza has gone too far; AAPI poll Sept 2-9, 2025, U.S. poll Sept 11-15, 2025 (n=1,183)."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.3: quote matches; p.6 chart shows 37% extremely/very important, 36% somewhat, 26% not too or not at all important."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "Jan 2024 brief, p.5: '10% of the AAPI adults cite the Israel-Palestine issue as a priority, with adults age 18-29 more likely to do so than those age 60 and older (23% vs. 9%).' Poll Nov 6-15, 2023."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "USCIS FY2023 H-1B report to Congress (Mar 6, 2024), Section 3.3, p.8: quote matches. Figure 5: India 279,386 of 386,318 (72.3%), China 45,344 (11.7%); all other countries about 27.7%."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "White House proclamation dated September 19, 2025: entry of specialty-occupation nonimmigrants 'is restricted, except for those aliens whose petitions are accompanied or supplemented by a payment of $100,000.' Effective 12:01 a.m. EDT Sept 21, 2025, applying to those entering after that date, and expiring after 12 months absent extension."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Pew, Oct 9, 2024: under 'Among Asian immigrants', '86% say attracting highly skilled immigrants to the U.S. should be an important goal for immigration policy.' Survey July 5, 2022 to Jan 27, 2023. The figure is for Asian immigrants, not all Asian Americans, as the finding says."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "corrected",
+    "note": "The page (AP-NORC, Apr 9, 2025, poll Mar 4-10, 2025) supports 'half oppose' reducing temporary work visas such as H-1B and gives no general-population figure for that item. It does not support the broader claim that no survey anywhere compares the view with U.S. adults, so the finding is narrowed to the report.",
+    "finding": "In an AAPI Data/AP-NORC poll in March 2025, half of Asian American, Native Hawaiian and Pacific Islander adults opposed reducing the number of temporary work visas such as H-1B visas, and the poll's report gives no figure for U.S. adults on that question.",
+    "group_reading": "Half of Asian American, Native Hawaiian and Pacific Islander adults",
+    "comparison_reading": "",
+    "quote": "On the matter of legal immigration, half oppose reducing the number of family-sponsored visas available for immigrants living in the country legally to bring their relatives to the United States or reducing the number of temporary work visas, such as H-1B visas, available for foreign workers.",
+    "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/",
+    "kind": "survey"
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "AP-NORC, Apr 9, 2025 (AAPI poll Mar 4-10, 2025): 'About 8 in 10 adults among both AAPI and general population support deporting all immigrants living in the United States illegally who have been convicted of a violent crime.' The general-population figure links to a separate AP-NORC poll whose dates the page does not state."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.2 and p.6 chart: quote matches; crime 73% extremely or very important (Sept 2-9, 2025). No general-public figure is given for this item."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Oct 2025 report, p.2: the quoted words appear, but the crime figure is at the end of the same sentence: '...immigration (71% vs. 56%), the economy (74% vs. 62%), and crime (63% vs. 53%).' The p.5 chart confirms 63% AAPI (Sept 2-9) vs 53% U.S. adults (Sept 11-15, 2025) disapproving of Trump's handling of crime. The published quote should carry the crime clause."
+   },
+   {
+    "id": "n12.a1",
+    "verdict": "confirmed",
+    "note": "AP-NORC, Apr 9, 2025: quote matches word for word, and it refers to deporting immigrants convicted of a violent crime."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew short read on its April 5-11, 2021 survey: 'The vast majority of Asian adults (81%) also say violence against them is increasing', 'far surpassing the share of all U.S. adults (56%) who say the same.' The figures, both groups and the year all match."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew, Nov. 30, 2023: 'Today, 57% of Asian adults see discrimination against Asians living in the U.S. as a major problem.' The figure comes from the survey of 7,006 Asian adults conducted July 5, 2022 to Jan. 27, 2023. The page gives no figure for U.S. adults, which matches the empty comparison."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The same Pew page says 'And 63% say too little attention is paid to race and racial issues concerning Asian Americans' (the sentence goes on). The figure comes from the same 2022-23 survey of 7,006 Asian adults, and the page gives no comparison group."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Pew, Oct. 9, 2024: 'More than half of Asian immigrants say the nation's immigration system needs large changes (59%).' The survey ran July 5, 2022 to Jan. 27, 2023."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The PDF (January 2024) says: 'Sixty-nine percent have little or no confidence that the federal government can make any progress on problems facing the country in 2024, while 29% are moderately confident, and only 3% are highly confident.' The next sentence says 71% of U.S. adults share low confidence. The AAPI poll ran Nov. 6-15, 2023 (1,115 AAPI adults). The U.S. adults poll ran Nov. 30 to Dec. 4, 2023."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "TAAF STAATUS Index 2026 page, word for word: '50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not.' The two figures answer opposite sides of the question (important against not important), and the finding reports them that way."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "AAPI Data/AP-NORC October 2025 brief, page 3: 'AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%) and U.S. involvement in brokering a ceasefire between Israel and Hamas (64% vs. 51%) according to a September 2025 AP-NORC Poll of U.S. adults.' The AAPI poll ran Sept. 2-9, 2025 (1,027 adults)."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The same brief, page 2 and chart on page 7: 'AAPI adults are more likely than the general public to say Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally (67% vs. 49%).' The AAPI poll ran Sept. 2-9, 2025 and the U.S. adults poll Sept. 11-15, 2025."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "AP-NORC project page (published April 9, 2025; fieldwork March 4-10, 2025) says '21% say that climate change has already had a major impact on their health', '53% expect it will have major impact, while just 26% do not', and 'AAPI adults are more likely to say that climate change has had or will have a major impact on their lives or health.' The comparison is to the general population in a linked recent poll, and no figure is given for that poll, as the row says."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew, June 8, 2023: 'about half of Asian adults who have heard of affirmative action (53%) say it is a good thing' (2022-23 survey). 'U.S. adults overall who have heard of affirmative action ... with 36% saying it is a good thing and 29% saying it is a bad thing' came from the December 5-11, 2022 survey. Both bases are adults who have heard of affirmative action."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "The AAPI Data/AP-NORC October 2025 brief gives 67% against 49% for 'Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally', and the chart on page 7 shows the same. The polls ran in September 2025."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "The brief, page 3: 'Two-thirds of AAPI adults say Israel's military response in Gaza has gone too far, compared with about half of the general public (66% vs. 49%).'"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "The brief, page 3: 'AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%)...' The U.S. adults figure comes from the September 2025 AP-NORC poll."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Census Bureau story, April 2021: 'The largest increase was for non-Hispanic Asians (Figure 2)', and 'Of the non-Hispanic Asian population who were both citizens and of voting age, 59% reported voting in 2020' against '49% in 2016'. It also says 'In 2020, 67% of all citizens age 18 and older reported voting.' Both figures cover citizens only."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Pew, June 26, 2025 validated voter study: 'While a majority of Asian voters (57%) backed Harris, 40% supported Trump.' and 'This was a narrower margin than Biden's in 2020 (70% to 30%).'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Mission Local, March 2022: 'Still, with the Chinese community's turnout 10.5 percent higher than the citywide turnout'. The analysis is by David Lee of SF State and the Chinese American Voters Education Committee. The recall on Feb. 15, 2022 removed Collins, Lopez and Moliga. The article says '10.5 percent', not percentage points, so the measure is ambiguous, but the row matches the source."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "USCIS naturalization statistics page: 'USCIS welcomed 818,500 new citizens in fiscal year 2024' and 'Mexico was the lead country, with 13.1% of all naturalizations, followed by India (6.1%), the Philippines (5.0%), the Dominican Republic (4.9%), and Vietnam (4.1%).' The finding's wording, 'behind only Mexico', fits India and the Philippines. Vietnam is fifth, behind the Dominican Republic, and the finding says so."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew snapshot, Aug. 6, 2024 (2022-23 survey, July 2022 to January 2023): 'Around six-in-ten Asian registered voters in the U.S. (62%) identify as Democrats or lean to the Democratic Party' and '51% of Vietnamese registered voters are Republicans or lean to the GOP' (42% lean Democratic). The comparison readings use different parties: 51% Republican for Vietnamese against 62% Democratic for all Asian registered voters, of whom 34% lean Republican."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew, June 8, 2023: 'more Asian immigrants (80%) than those who are U.S. born (64%) say race and ethnicity should not be considered in admissions.' The figures come from the 2022-23 survey."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew, June 8, 2023: 'Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults' to call it a good thing, among those who have heard of affirmative action. Filipino and Japanese shares are not given in the text, so 'Chinese the least' holds only among the four groups named."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew short read, March 27, 2024 (2022 American Community Survey via IPUMS): 'About 10% of Asian Americans overall live in poverty', 'Burmese (19%) and Hmong Americans (17%) were among the Asian origin groups with the highest poverty rates in 2022', and 'Filipino (7%) and Indian Americans (6%) were among the groups with the lowest poverty rates.'"
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "AAPI Data/AP-NORC October 2025 brief, pages 2 and 10: 'AAPI adults who were born outside the United States tend to be older and less likely to lean Democratic than those who were born in the United States.' It adds that they 'are more likely to favor deporting all immigrants who are in the country illegally (39% vs. 28%)'. The poll ran Sept. 2-9, 2025."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "The only comparison of Asian American adults with Black, Hispanic and White adults on fear of attack comes from an April 2021 Pew survey of 352 English-speaking Asian adults, taken near the peak of pandemic-era incidents, so the gap may not hold today.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Saying that birthplace is not needed to be truly American is a view about national identity that a largely immigrant group would be expected to hold anyway, so the STAATUS gap between Asian American and Pacific Islander adults (77%) and all U.S. adults (50%) does not show that being treated as a foreigner weighs more on Asian Americans than on others, and the survey's field dates are not given.",
+    "objection_url": "https://www.taaf.org/our-work/staatus-index-2026"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "The gap between Asian American, Native Hawaiian and Pacific Islander adults (67%) and U.S. adults (49%) on whether Donald Trump went too far on deportations follows party lines, with 90% of AAPI Democrats but 21% of AAPI Republicans saying so, so it may reflect the group's Democratic lean more than a stake in settled immigrant families.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Asian Americans being the only major group whose eligible voters are mostly naturalized shows how many are immigrants, not that Asian American adults value family-sponsored visas more than other groups: no source here compares their support for family sponsorship with any other group's, and only about half of AAPI adults opposed cutting those visas in March 2025.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2024/01/10/key-facts-about-asian-american-eligible-voters-in-2024/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "The 2021 gap between Asian American adults (81%) and all U.S. adults (56%) in seeing violence against Asian Americans as rising was measured during the pandemic among English-speaking respondents and says nothing directly about rivalry with China, on which Asian American adults are split by origin, from 41% of Chinese Americans to 2% of Taiwanese adults viewing China favorably.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Pew's March 2022 survey found 63% of Asian American adults against 79% of White adults saying race or ethnicity should not factor into college admissions, so whether Asian American adults and other U.S. adults hold about the same view depends on which Pew survey is read.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2022/04/26/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Asian American adults' lead over U.S. adults in calling affirmative action a good thing (53% to 36% among those who have heard of it) compares two Pew surveys run by different methods, and the same Asian American adults reject its best-known use, with 76% saying race should not factor into college admissions.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "Asian American support for selective admissions is inferred here from precinct-level correlations in a single San Francisco election in which Asian American and Pacific Islander voters cast only 22.8 percent of ballots and no public data showed how they voted, while Pew found nationally in 2022 that the drop in support for test scores as a major admissions factor was particularly pronounced among Asian Americans.",
+    "objection_url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "The 6-point gap between Asian American, Native Hawaiian and Pacific Islander adults (23%) and U.S. adults (17%) naming health care reform comes from two separate late-2023 polls, one of which carries a 4.4-point margin of error, and Asian American, Native Hawaiian and Pacific Islander adults aged 60 and older (16%) named it no more often than U.S. adults overall.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Asian American, Native Hawaiian and Pacific Islander adults matched U.S. adults on inflation (31% vs 30%) on one late-2023 question drawn from two separate polls, but Pew found Asian American Republican voters about 26 points more likely than Asian American Democratic voters to call inflation their community's top issue, so the common ground may hide a partisan split.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2023/09/26/asian-american-voters-prioritize-candidates-policy-positions-over-their-racial-identity/"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Only 37 percent of Asian American, Native Hawaiian and Pacific Islander adults called the Israeli-Palestinian conflict extremely or very important to them personally in September 2025, so a 20-point lead over U.S. adults in favoring humanitarian aid to Palestinians shows an opinion more than a need that moves the group.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "Workers on approved H-1B petitions are noncitizens on temporary visas rather than the settled Asian American population, and in March 2025 only half of Asian American, Native Hawaiian and Pacific Islander adults opposed cutting temporary work visas such as the H-1B, so a count of India-born petition holders shows who uses the visa, not that Asian American adults need it more than other Americans do.",
+    "objection_url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Support for deporting immigrants convicted of violent crimes measures a view on immigration enforcement rather than a need for protection from crime, and Asian American, Native Hawaiian and Pacific Islander adults parted from U.S. adults on crime in September 2025, when 63 percent disapproved of Donald Trump's handling of crime against 53 percent of U.S. adults.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew's 2025 key facts page says the number of Asian Americans grew from 11.9 million in 2000 to 24.8 million in 2023, and that the count includes everyone who identifies as Asian, alone or with another race, based on Census Bureau data."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew's short read (survey April 5-11, 2021) gives 32% of Asian adults against 21% Black, 16% Hispanic and 8% White adults; the quote appears. Caveat for readers: the sample held only 352 Asian adults, interviewed in English only, which Pew says may not represent all Asian Americans."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "corrected",
+     "note": "The figure, sample and dates are right (7,006 Asian adults, July 5, 2022 to Jan. 27, 2023), but the finding drops the qualifier in Pew's sentence: the person known was threatened or attacked because of their race or ethnicity, not for any reason.",
+     "finding": "In Pew Research Center's 2022-23 survey of 7,006 Asian adults, 32% said they know another Asian person in the U.S. who has been threatened or attacked because of their race or ethnicity since the COVID-19 pandemic began.",
+     "group_reading": "32% of Asian adults",
+     "comparison_reading": "",
+     "quote": "32% of Asian adults say they know another Asian person in the U.S. who has been threatened or attacked because of their race or ethnicity since the beginning of the COVID-19 pandemic",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/11/30/discrimination-experiences-shape-most-asian-americans-lives/",
+     "kind": "survey"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "The page heading says 49% of AA/PI adults experienced a hate act in 2025, a level held steady for three consecutive years, and names NORC at the University of Chicago as partner. The executive summary gives 53% in 2024 and 49% in 2023, statistically similar, from a survey of 1,378 AA/PI adults run in January 2026."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Pew's comparison of fear of attack across Asian, Black, Hispanic and White adults is from April 5-11, 2021. The later Pew 2022-23 survey covers Asian adults only. 'The only comparison' holds for the sources on this page. The 2021 Asian sample was 352 English-speaking adults."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "The Stop AAPI Hate page and executive summary report only on AA/PI adults, with no figures for U.S. adults overall, and the organisation describes itself as a coalition whose work includes policy and advocacy."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew says 78% of Asian adults have been treated as a foreigner in some way, even if they are U.S. born, and that about equal shares of U.S.-born and immigrant Asian adults report such experiences. The report gives no comparison with other racial groups."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The TAAF page says 50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not. The page's chart also gives the same-option reading: 50% of all U.S. adults and 77% of AAPIs say birthplace is not at all or not very important (White 50%, Black 37%, Hispanic 51%). No field dates are given."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "note": "Half right. The page gives no field dates, but its first half is wrong: the page's own chart shows both groups' answers to the same option (not important: 77% of AAPIs, 50% of all U.S. adults; important: 23% and 50%). Only the headline sentence pairs opposite answers. The corrected doubt keeps what holds.",
+     "finding": "The Asian American Foundation's STAATUS Index 2026 page gives no field dates, margin of error or AAPI sample size, saying only that it surveyed 1,778 U.S. adults.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "We surveyed 1,778 U.S. adults across the country to uncover the most pressing issues AAPIs are facing today.",
+     "url": "https://www.taaf.org/our-work/staatus-index-2026"
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "The Pew report compares Asian adults only by nativity (U.S.-born versus immigrant) on being treated as a foreigner and gives no figure for any other racial or ethnic group."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "The AAPI Data/AP-NORC issue brief (October 2025) says 67% vs. 49%. The AAPI poll ran September 2-9, 2025 (1,027 AAPI adults) and the AP-NORC general poll September 11-15, 2025 (1,183 adults), so 'days later' is right. The question asks whether Trump has gone too far, been about right, or not gone far enough."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "corrected",
+     "note": "The figure appears, but the finding has it as respondents speaking of themselves. In the source it is listed among 'the top impacts' under a heading counting AA/PI adults who said they or an AA/PI person they know personally were affected, and the sentence before it explicitly includes people they know. So the 30% may include acquaintances. The survey covered 1,378 AA/PI adults and ran in January 2026.",
+     "finding": "In Stop AAPI Hate's survey of 1,378 Asian American and Pacific Islander adults, run with NORC in January 2026, 30% experienced or feared detention or deportation, one of the impacts the report counts for respondents or AA/PI people they know personally.",
+     "group_reading": "30% of Asian American and Pacific Islander adults experienced or feared detention or deportation (themselves or people they know, as the report frames it)",
+     "comparison_reading": "",
+     "quote": "30% experienced or feared detention or deportation, and 28% considered leaving the U.S. or prepared to do so.",
+     "url": "https://stopaapihate.org/2026/05/01/state-of-hate-may26/",
+     "kind": "survey"
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Page 2 of the brief has the quoted sentence, and the chart on page 9 shows 24% of AAPI adults favor and 57% oppose deporting immigrants in the country illegally who have lived here more than 10 years (September 2-9, 2025)."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The quoted sentence is on page 6. The chart on page 7 shows 90% of AAPI Democrats and 21% of AAPI Republicans saying Trump has gone too far (59% of AAPI independents)."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "The brief says AAPI adults born outside the U.S. are more likely than those born in the U.S. to favor deporting all immigrants in the country illegally (39% vs. 28%). The direction is right: 39% is the foreign-born group."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew lists the 82% under 'Among Asian immigrants', so it is about immigrants and not all Asian adults. The survey ran July 5, 2022 to Jan. 27, 2023 and included 5,036 immigrants."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew gives 56% naturalized and 44% U.S.-born among Asian American eligible voters in 2022 and says Asian Americans are the only major racial or ethnic group whose eligible voters are more often naturalized than U.S.-born."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "AP-NORC says half oppose reducing family-sponsored visas or H-1B-type temporary work visas, as one combined figure with no exact percentage. The poll ran March 4-10, 2025 with 1,182 AANHPI adults."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "The source gives only 'half' opposing, and the figure covers family visas and H-1B work visas together."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew's short read (April 5-11, 2021) gives 81% of Asian adults against 56% of all U.S. adults saying violence against Asian Americans is increasing. The Asian sample was 352 English-speaking adults."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Pew says 20% of Asian Americans and 14% of the American public view China favorably. The Asian survey ran July 2022 to January 2023, and the public figure comes from separate Pew surveys in 2023, so '2022-23' covers both."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "note": "The 41% vs. 14% figure is right. But the page does not show that Taiwanese Americans are 'the most negative': it gives only favorable shares for a few origin groups (Chinese 41%, Filipino 19%, Indian 10%, Korean 8%, Taiwanese 2%), with no unfavorable shares by origin and no Japanese or Vietnamese figures in the text.",
+     "finding": "Asian Americans differ sharply on China: 41% of Chinese Americans view China favorably against 14% of other Asian adults, and only 2% of Taiwanese adults do, the lowest share among the origin groups Pew names, so the group holds no single stake in relations with China.",
+     "group_reading": "41% of Chinese Americans, 2% of Taiwanese adults view China favorably",
+     "comparison_reading": "14% of other Asian adults",
+     "quote": "a larger share of Chinese Americans have a positive opinion of China than other Asian adults, 41% vs. 14% ... smaller shares of Indian (10%), Korean (8%) and Taiwanese adults (2%) say the same.",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/",
+     "kind": "survey"
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "The 2021 figures are from a survey run April 5-11, 2021. The rest is reasoning, not a checkable fact."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew gives 76% of Asian adults (2022-23 survey) and 'only 17% say college admissions should take race into account' from its December 5-11, 2022 survey of U.S. adults. The same page's chart text says 82% of all adults say admissions should not consider race, and its methods note says 85% of English-speaking Asian Americans in that December survey said race should not be considered. The finding compares opposite answers from two surveys."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Pew's April 2022 short read (survey March 7-13, 2022) gives 79% of White, 68% of Hispanic, 63% of Asian American and 59% of Black adults saying race or ethnicity should not factor into admissions. The 'so' clause is inference. Pew's later multilingual survey found 76% of Asian adults saying so."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Pew says more Asian immigrants (80%) than U.S.-born Asian adults (64%) say race and ethnicity should not be considered in admissions."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Pew gives 53% of Asian adults who have heard of affirmative action calling it a good thing (2022-23 survey), and 36% good versus 29% bad among U.S. adults who have heard of it in a December 5-11, 2022 survey. Both figures are among those who had heard of it. The two surveys differ."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Pew says more than half of U.S.-born (56%) and about half of immigrant (52%) Asian adults who have heard of affirmative action call it a good thing."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Pew says Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults to call affirmative action a good thing, among those who have heard of it."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The 76% figure is on the same Pew page, which presents mixed views: about half call affirmative action good, but three-quarters say race should not factor into admissions. The 'does not carry over' clause is inference."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "The only comparison of Asian American adults with Black, Hispanic and White adults on fear of attack comes from an April 2021 Pew survey of 352 English-speaking Asian adults, taken near the peak of pandemic-era incidents, so the gap may not hold today.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2021/04/21/one-third-of-asian-americans-fear-threats-physical-attacks-and-most-say-violence-against-them-is-rising/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Saying that birthplace is not needed to be truly American is a view about national identity that a largely immigrant group would be expected to hold anyway, so the STAATUS gap between Asian American and Pacific Islander adults (77%) and all U.S. adults (50%) does not show that being treated as a foreigner weighs more on Asian Americans than on others, and the survey's field dates are not given.",
+     "objection_url": "https://www.taaf.org/our-work/staatus-index-2026"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "The gap between Asian American, Native Hawaiian and Pacific Islander adults (67%) and U.S. adults (49%) on whether Donald Trump went too far on deportations follows party lines, with 90% of AAPI Democrats but 21% of AAPI Republicans saying so, so it may reflect the group's Democratic lean more than a stake in settled immigrant families.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Asian Americans being the only major group whose eligible voters are mostly naturalized shows how many are immigrants, not that Asian American adults value family-sponsored visas more than other groups: no source here compares their support for family sponsorship with any other group's, and only about half of AAPI adults opposed cutting those visas in March 2025.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2024/01/10/key-facts-about-asian-american-eligible-voters-in-2024/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "The 2021 gap between Asian American adults (81%) and all U.S. adults (56%) in seeing violence against Asian Americans as rising was measured during the pandemic among English-speaking respondents and says nothing directly about rivalry with China, on which Asian American adults are split by origin, from 41% of Chinese Americans to 2% of Taiwanese adults viewing China favorably.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2023/07/19/most-asian-americans-view-their-ancestral-homelands-favorably-except-chinese-americans/"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Pew's March 2022 survey found 63% of Asian American adults against 79% of White adults saying race or ethnicity should not factor into college admissions, so whether Asian American adults and other U.S. adults hold about the same view depends on which Pew survey is read.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2022/04/26/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Asian American adults' lead over U.S. adults in calling affirmative action a good thing (53% to 36% among those who have heard of it) compares two Pew surveys run by different methods, and the same Asian American adults reject its best-known use, with 76% saying race should not factor into college admissions.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2023/06/08/asian-americans-hold-mixed-views-around-affirmative-action/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "SF Standard, Anna Tong and Han Li, Feb 16, 2022: the Lowell area (Lakeshore, Merced Manor) accounted for seven of the 10 precincts with the highest percentage of votes to recall Alison Collins; the article says the board moved Lowell's admissions from merit-based to lottery. The source says highest percentage of recall votes, which is what the finding means."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Same SF Standard article: 'Another common thread among top recall precincts were higher than average Asian populations.' Quote matches."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "corrected",
+     "note": "Attribution is off. Mission Local (Yujie Zhou, Mar 15, 2022) reports the analysis as David Lee's own; it names Lee as SF State political science lecturer and executive director of the Chinese American Voters Education Committee, and does not say the analysis was done for the committee. The finding itself (higher Asian turnout, higher recall support, an aggregate precinct correlation) is right.",
+     "finding": "A precinct analysis by David Lee, a San Francisco State University political science lecturer and executive director of the Chinese American Voters Education Committee, found that in the February 2022 San Francisco school board recall, the higher a precinct's Asian voter turnout, the higher its support for the recall.",
+     "group_reading": "Precincts with higher Asian turnout gave higher recall support",
+     "comparison_reading": "",
+     "quote": "statistically, the higher the Asian voter turnout, the higher the recall support.",
+     "url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/",
+     "kind": "news"
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Mission Local: 'only 22.8 percent of those casting ballots in the Feb. 15 election were Asian American and Pacific Islander (AAPI) voters.' The second half rests on the article's line that 'the data to confirm the AAPI community's overwhelming support of the recall remains unavailable to the public'; Lee's finding is a precinct-level correlation, not individual data."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Pew short read, Apr 26, 2022: all adults saying standardized test scores should be a major factor fell from 47% (2019) to 39%, and 'while there have been declines across racial and ethnic groups in the shares who say standardized test scores should be a major factor... this decline is particularly pronounced among Asian Americans.' Pew gives no Asian figure for test scores; its Asian figures (77% to 65%) are for high school grades."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "AAPI Data/AP-NORC brief, Jan 2024, p.6: quote matches (23% AAPI vs 17% general population). The AAPI poll ran Nov 6-15, 2023 (n=1,115, MOE 4.4); the 17% for U.S. adults comes from a separate AP-NORC poll, Nov 30-Dec 4, 2023 (n=1,074). Question: problems you would like the government to be working on in 2024, up to five; shares are among those who named at least one problem."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "AAPI Data/AP-NORC report, Oct 2025, p.2: quote matches. The poll ran Sept 2-9, 2025, n=1,027, MOE 5.0. Chart item: capping prescription drug prices charged by prescription drug companies, asked as a government policy; 85% favor. No general-public figure is given."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Jan 2024 brief, p.1: quote matches (32% vs 16% for health care reform, under 30 vs 60 and older). The chart on p.7 shows AAPI over 60 at 16% against U.S. adults overall at 17%."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Jan 2024 brief: AAPI poll Nov 6-15, 2023, MOE +/-4.4; U.S. adult figures from an AP-NORC poll Nov 30-Dec 4, 2023, about three weeks later. The footnote says the question was asked of AAPI adults in November 2023 and U.S. adults in November-December 2023."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Jan 2024 brief, p.3-4: quote matches; chart shows 31% AAPI adults vs 30% U.S. adults overall. As with n8.e0, the U.S. figure is from the separate AP-NORC poll of Nov 30-Dec 4, 2023."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.2 and p.6 chart: quote matches; 89% extremely or very important for inflation (Sept 2-9, 2025, n=1,027). No general-public figure is given for this item."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Pew short read, Sept 26, 2023: 'Asian Republican voters are more likely than their Democratic counterparts to view inflation as the most important issue' facing their community; the chart text gives a 26-point difference. Survey July 5, 2022 to Jan 27, 2023; registered voters within a sample of 7,006 Asian adults. Pew adds that inflation is the most cited top issue for both groups."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.3: quote matches (65% vs 45%), with the U.S. figure from a September 2025 AP-NORC poll of U.S. adults. The question asked how important it is for the U.S. to provide humanitarian relief to Palestinians in Gaza; 65% said extremely or very important (p.21)."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.3 and p.20 chart: 66% vs 49% said Israel's military response in Gaza has gone too far; AAPI poll Sept 2-9, 2025, U.S. poll Sept 11-15, 2025 (n=1,183)."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.3: quote matches; p.6 chart shows 37% extremely/very important, 36% somewhat, 26% not too or not at all important."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "Jan 2024 brief, p.5: '10% of the AAPI adults cite the Israel-Palestine issue as a priority, with adults age 18-29 more likely to do so than those age 60 and older (23% vs. 9%).' Poll Nov 6-15, 2023."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "USCIS FY2023 H-1B report to Congress (Mar 6, 2024), Section 3.3, p.8: quote matches. Figure 5: India 279,386 of 386,318 (72.3%), China 45,344 (11.7%); all other countries about 27.7%."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "White House proclamation dated September 19, 2025: entry of specialty-occupation nonimmigrants 'is restricted, except for those aliens whose petitions are accompanied or supplemented by a payment of $100,000.' Effective 12:01 a.m. EDT Sept 21, 2025, applying to those entering after that date, and expiring after 12 months absent extension."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Pew, Oct 9, 2024: under 'Among Asian immigrants', '86% say attracting highly skilled immigrants to the U.S. should be an important goal for immigration policy.' Survey July 5, 2022 to Jan 27, 2023. The figure is for Asian immigrants, not all Asian Americans, as the finding says."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "corrected",
+     "note": "The page (AP-NORC, Apr 9, 2025, poll Mar 4-10, 2025) supports 'half oppose' reducing temporary work visas such as H-1B and gives no general-population figure for that item. It does not support the broader claim that no survey anywhere compares the view with U.S. adults, so the finding is narrowed to the report.",
+     "finding": "In an AAPI Data/AP-NORC poll in March 2025, half of Asian American, Native Hawaiian and Pacific Islander adults opposed reducing the number of temporary work visas such as H-1B visas, and the poll's report gives no figure for U.S. adults on that question.",
+     "group_reading": "Half of Asian American, Native Hawaiian and Pacific Islander adults",
+     "comparison_reading": "",
+     "quote": "On the matter of legal immigration, half oppose reducing the number of family-sponsored visas available for immigrants living in the country legally to bring their relatives to the United States or reducing the number of temporary work visas, such as H-1B visas, available for foreign workers.",
+     "url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/",
+     "kind": "survey"
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "AP-NORC, Apr 9, 2025 (AAPI poll Mar 4-10, 2025): 'About 8 in 10 adults among both AAPI and general population support deporting all immigrants living in the United States illegally who have been convicted of a violent crime.' The general-population figure links to a separate AP-NORC poll whose dates the page does not state."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.2 and p.6 chart: quote matches; crime 73% extremely or very important (Sept 2-9, 2025). No general-public figure is given for this item."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Oct 2025 report, p.2: the quoted words appear, but the crime figure is at the end of the same sentence: '...immigration (71% vs. 56%), the economy (74% vs. 62%), and crime (63% vs. 53%).' The p.5 chart confirms 63% AAPI (Sept 2-9) vs 53% U.S. adults (Sept 11-15, 2025) disapproving of Trump's handling of crime. The published quote should carry the crime clause."
+    },
+    {
+     "id": "n12.a1",
+     "verdict": "confirmed",
+     "note": "AP-NORC, Apr 9, 2025: quote matches word for word, and it refers to deporting immigrants convicted of a violent crime."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "Asian American support for selective admissions is inferred here from precinct-level correlations in a single San Francisco election in which Asian American and Pacific Islander voters cast only 22.8 percent of ballots and no public data showed how they voted, while Pew found nationally in 2022 that the drop in support for test scores as a major admissions factor was particularly pronounced among Asian Americans.",
+     "objection_url": "https://missionlocal.org/2022/03/asian-turnout-for-the-school-board-recall-election-was-up-but-not-decisive/"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "The 6-point gap between Asian American, Native Hawaiian and Pacific Islander adults (23%) and U.S. adults (17%) naming health care reform comes from two separate late-2023 polls, one of which carries a 4.4-point margin of error, and Asian American, Native Hawaiian and Pacific Islander adults aged 60 and older (16%) named it no more often than U.S. adults overall.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2024/01/AAPI-Data-AP-NORC-Most-Important-Issues-2024.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Asian American, Native Hawaiian and Pacific Islander adults matched U.S. adults on inflation (31% vs 30%) on one late-2023 question drawn from two separate polls, but Pew found Asian American Republican voters about 26 points more likely than Asian American Democratic voters to call inflation their community's top issue, so the common ground may hide a partisan split.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2023/09/26/asian-american-voters-prioritize-candidates-policy-positions-over-their-racial-identity/"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Only 37 percent of Asian American, Native Hawaiian and Pacific Islander adults called the Israeli-Palestinian conflict extremely or very important to them personally in September 2025, so a 20-point lead over U.S. adults in favoring humanitarian aid to Palestinians shows an opinion more than a need that moves the group.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "Workers on approved H-1B petitions are noncitizens on temporary visas rather than the settled Asian American population, and in March 2025 only half of Asian American, Native Hawaiian and Pacific Islander adults opposed cutting temporary work visas such as the H-1B, so a count of India-born petition holders shows who uses the visa, not that Asian American adults need it more than other Americans do.",
+     "objection_url": "https://apnorc.org/projects/most-aapi-adults-disapprove-of-current-trump-administration-priorities-and-policies/"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Support for deporting immigrants convicted of violent crimes measures a view on immigration enforcement rather than a need for protection from crime, and Asian American, Native Hawaiian and Pacific Islander adults parted from U.S. adults on crime in September 2025, when 63 percent disapproved of Donald Trump's handling of crime against 53 percent of U.S. adults.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/10/AAPI-Poll-13-Report-FINAL.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew short read on its April 5-11, 2021 survey: 'The vast majority of Asian adults (81%) also say violence against them is increasing', 'far surpassing the share of all U.S. adults (56%) who say the same.' The figures, both groups and the year all match."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew, Nov. 30, 2023: 'Today, 57% of Asian adults see discrimination against Asians living in the U.S. as a major problem.' The figure comes from the survey of 7,006 Asian adults conducted July 5, 2022 to Jan. 27, 2023. The page gives no figure for U.S. adults, which matches the empty comparison."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The same Pew page says 'And 63% say too little attention is paid to race and racial issues concerning Asian Americans' (the sentence goes on). The figure comes from the same 2022-23 survey of 7,006 Asian adults, and the page gives no comparison group."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Pew, Oct. 9, 2024: 'More than half of Asian immigrants say the nation's immigration system needs large changes (59%).' The survey ran July 5, 2022 to Jan. 27, 2023."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The PDF (January 2024) says: 'Sixty-nine percent have little or no confidence that the federal government can make any progress on problems facing the country in 2024, while 29% are moderately confident, and only 3% are highly confident.' The next sentence says 71% of U.S. adults share low confidence. The AAPI poll ran Nov. 6-15, 2023 (1,115 AAPI adults). The U.S. adults poll ran Nov. 30 to Dec. 4, 2023."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "TAAF STAATUS Index 2026 page, word for word: '50% of U.S. adults say being born in the U.S. is important to being truly American, while 77% of AAPIs say it is not.' The two figures answer opposite sides of the question (important against not important), and the finding reports them that way."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "AAPI Data/AP-NORC October 2025 brief, page 3: 'AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%) and U.S. involvement in brokering a ceasefire between Israel and Hamas (64% vs. 51%) according to a September 2025 AP-NORC Poll of U.S. adults.' The AAPI poll ran Sept. 2-9, 2025 (1,027 adults)."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The same brief, page 2 and chart on page 7: 'AAPI adults are more likely than the general public to say Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally (67% vs. 49%).' The AAPI poll ran Sept. 2-9, 2025 and the U.S. adults poll Sept. 11-15, 2025."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "AP-NORC project page (published April 9, 2025; fieldwork March 4-10, 2025) says '21% say that climate change has already had a major impact on their health', '53% expect it will have major impact, while just 26% do not', and 'AAPI adults are more likely to say that climate change has had or will have a major impact on their lives or health.' The comparison is to the general population in a linked recent poll, and no figure is given for that poll, as the row says."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew, June 8, 2023: 'about half of Asian adults who have heard of affirmative action (53%) say it is a good thing' (2022-23 survey). 'U.S. adults overall who have heard of affirmative action ... with 36% saying it is a good thing and 29% saying it is a bad thing' came from the December 5-11, 2022 survey. Both bases are adults who have heard of affirmative action."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "The AAPI Data/AP-NORC October 2025 brief gives 67% against 49% for 'Trump has gone too far when it comes to deporting immigrants living in the U.S. illegally', and the chart on page 7 shows the same. The polls ran in September 2025."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "The brief, page 3: 'Two-thirds of AAPI adults say Israel's military response in Gaza has gone too far, compared with about half of the general public (66% vs. 49%).'"
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "The brief, page 3: 'AAPI adults are more likely than the general public to prioritize U.S. humanitarian aid to Palestinians (65% vs. 45%)...' The U.S. adults figure comes from the September 2025 AP-NORC poll."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Census Bureau story, April 2021: 'The largest increase was for non-Hispanic Asians (Figure 2)', and 'Of the non-Hispanic Asian population who were both citizens and of voting age, 59% reported voting in 2020' against '49% in 2016'. It also says 'In 2020, 67% of all citizens age 18 and older reported voting.' Both figures cover citizens only."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Pew, June 26, 2025 validated voter study: 'While a majority of Asian voters (57%) backed Harris, 40% supported Trump.' and 'This was a narrower margin than Biden's in 2020 (70% to 30%).'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Mission Local, March 2022: 'Still, with the Chinese community's turnout 10.5 percent higher than the citywide turnout'. The analysis is by David Lee of SF State and the Chinese American Voters Education Committee. The recall on Feb. 15, 2022 removed Collins, Lopez and Moliga. The article says '10.5 percent', not percentage points, so the measure is ambiguous, but the row matches the source."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "USCIS naturalization statistics page: 'USCIS welcomed 818,500 new citizens in fiscal year 2024' and 'Mexico was the lead country, with 13.1% of all naturalizations, followed by India (6.1%), the Philippines (5.0%), the Dominican Republic (4.9%), and Vietnam (4.1%).' The finding's wording, 'behind only Mexico', fits India and the Philippines. Vietnam is fifth, behind the Dominican Republic, and the finding says so."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew snapshot, Aug. 6, 2024 (2022-23 survey, July 2022 to January 2023): 'Around six-in-ten Asian registered voters in the U.S. (62%) identify as Democrats or lean to the Democratic Party' and '51% of Vietnamese registered voters are Republicans or lean to the GOP' (42% lean Democratic). The comparison readings use different parties: 51% Republican for Vietnamese against 62% Democratic for all Asian registered voters, of whom 34% lean Republican."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew, June 8, 2023: 'more Asian immigrants (80%) than those who are U.S. born (64%) say race and ethnicity should not be considered in admissions.' The figures come from the 2022-23 survey."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew, June 8, 2023: 'Indian adults (60%) are more likely than Korean (50%), Vietnamese (48%) and Chinese (45%) adults' to call it a good thing, among those who have heard of affirmative action. Filipino and Japanese shares are not given in the text, so 'Chinese the least' holds only among the four groups named."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew short read, March 27, 2024 (2022 American Community Survey via IPUMS): 'About 10% of Asian Americans overall live in poverty', 'Burmese (19%) and Hmong Americans (17%) were among the Asian origin groups with the highest poverty rates in 2022', and 'Filipino (7%) and Indian Americans (6%) were among the groups with the lowest poverty rates.'"
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "AAPI Data/AP-NORC October 2025 brief, pages 2 and 10: 'AAPI adults who were born outside the United States tend to be older and less likely to lean Democratic than those who were born in the United States.' It adds that they 'are more likely to favor deporting all immigrants who are in the country illegally (39% vs. 28%)'. The poll ran Sept. 2-9, 2025."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

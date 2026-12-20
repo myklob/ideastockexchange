@@ -1,0 +1,2158 @@
+{
+ "key": "lgbtq-adults",
+ "research": {
+  "name": "LGBTQ adults",
+  "aka": [
+   "LGBTQ+ adults",
+   "LGBT adults",
+   "lesbian, gay, bisexual and transgender adults",
+   "sexual and gender minority adults"
+  ],
+  "definition": "LGBTQ adults are U.S. adults who identify as lesbian, gay, bisexual, transgender, queer or with another identity that is not heterosexual. Bisexual adults are more than half of the group, and most married bisexual adults have a spouse of the other sex. The group has no membership body or leaders of its own; advocacy, legal and research organisations work on its behalf. LGBTQ adults are not the same as same-sex couples, nor the same as the larger public that supports LGBTQ rights.",
+  "size": "About 9 percent of U.S. adults identified as LGBTQ+ in 2025, by Gallup's estimate; a federal health survey put the share at 6.9 percent, more than 18 million adults, in 2021 to 2023.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "Gallup's 2025 telephone interviews with 13,454 U.S. adults, 832 of them LGBTQ+, found that 9% of U.S. adults identify as lesbian, gay, bisexual, transgender or something other than heterosexual, unchanged from 2024.",
+   "source_title": "LGBTQ+ Identification Holds at 9% in U.S.",
+   "publisher": "Gallup",
+   "year": "2025",
+   "url": "https://news.gallup.com/poll/702206/lgbtq-identification-holds.aspx",
+   "quote": "Gallup estimates that 9% of U.S. adults personally identify as lesbian, gay, bisexual, transgender or something other than heterosexual.",
+   "group_reading": "9% of U.S. adults",
+   "question": "Share of U.S. adults who identify as LGBTQ+"
+  },
+  "organised": "No membership body speaks for all LGBTQ adults. National advocacy groups such as the Human Rights Campaign, which reports more than 3.6 million members and supporters, mobilise voters and press for policies and laws. Lambda Legal works through impact litigation, education and public policy. Research groups such as the Williams Institute at UCLA and the Movement Advancement Project track data and state laws. Local Pride events reach most of the group: 66% of LGBTQ adults have taken part in one at least once.",
+  "speaks_for": "The Human Rights Campaign, which calls itself the nation's largest LGBTQ+ civil rights organization, and Lambda Legal, which works for the civil rights of LGBTQ+ people through litigation, education and public policy, speak for LGBTQ people on the record. Neither is chosen by LGBTQ adults as a whole, and about one in six LGBTQ adults are Republicans or lean Republican.",
+  "record_note": "The record for this group is unusually good: Pew Research Center surveyed 3,959 LGBTQ adults in January 2025, Gallup measures the group every year, and KFF compared 521 LGBT adults with other adults in 2023. But Pew asked most of its 2025 policy questions of LGBTQ adults only, so comparisons rest on a separate Pew survey of all U.S. adults (which includes LGBTQ adults) taken a month later. Several figures cover only part of the group: voters (the NBC News exit poll), Gen Z adults (a 2026 Williams Institute survey whose sample size is not stated), or married same-sex couples (a 2024 Williams Institute survey of 484 people). Transgender adults are a small share of every sample (305 in Pew's survey), and federal victimization data date from 2017 to 2020.",
+  "comparison": "U.S. adults who are not LGBTQ. Where a source reports only all U.S. adults, which include LGBTQ adults, the comparison is all U.S. adults and the finding says so; where a source covers only voters, Gen Z adults or married couples, that population is named.",
+  "needs": [
+   {
+    "need": "LGBTQ adults need legal protection from discrimination in hiring, housing and places that serve the public, such as stores and restaurants.",
+    "rung": "safety",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A larger share of LGBTQ adults than of U.S. adults favor laws that protect transgender people from discrimination in jobs, housing and public spaces.",
+    "value": "equal treatment",
+    "measured_by": "The share of LGBTQ adults who report discrimination at work, in housing or in stores, and the share living in states with explicit legal protections.",
+    "shared_with_most": false,
+    "prevalence": "86%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey of 3,959 LGBTQ adults, 86% favored laws protecting transgender people from discrimination in jobs, housing and public spaces, including 90% of transgender adults.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+      "quote": "Protect transgender individuals from discrimination in jobs, housing, and public spaces such as restaurants and stores",
+      "group_reading": "86% of LGBTQ adults favor (69% strongly)",
+      "question": "Would you favor or oppose laws or policies that protect transgender individuals from discrimination in jobs, housing, and public spaces?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's February 2025 survey of 5,097 U.S. adults, which asked the same question, 56% supported policies protecting transgender people from discrimination, 8 points fewer than in 2022.",
+      "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+      "quote": "56% of adults express support for policies aimed at protecting trans people from discrimination",
+      "group_reading": "86% of LGBTQ adults (January 2025)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "56% favor",
+      "question": "Favor or oppose policies protecting trans people from discrimination in jobs, housing and public spaces"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 Survey on Racism, Discrimination and Health, 65% of LGBT adults said they had faced at least one type of discrimination in daily life in the past year, against 40% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "About two-thirds (65%) of LGBT adults say they experienced at least one type of discrimination in their daily life",
+      "group_reading": "65%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "40%",
+      "question": "Experienced at least one type of discrimination in daily life in the past year"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most U.S. adults also favor such protections (56% in Pew's 2025 survey, and 72% for LGBTQ people generally in PRRI's 2025 American Values Atlas), so the gap is one of degree rather than of kind.",
+      "quote": "Most Americans support nondiscrimination protections for LGBTQ people (72%).",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "url": "https://prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas/"
+     },
+     {
+      "point": "Pew asked LGBTQ adults in January 2025 and all U.S. adults a month later, and the U.S. adult figure includes LGBTQ adults, so the two readings are not from one sample."
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need health care, including mental health care, from providers who treat them fairly and with respect.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of LGBT adults than of non-LGBT adults say a doctor or other health care provider treated them unfairly or with disrespect in the past three years.",
+    "value": "dignity in care",
+    "measured_by": "The share of LGBT adults reporting unfair or disrespectful treatment by a provider, and the share who needed mental health care but did not get it.",
+    "shared_with_most": false,
+    "prevalence": "33%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 33% of LGBT adults said a doctor or other health care provider had treated them unfairly or with disrespect in the past three years, against 15% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "are twice as likely as non-LGBT adults (33% v. 15%) to say they were treated unfairly or with disrespect",
+      "group_reading": "33%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "15%",
+      "question": "Treated unfairly or with disrespect by a doctor or other health care provider in the past three years"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 46% of LGBT adults said there was a time in the past three years when they thought they might need mental health services but did not get them, against 20% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "about half (46%) of LGBT adults say there was a time in the past three years",
+      "group_reading": "46%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "20%",
+      "question": "Needed mental health services in the past three years but did not get them"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey, 42% of transgender adults said they had been treated poorly by doctors, nurses or other health care professionals, against 24% of gay or lesbian adults and 16% of bisexual adults.",
+      "source_title": "The Experiences of LGBTQ Americans Today",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+      "quote": "Transgender adults are more likely than others to say they have been treated poorly by health care professionals",
+      "group_reading": "42% of transgender adults; 24% of gay or lesbian adults; 16% of bisexual adults",
+      "question": "Ever treated poorly by doctors, nurses or other health care professionals"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF's sample held only 521 LGBT adults, with a margin of error of plus or minus 7 points.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+     },
+     {
+      "point": "Poor treatment falls very unevenly inside the group: bisexual adults, the largest part of it, report it far less often than transgender adults (16% against 42% in Pew's 2025 survey).",
+      "source_title": "The Experiences of LGBTQ Americans Today",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need decisions about gender transition care for transgender minors left to families and doctors rather than banned by states.",
+    "rung": "safety",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A smaller share of LGBTQ adults than of U.S. adults favor making it illegal for health care professionals to give people under 18 medical care for a gender transition.",
+    "value": "family autonomy",
+    "measured_by": "The number of states banning such care for minors and the share of LGBTQ adults who oppose those bans.",
+    "shared_with_most": false,
+    "prevalence": "48%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey of LGBTQ adults, 28% favored making it illegal for health care professionals to give anyone under 18 medical care for a gender transition and 48% opposed it, including 75% of transgender adults.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+      "quote": "Make it illegal for health care professionals to provide someone younger than 18 with medical care for a gender transition",
+      "group_reading": "28% of LGBTQ adults favor; 48% oppose",
+      "question": "Favor or oppose making it illegal for health care professionals to provide someone younger than 18 with medical care for a gender transition"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's February 2025 survey of U.S. adults, 56% favored banning health care professionals from providing gender transition care to minors, up 10 points since 2022.",
+      "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+      "quote": "Ban health care professionals from providing care related to gender transitions for minors (56%)",
+      "group_reading": "28% of LGBTQ adults favor (January 2025)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "56% favor",
+      "question": "Favor or oppose banning gender transition care for minors"
+     },
+     {
+      "kind": "record",
+      "finding": "In United States v. Skrmetti, decided June 18, 2025, the Supreme Court upheld Tennessee's ban on puberty blockers and hormones for transgender minors, holding that the law needs only a rational basis.",
+      "source_title": "United States v. Skrmetti, No. 23-477, syllabus",
+      "publisher": "Supreme Court of the United States",
+      "year": "2025",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/23-477_2cp3.pdf",
+      "quote": "Tennessee's law prohibiting certain medical treatments for transgender minors is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review."
+     }
+    ],
+    "against": [
+     {
+      "point": "Fewer than half of LGBTQ adults (48%) oppose these bans and 23% neither favor nor oppose them, so firm opposition is concentrated among transgender adults rather than spread across the group.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+     },
+     {
+      "point": "The two Pew readings come from separate surveys a month apart, and the U.S. adult figure includes LGBTQ adults."
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need safety from violence, threats and harassment in public and at home.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of LGBT adults than of non-LGBT adults say they were threatened or harassed in the past year.",
+    "value": "physical safety",
+    "measured_by": "Rates of violent victimization, threats and harassment against LGBTQ adults compared with other adults.",
+    "shared_with_most": false,
+    "prevalence": "34%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 34% of LGBT adults said they had been threatened or harassed in the past year, against 12% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "being threatened or harassed (34% v. 12%)",
+      "group_reading": "34%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "12%",
+      "question": "Threatened or harassed in daily life in the past year"
+     },
+     {
+      "kind": "statistics",
+      "finding": "From 2017 to 2020, the National Crime Victimization Survey recorded 43.5 violent victimizations per 1,000 lesbian or gay persons age 16 or older, more than twice the rate of 19.0 for straight persons.",
+      "source_title": "Violent Victimization by Sexual Orientation and Gender Identity, 2017-2020",
+      "publisher": "Bureau of Justice Statistics",
+      "year": "2017-2020",
+      "url": "https://bjs.ojp.gov/library/publications/violent-victimization-sexual-orientation-and-gender-identity-2017-2020",
+      "quote": "The rate of violent victimization of lesbian or gay persons (43.5 victimizations per 1,000 persons age 16 or older)",
+      "group_reading": "43.5 per 1,000 lesbian or gay persons",
+      "comparison_group": "straight persons",
+      "comparison_reading": "19.0 per 1,000",
+      "question": "Rate of violent victimization per 1,000 persons age 16 or older"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 14% of LGBT adults reported frequent worry that someone in their family could be a victim of gun violence, against 6% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "the possibility of someone in their family being a victim of gun violence (14% v. 6%)",
+      "group_reading": "14%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "6%",
+      "question": "Frequent worry that a family member could be a victim of gun violence"
+     }
+    ],
+    "against": [
+     {
+      "point": "The federal victimization figures cover 2017 to 2020, and no newer federal edition was found."
+     },
+     {
+      "point": "Fear for safety differs widely inside the group: 70% of transgender adults have feared for their personal safety at some point, against 52% of gay or lesbian adults and 28% of bisexual adults (Pew, 2025).",
+      "quote": "70% of transgender adults say they have feared for their personal safety at some point.",
+      "source_title": "The Experiences of LGBTQ Americans Today",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need to be able to foster and adopt children without being turned away because of their sexual orientation or gender identity.",
+    "rung": "belonging",
+    "conflict": "family policy",
+    "status": "current",
+    "tie_claim": "A larger share of LGBT adults than of non-LGBT adults say possible discrimination over sexual orientation or gender identity is a major barrier to adopting a child.",
+    "value": "family",
+    "measured_by": "The shares of LGBT adults who consider fostering or adopting and who name discrimination as a barrier.",
+    "shared_with_most": false,
+    "prevalence": "36%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Gallup survey from March and April 2023, 36% of LGBT adults said possible discrimination over gender or sexual identity is a major barrier to adopting, against 10% of non-LGBT adults.",
+      "source_title": "Fear of Discrimination Deters LGBT Americans From Fostering",
+      "publisher": "Gallup",
+      "year": "2023",
+      "url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx",
+      "quote": "More than a third (36%) of LGBT Americans say possible gender or sexual identity discrimination is a major barrier to adopting",
+      "group_reading": "36%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "10%",
+      "question": "Is possible discrimination based on gender or sexual identity a major barrier to adopting?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 Gallup survey, 37% of LGBT adults had seriously considered fostering a child, against 23% of non-LGBT adults.",
+      "source_title": "Fear of Discrimination Deters LGBT Americans From Fostering",
+      "publisher": "Gallup",
+      "year": "2023",
+      "url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx",
+      "quote": "Thirty-seven percent of LGBT adults have seriously considered fostering a child",
+      "group_reading": "37%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "23%",
+      "question": "Ever seriously considered fostering a child"
+     }
+    ],
+    "against": [
+     {
+      "point": "Fewer than two in five LGBT adults name discrimination as a major barrier, and Gallup's 2023 sample combined its probability panel with about 1,500 opt-in respondents.",
+      "source_title": "Fear of Discrimination Deters LGBT Americans From Fostering",
+      "url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need public schools to remain free to teach about gender identity, including in the elementary grades.",
+    "rung": "belonging",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A smaller share of LGBTQ adults than of U.S. adults favor making it illegal for public school districts to teach about gender identity in elementary schools.",
+    "value": "inclusion",
+    "measured_by": "The share of LGBTQ adults who oppose limits on teaching about gender identity, and the number of states with such limits.",
+    "shared_with_most": false,
+    "prevalence": "62%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey of LGBTQ adults, 17% favored making it illegal for public school districts to teach about gender identity in elementary schools and 62% opposed it, including 79% of transgender adults.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+      "quote": "Make it illegal for public school districts to teach about gender identity in elementary schools",
+      "group_reading": "17% of LGBTQ adults favor; 62% oppose",
+      "question": "Favor or oppose making it illegal for public school districts to teach about gender identity in elementary schools"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's February 2025 survey of U.S. adults, 47% favored making it illegal for public school districts to teach about gender identity in elementary schools and 34% opposed it.",
+      "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+      "quote": "Make it illegal for public school districts to teach about gender identity in elementary schools",
+      "group_reading": "17% of LGBTQ adults favor (January 2025)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "47% favor; 34% oppose",
+      "question": "Favor or oppose making it illegal to teach about gender identity in elementary schools"
+     }
+    ],
+    "against": [
+     {
+      "point": "One in five LGBTQ adults (20%) neither favor nor oppose such laws, and no survey of LGBTQ parents of school-age children was found.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need the freedom to decide for themselves whether to continue a pregnancy.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of LGBT voters than of other voters say abortion should be legal in all cases.",
+    "value": "bodily autonomy",
+    "measured_by": "The share of LGBTQ adults who say abortion should be legal in all or most cases.",
+    "shared_with_most": false,
+    "prevalence": "59%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the NBC News exit poll of the 2024 election, 59% of LGBT voters said abortion should be legal in all cases, against 31% of non-LGBT voters.",
+      "source_title": "LGBT voters, a larger share of the electorate than ever, shift away from Trump",
+      "publisher": "NBC News",
+      "year": "2024",
+      "url": "https://www.nbcnews.com/news/amp/rcna178939",
+      "quote": "LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases.",
+      "group_reading": "59% of LGBT voters",
+      "comparison_group": "non-LGBT voters",
+      "comparison_reading": "31%",
+      "question": "Should abortion be legal in all cases?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The figure covers voters rather than all LGBTQ adults, and LGBT people are far more liberal than other adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so ideology may account for much of the gap.",
+      "quote": "about six in 10 (62.4%) identified as liberal compared to under three in 10 (29.0%) non-LGBT respondents",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need steady work and enough income to cover their basic needs without being treated unfairly by employers.",
+    "rung": "physiological",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of LGBT adults than of non-LGBT adults report frequent worry about work or employment.",
+    "value": "economic security",
+    "measured_by": "The shares of LGBT adults who worry about work and about meeting basic needs, and who report unfair treatment in hiring, pay or promotion.",
+    "shared_with_most": false,
+    "prevalence": "45%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 45% of LGBT adults reported frequent worry about work or employment, against 17% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "related to work or employment (45% v. 17%)",
+      "group_reading": "45%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "17%",
+      "question": "Frequent worry about work or employment"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 KFF survey, 30% of LGBT adults reported frequent worry about providing for their family's basic needs, against 14% of non-LGBT adults.",
+      "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+      "quote": "providing for their family's basic needs (30% v. 14%)",
+      "group_reading": "30%",
+      "comparison_group": "non-LGBT adults",
+      "comparison_reading": "14%",
+      "question": "Frequent worry about providing for the family's basic needs"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey, 19% of LGBTQ adults said an employer had treated them unfairly in hiring, pay or promotion.",
+      "source_title": "Personal experiences with acceptance and discrimination",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/personal-experiences-with-acceptance-and-discrimination/",
+      "quote": "Been treated unfairly by an employer in hiring, pay or promotion (19%)",
+      "group_reading": "19%",
+      "question": "Ever treated unfairly by an employer in hiring, pay or promotion"
+     }
+    ],
+    "against": [
+     {
+      "point": "LGBTQ adults are much younger than other adults (a median age of 34 against 47), and the KFF figures are not adjusted for age.",
+      "quote": "The median age of LGBTQ adults is 34, versus 47 for all U.S. adults.",
+      "source_title": "The Experiences of LGBTQ Americans Today",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+     },
+     {
+      "point": "Federal law already bars firing workers for being gay or transgender, since the Supreme Court's 2020 Bostock ruling, so part of this need is met in law.",
+      "quote": "the Court held that an employer who fires an employee for being gay or transgender violates Title VII's prohibition on discharging an individual \"because of\" their sex.",
+      "source_title": "United States v. Skrmetti, No. 23-477, syllabus",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/23-477_2cp3.pdf"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need to be open in public about who they are and whom they love without fear.",
+    "rung": "belonging",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "tie_claim": "A larger share of LGBTQ adults than of non-LGBTQ adults have taken part in Pride Month events.",
+    "value": "visibility",
+    "measured_by": "The shares of LGBTQ adults who avoid showing affection or mentioning a partner in public, and who take part in Pride events.",
+    "shared_with_most": false,
+    "prevalence": "57%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2025 surveys, 66% of LGBTQ adults said they had taken part in Pride Month events at least once, against 16% of non-LGBTQ adults.",
+      "source_title": "About two-thirds of LGBTQ adults have participated in Pride Month events",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/",
+      "quote": "66% of LGBTQ adults say they have participated in LGBTQ-related events during Pride Month at least once in their lives.",
+      "group_reading": "66%",
+      "comparison_group": "non-LGBTQ adults",
+      "comparison_reading": "16%",
+      "question": "Ever participated in LGBTQ-related events during Pride Month"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey, 57% of LGBTQ adults said they avoid showing affection to a spouse or partner in public where they live at least sometimes.",
+      "source_title": "Personal experiences with acceptance and discrimination",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/personal-experiences-with-acceptance-and-discrimination/",
+      "quote": "57% say they avoid showing affection to their spouse or partner in public where they live at least sometimes.",
+      "group_reading": "57%",
+      "question": "How often do you avoid showing affection to your spouse or partner in public where you live?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pride participation is lower among bisexual adults (57%) than among gay or lesbian adults (77%), and the comparison figure comes from a separate Pew survey a month later.",
+      "source_title": "About two-thirds of LGBTQ adults have participated in Pride Month events",
+      "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/"
+     },
+     {
+      "point": "Many LGBTQ adults are not open even with relatives: 32% say no one in their extended family knows, including 47% of bisexual adults, so public openness is not what every member seeks.",
+      "quote": "32% of LGBTQ adults say no one in their extended family knows",
+      "source_title": "The Experiences of LGBTQ Americans Today",
+      "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need a vote and a voice in the elections that set the laws they live under.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "About the same share of LGBT Gen Z adults as of non-LGBT Gen Z adults say they will definitely or likely vote in the 2026 midterm elections.",
+    "value": "self-government",
+    "measured_by": "Turnout of LGBTQ adults compared with other adults.",
+    "shared_with_most": true,
+    "prevalence": "73.6%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Williams Institute survey of Gen Z adults in July 2026, 73.6% of LGBT respondents and 73.6% of non-LGBT respondents said they would definitely or likely vote in the 2026 midterms.",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "publisher": "Williams Institute, UCLA School of Law",
+      "year": "2026",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/",
+      "quote": "Nearly three-quarters (73.6%) of LGBT and non-LGBT Gen Z respondents reported that they will definitely or likely vote",
+      "group_reading": "73.6% of LGBT Gen Z respondents",
+      "comparison_group": "non-LGBT Gen Z respondents",
+      "comparison_reading": "73.6%",
+      "question": "Will you vote in the 2026 midterm elections?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the NBC News exit poll, LGBT voters made up 8% of the 2024 electorate, the highest share on record.",
+      "source_title": "LGBT voters, a larger share of the electorate than ever, shift away from Trump",
+      "publisher": "NBC News",
+      "year": "2024",
+      "url": "https://www.nbcnews.com/news/amp/rcna178939",
+      "quote": "According to the exit poll, 8% of American voters identified as LGBT in 2024.",
+      "group_reading": "8% of voters",
+      "question": "Share of voters identifying as LGBT"
+     }
+    ],
+    "against": [
+     {
+      "point": "The survey covers Gen Z adults only and its report does not state the sample size; no turnout figure for LGBTQ adults of all ages was found.",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need the cost of everyday goods to stay within what they can afford.",
+    "rung": "physiological",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of LGBT Gen Z adults as of non-LGBT Gen Z adults call rising prices an urgent crisis or a serious issue.",
+    "value": "affordability",
+    "measured_by": "The share of LGBTQ adults who rate rising prices a serious issue, compared with other adults.",
+    "shared_with_most": true,
+    "prevalence": "92.4%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Williams Institute survey of Gen Z adults in July 2026, 92.4% of LGBT respondents called rising prices an urgent crisis or a serious issue.",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "publisher": "Williams Institute, UCLA School of Law",
+      "year": "2026",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/",
+      "quote": "Over 90% of LGBT respondents said that rising prices (92.4%)",
+      "group_reading": "92.4% of LGBT Gen Z respondents",
+      "comparison_group": "non-LGBT Gen Z respondents",
+      "comparison_reading": "85.9%",
+      "question": "Is rising prices an urgent crisis or a serious issue?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2026 Williams Institute survey, 85.9% of non-LGBT Gen Z respondents called rising prices an urgent crisis or a serious issue, and 85.8% said the same of the cost of housing.",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "publisher": "Williams Institute, UCLA School of Law",
+      "year": "2026",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/",
+      "quote": "85.9% for rising prices, 85.8% for the cost of housing, and 78.4% for access to affordable healthcare.",
+      "comparison_group": "non-LGBT Gen Z respondents",
+      "comparison_reading": "85.9% for rising prices",
+      "question": "Is rising prices an urgent crisis or a serious issue?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap is 6.5 points (92.4% against 85.9%), a little wider than the 5 points usually counted as the same, and the survey covers Gen Z adults only.",
+      "source_title": "Gen Z and the 2026 Midterm Elections",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need the right of same-sex couples to marry, and the standing of marriages already made, to stay secure in every state.",
+    "rung": "belonging",
+    "conflict": "LGBTQ rights and gender",
+    "status": "likely",
+    "scenario": "If the Supreme Court overturns Obergefell v. Hodges, states whose laws or constitutions still ban same-sex marriage could stop marrying same-sex couples.",
+    "reasoning": "About 433,000 married same-sex couples live in states whose laws or constitutions still ban marriage equality, and the 2022 Respect for Marriage Act bars states from denying recognition to another state's marriages on the basis of the couple's sex. Couples in those states would then depend on marrying elsewhere and on that recognition.",
+    "would_confirm": "A state refusing marriage licenses to same-sex couples, followed by more same-sex couples from that state marrying elsewhere or seeking second-parent adoptions.",
+    "tie_claim": "A larger share of married same-sex couples than of U.S. adults are concerned that the Supreme Court will overturn Obergefell v. Hodges.",
+    "value": "family security",
+    "measured_by": "The share of married same-sex couples concerned about losing marriage rights, and any state that stops issuing licenses to same-sex couples.",
+    "shared_with_most": false,
+    "prevalence": "79.3%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Williams Institute survey of 484 married LGBTQ+ people published in June 2024, 79.3% said they were very or somewhat concerned that Obergefell v. Hodges would be overturned.",
+      "source_title": "Marriage Equality in 2024",
+      "publisher": "Williams Institute, UCLA School of Law",
+      "year": "2024",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/marriage-equality-in-2024",
+      "quote": "Almost 80% (79.3%) of married same-sex couples said they were very (40.9%) or somewhat (38.4%) concerned",
+      "group_reading": "79.3% of married same-sex couples surveyed",
+      "question": "How concerned are you that Obergefell v. Hodges will be overturned?"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The Williams Institute estimated in June 2025 that about 433,000 married same-sex couples and 305,000 unmarried same-sex couples live in states with laws or constitutional amendments that ban marriage equality.",
+      "source_title": "Same-sex marriage data media alert",
+      "publisher": "Williams Institute, UCLA School of Law",
+      "year": "2025",
+      "url": "https://williamsinstitute.law.ucla.edu/press/ss-marriage-data-media-alert/",
+      "quote": "about 433,000 married couples and 305,000 unmarried couples",
+      "group_reading": "433,000 married same-sex couples"
+     },
+     {
+      "kind": "record",
+      "finding": "The Respect for Marriage Act, approved December 13, 2022, bars anyone acting under state law from denying full faith and credit to another state's marriage on the basis of the couple's sex, race, ethnicity or national origin.",
+      "source_title": "Public Law 117-228, Respect for Marriage Act",
+      "publisher": "U.S. Government Publishing Office",
+      "year": "2022",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm",
+      "quote": "full faith and credit to any public act, record, or judicial proceeding of any other State"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey was found that asks U.S. adults the same question, so the gap in concern is assumed rather than measured."
+     },
+     {
+      "point": "Only about one-fourth of the married people surveyed had taken steps to protect themselves, far fewer than the 79.3% who said they were concerned.",
+      "quote": "About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged.",
+      "source_title": "Marriage Equality in 2024",
+      "url": "https://williamsinstitute.law.ucla.edu/publications/marriage-equality-in-2024"
+     }
+    ]
+   },
+   {
+    "need": "LGBTQ adults need medical care for gender transition to remain available to transgender adults, including through health insurance.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If states or federal health programs extend limits on gender transition care from minors to adults, transgender adults who now receive that care could lose access to it.",
+    "reasoning": "The Supreme Court held in 2025 that Tennessee's ban on such care for minors needs only a rational basis. LGBTQ adults already favor requiring insurers to cover this care at nearly three times the rate of U.S. adults (61% against 22%), and 87% of transgender adults favor it.",
+    "would_confirm": "A state or federal rule limiting gender transition care for adults, followed by transgender adults reporting lost or delayed care.",
+    "tie_claim": "A larger share of LGBTQ adults than of U.S. adults favor requiring health insurance companies to cover medical care for gender transitions.",
+    "value": "access to care",
+    "measured_by": "The share of transgender adults able to get and pay for gender transition care, and the number of states limiting it for adults.",
+    "shared_with_most": false,
+    "prevalence": "61%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's January 2025 survey, 61% of LGBTQ adults favored requiring health insurance companies to cover medical care for gender transitions, including 87% of transgender adults.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+      "quote": "Require health insurance companies to cover medical care for gender transitions",
+      "group_reading": "61% of LGBTQ adults favor; 87% of transgender adults favor",
+      "question": "Favor or oppose requiring health insurance companies to cover medical care for gender transitions"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's February 2025 survey of U.S. adults, 22% favored requiring health insurance companies to cover medical care for gender transitions and 53% opposed it.",
+      "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+      "quote": "policies requiring health insurance companies to cover medical care for gender transitions (53% vs. 22%)",
+      "group_reading": "61% of LGBTQ adults favor (January 2025)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "22% favor; 53% oppose",
+      "question": "Favor or oppose requiring insurers to cover gender transition care"
+     },
+     {
+      "kind": "record",
+      "finding": "In United States v. Skrmetti, decided June 18, 2025, the Supreme Court held that Tennessee's ban on certain medical treatments for transgender minors is not subject to heightened scrutiny.",
+      "source_title": "United States v. Skrmetti, No. 23-477, syllabus",
+      "publisher": "Supreme Court of the United States",
+      "year": "2025",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/23-477_2cp3.pdf",
+      "quote": "Tennessee's law prohibiting certain medical treatments for transgender minors is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review."
+     }
+    ],
+    "against": [
+     {
+      "point": "Gay or lesbian adults (60%) and bisexual adults (56%) favor coverage far less than transgender adults (87%), and 25% of LGBTQ adults neither favor nor oppose it, so the need is held most strongly by a small part of the group.",
+      "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+     },
+     {
+      "point": "No survey of transgender adults' own access to this care after 2025 was found, and the Skrmetti ruling concerned minors only."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many LGBTQ adults hold that the Trump administration's policies in its second term will harm transgender people.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey of 3,959 LGBTQ adults, 78% expected the new Trump administration's policies to have a negative impact on transgender people, and 71% expected a negative impact on gay, lesbian or bisexual people.",
+     "source_title": "Most LGBTQ adults expect Trump's policies to affect gay, lesbian, bisexual and trans people negatively",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/02/26/most-lgbtq-adults-expect-trumps-policies-to-affect-gay-lesbian-bisexual-and-trans-people-negatively/",
+     "quote": "78% of lesbian, gay, bisexual, transgender and queer adults in the United States say they expect the administration's policies to have a negative impact on people who are transgender.",
+     "group_reading": "78%",
+     "question": "What impact will the Trump administration's LGBTQ-related policies have on transgender people?"
+    },
+    "rejected_by": "Most LGBTQ Republicans: only 35% of them expected a negative impact on transgender people."
+   },
+   {
+    "story": "Many LGBTQ adults hold that the Republican Party is unfriendly toward gay, lesbian and bisexual people.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 71% of LGBTQ adults said the Republican Party is unfriendly toward gay, lesbian or bisexual people and 5% said it is friendly; 77% said it is unfriendly toward transgender people.",
+     "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+     "quote": "Do you feel each of the following is generally friendly, neutral, or unfriendly toward people who are gay, lesbian, or bisexual?",
+     "group_reading": "71% say unfriendly",
+     "question": "Is the Republican Party friendly, neutral or unfriendly toward gay, lesbian or bisexual people?"
+    },
+    "rejected_by": "Not asked of other adults in the same survey."
+   },
+   {
+    "story": "Many LGBTQ adults hold that the Supreme Court's 2015 Obergefell ruling made Americans more accepting of same-sex couples.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, two-thirds of LGBTQ adults said the Obergefell decision made people more accepting of same-sex couples, including 70% of LGBTQ Democrats and 55% of LGBTQ Republicans.",
+     "source_title": "The Experiences of LGBTQ Americans Today",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+     "quote": "Two-thirds of LGBTQ adults say the Obergefell decision made people more accepting of same-sex couples.",
+     "group_reading": "About two-thirds",
+     "question": "Did the Obergefell decision make people more or less accepting of same-sex couples?"
+    },
+    "rejected_by": "A minority of LGBTQ adults: 24% say the ruling made no difference and 9% say it made people less accepting."
+   },
+   {
+    "story": "Many LGBTQ adults hold that American society accepts gay and lesbian people far more than it accepts transgender people.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 61% of LGBTQ adults said there is at least a fair amount of social acceptance for gay or lesbian people, against 52% for bisexual people and 13% for transgender people.",
+     "source_title": "The Experiences of LGBTQ Americans Today",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+     "quote": "61% of LGBTQ adults say there's at least a fair amount of acceptance for people who are gay or lesbian.",
+     "group_reading": "61% for gay or lesbian people; 13% for transgender people",
+     "question": "How much social acceptance is there in the U.S. for each group?"
+    },
+    "rejected_by": "Not measured among other adults in the same survey."
+   },
+   {
+    "story": "Many LGBTQ adults hold that companies promote Pride Month mainly to serve their business interests.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 68% of LGBTQ adults said all or most companies that promote Pride are motivated by business interests, and 16% said it reflects a genuine desire to celebrate LGBTQ people.",
+     "source_title": "About two-thirds of LGBTQ adults have participated in Pride Month events",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/",
+     "quote": "68% say all or most companies that promote Pride are motivated to do so by business interests.",
+     "group_reading": "68%",
+     "comparison_group": "non-LGBTQ adults",
+     "comparison_reading": "54% say companies do it mainly to help their business",
+     "question": "Why do companies promote Pride?"
+    },
+    "rejected_by": "Few in either group; non-LGBTQ adults hold a similar view, with 54% saying companies do it mainly to help their business."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Civil law on marriage, sex and gender should not rest on religious teaching.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2025 American Values Atlas, 51% of LGBTQ Americans were religiously unaffiliated, against 27% of all Americans, and 18% were white Christians, against 40% of all Americans.",
+     "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+     "quote": "Over half of LGBTQ Americans identify as religiously unaffiliated (51%)",
+     "group_reading": "51% religiously unaffiliated",
+     "comparison_group": "all Americans",
+     "comparison_reading": "27%",
+     "question": "Religious affiliation"
+    },
+    "weighed_less_by": "White Christian Americans, who are 40% of all Americans but 18% of LGBTQ Americans; the weight of the argument is inferred from affiliation, not measured directly."
+   },
+   {
+    "premise": "Firsthand experience of discrimination shows that legal protections for LGBTQ people are still needed.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's 2023 survey, 65% of LGBT adults reported at least one type of discrimination in daily life in the past year, against 40% of non-LGBT adults, and 34% had been threatened or harassed, against 12%.",
+     "source_title": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+     "quote": "About two-thirds (65%) of LGBT adults say they experienced at least one type of discrimination in their daily life",
+     "group_reading": "65%",
+     "comparison_group": "non-LGBT adults",
+     "comparison_reading": "40%",
+     "question": "Experienced discrimination in daily life in the past year"
+    },
+    "weighed_less_by": "Non-LGBT adults, fewer of whom report discrimination themselves; their support for protections for transgender people is 56% against 86% among LGBTQ adults (Pew, 2025)."
+   },
+   {
+    "premise": "Seeing openly LGBTQ politicians, public figures and characters makes the public more accepting of LGBTQ people.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 60% of LGBTQ adults said more openly LGBTQ politicians or public officials would do a great deal or a fair amount to increase acceptance, including 66% of LGBTQ Democrats and 35% of LGBTQ Republicans.",
+     "source_title": "Social acceptance for gay, lesbian, bisexual, nonbinary and transgender people",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/social-acceptance-for-gay-lesbian-bisexual-nonbinary-and-transgender-people/",
+     "quote": "Having more openly LGBTQ politicians or public officials (60%)",
+     "group_reading": "60%",
+     "question": "How much would more openly LGBTQ politicians or public officials do to increase acceptance?"
+    },
+    "weighed_less_by": "LGBTQ Republicans (35%, against 66% of LGBTQ Democrats); the question was not asked of other adults."
+   },
+   {
+    "premise": "Religious leaders who speak up for LGBTQ people can change how the public treats them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 61% of LGBTQ adults said more religious leaders expressing support for LGBTQ people would do a great deal or a fair amount to increase acceptance, including 68% of LGBTQ Democrats and 34% of LGBTQ Republicans.",
+     "source_title": "Social acceptance for gay, lesbian, bisexual, nonbinary and transgender people",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/social-acceptance-for-gay-lesbian-bisexual-nonbinary-and-transgender-people/",
+     "quote": "More religious leaders expressing support for LGBTQ people (61%)",
+     "group_reading": "61%",
+     "question": "How much would more religious leaders expressing support do to increase acceptance?"
+    },
+    "weighed_less_by": "LGBTQ Republicans (34%, against 68% of LGBTQ Democrats); the question was not asked of other adults."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Health insurance companies should be required to cover medical care for gender transitions.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center's January 2025 survey found 61% of LGBTQ adults in favor of requiring insurers to cover gender transition care; its February 2025 survey of U.S. adults, asking the same question, found 22% in favor and 53% opposed.",
+     "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+     "quote": "Require health insurance companies to cover medical care for gender transitions",
+     "group_reading": "61% favor",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "22% favor",
+     "question": "Favor or oppose requiring health insurance companies to cover medical care for gender transitions"
+    }
+   },
+   {
+    "conclusion": "Health care professionals should be barred from giving people under 18 medical care for a gender transition.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center's January 2025 survey found 28% of LGBTQ adults in favor of such a ban and 48% opposed; its February 2025 survey of U.S. adults found 56% in favor.",
+     "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+     "quote": "Make it illegal for health care professionals to provide someone younger than 18 with medical care for a gender transition",
+     "group_reading": "28% favor",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "56% favor",
+     "question": "Favor or oppose making such care for minors illegal"
+    }
+   },
+   {
+    "conclusion": "Transgender athletes should be required to compete on teams that match their sex at birth.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center's January 2025 survey found 29% of LGBTQ adults in favor of this requirement; its February 2025 survey of U.S. adults found 66% in favor.",
+     "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+     "quote": "Require trans athletes to compete on teams that match their sex assigned at birth (66%)",
+     "group_reading": "29% of LGBTQ adults favor (January 2025)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "66% favor",
+     "question": "Favor or oppose requiring transgender athletes to compete on teams matching their sex assigned at birth"
+    }
+   },
+   {
+    "conclusion": "Transgender people should be required to use public bathrooms that match their sex at birth.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center's January 2025 survey found 14% of LGBTQ adults in favor and 64% opposed; its February 2025 survey of U.S. adults found 49% in favor and 26% opposed.",
+     "source_title": "Americans have grown more supportive of restrictions for trans people in recent years",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/",
+     "quote": "trans people to use public bathrooms that match their sex at birth",
+     "group_reading": "14% of LGBTQ adults favor; 64% oppose (January 2025)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "49% favor; 26% oppose",
+     "question": "Favor or oppose requiring transgender people to use public bathrooms matching their sex at birth"
+    }
+   },
+   {
+    "conclusion": "Public school districts should be barred from teaching about gender identity in elementary schools.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center's January 2025 survey found 62% of LGBTQ adults opposed to such a ban and 17% in favor; its February 2025 survey of U.S. adults found 34% opposed and 47% in favor.",
+     "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+     "quote": "Make it illegal for public school districts to teach about gender identity in elementary schools",
+     "group_reading": "62% oppose",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "34% oppose",
+     "question": "Favor or oppose making it illegal to teach about gender identity in elementary schools"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all cases.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the NBC News exit poll of the 2024 election, 59% of LGBT voters said abortion should be legal in all cases, against 31% of non-LGBT voters.",
+     "source_title": "LGBT voters, a larger share of the electorate than ever, shift away from Trump",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/news/amp/rcna178939",
+     "quote": "LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases.",
+     "group_reading": "59% of LGBT voters",
+     "comparison_group": "non-LGBT voters",
+     "comparison_reading": "31%",
+     "question": "Should abortion be legal in all cases?"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "LGBT voters backed Kamala Harris over Donald Trump by 86% to 12% in the 2024 presidential election, by the NBC News exit poll.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the NBC News exit poll, Harris led Trump 86% to 12% among LGBT voters, against Trump's 27% of the LGBT vote in 2020.",
+     "source_title": "LGBT voters, a larger share of the electorate than ever, shift away from Trump",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/news/amp/rcna178939",
+     "quote": "Harris led President-elect Trump 86% to 12% among LGBT voters, the poll found.",
+     "group_reading": "86% Harris; 12% Trump",
+     "question": "Vote for president, 2024"
+    },
+    "predicts": [
+     0,
+     2,
+     5,
+     6,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "LGBT voters made up 8% of the 2024 electorate, the highest share on record, by the NBC News exit poll.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the NBC News exit poll, 8% of voters identified as LGBT in 2024, double the 4% of 2008.",
+     "source_title": "LGBT voters, a larger share of the electorate than ever, shift away from Trump",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/news/amp/rcna178939",
+     "quote": "According to the exit poll, 8% of American voters identified as LGBT in 2024.",
+     "group_reading": "8% of voters"
+    },
+    "predicts": [
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Two-thirds of LGBTQ adults (66%) have taken part in Pride Month events at least once, against 16% of non-LGBTQ adults (Pew, 2025).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew Research Center found that 66% of LGBTQ adults had taken part in Pride Month events at least once, 49% more than once, against 16% of non-LGBTQ adults.",
+     "source_title": "About two-thirds of LGBTQ adults have participated in Pride Month events",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/",
+     "quote": "Still, 16% of non-LGBTQ adults say they have participated, including 9% who say they've done this more than once.",
+     "group_reading": "66%",
+     "comparison_group": "non-LGBTQ adults",
+     "comparison_reading": "16%"
+    },
+    "predicts": [
+     8
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Same-sex couples have married in large numbers since the 2015 Obergefell ruling: about 823,000 married same-sex couples by the Williams Institute's 2025 estimate.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The Williams Institute estimated in June 2025 that there are about 823,000 married same-sex couples in the U.S., more than double the number in 2014, and that 59% of cohabiting same-sex couples are married.",
+     "source_title": "Same-sex marriage data media alert",
+     "publisher": "Williams Institute, UCLA School of Law",
+     "year": "2025",
+     "url": "https://williamsinstitute.law.ucla.edu/press/ss-marriage-data-media-alert/",
+     "quote": "There are an estimated 823,000 married same-sex couples in the U.S., more than double the number of married couples in 2014",
+     "group_reading": "823,000 married same-sex couples"
+    },
+    "predicts": [
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "About one-fourth of married LGBTQ+ people in a Williams Institute survey published in June 2024 had taken steps, such as second-parent adoptions, out of concern that marriage equality might be challenged.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a Williams Institute survey of 484 married LGBTQ+ people, about one-fourth had pursued actions such as second-parent adoptions or speeding up marriage or parenting plans because they feared marriage equality might be challenged.",
+     "source_title": "Marriage Equality in 2024",
+     "publisher": "Williams Institute, UCLA School of Law",
+     "year": "2024",
+     "url": "https://williamsinstitute.law.ucla.edu/publications/marriage-equality-in-2024",
+     "quote": "About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged.",
+     "group_reading": "About one-fourth of married LGBTQ+ respondents"
+    },
+    "predicts": [
+     11,
+     4
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Transgender adults oppose bans on gender transition care for minors far more than other LGBTQ adults do: in Pew's January 2025 survey, 75% of transgender adults opposed such bans, against 47% of gay or lesbian adults and 42% of bisexual adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 75% of transgender adults opposed making gender transition care for minors illegal, against 47% of gay or lesbian adults and 42% of bisexual adults; on requiring transgender athletes to compete by sex at birth, 31% of gay or lesbian and of bisexual adults were in favor, against 10% of transgender adults.",
+     "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+     "quote": "Make it illegal for health care professionals to provide someone younger than 18 with medical care for a gender transition",
+     "group_reading": "75% of transgender adults oppose",
+     "comparison_group": "gay or lesbian adults; bisexual adults",
+     "comparison_reading": "47%; 42% oppose"
+    }
+   },
+   {
+    "split": "Bisexual adults, more than half of LGBTQ adults and mostly women, are much less often out than gay or lesbian adults: 47% say no one in their extended family knows, against 13% of gay or lesbian adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 32% of LGBTQ adults said no one in their extended family knows their identity, including 47% of bisexual adults, 26% of transgender adults and 13% of gay or lesbian adults.",
+     "source_title": "The Experiences of LGBTQ Americans Today",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+     "quote": "32% of LGBTQ adults say no one in their extended family knows",
+     "group_reading": "47% of bisexual adults",
+     "comparison_group": "gay or lesbian adults",
+     "comparison_reading": "13%"
+    }
+   },
+   {
+    "split": "Eight in ten LGBTQ adults are Democrats or lean Democratic and 16% are Republicans or lean Republican, and LGBTQ Republicans expected far less harm from the Trump administration than LGBTQ Democrats did.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's January 2025 survey, 88% of LGBTQ Democrats expected the Trump administration's policies to hurt transgender people, against 35% of LGBTQ Republicans; 83% and 17% expected harm to gay, lesbian or bisexual people.",
+     "source_title": "Most LGBTQ adults expect Trump's policies to affect gay, lesbian, bisexual and trans people negatively",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/short-reads/2025/02/26/most-lgbtq-adults-expect-trumps-policies-to-affect-gay-lesbian-bisexual-and-trans-people-negatively/",
+     "quote": "Eight-in-ten LGBTQ adults identify with or lean toward the Democratic Party, while 16% are Republican or lean Republican.",
+     "group_reading": "88% of LGBTQ Democrats expect harm to transgender people",
+     "comparison_group": "LGBTQ Republicans",
+     "comparison_reading": "35%"
+    }
+   },
+   {
+    "split": "LGBTQ identity is concentrated among young adults: 23% of adults under 30 identify as LGBTQ+, against 3% or less of adults 50 and older.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's 2025 interviews found that 23% of adults under 30 identify as LGBTQ+, against 10% of those 30 to 49 and 3% or less of those 50 and older.",
+     "source_title": "LGBTQ+ Identification Holds at 9% in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/702206/lgbtq-identification-holds.aspx",
+     "quote": "23% of adults under age 30 identify as LGBTQ+",
+     "group_reading": "23% of adults under 30",
+     "comparison_group": "adults 50 and older",
+     "comparison_reading": "3% or less"
+    }
+   },
+   {
+    "split": "About half of LGBTQ Americans are religiously unaffiliated, while the other half belong to Christian or other faiths.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2025 American Values Atlas, 51% of LGBTQ Americans were religiously unaffiliated, 18% were white Christians and 12% belonged to non-Christian faiths.",
+     "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+     "quote": "Over half of LGBTQ Americans identify as religiously unaffiliated (51%)",
+     "group_reading": "51% unaffiliated",
+     "comparison_group": "all Americans",
+     "comparison_reading": "27% unaffiliated"
+    }
+   }
+  ],
+  "not_found": [
+   "No 2025 KFF survey of LGBT adults was found; KFF's latest comparison of LGBT and non-LGBT adults was fielded in 2023.",
+   "AP VoteCast's 2024 results for LGBT voters could not be opened; the vote figures given come from the NBC News exit poll.",
+   "No survey was found that asks LGBTQ adults and other adults the same question about support for same-sex marriage, or about worry that it will be overturned.",
+   "No federal figures on violent victimization by sexual orientation or gender identity newer than 2017 to 2020 were found.",
+   "No survey of LGBTQ adults' views on religious exemptions for businesses after the 2023 303 Creative ruling was found.",
+   "No figure for the actual turnout of LGBTQ adults of all ages was found.",
+   "No survey comparing housing discrimination against LGBTQ adults and other adults was found.",
+   "No survey of LGBTQ parents of school-age children on school policies was found.",
+   "No survey of transgender adults' own access to gender transition care after the 2025 Skrmetti ruling was found.",
+   "GLAAD's own description of its mission could not be opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "The Gallup article, published February 16, 2026, gives 9% for 2025 from telephone interviews with 13,454 adults, 832 of them LGBTQ+ (margin plus or minus 4 points). It calls the figure \"essentially unchanged from last year\" and does not give a number for 2024. The 6.9% federal survey figure in the 'what' line does not appear on this page and was not checked; the finding itself does not use it."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew topline TRANSGEND6a, January 8-19, 2025, N=3,959: 69% strongly favor plus 17% favor makes 86% of all LGBTQ adults. Transgender adults: 84% plus 6% makes 90%. The item wording matches the quote."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The Pew short read surveyed 5,097 adults from February 10 to 17, 2025: \"56% of adults express support for policies aimed at protecting trans people from discrimination,\" down 8 points since 2022. The battery is the same one asked in the January LGBTQ survey. The U.S. adults sample includes LGBTQ adults."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "corrected",
+    "note": "The figures are right, but KFF's measure is discrimination experienced \"at least a few times in the past year\", which is narrower than \"in the past year\". The survey ran June 6 to August 14, 2023.",
+    "finding": "In KFF's 2023 Survey on Racism, Discrimination and Health, 65% of LGBT adults said they had experienced at least one type of discrimination in their daily life at least a few times in the past year, against 40% of non-LGBT adults.",
+    "group_reading": "65% of LGBT adults",
+    "comparison_reading": "40% of non-LGBT adults",
+    "quote": "About two-thirds (65%) of LGBT adults say they experienced at least one type of discrimination in their daily life at least a few times in the past year",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "PRRI's 2025 American Values Atlas says \"Most Americans support nondiscrimination protections for LGBTQ people (72%)\" and that support \"declined to 72% in 2025\". The 56% is confirmed on Pew's February 2025 short read. The 'degree rather than kind' clause is reasoning, not a fact to check."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "corrected",
+    "note": "KFF's base is adults who used health care in the past three years, not all LGBT adults. The question also counted unfair treatment \"for any reason\", not only because of sexual orientation or gender identity. Both details matter to the tie.",
+    "finding": "In KFF's 2023 survey, among adults who had used health care in the past three years, 33% of LGBT adults said a doctor or health care provider had treated them unfairly or with disrespect for any reason in that time, against 15% of non-LGBT adults.",
+    "group_reading": "33% of LGBT adults who used health care in the past three years",
+    "comparison_reading": "15% of non-LGBT adults who used health care in the past three years",
+    "quote": "LGBT adults who have used health care in the past three years are twice as likely as non-LGBT adults (33% v. 15%) to say they were treated unfairly or with disrespect by a doctor or health care provider for any reason in the past three years",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The quote appears word for word, with the rest of the sentence: \"when they thought they might need mental health services but didn't get them\", against \"more than twice the share of non-LGBT adults who say so (20%)\". The page also reports a separate 46% who received mental health services. That is a different measure, and the finding does not confuse the two."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "The Pew page, from a survey of 3,959 LGBTQ adults from January 8 to 19, 2025, says: \"Transgender adults are more likely than others to say they have been treated poorly by health care professionals (42% vs. 24% of gay or lesbian adults and 16% of bisexual adults).\" The figures compare subgroups within the LGBTQ group, not the group with outsiders."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "KFF's methodology table lists 521 unweighted LGBT adults with a margin of sampling error of plus or minus 7 percentage points. The margin for the overall sample is plus or minus 2."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Pew gives 42% of transgender adults against 16% of bisexual adults. The Pew page does not say bisexual adults are the largest part, but the topline from the same survey does: 50% of the LGBTQ sample is bisexual and not transgender, and 55% say they are bisexual."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew topline TRANSGEND6f, all LGBTQ adults: 16% strongly favor plus 12% favor makes 28%. Opposition is 17% plus 31%, which makes 48%, and 23% neither favor nor oppose. Transgender adults: 14% plus 61% makes 75% opposed. The wording matches the quote."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The Pew short read (5,097 adults, February 10 to 17, 2025) lists \"Ban health care professionals from providing care related to gender transitions for minors (56%)\" and says support is up 10 points since 2022."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "The slip opinion syllabus for No. 23-477 says \"Decided June 18, 2025\". Held: Tennessee's law \"is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review.\" SB1 bars puberty blockers or hormones for minors when the purpose is gender transition. It still allows them for other medical uses."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The topline gives 48% opposed and 23% neither. The 'concentrated among transgender adults' clause is the researcher's inference, and a weak one. Strong opposition is 30% among gay or lesbian adults and 25% among bisexual adults, against 61% among transgender adults. Since transgender adults are only 9% of the sample, most strong opponents are not transgender."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "corrected",
+    "note": "The figures are right, but KFF counts people who experienced this \"at least a few times in the past year\", which is narrower than 'in the past year'.",
+    "finding": "In KFF's 2023 survey, 34% of LGBT adults said they had been threatened or harassed at least a few times in the past year, against 12% of non-LGBT adults.",
+    "group_reading": "34% of LGBT adults",
+    "comparison_reading": "12% of non-LGBT adults",
+    "quote": "being threatened or harassed (34% v. 12%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "BJS: \"The rate of violent victimization of lesbian or gay persons (43.5 victimizations per 1,000 persons age 16 or older)\" was more than two times the rate for straight persons (19.0 per 1,000), over the 4-year period from 2017 to 2020."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "KFF gives 14% against 6%. 'Frequent' means worry or stress \"every day\" or \"almost every day\" in the past 30 days."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Pew, survey of January 2025: \"70% of transgender adults say they have feared for their personal safety at some point.\" It gives 52% for gay or lesbian adults and 28% for bisexual adults."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "corrected",
+    "note": "The 36% against 10% figures are about adopting from foster care. The article introduces them with \"The same is true for adopting from foster care\". The finding, and the tie built on it, read as adoption in general. The data were collected by mail and web in March and April 2023.",
+    "finding": "In a Gallup survey from March and April 2023, 36% of LGBT adults said possible discrimination over gender or sexual identity is a major barrier to adopting a child from foster care, against 10% of non-LGBT adults.",
+    "group_reading": "36% of LGBT adults",
+    "comparison_reading": "10% of non-LGBT adults",
+    "quote": "More than a third (36%) of LGBT Americans say possible gender or sexual identity discrimination is a major barrier to adopting",
+    "url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Gallup: \"Thirty-seven percent of LGBT adults have seriously considered fostering a child\", compared with 23% of non-LGBT adults. The 15% in the same sentence refers to adoption."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Gallup reports 3,967 Gallup Panel responses plus 1,502 from a third-party opt-in sample provider, weighted and combined. The opt-in sample was drawn to reach Black Americans and others. It was not an LGBT oversample. The 36% is confirmed."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew topline TRANSGEND6c, all LGBTQ adults: 10% strongly favor plus 7% favor makes 17%. Opposition is 16% plus 46%, which makes 62%. Transgender adults: 5% plus 74% makes 79% opposed."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The Pew short read gives \"47% favor or strongly favor\" and \"34% oppose or strongly oppose\" making it illegal to teach about gender identity in elementary schools (February 10 to 17, 2025)."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The topline shows 20% of LGBTQ adults neither favor nor oppose. The statement that no survey of LGBTQ parents was found is the researcher's own and cannot be checked against this source."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "NBC News Exit Poll article by Patrick J. Egan, November 6, 2024: \"LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases\", against 31% among non-LGBT voters. The same article says 8% of voters identified as LGBT."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "The Williams Institute's Gen Z report, published October 2026 from a July 2026 survey of Gen Z adults, gives 62.4% of LGBT respondents identifying as liberal against 29.0% of non-LGBT respondents. The figures cover Gen Z only, as the finding says."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "KFF report (published April 2, 2024; survey fielded June 6 to August 14, 2023) says larger shares of LGBT than non-LGBT adults experienced worry or stress 'every day or almost every day' in the past 30 days 'related to work or employment (45% v. 17%)'. 'Frequent worry' is a fair gloss of every day or almost every day over 30 days. LGBT sample is 521, margin of error plus or minus 7 points."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Same KFF sentence lists 'providing for their family's basic needs (30% v. 14%)' for LGBT v. non-LGBT adults, on the every-day-or-almost-every-day worry or stress measure over the past 30 days, 2023 survey."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "Pew page lists 'Been treated unfairly by an employer in hiring, pay or promotion (19%)' among all LGBTQ adults, survey Jan. 8 to 19, 2025. The finding leaves out a detail: the question asks about discrimination 'because they are or were perceived to be gay, lesbian, bisexual or transgender', with no time limit. The 12-month figures are 11% of transgender adults and 4% each of gay or lesbian and bisexual adults. The finding as written is still true."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "corrected",
+    "finding": "LGBTQ adults are much younger than U.S. adults as a whole (a median age of 34 against 47 for all U.S. adults), and the KFF report does not say its worry figures are adjusted for age.",
+    "group_reading": "median age 34",
+    "comparison_reading": "median age 47 for all U.S. adults",
+    "quote": "The median age of LGBTQ adults is 34, versus 47 for all U.S. adults.",
+    "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+    "note": "Pew compares LGBTQ adults with all U.S. adults, a group that includes them, not with 'other adults'. The direction stands. On KFF's page the only analysis that controls for age is a regression on discrimination and mental health. The worry figures are plain group comparisons."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "The Skrmetti syllabus (No. 23-477, decided June 18, 2025) says: 'In Bostock, the Court held that an employer who fires an employee for being gay or transgender violates Title VII's prohibition on discharging an individual \"because of\" their sex.' It cites Bostock as 590 U.S. 644, the 2020 volume."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew short read: 66% of LGBTQ adults (survey Jan. 8 to 19, 2025, n=3,959) against 16% of non-LGBTQ adults (separate survey Feb. 10 to 17, 2025, 4,740 non-LGBTQ adults). The quote appears verbatim. 'Surveys' in the plural is accurate."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "corrected",
+    "finding": "In Pew Research Center's January 2025 survey, 57% of LGBTQ adults in a same-sex relationship said they avoid showing affection to their spouse or partner in public where they live at least sometimes, because they do not want people to know their sexual orientation.",
+    "group_reading": "57% of LGBTQ adults in a same-sex relationship",
+    "comparison_reading": "",
+    "quote": "57% say they avoid showing affection to their spouse or partner in public where they live at least sometimes.",
+    "url": "https://www.pewresearch.org/social-trends/2025/05/29/personal-experiences-with-acceptance-and-discrimination/",
+    "note": "The wrong base: Pew asked this only of LGBTQ adults in a same-sex relationship, not of all LGBTQ adults. The lead-in reads: 'We asked LGBTQ adults who are in a same-sex relationship whether they avoid doing certain things in public' because they do not want people to know their sexual orientation."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew short read: gay or lesbian adults are the most likely to have taken part (77%) and bisexual adults the least likely (57%). The LGBTQ figure comes from the Jan. 8 to 19, 2025 survey and the non-LGBTQ figure from a separate Feb. 10 to 17, 2025 survey, about a month later."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Pew: 'Overall, 32% of LGBTQ adults say no one in their extended family knows' and '47% of bisexual adults say they're not out to any of their extended family.' Survey Jan. 8 to 19, 2025. The closing clause is the researcher's inference."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "corrected",
+    "finding": "In a Williams Institute survey of Gen Z adults aged 18 to 29 in July 2026, 74.2% of LGBT respondents (60.1% definitely, 14.1% probably) and 73.6% of non-LGBT respondents (51.0% definitely, 22.6% probably) said they would vote in the November 2026 elections for Congress.",
+    "group_reading": "74.2% of LGBT Gen Z respondents (60.1% definitely, 14.1% probably)",
+    "comparison_reading": "73.6% of non-LGBT Gen Z respondents (51.0% definitely, 22.6% probably)",
+    "quote": "LGBT Gen Z respondents were slightly more likely to say they will definitely vote: 60.1% compared with 51.0% for non-LGBT respondents, though the difference was not statistically significant.",
+    "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf",
+    "note": "The 73.6% in the key findings is the figure for the whole sample (52.5% definitely plus 21.1% probably), not a separate figure for each group. The full report (Figure 2 and Table A2) shows LGBT respondents at 60.1% plus 14.1% and non-LGBT respondents at 51.0% plus 22.6%. The differences between groups were not statistically significant after adjustment."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "NBC News, Nov. 6, 2024, NBC News Exit Poll: 'According to the exit poll, 8% of American voters identified as LGBT in 2024. That's the highest share on record.' The article adds that the share was 4% in 2008."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "finding": "The Williams Institute survey covers only Gen Z adults aged 18 to 29, drawn as a non-probability online sample of 924 respondents (485 LGBT and 439 non-LGBT) with an approximate margin of error of 5.29%, and no turnout figure for LGBTQ adults of all ages was found.",
+    "quote": "The final sample included 485 LGBT respondents and 439 non-LGBT respondents.",
+    "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf",
+    "note": "The publication's web page gives no sample size, but the full report it links to does, in its Data and Methods section. That section also says the overall sample had an approximate margin of error of 5.29%, and the Limitations section calls it a non-probability sample."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Web page and full report: 'Over 90% of LGBT respondents said that rising prices (92.4%), the cost of housing (92.8%), and access to affordable healthcare (91.5%) are an urgent crisis or serious issue.' Survey of Gen Z adults, July 2026. The non-LGBT reading of 85.9% is right too."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Report: 'Non-LGBT respondents also rated these issues highly: 85.9% for rising prices, 85.8% for the cost of housing, and 78.4% for access to affordable healthcare.' Figure 6 shows the same figures."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "92.4 minus 85.9 is 6.5 points, and the survey covers Gen Z adults aged 18 to 29 only. The 5-point bar is the site's own convention and cannot be checked against the source. The report adds that the gap was not statistically significant ('although the difference was not statistically significant (85.9% and 85.8%, respectively, for non-LGBT respondents)')."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Williams Institute, June 2024: 'Using data gathered from 484 married LGBTQ+ people living in all 50 states and Washington, D.C.' The quote 'Almost 80% (79.3%) of married same-sex couples said they were very (40.9%) or somewhat (38.4%) concerned' appears on the page, and the concern is about the Obergefell decision being overturned."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Williams Institute press release 'Nearly 600,000 same-sex couples have married since Obergefell v. Hodges', June 24, 2025: 'More than half of same-sex couples, about 433,000 married couples and 305,000 unmarried couples, live in states with laws or constitutional amendments that ban marriage equality.'"
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Public Law 117-228 was 'Approved December 13, 2022.' Section 4 reads: 'No person acting under color of State law may deny full faith and credit to any public act, record, or judicial proceeding of any other State pertaining to a marriage between 2 individuals, on the basis of the sex, race, ethnicity, or national origin of those individuals.'"
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "The Williams Institute page says: 'About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged.' The comparison with 79.3% holds."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Pew topline, ATP Wave 160, Jan. 8 to 19, 2025, N=3,959 LGBTQ adults, item TRANSGEND6e 'Require health insurance companies to cover medical care for gender transitions'. All LGBTQ adults: 39% strongly favor plus 22% favor = 61%. Transgender adults: 79% plus 8% = 87%."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Pew short read, survey of 5,097 U.S. adults, Feb. 10 to 17, 2025: adults are much more likely to oppose than favor 'policies requiring health insurance companies to cover medical care for gender transitions (53% vs. 22%)'. Support is down 5 points since 2022."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "Skrmetti syllabus: No. 23-477, decided June 18, 2025. The held paragraph appears verbatim: 'Tennessee's law prohibiting certain medical treatments for transgender minors is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review.'"
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Pew topline item TRANSGEND6e: gay or lesbian adults 36 plus 24 = 60% favor, bisexual adults 33 plus 23 = 56%, transgender adults 79 plus 8 = 87%, and 25% of all LGBTQ adults neither favor nor oppose. In the topline the gay or lesbian and bisexual columns exclude transgender adults, who make up 9% of the sample."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "The Pew short read of Feb. 26, 2025 says it surveyed 3,959 LGBTQ adults from Jan. 8 to 19, 2025. It gives 78% expecting a negative impact on transgender people and 71% expecting one on gay, lesbian or bisexual people, and the quote is on the page."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The Pew topline (Wave 160, Jan. 8-19, 2025, N=3,959), IDVIEWS1b, has the Republican Party at 5% friendly, 13% neutral and 71% unfriendly toward gay, lesbian or bisexual people. IDVIEWS2b has it at 77% unfriendly toward transgender people. The quote is the question wording, word for word."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The Pew report of May 29, 2025 says two-thirds of LGBTQ adults think Obergefell made people more accepting (47% somewhat, 20% a lot). It gives 70% for LGBTQ Democrats and leaners against 55% for Republicans and leaners. The survey ran Jan. 8 to 19, 2025, and the quote is the page's heading."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The same Pew report gives 61% for gay or lesbian people, 52% for bisexual people and 13% for transgender people (14% for nonbinary people). The quote is on the page word for word."
+   },
+   {
+    "id": "s4",
+    "verdict": "corrected",
+    "note": "The 68% and 16% for LGBTQ adults (January 2025) are right, and the quote is on the page. The comparison reading is off. Pew asked separately about each of three reasons, so its figure is how many say all or most companies promote Pride to help their business, not that companies do it mainly for that. The non-LGBTQ figure, 54%, comes from a separate survey of 4,740 adults on Feb. 10 to 17, 2025, in which 13% chose the genuine-desire answer. The page's 54% sentence reads: \"A 54% majority of non-LGBTQ adults say all or most companies that promote Pride do it...\" and goes on to say that is because they think it will help their business.",
+    "finding": "Pew Research Center found that 68% of LGBTQ adults (surveyed January 2025) said all or most companies that promote Pride are motivated by business interests and 16% said all or most have a genuine desire to celebrate LGBTQ people, against 54% and 13% of non-LGBTQ adults (surveyed February 2025).",
+    "group_reading": "68%",
+    "comparison_reading": "54% say all or most companies that promote Pride do it to help their business",
+    "quote": "68% say all or most companies that promote Pride are motivated to do so by business interests.",
+    "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/",
+    "kind": "survey"
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "PRRI's page on its 2025 American Values Atlas (interviews Feb. 28 to Dec. 8, 2025) gives 51% of LGBTQ Americans as unaffiliated, against 27% of all Americans. It gives 18% as white Christians, against 40%. The quote is on the page."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The KFF report, published Apr. 2, 2024 from a survey run June 6 to Aug. 14, 2023, gives 65% of LGBT adults against 40% of non-LGBT adults, and 34% against 12% for being threatened or harassed. Both figures count experiences at least a few times in the past year, so \"in the past year\" is right. The quote is on the page."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew (May 29, 2025): \"Majorities of LGBTQ adults say each of the following would do a great deal or a fair amount to increase acceptance\". The list includes \"Having more openly LGBTQ politicians or public officials (60%)\". The party split is 66% for LGBTQ Democrats against 35% for LGBTQ Republicans."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The same Pew page lists \"More religious leaders expressing support for LGBTQ people (61%)\" and gives 68% for LGBTQ Democrats against 34% for LGBTQ Republicans."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "The topline, TRANSGEND6e, gives LGBTQ adults 39% strongly favor and 22% favor, 61% in all. The topline has no U.S. adult figures. Those come from Pew's Feb. 26, 2025 short read (5,097 adults, Feb. 10 to 17, 2025): \"policies requiring health insurance companies to cover medical care for gender transitions (53% vs. 22%)\", that is 53% opposed and 22% in favor. The policy is worded the same way."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "The topline, TRANSGEND6f, gives LGBTQ adults 16% strongly favor plus 12% favor (28%) and 17% oppose plus 31% strongly oppose (48%). The U.S. adult 56% is from Pew's Feb. 26, 2025 short read: \"Ban health care professionals from providing care related to gender transitions for minors (56%)\"."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "The 29% for LGBTQ adults is in the topline, TRANSGEND6d (16% strongly favor plus 13% favor), not on the cited short read. That page does not report LGBTQ views. The U.S. adult 66% and the quote are on the cited short read (Feb. 10 to 17, 2025 survey)."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "The topline, TRANSGEND6b, gives LGBTQ adults 8% plus 6% in favor (14%) and 17% plus 47% opposed (64%). The cited short read gives U.S. adults \"49% favor or strongly favor, 26% oppose or strongly oppose\", and the quote is in its list item."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "The topline, TRANSGEND6c, gives LGBTQ adults 10% plus 7% in favor (17%) and 16% plus 46% opposed (62%). The U.S. adult figures are from Pew's Feb. 26, 2025 short read: \"47% favor or strongly favor, 34% oppose or strongly oppose\"."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "NBC News, Nov. 6, 2024, NBC News Exit Poll: \"LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases\", compared with \"non-LGBTs, at 31%\"."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The NBC News article quotes \"Harris led President-elect Trump 86% to 12% among LGBT voters, the poll found.\" It also says \"That's a 15-point change from 2020, when Trump won 27% of the LGBT vote against Biden.\""
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "NBC News: \"According to the exit poll, 8% of American voters identified as LGBT in 2024. That's the highest share on record.\" It says the share \"has doubled since Barack Obama was elected president in 2008, when it was 4%.\""
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Pew (May 29, 2025): \"66% of LGBTQ adults say they have participated in LGBTQ-related events during Pride Month at least once in their lives\". The page adds \"This includes 49% who say they've participated more than once\". The 16% non-LGBTQ figure and the quote are on the page. The non-LGBTQ survey ran Feb. 10 to 17, 2025."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The Williams Institute media alert of June 24, 2025 gives an estimated 823,000 married same-sex couples, more than double the 2014 number. It says married couples are 59% of all cohabiting same-sex couples. The quote matches."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The Williams Institute report Marriage Equality in 2024 (June 2024) surveyed 484 married LGBTQ+ people. It says \"About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged\". The actions include speeding up marriage, second-parent adoptions and speeding up plans to have children."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "The topline, TRANSGEND6f, gives these shares opposed to banning transition care for minors: transgender adults 14% plus 61% (75%), gay or lesbian adults 17% plus 30% (47%), bisexual adults 17% plus 25% (42%). TRANSGEND6d gives these shares in favor of the athletes rule: gay or lesbian 17% plus 14% (31%), bisexual 18% plus 13% (31%), transgender 3% plus 7% (10%). The transgender sample is only 305, with a margin of error of plus or minus 8.1 points."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew (May 29, 2025): \"Overall, 32% of LGBTQ adults say no one in their extended family knows they are gay, lesbian, bisexual, transgender or queer\". The page adds \"47% of bisexual adults say they're not out to any of their extended family\" and \"This compares with 26% of transgender adults and 13% of gay or lesbian adults.\""
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew's Feb. 26, 2025 short read gives 88% of LGBTQ Democrats and leaners against 35% of LGBTQ Republicans and leaners expecting harm to transgender people. For gay, lesbian or bisexual people the figures are 83% against 17%. The party-identification quote is on the page word for word."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Gallup, published Feb. 16, 2026, from telephone interviews with more than 13,000 adults in 2025: \"In the latest data, 23% of adults under age 30 identify as LGBTQ+, compared with 10% of those aged 30 to 49 and 3% or less among those aged 50 and older.\" The quote is part of that sentence."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "PRRI's 2025 American Values Atlas page gives LGBTQ Americans as 51% unaffiliated (27% of all Americans), 18% white Christians and 12% non-Christian religions (7% of all Americans). It also gives 19% as Christians of color, which the finding leaves out but does not contradict."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Most U.S. adults also favor nondiscrimination protections (56% in Pew's February 2025 survey, and 72% for LGBTQ people in PRRI's 2025 American Values Atlas), and the Pew question asked only about protecting transgender people, so the gap between LGBTQ adults and U.S. adults is one of degree on a narrower question than the need states.",
+    "objection_url": "https://prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "KFF's question counted unfair or disrespectful treatment by a provider for any reason, not because of sexual orientation or gender identity, and the estimate for LGBT adults rests on only 521 respondents with a margin of error of plus or minus 7 points.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Only 48% of LGBTQ adults oppose bans on gender transition care for minors and 23% neither favor nor oppose them, against 75% opposition among transgender adults, so opposition to the bans is not a settled position across LGBTQ adults as a whole.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Fear for personal safety among LGBTQ adults ranges from 28% of bisexual adults to 70% of transgender adults in Pew's 2025 survey, so the threat and harassment gap between LGBT adults and non-LGBT adults may rest mostly on a small part of the group, and KFF's estimate rests on only 521 LGBT adults.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Gallup asked LGBT adults whether possible discrimination would be a major barrier to adopting from foster care, which measures an expected obstacle rather than any refusal actually met, and the sample combined Gallup's probability panel with 1,502 opt-in respondents.",
+    "objection_url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Pew asked LGBTQ adults whether teaching about gender identity in elementary schools should be made illegal, which measures opposition to a ban rather than a demand that schools teach the subject, and 20% of LGBTQ adults neither favor nor oppose such a ban.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than a need that pregnancy decisions press on LGBT adults more than on others.",
+    "objection_url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "LGBT adults in the KFF survey are far younger than other adults (Pew puts the median age of LGBTQ adults at 34 against 47 for all U.S. adults), and KFF does not adjust its worry figures for age, so part of the 45% against 17% gap in daily worry about work may reflect youth rather than being LGBT.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of a need among LGBTQ adults to be open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "The Williams Institute voting figures cover only Gen Z adults aged 18 to 29, from a non-probability online sample of 924, so they say little about whether LGBTQ adults of all ages share the wish to vote equally with other adults.",
+    "objection_url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "The Williams Institute survey covers only Gen Z adults aged 18 to 29, and LGBT respondents called rising prices a crisis or serious issue 6.5 points more often than non-LGBT respondents (92.4% against 85.9%), so the evidence neither shows that LGBTQ adults of all ages share the concern equally nor rules out a modest gap.",
+    "objection_url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "The Williams Institute survey of 484 married LGBTQ+ people gives no figure for how many U.S. adults worry that Obergefell v. Hodges will be overturned, so the 79.3% alone cannot show that LGBTQ adults hold the concern more than others do.",
+    "objection_url": "https://williamsinstitute.law.ucla.edu/publications/marriage-equality-in-2024"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the need belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "The Gallup article, published February 16, 2026, gives 9% for 2025 from telephone interviews with 13,454 adults, 832 of them LGBTQ+ (margin plus or minus 4 points). It calls the figure \"essentially unchanged from last year\" and does not give a number for 2024. The 6.9% federal survey figure in the 'what' line does not appear on this page and was not checked; the finding itself does not use it."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew topline TRANSGEND6a, January 8-19, 2025, N=3,959: 69% strongly favor plus 17% favor makes 86% of all LGBTQ adults. Transgender adults: 84% plus 6% makes 90%. The item wording matches the quote."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The Pew short read surveyed 5,097 adults from February 10 to 17, 2025: \"56% of adults express support for policies aimed at protecting trans people from discrimination,\" down 8 points since 2022. The battery is the same one asked in the January LGBTQ survey. The U.S. adults sample includes LGBTQ adults."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "corrected",
+     "note": "The figures are right, but KFF's measure is discrimination experienced \"at least a few times in the past year\", which is narrower than \"in the past year\". The survey ran June 6 to August 14, 2023.",
+     "finding": "In KFF's 2023 Survey on Racism, Discrimination and Health, 65% of LGBT adults said they had experienced at least one type of discrimination in their daily life at least a few times in the past year, against 40% of non-LGBT adults.",
+     "group_reading": "65% of LGBT adults",
+     "comparison_reading": "40% of non-LGBT adults",
+     "quote": "About two-thirds (65%) of LGBT adults say they experienced at least one type of discrimination in their daily life at least a few times in the past year",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "PRRI's 2025 American Values Atlas says \"Most Americans support nondiscrimination protections for LGBTQ people (72%)\" and that support \"declined to 72% in 2025\". The 56% is confirmed on Pew's February 2025 short read. The 'degree rather than kind' clause is reasoning, not a fact to check."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "corrected",
+     "note": "KFF's base is adults who used health care in the past three years, not all LGBT adults. The question also counted unfair treatment \"for any reason\", not only because of sexual orientation or gender identity. Both details matter to the tie.",
+     "finding": "In KFF's 2023 survey, among adults who had used health care in the past three years, 33% of LGBT adults said a doctor or health care provider had treated them unfairly or with disrespect for any reason in that time, against 15% of non-LGBT adults.",
+     "group_reading": "33% of LGBT adults who used health care in the past three years",
+     "comparison_reading": "15% of non-LGBT adults who used health care in the past three years",
+     "quote": "LGBT adults who have used health care in the past three years are twice as likely as non-LGBT adults (33% v. 15%) to say they were treated unfairly or with disrespect by a doctor or health care provider for any reason in the past three years",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The quote appears word for word, with the rest of the sentence: \"when they thought they might need mental health services but didn't get them\", against \"more than twice the share of non-LGBT adults who say so (20%)\". The page also reports a separate 46% who received mental health services. That is a different measure, and the finding does not confuse the two."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "The Pew page, from a survey of 3,959 LGBTQ adults from January 8 to 19, 2025, says: \"Transgender adults are more likely than others to say they have been treated poorly by health care professionals (42% vs. 24% of gay or lesbian adults and 16% of bisexual adults).\" The figures compare subgroups within the LGBTQ group, not the group with outsiders."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "KFF's methodology table lists 521 unweighted LGBT adults with a margin of sampling error of plus or minus 7 percentage points. The margin for the overall sample is plus or minus 2."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Pew gives 42% of transgender adults against 16% of bisexual adults. The Pew page does not say bisexual adults are the largest part, but the topline from the same survey does: 50% of the LGBTQ sample is bisexual and not transgender, and 55% say they are bisexual."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew topline TRANSGEND6f, all LGBTQ adults: 16% strongly favor plus 12% favor makes 28%. Opposition is 17% plus 31%, which makes 48%, and 23% neither favor nor oppose. Transgender adults: 14% plus 61% makes 75% opposed. The wording matches the quote."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The Pew short read (5,097 adults, February 10 to 17, 2025) lists \"Ban health care professionals from providing care related to gender transitions for minors (56%)\" and says support is up 10 points since 2022."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "The slip opinion syllabus for No. 23-477 says \"Decided June 18, 2025\". Held: Tennessee's law \"is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review.\" SB1 bars puberty blockers or hormones for minors when the purpose is gender transition. It still allows them for other medical uses."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The topline gives 48% opposed and 23% neither. The 'concentrated among transgender adults' clause is the researcher's inference, and a weak one. Strong opposition is 30% among gay or lesbian adults and 25% among bisexual adults, against 61% among transgender adults. Since transgender adults are only 9% of the sample, most strong opponents are not transgender."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "corrected",
+     "note": "The figures are right, but KFF counts people who experienced this \"at least a few times in the past year\", which is narrower than 'in the past year'.",
+     "finding": "In KFF's 2023 survey, 34% of LGBT adults said they had been threatened or harassed at least a few times in the past year, against 12% of non-LGBT adults.",
+     "group_reading": "34% of LGBT adults",
+     "comparison_reading": "12% of non-LGBT adults",
+     "quote": "being threatened or harassed (34% v. 12%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "BJS: \"The rate of violent victimization of lesbian or gay persons (43.5 victimizations per 1,000 persons age 16 or older)\" was more than two times the rate for straight persons (19.0 per 1,000), over the 4-year period from 2017 to 2020."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "KFF gives 14% against 6%. 'Frequent' means worry or stress \"every day\" or \"almost every day\" in the past 30 days."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Pew, survey of January 2025: \"70% of transgender adults say they have feared for their personal safety at some point.\" It gives 52% for gay or lesbian adults and 28% for bisexual adults."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "corrected",
+     "note": "The 36% against 10% figures are about adopting from foster care. The article introduces them with \"The same is true for adopting from foster care\". The finding, and the tie built on it, read as adoption in general. The data were collected by mail and web in March and April 2023.",
+     "finding": "In a Gallup survey from March and April 2023, 36% of LGBT adults said possible discrimination over gender or sexual identity is a major barrier to adopting a child from foster care, against 10% of non-LGBT adults.",
+     "group_reading": "36% of LGBT adults",
+     "comparison_reading": "10% of non-LGBT adults",
+     "quote": "More than a third (36%) of LGBT Americans say possible gender or sexual identity discrimination is a major barrier to adopting",
+     "url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Gallup: \"Thirty-seven percent of LGBT adults have seriously considered fostering a child\", compared with 23% of non-LGBT adults. The 15% in the same sentence refers to adoption."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Gallup reports 3,967 Gallup Panel responses plus 1,502 from a third-party opt-in sample provider, weighted and combined. The opt-in sample was drawn to reach Black Americans and others. It was not an LGBT oversample. The 36% is confirmed."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew topline TRANSGEND6c, all LGBTQ adults: 10% strongly favor plus 7% favor makes 17%. Opposition is 16% plus 46%, which makes 62%. Transgender adults: 5% plus 74% makes 79% opposed."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The Pew short read gives \"47% favor or strongly favor\" and \"34% oppose or strongly oppose\" making it illegal to teach about gender identity in elementary schools (February 10 to 17, 2025)."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The topline shows 20% of LGBTQ adults neither favor nor oppose. The statement that no survey of LGBTQ parents was found is the researcher's own and cannot be checked against this source."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "NBC News Exit Poll article by Patrick J. Egan, November 6, 2024: \"LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases\", against 31% among non-LGBT voters. The same article says 8% of voters identified as LGBT."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "The Williams Institute's Gen Z report, published October 2026 from a July 2026 survey of Gen Z adults, gives 62.4% of LGBT respondents identifying as liberal against 29.0% of non-LGBT respondents. The figures cover Gen Z only, as the finding says."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Most U.S. adults also favor nondiscrimination protections (56% in Pew's February 2025 survey, and 72% for LGBTQ people in PRRI's 2025 American Values Atlas), and the Pew question asked only about protecting transgender people, so the gap between LGBTQ adults and U.S. adults is one of degree on a narrower question than the need states.",
+     "objection_url": "https://prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "KFF's question counted unfair or disrespectful treatment by a provider for any reason, not because of sexual orientation or gender identity, and the estimate for LGBT adults rests on only 521 respondents with a margin of error of plus or minus 7 points.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Only 48% of LGBTQ adults oppose bans on gender transition care for minors and 23% neither favor nor oppose them, against 75% opposition among transgender adults, so opposition to the bans is not a settled position across LGBTQ adults as a whole.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Fear for personal safety among LGBTQ adults ranges from 28% of bisexual adults to 70% of transgender adults in Pew's 2025 survey, so the threat and harassment gap between LGBT adults and non-LGBT adults may rest mostly on a small part of the group, and KFF's estimate rests on only 521 LGBT adults.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Gallup asked LGBT adults whether possible discrimination would be a major barrier to adopting from foster care, which measures an expected obstacle rather than any refusal actually met, and the sample combined Gallup's probability panel with 1,502 opt-in respondents.",
+     "objection_url": "https://news.gallup.com/poll/548492/fear-discrimination-deters-lgbt-americans-fostering.aspx"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Pew asked LGBTQ adults whether teaching about gender identity in elementary schools should be made illegal, which measures opposition to a ban rather than a demand that schools teach the subject, and 20% of LGBTQ adults neither favor nor oppose such a ban.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than a need that pregnancy decisions press on LGBT adults more than on others.",
+     "objection_url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "KFF report (published April 2, 2024; survey fielded June 6 to August 14, 2023) says larger shares of LGBT than non-LGBT adults experienced worry or stress 'every day or almost every day' in the past 30 days 'related to work or employment (45% v. 17%)'. 'Frequent worry' is a fair gloss of every day or almost every day over 30 days. LGBT sample is 521, margin of error plus or minus 7 points."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Same KFF sentence lists 'providing for their family's basic needs (30% v. 14%)' for LGBT v. non-LGBT adults, on the every-day-or-almost-every-day worry or stress measure over the past 30 days, 2023 survey."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "Pew page lists 'Been treated unfairly by an employer in hiring, pay or promotion (19%)' among all LGBTQ adults, survey Jan. 8 to 19, 2025. The finding leaves out a detail: the question asks about discrimination 'because they are or were perceived to be gay, lesbian, bisexual or transgender', with no time limit. The 12-month figures are 11% of transgender adults and 4% each of gay or lesbian and bisexual adults. The finding as written is still true."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "corrected",
+     "finding": "LGBTQ adults are much younger than U.S. adults as a whole (a median age of 34 against 47 for all U.S. adults), and the KFF report does not say its worry figures are adjusted for age.",
+     "group_reading": "median age 34",
+     "comparison_reading": "median age 47 for all U.S. adults",
+     "quote": "The median age of LGBTQ adults is 34, versus 47 for all U.S. adults.",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/",
+     "note": "Pew compares LGBTQ adults with all U.S. adults, a group that includes them, not with 'other adults'. The direction stands. On KFF's page the only analysis that controls for age is a regression on discrimination and mental health. The worry figures are plain group comparisons."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "The Skrmetti syllabus (No. 23-477, decided June 18, 2025) says: 'In Bostock, the Court held that an employer who fires an employee for being gay or transgender violates Title VII's prohibition on discharging an individual \"because of\" their sex.' It cites Bostock as 590 U.S. 644, the 2020 volume."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew short read: 66% of LGBTQ adults (survey Jan. 8 to 19, 2025, n=3,959) against 16% of non-LGBTQ adults (separate survey Feb. 10 to 17, 2025, 4,740 non-LGBTQ adults). The quote appears verbatim. 'Surveys' in the plural is accurate."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "corrected",
+     "finding": "In Pew Research Center's January 2025 survey, 57% of LGBTQ adults in a same-sex relationship said they avoid showing affection to their spouse or partner in public where they live at least sometimes, because they do not want people to know their sexual orientation.",
+     "group_reading": "57% of LGBTQ adults in a same-sex relationship",
+     "comparison_reading": "",
+     "quote": "57% say they avoid showing affection to their spouse or partner in public where they live at least sometimes.",
+     "url": "https://www.pewresearch.org/social-trends/2025/05/29/personal-experiences-with-acceptance-and-discrimination/",
+     "note": "The wrong base: Pew asked this only of LGBTQ adults in a same-sex relationship, not of all LGBTQ adults. The lead-in reads: 'We asked LGBTQ adults who are in a same-sex relationship whether they avoid doing certain things in public' because they do not want people to know their sexual orientation."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew short read: gay or lesbian adults are the most likely to have taken part (77%) and bisexual adults the least likely (57%). The LGBTQ figure comes from the Jan. 8 to 19, 2025 survey and the non-LGBTQ figure from a separate Feb. 10 to 17, 2025 survey, about a month later."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Pew: 'Overall, 32% of LGBTQ adults say no one in their extended family knows' and '47% of bisexual adults say they're not out to any of their extended family.' Survey Jan. 8 to 19, 2025. The closing clause is the researcher's inference."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "corrected",
+     "finding": "In a Williams Institute survey of Gen Z adults aged 18 to 29 in July 2026, 74.2% of LGBT respondents (60.1% definitely, 14.1% probably) and 73.6% of non-LGBT respondents (51.0% definitely, 22.6% probably) said they would vote in the November 2026 elections for Congress.",
+     "group_reading": "74.2% of LGBT Gen Z respondents (60.1% definitely, 14.1% probably)",
+     "comparison_reading": "73.6% of non-LGBT Gen Z respondents (51.0% definitely, 22.6% probably)",
+     "quote": "LGBT Gen Z respondents were slightly more likely to say they will definitely vote: 60.1% compared with 51.0% for non-LGBT respondents, though the difference was not statistically significant.",
+     "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf",
+     "note": "The 73.6% in the key findings is the figure for the whole sample (52.5% definitely plus 21.1% probably), not a separate figure for each group. The full report (Figure 2 and Table A2) shows LGBT respondents at 60.1% plus 14.1% and non-LGBT respondents at 51.0% plus 22.6%. The differences between groups were not statistically significant after adjustment."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "NBC News, Nov. 6, 2024, NBC News Exit Poll: 'According to the exit poll, 8% of American voters identified as LGBT in 2024. That's the highest share on record.' The article adds that the share was 4% in 2008."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "finding": "The Williams Institute survey covers only Gen Z adults aged 18 to 29, drawn as a non-probability online sample of 924 respondents (485 LGBT and 439 non-LGBT) with an approximate margin of error of 5.29%, and no turnout figure for LGBTQ adults of all ages was found.",
+     "quote": "The final sample included 485 LGBT respondents and 439 non-LGBT respondents.",
+     "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf",
+     "note": "The publication's web page gives no sample size, but the full report it links to does, in its Data and Methods section. That section also says the overall sample had an approximate margin of error of 5.29%, and the Limitations section calls it a non-probability sample."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Web page and full report: 'Over 90% of LGBT respondents said that rising prices (92.4%), the cost of housing (92.8%), and access to affordable healthcare (91.5%) are an urgent crisis or serious issue.' Survey of Gen Z adults, July 2026. The non-LGBT reading of 85.9% is right too."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Report: 'Non-LGBT respondents also rated these issues highly: 85.9% for rising prices, 85.8% for the cost of housing, and 78.4% for access to affordable healthcare.' Figure 6 shows the same figures."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "92.4 minus 85.9 is 6.5 points, and the survey covers Gen Z adults aged 18 to 29 only. The 5-point bar is the site's own convention and cannot be checked against the source. The report adds that the gap was not statistically significant ('although the difference was not statistically significant (85.9% and 85.8%, respectively, for non-LGBT respondents)')."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Williams Institute, June 2024: 'Using data gathered from 484 married LGBTQ+ people living in all 50 states and Washington, D.C.' The quote 'Almost 80% (79.3%) of married same-sex couples said they were very (40.9%) or somewhat (38.4%) concerned' appears on the page, and the concern is about the Obergefell decision being overturned."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Williams Institute press release 'Nearly 600,000 same-sex couples have married since Obergefell v. Hodges', June 24, 2025: 'More than half of same-sex couples, about 433,000 married couples and 305,000 unmarried couples, live in states with laws or constitutional amendments that ban marriage equality.'"
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Public Law 117-228 was 'Approved December 13, 2022.' Section 4 reads: 'No person acting under color of State law may deny full faith and credit to any public act, record, or judicial proceeding of any other State pertaining to a marriage between 2 individuals, on the basis of the sex, race, ethnicity, or national origin of those individuals.'"
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "The Williams Institute page says: 'About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged.' The comparison with 79.3% holds."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Pew topline, ATP Wave 160, Jan. 8 to 19, 2025, N=3,959 LGBTQ adults, item TRANSGEND6e 'Require health insurance companies to cover medical care for gender transitions'. All LGBTQ adults: 39% strongly favor plus 22% favor = 61%. Transgender adults: 79% plus 8% = 87%."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Pew short read, survey of 5,097 U.S. adults, Feb. 10 to 17, 2025: adults are much more likely to oppose than favor 'policies requiring health insurance companies to cover medical care for gender transitions (53% vs. 22%)'. Support is down 5 points since 2022."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "Skrmetti syllabus: No. 23-477, decided June 18, 2025. The held paragraph appears verbatim: 'Tennessee's law prohibiting certain medical treatments for transgender minors is not subject to heightened scrutiny under the Equal Protection Clause of the Fourteenth Amendment and satisfies rational basis review.'"
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Pew topline item TRANSGEND6e: gay or lesbian adults 36 plus 24 = 60% favor, bisexual adults 33 plus 23 = 56%, transgender adults 79 plus 8 = 87%, and 25% of all LGBTQ adults neither favor nor oppose. In the topline the gay or lesbian and bisexual columns exclude transgender adults, who make up 9% of the sample."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "LGBT adults in the KFF survey are far younger than other adults (Pew puts the median age of LGBTQ adults at 34 against 47 for all U.S. adults), and KFF does not adjust its worry figures for age, so part of the 45% against 17% gap in daily worry about work may reflect youth rather than being LGBT.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2025/05/29/the-experiences-of-lgbtq-americans-today/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of a need among LGBTQ adults to be open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "The Williams Institute voting figures cover only Gen Z adults aged 18 to 29, from a non-probability online sample of 924, so they say little about whether LGBTQ adults of all ages share the wish to vote equally with other adults.",
+     "objection_url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "The Williams Institute survey covers only Gen Z adults aged 18 to 29, and LGBT respondents called rising prices a crisis or serious issue 6.5 points more often than non-LGBT respondents (92.4% against 85.9%), so the evidence neither shows that LGBTQ adults of all ages share the concern equally nor rules out a modest gap.",
+     "objection_url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/Gen-Z-Voters-Oct-2026.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "The Williams Institute survey of 484 married LGBTQ+ people gives no figure for how many U.S. adults worry that Obergefell v. Hodges will be overturned, so the 79.3% alone cannot show that LGBTQ adults hold the concern more than others do.",
+     "objection_url": "https://williamsinstitute.law.ucla.edu/publications/marriage-equality-in-2024"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the need belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "The Pew short read of Feb. 26, 2025 says it surveyed 3,959 LGBTQ adults from Jan. 8 to 19, 2025. It gives 78% expecting a negative impact on transgender people and 71% expecting one on gay, lesbian or bisexual people, and the quote is on the page."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The Pew topline (Wave 160, Jan. 8-19, 2025, N=3,959), IDVIEWS1b, has the Republican Party at 5% friendly, 13% neutral and 71% unfriendly toward gay, lesbian or bisexual people. IDVIEWS2b has it at 77% unfriendly toward transgender people. The quote is the question wording, word for word."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The Pew report of May 29, 2025 says two-thirds of LGBTQ adults think Obergefell made people more accepting (47% somewhat, 20% a lot). It gives 70% for LGBTQ Democrats and leaners against 55% for Republicans and leaners. The survey ran Jan. 8 to 19, 2025, and the quote is the page's heading."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The same Pew report gives 61% for gay or lesbian people, 52% for bisexual people and 13% for transgender people (14% for nonbinary people). The quote is on the page word for word."
+    },
+    {
+     "id": "s4",
+     "verdict": "corrected",
+     "note": "The 68% and 16% for LGBTQ adults (January 2025) are right, and the quote is on the page. The comparison reading is off. Pew asked separately about each of three reasons, so its figure is how many say all or most companies promote Pride to help their business, not that companies do it mainly for that. The non-LGBTQ figure, 54%, comes from a separate survey of 4,740 adults on Feb. 10 to 17, 2025, in which 13% chose the genuine-desire answer. The page's 54% sentence reads: \"A 54% majority of non-LGBTQ adults say all or most companies that promote Pride do it...\" and goes on to say that is because they think it will help their business.",
+     "finding": "Pew Research Center found that 68% of LGBTQ adults (surveyed January 2025) said all or most companies that promote Pride are motivated by business interests and 16% said all or most have a genuine desire to celebrate LGBTQ people, against 54% and 13% of non-LGBTQ adults (surveyed February 2025).",
+     "group_reading": "68%",
+     "comparison_reading": "54% say all or most companies that promote Pride do it to help their business",
+     "quote": "68% say all or most companies that promote Pride are motivated to do so by business interests.",
+     "url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/",
+     "kind": "survey"
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "PRRI's page on its 2025 American Values Atlas (interviews Feb. 28 to Dec. 8, 2025) gives 51% of LGBTQ Americans as unaffiliated, against 27% of all Americans. It gives 18% as white Christians, against 40%. The quote is on the page."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The KFF report, published Apr. 2, 2024 from a survey run June 6 to Aug. 14, 2023, gives 65% of LGBT adults against 40% of non-LGBT adults, and 34% against 12% for being threatened or harassed. Both figures count experiences at least a few times in the past year, so \"in the past year\" is right. The quote is on the page."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew (May 29, 2025): \"Majorities of LGBTQ adults say each of the following would do a great deal or a fair amount to increase acceptance\". The list includes \"Having more openly LGBTQ politicians or public officials (60%)\". The party split is 66% for LGBTQ Democrats against 35% for LGBTQ Republicans."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The same Pew page lists \"More religious leaders expressing support for LGBTQ people (61%)\" and gives 68% for LGBTQ Democrats against 34% for LGBTQ Republicans."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "The topline, TRANSGEND6e, gives LGBTQ adults 39% strongly favor and 22% favor, 61% in all. The topline has no U.S. adult figures. Those come from Pew's Feb. 26, 2025 short read (5,097 adults, Feb. 10 to 17, 2025): \"policies requiring health insurance companies to cover medical care for gender transitions (53% vs. 22%)\", that is 53% opposed and 22% in favor. The policy is worded the same way."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "The topline, TRANSGEND6f, gives LGBTQ adults 16% strongly favor plus 12% favor (28%) and 17% oppose plus 31% strongly oppose (48%). The U.S. adult 56% is from Pew's Feb. 26, 2025 short read: \"Ban health care professionals from providing care related to gender transitions for minors (56%)\"."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "The 29% for LGBTQ adults is in the topline, TRANSGEND6d (16% strongly favor plus 13% favor), not on the cited short read. That page does not report LGBTQ views. The U.S. adult 66% and the quote are on the cited short read (Feb. 10 to 17, 2025 survey)."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "The topline, TRANSGEND6b, gives LGBTQ adults 8% plus 6% in favor (14%) and 17% plus 47% opposed (64%). The cited short read gives U.S. adults \"49% favor or strongly favor, 26% oppose or strongly oppose\", and the quote is in its list item."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "The topline, TRANSGEND6c, gives LGBTQ adults 10% plus 7% in favor (17%) and 16% plus 46% opposed (62%). The U.S. adult figures are from Pew's Feb. 26, 2025 short read: \"47% favor or strongly favor, 34% oppose or strongly oppose\"."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "NBC News, Nov. 6, 2024, NBC News Exit Poll: \"LGBT voters are staunchly pro-choice: 59% say abortion should be legal in all cases\", compared with \"non-LGBTs, at 31%\"."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The NBC News article quotes \"Harris led President-elect Trump 86% to 12% among LGBT voters, the poll found.\" It also says \"That's a 15-point change from 2020, when Trump won 27% of the LGBT vote against Biden.\""
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "NBC News: \"According to the exit poll, 8% of American voters identified as LGBT in 2024. That's the highest share on record.\" It says the share \"has doubled since Barack Obama was elected president in 2008, when it was 4%.\""
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Pew (May 29, 2025): \"66% of LGBTQ adults say they have participated in LGBTQ-related events during Pride Month at least once in their lives\". The page adds \"This includes 49% who say they've participated more than once\". The 16% non-LGBTQ figure and the quote are on the page. The non-LGBTQ survey ran Feb. 10 to 17, 2025."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The Williams Institute media alert of June 24, 2025 gives an estimated 823,000 married same-sex couples, more than double the 2014 number. It says married couples are 59% of all cohabiting same-sex couples. The quote matches."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The Williams Institute report Marriage Equality in 2024 (June 2024) surveyed 484 married LGBTQ+ people. It says \"About one-fourth said they had pursued various actions out of concern that marriage equality might be challenged\". The actions include speeding up marriage, second-parent adoptions and speeding up plans to have children."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "The topline, TRANSGEND6f, gives these shares opposed to banning transition care for minors: transgender adults 14% plus 61% (75%), gay or lesbian adults 17% plus 30% (47%), bisexual adults 17% plus 25% (42%). TRANSGEND6d gives these shares in favor of the athletes rule: gay or lesbian 17% plus 14% (31%), bisexual 18% plus 13% (31%), transgender 3% plus 7% (10%). The transgender sample is only 305, with a margin of error of plus or minus 8.1 points."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew (May 29, 2025): \"Overall, 32% of LGBTQ adults say no one in their extended family knows they are gay, lesbian, bisexual, transgender or queer\". The page adds \"47% of bisexual adults say they're not out to any of their extended family\" and \"This compares with 26% of transgender adults and 13% of gay or lesbian adults.\""
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew's Feb. 26, 2025 short read gives 88% of LGBTQ Democrats and leaners against 35% of LGBTQ Republicans and leaners expecting harm to transgender people. For gay, lesbian or bisexual people the figures are 83% against 17%. The party-identification quote is on the page word for word."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Gallup, published Feb. 16, 2026, from telephone interviews with more than 13,000 adults in 2025: \"In the latest data, 23% of adults under age 30 identify as LGBTQ+, compared with 10% of those aged 30 to 49 and 3% or less among those aged 50 and older.\" The quote is part of that sentence."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "PRRI's 2025 American Values Atlas page gives LGBTQ Americans as 51% unaffiliated (27% of all Americans), 18% white Christians and 12% non-Christian religions (7% of all Americans). It also gives 19% as Christians of color, which the finding leaves out but does not contradict."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

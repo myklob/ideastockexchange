@@ -1,0 +1,2219 @@
+{
+ "key": "military-veterans",
+ "research": {
+  "name": "Military veterans",
+  "aka": [
+   "veterans",
+   "former service members"
+  ],
+  "definition": "Military veterans are U.S. adults who served in the armed forces and have since left active service. Many belong to veterans' service organisations such as the American Legion and the Veterans of Foreign Wars, and about half were enrolled in VA health care in 2024. Veterans are distinct from active-duty troops, who still serve, and from military family members, who may never have served.",
+  "size": "About 15.7 million in 2024, or 5.9% of U.S. civilian adults, by the Census Bureau's count; the VA's own model put the figure at about 18.3 million in 2023.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The Census Bureau counted 15.7 million military veterans in the United States in 2024, 5.9% of the civilian population aged 18 and over.",
+   "source_title": "Veterans Day: November 11, 2025 (Facts for Features)",
+   "publisher": "U.S. Census Bureau",
+   "year": "2024",
+   "url": "https://www.census.gov/newsroom/facts-for-features/2025/veterans-day.html",
+   "quote": "15.7 million ... The number of military veterans in the United States in 2024 ... representing 5.9% of the total civilian population age 18 and over.",
+   "group_reading": "15.7 million veterans",
+   "question": "Number of civilian veterans, 2024 American Community Survey"
+  },
+  "organised": "Veterans organise in local posts of national service organisations, chiefly the American Legion and the Veterans of Foreign Wars (VFW), which adopt yearly legislative agendas and testify before Congress. Post-9/11 veterans also have Iraq and Afghanistan Veterans of America (IAVA), and Common Defense is a veteran-led group that backs progressive policies and Democratic candidates. Accredited veterans' service organisations also help veterans file VA claims.",
+  "speaks_for": "On the record, the American Legion and the VFW speak through their 2026 legislative agendas and priority goals, and IAVA through its 2026 priorities for post-9/11 veterans. None of them speaks for all veterans. What veterans as a whole think comes from surveys: Pew Research Center, Gallup, Fox News polls and the 2024 network exit poll.",
+  "record_note": "The fullest survey that sets veterans against the public is Pew's 2019 study of 1,284 veterans, now several years old. Newer comparisons come from single questions in larger polls (Gallup in 2025, the 2024 network exit poll, Fox News in 2026), whose veteran subsamples are small and in Fox's case unpublished. VA statistics cover suicide, health care enrollment and PACT Act claims well. Positions on VA staffing, cuts to benefits, Afghan allies and Ukraine rest mainly on the platforms of veterans' organisations, which speak for their members and not for all veterans. The IAVA and Common Defense surveys are of members or recruited panels, not random samples of all veterans.",
+  "comparison": "U.S. adults who have not served in the military. Where a source reports only all adults or all registered voters, the comparison names that group.",
+  "needs": [
+   {
+    "need": "Military veterans need suicide prevention and mental health care suited to the risks that follow military service.",
+    "rung": "safety",
+    "value": "life",
+    "measured_by": "The age-adjusted veteran suicide rate set against the rate for non-veteran adults in VA's annual suicide report.",
+    "conflict": "health care",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Military veterans die by suicide at a higher age-adjusted rate than U.S. adults who have not served.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In VA's 2026 report on deaths in 2024, the age-adjusted suicide rate was 56.5% higher for male veterans than for male non-veteran adults, and 99.9% higher for female veterans than for female non-veteran adults.",
+      "group_reading": "Rate 56.5% higher for male veterans; 99.9% higher for female veterans",
+      "comparison_group": "Non-veteran U.S. adults of the same sex",
+      "comparison_reading": "Baseline rate",
+      "question": "Age-adjusted suicide rate, 2024",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "year": "2024",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+      "quote": "Adjusting for age differences, the suicide rate in 2024 among female Veterans was 99.9% higher than for female non-Veteran U.S. adults, and the age-adjusted rate for male Veterans was 56.5% higher than for male non-Veteran U.S. adults."
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 6,488 veterans died by suicide, an average of 17.7 a day.",
+      "group_reading": "6,488 deaths",
+      "question": "Suicide deaths among veterans, 2024",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "year": "2024",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+      "quote": "In 2024, there were 6,488 suicides among Veterans, on average 17.7 per day."
+     },
+     {
+      "kind": "platform",
+      "finding": "The American Legion's 2026 legislative priorities name veteran suicide as the organisation's top concern.",
+      "source_title": "Legislative Priorities",
+      "publisher": "The American Legion",
+      "year": "2026",
+      "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+      "quote": "The veteran suicide epidemic continues to be the No. 1 concern of The American Legion."
+     }
+    ],
+    "against": [
+     {
+      "point": "PTSD, often linked to this need, is only slightly more common among veterans (7% over a lifetime) than among adults in general (6%), and VA's page gives no year for these figures.",
+      "quote": "At some point in their life, 7 out of every 100 Veterans (or 7%) will have PTSD.",
+      "source_title": "How Common is PTSD in Veterans?",
+      "url": "https://www.ptsd.va.gov/understand/common/common_veterans.asp"
+     },
+     {
+      "point": "Most veterans who died by suicide in 2024 were not using VA health care, so a higher suicide rate does not show that veterans seek the care on offer.",
+      "quote": "62% of Veterans who died by suicide in 2024 were not receiving VA healthcare in the year they died or the year prior.",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+     },
+     {
+      "point": "A gap in death rates measures risk, not what veterans say they want; no survey was found that compares how veterans and non-veterans rank suicide prevention."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans, nearly half of whom owned a gun in 2015, need the legal freedom to keep firearms for their own protection.",
+    "rung": "safety",
+    "value": "self-defense",
+    "measured_by": "The share of veterans who own a firearm and name protection as a main reason, set against non-veterans.",
+    "conflict": "guns",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "44.9%",
+    "tie_claim": "A larger share of military veterans than of non-veteran adults owned a firearm in 2015.",
+    "evidence": [
+     {
+      "kind": "observational",
+      "finding": "In the 2015 National Firearm Survey, 44.9% of veterans owned one or more firearms, against 20% of non-veterans.",
+      "group_reading": "44.9%",
+      "comparison_group": "Non-veteran U.S. adults",
+      "comparison_reading": "20%",
+      "question": "Owns one or more firearms",
+      "source_title": "Firearm ownership among American veterans: findings from the 2015 National Firearm Survey",
+      "publisher": "Injury Epidemiology",
+      "year": "2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/",
+      "quote": "Nearly half of all veterans own one or more firearms (44.9%, 95% CI 41.3–48.6%) ... than do non-veterans (20%, 95% CI 18.3–21.6%)."
+     },
+     {
+      "kind": "observational",
+      "finding": "In the same 2015 survey, 63.1% of veteran gun owners named protection as a primary reason for owning a firearm.",
+      "group_reading": "63.1% of veteran gun owners",
+      "question": "Primary reason for firearm ownership",
+      "source_title": "Firearm ownership among American veterans: findings from the 2015 National Firearm Survey",
+      "publisher": "Injury Epidemiology",
+      "year": "2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/",
+      "quote": "a majority cite protection as a primary reason for firearm ownership (63.1%, 95% CI 58.2–67.8%)."
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2024, firearms were involved in 75.4% of suicides of male veterans, against 59.1% of suicides of male non-veteran adults, a sign of wider gun access among veterans.",
+      "group_reading": "75.4% of male veteran suicides",
+      "comparison_group": "Male non-veteran U.S. adults",
+      "comparison_reading": "59.1%",
+      "question": "Share of suicides involving a firearm, 2024",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "year": "2024",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+      "quote": "for both male and female U.S. adults who died from suicide, firearms were more often involved for Veterans: 75.4% of suicides of male Veterans, 59.1% for suicides of male non-Veterans"
+     }
+    ],
+    "against": [
+     {
+      "point": "The ownership figures are from 2015, and the study's weighted veteran group was only 384 people.",
+      "quote": "After accounting for survey weights, this established a nationally representative group of 384 veterans.",
+      "source_title": "Firearm ownership among American veterans: findings from the 2015 National Firearm Survey",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/"
+     },
+     {
+      "point": "Owning a gun is not a stated policy view, and IAVA, which speaks for post-9/11 veterans, lists lethal-means safety legislation among its 2026 health priorities.",
+      "quote": "Strengthening suicide prevention through lethal means safety legislation.",
+      "source_title": "Veterans' Health Care (IAVA 2026 priorities)",
+      "url": "https://iava.org/priorities/veterans-health-care"
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need their service recognized as preparation for leadership, including elected office.",
+    "rung": "esteem",
+    "value": "recognition",
+    "measured_by": "The share of voters who count military service in a candidate's favour, and the share of Congress who have served.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "77%",
+    "tie_claim": "A larger share of military veterans than of non-veterans say a candidate's military background makes the candidate more likely to earn their vote.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an August 2025 Gallup survey, 77% of veterans said candidates with military backgrounds are more likely to earn their vote, against 52% of non-veterans.",
+      "group_reading": "77%",
+      "comparison_group": "U.S. adults who have not served",
+      "comparison_reading": "52%",
+      "question": "Whether a candidate's military background makes the candidate more likely to earn the respondent's vote",
+      "source_title": "Military Experience Tops Candidate Credentials",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx",
+      "quote": "Seventy-seven percent of veterans, compared with 52% of non-veterans"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2025 Gallup survey, veterans were typically about 10 points more likely than non-veterans to credit people with military experience with strong leadership skills and other positive qualities.",
+      "group_reading": "About 10 points higher",
+      "comparison_group": "U.S. adults who have not served",
+      "question": "Whether people with military experience have strong leadership skills",
+      "source_title": "Military Experience Tops Candidate Credentials",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx",
+      "quote": "Significantly more veterans than non-veterans believe that people with military experience possess strong leadership skills"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Veterans made up 19% of the 119th Congress in January 2025, against peaks of 75% of the House in 1967 and 81% of the Senate in 1975.",
+      "group_reading": "19% of Congress",
+      "question": "Share of members of Congress who are veterans",
+      "source_title": "The changing face of Congress in 7 charts",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/03/03/the-changing-face-of-congress-in-7-charts/",
+      "quote": "They comprise 19% of the current Congress, including 18% of the House and 20% of the Senate."
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap may reflect party more than service: Republicans value military experience far more than Democrats do, and most veteran voters lean Republican.",
+      "quote": "More than three-quarters of Republicans see military experience as a desirable qualification",
+      "source_title": "Military Experience Tops Candidate Credentials",
+      "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+     },
+     {
+      "point": "A majority of non-veterans (52%) also say military background makes a candidate more likely to earn their vote, so the need is widely shared even if stronger among veterans."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need U.S. troops sent to war only when the gains to the country justify the costs, a need surveys documented in 2019.",
+    "rung": "safety",
+    "value": "prudence",
+    "measured_by": "The share of veterans who judge recent wars worth fighting, set against the share of all adults.",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "58%",
+    "tie_claim": "About the same share of military veterans as of U.S. adults said in 2019 that the war in Afghanistan was not worth fighting.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019 surveys, 58% of veterans and 59% of U.S. adults said the war in Afghanistan was not worth fighting.",
+      "group_reading": "58%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "59%",
+      "question": "Whether the war in Afghanistan was worth fighting",
+      "source_title": "Majorities of U.S. veterans, public say the wars in Iraq and Afghanistan were not worth fighting",
+      "publisher": "Pew Research Center",
+      "year": "2019",
+      "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/",
+      "quote": "Similarly, majorities of both veterans (58%) and the public (59%) say the war in Afghanistan was not worth fighting."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2019 surveys, 64% of veterans and 62% of U.S. adults said the war in Iraq was not worth fighting.",
+      "group_reading": "64%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "62%",
+      "question": "Whether the war in Iraq was worth fighting, considering costs and benefits to the United States",
+      "source_title": "Majorities of U.S. veterans, public say the wars in Iraq and Afghanistan were not worth fighting",
+      "publisher": "Pew Research Center",
+      "year": "2019",
+      "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/",
+      "quote": "Among veterans, 64% say the war in Iraq was not worth fighting considering the costs versus the benefits to the United States"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an August 2021 Pew survey, 52% of veterans and 54% of non-veterans said the U.S. decision to withdraw troops from Afghanistan was the right one.",
+      "group_reading": "52%",
+      "comparison_group": "U.S. adults who have not served",
+      "comparison_reading": "54%",
+      "question": "Whether withdrawing U.S. troops from Afghanistan was the right decision",
+      "source_title": "U.S. veterans have mixed views of Afghanistan withdrawal but are highly critical of how Biden handled it",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/",
+      "quote": "52% of military veterans said the U.S. decision to withdraw troops from the country was the right one"
+     }
+    ],
+    "against": [
+     {
+      "point": "The data are from 2019 and 2021; in April 2026 veterans backed the U.S. military action in Iran at a higher rate (57%) than registered voters as a whole (45%).",
+      "quote": "a majority still supports it (57%)",
+      "source_title": "Fox News Poll: Modest boost in support for Iran conflict, but concerns persist",
+      "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist"
+     },
+     {
+      "point": "Veterans split by party: in 2019, 46% of Republican veterans and 26% of Democratic veterans said the Afghanistan war was worth fighting.",
+      "quote": "45% of Republican veterans vs. 15% of Democratic veterans say the war in Iraq was worth fighting",
+      "source_title": "Majorities of U.S. veterans, public say the wars in Iraq and Afghanistan were not worth fighting",
+      "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/"
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need steady civilian work that uses the skills they gained in service.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "The veteran unemployment rate set against the non-veteran rate, and the share of veterans who feel overqualified for their civilian jobs.",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "",
+    "tie_claim": "About the same share of military veterans as of non-veterans in the labor force were unemployed in 2025.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, the unemployment rate was 3.5% for veterans and 4.2% for non-veterans.",
+      "group_reading": "3.5%",
+      "comparison_group": "Non-veterans",
+      "comparison_reading": "4.2%",
+      "question": "Annual average unemployment rate, 2025",
+      "source_title": "Employment Situation of Veterans, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+      "quote": "The unemployment rate for all veterans increased to 3.5 percent in 2025 ... was lower than the rate for nonveterans, at 4.2 percent."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019 survey, 42% of veterans asked about their first civilian job after service said they felt overqualified for it.",
+      "group_reading": "42%",
+      "question": "Whether the veteran felt overqualified for the first job after leaving the military",
+      "source_title": "The transition to post-military employment",
+      "publisher": "Pew Research Center",
+      "year": "2019",
+      "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-transition-to-post-military-employment/",
+      "quote": "About four-in-ten (42%) say they felt overqualified for their first job after leaving the military."
+     },
+     {
+      "kind": "platform",
+      "finding": "The American Legion's 2026 priorities call on every federal agency to favour veteran-owned small businesses in its purchasing.",
+      "source_title": "Legislative Priorities",
+      "publisher": "The American Legion",
+      "year": "2026",
+      "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+      "quote": "All federal agencies must prioritize veteran-owned small businesses in their procurement strategies."
+     }
+    ],
+    "against": [
+     {
+      "point": "The overall rate hides gaps inside the group: unemployment among women veterans rose to 4.6% in 2025.",
+      "quote": "the rate for veteran women (4.6 percent)",
+      "source_title": "Employment Situation of Veterans, 2025",
+      "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+     },
+     {
+      "point": "Recent veterans with a service-connected disability take part in the labor force at a lower rate (71.3%) than those without one (84.5%), so equal unemployment rates may understate their need.",
+      "quote": "labor force participation rate of Gulf War-era II veterans with a service-connected disability (71.3 percent)",
+      "source_title": "Employment Situation of Veterans, 2025",
+      "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need a commander in chief they trust to use military force wisely, a need Pew surveys documented in 2021.",
+    "rung": "safety",
+    "value": "trust",
+    "measured_by": "The share of veterans not confident in the president's use of military force, set against non-veterans.",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "49%",
+    "tie_claim": "A larger share of military veterans than of non-veterans said in September 2021 that they were not at all confident in President Biden's ability to use military force wisely.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2021 Pew survey, 49% of veterans said they were not at all confident in President Biden's ability to use military force wisely, against 33% of non-veterans.",
+      "group_reading": "49%",
+      "comparison_group": "U.S. adults who have not served",
+      "comparison_reading": "33%",
+      "question": "Confidence in President Biden's ability to use military force wisely",
+      "source_title": "U.S. veterans have mixed views of Afghanistan withdrawal but are highly critical of how Biden handled it",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/",
+      "quote": "are not at all confident in Biden’s ability to use military force wisely"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2021 survey, 60% of veterans said the Biden administration had done a poor job on the Afghanistan withdrawal, against 47% of non-veterans.",
+      "group_reading": "60%",
+      "comparison_group": "U.S. adults who have not served",
+      "comparison_reading": "47%",
+      "question": "Rating of the Biden administration's handling of the withdrawal from Afghanistan",
+      "source_title": "U.S. veterans have mixed views of Afghanistan withdrawal but are highly critical of how Biden handled it",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/",
+      "quote": "six-in-ten veterans say the Biden administration has done a poor job on this issue."
+     }
+    ],
+    "against": [
+     {
+      "point": "Veterans lean Republican more than non-veterans do, so distrust of a Democratic president may reflect party more than service.",
+      "quote": "As a group, veterans are more likely than non-veterans to align themselves with the Republican Party.",
+      "source_title": "U.S. veterans have mixed views of Afghanistan withdrawal but are highly critical of how Biden handled it",
+      "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+     },
+     {
+      "point": "The data are from 2021, in President Biden's term; no comparable reading on President Trump's second term was found."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need the United States to meet threats from hostile governments in the Middle East with credible military force.",
+    "rung": "safety",
+    "value": "national security",
+    "measured_by": "Veterans' support for U.S. military action against Iran set against support among all voters.",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "57%",
+    "tie_claim": "A larger share of military veterans than of all registered voters supported the U.S. military action in Iran in April 2026.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an April 2026 Fox News poll, 57% of voters who had served in the military supported the U.S. military action in Iran, against 45% of all registered voters.",
+      "group_reading": "57%",
+      "comparison_group": "All U.S. registered voters",
+      "comparison_reading": "45%",
+      "question": "Support for the current U.S. military action in Iran",
+      "source_title": "Fox News Poll: Modest boost in support for Iran conflict, but concerns persist",
+      "publisher": "Fox News",
+      "year": "2026",
+      "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+      "quote": "Among those who have served in the military, support for the current action in Iran has dipped slightly ... a majority still supports it (57%) ... support for the current military action in Iran at 45%"
+     },
+     {
+      "kind": "news",
+      "finding": "In a September 2026 Change Research poll for Common Defense, veterans backed the Iran war 53% to 44%, while all respondents, including active-duty troops and military family members, opposed it 49% to 44%.",
+      "group_reading": "53% support, 44% oppose",
+      "comparison_group": "All respondents, including active-duty troops and military family members",
+      "comparison_reading": "44% support, 49% oppose",
+      "question": "Support for the U.S. war with Iran",
+      "source_title": "Poll: Active duty troops oppose Iran war",
+      "publisher": "Responsible Statecraft",
+      "year": "2026",
+      "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+      "quote": "Veterans were by far the most supportive of the ongoing conflict, with 53% in support and 44% opposing,"
+     },
+     {
+      "kind": "platform",
+      "finding": "The VFW's 2026 priority goals call for deterring threats to national security by supporting allies including Israel.",
+      "source_title": "VFW 2026 Priority Goals (National Legislative Service)",
+      "publisher": "Veterans of Foreign Wars",
+      "year": "2026",
+      "url": "https://www.vfw.org/advocacy/national-legislative-service",
+      "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+     }
+    ],
+    "against": [
+     {
+      "point": "Support splits by party, and veterans lean Republican, so the gap may reflect party more than service.",
+      "quote": "overwhelming opposition among Democrats and independents left respondents opposed to the war overall, 49% to 44%.",
+      "source_title": "Poll: Active duty troops oppose Iran war",
+      "url": "https://responsiblestatecraft.org/military-poll-iran-war/"
+     },
+     {
+      "point": "Fox News did not publish the size of its veteran subsample, and veterans' support fell 4 points between March and April 2026."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need a fully staffed VA health system that gives timely care for conditions tied to service.",
+    "rung": "safety",
+    "value": "health",
+    "measured_by": "VA staffing levels and wait times for veterans enrolled in VA health care.",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If VA keeps shrinking its workforce through 2031 after the cut of nearly 30,000 staff it set for fiscal year 2025.",
+    "reasoning": "Half of veterans were enrolled in VA health care in 2024, up from about one in five in 2001. The American Legion says VA should remain the cornerstone of veteran care and ties care delays to a hiring freeze and staff vacancies.",
+    "would_confirm": "A poll showing more veterans than non-veterans oppose further VA staff cuts, or VA wait times rising as staff numbers fall.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of military veterans than of non-veteran adults would oppose further cuts to the VA workforce.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "The share of veterans enrolled in VA health care rose from 19.5% in 2001 to 50.1% in 2024.",
+      "group_reading": "50.1% enrolled in 2024",
+      "question": "Share of veterans enrolled in the Veterans Health Administration",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "year": "2024",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+      "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+     },
+     {
+      "kind": "platform",
+      "finding": "The American Legion's 2026 priorities hold that VA should stay the main provider of veterans' care, with community care filling gaps.",
+      "source_title": "Legislative Priorities",
+      "publisher": "The American Legion",
+      "year": "2026",
+      "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+      "quote": "VA should remain the cornerstone of veteran care."
+     },
+     {
+      "kind": "news",
+      "finding": "VA announced in 2025 that it would reduce its staff by nearly 30,000 by the end of fiscal year 2025.",
+      "source_title": "VA to reduce staff by nearly 30K by end of FY2025",
+      "publisher": "U.S. Department of Veterans Affairs (VA News)",
+      "year": "2025",
+      "url": "https://news.va.gov/press-room/va-to-reduce-staff-by-nearly-30k-by-end-of-fy2025/",
+      "quote": "VA to reduce staff by nearly 30K by end of FY2025"
+     }
+    ],
+    "against": [
+     {
+      "point": "About half of veterans are not enrolled in VA health care, so many veterans do not rely on VA staffing at all.",
+      "quote": "62% of Veterans who died by suicide in 2024 were not receiving VA healthcare in the year they died or the year prior.",
+      "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+      "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+     },
+     {
+      "point": "VA's own survey of recent patients gave VA health care a trust score of 93.4% in early 2026, after the 2025 staff cuts, so a shortage is not yet shown in patients' ratings.",
+      "quote": "93.4% VA Health Care 90-Day Trust Score (last 90 days)",
+      "source_title": "VA PACT Act Performance Dashboard, Issue 55",
+      "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need disability compensation for illnesses caused by service, including toxic exposures, paid in full and protected from budget cuts.",
+    "rung": "safety",
+    "value": "keeping promises",
+    "measured_by": "VA disability and PACT Act payments kept whole in federal budgets, and the share of claims granted.",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress looks to VA disability spending to reduce the federal deficit within the next five years.",
+    "reasoning": "Veterans and survivors filed more than 3.5 million PACT Act claims from August 2022 to March 2026, and about one in three veterans had a service-connected disability in 2025. The VFW's 2026 goals oppose any effort to cut or reduce veteran benefits.",
+    "would_confirm": "A poll showing more veterans than non-veterans oppose cutting VA disability pay to reduce the deficit.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of military veterans than of non-veteran adults would oppose cutting VA disability compensation to reduce the federal deficit.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "From August 10, 2022 to March 31, 2026, veterans and survivors submitted 3,517,677 PACT Act-related claims, and VA approved 72.8% of those it decided.",
+      "group_reading": "3,517,677 claims; 72.8% approved",
+      "question": "PACT Act-related claims submitted and approval rate",
+      "source_title": "VA PACT Act Performance Dashboard, Issue 55",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "year": "2026",
+      "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+      "quote": "3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022–03/31/2026) ... 72.8% Approval Rate for PACT Act Related Claims (03/31/2026)"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In August 2025, 34% of all veterans and 50% of veterans who served since September 2001 had a service-connected disability.",
+      "group_reading": "34% of all veterans; 50% of Gulf War-era II veterans",
+      "question": "Share of veterans with a service-connected disability, August 2025",
+      "source_title": "Employment Situation of Veterans, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+      "quote": "In August 2025, 50 percent of Gulf War-era II veterans had a service-connected disability ... compared with 34 percent of all veterans."
+     },
+     {
+      "kind": "platform",
+      "finding": "The VFW's 2026 budget goals call for opposing any cut to veteran benefits and never reducing one veteran's benefits to pay for another's.",
+      "source_title": "VFW 2026 Priority Goals (National Legislative Service)",
+      "publisher": "Veterans of Foreign Wars",
+      "year": "2026",
+      "url": "https://www.vfw.org/advocacy/national-legislative-service",
+      "quote": "by opposing any effort to cut or reduce veteran benefits ... Never reduce one veteran's benefits to pay for another."
+     }
+    ],
+    "against": [
+     {
+      "point": "About two in three veterans had no service-connected disability in 2025, so the benefit directly touches a minority of the group."
+     },
+     {
+      "point": "No survey was found that compares veterans' and non-veterans' views on cutting VA benefits to reduce the deficit."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need the United States to keep its promises of safety to foreign nationals who served beside U.S. troops.",
+    "rung": "belonging",
+    "value": "loyalty",
+    "measured_by": "Whether Afghans who worked with U.S. forces gain lasting legal status in the United States.",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If Afghan evacuees who worked with U.S. forces lose legal protection in the United States before Congress passes the Afghan Adjustment Act.",
+    "reasoning": "IAVA, the main organisation of post-9/11 veterans, calls support for Afghan allies a moral obligation and lists the Afghan Adjustment Act among its 2026 priorities. The VFW's 2026 goals call for recognition, care and benefits for foreign nationals, translators and allies who served in harm's way.",
+    "would_confirm": "A poll showing more veterans than non-veterans back permanent legal status for Afghans who worked with U.S. forces.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of military veterans than of non-veteran adults support permanent legal status for Afghans who worked with U.S. forces.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "IAVA's 2026 priorities call support for Afghan allies a moral duty and seek passage of the Afghan Adjustment Act.",
+      "source_title": "Afghan Allies and National Security (IAVA 2026 priorities)",
+      "publisher": "Iraq and Afghanistan Veterans of America",
+      "year": "2026",
+      "url": "https://iava.org/priorities/afghan-allies-and-national-security",
+      "quote": "Supporting Afghan allies is both a moral obligation and a national security imperative."
+     },
+     {
+      "kind": "platform",
+      "finding": "The VFW's 2026 goals call for recognition, care and benefits for foreign nationals, translators and allies who served in harm's way.",
+      "source_title": "VFW 2026 Priority Goals (National Legislative Service)",
+      "publisher": "Veterans of Foreign Wars",
+      "year": "2026",
+      "url": "https://www.vfw.org/advocacy/national-legislative-service",
+      "quote": "Ensure all service members who served in harm's way ... to include foreign nationals, translators and allies ... receive the recognition, care and benefits they may have earned."
+     },
+     {
+      "kind": "platform",
+      "finding": "The American Legion's 2026 priorities hold that honorably discharged non-citizen veterans with no felony conviction should not be deported.",
+      "source_title": "Legislative Priorities",
+      "publisher": "The American Legion",
+      "year": "2026",
+      "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+      "quote": "should not be subject to deportation, and should be repatriated immediately."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most veteran voters lean Republican, and no survey shows whether veterans' views on immigration differ from those of other voters in the same party.",
+      "quote": "63% of veteran voters identify with or lean toward the Republican Party, while 35% are Democrats or Democratic leaners.",
+      "source_title": "Military veterans remain a Republican group, backing Trump over Harris by wide margin",
+      "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+     },
+     {
+      "point": "The evidence is the platforms of IAVA and the VFW, which speak for their members and not for all veterans."
+     }
+    ]
+   },
+   {
+    "need": "Military veterans need the United States to deter attacks on allies such as Ukraine and Taiwan by giving them military support.",
+    "rung": "safety",
+    "value": "deterrence",
+    "measured_by": "Veterans' support for U.S. military aid to Ukraine and Taiwan set against non-veterans' support.",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "likely",
+    "scenario": "If Russia or China attacks or threatens a U.S. partner such as Ukraine or Taiwan within the next five years.",
+    "reasoning": "The VFW's 2026 priority goals call for deterring threats by supporting allies in Ukraine, Israel, Korea and Taiwan. Veterans backed U.S. military action against Iran in April 2026 at a higher rate than registered voters as a whole.",
+    "would_confirm": "A poll reporting both veterans' and non-veterans' support for military aid to Ukraine or Taiwan, with veterans higher.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of military veterans than of non-veteran adults support sending U.S. military aid to Ukraine.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The VFW's 2026 priority goals call for deterring threats by supporting allies in Ukraine, Israel, Korea and Taiwan.",
+      "source_title": "VFW 2026 Priority Goals (National Legislative Service)",
+      "publisher": "Veterans of Foreign Wars",
+      "year": "2026",
+      "url": "https://www.vfw.org/advocacy/national-legislative-service",
+      "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+     },
+     {
+      "kind": "survey",
+      "finding": "In an April 2026 Fox News poll, 57% of voters who had served in the military supported the U.S. military action in Iran, against 45% of all registered voters.",
+      "group_reading": "57%",
+      "comparison_group": "All U.S. registered voters",
+      "comparison_reading": "45%",
+      "question": "Support for the current U.S. military action in Iran",
+      "source_title": "Fox News Poll: Modest boost in support for Iran conflict, but concerns persist",
+      "publisher": "Fox News",
+      "year": "2026",
+      "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+      "quote": "a majority still supports it (57%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey reporting veterans' views on aid to Ukraine was found, so the tie rests on one organisation's platform and on a different conflict."
+     },
+     {
+      "point": "Veterans voted 65% for Donald Trump in 2024, and backing for military action in the Middle East does not show backing for aid to Ukraine.",
+      "quote": "Have you ever served in the U.S. military? Yes (13%) 34% 65% No (87%) 50% 48%",
+      "source_title": "2024 Exit Polls",
+      "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many military veterans held in 2019 that the wars in Iraq and Afghanistan were not worth what they cost the United States.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 64% of veterans said the Iraq war was not worth fighting and 58% said the same of the war in Afghanistan.",
+     "group_reading": "64% (Iraq); 58% (Afghanistan)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "62% (Iraq); 59% (Afghanistan)",
+     "question": "Whether the wars were worth fighting, considering costs and benefits",
+     "source_title": "Majorities of U.S. veterans, public say the wars in Iraq and Afghanistan were not worth fighting",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/",
+     "quote": "Among veterans, 64% say the war in Iraq was not worth fighting considering the costs versus the benefits to the United States"
+    },
+    "rejected_by": "About a third of veterans, more often Republicans: in 2019, 45% of Republican veterans and 15% of Democratic veterans said the Iraq war was worth fighting."
+   },
+   {
+    "story": "Many military veterans held in 2019 that service makes people more disciplined and more patriotic than those who have not served.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 84% of veterans said disciplined better describes those who served, against 67% of all adults.",
+     "group_reading": "84% (disciplined); 71% (patriotic)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "67% (disciplined); 59% (patriotic)",
+     "question": "Which group the traits disciplined and patriotic better describe",
+     "source_title": "Key findings about America's military veterans",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/short-reads/2019/11/07/key-findings-about-americas-military-veterans/",
+     "quote": "veterans see themselves as more disciplined (84%) and patriotic (71%) than those who have not served in the military"
+    },
+    "rejected_by": "About a third of U.S. adults in 2019 did not say disciplined better describes those who served, and about four in 10 did not say patriotic does."
+   },
+   {
+    "story": "Many military veterans held in 2019 that the VA falls short of meeting veterans' needs.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 46% of veterans said the VA was doing an excellent or good job meeting veterans' needs.",
+     "group_reading": "46% excellent or good",
+     "question": "Rating of how well the VA meets the needs of military veterans",
+     "source_title": "The American Veteran Experience and the Post-9/11 Generation",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-american-veteran-experience-and-the-post-9-11-generation/",
+     "quote": "fewer than half (46%) of all veterans say the VA is doing an excellent or good job in this regard."
+    },
+    "rejected_by": "VA's recent patients in VA's own surveys, which gave VA health care a trust score of 93.4% in early 2026."
+   },
+   {
+    "story": "Many military veterans and military families hold that politicians and society are leaving veterans and military families behind.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In a September 2026 Change Research poll for Common Defense of 431 veterans, 156 active-duty troops and 144 family members, almost 80% agreed that veterans and military families are being left behind by politicians and society.",
+     "group_reading": "Almost 80% agreed",
+     "question": "Whether veterans and military families are being left behind by politicians and society",
+     "source_title": "Poll: Active duty troops oppose Iran war",
+     "publisher": "Responsible Statecraft",
+     "year": "2026",
+     "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+     "quote": "almost 80% of respondents agreed that veterans and military families are being left behind by politicians and society."
+    },
+    "rejected_by": "About 15% of those polled disagreed; no reading for non-veterans was published, and the sponsor backs Democratic candidates."
+   },
+   {
+    "story": "Many post-9/11 military veterans held in 2019 that the government gave them less help than it should have.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 43% of post-9/11 veterans said the government had given them less help than it should have, against 27% of earlier veterans.",
+     "group_reading": "43% of post-9/11 veterans",
+     "comparison_group": "Veterans who served before 9/11",
+     "comparison_reading": "27%",
+     "question": "Whether the government gave the veteran as much help as it should have",
+     "source_title": "The American Veteran Experience and the Post-9/11 Generation",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-american-veteran-experience-and-the-post-9-11-generation/",
+     "quote": "Post-9/11 veterans are more likely than those from previous eras to say the government has given them less help than it should have (43% vs. 27%)."
+    },
+    "rejected_by": "Most veterans who served before 9/11, of whom only 27% said in 2019 that the government gave them too little help."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Military experience is a strong qualification for public office.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an August 2025 Gallup survey, 77% of veterans said candidates with military backgrounds are more likely to earn their vote, against 52% of non-veterans.",
+     "group_reading": "77%",
+     "comparison_group": "U.S. adults who have not served",
+     "comparison_reading": "52%",
+     "question": "Whether a candidate's military background makes the candidate more likely to earn the respondent's vote",
+     "source_title": "Military Experience Tops Candidate Credentials",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx",
+     "quote": "Seventy-seven percent of veterans, compared with 52% of non-veterans"
+    },
+    "weighed_less_by": "Democrats, about four in 10 of whom see military experience as a desirable qualification, and adults under 30, of whom 39% say service makes them more likely to back a candidate."
+   },
+   {
+    "premise": "Military force used against a hostile government can make the United States safer.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an April 2026 Fox News poll, 57% of voters who had served in the military supported the U.S. military action in Iran, against 45% of all registered voters.",
+     "group_reading": "57%",
+     "comparison_group": "All U.S. registered voters",
+     "comparison_reading": "45%",
+     "question": "Support for the current U.S. military action in Iran",
+     "source_title": "Fox News Poll: Modest boost in support for Iran conflict, but concerns persist",
+     "publisher": "Fox News",
+     "year": "2026",
+     "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+     "quote": "Among those who have served in the military, support for the current action in Iran has dipped slightly ... a majority still supports it (57%)"
+    },
+    "weighed_less_by": "Democrats and independents, about 8 in 10 and 7 in 10 of whom said in April 2026 that improved safety does not justify the war's challenges."
+   },
+   {
+    "premise": "Military service builds discipline and patriotism that set those who served apart from those who did not.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 surveys, 84% of veterans said disciplined better describes people who served, against 67% of all adults.",
+     "group_reading": "84%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "67%",
+     "question": "Whether disciplined better describes people who have served or those who have not",
+     "source_title": "Key findings about America's military veterans",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/short-reads/2019/11/07/key-findings-about-americas-military-veterans/",
+     "quote": "67% of all adults say being disciplined better describes veterans than non-veterans"
+    },
+    "weighed_less_by": "U.S. adults who have not served, about a third of whom in 2019 did not say disciplined better describes those who served."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The U.S. military action against Iran deserved support in April 2026.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an April 2026 Fox News poll, 57% of voters who had served in the military supported the U.S. military action in Iran, against 45% of all registered voters.",
+     "group_reading": "57%",
+     "comparison_group": "All U.S. registered voters",
+     "comparison_reading": "45%",
+     "question": "Support for the current U.S. military action in Iran",
+     "source_title": "Fox News Poll: Modest boost in support for Iran conflict, but concerns persist",
+     "publisher": "Fox News",
+     "year": "2026",
+     "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+     "quote": "a majority still supports it (57%) ... support for the current military action in Iran at 45%"
+    }
+   },
+   {
+    "conclusion": "Donald Trump was the better choice for president in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2024 network exit poll, 65% of voters who had served in the military voted for Donald Trump, against 48% of voters who had not served.",
+     "group_reading": "65% Trump, 34% Harris",
+     "comparison_group": "Voters who have not served in the military",
+     "comparison_reading": "48% Trump, 50% Harris",
+     "question": "Have you ever served in the U.S. military? (presidential vote)",
+     "source_title": "2024 Exit Polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Have you ever served in the U.S. military? Yes (13%) 34% 65% No (87%) 50% 48%"
+    }
+   },
+   {
+    "conclusion": "The Biden administration did a poor job handling the U.S. withdrawal from Afghanistan in 2021.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2021 Pew survey, 60% of veterans said the Biden administration had done a poor job on the Afghanistan withdrawal, against 47% of non-veterans.",
+     "group_reading": "60%",
+     "comparison_group": "U.S. adults who have not served",
+     "comparison_reading": "47%",
+     "question": "Rating of the Biden administration's handling of the withdrawal from Afghanistan",
+     "source_title": "U.S. veterans have mixed views of Afghanistan withdrawal but are highly critical of how Biden handled it",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/",
+     "quote": "six-in-ten veterans say the Biden administration has done a poor job on this issue. ... This compares with 47% of non-veterans."
+    }
+   },
+   {
+    "conclusion": "Advising a young person to join the military was good advice in 2019.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 surveys, roughly eight in 10 veterans said they would advise a young person close to them to join the military, against 45% of all adults.",
+     "group_reading": "Roughly 8 in 10",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "45% would, 50% would not",
+     "question": "Would you advise a young person close to you to join the military?",
+     "source_title": "The American Veteran Experience and the Post-9/11 Generation",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-american-veteran-experience-and-the-post-9-11-generation/",
+     "quote": "Roughly eight-in-ten say they would advise a young person close to them to join the military. ... 45% of all American adults say they would advise a young person close to them to join the military, 50% say they would not."
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In the 2024 presidential election, 65% of voters who had served in the military voted for Donald Trump and 34% for Kamala Harris, against 48% and 50% of voters who had not served.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2024 network exit poll, 13% of voters had served in the military, and they voted 65% for Trump and 34% for Harris.",
+     "group_reading": "65% Trump, 34% Harris",
+     "comparison_group": "Voters who have not served in the military",
+     "comparison_reading": "48% Trump, 50% Harris",
+     "question": "Have you ever served in the U.S. military? (presidential vote)",
+     "source_title": "2024 Exit Polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Have you ever served in the U.S. military? Yes (13%) 34% 65% No (87%) 50% 48%"
+    },
+    "predicts": [
+     5,
+     6
+    ]
+   },
+   {
+    "did": "Veterans and survivors submitted 3,517,677 PACT Act-related claims between August 10, 2022 and March 31, 2026.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "VA counted 3,517,677 PACT Act-related claims submitted from August 10, 2022 to March 31, 2026, and approved 72.8% of those it decided.",
+     "group_reading": "3,517,677 claims",
+     "question": "Cumulative PACT Act-related claims submitted",
+     "source_title": "VA PACT Act Performance Dashboard, Issue 55",
+     "publisher": "U.S. Department of Veterans Affairs",
+     "year": "2026",
+     "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+     "quote": "3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022–03/31/2026)"
+    },
+    "predicts": [
+     8,
+     7
+    ]
+   },
+   {
+    "did": "Veterans enrolled in VA health care in growing numbers, from 19.5% of all veterans in 2001 to 50.1% in 2024.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "The share of veterans enrolled in VA health care rose from 19.5% in 2001 to 50.1% in 2024.",
+     "group_reading": "50.1% in 2024",
+     "question": "Share of veterans enrolled in the Veterans Health Administration",
+     "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+     "publisher": "U.S. Department of Veterans Affairs",
+     "year": "2024",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+     "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+    },
+    "predicts": [
+     7,
+     0
+    ]
+   },
+   {
+    "did": "Veterans and those close to them made more than 1.3 million calls, chats and texts to the Veterans Crisis Line in fiscal year 2026, over 7% more than a year earlier.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line in fiscal year 2026, an increase of more than 7% from the year before.",
+     "group_reading": "More than 1.3 million contacts",
+     "question": "Veterans Crisis Line contacts answered, fiscal year 2026",
+     "source_title": "2026 National Veteran Suicide Prevention Annual Report",
+     "publisher": "U.S. Department of Veterans Affairs",
+     "year": "2026",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+     "quote": "In fiscal year (FY) 2026, VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line (VCL), an increase of more than 7% compared to the same time last year"
+    },
+    "predicts": [
+     0
+    ]
+   },
+   {
+    "did": "The Veterans of Foreign Wars set 2026 priority goals that call for supporting allies in Ukraine, Israel, Korea and Taiwan.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The VFW's 2026 priority goals call for deterring threats to national security by supporting allies in Ukraine, Israel, Korea and Taiwan.",
+     "source_title": "VFW 2026 Priority Goals (National Legislative Service)",
+     "publisher": "Veterans of Foreign Wars",
+     "year": "2026",
+     "url": "https://www.vfw.org/advocacy/national-legislative-service",
+     "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+    },
+    "predicts": [
+     10,
+     6
+    ]
+   },
+   {
+    "did": "After Congress passed the Major Richard Star Take Care of America's Veterans Act in December 2026, the American Legion urged President Trump to sign it.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The American Legion welcomed Congress's passage of the Major Richard Star Take Care of America's Veterans Act in December 2026 and urged the President to sign it.",
+     "source_title": "Legislative (American Legion advocacy page)",
+     "publisher": "The American Legion",
+     "year": "2026",
+     "url": "https://www.legion.org/advocacy/legislative",
+     "quote": "Today, Congress passed the Major Richard Star Take Care of America's Veterans Act (MRS TCAVA) ... Now we urge President Trump to sign it into law without delay."
+    },
+    "predicts": [
+     8
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Post-9/11 veterans found the return to civilian life harder than earlier veterans did: in 2019, about half of post-9/11 veterans said readjusting was difficult, against about one in five pre-9/11 veterans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, about half of post-9/11 veterans said readjusting to civilian life was somewhat or very difficult, against about one in five pre-9/11 veterans.",
+     "group_reading": "About half of post-9/11 veterans",
+     "comparison_group": "Veterans who served before 9/11",
+     "comparison_reading": "About one in five",
+     "question": "How difficult it was to readjust to civilian life",
+     "source_title": "The American Veteran Experience and the Post-9/11 Generation",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-american-veteran-experience-and-the-post-9-11-generation/",
+     "quote": "About half of post-9/11 veterans say it was somewhat or very difficult for them to readjust to civilian life ... only about one-in-five pre-9/11 veterans say the same."
+    }
+   },
+   {
+    "split": "Veterans divide sharply by race in party loyalty: in 2024, 72% of White veterans leaned Republican, while 82% of Black veterans leaned Democratic.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2024 survey of veteran voters, 72% of White veterans identified with or leaned toward the Republican Party, while 82% of Black veterans identified with or leaned toward the Democratic Party.",
+     "group_reading": "72% of White veterans Republican or lean Republican",
+     "comparison_group": "Black veterans",
+     "comparison_reading": "11% Republican or lean Republican; 82% Democratic or lean Democratic",
+     "question": "Party identification",
+     "source_title": "Military veterans remain a Republican group, backing Trump over Harris by wide margin",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/",
+     "quote": "about seven-in-ten White veterans (72%) identify with or lean toward the GOP. That compares with just 11% of Black veterans, who overwhelmingly identify as or lean Democratic (82%)."
+    }
+   },
+   {
+    "split": "Women veterans lean differently from men: in IAVA's October 2024 survey of its post-9/11 members, 61% of women backed Kamala Harris, while members as a whole split 43% Harris to 42% Trump.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In IAVA's October 2024 survey of its own post-9/11 members, 61% of women members said they supported Harris, while all members split 43% Harris, 42% Trump and 15% other.",
+     "group_reading": "61% of IAVA women members for Harris",
+     "comparison_group": "All IAVA members surveyed",
+     "comparison_reading": "43% Harris, 42% Trump, 15% other",
+     "question": "2024 presidential vote intention",
+     "source_title": "Post-9/11 veterans split between supporting Harris, Trump",
+     "publisher": "Fox 25 (okcfox.com)",
+     "year": "2024",
+     "url": "https://okcfox.com/news/nation-world/post-911-veterans-split-between-supporting-harris-trump-2024-election-military-vets-politics-iava",
+     "quote": "IAVA also noted a gender gap in its survey results, with 61% of IAVA women saying they’re supporting Harris."
+    }
+   },
+   {
+    "split": "Combat veterans struggled more after service: in 2019, 46% of veterans with combat experience said readjusting was difficult, against 18% of those without it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 46% of veterans with combat experience said readjusting to civilian life was difficult, against 18% of veterans without combat experience.",
+     "group_reading": "46% of combat veterans",
+     "comparison_group": "Veterans without combat experience",
+     "comparison_reading": "18%",
+     "question": "How difficult it was to readjust to civilian life",
+     "source_title": "Readjusting to civilian life",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/readjusting-to-civilian-life/",
+     "quote": "46% of those with some combat experience, compared with 18% of those without combat experience"
+    }
+   },
+   {
+    "split": "Officers and enlisted veterans differ on how well service prepared them for civilian work: in 2019, 78% of former commissioned officers called it useful, against 54% of former enlisted personnel.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019 survey, 78% of former commissioned officers said their military service was useful for civilian job skills, against 59% of noncommissioned officers and 54% of enlisted personnel.",
+     "group_reading": "78% of commissioned officers",
+     "comparison_group": "Noncommissioned officers and enlisted personnel",
+     "comparison_reading": "59% of NCOs; 54% of enlisted",
+     "question": "How useful military experience was in giving skills for a civilian job",
+     "source_title": "The transition to post-military employment",
+     "publisher": "Pew Research Center",
+     "year": "2019",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-transition-to-post-military-employment/",
+     "quote": "(78% of commissioned officers say this compared with 59% of NCOs and 54% of enlisted personnel)"
+    }
+   }
+  ],
+  "not_found": [
+   "No survey from 2022 or later that sets veterans' views on military aid to Ukraine or Israel against non-veterans' views was found.",
+   "No survey comparing veterans' and non-veterans' views on the PACT Act, VA staff cuts or cuts to veterans' benefits was found.",
+   "No figures on how many veterans use the GI Bill, and no survey comparing how veterans and non-veterans value education benefits, were found.",
+   "No AP VoteCast figure for veterans was found; the 2024 vote figures here come from the network exit poll.",
+   "No national estimate of veterans' gun ownership newer than 2015 was found.",
+   "No current figures on VA wait times were found.",
+   "No Gallup figure that sets veterans' confidence in the military or the VA against non-veterans' was found.",
+   "A Census table setting veterans' disability rates against non-veterans' could not be opened.",
+   "No Pew survey since 2019 that repeats its full comparison of veterans and the public was found; Pew's 2023 and 2024 pieces report only population figures and vote intention.",
+   "Membership counts for the American Legion, the VFW and IAVA were not found.",
+   "No survey of all women veterans' policy views was found; the figure used comes from IAVA's survey of its own members.",
+   "No survey comparing officers' and enlisted veterans' policy views since 2019 was found; Pew's 2019 report found views of the Iraq and Afghanistan wars did not differ by rank or combat experience."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Census Facts for Features (Veterans Day 2025) gives 15.7 million veterans in 2024, 5.9% of the civilian population age 18 and over, from the 2024 American Community Survey 1-year estimates. The page does not mention the VA's 18.3 million model figure, but the finding does not use it.",
+    "url": "https://www.census.gov/newsroom/facts-for-features/2025/veterans-day.html"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Page 8 of the VA 2026 National Veteran Suicide Prevention Annual Report (September 2026, data for 2024) has the sentence word for word: female veterans 99.9% higher and male veterans 56.5% higher than non-veteran adults of the same sex, age-adjusted.",
+    "quote": "Adjusting for age differences, the suicide rate in 2024 among female Veterans was 99.9% higher than for female non-Veteran U.S. adults, and the age-adjusted rate for male Veterans was 56.5% higher than for male non-Veteran U.S. adults.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The report's Overview (page 6) and Executive Summary (page 8) both give 6,488 veteran suicides in 2024, an average of 17.7 a day.",
+    "quote": "In 2024, there were 6,488 suicides among Veterans, on average 17.7 per day.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "The American Legion's 2026 Legislative Priorities (119th Congress, Second Session) contain the quoted sentence.",
+    "quote": "The veteran suicide epidemic continues to be the No. 1 concern of The American Legion.",
+    "url": "https://www.legion.org/advocacy/legislative/legislative-priorities"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The VA PTSD page gives 7 of 100 veterans and 6 of 100 adults in the general population over a lifetime. It names no year or study for these figures. Its only date is a 'last updated' notice, and its FY2024 figure covers VA health care users only.",
+    "quote": "At some point in their life, 7 out of every 100 Veterans (or 7%) will have PTSD.",
+    "url": "https://www.ptsd.va.gov/understand/common/common_veterans.asp"
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Page 6 key findings give the 62% figure as quoted. The second clause of the finding is the researcher's inference. A critic could note that page 8 of the same report says most veterans who died by suicide in 2024 had some VA contact in the year of death or the prior 5 years. That is a broader measure than receiving VA health care.",
+    "quote": "62% of Veterans who died by suicide in 2024 were not receiving VA healthcare in the year they died or the year prior.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Cleveland et al., Injury Epidemiology 2017, using the 2015 National Firearm Survey. Veterans 44.9% (95% CI 41.3-48.6), and non-veterans in the general population 20% (95% CI 18.3-21.6).",
+    "quote": "Nearly half of all veterans own one or more firearms (44.9%, 95% CI 41.3–48.6%) ... than do non-veterans (20%, 95% CI 18.3–21.6%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The same article gives 63.1% (95% CI 58.2-67.8) of veteran firearm owners naming protection as a primary reason.",
+    "quote": "a majority cite protection as a primary reason for firearm ownership (63.1%, 95% CI 58.2–67.8%).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/"
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "corrected",
+    "finding": "In 2024, firearms were involved in 75.4% of suicides of male veterans, against 59.1% of suicides of male non-veteran U.S. adults, and in 51.9% of suicides of female veterans against 36.5% of female non-veteran adults.",
+    "group_reading": "75.4% of male veteran suicides; 51.9% of female veteran suicides",
+    "comparison_reading": "59.1% of male non-veteran suicides; 36.5% of female non-veteran suicides",
+    "quote": "Yes, for both male and female U.S. adults who died from suicide, firearms were more often involved for Veterans: 75.4% of suicides of male Veterans, 59.1% for suicides of male non-Veterans; 51.9% of suicides of female Veterans, 36.5% of suicides of female non-Veteran U.S. adults.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+    "kind": "statistics",
+    "note": "The figures are correct (page 8). The closing clause, 'a sign of wider gun access among veterans', is the researcher's inference. The report does not say it, so it is dropped from a finding that is meant to carry only what the source says."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "finding": "The ownership figures are from the 2015 National Firearm Survey, which 1,044 veterans completed and which, after survey weights, made up a nationally representative group of 384 veterans.",
+    "group_reading": "1,044 veteran respondents, weighted to 384",
+    "comparison_reading": "",
+    "quote": "A total of 1044 veterans of the US Armed Forces completed the 2015 National Firearm Survey and were included in this study.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/",
+    "kind": "observational",
+    "note": "The 384 quote is on the page, but calling the veteran group 'only 384 people' misleads. The paper says 1,044 veterans completed the survey (veterans were oversampled), and 384 is the weighted, nationally representative count. The 2015 date is right."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "IAVA's health care priorities page lists the quoted item under '2026 Priorities Include'. IAVA's About page says it 'fights on behalf of the post-9/11 generation of veterans', which supports 'speaks for post-9/11 veterans'. The first clause of the finding is reasoning.",
+    "quote": "Strengthening suicide prevention through lethal means safety legislation.",
+    "url": "https://iava.org/priorities/veterans-health-care"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, interviews Aug. 1-15, 2025, published Oct. 1, 2025: 77% of veterans and 52% of non-veterans say candidates with military backgrounds are more likely to earn their vote.",
+    "quote": "Seventy-seven percent of veterans, compared with 52% of non-veterans",
+    "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Gallup says more veterans than non-veterans credit people with military experience with strong leadership skills and other positive qualities, with differences typically around 10 percentage points higher among veterans.",
+    "quote": "Significantly more veterans than non-veterans believe that people with military experience possess strong leadership skills",
+    "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Pew (March 3, 2025): veterans are 19% of the 119th Congress (18% of the House, 20% of the Senate). Shares peaked at 75% in 1967 for the House and 81% in 1975 for the Senate.",
+    "quote": "They comprise 19% of the current Congress, including 18% of the House and 20% of the Senate.",
+    "url": "https://www.pewresearch.org/short-reads/2025/03/03/the-changing-face-of-congress-in-7-charts/"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "corrected",
+    "finding": "In Gallup's August 2025 survey, more than three-quarters of Republicans, about half of independents and four in 10 Democrats saw military experience as a desirable qualification for candidates, and the article does not report veterans' party makeup or whether the veteran gap holds within each party.",
+    "group_reading": "More than three-quarters of Republicans",
+    "comparison_reading": "Four in 10 Democrats",
+    "quote": "More than three-quarters of Republicans see military experience as a desirable qualification for candidates for office",
+    "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx",
+    "kind": "survey",
+    "note": "The quote and the Republican-Democratic gap are on the Gallup page. The page does not say that most veteran voters lean Republican: it gives no party breakdown of veterans. Pew's 2021 piece says only that veterans are more likely than non-veterans to align with the Republican Party, with no share given. The 'most veteran voters' clause is unsourced."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew, July 10, 2019: 58% of veterans and 59% of the public say the Afghanistan war was not worth fighting.",
+    "quote": "Similarly, majorities of both veterans (58%) and the public (59%) say the war in Afghanistan was not worth fighting.",
+    "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Same Pew piece: 64% of veterans and 62% of Americans overall say the Iraq war was not worth fighting.",
+    "quote": "Among veterans, 64% say the war in Iraq was not worth fighting considering the costs versus the benefits to the United States",
+    "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/"
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pew, Sept. 28, 2021: from the Aug. 23-29, 2021 survey, 52% of veterans and 54% of non-veterans said withdrawing troops was the right decision.",
+    "quote": "52% of military veterans said the U.S. decision to withdraw troops from the country was the right one",
+    "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Fox News Poll, conducted April 17-20, 2026: 57% of those who have served in the military support the current military action in Iran, against 45% of all registered voters.",
+    "quote": "a majority still supports it (57%)",
+    "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist"
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "corrected",
+    "finding": "Veterans split by party: in 2019, 46% of Republican veterans and 26% of Democratic veterans said the Afghanistan war was worth fighting.",
+    "group_reading": "46% of Republican veterans",
+    "comparison_reading": "26% of Democratic veterans",
+    "quote": "46% of Republican veterans and 26% of Democratic veterans say the same about Afghanistan.",
+    "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/",
+    "kind": "survey",
+    "note": "The finding's figures are right, but the quote given is the Iraq sentence (45% vs 15%), not the Afghanistan figures in the finding. Replaced with the Afghanistan sentence from the same page."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "BLS Employment Situation of Veterans, 2025: veterans' rate rose to 3.5%, below the 4.2% for nonveterans.",
+    "quote": "The unemployment rate for all veterans increased to 3.5 percent in 2025 ... was lower than the rate for nonveterans, at 4.2 percent.",
+    "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "corrected",
+    "finding": "In Pew's 2019 survey, 42% of post-9/11 veterans who found a job after leaving the military said they felt overqualified for their first post-military job, based on their skills, experience and training.",
+    "group_reading": "42% of post-9/11 veterans who found a job",
+    "comparison_reading": "",
+    "quote": "About four-in-ten (42%) say they felt overqualified for their first job after leaving the military based on their skills, experience and training.",
+    "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-transition-to-post-military-employment/",
+    "kind": "survey",
+    "note": "The figure is right, but it belongs to post-9/11 veterans only. The passage opens 'Among post-9/11 veterans who found a job after leaving the military' and refers to 'these post-9/11 veterans', and the page gives no pre-9/11 figure. The finding said 'veterans' generally."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "The American Legion's 2026 Legislative Priorities contain the procurement sentence.",
+    "quote": "All federal agencies must prioritize veteran-owned small businesses in their procurement strategies",
+    "url": "https://www.legion.org/advocacy/legislative/legislative-priorities"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "BLS: the rate for veteran women was 4.6% in 2025, up 1.1 percentage points. Veteran men were at 3.3%.",
+    "quote": "the rate for veteran women (4.6 percent) increased by 1.1 percentage points",
+    "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "corrected",
+    "finding": "In August 2025, Gulf War-era II veterans with a service-connected disability had a labor force participation rate of 71.3%, against 84.5% for Gulf War-era II veterans with no service-connected disability, so similar unemployment rates may understate their need.",
+    "group_reading": "71.3% of Gulf War-era II veterans with a service-connected disability",
+    "comparison_reading": "84.5% of Gulf War-era II veterans without one",
+    "quote": "The labor force participation rate of Gulf War-era II veterans with a service-connected disability (71.3 percent) was lower than the rate for their counterparts with no service-connected disability (84.5 percent)",
+    "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+    "kind": "statistics",
+    "note": "The figures are right, but BLS gives them for Gulf War-era II veterans (the post-September 2001 era) in August 2025, not 'recent veterans'. Many in that era left service long ago. Named the subgroup and month as the source does."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew article: 49% of veterans and 33% of non-veterans are not at all confident in Biden's ability to use military force wisely. The article does not date the question, but the linked Wave 95 topline shows the item MILI 'Use military force wisely' was asked Sept. 13-19, 2021, so 'September 2021' is right.",
+    "quote": "Similarly, 49% of veterans – compared with 33% of non-veterans – say they are not at all confident in Biden's ability to use military force wisely.",
+    "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Same Sept. 13-19, 2021 survey: 60% of veterans and 47% of non-veterans said 'poor'. The topline question asks about the job the administration has done 'handling the situation in Afghanistan', which the article reports as the withdrawal.",
+    "quote": "six-in-ten veterans say the Biden administration has done a poor job on this issue.",
+    "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The quoted sentence is on the Pew page, without percentages. The article adds that Republican-leaning veterans were more than five times as likely as Democratic-leaning veterans to rate the administration's job poor. The inference about party is reasoning.",
+    "quote": "As a group, veterans are more likely than non-veterans to align themselves with the Republican Party.",
+    "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "The Fox News poll was conducted April 17-20, 2026 among 1,001 registered voters and published April 23, 2026. It says: 'The survey, released Thursday, shows support for the current military action in Iran at 45%', a full-sample figure. It also says: 'Among those who have served in the military, support for the current action in Iran has dipped slightly (down 4 points since March), but a majority still supports it (57%)'. The comparison group, all registered voters, includes the veterans themselves. The veteran subgroup has a larger margin of error than the full sample's 3 points.",
+    "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+    "quote": "Among those who have served in the military, support for the current action in Iran has dipped slightly ... but a majority still supports it (57%)"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Responsible Statecraft (October 20, 2026) reports a Change Research poll for Common Defense. It was fielded September 15-28 among 156 active-duty members, 431 veterans and 144 immediate family members. Veterans: 53% support, 44% oppose. Overall: 'opposed to the war overall, 49% to 44%.' The comparison group is all military-connected respondents, most of them the veterans themselves (431 of 731), not non-veterans. The finding words this correctly. The source is a news report of a survey.",
+    "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+    "quote": "Veterans were by far the most supportive of the ongoing conflict, with 53% in support and 44% opposing,"
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "The VFW's 'Our 2026 Priority Goals' page, under National Security, Foreign Affairs and POW/MIA, says Congress and DOD must 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.' The quote matches.",
+    "url": "https://www.vfw.org/advocacy/national-legislative-service",
+    "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "note": "The page shows the party split: Republicans 77% to 16% for the war, and overwhelming opposition among Democrats and independents. It never says veterans lean Republican. It gives party figures only for the whole military-connected sample (47% Republican, 35% Democratic, nearly 20% pure independents), with no breakdown for veterans. The claim that veterans lean Republican rests on Pew (n9.a0: 63% of veteran voters in 2024), not this page. The corrected finding keeps only what this page says.",
+    "finding": "In a September 2026 Change Research poll of active-duty troops, veterans and military families, Republicans backed the Iran war 77% to 16%, while overwhelming opposition among Democrats and independents left all respondents opposed 49% to 44%.",
+    "group_reading": "Republican respondents: 77% support, 16% oppose",
+    "comparison_reading": "All respondents: 44% support, 49% oppose",
+    "quote": "Though Republicans surveyed in the poll backed Operation Epic Fury at a rate of 77% to 16%, overwhelming opposition among Democrats and independents left respondents opposed to the war overall, 49% to 44%.",
+    "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+    "kind": "news"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The VA's '2026 National Veteran Suicide Prevention Annual Report' (September 2026), Overview, Key Findings, page 6, has the sentence word for word.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+    "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The American Legion's 2026 Legislative Priorities (119th Congress, Second Session) say: 'The American Legion firmly believes that VA should remain the cornerstone of veteran care.' On community care they say that 'if VA cannot provide veterans the care they need, when they need it, community providers are the only realistic solution'. Those two lines support the paraphrase that community care fills gaps.",
+    "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+    "quote": "VA should remain the cornerstone of veteran care."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "The news.va.gov page returned only the headline. I read the same release on va.gov, dated July 8, 2025. It says VA is 'on pace to reduce total VA staff by nearly 30,000 employees by the end of fiscal year 2025'. The cuts came 'through normal attrition, early retirements, deferred resignations and the federal hiring freeze', which 'eliminates need for a large-scale reduction in force.' The cuts were by attrition and voluntary exits, not layoffs.",
+    "url": "https://www.va.gov/wilmington-health-care/news-releases/va-to-reduce-staff-by-nearly-30k-by-end-of-fy2025/",
+    "quote": "VA to reduce staff by nearly 30K by end of FY2025"
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "corrected",
+    "note": "The quote given is real (Key Findings, page 6) but is about veterans who died by suicide, not all veterans. It does not support the claim that half of veterans are unenrolled. The same page's enrollment line does: 50.1% enrolled in 2024. The claim that unenrolled veterans 'do not rely on VA staffing at all' is too strong. Veterans outside VA health care can still depend on VA staff for disability claims and other benefits. The corrected finding keeps only the enrollment fact.",
+    "finding": "In 2024, 50.1% of veterans were enrolled in VA health care, so about half of veterans were not enrolled.",
+    "group_reading": "50.1% enrolled in 2024 (about 49.9% not enrolled)",
+    "comparison_reading": "",
+    "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%.",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+    "kind": "statistics"
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Page 1 of the VA PACT Act Performance Dashboard, Issue 55 (April 24, 2026), shows '93.4% VA Health Care 90-Day Trust Score (last 90 days)'. Page 6 defines VHA Trust as 'the percentage of Veterans who respond to the survey question, I trust the VHA [Facility Name] for my health care needs with a score of 4 or 5.' That covers roughly the first quarter of 2026, after the 2025 reductions. The inference that no shortage shows yet is the researcher's own. The dashboard does not link the score to staffing.",
+    "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+    "quote": "93.4% VA Health Care 90-Day Trust Score (last 90 days)"
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Dashboard Issue 55 (April 24, 2026), page 2: '3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026)', of which 3,470,160 were from veterans and 47,517 from survivors. Page 1: '72.8% Approval Rate for PACT Act Related Claims (03/31/2026)', which equals 2,433,377 approved of 3,344,150 completed. Page 6 defines approval as claims 'where at least one condition was granted (regardless of whether or not the condition was filed under PACT).' So 'approved 72.8% of those it decided' is right, if approved means at least one condition granted.",
+    "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+    "quote": "3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026) ... 72.8% Approval Rate for PACT Act Related Claims (03/31/2026)"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "The BLS Employment Situation of Veterans release (April 28, 2026) has the summary sentence: 'In August 2025, 50 percent of Gulf War-era II veterans had a service-connected disability' ... 'compared with 34 percent of all veterans.' The body adds 5.8 million veterans for the 34% and 2.8 million for the 50%. Gulf War-era II means active duty at some point from September 2001 to the present, so 'served since September 2001' is accurate.",
+    "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+    "quote": "In August 2025, 50 percent of Gulf War-era II veterans had a service-connected disability ... compared with 34 percent of all veterans."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "The Budget section of the VFW's 2026 Priority Goals says Congress must uphold the service contract 'by opposing any effort to cut or reduce veteran benefits' and 'Never reduce one veteran's benefits to pay for another.'",
+    "url": "https://www.vfw.org/advocacy/national-legislative-service",
+    "quote": "by opposing any effort to cut or reduce veteran benefits ... Never reduce one veteran's benefits to pay for another."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "IAVA's 2026 priority page on Afghan allies says: 'Supporting Afghan allies is both a moral obligation and a national security imperative.' It also lists 'Passage of the Afghan Adjustment Act & Fulfilling Promises to Afghan Allies Act' among its priorities.",
+    "url": "https://iava.org/priorities/afghan-allies-and-national-security",
+    "quote": "Supporting Afghan allies is both a moral obligation and a national security imperative."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The VFW's 2026 goals, under National Security, Foreign Affairs and POW/MIA, say: 'Ensure all service members who served in harm's way, to include foreign nationals, translators and allies,' receive the recognition, care and benefits they may have earned. The goal is about recognition and benefits. It does not mention immigration status.",
+    "url": "https://www.vfw.org/advocacy/national-legislative-service",
+    "quote": "Ensure all service members who served in harm's way ... to include foreign nationals, translators and allies ... receive the recognition, care and benefits they may have earned."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "corrected",
+    "note": "The Deported Veterans section of the Legion's 2026 Legislative Priorities sets three conditions, not two. The veteran must have been honorably discharged, have no felony conviction, and have no conviction for a crime of moral turpitude. The finding drops the third and also leaves out the call for repatriation. The passage is about non-citizen U.S. veterans, not foreign nationals who served beside U.S. troops.",
+    "finding": "The American Legion's 2026 legislative priorities hold that non-citizen veterans who were honorably discharged, have no felony conviction and were not convicted of a crime of moral turpitude should not be deported and should be repatriated immediately.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Non-citizen veterans who were honorably discharged, had no felony conviction, and were not convicted of a crime of moral turpitude should not be subject to deportation, and should be repatriated immediately.",
+    "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+    "kind": "platform"
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "note": "The Pew short read (September 30, 2024) says: '63% of veteran voters identify with or lean toward the Republican Party, while 35% are Democrats or Democratic leaners.' The article says nothing about immigration. The second half of the finding, 'no survey shows whether veterans' views on immigration differ from those of other voters in the same party', is a claim that no such survey exists. This page cannot support it. The corrected finding keeps the party figures and states the doubt as a possibility.",
+    "finding": "In 2024, 63% of veteran voters identified with or leaned toward the Republican Party and 35% toward the Democratic Party, so veterans' views on immigration may reflect party more than military service.",
+    "group_reading": "63% Republican or lean Republican; 35% Democratic or lean Democratic",
+    "comparison_reading": "",
+    "quote": "63% of veteran voters identify with or lean toward the Republican Party, while 35% are Democrats or Democratic leaners.",
+    "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/",
+    "kind": "survey"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "The VFW's 2026 Priority Goals say 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.' This is the same sentence as n6.e2.",
+    "url": "https://www.vfw.org/advocacy/national-legislative-service",
+    "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Same Fox News poll as n6.e0 (April 17-20, 2026, 1,001 registered voters). The 57% is for those who have served in the military and the 45% for all registered voters. The figures are correct but concern military action in Iran, not aid to Ukraine.",
+    "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+    "quote": "a majority still supports it (57%)"
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "The NBC News 2024 exit poll asks 'Have you ever served in the U.S. military?' Yes: 13% of voters, 34% Harris, 65% Trump. No: 87% of voters, 50% Harris, 48% Trump. The group is everyone who has ever served, so it includes active-duty voters as well as veterans. The second half of the finding is reasoning, not a fact to check.",
+    "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+    "quote": "Have you ever served in the U.S. military? Yes (13%) 34% 65% No (87%) 50% 48%"
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew short read of July 10, 2019 says 64% of veterans call the Iraq war not worth fighting, against 62% of Americans overall, and 58% of veterans and 59% of the public say the same of Afghanistan. The quoted sentence appears."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew key findings (Nov. 7, 2019): veterans see themselves as more disciplined (84%) and patriotic (71%) than those who have not served; 67% of all adults say disciplined better describes veterans and 59% say the same of patriotic. Quote appears verbatim."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 10, 2019 says fewer than half (46%) of all veterans say the VA is doing an excellent or good job meeting veterans' needs. Quote appears verbatim."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Responsible Statecraft, Oct. 20, 2026: poll conducted by Change Research for Common Defense, Sept. 15-28, of 156 active-duty service members, 431 veterans and 144 immediate family members of active-duty personnel; almost 80% agreed veterans and military families are being left behind by politicians and society. Respondents are not veterans alone, which the finding already says."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 10, 2019: post-9/11 veterans are more likely than earlier-era veterans to say the government has given them less help than it should have (43% vs. 27%). Quote appears."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Gallup, published Oct. 1, 2025, survey Aug. 1-15, 2025: 77% of veterans, compared with 52% of non-veterans, say candidates with military backgrounds are more likely to earn their vote."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Fox News poll of 1,001 registered voters, April 17-20, 2026 (published April 23): 45% of all registered voters support the current military action in Iran; among those who have served in the military support dipped 4 points since March but a majority (57%) still supports it."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew key findings (Nov. 7, 2019): 84% of veterans say disciplined better describes those who served; 67% of all adults say being disciplined better describes veterans than non-veterans. Quote appears verbatim."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Same Fox News poll (April 17-20, 2026): 57% of those who have served support the action in Iran; 45% of registered voters overall. Both quoted phrases appear."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll, 'Have you ever served in the U.S. military?': Yes (13%) Harris 34%, Trump 65%; No (87%) Harris 50%, Trump 48%."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew short read of Sept. 28, 2021, survey Sept. 13-19, 2021: six-in-ten veterans say the Biden administration has done a poor job on the withdrawal, compared with 47% of non-veterans. Quote appears."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 10, 2019: roughly eight-in-ten veterans say they would advise a young person close to them to join the military; 45% of all American adults would, 50% would not. Both quoted sentences appear."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll: 13% of voters had served; they voted 65% Trump, 34% Harris, against 48% Trump, 50% Harris among the 87% who had not."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "VA PACT Act Performance Dashboard, Issue 55 (April 24, 2026), page 2: 3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026); page 1: 72.8% Approval Rate for PACT Act Related Claims (2,433,377 approved of 3,344,150 completed)."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "VA 2026 National Veteran Suicide Prevention Annual Report (September 2026), Overview key findings, page 6: from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+   },
+   {
+    "id": "r3",
+    "verdict": "corrected",
+    "note": "The report (dated September 2026, before fiscal 2026 closed on Sept. 30) compares the fiscal 2026 count with the same time last year, a year-to-date comparison, not with the whole year before as the finding implies. The figures are right.",
+    "finding": "VA's September 2026 National Veteran Suicide Prevention Annual Report says VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line in fiscal year 2026, an increase of more than 7% over the same point the year before.",
+    "group_reading": "More than 1.3 million contacts, more than 7% above the same time last year",
+    "comparison_reading": "",
+    "quote": "In fiscal year (FY) 2026, VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line (VCL), an increase of more than 7% compared to the same time last year",
+    "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "VFW National Legislative Service page, under 'Our 2026 Priority Goals', National Security, Foreign Affairs and POW/MIA: 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.'"
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "The Legion's legislative page carries both quoted sentences. The linked commander's statement by National Commander Jay Bowen, dated Dec. 17, 2026, says the House passed MRS TCAVA on Dec. 16, sending it to the President, and 'We urge President Trump to sign MRS TCAVA into law without delay.'"
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 10, 2019: about half of post-9/11 veterans say it was somewhat or very difficult to readjust to civilian life; only about one-in-five pre-9/11 veterans say the same. Quote appears."
+   },
+   {
+    "id": "sp1",
+    "verdict": "corrected",
+    "note": "The figures are right, but they do not come from Pew's 2024 survey of veteran voters (Aug. 26-Sept. 2, 2024, which measured vote choice). The short read cites 'our recent analysis of partisan identification', Pew's April 9, 2024 report on registered voters, built from annual survey totals through 2023 (methodology: online surveys 2019-2023). Its veteran chapter (https://www.pewresearch.org/politics/2024/04/09/partisanship-by-family-income-home-ownership-union-membership-and-veteran-status/) gives 72% of White veterans Republican or leaning Republican.",
+    "finding": "In Pew's April 2024 analysis of party identification among registered voters, built from its surveys through 2023, 72% of White veterans identified with or leaned toward the Republican Party, while 82% of Black veterans identified with or leaned toward the Democratic Party.",
+    "group_reading": "72% of White veterans Republican or lean Republican",
+    "comparison_reading": "11% Republican or lean Republican; 82% Democratic or lean Democratic",
+    "quote": "According to our recent analysis of partisan identification: ... about seven-in-ten White veterans (72%) identify with or lean toward the GOP. That compares with just 11% of Black veterans, who overwhelmingly identify as or lean Democratic (82%).",
+    "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "okcfox (Nov. 2, 2024): IAVA surveyed its post-9/11 membership Oct. 9-15; results 43% Harris, 42% Trump, 15% other, and 61% of IAVA women said they are supporting Harris. Quote appears."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew 'Readjusting to civilian life' (Sept. 10, 2019): 46% of those with some combat experience, compared with 18% of those without, describe their readjustment to civilian life as difficult."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew 'The transition to post-military employment' (Sept. 10, 2019): commissioned officers are much more likely to say their service was very or fairly useful in giving them skills and training for a job outside the military (78% vs. 59% of NCOs and 54% of enlisted). Quote appears verbatim."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Military veterans' higher age-adjusted suicide rate may owe much to readier access to guns rather than to a greater need for mental health care, since firearms were involved in 75.4% of male veteran suicides in 2024 against 59.1% of male non-veteran suicides.",
+    "objection_url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Owning a gun in 2015 is not a stated wish for looser gun laws: the National Firearm Survey measured military veterans' ownership and reasons, not their policy views, and IAVA, which speaks for post-9/11 military veterans, lists lethal means safety legislation among its 2026 priorities.",
+    "objection_url": "https://iava.org/priorities/veterans-health-care"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "The gap between military veterans and non-veterans on candidates with military backgrounds may reflect party more than service, since Gallup found more than three-quarters of Republicans but only four in 10 Democrats value military experience, and Gallup did not report whether the veteran gap holds within each party.",
+    "objection_url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Shared doubt about the wars in Afghanistan and Iraq in 2019 may not hold now, because in an April 2026 Fox News poll military veterans backed the U.S. military action in Iran at 57%, against 45% of all registered voters.",
+    "objection_url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "The headline unemployment rate leaves out people who have stopped looking, and among Gulf War-era II military veterans those with a service-connected disability took part in the labor force at 71.3% in August 2025, against 84.5% for those without one.",
+    "objection_url": "https://www.bls.gov/news.release/vet.nr0.htm"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Military veterans' lower confidence in President Biden in 2021 may reflect party more than service, since Pew reports that veterans are more likely than non-veterans to align with the Republican Party and gives no veteran gap within each party on this question.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Military veterans leaned Republican by 63% to 35% in 2024, and Republicans in the September 2026 Change Research poll backed the Iran war 77% to 16%, so the 57% to 45% gap in the April 2026 Fox News poll may reflect party rather than military service, and neither poll compares military veterans with non-veterans of the same party.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "No poll cited compares military veterans with non-veteran adults on cuts to the VA workforce, and with only 50.1% of military veterans enrolled in VA health care in 2024, the American Legion's call to keep VA the cornerstone of care may not speak for the half of military veterans who do not use it.",
+    "objection_url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "Opposition to cutting veterans' disability pay may be close to universal among all adults, so the finding that 34% of military veterans had a service-connected disability in August 2025 shows what military veterans stand to lose but not that military veterans oppose such cuts more than non-veteran adults do.",
+    "objection_url": "https://www.bls.gov/news.release/vet.nr0.htm"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "The only evidence is the platforms of IAVA, the VFW and the American Legion, the Legion's passage concerns non-citizen U.S. veterans rather than Afghan allies, and none of the three measures whether rank-and-file military veterans, 63% of whom leaned Republican in 2024, back permanent legal status for Afghans who worked with U.S. forces more than non-veteran adults do.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Military veterans voted 65% for Donald Trump in 2024 against 48% of non-veterans, no poll in the evidence asks military veterans about aid to Ukraine, and backing for military action in Iran does not show backing for Ukraine, so the VFW's call to support Ukraine may not speak for most military veterans.",
+    "objection_url": "https://www.nbcnews.com/politics/2024-elections/exit-polls"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Census Facts for Features (Veterans Day 2025) gives 15.7 million veterans in 2024, 5.9% of the civilian population age 18 and over, from the 2024 American Community Survey 1-year estimates. The page does not mention the VA's 18.3 million model figure, but the finding does not use it.",
+     "url": "https://www.census.gov/newsroom/facts-for-features/2025/veterans-day.html"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Page 8 of the VA 2026 National Veteran Suicide Prevention Annual Report (September 2026, data for 2024) has the sentence word for word: female veterans 99.9% higher and male veterans 56.5% higher than non-veteran adults of the same sex, age-adjusted.",
+     "quote": "Adjusting for age differences, the suicide rate in 2024 among female Veterans was 99.9% higher than for female non-Veteran U.S. adults, and the age-adjusted rate for male Veterans was 56.5% higher than for male non-Veteran U.S. adults.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The report's Overview (page 6) and Executive Summary (page 8) both give 6,488 veteran suicides in 2024, an average of 17.7 a day.",
+     "quote": "In 2024, there were 6,488 suicides among Veterans, on average 17.7 per day.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "The American Legion's 2026 Legislative Priorities (119th Congress, Second Session) contain the quoted sentence.",
+     "quote": "The veteran suicide epidemic continues to be the No. 1 concern of The American Legion.",
+     "url": "https://www.legion.org/advocacy/legislative/legislative-priorities"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The VA PTSD page gives 7 of 100 veterans and 6 of 100 adults in the general population over a lifetime. It names no year or study for these figures. Its only date is a 'last updated' notice, and its FY2024 figure covers VA health care users only.",
+     "quote": "At some point in their life, 7 out of every 100 Veterans (or 7%) will have PTSD.",
+     "url": "https://www.ptsd.va.gov/understand/common/common_veterans.asp"
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Page 6 key findings give the 62% figure as quoted. The second clause of the finding is the researcher's inference. A critic could note that page 8 of the same report says most veterans who died by suicide in 2024 had some VA contact in the year of death or the prior 5 years. That is a broader measure than receiving VA health care.",
+     "quote": "62% of Veterans who died by suicide in 2024 were not receiving VA healthcare in the year they died or the year prior.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Cleveland et al., Injury Epidemiology 2017, using the 2015 National Firearm Survey. Veterans 44.9% (95% CI 41.3-48.6), and non-veterans in the general population 20% (95% CI 18.3-21.6).",
+     "quote": "Nearly half of all veterans own one or more firearms (44.9%, 95% CI 41.3–48.6%) ... than do non-veterans (20%, 95% CI 18.3–21.6%)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The same article gives 63.1% (95% CI 58.2-67.8) of veteran firearm owners naming protection as a primary reason.",
+     "quote": "a majority cite protection as a primary reason for firearm ownership (63.1%, 95% CI 58.2–67.8%).",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/"
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "corrected",
+     "finding": "In 2024, firearms were involved in 75.4% of suicides of male veterans, against 59.1% of suicides of male non-veteran U.S. adults, and in 51.9% of suicides of female veterans against 36.5% of female non-veteran adults.",
+     "group_reading": "75.4% of male veteran suicides; 51.9% of female veteran suicides",
+     "comparison_reading": "59.1% of male non-veteran suicides; 36.5% of female non-veteran suicides",
+     "quote": "Yes, for both male and female U.S. adults who died from suicide, firearms were more often involved for Veterans: 75.4% of suicides of male Veterans, 59.1% for suicides of male non-Veterans; 51.9% of suicides of female Veterans, 36.5% of suicides of female non-Veteran U.S. adults.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+     "kind": "statistics",
+     "note": "The figures are correct (page 8). The closing clause, 'a sign of wider gun access among veterans', is the researcher's inference. The report does not say it, so it is dropped from a finding that is meant to carry only what the source says."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "finding": "The ownership figures are from the 2015 National Firearm Survey, which 1,044 veterans completed and which, after survey weights, made up a nationally representative group of 384 veterans.",
+     "group_reading": "1,044 veteran respondents, weighted to 384",
+     "comparison_reading": "",
+     "quote": "A total of 1044 veterans of the US Armed Forces completed the 2015 National Firearm Survey and were included in this study.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735043/",
+     "kind": "observational",
+     "note": "The 384 quote is on the page, but calling the veteran group 'only 384 people' misleads. The paper says 1,044 veterans completed the survey (veterans were oversampled), and 384 is the weighted, nationally representative count. The 2015 date is right."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "IAVA's health care priorities page lists the quoted item under '2026 Priorities Include'. IAVA's About page says it 'fights on behalf of the post-9/11 generation of veterans', which supports 'speaks for post-9/11 veterans'. The first clause of the finding is reasoning.",
+     "quote": "Strengthening suicide prevention through lethal means safety legislation.",
+     "url": "https://iava.org/priorities/veterans-health-care"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, interviews Aug. 1-15, 2025, published Oct. 1, 2025: 77% of veterans and 52% of non-veterans say candidates with military backgrounds are more likely to earn their vote.",
+     "quote": "Seventy-seven percent of veterans, compared with 52% of non-veterans",
+     "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Gallup says more veterans than non-veterans credit people with military experience with strong leadership skills and other positive qualities, with differences typically around 10 percentage points higher among veterans.",
+     "quote": "Significantly more veterans than non-veterans believe that people with military experience possess strong leadership skills",
+     "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Pew (March 3, 2025): veterans are 19% of the 119th Congress (18% of the House, 20% of the Senate). Shares peaked at 75% in 1967 for the House and 81% in 1975 for the Senate.",
+     "quote": "They comprise 19% of the current Congress, including 18% of the House and 20% of the Senate.",
+     "url": "https://www.pewresearch.org/short-reads/2025/03/03/the-changing-face-of-congress-in-7-charts/"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "corrected",
+     "finding": "In Gallup's August 2025 survey, more than three-quarters of Republicans, about half of independents and four in 10 Democrats saw military experience as a desirable qualification for candidates, and the article does not report veterans' party makeup or whether the veteran gap holds within each party.",
+     "group_reading": "More than three-quarters of Republicans",
+     "comparison_reading": "Four in 10 Democrats",
+     "quote": "More than three-quarters of Republicans see military experience as a desirable qualification for candidates for office",
+     "url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx",
+     "kind": "survey",
+     "note": "The quote and the Republican-Democratic gap are on the Gallup page. The page does not say that most veteran voters lean Republican: it gives no party breakdown of veterans. Pew's 2021 piece says only that veterans are more likely than non-veterans to align with the Republican Party, with no share given. The 'most veteran voters' clause is unsourced."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew, July 10, 2019: 58% of veterans and 59% of the public say the Afghanistan war was not worth fighting.",
+     "quote": "Similarly, majorities of both veterans (58%) and the public (59%) say the war in Afghanistan was not worth fighting.",
+     "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Same Pew piece: 64% of veterans and 62% of Americans overall say the Iraq war was not worth fighting.",
+     "quote": "Among veterans, 64% say the war in Iraq was not worth fighting considering the costs versus the benefits to the United States",
+     "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/"
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pew, Sept. 28, 2021: from the Aug. 23-29, 2021 survey, 52% of veterans and 54% of non-veterans said withdrawing troops was the right decision.",
+     "quote": "52% of military veterans said the U.S. decision to withdraw troops from the country was the right one",
+     "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Fox News Poll, conducted April 17-20, 2026: 57% of those who have served in the military support the current military action in Iran, against 45% of all registered voters.",
+     "quote": "a majority still supports it (57%)",
+     "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist"
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "corrected",
+     "finding": "Veterans split by party: in 2019, 46% of Republican veterans and 26% of Democratic veterans said the Afghanistan war was worth fighting.",
+     "group_reading": "46% of Republican veterans",
+     "comparison_reading": "26% of Democratic veterans",
+     "quote": "46% of Republican veterans and 26% of Democratic veterans say the same about Afghanistan.",
+     "url": "https://www.pewresearch.org/short-reads/2019/07/10/majorities-of-u-s-veterans-public-say-the-wars-in-iraq-and-afghanistan-were-not-worth-fighting/",
+     "kind": "survey",
+     "note": "The finding's figures are right, but the quote given is the Iraq sentence (45% vs 15%), not the Afghanistan figures in the finding. Replaced with the Afghanistan sentence from the same page."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "BLS Employment Situation of Veterans, 2025: veterans' rate rose to 3.5%, below the 4.2% for nonveterans.",
+     "quote": "The unemployment rate for all veterans increased to 3.5 percent in 2025 ... was lower than the rate for nonveterans, at 4.2 percent.",
+     "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "corrected",
+     "finding": "In Pew's 2019 survey, 42% of post-9/11 veterans who found a job after leaving the military said they felt overqualified for their first post-military job, based on their skills, experience and training.",
+     "group_reading": "42% of post-9/11 veterans who found a job",
+     "comparison_reading": "",
+     "quote": "About four-in-ten (42%) say they felt overqualified for their first job after leaving the military based on their skills, experience and training.",
+     "url": "https://www.pewresearch.org/social-trends/2019/09/10/the-transition-to-post-military-employment/",
+     "kind": "survey",
+     "note": "The figure is right, but it belongs to post-9/11 veterans only. The passage opens 'Among post-9/11 veterans who found a job after leaving the military' and refers to 'these post-9/11 veterans', and the page gives no pre-9/11 figure. The finding said 'veterans' generally."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "The American Legion's 2026 Legislative Priorities contain the procurement sentence.",
+     "quote": "All federal agencies must prioritize veteran-owned small businesses in their procurement strategies",
+     "url": "https://www.legion.org/advocacy/legislative/legislative-priorities"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "BLS: the rate for veteran women was 4.6% in 2025, up 1.1 percentage points. Veteran men were at 3.3%.",
+     "quote": "the rate for veteran women (4.6 percent) increased by 1.1 percentage points",
+     "url": "https://www.bls.gov/news.release/vet.nr0.htm"
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "corrected",
+     "finding": "In August 2025, Gulf War-era II veterans with a service-connected disability had a labor force participation rate of 71.3%, against 84.5% for Gulf War-era II veterans with no service-connected disability, so similar unemployment rates may understate their need.",
+     "group_reading": "71.3% of Gulf War-era II veterans with a service-connected disability",
+     "comparison_reading": "84.5% of Gulf War-era II veterans without one",
+     "quote": "The labor force participation rate of Gulf War-era II veterans with a service-connected disability (71.3 percent) was lower than the rate for their counterparts with no service-connected disability (84.5 percent)",
+     "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+     "kind": "statistics",
+     "note": "The figures are right, but BLS gives them for Gulf War-era II veterans (the post-September 2001 era) in August 2025, not 'recent veterans'. Many in that era left service long ago. Named the subgroup and month as the source does."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew article: 49% of veterans and 33% of non-veterans are not at all confident in Biden's ability to use military force wisely. The article does not date the question, but the linked Wave 95 topline shows the item MILI 'Use military force wisely' was asked Sept. 13-19, 2021, so 'September 2021' is right.",
+     "quote": "Similarly, 49% of veterans – compared with 33% of non-veterans – say they are not at all confident in Biden's ability to use military force wisely.",
+     "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Same Sept. 13-19, 2021 survey: 60% of veterans and 47% of non-veterans said 'poor'. The topline question asks about the job the administration has done 'handling the situation in Afghanistan', which the article reports as the withdrawal.",
+     "quote": "six-in-ten veterans say the Biden administration has done a poor job on this issue.",
+     "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The quoted sentence is on the Pew page, without percentages. The article adds that Republican-leaning veterans were more than five times as likely as Democratic-leaning veterans to rate the administration's job poor. The inference about party is reasoning.",
+     "quote": "As a group, veterans are more likely than non-veterans to align themselves with the Republican Party.",
+     "url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Military veterans' higher age-adjusted suicide rate may owe much to readier access to guns rather than to a greater need for mental health care, since firearms were involved in 75.4% of male veteran suicides in 2024 against 59.1% of male non-veteran suicides.",
+     "objection_url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Owning a gun in 2015 is not a stated wish for looser gun laws: the National Firearm Survey measured military veterans' ownership and reasons, not their policy views, and IAVA, which speaks for post-9/11 military veterans, lists lethal means safety legislation among its 2026 priorities.",
+     "objection_url": "https://iava.org/priorities/veterans-health-care"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "The gap between military veterans and non-veterans on candidates with military backgrounds may reflect party more than service, since Gallup found more than three-quarters of Republicans but only four in 10 Democrats value military experience, and Gallup did not report whether the veteran gap holds within each party.",
+     "objection_url": "https://news.gallup.com/poll/695648/military-experience-tops-candidate-credentials.aspx"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Shared doubt about the wars in Afghanistan and Iraq in 2019 may not hold now, because in an April 2026 Fox News poll military veterans backed the U.S. military action in Iran at 57%, against 45% of all registered voters.",
+     "objection_url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "The headline unemployment rate leaves out people who have stopped looking, and among Gulf War-era II military veterans those with a service-connected disability took part in the labor force at 71.3% in August 2025, against 84.5% for those without one.",
+     "objection_url": "https://www.bls.gov/news.release/vet.nr0.htm"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Military veterans' lower confidence in President Biden in 2021 may reflect party more than service, since Pew reports that veterans are more likely than non-veterans to align with the Republican Party and gives no veteran gap within each party on this question.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2021/09/28/u-s-veterans-have-mixed-views-of-afghanistan-withdrawal-but-are-highly-critical-of-how-biden-handled-it/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "The Fox News poll was conducted April 17-20, 2026 among 1,001 registered voters and published April 23, 2026. It says: 'The survey, released Thursday, shows support for the current military action in Iran at 45%', a full-sample figure. It also says: 'Among those who have served in the military, support for the current action in Iran has dipped slightly (down 4 points since March), but a majority still supports it (57%)'. The comparison group, all registered voters, includes the veterans themselves. The veteran subgroup has a larger margin of error than the full sample's 3 points.",
+     "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+     "quote": "Among those who have served in the military, support for the current action in Iran has dipped slightly ... but a majority still supports it (57%)"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Responsible Statecraft (October 20, 2026) reports a Change Research poll for Common Defense. It was fielded September 15-28 among 156 active-duty members, 431 veterans and 144 immediate family members. Veterans: 53% support, 44% oppose. Overall: 'opposed to the war overall, 49% to 44%.' The comparison group is all military-connected respondents, most of them the veterans themselves (431 of 731), not non-veterans. The finding words this correctly. The source is a news report of a survey.",
+     "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+     "quote": "Veterans were by far the most supportive of the ongoing conflict, with 53% in support and 44% opposing,"
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "The VFW's 'Our 2026 Priority Goals' page, under National Security, Foreign Affairs and POW/MIA, says Congress and DOD must 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.' The quote matches.",
+     "url": "https://www.vfw.org/advocacy/national-legislative-service",
+     "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "note": "The page shows the party split: Republicans 77% to 16% for the war, and overwhelming opposition among Democrats and independents. It never says veterans lean Republican. It gives party figures only for the whole military-connected sample (47% Republican, 35% Democratic, nearly 20% pure independents), with no breakdown for veterans. The claim that veterans lean Republican rests on Pew (n9.a0: 63% of veteran voters in 2024), not this page. The corrected finding keeps only what this page says.",
+     "finding": "In a September 2026 Change Research poll of active-duty troops, veterans and military families, Republicans backed the Iran war 77% to 16%, while overwhelming opposition among Democrats and independents left all respondents opposed 49% to 44%.",
+     "group_reading": "Republican respondents: 77% support, 16% oppose",
+     "comparison_reading": "All respondents: 44% support, 49% oppose",
+     "quote": "Though Republicans surveyed in the poll backed Operation Epic Fury at a rate of 77% to 16%, overwhelming opposition among Democrats and independents left respondents opposed to the war overall, 49% to 44%.",
+     "url": "https://responsiblestatecraft.org/military-poll-iran-war/",
+     "kind": "news"
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The VA's '2026 National Veteran Suicide Prevention Annual Report' (September 2026), Overview, Key Findings, page 6, has the sentence word for word.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+     "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The American Legion's 2026 Legislative Priorities (119th Congress, Second Session) say: 'The American Legion firmly believes that VA should remain the cornerstone of veteran care.' On community care they say that 'if VA cannot provide veterans the care they need, when they need it, community providers are the only realistic solution'. Those two lines support the paraphrase that community care fills gaps.",
+     "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+     "quote": "VA should remain the cornerstone of veteran care."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "The news.va.gov page returned only the headline. I read the same release on va.gov, dated July 8, 2025. It says VA is 'on pace to reduce total VA staff by nearly 30,000 employees by the end of fiscal year 2025'. The cuts came 'through normal attrition, early retirements, deferred resignations and the federal hiring freeze', which 'eliminates need for a large-scale reduction in force.' The cuts were by attrition and voluntary exits, not layoffs.",
+     "url": "https://www.va.gov/wilmington-health-care/news-releases/va-to-reduce-staff-by-nearly-30k-by-end-of-fy2025/",
+     "quote": "VA to reduce staff by nearly 30K by end of FY2025"
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "corrected",
+     "note": "The quote given is real (Key Findings, page 6) but is about veterans who died by suicide, not all veterans. It does not support the claim that half of veterans are unenrolled. The same page's enrollment line does: 50.1% enrolled in 2024. The claim that unenrolled veterans 'do not rely on VA staffing at all' is too strong. Veterans outside VA health care can still depend on VA staff for disability claims and other benefits. The corrected finding keeps only the enrollment fact.",
+     "finding": "In 2024, 50.1% of veterans were enrolled in VA health care, so about half of veterans were not enrolled.",
+     "group_reading": "50.1% enrolled in 2024 (about 49.9% not enrolled)",
+     "comparison_reading": "",
+     "quote": "from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%.",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf",
+     "kind": "statistics"
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Page 1 of the VA PACT Act Performance Dashboard, Issue 55 (April 24, 2026), shows '93.4% VA Health Care 90-Day Trust Score (last 90 days)'. Page 6 defines VHA Trust as 'the percentage of Veterans who respond to the survey question, I trust the VHA [Facility Name] for my health care needs with a score of 4 or 5.' That covers roughly the first quarter of 2026, after the 2025 reductions. The inference that no shortage shows yet is the researcher's own. The dashboard does not link the score to staffing.",
+     "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+     "quote": "93.4% VA Health Care 90-Day Trust Score (last 90 days)"
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Dashboard Issue 55 (April 24, 2026), page 2: '3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026)', of which 3,470,160 were from veterans and 47,517 from survivors. Page 1: '72.8% Approval Rate for PACT Act Related Claims (03/31/2026)', which equals 2,433,377 approved of 3,344,150 completed. Page 6 defines approval as claims 'where at least one condition was granted (regardless of whether or not the condition was filed under PACT).' So 'approved 72.8% of those it decided' is right, if approved means at least one condition granted.",
+     "url": "https://department.va.gov/pactdata/wp-content/uploads/sites/18/2026/04/VA-PACT-Act-Dashboard-Issue-55_041726_v2-508-1.pdf",
+     "quote": "3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026) ... 72.8% Approval Rate for PACT Act Related Claims (03/31/2026)"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "The BLS Employment Situation of Veterans release (April 28, 2026) has the summary sentence: 'In August 2025, 50 percent of Gulf War-era II veterans had a service-connected disability' ... 'compared with 34 percent of all veterans.' The body adds 5.8 million veterans for the 34% and 2.8 million for the 50%. Gulf War-era II means active duty at some point from September 2001 to the present, so 'served since September 2001' is accurate.",
+     "url": "https://www.bls.gov/news.release/vet.nr0.htm",
+     "quote": "In August 2025, 50 percent of Gulf War-era II veterans had a service-connected disability ... compared with 34 percent of all veterans."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "The Budget section of the VFW's 2026 Priority Goals says Congress must uphold the service contract 'by opposing any effort to cut or reduce veteran benefits' and 'Never reduce one veteran's benefits to pay for another.'",
+     "url": "https://www.vfw.org/advocacy/national-legislative-service",
+     "quote": "by opposing any effort to cut or reduce veteran benefits ... Never reduce one veteran's benefits to pay for another."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "IAVA's 2026 priority page on Afghan allies says: 'Supporting Afghan allies is both a moral obligation and a national security imperative.' It also lists 'Passage of the Afghan Adjustment Act & Fulfilling Promises to Afghan Allies Act' among its priorities.",
+     "url": "https://iava.org/priorities/afghan-allies-and-national-security",
+     "quote": "Supporting Afghan allies is both a moral obligation and a national security imperative."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The VFW's 2026 goals, under National Security, Foreign Affairs and POW/MIA, say: 'Ensure all service members who served in harm's way, to include foreign nationals, translators and allies,' receive the recognition, care and benefits they may have earned. The goal is about recognition and benefits. It does not mention immigration status.",
+     "url": "https://www.vfw.org/advocacy/national-legislative-service",
+     "quote": "Ensure all service members who served in harm's way ... to include foreign nationals, translators and allies ... receive the recognition, care and benefits they may have earned."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "corrected",
+     "note": "The Deported Veterans section of the Legion's 2026 Legislative Priorities sets three conditions, not two. The veteran must have been honorably discharged, have no felony conviction, and have no conviction for a crime of moral turpitude. The finding drops the third and also leaves out the call for repatriation. The passage is about non-citizen U.S. veterans, not foreign nationals who served beside U.S. troops.",
+     "finding": "The American Legion's 2026 legislative priorities hold that non-citizen veterans who were honorably discharged, have no felony conviction and were not convicted of a crime of moral turpitude should not be deported and should be repatriated immediately.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Non-citizen veterans who were honorably discharged, had no felony conviction, and were not convicted of a crime of moral turpitude should not be subject to deportation, and should be repatriated immediately.",
+     "url": "https://www.legion.org/advocacy/legislative/legislative-priorities",
+     "kind": "platform"
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "note": "The Pew short read (September 30, 2024) says: '63% of veteran voters identify with or lean toward the Republican Party, while 35% are Democrats or Democratic leaners.' The article says nothing about immigration. The second half of the finding, 'no survey shows whether veterans' views on immigration differ from those of other voters in the same party', is a claim that no such survey exists. This page cannot support it. The corrected finding keeps the party figures and states the doubt as a possibility.",
+     "finding": "In 2024, 63% of veteran voters identified with or leaned toward the Republican Party and 35% toward the Democratic Party, so veterans' views on immigration may reflect party more than military service.",
+     "group_reading": "63% Republican or lean Republican; 35% Democratic or lean Democratic",
+     "comparison_reading": "",
+     "quote": "63% of veteran voters identify with or lean toward the Republican Party, while 35% are Democrats or Democratic leaners.",
+     "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/",
+     "kind": "survey"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "The VFW's 2026 Priority Goals say 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.' This is the same sentence as n6.e2.",
+     "url": "https://www.vfw.org/advocacy/national-legislative-service",
+     "quote": "Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Same Fox News poll as n6.e0 (April 17-20, 2026, 1,001 registered voters). The 57% is for those who have served in the military and the 45% for all registered voters. The figures are correct but concern military action in Iran, not aid to Ukraine.",
+     "url": "https://www.foxnews.com/politics/fox-news-poll-modest-boost-support-iran-conflict-concerns-persist",
+     "quote": "a majority still supports it (57%)"
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "The NBC News 2024 exit poll asks 'Have you ever served in the U.S. military?' Yes: 13% of voters, 34% Harris, 65% Trump. No: 87% of voters, 50% Harris, 48% Trump. The group is everyone who has ever served, so it includes active-duty voters as well as veterans. The second half of the finding is reasoning, not a fact to check.",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Have you ever served in the U.S. military? Yes (13%) 34% 65% No (87%) 50% 48%"
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Military veterans leaned Republican by 63% to 35% in 2024, and Republicans in the September 2026 Change Research poll backed the Iran war 77% to 16%, so the 57% to 45% gap in the April 2026 Fox News poll may reflect party rather than military service, and neither poll compares military veterans with non-veterans of the same party.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+    },
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "No poll cited compares military veterans with non-veteran adults on cuts to the VA workforce, and with only 50.1% of military veterans enrolled in VA health care in 2024, the American Legion's call to keep VA the cornerstone of care may not speak for the half of military veterans who do not use it.",
+     "objection_url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "Opposition to cutting veterans' disability pay may be close to universal among all adults, so the finding that 34% of military veterans had a service-connected disability in August 2025 shows what military veterans stand to lose but not that military veterans oppose such cuts more than non-veteran adults do.",
+     "objection_url": "https://www.bls.gov/news.release/vet.nr0.htm"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "The only evidence is the platforms of IAVA, the VFW and the American Legion, the Legion's passage concerns non-citizen U.S. veterans rather than Afghan allies, and none of the three measures whether rank-and-file military veterans, 63% of whom leaned Republican in 2024, back permanent legal status for Afghans who worked with U.S. forces more than non-veteran adults do.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Military veterans voted 65% for Donald Trump in 2024 against 48% of non-veterans, no poll in the evidence asks military veterans about aid to Ukraine, and backing for military action in Iran does not show backing for Ukraine, so the VFW's call to support Ukraine may not speak for most military veterans.",
+     "objection_url": "https://www.nbcnews.com/politics/2024-elections/exit-polls"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew short read of July 10, 2019 says 64% of veterans call the Iraq war not worth fighting, against 62% of Americans overall, and 58% of veterans and 59% of the public say the same of Afghanistan. The quoted sentence appears."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew key findings (Nov. 7, 2019): veterans see themselves as more disciplined (84%) and patriotic (71%) than those who have not served; 67% of all adults say disciplined better describes veterans and 59% say the same of patriotic. Quote appears verbatim."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 10, 2019 says fewer than half (46%) of all veterans say the VA is doing an excellent or good job meeting veterans' needs. Quote appears verbatim."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Responsible Statecraft, Oct. 20, 2026: poll conducted by Change Research for Common Defense, Sept. 15-28, of 156 active-duty service members, 431 veterans and 144 immediate family members of active-duty personnel; almost 80% agreed veterans and military families are being left behind by politicians and society. Respondents are not veterans alone, which the finding already says."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 10, 2019: post-9/11 veterans are more likely than earlier-era veterans to say the government has given them less help than it should have (43% vs. 27%). Quote appears."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Gallup, published Oct. 1, 2025, survey Aug. 1-15, 2025: 77% of veterans, compared with 52% of non-veterans, say candidates with military backgrounds are more likely to earn their vote."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Fox News poll of 1,001 registered voters, April 17-20, 2026 (published April 23): 45% of all registered voters support the current military action in Iran; among those who have served in the military support dipped 4 points since March but a majority (57%) still supports it."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew key findings (Nov. 7, 2019): 84% of veterans say disciplined better describes those who served; 67% of all adults say being disciplined better describes veterans than non-veterans. Quote appears verbatim."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Same Fox News poll (April 17-20, 2026): 57% of those who have served support the action in Iran; 45% of registered voters overall. Both quoted phrases appear."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll, 'Have you ever served in the U.S. military?': Yes (13%) Harris 34%, Trump 65%; No (87%) Harris 50%, Trump 48%."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew short read of Sept. 28, 2021, survey Sept. 13-19, 2021: six-in-ten veterans say the Biden administration has done a poor job on the withdrawal, compared with 47% of non-veterans. Quote appears."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 10, 2019: roughly eight-in-ten veterans say they would advise a young person close to them to join the military; 45% of all American adults would, 50% would not. Both quoted sentences appear."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll: 13% of voters had served; they voted 65% Trump, 34% Harris, against 48% Trump, 50% Harris among the 87% who had not."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "VA PACT Act Performance Dashboard, Issue 55 (April 24, 2026), page 2: 3,517,677 Cumulative Total PACT Related Claims Submitted (08/10/2022-03/31/2026); page 1: 72.8% Approval Rate for PACT Act Related Claims (2,433,377 approved of 3,344,150 completed)."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "VA 2026 National Veteran Suicide Prevention Annual Report (September 2026), Overview key findings, page 6: from 2001 to 2024, the percentage of Veterans enrolled with VHA rose from 19.5% to 50.1%."
+    },
+    {
+     "id": "r3",
+     "verdict": "corrected",
+     "note": "The report (dated September 2026, before fiscal 2026 closed on Sept. 30) compares the fiscal 2026 count with the same time last year, a year-to-date comparison, not with the whole year before as the finding implies. The figures are right.",
+     "finding": "VA's September 2026 National Veteran Suicide Prevention Annual Report says VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line in fiscal year 2026, an increase of more than 7% over the same point the year before.",
+     "group_reading": "More than 1.3 million contacts, more than 7% above the same time last year",
+     "comparison_reading": "",
+     "quote": "In fiscal year (FY) 2026, VA answered more than 1.3 million calls, chats and texts to the Veterans Crisis Line (VCL), an increase of more than 7% compared to the same time last year",
+     "url": "https://www.mentalhealth.va.gov/MENTALHEALTH/docs/data-sheets/2026/CMR_2026_National_Veteran_Suicide_Prevention_Annual_Report.pdf"
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "VFW National Legislative Service page, under 'Our 2026 Priority Goals', National Security, Foreign Affairs and POW/MIA: 'Deter threats to our national security by supporting our allies in Ukraine, Israel, Korea and Taiwan.'"
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "The Legion's legislative page carries both quoted sentences. The linked commander's statement by National Commander Jay Bowen, dated Dec. 17, 2026, says the House passed MRS TCAVA on Dec. 16, sending it to the President, and 'We urge President Trump to sign MRS TCAVA into law without delay.'"
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 10, 2019: about half of post-9/11 veterans say it was somewhat or very difficult to readjust to civilian life; only about one-in-five pre-9/11 veterans say the same. Quote appears."
+    },
+    {
+     "id": "sp1",
+     "verdict": "corrected",
+     "note": "The figures are right, but they do not come from Pew's 2024 survey of veteran voters (Aug. 26-Sept. 2, 2024, which measured vote choice). The short read cites 'our recent analysis of partisan identification', Pew's April 9, 2024 report on registered voters, built from annual survey totals through 2023 (methodology: online surveys 2019-2023). Its veteran chapter (https://www.pewresearch.org/politics/2024/04/09/partisanship-by-family-income-home-ownership-union-membership-and-veteran-status/) gives 72% of White veterans Republican or leaning Republican.",
+     "finding": "In Pew's April 2024 analysis of party identification among registered voters, built from its surveys through 2023, 72% of White veterans identified with or leaned toward the Republican Party, while 82% of Black veterans identified with or leaned toward the Democratic Party.",
+     "group_reading": "72% of White veterans Republican or lean Republican",
+     "comparison_reading": "11% Republican or lean Republican; 82% Democratic or lean Democratic",
+     "quote": "According to our recent analysis of partisan identification: ... about seven-in-ten White veterans (72%) identify with or lean toward the GOP. That compares with just 11% of Black veterans, who overwhelmingly identify as or lean Democratic (82%).",
+     "url": "https://www.pewresearch.org/short-reads/2024/09/30/military-veterans-remain-a-republican-group-backing-trump-over-harris-by-wide-margin/"
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "okcfox (Nov. 2, 2024): IAVA surveyed its post-9/11 membership Oct. 9-15; results 43% Harris, 42% Trump, 15% other, and 61% of IAVA women said they are supporting Harris. Quote appears."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew 'Readjusting to civilian life' (Sept. 10, 2019): 46% of those with some combat experience, compared with 18% of those without, describe their readjustment to civilian life as difficult."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew 'The transition to post-military employment' (Sept. 10, 2019): commissioned officers are much more likely to say their service was very or fairly useful in giving them skills and training for a job outside the military (78% vs. 59% of NCOs and 54% of enlisted). Quote appears verbatim."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

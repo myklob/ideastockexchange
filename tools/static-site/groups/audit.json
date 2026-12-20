@@ -777,6 +777,190 @@
    ]
   }
  },
+ "asian-americans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of Asian adults than of White, Black or Hispanic adults fearing threats or attacks bears directly on a need to go about daily life without being threatened or attacked.",
+    "If more Asian adults than White, Black or Hispanic adults fear being threatened or attacked, that bears directly on a need to go about daily life without being attacked, and it is compared with other groups.",
+    "More Asian adults than White, Black or Hispanic adults fearing threats or attacks bears directly on a need to go about daily life without being attacked."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rejecting birthplace as a test of being truly American more often than U.S. adults do is the group's own view on who counts as a full member of American society, so it bears on this need.",
+    "If more Asian American adults than U.S. adults hold that birth in the U.S. is not needed to be truly American, they are pressing a wider idea of who counts as a full member, which bears on the need not to be treated as foreigners.",
+    "The group's own view, held more often than by U.S. adults, that birthplace does not decide who is truly American bears on a need to be treated as full members, not foreigners."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying more often than U.S. adults that humanitarian aid to Palestinians should be a priority bears on a need for Middle East policy that protects civilians and delivers aid.",
+    "If more Asian American adults than U.S. adults want humanitarian aid to Palestinians made a priority, they want Middle East policy that protects civilians and delivers aid more than others do.",
+    "More of the group than of U.S. adults calling humanitarian aid to Palestinians a priority bears on a need for Middle East policy that protects civilians and delivers aid."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Indian-born workers receiving most approved H-1B petitions shows people of Asian origin rely on that visa far more than others, a reliance with an obvious comparison that bears on this need.",
+    "If workers born in India alone take most H-1B approvals, Asian immigrants rely on that visa far more than people from anywhere else, which is a revealed stake with an obvious comparison, even though foreign-born workers stand in for Asian American adults.",
+    "Who receives H-1B approvals by country of birth shows the visa's exposure, not Asian American adults' own views or choices, so it could be true while the H-1B path moves them no more than other adults."
+   ]
+  },
+  "12": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Support for deporting immigrants convicted of violent crimes is a near-universal immigration-enforcement view, not a measure of how much protection from violent crime where people live and work moves the group.",
+    "Support for deporting immigrants convicted of violent crimes is a view on immigration enforcement that nearly everyone shares, so it could be true while protection from violent crime moves Asian Americans more or less than most people.",
+    "Support for deporting immigrants convicted of violent crimes is a view on immigration enforcement, so it could match U.S. adults' share while concern for protection from violent crime differs, or the reverse."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying more often than U.S. adults that deportations had gone too far is the group's own view against enforcement that threatens settled immigrant families.",
+    "If more Asian American adults than U.S. adults say deportations have gone too far, they object more to enforcement that threatens settled immigrant families.",
+    "More of the group than of U.S. adults saying deportations had gone too far bears on a need for enforcement that does not threaten settled immigrant families."
+   ]
+  },
+  "3": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "That most Asian American eligible voters are naturalized is a profile of the group, like an age profile offered for a pension need, and could be true while family-sponsored visas move them no more than anyone.",
+    "How many eligible voters are naturalized is a fact about the group's makeup, not its view on family visas, and it could be true while family-sponsored visas move Asian Americans no more than other immigrant-heavy groups, many of whom rely on family visas more.",
+    "How many of the group's eligible voters are naturalized is a demographic profile, not a view or act about family visas, so it could be true while family-sponsored visas move the group no more than anyone."
+   ]
+  },
+  "4": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Seeing anti-Asian violence as increasing in 2021 is a perception of a trend, not a view on how the U.S. handles its rivalry with China, so it could be true while that need moves the group no more than others.",
+    "Seeing violence against Asian Americans as rising is about attacks in general, closer to the safety need, and it could be true while how the rivalry with China is handled moves Asian Americans no more than anyone.",
+    "More Asian adults than U.S. adults seeing violence against Asian Americans as rising bears on a need to keep blame and harassment off Americans of Asian descent."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Holding at about the same rate as U.S. adults that race should not factor into admissions is the group's own view on fair admissions, which fits a need shared with most people.",
+    "If about the same share of Asian adults as of all adults want race left out of admissions, that bears on a shared wish for admissions they trust to treat each applicant alike.",
+    "Asian adults and U.S. adults holding about the same view that race should not count in admissions bears on a shared need for admissions they trust to be fair."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Calling affirmative action a good thing more often than U.S. adults is the group's own support for programs that open opportunities to people held back by discrimination.",
+    "If more Asian adults than U.S. adults call affirmative action a good thing, they back programs that open opportunities to people held back by discrimination more than others do.",
+    "More Asian adults than U.S. adults calling affirmative action a good thing bears on a need for programs that open opportunities to people held back by discrimination."
+   ]
+  },
+  "7": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Support for recalling the San Francisco school board also turned on school closures, renamings and a board member's remarks about Asian Americans, so it could be high in Asian precincts while admission by academic standards moves them no more than others.",
+    "The San Francisco recall was also about school reopening delays, school renaming and a board member's remarks about Asian Americans, so heavier recall support in Asian precincts could be true while merit admissions to demanding programs moves Asian families no more than others.",
+    "The 2022 recall bundled several grievances, including reopening and a board member's tweets about Asian Americans, so higher recall support in Asian precincts could be true while merit admissions moves the group no more than others."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Naming health care reform as a priority more often than U.S. adults bears on a need for affordable health care.",
+    "If more Asian American adults than U.S. adults name health care reform as a problem for the government to work on, affordable care weighs on them more.",
+    "More of the group than of U.S. adults naming health care reform as a priority bears on a need for affordable care."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Naming inflation as a priority at about the same rate as U.S. adults fits a need for prices that do not outrun incomes, which most people share.",
+    "If about the same share of Asian American adults as of U.S. adults name inflation as a problem for the government, rising prices weigh on them about as much as on most people.",
+    "About the same share as U.S. adults naming inflation as a priority bears on a shared need for prices that do not outrun incomes."
+   ]
+  }
+ },
  "billionaires": {
   "0": {
    "fault": "none",
@@ -944,6 +1128,190 @@
     "The tie compares only where the group's own giving goes, to its own foundations or to other charities, and never compares the group with anyone else.",
     "The tie sets Giving Pledge signers' gifts to their own foundations against their gifts to other charities, comparing the group only with itself and not with any other donors.",
     "The tie compares what pledgers give to their own foundations with what they give to other charities, and never compares them with how anyone else gives."
+   ]
+  }
+ },
+ "black-americans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If Black adults are more often threatened or mistreated by police than White adults, that is a direct reason to think fair and respectful policing matters more to them.",
+    "Black adults reporting police threats or mistreatment more often than White adults bears on their need for police who treat them fairly.",
+    "Black adults reporting police threats or mistreatment more often than White adults gives a reason to think fair, respectful policing matters more to them."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Black adults than U.S. adults saying equal rights have not gone far enough bears directly on a greater need for equal treatment.",
+    "Far more Black adults than U.S. adults saying equal rights have not gone far enough bears directly on the need for equal treatment.",
+    "Far more Black adults than U.S. adults saying equal rights have not gone far enough bears directly on the need for equal treatment."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Black Americans wanting police to spend as much time or more in their area about as often as U.S. adults bears directly on a shared need for a steady police presence.",
+    "About the same share of Black Americans as U.S. adults wanting police to spend as much or more time in their area fits a shared need for a steady police presence.",
+    "Black Americans wanting the same or more police presence about as often as U.S. adults fits a need for a steady police presence shared with most people."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Being uninsured more often than White people under 65 is a reason to think affordable public coverage matters more to Black Americans.",
+    "Black people under 65 being uninsured more often than White people compares the group's gap on the very coverage the need names.",
+    "A higher uninsured rate among Black people than White people under 65 means they lack coverage more often, which bears on the need for affordable coverage."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Black Protestants, a stand-in population, seeing eligible voters being denied the vote as the bigger problem more often than U.S. adults bears on a need for Voting Rights Act protection.",
+    "A stand-in Black population seeing eligible voters being denied the vote as the bigger problem more than U.S. adults do bears on the need for protection from rules that make voting harder.",
+    "More Black Protestants (a stand-in population) than U.S. adults calling the denial of eligible voters the bigger problem bears on the need for Voting Rights Act protection."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Black Protestants, a stand-in population, seeing racial discrimination in voting as a serious problem more often than U.S. adults bears directly on the need to vote free of it.",
+    "A stand-in Black population seeing racial discrimination in voting as a serious problem more than U.S. adults bears on the need to vote without discrimination.",
+    "More Black Protestants (a stand-in population) than U.S. adults calling racial discrimination in voting a serious problem bears on the need to vote without discrimination."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Being more often very worried about paying for housing than White Americans bears directly on a greater need for affordable housing.",
+    "More Black than White Americans being very concerned about paying for housing bears directly on the need for affordable housing.",
+    "Black Americans worrying more than White Americans about paying for housing bears on the need for affordable housing."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A much larger share of Black adults than of U.S. adults backing repayment to descendants of enslaved people bears directly on the need for redress.",
+    "Far more Black adults than U.S. adults saying descendants of the enslaved should be repaid bears directly on the need for redress.",
+    "Far more Black adults than U.S. adults saying descendants of enslaved people should be repaid bears directly on the need for redress."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rating jobs and unemployment a critical issue more often than U.S. adults bears directly on a need for steady jobs that pay enough.",
+    "More Black Americans than U.S. adults rating jobs and unemployment critical bears directly on the need for steady jobs that pay enough.",
+    "More Black Americans than U.S. adults calling jobs and unemployment a critical issue bears on the need for steady, well-paid jobs."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Being treated unfairly by health care providers because of race more often than White adults is a direct reason to think care without racial bias matters more to them.",
+    "More Black than White adults reporting unfair or disrespectful treatment by a provider because of race bears on the need for unbiased, respectful care.",
+    "Black adults reporting racially unfair treatment by health care providers far more often than White adults bears on the need for respectful, unbiased care."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Worrying about gun violence daily more often than White adults bears directly on a greater need for neighborhoods safe from it.",
+    "More Black than White adults worrying daily about gun violence bears directly on the need for neighborhoods safe from it.",
+    "Black adults worrying about gun violence daily more often than White adults bears on the need for neighborhoods safe from gun violence."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Black adults than White adults approving of race-conscious admissions at selective colleges bears on a greater wish for fair access to those colleges.",
+    "More Black than White adults approving of race-conscious admissions, a policy aimed at their access, bears on the need for fair access to selective colleges.",
+    "More Black adults than White adults approving race-conscious admissions at selective colleges bears on the need for fair access to those colleges, even though under half approve."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Black voters under 45, a stand-in population, naming the economy as the top issue about as often as other voters under 45 bears on a shared need for a strong economy.",
+    "Black and other young voters naming the economy as the top issue at about the same rate fits a shared need for a strong economy.",
+    "Black voters under 45 naming the economy as the top issue about as often as other voters under 45 fits a need shared with most people."
    ]
   }
  },
@@ -1613,6 +1981,530 @@
    ]
   }
  },
+ "gun-owners": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie compares owners with non-owners on whether owning a gun makes people safer, and that is the belief behind wanting to be able to defend yourself with one.",
+    "More gun owners than non-owners saying that owning a gun increases safety bears on their need to defend themselves with a firearm.",
+    "Gun owners believing more often than non-owners that owning a gun makes people safer bears directly on how much they need to defend themselves with one."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie compares owners' and non-owners' support for concealed carry in more places, which is the need itself.",
+    "More gun owners than non-owners favouring concealed carry in more places bears directly on the need to carry in more of the places they go.",
+    "Owners favouring concealed carry in more places more often than non-owners is the need itself, compared with non-owners."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie predicts owners would object to officials pressing banks and insurers to drop gun-rights groups more than non-owners would, and that is the need.",
+    "More gun owners than non-owners objecting to officials pressing banks and insurers to drop gun-rights groups is the owners' own view and bears directly on the need.",
+    "If gun owners objected more than non-owners to officials pressing banks to drop gun-rights groups, that would bear directly on the need."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Owners hunting more than other adults is a choice that shows hunting land matters to more of them than to others.",
+    "A larger share of gun owners than of all adults going hunting is a revealed preference that bears on the need for land open to hunting.",
+    "Gun owners hunting more than adults in general is a revealed preference that shows they rely more on land open to hunting."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie compares owners' and non-owners' support for armed teachers and school staff, which is the need for armed adults in K-12 schools.",
+    "More gun owners than non-owners favouring armed teachers and school officials bears on the need for armed adults on site at K-12 schools.",
+    "Owners favouring armed teachers and school officials in K-12 schools more often than non-owners bears directly on the need for armed adults in schools."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer owners than non-owners backing an assault-weapons ban bears directly on owners needing those rifles to stay legal.",
+    "A smaller share of gun owners than non-owners favouring a ban on assault-style weapons bears on the need to keep those rifles and magazines legal.",
+    "Fewer owners than non-owners favouring a ban on assault-style weapons shows owners want those weapons kept legal more than non-owners do."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Owners backed a federal database of gun sales less than non-owners did, and that bears on owners needing no government list of gun owners, though 54% of owners still backed it.",
+    "Fewer gun owners than non-owners favouring a federal database of gun sales bears on the need to stop the government listing who owns which guns, even though 54 percent of owners still favoured it.",
+    "Less support among owners than non-owners for a federal database of gun sales bears directly on owners wanting no government list of gun owners, even though a slight majority of owners favoured the database."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Owners linking the right to own guns to their own freedom more often than non-owners bears directly on owners needing that right respected as part of their freedom.",
+    "More gun owners than non-owners saying the right to own guns is essential to their freedom bears directly on the need, and it is a view, not the act that defines the group.",
+    "Owners calling gun rights essential to their own freedom far more often than non-owners is the need, compared with non-owners."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Owners backing stand-your-ground laws more than non-owners bears directly on owners needing self-defense law with no duty to retreat.",
+    "More gun owners than non-owners favouring stand-your-ground laws bears directly on the need for self-defense law without a duty to retreat.",
+    "Owners favouring stand-your-ground laws more often than non-owners bears directly on the no-duty-to-retreat need, even though under half of owners favour them."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal support from owners and non-owners for keeping people with mental illness from buying guns fits a need marked as shared.",
+    "Gun owners and non-owners favouring stopping people with mental illnesses from buying guns at about the same rate fits a shared need.",
+    "Owners and non-owners backing a ban on gun purchases by people with mental illness at about the same rate fits a need marked as shared."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Most owners and most non-owners backing background checks on private and gun-show sales fits a need marked as shared.",
+    "Most gun owners, like most non-owners, favouring background checks on private and gun-show sales fits a need shared with most people.",
+    "Most owners, like most non-owners, favouring background checks on private and gun-show sales fits a need marked as shared."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie predicts owners would object to card networks tracking gun purchases more than non-owners would, and that matches the scenario and the need.",
+    "More gun owners than non-owners objecting to card networks tracking gun-store purchases bears directly on the need to keep those records private.",
+    "If gun owners objected more than non-owners to card networks tracking gun-store purchases, that would bear directly on owners needing those records kept private."
+   ]
+  }
+ },
+ "hispanic-americans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Hispanic adults than U.S. adults saying the administration deports too much bears directly on a greater need for protection from deportation of people close to them.",
+    "Hispanic adults' own view that deportations go too far, held by a larger share than U.S. adults, bears directly on a need to protect relatives and friends from deportation.",
+    "More Hispanic adults than U.S. adults saying deportations go too far bears on the need for protection from the deportation of relatives and friends."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Hispanic adults than White adults opposing status checks in everyday encounters bears directly on the need not to be stopped and made to prove status.",
+    "Hispanic adults opposing status checks in everyday encounters more than White adults bears directly on the need not to be stopped and made to prove status.",
+    "More Hispanic adults than White adults opposing immigration-status checks in everyday encounters bears directly on the need not to be stopped and made to prove their status."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Hispanic adults than U.S. adults opposing the deportation of immigrants married to U.S. citizens bears directly on a greater need to keep mixed-status families together.",
+    "Hispanic adults opposing the deportation of immigrants married to U.S. citizens more than U.S. adults do bears directly on the need to protect mixed-status families.",
+    "More Hispanic adults than U.S. adults opposing the deportation of immigrants married to U.S. citizens bears directly on the need to protect mixed-status families."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic parents wanting dual-language instruction more often than other parents bears directly on the need for early education that keeps Spanish.",
+    "Hispanic parents wanting dual-language instruction more than other parents bears directly on the need for early education that keeps Spanish.",
+    "More Hispanic parents than other U.S. parents wanting dual-language instruction for young children bears directly on the need for early education that keeps Spanish."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Hispanic adults than White adults reporting difficulty affording health care bears directly on a greater need for affordable coverage and care.",
+    "Hispanic adults themselves reporting more difficulty affording health care than White adults is a comparison on the very need for affordable care.",
+    "Hispanic adults reporting trouble affording health care more often than White adults bears on the need for affordable coverage and care."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic householders owning homes less often than U.S. householders means more of them are without a home of their own, which is a reason to think a path to owning one matters more to them.",
+    "Hispanic householders owning less often than U.S. householders compares the group's distance from the very good the need names, a realistic path to owning a home.",
+    "Hispanic householders owning homes less often than U.S. householders means they lack the very thing the need names, which bears on the need for a path to owning a home."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Latino voters calling the economy very important about as often as all voters bears on a shared need for prices their paychecks can cover.",
+    "Latino and all registered voters rating the economy about equally important bears on a cost-of-living need that nobody wants in the opposite direction, so equal salience fits a shared need.",
+    "Latino registered voters calling the economy very important about as often as all voters fits a shared need for affordable prices, since nobody's concern about the economy points toward higher prices."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Latino workers worrying about losing their job over unexpected time off more often than all workers bears directly on a greater need for job-protected leave.",
+    "Latino workers worrying more than all U.S. workers about losing their job over unexpected time off bears directly on the need for time off without losing pay or work.",
+    "More Latino workers than all U.S. workers fearing job loss over unexpected time off bears directly on the need to take time off without losing pay or their jobs."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic adults backing legal abortion in most cases about as often as U.S. adults bears directly on a shared need for that legal freedom.",
+    "About the same share of Hispanic and U.S. adults saying abortion should be legal in most cases fits a shared need for legal freedom over pregnancy.",
+    "Hispanic adults backing legal abortion in most cases about as often as U.S. adults fits a shared need for legal freedom over pregnancy decisions."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic parents valuing a college degree for their children more often than White parents is a reason to think affordable routes to that degree matter more to them.",
+    "Hispanic parents valuing a college degree for their children more than White parents do bears on their need for affordable routes to that degree.",
+    "More Hispanic parents than White parents calling a college degree very important for their children bears on how much affordable routes to a degree matter to them."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "How important immigration is to a person's vote says nothing about which way they lean, so Latino and other voters could rate it equally important while wanting opposite things, and the tie does not show the group shares the need for an orderly border plus a legal way to stay.",
+    "Equal importance of immigration as a voting issue measures salience, which voters wanting mass deportation share too, so it could be true while a balanced system with a legal path to stay moves Hispanic adults far more than most.",
+    "The tie measures how important immigration is to people's vote, which is equally true of voters who want mass deportation, so it could hold while this need (an orderly border plus a legal way for long-settled immigrants to stay) moves the group very differently from other voters."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic adults having trouble paying energy bills more often than U.S. adults is a direct reason to think relief on those bills matters more to them.",
+    "More Hispanic adults than U.S. adults having trouble paying energy and utility bills bears directly on a need for relief from those bills.",
+    "More Hispanic adults than U.S. adults struggling to pay energy and utility bills bears on the need for relief from those bills."
+   ]
+  }
+ },
+ "immigrants": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants worrying more than U.S.-born adults that they or someone close to them could be deported bears directly on the need for safety from detention and deportation.",
+    "If more immigrants than U.S.-born adults worry that they or someone close to them could be deported, that bears directly on their need for safety from detention and deportation.",
+    "Immigrants worrying more than U.S.-born adults that they or someone close to them could be deported bears directly on the need for safety from detention and deportation."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants worrying more than U.S.-born adults about being asked to prove their legal status bears directly on the need to go about daily life without such stops.",
+    "If more immigrants than U.S.-born adults worry about being asked to prove their status, that bears directly on their need not to be stopped and made to prove it.",
+    "Immigrants worrying more than U.S.-born adults about being asked to prove their legal status bears directly on the need to live daily life without being stopped to prove it."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Lawfully present immigrants lacking health insurance more often than U.S.-born adults shows an affordable source of coverage is more at stake for them.",
+    "If more lawfully present immigrants than U.S.-born adults go uninsured, the need for an affordable source of coverage presses harder on them; lawfully present immigrants are an acceptable stand-in for those without green cards.",
+    "Lawfully present immigrants being uninsured more often than U.S.-born adults shows that an affordable source of coverage is more at stake for them."
+   ]
+  },
+  "11": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Worry that a family member could be detained or deported can be true for naturalized citizens with noncitizen relatives even if they have no fear for their own citizenship, so it does not show revocation is what moves them.",
+    "Fear that the person or a family member could be detained or deported could be true entirely because of relatives without status, so it could hold while naturalized citizens feel no more threat to their own citizenship than anyone else.",
+    "Worry that they or a family member could be detained or deported can come entirely from relatives who are not citizens, so the tie could be true while fear of losing their own citizenship moves naturalized citizens no more than anyone."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrant parents making care plans for detention or deportation more often than U.S.-born parents is a revealed act on exactly this need.",
+    "If more immigrant parents than U.S.-born parents have made care plans in case of detention or deportation, the group acts on this need more than the comparison group does.",
+    "More immigrant parents than U.S.-born parents having made care plans in case of detention or deportation is acting on this exact need, with a comparison."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants calling a path to citizenship for people brought as children a good idea more often than U.S.-born adults bears directly on the need for such a path.",
+    "If more immigrants than U.S.-born adults back a path to citizenship for people brought here as children, that is the group's own view on this need, compared with the comparison group.",
+    "More immigrants than U.S.-born adults calling a path to citizenship for those brought as children a good idea is the group's own view on this need, with a comparison."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants lacking health insurance more often than U.S.-born adults shows that obtaining insurance regardless of status is more at stake for them.",
+    "If more immigrants than U.S.-born adults lack health insurance, more of them go without the coverage this need asks for, so the need presses harder on them.",
+    "Immigrants being uninsured more often than U.S.-born adults shows that insurance they can obtain whatever their status is more at stake for them."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Foreign-born adults joining the labor force at a higher rate than U.S.-born adults is a revealed preference for paid work.",
+    "If more foreign-born than U.S.-born adults are working or looking for work, the group acts on the need for paid work more than the comparison group does.",
+    "A higher labor-force share among foreign-born than U.S.-born adults shows that more of them act on the need for paid work."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie itself compares immigrants' treatment with that of people born in the U.S., so four in ten reporting worse treatment shows equal treatment regardless of birthplace is more at stake for them.",
+    "The tie names its comparison: being treated worse than people born in the U.S. because of where you were born is something U.S.-born adults cannot report, so it bears on the need for equal treatment regardless of birthplace.",
+    "Immigrants reporting worse treatment than people born in the U.S. builds the comparison into the claim and bears directly on the need for equal treatment whatever their birthplace."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrant voters ranking education as a more important issue than U.S.-born voters do bears on the need for good schools, with voters standing in for the group.",
+    "If immigrant voters rank education as more important than U.S.-born voters do, that bears on the need for good schools, with immigrant voters as an acceptable stand-in.",
+    "Immigrant voters ranking education as more important than U.S.-born voters do bears on the need for good schools so that they and their children can get ahead."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants sending money to relatives abroad more often than U.S.-born adults is a revealed act of supporting family abroad.",
+    "If more immigrants than U.S.-born adults send money to relatives abroad, the group acts on its need to support family abroad more than the comparison group does.",
+    "Immigrants sending money to relatives abroad more often than U.S.-born adults is acting on the need to support relatives abroad, against an obvious comparison."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants and U.S.-born adults receiving government help with food, housing or health care at about the same rate bears on a shared need for that help.",
+    "For a shared need, receiving public help with food, housing or health care at about the same rate as U.S.-born adults shows the need moves both groups about equally.",
+    "Equal shares of immigrants and U.S.-born adults receiving help with food, housing or health care bears on a shared need for that help."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Immigrants and U.S.-born adults seeing a health care provider at about the same rate bears on a shared need for regular visits.",
+    "For a shared need, seeing a health care provider at about the same rate as U.S.-born adults shows the need for regular care moves both groups about equally.",
+    "About equal shares of immigrants and U.S.-born adults seeing a health care provider in the past year bears on a shared need for regular care."
+   ]
+  }
+ },
  "latter-day-saints": {
   "0": {
    "fault": "none",
@@ -1797,6 +2689,190 @@
    ]
   }
  },
+ "lgbtq-adults": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBTQ adults backing anti-discrimination laws for jobs, housing and public spaces more than U.S. adults do bears directly on wanting that legal protection, even though the question names transgender people.",
+    "If more LGBTQ adults than U.S. adults overall favor anti-discrimination laws for transgender people in jobs, housing and public spaces, that is the group's own view on legal protection for part of the group, and it bears on the need.",
+    "Wider support among LGBTQ adults than among all U.S. adults for anti-discrimination laws in jobs, housing and public spaces bears directly on this need, even though the laws named cover transgender people."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT adults reporting unfair or disrespectful treatment by health care providers more often than non-LGBT adults shows fair treatment from providers is more at stake for them.",
+    "If more LGBT than non-LGBT adults report unfair or disrespectful treatment by health care providers, the need for fair and respectful care presses harder on them.",
+    "LGBT adults being more often treated unfairly or with disrespect by health care providers than non-LGBT adults shows that fair treatment in care is more at stake for them."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT and non-LGBT Gen Z adults calling rising prices a serious issue at similar rates bears on a shared need for affordable everyday goods.",
+    "For a shared need, LGBT and non-LGBT Gen Z adults calling rising prices serious at about the same rate shows the need for affordable goods moves both groups about equally.",
+    "About equal shares of LGBT and non-LGBT Gen Z adults calling rising prices urgent or serious bears on a shared need for affordable everyday goods."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Married same-sex couples being more worried than U.S. adults that Obergefell will be overturned bears directly on wanting same-sex marriage, and marriages already made, kept secure.",
+    "If more married same-sex couples than U.S. adults overall fear that Obergefell will be overturned, the group holds the need for secure marriage rights more than the comparison group does; married couples are an acceptable stand-in.",
+    "More concern among married same-sex couples than among U.S. adults that Obergefell will be overturned bears directly on the need for secure marriage rights (married couples stand in for the group)."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBTQ adults favoring required insurance coverage of transition care more than U.S. adults do bears directly on wanting that care kept available through insurance.",
+    "If more LGBTQ adults than U.S. adults overall favor requiring insurers to cover transition care, that is the group's own view in favour of keeping that care available through insurance.",
+    "More LGBTQ adults than U.S. adults favoring required insurance coverage of transition care bears directly on keeping that care available to adults through insurance."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A smaller share of LGBTQ adults than of U.S. adults favoring a ban on transition care for minors bears directly on wanting those decisions left to families and doctors.",
+    "If fewer LGBTQ adults than U.S. adults overall favor banning transition care for minors, that is the group's own view in favour of leaving those decisions to families and doctors.",
+    "Fewer LGBTQ adults than U.S. adults favoring bans on transition care for minors is the group's own stance on this need, compared with others."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT adults being threatened or harassed more often than non-LGBT adults shows safety from threats and harassment is more at stake for them.",
+    "If more LGBT than non-LGBT adults were threatened or harassed in the past year, the need for safety from threats and harassment presses harder on them.",
+    "LGBT adults being threatened or harassed more often than non-LGBT adults shows that safety from violence and harassment is more at stake for them."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT adults seeing discrimination over orientation or identity as a major barrier to adopting, more than non-LGBT adults do, bears directly on the need not to be turned away.",
+    "If more LGBT than non-LGBT adults see discrimination as a major barrier to adopting, the group holds the need not to be turned away more than the comparison group does.",
+    "More LGBT than non-LGBT adults seeing discrimination as a major barrier to adoption bears directly on the need not to be turned away when fostering or adopting."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A smaller share of LGBTQ adults than of U.S. adults favoring a ban on teaching about gender identity in elementary schools bears directly on wanting schools free to teach it.",
+    "If fewer LGBTQ adults than U.S. adults overall favor banning elementary-school teaching about gender identity, that is the group's own view in favour of schools staying free to teach it.",
+    "Fewer LGBTQ adults than U.S. adults favoring a ban on teaching gender identity in elementary schools is the group's own view on this exact need, with a comparison."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT voters saying abortion should be legal in all cases more often than other voters bears directly on wanting the freedom to decide whether to continue a pregnancy.",
+    "If more LGBT voters than other voters want abortion legal in all cases, the group values the freedom to decide about a pregnancy more than the comparison group does.",
+    "More LGBT than other voters saying abortion should be legal in all cases bears directly on the freedom to decide whether to continue a pregnancy (voters stand in for adults)."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT adults worrying often about work or employment more than non-LGBT adults gives a reason to believe steady work and fair treatment by employers moves them more.",
+    "If more LGBT than non-LGBT adults often worry about work or employment, the need for steady work and fair treatment by employers presses harder on them.",
+    "More frequent worry about work or employment among LGBT than non-LGBT adults bears on the need for steady work and fair treatment by employers."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Taking part in Pride events, the standard public act of being open about who one is, more than non-LGBTQ adults do is a revealed preference for being openly visible in public.",
+    "If more LGBTQ than non-LGBTQ adults have taken part in Pride events, the group acts on being open in public about who they are more than the comparison group does.",
+    "LGBTQ adults would take part in Pride events more than others simply because the events celebrate them, so the tie could be true while openness without fear moves them no more than anyone."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "LGBT and non-LGBT Gen Z adults planning to vote at about the same rate bears on a shared need for a vote, with Gen Z standing in for the group.",
+    "For a shared need, LGBT and non-LGBT Gen Z adults planning to vote at about the same rate shows the need for a vote moves both groups about equally; Gen Z is an acceptable stand-in.",
+    "About equal intent to vote among LGBT and non-LGBT Gen Z adults bears on a shared need for a vote and a voice (Gen Z stands in for adults)."
+   ]
+  }
+ },
  "maga-republicans": {
   "0": {
    "fault": "none",
@@ -1978,6 +3054,162 @@
     "Approving release of the Epstein files at the same rate as U.S. adults fits a need marked as shared with most people.",
     "MAGA Republicans and U.S. adults approving of releasing the Epstein files at the same rate fits a need shared with most people.",
     "For this shared need, the tie says MAGA Republicans and U.S. adults approve of releasing the Epstein files at the same rate."
+   ]
+  }
+ },
+ "military-veterans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A higher age-adjusted suicide rate than non-veterans shows that the suicide risk this need is about weighs more on veterans.",
+    "A higher age-adjusted suicide rate than non-veterans is a direct comparative measure of veterans' greater stake in suicide prevention and mental health care.",
+    "A higher age-adjusted suicide rate than non-veterans bears directly on a greater need for suicide prevention and mental health care suited to the risks of service."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A higher rate of gun ownership than non-veterans is a revealed preference that bears on a need for the legal freedom to keep firearms.",
+    "Owning guns at more than twice the rate of non-veterans is a revealed preference for keeping firearms, and it compares veterans with non-veterans.",
+    "Veterans owning firearms more often than non-veterans is a revealed preference that bears on a need for the legal freedom to keep firearms."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans being more likely than non-veterans to support military aid to Ukraine bears directly on a need to deter attacks on allies by arming them.",
+    "More veterans than non-veterans supporting military aid to Ukraine bears directly on deterring attacks on allies with military support, even though the findings under it are institutional or about Iran.",
+    "If more veterans than non-veterans back military aid to Ukraine, that bears directly on a need to deter attacks on allies by arming them."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans being more likely than non-veterans to favour candidates with military backgrounds is their own view that service prepares people for office.",
+    "More veterans than non-veterans say a military background earns their vote, so veterans themselves value service as preparation for office more than others do.",
+    "Veterans more often than non-veterans say a military background earns their vote, which is their own view that service prepares a person for elected office."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans and adults being equally likely to judge the Afghanistan war not worth fighting bears directly on a shared need for wars whose gains justify their costs.",
+    "Calling a war not worth fighting is the gains-against-costs judgement the need describes, and veterans and U.S. adults gave that verdict at matching rates, which bears on a shared need.",
+    "Veterans and adults equally judging the Afghanistan war not worth fighting is the same weighing of a war's gains against its costs, which fits a shared need."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "elsewhere",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Equal unemployment rates are a labour-market outcome, which could hold whether or not veterans are moved more or less than others by a need for steady work that uses their service skills.",
+    "Similar unemployment rates mean veterans and non-veterans in the labor force lack steady work about equally often, which bears on a shared need for work, though the tie leaves out the skills half of the need.",
+    "Veterans and non-veterans being unemployed at about the same rate bears on a shared need for steady civilian work, even though it says nothing about using service skills."
+   ]
+  },
+  "5": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Lower confidence in one particular president follows partisanship, so it could be true while a need for a trusted commander in chief moves veterans no more than anyone.",
+    "Distrust of one named president's judgement mostly tracks party, and the pattern could reverse under a different president, so the tie could be true while having a trusted commander in chief moves veterans no more than anyone.",
+    "Lower confidence in one president, which could come from party leanings, could be true while veterans care no more than anyone about having a commander in chief they trust with military force."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans backing the Iran military action more than all registered voters bears directly on a need to meet hostile Middle East governments with military force.",
+    "More veterans than registered voters overall backed U.S. military action against Iran, which applies the need for credible force against hostile Middle East governments directly.",
+    "Veterans backing U.S. military action against Iran more often than registered voters overall bears directly on a need to meet hostile Middle East governments with credible force."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans being more likely than non-veterans to oppose further VA staff cuts bears directly on a need for a fully staffed VA.",
+    "More veterans than non-veterans opposing further VA staff cuts would directly show that a fully staffed VA moves them more.",
+    "If more veterans than non-veterans would oppose further cuts to VA staff, the need for a fully staffed VA moves them more."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans being more likely than non-veterans to oppose cutting VA disability pay to reduce the deficit bears directly on a need to protect that pay.",
+    "More veterans than non-veterans opposing cuts to VA disability pay to reduce the deficit would directly show that protecting that pay moves them more.",
+    "If more veterans than non-veterans would oppose cutting VA disability pay to reduce the deficit, the need to protect that compensation moves them more."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Veterans being more likely than non-veterans to support permanent status for Afghans who worked with U.S. forces bears directly on a need to keep promises to those allies.",
+    "More veterans than non-veterans backing permanent status for Afghans who served with U.S. forces bears directly on keeping promises to foreign allies, even though the findings under it are institutional.",
+    "If more veterans than non-veterans back permanent legal status for Afghans who worked with U.S. forces, the need to keep promises to those allies moves them more."
    ]
   }
  },
@@ -3001,6 +4233,176 @@
    ]
   }
  },
+ "renters": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of renters than of mortgage holders spending over 30% of income on housing directly shows that rent leaving enough for necessities presses on renters more than on homeowners.",
+    "A larger share of renters than mortgaged owners paying over 30% of income for housing shows that rent squeezing out necessities weighs on renters more than on homeowners.",
+    "Renters being cost burdened more often than mortgaged homeowners shows that rent eats into money for necessities more for renters, which bears directly on this need."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Renters being less confident than homeowners that they can make their next payment shows they face more risk of losing their home, and missed rent is the main path to eviction, so it bears on a need for protection from eviction.",
+    "Renters being less sure than owners that they can make the next payment shows they are more exposed to losing their home, which is what eviction protection guards against.",
+    "Renters are less confident than homeowners that they can pay on time, so they are more exposed to losing their home, which is what eviction protection guards against."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Renters and homeowners ranking crime and safety as a top issue at about the same rate directly supports a need held about as much as most people.",
+    "About the same share of renters and homeowners ranking crime and safety as a top issue fits a need marked as shared with most people.",
+    "Similar shares of renters and homeowners ranking crime and safety as a top issue fits a need shared with most people."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Fewer renters than homeowners feeling a sense of belonging in their neighbourhood directly measures the rootedness the need describes, and shows renters lack it more.",
+    "Renters feeling less belonging could be true because many prefer the freedom to move, so it does not show that a stable home to put down roots in matters more to them than to homeowners.",
+    "Fewer renters than homeowners feel they belong in their neighborhood, which shows this need goes unmet more often for renters, though it is weaker evidence that they want it more."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Renters backing a rent control measure at a higher rate than homeowners is their own choice and shows that limits on rent increases move them more.",
+    "California renters backing a rent-control measure more than California homeowners is the group's own stated preference for limits on rent rises, set against its comparison group.",
+    "Renters were picked out by tenure, not by their vote, and backing Proposition 33's rent control more than homeowners did is a stated preference for limits on rent rises, compared with homeowners."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer renters than homeowners objecting to a new apartment complex nearby is their own view and shows they favour more homes being built more than homeowners do.",
+    "Fewer renters than homeowners objecting to a new apartment complex nearby is the group's own view in favour of building more homes, set against homeowners.",
+    "Renters objecting less often than homeowners to new apartments nearby bears directly on wanting more homes allowed and built in their neighborhoods."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "elsewhere",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A gap in median net worth, much of which is the home equity that owning brings, is a wealth profile that could be true while a way to save a down payment and buy moves renters no more than anyone, like an age profile offered for a pension need.",
+    "Renters holding far less wealth than homeowners shows they lack the savings for a down payment that owners have already made, so a way to save one matters more to them.",
+    "Renter families having far less net worth than homeowners shows they lack the means for a down payment, so a realistic path to buying presses on them more."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "elsewhere",
+    "none",
+    "none"
+   ],
+   "why": [
+    "How often renters move is a background condition and says nothing about whether renters care about voter registration rules, so it could be true while that need moves them no more than homeowners.",
+    "Renters moving about four times as often as homeowners is the reason registration rules that lapse on a move hold back renters more than owners.",
+    "The need is for registration rules that keep up with frequent moves, and renters moving four times as often as homeowners shows those rules affect them more."
+   ]
+  },
+  "6": {
+   "fault": "circular",
+   "unfit": true,
+   "votes": [
+    "circular",
+    "circular",
+    "circular"
+   ],
+   "why": [
+    "Rental assistance by definition goes only to renters, so saying cuts would fall on renters rather than homeowners is true by definition and shows nothing about how much low-income renters hold the need.",
+    "Rental assistance is by definition help paying rent, so cuts to it falling on renters and not homeowners is true by definition and says nothing about how much renters hold the need.",
+    "Rental assistance is help with rent by definition, so cuts to it falling on renters and not homeowners is true by definition and shows nothing about how much renters hold this need."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "elsewhere",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A wealth gap between all renter and homeowner families is a background profile and not about older renters' need for retirement income to keep pace with rents, so it could be true while that need moves them no more than others.",
+    "Renters having far less wealth to fall back on in retirement, while owners pay no rent, means retirement income keeping up with rent matters more to them than to homeowners.",
+    "Renters having far less wealth than homeowners to fall back on in retirement, while homeowners pay no rent, shows renters depend more on retirement income keeping up with rents."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Renters and homeowners ranking inflation as a top issue at about the same rate directly supports a need held about as much as most people.",
+    "About the same share of renters and homeowners ranking inflation as a top issue fits a need marked as shared with most people.",
+    "Similar shares of renters and homeowners ranking inflation as a top issue fits a need shared with most people."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Renters and homeowners ranking health care as a top issue at about the same rate directly supports a need held about as much as most people.",
+    "About the same share of renters and homeowners ranking health care as a top issue fits a need marked as shared with most people.",
+    "Similar shares of renters and homeowners ranking health care as a top issue fits a need shared with most people."
+   ]
+  }
+ },
  "republicans": {
   "0": {
    "fault": "none",
@@ -3355,6 +4757,134 @@
    ]
   }
  },
+ "small-business-owners": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger direct stake than wage workers in the 20% deduction on pass-through business income bears directly on a need for a low tax on that income.",
+    "Owners earn pass-through business income and wage workers do not, so owners' larger direct stake in the deduction on that income shows the tax on it matters more to them.",
+    "If owners have a larger direct stake than wage workers in the 20% deduction on pass-through business income, that bears straight on a need for low tax on that income, which moves them more than wage workers."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Owners and adults being equally likely to say large corporations pay less than their fair share bears on a shared need for a tax system that treats small firms as well as large ones.",
+    "Most adults who say corporations underpay are judging corporations against ordinary people, not against small firms, so equal shares could hold even if tax parity between small and large firms moves owners far more.",
+    "Owners and adults saying equally often that large corporations pay less than their fair share is a like-for-like view that the tax system favours big firms, so it fits a need both groups share about equally."
+   ]
+  },
+  "2": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "elsewhere",
+    "institutional"
+   ],
+   "why": [
+    "The tie compares how often small firms and large firms offer health benefits, which is a fact about firms set against other firms, not evidence that owners need affordable insurance for their workers more than adults or wage workers do.",
+    "The tie compares small firms with large firms rather than owners with adults, and small firms offering coverage less often could reflect less felt need as easily as cost, so it does not show affordable coverage to offer moves owners more.",
+    "The tie compares firms of two sizes on whether they offer health benefits, which is a fact about businesses and not about owners against U.S. adults, so it does not show owners feel this need more than others do."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Owners and adults being equally likely to favour extending the ACA premium tax credits bears on a shared need for affordable coverage bought on one's own.",
+    "Owners and U.S. adults supporting extended ACA premium credits at about the same rate bears directly on a shared need for affordable coverage bought on one's own.",
+    "Owners and adults backing the extension of ACA premium tax credits at the same rate bears directly on a shared need for affordable coverage bought on one's own."
+   ]
+  },
+  "4": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "The tie compares owners today only with their own past NFIB average, so it says nothing about whether the need for applicants moves them more than U.S. adults or wage workers.",
+    "The tie compares owners' present concern about labor with their own historical average, not with U.S. adults or wage workers.",
+    "The tie compares owners today only with owners' own historical average in the same survey, not with U.S. adults or wage workers."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of owners than of adults saying tariffs raised their own costs shows they are more exposed to import prices, which bears on the need for stable prices.",
+    "More owners than U.S. adults reporting that tariffs raised their own costs shows a greater direct stake in stable import prices.",
+    "If more owners than adults report that tariffs raised their own costs, they are more exposed to rising import prices, which bears on a need for stable prices on imported goods."
+   ]
+  },
+  "6": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "none",
+    "institutional"
+   ],
+   "why": [
+    "The tie is about how often small and large establishments give their workers paid sick leave, a fact about workplaces compared with other workplaces, not evidence that owners hold this need more than adults or wage workers.",
+    "Small establishments now give paid sick leave less often than large ones, so under the scenario's mandate small employers would bear more new cost, which bears on needing leave rules they can afford.",
+    "The tie is about how often workers at small and large establishments get paid sick leave, a fact about employers' benefits that does not show owners feel the need for affordable leave rules more than U.S. adults or wage workers do."
+   ]
+  },
+  "7": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "The tie compares Latino-owned small businesses with small businesses overall, a subgroup set against its own group, and the headcount cuts it reports are not tied to immigration enforcement.",
+    "The tie compares Latino-owned small businesses with small businesses overall, a comparison inside the group, and never links the headcount cuts to immigration enforcement.",
+    "The tie compares Latino-owned small businesses with small businesses overall, so it stays inside the group and never compares owners with U.S. adults or workers (and cutting staff is not tied to immigration in its wording)."
+   ]
+  },
+  "8": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "The tie compares owners without employees with owners who have employees, so it never compares small business owners with adults or wage workers on the need for affordable credit.",
+    "The tie compares owners of nonemployer firms with owners of employer firms, both small business owners, so it says nothing about owners against U.S. adults.",
+    "The tie compares owners without employees with owners who have employees, two parts of the same group, and never compares owners with U.S. adults or wage workers."
+   ]
+  }
+ },
  "technology-founders-and-investors": {
   "0": {
    "fault": "none",
@@ -3536,6 +5066,162 @@
     "Putting more weight than U.S. adults on the U.S. leading rivals in AI bears on this need, although the tie claims more where the need is marked as shared with most people.",
     "The group caring at least as much as U.S. adults about America leading rivals in AI bears on a shared need to stay ahead in technology, though the tie claims more where the need is marked as shared.",
     "The tie bears on the United States staying ahead of rivals and compares the group with adults, but it says founders weigh it more where this shared slot asks whether they hold it about as much."
+   ]
+  }
+ },
+ "union-members": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Union members wanting more union influence than nonunion adults do bears on their need for legal rights to organise, bargain and strike, which are what give unions their influence.",
+    "Members wanting unions to have more influence than nonunion adults do bears on wanting unions' legal power to organise, bargain and strike protected, and it compares them with nonunion adults.",
+    "Members wanting unions to have more influence far more often than non-members bears on their need for the legal rights that give unions that influence."
+   ]
+  },
+  "1": {
+   "fault": "circular",
+   "unfit": true,
+   "votes": [
+    "circular",
+    "none",
+    "circular"
+   ],
+   "why": [
+    "Strikes are run by unions, so union members strike far more than nonunion workers simply because of how the group is picked, and that says nothing about whether pay that keeps up with prices matters more to them.",
+    "Union members striking for higher pay far more often than nonunion workers is a revealed preference for raises, which bears on the need for pay that keeps up with prices.",
+    "Union members strike far more than nonunion workers because striking is something a union does, so the gap comes from how the group is defined and does not show members want pay to keep up with prices more than other workers."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Union members opposing a national right-to-work law more than nonunion workers do bears directly on their need for unions to collect fees from every covered worker.",
+    "A larger share of union members than nonunion workers opposing a national right-to-work law bears directly on the need for unions to collect fees from every covered worker.",
+    "Members opposing a national right-to-work law more than nonunion workers bears directly on their need for unions to collect fees from every covered worker."
+   ]
+  },
+  "2": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Enrolment in employer health coverage mostly follows whether coverage is offered and what it costs, so the tie could be true while cheaper coverage matters no more to union members than to nonunion workers.",
+    "Private-sector union members enrolling in, and taking up, employer medical coverage at higher rates than nonunion workers shows they rely on it more, which bears on the need.",
+    "Enrolment rates mainly show whether employers offer coverage and how cheap it is, which the contracts settle, so members could enrol more while wanting affordable coverage no more than nonunion workers, who would also enrol if offered the same terms."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Union and nonunion state and local workers take up employer health coverage at about the same rate, which fits a need marked as shared.",
+    "Similar enrollment rates among union and nonunion state and local workers fit a need that union members share with others.",
+    "State and local union and nonunion workers taking up offered medical coverage at about the same rate fits a need marked as shared."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Union and nonunion state and local workers enrol in employer retirement plans at about the same rate, which fits a need marked as shared.",
+    "Nearly equal retirement-plan take-up among union and nonunion state and local workers fits a need that union members share with others.",
+    "State and local union and nonunion workers taking up offered retirement plans at about the same rate fits a need marked as shared."
+   ]
+  },
+  "5": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie only says what share of union members work for government, which is like offering an age profile for a pension need, and it does not show that bargaining rights move union members more than other workers.",
+    "A larger share of union members working in the public sector is a profile of where they work, like an age profile offered for a pension need, and it could be true while public bargaining rights move them no more than anyone.",
+    "A larger share of union members working in the public sector is a fact about where they work, like an age profile offered for a pension need, and does not show they value public-sector bargaining rights more than others."
+   ]
+  },
+  "6": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The tie is about what the United Auto Workers as an organisation says about tariffs, not about whether its members value trade rules that protect factory jobs more than others do.",
+    "The tie is about the United Auto Workers' stance as an organisation, which does not show that union members themselves want trade rules that keep production in the US more than nonunion workers do.",
+    "The tie is about the UAW as an organisation backing tariffs, not about whether auto and factory union members want protective trade rules more than other people."
+   ]
+  },
+  "7": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The tie and its findings are about building trades unions as organisations (what LIUNA argued), not about whether their members care more than others about construction work on energy projects.",
+    "The tie is about how building trades unions as organisations weigh construction jobs, which does not show that their members hold the need more than others.",
+    "The tie and its findings concern building trades unions and LIUNA's statements as organisations, not whether their members weigh construction jobs more than other adults."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie only says what share of union members work in education, which is like offering an age profile for a pension need, and it does not show that school funding moves union members more than others.",
+    "A larger share of union members working in education is an occupational profile, and it does not show that union teachers want public school funding more than anyone else.",
+    "A larger share of union members working in education is a fact about their jobs, like an age profile offered for a pension need, and does not show they value public school funding more than others."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie predicts union members will press for binding limits on automation and AI more than nonunion workers will, and that is the need.",
+    "A larger share of union members than nonunion workers pressing for binding limits on automation and AI bears directly on the need, with a stated comparison.",
+    "A forecast that union members will press for binding limits on automation and AI more than nonunion workers bears directly on the need."
    ]
   }
  },
