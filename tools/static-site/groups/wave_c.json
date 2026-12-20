@@ -1,0 +1,140 @@
+{
+ "today": "2026-12-19",
+ "ration": 7,
+ "groups": [
+  {
+   "key": "gun-owners",
+   "name": "Gun owners",
+   "stem": "gun-owners",
+   "aka": "firearm owners, people who own a gun",
+   "also": [
+    "firearm owners"
+   ],
+   "comparison": "U.S. adults who do not own a gun, and where a source allows it all U.S. adults",
+   "compare": "U.S. adults who do not own a gun, or all U.S. adults where a source gives only totals",
+   "brief": "The counterpart of the parents' and Democrats' pages on gun violence, so hold it to the same test. Separate three populations and say which each finding is about: people who personally own a gun (Pew, Gallup), people in gun-owning households, and the organised gun-rights movement (NRA, Gun Owners of America, National Shooting Sports Foundation, state rifle associations). Find why owners say they own guns (protection, hunting, sport), their views against non-owners on background checks, red-flag laws, assault-style weapon bans, concealed carry and permitless carry, registries, and gun-free zones, and where owners agree with non-owners (most back universal background checks). Find the record: background-check counts (NICS) and the 2020 to 2021 surge, first-time buyers, NRA membership and spending, the 2022 Bruen ruling and state permitless-carry laws, votes. Find documented splits: Republican against Democratic owners, women and Black first-time buyers, hunters against self-defense owners, NRA members against other owners.",
+   "leads": "Pew Research Center 'For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun' (2023) and 'Key facts about Americans and guns' (2024), Gallup 'Guns' topic page, FBI NICS background-check statistics, NSSF, RAND State Firearm Law Database, Giffords and Everytown policy trackers, NRA-ILA, AP-NORC gun polls, the 2022 National Firearms Survey (Duke, English)"
+  },
+  {
+   "key": "union-members",
+   "name": "Union members",
+   "stem": "union",
+   "aka": "labor union members, organized labor, union households",
+   "also": [
+    "labor union members"
+   ],
+   "comparison": "U.S. wage and salary workers not in a union, and where a source allows it adults in non-union households",
+   "compare": "Workers not in a union, or adults in non-union households where a source splits them",
+   "brief": "Separate union members themselves, union households (AP VoteCast and exit polls), and union leadership and federations (AFL-CIO, SEIU, Teamsters, UAW, AFT and NEA). Find what members need: wages and contracts, the right to organise and bargain (PRO Act, right-to-work laws), pensions and health plans, job security against automation and offshoring, trade, public-sector bargaining. Find the record: BLS union membership rates (2025), the 2023 UAW and Hollywood strikes, strike counts, NLRB election petitions, union household votes in 2020 and 2024, the Teamsters' 2024 choice not to endorse. Find documented splits: public against private sector, the Teamsters against the AFL-CIO, members' votes against their unions' endorsements, building trades on climate rules.",
+   "leads": "BLS 'Union Members' annual news release (2025 and 2026), Gallup labor union approval (2025), Pew 'Majorities of adults see decline of union membership as bad for the U.S. and working people' (2024), AP VoteCast 2024 union household results, Cornell ILR Labor Action Tracker, NLRB election statistics, AFL-CIO and Teamsters statements, EPI union reports"
+  },
+  {
+   "key": "black-americans",
+   "name": "Black Americans",
+   "stem": "black-americans",
+   "aka": "African Americans, Black adults",
+   "also": [
+    "African Americans",
+    "Black adults"
+   ],
+   "comparison": "U.S. adults, and where a source allows it White adults",
+   "compare": "U.S. adults, and White adults where a source splits them",
+   "brief": "Find what moves Black adults in the United States more than other adults across the main conflicts: policing and criminal justice, voting rules, the racial wealth and homeownership gap, health care and maternal health, schools, reparations, affirmative action after the 2023 Supreme Court ruling, the economy and prices. Use Pew's 2024 and 2025 reports on Black Americans, PRRI, Gallup and KFF, with figures set against White adults or all adults from the same survey. Find the record: turnout and votes in 2020 and 2024 (Pew validated voters, AP VoteCast), the 2020 protests, church and civic organisation (NAACP, National Urban League, Black churches). Find documented splits: age (younger Black men's 2024 shift), religion, immigrant against U.S.-born Black adults, income, and views on policing budgets.",
+   "leads": "Pew Research Center reports on Black Americans (2024, 2025), Pew 'Black Americans' Views on Success in the U.S.' and 'Most Black Americans believe U.S. institutions were designed to hold Black people back' (2024), Pew validated voters 2024, AP VoteCast 2024, Gallup race relations and policing polls, KFF Survey on Racism, Discrimination and Health (2023), Federal Reserve Survey of Consumer Finances (2022) on wealth by race, Census homeownership by race"
+  },
+  {
+   "key": "hispanic-americans",
+   "name": "Hispanic Americans",
+   "stem": "hispanic-americans",
+   "aka": "Latinos, Latino adults, Hispanic adults",
+   "also": [
+    "Latinos",
+    "Latino adults"
+   ],
+   "comparison": "U.S. adults, and where a source allows it non-Hispanic adults",
+   "compare": "U.S. adults, and non-Hispanic adults where a source splits them",
+   "brief": "Find what moves Hispanic adults in the United States more than other adults across the main conflicts: the economy and prices, immigration and deportation (where Hispanic views are split, not uniform), health insurance, schools and language, housing, abortion, crime. Use Pew's Hispanic research (National Survey of Latinos), KFF, UnidosUS and Equis polls, with figures set against all adults or non-Hispanic adults from the same survey. Find the record: the 2020 and 2024 vote shift toward Republicans (Pew validated voters, AP VoteCast), naturalisation and turnout. Find documented splits: origin (Mexican, Puerto Rican, Cuban, Venezuelan, Central American), immigrant generation, religion (Catholic against evangelical), the Texas border counties, and views of mass deportation.",
+   "leads": "Pew Research Center Hispanic research (National Survey of Latinos 2023 to 2025), Pew 'Latinos' views of the 2024 election and immigration' reports, KFF Survey of Immigrants and Latino health polls, UnidosUS and Equis Research polls, AP VoteCast 2024, Census American Community Survey on Hispanic origin groups, Gallup"
+  },
+  {
+   "key": "asian-americans",
+   "name": "Asian Americans",
+   "stem": "asian-americans",
+   "aka": "Asian adults, Asian American and Pacific Islander adults",
+   "also": [
+    "Asian adults"
+   ],
+   "comparison": "U.S. adults, and where a source allows it non-Asian adults",
+   "compare": "U.S. adults, and non-Asian adults where a source splits them",
+   "brief": "Find what moves Asian adults in the United States more than other adults across the main conflicts: safety from anti-Asian hate after 2020, immigration (family visas, H-1B, green card backlogs), college admissions after the 2023 affirmative action ruling, schools and test-based admissions, the economy, U.S.-China relations, health care. Use Pew's 2023 and 2024 reports on Asian Americans, AAPI Data and AAJC surveys, with figures set against all adults from the same survey. Find the record: turnout and votes in 2020 and 2024, the San Francisco school board recall (2022), naturalisation. Find documented splits: origin (Chinese, Indian, Filipino, Vietnamese, Korean, Japanese), immigrant against U.S.-born, views on affirmative action, income gaps within the group.",
+   "leads": "Pew Research Center 'Asian Americans' reports (2023, 2024), Pew 'Discrimination experiences shape most Asian Americans' lives' (2023), AAPI Data and AAJC Asian American Voter Survey (2024), STAAATUS Index, AP VoteCast 2024, Census ACS on Asian origin groups, Stop AAPI Hate reports"
+  },
+  {
+   "key": "small-business-owners",
+   "name": "Small business owners",
+   "stem": "small-business",
+   "aka": "owners of small businesses, small employers, self-employed business owners",
+   "also": [
+    "small employers"
+   ],
+   "comparison": "U.S. adults, and where a source allows it wage and salary workers",
+   "compare": "U.S. adults, and workers who are not owners where a source splits them",
+   "brief": "Separate owners of small businesses with employees, the self-employed without employees, and the groups that speak for them (NFIB, U.S. Chamber of Commerce, Small Business Majority, Main Street Alliance), which disagree with each other. Find what owners need: taxes (the 20% pass-through deduction, its 2025 extension), health insurance costs, regulation and permits, credit and interest rates, finding workers, tariffs and supply costs, minimum wage and paid leave mandates. Find the record: NFIB's monthly Small Business Optimism Index and single most important problem, the Fed's Small Business Credit Survey, new business applications (Census), PPP loans, lobbying. Find documented splits: owners with and without employees, industry, NFIB against Small Business Majority positions.",
+   "leads": "NFIB Small Business Economic Trends (monthly, 2025 and 2026), Federal Reserve Small Business Credit Survey (2025), Census Business Formation Statistics, Gallup 'Small business' confidence polls, Small Business Majority opinion surveys, U.S. Chamber of Commerce small business index, SBA Office of Advocacy facts"
+  },
+  {
+   "key": "military-veterans",
+   "name": "Military veterans",
+   "stem": "veterans",
+   "aka": "veterans, former service members",
+   "also": [
+    "former service members"
+   ],
+   "comparison": "U.S. adults who have not served in the military",
+   "compare": "U.S. adults who have not served, or all U.S. adults where a source gives only totals",
+   "brief": "Find what moves veterans of the U.S. armed forces more than adults who have not served: VA health care access and wait times, disability benefits and the 2022 PACT Act on burn pits, the GI Bill, suicide prevention, jobs after service, foreign wars and troop deployments (Afghanistan withdrawal, Ukraine, Israel and Iran), respect and recognition. Use Pew's veterans surveys, VA data and Gallup, with figures set against non-veterans from the same survey. Find the record: veteran votes (exit polls, AP VoteCast), VA enrollment, PACT Act claims, veterans' service organisations (American Legion, VFW, IAVA). Find documented splits: post-9/11 against older veterans, women veterans, combat against non-combat, officers against enlisted.",
+   "leads": "Pew Research Center veterans surveys ('The American Veteran Experience and the Post-9/11 Generation', 2019; 2023 and 2024 updates), VA National Center for Veterans Analysis and Statistics, VA PACT Act dashboard, AP VoteCast 2024 veteran results, Gallup veterans data, RAND veteran studies, American Legion and VFW resolutions"
+  },
+  {
+   "key": "lgbtq-adults",
+   "name": "LGBTQ adults",
+   "stem": "lgbtq",
+   "aka": "lesbian, gay, bisexual and transgender adults, LGBT adults",
+   "also": [
+    "LGBT adults"
+   ],
+   "comparison": "U.S. adults who are not LGBTQ",
+   "compare": "U.S. adults who are not LGBTQ, or all U.S. adults where a source gives only totals",
+   "brief": "Find what moves lesbian, gay, bisexual and transgender adults in the United States more than other adults: protection from discrimination in work, housing and services (Bostock 2020, the 2023 303 Creative ruling), the security of same-sex marriage (Obergefell, the 2022 Respect for Marriage Act), transgender health care and the 2025 Skrmetti ruling, safety from violence, school policies. Use Gallup's LGBTQ identification (2025), Pew's 2022 and 2025 surveys of LGBTQ adults, KFF and the Williams Institute, with figures set against non-LGBTQ adults from the same survey. Find the record: votes (AP VoteCast LGBT voters), Pride and advocacy (HRC, GLAAD, Lambda Legal), state laws passed. Find documented splits: transgender against LGB adults, bisexual adults (the largest share), age, party, religion.",
+   "leads": "Gallup 'LGBTQ+ Identification in U.S.' (2025 and 2026), Pew Research Center surveys of LGBTQ adults (2022; 2025), KFF Survey of LGBT Adults (2025), Williams Institute (UCLA) data, AP VoteCast 2024 LGBT voters, PRRI American Values Atlas, HRC and Movement Advancement Project state law maps"
+  },
+  {
+   "key": "immigrants",
+   "name": "Immigrants living in the U.S.",
+   "stem": "immigrants",
+   "aka": "foreign-born U.S. residents, immigrant adults",
+   "also": [
+    "foreign-born U.S. residents",
+    "immigrant adults"
+   ],
+   "comparison": "U.S.-born adults",
+   "compare": "U.S.-born adults, or all U.S. adults where a source gives only totals",
+   "brief": "Separate naturalised citizens, lawful permanent residents and other lawful immigrants, and immigrants without legal status, and say which each finding is about. Find what moves immigrants more than U.S.-born adults: legal status and paths to citizenship, family reunification and visa backlogs, work authorization, safety from deportation and the 2025 enforcement expansion, discrimination, health insurance access, English and schools. Use the KFF/Los Angeles Times Survey of Immigrants (2023) and its 2025 follow-ups, Pew, and Migration Policy Institute data, with figures set against U.S.-born adults. Find the record: naturalisation counts, immigrant voters in 2024, remittances, labor force participation. Find documented splits: by status, origin region, years in the U.S., and naturalised voters' views of border enforcement.",
+   "leads": "KFF/Los Angeles Times Survey of Immigrants (2023) and KFF 2025 immigrant surveys, Pew Research Center immigrant data (2024, 2025), Migration Policy Institute data hub, DHS Yearbook of Immigration Statistics, Census ACS foreign-born tables, BLS 'Foreign-Born Workers' release (2025), AP VoteCast 2024 naturalised voters"
+  },
+  {
+   "key": "renters",
+   "name": "Renters",
+   "stem": "renters",
+   "aka": "tenants, renter households",
+   "also": [
+    "tenants",
+    "renter households"
+   ],
+   "comparison": "Homeowners",
+   "compare": "Homeowners, or all U.S. adults where a source gives only totals",
+   "brief": "Find what moves people who rent their homes more than homeowners: rent costs and rent burden, eviction and tenant protections, rent control and rent stabilisation, building more housing and zoning reform, the path to owning a home, housing vouchers. Use Pew's housing surveys (2024, 2025), the Harvard Joint Center for Housing Studies 'America's Rental Housing' (2024, 2026), Census Household Pulse and American Housing Survey, with figures set against homeowners. Find the record: rent-control ballot measures (California 2018, 2020, 2024; St. Paul 2021), tenant unions and rent strikes, eviction filings (Eviction Lab), renter turnout. Find documented splits: young renters against older renters, renters who want more building nearby against those who fear displacement, income.",
+   "leads": "Pew Research Center 'Americans' views of housing affordability' (2024) and housing reports (2025), Harvard JCHS 'America's Rental Housing' (2024) and State of the Nation's Housing (2025), Census Household Pulse Survey, American Housing Survey, Eviction Lab (Princeton), Ballotpedia on rent control measures, NMHC renter preferences survey"
+  }
+ ]
+}

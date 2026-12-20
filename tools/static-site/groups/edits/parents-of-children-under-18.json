@@ -446,6 +446,345 @@
    "why": "\"Only the 2024 exit poll does so\" read as if the exit poll compared them on child care, schools or safety.",
    "check": "The exit poll sets mothers beside women without children only on votes (sp0). The new wording says so and no longer suggests a comparison on child care, schools or safety (fault 18).",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "The USDA's own estimate of the cost of raising a child could not be opened; its figure appears here only as Brookings reports it.",
+   "to": "The USDA's own estimate of the cost of raising a child could not be opened.",
+   "why": "No USDA or Brookings cost figure appears on the page; the Brookings projection was dropped from What They Did.",
+   "check": "The from text matches not_found[8]. Cutting the clause fixes fault 1: once the Brookings projection was dropped, no USDA or Brookings cost figure is left on the page. The new line states nothing new.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[3].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "U.S. adults",
+   "to": "All U.S. adults, parents included",
+   "why": "The Measured line must say the comparison is all adults, who include parents, not the page's own comparison group.",
+   "check": "The from text matches. The EdChoice tracker's 66% is all adults, and K-12 school parents are part of that group (n3.e0). The new label names who the comparison is, as fault 2 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[3].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "U.S. adults",
+   "to": "All U.S. adults, parents included",
+   "why": "Same comparison with all adults, named the same way so it is not read as adults without children.",
+   "check": "The from text matches. n3.e1's adult figure covers all Americans, parents included. Using the same label keeps this row consistent with the Measured line. Fault 2 covers every finding that compares parents with all adults.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A larger share of K-12 school parents than of U.S. adults agree that education savings accounts should be available to all families regardless of income and special needs.",
+   "to": "A larger share of K-12 school parents than of all U.S. adults agree that education savings accounts should be available to all families regardless of income and special needs.",
+   "why": "The tie compares parents with all adults, parents included, as the fix asks.",
+   "check": "The from text matches. Writing 'than of all U.S. adults' is the wording fault 2 asks for. The 77% against 66% comparison supports it, and nothing is broadened.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "U.S. adults",
+   "to": "All U.S. adults, parents included",
+   "why": "KFF's 18% is all adults, a group that includes parents; the Measured line must say so.",
+   "check": "The from text matches. KFF's 18% is all adults, parents included (n2.e0 note and n2.a0). The label now says so, as fault 2 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of parents of children under 18 than of U.S. adults worry every day or almost every day that they or someone they love will be a victim of gun violence.",
+   "to": "A larger share of parents of children under 18 than of all U.S. adults worry every day or almost every day that they or someone they love will be a victim of gun violence.",
+   "why": "The tie compares parents with all adults, parents included, as the fix asks.",
+   "check": "The from text matches. 'Than of all U.S. adults' is the wording fault 2 asks for, and the 25% against 18% finding supports it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[5].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "U.S. adults",
+   "to": "All U.S. adults, parents included",
+   "why": "KFF/CNN's 85% is all adults, a group that includes parents; the Measured line must say so.",
+   "check": "The from text matches. KFF/CNN gives 85% of all adults beside 85% of parents, and all adults include parents (n5.a0). The label now says so, as fault 2 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "About the same share of parents as of U.S. adults are worried that depression is harming the lives of U.S. teenagers.",
+   "to": "About the same share of parents as of all U.S. adults are worried that depression is harming the lives of U.S. teenagers.",
+   "why": "The Common Ground tie compares parents with all adults, as the fix asks.",
+   "check": "The from text matches. 'As of all U.S. adults' is the exact wording fault 2 asks for in the Common Ground tie. The 85% against 85% finding supports it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Registered voters",
+   "to": "All registered voters, parents included",
+   "why": "The Fox News comparison is all registered voters, parents among them; the Measured line must say so.",
+   "check": "The from text matches. Fox's 64% covers all 1,001 registered voters, and the parents are part of that sample (s1 note). Fault 2's fuller fix covers comparisons with all registered voters too, and the tie already says 'all registered voters'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "An appeal to what a parent sees firsthand in a child's own school carries more weight with parents than national reports of failing schools do.",
+   "to": "A case that K-12 education across the country is going well carries more weight with K-12 school parents than with U.S. adults as a whole.",
+   "why": "The EdChoice figure (37% of school parents against 26% of all adults positive about national education) and the Who weighs it less line compare parents with all adults, so the claim now makes that comparison.",
+   "check": "The from text matches. This takes the second option in fault 5: the claim now makes the same comparison as the EdChoice figure (37% of school parents against 26% of all adults) and the 'Who weighs it less' line. It follows the inference pattern of the other argument rows. The population is EdChoice's own school-parents group in K-12 polling, so the claim is not broadened.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6,
+    20
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "The COVID-19 pandemic harmed one's own mental health.",
+   "to": "",
+   "why": "A report of one's own experience, not a conclusion the comparison group disputes; the same figure stays on the mental health need.",
+   "check": "The from text matches conclusions[2]. This is a report of the respondent's own experience, not a conclusion the comparison group disputes. Fault 6 asks for it to be dropped. The 54% against 37% figure stays on the mental health need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6,
+    20
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "Medical or dental bills have left one in debt.",
+   "to": "",
+   "why": "A report of one's own circumstances, not a conclusion the comparison group disputes; the same figure stays on the medical debt need.",
+   "check": "The from text matches conclusions[3]. This is a report of the respondent's own circumstances, not a disputed conclusion. Faults 6 and 20 ask for it to be dropped. The 58% against 35% figure stays on the medical debt need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12,
+    20
+   ],
+   "path": "research.stories[4]",
+   "action": "drop",
+   "from": "Many parents hold that the public money for a child's schooling should follow the child to whatever school the family picks.",
+   "to": "",
+   "why": "A policy position, not an account of what went wrong or how the world works, and it repeats the school choice need's 77% against 66% figure.",
+   "check": "The from text matches stories[4]. Faults 12 and 20 ask for the drop: the row is a policy position, not a story, and it restates the school choice need's 77% against 66%.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[4].need",
+   "action": "reword",
+   "from": "Parents of children under 18 need help keeping their children off social media and away from phones in class until the children are old enough to handle them.",
+   "to": "Parents of children under 18 need help keeping their children off social media until the children are 16.",
+   "why": "The Measured line and tie cover only a social media ban for children under 16; phones in class stands as its own story.",
+   "check": "The from text matches needs[4].need. The new wording matches what the Fox figure and the tie measure: a social media ban for children under 16. It is narrower, and the phones-in-class view stays in its own story. The edit is mislabeled: it fixes fault 15, not fault 13. No edit here fixes fault 13 (dropping the child care need from the Fits line of record[1]), so that fault is still open.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].measured_by",
+   "action": "reword",
+   "from": "Share of children under 16 on social media, and share of schools with phone-free class time.",
+   "to": "Share of children under 16 on social media.",
+   "why": "The need is narrowed to social media, so its measure no longer covers phones in class.",
+   "check": "The from text matches. It follows from narrowing the need under fault 15: the measure no longer claims to cover phones in class.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].evidence[1]",
+   "action": "drop",
+   "from": "In a 2025 Brookings and University of Southern California survey, 93% of adults with a student in grades 6 to 12 at home preferred either a bell-to-bell phone ban or no phone use during class for their teens.",
+   "to": "",
+   "why": "The need is narrowed to social media for children under 16; the phones-in-class finding stays under its own story.",
+   "check": "The from text matches needs[4].evidence[1]. Once the need is only about social media for children under 16, the phones-in-class finding no longer bears on it. The same 93% figure stays in stories[2] in the second reader's corrected wording, so nothing is lost. The drop also removes the 'Brookings and USC survey' wording that s2 corrected.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "The child's age changes what parents need: mothers of children under 6 work for pay at a lower rate than mothers whose youngest child is 6 to 17, and in the 2025 American Time Use Survey adults with a child under 6 spent 2.3 hours a day on primary child care, about three times the 47 minutes spent by adults whose youngest child was 6 to 17.",
+   "to": "The child's age changes what parents need: mothers of children under 6 work for pay at a lower rate than mothers whose youngest child is 6 to 17.",
+   "why": "The time-use figures had no source on this row; the headline now says only what its Employment Characteristics of Families finding shows.",
+   "check": "The from text matches. This is fault 19's second option: cut the time-use clause, which had no source on this row. The headline now states only what its Employment Characteristics finding shows. The ATUS figures stay elsewhere in the research (needs[7].evidence[1], needs[0].against[1], needs[7].against[1]).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In EdChoice's 2026 tracking poll, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income and special needs, against 66% of all adults.",
+   "to": "EdChoice's 2026 tracking poll found 77% of K-12 school parents and 66% of all adults agreeing that education savings accounts should be available to all families.",
+   "why": "The argument reuses the school choice need's figure, so it states it once briefly instead of repeating the need's full sentence.",
+   "check": "The from text matches. It gives the need's figure once in a shorter form, as fault 20 asks. 'Available to all families' keeps the meaning of the poll question (universal eligibility). The numbers, date and source are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[1].evidence.finding",
+   "action": "reword",
+   "from": "In KFF's March 2023 poll, 25% of parents of children under 18 worried every day or almost every day that they or a loved one would be a victim of gun violence, against 18% of all U.S. adults.",
+   "to": "KFF's March 2023 poll found 25% of parents of children under 18 and 18% of all U.S. adults worrying every day or almost every day about gun violence against them or a loved one.",
+   "why": "The argument reuses the gun violence need's figure, so it states it briefly instead of repeating the need's sentence.",
+   "check": "The from text matches. It gives the need's figure in a shorter form, as fault 20 asks. 'Gun violence against them or a loved one' keeps the meaning of the KFF question, and 'them' points to the respondents the sentence names. The numbers and date are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "No group was shown to reject it; in the same 2023 Gallup poll, only 36% of all U.S. adults were satisfied with K-12 education nationally.",
+   "to": "No group was shown to reject it.",
+   "why": "The 36% repeats the line above and agrees with the story, so it says nothing about who rejects it.",
+   "check": "The from text matches. It ends the line exactly where fault 21's fix says. The cut part repeated the 36% and agreed with the story.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Mothers and fathers voted differently in 2024: fathers backed Donald Trump 59% to 38%, while mothers backed Kamala Harris 51% to 47%, a narrower margin than women without children gave her (55% to 44%).",
+   "to": "Mothers and fathers voted differently in 2024: fathers backed Donald Trump, while mothers backed Kamala Harris by a narrower margin than women without children gave her.",
+   "why": "The headline states the split in words and the figures move to What shows it, so they are not repeated.",
+   "check": "The from text matches, and stating the split in words is fault 22's fix. However, the comma after 'Kamala Harris' lets 'by a narrower margin' be read as applying to the fathers' 59% to 38% for Trump, which was not narrower than 55% to 44%. With the comma removed, the margin clearly belongs to the mothers (51% to 47%, against 55% to 44% from women without children).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[0].evidence.finding",
+   "action": "reword",
+   "from": "In the 2024 NBC News exit poll, men with children voted 59% for Trump and 38% for Harris, and women with children 51% for Harris and 47% for Trump.",
+   "to": "In the 2024 NBC News exit poll, men with children voted 59% for Trump and 38% for Harris, women with children 51% for Harris and 47% for Trump, and women without children 55% for Harris and 44% for Trump.",
+   "why": "Adds the women-without-children figure from the same NBC cross-tab quote, which the headline's comparison rests on; keeps NBC's label with children.",
+   "check": "The from text matches. It adds the women-without-children pair (55% Harris, 44% Trump) from the same NBC cross-tab quote, read in Harris-then-Trump order (sp0 note), and keeps NBC's 'with children' label, as fault 22 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of parents of children under 18 than of U.S. adults without children call the cost of child care a major problem.",
+   "to": "A larger share of parents of children under 18 than of U.S. adults without children under 18 call the cost of child care a major problem.",
+   "why": "Uses the page's one name for its comparison group.",
+   "check": "The from text matches. It uses the page's one name for its comparison group, as fault 24 asks, and claims no new measurement. Fault 0 (this row has no Measured line) is not touched by any edit and remains open.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "No survey comparing parents with adults without children on paid family leave, child care costs or the child tax credit was found; the polls found report all U.S. adults.",
+   "to": "No survey comparing parents of children under 18 with U.S. adults without children under 18 on paid family leave, child care costs or the child tax credit was found; the polls found report all U.S. adults.",
+   "why": "Uses the page's one name for its comparison group.",
+   "check": "The from text matches. It uses the page's comparison-group name in a not-found line that means the same group, as fault 24 asks. The not-found claim keeps its meaning.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "No measure of parents' turnout compared with that of adults without children was found.",
+   "to": "No measure of parents' turnout compared with that of U.S. adults without children under 18 was found.",
+   "why": "Uses the page's one name for its comparison group.",
+   "check": "The from text matches. It uses the page's comparison-group name, as fault 24 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "No survey of parents' housing needs, such as homes with room for a family, compared with adults without children was found.",
+   "to": "No survey of parents' housing needs, such as homes with room for a family, compared with U.S. adults without children under 18 was found.",
+   "why": "Uses the page's one name for its comparison group.",
+   "check": "The from text matches. It uses the page's comparison-group name, as fault 24 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "No survey comparing parents with adults without children on time pressure or on children's health coverage was found.",
+   "to": "No survey comparing parents with U.S. adults without children under 18 on time pressure or on children's health coverage was found.",
+   "why": "Uses the page's one name for its comparison group.",
+   "check": "The from text matches. It uses the page's comparison-group name, as fault 24 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is uneven. Agency statistics from the Bureau of Labor Statistics and the Census Bureau cover mothers' and fathers' work, time spent on child care and the 2021 child tax credit well. Surveys that set parents beside adults without children are few: KFF polls from 2021 and 2022 and the 2024 NBC News exit poll. A December 2025 Fox News poll, tracking polls run for EdChoice (a school choice organisation) on an opt-in online panel, Gallup's 2023 poll on schools and KFF's 2022 and 2023 polls on teenagers' mental health and gun violence compare parents only with all registered voters or all U.S. adults, groups that include parents. Several of these have small parent samples, and some key comparisons date from 2021 and 2022.",
+   "to": "The record is uneven. Agency statistics from the Bureau of Labor Statistics and the Census Bureau cover mothers' and fathers' work, time spent on child care and the 2021 child tax credit well. Surveys that set parents beside adults without children are few: KFF polls from 2021 and 2022 and the 2024 NBC News exit poll. These name their comparison groups differently: KFF's 2021 poll sets parents beside adults without children at home, KFF's 2022 Health Care Debt Survey sets them beside adults who are not parents, and the NBC News exit poll sets voters with children under 18 at home beside voters without. A December 2025 Fox News poll, tracking polls run for EdChoice (a school choice organisation) on an opt-in online panel, Gallup's 2023 poll on schools and KFF's 2022 and 2023 polls on teenagers' mental health and gun violence compare parents only with all registered voters or all U.S. adults, groups that include parents. Several of these have small parent samples, and some key comparisons date from 2021 and 2022.",
+   "why": "Says in Who They Are which comparison group each source uses, keeping each source's own label where its group differs from the page's.",
+   "check": "The from text matches the record_note. The added sentence does what fault 24 asks: it says each source's own comparison group, and each one is right. KFF 2021: adults without children at home (n7.e0). KFF 2022 Health Care Debt Survey: adults who are not parents (n6.e0). NBC: voters with and without children under 18 at home (c1/r0). Each label is kept as the source gives it, nothing is broadened, and there are no em dashes.",
+   "round": 2
   }
  ],
  "turned_down": [
@@ -472,6 +811,16 @@
    "fault_id": 24,
    "reason": "Layout only: the order in which the Measured line prints the group's reading, the comparison's reading and the comparison group (the repeated 'agree', the capitalised 'No change') comes from the page template, not the research's words.",
    "round": 1
+  },
+  {
+   "fault_id": 0,
+   "reason": "The child care tie is the claim being argued and stays, but the fix needs a line on the need's row saying that no survey comparing parents with adults without children under 18 on child care costs was found. A need's row has no field the research can fill with that line. The research already says it in the need's against point and in Looked For (now worded with the page's comparison group name), but neither shows on the row. Showing it there needs a change to how the site lays out a need that has no measured figure.",
+   "round": 2
+  },
+  {
+   "fault_id": 13,
+   "reason": "The Fits line is built from the record entry's list of need numbers, not from words. An edit can only reword or drop words, so it cannot take the child care need off that list.",
+   "round": 2
   }
  ]
 }

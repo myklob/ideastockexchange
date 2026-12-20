@@ -581,31 +581,59 @@
    ]
   },
   "10": {
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "elsewhere",
+     "none"
+    ],
+    "why": [
+     "White evangelicals stand in for activists here, and believing as often as U.S. adults that support during pregnancy reduces abortions bears on a need for that support that is shared with most people.",
+     "Believing that support for pregnant women would reduce abortions is a view about cause and effect, not a wish for that help, so the tie could hold while the need moves the two groups unequally.",
+     "For a group that wants fewer abortions, believing as often as most adults that support during pregnancy would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+    ]
+   },
    "fault": "none",
    "unfit": false,
    "votes": [
     "none",
-    "elsewhere",
+    "none",
     "none"
    ],
    "why": [
-    "White evangelicals stand in for activists here, and believing as often as U.S. adults that support during pregnancy reduces abortions bears on a need for that support that is shared with most people.",
-    "Believing that support for pregnant women would reduce abortions is a view about cause and effect, not a wish for that help, so the tie could hold while the need moves the two groups unequally.",
-    "For a group that wants fewer abortions, believing as often as most adults that support during pregnancy would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+    "If about as many White evangelicals (a stand-in already marked weak) as U.S. adults think help for pregnant women would cut abortions, that bears directly on a shared need for such help so that cost does not end a pregnancy.",
+    "If White evangelicals, standing in for activists, are about as likely as all adults to say pregnancy support would reduce abortions, that is a reason to think the need for such help moves the group about as much as most people.",
+    "If White evangelical Protestants, standing in for the activists, say about as often as U.S. adults that more support during pregnancy would reduce abortions, they see help with pregnancy costs as a way to keep pregnancies going about as much as most people do, which fits a need shared with most people."
    ]
   },
   "11": {
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "elsewhere",
+     "none"
+    ],
+    "why": [
+     "White evangelicals stand in for activists here, and believing as often as U.S. adults that paid leave and child care reduce abortions bears on a need for that support that is shared with most people.",
+     "Believing that paid leave and child care would reduce abortions is a view about cause and effect, not a wish for that support, so the tie could hold while the need moves the two groups unequally.",
+     "For a group that wants fewer abortions, believing as often as most adults that paid leave and child care would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+    ]
+   },
    "fault": "none",
    "unfit": false,
    "votes": [
     "none",
-    "elsewhere",
+    "none",
     "none"
    ],
    "why": [
-    "White evangelicals stand in for activists here, and believing as often as U.S. adults that paid leave and child care reduce abortions bears on a need for that support that is shared with most people.",
-    "Believing that paid leave and child care would reduce abortions is a view about cause and effect, not a wish for that support, so the tie could hold while the need moves the two groups unequally.",
-    "For a group that wants fewer abortions, believing as often as most adults that paid leave and child care would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+    "If about as many White evangelicals (a stand-in already marked weak) as U.S. adults think paid leave and child care would cut abortions, that bears directly on a shared need for that support so raising a child stays within reach.",
+    "Equal shares of White evangelicals and all adults saying paid leave and child care would reduce abortions bears directly on a shared need for that support.",
+    "The tie compares the stand-in group with U.S. adults on whether paid family leave and child care would reduce abortions, so if it is true it gives a reason to think support for parents matters to the group about as much as to most people, which fits a need shared with most people."
    ]
   },
   "12": {
@@ -721,17 +749,31 @@
    ]
   },
   "9": {
-   "fault": "none",
-   "unfit": false,
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "none",
+     "none"
+    ],
+    "why": [
+     "The Missouri yes voters stand in for activists, and their favouring repeal of an abortion-rights amendment far more than Missouri voters overall bears on the need for a route to restore protection.",
+     "Missouri yes-voters on the repeal (a stand-in) backing repeal far more than voters overall bears on wanting a way to restore protection after an abortion-rights amendment, though the comparison is close to circular.",
+     "Voters who backed repealing Missouri's abortion-rights amendment favouring repeal more than Missouri voters overall bears, through a stand-in population, on a need to restore protection after such an amendment passes."
+    ]
+   },
+   "fault": "circular",
+   "unfit": true,
    "votes": [
-    "none",
-    "none",
-    "none"
+    "circular",
+    "circular",
+    "circular"
    ],
    "why": [
-    "The Missouri yes voters stand in for activists, and their favouring repeal of an abortion-rights amendment far more than Missouri voters overall bears on the need for a route to restore protection.",
-    "Missouri yes-voters on the repeal (a stand-in) backing repeal far more than voters overall bears on wanting a way to restore protection after an abortion-rights amendment, though the comparison is close to circular.",
-    "Voters who backed repealing Missouri's abortion-rights amendment favouring repeal more than Missouri voters overall bears, through a stand-in population, on a need to restore protection after such an amendment passes."
+    "The tie counts Missouri voters picked out by voting for the repeal measure and reports that they favour repeal, which is true by definition and says nothing about whether anti-abortion activists need a route other than a popular vote more than others do.",
+    "The tie counts only voters who backed the repeal measure and reports that they favour repeal, which is true by definition and says nothing about activists against U.S. adults.",
+    "The tie counts only Missouri voters who already backed the repeal and reports that they favour the repeal, which is true by definition and says nothing about how much anti-abortion activists need a route around an abortion-rights amendment."
    ]
   }
  },

@@ -208,8 +208,14 @@ def tie_audit(dirs, out=os.path.join(HERE, 'audit.json')):
             fs = [by[r][0] for r in sorted(by)]
             bad = [f for f in fs if f != 'none']
             unfit = len(bad) >= 2
-            kept.setdefault(key, {})[i] = {'unfit': unfit, 'fault': max(bad, key=lambda f: (bad.count(f), -bad.index(f))) if unfit else 'none',
-                                           'votes': fs, 'why': [by[r][1] for r in sorted(by)]}
+            now = {'unfit': unfit, 'fault': max(bad, key=lambda f: (bad.count(f), -bad.index(f))) if unfit else 'none',
+                   'votes': fs, 'why': [by[r][1] for r in sorted(by)]}
+            # a tie judged again (a page review found a fault the first readers had no word for) keeps what the first
+            # readers said beside what the new ones say
+            was = kept.get(key, {}).get(i)
+            if was and (was.get('votes'), was.get('why')) != (fs, now['why']): now['earlier'] = {k: v for k, v in was.items() if k != 'earlier'}
+            elif was and was.get('earlier'): now['earlier'] = was['earlier']
+            kept.setdefault(key, {})[i] = now
     with open(out, 'w', encoding='utf-8') as fh: json.dump(kept, fh, indent=1, ensure_ascii=False, sort_keys=True)
     return kept
 

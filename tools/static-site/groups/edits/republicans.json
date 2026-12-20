@@ -276,6 +276,54 @@
    "why": "'Republican support ... among Republicans' named the group twice. The second reader found the missing Democratic comparison is not a fault for this line, so nothing else changes.",
    "check": "The from text matches. The edit removes the double naming ('Republican support ... among Republicans') and keeps the test otherwise unchanged. The second reader found no fault in the missing Democratic comparison for this line.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "Democrats and Democratic-leaning independents (Democratic identifiers in Gallup's figures), with U.S. adults where a source gives only totals.",
+   "to": "Democrats and Democratic-leaning independents (Democratic identifiers in Gallup's figures).",
+   "why": "Every Measured line and every tie compares Republicans with Democrats. The second reader found that no figure compares the group with U.S. adults: the U.S.-adult figures (76% expecting higher prices, the age groups) do not compare anyone with Republicans. So the comparison no longer names U.S. adults, and the record note's closing sentence now reads 'Figures on this page compare the group with Democrats and Democratic-leaning independents (Democratic identifiers in Gallup's figures).'",
+   "check": "The from text is exactly research.comparison. The second reader found that no figure on the page compares the group with U.S. adults: the U.S.-adult figures (76% expecting higher prices, the age groups) are not comparisons with Republicans. Dropping the clause is therefore supported, keeps every name and source, and changes the record note's closing sentence as the why says. One caveat: the header line 'Compared with ...' is built from the wave file's compare field (groups/apply.py: short = g.get('compare') or ...), not from research.comparison. That line and its stray comma have to be fixed in the wave entry or the renderer, which an edit to the research cannot reach. This edit does the part the fault's own fix assigns to the comparison text.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record for this group is strong: large probability-based surveys (Pew Research Center's American Trends Panel, Gallup, AP-NORC, the Chicago Council with Ipsos) and a validated-voter study report Republicans separately, and official election returns give the vote for the Republican nominee. Gallup's figures count party identifiers without leaners and rest on about 240 Republicans per question. The figure on the 2020 election dates from early 2021. The party platform speaks for convention delegates, not for rank-and-file voters.",
+   "to": "The record for this group is strong: large probability-based surveys (Pew Research Center's American Trends Panel, Gallup, AP-NORC, the Chicago Council with Ipsos) and a validated-voter study report Republicans separately, and official election returns give the vote for the Republican nominee. Gallup's figures count party identifiers without leaners and rest on about 240 Republicans per question. The AP-NORC poll on whether Joe Biden was legitimately elected president in 2020 dates from early 2021. The party platform speaks for convention delegates, not for rank-and-file voters.",
+   "why": "'The figure on the 2020 election' pointed at a poll the reader meets only much further down, in Stories They Tell, and could be mistaken for the 2020 Trump-voter turnout figure. The sentence now names the poll: the confirmed s0 finding is an AP-NORC poll, taken from January 28 to February 1, 2021, on whether Biden was legitimately elected. The rest of the note is unchanged.",
+   "check": "The from text is exactly research.record_note. The new sentence names the poll, so it stands on its own and can no longer be mistaken for the 2020 turnout figure. Each fact is supported: AP-NORC is the pollster (s0), the question is whether Joe Biden was legitimately elected president, 'in 2020' is the story's own wording, and the poll ran January 28 to February 1, 2021, which is early 2021. No number, date or name changes, and the rest of the note is untouched.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].need",
+   "action": "reword",
+   "from": "Republicans need protection from violent crime.",
+   "to": "Republicans need protection from crime.",
+   "why": "The Measured line (68% against 47%) and the tie are about reducing crime in general as a top priority for the president and Congress, not violent crime. The need now matches its figure and tie, and the Where Each Need Is at Stake row, which repeats the need, follows. Changing the need avoids rewording a tie that the audit already judged as shown.",
+   "check": "The from text is exactly research.needs[3].need. Both the Measured line (68% against 47%) and the tie are about reducing crime in general as a top priority, so 'protection from crime' now matches its own figure and tie. It claims no more than that evidence states. The violent-crime finding (55% against 37%) stays as the need's second piece of evidence, so nothing is lost. The need is reworded, not dropped, and the 'Where Each Need Is at Stake' row repeats the need, so it follows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "verdicts.ties[3].objection",
+   "action": "reword",
+   "from": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from violent crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
+   "to": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
+   "why": "The same mismatch in a second place: the objection on the need's tie named the need as protection from violent crime while citing the general crime-reduction figure. It now names the need as reworded. The figure and everything else are unchanged.",
+   "check": "verdicts.ties[3].objection is a place apply.py lets an editor reword (a tie's objection is the second reader's own sentence), and the from text matches it exactly. The objection made the same mismatch as fault 13: it called the need protection from violent crime while citing the general crime-reduction figure (47%). Rewording it to 'protection from crime' keeps it consistent with edit 2. Every figure and everything else is unchanged.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -299,6 +347,21 @@
    "fault_id": 21,
    "reason": "'Kind of need' shows the need's rung from the site's fixed list of rungs. The research's rung values are correct names from that list. Saying that the label is the need's rung on Maslow's ladder belongs in the guide's group-needs part and in the hover text, both in the site's code.",
    "round": 1
+  },
+  {
+   "fault_id": 5,
+   "reason": "Only part of this fault is left. The research's comparison text, and the record note's closing sentence built from it, no longer mention U.S. adults. The header line 'Compared with U.S. adults, and Democrats.' does not come from the research. The build takes it from the group's compare field in its listing (the filed group row reads 'U.S. adults, and Democrats'), and the comma between two names is added by the site's code. Both have to be fixed there, so that the header reads 'Compared with Democrats.'",
+   "round": 2
+  },
+  {
+   "fault_id": 6,
+   "reason": "The sentence 'An older age profile among Republican voters is the age profile offered for a pension need, and it could be true while Republicans care no more than others about protecting benefits from cuts.' is not in the group's research or verdicts. It is a tie audit reader's reason for setting aside the tie on the Social Security benefits need (need 12), stored as unfit_why in tools/static-site/groups/audit.json, so no edit to this file can reach it. The fix belongs in that audit record, for example: 'Republican voters being older on average does not show that Republicans of any given age oppose benefit cuts more than Democrats of the same age, so the tie could be true while this need moves Republicans no more than Democrats.'",
+   "round": 2
+  },
+  {
+   "fault_id": 7,
+   "reason": "The sentence 'The tie measures general worry about inflation, taken when Biden's term had just ended, ... and the findings show most Republicans back those tariffs' is not in the group's research or verdicts. It is a tie audit reader's reason for setting aside the tie on the tariff-prices need (need 11), stored as unfit_why in tools/static-site/groups/audit.json, so no edit to this file can reach it. The research's own 'Why it would follow' line ('only 55% of Republicans backed imposing tariffs') is not at fault, because the second reader found that 55% is a majority and does not conflict with 'most'. The fix belongs in that audit record, for example: 'The survey behind the tie, taken in early 2025 days after Biden left office, asked about inflation in general, not about prices raised by tariffs, and 55% of Republicans backed imposing tariffs in April 2025, so the tie could be true while this need moves Republicans no more than Democrats.'",
+   "round": 2
   }
  ]
 }

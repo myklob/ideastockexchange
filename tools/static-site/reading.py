@@ -547,7 +547,7 @@ GROUP_PARTS = [
      'where two tie. The buttons above the table re-rank it by Drives or by Validity. A need nobody has argued reads 0.50 '
      'for Validity, and a tie nothing stands behind reads 0.50 for Drives. A claim can be true and still not show that the '
      'need moves the group: it may be about how other people see the group, about something other than the need, or a '
-     'comparison of the group with itself. Three readers judge every tie for that, and where two of them find it does not '
+     'comparison of the group with itself, or true by the way its people were picked (voters who backed a repeal favour it). Three readers judge every tie for that, and where two of them find it does not '
      'bear on the need, the claim is shown as the tie offered, with a reader&rsquo;s reason, and Drives and the Interest '
      'score read <em>not shown</em>, so the need is listed last. A share of the group and a measured gap are typed '
      'from a source and shown only with it, with the question the source asked in quotation marks, or, where only a '

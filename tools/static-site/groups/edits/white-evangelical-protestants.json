@@ -314,6 +314,222 @@
    "why": "One comparison group gets one name.",
    "check": "The from text matches. It uses the same single name as edits 24 and 25, and the 40% figures are unchanged.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Mostly in local congregations, some independent and some in evangelical denominations. The largest of these in the sources read is the Southern Baptist Convention, with 12,331,954 members in 2025 by Lifeway Research's count. Umbrella bodies such as the National Association of Evangelicals bring denominations together. Participation is high: in Pew's 2023-24 Religious Landscape Study, 60% of the evangelical Protestant tradition said they attend services in person at least monthly, against 33% of U.S. adults.",
+   "to": "Mostly in local congregations, some independent and some in evangelical denominations. The largest of these in the sources read is the Southern Baptist Convention, with 12,331,954 members in 2025 by Lifeway Research's count. Umbrella bodies such as the National Association of Evangelicals bring denominations together. Participation is high: in Pew's 2023-24 Religious Landscape Study, 60% of the evangelical Protestant tradition (all races) said they attend services in person at least monthly, against 33% of U.S. adults.",
+   "why": "The 60% covers the evangelical Protestant tradition of all races. Without the qualifier a reader takes it for white evangelicals.",
+   "check": "The from text matches research.organised. Adding '(all races)' is the fix the fault asks for. The Pew figure covers the evangelical tradition of all races, as the size note and the What They Did row both say. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "PRRI counts a four-point fall in the white evangelical share since 2013, and Pew finds the share who see themselves as a religious minority rose from 32% in 2020 to 37% in 2024. A group that already feels at odds with the culture will lean more on legal protections as its numbers fall.",
+   "to": "Pew finds the share of white evangelical Protestants who see themselves as a religious minority rose from 32% in 2020 to 37% in 2024. A group that already feels at odds with the culture will lean more on legal protections as its numbers fall.",
+   "why": "The sentence now says whose share rose (white evangelical Protestants, as n11.e0 confirms). The PRRI clause is dropped because the Scenario line just above already gives the fall from 17% to 13%.",
+   "check": "The from text matches needs[11].reasoning. n11.e0, which is confirmed, gives 37% of white evangelical Protestants in 2024, up from 32% in 2020, so the sentence now names whose share it is. The PRRI clause only repeated the Scenario line, as the fault and the second reader note. Numbers and dates are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[5].evidence[0].question",
+   "action": "reword",
+   "from": "Immigrants are invading our country and replacing our cultural and ethnic background (agree)",
+   "to": "Immigrants are invading our country and replacing our cultural and ethnic background",
+   "why": "Inside the quotation marks, '(agree)' reads as part of the survey's wording. The answer counted moves into the figure.",
+   "check": "The from text matches needs[5].evidence[0].question. Dropping '(agree)' leaves only the item's wording inside the quotation marks, and that wording matches PRRI's quote ('immigrants are invading our country and replacing our cultural and ethnic background'). This fixes fault 16 together with edit 3.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "62%",
+   "to": "62% agree",
+   "why": "The figure now carries the answer counted, which used to sit inside the quoted item.",
+   "check": "The from text matches the group_reading. '62% agree' is what the finding says ('agreed') and what the n5.e0 note says. The number is unchanged, and the answer counted now sits in the figure instead of inside the quoted item.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].question",
+   "action": "reword",
+   "from": "Discrimination against Christians has become as big a problem as discrimination against other groups (agree)",
+   "to": "Discrimination against Christians has become as big a problem as discrimination against other groups",
+   "why": "The same mistake as on the immigration line: '(agree)' sat inside the quoted survey wording.",
+   "check": "The from text matches needs[0].evidence[0].question. Dropping '(agree)' leaves the item's own words inside the quotation marks, as the PRRI quote and the n0.e0 note give them. This fixes the second half of fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65%",
+   "to": "65% agree",
+   "why": "The figure now carries the answer counted, which used to sit inside the quoted item.",
+   "check": "The from text matches the group_reading. The n0.e0 note says '65% agree'. The number is unchanged, and the answer counted moves into the figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[3].evidence.finding",
+   "action": "reword",
+   "from": "In PRRI's 2024 American Values Survey, 64% of white evangelical Protestants agreed that society as a whole has become too soft and feminine, against 43% of U.S. adults; in 2025 the figures were 60% and 42%.",
+   "to": "In PRRI's 2024 American Values Survey, 64% of white evangelical Protestants agreed that society as a whole has become too soft and feminine, against 43% of U.S. adults.",
+   "why": "The 2025 figures come from a PRRI page this row does not cite (s3). The row only cites the 2024 report, so the 2025 clause is dropped.",
+   "check": "The from text matches stories[3].evidence.finding. The s3 verdict confirms that the 2025 figures come from a PRRI page this row does not cite. The fault offers dropping the 2025 clause as a fix, and keeping it would need a second source, which a rewording cannot add. The 2024 figures (64% against 43%) are unchanged and confirmed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "A majority of U.S. adults (54% disagree).",
+   "to": "A majority of U.S. adults (54% disagreed in PRRI's 2024 American Values Survey).",
+   "why": "Gives the year of the 54%. It comes from the cited 2024 survey, whose title states the year and whose page reads 'a majority of Americans (54%) disagree.'",
+   "check": "The from text matches stories[3].rejected_by. The 54% is unchanged. The year comes from the title of the row's only cited source, '(2024 American Values Survey)', which the rules allow. It fits the confirmed 43% who agreed in 2024, and it answers the fault's request to give the year.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In June 2025, delegates to the Southern Baptist Convention's annual meeting in Dallas adopted a resolution calling for the overturning of laws and court rulings, including Obergefell v. Hodges, that it says defy God's design for marriage.",
+   "to": "In June 2025, delegates to the Southern Baptist Convention's annual meeting in Dallas adopted a resolution calling for the overturning of laws and court rulings, including Obergefell v. Hodges, that it says defy God's design for marriage, and for laws that 'affirm and strengthen parental rights in education and healthcare.'",
+   "why": "The headline's second claim, about parental rights in education, had nothing under it. The second reader (r2) found that clause in the same resolution.",
+   "check": "The from text matches record[2].evidence.finding. The r2 note confirms that another RESOLVED clause of the same resolution calls for laws that 'affirm and strengthen parental rights in education and healthcare'. The added clause quotes those words, so the headline's second claim now has support under it. Dates, place and names are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew Research Center HTML pages refused access (HTTP 403), so Pew figures come only from the report PDFs that opened: the 2024 validated-voter study, the February 2024 public-life survey and the 2023-24 Religious Landscape Study.",
+   "to": "Pew Research Center's web pages could not be opened, so Pew figures come only from three of its published reports: the 2024 validated-voter study, the February 2024 public-life survey and the 2023-24 Religious Landscape Study.",
+   "why": "Replaces 'HTML pages', 'HTTP 403' and 'PDFs' with plain words.",
+   "check": "The from text matches not_found[0]. The new wording drops 'HTML', 'HTTP 403' and 'PDFs' for plain words. The three reports named are the only Pew sources in the research (three report addresses), so 'three of its published reports' is accurate. Nothing is broadened.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "AP VoteCast 2024 and network exit polls for white evangelical or born-again voters: apnews.com could not be fetched, so no VoteCast or exit-poll shares are given. PRRI's summary of preliminary 2024 exit polls says only 'more than eight in ten white evangelicals'.",
+   "to": "AP VoteCast 2024 and network exit polls for white evangelical or born-again voters: AP's web pages could not be opened, so no VoteCast or exit-poll shares are given. PRRI's summary of preliminary 2024 exit polls says only 'more than eight in ten white evangelicals'.",
+   "why": "Replaces 'apnews.com could not be fetched' with plain words.",
+   "check": "The from text matches not_found[1]. 'AP's web pages could not be opened' replaces 'apnews.com could not be fetched' in plain words. Nothing else changes, and PRRI's quoted words are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "A split by church attendance among white evangelicals (attenders against non-attenders) on vote or Trump support. The Pew short read that reports it could not be opened. Pew's validated-voter data give attendance only for all voters: 64% of monthly attenders and 43% of less frequent attenders voted for Trump in 2024.",
+   "to": "A split by church attendance among white evangelicals (attenders against non-attenders) on vote or Trump support. The Pew article that reports such a split could not be opened. Pew's validated-voter data give attendance only for all voters: 64% of monthly attenders and 43% of less frequent attenders voted for Trump in 2024.",
+   "why": "Replaces Pew's in-house label 'short read' with 'article', and names what the article reports instead of saying 'it'.",
+   "check": "The from text matches not_found[2]. 'Article' replaces Pew's in-house label 'short read', and 'such a split' names what the article reports. The figures (64%, 43%, 2024) are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "Charitable giving by white evangelical individuals. The only giving figure found is Southern Baptist Convention undesignated receipts of $9,639,343,162 in 2025, among state conventions that collect giving data.",
+   "to": "Charitable giving by white evangelical individuals. The only giving figure found is money given within the Southern Baptist Convention and not set aside for a named purpose: $9,639,343,162 in 2025, among the state conventions that collect giving data.",
+   "why": "Explains the insider term 'undesignated receipts' in plain words. The figure is unchanged.",
+   "check": "The from text matches not_found[5], and the aim is right. But 'the Southern Baptist Convention's giving' reads as money the Convention itself gave away, not money given within it, which misstates the figure. The corrected words keep the plain-language gloss without that misreading. The figure, the year and the state-convention limit are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "The Social Security Trustees summary (ssa.gov refused access), so no likely need on retirement benefits for this older group (median age 55 in 2025, PRRI) is listed.",
+   "to": "The Social Security Trustees' summary could not be opened, so no likely need on retirement benefits is listed for white evangelical Protestants, an older group (median age 55 in 2025, PRRI).",
+   "why": "Replaces 'ssa.gov refused access' with plain words, and names the group instead of 'this older group'.",
+   "check": "The from text matches not_found[8]. 'ssa.gov refused access' becomes 'could not be opened'. 'This older group' now names white evangelical Protestants. The median age 55, the year 2025 and PRRI are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "By age: younger white evangelicals are more accepting of same-sex marriage than older ones (42% of those 18-29 and 44% of those 30-49, against 27% of those 65 and older, in 2023).",
+   "to": "By age: younger white evangelicals are more accepting of same-sex marriage than older ones.",
+   "why": "The 'What shows it' line directly beneath repeats the same figures, so they are given only there.",
+   "check": "The from text matches splits[0].split. The figures (42%, 44%, 27%, 2023) stay on the 'What shows it' line, which is the split's evidence finding, so nothing is lost. This is the fix the fault names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "The comparison groups besides U.S. adults are white Catholics, white mainline (non-evangelical) Protestants, Black Protestants and the religiously unaffiliated, where a source breaks them out. Pew Religious Landscape Study rows compare the evangelical Protestant tradition (all races) with U.S. adults.",
+   "to": "The comparison groups besides U.S. adults are white Catholics, white mainline (non-evangelical) Protestants, Black Protestants and the religiously unaffiliated, where a source breaks them out.",
+   "why": "The closing sentence repeats the all-races caveat already given in the record note, the definition and How many.",
+   "check": "The from text matches research.comparison. The dropped sentence repeats the all-races caveat already given in the record note's first weak point, in the definition and in How many. The comparison groups are kept. This is the fix the fault names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[6].against[0].point",
+   "action": "reword",
+   "from": "Support appears to be weaker among young evangelicals. A 2021 survey commissioned by researchers at UNC Pembroke found support for Israel among evangelicals aged 18-29 fell from 75% in 2018 to 34% in 2021. These data are old and cover evangelicals of all races. Four in ten white evangelicals in PRRI's 2024 survey did not side with the Israelis.",
+   "to": "Support for Israel appears to be weaker among young evangelicals. A 2021 survey commissioned by researchers at UNC Pembroke found support for Israel among evangelicals aged 18-29 fell from 75% in 2018 to 34% in 2021. The 2021 survey's figures are old and cover evangelicals of all races. Four in ten white evangelicals in PRRI's 2024 survey did not side with the Israelis.",
+   "why": "'These data' and a bare 'Support' pointed at things the sentences did not name. Each now names the survey and the support for Israel, so the objection can be shown.",
+   "check": "The from text matches needs[6].against[0].point. 'Support for Israel' and 'The 2021 survey's figures' now name what 'Support' and 'These data' pointed at. Every figure, date and source is kept: UNC Pembroke, 75% in 2018, 34% in 2021, ages 18-29, PRRI 2024, four in ten. The standalone check finds no pointers. The 'all races' wording was already in the research and is not one of the faults listed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[9].against[0].point",
+   "action": "reword",
+   "from": "A nearly universal answer may say little about how the need weighs on votes. White evangelicals gave Trump 81% of their 2024 vote, and about half say he is not too or not at all religious, so other needs may outweigh this one when they choose.",
+   "to": "Near-universal agreement that it is important to have a president who personally lives a moral and ethical life may say little about how much the need for such a president weighs on votes. White evangelicals gave Donald Trump 81% of their 2024 vote, and about half of white evangelicals say Trump is not too or not at all religious, so other needs may outweigh the need for a president who personally lives a moral and ethical life when white evangelicals vote.",
+   "why": "'This one', 'the need', 'he' and 'they' pointed at things the sentences did not name. Each now names the need, Trump and the group, so the objection can be shown.",
+   "check": "The from text matches needs[9].against[0].point, and the aim is right: it names the need, Trump and the group. But 'agreement that a president should personally live a moral and ethical life' drifts from the survey item, which asks whether it is important to have such a president. 'Other needs may outweigh a president's personal morality' weighs needs against a trait instead of against the need. The corrected words keep the survey's wording and the need's own words. 81%, 2024 and 'about half' are unchanged, and the standalone check passes.",
+   "round": 2
   }
  ],
  "turned_down": [

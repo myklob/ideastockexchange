@@ -797,6 +797,37 @@ EDITS = [
 ]
 
 
+class TheAudit(unittest.TestCase):
+    """groups/collect.py keeps three readers' verdict on each tie in audit.json, and a tie judged again keeps the first."""
+
+    def run_audit(self, d, n, votes):
+        run = os.path.join(d, 'run%d' % n); os.makedirs(run)
+        with open(os.path.join(run, 'journal.jsonl'), 'w') as fh:
+            for r, (fault, why) in enumerate(votes):
+                fh.write(json.dumps({'type': 'started', 'key': 'k%d' % r, 'label': 'audit:r%d:b0' % r}) + '\n')
+                fh.write(json.dumps({'type': 'result', 'key': 'k%d' % r, 'result': {'verdicts': [{'key': 'riders', 'need_id': 9, 'fault': fault, 'why': why}]}}) + '\n')
+        return run
+
+    def test_a_tie_judged_again_keeps_what_the_first_readers_said(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import collect as C
+        d = tempfile.mkdtemp()
+        try:
+            out = os.path.join(d, 'audit.json')
+            first = self.run_audit(d, 1, [('none', 'It bears on it.')] * 3)
+            C.tie_audit([first], out)
+            again = self.run_audit(d, 2, [('circular', 'Picked by the vote.'), ('circular', 'True by definition.'), ('none', 'It bears on it.')])
+            got = C.tie_audit([again], out)['riders']['9']
+            self.assertEqual((got['unfit'], got['fault'], got['votes']), (True, 'circular', ['circular', 'circular', 'none']))
+            self.assertEqual(got['earlier']['votes'], ['none'] * 3)
+            self.assertEqual(C.tie_audit([again], out)['riders']['9'], got, 'collecting the same run again changes nothing')
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import apply as A
+            self.assertEqual(A.unfit_mark(got), {'unfit': 'circular', 'unfit_why': 'Picked by the vote.'})
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 class TheEdits(unittest.TestCase):
     """A rewrite a third reader let stand (edits/<key>.json) is applied to a copy of the research before it is filed;
     one whose words are no longer where it says is refused, a whole need is never dropped, and the research file itself

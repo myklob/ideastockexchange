@@ -84,14 +84,20 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit (7 of 64
    ties unfit, in `audit.json`). The second half finished at 19:30 UTC (committed) and run `wf_27a761c3-135` is its tie
    audit (cut off by a usage limit at 19:31, resumed 20:41). Filed after three rounds of page review and edits:
-   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children. A group
+   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children; then,
+   after two rounds each, all ten groups of wave B (runs `wf_a92b2355-df1` and `wf_48da5ef0-a54` reviewed the edited
+   pages, `wf_f90c172e-511` and `wf_05c41daf-b93` wrote the second round of edits, and `wf_45a6b5ad-599` judged three
+   anti-abortion ties again with the new `circular` fault). Twenty-two groups are filed. Wave C (`wave_c.json`: gun
+   owners, union members, Black, Hispanic and Asian Americans, small business owners, veterans, LGBTQ adults,
+   immigrants, renters) started at 22:35 UTC: run `wf_5beba825-5aa` researches the first five. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
    `groups/audit.json`; a tie two of three readers find unfit (it runs backwards, says the reverse, is about another
-   group, compares the group with itself, names no comparison, or is about an institution and not its members) is
+   group, compares the group with itself, names no comparison, is about an institution and not its members, or is
+   true by the way its people were picked) is
    filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
    lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
    unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.

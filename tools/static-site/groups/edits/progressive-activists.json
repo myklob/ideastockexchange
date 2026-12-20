@@ -532,6 +532,259 @@
    "why": "Names what is given rather than what was opened, the same process wording as the other lines.",
    "check": "The from text matches. 'Was opened' becomes 'is given', and the 49% and the January 2025 date are kept.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults (25% agree in Hidden Tribes), and most of every other Pew typology group (the Progressive Left is the only one in which a majority say success is determined by forces outside a person's control)",
+   "to": "Most U.S. adults (25% agree in Hidden Tribes)",
+   "why": "Keeps the rejection inside the same Hidden Tribes question as the story. The Pew half switched to a different survey and segment and repeated the evidence already given under the structural-causes argument.",
+   "check": "The 'from' text matches exactly. The new text is the fault's own fix: it keeps the confirmed Hidden Tribes figure (s1: 75% against 25%, the survey average) and drops the Pew half, which repeats the first argument's evidence and mixes two surveys.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.stories[3]",
+   "action": "drop",
+   "from": "Sunrise Movement, which organises some progressive activists, holds that the government answers more to billionaires and corporations than to everyday people.",
+   "to": "",
+   "why": "This is one organisation's position, not a story the group widely tells. The only evidence is Sunrise's own page. The same Sunrise principles quote is already a finding on the billionaires need.",
+   "check": "The 'from' text matches. The fault asks for both Sunrise rows to be marked dropped. The only evidence is Sunrise's own page, and the same principles quote is already needs[4].evidence[1]. No narrower wording would make one organisation's position a story the group widely tells.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.stories[4]",
+   "action": "drop",
+   "from": "Sunrise Movement, which organises some progressive activists, holds that fossil fuel executives and the politicians they employ have driven the world to climate catastrophe.",
+   "to": "",
+   "why": "This is one organisation's position, not a story the group widely tells, and the only evidence is Sunrise's own page. Dropping marks the row and keeps it in the file. An edit cannot move the quote onto the climate need's evidence, because that evidence's own quote does not contain it.",
+   "check": "The 'from' text matches. The row is one organisation's platform, so it does not belong under Stories. The climate need already carries a Sunrise About-page finding (n0.e2), but its quote is a different sentence. A wording edit cannot add a new quote there, so dropping and keeping the row in the file is the right choice.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Mostly not organised as such, because the surveys identify the group by its attitudes. Its organised parts work through membership groups that back or run candidates in Democratic primaries (Justice Democrats; the Working Families Party, which says it sometimes runs candidates in Democratic primaries and sometimes on its own), build local chapters (the Democratic Socialists of America had 92,912 members in December 2025 by its own monthly data, up from 50,713 in October 2024; Sunrise reports hundreds of chapters formed between 2017 and 2020), and run protest-vote drives (Listen to Michigan's \"uncommitted\" vote in the 2024 Democratic primary).",
+   "to": "Mostly not organised as such, because the surveys identify the group by its attitudes. Its organised parts work through membership groups that back or run candidates in Democratic primaries (Justice Democrats; the Working Families Party, which says it sometimes runs candidates in Democratic primaries and sometimes on its own), build local chapters (the Democratic Socialists of America, whose membership nearly doubled between October 2024 and December 2025; Sunrise reports hundreds of chapters formed between 2017 and 2020), and run protest-vote drives (Listen to Michigan's \"uncommitted\" vote in the 2024 Democratic primary).",
+   "why": "The exact DSA membership figures now appear only in the What They Did row. Here the growth is given in the source title's own words ('nearly doubled'), with the dates of the two figures.",
+   "check": "The 'from' text matches. The new text takes the exact DSA figures out of How they are organised, as fault 5 asks. 'Nearly doubled' comes from the source's own title, and both dates come from the confirmed finding (r5). It changes no number and keeps the sentence's structure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The survey picture rests on two snapshots that are now old. One is Pew's 2021 typology (10,221 adults surveyed July 2021, with 2020 validated-vote data). The other is More in Common's Hidden Tribes (YouGov, 8,000 interviews, December 2017 to January 2018). No newer survey was found that reports the same segments. So the newer figures on Israel and Gaza and on party direction use liberal Democrats or all Democrats as a look-alike population. Liberal Democrats are about half of all Democrats (Gallup, January 2025), a much broader group. The organisations' platforms speak for their members, and those members are a small fraction of the segment: DSA had about 93,000 members in December 2025. Some Pew figures for this group appear only as unnumbered points on Pew's charts. Where a figure was read from a number printed on a Pew chart, the finding says so.",
+   "to": "The survey picture rests on two snapshots that are now old. One is Pew's 2021 typology (10,221 adults surveyed July 2021, with 2020 validated-vote data). The other is More in Common's Hidden Tribes (YouGov, 8,000 interviews, December 2017 to January 2018). No newer survey was found that reports the same segments. So the newer figures on Israel and Gaza use liberal Democrats as a look-alike population. Liberal Democrats are about half of all Democrats (Gallup, January 2025), a much broader group. The organisations' platforms speak for their members, and those members are a small fraction of the segment: DSA had about 93,000 members in December 2025. Some Pew figures for this group appear only as unnumbered points on Pew's charts. Where a figure was read from a number printed on a Pew chart, the finding says so.",
+   "why": "No figure on party direction and no all-Democrats row appears on the page, so the sentence now names only the Israel and Gaza figures and liberal Democrats, which the page does show.",
+   "check": "The 'from' text matches. Party direction (sp2 was dropped) and all Democrats no longer appear in any figure the page shows, so the sentence no longer points at missing figures. The narrower statement, that liberal Democrats are the look-alike, is true (n6.e0). Every other number, date and source is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults. Where Pew's 2021 typology allows, the other three Democratic-oriented groups (Establishment Liberals, Democratic Mainstays, Outsider Left) stand in for Democrats outside the group. For Israel and Gaza and for party direction, liberal Democrats are used as a look-alike and compared with moderate and conservative Democrats and U.S. adults.",
+   "to": "U.S. adults. Where Pew's 2021 typology allows, the other three Democratic-oriented groups (Establishment Liberals, Democratic Mainstays, Outsider Left) stand in for Democrats outside the group. For Israel and Gaza, liberal Democrats are compared with moderate and conservative Democrats and U.S. adults.",
+   "why": "This sentence appears at the end of the same paragraph. It no longer repeats the look-alike point or names party-direction figures the page does not have. It now says only whom liberal Democrats are compared with.",
+   "check": "The 'from' text matches. It removes the repeated look-alike point and the party-direction reference. 'Compared with moderate and conservative Democrats and U.S. adults' matches the Israel row's confirmed comparison: 31% and 27%.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "A survey of the Progressive Left or Progressive Activists themselves on Israel and Gaza; liberal Democrats and all Democrats were used as look-alike populations.",
+   "to": "A survey of the Progressive Left or Progressive Activists themselves on Israel and Gaza; liberal Democrats were used as a look-alike population.",
+   "why": "Removes 'all Democrats', as the fault asks, because the page shows no row that uses them. The narrower wording is still true.",
+   "check": "The 'from' text matches. It drops 'all Democrats' as fault 11 asks. The narrower statement, that liberal Democrats were used as a look-alike, stays true.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Certified Michigan Secretary of State totals for the 2024 uncommitted vote, which could not be opened; the unofficial figures reported by Michigan Public are used.",
+   "to": "Certified Michigan Secretary of State totals for the 2024 uncommitted vote, which could not be opened, so no certified total is given.",
+   "why": "The page gives no uncommitted-vote figures, so the note no longer points to figures a reader cannot find.",
+   "check": "The 'from' text matches. This is the fault's first suggested wording. It no longer points the reader to figures the page does not show, and it states nothing new beyond what was looked for and not found.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[0].evidence.year",
+   "action": "reword",
+   "from": "2020",
+   "to": "2021",
+   "why": "The same Pew report, Beyond Red vs. Blue: The Political Typology, is cited as 2021 everywhere else. The row's own text already says the act was in 2020.",
+   "check": "The 'from' text '2020' matches the year at that path. The source is the same Pew report, Beyond Red vs. Blue (the URL is PP_2021.11.09), and it is cited as 2021 in every other row. Fault 14 asks for exactly this citation fix, and the row's own text still dates the act to 2020.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].evidence.year",
+   "action": "reword",
+   "from": "2020",
+   "to": "2021",
+   "why": "The same Pew report is cited as 2021 everywhere else. The row's text already dates the act to 2020.",
+   "check": "Same as edit 8. The 'from' text matches, the report is the 2021 typology, and the row text keeps 'before the 2020 primaries' and 'in November'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[2].evidence.year",
+   "action": "reword",
+   "from": "2020",
+   "to": "2021",
+   "why": "The same Pew report is cited as 2021 everywhere else. The row's text already dates the act to 2020.",
+   "check": "Same as edit 8. The 'from' text matches, and the citation now carries the report's own year. The row text keeps 'in 2020'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults (69% in Hidden Tribes say many people are too sensitive about race) and 94% of Devoted Conservatives",
+   "to": "Most U.S. adults (40% in Hidden Tribes say many people do not take racism seriously enough)",
+   "why": "The 69% and the 94% are in no confirmed quote or finding. Nothing confirmed says which question the 69% answers or what the 94% said, and read beside the confirmed 40% the 69% looks contradictory. The line now rests on the confirmed Hidden Tribes figure, worded the same way as the luck-and-circumstance story.",
+   "check": "The 'from' text matches. No confirmed quote or note supports the 69% or the 94%, or says which question each answers, so neither can be labelled without stating something unconfirmed. The 40% is confirmed by the s2 note ('a view shared by only 40 percent of Americans overall'). The new line is narrower and drops the apparent contradiction, and it is worded like the luck-and-circumstance row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "a minority of Establishment Liberals and of Democratic Mainstays",
+   "to": "39% of Establishment Liberals; 29% of Democratic Mainstays (both read from a Pew chart)",
+   "why": "The second reader read 39% and 29% from the same Pew chart (n4.e0, c5), so the Measured line now gives both sides as numbers.",
+   "check": "Right in aim: the n4.e0 and c5 notes confirm 39% and 29%, read from the chart on p.31. But the page's own record note promises that 'where a figure was read from a number printed on a Pew chart, the finding says so', and the voting and wage rows mark such figures. These two numbers are not in Pew's text, so the reading should say where they came from.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Most U.S. laws and institutions need to be completely rebuilt because they are biased against some racial and ethnic groups.",
+   "to": "",
+   "why": "Repeats the race need's tie and Measured line figure for figure (71% against 29% and 38%), so it adds nothing.",
+   "check": "The 'from' text matches. The row repeats the race need's tie and Measured line figure for figure (71% against 29% and 38%), and fault 18 asks for it to be marked dropped. The need still carries the figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18,
+    17
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "Having people with fortunes of a billion dollars or more is bad for the country.",
+   "to": "",
+   "why": "Repeats the billionaires need's tie and Measured line (73% against Establishment Liberals and Democratic Mainstays), so it adds nothing. Dropping it also leaves no second copy of 'a minority' to correct.",
+   "check": "The 'from' text matches. The row repeats the billionaires need's 73% figure, and fault 18 asks for it to be dropped. With edit 12, the need carries the numbered comparison, so no 'a minority' remains anywhere.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[6]",
+   "action": "drop",
+   "from": "People who immigrated to the U.S. illegally generally make their communities better.",
+   "to": "",
+   "why": "Repeats the immigration need's tie and Measured line figure for figure (86% against 47%), so it adds nothing.",
+   "check": "The 'from' text matches. The row repeats the immigration need's Measured line (86% against 47% of U.S. adults, confirmed by c6), and fault 18 asks for it to be dropped.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No single body speaks for the whole group. On the record, the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats speak for their own members and donors. Among candidates, Pew found the Progressive Left's top choices before the 2020 primaries were Bernie Sanders (35%) and Elizabeth Warren (28%). Zohran Mamdani, a democratic socialist, won New York City's 2025 Democratic mayoral primary.",
+   "to": "No single body speaks for the whole group. On the record, the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats speak for their own members and donors. Among candidates, Pew found the Progressive Left's top choices before the 2020 primaries were Bernie Sanders and Elizabeth Warren. Zohran Mamdani, a democratic socialist, won New York City's 2025 Democratic mayoral primary.",
+   "why": "The 35% and 28% now appear only under What They Did. This section names the candidates without the figures.",
+   "check": "The 'from' text matches. It removes only the 35% and 28%, which stay under What They Did (r1), and keeps both names. This is the fix the second reader accepted.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "The group is divided on police budgets: in 2021 just under half of the Progressive Left wanted police spending in their area cut, so roughly half did not.",
+   "to": "The Progressive Left is divided on police budgets: in 2021, 48% wanted police spending in their area cut, so roughly half did not.",
+   "why": "The claim now names the group it is about, so it stands on its own page. It keeps the 2021 figure of 48% from the confirmed finding.",
+   "check": "The 'from' text matches. The claim now names the Progressive Left, so it stands on its own, and it keeps the confirmed 48% from 2021 (sp0: 'should be decreased'). This is the fault's fix word for word.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "10 (mean, 0 to 100)",
+   "to": "an average rating of 10",
+   "why": "Uses plain words for the mean and leaves the 0 to 100 scale to the question line, which already gives it.",
+   "check": "The 'from' text matches. 'An average rating of 10' is plain words for the mean. The 0 to 100 scale stays in the question line, and the number is unchanged (n8.e0).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "42 (mean, June 2021)",
+   "to": "an average rating of 42",
+   "why": "Matches the group's side, so the line no longer says 'mean' twice in two forms or dates only one side. The June 2021 date stays in the finding, and the source line gives the 2021 report.",
+   "check": "The 'from' text matches. The number 42 is unchanged (n8.e0). Dropping 'June 2021' fixes the one-sided date the fault names, and the fault's own fix drops it too. The date stays in the finding, and the source line gives 2021.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[6].against[0].point",
+   "action": "reword",
+   "from": "No source reports this for the Progressive Left itself. Liberal Democrats were 49% of Democrats in Gallup's January 2025 poll, a far broader group than progressive activists.",
+   "to": "No source found gives the share of the Progressive Left itself that said Israel was going too far in its military operation against Hamas. Liberal Democrats were 49% of Democrats in Gallup's January 2025 poll, a far broader group than progressive activists.",
+   "why": "Replaces 'this' with what it points at, so the sentence stands on its own and is no longer held back from the page. The figure, date and source are unchanged.",
+   "check": "Right in aim: 'this' needs replacing. But 'this' pointed at the tie, the share saying Israel was going too far, and 'the Progressive Left's own views on Israel and Gaza' widens the claim to every view on the subject. The research shows only that no such source was found (not_found[0]). The corrected words name the tie's own measure, so the claim keeps its original scope. The Gallup figure, date and source are unchanged.",
+   "round": 2
   }
  ],
  "turned_down": [],
