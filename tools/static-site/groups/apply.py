@@ -210,6 +210,7 @@ def read_as_first(gr, cr, cg):
 ABOUT = r'(?:(?:about|around|nearly|roughly|almost|approximately|over|under|just|only|more than|less than|fewer than|at least) )?'
 FIGURE = re.compile(rf'^{ABOUT}[$]?\d', re.I)
 SHARE = re.compile(rf'^{ABOUT}\d[\d,.]*(%| percent| in \d+| out of \d+)$', re.I)
+SHARE_NOTE = re.compile(rf'^({ABOUT}\d[\d,.]*(?:%| percent))( \([^()]*\))$', re.I)
 # a word that names who is counted, not what they answered, so two readings ending in it share no answer
 WHO_WORDS = {'adults', 'people', 'voters', 'workers', 'members', 'owners', 'parents', 'women', 'men', 'households',
              'residents', 'children', 'americans', 'citizens', 'immigrants', 'renters', 'homeowners', 'veterans', 'teens',
@@ -255,6 +256,10 @@ def read_as(gr, cr, cg):
     def theirs(t):
         m = SHARE.match(t)
         if m: return f'{t} {"of " if m.group(1) in ("%", " percent") else ""}{lower_lead(flat(cg))}'
+        # a share with a note in brackets ("86% (67% same, 19% more)", "about 40% (16 points lower)") names whose
+        # share it is before the note, as the group's figure keeps its own note in brackets
+        b = SHARE_NOTE.match(t)
+        if b and not named(t): return f'{b.group(1)} of {lower_lead(flat(cg))}{b.group(2)}'
         return t if named(t) else f'{flat(t)} ({flat(cg)})'
     both = shared_answer(gr, cr) if who else None
     if both:
@@ -332,6 +337,14 @@ def apply_edits(found, edits):
                 if not same_words(cur, frm): no('the words are no longer there'); continue
                 at[last] = ''
             else: no('nothing there to drop'); continue
+        elif action == 'unlink':
+            # a record entry's Fits and Cuts against lines are need numbers, not words: one that is wrong is taken off
+            # the line and the entry kept, where a drop would lose a true record of what the group did
+            if not (len(steps) == 4 and steps[:2] == ['research', 'record'] and steps[3] in ('predicts', 'contradicts') and isinstance(cur, list)):
+                no('only a need number on a record entry can be unlinked'); continue
+            k = int(str(frm).strip()) if str(frm).strip().isdigit() else None
+            if k not in cur: no('that need is not on the line'); continue
+            cur.remove(k)
         else: no('no such action'); continue
         done.append(ed)
     return out, done, refused

@@ -244,7 +244,7 @@ Maslow names the kind of need; the arguments set its validity. The rung is a lab
 | Safety | Protection from violence, crime and war; an income they can count on, savings that hold their value, a legal order that applies tomorrow the way it did today. Financial needs sit here: "homeowners need to protect the value of their homes", "renters need a lease that cannot be cancelled on a whim". |
 | Belonging | A family, a community, a congregation, a country and a team to belong to. Every form of group solidarity. The need to belong is valid; what the group does to outsiders is a separate need, scored separately, and often below the floor. |
 | Esteem | To be respected, heard and credited. Officials need to be seen as honest; voters need to be answered; workers need their effort recognized. Status needs fail the mirror test: status is scarce by definition. |
-| Self-actualization | To grow, create, learn, worship and choose for themselves. These lose to survival when the two collide and win on their own arguments when they do not. |
+| Growth and purpose (Maslow's self-actualization) | To grow, create, learn, worship and choose for themselves. These lose to survival when the two collide and win on their own arguments when they do not. |
 | Asks others to lose | Not a rung. Needs that fail the criteria outright: domination (our group needs the other group kept down), tribal winning (we need them to lose), pretext (a belonging need worn as a disguise), and manufactured needs that exist only if a false claim is true. Listed only where the record documents them. |
 
 ### Bad Motives Are Scored, Not Deleted

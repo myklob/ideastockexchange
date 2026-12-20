@@ -1,0 +1,533 @@
+{
+ "key": "small-business-owners",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "No survey measuring how many U.S. adults say tariffs raised their own costs was found, so the tariff comparison rests on owners' figures alone.",
+   "to": "No poll was found that asked small business owners and U.S. adults the same question about tariffs and their own costs. The only poll found that asked U.S. adults whether tariffs had raised the prices they paid was the Economist/YouGov poll of November 15 to 17, 2025, in which 73% said Trump's tariffs had increased those prices, more than the 60% of owners in Small Business Majority's mid-2025 network poll who reported higher costs for imported materials or goods because of tariffs.",
+   "why": "The line said no poll of U.S. adults on tariffs and their own costs was found, but the second reader found one (Economist/YouGov, November 2025, 73%) and filed it against the tariff tie. What is still missing is a poll asking both groups the same question. The figures come from the corrected n5.a0 item.",
+   "check": "The 'from' matches. The aim is right and every figure and date comes from the corrected n5.a0 item: Economist/YouGov, November 15 to 17, 2025, 73% of U.S. adults, against 60% of owners. The record note already says no poll asked both groups the same question. The phrase 'Economist/YouGov's of November 15 to 17, 2025, found that' reads badly, so the words are smoothed with nothing added.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[0].prevalence",
+   "action": "reword",
+   "from": "78%",
+   "to": "78% said the deduction had a significant impact on their business",
+   "why": "Names the answer the 78% gave to the select-all question, in the source's own words (\"78% of small business owners say the deduction has had a SIGNIFICANT impact on their business\"), so the figure no longer seems to clash with the 33% in Stories.",
+   "check": "The 'from' matches. The quote supports it: '78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.' The figure is still the only number, so it still matches the 78% group reading. It fixes fault 2.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    19
+   ],
+   "path": "research.needs[3].prevalence",
+   "action": "reword",
+   "from": "74%",
+   "to": "74% supported extending the enhanced Affordable Care Act premium tax credits",
+   "why": "The bare 74% showed only the title of a poll about Section 199A reform. The finding behind it (n3.e0) has no question field, so the share now says what it counts, in the finding's own words.",
+   "check": "The 'from' matches. The n3.e0 finding and quote say 74% support extending the enhanced ACA credits. The share now says what it counts, which fixes faults 1 and 19. The 74 is the only number, so it still matches the group reading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20
+   ],
+   "path": "research.needs[5].prevalence",
+   "action": "reword",
+   "from": "60%",
+   "to": "60% of owners in Small Business Majority's network said they had paid higher costs for imported materials or goods because of tariffs",
+   "why": "The bare 60% did not say what it counts. The share now names its population and what was measured, from the n5.e0 finding and quote.",
+   "check": "The 'from' matches. The n5.e0 finding and quote support it, and 'owners in Small Business Majority's network' is the same wording as the corrected n5.a0 group reading. The 60 is the only number, so it still matches. It fixes faults 19 and 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3,
+    5
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults where a separate poll asked them a matching question (Gallup, KFF, Pew); larger firms or their workers where a source compares by firm size (KFF, Bureau of Labor Statistics); and NFIB's own historical averages for trends among owners.",
+   "to": "The comparisons with U.S. adults use polls of adults by Gallup, KFF and Economist/YouGov, shown on the pages of the claims that tie needs to the group; comparisons with larger firms or their workers use KFF's figures by firm size; comparisons with larger workplaces use the Bureau of Labor Statistics' figures by establishment (workplace) size; and trends among owners use NFIB's own historical averages.",
+   "why": "The corrected n5.a0 item replaced Pew with Economist/YouGov. No adult comparison figure sits on the group page itself, so the sentence no longer opens as 'Figures on this page'. The Bureau of Labor Statistics compares by establishment (workplace) size, not by firm size.",
+   "check": "The 'from' matches. Gallup (n1.e1), KFF (n3.e1) and Economist/YouGov (corrected n5.a0) are the polls of adults on the tie pages. Pew was removed by the correction. BLS is by establishment, as its table shows. Because the text opens with 'The comparisons', the filer keeps it as written and does not prefix 'Figures on this page compare the group with'. It fixes faults 3 and 5.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 36.2 million small businesses by the SBA Office of Advocacy's count reported in 2025, making up 99.9% of U.S. businesses; new business applications ran at 513,508 in November 2026 by the Census Bureau's count.",
+   "to": "The SBA Office of Advocacy counted about 36.2 million small businesses by June 2025, 99.9% of U.S. businesses; the figure counts firms, not owners.",
+   "why": "Says the count is of firms, not owners. Drops the November 2026 count of new business applications: it is a monthly flow that does not size the group, and the 2025 USAFacts source shown cannot carry it. 'By June 2025' is the quote's own date.",
+   "check": "The 'from' matches. '36.2 million', '99.9%' and 'By June 2025' are in the confirmed quote and note. Saying the count is of firms is true to the source's 'small businesses'. The November 2026 applications figure is a monthly flow, and the USAFacts source shown cannot carry it, so dropping it is the fix the fault asked for. It fixes fault 4.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5,
+    21
+   ],
+   "path": "research.needs[6].reasoning",
+   "action": "reword",
+   "from": "The Bureau of Labor Statistics finds 75% of workers at establishments with 1 to 49 workers have paid sick leave, against 91% at establishments with 500 or more, so a mandate reaches more small-firm workers who lack it. NFIB owners already report rising pay, with a net 26% raising compensation in November 2026.",
+   "to": "The Bureau of Labor Statistics finds 75% of workers at establishments with 1 to 49 workers have paid sick leave, against 91% at establishments with 500 or more, so a mandate reaches more workers at small workplaces who lack it. NFIB owners already report rising pay: in November 2026 the share of NFIB member owners raising compensation was 26 percentage points above the share cutting it.",
+   "why": "The BLS figures are by establishment (workplace), so the conclusion now speaks of workers at small workplaces, not small-firm workers. 'A net 26%' is now said in plain words: the share raising compensation minus the share cutting it.",
+   "check": "The 'from' matches. 'Small workplaces' fits the BLS establishment figures (fault 5). 'Net 26%' is put in plain words as the share raising pay minus the share cutting it (fault 21). The 26 and the date are kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[6].evidence[1].finding",
+   "action": "reword",
+   "from": "In November 2026, a net 26% of NFIB member owners reported raising compensation.",
+   "to": "In November 2026, the seasonally adjusted net share of NFIB member owners reporting higher compensation (the share raising compensation minus the share cutting it) was 26%.",
+   "why": "Says what NFIB's 'net 26%' means, so it is not read as 26% of owners raising pay. It is the same figure as in the reasoning line.",
+   "check": "The 'from' matches. It keeps 'seasonally adjusted', the 26% and November 2026 from the quote, and explains what the net figure is (fault 21).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "In November 2026, a net 30% of NFIB member owners raised their average selling prices.",
+   "to": "In November 2026, the share of NFIB member owners raising their average selling prices was 30 percentage points above the share cutting them.",
+   "why": "'A net 30% ... raised their average selling prices' reads as if 30% raised prices. NFIB's net figure is the share raising minus the share cutting.",
+   "check": "The 'from' matches. It no longer reads as if 30% raised prices. The 30 and November 2026 are kept, and 'seasonally adjusted' stays in the finding under it. It fixes fault 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "In November 2026, a seasonally adjusted net 30% of NFIB member owners reported raising average selling prices, against a historical average of net 14%.",
+   "to": "In November 2026, the seasonally adjusted net share of NFIB member owners reporting higher average selling prices (the share raising prices minus the share cutting them) was 30%, against a historical average of 14%.",
+   "why": "Says once what the net figure means, so neither the 30% nor the historical 14% reads as a share of owners raising prices.",
+   "check": "The 'from' matches. 30%, the historical 14%, seasonal adjustment and the date are all kept, and the net figure is explained once. It fixes fault 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.record[3]",
+   "action": "drop",
+   "from": "NFIB, a small business membership group, was the lead applicant in the case that won a Supreme Court stay of OSHA's vaccine-or-test rule for employers with 100 or more workers in January 2022.",
+   "to": "",
+   "why": "The row's only fit is the paid-leave need. The case was about OSHA's vaccine-or-test rule for employers with 100 or more workers and shows nothing about paid leave. The fit comes from a list of need numbers that no rewording can change, and no need on the page is about workplace health rules. Who speaks for them still names the case.",
+   "check": "The 'from' matches. The fit to the paid-leave need sits in the predicts list, which no rewording can change. The act is NFIB's, not the group's, and it says nothing about paid leave. Dropping it is the fix fault 8 asked for, and Who speaks for them still names the case.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.record[5]",
+   "action": "drop",
+   "from": "Main Street Alliance, a small business network that reports 30,000 members, endorsed the Ultra Millionaire Tax Act of 2026.",
+   "to": "",
+   "why": "The row's only fit is the need for a tax system that treats small firms as well as large corporations. The Ultra Millionaire Tax Act taxes very wealthy individuals, not firms of any size. The fit comes from a list of need numbers that no rewording can change. Who speaks for them still names the endorsement.",
+   "check": "The 'from' matches. The fit comes from predicts [1], which cannot be reworded. The act is an organisation's endorsement of a tax on very wealthy people, not on firms of any size. Dropping it fixes fault 9, and Who speaks for them still names the endorsement.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "An appeal to job creation carries more weight when a tax cut goes to a small business than when it goes to a large company.",
+   "to": "An appeal to job creation carries more weight with small business owners when a tax cut goes to a small business than when it goes to a large company.",
+   "why": "Names whom the argument carries weight with, as the evidence measures it (87% of owners against 43% of the same owners), so it no longer reads as a general truth.",
+   "check": "The 'from' matches. The a0 evidence is the same 504 owners, 87% against 43%, so the argument now says whom it carries weight with and is narrower. It fixes fault 11.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Analysts citing Joint Committee on Taxation data and studies that found little change in real economic activity or employment from the 20% deduction.",
+   "to": "Analysts citing Joint Committee on Taxation data and studies that found little change in real economic activity or employment from the 20% pass-through deduction.",
+   "why": "Uses one name for the tax break across the page.",
+   "check": "The 'from' matches. Only the name of the tax break changes, which gives one name across the page (fault 16).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "Policy uncertainty is itself a cost to a small business, so stable and permanent rules have value apart from what they say.",
+   "to": "Small business owners count policy uncertainty as a cost to a small business in itself, so they value stable and permanent rules apart from what the rules say.",
+   "why": "Frames the argument as the group's view, the view that NFIB's Uncertainty Index of member owners' answers bears on, so it no longer reads as a general truth.",
+   "check": "The 'from' matches. It puts the argument as the group's view, which is what the section heading already claims, and adds no figure. It fixes fault 11.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    17
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Owners who would trade permanence for a different design, such as the 74% in Small Business Majority's 2025 poll who backed replacing the 20% deduction with a $25,000 one.",
+   "to": "Owners who would trade permanence for a different design, such as the 74% in Small Business Majority's 2025 poll who backed replacing the 20% pass-through deduction with a deduction of the first $25,000 of qualifying business income.",
+   "why": "'A $25,000 one' was unclear and read like a flat deduction. The source says owners would deduct their first $25,000 of qualifying business income. The edit also uses one name for the 20% deduction.",
+   "check": "The 'from' matches. 'A deduction of the first $25,000 of qualifying business income' is the source's own description (n0.a1 and sp2 quotes), and 74% and 2025 are kept. It fixes faults 16 and 17.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "A tax break is fair only if it serves small firms at least as well as large companies.",
+   "to": "Many small business owners hold that a tax break is fair only if it serves small firms at least as well as it serves large companies.",
+   "why": "Frames the argument as what owners hold, as the stories do, so it no longer reads as a fairness rule the site asserts.",
+   "check": "The 'from' matches. The a2 evidence (78% say tax cuts should primarily benefit smaller businesses) supports 'many small business owners hold'. It fixes fault 11.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "drop",
+   "from": "Republican owners, 64% of whom said the tax system favors large corporations, against 91% of Democratic owners.",
+   "to": "",
+   "why": "The party figures answer a different statement (that the tax system favors large corporations), and 64% of Republican owners agreeing with it does not show they weigh this argument less. The research has no party breakdown of the 'tax cuts should primarily benefit smaller businesses' item, so the line is left blank. The same figures stay under Divisions.",
+   "check": "The 'from' matches. The party figures answer a different statement, and the research has no party breakdown of the 78% item, so a blank is the narrowest true reading. The figures remain under Divisions. It fixes fault 12.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "The 31% of small business decision makers in an April 2025 poll who expected tariffs to help the U.S. economy.",
+   "to": "The 29% of owners in Small Business Majority's mid-2025 network poll who said they had not paid higher costs for imported materials or goods because of tariffs.",
+   "why": "Expecting tariffs to help the economy does not reject the story that tariffs are raising owners' own costs, and the April 2025 poll was not the source shown. The 29% who said no is in the story's own finding and source.",
+   "check": "The 'from' matches. The 29% who said no is in the s2 finding and the second reader's note, from the source shown. It answers the story and removes the untraced April poll. It fixes fault 13.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "In NFIB's March 2025 poll of 500 small business owners, 33% said the 20% deduction had allowed them to stay in business, the most common answer.",
+   "to": "In NFIB's March 2025 poll of 500 small business owners, 33% said the 20% pass-through deduction had allowed them to stay in business, the most common answer.",
+   "why": "Uses one name for the tax break across the page.",
+   "check": "The 'from' matches. Only the name changes, and 33%, 500 and March 2025 are kept (fault 16).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "In mid-2025, owners in Small Business Majority's network responded to tariffs by raising prices, delaying expansion and delaying hiring.",
+   "to": "In mid-2025, owners in Small Business Majority's network said tariffs had led or would likely lead them to raise prices, delay expansion and delay hiring.",
+   "why": "The source says owners 'have or will likely' make these changes, so the headline no longer states plans as things already done.",
+   "check": "The 'from' matches. The source's 'have or will likely' is now in the headline, as the corrected r2 reading has it. It fixes fault 14.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "verdicts.items[54].finding",
+   "action": "reword",
+   "from": "In Small Business Majority's network poll of 228 owners (June 12 to August 1, 2025), owners said that because of tariffs they had raised or would likely raise prices (31%), delay expansion plans (27%), delay importing (21%) and delay hiring (21%), while 39% said none of these changes applied to them.",
+   "to": "In Small Business Majority's network poll of 228 owners (June 12 to August 1, 2025), owners said that because of tariffs they had raised or would likely raise prices (31%) and had delayed or would likely delay expansion plans (27%), importing (21%) and hiring (21%), while 39% said none of the four changes applied to their businesses.",
+   "why": "Puts every change in the source's 'have or will likely' form, where the sentence had switched from 'had raised or would likely raise' to a bare 'delay'. Every figure and date is kept. 'None of these changes applied to them' becomes 'none of the four changes applied to their businesses', using the source's own 'their businesses', so the sentence names what it points at.",
+   "check": "The 'from' matches, and items[54] is r2, a corrected item the filer allows to be reworded. Every change is now in the source's 'have or will likely' form, and every figure and date is kept. 'None of the four changes applied to their businesses' follows from the note 'Only 39% say these changes are not applicable to their businesses'. It fixes fault 14.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "Small business owners have a larger direct stake in the 20% qualified business income deduction than wage and salary workers have.",
+   "to": "Small business owners have a larger direct stake in the 20% pass-through deduction than wage and salary workers have.",
+   "why": "'Qualified business income' is jargon for a general reader, and everywhere else the page calls the same tax break the 20% pass-through deduction.",
+   "check": "The 'from' matches. It is the same tax break under the name the rest of the page uses, and the plainer name fixes fault 16. The tie audit is keyed by need number, so it is unaffected.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[0]",
+   "action": "drop",
+   "from": "owners of small businesses",
+   "to": "",
+   "why": "'Owners of small businesses' is the group's own name reworded and adds nothing.",
+   "check": "The 'from' matches. It just rewords the group's own name, and once dropped it no longer shows under Also called (fault 18).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "35% of Latino-owned businesses",
+   "to": "35% of Latino-owned businesses reported a reduction in headcount over three months",
+   "why": "The Measured line did not say what was measured. The finding gives it: a reduction in headcount over three months.",
+   "check": "The 'from' matches. The finding states the measure, a reduction in headcount over three months. Together with edit 26, the filer says the answer once: 'Reported a reduction in headcount over three months: 35% of Latino-owned businesses against 15% of ...'. It fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "15%",
+   "to": "15% reported a reduction in headcount over three months",
+   "why": "The comparison's figure counts the same answer, so the line can state the measure once for both figures.",
+   "check": "The 'from' matches. The shared ending lets the filer state the answer once and keep a bare 15%, so the line reads correctly. It fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "small businesses overall in the same poll",
+   "to": "all small businesses in Small Business Majority's network poll",
+   "why": "'In the same poll' pointed at no poll named before it. The comparison is all small businesses in the network poll that the finding names.",
+   "check": "The 'from' matches, and the aim is right: name the poll in place of 'the same poll'. But 'all small businesses in Small Business Majority's network' makes the 15% a share of the whole network. The finding says 'all small businesses in the poll', a sample of 228 network owners. Naming the poll keeps it to what was measured.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "64% of nonemployer firms",
+   "to": "64% of nonemployer firms with financial challenges used their owners' personal funds",
+   "why": "The Measured line did not say what was measured (owners' personal funds used to meet financial challenges). Its base is firms with financial challenges, as the second reader's corrected sp0 item shows for the same 64% and 54%.",
+   "check": "The 'from' matches. The measure (owners' personal funds) comes from the finding. The base (firms with financial challenges) comes from the second reader's corrected sp0 item, which covers the same 64% and 54%, so the reading is narrower and true. It renders as 'Used their owners' personal funds: 64% of nonemployer firms with financial challenges against 54% of ...'. It fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "54%",
+   "to": "54% used their owners' personal funds",
+   "why": "The comparison's figure counts the same answer, so the line can state the measure once for both figures.",
+   "check": "The 'from' matches. The shared ending lets the filer state the answer once, so the line reads correctly. It fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[8].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "small employer firms",
+   "to": "small employer firms with financial challenges",
+   "why": "The 54% is a share of employer firms with financial challenges, as the corrected sp0 item for the same figures shows.",
+   "check": "The 'from' matches. The base comes from the corrected sp0 item ('54% of employer firms with financial challenges'). It fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22,
+    23
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "On the record: NFIB, which surveys its members monthly, campaigned to make the 20% pass-through deduction permanent and was the lead applicant in the Supreme Court case against OSHA's 2021 employer vaccine-or-test rule; Small Business Majority, which polls owners in favor of shifting tax breaks toward the smallest firms and extending Affordable Care Act subsidies; Main Street Alliance, which endorsed the Ultra Millionaire Tax Act of 2026; and the U.S. Chamber of Commerce. NFIB and Small Business Majority take opposite sides on the form of the pass-through deduction.",
+   "to": "On the record: NFIB, which campaigned to make the 20% pass-through deduction permanent and was the lead applicant in the Supreme Court case against OSHA's 2021 employer vaccine-or-test rule; Small Business Majority, which publishes owner polls finding support for shifting tax breaks toward the smallest firms and extending Affordable Care Act subsidies; Main Street Alliance, which endorsed the Ultra Millionaire Tax Act of 2026; and the U.S. Chamber of Commerce. NFIB and Small Business Majority take opposite sides on the form of the pass-through deduction.",
+   "why": "'Polls owners in favor of' read as if Small Business Majority polled only owners who were already in favor. 'Which surveys its members monthly' repeated How they are organised.",
+   "check": "The 'from' matches. 'Publishes owner polls finding support for' removes the reading that only owners already in favor were polled (fault 22). Dropping 'which surveys its members monthly' removes the repeat of How they are organised (fault 23). Every other name and fact is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Small business owners are people who own and run independent firms in the United States, from self-employed people with no employees to employers with up to 499 workers, the size range the Federal Reserve's Small Business Credit Survey covers. They are not organised as one body: competing groups such as NFIB, the U.S. Chamber of Commerce, Small Business Majority and Main Street Alliance each claim to speak for them and disagree with each other. They differ from executives of large corporations and from hired managers who do not own the firm. Owners with employees face payroll, hiring and benefit decisions that the self-employed without employees do not.",
+   "to": "Small business owners are people who own and run independent firms in the United States, from self-employed people with no employees to employers with up to 499 workers, the size range the Federal Reserve's Small Business Credit Survey covers. They differ from executives of large corporations and from hired managers who do not own the firm. Owners with employees face payroll, hiring and benefit decisions that the self-employed without employees do not.",
+   "why": "'They are not organised as one body' said the same as 'No single body speaks for all owners' under How they are organised. The groups' disagreement is also stated under Who speaks for them and Divisions.",
+   "check": "The 'from' matches. The dropped sentence is said in How they are organised ('No single body speaks for all owners', with each group named) and in Who speaks for them, along with the disagreement, so nothing is lost. It fixes fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    17,
+    22
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "The groups that speak for owners disagree on the 20% pass-through deduction: NFIB campaigned to make it permanent, while Small Business Majority polled owners in favor of replacing it with a deduction of the first $25,000.",
+   "to": "The groups that speak for owners disagree on the 20% pass-through deduction: NFIB campaigned to make it permanent, while a Small Business Majority poll found owners in favor of replacing it with a deduction of the first $25,000 of qualifying business income.",
+   "why": "'Polled owners in favor of' read as if only owners already in favor were polled. The $25,000 proposal is now described as the source describes it.",
+   "check": "The 'from' matches. 'A Small Business Majority poll found owners in favor of' fixes fault 22, and the $25,000 proposal is now described in the source's words (fault 17). The name is unified (fault 16).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    17
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "NFIB's March 2025 polling deck argued for making the 20% Small Business Tax Deduction permanent, while Small Business Majority's April 2025 poll reported 74% of owners backing a $25,000 replacement.",
+   "to": "NFIB's March 2025 polling deck argued for making the 20% pass-through deduction permanent, while Small Business Majority's April 2025 poll reported 74% of owners backing its replacement with a deduction of the first $25,000 of qualifying business income.",
+   "why": "Uses one name for the tax break outside quotation marks, and describes the proposal as the source does rather than as 'a $25,000 replacement'.",
+   "check": "The 'from' matches. NFIB's name is no longer used outside quotation marks, the proposal is described as the source describes it, and 74%, March 2025 and April 2025 are kept. 'Its' refers to the deduction named earlier in the sentence. It fixes faults 16 and 17.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Owners without employees lean on their own money more than owners with employees: in 2025, 64% of nonemployer firms used their owners' personal funds to meet financial challenges, against 54% of employer firms.",
+   "to": "Owners without employees lean on their own money to meet financial challenges more often than owners with employees.",
+   "why": "The headline repeated the figures given right below it, and it left out the 'with financial challenges' base that the second reader's correction (sp0) adds.",
+   "check": "The 'from' matches, and the aim is right: stop repeating the figures that sit right below. But the bare 'lean on their own money more' drops the context the evidence measures (using personal funds in response to financial challenges) and so reads broader than the evidence. A narrower wording keeps that context without any figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Latino-owned businesses fared worse than others in 2025: in Small Business Majority's network, 62% reported falling revenue over three months, against 46% of all owners polled.",
+   "to": "In Small Business Majority's mid-2025 network poll, Latino-owned businesses reported falling revenue more often than all owners polled.",
+   "why": "The headline repeated the 62% and 46% given right below it. 'Mid-2025' is the poll's June to August 2025 field period.",
+   "check": "The 'from' matches, and the aim is right: drop the figures repeated below. But 'the network's owners as a whole' reaches past what was measured, which is the 46% of all owners polled (sp4: 'against 46% of all owners polled'). Saying 'all owners polled' keeps it to the poll.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[0].against[2].point",
+   "action": "reword",
+   "from": "The 2025 tax law made the deduction permanent, so this need is largely met for now.",
+   "to": "The 2025 tax law made the 20% pass-through deduction permanent, so small business owners' need for a low and predictable federal tax on their pass-through business income is largely met for now.",
+   "why": "'This need' pointed at a need the sentence did not name. The sentence now names the deduction and the need, and keeps the source and date.",
+   "check": "The 'from' matches. The sentence now names the deduction and the need in place of 'this need', so it can stand on its own page. It keeps the 2025 law, and the quote supports that the deduction was made permanent. It passes the filer's word checks. It fixes fault 25.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "research.needs[3].against[0].point",
+   "action": "reword",
+   "from": "The enhanced credits expired despite this support, and marketplace premiums roughly doubled for subsidized enrollees, so owners' stated support did not carry the policy.",
+   "to": "The enhanced Affordable Care Act premium tax credits expired despite small business owners' support for extending them, and marketplace premiums roughly doubled for subsidized enrollees, so owners' stated support did not carry the policy.",
+   "why": "'This support' pointed at something the sentence did not name. The sentence now names the credits and whose support it was.",
+   "check": "The 'from' matches. 'This support' becomes the owners' support for extending the credits, which is the n3.e0 finding. The doubling and the inference are kept as the confirmed item had them. It passes the filer's word checks. It fixes fault 26.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].finding",
+   "action": "reword",
+   "from": "In NFIB's March 2025 poll, 78% of the 500 small business owners surveyed said the 20% Small Business Deduction had a significant impact on their business.",
+   "to": "In NFIB's March 2025 poll, 78% of the 500 small business owners surveyed said the 20% pass-through deduction had a significant impact on their business.",
+   "why": "NFIB's own name for the tax break was used outside quotation marks on the tie's page, and the tie now calls it the 20% pass-through deduction. NFIB's name stays inside the quoted poll question.",
+   "check": "The 'from' matches. Only the name changes, and 78%, 500 and March 2025 are kept. NFIB's own name stays in the quoted question (fault 16).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    17
+   ],
+   "path": "research.needs[0].against[1].point",
+   "action": "reword",
+   "from": "Owners split on the deduction's form: 74% in Small Business Majority's April 2025 poll backed replacing the 20% deduction with a deduction of the first $25,000.",
+   "to": "Owners split on the deduction's form: 74% in Small Business Majority's April 2025 poll backed replacing the 20% pass-through deduction with a deduction of the first $25,000 of qualifying business income.",
+   "why": "Uses one name for the tax break next to the reworded tie, and describes the $25,000 proposal as the source does.",
+   "check": "The 'from' matches. The name is unified, the $25,000 proposal is described in the quote's own words, and 74% and April 2025 are kept. It fixes faults 16 and 17.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "verdicts.ties[0].objection",
+   "action": "reword",
+   "from": "Small business owners as a group hold an uneven stake in the 20% qualified business income deduction: Joint Committee on Taxation analyses cited in April 2026 House testimony found half the benefit went to millionaires and 84 percent of the businesses claiming the deduction had no employees, while owners of C corporations cannot claim it at all.",
+   "to": "Small business owners as a group hold an uneven stake in the 20% pass-through deduction: Joint Committee on Taxation analyses cited in April 2026 House testimony found half the benefit went to millionaires and 84 percent of the businesses claiming the deduction had no employees, while owners of C corporations cannot claim it at all.",
+   "why": "The objection sits under the tie, which now calls the tax break the 20% pass-through deduction, so the tie's page uses one name for it.",
+   "check": "The 'from' matches, and a tie objection is a second-reader sentence the filer allows to be reworded. Only the name changes, and every figure and date is kept, so the tie's page uses one name (fault 16).",
+   "round": 1
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "small employers",
+   "to": "",
+   "why": "'Small employers' names only owners with employees, a narrower population than a group that includes the self-employed with no employees.",
+   "check": "The 'from' matches, but the edit does not fix fault 18. 'Small employers' reaches the page from the group's own list of other names in the wave file (also: ['small employers']), which the filer reads before the research's aka list, so the page would still show it. A research edit cannot reach that list. The fix belongs there.",
+   "round": 1
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 15,
+   "reason": "The group's research already uses one name: its only tie says 'wage and salary workers', the name in the group's wave entry, and its comparison text (reworded above) now lists every comparison the page makes. The other names come from outside the research. The line under the title ('Compared with U.S. adults, and workers who are not owners where a source reports them separately') is the 'compare' field of this group's entry in tools/static-site/groups/wave_c.json. The 'wage workers' and 'adults' in the typed reasons are the tie audit's readers' words, stored in tools/static-site/groups/audit.json. No edit to this file can reach either one. The wave entry's 'compare' should read, for example, 'U.S. adults, and wage and salary workers where a source reports them separately', and the audit reasons should say 'wage and salary workers'.",
+   "round": 1
+  },
+  {
+   "fault_id": 18,
+   "reason": "Only partly fixed. 'Owners of small businesses' and 'small employers' are dropped from the research's other names. But 'small employers' will still appear on the 'Also called' line, because the build also takes the 'also' list in this group's entry in tools/static-site/groups/wave_c.json, which holds 'small employers'. That entry is outside the research and has to be changed there, either by removing the name or by marking it as a name for owners with employees.",
+   "round": 1
+  }
+ ]
+}

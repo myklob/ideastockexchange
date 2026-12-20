@@ -1,0 +1,363 @@
+{
+ "key": "immigrants",
+ "edits": [
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "About four in ten immigrants say they have received worse treatment than people born in the U.S.",
+   "to": "A larger share of immigrants than of U.S.-born adults are treated worse by police and businesses because of where they were born.",
+   "why": "The tie compared immigrants with nobody and only repeated the 38% Share line in other words. It now claims the gap the need rests on, against the page's comparison group. Police and businesses are the settings the survey names (stores and restaurants, police, buying or renting a home). The 38% stays only on the Share line.",
+   "check": "The from text matches. The new tie compares immigrants with the page's comparison group, which fixes fault 1, and the 38% stays only on the Share line. Police and stores, restaurants and housing are the settings the second reader's note lists. Leaving out employers makes the claim narrower, which is allowed. The survey sets immigrants' treatment against that of people born in the U.S., so 'because of where they were born' restates that comparison and does not invent a cause.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[7].need",
+   "action": "reword",
+   "from": "Immigrants living in the U.S. need to keep their families together and to support relatives who still live abroad.",
+   "to": "Immigrants living in the U.S. need to support relatives who still live abroad.",
+   "why": "The need joined two needs, and its tie (sending money to relatives in another country) covers only the second. A need cannot be split into two, so it is narrowed to the half the tie covers.",
+   "check": "The from text matches. A compound need cannot be split, so narrowing it to the half the tie covers (sending money abroad) is what fault 2 offers. The need is narrowed, not dropped, and its value (family) still fits.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[7].prevalence",
+   "action": "reword",
+   "from": "42%",
+   "to": "close to half",
+   "why": "The 42% (named joining family members as a reason for coming) measures the half of the need that has been dropped. The figure that matches the narrowed need is the researcher's own 'close to half' who send money at least occasionally. A share with no digits is not printed as a Share line, so the line about family reunion leaves the need.",
+   "check": "The from text matches. 'Close to half' is the researcher's own reading of the figure on sending money, which matches the narrowed need. A share with no digits finds no matching reading, so the Share line on family reunion leaves the need. No number is invented. The fault's figure cannot be shown on a Share line without adding a number.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[7].evidence[1].question",
+   "action": "reword",
+   "from": "Major reasons for moving to the U.S.",
+   "to": "Named joining family members as a major reason for moving to the U.S.",
+   "why": "The measure named a question with many answers but not the answer the 42% gave. It now names that answer (joining family members), as the finding states, wherever the figure is shown with its measure.",
+   "check": "Naming the answer the 42% gave is right, as fault 2 asks. A question is shown in quotation marks as the source's words, though, and the source and the old field say 'moving to the U.S.', not 'immigrating'. Keeping the source's phrase is closer to its words and is the fault's own suggested wording.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[7].measured_by",
+   "action": "reword",
+   "from": "Share sending money to relatives abroad, and share of green cards granted through family ties",
+   "to": "Share sending money to relatives abroad",
+   "why": "Keeps the need's own measure in step with the narrowed need. Green cards granted through family ties measure family reunion, which the need no longer claims.",
+   "check": "The from text matches. The measure now matches the narrowed need. Green cards granted through family ties measure family reunion, which the need no longer claims.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "U.S. enforcement of immigration laws is not tough enough.",
+   "to": "",
+   "why": "The row sits under 'Most of the group rejects', but with 18% saying not tough enough and 35% unsure, at most 47% of immigrants reject the conclusion. The research gives no share saying too tough or about right, so no narrower wording fits the section.",
+   "check": "The from text matches. Since 18% said not tough enough and 35% were unsure, no more than 47% of immigrants reject the conclusion, so the row cannot sit under 'Most of the group rejects'. The research gives no share saying too tough or about right, so no narrower true wording fits the section.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "Stepped-up immigration enforcement in 2025 has left Latinos in the U.S. feeling less safe.",
+   "to": "",
+   "why": "45% of U.S.-born Latinos said the same as 52% of Latino immigrants, so the comparison group does not hold the opposite view, which the section requires. The figure also measures the respondents' own feeling of safety, not acceptance of a conclusion about all Latinos.",
+   "check": "The from text matches. With 45% of U.S.-born Latinos saying the same, the comparison group does not hold the opposite view. The figure also measures the respondents' own feeling of safety, not acceptance of a conclusion about all Latinos. The fault's narrower wording ('Many Latino immigrants say...') does not meet the section's 'most of the group accepts' bar, so dropping the row is right.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "Latino immigrants have reason to worry that someone close to them could be deported.",
+   "to": "",
+   "why": "The figure shows a feeling of worry (63% against 46%), not acceptance of the conclusion that the worry is warranted. With nearly half of U.S.-born Latinos reporting the same worry, the row does not belong among conclusions others do not share. The worry already sits with the safety need's reasons.",
+   "check": "The from text matches. 'Have reason to worry' turns a measured feeling into the site's own judgment, and 46% of U.S.-born Latinos report the same worry, so the row does not fit the section. The 63% against 46% stays on the safety need's tie page as a finding (n0.a1). Recast as a feeling, the row would no longer be a conclusion, so it has no narrower wording that fits.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "21%",
+   "to": "21% of lawfully present immigrant adults (green-card holders included)",
+   "why": "The need is about lawfully present immigrants without green cards, but KFF's 21% counts all lawfully present immigrant adults, green-card holders among them, as the finding and the second reader's check of the same source state. The Measured line now names that population, so readers do not take the figure to describe refugees and asylees alone.",
+   "check": "The from text matches. The second reader's note says KFF's 'lawfully present' count includes green card holders, so naming that population on the Measured line is supported and fixes fault 7. The line renders as '21% of lawfully present immigrant adults (green-card holders included) against 6% of U.S.-born adults'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7,
+    24
+   ],
+   "path": "research.needs[10].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "U.S.-born citizen adults",
+   "to": "U.S.-born adults",
+   "why": "The comparison group is called 'U.S.-born adults' everywhere else on the page. Everyone born in the U.S. is a citizen, so the population is the same and now has one name.",
+   "check": "The from text matches. Fault 24 asks for one name for the comparison group. The tie on the same need already says 'U.S.-born adults', and so does the rest of the page.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[10].scenario",
+   "action": "reword",
+   "from": "If the 2025 budget law limits Medicare and subsidized Marketplace coverage to lawful permanent residents in 2027 as scheduled, lawfully present immigrants without green cards will lose those routes to coverage.",
+   "to": "If the 2025 budget law takes effect as scheduled, refugees and asylees without green cards lose Medicaid from October 1, 2026, subsidized Marketplace coverage from January 1, 2027 and Medicare by January 4, 2027.",
+   "why": "The scenario named Medicare and Marketplace coverage, while the line under it added Medicaid. The scenario now names all three programs once, with the dates the second reader's corrected item gives for refugees and asylees without green cards. It also no longer says Medicare is limited to lawful permanent residents alone, which the corrected item showed overstated the rule.",
+   "check": "The from text matches. Naming Medicaid, Marketplace coverage and Medicare once, with the dates from the second reader's corrected item, fixes fault 8 and removes the overstated 'lawful permanent residents' limit. Narrowing the scenario to refugees and asylees is supported. The words need one fix: today is December 2026, so 'will lose Medicaid on October 1, 2026' puts a date that has passed in the future tense. The present tense with 'from' (the source's 'effective' and 'from') reads true whenever the page is read.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7,
+    8
+   ],
+   "path": "research.needs[10].reasoning",
+   "action": "reword",
+   "from": "KFF reports that 21% of lawfully present immigrant adults were already uninsured in 2025, against 6% of U.S.-born adults. The law also limits Medicaid and Medicare to lawful permanent residents, closing the programs that now cover some of those without green cards.",
+   "to": "Refugees and asylees without green cards who relied on Medicaid, subsidized Marketplace coverage or Medicare would need another affordable source of coverage once the 2025 budget law ends their eligibility.",
+   "why": "The line repeated the 21% against 6% from the Measured line, and its 'also limits Medicaid and Medicare' named the programs differently from the scenario. Only its point about the programs remains, with the programs named as the scenario names them.",
+   "check": "The from text matches. Dropping the repeated 21% against 6% and the 'also limits' sentence follows faults 7 and 8, and the programs are now named as in the scenario. The words need one fix: 'who now have Medicaid' is not true in December 2026, after the October 1, 2026 date the scenario gives. 'Relied on' keeps the point without a time claim, and the order now matches the scenario.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[11].prevalence",
+   "action": "drop",
+   "from": "31%",
+   "to": "",
+   "why": "The Share line put a measure of worry about detention or deportation under a need about losing citizenship, a measure the same row says does not show that need. It was also a share of naturalized citizens, not of the page's group. With no share the line is not printed, and the 31% stays once, in the Why line. A Looked For and Not Found line cannot be added by an edit.",
+   "check": "The from text matches. Without a prevalence there is no Share line, so a measure the row itself says does not show the need no longer appears. The 31% stays once, in the Why line. An edit cannot add a Looked For and Not Found line, so that part of the fault's fix is out of reach.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "verdicts.items[27].group_reading",
+   "action": "reword",
+   "from": "immigrant voters ranked education as more salient",
+   "to": "A higher ranking of education as an issue among immigrant voters",
+   "why": "'Salient' is not a plain word, and the two clauses joined by 'against' did not read as a sentence. Each side is now a noun phrase that still names immigrant voters as the stand-in population.",
+   "check": "items[27] is the corrected item n6.e0, so its readings can be reworded. 'Higher ranking of education as an issue' says plainly what the quote's 'ranked ... as more salient' says, and immigrant voters are still named as the stand-in population. The line renders as one readable phrase.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "verdicts.items[27].comparison_reading",
+   "action": "reword",
+   "from": "U.S.-born voters ranked education as less salient",
+   "to": "a lower ranking among U.S.-born voters, with no figures given",
+   "why": "Completes the plain-word Measured line and says that the source gives no figures, instead of leaving the line without a number and without saying why.",
+   "check": "The from text matches the corrected item. The second reader's note and the tie objection both say Brookings gives no figures, so 'with no figures given' is supported and tells the reader why the line has no number. The line renders as 'A higher ranking ... among immigrant voters against a lower ranking among U.S.-born voters, with no figures given'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "Immigrants living in the U.S. need English classes, interpreters and good schools so that they and their children can get ahead.",
+   "to": "Immigrants living in the U.S. need good schools so that they and their children can get ahead.",
+   "why": "The measure and the tie cover only how highly immigrant voters rank education as an issue. No comparison touches English classes or interpreters, so the need is narrowed to schools.",
+   "check": "The from text matches. The tie and the comparison cover only how highly education ranks as an issue, and the second reader confirmed that nothing touches English classes or interpreters. Narrowing to schools is the fault's own fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[6].measured_by",
+   "action": "reword",
+   "from": "Share naming education as a major reason for coming, share with limited English, and issue rankings of immigrant voters",
+   "to": "Share naming education as a major reason for coming, and issue rankings of immigrant voters",
+   "why": "Keeps the need's own measure in step with the narrowed need. Limited English measures the language help the need no longer claims.",
+   "check": "The from text matches. The measure now matches the narrowed need. Limited English measures the language help the need no longer claims.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[2].need",
+   "action": "reword",
+   "from": "Immigrants living in the U.S. need a path to citizenship for people without legal status, including those brought to the country as children.",
+   "to": "Immigrants living in the U.S. need a path to citizenship for people brought to the country as children without legal status.",
+   "why": "The Measured line and the tie cover only a path for people brought to the U.S. as children, while the need claimed a path for everyone without legal status. It is narrowed to what the figure measured.",
+   "check": "The from text matches. The figure and the tie measure only a path to citizenship for people brought as children, so the need is narrowed to that, as fault 11 asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[2].value",
+   "action": "reword",
+   "from": "belonging",
+   "to": "citizenship",
+   "why": "'Value it serves: Belonging' repeated 'Kind of need: Belonging' and added nothing. The value now names what the need is for.",
+   "check": "The from text matches. 'Citizenship' is the fault's suggested value. It no longer repeats the 'Belonging' kind of need, and it names what the need is for.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "drop",
+   "from": "A small minority of immigrants: in fall 2025, 9% said they would not move to the U.S. again.",
+   "to": "",
+   "why": "Saying one would not move again does not deny that the move improved chances in school and work. No figure on rejecting this story is in the research, so the line is dropped instead of pairing the story with a figure on another question.",
+   "check": "The from text matches. Saying one would not move again does not deny that the move improved chances in school and work. The research has no figure on rejecting this story, and a computed 26% would be a new number, so dropping the line is the only change that stays within the evidence.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "drop",
+   "from": "Republican immigrant voters, 80% of whom approved of increased deportation efforts in fall 2025.",
+   "to": "",
+   "why": "Approving of deportation efforts does not show that these voters deny immigrants were better off under President Biden. The research has no figure on the story itself.",
+   "check": "The from text matches. Approving of deportation efforts does not show rejection of the story that immigrants were better off under President Biden. Naming Republican immigrant voters without a figure would still be a claim the evidence does not make, so dropping the line is right.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "drop",
+   "from": "Republican immigrant voters, most of whom approve of the administration's deportation efforts.",
+   "to": "",
+   "why": "The line reused the deportation-approval evidence, which does not show that these voters deny the enforcement harmed immigrant families. The research has no figure on the story itself.",
+   "check": "The from text matches. The line reused the deportation-approval evidence, which does not show these voters deny that the enforcement harmed immigrant families. No narrower supported wording exists.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "drop",
+   "from": "U.S.-born adults, who have no birth country abroad to measure the U.S. against.",
+   "to": "",
+   "why": "The section names who weighs an argument less only where a source shows it. This line was unsourced reasoning that is close to true by definition.",
+   "check": "The from text matches. The line was unsourced reasoning, true almost by definition, in a section that names who weighs an argument less only where a source shows it. Dropping it is the fault's first fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.splits[1]",
+   "action": "drop",
+   "from": "Immigrant voters back border security more readily than President Trump's immigration policy as a whole in his second term.",
+   "to": "",
+   "why": "The row compares two answers from the same immigrant voters (62% and 44%), not two parts of the group, so it is not a division inside the group. Its wording also went beyond the survey, which asked about approval of President Trump's handling of the border, not support for border security. No narrower wording makes it a split between subgroups.",
+   "check": "The from text matches. The row compares two answers from the same immigrant voters (62% and 44%), not two parts of the group, and 'back border security' goes beyond the survey's question on handling the border. An edit cannot move the row to another section, and no wording makes it a split between subgroups.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "immigrant adults",
+   "to": "",
+   "why": "The group as counted (51.9 million) includes immigrant children, so 'immigrant adults' names a narrower population, and 'Also called' must name the same people.",
+   "check": "The from text matches. The group as counted (51.9 million) includes children, so 'immigrant adults' names a narrower population. With the entry blank, the header still shows the other two names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0]",
+   "action": "drop",
+   "from": "A person's need, not legal status, should decide access to basic health coverage.",
+   "to": "",
+   "why": "The argument and the conclusion that government health insurance for immigrants without legal status is a good idea rested on the same sentence of evidence, word for word, and its 'Who weighs it less' line repeated the 30%. The conclusion matches what the survey asked, while the argument infers a principle from it, so the conclusion is the row kept.",
+   "check": "The from text matches the premise. The argument and conclusion c0 rest on the same sentence of evidence, and the conclusion is what the survey asked, so keeping the conclusion is the better choice. With conclusions 1 to 3 dropped, c0 is also the only row left in its section.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Immigrants are not organised as one body. Groups form around legal status, national origin and faith. The National TPS Alliance, for example, represents holders of Temporary Protected Status and was lead plaintiff in the 2025 lawsuit over ending that status for Venezuelans and Haitians. Naturalized citizens also act through the vote: they made up 9% of 2024 voters.",
+   "to": "Immigrants are not organised as one body. Groups form around legal status, national origin and faith. Naturalized citizens also act through the vote: they made up 9% of 2024 voters.",
+   "why": "Two header paragraphs in a row introduced the National TPS Alliance as representing TPS holders. It is now introduced once, under Who speaks for them, and the lawsuit is left to What They Did.",
+   "check": "The from text matches. The National TPS Alliance is still introduced once, under Who speaks for them, and the lawsuit is still covered under What They Did, as fault 23 asks. The paragraph that remains reads on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "A larger share of foreign-born adults than of U.S.-born adults are in the labor force.",
+   "to": "A larger share of immigrant adults than of U.S.-born adults are in the labor force.",
+   "why": "The group was called 'foreign-born adults' here and 'immigrants' elsewhere. 'Immigrant adults' is the name the page already uses for adult immigrants, beside 'U.S.-born adults'.",
+   "check": "The from text matches. 'Immigrant adults' is the name the need 3 tie already uses beside 'U.S.-born adults', so the group has one name, as fault 24 asks. The population is no broader than before.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In 2025, the foreign born made up 19.1% of the U.S. civilian labor force, with a participation rate of 66.3% against 61.6% for the native born.",
+   "to": "In 2025, immigrants made up 19.1% of the U.S. civilian labor force, and among people 16 and older, 66.3% of immigrants were in the labor force, against 61.6% of U.S.-born people.",
+   "why": "The line called the two populations 'the foreign born' and 'the native born', names used nowhere else on the page. It now uses 'immigrants' and 'U.S.-born', and says once that the Bureau of Labor Statistics rates cover people 16 and older, as the second reader's check of the same release states. The numbers are unchanged.",
+   "check": "The from text matches. All the numbers are kept (19.1%, 66.3%, 61.6%), and the names now match the rest of the page. The second reader's note on the same Bureau of Labor Statistics release (n4.e0) states the 16-and-older population, so saying it once is supported and more precise. The fault itself suggested this.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 12,
+   "reason": "The row is a true record of what the group did: 818,500 people were naturalized in fiscal year 2024. What is wrong is its two 'Fits' links, and those are stored as need numbers. A rewording cannot reach a list of numbers, and the only drop available would remove the whole true row. Removing the two links has to be done where the fits are filed.",
+   "round": 1
+  }
+ ]
+}
