@@ -5548,15 +5548,15 @@ def need_cell(H, c, n):
         # on the page of the tie, offered or shown
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
         if ev.get('for') or ev.get('against'):
-            lines.append('Measured: no one source gives figures for both this group and its comparison; the findings are on the page of '
-                         + ('the tie offered' if n['unfit'] else 'the claim that ties this need to the group'))
+            lines.append('Measured: no one source gives both groups&rsquo; figures (findings on the '
+                         + ('tie offered' if n['unfit'] else 'page linked') + ' below)')
         else: lines.append('Measured: no figure sets this group against its comparison')
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-        if (x.get('unfit_why') or '').strip(): lines.append(f'Why the tie does not show this need (typed): {esc(x["unfit_why"])}')
+        if (x.get('unfit_why') or '').strip(): lines.append(f'Why the tie does not show this need: {esc(x["unfit_why"])}')
     elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why the need would follow (typed): {esc(x["why"])}')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why the need would follow: {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
@@ -5660,8 +5660,8 @@ def render_group(c, gkey, title):
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
             o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
-                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + need_mark(n)
-                                 for n in sorted(at[k], key=need_order)) + '</td></tr>')
+                     + ''.join(f'<div>{H.a(n["pid"], strip_period(c.text(n["pid"])))}{need_mark(n)}</div>'
+                               for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
     if has['stories']:
@@ -7546,7 +7546,8 @@ def _stamp(c):
     # the same words as the citation on a belief page ("revision X of DATE"), so one thing has one name
     tail = (' with changes not yet saved to it, so the scores above may differ from what that revision gives.' if p['dirty'] else
             '. Every score above is worked out from the site&rsquo;s tables as they stood in that revision, so anyone who '
-            'downloads it gets the same scores.') + ' A figure marked typed was entered by hand from the source named beside it.'
+            'downloads it gets the same scores.') + (' Anything marked typed was entered by hand, not worked out by the site; a typed '
+                                                    'figure comes from the source named beside it.')
     return (f'<p class="consts">Built from revision <code>{esc(p["rev"])}</code>'
             + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 

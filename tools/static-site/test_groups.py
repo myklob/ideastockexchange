@@ -254,7 +254,9 @@ class ThePages(unittest.TestCase):
         at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])
         self.assertIn('Denver cyclists need lanes kept clear of snow (if things change)', at)
         self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
-        self.assertRegex(at, r'Denver cyclists need streets where a driver cannot hit them ?;', 'a current need carries no mark')
+        raw = self.page.split('id="conflicts"')[1].split('</section>')[0]
+        self.assertRegex(raw, r'<div><a [^>]*>Denver cyclists need streets where a driver cannot hit them</a></div>',
+                         'a current need carries no mark, and each need has a line of its own')
         both = text(self.read('conflicts.html'))
         self.assertIn('Denver cyclists need lanes kept clear of snow. (if things change)', both, 'the list of conflicts marks it too')
         self.assertEqual(self.RS.need_mark({'side': 'current', 'shared': False, 'unfit': 'backwards'}), ' (its tie does not show it)')
@@ -584,7 +586,12 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(A.read_as('80% Democratic', '29% Democratic', 'Orthodox Jewish voters (small sample)'),
                          '80% Democratic against 29% Democratic (Orthodox Jewish voters, small sample)', 'a caveat stays')
         self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025'),
-                         '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)')
+                         '84% approve against 84% approve (U.S. adults voters in 2025; non-MAGA Republicans 75%)',
+                         'the comparison is named before its note, so the name is not read as the note\'s group')
+        self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025', note_first=True),
+                         '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)', 'the form filed before')
+        self.assertEqual(A.read_as('8% too much; 74% about right', '53% too much; 32% about right (non-MAGA Republicans: 34% too much)', 'U.S. adults'),
+                         '8% too much; 74% about right against 53% too much; 32% about right (U.S. adults; non-MAGA Republicans: 34% too much)')
         self.assertEqual(A.read_as('50%', '39%', 'men 50 and older without children'), '50% against 39% of men 50 and older without children',
                          'a bare share is a share of the comparison group')
         self.assertEqual(A.read_as('About 8 in 10 Asian adults', 'About 8 in 10', 'U.S. adults'), 'About 8 in 10 Asian adults against About 8 in 10 U.S. adults')
@@ -720,7 +727,7 @@ class TheFiler(unittest.TestCase):
         self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
         c.prov = {}  # set by build(), which this does not run
         h = RS.render_group(c, 'riders', 'x')
-        self.assertIn('Why the need would follow (typed): Denver bike commuters already ride in winter.', text(h))
+        self.assertIn('Why the need would follow: Denver bike commuters already ride in winter.', text(h))
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="common"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
@@ -730,7 +737,7 @@ class TheFiler(unittest.TestCase):
         last = now.rindex('<tr data-score')
         self.assertIn('bike shops close to home', text(now[last:]), 'a need whose tie does not bear on it is listed last')
         self.assertIn('Tie offered:', text(now[last:]))
-        self.assertIn('Why the tie does not show this need (typed): The tie is about how bike shop owners view the riders.', text(now[last:]))
+        self.assertIn('Why the tie does not show this need: The tie is about how bike shop owners view the riders.', text(now[last:]))
         self.assertEqual(text(now[last:]).count('not shown'), 2, 'Drives and the Interest score both read not shown')
         self.assertIn('data-score="-1.000000"', now[last:])
 
@@ -840,6 +847,25 @@ class TheFiler(unittest.TestCase):
                 self.assertEqual(IT.parse_extra(got['extra'])['reading'], want)
             finally:
                 shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_reading_filed_with_its_comparison_named_after_a_note_is_restated(self):
+        from groups import apply as A
+        found = json.loads(json.dumps(FOUND))
+        ev = found['research']['needs'][0]['evidence'][0]; ev['comparison_reading'] = '30 riders (small sample)'
+        stored = A.read_as('61%', '30 riders (small sample)', 'other Denver adults', note_first=True)
+        self.assertEqual(stored, '61% against 30 riders, small sample (other Denver adults)')
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            pages, edges = IT.read_csv(content)
+            first = next(e for e in edges if e['page'] == 'riders' and e['section'] == 'group_need')
+            x = IT.parse_extra(first['extra']); x['reading'] = stored; first['extra'] = IT.fmt_extra(x)
+            IT.write_csv(pages, edges, content)
+            self.assertIn('1 typed figures restated', self.refile(d, found))
+            got = next(e for e in IT.read_csv(content)[1] if e['page'] == 'riders' and e['section'] == 'group_need')
+            self.assertEqual(IT.parse_extra(got['extra'])['reading'], '61% against 30 riders (other Denver adults; small sample)')
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
     def test_a_question_an_editor_dropped_is_not_put_back_on_a_group_already_filed(self):
         d = tempfile.mkdtemp()

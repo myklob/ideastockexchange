@@ -255,13 +255,15 @@ def shared_answer(gr, cr):
     return ' '.join(said), mine, theirs
 
 
-def read_as(gr, cr, cg):
+def read_as(gr, cr, cg, note_first=False):
     """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
     figure does not already name most of it. Where both figures end in the same answer ("43% of gun owners favor a
     ban", "77% favor a ban") the answer is said once, first; a bare share is a share of the comparison group ("against
     49% of U.S. adults", "against about 8 in 10 U.S. adults"). A sample size or a note in brackets is not who the
     comparison is, so it does not count toward the name; it stays as a caveat, and brackets are never set inside
-    brackets."""
+    brackets. A comparison figure with a note of its own names its group inside the one bracket, before the note
+    ("84% approve (U.S. adults; non-MAGA Republicans 75%)"): put after the note, the name read as the note's group.
+    note_first gives the form filed until then (restate_reading)."""
     from render_site import lower_lead
     who = re.sub(r'\s*\([^)]*\)', '', cg or '').strip(' ,;')
     flat = lambda t: re.sub(r' ?[(]([^)]*)[)]', r', \1', t)
@@ -280,7 +282,10 @@ def read_as(gr, cr, cg):
         if b and not named(t): return f'{b.group(1)} of {lower_lead(flat(cg))}{b.group(2)}'
         # a share in words ("about two-thirds") is a share of the comparison group, as a share in figures is
         if FRACTION.match(t): return f'{t} of {lower_lead(flat(cg))}'
-        return t if named(t) else f'{flat(t)} ({lower_lead(flat(cg))})'
+        if named(t): return t
+        n = re.match(r'^([^()]*?) \(([^()]*)\)$', t)
+        if n and not note_first: return f'{n.group(1)} ({lower_lead(flat(cg))}; {n.group(2)})'
+        return f'{flat(t)} ({lower_lead(flat(cg))})'
     both = shared_answer(gr, cr) if who else None
     if both:
         said, mine, other = both
@@ -601,7 +606,8 @@ def filed_findings(tables, key, found):
 
 def restate_reading(tables, key, found):
     """Restate the typed figures of a group filed before a reading said a shared answer once and a bare share as a
-    share of its comparison group. Only a reading that is word for word what read_as_first wrote from one of the
+    share of its comparison group, or before a comparison figure with a note named its group ahead of the note. Only a
+    reading that is word for word what an earlier form (read_as_first, read_as with note_first) wrote from one of the
     row's findings is restated, so a reading anyone has edited since is left alone. Returns how many rows changed."""
     n = 0
     for e, evs in filed_findings(tables, key, found):
@@ -610,7 +616,7 @@ def restate_reading(tables, key, found):
         if not t: continue
         for ev in evs:
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
-            if not (gr and cr) or read_as_first(gr, cr, cg) != t: continue
+            if not (gr and cr) or t not in (read_as_first(gr, cr, cg), read_as(gr, cr, cg, note_first=True)): continue
             new = read_as(gr, cr, cg)
             if new != t:
                 x['reading'] = cell(new); e['extra'] = IT.fmt_extra(x); n += 1
