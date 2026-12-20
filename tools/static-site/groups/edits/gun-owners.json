@@ -313,6 +313,666 @@
    "why": "The source reports the NRA's audit completed in July 2024, and its title says 'last year' of the 2023 figures, so it was published in 2024. Other citations give the year the source was published.",
    "check": "The from text matches. Normally a date is not changed, but the source's own words fix this one. The quote says the audit was completed in July 2024, and the title calls the 2023 figures 'last year', so the piece was published in 2024. The 2023 date contradicts the row itself. The other citations give the year of publication.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[4].need",
+   "action": "reword",
+   "from": "Gun owners need records of gun sales kept out of a federal government database.",
+   "to": "Many gun owners, though not most, need records of gun sales kept out of a federal government database.",
+   "why": "Most gun owners (54%) favored such a database in 2017, so the need is stated as the comparison the figure supports instead of as the whole group's need.",
+   "check": "From matches. Pew 2017 found 54% of owners against 80% of non-owners in favor of a federal sales database, and the corrected 2021 item found 46% against 77%, so the comparison holds in the present tense. Fixes fault 0 as its own suggested fix proposes. Reworded again when filing: a need says who needs what, so the comparison the editor wrote became \"many gun owners, though not most\", which the figure supports (54% favored a database; 40% favored stand-your-ground laws) and keeps the need a need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "Gun owners need self-defense law that does not require a person attacked in public to retreat before using force.",
+   "to": "Many gun owners, though not most, need self-defense law that does not require a person attacked in public to retreat before using force.",
+   "why": "Only 40% of gun owners favored stand-your-ground laws in 2019, so the need is stated as the comparison the figure supports instead of as the whole group's need.",
+   "check": "From matches. The 2019 figure is 40% of owners against 28% of non-owners, and the second reader confirms the item is a no-duty-to-retreat measure. The comparison removes the implied majority. Fixes fault 10. Reworded again when filing: a need says who needs what, so the comparison the editor wrote became \"many gun owners, though not most\", which the figure supports (54% favored a database; 40% favored stand-your-ground laws) and keeps the need a need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of U.S. adults went hunting, in surveys from 2017 and 2022.",
+   "to": "A larger share of gun owners than of all U.S. adults hunt.",
+   "why": "No survey makes this comparison, so the tie no longer says the 2017 and 2022 surveys found it; it is the claim to be argued.",
+   "check": "From matches. Drops the claim that the surveys made the comparison, keeps the 'A larger share of X than of Y' form, and leaves the comparison group as fault 1 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Most gun owners belong to no gun organisation: 19% said they belonged to the NRA in 2017. The organised movement is led by the NRA and its lobbying arm, the NRA Institute for Legislative Action; Gun Owners of America, which calls itself the no-compromise gun lobby and says it represents more than two million gun owners; state rifle associations such as the New York State Rifle & Pistol Association; and the National Shooting Sports Foundation, the firearm industry's trade group, which runs a voter drive it calls GunVote. The NRA's political committee and its member revenue have shrunk sharply since the mid-2010s.",
+   "to": "Most gun owners do not belong to the NRA: 19% said they did in 2017. The organised movement is led by the NRA and its lobbying arm, the NRA Institute for Legislative Action; Gun Owners of America, which calls itself the no-compromise gun lobby and says it represents more than two million gun owners; state rifle associations such as the New York State Rifle & Pistol Association; and the National Shooting Sports Foundation, the firearm industry's trade group, which runs a voter drive it calls GunVote. The NRA's political committee and its member revenue have shrunk sharply since the mid-2010s.",
+   "why": "The 19% figure is NRA membership only and says nothing about other gun organisations.",
+   "check": "From matches and the rest of the paragraph is unchanged. The 19% NRA figure (sp3, n10.a0) supports only NRA non-membership, which is now all the sentence claims.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "43% of gun owners favor a ban",
+   "to": "43% of gun owners favor a ban on assault-style weapons (45% on high-capacity ammunition magazines)",
+   "why": "The need and tie cover magazines too; the magazine figures from the same Pew survey now sit on the Measured line.",
+   "check": "From matches. The 45% magazine figure comes from the confirmed n3.e1 (same Pew survey and page). Run through read_as with edit 5, the line reads '43% of gun owners favor a ban on assault-style weapons (45% on high-capacity ammunition magazines) against 77% of U.S. adults who do not own a gun (78% on high-capacity ammunition magazines)', which fixes fault 8.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "77% favor a ban",
+   "to": "77% (78% on high-capacity ammunition magazines)",
+   "why": "The comparison figure for the magazine ban from the same Pew survey, to match the group reading.",
+   "check": "From matches. The 78% figure is from the confirmed n3.e1. The 'share (note)' form is one read_as handles, so the line names the comparison group before the bracket.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "reword",
+   "from": "Do you favor or oppose banning assault-style weapons?",
+   "to": "Support for banning assault-style weapons and for banning high-capacity ammunition magazines",
+   "why": "The Measured line now carries both bans, so it names both as its measure instead of quoting only the assault-weapons question.",
+   "check": "From matches. Once the line carries both bans, the single assault-weapons question no longer describes it. A measure without a question mark shows as '; measure: ...' and claims no source wording. This is needed for fault 8 to be fixed cleanly.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Owners' own views come from large national surveys: Pew Research Center (June 2023), Johns Hopkins (2017, 2019 and January 2025) and AP-NORC (2019, 2023). Several measures (freedom, a federal sales database, background checks, NRA membership, hunting, contacting officials) were last split by gun ownership in Pew's 2017 survey, so they are dated. Positions of the NRA, Gun Owners of America and NSSF are the organisations' own platforms and speak for members of unknown number, since the NRA publishes no audited membership count. Purchase counts and first-time-buyer estimates come from the firearm industry's trade group, not from the FBI.",
+   "to": "Owners' own views come from national surveys: Pew Research Center (spring 2017 and June 2023) and Johns Hopkins (January 2019); figures on new owners come from the 2021 National Firearms Survey. Johns Hopkins surveys from January 2017 and January 2025 are cited on the pages of the claims that tie needs to the group. Several measures (freedom, a federal sales database, background checks, NRA membership, hunting, contacting officials) were last split by gun ownership in Pew's 2017 survey, so they are dated. Positions of the NRA, Gun Owners of America and NSSF are the organisations' own platforms and speak for members of unknown number, since the NRA publishes no audited membership count. Purchase counts and first-time-buyer estimates come from the firearm industry's trade group, not from the FBI.",
+   "why": "The list named AP-NORC and Johns Hopkins figures that appear nowhere, and left out Pew 2017 and the 2021 National Firearms Survey, which are used.",
+   "check": "From matches. AP-NORC is rightly dropped (the only AP-NORC row is dropped). The Johns Hopkins dates check out: January 2019 is on the page (n2.e1, n6.e0), and January 2017 (n8.e1) and January 2025 (n7.e1, n1.a1) are filed on the tie pages. But the 2021 National Firearms Survey gives the page only demographics of new owners, not owners' views, so listing it under 'Owners' own views' misstates what it supplies. Corrected to say what it supplies.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[11].prevalence",
+   "action": "reword",
+   "from": "34%",
+   "to": "34% hunt often or sometimes",
+   "why": "Says which answers the 34% counts.",
+   "check": "From matches. The quote supports 'often (12%) or sometimes (22%)'. The prevalence still matches the evidence's figure, so the line shows '34% hunt often or sometimes, on ...'. Fixes fault 15.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "34% of gun owners",
+   "to": "34% of gun owners hunt often or sometimes",
+   "why": "Says which answers the 34% counts.",
+   "check": "From matches. Names the answers counted, exactly as the quote gives them.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[5].need",
+   "action": "reword",
+   "from": "Gun owners need the right to own a gun respected as part of their personal freedom, as three in four said in 2017.",
+   "to": "Gun owners need the right to own a gun respected as part of their personal freedom.",
+   "why": "The figure repeats the Measured line, and owners called the right essential to their freedom, not a need to have it respected.",
+   "check": "From matches. Removes the repeated figure and the misstated 'as three in four said', as fault 17 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[8].need",
+   "action": "reword",
+   "from": "Gun owners need private gun sales and sales at gun shows to go through a background check, as most said in 2017.",
+   "to": "Gun owners need private gun sales and sales at gun shows to go through a background check.",
+   "why": "The figure repeats the Measured line.",
+   "check": "From matches. Removes 'as most said in 2017', which repeated the Measured line. Fault 17 asks for this.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Republican and Democratic gun owners disagree on gun laws: in 2023, 15% of Republican gun owners said gun laws should be stricter, against 73% of Democratic gun owners.",
+   "to": "Republican and Democratic gun owners disagree on whether gun laws should be stricter.",
+   "why": "The figures are on the line under the division, which repeated them.",
+   "check": "From matches. The 15% and 73% figures stay on the What shows it line, and the claim is narrowed to what they show. Fixes fault 18.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.stories[1]",
+   "action": "drop",
+   "from": "Many gun owners hold that the country's gun laws are strict enough as they are, or too strict.",
+   "to": "",
+   "why": "A policy view, not an account of what went wrong or how the world works, and it repeats the conclusion that gun laws should be stricter with the same figures.",
+   "check": "From matches. A view that gun laws are strict enough or too strict is a policy position, not an account of how the world works, and no narrower true wording would make it a story. Its 35% against 71% point stays under Conclusions.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "68% of gun owners",
+   "to": "68% of gun owners favor",
+   "why": "Names the answer the figure counts on a favor-or-oppose question.",
+   "check": "From matches. With 'favor' on both readings, read_as gives 'Favor: 68% of gun owners against 31% of U.S. adults who do not own a gun', which fixes fault 21. The quote's favor-or-oppose item supports it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[1].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "31%",
+   "to": "31% favor",
+   "why": "Names the answer the figure counts, to match the group reading.",
+   "check": "From matches. Pairs with edit 14 so the answer is read once.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "69% of gun owners",
+   "to": "69% of gun owners favor",
+   "why": "Names the answer the figure counts on a favor-or-oppose question.",
+   "check": "From matches. Same pattern: 'Favor: 69% of gun owners against 39% ...'. Supported by n2.e0.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "39%",
+   "to": "39% favor",
+   "why": "Names the answer the figure counts, to match the group reading.",
+   "check": "From matches. Pairs with edit 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "87% of gun owners",
+   "to": "87% of gun owners favor",
+   "why": "Names the answer the figure counts on a favor-or-oppose question.",
+   "check": "From matches. The quote says owners 'favor preventing'. The line renders as 'Favor: 87% ... against 89% ...'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[7].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "89%",
+   "to": "89% favor",
+   "why": "Names the answer the figure counts, to match the group reading.",
+   "check": "From matches. Pairs with edit 18.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "77% of gun owners",
+   "to": "77% of gun owners favor",
+   "why": "Names the answer the figure counts on a favor-or-oppose question.",
+   "check": "From matches. The quote says '77% among gun owners ... favor background checks'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "87%",
+   "to": "87% favor",
+   "why": "Names the answer the figure counts, to match the group reading.",
+   "check": "From matches. Pairs with edit 20.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of non-gun owners say gun ownership does more to increase safety than to decrease it.",
+   "to": "A larger share of gun owners than of U.S. adults who do not own a gun say gun ownership does more to increase safety than to decrease it.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Uses the comparison group's one name, keeps the 'larger share of X than of Y' form, and better matches the evidence's comparison_group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of non-gun owners favor letting people carry concealed guns in more places.",
+   "to": "A larger share of gun owners than of U.S. adults who do not own a gun favor letting people carry concealed guns in more places.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of non-gun owners favor allowing teachers and school officials to carry guns in K-12 schools.",
+   "to": "A larger share of gun owners than of U.S. adults who do not own a gun favor allowing teachers and school officials to carry guns in K-12 schools.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of gun owners than of non-gun owners favor banning assault-style weapons and banning high-capacity ammunition magazines.",
+   "to": "A smaller share of gun owners than of U.S. adults who do not own a gun favor banning assault-style weapons and banning high-capacity ammunition magazines.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of gun owners than of non-gun owners favored a federal database to track gun sales in 2017.",
+   "to": "A smaller share of gun owners than of U.S. adults who do not own a gun favored a federal database to track gun sales in 2017.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of non-gun owners said in 2017 that the right to own guns is essential to their own sense of freedom.",
+   "to": "A larger share of gun owners than of U.S. adults who do not own a gun said in 2017 that the right to own guns is essential to their own sense of freedom.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[6].tie_claim",
+   "action": "reword",
+   "from": "A larger share of gun owners than of non-gun owners favored stand-your-ground laws in 2019.",
+   "to": "A larger share of gun owners than of U.S. adults who do not own a gun favored stand-your-ground laws in 2019.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "About the same share of gun owners as of non-gun owners favor preventing people with mental illnesses from buying guns.",
+   "to": "About the same share of gun owners as of U.S. adults who do not own a gun favor preventing people with mental illnesses from buying guns.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The 'About the same share' form is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "Gun owners were nearly as likely as non-gun owners to favor background checks on private and gun-show sales in 2017 (77% against 87%).",
+   "to": "Gun owners were nearly as likely as U.S. adults who do not own a gun to favor background checks on private and gun-show sales in 2017 (77% against 87%).",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The figures and date are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[9].tie_claim",
+   "action": "reword",
+   "from": "If card networks tracked gun-store purchases, a larger share of gun owners than of non-gun owners would object.",
+   "to": "If card networks tracked gun-store purchases, a larger share of gun owners than of U.S. adults who do not own a gun would object.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "If officials pressed banks and insurers to drop gun-rights groups, a larger share of gun owners than of non-gun owners would object.",
+   "to": "If officials pressed banks and insurers to drop gun-rights groups, a larger share of gun owners than of U.S. adults who do not own a gun would object.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "Appeals to the right to bear arms as a matter of personal freedom carry more weight with gun owners than with non-owners.",
+   "to": "Appeals to the right to bear arms as a matter of personal freedom carry more weight with gun owners than with U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. It now matches the 'Who weighs it less' line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's spring 2017 survey, 74% of gun owners said the right to own guns is essential to their own sense of freedom, against 35% of non-owners.",
+   "to": "In Pew's spring 2017 survey, 74% of gun owners said the right to own guns is essential to their own sense of freedom, against 35% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The numbers are unchanged, and Pew's non-gun owners are U.S. adults.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "Appeals to personal safety, that a gun lets a person protect themselves and their family, carry more weight with gun owners than with non-owners.",
+   "to": "Appeals to personal safety, that a gun lets a person protect themselves and their family, carry more weight with gun owners than with U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 71% of gun owners said gun ownership does more to increase safety, against 37% of non-owners.",
+   "to": "In Pew's June 2023 survey, 71% of gun owners said gun ownership does more to increase safety, against 37% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. Pew's text says 'Among the 65% of adults who do not own a gun'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Objections to a federal government database tracking gun sales carry more weight with gun owners than with non-owners.",
+   "to": "Objections to a federal government database tracking gun sales carry more weight with gun owners than with U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's spring 2017 survey, 54% of gun owners favored a federal database to track gun sales, against 80% of non-owners.",
+   "to": "In Pew's spring 2017 survey, 54% of gun owners favored a federal database to track gun sales, against 80% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 71% of gun owners said gun ownership increases safety, against 37% of non-owners, 61% of whom said it does more to decrease safety.",
+   "to": "In Pew's June 2023 survey, 71% of gun owners said gun ownership increases safety, against 37% of U.S. adults who do not own a gun, 61% of whom said it does more to decrease safety.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. '61% of whom' still points to the named group, and 'it' to gun ownership in the same sentence.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 68% of gun owners favored allowing concealed carry in more places, against 31% of non-owners.",
+   "to": "In Pew's June 2023 survey, 68% of gun owners favored allowing concealed carry in more places, against 31% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 69% of gun owners favored allowing teachers and school officials to carry guns in K-12 schools, against 39% of non-owners.",
+   "to": "In Pew's June 2023 survey, 69% of gun owners favored allowing teachers and school officials to carry guns in K-12 schools, against 39% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 35% of gun owners said gun laws should be stricter, against 71% of non-owners.",
+   "to": "In Pew's June 2023 survey, 35% of gun owners said gun laws should be stricter, against 71% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[4].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 38% of gun owners said it is too easy to legally obtain a gun, against 73% of non-owners.",
+   "to": "In Pew's June 2023 survey, 38% of gun owners said it is too easy to legally obtain a gun, against 73% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[5].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 43% of gun owners favored banning assault-style weapons, against 77% of non-owners.",
+   "to": "In Pew's June 2023 survey, 43% of gun owners favored banning assault-style weapons, against 77% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[6].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2023 survey, 45% of gun owners favored banning high-capacity ammunition magazines, against 78% of non-owners.",
+   "to": "In Pew's June 2023 survey, 45% of gun owners favored banning high-capacity ammunition magazines, against 78% of U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[9].reasoning",
+   "action": "reword",
+   "from": "Gun owners were far less likely than non-owners to favor a federal database of gun sales in 2017, and the NRA warns that any record of gun transfers becomes a record of who owns guns. A record of card purchases at gun stores raises the same worry by private means.",
+   "to": "Gun owners were far less likely than U.S. adults who do not own a gun to favor a federal database of gun sales in 2017, and the NRA warns that any record of gun transfers becomes a record of who owns guns. A record of card purchases at gun stores raises the same worry by private means.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The rest of the reasoning is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].reasoning",
+   "action": "reword",
+   "from": "In 2024 the Supreme Court held unanimously that the NRA plausibly alleged a New York regulator coerced regulated companies to cut ties with it to suppress its gun advocacy. Gun owners were more likely than non-owners to contact officials about gun policy in 2017, so the advocacy at stake is more theirs than others'.",
+   "to": "In 2024 the Supreme Court held unanimously that the NRA plausibly alleged a New York regulator coerced regulated companies to cut ties with it to suppress its gun advocacy. Gun owners were more likely than U.S. adults who do not own a gun to contact officials about gun policy in 2017, so the advocacy at stake is more theirs than others'.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only. The rest of the reasoning is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "About a third of gun owners said in 2017 that they hunt often or sometimes, and 38% called hunting a major reason they own a gun. A separate federal survey counted 14.4 million hunters aged 16 and older in the United States in 2022; that is a count of people, not a share of adults, and its year and ages differ from the 2017 owner figure. Losing public land would fall harder on gun owners than on other adults.",
+   "to": "About a third of gun owners said in 2017 that they hunt often or sometimes, and 38% called hunting a major reason they own a gun. A separate federal survey counted 14.4 million hunters aged 16 and older in the United States in 2022; that is a count of people, not a share of adults, and its year and ages differ from the 2017 owner figure. Losing public land would fall harder on gun owners than on U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. 'Other adults' here means adults other than gun owners, so the rename keeps the meaning and gives the comparison group one name. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "A survey showing gun owners more likely than non-owners to oppose card networks or banks tracking gun-store purchases.",
+   "to": "A survey showing gun owners more likely than U.S. adults who do not own a gun to oppose card networks or banks tracking gun-store purchases.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].would_confirm",
+   "action": "reword",
+   "from": "A survey showing gun owners more likely than non-owners to oppose official pressure on companies that serve gun-rights groups.",
+   "to": "A survey showing gun owners more likely than U.S. adults who do not own a gun to oppose official pressure on companies that serve gun-rights groups.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[11].would_confirm",
+   "action": "reword",
+   "from": "A survey showing gun owners more likely than non-owners to oppose selling or closing public land used for hunting.",
+   "to": "A survey showing gun owners more likely than U.S. adults who do not own a gun to oppose selling or closing public land used for hunting.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "No survey from 2022 or later was found that reports gun owners' and non-owners' support for universal background checks side by side.",
+   "to": "No survey from 2022 or later was found that reports support for universal background checks among gun owners and among U.S. adults who do not own a gun side by side.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Reworded around the name with the same meaning, and the 2022 date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "No survey from 2022 or later was found that reports both gun owners' and non-owners' support for red-flag laws.",
+   "to": "No survey from 2022 or later was found that reports support for red-flag laws among both gun owners and U.S. adults who do not own a gun.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Same meaning with the one name, and the 2022 date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "No survey was found that compares gun owners with non-owners on gun-free zones as such.",
+   "to": "No survey was found that compares gun owners with U.S. adults who do not own a gun on gun-free zones as such.",
+   "why": "Uses the one name the page gives the comparison group, U.S. adults who do not own a gun.",
+   "check": "From matches. Renaming only.",
+   "round": 2
   }
  ],
  "turned_down": [],

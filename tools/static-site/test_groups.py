@@ -593,6 +593,14 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(A.read_as('81% (61% same, 20% more)', '86% (67% same, 19% more)', 'U.S. adults'),
                          '81% (61% same, 20% more) against 86% of U.S. adults (67% same, 19% more)',
                          'a share with a note names whose share it is before the note, as the group\'s figure does')
+        self.assertEqual(A.read_as('79%', 'about two-thirds', 'U.S.-born adults'), '79% against about two-thirds of U.S.-born adults',
+                         'a share in words is a share of the comparison group, as a share in figures is')
+        self.assertEqual(A.read_as('$10,400', '$396,200', 'Homeowner families'), '$10,400 against $396,200 (homeowner families)',
+                         'a common word in brackets starts lower case')
+        self.assertEqual(A.more_than('U.S. adults who are not LGBTQ, or, where a source gives no figure for them, the group named beside each figure', 'Figures on this page compare the group with U.S. adults who are not LGBTQ. '
+                                     'Where a source reports only all U.S. adults, the comparison is all U.S. adults.'),
+                         'Where a source reports only all U.S. adults, the comparison is all U.S. adults.',
+                         'a sentence ending in a name in capitals ends there, and "U.S." ends none')
         self.assertEqual(A.read_as('56%', 'about 40% (16 points lower)', 'Religiously affiliated adults'),
                          '56% against about 40% of religiously affiliated adults (16 points lower)')
         self.assertEqual(A.read_as('284,101 unionized workers on strike', '5,577 nonunionized workers on strike', 'Nonunion workers'),
@@ -884,6 +892,23 @@ class TheAudit(unittest.TestCase):
                 fh.write(json.dumps({'type': 'started', 'key': 'k%d' % r, 'label': 'audit:r%d:b0' % r}) + '\n')
                 fh.write(json.dumps({'type': 'result', 'key': 'k%d' % r, 'result': {'verdicts': [{'key': 'riders', 'need_id': 9, 'fault': fault, 'why': why}]}}) + '\n')
         return run
+
+    def test_a_reason_that_repeats_the_readers_instructions_gives_way(self):
+        import types
+        from groups import apply as A
+        echo = 'A share in public jobs is a profile, like an age profile offered for a pension need, and shows nothing.'
+        v = {'unfit': True, 'fault': 'elsewhere', 'votes': ['elsewhere', 'elsewhere', 'none'],
+             'why': [echo, 'A share in public jobs shows nothing about bargaining.', 'It bears on it.']}
+        self.assertEqual(A.unfit_mark(v)['unfit_why'], 'A share in public jobs shows nothing about bargaining.')
+        alone = dict(v, why=[echo, echo, ''])
+        self.assertEqual(A.unfit_mark(alone)['unfit_why'], 'A share in public jobs is a profile, and shows nothing.',
+                         'where every reason repeats the example, the example is taken out')
+        tables = types.SimpleNamespace(pages=[{'key': 'n0', 'text': 'Members need bargaining rights.'}], edges=[
+            {'page': 'g', 'section': 'group_need', 'claim': 'n0', 'extra': IT.fmt_extra({'unfit': 'elsewhere', 'unfit_why': A.cell(A.cap(echo))})}])
+        found = {'research': {'needs': [{'need': 'Members need bargaining rights.'}]}}
+        self.assertEqual(A.mark_filed(tables, 'g', found, {'0': v}), 1)
+        self.assertEqual(IT.parse_extra(tables.edges[0]['extra'])['unfit_why'], 'A share in public jobs shows nothing about bargaining.')
+        self.assertEqual(A.mark_filed(tables, 'g', found, {'0': v}), 0, 'a reason anyone has written since is left alone')
 
     def test_a_tie_judged_again_keeps_what_the_first_readers_said(self):
         from groups import collect as C

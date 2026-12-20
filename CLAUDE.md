@@ -350,8 +350,9 @@ it: `review.js` has a reader list faults on a trial build and a second reader ke
 rewrite the research's words for each and a third reader try to break each rewrite, and `collect.py --page-text`,
 `--review` and `--edits` carry each step to the next (a second review of the page as edited gets a second round,
 `--edits --round 2`, kept after the first); `apply.py` applies `edits/<key>.json` to a copy of the research
-(an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, a
-group already filed takes none). A fault in the layout is fixed in `render_site.py` for every group instead.
+(an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, an
+unlink takes one wrong need off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
+takes none). A fault in the layout is fixed in `render_site.py` for every group instead.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a

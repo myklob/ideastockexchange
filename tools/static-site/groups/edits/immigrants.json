@@ -350,6 +350,151 @@
    "why": "The line called the two populations 'the foreign born' and 'the native born', names used nowhere else on the page. It now uses 'immigrants' and 'U.S.-born', and says once that the Bureau of Labor Statistics rates cover people 16 and older, as the second reader's check of the same release states. The numbers are unchanged.",
    "check": "The from text matches. All the numbers are kept (19.1%, 66.3%, 61.6%), and the names now match the rest of the page. The second reader's note on the same Bureau of Labor Statistics release (n4.e0) states the 16-and-older population, so saying it once is supported and more precise. The fault itself suggested this.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.record[4].predicts",
+   "action": "unlink",
+   "from": "2",
+   "to": "",
+   "why": "The suit was over keeping Temporary Protected Status for Venezuelans and Haitians. It has nothing to do with citizenship or with people brought to the U.S. as children, so the path-to-citizenship need (need 2) comes off its Fits line. The deportation and work-permission links stay.",
+   "check": "record[4].predicts is [0,2,4], so 2 is there. The suit was over keeping Temporary Protected Status for Venezuelans and Haitians (r4's corrected finding). It does not bear on a path to citizenship for people brought here as children. Needs 0 and 4 stay, as fault 2 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.record[1].predicts",
+   "action": "unlink",
+   "from": "2",
+   "to": "",
+   "why": "The 818,500 naturalizations in fiscal year 2024 were ordinary naturalizations and say nothing about people brought here as children without legal status, so need 2 comes off the Fits line. The second reader judged the revocation need a loose but defensible fit, so it stays.",
+   "check": "record[1].predicts is [2,11], so 2 is there. The 818,500 naturalizations in fiscal year 2024 (r1 confirmed) are ordinary naturalizations, and people brought here as children without status cannot naturalize that way, so the entry does not bear on need 2. Need 11 stays, which the second reader called defensible.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "A June 2025 Justice Department memo told Civil Division lawyers to pursue denaturalization in all cases the law and evidence allow. In fall 2025, 31% of naturalized citizens already worried that they or a family member could be detained or deported, up from 12% in 2023.",
+   "to": "A June 2025 Justice Department memo told Civil Division lawyers to pursue denaturalization in all cases the law and evidence allow.",
+   "why": "The second sentence offered the detention-or-deportation worry as an early sign of fear about revocation, but the page had just said that worry does not show revocation is what moves naturalized citizens. The memo alone carries the reasoning.",
+   "check": "The from text matches exactly. The dropped sentence offered the 31% detention-or-deportation worry as reasoning for a revocation need, and the page had just said that worry does not show the need. The fault's recast would add 'the survey did not ask about losing citizenship', which no confirmed note states, so dropping the sentence is the safe fix. The memo sentence is backed by n11.e0 (confirmed, June 11, 2025 memo) and stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7,
+    14
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S.-born adults. Where a source covers only Latinos, the comparison is U.S.-born Latinos. Where it covers only voters, the comparison is registered voters or U.S. adults overall.",
+   "to": "U.S.-born adults. Where a source covers only Latinos, the comparison is U.S.-born Latinos. Where it covers only voters, the comparison is U.S.-born voters or U.S. adults overall. Where it covers only parents, the comparison is U.S.-born parents.",
+   "why": "No line on the page uses registered voters. The education need compares with U.S.-born voters and the birthright need with U.S. adults overall, and the parents need's tie compares with U.S.-born parents, which nothing named before. Only the record section's sentences change. The heading line is already fixed.",
+   "check": "The from text matches exactly. 'Registered voters' described the immigrant voters in n2.e1, not any comparison the page makes. The education need compares with U.S.-born voters (n6.e0) and the birthright argument with U.S. adults overall (a2), so the voter sentence is now accurate, as faults 7 and 14 ask. Fault 14 also names the parents tie's U.S.-born parents comparison as unnamed. The added sentence describes that comparison without claiming a figure exists. The first sentence, which feeds the heading, is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[0].story",
+   "action": "reword",
+   "from": "Many immigrants hold that moving to the U.S. gave them and their children better chances in school and at work than their birth country offered.",
+   "to": "Many immigrants hold that moving to the U.S. gave them or their children better educational opportunities than their birth country offered.",
+   "why": "The only evidence, the 74% figure, covers educational opportunities for immigrants or their children, so the unsupported 'at work' half is dropped and the wording follows the survey's own terms.",
+   "check": "The from text matches exactly. The only evidence, s0 (confirmed), is 74% saying educational opportunities for themselves or their children were better because they moved, asked as a comparison with the birth country. 'Them or their children' and 'educational opportunities' follow the source's own words and are narrower than the old 'and', and the unsupported 'at work' is gone.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Children born in the U.S. are citizens by birth, whatever their parents' immigration status.",
+   "to": "Children born in the U.S. should remain citizens by birth, whatever their parents' immigration status.",
+   "why": "As written it read as the site stating a contested point of law. The evidence shows a position (disapproving of efforts to end birthright citizenship), so the argument is now worded as one.",
+   "check": "The from text matches exactly. The new words match the fix fault 11 asked for. The argument is now a position, which is what the evidence shows: 69% of immigrant voters disapproved of efforts to end birthright citizenship. It no longer reads as the site stating a contested point of law, and it stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults overall, of whom a smaller majority (56%) disapproved of efforts to end birthright citizenship in February 2025.",
+   "to": "U.S. adults overall.",
+   "why": "The 56% and February 2025 date already appear in the What shows it line directly above.",
+   "check": "The from text matches exactly. The 56% and the February 2025 date are already in the What shows it line directly above, so nothing is lost. The shorter words are the ones fault 21 asked for.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "U.S.-born Latinos, more of whom backed deportation in all cases in October 2025.",
+   "to": "U.S.-born Latinos.",
+   "why": "The finding directly above already says more U.S.-born Latinos backed deportation in all cases in October 2025.",
+   "check": "The from text matches exactly. The finding directly above already gives 17% of U.S.-born Latinos against 7% of Latino immigrants for deportation in all cases in October 2025. The shorter words are the ones fault 21 asked for.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].scenario",
+   "action": "reword",
+   "from": "If the 2025 budget law takes effect as scheduled, refugees and asylees without green cards lose Medicaid from October 1, 2026, subsidized Marketplace coverage from January 1, 2027 and Medicare by January 4, 2027.",
+   "to": "Under the 2025 budget law, refugees and asylees without green cards were scheduled to lose Medicaid from October 1, 2026, and if the law's later cuts take effect as scheduled, they also lose subsidized Marketplace coverage from January 1, 2027 and Medicare by January 4, 2027.",
+   "why": "October 1, 2026 has passed, so it cannot be a future condition. The new wording reads correctly now without claiming what happened on that date, and it keeps every date.",
+   "check": "The from text matches exactly. Every date is kept. The second reader's note on n10.e1 backs Medicaid from October 1, 2026 and subsidized Marketplace coverage from January 1, 2027, and the corrected finding backs the loss of Medicare no later than January 4, 2027. The new wording reads correctly after October 1, 2026 without saying what happened that day, close to fault 20's own suggested words, and the condition still governs the later dates.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "No national U.S.-born figure for limited English proficiency was found to set beside the immigrant figure.",
+   "to": "No national figure for limited English proficiency among U.S.-born adults was found.",
+   "why": "'The immigrant figure' pointed to a limited-English figure the page never shows, so the sentence did not stand on its own.",
+   "check": "The from text matches exactly. The new words are the ones fault 23 asked for. They drop the reference to an immigrant figure that the page never shows and still say exactly what was not found.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[6].against[2].point",
+   "action": "reword",
+   "from": "No national U.S.-born figure for limited English proficiency was found to set beside the immigrant figure.",
+   "to": "No national figure for limited English proficiency among U.S.-born adults was found to set beside the 47% of immigrant adults with limited English proficiency in KFF's 2023 survey.",
+   "why": "This is the same sentence with the same unnamed 'immigrant figure'. It now names the figure from the confirmed finding n6.e2, so it stands on its own.",
+   "check": "The from text matches exactly. This is the same sentence with the same unnamed 'immigrant figure', so it is the fault 23 problem. The new words name the figure from n6.e2, which is confirmed: 47% of immigrant adults, and the second reader's note places it in KFF's 2023 survey. The number and source are unchanged, and the sentence stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is strong for a group of this size. Two large probability surveys asked immigrants themselves: the 2023 KFF/Los Angeles Times Survey of Immigrants (3,358 adults) and the fall 2025 KFF/New York Times survey (1,805 adults). Pew Research Center surveys set immigrants beside U.S.-born adults, and federal agencies publish counts. There are limits. The likely undocumented sample in fall 2025 was small (151 people, plus or minus 10 points). Many immigrant-to-U.S.-born comparisons come from 2023, before the 2025 enforcement expansion. Some comparisons cover only Latinos.",
+   "to": "The record is strong for a group of this size. Two large probability surveys asked immigrants themselves: the 2023 KFF/Los Angeles Times Survey of Immigrants (3,358 adults) and the fall 2025 KFF/New York Times survey (1,805 adults). Pew Research Center surveys set immigrants beside U.S.-born adults, and federal agencies publish counts. There are limits. The likely undocumented group in the fall 2025 survey was small (151 people), so figures for that group could be off by up to 10 percentage points either way. Many immigrant-to-U.S.-born comparisons come from 2023, before the 2025 enforcement expansion. Some comparisons cover only Latinos.",
+   "why": "'Plus or minus 10 points' was survey jargon and did not say what it applied to. The new wording says in plain words that the group's figures, not the head count, carry the uncertainty.",
+   "check": "The from text matches exactly, and the plain-words aim is right. But 'about 10 percentage points' adds a hedge to the number. It also misstates what plus or minus 10 means: it reads as if a typical error were 10 points, when 10 is the outer range. 'Up to 10 percentage points either way', the wording fault 24 proposed, keeps the number as the research gives it.",
+   "round": 2
   }
  ],
  "turned_down": [],

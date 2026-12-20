@@ -291,6 +291,318 @@
    "why": "Same report, so it gets one name on every line. The finding itself still says 'in 2022' for the income figure.",
    "check": "The from text matches sp1's evidence year. The finding keeps 'in 2022', so the data year is not lost, and all three uses on the page now read 'America's Rental Housing 2024'.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of renters than of homeowners would feel negative about a new apartment complex built in their neighborhood.",
+   "to": "A smaller share of renters than of homeowners who had moved in the past year or planned to move in the next year would feel negative about a new apartment complex built in their neighborhood.",
+   "why": "The survey reached only homeowners who had recently moved or planned to move. The tie now names the same owners as its Measured line and Story 4.",
+   "check": "The from text matches exactly. The new tie uses the comparison group's own words, which the corrected s3/a2 items back ('the only owners in it were recent or planned movers'). It is narrower, keeps the 'A smaller share of X than of Y' form, and fixes fault 0.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[0].finding",
+   "action": "reword",
+   "from": "In a May and June 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex in their neighborhood, against 40% of homeowners.",
+   "to": "In a May and June 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex in their neighborhood, against 40% of homeowners who had moved in the past year or planned to move in the next year, the only owners the survey reached.",
+   "why": "The tie's main finding made the same mistake and talked about homeowners in general. The new wording follows the second reader's corrected finding for the same survey.",
+   "check": "The from text matches. The new wording follows the corrected s3/a2 finding and the n3.a1 note on how the survey was fielded (only movers, planned movers or renters). It is narrower, and it brings the tie's main finding in line with the fault 0 fix.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[1].finding",
+   "action": "reword",
+   "from": "In the same 2023 Redfin survey, 80% of renters supported policies that promote building more housing, against 74% of homeowners.",
+   "to": "In the same 2023 Redfin survey, 80% of renters supported policies that promote building more housing, against 74% of homeowners who had moved in the past year or planned to move in the next year.",
+   "why": "Same survey, so the same limit on its owners applies. The finding's comparison_group already says so.",
+   "check": "The from text matches. It is the same survey, and n3.a1 confirms it reached only owners who had moved or planned to move. The comparison_group already says so. The edit is narrower, keeps 80% and 74%, and keeps the finding under the need 3 tie consistent with the fault 0 fix.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Homeowners, 45% of whom opposed Proposition 33.",
+   "to": "California homeowners who are likely voters, 45% of whom opposed Proposition 33 in the August 2024 Berkeley IGS poll.",
+   "why": "The 45% comes from one poll of California likely voters, not from homeowners everywhere. The poll is named so the line stands on its own.",
+   "check": "The from text matches. n2.e0 confirms 45% 'no' among homeowners, and the argument's own finding calls it an 'August 2024 Berkeley IGS poll' of California likely voters, so the added population and date are both stated there. The edit narrows the claim to California and fixes fault 3.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "No group was found on record rejecting it; a minority of renters themselves, 39% in the Federal Reserve's 2024 survey, say they prefer renting.",
+   "to": "Renters who prefer renting to owning, 39% of renters in the Federal Reserve's report Economic Well-Being of U.S. Households in 2024.",
+   "why": "Drops the clause that the second half contradicted and names the Federal Reserve report the 39% comes from (needs[4].against[0]; the second reader confirmed 39% for 2024). The story's own wording is left as it is.",
+   "check": "The from text matches. It drops the clause that contradicted itself and names the report the 39% comes from. n4.a0 confirms 39% for 2024 ('More than one-third of renters preferred to rent than to own'), and the report name comes from that item's source title. The story's wording is untouched, as the second reader said it should be. This fixes fault 5.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "Harvard's Joint Center for Housing Studies reported that 32% of renters, 14.6 million households, had incomes below $30,000 in 2022.",
+   "to": "Harvard's Joint Center for Housing Studies reported that 32% of renters, 14.6 million households, had incomes below $30,000 in 2022, and that in 2022 about 8.5 million renter households made at least $100,000 a year.",
+   "why": "The second half of the division had nothing under it. The second reader found the 8.5 million figure on page 13 of the same report: 'In 2022, about 8.5 million renter households made at least $100,000 per year'.",
+   "check": "The from text matches. The sp1 note confirms page 13 of the same JCHS report: 'In 2022, about 8.5 million renter households made at least $100,000 per year.' The added half now supports the second half of the division, so fault 12 is fixed. All numbers are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.splits[3].evidence.finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 44.4% of millennial and Gen Z renters felt a sense of belonging in their neighborhood, against 52.5% of baby boomer renters aged up to 65.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 44.4% of millennial and Gen Z renters felt a sense of belonging in their neighborhood, against 52.5% of baby boomer renters, who in that survey were aged 60 to 65.",
+   "why": "The survey stopped at age 65, so its baby boomers were only those aged 60 to 65, as the second reader and the comparison group say.",
+   "check": "The from text matches. The sp3 note says the survey covered only ages 18 to 65, so its baby boomers were aged 60 to 65, which is also what the comparison_group says. 'That survey' points to the survey named in the same sentence. The edit is narrower and fixes fault 13.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "27.7% of renters",
+   "to": "27.7% of renters aged 18 to 65",
+   "why": "The Redfin/Ipsos survey covered only adults aged 18 to 65, so the Measured line now says so.",
+   "check": "The from text matches. The n9.e0 note confirms the survey covered ages 18 to 65. This is the Measured line quoted in fault 14.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[9].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners aged 18 to 65",
+   "why": "Same age limit, on the comparison side.",
+   "check": "The from text matches. The age limit comes from the n9.e0 note, and the comparison group still names only who it is, with no sample size or income. The page will read '25.7% of homeowners aged 18 to 65'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[9].evidence[0].finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 27.7% of renters ranked health care among their top three issues in choosing a president, against 25.7% of homeowners.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 27.7% of renters ranked health care among their top three issues in choosing a president, against 25.7% of homeowners.",
+   "why": "The finding behind the Measured line gets the same age limit.",
+   "check": "The from text matches. The age range comes from the n9.e0 note. The edit is narrower and keeps the finding consistent with its Measured line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "39.5% of renters",
+   "to": "39.5% of renters aged 18 to 65",
+   "why": "Same Redfin/Ipsos survey of adults aged 18 to 65.",
+   "check": "The from text matches. The n8.e0 note confirms the sample was aged 18 to 65.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[8].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners aged 18 to 65",
+   "why": "Same age limit, on the comparison side.",
+   "check": "The from text matches. The age limit comes from the n8.e0 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[8].evidence[0].finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 39.5% of renters ranked inflation among their top three issues in choosing a president, against 42.2% of homeowners.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 39.5% of renters ranked inflation among their top three issues in choosing a president, against 42.2% of homeowners.",
+   "why": "The finding behind the Measured line gets the same age limit.",
+   "check": "The from text matches. The age range comes from the n8.e0 note, and the figures are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "23.5% of renters",
+   "to": "23.5% of renters aged 18 to 65",
+   "why": "Same Redfin/Ipsos survey of adults aged 18 to 65.",
+   "check": "The from text matches. The n10.e0 note confirms ages 18 to 65.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners aged 18 to 65",
+   "why": "Same age limit, on the comparison side.",
+   "check": "The from text matches. The age limit comes from the n10.e0 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].evidence[0].finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 23.5% of renters ranked crime and safety among their top three issues in choosing a president, against 24.3% of homeowners.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 23.5% of renters ranked crime and safety among their top three issues in choosing a president, against 24.3% of homeowners.",
+   "why": "The finding behind the Measured line gets the same age limit.",
+   "check": "The from text matches. The age range comes from the n10.e0 note, and the figures are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "46.7% of renters",
+   "to": "46.7% of renters aged 18 to 65",
+   "why": "The belonging figure comes from the same Redfin/Ipsos survey of adults aged 18 to 65 (verdict n11.e0).",
+   "check": "The from text matches. The n11.e0 note gives 894 renters and 805 homeowners aged 18 to 65. Fault 14 names the belonging need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners aged 18 to 65",
+   "why": "Same age limit, on the comparison side.",
+   "check": "The from text matches. The age limit comes from the n11.e0 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].evidence[0].finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 46.7% of renters said they feel a sense of belonging in their neighborhood, against 63.6% of homeowners.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 46.7% of renters said they feel a sense of belonging in their neighborhood, against 63.6% of homeowners.",
+   "why": "The finding behind the Measured line gets the same age limit.",
+   "check": "The from text matches. The age range comes from the n11.e0 note, and the figures are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In a September 2024 Ipsos survey for Redfin, 31.6% of renters ranked housing affordability among their top three issues in choosing a president, against 17.1% of homeowners.",
+   "to": "In a September 2024 Ipsos survey for Redfin of adults aged 18 to 65, 31.6% of renters ranked housing affordability among their top three issues in choosing a president, against 17.1% of homeowners.",
+   "why": "The housing-affordability argument rests on the same survey of adults aged 18 to 65 (verdict a0).",
+   "check": "The from text matches. The a0 note confirms the September 2024 Ipsos survey of adults aged 18 to 65. This finding appears on the page under the argument, and fault 14 names the housing-affordability argument.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Homeowners, 17.1% of whom ranked it in their top three.",
+   "to": "Homeowners aged 18 to 65, 17.1% of whom ranked housing affordability among their top three issues in choosing a president.",
+   "why": "The line covered only homeowners aged 18 to 65. It now also names the issue instead of saying 'it', so the line stands on its own.",
+   "check": "The from text matches. The age limit and the 17.1% come from a0. Replacing 'it' with the issue's name lets the rewritten line stand on its own, as the rules require of new text. The edit is narrower and fixes fault 14 for the argument.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[11].evidence[0].question",
+   "action": "reword",
+   "from": "Agree or disagree: I feel a sense of belonging in my neighborhood",
+   "to": "Share who strongly or slightly agree with “I feel a sense of belonging in my neighborhood”",
+   "why": "The measure now says which answer the 46.7% and 63.6% count (strongly or slightly agree, per verdict n11.e0) and no longer has two colons in a row.",
+   "check": "The from text matches. The n11.e0 note says the figures count 'strongly or slightly agree with I feel a sense of belonging in my neighborhood'. The new measure says what the 46.7% and 63.6% count and removes the double colon, which fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Renters are U.S. adults and households who pay rent to live in a home someone else owns, whether an apartment, a house or a mobile home. Most renters belong to no organisation, though some join local tenant unions, five of which formed a national federation in 2024. Renters differ from homeowners, who own the home they live in, and from adults who live rent-free with family or have no home at all. Renters are not all low-income: about 8.5 million renter households earned $100,000 or more in 2022.",
+   "to": "Renters are U.S. adults and households who pay rent to live in a home someone else owns, whether an apartment, a house or a mobile home. Renters differ from homeowners, who own the home they live in, and from adults who live rent-free with family or have no home at all.",
+   "why": "The opening paragraph repeated the federation, which How they are organised gives in full right below it, and the 8.5 million figure, which Divisions gives. Both stay where they are said in full.",
+   "check": "The from text matches. It drops only the two sentences fault 19 names. The federation is still given in full under How they are organised (with 'Mostly unorganised'), and the 8.5 million figure stays under Divisions, where edit 5 now supports it. Nothing is lost from the page.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Most of the record is federal statistics on renters' costs, wealth and moves, plus general-population surveys broken out by tenure: Redfin's online samples run by Ipsos and Qualtrics (adults 18 to 65), a Berkeley IGS poll of California likely voters, a Bipartisan Policy Center poll, and a Gallup poll with only 241 renters. Tenant unions and the National Low Income Housing Coalition speak for their members and causes, not for all renters. No national survey splitting renters from homeowners on rent control, vouchers or eviction law could be opened, so those needs rest partly on California data and on organisations' platforms.",
+   "to": "Most of the record is federal statistics on renters' costs, wealth and moves, plus general-population surveys broken out by tenure: Redfin's online samples run by Ipsos and Qualtrics (adults 18 to 65), a Berkeley IGS poll of California likely voters, a Bipartisan Policy Center poll, and a Gallup poll with only 241 renters. Tenant unions and the National Low Income Housing Coalition speak for their members and causes, not for all renters. No national survey splitting renters from homeowners on rent control, vouchers or eviction law could be opened, so the need for limits on rent increases rests partly on a California poll and on a tenant federation's stated aim, the need for lasting rental assistance on an advocacy group's account of a budget request, and the need for protection from eviction on a national poll about confidence in paying the next rent.",
+   "why": "The eviction need rests on a national Bipartisan Policy Center poll, which is neither California data nor an organisation's platform. The sentence now says which source each of the three needs rests on.",
+   "check": "The from text matches. Each source is now described correctly. Rent limits rest on the California Berkeley IGS poll and the Tenant Union Federation's aim (r2: 'aims to win federal rent regulation'). Rental assistance rests on NLIHC's account of the FY26 request. Eviction rests on the national BPC poll about confidence in paying the next rent (n1.e0). 'Partly' carries over to every clause, so the other sources are not denied. This fixes fault 21 without broadening anything.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[1].evidence[0].source_title",
+   "action": "reword",
+   "from": "Housing affordability poll (Bipartisan Policy Center, National Housing Conference and Morning Consult)",
+   "to": "Housing affordability poll with the National Housing Conference and Morning Consult",
+   "why": "The publisher, Bipartisan Policy Center, already starts the citation, so the title no longer repeats it inside brackets.",
+   "check": "The from text matches needs[1].evidence[0].source_title. The Bipartisan Policy Center stays as the publisher, and the National Housing Conference and Morning Consult names are kept. The citation no longer names the publisher twice or runs two sets of brackets, which fixes fault 24.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[0].evidence[1].source_title",
+   "action": "reword",
+   "from": "Housing affordability poll (Bipartisan Policy Center, National Housing Conference and Morning Consult)",
+   "to": "Housing affordability poll with the National Housing Conference and Morning Consult",
+   "why": "The same title, with the same repeated publisher, on another finding from the same poll.",
+   "check": "The from text matches needs[0].evidence[1].source_title. It is the same typed title, with the same repeated publisher, from the same poll. The fix is identical to edit 24 and drops no name.",
+   "round": 2
   }
  ],
  "turned_down": [],

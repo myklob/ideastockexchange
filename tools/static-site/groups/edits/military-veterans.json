@@ -545,6 +545,162 @@
    "why": "Names what 'this question' pointed at (confidence in President Biden's ability to use military force wisely), so the objection stands on its own and is no longer held back.",
    "check": "The 'from' matches the tie objection, which this edit may reword. Naming the question in place of 'this question' adds no claim and passes the standalone check, so the objection is no longer held back.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Most veterans who served before 9/11, of whom only 27% said in 2019 that the government gave them too little help.",
+   "to": "Post-9/11 veterans who did not say in Pew's 2019 survey that the government had given them less help than it should have.",
+   "why": "Pre-9/11 veterans rated the help they themselves got, so they do not reject the post-9/11 veterans' account. The people who do not hold the story are the post-9/11 veterans who did not say it. The 27% stays only in What shows it. The research gives no share for 'about the right amount', so no figure is added.",
+   "check": "The 'from' text matches. The new line names people who answered the same question about their own help, and it adds no figure: Pew's share for 'about the right amount' is not in the research. Fixes fault 4.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "VA's recent patients in VA's own surveys, which gave VA health care a trust score of 93.4% in early 2026.",
+   "to": "The 46% of veterans who said in Pew's 2019 survey that the VA was doing an excellent or good job meeting veterans' needs.",
+   "why": "The new line names the people in the same 2019 Pew survey who reject the story. The old line used a 2026 VA trust score that differs in year, population and measure.",
+   "check": "The 'from' text matches. The confirmed finding supports the 46% figure, the 2019 Pew survey and the wording 'excellent or good job meeting veterans' needs'. This is the fault's own fix. The 2026 trust score is not lost because it stays under needs[7].against[1].",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "About 15% of those polled disagreed; no reading for non-veterans was published, and the sponsor backs Democratic candidates.",
+   "to": "About 15% of those polled by Change Research for Common Defense in September 2026, troops and family members included, disagreed that veterans and military families are being left behind by politicians and society.",
+   "why": "Who rejects it now names only people. The two notes about the source are removed from this line. They are not moved into the finding because the confirmed source does not state them. The sponsor's politics is already shown under How they are organised, and the finding already says the figure covers all respondents, not veterans alone.",
+   "check": "The 'from' text matches. Dropping the two notes about the source is right: the finding does not state them, and the sponsor's politics already appears under How they are organised. One problem in the wording: because 'troops and family members included' sits between commas, 'All respondents ... who disagreed' can be read as '15% of the respondents who disagreed'. Rewritten as a sentence in the same form as the 'Who rejects it' line of the discipline story, it cannot be misread.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[1].story",
+   "action": "reword",
+   "from": "Many military veterans held in 2019 that service makes people more disciplined and more patriotic than those who have not served.",
+   "to": "Many military veterans held in 2019 that people who have served are more disciplined and more patriotic than those who have not.",
+   "why": "Pew asked only whether 'disciplined' and 'patriotic' better describe those who served. It did not ask whether service causes those traits, so the claim that service 'makes' people that way is removed.",
+   "check": "The 'from' text matches. The new wording drops the causal 'makes' and says only what Pew's question and quote support: that veterans see those who served as more disciplined and more patriotic. Same as the fault's fix.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Officers and enlisted veterans differ on how well service prepared them for civilian work: in 2019, 78% of former commissioned officers called it useful, against 54% of former enlisted personnel.",
+   "to": "Former commissioned officers and former enlisted personnel differ on how well service prepared them for civilian work: in 2019, 78% of former commissioned officers called it useful, against 59% of former noncommissioned officers and 54% of other former enlisted personnel.",
+   "why": "Noncommissioned officers are also enlisted. The line now gives both of Pew's enlisted figures, so 'enlisted' names one group throughout.",
+   "check": "The 'from' text matches. The 59% and 54% figures and the subgroups come from the confirmed finding. But 'Former officers' now sits beside 'noncommissioned officers' in the same sentence, so 'officers' could seem to include NCOs, the same double meaning the edit removes for 'enlisted'. Naming commissioned officers fixes that.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.conclusions[1].evidence.finding",
+   "action": "reword",
+   "from": "In the 2024 network exit poll, 65% of voters who had served in the military voted for Donald Trump, against 48% of voters who had not served.",
+   "to": "In the 2024 network exit poll, 65% of voters who had served in the military voted for Donald Trump, while voters who had not served gave Trump 48% and Kamala Harris 50%.",
+   "why": "The line now shows that the comparison group leaned the other way, using the 50% Harris share the exit-poll quote already gives.",
+   "check": "The 'from' text matches. The exit-poll quote and the c1 note both give non-veterans 48% Trump and 50% Harris, so the line now shows the comparison group leaning the other way. All numbers are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2019 surveys, roughly eight in 10 veterans said they would advise a young person close to them to join the military, against 45% of all adults.",
+   "to": "In Pew's 2019 surveys, roughly eight in 10 veterans said they would advise a young person close to them to join the military, against 45% of all adults, while 50% of all adults said they would not.",
+   "why": "The line now shows that all adults leaned the other way, using the 50% 'would not' share in Pew's quote.",
+   "check": "The 'from' text matches. Pew's quote and the c3 note both state '50% say they would not', so the line now shows all adults leaning the other way.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "The Biden administration did a poor job handling the U.S. withdrawal from Afghanistan in 2021.",
+   "to": "",
+   "why": "47% of non-veterans also said 'poor job', and the research has no figure showing the rest of them leaning the other way. The fix's fallback is to move the row out of the section. The same Pew finding stays as evidence under the need for a commander in chief veterans trust.",
+   "check": "The 'from' text matches conclusions[2]. The research has no share of non-veterans rating the withdrawal fair, good or excellent, and a figure worked out from the 47% would be a number the source does not give. So no narrower true wording can show the comparison group leaning the other way, and the fault's fallback is to move the row out. The same Pew finding stays as evidence under needs[5], so nothing is lost. A drop only marks the row, so the indices in edit 6 still hold.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[10].scenario",
+   "action": "reword",
+   "from": "If Russia or China attacks or threatens a U.S. partner such as Ukraine or Taiwan within the next five years.",
+   "to": "If China attacks or blockades Taiwan, or Russia attacks a NATO member, within the next five years.",
+   "why": "Russia has been attacking Ukraine since 2022, so that condition is already met. The new scenario names a change that has not happened yet.",
+   "check": "The 'from' text matches. This is the fault's first suggested fix. It names changes that have not yet happened, so the row fits Likely Needs, If Things Change. It keeps Taiwan, which the need names. As a hypothetical, it asserts no fact the evidence would have to support. The other suggestion, 'U.S. aid to Ukraine ends', could already be partly true and would bring back the same fault.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[7].would_confirm",
+   "action": "reword",
+   "from": "A poll showing more veterans than non-veterans oppose further VA staff cuts, or VA wait times rising as staff numbers fall.",
+   "to": "A poll showing more veterans than non-veterans oppose further VA staff cuts.",
+   "why": "Rising wait times would show harm from the scenario. They would not show that the need moves veterans more than non-veterans, so only the comparative test is kept.",
+   "check": "The 'from' text matches. Rising wait times could not show that the need moves veterans more than non-veterans, so dropping that option fixes fault 13. Nothing is lost: the reasoning line already links care delays to staff vacancies, and not_found[5] records that no wait-time figures were found.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[1].need",
+   "action": "reword",
+   "from": "Military veterans, nearly half of whom owned a gun in 2015, need the legal freedom to keep firearms for their own protection.",
+   "to": "Military veterans need the legal freedom to keep firearms for their own protection.",
+   "why": "The figure repeats the 44.9% on the Measured line and copies a dated figure into the need's name wherever the name appears. The figure stays on the Measured line.",
+   "check": "The 'from' text matches. Removing the dated figure is the fault's own fix. The 44.9% stays on the Measured line, and the need's meaning is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "No Pew survey since 2019 that repeats its full comparison of veterans and the public was found; Pew's 2023 and 2024 pieces report only population figures and vote intention.",
+   "to": "No Pew survey since 2019 that repeats its full comparison of veterans and the public was found; Pew's 2023 and 2024 pieces report only population figures, party identification and vote intention.",
+   "why": "The race division cites Pew's 2024 party-identification analysis, which the old line contradicted.",
+   "check": "The 'from' text matches. The sp1 verdict confirms that Pew's 2024 pieces include an analysis of party identification, so adding 'party identification' removes the contradiction with the race division.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Democrats, about four in 10 of whom see military experience as a desirable qualification, and adults under 30, of whom 39% say service makes them more likely to back a candidate.",
+   "to": "Adults under 30, 39% of whom say a candidate's military background makes the candidate more likely to earn their vote, and Democrats, about four in 10 of whom, in Gallup's words, see military experience as a desirable qualification for candidates for office.",
+   "why": "The under-30 figure now uses the same measure as What shows it. Gallup's party figure is worded differently, and Gallup does not say it comes from the vote question, so the line marks that wording as Gallup's own and does not claim it is the same measure.",
+   "check": "The 'from' text matches. The under-30 figure now uses the same wording as What shows it, and the second reader judged the original wording already meant that measure. The Democrats' figure keeps Gallup's own wording, 'desirable qualification for candidates for office' (n2.a0 corrected item and quote), and the line does not claim it is the same measure. That is the honest fix, since nothing says which question it comes from. 'As Gallup words that figure' reads awkwardly to a general reader, so the corrected text says 'in Gallup's words'.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -553,6 +709,11 @@
    "fault_id": 11,
    "reason": "The heading line 'Compared with U.S. adults who have not served, or all U.S. adults where a source gives only totals.' comes from the group's entry in the wave list (its 'compare' field in tools/static-site/groups/wave_c.json), not from the research, so no research or verdict edit can reach it. The research's own comparison note already says that where a source reports only all adults or all registered voters, the comparison names that group, and that sentence is shown under How well the record speaks for all of them. The heading must be changed in the wave entry at filing.",
    "round": 1
+  },
+  {
+   "fault_id": 10,
+   "reason": "Fixed only in part. The Iran row still gives only the 45% of all registered voters who supported the action. The research has no share of registered voters who opposed it, so the comparison group's leaning the other way cannot be shown in words. The section's note is site layout, not research wording.",
+   "round": 2
   }
  ]
 }

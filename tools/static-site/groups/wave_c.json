@@ -105,12 +105,9 @@
    "name": "Immigrants living in the U.S.",
    "stem": "immigrants",
    "aka": "foreign-born U.S. residents, immigrant adults",
-   "also": [
-    "foreign-born U.S. residents",
-    "immigrant adults"
-   ],
+   "also": ["foreign-born U.S. residents"],
    "comparison": "U.S.-born adults",
-   "compare": "U.S.-born adults, or all U.S. adults where a source gives only totals",
+   "compare": "U.S.-born adults, or, where a source gives no figure for them, the group named beside each figure",
    "brief": "Separate naturalised citizens, lawful permanent residents and other lawful immigrants, and immigrants without legal status, and say which each finding is about. Find what moves immigrants more than U.S.-born adults: legal status and paths to citizenship, family reunification and visa backlogs, work authorization, safety from deportation and the 2025 enforcement expansion, discrimination, health insurance access, English and schools. Use the KFF/Los Angeles Times Survey of Immigrants (2023) and its 2025 follow-ups, Pew, and Migration Policy Institute data, with figures set against U.S.-born adults. Find the record: naturalisation counts, immigrant voters in 2024, remittances, labor force participation. Find documented splits: by status, origin region, years in the U.S., and naturalised voters' views of border enforcement.",
    "leads": "KFF/Los Angeles Times Survey of Immigrants (2023) and KFF 2025 immigrant surveys, Pew Research Center immigrant data (2024, 2025), Migration Policy Institute data hub, DHS Yearbook of Immigration Statistics, Census ACS foreign-born tables, BLS 'Foreign-Born Workers' release (2025), AP VoteCast 2024 naturalised voters"
   },
@@ -124,7 +121,7 @@
     "renter households"
    ],
    "comparison": "Homeowners",
-   "compare": "Homeowners, or all U.S. adults where a source gives only totals",
+   "compare": "Homeowners, or, where a source gives no figure for them, the group named beside each figure",
    "brief": "Find what moves people who rent their homes more than homeowners: rent costs and rent burden, eviction and tenant protections, rent control and rent stabilisation, building more housing and zoning reform, the path to owning a home, housing vouchers. Use Pew's housing surveys (2024, 2025), the Harvard Joint Center for Housing Studies 'America's Rental Housing' (2024, 2026), Census Household Pulse and American Housing Survey, with figures set against homeowners. Find the record: rent-control ballot measures (California 2018, 2020, 2024; St. Paul 2021), tenant unions and rent strikes, eviction filings (Eviction Lab), renter turnout. Find documented splits: young renters against older renters, renters who want more building nearby against those who fear displacement, income.",
    "leads": "Pew Research Center 'Americans' views of housing affordability' (2024) and housing reports (2025), Harvard JCHS 'America's Rental Housing' (2024) and State of the Nation's Housing (2025), Census Household Pulse Survey, American Housing Survey, Eviction Lab (Princeton), Ballotpedia on rent control measures, NMHC renter preferences survey"
   }

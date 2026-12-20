@@ -362,6 +362,222 @@
    "why": "Names the figure the sentence was pointing at, so it stands on its own page. Every figure and the source are kept.",
    "check": "The words match. 'This figure' now names what it pointed at: PRRI's 2026 figure of 85% on racial discrimination in elections, for Black Protestants (n2.e0). The source, the figure and the reasoning stay as they were, and the new text passes the site's stand-alone check.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "verdicts.items[27].group_reading",
+   "action": "reword",
+   "from": "32%",
+   "to": "32% every day or almost every day",
+   "why": "Names the answer the 32% counts, so the Measured line reads 'Every day or almost every day: 32% against 10% of White adults'.",
+   "check": "The from-text matches verdicts.items[27] (n7.e0, a corrected item, so its readings are what the page shows). The corrected finding and quote give 'every day or almost every day' for both 32% and 10%. Run through read_as, the line becomes 'Every day or almost every day: 32% against 10% of White adults', which fixes this part of fault 1.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "verdicts.items[27].comparison_reading",
+   "action": "reword",
+   "from": "10%",
+   "to": "10% every day or almost every day",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 0 so both readings share one answer and the renderer states it once. The corrected finding supports the 10% as the same answer for White adults.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "58%",
+   "to": "58% jobs and unemployment",
+   "why": "Names the issue the 58% counts, so the line reads 'Jobs and unemployment: 58% against 40% of U.S. adults'.",
+   "check": "The from-text matches needs[5].evidence[0] (n5.e0, confirmed). The finding and note give 58% against 40% for rating jobs and unemployment a critical issue. The line renders as 'Jobs and unemployment: 58% against 40% of U.S. adults', which fixes this part of fault 1.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "40%",
+   "to": "40% jobs and unemployment",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 2, and the note gives 40% of Americans citing jobs and unemployment.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "82%",
+   "to": "82% not gone far enough",
+   "why": "Names the answer the 82% counts, so the line reads 'Not gone far enough: 82% against 43% of U.S. adults'.",
+   "check": "The from-text matches needs[1].evidence[0] (n1.e0, confirmed). The finding and note give 'not gone far enough' at 82% for Black adults and 43% for all adults. The line renders as 'Not gone far enough: 82% against 43% of U.S. adults'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[1].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "43%",
+   "to": "43% not gone far enough",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 4, and the note puts all adults at 43% on the same answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "47%",
+   "to": "47% approve",
+   "why": "Names the answer the 47% counts, so the line reads 'Approve: 47% against 29% of White adults'.",
+   "check": "The from-text matches needs[8].evidence[0] (n8.e0, confirmed: 47% of Black adults approve against 29% of White adults). The line renders as 'Approve: 47% against 29% of White adults'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "29%",
+   "to": "29% approve",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 6, and the note confirms that 29% of White adults approve.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "79% of Black Protestants",
+   "to": "79% of Black Protestants eligible voters being denied the right to vote",
+   "why": "Names the answer the 79% counts, so the line reads 'Eligible voters being denied the right to vote: 79% of Black Protestants against 50% of U.S. adults'.",
+   "check": "The from-text matches needs[12].evidence[0] (n12.e0, confirmed). The finding counts the answer 'eligible voters being denied the right to vote is the bigger problem'. read_as moves the shared answer to the front, so the line reads 'Eligible voters being denied the right to vote: 79% of Black Protestants against 50% of U.S. adults'. The raw reading looks awkward, but it is shown only through read_as.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "50%",
+   "to": "50% eligible voters being denied the right to vote",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 8, and the note gives 50% of all Americans on the same answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "85% of Black Protestants",
+   "to": "85% of Black Protestants agree",
+   "why": "Names the answer the 85% counts on an agree-or-disagree item, so the line reads 'Agree: 85% of Black Protestants against 58% of U.S. adults'.",
+   "check": "The from-text matches needs[2].evidence[0] (n2.e0, confirmed: 'Nearly six in ten Americans (58%) agree', 'Black Protestants (85%)'). The line renders as 'Agree: 85% of Black Protestants against 58% of U.S. adults'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "58%",
+   "to": "58% agree",
+   "why": "Both readings end in the same answer, so the line states it once for both figures.",
+   "check": "The from-text matches. It pairs with edit 10, and the note confirms 58% agree.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "About 4 in 10 voters under 45 across racial and ethnic groups, Black voters among them (no separate figure for Black voters under 45 is given)",
+   "to": "The economy: about 4 in 10 voters under 45 across racial and ethnic groups, Black voters among them (no separate figure for Black voters under 45 is given)",
+   "why": "Names the issue the figure counts, so the line reads 'The economy: about 4 in 10 voters under 45 ... against about 4 in 10 voters under 45 of other races and ethnicities'.",
+   "check": "The from-text matches needs[9].evidence[0] (n9.e0, confirmed). The finding says about 4 in 10 voters under 45 named the economy as the top issue. Because no shared answer can be pulled out here, adding 'The economy:' is the only way to name the answer. The line renders as intended, the same way as the other labelled readings, and no number or population changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "A wrong done through slavery and legal discrimination leaves a debt owed to descendants today.",
+   "to": "A wrong done through slavery leaves a debt owed to descendants today.",
+   "why": "The only evidence is the 2021 Pew question about repaying descendants of enslaved people, which did not ask about legal discrimination.",
+   "check": "The from-text matches arguments[1].premise. The only evidence (a1) is the 2021 Pew question on repaying descendants of enslaved people. Dropping 'and legal discrimination' narrows the premise to what the evidence shows, as fault 5 and the second reader ask.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Obligations to extended and chosen family can come before one's own finances.",
+   "to": "Obligations to parents and other family members can come before one's own finances.",
+   "why": "The evidence counts money given to parents or other family members; nothing shown is about chosen family.",
+   "check": "The from-text matches arguments[2].premise. Evidence a2 counts money given to 'parents or other family members' and says nothing about chosen family. The new wording is narrower and matches the evidence, which fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "Black Americans need doctors and nurses who treat them with respect and without racial bias, including during pregnancy and childbirth.",
+   "to": "Black Americans need doctors and nurses who treat them with respect and without racial bias.",
+   "why": "The row's Measured line and tie cover unfair treatment by any provider in the past three years; the pregnancy finding stays filed under the need on its own page.",
+   "check": "The from-text matches needs[6].need. The row's Measured line and tie cover unfair treatment by any provider (18% against 3%), and nothing on the row is about pregnancy. Dropping the clause narrows the need to what the row shows, as fault 17 asks. The pregnancy and maternal-mortality findings stay filed under the need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher, against 26% of U.S.-born Black adults.",
+   "to": "In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher, against 26% of U.S.-born Black adults, for whom Pew states no age range.",
+   "why": "Pew's short read gives the 26% for 'U.S.-born Black adults' with no age range (checked on the source page), so the finding says so instead of implying the two figures share a base.",
+   "check": "The from-text matches splits[2].evidence.finding (sp2, confirmed). The quote gives the age range only for the 35%, and the second reader's note gives the 26% as 'U.S.-born Black adults (26%)' with no age. Saying that Pew states no age range is what the fault's fix asks for when the source gives no base. No numbers or names change, and the sentence stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults, and White adults where the source reports them; Pew's 2025 family survey compares Black adults with all other U.S. adults.",
+   "to": "U.S. adults, and White adults where the source reports them. Pew's 2025 family survey compares Black adults with all other U.S. adults.",
+   "why": "Split into two sentences, the opening that repeats the line under the heading is left off the record note (more_than drops a first sentence that names the title line's group), and only the family survey note is added there.",
+   "check": "The from-text matches research.comparison. Simulated with more_than and the group's compare line, the edit leaves off the first sentence that repeats the line under the heading. The record note then ends only with 'Pew's 2025 family survey compares Black adults with all other U.S. adults.' That fixes the repetition the second reader confirmed and keeps the family-survey note. The fragment left at the start of the field is never shown.",
+   "round": 2
   }
  ],
  "turned_down": [],

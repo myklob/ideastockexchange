@@ -821,17 +821,31 @@
    ]
   },
   "11": {
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "none",
+     "elsewhere"
+    ],
+    "why": [
+     "Indian-born workers receiving most approved H-1B petitions shows people of Asian origin rely on that visa far more than others, a reliance with an obvious comparison that bears on this need.",
+     "If workers born in India alone take most H-1B approvals, Asian immigrants rely on that visa far more than people from anywhere else, which is a revealed stake with an obvious comparison, even though foreign-born workers stand in for Asian American adults.",
+     "Who receives H-1B approvals by country of birth shows the visa's exposure, not Asian American adults' own views or choices, so it could be true while the H-1B path moves them no more than other adults."
+    ]
+   },
    "fault": "none",
    "unfit": false,
    "votes": [
     "none",
-    "none",
-    "elsewhere"
+    "elsewhere",
+    "none"
    ],
    "why": [
-    "Indian-born workers receiving most approved H-1B petitions shows people of Asian origin rely on that visa far more than others, a reliance with an obvious comparison that bears on this need.",
-    "If workers born in India alone take most H-1B approvals, Asian immigrants rely on that visa far more than people from anywhere else, which is a revealed stake with an obvious comparison, even though foreign-born workers stand in for Asian American adults.",
-    "Who receives H-1B approvals by country of birth shows the visa's exposure, not Asian American adults' own views or choices, so it could be true while the H-1B path moves them no more than other adults."
+    "If workers born in India, a small share of people anywhere, take most approved H-1B petitions, then people of Asian origin use and depend on the H-1B path far more than others, and many of them already live in the U.S. on it; that is a revealed use with an obvious comparison, and the India-born workers are a stand-in for Asian American adults.",
+    "The tie compares visa approvals for India-born foreign workers with approvals for workers from other countries, which shows who receives the visa and not that Asian American adults care more than other U.S. adults about the H-1B path staying workable.",
+    "India-born workers make up a small share of people but take most approved H-1B petitions, so the tie shows people of Asian origin seek and depend on the visa far more than others, a revealed reliance with an obvious comparison. India-born workers stand in for Asian American adults, which the second reader already marked weak."
    ]
   },
   "12": {
@@ -2845,17 +2859,31 @@
    ]
   },
   "8": {
-   "fault": "none",
-   "unfit": false,
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "none",
+     "elsewhere"
+    ],
+    "why": [
+     "Taking part in Pride events, the standard public act of being open about who one is, more than non-LGBTQ adults do is a revealed preference for being openly visible in public.",
+     "If more LGBTQ than non-LGBTQ adults have taken part in Pride events, the group acts on being open in public about who they are more than the comparison group does.",
+     "LGBTQ adults would take part in Pride events more than others simply because the events celebrate them, so the tie could be true while openness without fear moves them no more than anyone."
+    ]
+   },
+   "fault": "elsewhere",
+   "unfit": true,
    "votes": [
-    "none",
-    "none",
-    "elsewhere"
+    "elsewhere",
+    "elsewhere",
+    "none"
    ],
    "why": [
-    "Taking part in Pride events, the standard public act of being open about who one is, more than non-LGBTQ adults do is a revealed preference for being openly visible in public.",
-    "If more LGBTQ than non-LGBTQ adults have taken part in Pride events, the group acts on being open in public about who they are more than the comparison group does.",
-    "LGBTQ adults would take part in Pride events more than others simply because the events celebrate them, so the tie could be true while openness without fear moves them no more than anyone."
+    "Pride events celebrate LGBTQ people, so LGBTQ adults would take part far more than non-LGBTQ adults just because of who the events are for, and a non-LGBTQ adult who goes is showing support for others rather than being open about themselves; the tie could therefore be true while being open without fear moves the group no more than anyone.",
+    "Pride Month events celebrate LGBTQ people, so LGBTQ adults would take part far more than others because the events are about their own community, and the tie could hold while being open without fear moves them no more than non-LGBTQ adults.",
+    "Taking part in Pride is a public act of being open about one's sexual orientation or gender identity, and LGBTQ adults are not picked out by doing it, so their much higher participation than non-LGBTQ adults bears on how much being open in public moves them."
    ]
   },
   "9": {
@@ -4759,17 +4787,31 @@
  },
  "small-business-owners": {
   "0": {
-   "fault": "none",
-   "unfit": false,
+   "earlier": {
+    "fault": "none",
+    "unfit": false,
+    "votes": [
+     "none",
+     "none",
+     "none"
+    ],
+    "why": [
+     "A larger direct stake than wage workers in the 20% deduction on pass-through business income bears directly on a need for a low tax on that income.",
+     "Owners earn pass-through business income and wage workers do not, so owners' larger direct stake in the deduction on that income shows the tax on it matters more to them.",
+     "If owners have a larger direct stake than wage workers in the 20% deduction on pass-through business income, that bears straight on a need for low tax on that income, which moves them more than wage workers."
+    ]
+   },
+   "fault": "circular",
+   "unfit": true,
    "votes": [
-    "none",
-    "none",
-    "none"
+    "circular",
+    "circular",
+    "circular"
    ],
    "why": [
-    "A larger direct stake than wage workers in the 20% deduction on pass-through business income bears directly on a need for a low tax on that income.",
-    "Owners earn pass-through business income and wage workers do not, so owners' larger direct stake in the deduction on that income shows the tax on it matters more to them.",
-    "If owners have a larger direct stake than wage workers in the 20% deduction on pass-through business income, that bears straight on a need for low tax on that income, which moves them more than wage workers."
+    "Owners are picked out by owning businesses whose income passes through to their returns and wage workers by definition have none, so the tie is true by the way the two groups are defined and says nothing about how much owners care about a low tax on that income.",
+    "Wage and salary workers have no pass-through business income by definition, so owners' larger stake in a deduction on that income follows from how the two groups were picked and does not show that a low tax on it moves owners more than taxes on their own income move wage workers.",
+    "Owners are picked out by owning businesses whose income passes through, so they have a larger stake in a deduction on that income than wage earners by definition, which says nothing about whether the tax moves them more than it moves anyone else."
    ]
   },
   "1": {
