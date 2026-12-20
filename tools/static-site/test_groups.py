@@ -273,7 +273,7 @@ class ThePages(unittest.TestCase):
         asked = self.RS.asked
         self.assertEqual(asked({'q': 'Which worry comes first?'}, 'q'), ', on “Which worry comes first?”')
         self.assertEqual(asked({'q': 'Free trade agreements are a good thing.'}, 'q'), ', on “Free trade agreements are a good thing”')
-        self.assertEqual(asked({'q': 'Respondent age'}, 'q'), '; measure: Respondent age')
+        self.assertEqual(asked({'q': 'Respondent age'}, 'q'), '; measure: respondent age', 'a name set inside the line starts lower case')
         self.assertEqual(asked({}, 'q'), '')
 
     def test_the_duplicate_list_leaves_out_two_cells_of_one_group_that_nothing_weighs_together(self):
