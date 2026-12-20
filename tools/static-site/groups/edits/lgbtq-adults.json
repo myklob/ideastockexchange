@@ -617,6 +617,246 @@
    "why": "'This need' pointed at the need above; the sentence now names it.",
    "check": "The from text matches. The Bostock holding is confirmed (n7.a1), and 'this need' now names the need, so the sentence stands on its own. It passes the standalone check.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.finding",
+   "action": "reword",
+   "from": "In KFF's 2023 survey, 65% of LGBT adults reported at least one type of discrimination in daily life in the past year, against 40% of non-LGBT adults, and 34% had been threatened or harassed, against 12%.",
+   "to": "In Pew Research Center's January 2025 survey of 3,959 LGBTQ adults, 86% favored laws or policies that protect transgender people from discrimination in jobs, housing and public spaces; the question asked about transgender people, not about LGBTQ people as a whole.",
+   "why": "The KFF figures only show that LGBT adults meet discrimination, which is the premise. Support for the protections the argument calls for shows that the group holds it. The new line also says that the question was about transgender people. The figure and its source are the research's own confirmed finding (n0.e0).",
+   "check": "The from text matches. The new finding is n0.e0's confirmed finding (Pew, January 2025, 3,959 LGBTQ adults, 86%), worded with the question's own 'laws or policies'. It notes that the question asked about transgender people, as the fault's fix requires. The KFF figures cannot stay, because the row now has one Pew source, and they remain on the page under the discrimination and safety needs.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.source_title",
+   "action": "reword",
+   "from": "LGBT Adults' Experiences with Discrimination and Health Care Disparities: Findings from the KFF Survey of Racism, Discrimination, and Health",
+   "to": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
+   "why": "The source line has to name the Pew survey the new What shows it line comes from, exactly as the research names it.",
+   "check": "The from text matches. The new title is n0.e0's source_title word for word, so the source line names the survey that carries the new finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.publisher",
+   "action": "reword",
+   "from": "KFF",
+   "to": "Pew Research Center",
+   "why": "The new finding comes from Pew Research Center, not KFF.",
+   "check": "The from text matches. Pew Research Center is n0.e0's publisher.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2025",
+   "why": "The Pew survey behind the new finding is from 2025.",
+   "check": "The from text matches. 2025 is n0.e0's year.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.url",
+   "action": "reword",
+   "from": "https://www.kff.org/racial-equity-and-health-policy/lgbt-adults-experiences-with-discrimination-and-health-care-disparities-findings-from-the-kff-survey-of-racism-discrimination-and-health/",
+   "to": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf",
+   "why": "The source link must open the Pew survey results that carry the 86%, as the research gives the address.",
+   "check": "The from text matches. The new address is n0.e0's URL, the topline the second reader confirmed as TRANSGEND6a.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.quote",
+   "action": "reword",
+   "from": "About two-thirds (65%) of LGBT adults say they experienced at least one type of discrimination in their daily life",
+   "to": "Protect transgender individuals from discrimination in jobs, housing, and public spaces such as restaurants and stores",
+   "why": "The quotation must be the Pew item the new finding reports, as the research quotes it.",
+   "check": "The from text matches. The new quote is n0.e0's quote, which the second reader says matches the item wording.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.group_reading",
+   "action": "reword",
+   "from": "65%",
+   "to": "86% of LGBTQ adults favor",
+   "why": "Keeps the stored reading in step with the new finding.",
+   "check": "The from text matches. '86% of LGBTQ adults favor' is n0.e0's group_reading without the parenthetical, so it is narrower and stays in step with the new finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.comparison_group",
+   "action": "reword",
+   "from": "non-LGBT adults",
+   "to": "U.S. adults",
+   "why": "The comparison for the Pew figure is all U.S. adults, from Pew's February 2025 survey.",
+   "check": "The from text matches. The KFF comparison group would no longer match the row. 'U.S. adults' is the comparison n0.e1 confirms for the same question. The page does not show this field for arguments, so it is stored data kept in step with the 56% in Who weighs it less.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.comparison_reading",
+   "action": "reword",
+   "from": "40%",
+   "to": "56% of U.S. adults favor (February 2025)",
+   "why": "Keeps the stored comparison in step with the new finding. The 56% is confirmed in n0.e1.",
+   "check": "The from text matches. n0.e1 confirms the 56% from Pew's February 2025 survey of U.S. adults, and the date is in that finding. The 40% would no longer belong to the row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].evidence.question",
+   "action": "reword",
+   "from": "Experienced discrimination in daily life in the past year",
+   "to": "Would you favor or oppose laws or policies that protect transgender individuals from discrimination in jobs, housing, and public spaces?",
+   "why": "The question has to be the Pew question behind the new finding, as the research words it.",
+   "check": "The from text matches. The new question is n0.e0's question word for word.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Non-LGBT adults, fewer of whom report discrimination themselves; in Pew's 2025 surveys, 56% of all U.S. adults favored policies protecting transgender people from discrimination, against 86% of LGBTQ adults.",
+   "to": "U.S. adults as a whole, 56% of whom favored policies protecting transgender people from discrimination in Pew Research Center's February 2025 survey.",
+   "why": "With the 86% now in What shows it, this line gives only the 56% of all U.S. adults, so the 86% is not said twice.",
+   "check": "The from text matches. It follows the fault's fix: only the 56% of all U.S. adults is kept, so the 86% is not given twice. n0.e1 supports the figure and the February 2025 date. 'As a whole' marks that U.S. adults include LGBTQ adults. The clause about non-LGBT adults reporting discrimination rested on the KFF figures, which the row no longer cites.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[4].predicts",
+   "action": "unlink",
+   "from": "4",
+   "to": "",
+   "why": "Second-parent adoptions taken out of concern for marriage equality protect a family that already exists. They do not bear on being turned away as a foster or adoptive parent. The marriage need stays on the Fits line.",
+   "check": "Need 4 is on record[4].predicts [11, 4]. The second reader notes that the actions were taken out of concern for marriage equality (speeding up marriage, second-parent adoptions). Nothing there bears on being turned away as a foster or adoptive parent because of orientation or identity. The marriage need (11) stays on the Fits line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's January 2025 survey, 88% of LGBTQ Democrats expected the Trump administration's policies to hurt transgender people, against 35% of LGBTQ Republicans; 83% and 17% expected harm to gay, lesbian or bisexual people.",
+   "to": "In Pew Research Center's January 2025 survey, eight in ten LGBTQ adults identified with or leaned toward the Democratic Party and 16% were Republicans or leaned Republican; 88% of LGBTQ Democrats expected the Trump administration's policies to hurt transgender people, against 35% of LGBTQ Republicans, and 83% of LGBTQ Democrats, against 17% of LGBTQ Republicans, expected harm to gay, lesbian or bisexual people.",
+   "why": "The division's party-split figures had no source on the row. The source's own quoted sentence (confirmed in sp2) gives them, so What shows it now carries them.",
+   "check": "The from text matches. The party split comes from the row's own quote ('Eight-in-ten LGBTQ adults identify with or lean toward the Democratic Party, while 16% are Republican or lean Republican'), which sp2 confirms word for word. The 88/35 and 83/17 figures are unchanged and are now attributed clearly. The edit fixes fault 8.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Bisexual adults, more than half of LGBTQ adults and mostly women, are much less often out to their extended family than gay or lesbian adults are.",
+   "to": "Bisexual adults are much less often out to their extended family than gay or lesbian adults are.",
+   "why": "Nothing supports 'mostly women', and 'more than half of LGBTQ adults' repeats Who They Are. Neither bears on being out to extended family.",
+   "check": "The from text matches. This is the fault's own fix. It cuts the unsourced 'mostly women' and the 'more than half' clause, which repeats Who They Are. sp1 supports the remaining claim (47% against 13%).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Few in either group; non-LGBTQ adults hold a similar view, with 54% saying companies do it mainly to help their business.",
+   "to": "A minority of LGBTQ adults and a minority of non-LGBTQ adults; Pew asked about each reason for promoting Pride separately, so no figure counts those who reject the view.",
+   "why": "The line named people who hold the story, repeated the 54%, and renamed the measure as 'mainly'. It now says who rejects the story, which is at most 32% and 46% by the corrected finding, and why no figure counts them.",
+   "check": "The from text matches. By the corrected finding, 68% of LGBTQ adults and 54% of non-LGBTQ adults hold the view, so those who reject it are a minority in each group. The second reader's s4 note supports 'asked about each reason separately'. The new line drops the repeated 54% and the renamed measure ('mainly'), and it now names who rejects rather than who holds.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many LGBTQ adults hold that companies promote Pride Month mainly to serve their business interests.",
+   "to": "Many LGBTQ adults hold that all or most companies that promote Pride Month are motivated by business interests.",
+   "why": "This is the same renaming of the measure that the fault names. Pew asked about each reason separately, so its figure is 'all or most companies ... motivated by business interests', not 'mainly'. The narrower wording is the measure's own name.",
+   "check": "The from text matches. The story line carries the same 'mainly' renaming of the measure that fault 10 names, which the s4 correction rejects. The new words are the measure's own ('all or most companies that promote Pride ... motivated by business interests'). They are narrower, and they keep the story and its Who rejects line on one name for one measure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 9 percent of U.S. adults identified as LGBTQ+ in 2025, by Gallup's estimate; a federal health survey put the share at 6.9 percent, more than 18 million adults, in 2021 to 2023.",
+   "to": "About 9 percent of U.S. adults identified as LGBTQ+ in 2025, by Gallup's estimate.",
+   "why": "The federal survey is not named, has no source, and was not checked by the second reader. The clause is cut until it is sourced.",
+   "check": "The from text matches. This is the fault's fix: the unnamed federal-survey figure has no source, and the second reader says it was not checked. The confirmed Gallup clause is kept unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "A minority of LGBTQ adults: 5% said the Republican Party is friendly toward gay, lesbian or bisexual people; Pew's January 2025 survey did not ask other adults.",
+   "to": "A minority of LGBTQ adults; Pew's January 2025 survey did not ask other adults.",
+   "why": "The 5% is already in the What shows it line just above. Cutting it also removes the two colons in a row. 'A minority' is kept, not 'a small minority', because those who called the party neutral also reject the story.",
+   "check": "The from text matches. The 5% is already in What shows it, and cutting it removes the double colon. 'A minority' holds, because those who answered friendly (5%) and neutral (13%, per the s1 note) are both well under half.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "LGBTQ Republicans (35%, against 66% of LGBTQ Democrats); the question was not asked of other adults.",
+   "to": "LGBTQ Republicans; the question was not asked of other adults.",
+   "why": "The 35% and 66% are already in What shows it just above.",
+   "check": "The from text matches. This is the fault's fix: the 35% and 66% are in What shows it directly above, and the rest of the line is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "LGBTQ Republicans (34%, against 68% of LGBTQ Democrats); the question was not asked of other adults.",
+   "to": "LGBTQ Republicans; the question was not asked of other adults.",
+   "why": "The 34% and 68% are already in What shows it just above.",
+   "check": "The from text matches. This is the fault's fix: the 34% and 68% are in What shows it directly above, and the rest of the line is unchanged.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -635,6 +875,11 @@
    "fault_id": 6,
    "reason": "The line under the title comes from the group's entry in the wave file (its compare field), not from the research, so no research edit reaches it. Each row already names its own population, and the record note's account of the comparison has been brought in line with the page's names.",
    "round": 1
+  },
+  {
+   "fault_id": 6,
+   "reason": "The row needs the share of LGBTQ adults opposed to the athletes requirement (Pew topline item TRANSGEND6d). The research and the second reader's notes give only shares in favor: 29% of LGBTQ adults, and 31%, 31% and 10% for the subgroups. The opposed share cannot be added without a figure the research lacks. The row cannot be moved or dropped either, because nothing shows it does not belong under 'More of the group rejects than accepts'.",
+   "round": 2
   }
  ]
 }

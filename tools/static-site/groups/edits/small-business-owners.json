@@ -502,6 +502,247 @@
    "why": "The objection sits under the tie, which now calls the tax break the 20% pass-through deduction, so the tie's page uses one name for it.",
    "check": "The 'from' matches, and a tie objection is a second-reader sentence the filer allows to be reworded. Only the name changes, and every figure and date is kept, so the tie's page uses one name (fault 16).",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[2]",
+   "action": "drop",
+   "from": "The groups that speak for owners disagree on the 20% pass-through deduction: NFIB campaigned to make it permanent, while a Small Business Majority poll found owners in favor of replacing it with a deduction of the first $25,000 of qualifying business income.",
+   "to": "",
+   "why": "The entry sets NFIB's campaign against Small Business Majority's poll. That shows the two organisations disagree, not that owners are divided, so it does not belong under Divisions Inside the Group. Who speaks for them already says the two groups take opposite sides on the deduction.",
+   "check": "The from text matches splits[2] exactly. The entry sets one organisation's campaign against another's poll, so it does not show a division among owners. No narrower wording would make it a split: the second reader notes only 4% of owners opposed the $25,000 replacement. Who speaks for them already states the disagreement between the organisations.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "24% of NFIB member owners",
+   "to": "24% of NFIB member owners named labor quality or availability",
+   "why": "Names the answer the 24% gave, from the finding and quote, so the Measured line says what it counts.",
+   "check": "The from text matches. The finding and quote support '24% of NFIB member owners named labor quality or availability'. With edit 2, read_as finds the shared answer and the line reads 'Named labor quality or availability: 24% of NFIB member owners against 12% of NFIB member owners in the survey's historical average', which fixes fault 11.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "12%",
+   "to": "12% named labor quality or availability",
+   "why": "Names the same answer for the 12%. The line then reads 'Named labor quality or availability: 24% of NFIB member owners against 12% of NFIB member owners in the survey's historical average'.",
+   "check": "The from text matches. The second reader's note ('12 points above the historical average of 12%') supports 12% naming labor quality or availability. The shared ending lets the renderer state the answer once.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "NFIB member owners in the survey's historical average month",
+   "to": "NFIB member owners in the survey's historical average",
+   "why": "Drops the awkward 'month'. The source speaks of 'the historical average of 12%'.",
+   "check": "The from text matches. Dropping 'month' fixes the awkward phrase named in fault 11 and matches the comparison_group arguments[1] already uses. No number or name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "75% of workers at establishments with 1 to 49 workers",
+   "to": "75% of workers at establishments with 1 to 49 workers had access to paid sick leave",
+   "why": "Says what the 75% and 91% count, from the finding ('had access to paid sick leave'). The line then reads '... had access to paid sick leave against 91% of workers at establishments with 500 or more workers'.",
+   "check": "The from text matches. The finding says 75% 'had access to paid sick leave'. With comparison_reading '91%' the line becomes '75% of workers at establishments with 1 to 49 workers had access to paid sick leave against 91% of workers at establishments with 500 or more workers', which now says what the figures count (fault 12).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[1].prevalence",
+   "action": "reword",
+   "from": "68%",
+   "to": "68% said large corporations do not pay their fair share of taxes",
+   "why": "Says which side the 68% took, in the finding's words ('68% said large corporations do not pay their fair share of taxes'). 68 is still the only figure, so it still matches the group reading.",
+   "check": "The from text '68%' matches. The finding says '68% said large corporations do not pay their fair share of taxes', so the new words name which side the 68% took and fix fault 13. The figure is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].predicts",
+   "action": "unlink",
+   "from": "5",
+   "to": "",
+   "why": "The entry is about owners raising their own selling prices and says nothing about imports or tariffs, so it does not fit the need for stable prices on imported materials and goods. The entry is a true, confirmed record of what owners did, so it stays and only the wrong fit comes off.",
+   "check": "record[1].predicts holds 5. The entry is about owners raising their own selling prices and says nothing about imports or tariffs, so it does not bear on the need for stable prices on imported materials. An unlink is narrower than the drop the fault proposed: the true record stays, with no Fits line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "Lobbying spending and political donations by NFIB and the other small business groups could not be opened.",
+   "to": "Records of lobbying spending and political donations by NFIB and the other small business groups could not be opened.",
+   "why": "Spending cannot be opened; a record of it can.",
+   "check": "The from text matches not_found[4]. Fault 15 asks for exactly this wording. It adds no claim and names records, which can be opened, in place of spending, which cannot.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "small employers",
+   "to": "",
+   "why": "'Small employers' names only firms with employees and leaves out owners without employees, so it is not another name for the group. The page itself uses it for firms with employees.",
+   "check": "aka[1] is 'small employers'. It names only firms with employees, a different and narrower population, and the page itself uses it that way. Fault 16 and the second reader support dropping only this name and keeping 'self-employed business owners'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[6].reasoning",
+   "action": "reword",
+   "from": "The Bureau of Labor Statistics finds 75% of workers at establishments with 1 to 49 workers have paid sick leave, against 91% at establishments with 500 or more, so a mandate reaches more workers at small workplaces who lack it. NFIB owners already report rising pay: in November 2026 the share of NFIB member owners raising compensation was 26 percentage points above the share cutting it.",
+   "to": "The Bureau of Labor Statistics finds that a smaller share of workers at small workplaces than at large ones have access to paid sick leave, so a mandate reaches more workers at small workplaces who lack it. NFIB owners already report rising pay: in November 2026 the share of NFIB member owners raising compensation was 26 percentage points above the share cutting it.",
+   "why": "The 75% and 91% already appear in the Measured line and the tie. The line keeps only the inference and the compensation figure.",
+   "check": "The from text matches, and removing the repeated 75% and 91% fixes fault 17. But the rewrite also drops the source name 'The Bureau of Labor Statistics', which a narrower wording keeps. It also changes 'have access to' into 'give', which the finding does not say. The corrected words keep the source and the finding's 'access' wording without repeating the figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "Small business owners name labor quality or availability as their single most important problem twice as often now as in NFIB's historical average.",
+   "to": "In November 2026, NFIB member owners named labor quality or availability as their single most important problem twice as often as in the historical average of NFIB's monthly survey.",
+   "why": "Replaces 'now' with the date the finding gives (November 2026). Replaces all small business owners with NFIB member owners, the only people the survey covers.",
+   "check": "The from text matches. Adding the November 2026 date and narrowing to NFIB member owners both fix fault 18, and 24% against 12% supports 'twice as often'. But 'the survey's historical average' points to a survey the sentence never names, and a tie has to stand on its own page. The corrected words name NFIB's survey, which the research calls monthly.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Analysts citing Joint Committee on Taxation data and studies that found little change in real economic activity or employment from the 20% pass-through deduction.",
+   "to": "Analysts at the Center for American Progress, citing Joint Committee on Taxation data in April 2026 House testimony and studies that found little change in real economic activity or employment from the 20% pass-through deduction.",
+   "why": "Names the critics the way Stories They Tell does. The testimony's source title gives the Center for American Progress, the House Small Business Committee and April 15, 2026.",
+   "check": "The from text matches. 'Analysts at the Center for American Progress' matches how Stories They Tell names the same critics. 'April 2026 House testimony' comes from the source title of the confirmed n0.a0 item (Negron, Center for American Progress, House Small Business Committee, April 15, 2026). The studies clause is the researcher's original wording, unchanged. This fixes fault 19.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].need",
+   "action": "reword",
+   "from": "Small business owners need a steady, lawful supply of workers and customers when immigration enforcement tightens.",
+   "to": "Small business owners need enough legally authorized workers and a steady base of customers when immigration enforcement tightens.",
+   "why": "Customers are not supplied, and 'lawful' fits workers, not customers. The need keeps both parts in plain words.",
+   "check": "The from text matches. The new wording removes 'supply of customers' and attaches 'legally authorized' (for 'lawful') to workers only, as fault 20 asks. Both workers and customers stay, as the scenario says. It adds no claim and no number.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "No single body speaks for all owners. NFIB is a membership federation whose monthly survey sample is drawn from its own member files. Small Business Majority polls owners through online panels and its own national network. Main Street Alliance is a network that reports 30,000 members. The U.S. Chamber of Commerce speaks for businesses of every size and runs a small business index. Most owners belong to none of these groups.",
+   "to": "No single body speaks for all owners. The National Federation of Independent Business (NFIB) is a membership federation whose monthly survey sample is drawn from its own member files. Small Business Majority polls owners through online panels and its own national network. Main Street Alliance is a network that reports 30,000 members. The U.S. Chamber of Commerce speaks for businesses of every size and runs a small business index. Most owners belong to none of these groups.",
+   "why": "Spells out NFIB where the page first uses it. The full name is the one in the Supreme Court case title the research cites.",
+   "check": "The from text matches. NFIB is first used here, and the full name is in the confirmed case title (National Federation of Independent Business v. Department of Labor). Adding '(NFIB)' explains every later use. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "The SBA Office of Advocacy counted about 36.2 million small businesses by June 2025, 99.9% of U.S. businesses; the figure counts firms, not owners.",
+   "to": "The Office of Advocacy of the U.S. Small Business Administration (SBA) counted about 36.2 million small businesses by June 2025, 99.9% of U.S. businesses; the figure counts firms, not owners.",
+   "why": "Spells out SBA where the page first uses it.",
+   "check": "The from text matches, and spelling out the agency at first use fixes fault 21; the record shows U.S. Small Business Administration as the publisher. But the page goes on to use 'SBA' bare: in the source line just after it, in the Looked For line and in the Paycheck Protection Program finding. The corrected words add '(SBA)' so those later uses are explained, as edit 13 does for NFIB.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "On the record: NFIB, which campaigned to make the 20% pass-through deduction permanent and was the lead applicant in the Supreme Court case against OSHA's 2021 employer vaccine-or-test rule; Small Business Majority, which publishes owner polls finding support for shifting tax breaks toward the smallest firms and extending Affordable Care Act subsidies; Main Street Alliance, which endorsed the Ultra Millionaire Tax Act of 2026; and the U.S. Chamber of Commerce. NFIB and Small Business Majority take opposite sides on the form of the pass-through deduction.",
+   "to": "NFIB, which campaigned to make the 20% pass-through deduction permanent and was the lead applicant in the Supreme Court case against the Occupational Safety and Health Administration's 2021 employer vaccine-or-test rule; Small Business Majority, which publishes owner polls finding support for shifting tax breaks toward the smallest firms and extending Affordable Care Act subsidies; Main Street Alliance, which endorsed the Ultra Millionaire Tax Act of 2026; and the U.S. Chamber of Commerce. NFIB and Small Business Majority take opposite sides on the form of the pass-through deduction.",
+   "why": "Drops the needless lead-in 'On the record:'. Spells out OSHA as the case title the research cites does.",
+   "check": "The from text matches. Dropping 'On the record:' and spelling out OSHA both fix fault 21, and the full agency name is in the confirmed case title. Every other word, date and name is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "The comparisons with U.S. adults use polls of adults by Gallup, KFF and Economist/YouGov, shown on the pages of the claims that tie needs to the group; comparisons with larger firms or their workers use KFF's figures by firm size; comparisons with larger workplaces use the Bureau of Labor Statistics' figures by establishment (workplace) size; and trends among owners use NFIB's own historical averages.",
+   "to": "The comparisons with U.S. adults use polls of adults by Gallup, the health policy research group KFF and Economist/YouGov, shown on the pages of the claims that tie needs to the group; comparisons with larger firms or their workers use KFF's figures by firm size; comparisons with larger workplaces use the Bureau of Labor Statistics' figures by establishment (workplace) size; and trends among owners use NFIB's own historical averages.",
+   "why": "Says what KFF is where the page first uses it.",
+   "check": "The from text matches. This line is KFF's first use on the page. Fault 21 asks for this description, and KFF's own source titles (Employer Health Benefits Survey, Health Tracking Poll) bear it out. No figure or claim about the group changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[8].reasoning",
+   "action": "reword",
+   "from": "NFIB reported an average short-term loan rate of 8.9% in November 2026, and its economists wrote that inflation is prompting the Fed to move rates higher. The Fed's own survey found only 42% of small employer applicants got the full amount they sought in 2025.",
+   "to": "NFIB reported an average short-term loan rate of 8.9% in November 2026, and its economists wrote that inflation is prompting the Federal Reserve to move rates higher. The Federal Reserve's own survey found only 42% of small employer applicants got the full amount they sought in 2025.",
+   "why": "Writes 'the Federal Reserve' for 'the Fed', as the page does elsewhere.",
+   "check": "The from text matches. The only change is 'the Fed' to 'the Federal Reserve', twice, as fault 21 asks. All figures and dates stay the same.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[8].measured_by",
+   "action": "reword",
+   "from": "NFIB's average short-term loan rate and the Fed survey's share of applicants fully approved.",
+   "to": "NFIB's average short-term loan rate and the Federal Reserve survey's share of applicants fully approved.",
+   "why": "Fixes the same 'the Fed' where the need's own page shows it.",
+   "check": "The from text matches. It makes the same change from 'the Fed' to 'the Federal Reserve' that fault 21's fix asks for, in a line that names the same survey. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24,
+    21
+   ],
+   "path": "research.needs[8].would_confirm",
+   "action": "reword",
+   "from": "The share of NFIB owners naming financing and interest rates as their top problem rising above 4%, or the Fed survey's full-approval share falling below 42%.",
+   "to": "The share of NFIB owners naming financing and interest rates as their top problem rising above its November 2026 level of 4%, or the Federal Reserve survey's full-approval share falling below 42%.",
+   "why": "Says where the 4% test starts: the November 2026 share in the research's own NFIB figure (only 4% named financing and interest rates that month). Also writes 'the Federal Reserve' for 'the Fed'.",
+   "check": "The from text matches. The confirmed n8.a0 item says only 4% of NFIB member owners named financing and interest rates as their top problem in November 2026, so the starting point fault 24 asks for is supported. 'Its' refers to the share named in the same sentence. Changing 'the Fed' also fixes fault 21.",
+   "round": 2
   }
  ],
  "turned_down": [
@@ -528,6 +769,11 @@
    "fault_id": 18,
    "reason": "Only partly fixed. 'Owners of small businesses' and 'small employers' are dropped from the research's other names. But 'small employers' will still appear on the 'Also called' line, because the build also takes the 'also' list in this group's entry in tools/static-site/groups/wave_c.json, which holds 'small employers'. That entry is outside the research and has to be changed there, either by removing the name or by marking it as a name for owners with employees.",
    "round": 1
+  },
+  {
+   "fault_id": 2,
+   "reason": "The fix this fault needs is to record the tie as unfit, because wage and salary workers have no pass-through business income and the comparison cannot come out the other way. That mark goes in the tie audit, not in the research's wording. The other route is to tie the need to a comparison that could come out either way, but nothing in the research compares owners with U.S. adults or wage workers on federal taxes. Its three findings are the 78% of owners in NFIB's poll, the 14% of NFIB members naming taxes, and the IRS description of the deduction. So the tie cannot be reworded to one.",
+   "round": 2
   }
  ]
 }
