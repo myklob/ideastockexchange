@@ -352,7 +352,10 @@ rewrite the research's words for each and a third reader try to break each rewri
 `--edits --round 2`, kept after the first); `apply.py` applies `edits/<key>.json` to a copy of the research
 (an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, an
 unlink takes one wrong need off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
-takes none). A fault in the layout is fixed in `render_site.py` for every group instead.
+takes none, except that a group filed before its page was read, whose edits file says `filed_after_round`, takes the
+later rounds into its published sentences where they stand, every page keeping its address and every row its place, a
+drop refused, and a cell a person has changed since left alone: `restate_edits`). A fault in the layout is fixed in
+`render_site.py` for every group instead.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a

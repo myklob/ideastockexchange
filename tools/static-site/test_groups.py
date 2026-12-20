@@ -220,6 +220,9 @@ class ThePages(unittest.TestCase):
         self.assertIn('Who rejects it: Most drivers', said)
         self.assertIn('Who weighs it less: Not measured among drivers in any survey found.', said)
         self.assertNotIn('Mostly rejected by', said, 'a label that says "mostly" is wrong under a line that names a split or no one')
+        row = said[said.index('streets were built for cars'):]
+        self.assertLess(row.index('What shows it'), row.index('Bike advocacy group, 2024'))
+        self.assertLess(row.index('Bike advocacy group, 2024'), row.index('Who rejects it'), 'the source backs what shows it, so it comes before who rejects the story')
 
     def test_a_need_says_what_its_kind_is_and_the_captions_name_the_comparison(self):
         needs = self.page.split('id="needs"')[1].split('</section>')[0]
@@ -254,7 +257,9 @@ class ThePages(unittest.TestCase):
         at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])
         self.assertIn('Denver cyclists need lanes kept clear of snow (if things change)', at)
         self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
-        self.assertRegex(at, r'Denver cyclists need streets where a driver cannot hit them ?;', 'a current need carries no mark')
+        raw = self.page.split('id="conflicts"')[1].split('</section>')[0]
+        self.assertRegex(raw, r'<div><a [^>]*>Denver cyclists need streets where a driver cannot hit them</a></div>',
+                         'a current need carries no mark, and each need has a line of its own')
         both = text(self.read('conflicts.html'))
         self.assertIn('Denver cyclists need lanes kept clear of snow. (if things change)', both, 'the list of conflicts marks it too')
         self.assertEqual(self.RS.need_mark({'side': 'current', 'shared': False, 'unfit': 'backwards'}), ' (its tie does not show it)')
@@ -269,6 +274,10 @@ class ThePages(unittest.TestCase):
         self.assertEqual(RS.in_line('40% (Students for Fair Admissions members) of Gun Owners of America'), '40% (Students for Fair Admissions members) of Gun Owners of America',
                          'a name keeps its capital')
         self.assertEqual(RS.asked({'q': 'Whether they voted'}, 'q'), '; measure: whether they voted')
+        self.assertEqual(RS.asked({'prevalence': '79% of founders viewed abortion as a matter of personal choice', 'prevalence_question': 'View on abortion'},
+                                  'prevalence_question'), '', 'a measure the figure already says in other words is not said again')
+        self.assertEqual(RS.asked({'reading': '61% of cyclists', 'reading_question': 'Favor or oppose a border wall'}, 'reading_question'),
+                         '; measure: favor or oppose a border wall')
         self.assertEqual(RS.lower_lead('Workers not in a union'), 'workers not in a union')
         self.assertEqual(RS.lower_lead('U.S. adults'), 'U.S. adults')
         self.assertEqual(RS.shown_product(0.5, 0.586), RS.shown_product(0.5, 0.594), 'the same factors shown give the same product')
@@ -584,7 +593,12 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(A.read_as('80% Democratic', '29% Democratic', 'Orthodox Jewish voters (small sample)'),
                          '80% Democratic against 29% Democratic (Orthodox Jewish voters, small sample)', 'a caveat stays')
         self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025'),
-                         '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)')
+                         '84% approve against 84% approve (U.S. adults voters in 2025; non-MAGA Republicans 75%)',
+                         'the comparison is named before its note, so the name is not read as the note\'s group')
+        self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025', note_first=True),
+                         '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)', 'the form filed before')
+        self.assertEqual(A.read_as('8% too much; 74% about right', '53% too much; 32% about right (non-MAGA Republicans: 34% too much)', 'U.S. adults'),
+                         '8% too much; 74% about right against 53% too much; 32% about right (U.S. adults; non-MAGA Republicans: 34% too much)')
         self.assertEqual(A.read_as('50%', '39%', 'men 50 and older without children'), '50% against 39% of men 50 and older without children',
                          'a bare share is a share of the comparison group')
         self.assertEqual(A.read_as('About 8 in 10 Asian adults', 'About 8 in 10', 'U.S. adults'), 'About 8 in 10 Asian adults against About 8 in 10 U.S. adults')
@@ -720,7 +734,7 @@ class TheFiler(unittest.TestCase):
         self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
         c.prov = {}  # set by build(), which this does not run
         h = RS.render_group(c, 'riders', 'x')
-        self.assertIn('Why the need would follow (typed): Denver bike commuters already ride in winter.', text(h))
+        self.assertIn('Why the need would follow: Denver bike commuters already ride in winter.', text(h))
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="common"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
@@ -730,7 +744,7 @@ class TheFiler(unittest.TestCase):
         last = now.rindex('<tr data-score')
         self.assertIn('bike shops close to home', text(now[last:]), 'a need whose tie does not bear on it is listed last')
         self.assertIn('Tie offered:', text(now[last:]))
-        self.assertIn('Why the tie does not show this need (typed): The tie is about how bike shop owners view the riders.', text(now[last:]))
+        self.assertIn('Why the tie does not show this need: The tie is about how bike shop owners view the riders.', text(now[last:]))
         self.assertEqual(text(now[last:]).count('not shown'), 2, 'Drives and the Interest score both read not shown')
         self.assertIn('data-score="-1.000000"', now[last:])
 
@@ -841,6 +855,25 @@ class TheFiler(unittest.TestCase):
             finally:
                 shutil.rmtree(d, ignore_errors=True)
 
+    def test_a_reading_filed_with_its_comparison_named_after_a_note_is_restated(self):
+        from groups import apply as A
+        found = json.loads(json.dumps(FOUND))
+        ev = found['research']['needs'][0]['evidence'][0]; ev['comparison_reading'] = '30 riders (small sample)'
+        stored = A.read_as('61%', '30 riders (small sample)', 'other Denver adults', note_first=True)
+        self.assertEqual(stored, '61% against 30 riders, small sample (other Denver adults)')
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            pages, edges = IT.read_csv(content)
+            first = next(e for e in edges if e['page'] == 'riders' and e['section'] == 'group_need')
+            x = IT.parse_extra(first['extra']); x['reading'] = stored; first['extra'] = IT.fmt_extra(x)
+            IT.write_csv(pages, edges, content)
+            self.assertIn('1 typed figures restated', self.refile(d, found))
+            got = next(e for e in IT.read_csv(content)[1] if e['page'] == 'riders' and e['section'] == 'group_need')
+            self.assertEqual(IT.parse_extra(got['extra'])['reading'], '61% against 30 riders (other Denver adults; small sample)')
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_a_question_an_editor_dropped_is_not_put_back_on_a_group_already_filed(self):
         d = tempfile.mkdtemp()
         try:
@@ -853,6 +886,115 @@ class TheFiler(unittest.TestCase):
             out = self.refile(d, found, drop)
             self.assertNotIn('given the question', out)
             self.assertEqual(IT.read_csv(content)[1], self.edges)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_group_filed_before_its_page_was_read_takes_later_edits_where_they_stand(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            r, v = FOUND['research'], FOUND['verdicts']['items']
+            pages, edges = IT.read_csv(content)
+            # a person has since changed the published premise, so the edit written for the filed words must not land
+            mine = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_premise')
+            mine['text'] = 'Crash counts outweigh stories about traffic.'
+            IT.write_csv(pages, edges, content, topics=IT.read_topics(content), groups=IT.read_groups(content))
+            pages, edges = IT.read_csv(content)
+            later = [
+                {'path': 'research.needs[0].tie_claim', 'action': 'reword', 'from': r['needs'][0]['tie_claim'],
+                 'to': 'A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.', 'round': 1},
+                {'path': 'research.splits[0].split', 'action': 'reword', 'from': r['splits'][0]['split'], 'to': 'Commuters and weekend riders want different bike routes.', 'round': 1},
+                {'path': 'verdicts.items[2].finding', 'action': 'reword', 'from': v[2]['finding'],
+                 'to': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', 'round': 1},
+                {'path': 'research.record[0].contradicts', 'action': 'unlink', 'from': '4', 'to': '', 'round': 1},
+                {'path': 'research.stories[0]', 'action': 'drop', 'from': r['stories'][0]['story'], 'to': '', 'round': 1},
+                {'path': 'research.arguments[0].premise', 'action': 'reword', 'from': r['arguments'][0]['premise'], 'to': 'Crash counts outweigh anecdotes.', 'round': 1}]
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': later, 'filed_after_round': 0}, fh)
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            run = lambda: subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                          '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                          '--audit', os.path.join(self.dir, 'audit.json'), '--report', os.path.join(d, 'report.json')], capture_output=True, text=True)
+            out = run()
+            self.assertEqual(out.returncode, 0, out.stderr)
+            p2, e2 = IT.read_csv(content)
+            text = {p['key']: p['text'] for p in p2}
+            self.assertEqual([p['key'] for p in p2], [p['key'] for p in pages], 'every page keeps its address and no page is added')
+            self.assertEqual([(e.get('page'), e.get('section'), e.get('claim')) for e in e2], [(e.get('page'), e.get('section'), e.get('claim')) for e in edges],
+                             'no row is added, taken down or moved')
+            need0 = next(e for e in e2 if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            self.assertEqual(text[need0['drives']], 'A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.')
+            self.assertIn('In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', text.values())
+            self.assertNotIn(v[2]['finding'], text.values())
+            row = lambda s: [e for e in e2 if e.get('page') == 'riders' and e.get('section') == s]
+            self.assertEqual([e['text'] for e in row('group_split')], ['Commuters and weekend riders want different bike routes.'])
+            self.assertEqual([e['text'] for e in row('group_story')], [r['stories'][0]['story']], 'a drop takes nothing published down')
+            self.assertEqual([e['text'] for e in row('group_premise')], ['Crash counts outweigh stories about traffic.'], 'what a person changed is kept')
+            rec, = row('group_record')
+            self.assertFalse(IT.parse_extra(rec.get('extra')).get('cuts'), 'the wrong link is taken off and the entry kept')
+            self.assertTrue(IT.parse_extra(rec.get('extra')).get('fits'))
+            with open(os.path.join(d, 'report.json')) as fh: rep = json.load(fh)['riders']
+            self.assertEqual([e['action'] for e in rep['edits_refused']], ['drop'])
+            self.assertEqual([b['want'] for b in rep['not_restated']], ['Crash counts outweigh anecdotes.'])
+            with open(os.path.join(content, 'edges.csv')) as fh: e_once = fh.read()
+            with open(os.path.join(content, 'pages.csv')) as fh: p_once = fh.read()
+            out = run()
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn('restate 0 published sentences', out.stdout)
+            with open(os.path.join(content, 'edges.csv')) as fh: self.assertEqual(fh.read(), e_once, 'filing again changes nothing')
+            with open(os.path.join(content, 'pages.csv')) as fh: self.assertEqual(fh.read(), p_once)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_reading_in_an_older_form_takes_the_current_one_only_where_its_figures_are_the_same(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            pages, edges = IT.read_csv(content)
+            need0 = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            con0 = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_conclusion')
+            now0, nowc = IT.parse_extra(need0['extra'])['reading'], IT.parse_extra(con0['extra'])['reading']
+            for e, older in ((need0, '61% against 30% (other Denver adults)'), (con0, '80% against 41% (other adults)')):
+                x = IT.parse_extra(e['extra']); x['reading'] = older; e['extra'] = IT.fmt_extra(x)
+            IT.write_csv(pages, edges, content, topics=IT.read_topics(content), groups=IT.read_groups(content))
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [], 'filed_after_round': 0}, fh)
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                  '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                  '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            _, e2 = IT.read_csv(content)
+            got = lambda s: IT.parse_extra(next(e for e in e2 if e.get('page') == 'riders' and e.get('section') == s)['extra'])['reading']
+            self.assertEqual(got('group_need'), now0, 'the same figures in an older form take the form the filer writes now')
+            self.assertEqual(got('group_conclusion'), '80% against 41% (other adults)', 'a reading whose figures differ is left as it is')
+            self.assertNotEqual(nowc, '80% against 41% (other adults)')
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_reading_reworded_after_filing_is_counted_once_and_not_again(self):
+        import subprocess
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            edit = {'path': 'research.needs[0].evidence[0].group_reading', 'action': 'reword', 'from': '61%', 'to': '61% of Denver bike commuters polled',
+                    'why': 'names who was polled', 'round': 1}
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [edit], 'filed_after_round': 0}, fh)
+            here = os.path.dirname(os.path.abspath(__file__))
+            run = lambda: subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                          '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                          '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+            first = run(); self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertNotIn('restate 0 published', first.stdout)
+            need0 = next(e for e in IT.read_csv(content)[1] if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            self.assertIn('61% of Denver bike commuters polled', IT.parse_extra(need0['extra'])['reading'])
+            with open(os.path.join(content, 'edges.csv')) as fh: once = fh.read()
+            again = run(); self.assertEqual(again.returncode, 0, again.stderr)
+            self.assertIn('restate 0 published sentences', again.stdout, 'a reading already in its new words is not counted as restated again')
+            with open(os.path.join(content, 'edges.csv')) as fh: self.assertEqual(fh.read(), once)
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
@@ -1030,6 +1172,14 @@ class TheEdits(unittest.TestCase):
         done, _, refused = self.A.apply_edits(FOUND, got['edits'])
         self.assertEqual(refused, [], 'the second round reads the words the first round left')
         self.assertTrue(done['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
+        # a group filed before its page was read says so in its edits file, and every round keeps it saying so
+        filed = os.path.join(self.dir, 'filed')
+        os.makedirs(filed, exist_ok=True)
+        with open(os.path.join(filed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [], 'filed_after_round': 0}, fh)
+        C.kept_edits([first], out=filed)
+        C.kept_edits([run(os.path.join(self.dir, 'r2'), second, [True])], out=filed, rnd=2)
+        with open(os.path.join(filed, 'riders.json')) as fh: self.assertEqual(json.load(fh).get('filed_after_round'), 0)
+        with open(os.path.join(out, 'riders.json')) as fh: self.assertNotIn('filed_after_round', json.load(fh))
 
     def test_the_second_readers_objection_to_a_tie_can_be_reworded_and_never_dropped(self):
         frm = FOUND['verdicts']['ties'][0]['objection']

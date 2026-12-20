@@ -1,0 +1,645 @@
+{
+ "key": "maga-republicans",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "67% of Adherents favorable to MAGA",
+   "to": "67% of people who qualify as Christian nationalism Adherents on PRRI's scale (a population other than MAGA Republicans) favorable",
+   "why": "The figure is about Christian nationalism Adherents, not MAGA Republicans. The reading now names that population, says it is not this group and shows that Adherents is PRRI's category. The line now reads 'Favorable: 67% of people who qualify as Christian nationalism Adherents on PRRI's scale (a population other than MAGA Republicans) against 31% of U.S. adults'.",
+   "check": "The from text matches. The 67% is PRRI's figure for Christian nationalism Adherents (finding, quote and note agree), and the new reading says plainly that this is a different population from MAGA Republicans. 'Qualify as' and 'PRRI's scale' are the same source's own words (n5.e1). read_as renders the line as 'Favorable: 67% of people who qualify ... against 31% of U.S. adults', as the editor said. No number changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[7].conclusion",
+   "action": "reword",
+   "from": "Trump was right to pardon people convicted over the January 6, 2021 attack on the Capitol.",
+   "to": "Trump was right to pardon people convicted of violent crimes during the January 6, 2021 attack on the Capitol.",
+   "why": "The poll asked only about pardons of people convicted of violent crimes during the attack, as the corrected finding says. The conclusion now claims no more than that.",
+   "check": "The from text matches. The second reader's corrected finding says the poll asked only about pardons of people convicted of violent crimes during the attack, and the conclusion now claims only that. The stance (accepts, 55%) still holds.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.record[3].predicts",
+   "action": "unlink",
+   "from": "2",
+   "to": "",
+   "why": "Vaccine uptake and confidence in vaccine safety say nothing about fraud or waste in federal spending, so the entry does not fit that need. The entry is kept.",
+   "check": "record[3].predicts is [2], and need 2 is trust that federal agencies spend tax money without fraud or waste. Vaccine uptake and confidence in vaccine safety do not bear on fraud or waste in spending. The entry itself is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7,
+    20,
+    23
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The evidence is mostly polling from 2025 and 2026 that asks people directly whether they support MAGA: YouGov's opt-in online panel (Yahoo/YouGov, Economist/YouGov), KFF's probability panel, the Chicago Council's Ipsos KnowledgePanel, Vanderbilt's SSRS panel, NBC News and UMass Amherst. Each words the question differently, so shares are not directly comparable, and MAGA subgroups are small (about 330 weighted respondents in the November 2025 Yahoo/YouGov crosstabs). On the press, crime, Christian nationalism, the Great Replacement and the 2020 election, the only data found were for all Republicans or for Republicans who view Trump favorably; those rows are proxies and are labelled as such. Pew Research Center pages refused access, so no Pew figures are used. Behavioural records specific to MAGA identifiers are thin: self-reported 2024 votes and 2023 vaccine uptake.",
+   "to": "The evidence is mostly polling from 2025 and 2026 that asks people directly whether they support MAGA: YouGov's opt-in online panel (Yahoo/YouGov, Economist/YouGov), KFF's probability panel, the Chicago Council's Ipsos KnowledgePanel, Vanderbilt's SSRS panel, NBC News and UMass Amherst. Each words the question differently, so shares are not directly comparable, and MAGA subgroups are small (about 330 weighted respondents in the November 2025 Yahoo/YouGov crosstabs). Figures for all Republicans or for Republicans who view Trump favorably stand in for MAGA Republicans on the press, crime, Christian nationalism, the Great Replacement, the 2020 election, deportation without a formal hearing, NATO commitments, God's special role for America, whether the United States should be known as a mighty nation, and whether America is losing its culture; each such figure is labelled as a proxy where it appears. Behavioural records specific to MAGA Republicans are thin: self-reported 2024 votes and 2023 vaccine uptake.",
+   "why": "The list of topics that rest on stand-in figures now names every one the page uses. The Pew note is taken out because it already appears under Looked For and Not Found. The group is called MAGA Republicans, not MAGA identifiers.",
+   "check": "The from text matches. The new list of stand-in topics matches every all-Republican or Trump-favorable figure on the page (crime, press, 2020 election, Great Replacement, losing culture, deportation without a hearing, NATO, God's special role, mighty nation), and each of those is labelled as a proxy. The Pew sentence still appears under Looked For and Not Found. 'MAGA identifiers' becomes the group's name. No number or source changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults; Republicans who do not identify as MAGA where the source reports them. Where no MAGA figure exists, all Republicans or Republicans who view Trump favorably are used as a labelled proxy.",
+   "to": "U.S. adults; Republicans who do not identify as MAGA where the source reports them.",
+   "why": "The second sentence of this field is added to the end of the record paragraph, where it repeats what the paragraph already says about stand-in figures. A dry run confirms the paragraph now ends at the vaccine sentence.",
+   "check": "The from text matches. With the wave's compare line, more_than() on the new comparison returns an empty string, so the record paragraph no longer repeats the proxy sentence. The record note (old or new) still says the same thing, and r.comparison feeds nothing else on the page.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8,
+    23
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "In PRRI's 2026 American Values Survey, 69% of Republicans who view Trump favorably agreed that the 2020 election was stolen, against 27% of U.S. adults (a proxy for MAGA identifiers).",
+   "to": "In PRRI's 2026 American Values Survey, 69% of Republicans who view Trump favorably (a proxy for MAGA Republicans) agreed that the 2020 election was stolen, against 27% of U.S. adults.",
+   "why": "The proxy note now sits beside the population that stands in for the group, not beside U.S. adults, and names the group as MAGA Republicans.",
+   "check": "The from text matches. The proxy label now sits beside the population that stands in for the group (Republicans who view Trump favorably), which the second reader's note confirms. Figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "35%",
+   "to": "35% support",
+   "why": "The figure now says which answer it counts.",
+   "check": "The from text matches. The finding and the Chicago Council quote say 35% of MAGA Republicans 'support' more economic aid. The line now reads '35% support against 61% of U.S. adults; 57% of non-MAGA Republicans'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "63% (all Republicans, proxy)",
+   "to": "63% strengthening law enforcement (all Republicans, proxy)",
+   "why": "The figure now says which of the two answers it counts.",
+   "check": "The from text matches. 'Strengthening law enforcement' is the answer option in Gallup's question, and the second reader's note uses those words. The proxy label is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11,
+    23
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "69% (Republicans favorable to Trump, proxy)",
+   "to": "69% agree (Republicans who view Trump favorably, proxy)",
+   "why": "The figure now says which answer it counts, and the stand-in population has the name used for it everywhere else on the page.",
+   "check": "The from text matches. The question is agree or disagree, and the finding says the 69% agreed the election was stolen. The stand-in now carries the name the tie and story use. The figure is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "27% of U.S. adults; 28% of Republicans unfavorable to Trump",
+   "to": "27% of U.S. adults; 28% of Republicans who view Trump unfavorably",
+   "why": "The stand-in's counterpart now has the same form of name as the stand-in.",
+   "check": "The from text matches. Same figures, and the counterpart's name now has the same form as the stand-in's ('Republicans who view him unfavorably' in the finding).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "8% (all Republicans, proxy)",
+   "to": "8% a great deal or fair amount of trust (all Republicans, proxy)",
+   "why": "The figure now says which answer it counts, in the finding's own words.",
+   "check": "The from text matches. 'A great deal or fair amount of trust' is the finding's and the second reader's own wording, and the proxy label is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "87%",
+   "to": "87% carefully making cuts",
+   "why": "The figure now says which of the two answers it counts.",
+   "check": "The from text matches. 'Carefully making cuts' is the answer option in KFF's question, and the note confirms that 87% chose it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "75%",
+   "to": "75% support",
+   "why": "The figure now says which answer it counts.",
+   "check": "The from text matches. The finding says 75% of MAGA Republicans supported increasing sanctions.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[10].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "73%",
+   "to": "73% support",
+   "why": "The comparison figure counts the same answer, so the line names it once for both and reads 'Support: 75% against 73% of U.S. adults'.",
+   "check": "The from text matches. 73% of U.S. adults support increased sanctions (note: '73% overall'). Together with edit 12, read_as renders 'Support: 75% against 73% of U.S. adults', the same form as the Iran line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[1].evidence[0].question",
+   "action": "reword",
+   "from": "For each of the following statements about Trump's tariffs, say whether you mostly agree or mostly disagree.",
+   "to": "For each of the following statements about Trump's tariffs, say whether you mostly agree or mostly disagree: They have forced companies to make things in America rather than elsewhere.",
+   "why": "The question now includes the statement people agreed with, in the poll's own words as the finding quotes them.",
+   "check": "The from text matches. The added statement is the poll's own wording in the verdict's quote, and the question still ends in a period, so it is still shown in quotation marks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[6].evidence[0].question",
+   "action": "reword",
+   "from": "Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has ... Going after his political opponents",
+   "to": "Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has focused on it too much, about the right amount, or not enough? Going after his political opponents",
+   "why": "The answer choices are no longer cut out. The question is quoted as on the deportation line, which comes from the same poll.",
+   "check": "The from text matches. The same Yahoo/YouGov battery's full wording is on the deportation question (need 0), and the verdict's quote confirms the too much / about right / not enough options. The line now matches the deportation line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "55% about right; 20% not enough; 11% too much",
+   "to": "11% too much; 55% about right; 20% not enough",
+   "why": "The answers are listed in the same order as on the deportation line.",
+   "check": "The from text matches. Only the order changes, to match the deportation line. The figures are unchanged and confirmed by crosstab 6C.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "23% about right; 9% not enough; 54% too much",
+   "to": "54% too much; 23% about right; 9% not enough",
+   "why": "The answers are listed in the same order as on the deportation line.",
+   "check": "The from text matches. Only the order changes, to match the deportation line. The figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13,
+    23
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "MAGA supporters skew older than other Republicans (29% are 65 or older, against 18% of non-MAGA Republicans), only three in ten backed cutting Social Security funding in April 2025, and the 2024 platform promised no cuts and no change to the retirement age. A concrete cut would therefore fall on a large share of the group and break a promise it voted for.",
+   "to": "MAGA Republicans skew older than other Republicans (29% are 65 or older, against 18% of non-MAGA Republicans), about three in ten backed cutting Social Security funding in April 2025, and the 2024 platform promised no cuts and no change to the retirement age. A concrete cut would therefore fall on a large share of the group and break a promise it voted for.",
+   "why": "The KFF figure is now 'about three in ten', with no word that frames it one way, and the group has one name.",
+   "check": "The from text matches. 'About three in ten' is the finding's own figure, and dropping 'only' removes the framing fault 13 names. KFF's own quote calls the population 'MAGA Republicans'. The other figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[11].would_confirm",
+   "action": "reword",
+   "from": "A poll of MAGA identifiers, taken while a specific benefit-cut or retirement-age plan is before Congress, showing most of them opposed even when Trump backs the plan.",
+   "to": "A poll of MAGA Republicans, taken while a specific benefit-cut or retirement-age plan is before Congress, showing most of them opposed even when Trump backs the plan.",
+   "why": "The group is called MAGA Republicans, not MAGA identifiers.",
+   "check": "The from text matches. Only the group's name changes, to the one the page uses everywhere else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[12].would_confirm",
+   "action": "reword",
+   "from": "A poll of MAGA identifiers showing support for a Middle East war falling sharply when the question adds U.S. ground troops, casualties or a multi-year commitment.",
+   "to": "A poll of MAGA Republicans showing support for a Middle East war falling sharply when the question adds U.S. ground troops, casualties or a multi-year commitment.",
+   "why": "The group is called MAGA Republicans, not MAGA identifiers.",
+   "check": "The from text matches. Only the group's name changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of MAGA supporters than of U.S. adults say the Trump administration is carefully cutting federal programs to reduce fraud and waste.",
+   "to": "A larger share of MAGA Republicans than of U.S. adults say the Trump administration is carefully cutting federal programs to reduce fraud and waste.",
+   "why": "The group is called MAGA Republicans, not MAGA supporters. The KFF conclusion says once that KFF also counts Republican-leaning independents.",
+   "check": "The from text matches. KFF's MAGA supporters fall within the group's definition (Republicans and, in some polls, Republican-leaning independents), and KFF itself calls them MAGA Republicans. The comparison is kept, and the KFF caveat is stated in edit 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "In KFF's April 2025 poll, 87% of MAGA supporters said the administration was carefully cutting to reduce fraud and waste, while 59% of U.S. adults said it was recklessly making broad cuts and 41% said careful cuts.",
+   "to": "In KFF's April 2025 poll, 87% of MAGA Republicans (KFF also counts Republican-leaning independents who support the MAGA movement) said the administration was carefully cutting to reduce fraud and waste, while 59% of U.S. adults said it was recklessly making broad cuts and 41% said careful cuts.",
+   "why": "The group has one name, and KFF's wider count is said once in plain words, as KFF's own definition in the research gives it.",
+   "check": "The from text matches. The parenthesis follows KFF's definition as the second reader's note on the same poll gives it, and the quote's comparison with 'non-MAGA Republicans and Republican-leaning independents'. Figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "verdicts.items[70].finding",
+   "action": "reword",
+   "from": "In Vanderbilt's February 7-9, 2025 Unity Poll, which asked about Trump's pardons of people convicted of violent crimes during the January 6, 2021 attack on the Capitol, 55% of MAGA supporters backed those pardons, the only group with majority support, while three out of four U.S. adults opposed them.",
+   "to": "In Vanderbilt's February 7-9, 2025 Unity Poll, which asked about Trump's pardons of people convicted of violent crimes during the January 6, 2021 attack on the Capitol, 55% of MAGA Republicans backed those pardons, the only group with majority support, while three out of four U.S. adults opposed them.",
+   "why": "The group is called MAGA Republicans, not MAGA supporters. Vanderbilt's MAGA category is Republicans who identify as MAGA.",
+   "check": "The from text matches. Vanderbilt's MAGA category is Republicans who identify as MAGA (source title, and a1's note on traditional and MAGA Republicans). Figures, dates and the narrowed question are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "verdicts.items[74].finding",
+   "action": "reword",
+   "from": "KFF's COVID-19 Vaccine Monitor of October 31 to November 7, 2023 found 60% of Republicans and Republican-leaning independents who support the MAGA movement and 70% of those who do not had received at least one dose of a COVID-19 vaccine, a gap KFF says is within the margin of sampling error; in KFF's September 6-13, 2023 survey, 29% of MAGA supporters against 44% of non-MAGA Republicans expressed confidence in the safety of COVID-19 vaccines.",
+   "to": "KFF's COVID-19 Vaccine Monitor of October 31 to November 7, 2023 found 60% of Republicans and Republican-leaning independents who support the MAGA movement and 70% of those who do not had received at least one dose of a COVID-19 vaccine, a gap KFF says is within the margin of sampling error; in KFF's September 6-13, 2023 survey, 29% of MAGA Republicans against 44% of non-MAGA Republicans expressed confidence in the safety of COVID-19 vaccines.",
+   "why": "The group is called MAGA Republicans, not MAGA supporters.",
+   "check": "The from text matches. KFF's own article title calls the population MAGA Republicans, and the first half of the sentence still gives KFF's full definition. Figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "Donald Trump is the movement's recognised voice, and the 2024 Republican Party platform is the nearest thing to a written programme. Elected officials and media figures who claim the label sometimes break with Trump in public: in November 2025 Fox News reported Rep. Marjorie Taylor Greene saying she was against Americans being replaced by foreign labor through H-1B visas, and Steve Bannon calling the program a scam. No organisation can show that it speaks for all self-identified MAGA supporters.",
+   "to": "Donald Trump is the movement's recognised voice, and the 2024 Republican Party platform is the nearest thing to a written programme. Elected officials and media figures who claim the label sometimes break with Trump in public: in November 2025 Fox News reported Rep. Marjorie Taylor Greene saying she was against Americans being replaced by foreign labor through H-1B visas, and Steve Bannon calling the program a scam. No organisation can show that it speaks for all self-identified MAGA Republicans.",
+   "why": "The group is called MAGA Republicans, not MAGA supporters.",
+   "check": "The from text matches. Only the group's name changes. The names, date and source are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Most U.S. adults, whose support for deportation drops to 39% without a formal hearing",
+   "to": "Most U.S. adults (39% support deporting people without a formal hearing)",
+   "why": "No figure for deportation with a hearing is given, so the line no longer says support drops from one.",
+   "check": "The from text matches. The 39% support figure for U.S. adults is confirmed (note: 39% support, 46% oppose), and the line no longer implies a starting figure the page lacks. The form matches 'Most U.S. adults (44% agree)'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "On the Epstein files, most MAGA Republicans want everything released and most approve of Trump's handling, yet six in ten think the government has been hiding information.",
+   "to": "MAGA Republicans divide over whether the government has been hiding information about Jeffrey Epstein: 60% say it has, 14% say it has not and 26% are not sure.",
+   "why": "The entry now states the division the confirmed figures show, not views that most of the group holds together.",
+   "check": "The from text matches. The new split states exactly the confirmed crosstab figures (60% yes, 14% no, 26% not sure) as a division within the group, as the fault's own fix does. The 70% approval and the release figure still appear in the finding line and under Common Ground, so nothing is lost by leaving out views most of the group shares.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew Research Center reports on Trump supporters and Republicans: pewresearch.org refused access (HTTP 403), so no Pew figures are used.",
+   "to": "Pew Research Center reports on Trump supporters and Republicans: Pew's website could not be opened, so no Pew figures are used.",
+   "why": "Plain words in place of a web error code.",
+   "check": "The from text matches. Plain words replace the error code, and the meaning is the same.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "The Chicago Council 2025 annual report (MAGA splits on an active U.S. role in the world, NATO and trade): the file exceeded the fetch size limit; the NATO and active-role articles opened give only all-Republican figures.",
+   "to": "The Chicago Council 2025 annual report (MAGA splits on an active U.S. role in the world, NATO and trade): the report was too large to open, and the Chicago Council articles on NATO and an active U.S. role that could be opened give figures only for all Republicans.",
+   "why": "Plain words in place of a note about a size limit.",
+   "check": "The from text matches. Plain words replace the size-limit note, and the claim about the NATO and active-role articles is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Vanderbilt's March 2026 Unity Poll release on MAGA identification: seen only in a search summary, not opened, so not used.",
+   "to": "Vanderbilt's March 2026 Unity Poll release on MAGA identification: only a search result's summary of it was seen, and the release itself was not read, so its figures are not used.",
+   "why": "Plain words for what was and was not read.",
+   "check": "The from text matches. It says plainly what was and was not read and why nothing is used, with no tool jargon.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Bright Line Watch surveys: not opened.",
+   "to": "Figures for MAGA Republicans from Bright Line Watch surveys: the surveys were not read, so no figures from them are used.",
+   "why": "The entry now says what was sought and why nothing from it is used. A drop is not applied to a group that is already published.",
+   "check": "The from text matches. The entry now says what was sought and why nothing from it is used, without claiming that such figures exist. A drop could not be applied to a published group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[9]",
+   "action": "reword",
+   "from": "Social Security Trustees projections: ssa.gov refused access, so no trust fund depletion date is stated.",
+   "to": "Social Security Trustees projections: the Social Security Administration's website could not be opened, so no trust fund depletion date is stated.",
+   "why": "Plain words in place of a note about refused access, in the same section the fault covers.",
+   "check": "The from text matches. Plain words, and the consequence (no depletion date stated) is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[10]",
+   "action": "reword",
+   "from": "The House and Senate vote tallies on the Epstein Files Transparency Act: congress.gov and GovTrack refused access.",
+   "to": "The House and Senate vote tallies on the Epstein Files Transparency Act: the Congress.gov and GovTrack websites could not be opened.",
+   "why": "Plain words in place of a note about refused access, in the same section the fault covers.",
+   "check": "The from text matches. Plain words, and the same two sources are named.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[11]",
+   "action": "reword",
+   "from": "Small-donor giving to Trump's 2024 campaign: the FEC API query returned figures for a committee and period that did not match the campaign, so nothing is used.",
+   "to": "Small-donor giving to Trump's 2024 campaign: the Federal Election Commission records found covered a committee and period that did not match the campaign, so nothing is used.",
+   "why": "Plain words in place of a note about a database query.",
+   "check": "The from text matches. Plain words replace 'FEC API query', and the meaning (the wrong committee and period, so nothing is used) is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Voters elected Donald Trump in November 2024 with 312 electoral votes to Kamala Harris's 226, on a campaign built on deportation, tariffs and ending wars.",
+   "to": "Donald Trump won the November 5, 2024 presidential election with 312 electoral votes to Kamala Harris's 226.",
+   "why": "The old wording made the whole electorate the subject, as if national voters were this group, and its campaign clause had no source line under it. The new wording states plainly that the row is the national result, with the date the FEC finding gives. The record row on the platform already covers what Trump ran on.",
+   "check": "The from text matches. Making Trump the subject and dropping the unsourced campaign clause fixes fault 2. But 'who leads the MAGA movement' is a new claim that the FEC finding, its quote and the second reader's note do not state. The rules allow adding only a date, a population or a source's own words. The corrected words keep the date from the finding (November 5, 2024) and every figure exactly, and the row still reads plainly as the national result.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5,
+    18
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The evidence is mostly polling from 2025 and 2026 that asks people directly whether they support MAGA: YouGov's opt-in online panel (Yahoo/YouGov, Economist/YouGov), KFF's probability panel, the Chicago Council's Ipsos KnowledgePanel, Vanderbilt's SSRS panel, NBC News and UMass Amherst. Each words the question differently, so shares are not directly comparable, and MAGA subgroups are small (about 330 weighted respondents in the November 2025 Yahoo/YouGov crosstabs). Figures for all Republicans or for Republicans who view Trump favorably stand in for MAGA Republicans on the press, crime, Christian nationalism, the Great Replacement, the 2020 election, deportation without a formal hearing, NATO commitments, God's special role for America, whether the United States should be known as a mighty nation, and whether America is losing its culture; each such figure is labelled as a proxy where it appears. Behavioural records specific to MAGA Republicans are thin: self-reported 2024 votes and 2023 vaccine uptake.",
+   "to": "The evidence is mostly polling from 2025 and 2026 that asks people directly whether they support MAGA: YouGov's opt-in online panel (Yahoo/YouGov, Economist/YouGov), KFF's probability panel, the Chicago Council's Ipsos KnowledgePanel, Vanderbilt's SSRS panel, NBC News and UMass Amherst. Each words the question differently, so shares are not directly comparable, and MAGA subgroups are small (about 330 weighted respondents in the November 2025 Yahoo/YouGov crosstabs). Figures for all Republicans or for Republicans who view Trump favorably stand in for MAGA Republicans on the press, crime, the statement that immigrants are invading the country and replacing its cultural and ethnic background, the 2020 election, deportation without a formal hearing, NATO commitments, God's special role for America, whether the United States should be known as a mighty nation, and whether America is losing its culture; each such figure is labelled as a proxy where it appears. On Christian nationalism, the measured figure is for people PRRI classes as Christian nationalism Adherents, not for any group of Republicans. Behavioural records specific to MAGA Republicans are thin: self-reported 2024 votes and 2023 vaccine uptake.",
+   "why": "Christian nationalism comes out of the list of Republican stand-ins, because the measured figure on it is for PRRI's Christian nationalism Adherents, and a sentence now says so. 'The Great Replacement' is replaced by the story's own words, so the story has one name throughout.",
+   "check": "The from text matches. Christian nationalism comes out of the Republican stand-in list, and the new sentence is true of the only Christian nationalism figure the page shows (n5.e0, PRRI's Adherents), so fault 5 is fixed. 'The Great Replacement' becomes the story's own words, as fault 18 asks. The 59% all-Republicans figure appears only on the tie's page, where it already carries a proxy label. Keeping it in the note would bring back the fault, so leaving it out is justified. No numbers change.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "MAGA-identified figures on Christian nationalism, the Great Replacement statement, God's special role for America and the 2020 election; PRRI reports these by party, by Trump favorability or by Christian nationalism group, not by MAGA self-identification.",
+   "to": "Figures for MAGA Republicans themselves on Christian nationalism, on the statement that immigrants are invading the country and replacing its cultural and ethnic background, on God's special role for America and on the 2020 election; PRRI reports these by party, by Trump favorability or by Christian nationalism group, not by MAGA self-identification.",
+   "why": "This uses the story's own words in place of 'the Great Replacement statement', and plain words in place of 'MAGA-identified figures'.",
+   "check": "The from text matches. The edit uses the story's own words for the statement and 'Figures for MAGA Republicans themselves' in place of 'MAGA-identified figures', exactly as fault 18 asks. Nothing is broadened and no names or sources change.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "MAGA-identified figures on trust in the news media; Gallup's figure for all Republicans is used as a proxy.",
+   "to": "Figures for MAGA Republicans themselves on trust in the news media; Gallup's figure for all Republicans is used as a proxy.",
+   "why": "The second reader found the same unclear phrase 'MAGA-identified figures' in two other Not Found rows, so it is replaced here too.",
+   "check": "The from text matches. Fault 18's second reader names the same unclear phrase in the other Not Found rows, so the fault covers this row. The plain rewording keeps the Gallup proxy statement as it was.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "MAGA-identified figures on crime and policing; Gallup's figures for all Republicans are used as a proxy.",
+   "to": "Figures for MAGA Republicans themselves on crime and policing; Gallup's figures for all Republicans are used as a proxy.",
+   "why": "This is the same plain-wording fix for the third Not Found row that used 'MAGA-identified figures'.",
+   "check": "The from text matches. This is the same plain-wording fix for the third Not Found row that fault 18's second reader names. The content is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Few reject it outright; it is a majority view in every party, and the gap between Republicans and U.S. adults is only 9 points.",
+   "to": "About four in ten U.S. adults (60% agree) and nearly half of Democrats (54% agree) do not agree.",
+   "why": "The story's own figures leave about 40% of U.S. adults and 46% of Democrats not agreeing, so 'few reject it' was wrong. The new line also drops the claim about every party, which rested on two parties, and drops the comment 'only'.",
+   "check": "The from text matches. The s4 note confirms 60% of Americans and 54% of Democrats agree, so about four in ten adults (40%) and nearly half of Democrats (46%) do not. Both are complements of the confirmed figures, and the confirmed shares are kept in brackets. The edit drops 'every party' and 'only', and the line now says who does not agree, which fixes fault 6.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults (only 27% agree) and Republicans who view Trump unfavorably (28%).",
+   "to": "Most U.S. adults (27% agree) and Republicans who view Trump unfavorably (28% agree).",
+   "why": "Both figures now say they are shares who agree, so the bare 28% can no longer be read as the share who reject the story.",
+   "check": "The from text matches. The new words are exactly the fix fault 10 gives: both figures are now labelled as shares who agree. The edit also drops the commentary word 'only', and both numbers are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "87% carefully making cuts",
+   "to": "Carefully making cuts: 87% of MAGA Republicans and leaners",
+   "why": "KFF's MAGA figure counts Republican-leaning independents who support MAGA. The Measured line now says so, in the same way its comparison names 'non-MAGA Republicans and leaners', and it agrees with the Conclusions row on the same poll.",
+   "check": "The from text matches, and naming the population KFF measured (MAGA Republicans and leaners, which the n2.e0 note confirms) fixes fault 7. But the site prints the reading as '<group_reading> against <comparison_reading>'. A reading ending in a clause therefore shows as 'the administration is carefully making cuts against 41% of U.S. adults', which reads as cuts aimed at 41% of adults. Putting the answer first, as the site itself does for 'Favorable: 67% of ...', keeps every word and figure and removes the misreading. The corrected line shows as 'Carefully making cuts: 87% of MAGA Republicans and leaners against 41% of U.S. adults; 57% of non-MAGA Republicans and leaners'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of MAGA Republicans than of U.S. adults say the Trump administration is carefully cutting federal programs to reduce fraud and waste.",
+   "to": "A larger share of MAGA Republicans and Republican-leaning independents who back MAGA than of U.S. adults say the Trump administration is carefully cutting federal programs to reduce fraud and waste.",
+   "why": "The fault names this tie as well as the Measured line. The tie now names the population KFF actually measured, which is narrower and true, and it keeps its comparison with U.S. adults.",
+   "check": "The from text matches. Fault 7 names the tie as well as the Measured line. The n2.e0 note confirms that KFF's MAGA supporters are Republicans and Republican-leaning independents who back MAGA, so the new population is the one the evidence measures, and it is narrower and true. The comparison with U.S. adults is kept in the 'A larger share of X than of Y' form.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "8% too much; 74% about right; 15% not enough",
+   "to": "MAGA Republicans: 8% too much, 74% about right, 15% not enough",
+   "why": "The reading names its population first, with commas between the answers on one side, so a reader can see where one group's figures end.",
+   "check": "The from text matches. The reading now names its population first and puts commas between one side's answers, which is the fix fault 9 gives. All three figures are kept, and the n0.e0 note confirms them as the MAGA column. Rendered, it reads 'MAGA Republicans: 8% too much, 74% about right, 15% not enough against U.S. adults: ...', so the two sides are clear.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "53% too much; 32% about right; 9% not enough (non-MAGA Republicans: 34% too much)",
+   "to": "U.S. adults: 53% too much, 32% about right, 9% not enough; non-MAGA Republicans: 34% too much",
+   "why": "The comparison side names its population first, keeps every figure, and uses commas inside one population's answers and a semicolon between populations.",
+   "check": "The from text matches. U.S. adults are named first, every figure is kept (53/32/9 and non-MAGA Republicans 34% too much, all confirmed by the n0.e0 note), and a semicolon separates the two populations. Because the reading now names U.S. adults, the site no longer adds the comparison group in brackets, so the line ends cleanly.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "11% too much; 55% about right; 20% not enough",
+   "to": "MAGA Republicans: 11% too much, 55% about right, 20% not enough",
+   "why": "This is the other Measured line on the page with three answers per side. It gets the same fix: the population first, with commas between its answers.",
+   "check": "The from text matches. This is the same population-first, comma-separated fix for the other three-answer Measured line. The n6.e0 note confirms the figures (MAGA 11/55/20). The site does not treat the shared ending 'not enough' as a common answer, because the reading starts with a name, so the line renders as intended.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "54% too much; 23% about right; 9% not enough",
+   "to": "U.S. adults: 54% too much, 23% about right, 9% not enough",
+   "why": "The comparison side names U.S. adults first, so the three answers cannot be mistaken for MAGA Republicans' figures.",
+   "check": "The from text matches. U.S. adults are named first and the figures 54/23/9 are kept, which the n6.e0 note confirms. Rendered, it reads '... against U.S. adults: 54% too much, 23% about right, 9% not enough', so the two sides can no longer be confused.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "In the 2024 presidential election, 87% of those who now call themselves MAGA Republicans voted for Donald Trump, against 74% of non-MAGA Republicans; the gap among MAGA Republicans was non-voting, not votes for other candidates (self-reported in YouGov polling).",
+   "to": "In the 2024 presidential election, 87% of those who now call themselves MAGA Republicans voted for Donald Trump, against 74% of non-MAGA Republicans; almost all MAGA Republicans who did not vote for Trump say they did not vote at all, rather than voting for another candidate (self-reported in YouGov polling).",
+   "why": "'The gap' read as the gap between the two groups. The new wording says who is meant, and the second reader's note confirms it: 'Almost all MAGA Republicans who did not vote for Trump say they did not vote.'",
+   "check": "The from text matches. 'The gap' becomes a plain statement of who is meant, which the r0 second reader's note supports in so many words ('Almost all MAGA Republicans who did not vote for Trump say they did not vote'). The 87% and 74% figures and the YouGov self-report caveat are kept, which fixes fault 13.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "People in the country illegally can be deported without a formal hearing.",
+   "to": "The government should be allowed to deport people in the country illegally without a formal hearing.",
+   "why": "'Can be deported' read as a legal claim the site was making. The new wording states the view the Vanderbilt finding measures, which is support for deporting people without a formal hearing.",
+   "check": "The from text matches. The premise now states the view that the Vanderbilt finding measures (support for deporting people without a formal hearing) instead of a claim about what the law allows, which fixes fault 15. 'In the country illegally' was in the original wording, so nothing is broadened, and the sentence stands on its own.",
+   "round": 2
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 4,
+   "reason": "Both entries are true but neither is something MAGA Republicans did. One is the result among all voters, from the Federal Election Commission; the other is a party action, the Republican Party's 2024 platform. Their sources show no action by this group, so no narrower wording can make either belong under What They Did. Dropping them would be the fix, but the group is already published and a drop is not applied. The second reader did not confirm the separate point that the evidence does not back the campaign clause, so that clause is left as written.",
+   "round": 1
+  },
+  {
+   "fault_id": 13,
+   "reason": "Fixed in part. The 'Why the need would follow' line now says 'about three in ten' without 'only' (research.needs[11].reasoning). The sentence that says 'the findings beneath show sizable MAGA support for cuts' is on the 'Why the tie does not show this need' line. That line was written by the tie readers and is stored in their audit record and the published tables, not in this group's research file, so it cannot be reworded here.",
+   "round": 1
+  },
+  {
+   "fault_id": 22,
+   "reason": "The name 'MAGA' on its own in the Also called line does not come from the research's list of names, which has no such entry. It comes from the site's own list of names for this group (the 'also' list in groups/wave_a.json), which the filer puts in front of the researcher's names. Removing it means changing that list, not the research wording.",
+   "round": 1
+  },
+  {
+   "fault_id": 12,
+   "reason": "The sentence 'the findings beneath show sizable MAGA support for cuts' is not in the group's research. It is the readers' audit reason for the Social Security tie, stored in the audit record (groups/audit.json, the unfit_why on the row), so no edit to the research can reach it. It needs to be changed where the audit reason is kept, for example to: '...and about three in ten MAGA Republicans backed cutting Social Security funding in April 2025.'",
+   "round": 2
+  },
+  {
+   "fault_id": 16,
+   "reason": "The argument 'Donald Trump's own judgment about which problems matter most can be trusted' rests on the same Yahoo/YouGov item, 92% against 38%, as the conclusion about Trump focusing on the most important issues. The research has no other measure of trust in Trump's judgment that could back it. Its other Trump-approval figures are about the Epstein investigation and immigration, and they do not support a claim about which problems matter most. Rewording cannot remove the repeated finding. The group is already published, so the row cannot be dropped, and there is no action for marking it as a repeat.",
+   "round": 2
+  },
+  {
+   "fault_id": 21,
+   "reason": "The research has no other confirmed finding that would carry these rows without repeating a need's figures: the conclusion on deportations repeats 8% against 53% and the conclusion on Ukraine economic aid repeats 35% against 61%. The research's other deportation and Ukraine figures either lack a comparison that leans the other way (CBS's 97% approval on immigration) or already sit elsewhere on the page (the 49%/50% military-aid split, the 17% troops figure). For the 2020 election story, the only other figure is 59% of all Republicans, which stands in for MAGA Republicans less well than the 69% of Trump-favorable Republicans and still repeats the 27%. The group is published, so a drop is not applied, and no available action marks a row as a repeat.",
+   "round": 2
+  }
+ ],
+ "filed_after_round": 0
+}

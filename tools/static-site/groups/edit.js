@@ -5,6 +5,9 @@ export const meta = {
 }
 
 const KEYS = args.keys, IN = args.in_dir, FOUND = args.found, PAGES = args.pages
+// a group already published takes its edits where its sentences stand, and nothing on its page is taken down
+const FILED = new Set(args.filed || [])
+const PUBLISHED = `This group is already published, so nothing on its page can be taken down: a drop is not applied. Where an entry, a name or a finding does not belong, reword it narrower so that it is true and belongs; where no wording can make it belong, list the fault under unfixed and say why.`
 const EDITS = { type: 'object', properties: {
   edits: { type: 'array', items: { type: 'object', properties: {
     fault_ids: { type: 'array', items: { type: 'integer' } },
@@ -31,7 +34,7 @@ You are correcting the wording of one group's research before it is published on
 
 For each fault, find where the words come from in the group's file and write edits that fix it. One fault can need several edits (the same mistake in two places), and one edit can fix several faults. Faults about how the site lays out a line (labels, brackets, repeated captions) are being fixed in the site's code: skip those unless the research wording itself is part of the fault. A fault you cannot fix by rewording or dropping (it needs a figure the research does not have) goes under unfixed with the reason. A record entry's Fits and Cuts against lines come from its predicts and contradicts lists, which hold numbers of needs (the index into research.needs): to take one need off either line and keep the entry, use action unlink with path research.record[2].contradicts (or .predicts), from the need's number as written in that list, and to empty. Never drop a true record entry only because one of its links is wrong.
 
-${RULES}
+${RULES}${FILED.has(key) ? '\n\n' + PUBLISHED : ''}
 
 "from" must be copied exactly from the file at "path" (a string's full text; for a drop of a whole entry, its main sentence). Use the path syntax research.needs[3].tie_claim, research.needs[3].evidence[0].group_reading, research.stories[1], research.aka[2], research.not_found[0], verdicts.items[12].finding (the index into the items list, not the id).`,
     { label: `edit:${key}`, phase: 'Edit', schema: EDITS }),
@@ -41,7 +44,7 @@ An editor proposed the wording edits below to one group's research, to fix the p
 
 Your job is to break each edit (numbered from 0). Reject an edit when: its "from" is not exactly the text at its path; its new text states anything the confirmed evidence (the finding, its quote, the second reader's note or corrected item) does not support, or changes a number, date or name; it makes a claim broader; it fails the rules below; it does not fix the fault it names; or it drops something that a narrower wording could have kept. An unlink takes one need number (an index into research.needs) off a record entry's predicts (Fits) or contradicts (Cuts against) list and keeps the entry; reject it when the record entry does bear on that need the way the line says. Where an edit is right in aim but wrong in words, give corrected words in "to" and mark it ok. Do not use the web.
 
-${RULES}
+${RULES}${FILED.has(key) ? '\n\n' + PUBLISHED + ' Reject any drop.' : ''}
 
 Edits:
 ${ed.edits.map((e, i) => `${i}. faults ${e.fault_ids.join(',')} | ${e.action} ${e.path}\n   from: ${e.from}\n   to: ${e.to}\n   why: ${e.why}`).join('\n')}`,

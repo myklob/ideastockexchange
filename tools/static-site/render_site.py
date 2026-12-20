@@ -5519,6 +5519,12 @@ def asked(x, col):
     q = (x.get(col) or '').strip()
     if not q: return ''
     if re.search(r'[?.]["”’]?$', q): return f', on “{esc(strip_period(q))}”'
+    # a name for what was measured that the figure already says in other words ("View on abortion" under "79% viewed
+    # abortion as a matter of personal choice") adds nothing
+    shown = re.findall(r'[a-z]+', (x.get(col[:-len('_question')]) or '').lower()) if col.endswith('_question') else []
+    words = [w for w in re.findall(r'[a-z]+', q.lower()) if len(w) >= 4]
+    if shown and words and all(any(len(t) >= 4 and (t.startswith(w) or w.startswith(t)) for t in shown) for w in words):
+        return ''
     return f'; measure: {esc(lower_lead(q))}'
 
 
@@ -5548,15 +5554,15 @@ def need_cell(H, c, n):
         # on the page of the tie, offered or shown
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
         if ev.get('for') or ev.get('against'):
-            lines.append('Measured: no one source gives figures for both this group and its comparison; the findings are on the page of '
-                         + ('the tie offered' if n['unfit'] else 'the claim that ties this need to the group'))
+            lines.append('Measured: no figure sets this group against its comparison; the findings are on the '
+                         + ('tie offered' if n['unfit'] else 'page linked') + ' below')
         else: lines.append('Measured: no figure sets this group against its comparison')
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-        if (x.get('unfit_why') or '').strip(): lines.append(f'Why the tie does not show this need (typed): {esc(x["unfit_why"])}')
+        if (x.get('unfit_why') or '').strip(): lines.append(f'Why the tie does not show this need: {esc(x["unfit_why"])}')
     elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
-    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why the need would follow (typed): {esc(x["why"])}')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why the need would follow: {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
@@ -5598,8 +5604,10 @@ def said_table(H, rows, head, extra=None):
         x = group_extra(e)
         more = ''
         if (x.get('finding') or '').strip(): more += f'<div class="src">What shows it: {esc(x["finding"])}</div>'
+        # the source backs what shows it, so it comes straight after it and not after who rejects the line
+        more += source_line(e, x)
         if extra: more += extra(e, x)
-        o.append(f'<tr><td class="t"><span class="typed">{esc(e.get("text") or "")}</span>{more}{source_line(e, x)}</td></tr>')
+        o.append(f'<tr><td class="t"><span class="typed">{esc(e.get("text") or "")}</span>{more}</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
 
@@ -5637,7 +5645,7 @@ def render_group(c, gkey, title):
         src = esc(g.get('size_source') or '')
         link = f' <a href="{esc(g["size_url"])}" rel="nofollow noopener">read the source</a>' if re.match(r'^https?://', str(g.get('size_url') or '')) else ''
         facts.append(('How many', esc(g['size']) + (f' <span class="src">({src}{link})</span>' if src or link else '')))
-    for lab, col in (('How they are organised', 'organised'), ('Who speaks for them', 'speaks_for'),
+    for lab, col in (('How they are organized', 'organised'), ('Who speaks for them', 'speaks_for'),
                      ('How well the record speaks for all of them', 'record')):
         if (g.get(col) or '').strip(): facts.append((lab, esc(g[col])))
     if facts: o.append('<dl class="who">' + ''.join(f'<dt>{lab}</dt><dd>{v}</dd>' for lab, v in facts) + '</dl>')
@@ -5660,8 +5668,8 @@ def render_group(c, gkey, title):
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
             o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
-                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + need_mark(n)
-                                 for n in sorted(at[k], key=need_order)) + '</td></tr>')
+                     + ''.join(f'<div>{H.a(n["pid"], strip_period(c.text(n["pid"])))}{need_mark(n)}</div>'
+                               for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
     if has['stories']:
@@ -7546,7 +7554,8 @@ def _stamp(c):
     # the same words as the citation on a belief page ("revision X of DATE"), so one thing has one name
     tail = (' with changes not yet saved to it, so the scores above may differ from what that revision gives.' if p['dirty'] else
             '. Every score above is worked out from the site&rsquo;s tables as they stood in that revision, so anyone who '
-            'downloads it gets the same scores.') + ' A figure marked typed was entered by hand from the source named beside it.'
+            'downloads it gets the same scores.') + (' Anything marked typed was entered by hand, not worked out by the site; a typed '
+                                                    'figure comes from the source named beside it.')
     return (f'<p class="consts">Built from revision <code>{esc(p["rev"])}</code>'
             + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 
