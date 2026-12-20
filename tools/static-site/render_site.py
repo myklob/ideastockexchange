@@ -5485,7 +5485,7 @@ COMMON_WORDS = (r'All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households
                 r'Over|Under|Just|Only|More|Most|Fewer|Less|Some|Half|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|'
                 r'Non[\w-]*|Whether|Which|What|How|Share|Shares|Percent|Percentage|Median|Average|Every|Each|Any|'
                 r'Homeowners|Renters|Owners|Employees|Teens|Married|Unmarried|Single|Wealthy|Retired|Immigrants|Tenants|'
-                r'Buyers|Eligible|Likely|Full-time|Part-time')
+                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents')
 # words that open a name of an organisation ("Gun Owners of America", "Students for Fair Admissions", "Urban
 # Institute", "Veterans Affairs") are left out, so a name keeps its capital
 COMMON_OPENER = re.compile(rf'(\(|\bagainst |\bof )({COMMON_WORDS})\b')
