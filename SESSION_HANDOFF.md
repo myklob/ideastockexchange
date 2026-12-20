@@ -105,9 +105,17 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    fixed) and run `wf_2f04515d-b46` wrote the second round. Run `wf_3a54d880-b58` judged three ties again, each reader
    shown the page reviewer's objection beside the first readers' reasons: the LGBTQ Pride tie (now unfit, elsewhere,
    2 to 1) and the small business pass-through tie (unfit, circular, 3 to 0); the Asian American H-1B tie stands, 2 to 1.
-   All ten were filed on 2026-12-20: 32 groups, 10681 pages, 17246 rows. A group
+   All ten were filed on 2026-12-20: 32 groups, 10681 pages, 17246 rows (merged in PR 378, live the same day). A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
+   The first seven groups filed (billionaires, technology founders, Forward Party, MAGA Republicans, Latter-day Saints,
+   Catholics, abortion-rights activists) were filed before page review existed, so their pages were never read and
+   edited. `apply.restate_edits` now puts edits written after filing into the published sentences where they stand
+   (each edits file carries `"filed_after_round": 0`), and `edit.js` takes `"filed": [keys]` so their editors are told
+   no drop applies. Run `wf_14f96b22-a00` reviews the seven published pages (texts in the scratchpad's `page_a7`,
+   rebuilt with `collect.page_text` from any full build); it was cut off by a usage limit at 11:00 UTC with five second
+   readers owed and resumed at 13:02. Then: `collect.review_faults`, layout faults fixed in `render_site.py`, `edit.js`
+   with `filed`, `collect.py --edits`, a scratch filing and build, a second review (`--round 2`), and the real filing.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
