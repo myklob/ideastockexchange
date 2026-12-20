@@ -118,8 +118,10 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    group (one need a line in the conflicts table, a comparison named before its note, no "(typed)" on reasons, a short
    Measured line), and edit run `wf_ca0742d7-837` rewrote the rest (round 1, 300 edits kept, no drops; the trial
    filing restates 287 published sentences and figures, adds and moves nothing). Second review: run `wf_8bb4a36b-895`
-   on the page texts in the scratchpad's `a7r1/pages`. Then `collect.py --review`, `edit.js` with `filed`,
-   `collect.py --edits --round 2`, and the real filing.
+   on the page texts in the scratchpad's `a7r1/pages`, 105 faults kept; its six layout faults were fixed in
+   `render_site.py` (the source under what shows it, a plain Measured line, no measure the figure already says, American
+   spelling) and the rest went to edit run `wf_cb8f5e53-3cb` (round 2, on the research with round 1 applied, in the
+   scratchpad's `found_a7e1`). Then `collect.py --edits --round 2 <run dir>` and the real filing.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
