@@ -97,13 +97,15 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    `render_site.py` and `apply.read_as` for every group, with the readings of the 20 filed groups that had the old form
    restated); run `wf_512608e6-9be` wrote their first round of edits (151 kept, in `groups/edits/`), run
    `wf_bcb3c990-cd6` reviewed their pages as edited (57 wording faults kept; 9 layout faults fixed in `render_site.py` and
-   `apply.read_as`) and run `wf_44dfd57d-c12` writes the second round, from the research with the first applied. The other five finished at 02:45 UTC (`found/`
-   committed); their tie audit, run `wf_b2093ffa-c09`, was cut off by the weekly limit at 02:50 and resumed at 08:16 (8 of
-   58 unfit), run `wf_eeaacef2-9ef` reviewed their trial pages (98 wording faults kept, 4 layout faults fixed in
-   `render_site.py`), run `wf_2653dcb9-e12` wrote their first round of edits (190 kept, 1 turned down) and run
-   `wf_f94d5f31-f52` reviews their pages as edited. Still owed after the second rounds: a second tie audit of the
-   LGBTQ Pride tie, the Asian American H-1B tie and the gun owners' hunting tie, which reviewers said do not show their
-   needs; then filing all ten. A group
+   `apply.read_as`) and run `wf_44dfd57d-c12` wrote the second round, from the research with the first applied. The other
+   five finished at 02:45 UTC (`found/` committed); their tie audit, run `wf_b2093ffa-c09`, was cut off by the weekly limit
+   at 02:50 and resumed at 08:16 (8 of 58 unfit), run `wf_eeaacef2-9ef` reviewed their trial pages (98 wording faults kept,
+   4 layout faults fixed in `render_site.py`), run `wf_2653dcb9-e12` wrote their first round of edits (190 kept, 1 turned
+   down), run `wf_f94d5f31-f52` reviewed their pages as edited (55 wording faults kept; 9 layout and title-line faults
+   fixed) and run `wf_2f04515d-b46` wrote the second round. Run `wf_3a54d880-b58` judged three ties again, each reader
+   shown the page reviewer's objection beside the first readers' reasons: the LGBTQ Pride tie (now unfit, elsewhere,
+   2 to 1) and the small business pass-through tie (unfit, circular, 3 to 0); the Asian American H-1B tie stands, 2 to 1.
+   All ten were filed on 2026-12-20: 32 groups, 10681 pages, 17246 rows. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
