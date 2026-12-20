@@ -914,6 +914,33 @@ class TheFiler(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_a_reading_in_an_older_form_takes_the_current_one_only_where_its_figures_are_the_same(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            pages, edges = IT.read_csv(content)
+            need0 = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            con0 = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_conclusion')
+            now0, nowc = IT.parse_extra(need0['extra'])['reading'], IT.parse_extra(con0['extra'])['reading']
+            for e, older in ((need0, '61% against 30% (other Denver adults)'), (con0, '80% against 41% (other adults)')):
+                x = IT.parse_extra(e['extra']); x['reading'] = older; e['extra'] = IT.fmt_extra(x)
+            IT.write_csv(pages, edges, content, topics=IT.read_topics(content), groups=IT.read_groups(content))
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [], 'filed_after_round': 0}, fh)
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                  '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                  '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            _, e2 = IT.read_csv(content)
+            got = lambda s: IT.parse_extra(next(e for e in e2 if e.get('page') == 'riders' and e.get('section') == s)['extra'])['reading']
+            self.assertEqual(got('group_need'), now0, 'the same figures in an older form take the form the filer writes now')
+            self.assertEqual(got('group_conclusion'), '80% against 41% (other adults)', 'a reading whose figures differ is left as it is')
+            self.assertNotEqual(nowc, '80% against 41% (other adults)')
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_filing_again_changes_nothing(self):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())

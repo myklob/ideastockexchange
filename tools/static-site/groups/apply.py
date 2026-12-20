@@ -647,6 +647,7 @@ def ask_filed(tables, key, found):
 # entries in the same order; each sentence and figure that differs between them is restated, and only where the
 # published words are still word for word what the first trial writes, so nothing a person has changed since is lost.
 PAGE_FIELDS = ('text', 'value', 'measured_by', 'etype', 'parent')
+FIGURES = re.compile(r'\d[\d,.]*%?')
 ROW_FIELDS = ('side', 'text', 'source', 'category')
 KEY_FIELDS = ('page', 'claim', 'drives')
 
@@ -661,7 +662,6 @@ def restate_edits(tables, content, key, wave, found, edits, filed_after, audit, 
     """Restate a filed group's published sentences with the rounds of edits written after it was filed. Returns
     (sentences and figures changed, edits applied, edits refused, what could not be restated and why)."""
     later = [e for e in edits or [] if (e.get('round') or 1) > filed_after]
-    if not later: return 0, [], [], []
     was = apply_edits(found, [e for e in edits if (e.get('round') or 1) <= filed_after])[0]
     refused = [dict(e, refused='a group already filed keeps every entry, so a drop is not applied: reword it instead')
                for e in later if e.get('action') == 'drop']
@@ -719,17 +719,22 @@ def restate_edits(tables, content, key, wave, found, edits, filed_after, audit, 
                 if why: blocked.append({'what': ow.get('text'), 'field': f, 'want': nw.get(f), 'why': why}); continue
             put(p, f, ow.get(f), nw.get(f), ow.get('text'))
     for ((o, ox), (n, nx)), h in zip(pairs, hits):
-        if all((o.get(f) or '') == (n.get(f) or '') for f in ROW_FIELDS + KEY_FIELDS) and ox == nx: continue
+        if all((o.get(f) or '') == (n.get(f) or '') for f in ROW_FIELDS + KEY_FIELDS) and ox == nx and not (
+                len(h) == 1 and ox.get('reading') and IT.parse_extra(h[0].get('extra')).get('reading') not in (None, ox['reading'])): continue
         if len(h) != 1:
             blocked.append({'what': o.get('text') or o.get('claim'), 'field': o.get('section'), 'want': n.get('text') or n.get('claim'),
                             'why': 'no one published row is the one the filing wrote'}); continue
         a = h[0]
+        ax = IT.parse_extra(a.get('extra'))
+        # a reading the filer wrote in an older form from the same research, with the same figures in the same order,
+        # takes the form the filer writes now before any edit is put into it
+        if ax.get('reading') and ox.get('reading') and ax['reading'] != ox['reading'] and FIGURES.findall(ax['reading']) == FIGURES.findall(ox['reading']):
+            ax['reading'] = ox['reading']; a['extra'] = IT.fmt_extra(ax); changed += 1
         for f in ROW_FIELDS + KEY_FIELDS:
             if f == 'text' and (o.get(f) or '') != (n.get(f) or ''):
                 why = bad_words(n.get(f)) if n.get('section') != 'group_gap' else None
                 if why: blocked.append({'what': o.get(f), 'field': f, 'want': n.get(f), 'why': why}); continue
             put(a, f, o.get(f), n.get(f), o.get('text') or o.get('claim'))
-        ax = IT.parse_extra(a.get('extra'))
         if any([put(ax, k, ox.get(k), nx.get(k), o.get('text') or o.get('claim')) for k in sorted(set(ox) | set(nx))]):
             a['extra'] = IT.fmt_extra(ax)
     g = next((g for g in tables.groups if g.get('key') == key), None)
@@ -768,8 +773,8 @@ def main():
                 audit = {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')}
                 n, done, refused, blocked = restate_edits(tables, content, key, waves[key], found, edits, after, audit, today)
                 filer.report[key] = {'restated': n, 'edits': len(done), 'edits_refused': refused, 'not_restated': blocked}
-                if done or refused or blocked:
-                    said = (f'; {len(done)} later edits restate {n} published sentences and figures'
+                if n or done or refused or blocked:
+                    said = (f'; {len(done)} later edits, and readings in an older form, restate {n} published sentences and figures'
                             + (f', {len(refused)} refused' if refused else '') + (f', {len(blocked)} not restated' if blocked else '') + ' (see the report)')
                 changed |= bool(n)
                 edits = [e for e in edits if (e.get('round') or 1) <= after or e.get('action') != 'drop']
