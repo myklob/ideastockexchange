@@ -1,0 +1,1825 @@
+{
+ "key": "union-members",
+ "research": {
+  "name": "Union members",
+  "aka": [
+   "labor union members",
+   "unionized workers",
+   "union workers",
+   "rank-and-file union members"
+  ],
+  "definition": "Union members are U.S. wage and salary workers who belong to a labor union, 10.0% of such workers in 2025. They join local unions that bargain contracts and elect officers, and the locals belong to national unions such as the Teamsters, UAW, SEIU, AFT, NEA and the building trades unions. Members are distinct from the 1.8 million workers covered by a union contract who have not joined, from union households, which also count members' relatives, and from union leaders and federations such as the AFL-CIO, which speak for members but do not always vote as members do.",
+  "size": "About 14.7 million wage and salary workers in 2025, or 10.0% of all such workers; about 17% of U.S. adults lived in a union household in 2026.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The Bureau of Labor Statistics counted 14.7 million union members among U.S. wage and salary workers in 2025, a membership rate of 10.0%, with 7.3 million in the public sector and 7.4 million in the private sector.",
+   "source_title": "Union Members, 2025 (news release, February 18, 2026)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "year": "2025",
+   "url": "https://www.bls.gov/news.release/union2.nr0.htm",
+   "quote": "The number of wage and salary workers belonging to unions was 14.7 million in 2025",
+   "group_reading": "14.7 million members; 10.0% of wage and salary workers"
+  },
+  "comparison": "U.S. wage and salary workers not in a union; for surveys and votes, U.S. adults who are not union members and voters in non-union households.",
+  "organised": "Members belong to local unions that bargain contracts, call strikes and hold ratification votes. The locals belong to national unions such as the Teamsters (about 1.3 million members), the UAW, SEIU, AFT, NEA and building trades unions such as LIUNA. Many national unions belong to the AFL-CIO federation, which represents dozens of unions. The Teamsters made their own choice in 2024 and did not follow the other major unions in endorsing a presidential candidate.",
+  "speaks_for": "On the record, union presidents and federations speak for members. They include the AFL-CIO, Teamsters General President Sean O'Brien, UAW President Shawn Fain, the NEA and AFT, LIUNA and North America's Building Trades Unions. Members speak for themselves through contract ratification votes, strike votes, union elections and, for the Teamsters in 2024, internal polls on whom to endorse.",
+  "record_note": "Hard counts come from the Bureau of Labor Statistics and from vote records: AP VoteCast, exit polls and contract ratification tallies. Survey evidence on what members themselves think is thin. Gallup's 2026 poll interviewed only about 109 union members, and no recent survey was found that compares members with nonunion workers on trade, climate, schools or AI. Several needs here therefore rest on unions' own statements. Leaders write those statements, and members do not always share them: in the Teamsters' 2024 polls most members chose Donald Trump, while most other major unions endorsed Kamala Harris.",
+  "needs": [
+   {
+    "need": "Union members need the legal right to organise, bargain and strike without employer interference or government orders to return to work.",
+    "rung": "belonging",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "value": "Collective voice",
+    "measured_by": "Whether federal law protects organising and strikes, such as the fate of the PRO Act, and how often union elections succeed",
+    "shared_with_most": false,
+    "prevalence": "73%",
+    "tie_claim": "A larger share of union members than of nonunion U.S. adults want labor unions to have more influence than they have today.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's August 2026 poll, 73% of union members wanted labor unions to have more influence than today and 13% wanted less, against 44% and 24% of adults who are not union members.",
+      "source_title": "Record-High 47% Want Unions to Have More Influence",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx",
+      "quote": "Unsurprisingly, union members overwhelmingly favor unions gaining rather than losing influence (73% vs. 13%)",
+      "group_reading": "73% of union members want more influence",
+      "comparison_reading": "44% want more influence",
+      "comparison_group": "U.S. adults who are not union members",
+      "question": "Would you, personally, like to see labor unions in the United States have more influence than they have today, the same amount as today, or less influence than they have today?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Teamsters' executive board weighed the presidential candidates in 2024 on labor-law pledges, noting that Kamala Harris pledged to sign the PRO Act and that it had sought pledges to honor members' right to strike.",
+      "source_title": "Teamsters: No Endorsement for U.S. President (press release, September 18, 2024)",
+      "publisher": "International Brotherhood of Teamsters",
+      "year": "2024",
+      "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+      "quote": "While Harris pledged, if elected, to sign the PRO Act, an essential piece of labor legislation strengthening union protections"
+     }
+    ],
+    "against": [
+     {
+      "point": "Gallup's union-member figure rests on about 109 of the 1,200 adults interviewed, so its margin of error is much wider than the poll's 4 points.",
+      "source_title": "Gallup Poll Social Series: Work and Education, final topline, August 3-24, 2026",
+      "url": "https://news.gallup.com/file/poll/713984/20260901LaborUnions.pdf"
+     },
+     {
+      "point": "Most Teamsters members polled in 2024 chose Donald Trump over Kamala Harris, 58% to 31%, although Harris had pledged to sign the PRO Act, so labor-law pledges did not decide many members' choices.",
+      "quote": "members again chose Trump by a large margin, 58% to 31%",
+      "source_title": "Teamsters union won't endorse in 2024 presidential race (CBS News)",
+      "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement"
+     },
+     {
+      "point": "Much of the gap tracks party: 49% of Republicans want unions to have less influence, and Gallup did not report union members' answers by party.",
+      "source_title": "Record-High 47% Want Unions to Have More Influence",
+      "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Union members need contracts that raise pay at least as fast as prices rise.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "value": "Fair pay",
+    "measured_by": "Contract wage increases and cost-of-living clauses compared with inflation, and median union earnings against nonunion earnings",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Union members strike for higher pay far more often than nonunion workers do.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, the Labor Action Tracker counted about 284,100 unionized workers on strike against about 5,600 nonunionized workers, and increased pay was the most common demand, raised in 195 of 303 work stoppages.",
+      "source_title": "Labor Action Tracker 2025 annual report",
+      "publisher": "Cornell University ILR School",
+      "year": "2025",
+      "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2025",
+      "quote": "The most common demands in 2025 were increased pay, securing a first contract, and improved healthcare benefits.",
+      "group_reading": "284,101 unionized workers on strike",
+      "comparison_reading": "5,577 nonunionized workers on strike",
+      "comparison_group": "Nonunion workers"
+     },
+     {
+      "kind": "news",
+      "finding": "The UAW contracts that ended the 2023 strike at Ford, General Motors and Stellantis give members a 25% raise over four and a half years and restore cost-of-living adjustments.",
+      "source_title": "UAW members officially ratify new contract with Detroit's Big Three, union says",
+      "publisher": "NBC News",
+      "year": "2023",
+      "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708",
+      "quote": "union members will get a total pay increase of 25% over the course of the 4½-year deal."
+     },
+     {
+      "kind": "statistics",
+      "finding": "Full-time union members had median weekly earnings of $1,404 in 2025, against $1,174 for full-time nonunion workers.",
+      "source_title": "Union Members, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/union2.nr0.htm",
+      "quote": "union members had median usual weekly earnings of $1,404 in 2025",
+      "group_reading": "$1,404 a week",
+      "comparison_reading": "$1,174 a week",
+      "comparison_group": "Full-time nonunion wage and salary workers"
+     }
+    ],
+    "against": [
+     {
+      "point": "Nonunion workers seldom strike partly because they have no union to call a strike or protect strikers, so strike counts measure the means of pressing for pay more than the wish for it."
+     },
+     {
+      "point": "Most U.S. adults also back higher pay for workers. In October 2023, 51% said labor unions help U.S. workers, and only 15% said unions hurt working people.",
+      "quote": "51% say labor unions help U.S. workers while only 15% say they hurt working people.",
+      "source_title": "Only 9 percent of Americans support car companies over striking auto workers, AP-NORC poll shows (PBS NewsHour)",
+      "url": "https://www.pbs.org/newshour/nation/only-9-percent-of-americans-support-car-companies-over-striking-auto-workers-ap-norc-polls-shows"
+     }
+    ]
+   },
+   {
+    "need": "Union members in private industry need employer health coverage whose cost to workers their contracts hold down.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "value": "Health security",
+    "measured_by": "Share of union workers enrolled in employer medical plans and the share of the premium they pay",
+    "shared_with_most": false,
+    "prevalence": "76%",
+    "tie_claim": "Union members in private industry enroll in employer medical coverage at a higher rate than nonunion private-industry workers do.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In March 2026, 76% of union workers in private industry were enrolled in employer medical coverage, and 82% of those offered it took it up, against 44% and 63% of nonunion private-industry workers.",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 2",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2026",
+      "url": "https://www.bls.gov/news.release/ebs2.t02.htm",
+      "quote": "Table 2. Medical care benefits: Access, participation, and take-up rates, March 2026",
+      "group_reading": "76% enrolled; 82% take-up",
+      "comparison_reading": "44% enrolled; 63% take-up",
+      "comparison_group": "Nonunion private-industry workers",
+      "question": "Share of workers participating in employer medical plans, and share of those offered a plan who enroll"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2025, improved healthcare benefits were the third most common demand in U.S. work stoppages, raised in 66 of 303.",
+      "source_title": "Labor Action Tracker 2025 annual report",
+      "publisher": "Cornell University ILR School",
+      "year": "2025",
+      "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2025",
+      "quote": "The most common demands in 2025 were increased pay, securing a first contract, and improved healthcare benefits."
+     }
+    ],
+    "against": [
+     {
+      "point": "Union plans cost workers less: in March 2026 union employees in private industry paid 16% of the single-coverage premium against 21% for nonunion employees, so higher enrollment may reflect a cheaper plan more than a greater need.",
+      "quote": "Table 3. Medical plans: Share of premiums paid by employer and employee for single coverage, March 2026",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 3",
+      "url": "https://www.bls.gov/news.release/ebs2.t03.htm"
+     },
+     {
+      "point": "In state and local government, nonunion workers offered medical coverage take it up at a slightly higher rate (77%) than union workers (73%).",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 2",
+      "url": "https://www.bls.gov/news.release/ebs2.t02.htm"
+     }
+    ]
+   },
+   {
+    "need": "Union members in state and local government need health coverage through their jobs that they can afford to enroll in.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "value": "Health security",
+    "measured_by": "Share of public employees enrolled in employer medical plans",
+    "shared_with_most": true,
+    "prevalence": "73%",
+    "tie_claim": "About the same share of union members as of nonunion workers in state and local government enroll in medical coverage their employer offers.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In March 2026, 73% of union workers in state and local government who were offered medical coverage enrolled, against 77% of nonunion state and local workers, and 69% of union workers there were enrolled overall, against 65% of nonunion workers.",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 2",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2026",
+      "url": "https://www.bls.gov/news.release/ebs2.t02.htm",
+      "quote": "Table 2. Medical care benefits: Access, participation, and take-up rates, March 2026",
+      "group_reading": "73% take-up; 69% enrolled",
+      "comparison_reading": "77% take-up; 65% enrolled",
+      "comparison_group": "Nonunion workers in state and local government",
+      "question": "Share of those offered an employer medical plan who enroll"
+     }
+    ],
+    "against": [
+     {
+      "point": "Across private industry the gap is wide (82% take-up for union workers against 63% for nonunion workers), so the sameness holds only for public employees.",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 2",
+      "url": "https://www.bls.gov/news.release/ebs2.t02.htm"
+     },
+     {
+      "point": "Enrollment measures behaviour under each plan's price, not what workers say they need, and no survey of public-sector union members on health coverage was found."
+     }
+    ]
+   },
+   {
+    "need": "Union members in state and local government need a pension or retirement plan they can count on after their working years.",
+    "rung": "safety",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "current",
+    "value": "Retirement security",
+    "measured_by": "Share enrolled in employer retirement plans and the funding of public pension plans",
+    "shared_with_most": true,
+    "prevalence": "88%",
+    "tie_claim": "About the same share of union members as of nonunion workers in state and local government enroll in a retirement plan their employer offers.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In March 2026, 88% of union workers in state and local government who were offered a retirement plan enrolled, against 89% of nonunion state and local workers.",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 1",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2026",
+      "url": "https://www.bls.gov/news.release/ebs2.t01.htm",
+      "quote": "Table 1. Retirement benefits: Access, participation, and take-up rates, March 2026",
+      "group_reading": "88% take-up",
+      "comparison_reading": "89% take-up",
+      "comparison_group": "Nonunion workers in state and local government",
+      "question": "Share of those offered an employer retirement plan who enroll"
+     }
+    ],
+    "against": [
+     {
+      "point": "In private industry the need looks distinctive: 93% of union workers offered a retirement plan enroll, against 70% of nonunion workers, and 91% of union workers have access against 70%.",
+      "source_title": "Employee Benefits in the United States, March 2026, Table 1",
+      "url": "https://www.bls.gov/news.release/ebs2.t01.htm"
+     },
+     {
+      "point": "Many public plans enroll workers automatically, so take-up may reflect plan rules more than what workers want."
+     }
+    ]
+   },
+   {
+    "need": "Union members who work for government need the legal right to bargain contracts with the agencies and public employers that hire them.",
+    "rung": "esteem",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "value": "Voice at work",
+    "measured_by": "Share of public employees covered by bargaining laws, and whether Executive Order 14251 stands",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of union members than of nonunion wage and salary workers work in the public sector, where the right to bargain is set by law.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, about 7.28 million of the 14.67 million union members (about half) worked in the public sector, against about 14.8 million of the 132.0 million nonunion wage and salary workers (about 11%), computed from the Bureau of Labor Statistics' tables.",
+      "source_title": "Union Members, 2025, Table 3 and news release",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/union2.t03.htm",
+      "quote": "the public sector (7.3 million) and the private sector (7.4 million)",
+      "group_reading": "About 50% of union members work in the public sector",
+      "comparison_reading": "About 11% work in the public sector",
+      "comparison_group": "Nonunion wage and salary workers"
+     },
+     {
+      "kind": "record",
+      "finding": "Executive Order 14251, signed March 27, 2025, removed a long list of federal departments and agencies, including Veterans Affairs, Justice, State and the EPA, from the federal collective bargaining law on national security grounds.",
+      "source_title": "Exclusions from Federal Labor-Management Relations Programs (Executive Order 14251)",
+      "publisher": "The White House",
+      "year": "2025",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/03/exclusions-from-federal-labor-management-relations-programs/",
+      "quote": "Chapter 71 of title 5, United States Code, cannot be applied to these agencies and agency subdivisions in a manner consistent with national security requirements and considerations."
+     }
+    ],
+    "against": [
+     {
+      "point": "In 2024, 41% of union members voted for Donald Trump, months before he signed the order ending bargaining at many federal agencies, so bargaining rights did not decide many members' votes.",
+      "source_title": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+      "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+     },
+     {
+      "point": "No survey of public-sector union members' own views on bargaining law was found; the tie rests on where members work, not on what they say."
+     }
+    ]
+   },
+   {
+    "need": "Union members in auto and other factory jobs need trade rules that keep well-paid production work in the United States.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "value": "Job security",
+    "measured_by": "Union auto and manufacturing employment, plant closures and layoffs, and the terms of the U.S.-Mexico-Canada Agreement",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "The United Auto Workers backs tariffs on imported cars more firmly than 2024 voters backed higher taxes on imports.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "On March 26, 2025, the UAW praised the 25% tariffs on imported cars as the beginning of the end of NAFTA-era free trade and called for renegotiating the U.S.-Mexico-Canada Agreement to bring auto jobs back.",
+      "source_title": "In a Victory for Autoworkers, Auto Tariffs Mark the Beginning of the End of NAFTA and the \"Free Trade\" Disaster",
+      "publisher": "United Auto Workers",
+      "year": "2025",
+      "url": "https://uaw.org/tariffs-mark-beginning-of-victor",
+      "quote": "We applaud the Trump administration for stepping up to end the free trade disaster"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among 2024 voters, 49% favored and 50% opposed increasing taxes on goods imported to the United States.",
+      "source_title": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+      "publisher": "Fox News, Associated Press and NORC",
+      "year": "2024",
+      "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+      "quote": "Increasing taxes on goods imported to the U.S. from other countries",
+      "comparison_reading": "49% favor, 50% oppose",
+      "comparison_group": "All 2024 voters",
+      "question": "Do you favor or oppose increasing taxes on goods imported to the U.S. from other countries?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Unions split on tariffs: in 2025 steelworker and machinist unions backed a Senate resolution to end the tariffs on Canada.",
+      "quote": "he's worked to corral support for the resolution from steelworker and machinist unions.",
+      "source_title": "How this auto union leader's support for Trump's tariffs scrambled labor politics again (Indianapolis Business Journal)",
+      "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again"
+     },
+     {
+      "point": "No survey of union members' own views on tariffs was found, so the tie rests on a union's statement rather than on members."
+     }
+    ]
+   },
+   {
+    "need": "Building trades union members need steady construction work on energy projects, whichever kinds of energy the country chooses to build.",
+    "rung": "safety",
+    "conflict": "climate and energy",
+    "status": "current",
+    "value": "Steady work",
+    "measured_by": "Construction hours on energy projects and the status of federal energy tax credits",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Building trades unions weigh the construction jobs an energy policy creates more heavily than U.S. adults do.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In June 2025, the Laborers' International Union of North America urged the Senate to restore clean energy tax credits on the ground that cutting them would take away construction jobs.",
+      "source_title": "Statement of Brent Booker, General President of LIUNA, on Senate Action on Clean Energy Tax Credits",
+      "publisher": "Laborers' International Union of North America",
+      "year": "2025",
+      "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits",
+      "quote": "Nobody voted to have their job taken away."
+     },
+     {
+      "kind": "platform",
+      "finding": "LIUNA framed the 2022 Inflation Reduction Act as a promise of construction jobs on energy infrastructure, not as a climate measure.",
+      "source_title": "Statement of Brent Booker, General President of LIUNA, on Senate Action on Clean Energy Tax Credits",
+      "publisher": "Laborers' International Union of North America",
+      "year": "2025",
+      "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits",
+      "quote": "When Congress passed the Inflation Reduction Act in 2022, it made a promise: to create tens of thousands of good jobs for a decade by investing in critical energy infrastructure."
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey was found comparing building trades members' views of energy policy with other adults' views; the evidence is a union president's statement."
+     },
+     {
+      "point": "Building trades members are a small part of all union members: 1.12 million union members worked in construction and extraction occupations in 2025, out of 14.7 million.",
+      "source_title": "Union Members, 2025, Table 3",
+      "url": "https://www.bls.gov/news.release/union2.t03.htm"
+     }
+    ]
+   },
+   {
+    "need": "Union members who teach need steady public funding for the public schools that employ them.",
+    "rung": "safety",
+    "conflict": "education and schools",
+    "status": "current",
+    "value": "Public education",
+    "measured_by": "Public school funding per pupil and the spread of voucher programs",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of union members than of nonunion wage and salary workers work in education, training and library jobs.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, about 3.04 million of 14.67 million union members (about 21%) worked in education, training and library occupations, against about 6.3 million of 132.0 million nonunion workers (about 5%), computed from the Bureau of Labor Statistics' table.",
+      "source_title": "Union Members, 2025, Table 3 and news release",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/union2.nr0.htm",
+      "quote": "the highest union membership rates in 2025 were in education, training, and library occupations (32.5 percent)",
+      "group_reading": "About 21% of union members",
+      "comparison_reading": "About 5% of nonunion workers",
+      "comparison_group": "Nonunion wage and salary workers"
+     },
+     {
+      "kind": "platform",
+      "finding": "The National Education Association opposes school vouchers because, it says, they move money from public schools to private schools.",
+      "source_title": "Vouchers (NEA issue page)",
+      "publisher": "National Education Association",
+      "year": "undated, read 2026",
+      "url": "https://www.nea.org/advocating-for-change/action-center/our-issues/vouchers",
+      "quote": "Vouchers take scarce funding from students in public schools and give those resources to unaccountable private schools."
+     }
+    ],
+    "against": [
+     {
+      "point": "The occupation group includes private school and college staff, so not every union member in it depends on public school budgets."
+     },
+     {
+      "point": "No survey of NEA or AFT members' own views on vouchers was found; the position is the organisation's."
+     }
+    ]
+   },
+   {
+    "need": "Union members need binding limits on employers replacing their work with automated equipment and artificial intelligence.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If AI tools and automated equipment spread through ports, studios, warehouses and trucking over the next five years, more union contracts will turn on limits to automation.",
+    "reasoning": "Dockworkers struck every U.S. Atlantic and Gulf Coast port in October 2024 over automation, and Hollywood writers won 2023 contract terms barring AI from writing or rewriting their work. Those fights came first where the technology arrived first.",
+    "would_confirm": "Automation or AI limits appearing among the most common strike demands in the Labor Action Tracker's annual reports.",
+    "value": "Job security",
+    "measured_by": "Contract clauses limiting automation and AI, and union jobs lost to automation",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of union members than of nonunion workers will press for binding limits on automation and artificial intelligence by 2031.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The International Longshoremen's Association said in November 2026 that the contract won after its October 2024 strike at all U.S. Atlantic and Gulf Coast ports protects members against automation until October 2030.",
+      "source_title": "At Global Dockworkers Assembly Meeting in Brazil, ILA President Harold Daggett Calls on IDC Unions To Demonstrate Solidarity In Action To Fight Threat of Job Killing Automation",
+      "publisher": "International Longshoremen's Association",
+      "year": "2026",
+      "url": "https://ilaunion.org/at-global-dockworkers-assembly-meeting-in-brazil-ila-president-harold-daggett-calls-on-idc-unions-to-demonstrate-solidarity-in-action-to-fight-threat-of-job-killing-automation/",
+      "quote": "contained iron-clad language to protect his ILA membership against the ravishes of automation"
+     },
+     {
+      "kind": "record",
+      "finding": "The Writers Guild's 2023 contract bars AI from writing or rewriting literary material and stops studios from requiring writers to use AI.",
+      "source_title": "Summary of the 2023 WGA MBA",
+      "publisher": "Writers Guild of America",
+      "year": "2023",
+      "url": "https://www.wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba",
+      "quote": "AI can’t write or rewrite literary material."
+     }
+    ],
+    "against": [
+     {
+      "point": "Automation and AI were not among the most common strike demands in 2024; pay, health and safety, and staffing led.",
+      "quote": "The most common demands in 2024 were pay, improved health and safety and increased staffing.",
+      "source_title": "Labor Action Tracker 2024 annual report",
+      "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2024"
+     },
+     {
+      "point": "No survey comparing union and nonunion workers' worry about AI or automation was found, so the gap is an inference from strikes and contracts."
+     }
+    ]
+   },
+   {
+    "need": "Union members need unions able to collect a share of their costs from every worker their contracts cover.",
+    "rung": "belonging",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If Congress takes up a national right-to-work law in the next five years, unions could no longer require fees from covered workers who decline to join.",
+    "reasoning": "In 2025, union contracts covered 1.8 million workers who were not members, about one in nine of those unions represent. The Teamsters named Donald Trump's refusal to commit to vetoing a national right-to-work law as one reason for not endorsing him in 2024.",
+    "would_confirm": "A survey taken once a national right-to-work bill is filed that shows union members opposing it at a clearly higher rate than nonunion workers.",
+    "value": "Shared cost",
+    "measured_by": "Number of right-to-work states and the share of covered workers who pay dues or fees",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of union members than of nonunion workers would oppose a national right-to-work law.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, unions represented 14.7 million members plus 1.8 million workers covered by a union contract who were not members.",
+      "source_title": "Union Members, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/union2.nr0.htm",
+      "quote": "whose jobs are covered by a union contract (1.8 million)",
+      "group_reading": "14.7 million members",
+      "comparison_reading": "1.8 million covered nonmembers",
+      "comparison_group": "Workers covered by a union contract who are not members"
+     },
+     {
+      "kind": "platform",
+      "finding": "In September 2024, the Teamsters cited Donald Trump's refusal to commit to vetoing national right-to-work legislation, and their leader called such laws an attempt to kill unions.",
+      "source_title": "Teamsters: No Endorsement for U.S. President (press release, September 18, 2024)",
+      "publisher": "International Brotherhood of Teamsters",
+      "year": "2024",
+      "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+      "quote": "Trump would not commit to veto national \"right to work\" legislation if he returned to the White House."
+     }
+    ],
+    "against": [
+     {
+      "point": "The 1.8 million covered workers who have not joined show that some workers a union represents do not share this need.",
+      "source_title": "Union Members, 2025",
+      "url": "https://www.bls.gov/news.release/union2.nr0.htm"
+     },
+     {
+      "point": "Teamsters members favored Donald Trump over Kamala Harris, 58% to 31%, although he would not commit to vetoing a national right-to-work law.",
+      "quote": "members again chose Trump by a large margin, 58% to 31%",
+      "source_title": "Teamsters union won't endorse in 2024 presidential race (CBS News)",
+      "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many union members hold that working people need unions to have more power, not less, to get a fair deal from employers.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's August 2026 poll, 73% of union members wanted labor unions to have more influence than they have today, against 44% of adults who are not members.",
+     "source_title": "Record-High 47% Want Unions to Have More Influence",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx",
+     "quote": "Unsurprisingly, union members overwhelmingly favor unions gaining rather than losing influence (73% vs. 13%)",
+     "group_reading": "73% of union members",
+     "comparison_reading": "44%",
+     "comparison_group": "U.S. adults who are not union members"
+    },
+    "rejected_by": "Most Republicans: in the same 2026 poll, 49% of Republicans wanted unions to have less influence and 19% wanted more."
+   },
+   {
+    "story": "Many autoworkers and their union, the UAW, hold that free-trade deals since NAFTA sent good factory jobs out of the country.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The UAW said in March 2025 that tariffs on imported cars could bring thousands of auto jobs back to working-class communities and called free trade a disaster.",
+     "source_title": "In a Victory for Autoworkers, Auto Tariffs Mark the Beginning of the End of NAFTA and the \"Free Trade\" Disaster",
+     "publisher": "United Auto Workers",
+     "year": "2025",
+     "url": "https://uaw.org/tariffs-mark-beginning-of-victor",
+     "quote": "thousands of good-paying blue collar auto jobs could be brought back to working-class communities"
+    },
+    "rejected_by": "About half of 2024 voters, 50%, opposed raising taxes on imported goods, and in 2025 steelworker and machinist unions backed ending the tariffs on Canada."
+   },
+   {
+    "story": "Many union members hold that striking, not asking, is what wins large raises.",
+    "evidence": {
+     "kind": "news",
+     "finding": "The 2023 UAW strike at Ford, General Motors and Stellantis ended in contracts with a 25% raise over four and a half years and restored cost-of-living adjustments, which 64% of voting members accepted.",
+     "source_title": "UAW members officially ratify new contract with Detroit's Big Three, union says",
+     "publisher": "NBC News",
+     "year": "2023",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708",
+     "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals"
+    },
+    "rejected_by": "Most U.S. adults did not take the strikers' side: in an AP-NORC poll in October 2023, 36% sympathized with the autoworkers and 9% with the automakers, with the rest backing both or neither."
+   },
+   {
+    "story": "Many Teamsters hold that neither major party has earned labor's automatic support.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Teamsters' executive board declined to endorse a presidential candidate in 2024, saying neither major candidate made serious commitments to the union.",
+     "source_title": "Teamsters: No Endorsement for U.S. President (press release, September 18, 2024)",
+     "publisher": "International Brotherhood of Teamsters",
+     "year": "2024",
+     "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+     "quote": "neither major candidate was able to make serious commitments to our union"
+    },
+    "rejected_by": "The AFL-CIO and the UAW, which endorsed Kamala Harris in 2024; the Teamsters were the only one of the ten major unions that did not."
+   },
+   {
+    "story": "Many building trades members hold that an energy policy should be judged by the construction jobs it creates or kills.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "LIUNA's president said in June 2025 that cutting the clean energy tax credits would eliminate blue-collar jobs to pay for tax breaks for the wealthy.",
+     "source_title": "Statement of Brent Booker, General President of LIUNA, on Senate Action on Clean Energy Tax Credits",
+     "publisher": "Laborers' International Union of North America",
+     "year": "2025",
+     "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits",
+     "quote": "This legislation would eliminate good, blue-collar jobs to pay for trillions in tax breaks for the wealthy."
+    },
+    "rejected_by": "The House majority that passed the 2025 tax bill cutting the clean energy credits."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "A vote of the members, whether on a contract, a strike or an endorsement, settles what the union should do.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Teamsters based their 2024 decision not to endorse on member polls in which a majority twice chose Donald Trump over Kamala Harris.",
+     "source_title": "Teamsters: No Endorsement for U.S. President (press release, September 18, 2024)",
+     "publisher": "International Brotherhood of Teamsters",
+     "year": "2024",
+     "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+     "quote": "a majority of voting members twice selected Trump for a possible Teamsters endorsement over Harris."
+    },
+    "weighed_less_by": "Nonunion workers, whose pay and terms are set without any vote of the workers; no survey measuring how much each group values member votes was found."
+   },
+   {
+    "premise": "A trade or energy policy is judged first by how many working people's jobs it creates or destroys.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "LIUNA judged the 2022 Inflation Reduction Act by the construction jobs it promised, and the UAW judged the 2025 auto tariffs by the auto jobs they could bring back.",
+     "source_title": "Statement of Brent Booker, General President of LIUNA, on Senate Action on Clean Energy Tax Credits",
+     "publisher": "Laborers' International Union of North America",
+     "year": "2025",
+     "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits",
+     "quote": "When Congress passed the Inflation Reduction Act in 2022, it made a promise: to create tens of thousands of good jobs for a decade by investing in critical energy infrastructure."
+    },
+    "weighed_less_by": "Those who judge energy policy mainly by emissions or trade policy mainly by consumer prices; the difference rests on organisations' statements, not on a survey of members."
+   },
+   {
+    "premise": "A candidate is judged by what he or she commits to do for workers, more than by party.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "UAW President Shawn Fain said in March 2025, while praising a Republican president's tariffs months after the UAW endorsed the Democratic candidate, that the working class does not care about party politics.",
+     "source_title": "In a Victory for Autoworkers, Auto Tariffs Mark the Beginning of the End of NAFTA and the \"Free Trade\" Disaster",
+     "publisher": "United Auto Workers",
+     "year": "2025",
+     "url": "https://uaw.org/tariffs-mark-beginning-of-victor",
+     "quote": "The UAW and the working class in general couldn't care less about party politics"
+    },
+    "weighed_less_by": "Voters who choose mainly by party; union members still split by party, with 57% voting for Kamala Harris and 41% for Donald Trump in 2024."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Labor unions in the United States should have more influence than they have today.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's August 2026 poll, 73% of union members wanted unions to have more influence than they have today, against 44% of adults who are not union members.",
+     "source_title": "Record-High 47% Want Unions to Have More Influence",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx",
+     "quote": "union non-members also lean this way, by 44% to 24%.",
+     "group_reading": "73% of union members",
+     "comparison_reading": "44%",
+     "comparison_group": "U.S. adults who are not union members",
+     "question": "Would you, personally, like to see labor unions in the United States have more influence than they have today, the same amount as today, or less influence than they have today?"
+    }
+   },
+   {
+    "conclusion": "Kamala Harris was the better choice for president in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among 2024 voters, 57% of union members voted for Kamala Harris and 41% for Donald Trump, against 47% and 51% of voters in non-union households.",
+     "source_title": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+     "publisher": "Fox News, Associated Press and NORC",
+     "year": "2024",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "group_reading": "57% of union members voted for Harris",
+     "comparison_reading": "47% voted for Harris",
+     "comparison_group": "Voters in non-union households",
+     "question": "Vote for president in 2024"
+    }
+   },
+   {
+    "conclusion": "Donald Trump was the better choice for president in 2024.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among 2024 voters, 44% of voters in union households voted for Donald Trump, against 51% of voters in non-union households.",
+     "source_title": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+     "publisher": "Fox News, Associated Press and NORC",
+     "year": "2024",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "group_reading": "44% of voters in union households voted for Trump",
+     "comparison_reading": "51% voted for Trump",
+     "comparison_group": "Voters in non-union households",
+     "question": "Vote for president in 2024"
+    }
+   },
+   {
+    "conclusion": "Joe Biden was the better choice for president in 2020.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the CBS News national exit poll of 2020, 56% of voters in union households voted for Joe Biden and 40% for Donald Trump, against 50% and 49% of voters in non-union households.",
+     "source_title": "How Groups Voted in 2020 (from the CBS News national exit poll)",
+     "publisher": "Roper Center for Public Opinion Research, Cornell University",
+     "year": "2020",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2020",
+     "quote": "National Exit Poll for Presidential Results",
+     "group_reading": "56% of voters in union households voted for Biden",
+     "comparison_reading": "50% voted for Biden",
+     "comparison_group": "Voters in non-union households",
+     "question": "Vote for president in 2020"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In 2024, union members voted 57% for Kamala Harris, who pledged to sign the PRO Act, and 41% for Donald Trump.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Union members were 11% of the 2024 electorate and voted 57% for Kamala Harris and 41% for Donald Trump; voters in non-union households voted 47% and 51%.",
+     "source_title": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+     "publisher": "Fox News, Associated Press and NORC",
+     "year": "2024",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "group_reading": "57% Harris, 41% Trump",
+     "comparison_reading": "47% Harris, 51% Trump",
+     "comparison_group": "Voters in non-union households"
+    },
+    "predicts": [
+     0,
+     10
+    ],
+    "contradicts": [
+     5
+    ]
+   },
+   {
+    "did": "Teamsters members chose Donald Trump over Kamala Harris in the union's 2024 polls, and the union's executive board then made no presidential endorsement.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In the Teamsters' phone poll that ended September 15, 2024, members chose Donald Trump over Kamala Harris 58% to 31%, after an earlier poll put Trump ahead 60% to 34%.",
+     "source_title": "Teamsters union won't endorse in 2024 presidential race",
+     "publisher": "CBS News",
+     "year": "2024",
+     "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement",
+     "quote": "members again chose Trump by a large margin, 58% to 31%"
+    },
+    "predicts": [
+     6
+    ],
+    "contradicts": [
+     0,
+     10
+    ]
+   },
+   {
+    "did": "UAW members ratified the 2023 Big Three contracts that ended the Stand-Up Strike, with a 25% raise and restored cost-of-living adjustments.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In November 2023, 64% of voting UAW members at Ford, Stellantis and General Motors approved the contracts, with 102,679 of about 146,000 members voting.",
+     "source_title": "UAW members officially ratify new contract with Detroit's Big Three, union says",
+     "publisher": "NBC News",
+     "year": "2023",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratify-new-contract-ford-gm-stellantis-rcna125708",
+     "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals"
+    },
+    "predicts": [
+     1,
+     6
+    ]
+   },
+   {
+    "did": "Writers Guild members ratified their 2023 contract, which limits the use of AI in writing.",
+    "evidence": {
+     "kind": "record",
+     "finding": "In October 2023, 99% of voting Writers Guild members ratified the 2023 contract, which bars AI from writing or rewriting literary material.",
+     "source_title": "WGA Contract 2023: 2023 MBA Ratified",
+     "publisher": "Writers Guild of America",
+     "year": "2023",
+     "url": "https://www.wgacontract2023.org/",
+     "quote": "99% of WGA members have voted in favor of ratifying the 2023 MBA."
+    },
+    "predicts": [
+     9,
+     1
+    ]
+   },
+   {
+    "did": "Union members did nearly all of the striking in the United States in 2025, mostly over pay, first contracts and health benefits.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2025, the Labor Action Tracker counted 303 work stoppages involving about 290,000 workers, about 284,100 of them unionized; the most common demands were pay, a first contract and healthcare benefits.",
+     "source_title": "Labor Action Tracker 2025 annual report",
+     "publisher": "Cornell University ILR School",
+     "year": "2025",
+     "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2025",
+     "quote": "We documented 303 work stoppages (298 strikes and five lockouts) involving approximately 290,000 workers."
+    },
+    "predicts": [
+     1,
+     2,
+     0
+    ],
+    "contradicts": [
+     9
+    ]
+   },
+   {
+    "did": "Dockworkers in the International Longshoremen's Association struck all U.S. Atlantic and Gulf Coast ports in October 2024 to win protection against automation.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The ILA said in November 2026 that its October 2024 strike won contract language protecting members against automation until October 2030.",
+     "source_title": "At Global Dockworkers Assembly Meeting in Brazil, ILA President Harold Daggett Calls on IDC Unions To Demonstrate Solidarity In Action To Fight Threat of Job Killing Automation",
+     "publisher": "International Longshoremen's Association",
+     "year": "2026",
+     "url": "https://ilaunion.org/at-global-dockworkers-assembly-meeting-in-brazil-ila-president-harold-daggett-calls-on-idc-unions-to-demonstrate-solidarity-in-action-to-fight-threat-of-job-killing-automation/",
+     "quote": "contained iron-clad language to protect his ILA membership against the ravishes of automation"
+    },
+    "predicts": [
+     9
+    ]
+   }
+  ],
+  "record_note_extra": "unused",
+  "splits": [
+   {
+    "split": "Public against private sector: union members are split almost evenly between government and private employers, but a third of public-sector workers belong to a union against about one in seventeen private-sector workers.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2025, 7.3 million union members worked in the public sector and 7.4 million in the private sector, with membership rates of 32.9% and 5.9%.",
+     "source_title": "Union Members, 2025",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/news.release/union2.nr0.htm",
+     "quote": "The union membership rate in the private sector, at 5.9 percent, was unchanged over the year.",
+     "group_reading": "32.9% of public-sector workers",
+     "comparison_reading": "5.9% of private-sector workers",
+     "comparison_group": "Private-sector wage and salary workers"
+    }
+   },
+   {
+    "split": "The Teamsters broke with the AFL-CIO and the other major unions in 2024 by declining to endorse Kamala Harris.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In September 2024, the 1.3-million-member Teamsters became the only one of the ten major U.S. unions not to endorse Kamala Harris, after their president spoke at the Republican National Convention.",
+     "source_title": "Teamsters union won't endorse in 2024 presidential race",
+     "publisher": "CBS News",
+     "year": "2024",
+     "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement",
+     "quote": "the only one of the nation's major 10 unions not to endorse Vice President Kamala Harris"
+    }
+   },
+   {
+    "split": "Members' votes differ from their unions' endorsements: most Teamsters polled favored Donald Trump, and 41% of all union members voted for him, while most major unions backed Kamala Harris.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In the Teamsters' 2024 electronic poll, almost 60% of rank-and-file members preferred to endorse Donald Trump and 34% Kamala Harris, while the AFL-CIO and the UAW endorsed Harris.",
+     "source_title": "Teamsters union declines to endorse in presidential election, breaking decades of precedent",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-election/teamsters-union-declines-endorse-presidential-election-breaking-decade-rcna171711",
+     "quote": "almost 60% of rank-and-file union members preferred to endorse Trump, while 34% backed Harris"
+    }
+   },
+   {
+    "split": "Unions split on tariffs: the UAW praised the 2025 auto tariffs while steelworker and machinist unions backed ending the tariffs on Canada.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In March 2025, while the UAW praised the auto tariffs, Senator Tim Kaine was gathering support from steelworker and machinist unions for a resolution to end the tariffs on Canada.",
+     "source_title": "How this auto union leader's support for Trump's tariffs scrambled labor politics again",
+     "publisher": "Indianapolis Business Journal",
+     "year": "2025",
+     "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again",
+     "quote": "he's worked to corral support for the resolution from steelworker and machinist unions."
+    }
+   },
+   {
+    "split": "Members of one union can split sharply on the same deal: UAW members at General Motors barely approved the 2023 contract that Stellantis and Ford workers passed easily.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In November 2023, 54.7% of voting UAW members at General Motors approved the contract, against 70.0% at Stellantis and 69.3% at Ford.",
+     "source_title": "UAW members officially ratify new contract with Detroit's Big Three, union says",
+     "publisher": "NBC News",
+     "year": "2023",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708",
+     "quote": "The vote was far closer at GM, where just 54.7% of voting members approved."
+    }
+   }
+  ],
+  "not_found": [
+   "No recent survey was found that compares union members' views on tariffs, immigration, climate policy, school vouchers or artificial intelligence with nonunion workers' views.",
+   "No union-household breakdown of 2024 voters' issue priorities or policy views was found; only presidential vote choice by union household is available.",
+   "No count of union election petitions or election win rates for fiscal 2025 or 2026 from the National Labor Relations Board was found.",
+   "No AFL-CIO statement of its own platform, its PRO Act position or its 2024 endorsement could be opened.",
+   "No court record of federal unions' lawsuits against Executive Order 14251 could be opened.",
+   "No source was opened for the SAG-AFTRA 2023 ratification vote or its AI terms.",
+   "No 2024 vote breakdown separating public-sector from private-sector union members was found.",
+   "No survey of building trades members' own views on energy or climate policy was found."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "BLS release: 14.7 million members in 2025, a rate of 10.0 percent, 7.3 million in the public sector and 7.4 million in the private sector; the quote appears. The 17% union-household figure in 'what' matches Gallup's August 2026 topline (D19, net union household 17)."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The Gallup article has the quote, and 'union non-members also lean this way, by 44% to 24%'. The poll ran Aug. 3-24, 2026."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The Teamsters page says the General Executive Board 'elected not to endorse'. The PRO Act sentence appears word for word, and the union sought commitments 'to honor our members' right to strike'."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Gallup topline PDF, D19 crosstab: 87 'Yes, self' plus 22 'Yes, both self and other household member' makes 109 union members (unweighted) of 1,200. The national margin is plus or minus 4 points. The PDF gives no margin for the union-member subgroup, so 'much wider' is an inference from the n of 109, and a sound one."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "CBS says members in a poll that concluded Sept. 15, 2024 'again chose Trump by a large margin, 58% to 31%', and that Harris pledged to sign the PRO Act. CBS also notes that only a fraction of members took part in the online polling."
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "Gallup: Republicans 49% less influence against 19% more. Neither the article nor the topline PDF breaks union members down by party. 'Much of the gap tracks party' is reasoning, not a checkable fact."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Labor Action Tracker 2025, Table 6 (Union vs. Nonunion Work Stoppages): 284,101 unionized and 5,577 nonunion workers. Table 5: pay in 195 of 303 stoppages. The quote appears. Strictly these are workers in work stoppages (298 strikes and 5 lockouts), not only strikers."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "NBC: 'a total pay increase of 25% over the course of the 4½-year deal' at Ford, GM and Stellantis, and the contracts 'reinstate cost-of-living adjustments'."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "BLS release: union members $1,404 and nonunion workers $1,174 in median usual weekly earnings among full-time wage and salary workers, 2025. The quote appears."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "corrected",
+    "note": "The 51% and 15% figures and the quote are on the page. The opening claim that most adults back higher pay for 'workers' in general goes further than the source, which reports six in 10 saying better pay for the striking autoworkers would be a good thing. Poll dates were Oct. 5-9, 2023, with 1,163 adults.",
+    "finding": "In an AP-NORC poll of October 5-9, 2023, six in 10 U.S. adults said better pay for the striking autoworkers would be a good thing, 51% said labor unions help U.S. workers, and only 15% said unions hurt working people.",
+    "group_reading": "About 60% say better pay for autoworkers would be good; 51% say unions help workers",
+    "comparison_reading": "15% say unions hurt working people",
+    "quote": "Six in 10 people in the AP-NORC poll say they think better pay for the autoworkers would be a good thing.",
+    "url": "https://www.pbs.org/newshour/nation/only-9-percent-of-americans-support-car-companies-over-striking-auto-workers-ap-norc-polls-shows",
+    "kind": "survey"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 2, March 2026, private industry: union 92 access, 76 participation, 82 take-up; nonunion 69, 44, 63. The table title quote appears."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Labor Action Tracker Table 5: pay 195, first contract 70, healthcare 66, staffing 63. Healthcare is third, in 66 of 303 stoppages."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 3, March 2026: in private industry the employee share of the single-coverage premium is 16 (union) against 21 (nonunion). The civilian columns read 15 and 20, so the private-industry figures in the finding are the right ones. The title quote appears."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 2, state and local government take-up: union 73, nonunion 77."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 2, state and local government: union access 95, participation 69, take-up 73; nonunion 84, 65, 77. The figures match the finding."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 2, private industry take-up: union 82, nonunion 63. The NCS covers state and local government, not federal workers, so 'public employees' here means state and local."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 1, retirement, March 2026, state and local government take-up: union 88, nonunion 89. The caption reads 'Table 1. Retirement benefits: Access, participation, and take-up rates, March 2026'."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "BLS NCS Table 1, private industry: union access 91, take-up 93; nonunion access 70, take-up 70."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "corrected",
+    "note": "The figures check out against BLS union2 Table 3, 2025: public sector 22,100 employed with 7,280 members; private sector 124,561 with 7,384 members. That makes 14,664 members, and 22,100 minus 7,280 gives 14,820 non-members in the public sector out of 131,997 non-members, about 11%. The quoted sentence is not on Table 3; it is in the news release text (union2.nr0). 'Nonunion' here means not a union member; measured as not represented by a union the share is 14,057 of 130,175, still about 11%.",
+    "finding": "In 2025, about 7.28 million of the 14.66 million union members (about half) worked in the public sector, against about 14.8 million of the 132.0 million wage and salary workers who were not union members (about 11%), computed from the Bureau of Labor Statistics' Table 3.",
+    "group_reading": "About 50% of union members work in the public sector",
+    "comparison_reading": "About 11% of non-members work in the public sector",
+    "quote": "Table 3. Union affiliation of employed wage and salary workers by occupation and industry, 2024-2025 annual averages",
+    "url": "https://www.bls.gov/news.release/union2.t03.htm",
+    "kind": "statistics"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The White House text is dated March 27, 2025 and is Executive Order 14251. Section 1(a) has the quoted sentence. Sec. 2 lists State (1-401), Veterans Affairs (1-404), Justice (1-405) and EPA (1-412)."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "corrected",
+    "note": "The 41% is from the Fox News Voter Analysis, a survey of 2024 voters: 'Union member, self' Trump 41%, Harris 57%. It is a share of union members who voted, not of all union members. 'Did not decide many members' votes' is reasoning.",
+    "finding": "In the Fox News Voter Analysis of the 2024 election, 41% of voters who said they were union members voted for Donald Trump and 57% voted for Kamala Harris, months before Trump signed the order ending bargaining at many federal agencies.",
+    "group_reading": "41% of union-member voters chose Trump",
+    "comparison_reading": "51% of voters in nonunion households chose Trump",
+    "quote": "Union member, self",
+    "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+    "kind": "survey"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "corrected",
+    "finding": "On March 26, 2025, the UAW praised the Trump administration's newly announced tariffs on imported passenger cars and trucks as the beginning of the end of NAFTA and the free trade disaster, and called for immediately renegotiating the U.S.-Mexico-Canada Agreement so auto jobs could be brought back to the United States.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "kind": "platform",
+    "quote": "We applaud the Trump administration for stepping up to end the free trade disaster",
+    "url": "https://uaw.org/tariffs-mark-beginning-of-victor",
+    "note": "The UAW page dated March 26, 2025 has the quote, the 'beginning of the end of NAFTA' framing (in its title), the call to 'immediately begin renegotiation of the US-Mexico-Canada Agreement (USMCA)' and the line that jobs 'could be brought back'. It gives no tariff rate. '25%' does not appear on the page, which only speaks of 'major tariffs on passenger cars and trucks entering the U.S. market'. The 25% rate is correct elsewhere, but this source does not carry it, so the figure has been dropped."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Fox News Voter Analysis 2024, all respondents (n=32,469): 'Increasing taxes on goods imported to the U.S. from other countries', favor 49%, oppose 50%. The part of the page I read shows no union-household breakdown for this question, only breakdowns by candidate preference."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "In March 2025, Sen. Tim Kaine said he had worked to corral support from steelworker and machinist unions for a Senate resolution to end the emergency Donald Trump had used to threaten tariffs on Canada, while UAW president Shawn Fain backed Trump's auto tariffs.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "kind": "news",
+    "quote": "he's worked to corral support for the resolution from steelworker and machinist unions",
+    "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again",
+    "note": "The article (March 28, 2025, AP via IBJ) says Kaine was trying to win support from steelworker and machinist unions for the resolution. It does not say those unions backed it, and Kaine adds that labor support for dropping tariffs 'is not to be taken for granted'. The original finding turned an effort to win union support into actual union backing."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "LIUNA statement by General President Brent Booker, dated June 12, 2025. It contains 'Nobody voted to have their job taken away.', says it is 'now up to the U.S. Senate' to restore the clean energy tax credits, and warns that the House bill 'could jeopardize as many as 1.75 million construction jobs'."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The same June 12, 2025 statement has the Inflation Reduction Act sentence word for word. The words climate, emissions, environment and pollution never appear in it. 'Clean energy' appears only as the name of the tax credits, so the reading that LIUNA framed the law as a jobs measure rather than a climate measure holds."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "BLS Table 3, 2025 annual averages: 1,124 thousand union members in construction and extraction occupations, out of 14,664 thousand union members in total (about 7.7%). Construction and extraction occupations are not the same as building trades union membership: extraction includes mining, and some building trades members work in other occupations."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "BLS Table 3 (https://www.bls.gov/news.release/union2.t03.htm), 2025: 146,661 thousand employed; 14,664 thousand union members; education, training and library occupations 9,365 thousand employed, 3,039 thousand members. That gives 3,039/14,664 = 20.7% of union members and (9,365-3,039)/(146,661-14,664) = 6,326/131,997 = 4.8% of non-members. The news release (nr0, released Feb 18, 2026) carries the quoted 32.5 percent membership rate. The 'nonunion' figure counts non-members, so it includes about 0.3 million represented non-members. Leaving them out gives about 4.6%, still about 5%."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "The NEA vouchers page carries the quoted sentence word for word in its Issue Explainer. The page shows a date of March 3, 2025 and refers to material from September 2026."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "The ILA article is dated November 19, 2026. It describes the strike at 'all U.S. Atlantic and Gulf Coast ports' to demand protections against automation, contains the quoted 'iron-clad language' phrase, and says members are 'protected against automation until October of 2030'. The strike ran October 1 to 3, 2024."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The WGA 2023 MBA summary says 'AI can’t write or rewrite literary material' and 'the company can’t require the writer to use AI software (e.g., ChatGPT) when performing writing services.' A writer may still choose to use AI with the company's consent."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Cornell ILR Labor Action Tracker 2024: 'The most common demands in 2024 were pay, improved health and safety and increased staffing.' The demands cover 359 work stoppages (356 strikes and 3 lockouts). Automation and AI do not appear in the report. Job security was a demand in 42 stoppages and might cover some automation disputes."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "BLS news release of February 18, 2026: union members '(14.7 million)' and workers 'whose jobs are covered by a union contract (1.8 million)'. Table 3 agrees: 16,486 thousand represented less 14,664 thousand members is 1,822 thousand."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "corrected",
+    "finding": "In September 2024, the Teamsters said Donald Trump would not commit to vetoing national right-to-work legislation, and Teamsters General Secretary-Treasurer Fred Zuckerman said such laws only exist to try to kill labor unions.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "kind": "platform",
+    "quote": "‘Right to work’ laws only exist to try to kill labor unions,\" said Teamsters General Secretary-Treasurer Fred Zuckerman.",
+    "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+    "note": "The Teamsters release of September 18, 2024 has the Trump sentence word for word. The line about killing unions is from General Secretary-Treasurer Fred Zuckerman, not from General President Sean O'Brien, whose quoted remarks in the release do not mention right-to-work. 'Their leader' pointed at the wrong officer, so the finding now names the speaker."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "BLS confirms the 1.8 million workers covered by a union contract who are not members. The inference that they 'do not share this need' is reasoning, and BLS does not say it. A critic could argue the opposite: covered non-members are exactly the workers whose share of costs the need is about."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "CBS News (September 19, 2024) says a second union poll of members, closing September 15 after Harris replaced Biden, showed 'members again chose Trump by a large margin, 58% to 31%'. These were the union's own online polls, and the article notes that only a fraction of members took part. The same article says Trump would not commit to vetoing right-to-work legislation."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "The Gallup article, published September 1, 2026 on a poll taken August 3-24, 2026, says union members favor more over less influence 73% to 13%, and union non-members 44% to 24%. The comparison is members against non-members, not households.",
+    "quote": "Unsurprisingly, union members overwhelmingly favor unions gaining rather than losing influence (73% vs. 13%)",
+    "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx"
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The UAW page is dated March 26, 2025 and headed 'In a Victory for Autoworkers, Auto Tariffs Mark the Beginning of the End of NAFTA and the Free Trade Disaster'. It contains the quote and calls free trade a 'thirty-plus year free trade disaster'.",
+    "quote": "thousands of good-paying blue collar auto jobs could be brought back to working-class communities",
+    "url": "https://uaw.org/tariffs-mark-beginning-of-victor"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The NBC article of November 20, 2023 reports an immediate 11% raise, 25% in total over the 4.5-year deal, reinstated cost-of-living adjustments, and the union's figure that 64% voted to accept.",
+    "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals",
+    "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The Teamsters release of September 18, 2024 says the General Executive Board voted not to endorse any presidential candidate. The quoted words appear in it.",
+    "quote": "neither major candidate was able to make serious commitments to our union",
+    "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/"
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The statement by LIUNA General President Brent Booker is dated June 12, 2025 and concerns Senate action on the clean energy tax credits in the House-passed tax bill. The quote appears word for word.",
+    "quote": "This legislation would eliminate good, blue-collar jobs to pay for trillions in tax breaks for the wealthy.",
+    "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+   },
+   {
+    "id": "a0",
+    "verdict": "corrected",
+    "note": "The release does not say the decision was based on the member polls alone. The board says it decided after reviewing six months of member polling and roundtable interviews with the candidates, and its stated reason is that neither candidate made serious commitments. The polls themselves favored Trump, and the board did not endorse him. The quote is accurate.",
+    "finding": "In 2024 the Teamsters' executive board declined to make a presidential endorsement. It acted after six months of member polling, in which a majority of voting members twice chose Donald Trump over Kamala Harris, and after interviews with the candidates, saying neither had made serious commitments to the union.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "a majority of voting members twice selected Trump for a possible Teamsters endorsement over Harris",
+    "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/"
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The LIUNA statement of June 12, 2025 contains the IRA quote word for word and speaks of up to 1.75 million construction jobs at risk. The UAW half of the finding is backed by the UAW page of March 26, 2025, which says the tariffs could bring back thousands of auto jobs.",
+    "quote": "When Congress passed the Inflation Reduction Act in 2022, it made a promise: to create tens of thousands of good jobs for a decade by investing in critical energy infrastructure.",
+    "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Shawn Fain is quoted on the UAW page of March 26, 2025 applauding the Trump administration's auto tariffs. The NBC article of September 18, 2024 confirms that the UAW had endorsed Harris.",
+    "quote": "The UAW and the working class in general couldn't care less about party politics",
+    "url": "https://uaw.org/tariffs-mark-beginning-of-victor"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "The Gallup article of September 1, 2026 gives union members 73% more against 13% less, and non-members 44% to 24%. The quote is in the text.",
+    "quote": "union non-members also lean this way, by 44% to 24%.",
+    "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "The Fox News Voter Analysis, 2024 Presidential, National table (conducted with the AP and NORC): 'Union member, self' is 11% of voters, 57% Harris and 41% Trump. 'No' (no union member in the household) is 82% of voters, 47% Harris and 51% Trump.",
+    "quote": "Are you, or is anyone in your household, a member of a labor union?",
+    "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "In the household-level table of the same analysis, union households are 18% of voters, 54% Harris and 44% Trump. Non-union households are 82%, 47% Harris and 51% Trump.",
+    "quote": "Are you, or is anyone in your household, a member of a labor union?",
+    "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Roper's 2020 table cites 'National Exit Poll for Presidential Results. CBS News, December 14, 2020.' Union household Yes: 20% of the electorate, 56% Biden, 40% Trump. No: 80%, 50% Biden, 49% Trump.",
+    "quote": "National Exit Poll for Presidential Results",
+    "url": "https://ropercenter.cornell.edu/how-groups-voted-2020"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "In the Fox News Voter Analysis 2024 national table, 'Union member, self' is 11% of voters, 57% Harris and 41% Trump. 'No' is 47% Harris and 51% Trump.",
+    "quote": "Are you, or is anyone in your household, a member of a labor union?",
+    "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+   },
+   {
+    "id": "r1",
+    "verdict": "corrected",
+    "note": "CBS gives 60% to 34% and then 58% to 31% in a poll that 'concluded on Sept. 15', but never calls it a phone poll. The Teamsters' own release says both polls closed September 15. The electronic poll ran July 24 to September 15 (59.6% Trump, 34% Harris), and the final survey by Lake Research Partners also ended September 15 (58% to 31%). So the 60-34 poll was not earlier than the 58-31 one; both ran up to the same day.",
+    "finding": "In two Teamsters member polls that both closed September 15, 2024, members chose Donald Trump over Kamala Harris: 58% to 31% in a final survey by Lake Research Partners, and 59.6% to 34% in an electronic poll open from July 24.",
+    "group_reading": "58% Trump, 31% Harris",
+    "comparison_reading": "",
+    "kind": "survey",
+    "quote": "Teamsters selected Trump by 58 percent for endorsement over 31 percent for Harris",
+    "url": "https://teamster.org/2024/09/teamsters-release-presidential-endorsement-polling-data/"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "This address (the 'ratify' slug) opens the same NBC article of November 20, 2023. It reports 64% approval and 102,679 votes cast out of about 146,000 Big Three members.",
+    "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals",
+    "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratify-new-contract-ford-gm-stellantis-rcna125708"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The WGA announcement of October 9, 2023 gives 8,435 yes and 90 no among 8,525 valid votes. The WGA's MOA summary (wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba) says 'AI can't write or rewrite literary material.'",
+    "quote": "99% of WGA members have voted in favor of ratifying the 2023 MBA.",
+    "url": "https://www.wgacontract2023.org/"
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Table 6 of the Labor Action Tracker 2025 report gives 284,101 unionized workers. Unionized stoppages were about 81% of stoppages and 98% of workers. The page says the most common demands were increased pay, a first contract and improved healthcare benefits.",
+    "quote": "We documented 303 work stoppages (298 strikes and five lockouts) involving approximately 290,000 workers.",
+    "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2025"
+   },
+   {
+    "id": "r5",
+    "verdict": "corrected",
+    "note": "The ILA post of November 19, 2026 never says the strike won the contract language. It says members struck all Atlantic and Gulf Coast ports in October 2024 to demand protections against automation. In a separate passage it says Daggett negotiated a 2024 contract with iron-clad anti-automation language, and that the union is protected until October 2030.",
+    "finding": "In November 2026 the ILA said its members had struck all U.S. Atlantic and Gulf Coast ports in October 2024 to demand protections against automation, and that its 2024 contract protects members against automation until October 2030.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "contained iron-clad language to protect his ILA membership against the ravishes of automation",
+    "url": "https://ilaunion.org/at-global-dockworkers-assembly-meeting-in-brazil-ila-president-harold-daggett-calls-on-idc-unions-to-demonstrate-solidarity-in-action-to-fight-threat-of-job-killing-automation/"
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "The BLS release of February 18, 2026, covering 2025, gives 7.3 million union members in the public sector and 7.4 million in the private sector. The public-sector rate is 32.9% and the private-sector rate 5.9%.",
+    "quote": "The union membership rate in the private sector, at 5.9 percent, was unchanged over the year.",
+    "url": "https://www.bls.gov/news.release/union2.nr0.htm"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "The CBS article, updated September 19, 2024, says the Teamsters have 1.3 million members, were the only one of the 10 major unions not to endorse Harris, and that Teamsters president Sean O'Brien spoke at the Republican National Convention in July.",
+    "quote": "the only one of the nation's major 10 unions not to endorse Vice President Kamala Harris",
+    "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement"
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "The NBC article of September 18, 2024 attributes the figures to the Teamsters' electronic member poll, reports a phone poll at 58% to 31%, and says the AFL-CIO and the UAW had each endorsed Harris.",
+    "quote": "almost 60% of rank-and-file union members preferred to endorse Trump, while 34% backed Harris",
+    "url": "https://www.nbcnews.com/politics/2024-election/teamsters-union-declines-endorse-presidential-election-breaking-decade-rcna171711"
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "This is an AP article run by IBJ on March 28, 2025. It describes the resolution as one to 'nullify the emergency that Trump has used to threaten tariffs on Canada', which in effect ends those tariffs, and reports Fain praising the auto tariffs. The article says Kaine sought the unions' support; it does not say they gave it.",
+    "quote": "he's worked to corral support for the resolution from steelworker and machinist unions.",
+    "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again"
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "The NBC article of November 20, 2023 gives 70.0% at Stellantis, 69.3% at Ford and 54.7% at GM.",
+    "quote": "The vote was far closer at GM, where just 54.7% of voting members approved.",
+    "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708"
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Wanting labor unions to have more influence is not the same as wanting legal protection for organising, bargaining and striking, and Gallup's union-member reading rests on only 109 of 1,200 respondents, so union members' answers on influence leave open how much more union members than other adults value the legal right to strike.",
+    "objection_url": "https://news.gallup.com/file/poll/713984/20260901LaborUnions.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Full-time nonunion workers earned less than union members in 2025 ($1,174 against $1,404 a week), so the far larger count of union members in work stoppages shows which workers have an organisation able to strike, not that union members need raises that keep pace with prices more than nonunion workers do.",
+    "objection_url": "https://www.bls.gov/news.release/union2.nr0.htm"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater need for it.",
+    "objection_url": "https://www.bls.gov/news.release/ebs2.t03.htm"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared need.",
+    "objection_url": "https://www.bls.gov/news.release/ebs2.t02.htm"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Take-up rates of 88% and 89% count only workers already offered a plan, and union members in state and local government are offered one more often than nonunion workers there (97% against 87% in March 2026), so equal take-up says little about whether union members and other public workers can equally count on a pension.",
+    "objection_url": "https://www.bls.gov/news.release/ebs2.t01.htm"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Only about 1.1 million of the 7.3 million public-sector union members in 2025 worked for the federal government, so Executive Order 14251 reached a small share of union members, and working in the public sector shows where union members are employed, not that union members value bargaining rights more than nonunion public workers do.",
+    "objection_url": "https://www.bls.gov/news.release/union2.t03.htm"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "The United Auto Workers' praise for the 2025 auto tariffs was a statement by its leadership about cars, while the 49% to 50% split among 2024 voters answered a question about taxes on all imports, and the same month other unions such as the steelworkers and machinists were being courted to end the tariffs on Canada, so the evidence shows one union leadership's stance and not how firmly union members back tariffs.",
+    "objection_url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "The Laborers' International Union of North America statement of June 2025 is one union president's lobbying position and gives no reading of how U.S. adults weigh construction jobs against the other aims of energy policy, so nothing in the evidence compares building trades union members with the public.",
+    "objection_url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "The Bureau of Labor Statistics count of 3.04 million union members in education, training and library occupations includes college staff, librarians and private school workers as well as public school teachers, so the 21% share overstates how many union members are paid from public school budgets.",
+    "objection_url": "https://www.bls.gov/news.release/union2.t03.htm"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "Automation and artificial intelligence were not among the most common demands in the 359 work stoppages of 2024 counted by Cornell's Labor Action Tracker, which were led by pay, health and safety and staffing, so the dockworker and screenwriter contracts show what two unions won and not that union members at large, more than nonunion workers, will press for limits on automation by 2031.",
+    "objection_url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2024"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Gallup found in 2014 that union members were divided on right-to-work laws rather than outright opposed, and Teamsters members chose Donald Trump over Kamala Harris 58% to 31% in the union's own 2024 polling after he would not commit to vetoing a national right-to-work law, so a membership count and a Teamsters officer's statement do not show how union members themselves would vote on such a law.",
+    "objection_url": "https://news.gallup.com/poll/175556/americans-approve-unions-support-right-work.aspx"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "BLS release: 14.7 million members in 2025, a rate of 10.0 percent, 7.3 million in the public sector and 7.4 million in the private sector; the quote appears. The 17% union-household figure in 'what' matches Gallup's August 2026 topline (D19, net union household 17)."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The Gallup article has the quote, and 'union non-members also lean this way, by 44% to 24%'. The poll ran Aug. 3-24, 2026."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The Teamsters page says the General Executive Board 'elected not to endorse'. The PRO Act sentence appears word for word, and the union sought commitments 'to honor our members' right to strike'."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Gallup topline PDF, D19 crosstab: 87 'Yes, self' plus 22 'Yes, both self and other household member' makes 109 union members (unweighted) of 1,200. The national margin is plus or minus 4 points. The PDF gives no margin for the union-member subgroup, so 'much wider' is an inference from the n of 109, and a sound one."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "CBS says members in a poll that concluded Sept. 15, 2024 'again chose Trump by a large margin, 58% to 31%', and that Harris pledged to sign the PRO Act. CBS also notes that only a fraction of members took part in the online polling."
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "Gallup: Republicans 49% less influence against 19% more. Neither the article nor the topline PDF breaks union members down by party. 'Much of the gap tracks party' is reasoning, not a checkable fact."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Labor Action Tracker 2025, Table 6 (Union vs. Nonunion Work Stoppages): 284,101 unionized and 5,577 nonunion workers. Table 5: pay in 195 of 303 stoppages. The quote appears. Strictly these are workers in work stoppages (298 strikes and 5 lockouts), not only strikers."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "NBC: 'a total pay increase of 25% over the course of the 4½-year deal' at Ford, GM and Stellantis, and the contracts 'reinstate cost-of-living adjustments'."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "BLS release: union members $1,404 and nonunion workers $1,174 in median usual weekly earnings among full-time wage and salary workers, 2025. The quote appears."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "corrected",
+     "note": "The 51% and 15% figures and the quote are on the page. The opening claim that most adults back higher pay for 'workers' in general goes further than the source, which reports six in 10 saying better pay for the striking autoworkers would be a good thing. Poll dates were Oct. 5-9, 2023, with 1,163 adults.",
+     "finding": "In an AP-NORC poll of October 5-9, 2023, six in 10 U.S. adults said better pay for the striking autoworkers would be a good thing, 51% said labor unions help U.S. workers, and only 15% said unions hurt working people.",
+     "group_reading": "About 60% say better pay for autoworkers would be good; 51% say unions help workers",
+     "comparison_reading": "15% say unions hurt working people",
+     "quote": "Six in 10 people in the AP-NORC poll say they think better pay for the autoworkers would be a good thing.",
+     "url": "https://www.pbs.org/newshour/nation/only-9-percent-of-americans-support-car-companies-over-striking-auto-workers-ap-norc-polls-shows",
+     "kind": "survey"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 2, March 2026, private industry: union 92 access, 76 participation, 82 take-up; nonunion 69, 44, 63. The table title quote appears."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Labor Action Tracker Table 5: pay 195, first contract 70, healthcare 66, staffing 63. Healthcare is third, in 66 of 303 stoppages."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 3, March 2026: in private industry the employee share of the single-coverage premium is 16 (union) against 21 (nonunion). The civilian columns read 15 and 20, so the private-industry figures in the finding are the right ones. The title quote appears."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 2, state and local government take-up: union 73, nonunion 77."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 2, state and local government: union access 95, participation 69, take-up 73; nonunion 84, 65, 77. The figures match the finding."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 2, private industry take-up: union 82, nonunion 63. The NCS covers state and local government, not federal workers, so 'public employees' here means state and local."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 1, retirement, March 2026, state and local government take-up: union 88, nonunion 89. The caption reads 'Table 1. Retirement benefits: Access, participation, and take-up rates, March 2026'."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "BLS NCS Table 1, private industry: union access 91, take-up 93; nonunion access 70, take-up 70."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "corrected",
+     "note": "The figures check out against BLS union2 Table 3, 2025: public sector 22,100 employed with 7,280 members; private sector 124,561 with 7,384 members. That makes 14,664 members, and 22,100 minus 7,280 gives 14,820 non-members in the public sector out of 131,997 non-members, about 11%. The quoted sentence is not on Table 3; it is in the news release text (union2.nr0). 'Nonunion' here means not a union member; measured as not represented by a union the share is 14,057 of 130,175, still about 11%.",
+     "finding": "In 2025, about 7.28 million of the 14.66 million union members (about half) worked in the public sector, against about 14.8 million of the 132.0 million wage and salary workers who were not union members (about 11%), computed from the Bureau of Labor Statistics' Table 3.",
+     "group_reading": "About 50% of union members work in the public sector",
+     "comparison_reading": "About 11% of non-members work in the public sector",
+     "quote": "Table 3. Union affiliation of employed wage and salary workers by occupation and industry, 2024-2025 annual averages",
+     "url": "https://www.bls.gov/news.release/union2.t03.htm",
+     "kind": "statistics"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The White House text is dated March 27, 2025 and is Executive Order 14251. Section 1(a) has the quoted sentence. Sec. 2 lists State (1-401), Veterans Affairs (1-404), Justice (1-405) and EPA (1-412)."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "corrected",
+     "note": "The 41% is from the Fox News Voter Analysis, a survey of 2024 voters: 'Union member, self' Trump 41%, Harris 57%. It is a share of union members who voted, not of all union members. 'Did not decide many members' votes' is reasoning.",
+     "finding": "In the Fox News Voter Analysis of the 2024 election, 41% of voters who said they were union members voted for Donald Trump and 57% voted for Kamala Harris, months before Trump signed the order ending bargaining at many federal agencies.",
+     "group_reading": "41% of union-member voters chose Trump",
+     "comparison_reading": "51% of voters in nonunion households chose Trump",
+     "quote": "Union member, self",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis",
+     "kind": "survey"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Wanting labor unions to have more influence is not the same as wanting legal protection for organising, bargaining and striking, and Gallup's union-member reading rests on only 109 of 1,200 respondents, so union members' answers on influence leave open how much more union members than other adults value the legal right to strike.",
+     "objection_url": "https://news.gallup.com/file/poll/713984/20260901LaborUnions.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Full-time nonunion workers earned less than union members in 2025 ($1,174 against $1,404 a week), so the far larger count of union members in work stoppages shows which workers have an organisation able to strike, not that union members need raises that keep pace with prices more than nonunion workers do.",
+     "objection_url": "https://www.bls.gov/news.release/union2.nr0.htm"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater need for it.",
+     "objection_url": "https://www.bls.gov/news.release/ebs2.t03.htm"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared need.",
+     "objection_url": "https://www.bls.gov/news.release/ebs2.t02.htm"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Take-up rates of 88% and 89% count only workers already offered a plan, and union members in state and local government are offered one more often than nonunion workers there (97% against 87% in March 2026), so equal take-up says little about whether union members and other public workers can equally count on a pension.",
+     "objection_url": "https://www.bls.gov/news.release/ebs2.t01.htm"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Only about 1.1 million of the 7.3 million public-sector union members in 2025 worked for the federal government, so Executive Order 14251 reached a small share of union members, and working in the public sector shows where union members are employed, not that union members value bargaining rights more than nonunion public workers do.",
+     "objection_url": "https://www.bls.gov/news.release/union2.t03.htm"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "corrected",
+     "finding": "On March 26, 2025, the UAW praised the Trump administration's newly announced tariffs on imported passenger cars and trucks as the beginning of the end of NAFTA and the free trade disaster, and called for immediately renegotiating the U.S.-Mexico-Canada Agreement so auto jobs could be brought back to the United States.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "kind": "platform",
+     "quote": "We applaud the Trump administration for stepping up to end the free trade disaster",
+     "url": "https://uaw.org/tariffs-mark-beginning-of-victor",
+     "note": "The UAW page dated March 26, 2025 has the quote, the 'beginning of the end of NAFTA' framing (in its title), the call to 'immediately begin renegotiation of the US-Mexico-Canada Agreement (USMCA)' and the line that jobs 'could be brought back'. It gives no tariff rate. '25%' does not appear on the page, which only speaks of 'major tariffs on passenger cars and trucks entering the U.S. market'. The 25% rate is correct elsewhere, but this source does not carry it, so the figure has been dropped."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Fox News Voter Analysis 2024, all respondents (n=32,469): 'Increasing taxes on goods imported to the U.S. from other countries', favor 49%, oppose 50%. The part of the page I read shows no union-household breakdown for this question, only breakdowns by candidate preference."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "In March 2025, Sen. Tim Kaine said he had worked to corral support from steelworker and machinist unions for a Senate resolution to end the emergency Donald Trump had used to threaten tariffs on Canada, while UAW president Shawn Fain backed Trump's auto tariffs.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "kind": "news",
+     "quote": "he's worked to corral support for the resolution from steelworker and machinist unions",
+     "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again",
+     "note": "The article (March 28, 2025, AP via IBJ) says Kaine was trying to win support from steelworker and machinist unions for the resolution. It does not say those unions backed it, and Kaine adds that labor support for dropping tariffs 'is not to be taken for granted'. The original finding turned an effort to win union support into actual union backing."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "LIUNA statement by General President Brent Booker, dated June 12, 2025. It contains 'Nobody voted to have their job taken away.', says it is 'now up to the U.S. Senate' to restore the clean energy tax credits, and warns that the House bill 'could jeopardize as many as 1.75 million construction jobs'."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The same June 12, 2025 statement has the Inflation Reduction Act sentence word for word. The words climate, emissions, environment and pollution never appear in it. 'Clean energy' appears only as the name of the tax credits, so the reading that LIUNA framed the law as a jobs measure rather than a climate measure holds."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "BLS Table 3, 2025 annual averages: 1,124 thousand union members in construction and extraction occupations, out of 14,664 thousand union members in total (about 7.7%). Construction and extraction occupations are not the same as building trades union membership: extraction includes mining, and some building trades members work in other occupations."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "BLS Table 3 (https://www.bls.gov/news.release/union2.t03.htm), 2025: 146,661 thousand employed; 14,664 thousand union members; education, training and library occupations 9,365 thousand employed, 3,039 thousand members. That gives 3,039/14,664 = 20.7% of union members and (9,365-3,039)/(146,661-14,664) = 6,326/131,997 = 4.8% of non-members. The news release (nr0, released Feb 18, 2026) carries the quoted 32.5 percent membership rate. The 'nonunion' figure counts non-members, so it includes about 0.3 million represented non-members. Leaving them out gives about 4.6%, still about 5%."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "The NEA vouchers page carries the quoted sentence word for word in its Issue Explainer. The page shows a date of March 3, 2025 and refers to material from September 2026."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "The ILA article is dated November 19, 2026. It describes the strike at 'all U.S. Atlantic and Gulf Coast ports' to demand protections against automation, contains the quoted 'iron-clad language' phrase, and says members are 'protected against automation until October of 2030'. The strike ran October 1 to 3, 2024."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The WGA 2023 MBA summary says 'AI can’t write or rewrite literary material' and 'the company can’t require the writer to use AI software (e.g., ChatGPT) when performing writing services.' A writer may still choose to use AI with the company's consent."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Cornell ILR Labor Action Tracker 2024: 'The most common demands in 2024 were pay, improved health and safety and increased staffing.' The demands cover 359 work stoppages (356 strikes and 3 lockouts). Automation and AI do not appear in the report. Job security was a demand in 42 stoppages and might cover some automation disputes."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "BLS news release of February 18, 2026: union members '(14.7 million)' and workers 'whose jobs are covered by a union contract (1.8 million)'. Table 3 agrees: 16,486 thousand represented less 14,664 thousand members is 1,822 thousand."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "corrected",
+     "finding": "In September 2024, the Teamsters said Donald Trump would not commit to vetoing national right-to-work legislation, and Teamsters General Secretary-Treasurer Fred Zuckerman said such laws only exist to try to kill labor unions.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "kind": "platform",
+     "quote": "‘Right to work’ laws only exist to try to kill labor unions,\" said Teamsters General Secretary-Treasurer Fred Zuckerman.",
+     "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/",
+     "note": "The Teamsters release of September 18, 2024 has the Trump sentence word for word. The line about killing unions is from General Secretary-Treasurer Fred Zuckerman, not from General President Sean O'Brien, whose quoted remarks in the release do not mention right-to-work. 'Their leader' pointed at the wrong officer, so the finding now names the speaker."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "BLS confirms the 1.8 million workers covered by a union contract who are not members. The inference that they 'do not share this need' is reasoning, and BLS does not say it. A critic could argue the opposite: covered non-members are exactly the workers whose share of costs the need is about."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "CBS News (September 19, 2024) says a second union poll of members, closing September 15 after Harris replaced Biden, showed 'members again chose Trump by a large margin, 58% to 31%'. These were the union's own online polls, and the article notes that only a fraction of members took part. The same article says Trump would not commit to vetoing right-to-work legislation."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "The United Auto Workers' praise for the 2025 auto tariffs was a statement by its leadership about cars, while the 49% to 50% split among 2024 voters answered a question about taxes on all imports, and the same month other unions such as the steelworkers and machinists were being courted to end the tariffs on Canada, so the evidence shows one union leadership's stance and not how firmly union members back tariffs.",
+     "objection_url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again"
+    },
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "The Laborers' International Union of North America statement of June 2025 is one union president's lobbying position and gives no reading of how U.S. adults weigh construction jobs against the other aims of energy policy, so nothing in the evidence compares building trades union members with the public.",
+     "objection_url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "The Bureau of Labor Statistics count of 3.04 million union members in education, training and library occupations includes college staff, librarians and private school workers as well as public school teachers, so the 21% share overstates how many union members are paid from public school budgets.",
+     "objection_url": "https://www.bls.gov/news.release/union2.t03.htm"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "Automation and artificial intelligence were not among the most common demands in the 359 work stoppages of 2024 counted by Cornell's Labor Action Tracker, which were led by pay, health and safety and staffing, so the dockworker and screenwriter contracts show what two unions won and not that union members at large, more than nonunion workers, will press for limits on automation by 2031.",
+     "objection_url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2024"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Gallup found in 2014 that union members were divided on right-to-work laws rather than outright opposed, and Teamsters members chose Donald Trump over Kamala Harris 58% to 31% in the union's own 2024 polling after he would not commit to vetoing a national right-to-work law, so a membership count and a Teamsters officer's statement do not show how union members themselves would vote on such a law.",
+     "objection_url": "https://news.gallup.com/poll/175556/americans-approve-unions-support-right-work.aspx"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "The Gallup article, published September 1, 2026 on a poll taken August 3-24, 2026, says union members favor more over less influence 73% to 13%, and union non-members 44% to 24%. The comparison is members against non-members, not households.",
+     "quote": "Unsurprisingly, union members overwhelmingly favor unions gaining rather than losing influence (73% vs. 13%)",
+     "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx"
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The UAW page is dated March 26, 2025 and headed 'In a Victory for Autoworkers, Auto Tariffs Mark the Beginning of the End of NAFTA and the Free Trade Disaster'. It contains the quote and calls free trade a 'thirty-plus year free trade disaster'.",
+     "quote": "thousands of good-paying blue collar auto jobs could be brought back to working-class communities",
+     "url": "https://uaw.org/tariffs-mark-beginning-of-victor"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The NBC article of November 20, 2023 reports an immediate 11% raise, 25% in total over the 4.5-year deal, reinstated cost-of-living adjustments, and the union's figure that 64% voted to accept.",
+     "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The Teamsters release of September 18, 2024 says the General Executive Board voted not to endorse any presidential candidate. The quoted words appear in it.",
+     "quote": "neither major candidate was able to make serious commitments to our union",
+     "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/"
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The statement by LIUNA General President Brent Booker is dated June 12, 2025 and concerns Senate action on the clean energy tax credits in the House-passed tax bill. The quote appears word for word.",
+     "quote": "This legislation would eliminate good, blue-collar jobs to pay for trillions in tax breaks for the wealthy.",
+     "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+    },
+    {
+     "id": "a0",
+     "verdict": "corrected",
+     "note": "The release does not say the decision was based on the member polls alone. The board says it decided after reviewing six months of member polling and roundtable interviews with the candidates, and its stated reason is that neither candidate made serious commitments. The polls themselves favored Trump, and the board did not endorse him. The quote is accurate.",
+     "finding": "In 2024 the Teamsters' executive board declined to make a presidential endorsement. It acted after six months of member polling, in which a majority of voting members twice chose Donald Trump over Kamala Harris, and after interviews with the candidates, saying neither had made serious commitments to the union.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "a majority of voting members twice selected Trump for a possible Teamsters endorsement over Harris",
+     "url": "https://teamster.org/2024/09/teamsters-no-endorsement-for-u-s-president/"
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The LIUNA statement of June 12, 2025 contains the IRA quote word for word and speaks of up to 1.75 million construction jobs at risk. The UAW half of the finding is backed by the UAW page of March 26, 2025, which says the tariffs could bring back thousands of auto jobs.",
+     "quote": "When Congress passed the Inflation Reduction Act in 2022, it made a promise: to create tens of thousands of good jobs for a decade by investing in critical energy infrastructure.",
+     "url": "https://www.liuna.org/news/story/statement-of-brent-booker-general-president-of-the-laborers-international-union-of-north-america-on-senate-action-on-clean-energy-tax-credits"
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Shawn Fain is quoted on the UAW page of March 26, 2025 applauding the Trump administration's auto tariffs. The NBC article of September 18, 2024 confirms that the UAW had endorsed Harris.",
+     "quote": "The UAW and the working class in general couldn't care less about party politics",
+     "url": "https://uaw.org/tariffs-mark-beginning-of-victor"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "The Gallup article of September 1, 2026 gives union members 73% more against 13% less, and non-members 44% to 24%. The quote is in the text.",
+     "quote": "union non-members also lean this way, by 44% to 24%.",
+     "url": "https://news.gallup.com/poll/713936/record-high-unions-influence.aspx"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "The Fox News Voter Analysis, 2024 Presidential, National table (conducted with the AP and NORC): 'Union member, self' is 11% of voters, 57% Harris and 41% Trump. 'No' (no union member in the household) is 82% of voters, 47% Harris and 51% Trump.",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "In the household-level table of the same analysis, union households are 18% of voters, 54% Harris and 44% Trump. Non-union households are 82%, 47% Harris and 51% Trump.",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Roper's 2020 table cites 'National Exit Poll for Presidential Results. CBS News, December 14, 2020.' Union household Yes: 20% of the electorate, 56% Biden, 40% Trump. No: 80%, 50% Biden, 49% Trump.",
+     "quote": "National Exit Poll for Presidential Results",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2020"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "In the Fox News Voter Analysis 2024 national table, 'Union member, self' is 11% of voters, 57% Harris and 41% Trump. 'No' is 47% Harris and 51% Trump.",
+     "quote": "Are you, or is anyone in your household, a member of a labor union?",
+     "url": "https://www.foxnews.com/elections/2024/general-results/voter-analysis"
+    },
+    {
+     "id": "r1",
+     "verdict": "corrected",
+     "note": "CBS gives 60% to 34% and then 58% to 31% in a poll that 'concluded on Sept. 15', but never calls it a phone poll. The Teamsters' own release says both polls closed September 15. The electronic poll ran July 24 to September 15 (59.6% Trump, 34% Harris), and the final survey by Lake Research Partners also ended September 15 (58% to 31%). So the 60-34 poll was not earlier than the 58-31 one; both ran up to the same day.",
+     "finding": "In two Teamsters member polls that both closed September 15, 2024, members chose Donald Trump over Kamala Harris: 58% to 31% in a final survey by Lake Research Partners, and 59.6% to 34% in an electronic poll open from July 24.",
+     "group_reading": "58% Trump, 31% Harris",
+     "comparison_reading": "",
+     "kind": "survey",
+     "quote": "Teamsters selected Trump by 58 percent for endorsement over 31 percent for Harris",
+     "url": "https://teamster.org/2024/09/teamsters-release-presidential-endorsement-polling-data/"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "This address (the 'ratify' slug) opens the same NBC article of November 20, 2023. It reports 64% approval and 102,679 votes cast out of about 146,000 Big Three members.",
+     "quote": "The union said 64% of employees at Ford, Stellantis and General Motors voted to accept the deals",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratify-new-contract-ford-gm-stellantis-rcna125708"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The WGA announcement of October 9, 2023 gives 8,435 yes and 90 no among 8,525 valid votes. The WGA's MOA summary (wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba) says 'AI can't write or rewrite literary material.'",
+     "quote": "99% of WGA members have voted in favor of ratifying the 2023 MBA.",
+     "url": "https://www.wgacontract2023.org/"
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Table 6 of the Labor Action Tracker 2025 report gives 284,101 unionized workers. Unionized stoppages were about 81% of stoppages and 98% of workers. The page says the most common demands were increased pay, a first contract and improved healthcare benefits.",
+     "quote": "We documented 303 work stoppages (298 strikes and five lockouts) involving approximately 290,000 workers.",
+     "url": "https://www.ilr.cornell.edu/faculty-and-research/labor-action-tracker-2025"
+    },
+    {
+     "id": "r5",
+     "verdict": "corrected",
+     "note": "The ILA post of November 19, 2026 never says the strike won the contract language. It says members struck all Atlantic and Gulf Coast ports in October 2024 to demand protections against automation. In a separate passage it says Daggett negotiated a 2024 contract with iron-clad anti-automation language, and that the union is protected until October 2030.",
+     "finding": "In November 2026 the ILA said its members had struck all U.S. Atlantic and Gulf Coast ports in October 2024 to demand protections against automation, and that its 2024 contract protects members against automation until October 2030.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "contained iron-clad language to protect his ILA membership against the ravishes of automation",
+     "url": "https://ilaunion.org/at-global-dockworkers-assembly-meeting-in-brazil-ila-president-harold-daggett-calls-on-idc-unions-to-demonstrate-solidarity-in-action-to-fight-threat-of-job-killing-automation/"
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "The BLS release of February 18, 2026, covering 2025, gives 7.3 million union members in the public sector and 7.4 million in the private sector. The public-sector rate is 32.9% and the private-sector rate 5.9%.",
+     "quote": "The union membership rate in the private sector, at 5.9 percent, was unchanged over the year.",
+     "url": "https://www.bls.gov/news.release/union2.nr0.htm"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "The CBS article, updated September 19, 2024, says the Teamsters have 1.3 million members, were the only one of the 10 major unions not to endorse Harris, and that Teamsters president Sean O'Brien spoke at the Republican National Convention in July.",
+     "quote": "the only one of the nation's major 10 unions not to endorse Vice President Kamala Harris",
+     "url": "https://www.cbsnews.com/news/teamsters-2024-no-endorsement"
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "The NBC article of September 18, 2024 attributes the figures to the Teamsters' electronic member poll, reports a phone poll at 58% to 31%, and says the AFL-CIO and the UAW had each endorsed Harris.",
+     "quote": "almost 60% of rank-and-file union members preferred to endorse Trump, while 34% backed Harris",
+     "url": "https://www.nbcnews.com/politics/2024-election/teamsters-union-declines-endorse-presidential-election-breaking-decade-rcna171711"
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "This is an AP article run by IBJ on March 28, 2025. It describes the resolution as one to 'nullify the emergency that Trump has used to threaten tariffs on Canada', which in effect ends those tariffs, and reports Fain praising the auto tariffs. The article says Kaine sought the unions' support; it does not say they gave it.",
+     "quote": "he's worked to corral support for the resolution from steelworker and machinist unions.",
+     "url": "https://www.ibj.com/articles/how-this-auto-union-leaders-support-for-trumps-tariffs-scrambled-labor-politics-again"
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "The NBC article of November 20, 2023 gives 70.0% at Stellantis, 69.3% at Ford and 54.7% at GM.",
+     "quote": "The vote was far closer at GM, where just 54.7% of voting members approved.",
+     "url": "https://www.nbcnews.com/business/business-news/uaw-officially-ratifies-new-contract-ford-gm-stellantis-rcna125708"
+    }
+   ],
+   "ties": []
+  }
+ }
+}

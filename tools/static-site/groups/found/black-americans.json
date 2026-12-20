@@ -1,0 +1,2030 @@
+{
+ "key": "black-americans",
+ "research": {
+  "name": "Black Americans",
+  "aka": [
+   "African Americans",
+   "Black adults",
+   "Black people in the United States"
+  ],
+  "definition": "Black Americans are people living in the United States who identify as Black, alone or with another race or with Hispanic origin. Most (82% in 2023) are single-race, non-Hispanic Black, and about one in nine were born abroad, mainly in the Caribbean and Africa. They are a population, not a membership body, though many take part in Black churches and civil rights groups. The group is wider than Black immigrants or Black Hispanic people, who are parts of it, and narrower than people of color in general.",
+  "size": "About 49.2 million people in 2024 (14.4% of the U.S. population in 2023).",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Pew's analysis of the 2024 American Community Survey counts a total U.S. Black population of 49.2 million.",
+   "source_title": "For Many Black Americans, Family Extends Beyond Birth and Legal Ties",
+   "publisher": "Pew Research Center",
+   "year": "2024",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/02/RE_2026.02.24_Black-Families_REPORT.pdf",
+   "quote": "Overall, there are about 39.4 million Black people living in these family households, out of the total U.S. Black population of 49.2 million.",
+   "group_reading": "49.2 million"
+  },
+  "organised": "There is no single body. Organised life runs through Black churches (in a 2019-20 Pew survey, 60% of Black adults who attend services went to congregations where most attendees and senior clergy are Black), civil rights groups such as the NAACP, which counts over 2 million activists, and the National Urban League, which has 90 affiliates serving 300 communities.",
+  "speaks_for": "No one speaks for all Black Americans. The NAACP and the National Urban League speak on civil rights, voting, jobs, housing, health and justice. The views of members themselves are recorded by large surveys of Black adults from Pew Research Center, Gallup, KFF and PRRI.",
+  "record_note": "The record is strong for a population this size: Pew surveyed 4,736 Black adults in 2023 and 4,271 in 2025, and votes are documented by Pew's validated voter study, AP VoteCast and the Census Bureau. Several items are older: the reparations figures date from 2021, the police presence figures from 2020 and the religion figures from 2019-20. PRRI's 2026 voting items report Black Protestants, not all Black adults. Organisations such as the NAACP speak for their members, not for the whole group.",
+  "comparison": "U.S. adults, and White adults where the source reports them; Pew's 2025 family survey compares Black adults with all other U.S. adults.",
+  "needs": [
+   {
+    "need": "Black Americans need local police who treat them fairly and with respect.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of White adults say they or a family member living with them were threatened or mistreated by police in the past year.",
+    "value": "Equal protection",
+    "measured_by": "The share of Black adults, against White adults, who report police mistreatment or who say local police treat people like them fairly.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 Survey on Racism, Discrimination and Health, 11% of Black adults said they or a family member living with them had been threatened or mistreated by police in the past year, against 4% of White adults.",
+      "source_title": "Survey on Racism, Discrimination and Health: Experiences and Impacts Across Racial and Ethnic Groups",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+      "quote": "threatened or mistreated by the police in the past year",
+      "group_reading": "11%",
+      "comparison_reading": "4%",
+      "comparison_group": "White adults",
+      "question": "Whether the respondent or a family member living with them was threatened or mistreated by the police in the past year."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's 2024 polling, 67% of Black adults said their local police treat people like them fairly, against 90% of White adults.",
+      "source_title": "Racial Divide on Policing Narrows in Years Since Floyd's Death",
+      "publisher": "Gallup",
+      "year": "2024",
+      "url": "https://news.gallup.com/poll/690959/racial-divide-policing-narrows-years-floyd-death.aspx",
+      "quote": "At 67%, Black Americans’ belief that local police treat people like them fairly is four points higher than in 2023",
+      "group_reading": "67%",
+      "comparison_reading": "90%",
+      "comparison_group": "White adults",
+      "question": "Do local police treat people like you fairly?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap is narrowing: Black adults' confidence in their local police rose six points in a year, to 64% in 2024, against 77% of White adults.",
+      "quote": "Black adults’ confidence in their local police force is up six percentage points since last year, to 64%,",
+      "source_title": "Racial Divide on Policing Narrows in Years Since Floyd's Death",
+      "url": "https://news.gallup.com/poll/690959/racial-divide-policing-narrows-years-floyd-death.aspx"
+     },
+     {
+      "point": "Black adults are not of one view: in 2023, Black women were less likely than Black men to have confidence in their local police (52% against 60%).",
+      "quote": "Black women are less likely than Black men to have confidence in their local police force, 52% versus 60%.",
+      "source_title": "The Gender Gap in Black Adults' Perceptions of Local Policing",
+      "url": "https://news.gallup.com/opinion/gallup/512183/gender-gap-black-adults-perceptions-local-policing.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need equal treatment with White Americans under the law, at work and in public life.",
+    "rung": "esteem",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of U.S. adults say the country has not gone far enough in giving Black people equal rights with White people.",
+    "value": "Equality",
+    "measured_by": "The share of Black adults who say the country has gone far enough on equal rights, and the share who report unfair treatment at work.",
+    "shared_with_most": false,
+    "prevalence": "82%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2025 survey, 82% of Black adults said the country has not gone far enough in giving Black people equal rights with White people, against 43% of U.S. adults.",
+      "source_title": "Views of Race, Policing and Black Lives Matter in the 5 Years Since George Floyd's Killing",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/",
+      "quote": "82% of Black Americans say the nation has not gone far enough",
+      "group_reading": "82%",
+      "comparison_reading": "43%",
+      "comparison_group": "U.S. adults",
+      "question": "When it comes to Black people having equal rights with White people, has the country gone too far, not gone far enough, or been about right?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's June 2025 poll, 74% of Black adults said new civil rights laws are needed to reduce discrimination against Black Americans, against 40% of White adults.",
+      "source_title": "Steady 64% Say Racism Against Black People Widespread in U.S.",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/693893/steady-say-racism-against-black-people-widespread.aspx",
+      "quote": "Black adults continue to be the most supportive of having new civil rights laws (74%),",
+      "group_reading": "74%",
+      "comparison_reading": "40%",
+      "comparison_group": "White adults",
+      "question": "Are new civil rights laws needed to reduce discrimination against Black Americans?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Black adults see some progress: 53% said in 2025 that civil rights for Black people have improved, though fewer than White adults (73%).",
+      "quote": "White (73%) and Hispanic adults (64%) are more likely than Black adults (53%)",
+      "source_title": "Steady 64% Say Racism Against Black People Widespread in U.S.",
+      "url": "https://news.gallup.com/poll/693893/steady-say-racism-against-black-people-widespread.aspx"
+     },
+     {
+      "point": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025.",
+      "quote": "When it comes to Black people having equal rights with White people, do you think our country has...",
+      "source_title": "American Trends Panel Wave 163, February 2025 (question results)",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need to register and cast ballots without facing racial discrimination.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Black Protestants than of U.S. adults say racial discrimination remains a serious problem in U.S. elections and voting today.",
+    "value": "Political voice",
+    "measured_by": "The share of Black adults who say racial discrimination is a serious problem in elections, and the turnout gap between Black and White citizens.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2026 American Values Survey, 85% of Black Protestants agreed that racial discrimination remains a serious problem in U.S. elections and voting today, against 58% of U.S. adults.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+      "quote": "including Black Protestants (85%), non-Christians (76%)",
+      "group_reading": "85% of Black Protestants",
+      "comparison_reading": "58%",
+      "comparison_group": "U.S. adults",
+      "question": "Racial discrimination remains a serious problem in U.S. elections and voting today (agree or disagree)."
+     },
+     {
+      "kind": "platform",
+      "finding": "The NAACP's voting page says that efforts to make it harder for racial minorities to take part in the political process are spreading across the country.",
+      "source_title": "Democracy & Voting",
+      "publisher": "NAACP",
+      "year": "2026",
+      "url": "https://naacp.org/find-resources/know-your-rights/democracy-voting",
+      "quote": "Efforts to make it harder for racial minorities to participate in the political process are proliferating across the country"
+     }
+    ],
+    "against": [
+     {
+      "point": "PRRI reports this figure for Black Protestants, not for all Black adults, so it may overstate the view among Black adults of other faiths or none.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+     },
+     {
+      "point": "Black citizens voted at a lower rate than non-Hispanic White citizens in 2024 (59.6% against 70.5%), and Black turnout fell 3 points from 2020.",
+      "quote": "The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.",
+      "source_title": "How many Americans voted in 2024?",
+      "url": "https://usafacts.org/articles/how-many-americans-voted-in-2024/"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need housing they can afford and a fair path to owning a home.",
+    "rung": "safety",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A larger share of Black Americans than of White Americans are very concerned that their family will not be able to pay for housing and basic living expenses over the next year.",
+    "value": "Security",
+    "measured_by": "The Black homeownership rate against the non-Hispanic White rate, and the share very concerned about paying for housing.",
+    "shared_with_most": false,
+    "prevalence": "52%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2026 American Values Survey, 52% of Black Americans said they are very concerned their family will not be able to pay for housing and basic living expenses over the next year, against 31% of White Americans and 39% of U.S. adults.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+      "quote": "followed by 52% of Black Americans and 47% of multiracial Americans",
+      "group_reading": "52%",
+      "comparison_reading": "31%",
+      "comparison_group": "White Americans",
+      "question": "I am very concerned that my family will not be able to pay for housing and basic living expenses over the next year."
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the third quarter of 2026, 44.4% of Black householders owned their homes, against 75.1% of non-Hispanic White householders.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "publisher": "U.S. Census Bureau",
+      "year": "2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+      "quote": "the rate for Black Alone householders was lowest at 44.4 percent.",
+      "group_reading": "44.4%",
+      "comparison_reading": "75.1%",
+      "comparison_group": "Non-Hispanic White householders",
+      "question": "Homeownership rate by race and ethnicity of householder."
+     }
+    ],
+    "against": [
+     {
+      "point": "Only about half of Black adults (49%) called owning a home essential to financial success in Pew's 2023 survey, so ownership is not a top goal for all.",
+      "quote": "Roughly half say the same about owning a home (49%)",
+      "source_title": "How Black Americans view financial success",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/02/08/how-black-americans-view-financial-success/"
+     },
+     {
+      "point": "The PRRI question joins housing with other basic living expenses, so it does not show housing alone."
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need redress for the economic harm of slavery and legal discrimination, a need most Black adults voiced in a 2021 survey.",
+    "rung": "esteem",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of U.S. adults said in 2021 that descendants of people enslaved in the U.S. should be repaid in some way.",
+    "value": "Justice",
+    "measured_by": "The share of Black adults supporting repayment, and the gap in median family wealth between Black and White families.",
+    "shared_with_most": false,
+    "prevalence": "77%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a 2021 Pew survey, 77% of Black adults said descendants of people enslaved in the U.S. should be repaid in some way, against 30% of U.S. adults.",
+      "source_title": "Black Americans' views on reparations for slavery",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/",
+      "quote": "A large majority of Black adults (77%) think the descendants of people enslaved in the U.S. should be repaid in some way,",
+      "group_reading": "77%",
+      "comparison_reading": "30%",
+      "comparison_group": "U.S. adults",
+      "question": "Should descendants of people enslaved in the U.S. be repaid in some way?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the Federal Reserve's 2022 Survey of Consumer Finances, the typical Black family held $44,900 in wealth, against $285,000 for the typical White family.",
+      "source_title": "Greater Wealth, Greater Uncertainty: Changes in Racial Inequality in the Survey of Consumer Finances",
+      "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes)",
+      "year": "2022",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/greater-wealth-greater-uncertainty-changes-in-racial-inequality-in-the-survey-of-consumer-finances-20231018.html",
+      "quote": "the wealth of the typical Black family ($44,900) was only about 15 percent of the typical White family.",
+      "group_reading": "$44,900",
+      "comparison_reading": "$285,000",
+      "comparison_group": "White families",
+      "question": "Median family net worth, 2022."
+     }
+    ],
+    "against": [
+     {
+      "point": "The survey figures are from 2021, and no newer national comparison was found, so support may have moved since."
+     },
+     {
+      "point": "The wealth gap measures outcomes, not how strongly Black adults hold the need, and most Black supporters said in 2021 that repayment is not at all likely in their lifetime.",
+      "quote": "a majority of Black adults who support reparations (63%) say repayment for slavery is not at all likely to happen in their lifetime",
+      "source_title": "Black Americans' views on reparations for slavery",
+      "url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need steady jobs that pay enough for working families to make ends meet.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of Black Americans than of U.S. adults rate jobs and unemployment as a critical issue.",
+    "value": "Economic security",
+    "measured_by": "The share naming jobs and unemployment a critical issue, and the share saying working families can make ends meet.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2026 American Values Survey, 58% of Black Americans rated jobs and unemployment a critical issue, against 40% of U.S. adults.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+      "quote": "Black Americans most often cite jobs and unemployment (58%), the war in Iran (53%), and opposing Trump's agenda (53%)",
+      "group_reading": "58%",
+      "comparison_reading": "40%",
+      "comparison_group": "U.S. adults",
+      "question": "Which issues are critical to you?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2026 survey, 81% of Black Americans agreed that it is nearly impossible today for working families to make ends meet, against 66% of White Americans.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+      "quote": "However, white Americans (66%) are less likely to hold this view than Americans of color, including 81% of Black Americans",
+      "group_reading": "81%",
+      "comparison_reading": "66%",
+      "comparison_group": "White Americans",
+      "question": "It's nearly impossible today for working families to make ends meet (agree or disagree)."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most U.S. adults share the worry: 71% of all U.S. adults agreed that working families can hardly make ends meet, so the gap is one of degree.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+     },
+     {
+      "point": "Black adults differ sharply by income: in 2023, 78% of lower-income Black adults rated their finances negatively, against 29% of upper-income Black adults.",
+      "quote": "rate their personal financial situation negatively (78% vs. 57% and 29%, respectively)",
+      "source_title": "Black Americans' Views on Success in the U.S.",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/02/08/black-americans-views-on-success-in-the-u-s/"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need doctors and nurses who treat them with respect and without racial bias, including during pregnancy and childbirth.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of White adults say a health care provider treated them unfairly or with disrespect because of their race or ethnicity.",
+    "value": "Dignity",
+    "measured_by": "The share reporting unfair treatment by a provider, and the Black maternal mortality rate against the White rate.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 18% of Black adults who had used health care in the past three years said a provider treated them unfairly or with disrespect because of their race or ethnicity, against 3% of White adults.",
+      "source_title": "Survey on Racism, Discrimination and Health: Experiences and Impacts Across Racial and Ethnic Groups",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+      "quote": "These shares are higher than the 3% of White adults who report this.",
+      "group_reading": "18%",
+      "comparison_reading": "3%",
+      "comparison_group": "White adults",
+      "question": "Treated unfairly or with disrespect by a health care provider because of racial or ethnic background, past three years."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 survey, 22% of Black adults who were pregnant or gave birth in the past ten years said they were refused pain medication they thought they needed, against 10% of White adults.",
+      "source_title": "Survey on Racism, Discrimination and Health: Experiences and Impacts Across Racial and Ethnic Groups",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+      "quote": "roughly twice the share of White adults with a pregnancy or birth experience (10%)",
+      "group_reading": "22%",
+      "comparison_reading": "10%",
+      "comparison_group": "White adults with a pregnancy or birth in the past ten years"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2023, the maternal mortality rate for Black women was 50.3 deaths per 100,000 live births, against 14.5 for White women.",
+      "source_title": "Maternal Mortality Rates in the United States, 2023",
+      "publisher": "National Center for Health Statistics, CDC",
+      "year": "2023",
+      "url": "https://www.cdc.gov/nchs/data/hestat/maternal-mortality/2023/maternal-mortality-rates-2023.htm",
+      "quote": "the maternal mortality rate for Black women was 50.3 deaths per 100,000 live births",
+      "group_reading": "50.3 per 100,000 live births",
+      "comparison_reading": "14.5 per 100,000 live births",
+      "comparison_group": "White women"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Black adults did not report such treatment, and on a broader measure of any negative experience with a provider the gap was smaller (30% of Black adults against 24% of White adults).",
+      "quote": "compared with about one in four (24%) White adults",
+      "source_title": "Survey on Racism, Discrimination and Health: Experiences and Impacts Across Racial and Ethnic Groups",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need neighborhoods where they and their families are safe from gun violence.",
+    "rung": "safety",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of White adults worry every day or almost every day about gun violence.",
+    "value": "Safety",
+    "measured_by": "The share who worry daily about gun violence, and the share with a family member killed by a gun.",
+    "shared_with_most": false,
+    "prevalence": "32%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's March 2023 poll, 32% of Black adults said they worry every day or almost every day about gun violence, against 10% of White adults.",
+      "source_title": "Americans' Experiences with Gun-Related Violence, Injuries, and Deaths",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+      "quote": "compared to one in ten (10%) White adults",
+      "group_reading": "32%",
+      "comparison_reading": "10%",
+      "comparison_group": "White adults",
+      "question": "How often do you worry about gun violence?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 poll, 34% of Black adults said a family member had been killed by a gun, against 17% of White adults.",
+      "source_title": "Americans' Experiences with Gun-Related Violence, Injuries, and Deaths",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+      "quote": "One-third of Black adults (34%) have a family member who was killed by a gun,",
+      "group_reading": "34%",
+      "comparison_reading": "17%",
+      "comparison_group": "White adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "The poll measured worry and exposure, not support for any gun law, so it does not show which remedy Black adults want; in Pew's 2023 survey, 76% of Black adults said police do very little to stop guns and drugs flooding Black communities.",
+      "quote": "76% say police today do very little to stop guns and drugs from flooding Black communities.",
+      "source_title": "Most Black Americans believe U.S. institutions were designed to hold Black people back",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/06/15/most-black-americans-believe-u-s-institutions-were-designed-to-hold-black-people-back/"
+     },
+     {
+      "point": "The figures come from a single poll taken in 2023."
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need fair access to selective colleges and universities.",
+    "rung": "self-actualization",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of Black adults than of White adults approved in 2023 of selective colleges considering race and ethnicity in admissions.",
+    "value": "Opportunity",
+    "measured_by": "The share approving of race-conscious admissions, and Black enrollment at selective colleges.",
+    "shared_with_most": false,
+    "prevalence": "47%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2023 survey, 47% of Black adults approved of selective colleges considering race and ethnicity in admissions, against 29% of White adults and 33% of U.S. adults.",
+      "source_title": "More Americans disapprove than approve of colleges considering race, ethnicity in admissions decisions",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/08/more-americans-disapprove-than-approve-of-colleges-considering-race-ethnicity-in-admissions-decisions/",
+      "quote": "Nearly half of Black Americans (47%) say they approve of colleges and universities",
+      "group_reading": "47%",
+      "comparison_reading": "29%",
+      "comparison_group": "White adults",
+      "question": "Do you approve or disapprove of selective colleges and universities considering race and ethnicity in admissions to increase diversity?"
+     }
+    ],
+    "against": [
+     {
+      "point": "After the 2023 Supreme Court ruling, a slight majority of Black adults (52%) called the ruling mostly a good thing, and 62% of Black adults aged 18 to 39 viewed it positively.",
+      "quote": "The slight majority of Black adults, overall, consider the ruling 'mostly a good thing' (52%),",
+      "source_title": "Age Plays Key Role in Black Views of Affirmative Action Case",
+      "url": "https://news.gallup.com/poll/578645/age-plays-key-role-black-views-affirmative-action-case.aspx"
+     },
+     {
+      "point": "Fewer than half of Black adults approved in Pew's 2023 survey, and 24% were not sure.",
+      "source_title": "More Americans disapprove than approve of colleges considering race, ethnicity in admissions decisions",
+      "url": "https://www.pewresearch.org/politics/2023/06/08/more-americans-disapprove-than-approve-of-colleges-considering-race-ethnicity-in-admissions-decisions/"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need a strong economy with good jobs and prices they can afford.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of Black voters under 45 as of other voters under 45 named the economy as the top issue facing the country in 2024.",
+    "value": "Prosperity",
+    "measured_by": "The share naming the economy the top issue, by race.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "AP VoteCast found that about 4 in 10 voters under 45, across racial and ethnic groups, named the economy as the top issue facing the country in 2024.",
+      "source_title": "Young Black, Latino men say they chose Trump because of economy, jobs",
+      "publisher": "Associated Press (AP VoteCast), published by Voice of America",
+      "year": "2024",
+      "url": "https://www.voanews.com/a/young-black-latino-men-say-they-chose-trump-because-of-economy-jobs/7860225.html",
+      "quote": "While about 4 in 10 young voters under 45 across racial and ethnic groups identified the economy as the top issue facing",
+      "group_reading": "About 4 in 10 voters under 45 in each racial and ethnic group",
+      "comparison_reading": "About 4 in 10",
+      "comparison_group": "Voters under 45 of other races and ethnicities",
+      "question": "Most important issue facing the country."
+     }
+    ],
+    "against": [
+     {
+      "point": "Black Americans rank jobs higher than other adults do: 58% call jobs and unemployment a critical issue, against 40% of U.S. adults.",
+      "quote": "Black Americans most often cite jobs and unemployment (58%), the war in Iran (53%), and opposing Trump's agenda (53%)",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+     },
+     {
+      "point": "Young Black voters were gloomier than older Black voters: a clear majority described the economy as not so good or poor in 2024.",
+      "quote": "A clear majority of young Black voters described the economy as \"not so good\" or \"poor,\" compared with about half of",
+      "source_title": "Young Black, Latino men say they chose Trump because of economy, jobs",
+      "url": "https://www.voanews.com/a/young-black-latino-men-say-they-chose-trump-because-of-economy-jobs/7860225.html"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need police to keep a steady presence in their neighborhoods, as most Black adults said in 2020.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "About the same share of Black Americans as of U.S. adults wanted police to spend the same amount of time or more in their area in 2020.",
+    "value": "Public safety",
+    "measured_by": "The share wanting police to spend the same amount of time or more in their area.",
+    "shared_with_most": true,
+    "prevalence": "81%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's summer 2020 panel, 81% of Black Americans wanted police to spend the same amount of time (61%) or more time (20%) in their area, against 86% of U.S. adults.",
+      "source_title": "Black Americans Want Police to Retain Local Presence",
+      "publisher": "Gallup",
+      "year": "2020",
+      "url": "https://news.gallup.com/poll/316571/black-americans-police-retain-local-presence.aspx",
+      "quote": "Most Black Americans -- 61% -- want the police presence to remain the same.",
+      "group_reading": "81% (61% same, 20% more)",
+      "comparison_reading": "86% (67% same, 19% more)",
+      "comparison_group": "U.S. adults",
+      "question": "Would you rather the police spend more time, the same amount of time or less time than they currently spend in your area?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's September 2023 survey of Black adults, 76% said police today do very little to stop guns and drugs from flooding Black communities.",
+      "source_title": "Most Black Americans believe U.S. institutions were designed to hold Black people back",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2024/06/15/most-black-americans-believe-u-s-institutions-were-designed-to-hold-black-people-back/",
+      "quote": "76% say police today do very little to stop guns and drugs from flooding Black communities.",
+      "group_reading": "76%"
+     }
+    ],
+    "against": [
+     {
+      "point": "The comparison is from 2020, at the height of the protests, and no newer one was found."
+     },
+     {
+      "point": "More Black Americans than U.S. adults wanted less police time in their area (19% against 14%), and 22% of Black Americans favored abolishing police departments.",
+      "quote": "only 22% of Black Americans favor abolishing police departments.",
+      "source_title": "Black Americans Want Police to Retain Local Presence",
+      "url": "https://news.gallup.com/poll/316571/black-americans-police-retain-local-presence.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need affordable health coverage through Medicaid and the ACA Marketplaces.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If the Medicaid and Marketplace changes in the 2025 reconciliation law cause the coverage losses KFF projects, Black Americans would lose coverage at higher rates than White Americans.",
+    "reasoning": "Black people under 65 were already uninsured at a higher rate than White people in 2024 (10.1% against 6.8%). KFF expects the law's coverage losses to widen racial gaps because Black people rely more on these programs.",
+    "would_confirm": "Census survey data after the changes showing the Black uninsured rate rising faster than the White rate, or surveys showing Black adults naming health coverage a critical issue more often than other adults.",
+    "tie_claim": "A larger share of Black people than of White people under 65 lacked health insurance in 2024.",
+    "value": "Health security",
+    "measured_by": "The Black uninsured rate against the White rate.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "In KFF's analysis of the 2024 American Community Survey, 10.1% of Black people under 65 were uninsured, against 6.8% of White people under 65.",
+      "source_title": "Health Coverage by Race and Ethnicity",
+      "publisher": "KFF",
+      "year": "2024",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/",
+      "quote": "Uninsured rates for NHPI (12.3%) and Black people (10.1%)",
+      "group_reading": "10.1%",
+      "comparison_reading": "6.8%",
+      "comparison_group": "White people under 65"
+     },
+     {
+      "kind": "expert_claim",
+      "finding": "KFF projects that Medicaid and Marketplace coverage losses under the 2025 reconciliation law will likely widen racial disparities in coverage.",
+      "source_title": "Health Coverage by Race and Ethnicity",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/",
+      "quote": "Medicaid and ACA Marketplace coverage losses will likely widen racial disparities in coverage"
+     }
+    ],
+    "against": [
+     {
+      "point": "The coverage losses are a projection, and the 2024 gap in uninsured rates was about 3 points."
+     },
+     {
+      "point": "No survey of Black adults' own views on the 2025 law's health changes was found, so how strongly the group holds this need is inferred."
+     }
+    ]
+   },
+   {
+    "need": "Black Americans need the Voting Rights Act to keep protecting Black voters from rules that make voting harder.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "scenario": "If federal courts narrow Section 2 of the Voting Rights Act, Black Americans would depend more on state law, lawsuits and turnout drives to protect their votes.",
+    "reasoning": "The NAACP calls the act a bedrock law and argued in 2021 that Section 2 must not be limited. Black Protestants are far more likely than U.S. adults to see eligible voters being denied the vote as the bigger election problem.",
+    "would_confirm": "Black civil rights groups filing suits or running turnout drives after such a ruling, or surveys showing more Black adults than other adults naming voting rights a critical issue.",
+    "tie_claim": "A larger share of Black Protestants than of U.S. adults say eligible voters being denied the right to vote is the bigger problem in U.S. elections.",
+    "value": "Political voice",
+    "measured_by": "Black turnout and registration after a ruling, and the share naming voter denial the bigger election problem.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2026 American Values Survey, 79% of Black Protestants said eligible voters being denied the right to vote is the bigger problem in elections, against 50% of U.S. adults.",
+      "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+      "quote": "including 79% of Black Protestants, 64% of both unaffiliated and other non-Christians",
+      "group_reading": "79% of Black Protestants",
+      "comparison_reading": "50%",
+      "comparison_group": "U.S. adults",
+      "question": "Which is the bigger problem in elections: eligible voters being denied the right to vote, or ineligible people voting?"
+     },
+     {
+      "kind": "platform",
+      "finding": "On January 20, 2021, the NAACP filed an amicus brief in Brnovich v. DNC arguing that the scope of Section 2 of the Voting Rights Act must not be limited.",
+      "source_title": "Democracy & Voting",
+      "publisher": "NAACP",
+      "year": "2021",
+      "url": "https://naacp.org/find-resources/know-your-rights/democracy-voting",
+      "quote": "On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court,"
+     }
+    ],
+    "against": [
+     {
+      "point": "Black turnout fell in 2024 to 59.6%, 3 points below 2020, which cuts against the view that voting access moves the group to act.",
+      "quote": "The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.",
+      "source_title": "How many Americans voted in 2024?",
+      "url": "https://usafacts.org/articles/how-many-americans-voted-in-2024/"
+     },
+     {
+      "point": "PRRI's figure covers Black Protestants only, not all Black adults."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Black Americans hold that the country's prison, political and economic systems were designed to hold Black people back.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's September 2023 survey of Black adults, 74% said the prison system, 67% the political system and 65% the economic system were designed to hold Black people back a great deal or a fair amount.",
+     "source_title": "Most Black Americans believe U.S. institutions were designed to hold Black people back",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2024/06/15/most-black-americans-believe-u-s-institutions-were-designed-to-hold-black-people-back/",
+     "quote": "large majorities describe the prison (74%), political (67%) and economic (65%) systems in the U.S., among others",
+     "group_reading": "74% (prison), 67% (political), 65% (economic)"
+    },
+    "rejected_by": "Pew asked only Black adults, so how many other adults reject it is not published; in Pew's February 2025 survey, 66% of White adults said the country has gone too far or been about right on equal rights for Black people."
+   },
+   {
+    "story": "Many Black Americans hold that police today do very little to stop guns and drugs from flooding Black communities.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's September 2023 survey of Black adults, 76% said police today do very little to stop guns and drugs from flooding Black communities.",
+     "source_title": "Most Black Americans believe U.S. institutions were designed to hold Black people back",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2024/06/15/most-black-americans-believe-u-s-institutions-were-designed-to-hold-black-people-back/",
+     "quote": "76% say police today do very little to stop guns and drugs from flooding Black communities.",
+     "group_reading": "76%"
+    },
+    "rejected_by": "The question was not asked of other adults, so no comparison is published."
+   },
+   {
+    "story": "Many Black Americans hold that Black people in their community are treated less fairly than White people at work.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's June 2025 poll, 59% of Black adults said Black people in their community are treated less fairly than White people on the job, against 30% of White adults.",
+     "source_title": "Steady 64% Say Racism Against Black People Widespread in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/693893/steady-say-racism-against-black-people-widespread.aspx",
+     "quote": "Currently, there is a 29-percentage-point gap between Black Americans (59%) and White Americans (30%)",
+     "group_reading": "59%",
+     "comparison_reading": "30%",
+     "comparison_group": "White adults",
+     "question": "Are Black people in your community treated less fairly than White people on the job or at work?"
+    },
+    "rejected_by": "Most White adults; only 30% of them said so in 2025."
+   },
+   {
+    "story": "Many Black Americans hold that the economy is rigged against working Americans to benefit the rich and powerful.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2026 American Values Survey, 82% of Black Americans agreed the economy is rigged against working Americans to benefit the rich and powerful, against 63% of White Americans.",
+     "source_title": "Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",
+     "publisher": "PRRI",
+     "year": "2026",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+     "quote": "However, white Americans (63%) are less likely to hold this view than Americans of color, including 82% of Black Americans",
+     "group_reading": "82%",
+     "comparison_reading": "63%",
+     "comparison_group": "White Americans"
+    },
+    "rejected_by": "Rejected more often by White Americans, though most of them (63%) also agree."
+   },
+   {
+    "story": "Many Black Americans hold that racism against Black people is widespread in the United States.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's June 2025 poll, 83% of Black adults said racism against Black people is widespread in the U.S., against 61% of White adults.",
+     "source_title": "Steady 64% Say Racism Against Black People Widespread in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/693893/steady-say-racism-against-black-people-widespread.aspx",
+     "quote": "Smaller majorities of Hispanic (64%) and non-Hispanic White adults (61%) agree.",
+     "group_reading": "83%",
+     "comparison_reading": "61%",
+     "comparison_group": "White adults"
+    },
+    "rejected_by": "Rejected by a larger minority of White adults, though most of them (61%) also agree."
+   },
+   {
+    "story": "Many Black Americans held in a 2019-20 survey that Black churches have helped Black people move toward equality.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey of Black adults, roughly three-quarters said Black churches have played at least some role in helping Black people move toward equality.",
+     "source_title": "Faith Among Black Americans",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/religion/2021/02/16/faith-among-black-americans/",
+     "quote": "Roughly three-quarters of Black adults surveyed say that Black churches have played at least",
+     "group_reading": "Roughly three-quarters"
+    }
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Personal and family experience of racial mistreatment is strong evidence of how institutions treat Black people.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's 2023 survey, 55% of Black adults said they feel they must be very careful about their appearance at least some of the time, against 29% of White adults.",
+     "source_title": "Survey on Racism, Discrimination and Health: Experiences and Impacts Across Racial and Ethnic Groups",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+     "quote": "they feel they must be very careful about their appearance at least some of the time",
+     "group_reading": "55%",
+     "comparison_reading": "29%",
+     "comparison_group": "White adults"
+    },
+    "weighed_less_by": "White adults, far fewer of whom report such experiences."
+   },
+   {
+    "premise": "A wrong done through slavery and legal discrimination leaves a debt owed to descendants today.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2021 Pew survey, 77% of Black adults said descendants of people enslaved in the U.S. should be repaid in some way, against 30% of U.S. adults.",
+     "source_title": "Black Americans' views on reparations for slavery",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/",
+     "quote": "Just 30% of all U.S. adults say descendants of enslaved people should be repaid in some way",
+     "group_reading": "77%",
+     "comparison_reading": "30%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "Most U.S. adults; 68% said in 2021 that descendants should not be repaid."
+   },
+   {
+    "premise": "Obligations to extended and chosen family can come before one's own finances.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2025 survey, 59% of Black adults said they gave money or financial help to parents or other family members in the past year, against 42% of other U.S. adults.",
+     "source_title": "For Many Black Americans, Family Extends Beyond Birth and Legal Ties",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/02/RE_2026.02.24_Black-Families_REPORT.pdf",
+     "quote": "59% of Black adults say they personally gave money or financial assistance to their parents or other family members in the year prior to the survey.",
+     "group_reading": "59%",
+     "comparison_reading": "42%",
+     "comparison_group": "Other U.S. adults (not Black)"
+    },
+    "weighed_less_by": "Other U.S. adults, fewer of whom give to family and fewer of whom (35% against 51%) say the giving hurt their own finances."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The United States has not gone far enough in giving Black people equal rights with White people.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2025 survey, 82% of Black adults said the country has not gone far enough on equal rights for Black people, against 43% of U.S. adults.",
+     "source_title": "Views of Race, Policing and Black Lives Matter in the 5 Years Since George Floyd's Killing",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/",
+     "quote": "82% of Black Americans say the nation has not gone far enough",
+     "group_reading": "82%",
+     "comparison_reading": "43%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Too little attention is paid to race and racial issues in the United States today.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2025 survey, 69% of Black adults said too little attention is paid to race and racial issues, against 35% of U.S. adults.",
+     "source_title": "Views of Race, Policing and Black Lives Matter in the 5 Years Since George Floyd's Killing",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/",
+     "quote": "69% of Black adults say this, compared with fewer than half among other racial and ethnic groups.",
+     "group_reading": "69%",
+     "comparison_reading": "35%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "New civil rights laws are needed to reduce discrimination against Black Americans.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's June 2025 poll, 74% of Black adults said new civil rights laws are needed to reduce discrimination against Black Americans, against 40% of White adults.",
+     "source_title": "Steady 64% Say Racism Against Black People Widespread in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/693893/steady-say-racism-against-black-people-widespread.aspx",
+     "quote": "Black adults continue to be the most supportive of having new civil rights laws (74%),",
+     "group_reading": "74%",
+     "comparison_reading": "40%",
+     "comparison_group": "White adults"
+    }
+   },
+   {
+    "conclusion": "President Trump, in his second term, will make things worse on issues related to race.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2025 survey, 69% of Black adults said President Trump will make things worse on issues related to race, against 48% of U.S. adults.",
+     "source_title": "American Trends Panel Wave 163, February 2025 (question results)",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf",
+     "quote": "When it comes to issues related to race, do you think President Trump will...",
+     "group_reading": "69%",
+     "comparison_reading": "48%",
+     "comparison_group": "U.S. adults",
+     "question": "When it comes to issues related to race, do you think President Trump will make things better, make things worse, or not make much difference?"
+    }
+   },
+   {
+    "conclusion": "The Black Lives Matter movement deserves support.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2025 survey, 76% of Black adults said they strongly or somewhat support the Black Lives Matter movement, against 45% of White adults.",
+     "source_title": "Views of Race, Policing and Black Lives Matter in the 5 Years Since George Floyd's Killing",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/",
+     "quote": "76% of Black adults",
+     "group_reading": "76%",
+     "comparison_reading": "45%",
+     "comparison_group": "White adults"
+    }
+   },
+   {
+    "conclusion": "Selective colleges should not consider race and ethnicity in admissions.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's spring 2023 survey, 29% of Black adults disapproved of selective colleges considering race and ethnicity in admissions, against 57% of White adults.",
+     "source_title": "More Americans disapprove than approve of colleges considering race, ethnicity in admissions decisions",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/08/more-americans-disapprove-than-approve-of-colleges-considering-race-ethnicity-in-admissions-decisions/",
+     "quote": "Both White and Asian Americans are more likely to disapprove of colleges doing this (57% of White adults and 52% of Asian adults)",
+     "group_reading": "29% disapprove",
+     "comparison_reading": "57% disapprove",
+     "comparison_group": "White adults"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Black voters backed Kamala Harris over Donald Trump by 83% to 15% in 2024, though Trump's share nearly doubled from 8% in 2020.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated 2024 voters, 83% of Black voters reported voting for Harris and 15% for Trump, up from 8% for Trump in 2020.",
+     "source_title": "Voting patterns in the 2024 election",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/voting-patterns-in-the-2024-election/",
+     "quote": "Roughly eight-in-ten Black voters (83%) reported voting for Harris in 2024, while 15% favored Trump.",
+     "group_reading": "83% Harris, 15% Trump"
+    },
+    "predicts": [
+     1,
+     2,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "About 3 in 10 Black men under 45 voted for Trump in 2024, roughly double his 2020 share among them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP VoteCast found that about 3 in 10 Black men under 45 voted for Trump in 2024, roughly double his 2020 share.",
+     "source_title": "How 5 key demographic groups voted in 2024: AP VoteCast",
+     "publisher": "Associated Press",
+     "year": "2024",
+     "url": "https://www.news4jax.com/news/politics/2024/11/08/how-5-key-demographic-groups-voted-in-2024-ap-votecast/",
+     "quote": "About 3 in 10 Black men under the age of 45 went for Trump, roughly double the number he got in 2020.",
+     "group_reading": "About 3 in 10 Black men under 45"
+    },
+    "predicts": [
+     9,
+     5
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Black citizens voted at a rate of 59.6% in 2024, 3 points below their 2020 rate and below the 70.5% of non-Hispanic White citizens.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Census Bureau figures reported by USAFacts put 2024 turnout at 59.6% for Black citizens, down 3.0 points since 2020, against 70.5% for non-Hispanic White citizens.",
+     "source_title": "How many Americans voted in 2024?",
+     "publisher": "USAFacts (U.S. Census Bureau data)",
+     "year": "2024",
+     "url": "https://usafacts.org/articles/how-many-americans-voted-in-2024/",
+     "quote": "The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.",
+     "group_reading": "59.6%",
+     "comparison_reading": "70.5%",
+     "comparison_group": "Non-Hispanic White citizens"
+    },
+    "predicts": [],
+    "contradicts": [
+     2,
+     12
+    ]
+   },
+   {
+    "did": "Black adults made up 17% of people who said in June 2020 that they had attended a protest focused on race in the past month, against their 11% share of all adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2020 survey, Black adults were 17% of those who said they attended a protest focused on race in the past month, against 11% of all adults surveyed.",
+     "source_title": "Recent protest attendees are more racially and ethnically diverse, younger than Americans overall",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/fact-tank/2020/06/24/recent-protest-attendees-are-more-racially-and-ethnically-diverse-younger-than-americans-overall/",
+     "quote": "compared with their 11% share of all adults in the survey.",
+     "group_reading": "17% of protest attendees",
+     "comparison_reading": "11% of all adults",
+     "comparison_group": "All adults surveyed"
+    },
+    "predicts": [
+     0,
+     1
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In 2025, 59% of Black adults gave money or financial help to parents or other family members, against 42% of other U.S. adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2025 survey, 59% of Black adults said they gave money or financial help to family in the past year, against 42% of other U.S. adults.",
+     "source_title": "For Many Black Americans, Family Extends Beyond Birth and Legal Ties",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/02/RE_2026.02.24_Black-Families_REPORT.pdf",
+     "quote": "59% of Black adults say they personally gave money or financial assistance to their parents or other family members in the year prior to the survey.",
+     "group_reading": "59%",
+     "comparison_reading": "42%",
+     "comparison_group": "Other U.S. adults (not Black)"
+    },
+    "predicts": [
+     5,
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The NAACP filed an amicus brief in Brnovich v. DNC in January 2021, arguing that Section 2 of the Voting Rights Act must not be limited.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The NAACP says it submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court on January 20, 2021, with the Lawyers' Committee.",
+     "source_title": "Democracy & Voting",
+     "publisher": "NAACP",
+     "year": "2021",
+     "url": "https://naacp.org/find-resources/know-your-rights/democracy-voting",
+     "quote": "On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court,"
+    },
+    "predicts": [
+     12,
+     2
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Black men voted for Trump at about twice the rate of Black women in 2024 (21% against 10%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated 2024 voters, 21% of Black men and 10% of Black women voted for Trump.",
+     "source_title": "Voting patterns in the 2024 election",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/voting-patterns-in-the-2024-election/",
+     "quote": "One-in-ten Black women and 21% of Black men voted for Trump in the most recent election.",
+     "group_reading": "21% of Black men",
+     "comparison_reading": "10%",
+     "comparison_group": "Black women"
+    }
+   },
+   {
+    "split": "Younger Black adults were far less likely than older Black adults to have a religious affiliation in a 2019-20 survey.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 28% of Black Gen Z adults and 33% of Black Millennials had no religious affiliation, against 11% of Black Baby Boomers and 5% of the Black Silent Generation.",
+     "source_title": "Faith Among Black Americans",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/religion/2021/02/16/faith-among-black-americans/",
+     "quote": "Roughly three-in-ten Black Gen Zers (28%) and Millennials (33%) in the survey are religiously unaffiliated",
+     "group_reading": "28% (Gen Z), 33% (Millennials)",
+     "comparison_reading": "11%",
+     "comparison_group": "Black Baby Boomers"
+    }
+   },
+   {
+    "split": "Black immigrants, about one in nine Black people in the U.S., were more likely than U.S.-born Black adults to hold a bachelor's degree in 2024.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher, against 26% of U.S.-born Black adults.",
+     "source_title": "Key findings about Black immigrants in the U.S.",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/short-reads/2022/01/20/key-findings-about-black-immigrants-in-the-u-s/",
+     "quote": "In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher.",
+     "group_reading": "35%",
+     "comparison_reading": "26%",
+     "comparison_group": "U.S.-born Black adults"
+    }
+   },
+   {
+    "split": "Lower-income Black adults were far more likely than upper-income Black adults to rate their own finances negatively in 2023.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's September 2023 survey, 78% of lower-income Black adults rated their personal financial situation negatively, against 57% of middle-income and 29% of upper-income Black adults.",
+     "source_title": "Black Americans' Views on Success in the U.S.",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2024/02/08/black-americans-views-on-success-in-the-u-s/",
+     "quote": "rate their personal financial situation negatively (78% vs. 57% and 29%, respectively)",
+     "group_reading": "78% of lower-income Black adults",
+     "comparison_reading": "29%",
+     "comparison_group": "Upper-income Black adults"
+    }
+   },
+   {
+    "split": "Black Americans split on police presence in 2020: 20% wanted police to spend more time in their area, 61% the same and 19% less, and only 22% favored abolishing police departments.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's summer 2020 panel, 20% of Black Americans wanted more police time in their area, 61% the same and 19% less, and 22% favored abolishing police departments.",
+     "source_title": "Black Americans Want Police to Retain Local Presence",
+     "publisher": "Gallup",
+     "year": "2020",
+     "url": "https://news.gallup.com/poll/316571/black-americans-police-retain-local-presence.aspx",
+     "quote": "only 22% of Black Americans favor abolishing police departments.",
+     "group_reading": "20% more, 61% same, 19% less"
+    }
+   }
+  ],
+  "not_found": [
+   "No national survey from 2022 or later comparing Black adults with White adults or all adults on reparations was found; the latest figures are from 2021.",
+   "No recent survey comparing Black and White adults on K-12 school quality, school choice or how history is taught was found.",
+   "No survey from 2022 or later comparing Black and White adults on police budgets or police presence was found; the latest is from 2020.",
+   "No published 2024 figure for the vote of Black women by age, or an exact percentage for Black men under 45, was found.",
+   "No 2023-24 figure comparing Black adults with all U.S. adults on religious attendance, prayer or the importance of religion was found.",
+   "No survey comparing Black immigrants with U.S.-born Black adults on voting or policy views was found.",
+   "No figure for the share of all Black adults who took part in the 2020 protests was found; only their share of protest attendees is published.",
+   "No survey of Black adults' own views on the health coverage changes in the 2025 reconciliation law was found.",
+   "No comparison of Black and White adults on voter ID, mail voting or automatic registration from 2022 or later was found; PRRI's 2026 voting figures cover Black Protestants only."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Read page 12 of the Pew report (Feb 2026). The box on Black families says, from Pew's analysis of the 2024 ACS: 'Overall, there are about 39.4 million Black people living in these family households, out of the total U.S. Black population of 49.2 million.' The quote matches. The 14.4% share in the 'what' line is not in this source and was not checked."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "KFF Survey on Racism, Discrimination and Health, fielded June 6 to Aug 14, 2023: 'about one in ten Black (11%) and Hispanic (8%) adults say they or a family member living with them have been threatened or mistreated by the police in the past year compared with 4% of White adults.' The quote appears."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The Gallup article (May 23, 2025) uses 2024 quarterly web surveys. It has the 67% quote and says the Black figure is 'more than 20 points lower than White Americans (90%).'"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Same Gallup article, 2024 data: Black adults' confidence is 'up six percentage points since last year, to 64%,' and 'confidence among White adults is 77% and 74% among all U.S. adults.' The quote matches."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Gallup blog (Oct 6, 2023), from a web study run Feb 8-28, 2023: 'Black women are less likely than Black men to have confidence in their local police force, 52% versus 60%.' The quote is exact."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "The Pew article (May 7, 2025), survey of Feb 10-17, 2025, says '82% of Black Americans say the nation has not gone far enough when it comes to Black people having equal rights with White people' and puts all adults at 43%. The topline agrees (all adults 43, Black 82)."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, fieldwork June 2-26, 2025: 'Black adults continue to be the most supportive of having new civil rights laws (74%),' and the same sentence gives '40% of White adults.' The question is about new civil rights laws to reduce discrimination against Black Americans."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Same Gallup article: 'White (73%) and Hispanic adults (64%) are more likely than Black adults (53%) to say civil rights have improved for Black Americans.' The question asks about improvement during the respondent's lifetime."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Pew topline, ATP Wave 163, question RACESURV12MOD, page 5, Black row: 'not gone far enough' was 88 for Oct 13-19, 2020 and 82 for Feb 10-17, 2025. The question wording matches the quote. The topline counts single-race, non-Hispanic Black adults."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 American Values Survey, online Aug 20 to Sep 7, 2026: 'Nearly six in ten Americans (58%) agree' that racial discrimination remains a serious problem in U.S. elections and voting today, 'including Black Protestants (85%), non-Christians (76%)'. The figure is for Black Protestants only."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The NAACP democracy and voting page carries the quoted sentence word for word. It is an organisation's platform statement."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "I read the whole PRRI page in two parts. On the elections question it gives figures for Black Protestants (85%) and for other religious groups, but none for all Black Americans. The rest of the finding is reasoning."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "USAFacts, from Census Bureau data on voting-age citizens: 'The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.' Non-Hispanic White citizens 'voted at the highest rate: 70.5%.'"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 39% of Americans agree 'I am very concerned that my family will not be able to pay for housing and basic living expenses over the next year'. The page continues 'followed by 52% of Black Americans and 47% of multiracial Americans', with White Americans at 31% and Hispanic Americans highest at 58%."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Census HVS release CB26-161 (Oct 28, 2026), third quarter 2026, Table 7 and text: non-Hispanic White Alone 75.1 percent; 'the rate for Black Alone householders was lowest at 44.4 percent.' The Black rate fell from 45.7 in Q3 2025."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Pew (Feb 8, 2024), ATP Wave 134: 'Roughly half say the same about owning a home (49%),' meaning Black adults who call it essential to their personal definition of financial success. The page gives no field dates. The companion Pew report in the same series gives Sept. 12-24, 2023, which matches the stated 2023."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew (Aug 30, 2022) has the 77% quote and says 'Just 30% of all U.S. adults say descendants of enslaved people should be repaid in some way.' The parent report dates the Black adults survey to Oct. 4-17, 2021 (3,912 Black adults)."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "FEDS Note (Oct 18, 2023), 2022 SCF in 2022 dollars: 'the wealth of the typical Black family ($44,900) was only about 15 percent of the typical White family,' and the White median is $285,000."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "The Pew embed page opens and says 'a majority of Black adults who support reparations (63%) say repayment for slavery is not at all likely to happen in their lifetime.' The survey is Oct 2021 (ATP Wave 97). The clause about the wealth gap is reasoning, not a checkable fact."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 'Black Americans most often cite jobs and unemployment (58%)' as critical, and 'Roughly four in ten Americans say ... jobs and unemployment (40%)'."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 71% of Americans agree 'it's nearly impossible today for working families to make ends meet'. White Americans are at 66%, 'including 81% of Black Americans'. The quote matches."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "corrected",
+    "finding": "In PRRI's 2026 American Values Survey, 71% of all U.S. adults agreed that it is nearly impossible today for working families to make ends meet, against 81% of Black Americans.",
+    "group_reading": "81% of Black Americans",
+    "comparison_reading": "71% of U.S. adults",
+    "quote": "About seven in ten Americans (71%) agree that",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+    "note": "The 71% is right, but the statement asked is 'it's nearly impossible today for working families to make ends meet'. The finding's paraphrase 'can hardly make ends meet' softens the meaning. The item also had no quote."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Pew (Feb 8, 2024), survey of Sept. 12-24, 2023: 'Black adults with lower family incomes are more likely than those with middle or upper incomes to rate their personal financial situation negatively (78% vs. 57% and 29%, respectively).' Lower income 78%, upper income 29%."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "KFF 2023: 'About one in five (18%) Black adults ...' who used health care in the past three years say a provider treated them unfairly or with disrespect because of their racial or ethnic background. The page then says 'These shares are higher than the 3% of White adults who report this.'"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "KFF 2023: 'Notably, 22% of Black adults who were pregnant or gave birth in the past ten years say they were refused pain medication they thought they needed, roughly twice the share of White adults with a pregnancy or birth experience (10%).'"
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "NCHS Health E-Stat for 2023: 'the maternal mortality rate for Black women was 50.3 deaths per 100,000 live births', 'significantly higher than rates for White (14.5)'. Black and White here mean non-Hispanic."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "In KFF's 2023 survey, 18% of Black adults who used health care reported unfair or disrespectful treatment by a provider because of their race, and on a broader measure (a negative provider experience or language barrier that led to worse health, less care-seeking or switching providers) the gap was smaller, 30% of Black adults against 24% of White adults.",
+    "group_reading": "30%",
+    "comparison_reading": "24%",
+    "quote": "About four in ten (39%) AIAN adults and three in ten (30%) Black adults say they had a negative experience with one of these consequences compared with about one in four (24%) White adults (Figure 27).",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+    "kind": "survey",
+    "note": "The 30% and 24% are not 'any negative experience with a provider'. They count a negative provider experience or language access problem that led to worse health, less care-seeking or switching providers. The finding named the wrong measure."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "corrected",
+    "finding": "In KFF's March 2023 poll, 32% of Black adults said they worry every day or almost every day about themselves or someone they love being a victim of gun violence, against 10% of White adults.",
+    "group_reading": "32%",
+    "comparison_reading": "10%",
+    "quote": "One-third of Black adults (32%) and Hispanic adults (33%) say they worry either \"every day,\" or \"almost every day\" about themselves or someone they love being a victim of gun violence",
+    "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+    "kind": "survey",
+    "note": "The figures (32% Black, 10% White), the comparison group and the date (KFF Health Tracking Poll, fielded March 14-23, 2023, published April 11, 2023) are right, and the quoted fragment appears in the Findings section. The worry asked about is specific: themselves or someone they love being a victim of gun violence, not gun violence in general. The finding now carries that wording. Hispanic adults were at 33%."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "KFF Key Findings say: \"One-third of Black adults (34%) have a family member who was killed by a gun, twice the share of White adults who say the same (17%).\" It is the same March 2023 poll. KFF's figure for all adults counts deaths by suicide as well, so 'killed by a gun' covers suicide too."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "The KFF page reports experiences, worry, precautions, gun storage and knowledge only. It has no question on gun laws or policy, so the first half holds. Pew's page (survey of Black adults, September 12-24, 2023) says word for word: \"76% say police today do very little to stop guns and drugs from flooding Black communities.\" Pew gives no comparison group for that figure."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew (survey March 27 to April 2, 2023, published June 8, 2023): 47% of Black adults approve, against 29% of White adults and 33% of all U.S. adults. The article frames the question as selective colleges considering race and ethnicity in admissions. The quoted opening appears as written."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Gallup (survey October 25 to November 9, 2023, published January 16, 2024) says: \"The slight majority of Black adults, overall, consider the ruling 'mostly a good thing' (52%)\". 48% said mostly a bad thing. It also says \"a larger majority of younger Black adults, aged 18 to 39, view it positively (62%).\" The ruling is the June 29, 2023 Supreme Court decision ending race-conscious admissions at most universities."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "In the same Pew article, 47% of Black adults approve, 29% disapprove and 24% are not sure. So fewer than half approved and 24% were not sure, as written. No quote was supplied. The source sentence continues after \"Nearly half of Black Americans (47%) say they approve of colleges and universities\" with the 29% and 24% figures."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "VOA's article on AP VoteCast (a survey of more than 120,000 voters) says \"about 4 in 10 young voters under 45 across racial and ethnic groups identified the economy as the top issue facing the country\" in 2024. The article gives no separate figure for Black voters under 45, so the 'each group' reading rests on the phrase 'across racial and ethnic groups'. The source is news reporting a survey."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "PRRI's 2026 American Values Survey (published October 20, 2026) says \"Black Americans most often cite jobs and unemployment (58%)\", followed by the war in Iran (53%) and opposing Trump's agenda (53%). It also lists jobs and unemployment at 40% among all Americans as a critical issue."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "VOA (AP VoteCast 2024) says: \"A clear majority of young Black voters described the economy as 'not so good' or 'poor,'\" compared with about half of older Black voters."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web study, June 23 to July 6, 2020, published August 5, 2020. Black Americans: 20% more time, 61% same, 19% less, so 81% same or more. All U.S. adults: 19% more, 67% same, 14% less, so 86%. The quote appears as written."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Pew survey of Black adults, September 12-24, 2023 (4,736 respondents), published June 15, 2024. The page says word for word that 76% say police today do very little to stop guns and drugs from flooding Black communities. No comparison group is given, as the row states."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "In the same Gallup 2020 article, 19% of Black Americans wanted police to spend less time in their area, against 14% of all U.S. adults. The bottom line says \"only 22% of Black Americans favor abolishing police departments.\""
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "KFF (published May 4, 2026) says: \"Uninsured rates for NHPI (12.3%) and Black people (10.1%) also were higher than the rate for their White counterparts (6.8%).\" The base is people under 65, from KFF's analysis of the 2024 ACS 1-year estimates."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "The KFF summary says \"Medicaid and ACA Marketplace coverage losses will likely widen racial disparities in coverage\". The page refers to the cause as the 2025 reconciliation law. The brief itself was published May 4, 2026."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 American Values Survey (asked in early September 2026, published October 20, 2026). Among all Americans, 50% say eligible voters being denied the right to vote is the bigger problem and 46% say ineligible people voting. The quote \"including 79% of Black Protestants, 64% of both unaffiliated and other non-Christians\" appears. PRRI gives no figure for Black Americans as a whole on this question."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "The NAACP page says: \"On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court\". The page also says the NAACP, with the Lawyers' Committee, argued that Section 2 should not be narrowed. The source is the organisation's own page."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "USAFacts says: \"The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.\" The rates are a share of voting-age citizens, from Census data. White non-Hispanic turnout was 70.5%. The inference in the second half of the row is reasoning, not a fact to check."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew page (survey of 4,736 Black adults, Sept. 12-24, 2023) gives prison 74%, political 67%, economic 65% designed to hold Black people back a great deal or a fair amount. Quote appears."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Same Pew report, September 2023 survey of Black adults: '76% say police today do very little to stop guns and drugs from flooding Black communities.'"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Gallup, June 2-26, 2025: 29-point gap between Black (59%) and White (30%) Americans who say Black people in their community are treated less fairly on the job or at work. Quote appears."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 American Values Survey (more than 5,000 Americans, early September 2026): 69% overall agree the economy is rigged; white Americans 63%, Black Americans 82%. Quote appears."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Gallup June 2025: 83% of Black adults and 61% of non-Hispanic White adults say racism against Black people is widespread. Quote appears."
+   },
+   {
+    "id": "s5",
+    "verdict": "confirmed",
+    "note": "Pew 'Faith Among Black Americans' (responses Nov. 19, 2019 to June 3, 2020, mostly Jan-Feb 2020): roughly three-quarters say Black churches have played at least 'some' role in helping Black people move toward equality."
+   },
+   {
+    "id": "a0",
+    "verdict": "corrected",
+    "finding": "In KFF's 2023 survey, 55% of Black adults said they feel they must be very careful about their appearance at least some of the time to be treated fairly when receiving health care, against 29% of White adults.",
+    "group_reading": "55%",
+    "comparison_reading": "29%",
+    "quote": "say they feel they must be very careful about their appearance at least some of the time to be treated fairly when receiving health care",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+    "note": "Figures and groups are right (survey fielded June 6 to Aug. 14, 2023), but the question sits in Section 3, Experiences in Health Care Settings, and is about vigilance when receiving health care, not appearance in general; the finding as written drops that context."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew (ATP Wave 97, 2021): 'A large majority of Black adults (77%) think the descendants of people enslaved in the U.S. should be repaid in some way' and 'Just 30% of all U.S. adults say descendants of enslaved people should be repaid in some way.'"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report PDF (survey June 16-29, 2025), p. 11: 59% of Black adults gave money or financial assistance to parents or other family members in the year prior; '42% of other Americans say the same.' Report defines other adults as U.S. adults who do not identify as Black."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew Feb. 10-17, 2025 survey: 82% of Black adults say the country has not gone far enough on Black people having equal rights with White people; all adults 43% (topline RACESURV12MOD confirms)."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew Feb. 2025: too little attention to race and racial issues, Black 69%, all adults 35% (topline RACATTN confirms; White 26%)."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Gallup June 2-26, 2025: 'Black adults continue to be the most supportive of having new civil rights laws (74%)', White adults 40%, Hispanic 53%."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew topline, Feb. 10-17, 2025, TRUMP_RACE: 'When it comes to issues related to race, do you think President Trump will...' Make things worse: total 48%, Black 69%, White 42%."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew Feb. 2025: 76% of Black adults (38 strongly + 38 somewhat) and 45% of White adults (17 + 28) support the Black Lives Matter movement; all adults 52%."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Pew survey March 27 to April 2, 2023, on selective colleges and universities considering race and ethnicity in admissions: Black adults 47% approve, 29% disapprove; White adults 57% disapprove, 29% approve. Quote appears."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew validated voters study: 83% of Black voters reported voting for Harris, 15% for Trump; 'In 2020, 8% of Black voters reported voting for Trump.'"
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "AP article by Linley Sanders on News4JAX, Nov. 8, 2024, AP VoteCast: 'About 3 in 10 Black men under the age of 45 went for Trump, roughly double the number he got in 2020.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "USAFacts, Census Bureau data as a percentage of voting-age citizens: Black turnout 59.6%, down 3.0 points since 2020; white non-Hispanic citizens 70.5%. Quote appears."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Pew survey June 4-10, 2020: Black Americans account for 17% of those who attended a protest focused on race or racial equality in the last month, compared with their 11% share of all adults in the survey."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Same Pew Black families report (June 16-29, 2025): 59% of Black adults gave money or financial assistance to family in the prior year; 42% of other (non-Black) Americans."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "NAACP's own page: 'On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court,' with the Lawyers' Committee, arguing the scope of Section 2 of the Voting Rights Act must not be limited."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew validated voters study: 'One-in-ten Black women and 21% of Black men voted for Trump in the most recent election.'"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew 2019-20 survey: Black Gen Z 28% and Millennials 33% religiously unaffiliated, against 11% of Baby Boomers and 5% of the Silent Generation."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew short read, updated March 20, 2026: 'In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher,' more likely than U.S.-born Black adults (26%). Black immigrants are 11.4% of the U.S. Black population (Pew says about one-in-ten; the 'what' line's one in nine is a fair rounding of 11.4%)."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew survey Sept. 12-24, 2023: lower-income Black adults more likely than middle- or upper-income to rate their personal financial situation negatively (78% vs. 57% and 29%)."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Gallup Panel, June 23 to July 6, 2020 (Gallup Center on Black Voices): 20% of Black Americans want more police time in their area, 61% the same, 19% less; 'only 22% of Black Americans favor abolishing police departments.'"
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "A majority of Black adults (67%) told Gallup in 2024 that their local police treat people like them fairly, four points more than in 2023, so the gap with White adults describes the experience of a minority of Black Americans and is narrowing.",
+    "objection_url": "https://news.gallup.com/poll/690959/racial-divide-policing-narrows-years-floyd-death.aspx"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady need of Black Americans.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "weak",
+    "objection": "PRRI's 2026 American Values Survey gives the 85% figure only for Black Protestants and none for all Black Americans, and the NAACP's voting page states an organisation's position rather than measuring what Black Americans themselves hold.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than a housing need, and Hispanic Americans (58%) are more worried still.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than a need they expect to press today.",
+    "objection_url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Financial strain among Black Americans splits sharply by income, with 78% of lower-income and 29% of upper-income Black adults rating their finances negatively in 2023, so the gap with all U.S. adults on jobs may reflect income differences more than anything particular to Black Americans.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2024/02/08/black-americans-views-on-success-in-the-u-s/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "About four in five Black adults who used health care in the past three years did not report unfair treatment by a provider because of their race, and the maternal mortality gap is an outcome that can reflect insurance, access and chronic illness as well as provider bias.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "A single KFF poll from March 2023 measured how often Black adults fear gun violence and how many have lost a relative to a gun, including by suicide, not what Black Americans want done about it, and Hispanic adults worried at almost the same rate (33%), so the gap with White adults may track exposure where people live more than anything particular to Black Americans.",
+    "objection_url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Gallup found that 52% of Black adults, and 62% of Black adults aged 18 to 39, called the 2023 Supreme Court ruling ending race-conscious admissions mostly a good thing, and fewer than half of Black Americans approved of the practice in Pew's 2023 survey, so approval of race-conscious admissions is a minority view among Black Americans even though it runs higher than among White adults.",
+    "objection_url": "https://news.gallup.com/poll/578645/age-plays-key-role-black-views-affirmative-action-case.aspx"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "PRRI's 2026 American Values Survey found 58% of Black Americans calling jobs and unemployment a critical issue against 40% of all Americans, and the AP VoteCast line reported by VOA gives no separate figure for Black voters under 45, so the economy may weigh more on Black Americans than on others rather than the same.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Gallup's 2020 panel found Black Americans more likely than U.S. adults to want police to spend less time in their area (19% against 14%) and less likely to want the same amount of time (61% against 67%), and a survey from the summer of 2020 may not show what Black Americans want from police in 2026.",
+    "objection_url": "https://news.gallup.com/poll/316571/black-americans-police-retain-local-presence.aspx"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans need.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "PRRI's 2026 survey reported the 79% only for Black Protestants and gave no figure for Black Americans as a whole, and a question about whether eligible voters being denied the vote is the bigger problem is not a question about whether Black Americans want the Voting Rights Act kept in force.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Read page 12 of the Pew report (Feb 2026). The box on Black families says, from Pew's analysis of the 2024 ACS: 'Overall, there are about 39.4 million Black people living in these family households, out of the total U.S. Black population of 49.2 million.' The quote matches. The 14.4% share in the 'what' line is not in this source and was not checked."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "KFF Survey on Racism, Discrimination and Health, fielded June 6 to Aug 14, 2023: 'about one in ten Black (11%) and Hispanic (8%) adults say they or a family member living with them have been threatened or mistreated by the police in the past year compared with 4% of White adults.' The quote appears."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The Gallup article (May 23, 2025) uses 2024 quarterly web surveys. It has the 67% quote and says the Black figure is 'more than 20 points lower than White Americans (90%).'"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Same Gallup article, 2024 data: Black adults' confidence is 'up six percentage points since last year, to 64%,' and 'confidence among White adults is 77% and 74% among all U.S. adults.' The quote matches."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Gallup blog (Oct 6, 2023), from a web study run Feb 8-28, 2023: 'Black women are less likely than Black men to have confidence in their local police force, 52% versus 60%.' The quote is exact."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "The Pew article (May 7, 2025), survey of Feb 10-17, 2025, says '82% of Black Americans say the nation has not gone far enough when it comes to Black people having equal rights with White people' and puts all adults at 43%. The topline agrees (all adults 43, Black 82)."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, fieldwork June 2-26, 2025: 'Black adults continue to be the most supportive of having new civil rights laws (74%),' and the same sentence gives '40% of White adults.' The question is about new civil rights laws to reduce discrimination against Black Americans."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Same Gallup article: 'White (73%) and Hispanic adults (64%) are more likely than Black adults (53%) to say civil rights have improved for Black Americans.' The question asks about improvement during the respondent's lifetime."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Pew topline, ATP Wave 163, question RACESURV12MOD, page 5, Black row: 'not gone far enough' was 88 for Oct 13-19, 2020 and 82 for Feb 10-17, 2025. The question wording matches the quote. The topline counts single-race, non-Hispanic Black adults."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 American Values Survey, online Aug 20 to Sep 7, 2026: 'Nearly six in ten Americans (58%) agree' that racial discrimination remains a serious problem in U.S. elections and voting today, 'including Black Protestants (85%), non-Christians (76%)'. The figure is for Black Protestants only."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The NAACP democracy and voting page carries the quoted sentence word for word. It is an organisation's platform statement."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "I read the whole PRRI page in two parts. On the elections question it gives figures for Black Protestants (85%) and for other religious groups, but none for all Black Americans. The rest of the finding is reasoning."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "USAFacts, from Census Bureau data on voting-age citizens: 'The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.' Non-Hispanic White citizens 'voted at the highest rate: 70.5%.'"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 39% of Americans agree 'I am very concerned that my family will not be able to pay for housing and basic living expenses over the next year'. The page continues 'followed by 52% of Black Americans and 47% of multiracial Americans', with White Americans at 31% and Hispanic Americans highest at 58%."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Census HVS release CB26-161 (Oct 28, 2026), third quarter 2026, Table 7 and text: non-Hispanic White Alone 75.1 percent; 'the rate for Black Alone householders was lowest at 44.4 percent.' The Black rate fell from 45.7 in Q3 2025."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Pew (Feb 8, 2024), ATP Wave 134: 'Roughly half say the same about owning a home (49%),' meaning Black adults who call it essential to their personal definition of financial success. The page gives no field dates. The companion Pew report in the same series gives Sept. 12-24, 2023, which matches the stated 2023."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew (Aug 30, 2022) has the 77% quote and says 'Just 30% of all U.S. adults say descendants of enslaved people should be repaid in some way.' The parent report dates the Black adults survey to Oct. 4-17, 2021 (3,912 Black adults)."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "FEDS Note (Oct 18, 2023), 2022 SCF in 2022 dollars: 'the wealth of the typical Black family ($44,900) was only about 15 percent of the typical White family,' and the White median is $285,000."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "The Pew embed page opens and says 'a majority of Black adults who support reparations (63%) say repayment for slavery is not at all likely to happen in their lifetime.' The survey is Oct 2021 (ATP Wave 97). The clause about the wealth gap is reasoning, not a checkable fact."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 'Black Americans most often cite jobs and unemployment (58%)' as critical, and 'Roughly four in ten Americans say ... jobs and unemployment (40%)'."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 71% of Americans agree 'it's nearly impossible today for working families to make ends meet'. White Americans are at 66%, 'including 81% of Black Americans'. The quote matches."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "corrected",
+     "finding": "In PRRI's 2026 American Values Survey, 71% of all U.S. adults agreed that it is nearly impossible today for working families to make ends meet, against 81% of Black Americans.",
+     "group_reading": "81% of Black Americans",
+     "comparison_reading": "71% of U.S. adults",
+     "quote": "About seven in ten Americans (71%) agree that",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/",
+     "note": "The 71% is right, but the statement asked is 'it's nearly impossible today for working families to make ends meet'. The finding's paraphrase 'can hardly make ends meet' softens the meaning. The item also had no quote."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Pew (Feb 8, 2024), survey of Sept. 12-24, 2023: 'Black adults with lower family incomes are more likely than those with middle or upper incomes to rate their personal financial situation negatively (78% vs. 57% and 29%, respectively).' Lower income 78%, upper income 29%."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "KFF 2023: 'About one in five (18%) Black adults ...' who used health care in the past three years say a provider treated them unfairly or with disrespect because of their racial or ethnic background. The page then says 'These shares are higher than the 3% of White adults who report this.'"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "KFF 2023: 'Notably, 22% of Black adults who were pregnant or gave birth in the past ten years say they were refused pain medication they thought they needed, roughly twice the share of White adults with a pregnancy or birth experience (10%).'"
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "NCHS Health E-Stat for 2023: 'the maternal mortality rate for Black women was 50.3 deaths per 100,000 live births', 'significantly higher than rates for White (14.5)'. Black and White here mean non-Hispanic."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "In KFF's 2023 survey, 18% of Black adults who used health care reported unfair or disrespectful treatment by a provider because of their race, and on a broader measure (a negative provider experience or language barrier that led to worse health, less care-seeking or switching providers) the gap was smaller, 30% of Black adults against 24% of White adults.",
+     "group_reading": "30%",
+     "comparison_reading": "24%",
+     "quote": "About four in ten (39%) AIAN adults and three in ten (30%) Black adults say they had a negative experience with one of these consequences compared with about one in four (24%) White adults (Figure 27).",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+     "kind": "survey",
+     "note": "The 30% and 24% are not 'any negative experience with a provider'. They count a negative provider experience or language access problem that led to worse health, less care-seeking or switching providers. The finding named the wrong measure."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "A majority of Black adults (67%) told Gallup in 2024 that their local police treat people like them fairly, four points more than in 2023, so the gap with White adults describes the experience of a minority of Black Americans and is narrowing.",
+     "objection_url": "https://news.gallup.com/poll/690959/racial-divide-policing-narrows-years-floyd-death.aspx"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady need of Black Americans.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "weak",
+     "objection": "PRRI's 2026 American Values Survey gives the 85% figure only for Black Protestants and none for all Black Americans, and the NAACP's voting page states an organisation's position rather than measuring what Black Americans themselves hold.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than a housing need, and Hispanic Americans (58%) are more worried still.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than a need they expect to press today.",
+     "objection_url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Financial strain among Black Americans splits sharply by income, with 78% of lower-income and 29% of upper-income Black adults rating their finances negatively in 2023, so the gap with all U.S. adults on jobs may reflect income differences more than anything particular to Black Americans.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2024/02/08/black-americans-views-on-success-in-the-u-s/"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "About four in five Black adults who used health care in the past three years did not report unfair treatment by a provider because of their race, and the maternal mortality gap is an outcome that can reflect insurance, access and chronic illness as well as provider bias.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "corrected",
+     "finding": "In KFF's March 2023 poll, 32% of Black adults said they worry every day or almost every day about themselves or someone they love being a victim of gun violence, against 10% of White adults.",
+     "group_reading": "32%",
+     "comparison_reading": "10%",
+     "quote": "One-third of Black adults (32%) and Hispanic adults (33%) say they worry either \"every day,\" or \"almost every day\" about themselves or someone they love being a victim of gun violence",
+     "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+     "kind": "survey",
+     "note": "The figures (32% Black, 10% White), the comparison group and the date (KFF Health Tracking Poll, fielded March 14-23, 2023, published April 11, 2023) are right, and the quoted fragment appears in the Findings section. The worry asked about is specific: themselves or someone they love being a victim of gun violence, not gun violence in general. The finding now carries that wording. Hispanic adults were at 33%."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "KFF Key Findings say: \"One-third of Black adults (34%) have a family member who was killed by a gun, twice the share of White adults who say the same (17%).\" It is the same March 2023 poll. KFF's figure for all adults counts deaths by suicide as well, so 'killed by a gun' covers suicide too."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "The KFF page reports experiences, worry, precautions, gun storage and knowledge only. It has no question on gun laws or policy, so the first half holds. Pew's page (survey of Black adults, September 12-24, 2023) says word for word: \"76% say police today do very little to stop guns and drugs from flooding Black communities.\" Pew gives no comparison group for that figure."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew (survey March 27 to April 2, 2023, published June 8, 2023): 47% of Black adults approve, against 29% of White adults and 33% of all U.S. adults. The article frames the question as selective colleges considering race and ethnicity in admissions. The quoted opening appears as written."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Gallup (survey October 25 to November 9, 2023, published January 16, 2024) says: \"The slight majority of Black adults, overall, consider the ruling 'mostly a good thing' (52%)\". 48% said mostly a bad thing. It also says \"a larger majority of younger Black adults, aged 18 to 39, view it positively (62%).\" The ruling is the June 29, 2023 Supreme Court decision ending race-conscious admissions at most universities."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "In the same Pew article, 47% of Black adults approve, 29% disapprove and 24% are not sure. So fewer than half approved and 24% were not sure, as written. No quote was supplied. The source sentence continues after \"Nearly half of Black Americans (47%) say they approve of colleges and universities\" with the 29% and 24% figures."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "VOA's article on AP VoteCast (a survey of more than 120,000 voters) says \"about 4 in 10 young voters under 45 across racial and ethnic groups identified the economy as the top issue facing the country\" in 2024. The article gives no separate figure for Black voters under 45, so the 'each group' reading rests on the phrase 'across racial and ethnic groups'. The source is news reporting a survey."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "PRRI's 2026 American Values Survey (published October 20, 2026) says \"Black Americans most often cite jobs and unemployment (58%)\", followed by the war in Iran (53%) and opposing Trump's agenda (53%). It also lists jobs and unemployment at 40% among all Americans as a critical issue."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "VOA (AP VoteCast 2024) says: \"A clear majority of young Black voters described the economy as 'not so good' or 'poor,'\" compared with about half of older Black voters."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web study, June 23 to July 6, 2020, published August 5, 2020. Black Americans: 20% more time, 61% same, 19% less, so 81% same or more. All U.S. adults: 19% more, 67% same, 14% less, so 86%. The quote appears as written."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Pew survey of Black adults, September 12-24, 2023 (4,736 respondents), published June 15, 2024. The page says word for word that 76% say police today do very little to stop guns and drugs from flooding Black communities. No comparison group is given, as the row states."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "In the same Gallup 2020 article, 19% of Black Americans wanted police to spend less time in their area, against 14% of all U.S. adults. The bottom line says \"only 22% of Black Americans favor abolishing police departments.\""
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "KFF (published May 4, 2026) says: \"Uninsured rates for NHPI (12.3%) and Black people (10.1%) also were higher than the rate for their White counterparts (6.8%).\" The base is people under 65, from KFF's analysis of the 2024 ACS 1-year estimates."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "The KFF summary says \"Medicaid and ACA Marketplace coverage losses will likely widen racial disparities in coverage\". The page refers to the cause as the 2025 reconciliation law. The brief itself was published May 4, 2026."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 American Values Survey (asked in early September 2026, published October 20, 2026). Among all Americans, 50% say eligible voters being denied the right to vote is the bigger problem and 46% say ineligible people voting. The quote \"including 79% of Black Protestants, 64% of both unaffiliated and other non-Christians\" appears. PRRI gives no figure for Black Americans as a whole on this question."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "The NAACP page says: \"On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court\". The page also says the NAACP, with the Lawyers' Committee, argued that Section 2 should not be narrowed. The source is the organisation's own page."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "USAFacts says: \"The Black voter turnout rate was the second highest rate at 59.6%, though down 3.0 percentage points since 2020.\" The rates are a share of voting-age citizens, from Census data. White non-Hispanic turnout was 70.5%. The inference in the second half of the row is reasoning, not a fact to check."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "A single KFF poll from March 2023 measured how often Black adults fear gun violence and how many have lost a relative to a gun, including by suicide, not what Black Americans want done about it, and Hispanic adults worried at almost the same rate (33%), so the gap with White adults may track exposure where people live more than anything particular to Black Americans.",
+     "objection_url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Gallup found that 52% of Black adults, and 62% of Black adults aged 18 to 39, called the 2023 Supreme Court ruling ending race-conscious admissions mostly a good thing, and fewer than half of Black Americans approved of the practice in Pew's 2023 survey, so approval of race-conscious admissions is a minority view among Black Americans even though it runs higher than among White adults.",
+     "objection_url": "https://news.gallup.com/poll/578645/age-plays-key-role-black-views-affirmative-action-case.aspx"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "PRRI's 2026 American Values Survey found 58% of Black Americans calling jobs and unemployment a critical issue against 40% of all Americans, and the AP VoteCast line reported by VOA gives no separate figure for Black voters under 45, so the economy may weigh more on Black Americans than on others rather than the same.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Gallup's 2020 panel found Black Americans more likely than U.S. adults to want police to spend less time in their area (19% against 14%) and less likely to want the same amount of time (61% against 67%), and a survey from the summer of 2020 may not show what Black Americans want from police in 2026.",
+     "objection_url": "https://news.gallup.com/poll/316571/black-americans-police-retain-local-presence.aspx"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans need.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "PRRI's 2026 survey reported the 79% only for Black Protestants and gave no figure for Black Americans as a whole, and a question about whether eligible voters being denied the vote is the bigger problem is not a question about whether Black Americans want the Voting Rights Act kept in force.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew page (survey of 4,736 Black adults, Sept. 12-24, 2023) gives prison 74%, political 67%, economic 65% designed to hold Black people back a great deal or a fair amount. Quote appears."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Same Pew report, September 2023 survey of Black adults: '76% say police today do very little to stop guns and drugs from flooding Black communities.'"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Gallup, June 2-26, 2025: 29-point gap between Black (59%) and White (30%) Americans who say Black people in their community are treated less fairly on the job or at work. Quote appears."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 American Values Survey (more than 5,000 Americans, early September 2026): 69% overall agree the economy is rigged; white Americans 63%, Black Americans 82%. Quote appears."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Gallup June 2025: 83% of Black adults and 61% of non-Hispanic White adults say racism against Black people is widespread. Quote appears."
+    },
+    {
+     "id": "s5",
+     "verdict": "confirmed",
+     "note": "Pew 'Faith Among Black Americans' (responses Nov. 19, 2019 to June 3, 2020, mostly Jan-Feb 2020): roughly three-quarters say Black churches have played at least 'some' role in helping Black people move toward equality."
+    },
+    {
+     "id": "a0",
+     "verdict": "corrected",
+     "finding": "In KFF's 2023 survey, 55% of Black adults said they feel they must be very careful about their appearance at least some of the time to be treated fairly when receiving health care, against 29% of White adults.",
+     "group_reading": "55%",
+     "comparison_reading": "29%",
+     "quote": "say they feel they must be very careful about their appearance at least some of the time to be treated fairly when receiving health care",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/report/survey-on-racism-discrimination-and-health/",
+     "note": "Figures and groups are right (survey fielded June 6 to Aug. 14, 2023), but the question sits in Section 3, Experiences in Health Care Settings, and is about vigilance when receiving health care, not appearance in general; the finding as written drops that context."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew (ATP Wave 97, 2021): 'A large majority of Black adults (77%) think the descendants of people enslaved in the U.S. should be repaid in some way' and 'Just 30% of all U.S. adults say descendants of enslaved people should be repaid in some way.'"
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report PDF (survey June 16-29, 2025), p. 11: 59% of Black adults gave money or financial assistance to parents or other family members in the year prior; '42% of other Americans say the same.' Report defines other adults as U.S. adults who do not identify as Black."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew Feb. 10-17, 2025 survey: 82% of Black adults say the country has not gone far enough on Black people having equal rights with White people; all adults 43% (topline RACESURV12MOD confirms)."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew Feb. 2025: too little attention to race and racial issues, Black 69%, all adults 35% (topline RACATTN confirms; White 26%)."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Gallup June 2-26, 2025: 'Black adults continue to be the most supportive of having new civil rights laws (74%)', White adults 40%, Hispanic 53%."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew topline, Feb. 10-17, 2025, TRUMP_RACE: 'When it comes to issues related to race, do you think President Trump will...' Make things worse: total 48%, Black 69%, White 42%."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew Feb. 2025: 76% of Black adults (38 strongly + 38 somewhat) and 45% of White adults (17 + 28) support the Black Lives Matter movement; all adults 52%."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Pew survey March 27 to April 2, 2023, on selective colleges and universities considering race and ethnicity in admissions: Black adults 47% approve, 29% disapprove; White adults 57% disapprove, 29% approve. Quote appears."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew validated voters study: 83% of Black voters reported voting for Harris, 15% for Trump; 'In 2020, 8% of Black voters reported voting for Trump.'"
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "AP article by Linley Sanders on News4JAX, Nov. 8, 2024, AP VoteCast: 'About 3 in 10 Black men under the age of 45 went for Trump, roughly double the number he got in 2020.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "USAFacts, Census Bureau data as a percentage of voting-age citizens: Black turnout 59.6%, down 3.0 points since 2020; white non-Hispanic citizens 70.5%. Quote appears."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Pew survey June 4-10, 2020: Black Americans account for 17% of those who attended a protest focused on race or racial equality in the last month, compared with their 11% share of all adults in the survey."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Same Pew Black families report (June 16-29, 2025): 59% of Black adults gave money or financial assistance to family in the prior year; 42% of other (non-Black) Americans."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "NAACP's own page: 'On January 20, 2021, the NAACP submitted an amicus brief in Brnovich v. DNC in the U.S. Supreme Court,' with the Lawyers' Committee, arguing the scope of Section 2 of the Voting Rights Act must not be limited."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew validated voters study: 'One-in-ten Black women and 21% of Black men voted for Trump in the most recent election.'"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew 2019-20 survey: Black Gen Z 28% and Millennials 33% religiously unaffiliated, against 11% of Baby Boomers and 5% of the Silent Generation."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew short read, updated March 20, 2026: 'In 2024, 35% of Black immigrants ages 25 and older had a bachelor's degree or higher,' more likely than U.S.-born Black adults (26%). Black immigrants are 11.4% of the U.S. Black population (Pew says about one-in-ten; the 'what' line's one in nine is a fair rounding of 11.4%)."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew survey Sept. 12-24, 2023: lower-income Black adults more likely than middle- or upper-income to rate their personal financial situation negatively (78% vs. 57% and 29%)."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Gallup Panel, June 23 to July 6, 2020 (Gallup Center on Black Voices): 20% of Black Americans want more police time in their area, 61% the same, 19% less; 'only 22% of Black Americans favor abolishing police departments.'"
+    }
+   ],
+   "ties": []
+  }
+ }
+}

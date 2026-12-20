@@ -92,7 +92,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    immigrants, renters) started at 22:35 UTC: run `wf_5beba825-5aa` researches the first five (cut off by a usage
    limit at 23:15 with four researchers done, resumed 01:43 UTC on 2026-12-20 with the same arguments), and run
    `wf_cafddc4e-33b` (01:45 UTC, arguments: `wave_c.json` groups 6 to 10 with `"today": "2026-12-20"`) the other
-   five. A group
+   five. The first five finished at 02:25 UTC (their `found/` files are committed); run `wf_26f715bd-b30` is their tie
+   audit. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its

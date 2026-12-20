@@ -1,0 +1,1825 @@
+{
+ "key": "gun-owners",
+ "research": {
+  "name": "Gun owners",
+  "aka": [
+   "firearm owners",
+   "people who own a gun",
+   "gun-owning adults"
+  ],
+  "definition": "Gun owners are U.S. adults who personally own a firearm, about a third of adults in 2023. They are a smaller population than the roughly four in ten adults who live in a household with a gun, which includes people who do not own one themselves. They are also distinct from the organised gun-rights movement (the NRA, Gun Owners of America, the firearm industry's National Shooting Sports Foundation and state rifle associations), whose members are a minority of owners: 19% of owners said they belonged to the NRA in 2017.",
+  "size": "About a third of U.S. adults (32%) said in June 2023 that they personally own a gun, and about four in ten live in a household with a gun.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Pew Research Center's June 2023 survey, 32% of U.S. adults said they personally own a gun, and about four in ten said they live in a household with a gun.",
+   "source_title": "Key facts about Americans and guns",
+   "publisher": "Pew Research Center",
+   "year": "2023",
+   "url": "https://www.pewresearch.org/short-reads/2024/07/24/key-facts-about-americans-and-guns/",
+   "quote": "About four-in-ten U.S. adults say they live in a household with a gun, including 32% who say they personally own one",
+   "group_reading": "32% of U.S. adults personally own a gun",
+   "question": "Do you personally own a gun? Does anyone else in your household own a gun?"
+  },
+  "comparison": "U.S. adults who do not personally own a gun (Pew Research Center's and Johns Hopkins' non-owners), and all U.S. adults where a source gives only that figure.",
+  "organised": "Most gun owners belong to no gun organisation: 19% said they belonged to the NRA in 2017. The organised movement is led by the NRA and its lobbying arm, the NRA Institute for Legislative Action; Gun Owners of America, which calls itself the no-compromise gun lobby and says it represents more than two million gun owners; state rifle associations such as the New York State Rifle & Pistol Association; and the National Shooting Sports Foundation, the firearm industry's trade group, which runs a voter drive it calls GunVote. The NRA's political committee and its member revenue have shrunk sharply since the mid-2010s.",
+  "speaks_for": "On the record, the NRA Institute for Legislative Action, Gun Owners of America, the National Shooting Sports Foundation and state rifle associations speak for gun owners in lobbying, elections and court cases such as New York State Rifle & Pistol Association v. Bruen (2022) and NRA v. Vullo (2024). None of them is chosen by gun owners as a whole.",
+  "record_note": "Owners' own views come from large national surveys: Pew Research Center (June 2023), Johns Hopkins (2017, 2019 and January 2025) and AP-NORC (2019, 2023). Several measures (freedom, a federal sales database, background checks, NRA membership, hunting, contacting officials) were last split by gun ownership in Pew's 2017 survey, so they are dated. Positions of the NRA, Gun Owners of America and NSSF are the organisations' own platforms and speak for members of unknown number, since the NRA publishes no audited membership count. Purchase counts and first-time-buyer estimates come from the firearm industry's trade group, not from the FBI.",
+  "needs": [
+   {
+    "need": "Gun owners need to be able to defend themselves and their families with a firearm.",
+    "rung": "safety",
+    "value": "personal security",
+    "measured_by": "Share of gun owners who say they feel safer owning a gun, and whether law lets them keep and use one for self-defense.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of gun owners than of non-gun owners say gun ownership does more to increase safety than to decrease it.",
+    "shared_with_most": false,
+    "prevalence": "72%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's June 2023 survey, 72% of gun owners said protection is a major reason they own a gun, up from 67% in 2017.",
+      "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/",
+      "quote": "72% of U.S. gun owners say protection is a major reason they own a gun.",
+      "group_reading": "72% of gun owners",
+      "question": "Is protection a major reason you own a gun?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 71% of gun owners said gun ownership does more to increase safety, against 37% of adults who do not own a gun.",
+      "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+      "quote": "Among the 32% of adults who say they personally own a gun, 71% say that gun ownership increases safety.",
+      "group_reading": "71% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "37%",
+      "question": "Does gun ownership in this country do more to increase or decrease safety?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 81% of gun owners said they feel safer owning a gun.",
+      "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/",
+      "quote": "An even larger share (81%) say they feel safer owning a gun.",
+      "group_reading": "81% of gun owners",
+      "question": "Does owning a gun make you feel safer?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Democratic gun owners are less likely than Republican gun owners to say owning a gun makes them feel safe, so the need is weaker on one side of the group.",
+      "quote": "Republican gun owners are more likely than Democratic gun owners to say owning a gun gives them feelings of safety",
+      "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+      "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/"
+     },
+     {
+      "point": "The tie compares views on safety for the country as a whole, which may reflect party as much as ownership; Pew does not report the gap with party held constant."
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need to be allowed to carry a handgun outside the home for self-defense in more of the places they go.",
+    "rung": "safety",
+    "value": "self-defense",
+    "measured_by": "Number of states and places where a person who may legally own a handgun may also carry it.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of gun owners than of non-gun owners favor letting people carry concealed guns in more places.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 68% of gun owners favored allowing people to carry concealed guns in more places, against 31% of non-owners.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+      "quote": "allowing people to carry concealed guns in more places (68% vs. 31%)",
+      "group_reading": "68% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "31%",
+      "question": "Do you favor or oppose allowing people to carry concealed guns in more places?"
+     },
+     {
+      "kind": "record",
+      "finding": "In New York State Rifle & Pistol Association v. Bruen, decided June 23, 2022, the Supreme Court held that New York's rule requiring a special reason for a carry license violated the right to bear arms in public for self-defense.",
+      "source_title": "New York State Rifle & Pistol Association, Inc. v. Bruen, 597 U.S. (2022), syllabus",
+      "publisher": "Supreme Court of the United States",
+      "year": "2022",
+      "url": "https://www.supremecourt.gov/opinions/21pdf/20-843_7j80.pdf",
+      "quote": "Held: New York's proper-cause requirement violates the Fourteenth Amendment by preventing law-abiding citizens with ordinary self-defense needs from exercising their Second Amendment right to keep and bear arms in public for self-defense."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most gun owners do not want carrying without any permit: 41% of owners favored concealed carry without a permit in June 2023.",
+      "quote": "41% supporting allowing people to carry concealed guns without a permit.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+     },
+     {
+      "point": "In the Johns Hopkins survey of January 2025, only 37% of gun owners supported permitless carry.",
+      "quote": "Over one-third of Republicans (36%) and gun owners (37%) support permitless carry.",
+      "source_title": "Survey finds broad, bipartisan support for gun violence prevention policies",
+      "url": "https://healthjournalism.org/blog/2025/09/survey-finds-broad-bipartisan-support-for-gun-violence-prevention-policies/"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need K-12 schools to have armed adults on site who can stop an attacker.",
+    "rung": "safety",
+    "value": "child safety",
+    "measured_by": "Whether state law lets trained teachers or staff carry guns in K-12 schools.",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of gun owners than of non-gun owners favor allowing teachers and school officials to carry guns in K-12 schools.",
+    "shared_with_most": false,
+    "prevalence": "69%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 69% of gun owners favored allowing teachers and school officials to carry guns in K-12 schools, against 39% of non-owners.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+      "quote": "allowing teachers and school officials to carry guns in K-12 schools (69% vs. 39%)",
+      "group_reading": "69% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "39%",
+      "question": "Do you favor or oppose allowing teachers and school officials to carry guns in K-12 schools?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Johns Hopkins National Survey of Gun Policy of 2019, 47% of gun owners favored allowing concealed carry on K-12 school grounds, against 25% of non-gun owners.",
+      "source_title": "Trends In Public Opinion On US Gun Laws: Majorities Of Gun Owners And Non-Gun Owners Support A Range Of Measures",
+      "publisher": "Health Affairs (Johns Hopkins Bloomberg School of Public Health authors)",
+      "year": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851",
+      "quote": "25 percent of non–gun owners versus 47 percent of gun owners",
+      "group_reading": "47% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "25%",
+      "question": "Support for allowing concealed carry on K-12 school grounds"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap follows party: 85% of Republican gun owners favor armed teachers, against 34% of Democratic gun owners in the same June 2023 survey.",
+      "quote": "A large majority of Republicans who own guns (85%) favor allowing teachers to carry guns in K-12 schools",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need semi-automatic rifles and high-capacity magazines to remain legal to buy and keep.",
+    "rung": "safety",
+    "value": "liberty",
+    "measured_by": "Whether federal or state law bans the sale or possession of assault-style rifles or magazines holding more than ten rounds.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A smaller share of gun owners than of non-gun owners favor banning assault-style weapons.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 43% of gun owners favored banning assault-style weapons, against 77% of non-owners.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+      "quote": "banning assault-style weapons (77% vs. 43%)",
+      "group_reading": "43% of gun owners favor a ban",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "77% favor a ban",
+      "question": "Do you favor or oppose banning assault-style weapons?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 45% of gun owners favored banning high-capacity ammunition magazines, against 78% of non-owners.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+      "quote": "high-capacity ammunition magazines (78% vs. 45%)",
+      "group_reading": "45% of gun owners favor a ban",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "78% favor a ban",
+      "question": "Do you favor or oppose banning high-capacity ammunition magazines?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Owners are close to evenly split: 43% favor an assault-style weapons ban, so the need is held by only a modest majority of owners."
+     },
+     {
+      "point": "Democratic gun owners mostly back a magazine ban (73%), against 31% of Republican gun owners, so the gap from non-owners shrinks once party is held constant.",
+      "quote": "compared with roughly half as many Republican gun owners (31%)",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need the government kept from compiling a list of who owns which guns, a need last surveyed among owners in 2017.",
+    "rung": "safety",
+    "value": "privacy",
+    "measured_by": "Whether federal or state records of gun sales can be compiled into a list of owners.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A smaller share of gun owners than of non-gun owners favored a federal database to track gun sales in 2017.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 54% of gun owners favored creating a federal database to track gun sales, against 80% of adults who did not own a gun.",
+      "source_title": "America's Complex Relationship With Guns: Views on gun policy",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/views-on-gun-policy/",
+      "quote": "Among those who don't own guns, 80% favor creation of a federal database to track gun sales",
+      "group_reading": "54% of gun owners favor a database",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "80% favor a database",
+      "question": "Do you favor or oppose creating a federal government database to track all gun sales?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The NRA Institute for Legislative Action states that gun registration and owner licensing would not prevent crime and notes that federal law bars a national gun registry.",
+      "source_title": "Registration and Licensing",
+      "publisher": "NRA Institute for Legislative Action",
+      "year": "undated",
+      "url": "https://www.nraila.org/get-the-facts/registration-licensing/",
+      "quote": "Gun registration and gun owner licensing wouldn’t prevent or solve crimes."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most gun owners (54%) favored a federal sales database in 2017, so the need is held by fewer than half of owners, and no newer owner figure was found.",
+      "quote": "Roughly half of gun owners (54%) say they would favor creating a federal database",
+      "source_title": "America's Complex Relationship With Guns",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need the right to own a gun respected as part of their personal freedom, as three in four said in 2017.",
+    "rung": "esteem",
+    "value": "liberty",
+    "measured_by": "Share of gun owners who say the right to own guns is essential to their freedom, and whether courts and lawmakers treat it as an individual right.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of gun owners than of non-gun owners said in 2017 that the right to own guns is essential to their own sense of freedom.",
+    "shared_with_most": false,
+    "prevalence": "74%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 74% of gun owners said the right to own guns is essential to their own sense of freedom, against 35% of non-owners.",
+      "source_title": "America's Complex Relationship With Guns",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/",
+      "quote": "with their own personal sense of freedom – 74% of gun owners say this right is essential, compared with only 35% of non-gun owners who say the same.",
+      "group_reading": "74% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "35%",
+      "question": "Is the right to own guns essential to your own sense of freedom?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, half of gun owners said owning a gun is important to their overall identity.",
+      "source_title": "America's Complex Relationship With Guns",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/",
+      "quote": "Half of all gun owners say owning a gun is important to their overall identity",
+      "group_reading": "50% of gun owners",
+      "question": "How important is being a gun owner to your overall identity?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The data are from 2017, and half of owners said gun ownership was not important to their identity."
+     },
+     {
+      "point": "Republican gun owners were nearly three times as likely as Democratic gun owners to call gun ownership very important to their identity in 2017 (31% against 12%).",
+      "quote": "Republican gun owners are nearly three times as likely as Democrats who own guns to say owning a gun is very important",
+      "source_title": "Guns and daily life: Identity, experiences, activities and involvement",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need self-defense law that does not require a person attacked in public to retreat before using force, a need surveyed in 2019.",
+    "rung": "safety",
+    "value": "self-defense",
+    "measured_by": "Whether state law removes any duty to retreat before using force in self-defense outside the home.",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of gun owners than of non-gun owners favored stand-your-ground laws in 2019.",
+    "shared_with_most": false,
+    "prevalence": "40%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the Johns Hopkins National Survey of Gun Policy of 2019, 40% of gun owners favored stand-your-ground laws, against 28% of non-gun owners.",
+      "source_title": "Trends In Public Opinion On US Gun Laws: Majorities Of Gun Owners And Non-Gun Owners Support A Range Of Measures",
+      "publisher": "Health Affairs (Johns Hopkins Bloomberg School of Public Health authors)",
+      "year": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851",
+      "quote": "40 percent of gun owners and 28 percent of non–gun owners",
+      "group_reading": "40% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "28%",
+      "question": "Support for stand-your-ground laws"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only 40% of gun owners favored stand-your-ground laws in 2019, so most owners did not, and the data are from 2019."
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need guns kept away from people whose mental illness or crisis makes them a danger to themselves or others.",
+    "rung": "safety",
+    "value": "public safety",
+    "measured_by": "Whether people found to be a danger because of mental illness or crisis are barred from buying or keeping guns.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "About the same share of gun owners as of non-gun owners favor preventing people with mental illnesses from buying guns.",
+    "shared_with_most": true,
+    "prevalence": "87%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 87% of gun owners and 89% of non-owners favored preventing people with mental illnesses from buying guns.",
+      "source_title": "Americans' views of specific gun policy proposals",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+      "quote": "nearly nine-in-ten gun owners (87%) and non-owners (89%) both favor preventing people with mental illnesses from purchasing guns",
+      "group_reading": "87% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "89%",
+      "question": "Do you favor or oppose preventing people with mental illnesses from purchasing guns?"
+     },
+     {
+      "kind": "news",
+      "finding": "In the Johns Hopkins National Survey of Gun Policy fielded in January 2025, about 70% of gun owners supported extreme risk protection orders, court orders that temporarily remove guns from a person found to be a danger.",
+      "source_title": "Survey finds broad, bipartisan support for gun violence prevention policies",
+      "publisher": "Association of Health Care Journalists",
+      "year": "2025",
+      "url": "https://healthjournalism.org/blog/2025/09/survey-finds-broad-bipartisan-support-for-gun-violence-prevention-policies/",
+      "quote": "Notably, about 70% of gun owners support extreme risk protection orders.",
+      "group_reading": "about 70% of gun owners"
+     }
+    ],
+    "against": [
+     {
+      "point": "Owners back a court process to remove guns from a person in crisis less widely (about 70% in January 2025) than a purchase ban for mental illness, and no non-owner figure for that process was found in a source that could be opened."
+     },
+     {
+      "point": "The Pew question names no process for deciding who counts as mentally ill, so agreement in principle may hide disagreement over any actual law."
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need sellers to confirm that a buyer is not barred by law from having a gun, as most said in 2017.",
+    "rung": "safety",
+    "value": "public safety",
+    "measured_by": "Share of gun sales, including private and gun-show sales, that go through a background check.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "Most gun owners, like most non-gun owners, favored background checks on private and gun-show sales in 2017.",
+    "shared_with_most": true,
+    "prevalence": "77%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 77% of gun owners and 87% of non-owners favored background checks for private sales and at gun shows.",
+      "source_title": "America's Complex Relationship With Guns",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/",
+      "quote": "strong majorities favor background checks for private sales and at gun shows (77% among gun owners and 87% among non-owners).",
+      "group_reading": "77% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "87%",
+      "question": "Do you favor or oppose making private gun sales and sales at gun shows subject to background checks?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a Johns Hopkins survey fielded in January 2017, universal background checks drew 87.8% support overall, with only a small gap between gun owners and non-gun owners.",
+      "source_title": "Public Support for Gun Violence Prevention Policies Among Gun Owners and Non-Gun Owners in 2017",
+      "publisher": "American Journal of Public Health",
+      "year": "2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5993389/",
+      "quote": "Policies with high public support and minimal support gaps by gun ownership status included universal background checks",
+      "question": "Support for requiring background checks for all gun sales"
+     }
+    ],
+    "against": [
+     {
+      "point": "The NRA, the largest gun-rights organisation, opposes expanding background checks, so the organised movement acts against this need.",
+      "quote": "NRA opposes expanding firearm background check systems.",
+      "source_title": "Background Checks / NICS",
+      "url": "https://www.nraila.org/get-the-facts/background-checks-nics/"
+     },
+     {
+      "point": "The owner figures are from 2017, and Pew found a 10-point gap between owners and non-owners, wider than other common-ground items."
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need their gun and ammunition purchases kept out of records that banks or card networks could share with the government.",
+    "rung": "safety",
+    "value": "privacy",
+    "measured_by": "Whether card networks or banks code, flag or report purchases at gun stores.",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If card networks or banks start coding gun-store sales so that gun purchases can be tracked, gun owners will need those records kept private.",
+    "reasoning": "Gun owners were far less likely than non-owners to favor a federal database of gun sales in 2017, and the NRA warns that any record of gun transfers becomes a record of who owns guns. A record of card purchases at gun stores raises the same worry by private means.",
+    "would_confirm": "A survey showing gun owners more likely than non-owners to oppose card networks or banks tracking gun-store purchases.",
+    "tie_claim": "If card networks tracked gun-store purchases, a larger share of gun owners than of non-gun owners would object.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 54% of gun owners favored a federal database to track gun sales, against 80% of non-owners.",
+      "source_title": "America's Complex Relationship With Guns: Views on gun policy",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/views-on-gun-policy/",
+      "quote": "Among those who don't own guns, 80% favor creation of a federal database to track gun sales",
+      "group_reading": "54% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "80%"
+     },
+     {
+      "kind": "platform",
+      "finding": "The NRA Institute for Legislative Action warns that a record of every gun transfer would turn into a record of the guns people possess.",
+      "source_title": "Background Checks / NICS",
+      "publisher": "NRA Institute for Legislative Action",
+      "year": "undated",
+      "url": "https://www.nraila.org/get-the-facts/background-checks-nics/",
+      "quote": "a registry of firearm transfers would become a registry of firearms possessed."
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey on payment tracking was found; the evidence concerns a government database, and most owners (54%) favored such a database in 2017."
+     }
+    ]
+   },
+   {
+    "need": "Gun owners need their gun-rights groups free to advocate without officials pressing banks and insurers to cut those groups off.",
+    "rung": "esteem",
+    "value": "free speech",
+    "measured_by": "Whether officials who press companies to drop advocacy groups over their views are stopped by courts.",
+    "conflict": "free speech and the press",
+    "status": "likely",
+    "scenario": "If state officials press banks, insurers or payment firms to drop gun-rights groups over their advocacy, gun owners will need courts to stop it.",
+    "reasoning": "In 2024 the Supreme Court held unanimously that the NRA plausibly alleged a New York regulator coerced regulated companies to cut ties with it to suppress its gun advocacy. Gun owners were more likely than non-owners to contact officials about gun policy in 2017, so the advocacy at stake is more theirs than others'.",
+    "would_confirm": "A survey showing gun owners more likely than non-owners to oppose official pressure on companies that serve gun-rights groups.",
+    "tie_claim": "If officials pressed banks and insurers to drop gun-rights groups, a larger share of gun owners than of non-gun owners would object.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "In NRA v. Vullo, decided unanimously on May 30, 2024, the Supreme Court held that the NRA plausibly alleged a New York financial regulator violated the First Amendment by coercing regulated companies to drop it.",
+      "source_title": "National Rifle Association of America v. Vullo, 602 U.S. (2024), syllabus",
+      "publisher": "Supreme Court of the United States (via Legal Information Institute, Cornell Law School)",
+      "year": "2024",
+      "url": "https://www.law.cornell.edu/supremecourt/text/22-842",
+      "quote": "The NRA plausibly alleged that respondent violated the First Amendment by coercing regulated entities to terminate their business relationships with the NRA in order to punish or suppress gun-promotion advocacy."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 21% of gun owners said they had contacted a public official to express their opinion on gun policy, against 12% of non-owners.",
+      "source_title": "America's Complex Relationship With Guns",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/",
+      "quote": "About one-in-five gun owners (21%) say they have done this, compared with 12% of non-gun owners.",
+      "group_reading": "21% of gun owners",
+      "comparison_group": "U.S. adults who do not own a gun",
+      "comparison_reading": "12%",
+      "question": "Have you ever contacted a public official to express your opinion on gun policy?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only 19% of gun owners said they belonged to the NRA in 2017, and non-member owners were more likely than members to say the NRA has too much influence, so many owners may not see the NRA's fights as their own.",
+      "quote": "Gun owners who are not members of the NRA are more likely than their counterparts who do belong",
+      "source_title": "Guns and daily life: Identity, experiences, activities and involvement",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+     },
+     {
+      "point": "Individual donations to the NRA's political committee roughly halved between the 2016 and 2024 election cycles, which suggests fewer owners are backing its advocacy with money.",
+      "quote": "\"receipts\":11237682.17",
+      "source_title": "Committee totals, National Rifle Association of America Political Victory Fund (C00053553)",
+      "url": "https://api.open.fec.gov/v1/committee/C00053553/totals/?api_key=DEMO_KEY&per_page=10&sort=-cycle"
+     }
+    ]
+   },
+   {
+    "need": "Gun owners who hunt, about a third of owners in 2017, need wildlife and public land open to hunting.",
+    "rung": "self-actualization",
+    "value": "outdoor tradition",
+    "measured_by": "Acres of public land open to hunting and the health of game populations.",
+    "conflict": "climate and energy",
+    "status": "likely",
+    "scenario": "If federal public lands are sold or closed to hunting, gun owners who hunt will need other land open to them.",
+    "reasoning": "About a third of gun owners said in 2017 that they hunt often or sometimes, and 38% called hunting a major reason they own a gun, while hunters were 14.4 million of the U.S. population aged 16 and older in 2022. Losing public land would fall harder on gun owners than on other adults.",
+    "would_confirm": "A survey showing gun owners more likely than non-owners to oppose selling or closing public land used for hunting.",
+    "tie_claim": "A larger share of gun owners than of U.S. adults went hunting, in surveys from 2017 and 2022.",
+    "shared_with_most": false,
+    "prevalence": "34%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's spring 2017 survey, 34% of gun owners said they go hunting often (12%) or sometimes (22%).",
+      "source_title": "Guns and daily life: Identity, experiences, activities and involvement",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/",
+      "quote": "Overall, about a third of gun owners say they go hunting often (12%) or sometimes (22%)",
+      "group_reading": "34% of gun owners",
+      "question": "How often do you go hunting?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The 2022 National Survey of Fishing, Hunting, and Wildlife-Associated Recreation counted 14.4 million hunters aged 16 and older in the United States.",
+      "source_title": "2022 National Survey of Fishing, Hunting, and Wildlife-Associated Recreation",
+      "publisher": "Partner With a Payer (summary of the U.S. Fish and Wildlife Service survey)",
+      "year": "2022",
+      "url": "https://partnerwithapayer.org/2022-national-survey/",
+      "quote": "In 2022, there were 14.4 million hunters and 39.9 million anglers 16 years and older.",
+      "comparison_group": "U.S. residents aged 16 and older",
+      "comparison_reading": "14.4 million hunters"
+     }
+    ],
+    "against": [
+     {
+      "point": "Hunting is a secondary reason for most owners: in 2017, 67% named protection as a major reason against 38% for hunting, and the owner data on hunting are from 2017.",
+      "quote": "Still, protection tops the list, with 67% of current gun owners saying this is a major reason they personally own a gun.",
+      "source_title": "The demographics of gun ownership",
+      "url": "https://www.pewresearch.org/social-trends/2017/06/22/the-demographics-of-gun-ownership/"
+     },
+     {
+      "point": "No survey was found on gun owners' views of selling or closing public land."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many gun owners hold that having a gun makes them and their families safer.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 81% of gun owners said they feel safer owning a gun.",
+     "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/",
+     "quote": "An even larger share (81%) say they feel safer owning a gun.",
+     "group_reading": "81% of gun owners"
+    },
+    "rejected_by": "Most U.S. adults who do not own a gun: 61% of them said in 2023 that gun ownership does more to decrease safety (Pew Research Center)."
+   },
+   {
+    "story": "Many gun owners hold that the country's gun laws are strict enough as they are, or too strict.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 35% of gun owners said gun laws should be stricter, against 71% of non-owners; most owners said the laws are about right (39%) or should be less strict (26%).",
+     "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+     "quote": "71% of non-owners say this, compared with 35% of gun owners.",
+     "group_reading": "35% of gun owners want stricter laws",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "71% want stricter laws"
+    },
+    "rejected_by": "Most non-owners, 71% of whom said in 2023 that gun laws should be stricter, and most Democratic gun owners (73%)."
+   },
+   {
+    "story": "Many in the organised gun-rights movement hold that background checks on every gun transfer would build a registry of who owns guns.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The NRA Institute for Legislative Action states that background checks on all transfers would turn the federal check system into a registry of gun transfers, and then of guns possessed.",
+     "source_title": "Background Checks / NICS",
+     "publisher": "NRA Institute for Legislative Action",
+     "year": "undated",
+     "url": "https://www.nraila.org/get-the-facts/background-checks-nics/",
+     "quote": "NICS would become a registry of firearm transfers if all firearms transfers were subject to NICS checks"
+    },
+    "rejected_by": "Most non-owners and most gun owners, 87% and 77% of whom favored background checks on private and gun-show sales in 2017 (Pew Research Center)."
+   },
+   {
+    "story": "Many in the organised gun-rights movement hold, as the NRA wrote in 2019, that letting law-abiding people carry guns deters violent crime.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The NRA Institute for Legislative Action's right-to-carry page, written in 2019 with crime data through 2015, cites research that concealed carry deters violent crime.",
+     "source_title": "Right-to-Carry and Concealed Carry",
+     "publisher": "NRA Institute for Legislative Action",
+     "year": "2019",
+     "url": "https://www.nraila.org/get-the-facts/right-to-carry-and-concealed-carry/",
+     "quote": "allowing citizens to carry concealed weapons deters violent crimes"
+    },
+    "rejected_by": "Most non-owners: only 31% favored letting people carry concealed guns in more places in 2023 (Pew Research Center)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Appeals to the right to bear arms as a matter of personal freedom carry more weight with gun owners than with non-owners.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's spring 2017 survey, 74% of gun owners said the right to own guns is essential to their own sense of freedom, against 35% of non-owners.",
+     "source_title": "America's Complex Relationship With Guns",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/",
+     "quote": "with their own personal sense of freedom – 74% of gun owners say this right is essential, compared with only 35% of non-gun owners who say the same.",
+     "group_reading": "74% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "35%"
+    },
+    "weighed_less_by": "U.S. adults who do not own a gun"
+   },
+   {
+    "premise": "Appeals to personal safety, that a gun lets a person protect themselves and their family, carry more weight with gun owners than with non-owners.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 71% of gun owners said gun ownership does more to increase safety, against 37% of non-owners.",
+     "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+     "quote": "Among the 32% of adults who say they personally own a gun, 71% say that gun ownership increases safety.",
+     "group_reading": "71% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "37%"
+    },
+    "weighed_less_by": "U.S. adults who do not own a gun, 61% of whom say gun ownership does more to decrease safety"
+   },
+   {
+    "premise": "The argument that records of gun sales lead to a registry of owners carries more weight with gun owners than with non-owners.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's spring 2017 survey, 54% of gun owners favored a federal database to track gun sales, against 80% of non-owners.",
+     "source_title": "America's Complex Relationship With Guns: Views on gun policy",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/social-trends/2017/06/22/views-on-gun-policy/",
+     "quote": "Among those who don't own guns, 80% favor creation of a federal database to track gun sales",
+     "group_reading": "54% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "80%"
+    },
+    "weighed_less_by": "U.S. adults who do not own a gun, 80% of whom favored a federal sales database in 2017"
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Gun ownership does more to increase safety than to decrease it.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 71% of gun owners said gun ownership increases safety, against 37% of non-owners, 61% of whom said it does more to decrease safety.",
+     "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+     "quote": "A majority of non-owners (61%) say that gun ownership does more to decrease safety.",
+     "group_reading": "71% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "37%"
+    }
+   },
+   {
+    "conclusion": "People should be allowed to carry concealed guns in more places.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 68% of gun owners favored allowing concealed carry in more places, against 31% of non-owners.",
+     "source_title": "Americans' views of specific gun policy proposals",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+     "quote": "allowing people to carry concealed guns in more places (68% vs. 31%)",
+     "group_reading": "68% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "31%"
+    }
+   },
+   {
+    "conclusion": "Teachers and school officials should be allowed to carry guns in K-12 schools.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 69% of gun owners favored allowing teachers and school officials to carry guns in K-12 schools, against 39% of non-owners.",
+     "source_title": "Americans' views of specific gun policy proposals",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+     "quote": "allowing teachers and school officials to carry guns in K-12 schools (69% vs. 39%)",
+     "group_reading": "69% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "39%"
+    }
+   },
+   {
+    "conclusion": "Gun laws in the United States should be stricter.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 35% of gun owners said gun laws should be stricter, against 71% of non-owners.",
+     "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+     "quote": "71% of non-owners say this, compared with 35% of gun owners.",
+     "group_reading": "35% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "71%"
+    }
+   },
+   {
+    "conclusion": "It is too easy to legally obtain a gun in the United States.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 38% of gun owners said it is too easy to legally obtain a gun, against 73% of non-owners.",
+     "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/",
+     "quote": "Non-owners are nearly twice as likely as gun owners to say it is too easy to legally obtain a gun (73% vs. 38%).",
+     "group_reading": "38% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "73%"
+    }
+   },
+   {
+    "conclusion": "Assault-style weapons should be banned.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 43% of gun owners favored banning assault-style weapons, against 77% of non-owners.",
+     "source_title": "Americans' views of specific gun policy proposals",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+     "quote": "banning assault-style weapons (77% vs. 43%)",
+     "group_reading": "43% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "77%"
+    }
+   },
+   {
+    "conclusion": "High-capacity ammunition magazines should be banned.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 45% of gun owners favored banning high-capacity ammunition magazines, against 78% of non-owners.",
+     "source_title": "Americans' views of specific gun policy proposals",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/",
+     "quote": "high-capacity ammunition magazines (78% vs. 45%)",
+     "group_reading": "45% of gun owners",
+     "comparison_group": "U.S. adults who do not own a gun",
+     "comparison_reading": "78%"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Gun buyers drove background checks for gun sales to a record of about 21 million in 2020, 60% above 2019.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "The National Shooting Sports Foundation counted about 21 million background checks for gun sales in 2020, against 13.2 million in 2019, and estimated from retailer data that 8.4 million people bought a gun for the first time that year.",
+     "source_title": "Taking Stock of Record-Setting 2020 Firearm Year",
+     "publisher": "National Shooting Sports Foundation",
+     "year": "2020",
+     "url": "https://www.nssf.org/articles/taking-stock-of-record-setting-2020-firearm-year/",
+     "quote": "That topped 2019's totals of 13.2 million by 60 percent.",
+     "group_reading": "about 21 million checks in 2020",
+     "comparison_reading": "13.2 million checks in 2019"
+    },
+    "predicts": [
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Gun buyers kept up a high pace after the 2020 surge, with an estimated 26.2 million first-time gun owners from 2020 through 2024.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "The National Shooting Sports Foundation estimated first-time buyers at about 8.4 million in 2020, 5.4 million in 2021, 4.2 million in 2022, 4.3 million in 2023 and 3.9 million in 2024, while adjusted background checks fell to 15.2 million in 2024.",
+     "source_title": "Update: Make That 26.2 Million New First-Time Gun Owners Since 2020",
+     "publisher": "National Shooting Sports Foundation",
+     "year": "2024",
+     "url": "https://www.nssf.org/articles/update-make-that-26-million-new-first-time-gun-owners-since-2020/",
+     "quote": "2024's final number conservatively comes in around 3.9 million, bringing the five-year grand total to 26.2 million."
+    },
+    "predicts": [
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Gun-owning households voted for Donald Trump over Kamala Harris by a 26-point margin in the 2024 presidential election.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "The Fox News Voter Analysis of the 2024 election found Trump ahead by 26 points among voters in gun-owning households, as in 2020.",
+     "source_title": "Fox News Voter Analysis: How Trump regained the White House",
+     "publisher": "Fox News",
+     "year": "2024",
+     "url": "https://www.foxnews.com/politics/fox-news-voter-analysis-how-trump-regained-white-house",
+     "quote": "As he did in 2020, Trump had an advantage among military households (+13 points) and gun owner households (+26 points).",
+     "group_reading": "Trump +26 points among voters in gun-owning households"
+    },
+    "predicts": [
+     1,
+     2,
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Individual donations to the NRA's political committee fell by about half, from $21.3 million in the 2016 election cycle to $10.9 million in the 2024 cycle.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Federal Election Commission filings show the NRA Political Victory Fund took in $21.6 million in the 2016 cycle, $21.3 million of it from individuals, and $11.2 million in the 2024 cycle, $10.9 million from individuals.",
+     "source_title": "Committee totals, National Rifle Association of America Political Victory Fund (C00053553)",
+     "publisher": "Federal Election Commission",
+     "year": "2024",
+     "url": "https://api.open.fec.gov/v1/committee/C00053553/totals/?api_key=DEMO_KEY&per_page=10&sort=-cycle",
+     "quote": "\"receipts\":21591111.4 ... \"cycle\":2016 ... \"receipts\":11237682.17 ... \"cycle\":2024",
+     "group_reading": "$11.2 million in receipts, 2024 cycle",
+     "comparison_reading": "$21.6 million in receipts, 2016 cycle"
+    },
+    "predicts": [],
+    "contradicts": [
+     10
+    ]
+   },
+   {
+    "did": "NRA members paid the organisation $61.8 million in 2023, down from nearly $223 million in 2013 in inflation-adjusted dollars.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Citizens for Responsibility and Ethics in Washington, reading the NRA's July 2024 audit, reported that the NRA's revenue from members fell to $61.8 million in 2023, against nearly $223 million in 2013 in inflation-adjusted dollars.",
+     "source_title": "The NRA lost $35 million last year as fundraising from member dues continued to plummet",
+     "publisher": "Citizens for Responsibility and Ethics in Washington",
+     "year": "2023",
+     "url": "https://www.citizensforethics.org/reports-investigations/crew-investigations/the-nra-lost-35-million-last-year-as-fundraising-from-member-dues-continued-to-plummet/",
+     "quote": "The new audit, completed in July 2024, shows the NRA's total revenue from members in 2023 fell to $61.8 million",
+     "group_reading": "$61.8 million in 2023",
+     "comparison_reading": "nearly $223 million in 2013"
+    },
+    "predicts": [],
+    "contradicts": [
+     10
+    ]
+   },
+   {
+    "did": "A state rifle association and two New York gun owners sued over New York's carry-license rule and won at the Supreme Court in 2022.",
+    "evidence": {
+     "kind": "record",
+     "finding": "The New York State Rifle & Pistol Association and two New York residents denied unrestricted carry licenses brought New York State Rifle & Pistol Association v. Bruen, and the Supreme Court struck down New York's proper-cause requirement on June 23, 2022.",
+     "source_title": "New York State Rifle & Pistol Association, Inc. v. Bruen, 597 U.S. (2022), syllabus",
+     "publisher": "Supreme Court of the United States",
+     "year": "2022",
+     "url": "https://www.supremecourt.gov/opinions/21pdf/20-843_7j80.pdf",
+     "quote": "Held: New York's proper-cause requirement violates the Fourteenth Amendment by preventing law-abiding citizens with ordinary self-defense needs from exercising their Second Amendment right to keep and bear arms in public for self-defense."
+    },
+    "predicts": [
+     1
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Republican and Democratic gun owners disagree on gun laws: in 2023, 15% of Republican gun owners said gun laws should be stricter, against 73% of Democratic gun owners.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 15% of Republican gun owners and 73% of Democratic gun owners said gun laws should be stricter.",
+     "source_title": "Views of U.S. gun laws, impact of gun ownership on safety",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/",
+     "quote": "compared with just 15% of Republican gun owners ... large majorities of Democratic gun owners (73%) say that laws should be stricter",
+     "group_reading": "15% of Republican gun owners",
+     "comparison_group": "Democratic gun owners",
+     "comparison_reading": "73%"
+    }
+   },
+   {
+    "split": "People who became gun owners from 2019 to April 2021 were far more often women, Black or Hispanic than owners as a whole.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2021 National Firearms Survey, about half of the 7.5 million adults who became new gun owners from January 2019 to April 2021 were female, and about 20% were Black and 20% Hispanic, while gun owners overall were 63% male and 73% White.",
+     "source_title": "Firearm Purchasing During the COVID-19 Pandemic: Results From the 2021 National Firearms Survey",
+     "publisher": "Annals of Internal Medicine",
+     "year": "2021",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697522/",
+     "quote": "Approximately half of all new gun owners were female (50% in 2019 and 47% in 2020 to 2021)",
+     "group_reading": "about half of new gun owners female; 20% Black; 20% Hispanic",
+     "comparison_group": "all gun owners",
+     "comparison_reading": "63% male; 73% White"
+    }
+   },
+   {
+    "split": "Hunting matters far more to rural gun owners than to urban ones, according to Pew's 2017 survey.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's spring 2017 survey, 48% of rural gun owners called hunting a major reason they own a gun, against 34% of suburban and 27% of urban owners, while protection was cited by 71% of urban and suburban owners and 62% of rural owners.",
+     "source_title": "The demographics of gun ownership",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/social-trends/2017/06/22/the-demographics-of-gun-ownership/",
+     "quote": "48% of gun owners in rural areas say this, compared with 34% in the suburbs and 27% in urban parts of the country.",
+     "group_reading": "48% of rural gun owners",
+     "comparison_group": "urban gun owners",
+     "comparison_reading": "27%"
+    }
+   },
+   {
+    "split": "NRA members are a minority of gun owners, and in 2017 owners outside the NRA were far more likely than members to say the NRA has too much influence.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's spring 2017 survey, 19% of gun owners said they belonged to the NRA, and 34% of non-member owners said the NRA has too much influence over gun laws, against 9% of members.",
+     "source_title": "Guns and daily life: Identity, experiences, activities and involvement",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/",
+     "quote": "Overall, 19% of all U.S. gun owners say they belong to the NRA.",
+     "group_reading": "9% of NRA members say it has too much influence",
+     "comparison_group": "gun owners who are not NRA members",
+     "comparison_reading": "34%"
+    }
+   },
+   {
+    "split": "Adults in gun-owning households are more open to stricter laws than people who personally own a gun.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP-NORC's August 2023 poll, half of adults living with a gun in their household favored stricter gun laws, a larger share than the 35% of personal gun owners who wanted stricter laws in Pew's June 2023 survey; the two surveys asked different questions.",
+     "source_title": "To reduce gun violence, the public supports several gun control measures",
+     "publisher": "AP-NORC Center for Public Affairs Research",
+     "year": "2023",
+     "url": "https://apnorc.org/projects/to-reduce-gun-violence-the-public-supports-several-gun-control-measures/",
+     "quote": "Half of adults who live with guns in their household favor stricter gun control laws.",
+     "group_reading": "50% of adults in gun-owning households",
+     "comparison_group": "people who personally own a gun (Pew, 2023)",
+     "comparison_reading": "35%"
+    }
+   }
+  ],
+  "not_found": [
+   "No audited count of NRA members was found.",
+   "No survey from 2022 or later was found that reports gun owners' and non-owners' support for universal background checks side by side.",
+   "No survey from 2022 or later was found that reports both gun owners' and non-owners' support for red-flag laws.",
+   "No survey was found that compares gun owners with non-owners on gun-free zones as such.",
+   "No 2024 vote figure was found for people who personally own a gun, only for voters in gun-owning households.",
+   "No survey was found that splits gun owners' policy views by their main reason for owning, hunting against self-defense.",
+   "No current figures were found for the shares of owners citing hunting or sport shooting as a major reason; the latest found are from 2017.",
+   "The FBI's own year-by-year background-check table could not be opened, so the counts given are the firearm industry's adjusted figures.",
+   "Results of the National Firearms Survey by William English could not be opened.",
+   "No survey of the reasons Black or women first-time buyers gave for buying a gun was found.",
+   "No survey was found on gun owners' views of card networks tracking gun-store purchases or of selling public land used for hunting."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew short read of July 24, 2024 carries the quoted sentence word for word and dates the survey June 5-11, 2023. It also says 32% personally own a gun and another 10% live with someone who does."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Page (survey June 5-11, 2023) says 72% of U.S. gun owners call protection a major reason. It also says 67% of gun owners gave that reason in 2017, a change it calls only modest."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Quote is on the page as written. The comparison sentence reads: Among the 65% of adults who do not own a gun, just 37% say the same. The question asks whether gun ownership in the country does more to increase or decrease safety. It is about society at large, not the owner's own household."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Page says an even larger share (81%) say they feel safer owning a gun. The survey ran June 5-11, 2023."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Quote is on the page. The full sentence adds that Democratic gun owners are more likely to worry about having a gun in the home. The text gives no partisan percentages; they are only in a chart."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Page says gun owners are 37 points more likely than non-owners to favor concealed carry in more places (68% vs. 31%); 68% is owners and 31% non-owners. The survey is American Trends Panel Wave 129, June 2023."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "I read the slip opinion PDF. The syllabus shows No. 20-843, Argued November 3, 2021, Decided June 23, 2022, and its Held sentence matches the quote word for word."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "41% refers to gun owners (14% of non-owners). The text says gun owners are more supportive, with 44% favoring shorter waiting periods and 41% favoring permitless concealed carry, and adds that majorities of gun owners still oppose these proposals. No exact oppose share is given."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "The quoted sentence appears in the AHCJ blog post of September 15, 2025. The post says only that the survey was conducted in January and had nearly 3,000 respondents, a third of them gun owners. The Johns Hopkins pages returned 403, but a search summary of them gives January 6-24, 2025, so the year 2025 holds. The post gives no figure for non-gun owners."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Page says gun owners are 30 points more likely to favor letting teachers and school officials carry guns in K-12 schools (69% vs. 39%); 69% is owners and 39% non-owners."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The source is Barry et al., Health Affairs 2019, reporting the Johns Hopkins National Survey of Gun Policy fielded January 2019. The full sentence reads 29 percent of non-gun owners versus 55 percent of gun owners in the first case (college campuses), and 25 percent of non-gun owners versus 47 percent of gun owners in the second. The second case is allowing a concealed gun onto the grounds of a kindergarten-through-grade-twelve school."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Page says a large majority of Republicans who own guns (85%) favor allowing teachers to carry guns in K-12 schools. It continues: Among Democrats, 34% of gun owners favor this, as do 25% of non-owners."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Parenthetical (77% vs. 43%) puts non-owners at 77% and gun owners at 43%. June 2023, Wave 129."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Parenthetical (78% vs. 45%) puts non-owners at 78% and gun owners at 45%. Pew's item is magazines holding more than 10 rounds."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Page gives Democratic non-owners 89%, Democratic gun owners 73%, Republican non-owners 60% and Republican gun owners 31% favoring a high-capacity magazine ban. The within-party gaps (16 and 29 points) are smaller than the overall 33-point gap (78% vs. 45%), so the reasoning holds, though only modestly among Republicans."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "The chapter at this url states the 80% non-owner figure in text, and says no more than about half of gun owners support any of these policies. The 54% owner figure is not in the chapter text, probably because it sits in a chart, but the same report's overview page states it: Roughly half of gun owners (54%) say they would favor creating a federal database. Fieldwork was March 13 to 27 and April 4 to 18, 2017. Newer data exist: Pew's April 2021 survey put gun owners at 46% and non-owners at 77%."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "corrected",
+    "note": "Both statements are on the page: the quoted sentence, and Federal law prohibits a universal, national gun registry. But the page is dated August 8, 2016 under its title, so it is not undated.",
+    "finding": "In a fact sheet dated August 8, 2016, the NRA Institute for Legislative Action states that gun registration and gun owner licensing would not prevent or solve crimes and that federal law prohibits a universal, national gun registry.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Gun registration and gun owner licensing wouldn’t prevent or solve crimes.",
+    "url": "https://www.nraila.org/get-the-facts/registration-licensing/",
+    "kind": "platform"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "note": "The 2017 quote is on the overview page (Roughly half of gun owners (54%) say they would favor creating a federal database, and 48% favor a ban on assault weapons). But the claim that no newer owner figure exists is wrong. Pew's August 4, 2021 short read, drawing on its April 5-11, 2021 survey, gives 46% of gun owners against 77% of non-owners. Owner support had therefore fallen below half by 2021, which cuts against this reason to doubt. Pew itself calls the 2017 figure roughly half, not most.",
+    "finding": "In Pew's April 2021 survey, 46% of gun owners favored creating a federal database to track all gun sales, against 77% of non-owners, down from 54% of gun owners in Pew's spring 2017 survey.",
+    "group_reading": "46% of gun owners favor a database (April 2021)",
+    "comparison_reading": "77% of non-owners favor a database (April 2021)",
+    "quote": "Non-owners are 31 percentage points more likely than gun owners to say they favor creating a federal database",
+    "url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/",
+    "kind": "survey"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Overview page says 74% of gun owners say the right is essential to their own sense of freedom, compared with only 35% of non-gun owners. Fieldwork was March 13 to 27 and April 4 to 18, 2017."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Overview page says: Half of all gun owners say owning a gun is important to their overall identity. Spring 2017."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Page compares gun owners who are Republicans or Republican leaners (31%) with those who are Democrats or Democratic leaners (12%) on calling gun ownership very important to their overall identity. The measure is very important, not very or somewhat important. 2017."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Barry et al., Health Affairs 2019 (38(10):1727-1734), Johns Hopkins National Survey of Gun Policy fielded January 2019: 31% of respondents overall supported stand-your-ground, 40% of gun owners and 28% of non-gun owners. The article describes the item as letting a person with a gun who feels a threat of serious injury shoot or kill even if the gun owner could safely retreat, which matches the need's no-duty-to-retreat wording. Quote appears inside the longer sentence beginning 'Only 31 percent of respondents overall'."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Pew page gives 'nearly nine-in-ten gun owners (87%) and non-owners (89%) both favor preventing people with mental illnesses from purchasing guns'. The companion overview page of the same report says the survey of 5,115 adults ran June 5-11, 2023 (ATP Wave 129)."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "AHCJ blog by Kaitlin Washburn, dated September 15, 2025, cites the Johns Hopkins Center for Gun Violence Solutions National Survey of Gun Policy, 'conducted in January', with nearly 3,000 respondents, and says 'Notably, about 70% of gun owners support extreme risk protection orders.' The page itself does not name the year, but its September 2025 date makes January 2025 the plain reading, and the one search I ran returned the Johns Hopkins summary giving January 6-24, 2025, 2,977 respondents, and 71% of gun owners against 80% of non-gun owners for ERPOs. The Johns Hopkins pages returned 403 Forbidden, so I could not read that comparison myself. The AHCJ page does not define ERPOs. The finding's gloss of them as court orders that temporarily remove guns from a person at risk is a standard description and does not change any figure. Kind 'news' fits, since this is a secondary write-up."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew, America's Complex Relationship With Guns, June 22, 2017, survey fielded March 13-27 and April 4-18, 2017. The quote appears verbatim: 77% among gun owners and 87% among non-owners favor background checks for private sales and at gun shows."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Barry et al., 'Public Support for Gun Violence Prevention Policies Among Gun Owners and Non-Gun Owners in 2017', American Journal of Public Health 2018;108(7):878-881. The survey was fielded January 2-16, 2017. Universal background checks drew 87.8% overall, and the quoted sentence lists them among policies with minimal support gaps by gun ownership. The article text does not state separate owner and non-owner figures for this policy, and the finding does not claim any."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "The NRA-ILA 'Background Checks | NICS' page opens its first bullet with 'NRA opposes expanding firearm background check systems' and continues 'because background checks don't stop criminals from getting firearms.' The page is undated (footer 2026)."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Both figures come from the same Pew report of June 22, 2017, but from two pages. The cited chapter page (views-on-gun-policy) carries the quote 'Among those who don't own guns, 80% favor creation of a federal database to track gun sales' and does not give the owner figure. The report's overview page (https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/) gives it: 'Roughly half of gun owners (54%) say they would favor creating a federal database'. The finding is accurate for the report. Note that the survey question is about a federal database of gun sales, not bank or card-network records."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The sentence appears in the 'History of Background Checks' section of the undated NRA-ILA page: 'Over time, as people sell or bequeath their firearms, a registry of firearm transfers would become a registry of firearms possessed.' Kind 'platform' fits."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Cornell LII, National Rifle Association of America v. Vullo, No. 22-842, decided May 30, 2024. Sotomayor wrote for a unanimous Court, with concurrences by Gorsuch and Jackson. The syllabus holding contains the full quote. The respondent was Maria T. Vullo, former superintendent of the New York Department of Financial Services. The ruling was on whether the complaint plausibly alleged a violation, not a final finding that one happened, and the finding words it that way."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Same Pew 2017 overview page as n8.e0, which says gun owners are more likely than non-owners to have contacted a public official about gun policy, and gives the quote verbatim: 21% against 12%. The question measures contact about gun policy in either direction, not objection to any particular action."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 daily-life chapter: 'Overall, 19% of all U.S. gun owners say they belong to the NRA.' The sentence continues that non-member owners are more likely to say the NRA has too much influence over gun laws (34%, against 9% of members)."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "The FEC API for C00053553 (NRA Political Victory Fund) gives individual contributions of $21,252,709.45 in 2016 and $10,871,375.70 in 2024, a ratio of 0.51, so roughly halved. The quoted '\"receipts\":11237682.17' is the 2024 total receipts and appears in the response. These are dollar figures, not donor counts, so 'fewer owners' is the finding's inference rather than something the data measure."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 daily-life chapter: 'Overall, about a third of gun owners say they go hunting often (12%) or sometimes (22%)'. The same page reports that only 5% of non-owners who have ever shot a gun hunt at least sometimes. That is a within-survey comparison the row could also carry."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "The page at partnerwithapayer.org carries the Office of Conservation Investment branding, links to the U.S. Fish and Wildlife Service and hosts the federal report. It says verbatim: 'In 2022, there were 14.4 million hunters and 39.9 million anglers 16 years and older.' This is a count, not a share of U.S. adults, so the row's comparison_reading is a number of people and not a percentage."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 demographics chapter gives the quote verbatim, plus 'About four-in-ten (38%) say hunting is a major reason they own a gun.'"
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew's August 16, 2023 piece (survey of June 5-11, 2023) says 'An even larger share (81%) say they feel safer owning a gun,' about gun owners."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: '71% of non-owners say this, compared with 35% of gun owners' (stricter laws). Owners are twice as likely as non-owners to say the laws are about right (39% vs. 20%) and three times as likely to say they should be less strict (26% vs. 8%)."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The NRA-ILA page has the quoted sentence. The next sentence reads 'Over time, as people sell or bequeath their firearms, a registry of firearm transfers would become a registry of firearms possessed,' which supports 'and then of guns possessed.' The page is undated."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The NRA-ILA page carries a 'Right-to-Carry 2019' heading, says violent crime fell 'through 2015', and quotes Lott and Mustard's 1996 research finding that 'allowing citizens to carry concealed weapons deters violent crimes.' The page gives no written-on date apart from that heading."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 (fielded March 13-27 and April 4-18, 2017): '74% of gun owners say this right is essential, compared with only 35% of non-gun owners who say the same,' on the right to own guns and their own sense of freedom."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: 'Among the 32% of adults who say they personally own a gun, 71% say that gun ownership increases safety.' Among non-owners, 'just 37% say the same.'"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The web text gives 80% for non-owners and says only 'No more than about half of gun owners support any of these policies.' The chart in the report (PDF page 63, 'Most gun owners favor some limits on gun sales...') shows 54 for gun owners and 80 for non-owners on 'Creating a federal database to track gun sales.' Survey dates: March 13-27 and April 4-18, 2017."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: 71% of gun owners say gun ownership increases safety, 'just 37%' of non-owners say the same, and 'A majority of non-owners (61%) say that gun ownership does more to decrease safety.'"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: 'Gun owners are 37 points more likely than non-owners to favor allowing people to carry concealed guns in more places (68% vs. 31%).' The 68% is gun owners."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: owners are '30 points more likely to favor allowing teachers and school officials to carry guns in K-12 schools (69% vs. 39%).' The 69% is gun owners."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: '71% of non-owners say this, compared with 35% of gun owners' (that gun laws should be stricter)."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew, August 16, 2023 (survey of June 5-11, 2023): 'Non-owners are nearly twice as likely as gun owners to say it is too easy to legally obtain a gun (73% vs. 38%).'"
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: 'Non-owners are at least 30 percentage points more likely than gun owners to favor banning high-capacity ammunition magazines (78% vs. 45%) or banning assault-style weapons (77% vs. 43%).' The 77% is non-owners and the 43% is gun owners."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Same Pew sentence: banning high-capacity ammunition magazines is favored by 78% of non-owners and 45% of gun owners. The quote appears as written."
+   },
+   {
+    "id": "r0",
+    "verdict": "corrected",
+    "finding": "The National Shooting Sports Foundation reported about 21 million background checks for gun sales in 2020, 60 percent above 2019's 13.2 million, and estimated that 8.4 million people bought a gun for the first time that year.",
+    "group_reading": "about 21 million checks in 2020",
+    "comparison_reading": "13.2 million checks in 2019",
+    "quote": "That topped 2019's totals of 13.2 million by 60 percent.",
+    "url": "https://www.nssf.org/articles/taking-stock-of-record-setting-2020-firearm-year/",
+    "kind": "statistics",
+    "note": "The figures hold: 'Twenty-one million background checks were conducted for the sale of a firearm' and 'NSSF estimates that 8.4 million people bought a firearm for the first time in 2020.' The article does not say the estimate came from retailer data, or name any method, so that phrase is removed."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "NSSF, January 13, 2025: about 8.4 million first-time owners in 2020, 5.4 million in 2021, 4.2 million in 2022 and 4.3 million in 2023. '2024's final number conservatively comes in around 3.9 million, bringing the five-year grand total to 26.2 million.' Adjusted background checks for retail sales in 2024 'settled at over 15.2 million.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Fox News Voter Analysis (published November 6, 2024, updated November 13, 2024): 'As he did in 2020, Trump had an advantage among military households (+13 points) and gun owner households (+26 points).'"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The FEC API for C00053553 (NRA Political Victory Fund) gives these figures. 2016 cycle: receipts 21,591,111.40 and individual_contributions 21,252,709.45. 2024 cycle: receipts 11,237,682.17 and individual_contributions 10,871,375.70. Rounded, that is $21.6M/$21.3M and $11.2M/$10.9M."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "CREW: 'The new audit, completed in July 2024, shows the NRA's total revenue from members in 2023 fell to $61.8 million,' against 'the nearly $223 million the group brought in from members a decade before in 2013,' with '(all numbers are adjusted for inflation).'"
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "Slip opinion syllabus, No. 20-843, decided June 23, 2022. The petitioners were the New York State Rifle & Pistol Association and two New York residents, Brandon Koch and Robert Nash, whose applications for unrestricted licenses were denied for failing the proper-cause requirement. The 'Held:' sentence matches the quote."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023: 'compared with just 15% of Republican gun owners' (against 41% of Republican non-owners) and 'large majorities of Democratic gun owners (73%) say that laws should be stricter.'"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "The abstract of Miller, Zhang and Azrael (Ann Intern Med, 2021 National Firearms Survey, fielded April 2021) reads: '2.9% of U.S. adults (7.5 million) became new gun owners from 1 January 2019 to 26 April 2021'; 'Approximately half of all new gun owners were female (50% in 2019 and 47% in 2020 to 2021), 20% were Black ... and 20% were Hispanic'; 'gun owners overall (63% male, 73% White).' PMC marks the article as corrected (Ann Intern Med 2024;177(8):1144, doi 10.7326/ANNALS-24-00962), but the erratum is behind a paywall and I could not see what it changed. The PMC text still carries these figures."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew 2017: '48% of gun owners in rural areas say this, compared with 34% in the suburbs and 27% in urban parts of the country' (hunting as a major reason). Protection was named by 71% each of urban and suburban owners and 62% of rural owners."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew 2017: 'Overall, 19% of all U.S. gun owners say they belong to the NRA.' Also: 'Only 9% of NRA members say the organization has too much influence over gun laws,' and 'Gun owners who are not members of the NRA are more likely than their counterparts who do belong to say the organization has too much influence over gun laws (34% say this).' So the 34% is non-member gun owners, not all non-members."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "AP-NORC, published August 25, 2023 (August 2023 Omnibus): 'Half of adults who live with guns in their household favor stricter gun control laws.' The page gives no figure for people without guns at home. The finding correctly says the comparison with Pew's 35% uses a different survey and a different question."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Pew's safety question asks whether gun ownership in the country as a whole does more to increase or decrease safety, so the 71% to 37% gap between gun owners and non-gun owners measures a view of society, and people who already believe a gun protects them are the ones most likely to buy one.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Only 41% of gun owners in Pew's June 2023 survey favored letting people carry concealed guns without a permit, so the wish of gun owners to carry in more places stops well short of carrying wherever and however they go.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Pew's June 2023 survey found 85% of Republican gun owners but only 34% of Democratic gun owners favor letting teachers carry guns in K-12 schools, against 25% of Democratic non-owners, so the gap between gun owners and non-gun owners on armed teachers follows party more than gun ownership.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not hold a need to keep those weapons and magazines legal.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the need was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "The only reading of gun owners on the right to own guns as essential to their freedom dates from Pew's 2017 survey, and the same survey found Republican gun owners nearly three times as likely as Democratic gun owners to call gun ownership very important to their identity (31% against 12%), so part of the gap is a party gap.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold the need, even though more of them held it than non-gun owners.",
+    "objection_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Pew's 87% against 89% measures blocking gun purchases by people with mental illnesses, while the only figure on removing guns from people already in crisis, about 70% of gun owners for extreme risk protection orders in 2025, comes with no non-owner reading on the cited page, and the Johns Hopkins summary puts non-owners near 80%, so common ground on crisis removal is not shown.",
+    "objection_url": "https://healthjournalism.org/blog/2025/09/survey-finds-broad-bipartisan-support-for-gun-violence-prevention-policies/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Gun owners backed background checks on private and gun-show sales ten points less than non-gun owners in Pew's 2017 survey (77% against 87%), and the NRA opposes expanding background checks, so the common ground is narrower among gun owners than the shared majority suggests.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "A majority of gun owners (54%) in Pew's 2017 survey favored a federal database to track gun sales, and that question was about a government database, not bank or card-network records, so the evidence does not show gun owners objecting to card tracking of their purchases.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Only 19% of gun owners belonged to the NRA in 2017, and 34% of non-member owners said the NRA had too much influence over gun laws, so the NRA's Supreme Court win, together with a gap in contacting officials about gun policy in either direction, does not show that gun owners would object more than others to officials pressing banks to drop gun-rights groups.",
+    "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "Pew's 2017 figure counts gun owners who hunt often or sometimes, while the 2022 federal survey counts everyone aged 16 and older who hunted that year and gives a head count of 14.4 million, not a share of U.S. adults, so the two readings measure different things in different years and need an outside population figure to compare.",
+    "objection_url": "https://partnerwithapayer.org/2022-national-survey/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew short read of July 24, 2024 carries the quoted sentence word for word and dates the survey June 5-11, 2023. It also says 32% personally own a gun and another 10% live with someone who does."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Page (survey June 5-11, 2023) says 72% of U.S. gun owners call protection a major reason. It also says 67% of gun owners gave that reason in 2017, a change it calls only modest."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Quote is on the page as written. The comparison sentence reads: Among the 65% of adults who do not own a gun, just 37% say the same. The question asks whether gun ownership in the country does more to increase or decrease safety. It is about society at large, not the owner's own household."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Page says an even larger share (81%) say they feel safer owning a gun. The survey ran June 5-11, 2023."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Quote is on the page. The full sentence adds that Democratic gun owners are more likely to worry about having a gun in the home. The text gives no partisan percentages; they are only in a chart."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Page says gun owners are 37 points more likely than non-owners to favor concealed carry in more places (68% vs. 31%); 68% is owners and 31% non-owners. The survey is American Trends Panel Wave 129, June 2023."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "I read the slip opinion PDF. The syllabus shows No. 20-843, Argued November 3, 2021, Decided June 23, 2022, and its Held sentence matches the quote word for word."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "41% refers to gun owners (14% of non-owners). The text says gun owners are more supportive, with 44% favoring shorter waiting periods and 41% favoring permitless concealed carry, and adds that majorities of gun owners still oppose these proposals. No exact oppose share is given."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "The quoted sentence appears in the AHCJ blog post of September 15, 2025. The post says only that the survey was conducted in January and had nearly 3,000 respondents, a third of them gun owners. The Johns Hopkins pages returned 403, but a search summary of them gives January 6-24, 2025, so the year 2025 holds. The post gives no figure for non-gun owners."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Page says gun owners are 30 points more likely to favor letting teachers and school officials carry guns in K-12 schools (69% vs. 39%); 69% is owners and 39% non-owners."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The source is Barry et al., Health Affairs 2019, reporting the Johns Hopkins National Survey of Gun Policy fielded January 2019. The full sentence reads 29 percent of non-gun owners versus 55 percent of gun owners in the first case (college campuses), and 25 percent of non-gun owners versus 47 percent of gun owners in the second. The second case is allowing a concealed gun onto the grounds of a kindergarten-through-grade-twelve school."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Page says a large majority of Republicans who own guns (85%) favor allowing teachers to carry guns in K-12 schools. It continues: Among Democrats, 34% of gun owners favor this, as do 25% of non-owners."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Parenthetical (77% vs. 43%) puts non-owners at 77% and gun owners at 43%. June 2023, Wave 129."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Parenthetical (78% vs. 45%) puts non-owners at 78% and gun owners at 45%. Pew's item is magazines holding more than 10 rounds."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Page gives Democratic non-owners 89%, Democratic gun owners 73%, Republican non-owners 60% and Republican gun owners 31% favoring a high-capacity magazine ban. The within-party gaps (16 and 29 points) are smaller than the overall 33-point gap (78% vs. 45%), so the reasoning holds, though only modestly among Republicans."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "The chapter at this url states the 80% non-owner figure in text, and says no more than about half of gun owners support any of these policies. The 54% owner figure is not in the chapter text, probably because it sits in a chart, but the same report's overview page states it: Roughly half of gun owners (54%) say they would favor creating a federal database. Fieldwork was March 13 to 27 and April 4 to 18, 2017. Newer data exist: Pew's April 2021 survey put gun owners at 46% and non-owners at 77%."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "corrected",
+     "note": "Both statements are on the page: the quoted sentence, and Federal law prohibits a universal, national gun registry. But the page is dated August 8, 2016 under its title, so it is not undated.",
+     "finding": "In a fact sheet dated August 8, 2016, the NRA Institute for Legislative Action states that gun registration and gun owner licensing would not prevent or solve crimes and that federal law prohibits a universal, national gun registry.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Gun registration and gun owner licensing wouldn’t prevent or solve crimes.",
+     "url": "https://www.nraila.org/get-the-facts/registration-licensing/",
+     "kind": "platform"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "note": "The 2017 quote is on the overview page (Roughly half of gun owners (54%) say they would favor creating a federal database, and 48% favor a ban on assault weapons). But the claim that no newer owner figure exists is wrong. Pew's August 4, 2021 short read, drawing on its April 5-11, 2021 survey, gives 46% of gun owners against 77% of non-owners. Owner support had therefore fallen below half by 2021, which cuts against this reason to doubt. Pew itself calls the 2017 figure roughly half, not most.",
+     "finding": "In Pew's April 2021 survey, 46% of gun owners favored creating a federal database to track all gun sales, against 77% of non-owners, down from 54% of gun owners in Pew's spring 2017 survey.",
+     "group_reading": "46% of gun owners favor a database (April 2021)",
+     "comparison_reading": "77% of non-owners favor a database (April 2021)",
+     "quote": "Non-owners are 31 percentage points more likely than gun owners to say they favor creating a federal database",
+     "url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/",
+     "kind": "survey"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Overview page says 74% of gun owners say the right is essential to their own sense of freedom, compared with only 35% of non-gun owners. Fieldwork was March 13 to 27 and April 4 to 18, 2017."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Overview page says: Half of all gun owners say owning a gun is important to their overall identity. Spring 2017."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Page compares gun owners who are Republicans or Republican leaners (31%) with those who are Democrats or Democratic leaners (12%) on calling gun ownership very important to their overall identity. The measure is very important, not very or somewhat important. 2017."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Pew's safety question asks whether gun ownership in the country as a whole does more to increase or decrease safety, so the 71% to 37% gap between gun owners and non-gun owners measures a view of society, and people who already believe a gun protects them are the ones most likely to buy one.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/06/28/views-of-u-s-gun-laws-impact-of-gun-ownership-on-safety/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Only 41% of gun owners in Pew's June 2023 survey favored letting people carry concealed guns without a permit, so the wish of gun owners to carry in more places stops well short of carrying wherever and however they go.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Pew's June 2023 survey found 85% of Republican gun owners but only 34% of Democratic gun owners favor letting teachers carry guns in K-12 schools, against 25% of Democratic non-owners, so the gap between gun owners and non-gun owners on armed teachers follows party more than gun ownership.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not hold a need to keep those weapons and magazines legal.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the need was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "The only reading of gun owners on the right to own guns as essential to their freedom dates from Pew's 2017 survey, and the same survey found Republican gun owners nearly three times as likely as Democratic gun owners to call gun ownership very important to their identity (31% against 12%), so part of the gap is a party gap.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Barry et al., Health Affairs 2019 (38(10):1727-1734), Johns Hopkins National Survey of Gun Policy fielded January 2019: 31% of respondents overall supported stand-your-ground, 40% of gun owners and 28% of non-gun owners. The article describes the item as letting a person with a gun who feels a threat of serious injury shoot or kill even if the gun owner could safely retreat, which matches the need's no-duty-to-retreat wording. Quote appears inside the longer sentence beginning 'Only 31 percent of respondents overall'."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Pew page gives 'nearly nine-in-ten gun owners (87%) and non-owners (89%) both favor preventing people with mental illnesses from purchasing guns'. The companion overview page of the same report says the survey of 5,115 adults ran June 5-11, 2023 (ATP Wave 129)."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "AHCJ blog by Kaitlin Washburn, dated September 15, 2025, cites the Johns Hopkins Center for Gun Violence Solutions National Survey of Gun Policy, 'conducted in January', with nearly 3,000 respondents, and says 'Notably, about 70% of gun owners support extreme risk protection orders.' The page itself does not name the year, but its September 2025 date makes January 2025 the plain reading, and the one search I ran returned the Johns Hopkins summary giving January 6-24, 2025, 2,977 respondents, and 71% of gun owners against 80% of non-gun owners for ERPOs. The Johns Hopkins pages returned 403 Forbidden, so I could not read that comparison myself. The AHCJ page does not define ERPOs. The finding's gloss of them as court orders that temporarily remove guns from a person at risk is a standard description and does not change any figure. Kind 'news' fits, since this is a secondary write-up."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew, America's Complex Relationship With Guns, June 22, 2017, survey fielded March 13-27 and April 4-18, 2017. The quote appears verbatim: 77% among gun owners and 87% among non-owners favor background checks for private sales and at gun shows."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Barry et al., 'Public Support for Gun Violence Prevention Policies Among Gun Owners and Non-Gun Owners in 2017', American Journal of Public Health 2018;108(7):878-881. The survey was fielded January 2-16, 2017. Universal background checks drew 87.8% overall, and the quoted sentence lists them among policies with minimal support gaps by gun ownership. The article text does not state separate owner and non-owner figures for this policy, and the finding does not claim any."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "The NRA-ILA 'Background Checks | NICS' page opens its first bullet with 'NRA opposes expanding firearm background check systems' and continues 'because background checks don't stop criminals from getting firearms.' The page is undated (footer 2026)."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Both figures come from the same Pew report of June 22, 2017, but from two pages. The cited chapter page (views-on-gun-policy) carries the quote 'Among those who don't own guns, 80% favor creation of a federal database to track gun sales' and does not give the owner figure. The report's overview page (https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/) gives it: 'Roughly half of gun owners (54%) say they would favor creating a federal database'. The finding is accurate for the report. Note that the survey question is about a federal database of gun sales, not bank or card-network records."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The sentence appears in the 'History of Background Checks' section of the undated NRA-ILA page: 'Over time, as people sell or bequeath their firearms, a registry of firearm transfers would become a registry of firearms possessed.' Kind 'platform' fits."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Cornell LII, National Rifle Association of America v. Vullo, No. 22-842, decided May 30, 2024. Sotomayor wrote for a unanimous Court, with concurrences by Gorsuch and Jackson. The syllabus holding contains the full quote. The respondent was Maria T. Vullo, former superintendent of the New York Department of Financial Services. The ruling was on whether the complaint plausibly alleged a violation, not a final finding that one happened, and the finding words it that way."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Same Pew 2017 overview page as n8.e0, which says gun owners are more likely than non-owners to have contacted a public official about gun policy, and gives the quote verbatim: 21% against 12%. The question measures contact about gun policy in either direction, not objection to any particular action."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 daily-life chapter: 'Overall, 19% of all U.S. gun owners say they belong to the NRA.' The sentence continues that non-member owners are more likely to say the NRA has too much influence over gun laws (34%, against 9% of members)."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "The FEC API for C00053553 (NRA Political Victory Fund) gives individual contributions of $21,252,709.45 in 2016 and $10,871,375.70 in 2024, a ratio of 0.51, so roughly halved. The quoted '\"receipts\":11237682.17' is the 2024 total receipts and appears in the response. These are dollar figures, not donor counts, so 'fewer owners' is the finding's inference rather than something the data measure."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 daily-life chapter: 'Overall, about a third of gun owners say they go hunting often (12%) or sometimes (22%)'. The same page reports that only 5% of non-owners who have ever shot a gun hunt at least sometimes. That is a within-survey comparison the row could also carry."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "The page at partnerwithapayer.org carries the Office of Conservation Investment branding, links to the U.S. Fish and Wildlife Service and hosts the federal report. It says verbatim: 'In 2022, there were 14.4 million hunters and 39.9 million anglers 16 years and older.' This is a count, not a share of U.S. adults, so the row's comparison_reading is a number of people and not a percentage."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 demographics chapter gives the quote verbatim, plus 'About four-in-ten (38%) say hunting is a major reason they own a gun.'"
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold the need, even though more of them held it than non-gun owners.",
+     "objection_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Pew's 87% against 89% measures blocking gun purchases by people with mental illnesses, while the only figure on removing guns from people already in crisis, about 70% of gun owners for extreme risk protection orders in 2025, comes with no non-owner reading on the cited page, and the Johns Hopkins summary puts non-owners near 80%, so common ground on crisis removal is not shown.",
+     "objection_url": "https://healthjournalism.org/blog/2025/09/survey-finds-broad-bipartisan-support-for-gun-violence-prevention-policies/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Gun owners backed background checks on private and gun-show sales ten points less than non-gun owners in Pew's 2017 survey (77% against 87%), and the NRA opposes expanding background checks, so the common ground is narrower among gun owners than the shared majority suggests.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "A majority of gun owners (54%) in Pew's 2017 survey favored a federal database to track gun sales, and that question was about a government database, not bank or card-network records, so the evidence does not show gun owners objecting to card tracking of their purchases.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/americas-complex-relationship-with-guns/"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Only 19% of gun owners belonged to the NRA in 2017, and 34% of non-member owners said the NRA had too much influence over gun laws, so the NRA's Supreme Court win, together with a gap in contacting officials about gun policy in either direction, does not show that gun owners would object more than others to officials pressing banks to drop gun-rights groups.",
+     "objection_url": "https://www.pewresearch.org/social-trends/2017/06/22/guns-and-daily-life-identity-experiences-activities-and-involvement/"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "Pew's 2017 figure counts gun owners who hunt often or sometimes, while the 2022 federal survey counts everyone aged 16 and older who hunted that year and gives a head count of 14.4 million, not a share of U.S. adults, so the two readings measure different things in different years and need an outside population figure to compare.",
+     "objection_url": "https://partnerwithapayer.org/2022-national-survey/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew's August 16, 2023 piece (survey of June 5-11, 2023) says 'An even larger share (81%) say they feel safer owning a gun,' about gun owners."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: '71% of non-owners say this, compared with 35% of gun owners' (stricter laws). Owners are twice as likely as non-owners to say the laws are about right (39% vs. 20%) and three times as likely to say they should be less strict (26% vs. 8%)."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The NRA-ILA page has the quoted sentence. The next sentence reads 'Over time, as people sell or bequeath their firearms, a registry of firearm transfers would become a registry of firearms possessed,' which supports 'and then of guns possessed.' The page is undated."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The NRA-ILA page carries a 'Right-to-Carry 2019' heading, says violent crime fell 'through 2015', and quotes Lott and Mustard's 1996 research finding that 'allowing citizens to carry concealed weapons deters violent crimes.' The page gives no written-on date apart from that heading."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 (fielded March 13-27 and April 4-18, 2017): '74% of gun owners say this right is essential, compared with only 35% of non-gun owners who say the same,' on the right to own guns and their own sense of freedom."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: 'Among the 32% of adults who say they personally own a gun, 71% say that gun ownership increases safety.' Among non-owners, 'just 37% say the same.'"
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The web text gives 80% for non-owners and says only 'No more than about half of gun owners support any of these policies.' The chart in the report (PDF page 63, 'Most gun owners favor some limits on gun sales...') shows 54 for gun owners and 80 for non-owners on 'Creating a federal database to track gun sales.' Survey dates: March 13-27 and April 4-18, 2017."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: 71% of gun owners say gun ownership increases safety, 'just 37%' of non-owners say the same, and 'A majority of non-owners (61%) say that gun ownership does more to decrease safety.'"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: 'Gun owners are 37 points more likely than non-owners to favor allowing people to carry concealed guns in more places (68% vs. 31%).' The 68% is gun owners."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: owners are '30 points more likely to favor allowing teachers and school officials to carry guns in K-12 schools (69% vs. 39%).' The 69% is gun owners."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: '71% of non-owners say this, compared with 35% of gun owners' (that gun laws should be stricter)."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew, August 16, 2023 (survey of June 5-11, 2023): 'Non-owners are nearly twice as likely as gun owners to say it is too easy to legally obtain a gun (73% vs. 38%).'"
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: 'Non-owners are at least 30 percentage points more likely than gun owners to favor banning high-capacity ammunition magazines (78% vs. 45%) or banning assault-style weapons (77% vs. 43%).' The 77% is non-owners and the 43% is gun owners."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Same Pew sentence: banning high-capacity ammunition magazines is favored by 78% of non-owners and 45% of gun owners. The quote appears as written."
+    },
+    {
+     "id": "r0",
+     "verdict": "corrected",
+     "finding": "The National Shooting Sports Foundation reported about 21 million background checks for gun sales in 2020, 60 percent above 2019's 13.2 million, and estimated that 8.4 million people bought a gun for the first time that year.",
+     "group_reading": "about 21 million checks in 2020",
+     "comparison_reading": "13.2 million checks in 2019",
+     "quote": "That topped 2019's totals of 13.2 million by 60 percent.",
+     "url": "https://www.nssf.org/articles/taking-stock-of-record-setting-2020-firearm-year/",
+     "kind": "statistics",
+     "note": "The figures hold: 'Twenty-one million background checks were conducted for the sale of a firearm' and 'NSSF estimates that 8.4 million people bought a firearm for the first time in 2020.' The article does not say the estimate came from retailer data, or name any method, so that phrase is removed."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "NSSF, January 13, 2025: about 8.4 million first-time owners in 2020, 5.4 million in 2021, 4.2 million in 2022 and 4.3 million in 2023. '2024's final number conservatively comes in around 3.9 million, bringing the five-year grand total to 26.2 million.' Adjusted background checks for retail sales in 2024 'settled at over 15.2 million.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Fox News Voter Analysis (published November 6, 2024, updated November 13, 2024): 'As he did in 2020, Trump had an advantage among military households (+13 points) and gun owner households (+26 points).'"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The FEC API for C00053553 (NRA Political Victory Fund) gives these figures. 2016 cycle: receipts 21,591,111.40 and individual_contributions 21,252,709.45. 2024 cycle: receipts 11,237,682.17 and individual_contributions 10,871,375.70. Rounded, that is $21.6M/$21.3M and $11.2M/$10.9M."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "CREW: 'The new audit, completed in July 2024, shows the NRA's total revenue from members in 2023 fell to $61.8 million,' against 'the nearly $223 million the group brought in from members a decade before in 2013,' with '(all numbers are adjusted for inflation).'"
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "Slip opinion syllabus, No. 20-843, decided June 23, 2022. The petitioners were the New York State Rifle & Pistol Association and two New York residents, Brandon Koch and Robert Nash, whose applications for unrestricted licenses were denied for failing the proper-cause requirement. The 'Held:' sentence matches the quote."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023: 'compared with just 15% of Republican gun owners' (against 41% of Republican non-owners) and 'large majorities of Democratic gun owners (73%) say that laws should be stricter.'"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "The abstract of Miller, Zhang and Azrael (Ann Intern Med, 2021 National Firearms Survey, fielded April 2021) reads: '2.9% of U.S. adults (7.5 million) became new gun owners from 1 January 2019 to 26 April 2021'; 'Approximately half of all new gun owners were female (50% in 2019 and 47% in 2020 to 2021), 20% were Black ... and 20% were Hispanic'; 'gun owners overall (63% male, 73% White).' PMC marks the article as corrected (Ann Intern Med 2024;177(8):1144, doi 10.7326/ANNALS-24-00962), but the erratum is behind a paywall and I could not see what it changed. The PMC text still carries these figures."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew 2017: '48% of gun owners in rural areas say this, compared with 34% in the suburbs and 27% in urban parts of the country' (hunting as a major reason). Protection was named by 71% each of urban and suburban owners and 62% of rural owners."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew 2017: 'Overall, 19% of all U.S. gun owners say they belong to the NRA.' Also: 'Only 9% of NRA members say the organization has too much influence over gun laws,' and 'Gun owners who are not members of the NRA are more likely than their counterparts who do belong to say the organization has too much influence over gun laws (34% say this).' So the 34% is non-member gun owners, not all non-members."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "AP-NORC, published August 25, 2023 (August 2023 Omnibus): 'Half of adults who live with guns in their household favor stricter gun control laws.' The page gives no figure for people without guns at home. The finding correctly says the comparison with Pew's 35% uses a different survey and a different question."
+    }
+   ],
+   "ties": []
+  }
+ }
+}
