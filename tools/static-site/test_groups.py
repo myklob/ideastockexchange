@@ -225,8 +225,7 @@ class ThePages(unittest.TestCase):
         self.assertNotIn('other people', text(needs))
 
     def test_the_record_note_does_not_repeat_the_comparison_under_the_title(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         short = 'Denver households with at least one vehicle'
         self.assertEqual(A.more_than(short, 'Denver households with at least one vehicle (Census). Where no source splits them, each finding names its comparison.'),
                          'Where no source splits them, each finding names its comparison.')
@@ -519,14 +518,12 @@ class TheFiler(unittest.TestCase):
         self.assertNotIn('unfit', IT.parse_extra(parks['extra']), 'one reader alone does not set a tie aside')
 
     def test_a_tie_of_the_same_rate_is_common_ground(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         self.assertTrue(A.SAME.search('MAGA Republicans approve of releasing the files at the same rate as U.S. adults.'))
         self.assertFalse(A.SAME.search('A larger share of MAGA Republicans than of U.S. adults favor tariffs.'))
 
     def test_a_name_that_repeats_one_already_listed_is_left_out(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         for a, b in (('MAGA supporters', 'MAGA movement supporters'), ('transit-dependent riders', 'transit-dependent riders in Denver'),
                      ('child-free women', 'childfree women')):
             self.assertTrue(A.alike(a, b), (a, b))
@@ -535,8 +532,7 @@ class TheFiler(unittest.TestCase):
             self.assertFalse(A.alike(a, b), (a, b))
 
     def test_the_measured_line_compares_the_group_with_whom_the_tie_does(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         men, parents = {'comparison_group': 'men 50 and older without children'}, {'comparison_group': 'parents 50 and older'}
         self.assertIs(A.measured_by_tie('A larger share of women 50 and older without children than of parents 50 and older say they worry about care.',
                                         [men, parents]), parents)
@@ -545,8 +541,7 @@ class TheFiler(unittest.TestCase):
         self.assertIs(A.measured_by_tie('Women without children mostly live alone.', [men, parents]), men, 'with no comparison named, the first stands')
 
     def test_a_reading_names_its_comparison_once_and_keeps_its_caveats_without_nesting(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         self.assertEqual(A.read_as('58% of Reform Jews', '37% of U.S. adults; 23% of Orthodox Jews', 'U.S. adults'),
                          '58% of Reform Jews against 37% of U.S. adults; 23% of Orthodox Jews')
         self.assertEqual(A.read_as('80% Democratic', '29% Democratic', 'Orthodox Jewish voters (small sample)'),
@@ -559,8 +554,7 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(R.strip_period('Adults born in the U.S.'), 'Adults born in the U.S.')
 
     def test_a_researcher_writing_in_the_first_person_is_reworded(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         for said, reads in (('No group speaks for them in any source I opened.', 'No group speaks for them in any source consulted.'),
                             ('I read the poll only through a news report.', 'The poll was read only through a news report.'),
                             ('The record is thin because I found no survey.', 'The record is thin because no survey was found.'),
@@ -809,8 +803,7 @@ class TheAudit(unittest.TestCase):
         return run
 
     def test_a_tie_judged_again_keeps_what_the_first_readers_said(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import collect as C
+        from groups import collect as C
         d = tempfile.mkdtemp()
         try:
             out = os.path.join(d, 'audit.json')
@@ -821,8 +814,7 @@ class TheAudit(unittest.TestCase):
             self.assertEqual((got['unfit'], got['fault'], got['votes']), (True, 'circular', ['circular', 'circular', 'none']))
             self.assertEqual(got['earlier']['votes'], ['none'] * 3)
             self.assertEqual(C.tie_audit([again], out)['riders']['9'], got, 'collecting the same run again changes nothing')
-            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            import apply as A
+            from groups import apply as A
             self.assertEqual(A.unfit_mark(got), {'unfit': 'circular', 'unfit_why': 'Picked by the vote.'})
         finally:
             shutil.rmtree(d, ignore_errors=True)
@@ -835,8 +827,7 @@ class TheEdits(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
-        import apply as A
+        from groups import apply as A
         cls.A = A
         cls.dir = tempfile.mkdtemp()
         cls.content = write(os.path.join(cls.dir, 'content'), with_group=False)
@@ -897,7 +888,7 @@ class TheEdits(unittest.TestCase):
         self.assertEqual([r['refused'] for r in refused], ['the words are no longer there'], 'an edit written for words already changed is refused')
 
     def test_a_second_round_of_edits_is_kept_after_the_first_and_a_rerun_replaces_only_its_own_round(self):
-        import collect as C
+        from groups import collect as C
         def run(d, edits, ok):
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, 'journal.jsonl'), 'w') as fh:
@@ -932,7 +923,7 @@ class TheEdits(unittest.TestCase):
         self.assertEqual(len(refused), 2)
 
     def test_a_sentence_the_filing_held_back_goes_to_the_editor_once(self):
-        import collect as C
+        from groups import collect as C
         rep, out = os.path.join(self.dir, 'held.json'), os.path.join(self.dir, 'faults')
         json.dump({'riders': {'held': [{'what': 'finding', 'text': 'These riders say so.', 'why': '"These riders" points at something'}]}}, open(rep, 'w'))
         os.makedirs(out, exist_ok=True)
