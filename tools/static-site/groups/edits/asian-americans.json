@@ -400,6 +400,174 @@
    "why": "'These deportations' pointed at something the sentence did not name, so the objection was held off the page. It now names them, as the second reader's note says the quote refers to deporting immigrants convicted of a violent crime. Figures unchanged.",
    "check": "The from text matches. The sentence now names the policy the note on n12.a1 says the quote refers to, so 'such deportations' points at something named in the same sentence. The figures are unchanged, and the 18 to 29 group stays within AAPI adults as the original 'within the group' said.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "Workers born in India received 72% and workers born in China about 12% of approved H-1B petitions in fiscal year 2023. Costs or cuts on H-1B visas therefore fall mostly on Asian workers and the Asian American families and employers they join.",
+   "to": "Workers born in India received 72% and workers born in China about 12% of approved H-1B petitions in fiscal year 2023. Costs or cuts on H-1B visas therefore fall mostly on Asian workers and the Asian American families and employers they join. The H-1B figures count approved petitions by the worker's country of birth and do not compare Asian American adults with U.S. adults.",
+   "why": "Adds the plain line the fault asks for, just under the Measured line and the tie: the figure counts visa workers by country of birth, standing in for the families and employers they join, and is not a comparison of Asian American adults with U.S. adults. It matches what the Looked For section already says.",
+   "check": "The from text matches research.needs[11].reasoning exactly. The added line is the plain caveat the fault asks for, and it is the only visible line under the Measured line that an editor can reword. The words 'count visa workers' are looser than the source, which counts approved petitions by the beneficiary's country of birth, as the Measured line itself does. The corrected wording says petitions. Drives 0.58 still shows until the tie readers rule, which the fault leaves to them.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In The Asian American Foundation's STAATUS Index 2026, 77% of Asian American and Pacific Islander adults said being born in the U.S. is not important to being truly American, while 50% of U.S. adults said it is important.",
+   "to": "In The Asian American Foundation's STAATUS Index 2026, 77% of Asian American and Pacific Islander adults said being born in the U.S. is not at all or not very important to being truly American, against 50% of U.S. adults, while the other 50% of U.S. adults said it is important.",
+   "why": "Both groups are now counted on the same answer, which matches the Measured line under the belonging need (the same source's same-option reading in research.needs[1].evidence[1]). It also says that the other half of U.S. adults said birth is important, so the same 50% is no longer given as two opposite answers.",
+   "check": "The from text matches exactly. The second reader's notes on the same STAATUS source (n1.e1, n1.a0) confirm the same-option reading: not important, 77% of AAPIs against 50% of U.S. adults; important, 23% against 50%. So 'the other 50% of U.S. adults said it is important' is supported. Both groups are now counted on one answer, which removes the self-contradiction with the Measured line. No number changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Asian adults born abroad are less likely than those born in the United States to lean Democratic.",
+   "to": "Asian American, Native Hawaiian and Pacific Islander adults born abroad are less likely than those born in the United States to lean Democratic.",
+   "why": "Names the population the poll actually covers, as the page promises to do wherever a figure includes Native Hawaiians and Pacific Islanders.",
+   "check": "The from text matches exactly. The sp4 quote ('AAPI adults who were born outside the United States ... less likely to lean Democratic') covers Asian American, Native Hawaiian and Pacific Islander adults, so the headline now names the population the source measures. The finding is kept, as the fault asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "Census Bureau survey data show 59% of non-Hispanic Asian citizens reported voting in 2020, up from 49% in 2016, while 67% of all citizens 18 and older voted.",
+   "to": "Census Bureau survey data show 59% of non-Hispanic Asian citizens reported voting in 2020, up from 49% in 2016, the largest increase of any racial or ethnic group in the Census Bureau's figures, while 67% of all citizens 18 and older voted.",
+   "why": "Puts the source's own statement ('The largest increase was for non-Hispanic Asians') under the headline, so the line beneath it now supports 'the largest increase of any racial or ethnic group'.",
+   "check": "The from text matches exactly. The r0 quote and the second reader's note confirm 'The largest increase was for non-Hispanic Asians (Figure 2)'. The finding now carries the support for the headline's claim and limits it to the Census Bureau's figures. All numbers are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "67% of Asian American, Native Hawaiian and Pacific Islander adults say Donald Trump has gone too far",
+   "to": "Say Donald Trump has gone too far in deporting immigrants living in the U.S. illegally: 67% of Asian American, Native Hawaiian and Pacific Islander adults",
+   "why": "The answer now comes before both figures, so the line reads 'Say Donald Trump has gone too far in deporting immigrants living in the U.S. illegally: 67% of Asian American, Native Hawaiian and Pacific Islander adults against 49% of U.S. adults'. That matches the page's other lines and can no longer be read as 'gone too far against 49% of U.S. adults'. The answer is written into the reading itself because the filer will not move a shared answer to the front when the population's name contains commas.",
+   "check": "The from text matches exactly. The filer's shared_answer() returns nothing when the group's reading contains a comma, so the answer cannot be moved to the front automatically, as the editor says. With the comparison reading still '49%' and the comparison group 'U.S. adults', read_as gives 'Say Donald Trump has gone too far in deporting immigrants living in the U.S. illegally: 67% of Asian American, Native Hawaiian and Pacific Islander adults against 49% of U.S. adults'. That removes the 'gone too far against 49%' misreading. The quote and the n2.e0 note support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "AAPI Republicans, 64% of whom said in 2025 that Trump's deportation policies were about right.",
+   "to": "Asian American, Native Hawaiian and Pacific Islander Republicans, 64% of whom said in September 2025 that Donald Trump's deportation policies as a whole were about right.",
+   "why": "Spells out the population as the rest of the page does. It also makes clear that the 64% answered a question about Trump's deportation policies as a whole, not about people who have lived in the U.S. for more than a decade. September 2025 is the poll date the argument's finding states.",
+   "check": "The from text matches exactly. It spells out AAPI as the rest of the page does and makes plain that the 64% answered a general question on Trump's deportations, not one about long-settled immigrants, which fixes the fault. The 64% is kept as the research gives it. September 2025 is the date of the poll that the argument's finding names, and n2.a0 places the party breakdown in that same report.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[3].evidence.finding",
+   "action": "reword",
+   "from": "In an AAPI Data/AP-NORC poll in March 2025, 21% of Asian American, Native Hawaiian and Pacific Islander adults said climate change had already had a major impact on their health and 53% expected it to, a larger share than among U.S. adults in an AP-NORC poll that the March 2025 poll's report cites without giving a figure.",
+   "to": "In an AAPI Data/AP-NORC poll in March 2025, 21% of Asian American, Native Hawaiian and Pacific Islander adults said climate change had already had a major impact on their health and 53% expected it to. The report on the March 2025 poll says a larger share of Asian American, Native Hawaiian and Pacific Islander adults than of U.S. adults in another AP-NORC poll said climate change has had or will have a major impact on their lives or health, but gives no figure for U.S. adults.",
+   "why": "Splits the tangled clause into two plain sentences. It keeps the comparison the source makes, in the source's own measure ('lives or health'), and says plainly that the source gives no U.S. figure.",
+   "check": "The from text matches exactly. The a3 note confirms 21% and 53% on health, and that the report says AAPI adults are more likely to say climate change has had or will have a major impact on their lives or health than the general population in a linked poll, with no figure given. The tangled clause becomes two plain sentences in the source's own measure, and the comparison is kept as the second reader asked.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults in an AP-NORC poll cited by the report on the March 2025 AAPI Data/AP-NORC poll, a smaller share of whom said climate change has had or will have a major impact on their lives or health.",
+   "to": "U.S. adults, a smaller share of whom said climate change has had or will have a major impact on their lives or health.",
+   "why": "Shortens the knotted line. The poll it comes from is now named in the finding above it.",
+   "check": "The from text matches exactly. The knotted poll reference now sits in the finding above, so this shorter line drops nothing a reader loses. Its wording is the one the fault proposed, and the measure is the source's own ('lives or health').",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[3].premise",
+   "action": "reword",
+   "from": "Climate change is a direct threat to a person's own health and life.",
+   "to": "Climate change harms people's own health.",
+   "why": "Narrows the premise to what the poll asked about (a major impact on their own health) and drops the overstatement 'direct threat' to 'health and life'.",
+   "check": "The from text matches exactly. The premise is narrowed from 'a direct threat to ... health and life' to harm to health, which is what the evidence measures (a major impact on their health). That removes the overstatement the second reader confirmed. It stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "U.S. policy in a war abroad should make humanitarian aid to civilians a priority.",
+   "to": "U.S. humanitarian aid to Palestinians should be a priority.",
+   "why": "Narrows the premise to the one question asked, on U.S. humanitarian aid to Palestinians, instead of any war abroad and all civilians. It still belongs in the section, because the group weighs it more than U.S. adults (65% against 45%). It is a claim, not the need's tie, which is a statement about poll shares.",
+   "check": "The from text matches exactly. The premise is narrowed to the one question asked (n10.e0 and a1: humanitarian aid to Palestinians), so it no longer covers any war abroad. The group weighs it more than U.S. adults (65% against 45%), so it still fits the section, and it parallels argument 0 against need 1's tie. The tie is a statement about poll shares, not this claim, so the argument does not only repeat it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults from the same survey or a matched general-population poll; where a source gives no all-adult figure, White, Black and Hispanic adults.",
+   "to": "Most figures on this page compare the group with U.S. adults, either in the same survey or in a separate poll asking the same question, or, where a source gives no all-adult figure, with White, Black and Hispanic adults. Any other comparison is named on its line.",
+   "why": "The note no longer claims that every figure is compared with U.S. adults or with White, Black and Hispanic adults. The H-1B, citywide, all-citizens and within-group lines compare with others, and the note now says those lines name their comparison. Because the text opens with 'Most figures', the filer keeps it as written and adds no 'Figures on this page compare the group with' in front.",
+   "check": "The from text matches exactly. Because the text opens with 'Most', more_than() in apply.py adds no 'Figures on this page compare the group with' prefix, as the editor says. The aim is right, but the clause after the semicolon ('where a source gives no all-adult figure, the comparison is with White, Black and Hispanic adults') reads as a rule for every such source. It does not hold for the H-1B, Census and split lines, which also lack an all-adult figure. The corrected wording keeps that clause under 'Most'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "53% of Asian adults who have heard of it",
+   "to": "53% of Asian adults who have heard of it say affirmative action is a good thing",
+   "why": "Both readings now carry the answer they count, so the line reads 'Say affirmative action is a good thing: 53% of Asian adults who have heard of it against 36% of U.S. adults who have heard of it'. Affirmative action is named before 'it', and the reader is told which answer the figures count.",
+   "check": "The from text matches exactly. Together with edit 12, shared_answer() finds the common ending 'say affirmative action is a good thing' (there are no commas, and '36%' is a bare share). read_as then gives 'Say affirmative action is a good thing: 53% of Asian adults who have heard of it against 36% of U.S. adults who have heard of it'. Affirmative action is now named before 'it', and the answer counted is stated. The quote supports it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "36%",
+   "to": "36% say affirmative action is a good thing",
+   "why": "The other half of the same fix: with the same answer at the end of both readings, the line states that answer once, at the front.",
+   "check": "The from text '36%' matches research.needs[6].evidence[0].comparison_reading. This is the other half of the edit 11 fix. The quote supports it ('36% saying it is a good thing'), and the comparison group is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No organisation speaks for all Asian Americans. Civil rights groups such as Asian Americans Advancing Justice-AAJC and anti-hate groups such as Stop AAPI Hate advocate for Asian Americans on civil rights and against anti-Asian hate.",
+   "to": "No organisation speaks for all Asian Americans.",
+   "why": "Removes the second sentence, which repeated the organisations and roles already named in How they are organised and added nothing.",
+   "check": "The from text matches exactly. The second sentence repeats the organisations and roles that How they are organised already names, and the fault offers keeping only the first sentence as a fix. Nothing true and new is lost.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -423,6 +591,16 @@
    "fault_id": 19,
    "reason": "Dropping the three Conclusions rows ends the repeats there, and the deportation argument now rests on a different checked finding. The humanitarian aid argument still uses the same 65% against 45% finding as the Middle East need's tie, because the research has no other finding on aid to civilians in a war.",
    "round": 1
+  },
+  {
+   "fault_id": 0,
+   "reason": "Part of this fault is fixed: the reasoning now says plainly that the H-1B figures count visa workers by country of birth and do not compare Asian American adults with U.S. adults. The rest cannot be fixed by rewording. Drives 0.58 comes from the tie readers' verdict on a tie that compares countries of birth among visa workers. No source in the research compares Asian American adults with U.S. adults on H-1B visas, so no truthful tie with that comparison can be written. The tie needs to go back to the tie readers (audit.js) for a ruling on whether it shows the need moves this group more than others.",
+   "round": 2
+  },
+  {
+   "fault_id": 24,
+   "reason": "The sentence quoted ('That most Asian American eligible voters are naturalized is a profile of the group, like an age profile offered for a pension need, ...') is not in this group's research or verdicts. It is the first tie reader's 'why' for need 3 under asian-americans in tools/static-site/groups/audit.json, so no research or verdicts path reaches it. Suggested replacement for that entry: 'That most Asian American eligible voters are naturalized citizens describes who the group is; it does not show that family-sponsored visas matter more to them than to other Americans.'",
+   "round": 2
   }
  ]
 }

@@ -509,6 +509,368 @@
    "why": "The sentence said this need, which it does not name, so it was held back from the page.",
    "check": "The from-text matches. The sentence now names the need in that need's own words, so it no longer points at 'this need'. The 1.8 million figure and the BLS source are kept, the point's reasoning is unchanged, and the filer's checks pass the sentence.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "284,101 unionized workers on strike",
+   "to": "In 2025 strikes and lockouts over any demand, 284,101 unionized workers",
+   "why": "The Labor Action Tracker figure counts workers in 2025 strikes and lockouts over any demand, not strikers for pay. The line now says so, so it no longer reads as a count of strikes for pay.",
+   "check": "The from text matches. The second reader's note gives 284,101 unionized workers in 303 work stoppages (298 strikes and 5 lockouts), over all demands. A trial render gives 'In 2025 strikes and lockouts over any demand, 284,101 unionized workers against 5,577 nonunion workers', which fixes the 'on strike for pay' misreading.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[1].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "5,577 nonunionized workers on strike",
+   "to": "5,577 nonunion workers",
+   "why": "'Nonunionized' was a third name for the comparison group, which is 'nonunion workers' everywhere else. The line now reads: 'In 2025 strikes and lockouts over any demand, 284,101 unionized workers against 5,577 nonunion workers.'",
+   "check": "The from text matches. Table 6 says '5,577 nonunion workers', and the comparison group is now called by the page's one name. The line still names its population.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[1].evidence[0].finding",
+   "action": "reword",
+   "from": "In 2025, the Labor Action Tracker counted about 284,100 unionized workers on strike against about 5,600 nonunionized workers, and increased pay was the most common demand, raised in 195 of 303 work stoppages.",
+   "to": "In 2025, the Labor Action Tracker counted about 284,100 unionized workers in strikes and lockouts against about 5,600 nonunion workers, and increased pay was the most common demand, raised in 195 of 303 work stoppages.",
+   "why": "The finding had the same two mistakes. The second reader notes that the counts cover 298 strikes and five lockouts, not only strikers, and 'nonunionized' was a third name for the comparison group.",
+   "check": "The from text matches. The finding had the same two faults as the Measured line, and the new words follow the second reader's note: workers in strikes and lockouts, called nonunion. No number changed, and the sentence passes the standalone check.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2,
+    18
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Hard counts come from the Bureau of Labor Statistics and from vote records: AP VoteCast, exit polls and contract ratification tallies. Survey evidence on what members themselves think is thin. Gallup's 2026 poll interviewed only about 109 union members, and no recent survey was found that compares members with nonunion workers on trade, climate, schools or AI. Several needs here therefore rest on unions' own statements. Leaders write those statements, and members do not always share them: in the Teamsters' 2024 polls most members chose Donald Trump, while most other major unions endorsed Kamala Harris.",
+   "to": "Hard counts come from the Bureau of Labor Statistics and from votes: the Fox News Voter Analysis, a survey of 2024 voters, and contract ratification tallies. Survey evidence on what members themselves think is thin. Gallup's 2026 poll interviewed only about 109 union members, and no recent survey was found that compares members with nonunion workers on trade, climate, schools or AI. Several needs here therefore rest on unions' own statements. Leaders write those statements, and members do not always share them: in 2024 nine of the ten major U.S. unions endorsed Kamala Harris, yet 41% of union members who voted chose Donald Trump.",
+   "why": "The old example set Teamsters members against other unions' leaders, and the Teamsters' own board endorsed no one. The new one shows members parting from their unions' endorsements. The second reader's checked sources give the numbers: the Teamsters were the only one of the ten major unions not to endorse Harris, and 41% of union-member voters chose Trump in the Fox News Voter Analysis. The sentence now names the vote survey the page actually cites, not AP VoteCast and exit polls, which no figure on the page uses.",
+   "check": "The from text matches. The new example sets members against their unions' endorsements, which is the point the sentence makes. 'Nine of the ten' follows directly from the confirmed CBS quote ('the only one of the nation's major 10 unions not to endorse'). '41% of union members who voted' follows the second reader's note on n5.a0. The vote survey is now named as the page cites it, and the exit polls no figure on the page uses are gone. This fixes faults 2 and 18.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[1].evidence.source_title",
+   "action": "reword",
+   "from": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+   "to": "Fox News Voter Analysis 2024",
+   "why": "The publisher already reads 'Fox News, Associated Press and NORC', so the citation named the Associated Press and NORC twice.",
+   "check": "The from text matches. The publisher already reads 'Fox News, Associated Press and NORC', and source_of joins the publisher to the title, so the old title named the AP and NORC twice. This is exactly the fix fault 18 asks for.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.record[0].evidence.source_title",
+   "action": "reword",
+   "from": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+   "to": "Fox News Voter Analysis 2024",
+   "why": "Same repeated citation, on the What They Did row: the publisher already names the Associated Press and NORC.",
+   "check": "The from text matches. It is the same doubled citation, on the What They Did row, which the fault quotes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[6].evidence[1].source_title",
+   "action": "reword",
+   "from": "Fox News Voter Analysis 2024 (with the Associated Press and NORC)",
+   "to": "Fox News Voter Analysis 2024",
+   "why": "Same repeated citation, on the trade tie's finding, whose publisher already names the Associated Press and NORC.",
+   "check": "The from text matches. It is the same source title with the same publisher, so the citation under the trade tie's finding doubled the AP and NORC the same way. The against item under need 5 has no publisher field, so it does not double, and leaving it alone is right.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Members' votes differ from their unions' endorsements: most Teamsters polled favored Donald Trump, and 41% of all union members voted for him, while most major unions backed Kamala Harris.",
+   "to": "Teamsters members split over whom their union should endorse for president in 2024, with almost 60% of those polled preferring Donald Trump and 34% Kamala Harris.",
+   "why": "The row's source (NBC) shows only the Teamsters member poll, so nothing under it backs the 41%. The Teamsters made no endorsement, so their members' answers do not differ from 'their unions' endorsements'. The narrower wording is the division the source shows: almost 60% against 34% among rank-and-file Teamsters. The 41% vote against the unions' endorsements now sits in Who They Are, and with its source under What They Did.",
+   "check": "Narrowing the row to the Teamsters members' split is right. The row's NBC source backs only the poll, and the Teamsters made no endorsement for members to differ from. The 41% point moves to Who They Are. The problem is the words: 'about a third' restates the source's 34% in a different form, and the rules require keeping numbers exactly. The corrected words use the source's own figures and pass the standalone check.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "In the Teamsters' 2024 electronic poll, almost 60% of rank-and-file members preferred to endorse Donald Trump and 34% Kamala Harris, while the AFL-CIO and the UAW endorsed Harris.",
+   "to": "In the Teamsters' 2024 electronic poll, almost 60% of rank-and-file members preferred to endorse Donald Trump and 34% Kamala Harris.",
+   "why": "The What shows it line kept setting Teamsters members against the AFL-CIO's and the UAW's endorsements, not their own union's. Narrowed to the poll the row now rests on.",
+   "check": "The from text matches. The second reader confirmed the figures, and dropping the AFL-CIO and UAW clause stops the line from setting Teamsters members against other unions' endorsements, as fault 3 objected. What remains is exactly what the narrowed row rests on.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3,
+    4
+   ],
+   "path": "research.splits[1]",
+   "action": "drop",
+   "from": "Union leaderships split in 2024: the Teamsters' leaders broke with the AFL-CIO and the other major unions by declining to endorse Kamala Harris.",
+   "to": "",
+   "why": "This is a split among union leaders. The page defines the group as members, distinct from leaders and federations, so the row is not a division inside the group. It also repeated the Teamsters example of the row below it. The board's non-endorsement stays on the page under What They Did.",
+   "check": "The drop's words match. A split among union leaderships is not a division inside a group the page defines as members, and the fault's fix allows the drop. No narrower wording would make it a split among members. The fact it carried, that the Teamsters were the only major union not to endorse, is kept in Who They Are by edit 3 and under What They Did.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[3]",
+   "action": "drop",
+   "from": "The Teamsters' leaders hold that neither major party has earned labor's automatic support.",
+   "to": "",
+   "why": "The only evidence is the Teamsters executive board's press release, so this is a leadership position, not an account the group of members tells. It also said 'party' where the source says 'candidate', and its Who rejects it line did not show its point. No narrower wording would make it a story the members tell. The board's non-endorsement stays under What They Did.",
+   "check": "The drop's words match. The only evidence is the executive board's release, so the row is a leadership position and not an account the group tells. The fault's fix allows the drop, and no narrower wording makes it the members' story. The board's non-endorsement stays under What They Did.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[1]",
+   "action": "drop",
+   "from": "The United Auto Workers union holds that free-trade deals since NAFTA sent good factory jobs out of the country.",
+   "to": "",
+   "why": "The only evidence is the UAW's own press release. Nothing shows union members or autoworkers tell this account, so the row is an organisation's position and does not belong among stories the group tells. The UAW's trade stance stays on the page in Argument 1 and in the trade need's tie.",
+   "check": "The drop's words match. The second reader found the row to be an organisation's position resting on its press release, not an account members tell. A caveat that it is the UAW's official position would still leave it outside a section of accounts the group tells, so no narrower wording fits. The UAW's trade view survives in Argument 1 and in the trade tie's findings.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many union members hold that striking, not asking, is what wins large raises.",
+   "to": "",
+   "why": "The evidence shows an outcome: the 2023 UAW strike ended in a 25% raise that 64% of voting members accepted. It does not show members saying they hold the view. The narrower 'Many UAW members hold that the 2023 strike won their raise' is not stated by any checked source either. The contract and its ratification stay under What They Did.",
+   "check": "The drop's words match. The evidence shows an outcome (a 25% raise, accepted by 64% of voting members), not members holding a view. The reviewer's narrower wording ('UAW members hold that the 2023 strike won their raise') is also not stated by any checked source. The contract and the vote stay under What They Did.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[4]",
+   "action": "drop",
+   "from": "The president of the Laborers' International Union of North America, a building trades union, holds that an energy policy should be judged by the construction jobs it creates or kills.",
+   "to": "",
+   "why": "It is one union president's yardstick for judging policy, not an account the group tells. The same point and the same source are the first row under Arguments That Carry Weight With Them. Its Who rejects it line named people who rejected the tax credits, not the yardstick.",
+   "check": "The drop's words match. The row credits one president's yardstick, repeats Argument 1's point and source, and its Who rejects it line does not show its point. The fault's fix says to mark it dropped and let the argument row carry the point.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[0].contradicts",
+   "action": "unlink",
+   "from": "5",
+   "to": "",
+   "why": "Nothing on the row explains why a 57% vote for the candidate who pledged to sign the PRO Act cuts against government workers' right to bargain, while the same vote fits the general right to bargain. The row's own source gives no reason for the cut.",
+   "check": "The unlink is valid: need 5 is on record[0].contradicts. The row as written, a 57% vote for the candidate who pledged to sign the PRO Act, does not cut against government workers' bargaining rights. The research's reason (a 2025 executive order) is not on the row. The fault's fix asks for the Cuts against to be dropped.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[1].predicts",
+   "action": "unlink",
+   "from": "6",
+   "to": "",
+   "why": "The Teamsters poll row says nothing about trade, tariffs or factory jobs, and most Teamsters are not in auto or factory work, so the trade-rules fit had no reason on the row.",
+   "check": "The unlink is valid: need 6 is on record[1].predicts. Neither the Teamsters poll row nor its source says anything about trade or factory work, so the row does not fit the trade-rules need the way the line claims.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[2].predicts",
+   "action": "unlink",
+   "from": "6",
+   "to": "",
+   "why": "The UAW ratification row (a raise and restored cost-of-living adjustments) gives no trade reason, so its fit with the trade-rules need had no basis on the row. Its fit with the pay need stays.",
+   "check": "The unlink is valid: need 6 is on record[2].predicts. The ratification row and its source cover a raise and cost-of-living adjustments, not trade rules. Its fit with the pay need (1) stays.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Voters who choose mainly by party; union members still split by party, with 57% voting for Kamala Harris and 41% for Donald Trump in 2024.",
+   "to": "Voters who choose mainly by party; the difference rests on a union president's statement, not on a survey of members.",
+   "why": "The old line described union members themselves, which worked against the row, not naming who weighs the argument less. The row's only evidence is one remark by the UAW president, and the line now says so, as Argument 1 does.",
+   "check": "The from text matches. The new line names who weighs the argument less without undercutting the row. Its caveat is true, since the only evidence is the UAW president's remark, and it matches the form Argument 1 uses. The 57/41 figures stay under Conclusions and What They Did. This is fault 8's fix.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "Automation or AI limits appearing among the most common strike demands in the Labor Action Tracker's annual reports.",
+   "to": "A survey that shows union members backing binding limits on automation and artificial intelligence at a clearly higher rate than nonunion workers.",
+   "why": "Nearly all strikers are union members, so strike demands cannot compare union members with nonunion workers, the comparison the tie makes. The page rejects the same reasoning for the pay need. The new test compares the two groups, in the form the right-to-work need already uses.",
+   "check": "The from text matches. The new test compares union members with nonunion workers, which strike demands cannot do. It is the fault's own suggested wording with 'AI' spelled out.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "88% take-up",
+   "to": "Take-up: 88% of union members",
+   "why": "The line named only the comparison group's figure. It now reads 'Take-up: 88% of union members against 89% of nonunion workers in state and local government'.",
+   "check": "The from text matches. A trial render gives 'Take-up: 88% of union members against 89% of nonunion workers in state and local government', which is the wording fault 15's reviewer and second reader asked for. The need and tie already use 'union members' for this BLS figure, and the number is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "89% take-up",
+   "to": "89%",
+   "why": "The measure is now stated once, at the front of the line, and a bare share is set beside the comparison group's name, so the line reads as the fault's fix gives it.",
+   "check": "The from text matches. Once the group figure leads with the measure, the bare share is rendered as '89% of nonunion workers in state and local government' (trial render), so the line reads correctly.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "About 5% of nonunion workers work in education, training and library jobs",
+   "to": "About 5% work in education, training and library jobs",
+   "why": "Both figures were typed as full clauses, so the measure came out twice and the line was ungrammatical. With the comparison typed as a share and the same answer, the line reads 'Work in education, training and library jobs: about 21% of union members against about 5% of nonunion workers'.",
+   "check": "The from text matches. A trial render gives 'Work in education, training and library jobs: about 21% of union members against about 5% of nonunion workers', which fixes the garbled doubled measure. No number changed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "verdicts.items[18].comparison_reading",
+   "action": "reword",
+   "from": "About 11% of nonunion workers work in the public sector",
+   "to": "About 11% work in the public sector",
+   "why": "Same garbled shape on the public-sector line, which shows the second reader's corrected readings. It now reads 'Work in the public sector: about 50% of union members against about 11% of nonunion workers'.",
+   "check": "The path is verdicts.items[18], which is n5.e0, a corrected item, so it can be reworded, and its from text matches. A trial render gives 'Work in the public sector: about 50% of union members against about 11% of nonunion workers', which is the fault 16 fix for the public-sector line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "73% take-up; 69% enrolled",
+   "to": "Take-up: 73% of union members",
+   "why": "The two health lines gave their measures in opposite orders, under different words, in a run of semicolons. Each line now gives one pair, take-up, which is the measure the tie names (enrolling in coverage the employer offers), and both union members and the comparison group are named. The enrolled shares stay in the finding.",
+   "check": "The from text matches. The line keeps the take-up pair, which is the measure the tie names (enrolling in coverage the employer offers). The enrolled pair stays in the finding. The trial render gives 'Take-up: 73% of union members against 77% of nonunion workers in state and local government', with the same order and words as the retirement and private-industry lines. The renderer cannot show two labelled pairs cleanly.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "77% take-up; 65% enrolled",
+   "to": "77%",
+   "why": "The line now reads 'Take-up: 73% of union members against 77% of nonunion workers in state and local government', the same form as the retirement line.",
+   "check": "The from text matches. A bare 77% is rendered as a share of the named comparison group, which completes the line edit 23 describes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "reword",
+   "from": "Share of those offered an employer medical plan who enroll (take-up), and share of all workers enrolled in one",
+   "to": "Share of those offered an employer medical plan who enroll (take-up)",
+   "why": "The measure note now covers only the one pair the line shows, in the same words as the private-industry line.",
+   "check": "The from text matches. The measure note now covers only the one pair the line shows, in the same words as the private-industry note (edit 28).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "76% enrolled; 82% take-up",
+   "to": "Take-up: 82% of union members in private industry",
+   "why": "The fix asks for the private-industry line in the same order and words as the state and local one. It now reads 'Take-up: 82% of union members in private industry against 63% of nonunion private-industry workers'. The enrolled shares stay in the finding.",
+   "check": "The from text matches. A trial render gives 'Take-up: 82% of union members in private industry against 63% of nonunion private-industry workers'. The order and words now match the state and local line, as fault 20 asks, and the number is unchanged. The enrolled shares stay in the finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "44% enrolled; 63% take-up",
+   "to": "63%",
+   "why": "The measure is stated once, at the front, and the comparison group is named beside its share.",
+   "check": "The from text matches. A bare 63% is rendered with the comparison group named, which completes edit 26's line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].evidence[0].question",
+   "action": "reword",
+   "from": "Share of workers participating in employer medical plans, and share of those offered a plan who enroll (take-up)",
+   "to": "Share of those offered an employer medical plan who enroll (take-up)",
+   "why": "This line said 'participating' where the other said 'enrolled' for the same thing. Both measure notes now use the same words for the one pair each line shows.",
+   "check": "The from text matches. It removes the 'participating' versus 'enrolled' mismatch fault 20 names, and the note now covers only the pair the line shows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[10].reasoning",
+   "action": "reword",
+   "from": "In 2025, union contracts covered 1.8 million workers who were not members, about one in nine of those unions represent. The Teamsters named Donald Trump's refusal to commit to vetoing a national right-to-work law as one reason for not endorsing him in 2024.",
+   "to": "In 2025, union contracts covered 1.8 million workers who were not members, about one in nine of the workers unions represent. The Teamsters named Donald Trump's refusal to commit to vetoing a national right-to-work law as one reason for not endorsing him in 2024.",
+   "why": "'Those unions represent' reads as a garbled noun phrase. The missing noun now says what the one in nine is a share of (1.8 million of about 16.5 million represented workers).",
+   "check": "The from text matches. Adding 'the workers' fixes the garbled noun phrase, as fault 23 asks. The fraction holds: 1.82 million of about 16.5 million represented workers, per the second reader's note on n10.e0.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -522,6 +884,11 @@
    "fault_id": 15,
    "reason": "The research now uses one name for each comparison group and spells nonunion one way. One part could not be fixed: the line under the title ('Workers not in a union ... non-union households') comes from the group's wave entry, not the research, so its wording and its 'non-union' spelling have to change there.",
    "round": 1
+  },
+  {
+   "fault_id": 22,
+   "reason": "The words 'which is like offering an age profile for a pension need' are not in the research or in the second reader's verdicts. They are the tie audit's recorded reason why the teaching tie and the government-bargaining tie do not show their needs, and that record is kept apart from the group's file, so no edit to the group's file can reach them. The audit's first reason for each of those two needs has to be reworded where it is kept, for example: 'The tie only says where union members work, which does not show that school funding (or bargaining rights) matters more to them than to other workers.'",
+   "round": 2
   }
  ]
 }

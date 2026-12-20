@@ -57,10 +57,23 @@ SAME = re.compile(r"\b(?:about|roughly|nearly|almost) (?:the same|as (?:many|muc
 FAULTS = ('backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional', 'circular')
 
 
+# the readers' instructions give "an age profile offered for a pension need" as an example of a tie about something
+# else, and a reader sometimes repeats it; on the page that reads as if the group's need were a pension
+ECHO = re.compile(r'pension need|age-for-pension', re.I)
+ECHO_CLAUSE = re.compile(r',? (?:which is |much )?like (?:offering )?an age profile (?:offered )?for a pension need')
+
+
+def first_why(v):
+    """The reason unfit_mark gave until December 2026: the first reader's who named the fault."""
+    return next((w for f, w in zip(v.get('votes') or [], v.get('why') or []) if f == v.get('fault') and clean(w)), '')
+
+
 def unfit_mark(v):
-    """The marks an audited tie leaves on its need's row: the fault most readers named and the first reason given for it."""
+    """The marks an audited tie leaves on its need's row: the fault most readers named and a reason given for it, the
+    first that does not repeat the readers' own instructions, or else the first with that example taken out."""
     if not v or not v.get('unfit') or v.get('fault') not in FAULTS: return {}
-    why = next((w for f, w in zip(v.get('votes') or [], v.get('why') or []) if f == v['fault'] and clean(w)), '')
+    whys = [w for f, w in zip(v.get('votes') or [], v.get('why') or []) if f == v['fault'] and clean(w)]
+    why = next((w for w in whys if not ECHO.search(w)), ECHO_CLAUSE.sub('', whys[0]) if whys else '')
     return {'unfit': v['fault'], 'unfit_why': cap(why)}
 RUNGS = ('physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor')
 GOOD = ('confirmed', 'corrected')
@@ -523,7 +536,11 @@ def mark_filed(tables, key, found, audit):
         for e in tables.edges:
             if e.get('page') == key and e.get('section') == 'group_need' and text_of.get(e.get('claim')) == want:
                 x = IT.parse_extra(e.get('extra'))
-                if x.get('unfit'): continue
+                if x.get('unfit'):
+                    # a reason marked by the earlier rule, word for word, takes the reason the rule gives now
+                    if clean(x.get('unfit_why')).replace('%7C', '|') == cap(first_why(v)) != mark['unfit_why']:
+                        x['unfit_why'] = cell(mark['unfit_why']); e['extra'] = IT.fmt_extra(x); n += 1
+                    continue
                 x.update({k: cell(v) for k, v in mark.items()})
                 e['extra'] = IT.fmt_extra(x); n += 1
     return n

@@ -885,6 +885,23 @@ class TheAudit(unittest.TestCase):
                 fh.write(json.dumps({'type': 'result', 'key': 'k%d' % r, 'result': {'verdicts': [{'key': 'riders', 'need_id': 9, 'fault': fault, 'why': why}]}}) + '\n')
         return run
 
+    def test_a_reason_that_repeats_the_readers_instructions_gives_way(self):
+        import types
+        from groups import apply as A
+        echo = 'A share in public jobs is a profile, like an age profile offered for a pension need, and shows nothing.'
+        v = {'unfit': True, 'fault': 'elsewhere', 'votes': ['elsewhere', 'elsewhere', 'none'],
+             'why': [echo, 'A share in public jobs shows nothing about bargaining.', 'It bears on it.']}
+        self.assertEqual(A.unfit_mark(v)['unfit_why'], 'A share in public jobs shows nothing about bargaining.')
+        alone = dict(v, why=[echo, echo, ''])
+        self.assertEqual(A.unfit_mark(alone)['unfit_why'], 'A share in public jobs is a profile, and shows nothing.',
+                         'where every reason repeats the example, the example is taken out')
+        tables = types.SimpleNamespace(pages=[{'key': 'n0', 'text': 'Members need bargaining rights.'}], edges=[
+            {'page': 'g', 'section': 'group_need', 'claim': 'n0', 'extra': IT.fmt_extra({'unfit': 'elsewhere', 'unfit_why': A.cell(A.cap(echo))})}])
+        found = {'research': {'needs': [{'need': 'Members need bargaining rights.'}]}}
+        self.assertEqual(A.mark_filed(tables, 'g', found, {'0': v}), 1)
+        self.assertEqual(IT.parse_extra(tables.edges[0]['extra'])['unfit_why'], 'A share in public jobs shows nothing about bargaining.')
+        self.assertEqual(A.mark_filed(tables, 'g', found, {'0': v}), 0, 'a reason anyone has written since is left alone')
+
     def test_a_tie_judged_again_keeps_what_the_first_readers_said(self):
         from groups import collect as C
         d = tempfile.mkdtemp()
