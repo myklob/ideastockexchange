@@ -111,7 +111,9 @@ def more_than(short, how):
     first sentence is left out when it only names the group the title line names (readers found it repeated there,
     as a fragment, on every page), and a first sentence that names more is made a sentence of its own."""
     if not how or how == short: return ''
-    m = re.match(r'(.*?[a-z0-9)%]\.)\s+(?=[A-Z])', how)
+    # a sentence ends at a full stop after a small letter, a figure or a name in capitals ("LGBTQ."), never inside
+    # "U.S."
+    m = re.match(r'(.*?(?:[a-z0-9)%]|[A-Z]{2,})\.)\s+(?=[A-Z])', how)
     first, rest = (m.group(1), how[m.end():]) if m else (how, '')
     hedge = {'where', 'source', 'sources', 'allows', 'allow', 'it', 'them', 'gives', 'give', 'reports', 'splits', 'split', 'otherwise'}
     words = lambda t: set(re.findall(r"[a-z0-9]+", (t or '').lower())) - FILLER - hedge
@@ -223,6 +225,7 @@ def read_as_first(gr, cr, cg):
 ABOUT = r'(?:(?:about|around|nearly|roughly|almost|approximately|over|under|just|only|more than|less than|fewer than|at least) )?'
 FIGURE = re.compile(rf'^{ABOUT}[$]?\d', re.I)
 SHARE = re.compile(rf'^{ABOUT}\d[\d,.]*(%| percent| in \d+| out of \d+)$', re.I)
+FRACTION = re.compile(rf'^{ABOUT}(?:half|(?:a|one|two)[- ]thirds?|(?:a|one|three)[- ]quarters?|(?:a|one|two|three|four)[- ]fifths?)$', re.I)
 SHARE_NOTE = re.compile(rf'^({ABOUT}\d[\d,.]*(?:%| percent))( \([^()]*\))$', re.I)
 # a word that names who is counted, not what they answered, so two readings ending in it share no answer
 WHO_WORDS = {'adults', 'people', 'voters', 'workers', 'members', 'owners', 'parents', 'women', 'men', 'households',
@@ -273,7 +276,9 @@ def read_as(gr, cr, cg):
         # share it is before the note, as the group's figure keeps its own note in brackets
         b = SHARE_NOTE.match(t)
         if b and not named(t): return f'{b.group(1)} of {lower_lead(flat(cg))}{b.group(2)}'
-        return t if named(t) else f'{flat(t)} ({flat(cg)})'
+        # a share in words ("about two-thirds") is a share of the comparison group, as a share in figures is
+        if FRACTION.match(t): return f'{t} of {lower_lead(flat(cg))}'
+        return t if named(t) else f'{flat(t)} ({lower_lead(flat(cg))})'
     both = shared_answer(gr, cr) if who else None
     if both:
         said, mine, other = both

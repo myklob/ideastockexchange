@@ -593,6 +593,14 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(A.read_as('81% (61% same, 20% more)', '86% (67% same, 19% more)', 'U.S. adults'),
                          '81% (61% same, 20% more) against 86% of U.S. adults (67% same, 19% more)',
                          'a share with a note names whose share it is before the note, as the group\'s figure does')
+        self.assertEqual(A.read_as('79%', 'about two-thirds', 'U.S.-born adults'), '79% against about two-thirds of U.S.-born adults',
+                         'a share in words is a share of the comparison group, as a share in figures is')
+        self.assertEqual(A.read_as('$10,400', '$396,200', 'Homeowner families'), '$10,400 against $396,200 (homeowner families)',
+                         'a common word in brackets starts lower case')
+        self.assertEqual(A.more_than('U.S. adults who are not LGBTQ, or, where a source gives no figure for them, the group named beside each figure', 'Figures on this page compare the group with U.S. adults who are not LGBTQ. '
+                                     'Where a source reports only all U.S. adults, the comparison is all U.S. adults.'),
+                         'Where a source reports only all U.S. adults, the comparison is all U.S. adults.',
+                         'a sentence ending in a name in capitals ends there, and "U.S." ends none')
         self.assertEqual(A.read_as('56%', 'about 40% (16 points lower)', 'Religiously affiliated adults'),
                          '56% against about 40% of religiously affiliated adults (16 points lower)')
         self.assertEqual(A.read_as('284,101 unionized workers on strike', '5,577 nonunionized workers on strike', 'Nonunion workers'),

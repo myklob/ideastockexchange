@@ -5485,7 +5485,8 @@ COMMON_WORDS = (r'All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households
                 r'Over|Under|Just|Only|More|Most|Fewer|Less|Some|Half|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|'
                 r'Non[\w-]*|Whether|Which|What|How|Share|Shares|Percent|Percentage|Median|Average|Every|Each|Any|'
                 r'Homeowners|Renters|Owners|Employees|Teens|Married|Unmarried|Single|Wealthy|Retired|Immigrants|Tenants|'
-                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents|Religiously')
+                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents|Religiously|'
+                r'Homeowner|Renter')
 # words that open a name of an organisation ("Gun Owners of America", "Students for Fair Admissions", "Urban
 # Institute", "Veterans Affairs") are left out, so a name keeps its capital
 COMMON_OPENER = re.compile(rf'(\(|\bagainst |\bof )({COMMON_WORDS})\b')
@@ -5542,10 +5543,14 @@ def need_cell(H, c, n):
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
         lines.append(f'Measured (typed): {esc(in_line(x["reading"]))}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
     elif n['tie']:
-        # a need with no figure typed says so, so a missing line is not read as a fault of the page
+        # a need with no figure typed says so, so a missing line is not read as a fault of the page; where findings
+        # were filed, each gives a figure for one side only (two polls that asked different questions), and they are
+        # on the page of the tie, offered or shown
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
-        lines.append('Measured: no figure sets this group against its comparison'
-                     + ('; the findings are on the page of the claim that ties this need to the group' if (ev.get('for') or ev.get('against')) else ''))
+        if ev.get('for') or ev.get('against'):
+            lines.append('Measured: no one source gives figures for both this group and its comparison; the findings are on the page of '
+                         + ('the tie offered' if n['unfit'] else 'the claim that ties this need to the group'))
+        else: lines.append('Measured: no figure sets this group against its comparison')
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
@@ -7541,7 +7546,7 @@ def _stamp(c):
     # the same words as the citation on a belief page ("revision X of DATE"), so one thing has one name
     tail = (' with changes not yet saved to it, so the scores above may differ from what that revision gives.' if p['dirty'] else
             '. Every score above is worked out from the site&rsquo;s tables as they stood in that revision, so anyone who '
-            'downloads it gets the same scores; a figure marked typed was entered from its source.')
+            'downloads it gets the same scores.') + ' A figure marked typed was entered by hand from the source named beside it.'
     return (f'<p class="consts">Built from revision <code>{esc(p["rev"])}</code>'
             + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 
