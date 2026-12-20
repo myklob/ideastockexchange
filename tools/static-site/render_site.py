@@ -5542,8 +5542,8 @@ def need_cell(H, c, n):
     elif n['tie'] and not n['unfit']:
         # a need with no figure typed says so, so a missing line is not read as a fault of the page
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
-        lines.append('Measured (typed): no figure sets the group against its comparison'
-                     + ('; the figures found are on the page of the claim below' if (ev.get('for') or ev.get('against')) else ''))
+        lines.append('Measured: no figure sets this group against its comparison'
+                     + ('; what was found is on the page of the claim it is tied by' if (ev.get('for') or ev.get('against')) else ''))
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
@@ -5618,7 +5618,8 @@ def render_group(c, gkey, title):
     meta = []
     if (g.get('also') or '').strip(): meta.append('Also called ' + esc(strip_period(g['also'])))
     if (g.get('compare') or '').strip(): meta.append('Compared with ' + esc(lower_lead(strip_period(g['compare']))))
-    if meta: o.append('<p class="meta">' + '. '.join(meta) + '.</p>')
+    # a name that ends in an abbreviation ("the U.S.") already ends the sentence
+    if meta: o.append('<p class="meta">' + ' '.join(m if m.endswith('.') else m + '.' for m in meta) + '</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for a, t in GROUP_PARTS if has[a]) + '</p>')
 
     # who they are
@@ -5662,7 +5663,7 @@ def render_group(c, gkey, title):
         o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
         o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Who weighs it less')) + '</section>')
     if has['conclusions']:
-        o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
+        o.append(H.section(GROUP_PART['conclusions'], 'Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
             # the finding above a conclusion already sets the group against its comparison; a reading that shares a
             # figure with it is the same measure said twice, and only a reading the finding gives none of adds one
@@ -5671,7 +5672,7 @@ def render_group(c, gkey, title):
             return f'<div class="src">Measured (typed): {esc(in_line(r))}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
-        o.append(two_sided(H, c, 'Most of the group accepts', 'Most of the group rejects',
+        o.append(two_sided(H, c, 'More of the group accepts than rejects', 'More of the group rejects than accepts',
                            said_table(H, acc, 'Conclusion', reading) if acc else '<p class="empty">None found.</p>',
                            said_table(H, rej, 'Conclusion', reading) if rej else '<p class="empty">None found.</p>') + '</section>')
     if has['record']:

@@ -160,9 +160,9 @@ Kinds of argument this group weighs more heavily than others do.
 
 ## Conclusions Others Do Not Share
 
-Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.
+Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way.
 
-| Most of the group accepts | Most of the group rejects |
+| More of the group accepts than rejects | More of the group rejects than accepts |
 |---|---|
 | [a conclusion that could headline a page as a claim]<br>Measured: [e.g. 70% of [group] against 35% of U.S. adults] · [source] | [a conclusion]<br>Measured: [reading] · [source] |
 

@@ -106,9 +106,11 @@ def more_than(short, how):
     if w and len(w & words(short)) >= 0.6 * len(w): first = ''
     elif not first.lower().startswith(('the comparison', 'figures', 'where', 'most', 'each', 'every')):
         first = re.sub(r'(?i)^compared with\s+', '', first)
-        # a common noun that opened the researcher's sentence is not capitalised in the middle of this one
-        first = re.sub(r'^(Women|Men|People|Adults|Households|Voters|Parents|Those|Workers|Residents)\b', lambda m: m.group(1).lower(), first)
-        first = 'Figures on this page compare the group with ' + first
+        # a common noun that opened the researcher's sentence is not capitalised in the middle of this one, and a
+        # fragment ends as a sentence
+        from render_site import lower_lead
+        first = 'Figures on this page compare the group with ' + lower_lead(first)
+        if not first.endswith(('.', '?', '!')): first += '.'
     return ' '.join(x for x in (first, rest) if x)
 
 

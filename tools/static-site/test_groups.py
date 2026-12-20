@@ -203,6 +203,9 @@ class ThePages(unittest.TestCase):
         left, right = sides.split('<div class="side disagree">')
         self.assertIn('Protected lanes make streets safer', left)
         self.assertIn('Bike lanes slow emergency vehicles', right)
+        self.assertIn('More of the group accepts than rejects', left, 'a side claims no more than a plurality shows')
+        self.assertIn('More of the group rejects than accepts', right)
+        self.assertNotIn('Most of the group', sides)
 
     def test_a_measured_line_says_what_it_answers_and_a_conclusion_repeats_no_figure(self):
         needs = text(self.page.split('id="needs"')[1].split('</section>')[0])
@@ -263,9 +266,9 @@ class ThePages(unittest.TestCase):
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
-        self.assertNotIn('Measured (typed): no figure', street)
+        self.assertNotIn('Measured: no figure', street)
         lock = next(t for t in cells if 'lock a bike' in t)
-        self.assertIn('Measured (typed): no figure sets the group against its comparison Tied to this group by:', lock,
+        self.assertIn('Measured: no figure sets this group against its comparison Tied to this group by:', lock,
                       'a need with no figure says so, and nothing is filed under its tie')
         self.assertIn('Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
 
@@ -308,6 +311,15 @@ class ThePages(unittest.TestCase):
         self.assertIn('<p class="crumb"><em><a href="../index.html">Home</a> › <a href="../groups.html">Groups</a></em></p>', self.page)
         self.assertIn('<p class="kind">Group</p><h1>Denver cyclists</h1>', self.page)
         self.assertIn('Also called bike commuters; people who ride to work. Compared with Denver adults who do not ride.', text(self.page))
+
+    def test_a_name_ending_in_an_abbreviation_ends_its_sentence_once(self):
+        was = self.c.groups['cyclists']
+        try:
+            self.c.groups['cyclists'] = dict(was, also='riders in the U.S.', compare='Workers in the U.S.')
+            meta = text(re.search(r'<p class="meta">.*?</p>', self.RS.render_group(self.c, 'cyclists', 'x')).group(0))
+        finally:
+            self.c.groups['cyclists'] = was
+        self.assertEqual(meta.strip(), 'Also called riders in the U.S. Compared with workers in the U.S.')
 
     def test_a_need_names_the_beliefs_that_list_it(self):
         row = self.page[self.page.index('href="../p/n1.html"'):]
