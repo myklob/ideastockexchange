@@ -311,7 +311,7 @@ typed-inputs and starting-values lines Rule 6 requires, and each section heading
 direction, December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
 `TestTheGuideCarriesTheExplanations` holds each section's caption paragraph to 30 words and every heading to a part of the
 guide that exists, on every kind of page;
-`sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
+`sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (199 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Argument listed on the page` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
@@ -334,11 +334,21 @@ number of rows (its names, its reader, the printer behind every page's `p/<key>.
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds
 nothing. `groups/` gives each group of people with a stake a page, `g/<key>.html` (the owner, December 2026: "a better page for
 interest groups, with an analysis of their current and likely interests across different scenarios and conflicts", sortable
-by how confidently a need belongs to the group and by how valid it is). A group is a row of `content/groups.csv` and its
+by how confidently an interest belongs to the group and by how valid it is). A group is a row of `content/groups.csv` and its
 cells are edge rows in `ise_tables.GROUP_SECTIONS`, skipped by `tables_to_specs` like topic cells, so no scorer reads them
-(`test_groups.py::test_group_rows_reach_no_scorer`). A need is an interest page, whose truth is its Validity; the claim that
-the need moves the group more than the group it is compared with is a claim page, whose truth is Drives, with the sourced
-findings beneath it; Interest score = Validity x Drives ranks the needs, and buttons re-rank by either. The home page has a Groups card and a
+(`test_groups.py::test_group_rows_reach_no_scorer`). What a group wants is an **interest**, never a "need" (the owner, December 2026: "Just because a group is motivated by
+specific interests doesn't mean they are 'needs'"), and an interest's sentence reads "<who> want <what>" on every page of
+the site; a key written when the verb was "need" keeps its address. An interest is an interest page, whose truth is its
+Validity; the claim that it motivates the group more than the group it is compared with is a claim page, whose truth is
+Drives, with the sourced findings beneath it; Interest score = Validity x Drives ranks the interests. A button that re-ranks
+them (by Drives, by Validity) is drawn only where it would change the order, and with fewer than two the Rank by line is left
+off (`RANK_JS`): while every Validity read 0.50 the Drives button gave the order already shown, and the owner reported that
+clicking did nothing. A group page's parts are Interests and Motivations, Likely Interests, If Things Change, Shared
+Interests and Interests by Conflict, then the stories, arguments, conclusions, record and divisions (`GROUP_PARTS`); under
+each conflict it names the other groups with interests filed there, in the owner's framing that groups mostly share the
+same core interests and a conflict is where distrust makes the question whose interests get met at whose cost. No interest
+is marked as opposed to another: the tables record which conflict an interest is in, not which interests cannot both be met.
+The home page has a Groups card and a
 Conflicts card in its upper half (`groups_card`, `conflicts_card`; the owner, December 2026, asked for both to be
 reachable from the main page, where only the site map on `about.html` had linked them), each ordered as its list is.
 `research.js` (one
@@ -427,7 +437,7 @@ section from `ise_tables.TOPIC_SECTIONS`, and any cell the topic has no row for 
 beneath it or left empty, never invented. A topic's `axis` column says what a positive position
 means, and is typed only for a topic people take a side on as a whole (Taxes, Immigration, a person); a subject
 nobody is for or against (History, Music) leaves it empty, and its page is a directory of sub-topics and the beliefs
-beneath, with no continuum and no position printed on its beliefs; a belief's `hook`, `question` and `ask` columns feed the invitation block; the `criterion` and
+beneath, with no continuum and no position printed on its beliefs; a belief's `hook`, `question` and `ask` columns are retired and empty (see "No page carries a paragraph written for it"); the `criterion` and
 `falsify` edge sections feed Objective Criteria and the Falsifiability Test. All of it rides along
 in the JSON, XML, SQL and SQLite exports (`topic` and `topic_row` tables), but a score still rests
 on `page` and `edge` alone. The full list, the interests, the works cited
@@ -463,6 +473,52 @@ because the contract stated a rule the corpus did not exercise, and the SQL port
 that same rule passed conformance while returning a truth starting point of 1.40. A
 deliberate rule change means `python3 conformance.py --write` and a reviewed diff.
 CI runs the whole suite before it will publish anything.
+
+### No page carries a paragraph written for it
+
+The owner's direction, December 2026, of the paragraphs that opened each group page ("How they are organized: There is no
+single body.", "Who speaks for them: No one speaks for all Black Americans."): "Delete all that stupid stuff. I don't want
+essays written for each page. I don't want it to be AI summaries. I don't want you to generate paragraphs. I want it to be a
+simple template and form that all similar pages share with no differences between any page except what rises to the top of
+a specific page based on score results. Remove all commentary, intros, outros like this from every page on the site and
+remember never to put them back. Only short explanations with links to longer explanations in templates that are the same
+for each similar instance (i.e., group)."
+
+So pages of one kind share one template and differ only in their scored entries. Gone, and never to come back: a group
+page's Who They Are (definition, how organized, who speaks for them, how well the record speaks for them) and Looked For and
+Not Found; the box of a hook, a question and an ask under a belief's heading; the typed bottom line on a scorecard, a check
+table and a work's page; the sentence of commentary after a typed logical form. The cells that held them are retired:
+`ise_tables.RETIRED` names them, and nothing read from the workbook or the CSVs or written to either carries one, whoever
+typed it and by whatever route (the Reason Outline still reads `Hook:`, `Question:`, `Ask:` and `Bottom line:`, and files
+nothing). What they held on 2026-12-22 is in `_archive/removed-page-commentary/`. `groups/research.js` no longer asks for
+them. What a page may say in sentences is its template's: one caption line a section, the same on every page of that kind,
+linking the guide. A structured field a template names (a topic's definition and scope, a linkage page's one-sentence
+bridge, an interest's measure and readings) is a cell of the form, not an essay, and stays one sentence.
+`test_render.py::TestNoPageCarriesAParagraphWrittenForIt` and `test_groups.py` hold it.
+
+### Engagement, and what the home page may show (`engagement.py`)
+
+A page's **Engagement** score is the number of entries filed on it and on every page beneath it, each counted once, plus the
+votes cast on it (the owner, December 2026: "Develop an 'engagement' score counting the # of sub-content (arguments,
+evidence, etc.)", after a five-word reason with nothing argued under it appeared on the home page: "Any page on the front
+page needs to have a high engagement score"). It measures attention and never worth, and no scorer reads it
+(`test_engagement.py::test_no_scorer_reads_it`). Every home page card takes the first pages of its own order that clear the
+bar (`render_index`'s `add`, `engaged()`): the top quarter of pages of the same kind and never fewer than `HOME_FLOOR`
+entries. A card none of whose pages clears it is left off; the full list it links stays whole. Each page shows its own score
+among its numbers, and `lists.html#engagement` explains it. Visits are not counted, because the site is static files with no
+visitor counter; counting them would take an outside service that records visits.
+
+### The label over a title opens the reasons for that kind of page
+
+The word over a page's title (Interest, Group, Linkage, and so on) is a link (`kind_label()`; the owner, December 2026: "you
+should be able to click on 'interest' to have an explanation or even see arguments why we need to focus on interests instead
+of positions", on "an 'idea stock exchange foundation' topics page" laid out like other topic pages, with its beliefs and
+their scores). `FOUNDATION` names the sub-topic of Idea Stock Exchange foundations that argues a kind of page; today that is
+Interests, not positions, for interest, driver and group pages, holding one belief with reasons both ways in the owner's
+own wording from `docs/wiki/`. A kind with no such topic yet opens the guide's account of that page. The reasons for a
+design are beliefs like any other, scored like any other, so a design that loses its argument shows it. Add a foundation by
+adding a sub-topic and its beliefs to the tables and a line to `FOUNDATION`; never write the case for a design as prose on a
+page.
 
 ### The views (`views.py`, `market.py`)
 
@@ -503,8 +559,8 @@ the second, because the owner named the repetition itself ("duplicating the same
 **Nothing is said twice at the top of a page, and nothing is printed on every page alike** (the owner, the same day:
 "Fix all these types of problems"). The trail stops at the page above, because the page is the heading under it; the
 line under the heading names neither the topic nor the page a claim is used on, which are the trail's last links, nor a
-work's kind, which is the label over its title; the box under a belief's heading holds only the hook, question and ask
-typed for it (`invitation()`), no fixed promise or "If you disagree, this page has a column for you."; the home page is
+work's kind, which is the label over its title; there is no box under a belief's heading (the hook, question and ask once typed for it are gone with every other sentence
+written for one page), no fixed promise or "If you disagree, this page has a column for you."; the home page is
 headed by the site's name, not a slogan; and a heading the owner's template names keeps his words, from his template of
 2026-03-30 where it names them: Foundational Assumptions (sides Required to Accept This Belief / Required to Reject This
 Belief), Cost-Benefit Analysis (Potential Benefits / Potential Costs), Short vs. Long-Term (Short-Term (0-2 years) /
@@ -597,8 +653,10 @@ Intake's field is `Argument listed on the page`, and the two older labels still 
 **A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
 agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
 (`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
-its answer is filed and a link that posts one (`kind_questions()`). Not filled in yet lists only the parts that kind asks
-for, and evidence, though every empty part keeps its Add link (`kind_sections()`). Where This Page Is Used carries a
+its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
+"Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
+part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
+its kind asks (`kind_sections()`). Where This Page Is Used carries a
 Respond link on each listing, for the three questions that belong to a listing and not to the claim. A test that reads
 the reasons of both kinds of page finds them with `sec_at()` in `test_render.py`;
 `TestAClaimPageAsksWhetherItIsTrue` holds the layout.
@@ -666,6 +724,18 @@ uniqueness) or a labelled constant when no such page exists yet.
   the founding workbook's process runnable (one point per listed reason,
   linkage as a ratio of counts). All three share the zoning argument tree as
   their example set; they must produce identical numbers on it.
+
+## Remaining development tasks
+
+`tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`
+(the owner, December 2026: "Lets have a list of 'remaining development tasks'", kept "so that when I have extra tokens you
+can always work on stuff"). A session with nothing else asked of it takes the first task whose `needs` is `nothing`; a task
+that needs a reader run is started only when the owner says he has tokens to spend, and one that needs the owner's answer
+is asked in plain words. A session that finishes a task deletes its line, one that starts a task sets `state` to `started`
+and rewrites `start` so the next session can pick it up, and one that finds new work adds a line where it belongs in the
+order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `start` is for the session and
+is not shown on the page. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+`test_tasks.py` holds the file and the page to this.
 
 ## Conventions
 

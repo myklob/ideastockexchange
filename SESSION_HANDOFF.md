@@ -1,5 +1,8 @@
 # Session handoff
 
+The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
+keeps what past sessions did and learned.
+
 ## Finished at the owner's request (2026-12-22): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
 
 **Where it stands.** All 32 group pages are published, and every one has had the same checks: sourced research, a

@@ -25,7 +25,6 @@ import ContributeSection from '@/features/belief-analysis/components/ContributeS
 import DefinitionsSection from '@/features/belief-analysis/components/DefinitionsSection'
 import PeopleOnRecordSection from '@/features/belief-analysis/components/PeopleOnRecordSection'
 import RelatedTopicsSection from '@/features/belief-analysis/components/RelatedTopicsSection'
-import InvitationBlock from '@/features/belief-analysis/components/InvitationBlock'
 import WhatThisPageNeedsSection from '@/features/belief-analysis/components/WhatThisPageNeedsSection'
 import { pageGaps } from '@/features/belief-analysis/lib/gaps'
 import { truthShare } from '@/core/scoring/contrast-class'
@@ -183,8 +182,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
         {/*
           Header per the canonical template (docs/BELIEF_PAGE_RULES.md):
             Belief statement, with its single Score on the heading line (the only
-            number above the arguments) → invitation block (the hook, question and ask
-            typed for the page, and nothing when none is typed; not a summary, Rule 2) →
+            number above the arguments; no sentence written for this one page, Rule 2) →
             metadata line (Dewey / Position on the topic axis / Related / Topic pages; the
             topic is in the breadcrumb) → "Beliefs this supports" → Argument Trees. The
             readout of what the numbers are made of comes after What This Page Needs Right
@@ -202,7 +200,6 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           )}
         </h1>
-        <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} />
         {/* Net Belief Score lives in What the numbers are made of, at the back,
             not here: the metadata line carries only Dewey / Position on the topic
             axis / Related / Topic pages. The position is the typed `stance`, never
@@ -393,7 +390,6 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             arguments={belief.arguments}
             totalPro={scores.totalPro}
             totalCon={scores.totalCon}
-            bottomLine={belief.bottomLine ?? null}
             scoreMover={belief.scoreMover ?? null}
             falsifiabilityItems={belief.falsifiabilityItems ?? []}
             scores={scores}

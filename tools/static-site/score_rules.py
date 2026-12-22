@@ -4,7 +4,7 @@ Every page's heading prints one number, its Score, and a click on it opens the r
 page holds, worked through with the page's own numbers (the owner's direction, December 2026: "Score, and if you click
 on it it can show the appropriate algorithm for this type of debate (different debates will have different
 algorithms)"). This file is that choice and nothing else. The rules themselves live where they always did: counting
-every reason in tally.py, counting a reason once it is argued in score_reference.py, the most valid need at stake in
+every reason in tally.py, counting a reason once it is argued in score_reference.py, the most valid interest at stake in
 score_reference.py's importance branch.
 
 A kind of debate is a kind of claim from claim_types.py for a belief or a claim, and the page's own kind for a page that
@@ -35,11 +35,11 @@ SCORE_RULES = {
                         'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '
                         'somebody argues it up or down.',
                    formula='Score = (reasons to agree + w × start) ÷ (reasons to agree + reasons to disagree + w)'),
-    'importance': dict(name='The most valid need at stake', href='method.html#importance-page',
-                       says='Each need the reason speaks to scores how valid the need is, argued on its own page, times how far the '
-                            'reason bears on it. The Score is the largest of those, not their sum: one need that matters makes a reason '
+    'importance': dict(name='The most valid interest at stake', href='method.html#importance-page',
+                       says='Each interest the reason speaks to scores how valid the interest is, argued on its own page, times how far the '
+                            'reason bears on it. The Score is the largest of those, not their sum: one interest that matters makes a reason '
                             'important, and five it barely touches do not.',
-                       formula='Score = the largest Validity × Linkage among the needs listed'),
+                       formula='Score = the largest Validity × Linkage among the interests listed'),
 }
 
 # Every kind of claim (claim_types.KINDS) and every kind of page that argues a factor of a reason, with the rule that
@@ -55,15 +55,15 @@ FACTOR_DEBATES = {
                     settles='Whether the step from the reason to the claim holds: a route from one to the other, the right scope, no '
                             'missing step, the right side. Never whether either one is true; each has its own page for that.'),
     'importance': dict(name='Importance', asks='How much does the reason matter here?',
-                       settles='The needs it bears on: how valid each need is, argued on the need&apos;s own page, and how far the '
+                       settles='The interests it bears on: how valid each interest is, argued on the interest&apos;s own page, and how far the '
                                'reason bears on it.'),
     'uniqueness': dict(name='Uniqueness', asks='Is the reason a new point?',
                        settles='Whether it rests on the same evidence, the same cause or the same route to the conclusion as another '
                                'reason on the same page.'),
     'equivalence': dict(name='Equivalence', asks='Do the two wordings say the same thing?',
                         settles='Whether the two claims are true in exactly the same cases, argued without asking whether either one is true.'),
-    'driver': dict(name='Driver', asks='Is this need really why the side holds its position?',
-                   settles='What the side does, and what predicts that it holds the position, never whether the need deserves to be honoured.'),
+    'driver': dict(name='Driver', asks='Is this interest really why the side holds its position?',
+                   settles='What the side does, and what predicts that it holds the position, never whether the interest deserves to be honored.'),
 }
 
 
@@ -80,5 +80,5 @@ def rule_for(kid):
 
 
 def kinds():
-    """Every kind of debate: the kinds of claim in claim_types' order, then the pages that argue a factor or a need."""
+    """Every kind of debate: the kinds of claim in claim_types' order, then the pages that argue a factor or an interest."""
     return list(CT.CLAIMS) + [k for k in DEBATE_RULE if k not in CT.CLAIMS]

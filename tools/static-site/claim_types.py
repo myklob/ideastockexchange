@@ -3,11 +3,11 @@
 Every claim on this site answers one of a few questions, and each kind of claim fails in its own fixed set of ways.
 A causal claim fails when nothing links the cause to the effect, when the effect would have happened anyway, when a
 third thing caused both, or when the effect moved somewhere the measure does not look. A value claim fails
-differently: it names a need nobody has, or a need that should not be honoured. This file lists the kinds and, for
+differently: it names an interest nobody has, or an interest that should not be honoured. This file lists the kinds and, for
 each, the questions a page of that kind has to answer. Each question is answered by a claim of a known kind, filed
 in a known place, so the list is the page's template, and the template recurses: a causal claim's route from cause
 to effect is a chain of smaller causal claims, whether its effect is good is a value claim, and every value claim
-rests on what people need, argued on the pages of those needs.
+rests on what people want, argued on the pages of those interests.
 
 Two kinds end the recursion. An empirical claim touches the world through what it cites: evidence.py sets where its
 page starts. An interest touches people through the mirror test on its own page. A chain of claims that reaches
@@ -16,7 +16,7 @@ neither reads 0.50 forever, which score_reference.py already enforces; this file
 Three questions are kept apart on purpose, because one sentence can pass one and fail another. Is it true? That is
 the claim's own page. Is what it describes good, and for whom? That is a value claim, argued once and inherited by
 every claim that produces the same outcome. How much does it matter here, and for what? That is the importance page
-of the row it sits on, the most valid need it bears on, Validity x Linkage. A claim can be true, bad and trivial at
+of the row it sits on, the most valid interest it bears on, Validity x Linkage. A claim can be true, bad and trivial at
 once, and a page that mixes the three counts a cost as evidence that a cause does not work.
 
 Nothing here scores. A claim's kind says which questions its page is held to; no scorer reads it, and
@@ -73,7 +73,7 @@ WHERE = {
     'uniqueness': 'the row&apos;s uniqueness page',
     'equivalence': 'an equivalence page for the two wordings',
     'interest': 'the interest&apos;s own page',
-    'bearing': 'the page that argues how far the row bears on the need',
+    'bearing': 'the page that argues how far the row bears on the interest',
     'finding': 'the cited finding&apos;s own page',
     'own': 'its own page',
 }
@@ -82,7 +82,7 @@ WHERE = {
 # factor page moves one factor of one row.
 MOVES = {'truth': 'the truth score of every page that reads it', 'link': 'the Linkage of one row',
          'imp': 'the Importance of one row', 'uniq': 'the Uniqueness of one row',
-         'interest': 'the Importance of every row that bears on the need'}
+         'interest': 'the Importance of every row that bears on the interest'}
 
 # Asked of every claim once it is a row on another page. The answers live on the row's own factor pages, which is why
 # the same claim can matter a great deal under one belief and not at all under another.
@@ -90,10 +90,10 @@ AS_A_ROW = [
     Q('bears', 'Does it bear on the claim it is filed under?', 'If [this claim] were true, it would [strengthen / weaken] [the claim above]',
       'linkage', 'linkage', 'link.relevant',
       'A true claim that does not bear on the conclusion moves nothing, and a claim filed under the wrong question moves the wrong number.'),
-    Q('matters', 'How much does it matter there, and for what?', '[This claim] bears on [what a group of people needs]',
+    Q('matters', 'How much does it matter there, and for what?', '[This claim] bears on [what a group of people wants]',
       'importance', 'importance', 'imp.interest',
-      'Importance is the most valid need the row bears on. This is where "important for trust in government" or "important for '
-      'progress" is said, each as a need someone has.'),
+      'Importance is the most valid interest the row bears on. This is where "important for trust in government" or "important for '
+      'progress" is said, each as an interest someone has.'),
     Q('new', 'Is it a new point there?', '[This claim] says something [the other row] does not',
       'uniqueness', 'uniqueness', 'uniq.duplicate',
       'A point made three ways should count about once.'),
@@ -183,10 +183,10 @@ KINDS = [
                'truth.upstream',
                'A causal claim can be true and its effect bad. Whether the effect is good is a value claim, argued once on its own '
                'page and inherited by every claim that produces the same effect.'),
-             Q('serves', 'Whose needs does the change serve or harm, and how much does each matter?',
-               '[Group] needs [what the change protects or raises]', 'interest', 'interests', 'interest.served',
+             Q('serves', 'Whose interests does the change serve or harm, and how much does each matter?',
+               '[Group] wants [what the change protects or raises]', 'interest', 'interests', 'interest.served',
                'This is "important for specific things": trust in government, transparency, freedom from corruption, progress. '
-               'Each enters as a need someone has, whose validity is argued on the need&apos;s own page, and how far the change '
+               'Each enters as an interest someone has, whose validity is argued on the interest&apos;s own page, and how far the change '
                'bears on it is argued on another. Where the claim is used as a reason under another belief, its importance there '
                'is set the same way, on that row&apos;s importance page (question 18 below).'),
              Q('size', 'How big is the change?', '[X] changes [Y] by [amount], between [low] and [high]', 'empirical', 'cba',
@@ -275,22 +275,22 @@ KINDS = [
     dict(id='value', name='Value', asks='Is it good, and how much does it matter?',
          says='Something is good or bad, matters more than something else, or is worth what it costs.',
          forms=['[State of affairs] is good for [whom]', '[A] matters more than [B]', '[A] is worth [what it costs]'],
-         settles='The needs it serves and the needs it harms, and whether each need passes the mirror test: would the side accept '
-                 'the same need honoured for its opponents, and what happens if everyone pursues it?',
+         settles='The interests it serves and the interests it harms, and whether each interest passes the mirror test: would the side accept '
+                 'the same interest honoured for its opponents, and what happens if everyone pursues it?',
          ends=['interest'], schemes=['values', 'fairness', 'consequences'],
          example='reducing-conflicts-worth-narrower', template='claim-value-template.html', moves='truth',
          truth=[
-             Q('serves', 'Whose needs does it serve?', '[Group] needs [what]', 'interest', 'interests', 'interest.served',
-               'Good is always good for someone. Name the people and the need.'),
-             Q('harms', 'Whose needs does it harm?', '[Group] needs [what]', 'interest', 'interests', 'interest.harmed',
+             Q('serves', 'Whose interests does it serve?', '[Group] wants [what]', 'interest', 'interests', 'interest.served',
+               'Good is always good for someone. Name the people and the interest.'),
+             Q('harms', 'Whose interests does it harm?', '[Group] wants [what]', 'interest', 'interests', 'interest.harmed',
                'A value claim that lists only the people it helps has argued half of itself.'),
-             Q('delivers', 'Does it actually meet each need?', '[State of affairs] meets [the need]', 'causal', 'bearing',
+             Q('delivers', 'Does it actually meet each interest?', '[State of affairs] meets [the interest]', 'causal', 'bearing',
                'link.interest-bears',
                'A value claim leans on a causal claim: it is good because it does something for someone, and that is checked like '
                'any other cause.'),
-             Q('honoured', 'Should each need be honoured?', '[The need] passes [a mirror-test criterion]', 'interest', 'interest',
+             Q('honoured', 'Should each interest be honoured?', '[The interest] passes [a mirror-test criterion]', 'interest', 'interest',
                'interest.valid',
-               'The chain of value claims ends here, in needs whose validity is argued, never in how many hold them or how much '
+               'The chain of value claims ends here, in interests whose validity is argued, never in how many hold them or how much '
                'power they have.'),
              Q('ranked', 'Does it give up something ranked higher, and do the two sides rank them differently?',
                '[Value A] ranks above [value B] for [side]', 'value', 'values', 'interest.value',
@@ -363,11 +363,17 @@ KINDS = [
     dict(id='linkage', name='Linkage', asks='Does it bear on the claim above it?',
          says='If the row were true, it would move the claim it is filed under.',
          forms=['If [row] were true, it would [strengthen / weaken] [the claim above]'],
-         settles='Whether the step from the row to the claim holds: a route, the right scope, no missing step, the right side.',
+         settles='Whether the step from the row to the claim holds: the same subject, the claim as stated, a route, the right scope, no missing step, the right side.',
          ends=['evidence'], schemes=[], example='', template='linkage-evaluation-template.html', moves='link',
          truth=[
              Q('route', 'If the row were true, by what step would it move the claim?', 'If [row], then [claim], by [step]', 'causal',
                'agree', 'link.relevant', 'A relevance nobody can state is a relevance nobody has checked.'),
+             Q('subject', 'Is the row about the same subject as the claim?', '[Row] is about [its subject], and [the claim] is about [another]',
+               'definitional', 'disagree', 'link.different-subject',
+               'Two sentences can sit under one topic and still be about different things, and a reason about one says nothing about the other.'),
+             Q('version', 'Does it answer the claim as stated, or a changed version of it?', '[Row] answers [a changed claim], not [the claim as stated]',
+               'definitional', 'disagree', 'link.straw-man',
+               'A reply to "jokes that poke at a stereotype" does not reach a claim about jokes that mock people.'),
              Q('follows', 'Does the claim follow, or is a step missing?', '[Row] does not show [claim] without [missing step]',
                'causal', 'disagree', 'link.does-not-follow', 'The gap between a true reason and its conclusion is where most bad arguments live.'),
              Q('scope', 'Does the row cover the cases the claim is about?', '[Row] holds only for [cases]', 'definitional', 'disagree',
@@ -381,23 +387,23 @@ KINDS = [
          ], beyond=[], beyond_title=''),
 
     dict(id='importance', name='Importance', asks='How much does it matter here?',
-         says='A row carries a lot of weight in the claim it is filed under, or little, because of the needs it bears on.',
-         forms=['[Row] matters to [the claim above] because it bears on [what a group needs]'],
-         settles='The most valid need the row bears on, Validity x Linkage, where Validity is argued on the need&apos;s own page and '
+         says='A row carries a lot of weight in the claim it is filed under, or little, because of the interests it bears on.',
+         forms=['[Row] matters to [the claim above] because it bears on [what a group wants]'],
+         settles='The most valid interest the row bears on, Validity x Linkage, where Validity is argued on the interest&apos;s own page and '
                  'Linkage on a linkage page of its own.',
          ends=['interest', 'evidence'], schemes=[], example='', template='importance-evaluation-template.html', moves='imp',
          truth=[
-             Q('needs', 'Which needs does the row bear on?', '[Group] needs [what]', 'interest', 'importance', 'imp.interest',
-               'Importance on this site is the most valid need a row bears on, so naming the needs comes first. Trust in '
-               'government, transparency, freedom from corruption and progress each enter here as a need someone has.'),
-             Q('honoured', 'Should each need be honoured?', '[The need] passes [a mirror-test criterion]', 'interest', 'interest',
-               'interest.valid', 'Validity is argued once, on the need&apos;s own page, and read by every row that bears on the need.'),
-             Q('bears', 'How far does the row bear on each need?', '[Row] [protects / threatens] [the need]', 'causal', 'bearing',
+             Q('needs', 'Which interests does the row bear on?', '[Group] wants [what]', 'interest', 'importance', 'imp.interest',
+               'Importance on this site is the most valid interest a row bears on, so naming the interests comes first. Trust in '
+               'government, transparency, freedom from corruption and progress each enter here as an interest someone has.'),
+             Q('honoured', 'Should each interest be honoured?', '[The interest] passes [a mirror-test criterion]', 'interest', 'interest',
+               'interest.valid', 'Validity is argued once, on the interest&apos;s own page, and read by every row that bears on the interest.'),
+             Q('bears', 'How far does the row bear on each interest?', '[Row] [protects / threatens] [the interest]', 'causal', 'bearing',
                'link.interest-bears', 'The causal half of the pair. The row counts at its largest Validity x Linkage.'),
-             Q('size', 'How big is the effect?', '[Row] changes [the need] by [amount]', 'empirical', 'importance', 'imp.more',
-               'A need that is real and valid can be touched only slightly.'),
+             Q('size', 'How big is the effect?', '[Row] changes [the interest] by [amount]', 'empirical', 'importance', 'imp.more',
+               'An interest that is real and valid can be touched only slightly.'),
              Q('reach', 'How many people does it touch?', '[Row] affects [number] people', 'empirical', 'importance', 'imp.many-people',
-               'One person&apos;s need and a nation&apos;s are both needs, and they are not the same weight.'),
+               'One person&apos;s interest and a nation&apos;s are both interests, and they are not the same weight.'),
              Q('lasting', 'How long does it last, and can it be undone?', '[Effect] lasts [period] and [can / cannot] be reversed',
                'predictive', 'importance', 'imp.lasting', 'An effect the next legislature can undo weighs less than one nobody can.'),
              Q('central', 'Does it go to the heart of the question, or is it a side issue?', '[Row] decides [the question] if [condition]',
@@ -422,20 +428,20 @@ KINDS = [
                'equivalence', 'uniq.same-claim', 'Two pages for one claim split its reasons in half.'),
          ], beyond=[], beyond_title=''),
 
-    dict(id='interest', name='Interest', asks='Who needs what, and should it be honoured?',
-         says='A group of people needs something.',
-         forms=['[Group] needs [what]'],
-         settles='Two questions that never borrow from each other: whether the need is really why a side holds its position, '
+    dict(id='interest', name='Interest', asks='Who wants what, and should it be honoured?',
+         says='A group of people wants something.',
+         forms=['[Group] wants [what]'],
+         settles='Two questions that never borrow from each other: whether the interest is really why a side holds its position, '
                  'settled by its record, and whether it should be honoured, settled by the mirror test.',
          ends=['interest'], schemes=[], example='citizens-need-government-decisions', template='interest-validity-debate-template.html',
          moves='interest',
          truth=[
-             Q('honoured', 'Should it be honoured?', '[The need] passes [a mirror-test criterion]', 'value', 'agree', 'interest.valid',
+             Q('honoured', 'Should it be honoured?', '[The interest] passes [a mirror-test criterion]', 'value', 'agree', 'interest.valid',
                'Never settled by how many hold it or how much power they have.'),
-             Q('real', 'Is it really why the side holds its position?', "[Side]'s record [fits / does not fit] [the need]",
+             Q('real', 'Is it really why the side holds its position?', "[Side]'s record [fits / does not fit] [the interest]",
                'empirical', 'own', '', 'A stated motive is a claim like any other, checked against what the side does.'),
-             Q('shared', 'Do both sides share it?', 'Both sides need [what]', 'interest', 'interests', 'interest.shared',
-               'A need both sides hold is where a compromise starts.'),
+             Q('shared', 'Do both sides share it?', 'Both sides want [what]', 'interest', 'interests', 'interest.shared',
+               'An interest both sides hold is where a compromise starts.'),
          ], beyond=[], beyond_title=''),
 ]
 
@@ -753,7 +759,7 @@ def as_json(version=None):
 
 
 ENDS = {'evidence': 'what was observed (a finding, whose kind of source sets where its page starts)',
-        'interest': 'what people need (an interest, whose validity is argued by the mirror test)'}
+        'interest': 'what people want (an interest, whose validity is argued by the mirror test)'}
 BESIDE_LEAD = ('The page&apos;s other sections say who argues the claim and why, where its findings come from, and what else is '
                'claimed beside it. None of them answers whether the claim is true, and no score reads them:')
 BEYOND_LEAD = ('None of these moves this page&apos;s truth score. Each is answered on another page, which this one links to, so that a '
@@ -771,7 +777,7 @@ def lead_text(kid):
             'column says; a yes is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
             f'These questions are argued on this page, and what they settle moves one factor of one row: {MOVES[k["moves"]]}.')
     if kid == 'importance':
-        lead += (' In the published engine the number is the strongest Validity x Linkage among the needs listed (questions 1 to 3). '
+        lead += (' In the published engine the number is the strongest Validity x Linkage among the interests listed (questions 1 to 3). '
                  'Questions 4 to 7 are argued here and read by nothing yet, so a reason filed under them moves no score until the '
                  'engine reads them.')
     return lead
@@ -814,7 +820,7 @@ THREE = ('Take &ldquo;Barring members of Congress and the president from owning 
          'into a spouse&apos;s account, would it be enforced. Is less private gain good, and for whom? That is a value claim, argued '
          'once on its own page (&ldquo;Public office should not be usable for private gain&rdquo;) and inherited by every claim '
          'that produces the same effect. How much does it matter, and for what? Trust in government, transparency, freedom from '
-         'corruption and progress each enter as a need someone has, its validity argued on that need&apos;s own page and how far '
+         'corruption and progress each enter as an interest someone has, its validity argued on that interest&apos;s own page and how far '
          'the change bears on it argued on another; where the claim is used as a reason under another belief, the same question '
          'is that row&apos;s importance page. A claim can be true, bad and trivial at once. Kept on three pages, none of the three '
          'can stand in for another.')
@@ -884,7 +890,7 @@ def template_html(kid, pages=None):
          '  The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a',
          '  known kind, filed in a known place, and that claim follows its own kind\'s template, so the chain',
          '  of templates ends where every chain of argument on this site has to end: in what was observed,',
-         '  or in what people need.',
+         '  or in what people want.',
          '',
          '  GENERATED from tools/static-site/claim_types.py. Edit the lists there and run',
          '  python3 tools/static-site/claim_types.py --write; test_claim_types.py refuses a template that',
@@ -898,7 +904,7 @@ def template_html(kid, pages=None):
          '       answered is listed as open, not filled with a guess.',
          '    3. Is it true, is it good, and how much does it matter are three questions on three pages. Only',
          '       the first moves this page\'s truth score; the second is a value claim; the third is argued',
-         '       through the needs it serves or harms, here and on the importance page of any row it sits on.',
+         '       through the interests it serves or harms, here and on the importance page of any row it sits on.',
          '    4. A kind moves no score. It says which questions the page is held to.',
          '    5. Square-bracketed text is the author\'s to fill. Score cells stay blank until a page stands behind them.',
          '',

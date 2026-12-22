@@ -7,7 +7,6 @@ interface ScorecardSectionProps {
   totalPro: number
   totalCon: number
   /** One-sentence verdict scoped to what the argument tree actually supports. */
-  bottomLine: string | null
   /** The single piece of evidence that would most change the verdict. */
   scoreMover: string | null
   /** Fallback for scoreMover: the top-ranked falsifiability score-movers. */
@@ -58,7 +57,6 @@ export default function ScorecardSection({
   arguments: args,
   totalPro,
   totalCon,
-  bottomLine,
   scoreMover,
   falsifiabilityItems,
   scores,
@@ -117,16 +115,6 @@ export default function ScorecardSection({
                   <Link href="/algorithms/reason-rank" className="text-[var(--accent)] hover:underline">ReasonRank</Link>{' '}
                   performance of each row&apos;s pro/con sub-debate
                 </span>
-              </td>
-            </tr>
-            <tr className="bg-gray-50">
-              <td className={LABEL}>Bottom line</td>
-              <td className={TD}>
-                {bottomLine ?? (
-                  <span className="text-[var(--muted-foreground)] italic">
-                    One-sentence verdict, scoped to what the argument tree above actually supports.
-                  </span>
-                )}
               </td>
             </tr>
             <tr>

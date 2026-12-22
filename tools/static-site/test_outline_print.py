@@ -212,18 +212,18 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
         text = OP.print_page(self.t, 'barring-members-congress-president', 2, 'words', NOW)
         lines = text.split('\n')
         self.assertIn('cells: words', lines)
-        for want in ('  Question: Would barring members of Congress and the president from holding individual stocks reduce the use of office for private gain, or move the money somewhere the rule cannot see?',
-                     '    Bottom line: The overlap is documented; what it causes is the contested part.',
-                     '    Linkage: [argu-members-regularly-trade-barring-members]',
+        for want in ('    Linkage: [argu-members-regularly-trade-barring-members]',
                      '      Bridge: The overlap is the conflict the ban targets, so if it exists the ban has something to remove.',
                      '        Pattern: Mechanism',
                      '        Own page: no',
                      '    Importance: [imp-members-regularly-trade-barring-members]',
-                     '      At stake: [citizens-need-government-decisions]: Citizens need government decisions made on the merits rather than on what enriches the decider.',
+                     '      At stake: [citizens-need-government-decisions]: Citizens want government decisions made on the merits rather than on what enriches the decider.',
                      '    + \\The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200.'):
             self.assertIn(want, lines)
         self.assertFalse(any(x.strip().startswith(('Tab:', 'Page kind:', 'Parent:', 'Positivity:', 'Strength:')) for x in lines))
-        self.assertTrue(lines[lines.index('    Linkage: [argu-members-regularly-trade-barring-members]') - 1].startswith('    Bottom line:'))
+        self.assertTrue(any(x.startswith('  Logical form: ') for x in lines), 'a cell of the form that a person types is left out')
+        # a sentence once typed for one page (its hook, question, ask and bottom line) is stored nowhere, so none is printed
+        self.assertFalse(any(x.strip().startswith(('Hook:', 'Ask:', 'Bottom line:')) or x.startswith('  Question:') for x in lines))
 
 
 class TestDepth(unittest.TestCase):

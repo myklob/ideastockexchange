@@ -763,6 +763,10 @@ class _Filer:
             col = fl.col
             typed = x.ref if fl.ref and x.ref else x.typed
             if page is None: continue
+            if kind != 'topic' and col in IT.RETIRED['pages']:
+                # a sentence written for one page: read, because people have posted the line, and filed nowhere
+                if x.node is not None: self.drop.update(x.node.repairs); self.note(x.node, f'{fl.name} is no longer filed: no page carries a sentence written for it')
+                continue
             stored = page.get(col)
             compare = fl.use == 'compare' or (col == 'type' and kind == 'linkage')
             if not new:

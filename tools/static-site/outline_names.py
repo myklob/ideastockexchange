@@ -235,6 +235,7 @@ def _listed():
            ('Broader belief', 'truth.upstream'), ('Narrower belief', 'truth.downstream'),
            ('Bears on it', 'link.relevant'), ('Real test', 'link.diagnostic'), ('Really at stake', 'link.interest-bears'),
            ('Does not bear on it', 'link.irrelevant'), ('Not relevant', 'link.irrelevant'),
+           ('Different subject', 'link.different-subject'), ('Changed claim', 'link.straw-man'),
            ('Weaker claim only', 'link.weaker-only'), ('Wrong side', 'link.wrong-side'), ('Does not follow', 'link.does-not-follow'),
            ('Other explanation', 'link.other-explanation'), ('Only some cases', 'link.only-in-some-cases'),
            ('Not a real test', 'link.not-diagnostic'), ('Not really at stake', 'link.interest-does-not-bear'),
@@ -439,6 +440,8 @@ def _field_list():
                    ('Escalation', 'escalation'), ('Insight', 'insight')):
         f(n, 'extra', col, ('topic_media',))
     f('Topic', 'page', 'topic', _PAGES)
+    # Hook, Question, Ask and Bottom line are still read, because a stored format cannot drop a word people have already
+    # written, and what follows them is filed nowhere: ise_tables.RETIRED
     for n, col in (('Full wording', 'standalone'), ('Hook', 'hook'), ('Question', 'question'), ('Ask', 'ask'),
                    ('Logical form', 'form'), ('Bridge', 'bridge'), ('Bottom line', 'bottom_line')):
         f(n, 'page', col, _PAGES)

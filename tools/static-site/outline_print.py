@@ -78,7 +78,7 @@ ARGUES = {'linkage': 'whether {x} bears on {y}', 'importance': 'how much {x} mat
 PAGE_ORDER = tuple(K.PAGE_SECTIONS) + ('related', 'category')
 TOPIC_ORDER = tuple(IT.TOPIC_SECTIONS)
 # the page cells a person gets (P3, cells='words'), plus a work's type and a belief's topic
-WORD_CELLS = ('standalone', 'hook', 'question', 'ask', 'form', 'bridge', 'bottom_line', 'where_found', 'value',
+WORD_CELLS = ('standalone', 'form', 'bridge', 'where_found', 'value',
               'measured_by', 'if_true', 'if_false', 'latest')
 ROW_CELLS = ('source', 'pattern', 'category', 'magnitude', 'mag_low', 'mag_high', 'deadline', 'who')
 # a row's factor cells, each under its heading, in the order P4 (e) prints them

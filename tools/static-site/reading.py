@@ -65,8 +65,8 @@ SWEEP_COLUMNS = {
 
 # The two figures under an interest whose names do not say what they measure, as the hover text each carries.
 INTEREST_COLUMNS = {
-    'Validity': 'Should the need be honored? Argued on the interest’s own page by the mirror test',
-    'Drives': 'Is this need really why the side holds its position? Settled by what the side does',
+    'Validity': 'Should the interest be honored? Argued on the interest’s own page by the mirror test',
+    'Drives': 'Is this interest really why the side holds its position? Settled by what the side does',
 }
 
 
@@ -91,8 +91,8 @@ def sections(min_voters=3):
             'Same Thing the shortest wording first. The other short tables, Objective Criteria and Logical Anatomy among '
             'them, list what they hold in the order it was added, even where they show a Score or a truth beside each '
             'entry.',
-            'A table of more than five shows its top five and folds the rest under a Show all box, except Not filled in '
-            'yet and the Scoring Engine, which always show everything. A factor with no page of its own reads, in grey, '
+            'A table of more than five shows its top five and folds the rest under a Show all box, except '
+            'the Scoring Engine, which always shows everything. A factor with no page of its own reads, in grey, '
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
             'it is worked out from the kind of source the finding names, and reads in black once it names one); one '
             'whose page exists but has nothing argued on it reads where '
@@ -282,11 +282,11 @@ def sections(min_voters=3):
             'within two years and from five years on, each a claim with its own truth.',
         ], ('costs and benefits', 'method.html#cba')),
         ('interests', 'Interests, Not Positions', [
-            'Positions are what people say they want; interests are why. Each interest is a need with a subject (who needs '
+            'A position is what a side demands; an interest is what it wants out of the demand. Each interest has a subject (who wants '
             'what), and that one sentence is argued two ways that never borrow from each other. Validity asks whether the '
-            'need should be honored, and is settled on the interest&rsquo;s own page by the mirror test: would the side '
-            'accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, '
-            'how many of them there are and how much power they have never count. Drives asks whether this need is really '
+            'interest should be honored, and is settled on the interest&rsquo;s own page by the mirror test: would the side '
+            'accept the same interest honored for its opponents, and what happens if everyone pursues it? Who holds the interest, '
+            'how many of them there are and how much power they have never count. Drives asks whether this interest is really '
             'why the side holds its position, and is settled by the side&rsquo;s record, not its rhetoric (the scoring '
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
@@ -298,9 +298,9 @@ def sections(min_voters=3):
             'after the tables.',
             'The primary conflict pair is computed: the interest with the highest Validity x Drives on each side, and the '
             'share of the paired weight on the supporting side. It is the one disagreement actually driving the debate. The '
-            'product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy need nobody is '
-            'moved by. Validity is whether the need should be honored, argued on its own page and never by the power of who '
-            'holds it; Drives is whether the need is really why this side holds its position, settled by what the side '
+            'product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy interest nobody is '
+            'moved by. Validity is whether the interest should be honored, argued on its own page and never by the power of who '
+            'holds it; Drives is whether the interest is really why this side holds its position, settled by what the side '
             'does. They are different numbers.',
             'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
             'Solutions, Primary Obstacles to Resolution and Biases are each listed with their truth beside them. Dispute types says what '
@@ -351,12 +351,11 @@ def sections(min_voters=3):
             'Who holds a belief never changes its score. These names carry history, not weight. Each listing is itself a '
             'claim, that the person holds the position, with its source.',
         ], None),
-        ('todo', 'Not filled in yet', [
-            'Parts of the template nobody has filled in here. They are named rather than shown, because an empty table is '
-            'not a finding. Of the parts that can be listed here, only the Evidence Ledger and Testable Predictions feed '
-            'the confidence score; the rest are parts of the page nobody has done yet. A part that takes entries has an Add '
-            'link for its first one. A claim page lists only the parts its kind of claim is asked for, and evidence, which '
-            'any claim can be given; the Add links under the list still cover every part.',
+        ('todo', 'Add to this page', [
+            'A part of the page nothing is filed in is not shown, and the page does not list it as missing. Each such part '
+            'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
+            'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
+            'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
@@ -366,7 +365,7 @@ def sections(min_voters=3):
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
             'are read off the tables above; What this rests on is the source the page itself cites, Relied on reads the '
-            'whole site, the shares line reads the play-money ledger, and the bottom line is typed by the author.',
+            'whole site, and the shares line reads the play-money ledger.',
             '<strong>What this rests on</strong> appears where the page itself cites a source: what kind of source it is, '
             'how many independent replications it has and how many of them agreed, all typed by the author, and the '
             'starting point and weight they give the page (<a href="method.html#starts">the rule</a>).',
@@ -406,9 +405,6 @@ def sections(min_voters=3):
             'score (<a href="method.html#market">the rules</a>). <strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>).',
-            '<strong>Bottom line (typed by the author)</strong> is the one sentence on the page that is not computed. Where '
-            'nothing listed on the page weighs anything either way, it says so, so it cannot pass for a result of the '
-            'tables.',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [
@@ -526,46 +522,45 @@ WORK_PARTS = [
     ('work-assumptions', 'Hidden Assumptions and Bias Risks',
      'What has to be true for the quality and influence to hold, and the habits of thought that could be inflating or '
      'deflating them. Each is a claim with its own page, scored like any other.'),
-    ('work-bottom', 'Bottom Line',
-     'One sentence typed by the author after the tables above. It is not computed from them and moves no score.'),
 ]
 # A group page (g/<key>.html) keeps one line under each section and links that section's account here.
 GROUP_PARTS = [
-    ('group-who', 'Who They Are',
-     'Who the group is, how many of them there are and who counted, how they are organized, who speaks for them on the '
-     'record, and how well that record speaks for all of them. A group is named the way a neutral survey names it; the '
-     'other names people use are on the line under its heading, with the group it is compared with.'),
-    ('group-needs', 'What This Group Needs',
-     'Each need is an interest with its own page, written as who needs what. Three numbers sit under it. '
-     '<strong>Validity</strong> is the interest page&rsquo;s truth score: whether the need should be honored, held to the '
-     'mirror test (would the group accept the same need honored for its opponents, and what happens if everyone pursues it?). '
-     'Who holds the need, how many of them there are and how much power they have never count. <strong>Drives</strong> is the '
-     'truth score of the claim, linked under the need, that the need moves this group more than it moves the group it is '
+    ('group-interests', 'Interests and Motivations',
+     'Each interest is a page of its own, written as who wants what. Three numbers sit under it. '
+     '<strong>Validity</strong> is the interest page&rsquo;s truth score: whether the interest should be honored, held to the '
+     'mirror test (would the group accept the same interest honored for its opponents, and what happens if everyone pursues it?). '
+     'Who holds the interest, how many of them there are and how much power they have never count. <strong>Drives</strong> is the '
+     'truth score of the claim, linked under the interest, that it motivates this group more than it motivates the group it is '
      'compared with. The findings that show it are filed beneath that claim, each typed by the kind of source it rests on, '
      'and the strongest objection a second reader could find is filed against it; argue either there. <strong>Interest '
-     'score</strong> is Validity x Drives, and the needs are ranked by it, the lower rung of Maslow&rsquo;s ladder first '
-     'where two tie. A need&rsquo;s kind is its rung: physical survival, safety, belonging, esteem, or growth and purpose '
-     '(Maslow&rsquo;s self-actualization), left off where the value it serves already says it. The buttons above the table re-rank it by Drives or by Validity. A need nobody has argued reads 0.50 '
+     'score</strong> is Validity x Drives, and the interests are ranked by it, the more basic core interest first '
+     'where two tie. The core interest is the one underneath, which nearly every group shares: physical survival, safety, '
+     'belonging, esteem, or growth and purpose (the rungs of Maslow&rsquo;s ladder), left off where the value the interest '
+     'serves already says it. A button above the table re-ranks it by Drives or by Validity, and is offered only where it '
+     'would change the order. An interest nobody has argued reads 0.50 '
      'for Validity, and a tie nothing stands behind reads 0.50 for Drives. A claim can be true and still not show that the '
-     'need moves the group: it may be about how other people see the group, about something other than the need, or a '
-     'comparison of the group with itself, or true by the way its people were picked (voters who backed a repeal favour it). Three readers judge every tie for that, and where two of them find it does not '
-     'bear on the need, the claim is shown as the tie offered, with a reader&rsquo;s reason, and Drives and the Interest '
-     'score read <em>not shown</em>, so the need is listed last. A share of the group and a measured gap are typed '
+     'interest motivates the group: it may be about how other people see the group, about something other than the interest, or a '
+     'comparison of the group with itself, or true by the way its people were picked (voters who backed a repeal favor it). Three readers judge every tie for that, and where two of them find it does not '
+     'bear on the interest, the claim is shown as the tie offered, with a reader&rsquo;s reason, and Drives and the Interest '
+     'score read <em>not shown</em>, so the interest is listed last. A share of the group and a measured gap are typed '
      'from a source and shown only with it, with the question the source asked in quotation marks, or, where only a '
      'name for what it measured was recorded, that name as the measure. Where both figures count the same answer, the answer '
-     'is said once, before them. A need with no figure typed says so.'),
-    ('group-likely', 'Likely Needs, If Things Change',
-     'Needs the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
-     'what it needs now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
-     'way as the needs above.'),
-    ('group-common', 'Common Ground',
-     'Needs the group holds at about the rate the comparison group does, so they are not what sets it apart. They are where '
+     'is said once, before them. An interest with no figure typed says so.'),
+    ('group-likely', 'Likely Interests, If Things Change',
+     'Interests the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
+     'what it wants now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
+     'way as the interests above.'),
+    ('group-shared', 'Shared Interests',
+     'Interests the group holds at about the rate the comparison group does, so they are not what sets it apart. They are where '
      'a compromise with other groups can start. Here Drives is the truth score of the claim that the group and the '
-     'comparison group hold the need about equally.'),
-    ('group-conflicts', 'Where Each Need Is at Stake',
-     'Each need names the one conflict it is most at stake in. The Conflicts list gathers every group&rsquo;s needs in each '
-     'conflict, so the needs that clash and the ones two sides share can be read beside each other. A need is marked where '
-     'it follows a scenario, where it is common ground, and where its tie does not show it.'),
+     'comparison group hold the interest about equally.'),
+    ('group-conflicts', 'Interests by Conflict',
+     'Groups mostly share the same core interests. A conflict is where groups distrust or dislike each other enough that the '
+     'question becomes whose interests get met at whose cost. Each interest names the one conflict it is most at stake in, and '
+     'the line under a conflict names the other groups with interests filed in it. The Conflicts list gathers every '
+     'group&rsquo;s interests in each conflict, so they can be read beside each other. No interest is marked as opposed to '
+     'another: the tables record which conflict an interest is in, not which interests cannot both be met. An interest is marked where '
+     'it follows a scenario, where it is shared, and where its tie does not show it.'),
     ('group-stories', 'Stories They Tell',
      'Accounts of what went wrong or how the world works that the group widely tells, attributed to it, with what shows that '
      'it holds them and who mostly does not. A story is not endorsed by being listed.'),
@@ -577,14 +572,12 @@ GROUP_PARTS = [
      'Conclusions more of the group accepts than rejects, on the left, or rejects than accepts, on the right, where the '
      'comparison group leans the other way, with the readings that show the gap.'),
     ('group-record', 'What They Did',
-     'Votes, spending, ballot measures, lawsuits and decisions, each beside the needs it fits and the needs it cuts against. '
-     'A record that cuts against a need is a reason to doubt the need moves the group, and belongs on the page of its tie.'),
+     'Votes, spending, ballot measures, lawsuits and decisions, each beside the interests it fits and the interests it cuts against. '
+     'A record that cuts against an interest is a reason to doubt the interest motivates the group, and belongs on the page of its tie.'),
     ('group-splits', 'Divisions Inside the Group',
      'Documented divisions a reader should know before treating the group as one bloc. Under this heading and the four '
      'before it, an entry that readers of the page found filed in the wrong place (a story the group is not shown to '
      'tell, a division that is about people outside the group) is kept, listed last, and followed by the reason.'),
-    ('group-gaps', 'Looked For and Not Found',
-     'What the research looked for and could not source. A missing figure is reported here and never filled in.'),
 ]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
 CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
