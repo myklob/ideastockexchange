@@ -1316,10 +1316,10 @@ def process_war(sub, tables, git, matcher, content):
         WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n))
     apply()
     git.identity()
-    git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {start:+.2f}', apply)
+    git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {RS.sf(start)}', apply)
     until = (f'It runs to the end of {ends.isoformat()} and is then fixed at the Score the page had that day.' if ends
              else 'It has no last day.')
-    git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {start:+.2f}, and that is the starting line. Both sides start '
+    git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {RS.sf(start)}, and that is the starting line. Both sides start '
                    f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
                    f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. {until} The '
                    f'only thing that moves the Score is a reason, a finding or a prediction added to the page or to a page beneath it: '

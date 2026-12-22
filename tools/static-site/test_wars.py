@@ -303,10 +303,25 @@ class TestTheFormThatStartsAWar(unittest.TestCase):
         self.assertFalse(r.ran('gh', 'pr', 'create'), 'nothing typed reaches a page, so a war needs no review')
         self.assertFalse([a for a in r.log if any('sync_content' in x for x in a)], 'the workbook has no sheet of wars to bring into step')
         said = self.comment(r)
-        for part in (f'war of ideas 41', f'{score:+.2f}', f'{W.BASE:,}', K.SITE + 'w/41.html', K.SITE + 'api/v1/wars/41.json', K.SITE + 'api.html',
-                     'It has no last day', 'No score reads a war'):
+        for part in (f'war of ideas 41', f'Its Score today is {score:+.2f},', f'{W.BASE:,}', K.SITE + 'w/41.html', K.SITE + 'api/v1/wars/41.json',
+                     K.SITE + 'api.html', 'It has no last day', 'No score reads a war'):
             self.assertIn(part, said)
         self.assertTrue(r.ran('gh', 'issue', 'close'))
+
+    def test_a_starting_score_that_rounds_to_zero_is_written_one_way(self):
+        """A page shows a Score of -0.003 as +0.00, so the reply to the form and the note on its commit do too: a war
+        said to start from "-0.00" would name a number no page shows."""
+        import render_site as RS
+        from unittest import mock
+        with mock.patch.object(RS, 'score_value', return_value=-0.003):
+            done, r = self.run_(start(page='b', number=44))
+        self.assertEqual((done['did'], done['start']), ('war', -0.003))
+        said = self.comment(r)
+        message = next(a[a.index('-m') + 1] for a in r.ran('git', 'commit'))
+        for text in (said, message):
+            self.assertIn('+0.00', text)
+            self.assertNotIn('-0.00', text)
+        self.assertEqual(W.strength(W.read(self.content)[0]['start'], 0.0), {'change': 0.0, 'for': W.BASE, 'against': W.BASE})
 
     def test_a_war_can_have_a_last_day_and_be_over_a_claim(self):
         done, r = self.run_(start(page='r1', ends='2026-12-31', number=42))
