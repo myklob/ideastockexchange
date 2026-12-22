@@ -1465,8 +1465,41 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertEqual(h[:i].count('<section'), 0, 'a section sits above the card grid')
         self.assertGreaterEqual(h.count('<section class="card"'), 6, 'fewer than six ways in')
         self.assertEqual(h.count('<section'), h.count('<section class="card"'), 'a section on the home page is not a card')
-        for way in ('Search', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Best books, studies and reports', 'Topics'):
+        for way in ('Search', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Groups', 'Conflicts', 'Best books, studies and reports', 'Topics'):
             self.assertIn(f'<span>{way}</span>', h, f'{way} is not a way in')
+
+    def test_the_groups_and_the_conflicts_are_ways_in_from_the_home_page(self):
+        """The group pages and the list of conflicts were reachable only from the site map on the about page, so a
+        reader who arrived at the home page never found them (the owner, December 2026). Each has a card in the
+        upper half of the cards: its first rows, each a link to the group's page or to the conflict's place on the
+        list, and a link to the whole list that no other card's link shares the words of."""
+        import render_site as RS
+        h = self.c['index.html']
+        titles = re.findall(r'<section class="card"><h2><span>([^<]+)</span>', h)
+        for way in ('Groups', 'Conflicts'):
+            self.assertLess(titles.index(way), len(titles) / 2, f'{way} sits in the lower half of the home page')
+        g = h[h.find('<span>Groups</span>'):]; g = g[:g.find('</section>')]
+        shown = re.findall(r'<td class="t"><a href="g/([^"]+)\.html">', g)
+        self.assertTrue(shown, 'the Groups card names no group')
+        self.assertLessEqual(len(shown), 3)
+        order = sorted(self.corpus.groups, key=lambda k: RS.group_rank(self.corpus, k))
+        self.assertEqual(shown, [RS.group_href(k)[:-5] for k in order[:len(shown)]], 'the card and the list of groups rank differently')
+        for k in shown: self.assertTrue(os.path.exists(os.path.join(self.parent.dir, 'g', k + '.html')), f'no page for {k}')
+        self.assertRegex(g, r'<p class="more"><a href="groups\.html">')
+        k = h[h.find('<span>Conflicts</span>'):]; k = k[:k.find('</section>')]
+        at = re.findall(r'<td class="t"><a href="(conflicts[^"#]*\.html)#([^"]+)">([^<]+)</a>', k)
+        self.assertTrue(at, 'the Conflicts card names no conflict')
+        self.assertLessEqual(len(at), 3)
+        first = []
+        for conflict, _, _ in RS.conflict_items(self.corpus):
+            if conflict not in first: first.append(conflict)
+        self.assertEqual([htmlmod.unescape(t) for _, _, t in at], first[:len(at)], 'the card and the list of conflicts order differently')
+        for file, anchor, _ in at:
+            with open(os.path.join(self.parent.dir, file)) as fh: self.assertIn(f'id="{anchor}"', fh.read(), f'{file} has no part {anchor}')
+        self.assertRegex(k, r'<p class="more"><a href="conflicts\.html">')
+        more = re.findall(r'<p class="more"><a href="([^"]+)">([^<]+?)(?: &rarr;)?</a>', h)
+        words = [w for _, w in more]
+        self.assertEqual(len(words), len(set(words)), 'two cards on the home page end in links that read the same and open different lists')
 
     def test_every_ranking_on_the_home_page_links_to_what_it_means(self):
         """A number a reader cannot look up is a number they have to take on trust. Every card that ranks
