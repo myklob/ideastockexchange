@@ -328,7 +328,7 @@ def sections(min_voters=3):
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
-            'wording nobody has opened an equivalence page for says not argued yet, with a link to post whether it is the same claim.',
+            'wording nobody has opened an equivalence page for has a link to post whether it is the same claim, and no number.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
             'Each wording is a claim with its own page; Equivalence is the truth score of the equivalence page that says it makes the '
@@ -358,9 +358,11 @@ def sections(min_voters=3):
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
         ], None),
         ('needs', 'What this page needs right now', [
-            'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
-            'requires agreeing with the page, and each one links to the form it goes in, or to Contribute when no form takes '
-            'it (a criterion&rsquo;s first reading).',
+            'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
+            'at something the page already holds: the strongest reason nobody has answered, a reason with no finding under '
+            'it, a criterion nobody has read. A part with nothing filed in it is not listed here; its Add link is under Add '
+            'to this page. None of them requires agreeing with the page, and each one links to the form it goes in, or to '
+            'Contribute when no form takes it (a criterion&rsquo;s first reading).',
         ], None),
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
@@ -402,7 +404,11 @@ def sections(min_voters=3):
             'not counted), and names the pages beneath this one that are one-sided or empty.',
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
-            'score (<a href="method.html#market">the rules</a>). <strong>Truth score, counting what has happened first</strong> appears on a '
+            'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
+            'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
+            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page after '
+            'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
+            '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',

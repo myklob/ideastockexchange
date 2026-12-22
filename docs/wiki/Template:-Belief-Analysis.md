@@ -195,8 +195,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   15. Contribute / footer
 >   16. Related Topics (the category cluster; current page as plain text; the
 >       static site calls it Related Beliefs)
->   The static site may also follow Definitions with Not filled in yet, Structural
->   Checks and Scoring Engine, which list or derive rather than analyse (Rule 1).
+>   The static site may also follow Definitions with Structural Checks and Scoring
+>   Engine, which list or derive rather than analyse (Rule 1). A part with nothing
+>   filed is left off the built page; its Add link sits under Add to this page.
 
 Home (`/`) › Topics (`/topics`) › [Category] › [Subcategory] › [The page this belief is listed on, linked, when it is a row on another page; leave this crumb and the arrow before it out otherwise]
 
@@ -453,7 +454,7 @@ Primary conflict pair (computed: the interest with the highest Validity × Drive
 | Values conflict |   |   |
 | Linkage dispute |   |   |
 
-The kind marked leading here is computed from the tables above. A definitional dispute is not computed. (When no row is marked, this line names the kind instead, as in “The kind leading here, computed from the tables above: Mixed dispute. No one kind leads the others by 0.1, so none is marked.”, or says “none yet, because nothing listed carries weight”. The numbers the kind is computed from are a row of What the numbers are made of.)
+The kind marked leading here is computed from the tables above. A definitional dispute is not computed. (When no row is marked, this line names the kind instead, as in “The kind leading here, computed from the tables above: Mixed dispute. No one kind leads the others by 0.1, so none is marked.” When nothing listed carries weight, no kind is named. The numbers the kind is computed from are a row of What the numbers are made of.)
 
 ## Resolution
 
@@ -515,7 +516,7 @@ These laws are shown, not counted; a statute filed as a finding counts as a prim
 
 # 🔄 Similar Beliefs (`/algorithms/combine-similar-beliefs`)
 
-Equivalence is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equivalence cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
+Equivalence is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equivalence cell holds only the link that posts whether it is the same claim. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
 
 | More Extreme | Equivalence | More Moderate | Equivalence |
 |---|---|---|---|

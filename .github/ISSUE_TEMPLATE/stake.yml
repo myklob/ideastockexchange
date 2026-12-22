@@ -1,5 +1,5 @@
 name: Put play money on a claim
-description: Buy shares for or against a belief, sell them back, or bet on whether a dated prediction comes true. What happens next, in one sentence, is that the stake is recorded against your GitHub login and shown on the investing and betting pages; it is play money, and it never moves a score.
+description: Buy shares for or against a belief, sell them back, bet on whether a dated prediction comes true, or bet on whether a page's Score will end higher or lower. What happens next, in one sentence, is that the stake is recorded against your GitHub login and shown on the investing and betting pages; it is play money, and it never moves a score.
 title: "Invest for: "
 labels: [stake]
 body:
@@ -21,21 +21,24 @@ body:
     id: kind
     attributes:
       label: Kind
-      description: Filled in from the link you clicked. Invest buys shares at today's price, the page's truth score, and has no end date. Sell sells shares you hold back at today's price. Bet puts money in the pool on a dated prediction, and is paid out when what happened is recorded.
+      description: Filled in from the link you clicked. Invest buys shares at today's price, the page's truth score, and has no end date. Sell sells shares you hold back at today's price. Bet puts money in the pool on a dated prediction, and is paid out when what happened is recorded. Score puts money in the pool on whether the page's Score will be higher or lower on the last day of next month than on the day the pool opened; an account that adds anything to that page or the pages beneath it after the pool opens gets its stake back if it was right, and no winnings.
       options:
         - invest
         - sell
         - bet
+        - score
     validations:
       required: true
   - type: dropdown
     id: side
     attributes:
       label: Side
-      description: Filled in from the link you clicked. For means the claim is true, or the prediction happens. Against means it is false, or it does not. For a sale, it is which of your holdings you are selling.
+      description: Filled in from the link you clicked. For means the claim is true, or the prediction happens. Against means it is false, or it does not. For a sale, it is which of your holdings you are selling. Higher and lower are for a bet on a Score.
       options:
         - for
         - against
+        - higher
+        - lower
     validations:
       required: true
   - type: input

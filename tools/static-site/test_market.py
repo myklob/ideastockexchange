@@ -25,6 +25,13 @@ def row(key, login, kind, side, amount, price=None, issue=1):
     return dict(key=key, login=login, kind=kind, side=side, amount=float(amount), price=price, issue=str(issue), date='2026-10-01')
 
 
+def srow(key, login, side, amount, issue, due='2027-01-31', line=2.16, rows=100, date='2026-12-05'):
+    """A bet on a Score, as the ledger reads one back: its pool's day, the Score the pool opened at, and how many
+    entries the tables held when it opened."""
+    return dict(key=key, login=login, kind=M.ON_SCORE, side=side, amount=float(amount), price=None, issue=str(issue), date=date,
+                due=due, line=line, rows=rows)
+
+
 class TestThePriceIsTheScore(unittest.TestCase):
 
     def test_a_share_for_and_a_share_against_always_cost_one_dollar_together(self):
@@ -138,6 +145,95 @@ class TestABetIsAPool(unittest.TestCase):
         self.assertIsNone(M.payout_per_dollar(b.pool('p'), 'agree'))
 
 
+class TestABetOnAScoreIsAPool(unittest.TestCase):
+    """Will a page's Score be higher on a set day than it was when the betting opened? Every bet placed on one page in
+    one month is one pool. The money on the side that was wrong is shared among the accounts that were right; a Score
+    that shows the same number, a page that is gone, or nobody payable being right returns every stake; and an account
+    that added to the page after the pool opened cannot win from it, because a Score counts every reason from the day
+    it is posted and a player could otherwise bet, post and collect."""
+    DUE = '2027-01-31'
+    ROWS = [srow('a', 'u1', 'agree', 30, 1), srow('a', 'u2', 'disagree', 70, 2), srow('a', 'U3', 'agree', 10, 3)]
+
+    def book(self, mark=None, posted=()):
+        return M.Book(self.ROWS, lambda k: 0.5, None, lambda key, due: mark, lambda key, opened_at, opened: posted)
+
+    def cash(self, b): return {k: round(b.cash(k) - M.START, 6) for k in ('u1', 'u2', 'U3')}
+
+    def test_an_open_pool_holds_the_stakes_and_names_the_score_to_beat(self):
+        b = self.book(); p = b.line('a', self.DUE)
+        self.assertEqual((p['line'], p['agree'], p['disagree'], p['total'], p['people'], p['settled'], p['mark']), (2.16, 40.0, 70.0, 110.0, 3, None, None))
+        self.assertAlmostEqual(p['share'], 40 / 110)
+        self.assertEqual(self.cash(b), {'u1': -30.0, 'u2': -70.0, 'U3': -10.0})
+        self.assertAlmostEqual(b.accounts['u1']['net'], M.START, msg='money in an open pool is still the account\'s')
+        self.assertIsNone(b.line('a', '2027-02-28'), 'a pool nobody has bet in is reported as one')
+        self.assertEqual(b.totals()['on_scores'], 110.0); self.assertEqual(b.totals()['lines'], 1)
+        self.assertEqual(b.pool('a')['total'], 0.0, 'a bet on a Score was added to the pool on a prediction')
+
+    def test_the_side_that_was_right_shares_the_money_on_the_other_side(self):
+        b = self.book(2.41)
+        # 70 was on lower: 30 takes three quarters of it and 10 takes a quarter
+        self.assertEqual(self.cash(b), {'u1': 52.5, 'u2': -70.0, 'U3': 17.5})
+        self.assertEqual(b.line('a', self.DUE)['settled'], 'agree')
+        self.assertAlmostEqual(sum(a['net'] for a in b.accounts.values()), 3 * M.START, msg='a pool pays out exactly what was put in')
+        b = self.book(2.00)
+        self.assertEqual(self.cash(b), {'u1': -30.0, 'u2': 40.0, 'U3': -10.0})
+        self.assertEqual(b.line('a', self.DUE)['settled'], 'disagree')
+
+    def test_a_score_is_compared_at_the_two_decimals_a_page_shows(self):
+        for mark in (2.16, 2.164, 2.156):
+            b = self.book(mark)
+            self.assertEqual(self.cash(b), {'u1': 0.0, 'u2': 0.0, 'U3': 0.0}, f'{mark} shows as 2.16, so nothing moved that a reader could see')
+            self.assertEqual(b.line('a', self.DUE)['settled'], 'returned')
+            self.assertEqual(b.accounts['u2']['lost'], 0.0)
+        self.assertEqual(self.book(2.166).line('a', self.DUE)['settled'], 'agree', '2.166 shows as 2.17, which is higher')
+        self.assertEqual(self.book(2.154).line('a', self.DUE)['settled'], 'disagree', '2.154 shows as 2.15, which is lower')
+
+    def test_a_page_that_is_gone_on_the_day_returns_every_stake(self):
+        b = self.book(M.GONE)
+        self.assertEqual(self.cash(b), {'u1': 0.0, 'u2': 0.0, 'U3': 0.0})
+        self.assertEqual(b.line('a', self.DUE)['settled'], 'returned')
+
+    def test_an_account_that_added_to_the_page_gets_its_stake_back_and_no_winnings(self):
+        # u3 posted after the pool opened (a login is the same account whatever its capitals) and was right
+        b = self.book(2.41, posted={'u3'})
+        self.assertEqual(self.cash(b), {'u1': 70.0, 'u2': -70.0, 'U3': 0.0})
+        self.assertEqual(b.line('a', self.DUE)['barred'], ['u3'])
+        self.assertAlmostEqual(sum(a['net'] for a in b.accounts.values()), 3 * M.START)
+        # posting cannot rescue a losing bet either: the stake is lost as any other
+        b = self.book(2.00, posted={'u1'})
+        self.assertEqual(self.cash(b), {'u1': -30.0, 'u2': 40.0, 'U3': -10.0})
+        # and when everybody who was right had posted, there is nobody to pay and every stake goes back
+        b = self.book(2.41, posted={'u1', 'u3'})
+        self.assertEqual(self.cash(b), {'u1': 0.0, 'u2': 0.0, 'U3': 0.0})
+        self.assertEqual(b.line('a', self.DUE)['settled'], 'returned')
+
+    def test_the_first_bet_fixes_the_question_whatever_a_later_row_says(self):
+        late = srow('a', 'u2', 'disagree', 70, 9, line=9.99, rows=555, date='2026-12-20')
+        first = srow('a', 'u1', 'agree', 30, 5, line=2.16, rows=100, date='2026-12-05')
+        p = M.Book([late, first], lambda k: 0.5).line('a', self.DUE)
+        self.assertEqual((p['line'], p['opened_at'], p['opened']), (2.16, 100, '2026-12-05'))
+
+    def test_two_months_on_one_page_are_two_pools(self):
+        rows = self.ROWS + [srow('a', 'u1', 'disagree', 20, 4, due='2027-02-28', line=2.40, date='2027-01-03')]
+        b = M.Book(rows, lambda k: 0.5, None, lambda key, due: {self.DUE: 2.41}.get(due))
+        self.assertEqual(b.line('a', self.DUE)['settled'], 'agree'); self.assertIsNone(b.line('a', '2027-02-28')['settled'])
+        self.assertEqual([p['due'] for p in b.lines_on('a')], ['2027-02-28', self.DUE], 'open pools come first, then the settled ones')
+        self.assertEqual(b.lines_on('b'), [])
+
+    def test_a_months_bets_settle_on_the_last_day_of_the_month_after(self):
+        import datetime
+        for placed, due in (('2026-12-22', '2027-01-31'), ('2026-12-01', '2027-01-31'), ('2026-12-31', '2027-01-31'), ('2026-11-30', '2026-12-31'),
+                            ('2026-01-31', '2026-02-28'), ('2028-01-15', '2028-02-29'), ('2026-10-09', '2026-11-30')):
+            self.assertEqual(M.due_of(placed).isoformat(), due)
+        self.assertEqual(M.due_of(datetime.date(2026, 12, 22)), datetime.date(2027, 1, 31))
+
+    def test_a_pool_waits_for_its_score_until_its_day_is_over(self):
+        self.assertEqual(M.due_unmarked(self.ROWS, {}, '2027-01-31'), [], 'the Score for a day is not taken on that day')
+        self.assertEqual(M.due_unmarked(self.ROWS, {}, '2027-02-01'), [('a', self.DUE)])
+        self.assertEqual(M.due_unmarked(self.ROWS, {('a', self.DUE): 2.41}, '2027-02-01'), [], 'a pool with its Score written down is asked for again')
+        self.assertEqual(M.due_unmarked([row('p', 'u1', 'bet', 'agree', 30)], {}, '2030-01-01'), [], 'a bet on a prediction waits for no Score')
+
+
 class TestTheLedgerIsOneTable(unittest.TestCase):
 
     def setUp(self): self.d = tempfile.mkdtemp(prefix='ledger-')
@@ -159,6 +255,38 @@ class TestTheLedgerIsOneTable(unittest.TestCase):
         rows = M.record(rows, 'a', 'u1', 'invest', 'agree', 40, 0.5, 7, '2026-10-02')
         rows = M.record(rows, 'a', 'u1', 'invest', 'agree', 5, 0.5, 9, '2026-10-03')
         self.assertEqual(sorted(r['amount'] for r in rows), [5.0, 40.0], 'one issue is one stake; two issues are two')
+
+    def test_a_bet_on_a_score_reads_back_with_its_day_its_line_and_its_count(self):
+        rows = M.record([], 'a', 'u1', M.ON_SCORE, 'agree', 25, None, 7, '2026-12-05', '2027-01-31', 2.164999, 100)
+        rows = M.record(rows, 'a', 'u2', 'invest', 'agree', 10, 0.5, 8, '2026-12-05')
+        M.write(self.d, rows)
+        got = {r['login']: r for r in M.read(self.d)}
+        self.assertEqual((got['u1']['kind'], got['u1']['due'], got['u1']['rows'], got['u1']['price']), (M.ON_SCORE, '2027-01-31', 100, None))
+        self.assertAlmostEqual(got['u1']['line'], 2.164999, places=6)
+        self.assertEqual((got['u2']['due'], got['u2']['line'], got['u2']['rows']), (None, None, None), 'an investment carries a pool\'s day')
+        # a bet on a Score with no day, no line or no count names no pool, so it is not counted
+        with open(M.path_of(self.d), 'a', encoding='utf-8') as fh:
+            fh.write('a,u3,score,agree,25,,9,2026-12-05,,2.16,100\n'
+                     'a,u4,score,agree,25,,10,2026-12-05,2027-01-31,,100\n'
+                     'a,u5,score,agree,25,,11,2026-12-05,2027-01-31,2.16,\n')
+        self.assertEqual(sorted(r['login'] for r in M.read(self.d)), ['u1', 'u2'])
+
+    def test_a_ledger_written_before_bets_on_a_score_still_reads(self):
+        with open(M.path_of(self.d), 'w', encoding='utf-8') as fh:
+            fh.write('key,login,kind,side,amount,price,issue,date\na,u1,invest,agree,100,0.500000,11,2026-10-01\np,u2,bet,disagree,50,,12,2026-10-01\n')
+        got = M.read(self.d)
+        self.assertEqual([(r['login'], r['kind'], r['amount']) for r in got], [('u1', 'invest', 100.0), ('u2', 'bet', 50.0)])
+        M.write(self.d, got)
+        self.assertEqual(M.read(self.d), got, 'writing the ledger out again changed what it reads as')
+
+    def test_the_record_of_scores_reads_back_and_keeps_the_day_each_was_taken(self):
+        self.assertEqual(M.read_marks(self.d), {})
+        M.write_marks(self.d, {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE}, {('a', '2027-01-31'): '2027-02-01', ('b', '2027-01-31'): '2027-02-01'})
+        self.assertEqual(M.read_marks(self.d), {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE})
+        marks = M.read_marks(self.d); marks[('c', '2027-02-28')] = -0.25
+        M.write_marks(self.d, marks, {('c', '2027-02-28'): '2027-03-01', ('a', '2027-01-31'): '2027-03-01'})
+        with open(M.marks_path(self.d), encoding='utf-8') as fh: text_ = fh.read()
+        self.assertEqual(text_.splitlines(), ['key,due,score,taken', 'a,2027-01-31,2.410000,2027-02-01', 'b,2027-01-31,,2027-02-01', 'c,2027-02-28,-0.250000,2027-03-01'])
 
     def test_a_row_intake_could_not_have_written_is_not_counted(self):
         with open(M.path_of(self.d), 'w') as fh:
@@ -244,8 +372,10 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
                      'conformance', 'views', 'predictions', 'ise_tables'):
             with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
             self.assertNotRegex(src, r'\bimport market\b|\bfrom market\b|stakes\.csv|\.stakes\b', f'{name}.py reads the play-money ledger')
+            self.assertNotRegex(src, r'\bimport marks\b|\bfrom marks\b|marks\.csv|\.marks\b', f'{name}.py reads the Scores recorded for bets')
         with open(os.path.join(HERE, 'market.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertNotRegex(src, r'^\s*(?:import|from)\s+(?:score_reference|render_site|ise_tables|confidence|evidence)\b', 'market.py should read no tables: it is handed the scores')
+        self.assertNotRegex(src, r'(?m)^\s*(?:import|from)\s+(?:score_reference|render_site|ise_tables|confidence|evidence|tally)\b', 'market.py should read no tables: it is handed the scores')
 
     def test_the_prediction_in_the_fixture_did_come_true(self):
         import predictions as PR
@@ -268,12 +398,19 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         other = re.search(r'<a href="p/b\.html">.*?</tr>', h, re.S).group(0)
         self.assertIn('kind=invest', other); self.assertNotIn('kind=sell', other, 'a belief nobody holds offers shares to sell')
 
-    def test_with_no_money_the_page_says_so_and_still_prints_todays_price(self):
+    MONEY = ('Invested for', 'Invested against', 'Worth today')
+
+    def test_with_no_money_the_page_shows_todays_price_and_no_columns_of_money(self):
+        """Three columns that would read nothing on every row are not drawn, and no sentence says nobody has invested
+        (the owner, December 2026: hide what has nothing). The price is there either way."""
         h = self.page(self.out_n, 'invest.html')
-        self.assertIn('Nobody has invested yet', h)
+        self.assertNotIn('Nobody has invested yet', h)
         self.assertNotIn('<section id="accounts">', h)
         t = self.cn.truth(self.cn.tabs['a'])
-        self.assertIn(f'<td class="sc">{t:.2f}</td><td>{1 - t:.2f}</td><td>0</td><td>0</td><td></td>', h)
+        self.assertIn(f'<td class="sc">{t:.2f}</td><td>{1 - t:.2f}</td></tr>', h)
+        for col in self.MONEY: self.assertNotRegex(h, r'<th\b[^>]*>' + col + '</th>')
+        hw = self.page(self.out_w, 'invest.html')
+        for col in self.MONEY: self.assertRegex(hw, r'<th\b[^>]*>' + col + '</th>', 'with money in, the page has lost a column of it')
 
     def test_the_betting_page_pays_out_a_settled_pool_and_leaves_an_open_one_open(self):
         h = self.page(self.out_w, 'bets.html')
@@ -286,10 +423,20 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         self.assertIn('kind=bet', open_)
         self.assertNotIn('kind=bet', settled, 'a settled pool still offers a bet')
 
-    def test_an_empty_pool_prints_no_share(self):
+    POOL = ('On it happening', 'On it not happening', 'The pool says')
+
+    def test_with_no_bets_the_page_lists_the_predictions_and_no_columns_of_money(self):
         h = self.page(self.out_n, 'bets.html')
-        self.assertIn('Nobody has bet yet', h)
+        self.assertNotIn('Nobody has bet yet', h)
         self.assertNotRegex(h, r'<td class="sc">\d+%</td>')
+        self.assertIn('Planted blocks will read cooler within five years.', h); self.assertIn('kind=bet', h)
+        for col in self.POOL: self.assertNotRegex(h, r'<th\b[^>]*>' + col + '</th>')
+        hw = self.page(self.out_w, 'bets.html')
+        for col in self.POOL: self.assertRegex(hw, r'<th\b[^>]*>' + col + '</th>', 'with money in, the page has lost a column of it')
+        # nobody in this fixture has bet on a Score, so the list has no part for those pools and no link to one
+        for o in (self.out_w, self.out_n):
+            self.assertNotIn('id="scores"', self.page(o, 'bets.html')); self.assertNotIn('id="scored"', self.page(o, 'bets.html'))
+            self.assertNotIn('On a Score', text(self.page(o, 'bets.html')).split('About this list')[0])
 
     def test_the_accounts_add_up(self):
         book = self.RS.book_of(self.cw)
@@ -337,6 +484,222 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         self.assertEqual(M.read(os.path.join(self.out_n, 'data')), [])
         self.assertTrue(os.path.exists(os.path.join(self.out_n, 'data', 'stakes.csv')), 'an empty ledger is still published, with its header')
         self.assertEqual(self.broken_w, []); self.assertEqual(self.broken_n, [])
+
+
+def build_day():
+    """The day a build counts as today: its revision's date, or the clock in a copy that is not a checkout."""
+    import render_site as RS, predictions as PR
+    class _C: prov = RS.provenance()
+    return PR.today_of(_C)
+
+
+def with_a_late_reason(d):
+    """corpus() plus a reason u3 added to belief b on 2026-10-05, after the pool on b's Score below had opened."""
+    pages, edges = IT.read_csv(d)[:2]
+    topics = IT.read_topics(d)
+    n = len(edges)
+    pages += [dict(key='s2', kind='claim', text='Pavement floods in heavy rain.', parent='b')]
+    edges += [dict(page='b', section='argument', side='disagree', claim='s2', extra='added_by: u3 | added: 2026-10-05')]
+    IT.write_csv(pages, edges, d, topics=topics)
+    return d, n
+
+
+class TestABetOnAScoreIsOnThePages(unittest.TestCase):
+    """Four pools: this month's on belief a, last month's on a (open, and closed to new bets), an older one on a whose
+    day has passed with no Score recorded, and one on belief b that settled higher, in which u3 was right and had
+    added a reason to b after the pool opened."""
+
+    @classmethod
+    def setUpClass(cls):
+        import datetime, render_site as RS
+        cls.RS = RS
+        today = build_day()
+        last_month = today.replace(day=1) - datetime.timedelta(days=1)
+        cls.month, cls.due, cls.closed = today.strftime('%B %Y'), M.due_of(today).isoformat(), M.due_of(last_month).isoformat()
+        (cls.with_, n), (cls.without, _) = with_a_late_reason(corpus()), with_a_late_reason(corpus())
+        with open(M.path_of(cls.with_), 'w') as fh:
+            fh.write(','.join(M.STAKE_COLS) + '\n'
+                     f'a,u1,score,agree,30,,21,{today.isoformat()},{cls.due},0.100000,{n + 1}\n'
+                     f'a,u2,score,disagree,70,,22,{today.isoformat()},{cls.due},0.100000,{n + 1}\n'
+                     f'a,u1,score,agree,15,,23,{last_month.isoformat()},{cls.closed},0.200000,{n + 1}\n'
+                     f'a,u2,score,agree,20,,27,2026-09-05,2026-10-31,0.300000,{n + 1}\n'
+                     f'b,u1,score,agree,30,,24,2026-10-01,2026-11-30,0.250000,{n}\n'
+                     f'b,u2,score,disagree,70,,25,2026-10-02,2026-11-30,0.250000,{n}\n'
+                     f'b,U3,score,agree,10,,26,2026-10-03,2026-11-30,0.250000,{n}\n')
+        M.write_marks(cls.with_, {('b', '2026-11-30'): 0.75}, {('b', '2026-11-30'): '2026-12-01'})
+        cls.out_w, cls.out_n = tempfile.mkdtemp(prefix='mk-sw-'), tempfile.mkdtemp(prefix='mk-sn-')
+        cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
+        cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in ('with_', 'without', 'out_w', 'out_n'): shutil.rmtree(getattr(cls, d, ''), ignore_errors=True)
+
+    def page(self, out, name):
+        with open(os.path.join(out, name), encoding='utf-8') as fh: return fh.read()
+
+    def test_the_fixture_is_the_four_pools_it_says(self):
+        self.assertLess('2026-11-30', build_day().isoformat(), 'the settled pool\'s day is not in the past, so nothing below is what it says')
+        self.assertEqual(len({self.due, self.closed, '2026-10-31', '2026-11-30'}), 4)
+        self.assertEqual(self.RS.posted_since(self.cw, 'b', self.cw.stakes[-1]['rows'], '2026-10-01'), {'u3'})
+        self.assertEqual(self.RS.posted_since(self.cw, 'a', 0, '2026-01-01'), set(), 'a reason added to b was counted as added to a')
+        self.assertEqual((self.broken_w, self.broken_n), ([], []))
+
+    def test_no_bet_and_no_recorded_score_moves_any_number(self):
+        self.assertEqual(len(self.cw.stakes), 7); self.assertEqual(self.cn.stakes, [])
+        self.assertEqual(self.cw.marks, {('b', '2026-11-30'): 0.75}); self.assertEqual(self.cn.marks, {})
+        for pid in self.cw.specs:
+            key = self.cw.key[pid]
+            self.assertEqual(self.cw.truth(pid), self.cn.truth(pid), f'{key}: a bet moved the truth score')
+            if self.cw.kind(pid) in ('belief', 'claim'):
+                self.assertEqual(self.cw.score(pid), self.cn.score(pid), f'{key}: a bet moved the Score it is a bet on')
+            self.assertEqual(self.cw.conf.of(pid), self.cn.conf.of(pid)); self.assertEqual(self.cw.rank.of(pid), self.cn.rank.of(pid))
+        self.assertTrue(any(abs(self.cw.score(self.cw.tabs[k])) > 0.01 for k in ('a', 'b')), 'every Score here is 0, so the comparison above shows nothing')
+        for key in ('a', 'b', 'r1'):
+            both = []
+            for o in (self.out_w, self.out_n):
+                with open(os.path.join(o, 'p', key + '.json'), encoding='utf-8') as fh: both.append(json.load(fh))
+            self.assertEqual(both[0], both[1], f'{key}.json differs once a Score is bet on')
+
+    def test_a_page_names_the_month_its_pool_takes_bets_in(self):
+        """A page is read long after it is built and a bet joins the pool of the month it is placed in, so the line
+        names the month and the day those bets settle; it never says today or next month."""
+        t = text(self.page(self.out_w, 'p/a.html'))
+        self.assertIn(f'Bets on this Score Bets placed in {self.month}: will this Score be higher than +0.10 on {self.due}? '
+                      f'In the pool: 30 on higher and 70 on lower. Bet that it will be: higher · lower .', t)
+        self.assertIn(f'Closed to new bets: higher than +0.20 on {self.closed}, with 15 on higher and 0 on lower.', t)
+        self.assertIn('Closed to new bets: higher than +0.30 on 2026-10-31, with 20 on higher and 0 on lower.', t)
+        h = self.page(self.out_w, 'p/a.html')
+        for side in ('higher', 'lower'):
+            self.assertRegex(h, r'<a href="[^"]*template=stake\.yml[^"]*page=a&amp;kind=score&amp;side=' + side + r'"[^>]*>' + side + '</a>')
+        self.assertIn('href="../method.html#score-bets"', h)
+        self.assertIn('id="score-bets"', self.page(self.out_w, 'method.html'))
+
+    def test_a_page_nobody_has_bet_on_this_month_shows_the_two_links_and_no_money(self):
+        for out, key in ((self.out_w, 'b'), (self.out_n, 'a')):
+            t = text(self.page(out, f'p/{key}.html'))
+            i = t.find('Bets on this Score'); self.assertGreater(i, -1, f'{key} has no line for bets on its Score')
+            line = t[i:t.find('The rules', i)]
+            self.assertIn('Bet that this Score will be higher · lower on the last day of the month after the bet than on the day that month', line)
+            self.assertIn(f'A bet placed in {self.month} settles on {self.due}.', line)
+            self.assertNotIn('In the pool', line); self.assertNotIn('Closed to new bets', line, 'a settled pool is still listed as open')
+        # a page that is not a belief or a claim takes no bet on its Score
+        self.assertNotIn('Bets on this Score', self.page(self.out_w, 'p/i1.html'))
+
+    def test_the_betting_list_shows_every_pool_on_a_score(self):
+        h = self.page(self.out_w, 'bets.html')
+        open_ = re.search(r'<section id="scores">.*?</section>', h, re.S)
+        self.assertIsNotNone(open_, 'the betting list has no part for open pools on a Score')
+        rows = re.findall(r'<tr><td class="t">.*?</tr>', open_.group(0), re.S)
+        self.assertEqual(len(rows), 3)
+        by_due = {re.search(r'</td><td>(\d{4}-\d\d-\d\d)</td>', r).group(1): r for r in rows}
+        self.assertEqual(list(by_due), sorted(by_due), 'open pools are not soonest first')
+        now = by_due[self.due]
+        self.assertIn(f'A bet placed in {self.month} joins this pool:', text(now)); self.assertEqual(now.count('kind=score'), 2)
+        self.assertRegex(now, r'<td>\+0\.10</td><td>' + re.escape(self.RS.sf(self.cw.score(self.cw.tabs['a']))) + r'</td><td>30</td><td>70</td><td class="sc">30% higher</td>')
+        self.assertIn('Closed to new bets.', text(by_due[self.closed])); self.assertNotIn('kind=score', by_due[self.closed])
+        self.assertIn('Its day has passed.', text(by_due['2026-10-31'])); self.assertNotIn('kind=score', by_due['2026-10-31'])
+        done = re.search(r'<section id="scored">.*?</section>', h, re.S)
+        self.assertIsNotNone(done, 'the betting list has no part for settled pools on a Score')
+        row_ = re.findall(r'<tr><td class="t">.*?</tr>', done.group(0), re.S)
+        self.assertEqual(len(row_), 1)
+        self.assertRegex(row_[0], r'<td>2026-11-30</td><td>\+0\.25</td><td>\+0\.75</td><td>40</td><td>70</td><td class="sc">higher</td>')
+        self.assertIn('Paid out: 100 to the side that said higher.', text(row_[0]))
+        self.assertIn('Stake returned with no winnings, having added to the page after the pool opened: u3.', text(row_[0]))
+        self.assertNotIn('kind=score', row_[0], 'a settled pool still takes a bet')
+        # the parts are linked from the line over the list, and are absent where nobody has bet on a Score
+        self.assertRegex(h, r'<a href="[^"]*#scores">On a Score</a>')
+        hn = self.page(self.out_n, 'bets.html')
+        self.assertNotIn('id="scores"', hn); self.assertNotIn('id="scored"', hn)
+
+    def test_the_accounts_add_up_with_what_was_won_lost_and_returned(self):
+        book = self.RS.book_of(self.cw)
+        # u1: 30 and 15 still in open pools, and the 70 that was on lower in the settled one
+        self.assertAlmostEqual(book.cash('u1'), M.START - 45 + 70); self.assertAlmostEqual(book.accounts['u1']['net'], M.START + 70)
+        # u2: 70 and 20 still in open pools, 70 lost
+        self.assertAlmostEqual(book.cash('u2'), M.START - 90 - 70); self.assertAlmostEqual(book.accounts['u2']['net'], M.START - 70)
+        # u3 was right and had posted: the stake came back and nothing with it
+        self.assertAlmostEqual(book.cash('U3'), M.START); self.assertAlmostEqual(book.accounts['U3']['returned'], 10.0)
+        self.assertAlmostEqual(sum(a['net'] for a in book.accounts.values()), 3 * M.START, msg='the pools paid out more or less than was put in')
+
+    def test_the_record_of_scores_is_published_beside_the_ledger(self):
+        self.assertEqual(M.read_marks(os.path.join(self.out_w, 'data')), {('b', '2026-11-30'): 0.75})
+        self.assertEqual(len(M.read(os.path.join(self.out_w, 'data'))), 7)
+        self.assertFalse(os.path.exists(os.path.join(self.out_n, 'data', 'marks.csv')), 'a record of Scores is published where none was taken')
+
+
+class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
+    """marks.py: the day after a pool's day, the page's Score goes into content/marks.csv, and it is never rewritten."""
+
+    def setUp(self):
+        import datetime, marks
+        self.MARKS, self.day = marks, datetime.date
+        self.d = tempfile.mkdtemp(prefix='marks-')
+        M.write(self.d, [srow('a', 'u1', 'agree', 30, 1), srow('a', 'u2', 'disagree', 70, 2), srow('b', 'u1', 'agree', 5, 3),
+                         srow('c', 'u1', 'agree', 5, 4, due='2027-02-28', date='2027-01-02')])
+
+    def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_nothing_is_taken_before_a_pools_day_is_over(self):
+        self.assertEqual(self.MARKS.waiting(self.d, self.day(2027, 1, 31)), [])
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 1, 31), {'a': 2.41}.get), [])
+        self.assertFalse(os.path.exists(M.marks_path(self.d)), 'a record was started with nothing to record')
+
+    def test_a_score_is_written_once_and_a_page_that_is_gone_is_recorded_as_gone(self):
+        self.assertEqual(self.MARKS.waiting(self.d, self.day(2027, 2, 1)), [('a', '2027-01-31'), ('b', '2027-01-31')])
+        new = self.MARKS.take(self.d, self.day(2027, 2, 1), {'a': 2.41}.get)
+        self.assertEqual(new, [('a', '2027-01-31', 2.41), ('b', '2027-01-31', M.GONE)])
+        self.assertEqual(M.read_marks(self.d), {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE})
+        # the Score moves afterwards and the job runs again: nothing is rewritten, and nothing is waiting
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 2, 2), {'a': 9.0, 'b': 1.0}.get), [])
+        self.assertEqual(M.read_marks(self.d), {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE})
+        # the next month's pool is taken when its own day is over, and the first rows keep the day they were taken
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 3, 1), {'c': -0.5}.get), [('c', '2027-02-28', -0.5)])
+        with open(M.marks_path(self.d), encoding='utf-8') as fh: lines = fh.read().splitlines()
+        self.assertEqual(lines, ['key,due,score,taken', 'a,2027-01-31,2.410000,2027-02-01', 'b,2027-01-31,,2027-02-01', 'c,2027-02-28,-0.500000,2027-03-01'])
+        # and the pools are paid from the record: a's 70 on lower goes to the 30 on higher, b's stake comes back
+        marks = M.read_marks(self.d)
+        book = M.Book(M.read(self.d), lambda k: 0.5, None, lambda key, due: marks.get((key, due)))
+        # u1: 30 won the 70 on lower; 5 came back from the page that was gone; and 5 came back from c, which ended lower
+        # with nobody on lower to pay
+        self.assertAlmostEqual(book.cash('u1'), M.START + 70)
+        self.assertAlmostEqual(book.cash('u2'), M.START - 70)
+        self.assertEqual(book.line('c', '2027-02-28')['settled'], 'returned')
+
+    def test_recording_commits_only_the_record_and_starts_the_publish(self):
+        r = Runner()
+        new = self.MARKS.record(self.d, self.day(2027, 2, 1), run=r, root=self.d, score_of={'a': 2.41}.get)
+        self.assertEqual([k for k, _, _ in new], ['a', 'b'])
+        added = [x for a in r.ran('git', 'add') for x in a[2:] if x != '--']
+        self.assertEqual(added, [M.marks_path(self.d)], 'the job committed something other than the record of Scores')
+        self.assertTrue(r.ran('git', 'push')); self.assertTrue(r.ran('gh', 'workflow', 'run', 'pages.yml'), 'the publish was not started, so the pool would not show as paid')
+        again = Runner()
+        self.assertEqual(self.MARKS.record(self.d, self.day(2027, 2, 1), run=again, root=self.d, score_of={'a': 9.0}.get), [])
+        self.assertEqual(again.log, [], 'with nothing waiting the job still ran a command')
+
+    def test_the_count_is_read_from_the_ledger_alone(self):
+        """The daily job's first step runs before anything is installed and stops there on a day with nothing waiting,
+        so counting must need nothing but the two small files."""
+        import contextlib, io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): self.assertEqual(self.MARKS.main(['--due', '--content', self.d, '--today', '2027-02-01']), 0)
+        self.assertEqual(out.getvalue().strip(), '2')
+        with open(os.path.join(HERE, 'marks.py'), encoding='utf-8') as fh: src = fh.read()
+        self.assertNotRegex(src, r'(?m)^(?:import|from)\s+(?:render_site|intake|openpyxl|ise_tables)\b', 'marks.py loads the tables before it knows anything is waiting')
+        with open(os.path.join(HERE, '..', '..', '.github', 'workflows', 'marks.yml'), encoding='utf-8') as fh: wf = fh.read()
+        self.assertRegex(wf, r"cron: '\d+ \d+ \* \* \*'", 'the job does not run every day')
+        for need in ('contents: write', 'actions: write', 'marks.py --due', 'marks.py --record'): self.assertIn(need, wf)
+        self.assertLess(wf.find('marks.py --due'), wf.find('pip install'), 'the tables are installed for before the job knows anything is waiting')
+
+    def test_the_score_taken_is_the_one_the_page_leads_with(self):
+        import render_site as RS
+        content = small_corpus()
+        try:
+            score_of = self.MARKS.scores(content)
+            c = RS.Corpus(content, 'x')
+            self.assertEqual(score_of('a'), c.score(c.tabs['a'])); self.assertEqual(score_of('r1'), c.score(c.tabs['r1']))
+            self.assertIsNone(score_of('no-such-page')); self.assertIsNone(score_of('i1'), 'an interest page was given a Score to bet on')
+        finally: shutil.rmtree(content, ignore_errors=True)
 
 
 class TestTheStakeForm(unittest.TestCase):
@@ -417,6 +780,58 @@ class TestTheStakeForm(unittest.TestCase):
         self.assertIn('does not happen', self.comment(r))
         self.assertEqual([(x['key'], x['kind'], x['price']) for x in M.read(self.content)], [('p1', 'bet', None)])
 
+    def test_a_bet_on_a_score_opens_a_pool_at_the_score_the_page_has(self):
+        import render_site as RS
+        c = RS.Corpus(self.content, 'x'); score, n = c.score(c.tabs['a']), len(c.rows[1])
+        done, r = self.run_(stake(kind='score', side='higher', amount='25', number=31, login='ann', title='Bet the Score ends higher: a'))
+        self.assertEqual((done['did'], done['kind'], done['side'], done['amount'], done['price']), ('stake', 'score', 'agree', 25.0, None))
+        got = M.read(self.content)
+        self.assertEqual(len(got), 1)
+        # the form was sent on 2026-09-29, so the pool is September's and settles on the last day of October
+        self.assertEqual((got[0]['key'], got[0]['login'], got[0]['kind'], got[0]['side'], got[0]['due'], got[0]['rows']), ('a', 'ann', 'score', 'agree', '2026-10-31', n))
+        self.assertAlmostEqual(got[0]['line'], score, places=6)
+        said = self.comment(r)
+        self.assertIn('25.00 play dollars that the Score of', said); self.assertIn(f'will be higher than {score:+.2f} on 2026-10-31', said)
+        self.assertIn('written down once that day is over', said)
+        self.assertIn(f'If the Score reads {score:+.2f} that day, every stake is returned', said)
+        self.assertIn('9,975.00 play dollars left', said); self.assertIn('no score reads it', said)
+        self.assertTrue(r.ran('git', 'push')); self.assertTrue(r.ran('gh', 'issue', 'close'))
+        self.assertTrue(all('stakes.csv' in ' '.join(a) for a in r.ran('git', 'add')), 'a bet on a Score touched something other than the ledger')
+
+    def test_a_later_bet_joins_the_pool_at_its_line_and_an_account_that_posted_is_refused(self):
+        self.run_(stake(kind='score', side='higher', amount='25', number=31, login='ann'))
+        first = M.read(self.content)[0]
+        # a reason is added to the page by cat, the day after the pool opened, and the Score moves
+        pages, edges = IT.read_csv(self.content)[:2]
+        topics = IT.read_topics(self.content)
+        pages += [dict(key='z9', kind='claim', text='Trees shade the bus stops.', parent='a')]
+        edges += [dict(page='a', section='argument', side='agree', claim='z9', extra='added_by: cat | added: 2026-09-30')]
+        IT.write_csv(pages, edges, self.content, topics=topics)
+        import render_site as RS
+        c = RS.Corpus(self.content, 'x')
+        self.assertNotAlmostEqual(c.score(c.tabs['a']), first['line'], places=3, msg='the Score did not move, so the copy below proves nothing')
+        done, r = self.run_(stake(kind='score', side='lower', amount='40', number=32, login='bob'))
+        self.assertEqual((done['did'], done['side']), ('stake', 'disagree'))
+        second = next(x for x in M.read(self.content) if x['login'] == 'bob')
+        self.assertEqual((second['due'], second['line'], second['rows']), (first['due'], first['line'], first['rows']), 'a later bet did not take the question its pool opened with')
+        self.assertIn(f'will be lower than {first["line"]:+.2f} on 2026-10-31', self.comment(r))
+        # cat has added to the page since the pool opened, so cat cannot win from it and the bet is not taken
+        done, r = self.run_(stake(kind='score', side='higher', amount='40', number=33, login='Cat'))
+        self.assertEqual((done['did'], done['why']), ('nothing', 'posted'))
+        self.assertIn('cannot win from that pool', self.comment(r)); self.assertIn('Nothing was recorded', self.comment(r))
+        self.assertEqual(sorted(x['login'] for x in M.read(self.content)), ['ann', 'bob'])
+        # cat's reason is on a's page, so a bet on another page is cat's to make
+        self.assertEqual(self.run_(stake(page='b', kind='score', side='higher', amount='40', number=34, login='cat'))[0]['did'], 'stake')
+
+    def test_a_bet_on_a_score_goes_on_a_belief_or_a_claim_and_comes_out_of_the_same_money(self):
+        done, r = self.run_(stake(page='i1', kind='score', side='higher', amount='5'))
+        self.assertEqual((done['did'], done['why']), ('nothing', 'not a claim'))
+        self.assertIn('A bet on a Score goes on a belief or a claim', self.comment(r))
+        self.assertEqual(self.run_(stake(page='r1', kind='score', side='lower', amount='5', number=40))[0]['did'], 'stake', 'a claim page takes no bet on its Score')
+        self.run_(stake(amount='9990', number=41))
+        done, r = self.run_(stake(kind='score', side='higher', amount='10', number=42))
+        self.assertEqual((done['did'], done['why']), ('nothing', 'not enough left'))
+
     def test_shares_are_sold_back_at_todays_price_and_the_money_can_be_staked_again(self):
         self.run_(stake(amount='200', number=1))
         done, r = self.run_(stake(kind='sell', amount='50', number=2, title='Sell shares for: a'))
@@ -457,6 +872,36 @@ class TestTheStakeForm(unittest.TestCase):
         self.assertIn('1,000.00 left', self.comment(r))
         self.assertEqual(len(M.read(self.content)), 1)
         self.assertEqual(self.run_(stake(amount='2000', number=3, login='bob'))[0]['did'], 'stake', 'one account\'s spending limited another\'s')
+
+    def test_a_stake_is_corrected_on_the_day_it_is_made_and_stands_after_that(self):
+        """An edit sent on a later day would price shares again at that day's price, move a bet into another month's
+        pool, or take a bet back out of a pool once it was clear which way it was going. So it changes nothing."""
+        def later(ev, day='2026-10-05'):
+            ev['issue']['updated_at'] = day + 'T09:00:00Z'
+            return ev
+        self.run_(stake(amount='100', number=50))
+        self.run_(stake(page='p1', kind='bet', amount='20', number=51))
+        self.run_(stake(kind='score', side='higher', amount='30', number=52))
+        before = M.read(self.content)
+        self.assertEqual(len(before), 3)
+        for ev in (later(stake(amount='500', number=50)),                                  # more shares, at a later day's price
+                   later(stake(page='b', amount='20', number=51)),                         # a bet turned into shares somewhere else
+                   later(stake(kind='score', side='lower', amount='30', number=52)),       # the other side, a week on
+                   later(stake(kind='score', side='lower', amount='30', number=52), '2026-11-02'),   # or the next month's pool
+                   later(stake(page='nope', number=52))):                                  # whatever the edit says
+            done, r = self.run_(ev)
+            self.assertEqual((done['did'], done['why']), ('nothing', 'stake stands'))
+            said = self.comment(r)
+            self.assertIn('already recorded a stake on 2026-09-29', said); self.assertIn('after that it stands', said)
+            self.assertNotIn('submit it again', said, 'the reply tells the sender to send again a form that will be refused again')
+            self.assertFalse(r.ran('git', 'push'))
+            self.assertEqual(M.read(self.content), before, 'an edit on a later day changed the ledger')
+        # the same day, an edit is a correction: the bet changes side and stays in the pool it opened
+        done, _ = self.run_(stake(kind='score', side='lower', amount='35', number=52))
+        self.assertEqual((done['did'], done['side'], done['amount']), ('stake', 'disagree', 35.0))
+        mine = [x for x in M.read(self.content) if x['issue'] == '52']
+        self.assertEqual([(x['side'], x['amount'], x['due']) for x in mine], [('disagree', 35.0, '2026-10-31')])
+        self.assertEqual(len(M.read(self.content)), 3)
 
     def test_an_edited_issue_replaces_its_stake_and_is_checked_against_what_it_frees(self):
         self.run_(stake(amount='9000', number=4))

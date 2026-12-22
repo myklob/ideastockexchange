@@ -152,7 +152,7 @@ PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
 PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
 # what the stake form's two dropdowns say, and what the ledger calls it
-STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree'}
+STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree', 'higher': 'agree', 'lower': 'disagree'}
 
 
 class IntakeError(Exception):
@@ -1074,26 +1074,36 @@ def page_link(key, site=SITE): return f'{site}p/{key}.html'
 
 # ------------------------------------------------------------------------------------------- play money
 def process_stake(sub, tables, git, matcher, content):
-    """A stake form in, and a row in content/stakes.csv out: play money put on a page, as shares in a claim or as a
-    bet on a prediction, or shares sold back (market.py). The price of a share is the page's truth score in the
-    tables as they stand, so it is computed here and written beside the amount; nothing a scorer reads is touched. A stake that cannot
+    """A stake form in, and a row in content/stakes.csv out: play money put on a page, as shares in a claim, as a
+    bet on a prediction or as a bet on which way a Score moves, or shares sold back (market.py). The price of a share
+    is the page's truth score in the tables as they stand, so it is computed here and written beside the amount, and
+    the Score a pool on a Score opens at is written the same way; nothing a scorer reads is touched. A stake that cannot
     be taken (no such page, a bet on something that is not a prediction, more than the account has left) is
     answered in a comment and the issue closed, because it is the sender's to correct and not a fault to fail on."""
-    import market as MK, predictions as PR
+    import market as MK, predictions as PR, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, kind = f['page'], f['kind'].strip().lower()
     side = STAKE_SIDE.get(f['side'].strip().lower())
 
-    def refuse(why, code):
-        git.comment(n, f'{why} Nothing was recorded. Correct the form and submit it again.')
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} Nothing was recorded.' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
+
+    # A form that is edited and sent again replaces the stake it made, which is how a typo is put right, and only on the
+    # day the stake was made. After that the stake stands: an edit would otherwise price shares again at a later day's
+    # price, or take a bet back out of a pool once it was clear which way the pool was going.
+    earlier = next((r for r in MK.read(content) if str(r.get('issue') or '') == str(n)), None)
+    if earlier and earlier.get('date') != sub['date']:
+        return refuse(f'This form already recorded a stake on {earlier.get("date") or "an earlier day"}. A stake can be corrected on the day '
+                      f'it is made, and after that it stands. To stake again, use the link on the page, which opens a new form.',
+                      'stake stands', again=False)
 
     # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
     said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
-    if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell or bet, not {said(f["kind"])}.', 'unknown kind')
-    if side is None: return refuse(f'Side must be for or against, not {said(f["side"])}.', 'unknown side')
+    if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell, bet or score, not {said(f["kind"])}.', 'unknown kind')
+    if side is None: return refuse(f'Side must be for or against, or higher or lower for a bet on a Score, not {said(f["side"])}.', 'unknown side')
     everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
     amount = None if everything else MK._num(f['amount'])
     if not everything and (amount is None or amount < (0.01 if kind == 'sell' else MK.MIN_STAKE)):
@@ -1110,6 +1120,9 @@ def process_stake(sub, tables, git, matcher, content):
     if kind in MK.PRICED:
         if c.kind(pid) not in ('belief', 'claim'):
             return refuse(f'Shares can be bought in a belief or a claim, and {name} is neither.', 'not a claim')
+    elif kind == MK.ON_SCORE:
+        if c.kind(pid) not in ('belief', 'claim'):
+            return refuse(f'A bet on a Score goes on a belief or a claim, and {name} is neither.', 'not a claim')
     else:
         predictions = {c.key[r['page']] for rows in tracked.values() for r in rows}
         if key not in predictions:
@@ -1121,10 +1134,22 @@ def process_stake(sub, tables, git, matcher, content):
     path = MK.path_of(content)
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
-    book = MK.Book(before(), truth_of, settled.get)
+    marks = MK.read_marks(content)
+    posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
+    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of)
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     words = 'for' if side == 'agree' else 'against'
+    due = line = opened_at = None
+    if kind == MK.ON_SCORE:
+        # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
+        # question is the Score on the day its first bet was recorded, which later bets copy
+        due = MK.due_of(sub['date']).isoformat()
+        pool = book.line(key, due)
+        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (c.score(pid), len(c.rows[1]), sub['date'])
+        if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
+            return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
+                          f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
     if kind == 'sell':
         held = book.held(login, key, side)
         worth = held['shares'] * price
@@ -1140,7 +1165,7 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date']))
+        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1149,6 +1174,14 @@ def process_stake(sub, tables, git, matcher, content):
         git.push_master([path], f'Record a stake from #{n}: {login} sells {amount:g} of {words} {key}', apply)
         git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
                        f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
+    elif kind == MK.ON_SCORE:
+        way = 'higher' if side == 'agree' else 'lower'
+        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {line:+.2f} on {due}', apply)
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {line:+.2f} on {due}. The Score is '
+                       f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
+                       f'in proportion to what each person put in. If the Score reads {line:+.2f} that day, every stake is returned. If this account adds anything '
+                       f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
+                       f'{left:,.2f} play dollars left. It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '

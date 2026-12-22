@@ -145,8 +145,11 @@ discount and is meant to be.
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
                          totals that are allowed to add, and the interests, mutual gain and other factors of a conflict
-    market.py            play money: shares in a claim priced at its truth score, and a pool on a dated prediction;
-                         the ledger is content/stakes.csv, and nothing that scores reads it
+    market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
+                         pool on whether a page's Score will be higher or lower on a set day; the ledger is
+                         content/stakes.csv, and nothing that scores reads it
+    marks.py             the daily job behind a bet on a Score: the day after a pool's day it writes the page's Score
+                         to content/marks.csv, once, and the pool is paid from that record
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
@@ -204,7 +207,8 @@ discount and is meant to be.
     test_views.py        the views: both parts of a truth score, importance, linkage per use, categories and what may
                          be added, the conflict view, and the list pages that print them
     test_market.py       the ledger's arithmetic worked by hand, the firewall (a build with money in it publishes the
-                         same numbers as one without), and the stake form through intake
+                         same numbers as one without), the stake form through intake, and bets on a Score: the pool,
+                         the pages, and the record of Scores marks.py keeps
     test_outline_*.py    the outline's names, reader, printer and filer, and the round trip: every page printed and read
                          back adds nothing
     make_artifact.py     variant of the built site with the stylesheet inlined (for hosted previews)
@@ -378,6 +382,17 @@ because a sale can only sell what was bought before it. Every account starts wit
 market layer runs under (`docs/MARKET_LAYER_SPEC.md`): scores go to the market and nothing comes back. Not built: the
 ledger in the SQL, SQLite and XML exports (it is published as `data/stakes.csv`).
 
+**A bet on a Score.** A belief or claim page also takes bets on whether its Score will be higher or lower on a set day
+than it was when the betting opened (ledger kind `score`). Every bet placed on one page in one month is one pool, which
+settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
+shows, and every row of the pool carries it. A build cannot say later what a Score was on a past day, so `marks.py`
+writes it to `content/marks.csv` the day after (`.github/workflows/marks.yml` runs it daily) and never rewrites it. The
+money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
+the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
+to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
+from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
+that has already posted. Not built: ready-made questions for outside prediction markets.
+
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever
 `content/proposals.csv` names for it, which intake writes when the belief is proposed, so a belief proposed with no
@@ -446,7 +461,7 @@ has (`render_site.BELIEF_FORMS` lists the twenty-five: reasons by side, findings
 criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared
 interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
 beliefs, definitions, people on the record) and a propose-a-belief form under Related Beliefs; a part of the
-template nobody has filled in gets a form for its first row, under "Not filled in yet". Linkage, importance,
+template nobody has filled in is left off the page and gets a form for its first row, under "Add to this page". Linkage, importance,
 uniqueness, interest, equivalence and media pages carry forms under their argued tables (an importance page for an
 interest at stake) and a Contribute line. A work's page follows templates/media-analysis-template.html: its Influence
 table, findings and yardsticks for a great work, predictions it made, who gains, assumptions and biases each take a
@@ -540,10 +555,11 @@ Play money works the same way and is just as inert. The "Buy shares: for · agai
 every belief and claim page, and the "Bet that it: happens · does not" links on `bets.html`, open the stake form
 (`.github/ISSUE_TEMPLATE/stake.yml`: page, kind, side, amount). A side somebody holds also carries a "Sell shares
 back" link. `intake.process_stake` checks that the page exists, that an investment or a sale goes on a belief or a
-claim and a bet on a dated prediction that has not settled, that the account has the amount left of the 10,000 it
+claim, a bet on a dated prediction that has not settled, and a bet on a Score on a belief or claim from an account that
+has added nothing to that page since the month's pool opened, that the account has the amount left of the 10,000 it
 started with, and for a sale that it holds that much on that side (the amount can be the word all); it computes the
 price from the tables as they stand, writes one row to `content/stakes.csv`, pushes it to the default branch the
-way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An edited issue replaces its own stake. A stake that cannot be taken is answered
+way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A stake that cannot be taken is answered
 in a comment and closed, not failed. It touches no table a score is computed from, and `test_market.py` checks that.
 
 ## Reason Outline

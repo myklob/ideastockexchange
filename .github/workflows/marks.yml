@@ -1,0 +1,42 @@
+name: Record Scores for bets
+
+# A bet on a Score (tools/static-site/market.py) settles on the Score its page had on a set day, and a build cannot
+# say afterwards what that was. Once a day this writes it down, in content/marks.csv, for every pool whose day is
+# over, and starts the publish so the pool shows as paid. On a day with nothing waiting it stops after its first
+# step, which reads two small files with the standard library and loads no tables.
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+# contents: write pushes marks.csv to the default branch. actions: write lets marks.py start the publish workflow,
+# because a push made with the workflow's own token starts no push-triggered run.
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: marks
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count the pools waiting for their Score
+        id: due
+        run: echo "n=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.n != '0'
+        with:
+          python-version: '3.12'
+      - name: Install what the tables need
+        if: steps.due.outputs.n != '0'
+        run: pip install -r tools/static-site/requirements.txt
+      - name: Write the Scores down and start the publish
+        if: steps.due.outputs.n != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/static-site/marks.py --record

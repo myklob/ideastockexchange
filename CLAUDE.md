@@ -237,8 +237,12 @@ and the TypeScript port are untouched. A work's linkage to a belief and a reason
 into no Score, so those pages keep the argued rule (`Corpus.link_counts`), which keeps one number under one name. When it
 went in it moved four beliefs' Scores (the stock-ban belief from +4.16 to +2.16, because nearly every one of its rows has a
 linkage page with two objections filed) and no truth score. Linkage pages ask two more questions, same subject and claim as
-stated (`link.different-subject`, `link.straw-man`). Word overlap must never set a linkage: 7 percent of listed reasons share
-no word stem with their claim and most of those are sound. `outcome.py` still reads the linkage page's truth for a
+stated (`link.different-subject`, `link.straw-man`). Word overlap must never set a linkage, and no page marks a reason by
+its words either: 8 percent of listed reasons share no word stem with their claim, and of 36 read from the 229 that share
+nothing but the site's commonest words, one was about a different subject (the owner's own example) and 35 were sound
+reasons in other words (a vaccine belief, "children who cannot be vaccinated"). A word rule for an objection that answers a
+stronger claim than the one stated (a hedge in the claim, an absolute in the objection) fired 16 times and was right on
+none. Whether a reason is on its claim's subject takes a reader. `outcome.py` still reads the linkage page's truth for a
 prediction; no prediction with a recorded outcome has a linkage page with reasons, so nothing differs yet.
 
 A truth score is the weighted average of two parts and always lies between them
@@ -659,6 +663,22 @@ ledger is `content/stakes.csv`, written by intake from the stake form and absent
 `test_market.py::test_no_scorer_reads_the_ledger` scans the scoring modules for it. If a market-set price is ever
 wanted (the app uses LMSR), print it beside the truth score as a second number; do not replace the price.
 
+**A page's Score can be bet on** (the owner, December 2026: the site was not "set up for kalshi or polymarket integration
+allowing people to bet on if a score is going to go up or down"). Every belief and claim page has two links, higher and
+lower (`score_bets()`). A bet is ledger kind `score`, and every bet placed on one page in one month is one pool, which
+settles on the last day of the month after (`market.due_of`). The pool's first bet fixes the question: the Score that day,
+compared at the two decimals a page shows (`market.shown`), and the number of entries the tables held, both carried on
+every row of the pool (`line`, `rows`). A build cannot say later what a Score was on a past day, so `marks.py` writes it to
+`content/marks.csv` the day after and never rewrites it (`.github/workflows/marks.yml`, daily; it installs nothing on a day
+with no pool waiting), and a page that is gone that day is recorded as gone. The money on the side that was wrong is shared
+among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
+paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
+a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
+(`render_site.posted_since`) gets a winning stake back with no winnings, a losing stake is lost, and intake refuses a bet
+from an account that has posted since the pool opened. A page is read long after it is built, so the bet line names the
+month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
+Scores (`test_market.py` scans for both). Questions ready to list on Kalshi or Polymarket are a separate task on the list.
+
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
 every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
 page to it. The method page, `types.html`, `outline.html` and the tables' own files keep the word where they document how
@@ -676,7 +696,16 @@ agree/disagree template"). Its reasons section is headed `Is it true?` where a b
 its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
 "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
-its kind asks (`kind_sections()`). Where This Page Is Used carries a
+its kind asks (`kind_sections()`). That holds on every kind of page and for every line that only says something is empty:
+a side of a pair with nothing filed draws no table, a part of a list with nothing in it is on no file and has no link
+(`flow_parts`), a column that would be blank on every row is not drawn (the money columns on the Investing and Betting
+lists until somebody stakes), and a cell with nothing to show is blank.
+`test_render.py::test_a_part_with_nothing_filed_is_not_shown_and_not_announced` reads every belief, claim, topic and group
+page for a table with no rows, a note of class `empty`, or one of the old sentences. Two things stay on purpose: the working
+in a Score's panel ("Nothing is filed for or against it yet, so its Score is +0.00"), which explains a number, and the
+Structural Checks finding that nobody has argued the other side, which is a finding. A test that reads one side of a pair
+takes it from that side's own half (`_pair`, `_pair_tables`), because an empty side has no table to count past.
+Where This Page Is Used carries a
 Respond link on each listing, for the three questions that belong to a listing and not to the claim. A test that reads
 the reasons of both kinds of page finds them with `sec_at()` in `test_render.py`;
 `TestAClaimPageAsksWhetherItIsTrue` holds the layout.

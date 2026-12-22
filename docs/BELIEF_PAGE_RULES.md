@@ -645,8 +645,8 @@ feed it. Renders nothing when no open contract exists.
     Oppose / Score`
 11. **Similar Beliefs** (`More Extreme / Equivalence / More Moderate / Equivalence`, Equivalence the truth
     of an equivalence page). Rows rank by Equivalence, highest first, with unargued rows last.
-    A row with no equivalence page prints no number: its Equivalence cell says "not argued yet"
-    and links the post that would open one (Rule 6). Same-strength paraphrases
+    A row with no equivalence page prints no number: its Equivalence cell holds only the link
+    to the post that would open one (Rule 6). Same-strength paraphrases
     (equivalency 0.90 or more, the merge band) render as prose merge candidates above the
     table, not as table rows; the React page's `PARAPHRASE_THRESHOLD` still reads 0.95
     until it is migrated.
@@ -661,7 +661,7 @@ feed it. Renders nothing when no open contract exists.
     equivalence score is the equivalence page's argued truth. Beside it the page prints the
     scorecard rule (0.40 x synonym + 0.40 x overlap + 0.20 x argument balance, minus
     penalties), marked printed for comparison and not used, from the inputs the tables hold;
-    while any input is missing it reads "inputs not filled in" rather than a number (Rule 6).
+    while any input is missing the row is left off and no number is shown (Rule 6).
 11b. **Where This Belief Is Used** *(renders only when the belief serves as a
     reason somewhere)*: what-links-here, every parent debate using this belief
     as a reason (`Used as a reason in / Side / Impact`), ranked by impact

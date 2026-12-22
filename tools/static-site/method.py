@@ -397,6 +397,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="form"><span class="lab">A holding is worth</span> the amount put in ÷ the price paid × today&rsquo;s price</p>')
     o.append('<p class="form"><span class="lab">A sale pays</span> the shares sold × that day&rsquo;s price; its gain is that minus the same share of what the holding cost</p>')
     o.append('<p class="form"><span class="lab">A bet pays</span> the stake × the whole pool ÷ the money on the side that was right</p>')
+    o.append('<p class="form"><span class="lab">A bet on a Score pays</span> the stake + the stake × the money on the side that was wrong ÷ the money on the side that was right</p>')
     o.append(f'<p class="blurb">Every account starts with {MARKET.START:,.0f} play dollars, and the smallest stake is {MARKET.MIN_STAKE:,.0f}. '
              'An investment buys shares in a claim at that day&rsquo;s price, which is written in the ledger beside the amount. Money never moves '
              'the price: a share for and a share against always cost one play dollar together and are always worth one together, so the only '
@@ -405,9 +406,25 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'person put in; if nobody backed that side, every stake is returned. A prediction is settled exactly as the predictions page reads '
              f'it: a finding about what happened is filed, and came true means its truth score has reached {PRED.CAME_TRUE:.2f} or more, did not means '
              f'{1 - PRED.CAME_TRUE:.2f} or less. The pool says is the share of the money saying it will happen, shown only once the pool holds something. '
-             'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again. The ledger is '
+             'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again. A stake form '
+             'that is edited and sent again replaces the stake it made, and only on the day the stake was made; after that the stake '
+             'stands, so nobody prices shares again at a later day&rsquo;s price or takes a bet back out of a pool. The ledger is '
              f'<code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>; it holds '
-             f'{len(getattr(c, "stakes", []))} today.</p></section>')
+             f'{len(getattr(c, "stakes", []))} today.</p>')
+    o.append('<p class="blurb" id="score-bets"><b>A bet on a Score.</b> A belief or claim page takes bets on whether its Score will be higher or '
+             'lower on a set day than it was when the betting opened. Every bet placed on one page in one month is one pool, and the pool '
+             'settles on the last day of the month after, so the last bet into it still has a month to run. The first bet fixes the question: '
+             'the Score that day, to the two decimals a page shows, is the number to beat, and the ledger carries it beside every bet in the '
+             'pool. Once the pool&rsquo;s day is over, a job that runs daily just after midnight UTC writes the page&rsquo;s Score to '
+             '<code>content/marks.csv</code>, one row per pool with the day it was taken, and never rewrites it. The pool is paid from '
+             'that record: the money on the side that was wrong is shared among the accounts on the side that was '
+             'right, in proportion to what each put in. Every stake is returned if the Score shows the same number as when the pool opened, if '
+             'the page is gone, or if nobody who can be paid was right. <b>Nobody wins by posting.</b> A Score counts every reason from the '
+             'day it is posted, so an account that adds anything to the page, or to a page beneath it, after the pool opened is paid no '
+             'winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a bet from an account that has '
+             'posted since the pool opened is refused. The rule stops one account doing both; it cannot tell when two accounts act '
+             'together. A share remains the way to gain by arguing, because its price is the truth score, which '
+             'waits for evidence. No score reads the ledger or the record of Scores.</p></section>')
 
     # ---------------------------------------------------------------- kind of dispute
     o.append(sec('Kind of dispute', 'Each belief page names what kind of disagreement it is, from four numbers read off its own tables. None of them changes a score.', a='dispute'))

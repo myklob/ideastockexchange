@@ -221,6 +221,90 @@ class TestBothListsAreCutAndNothingIsDropped(Built):
                 self.assertNotIn('—', h, f'{name} uses an em dash')
 
 
+SCORE_ROW = re.compile(r'<tr><td class="t"><a href="p/([^"]+)">[^<]*</a><div class="src">.*?</div></td><td>(\d{4}-\d\d-\d\d)</td>', re.S)
+
+
+class TestPoolsOnAScoreFlowAcrossTheFilesToo(unittest.TestCase):
+    """The same tables with five pools on a Score, three open and two settled, two entries to a file: the pools follow
+    the predictions, an open part cut at the end of a file carries on at the top of the next, and Next reaches each
+    pool once."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        cls.RS, was = RS, RS.LIST_PER
+        cls.src, cls.out = predictions_corpus(), tempfile.mkdtemp(prefix='paging-scores-')
+        with open(M.path_of(cls.src), 'a') as fh:
+            fh.write('a,u1,score,agree,30,,31,2026-10-02,2099-01-31,0.100000,5\n'
+                     'b,u1,score,agree,10,,32,2026-10-02,2099-01-31,0.100000,5\n'
+                     'q1,u2,score,disagree,10,,33,2026-10-02,2099-02-28,0.100000,5\n'
+                     'a,u1,score,agree,10,,34,2020-01-02,2020-02-29,-5.000000,5\n'
+                     'a,u2,score,disagree,20,,35,2020-01-03,2020-02-29,-5.000000,5\n'
+                     'b,u2,score,agree,10,,36,2020-02-02,2020-03-31,0.100000,5\n')
+        M.write_marks(cls.src, {('a', '2020-02-29'): 1.5, ('b', '2020-03-31'): M.GONE}, {('a', '2020-02-29'): '2020-03-01', ('b', '2020-03-31'): '2020-04-01'})
+        RS.LIST_PER = 2
+        try: cls.c, cls.broken = RS.build(cls.src, cls.out)
+        finally: RS.LIST_PER = was
+        cls.files = follow(cls.out, 'bets.html')
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in (cls.src, cls.out): shutil.rmtree(d, ignore_errors=True)
+
+    def part(self, key, head):
+        """The rows of one part, in order, across every file it runs over."""
+        rows = []
+        for name, h in self.files:
+            for m in re.finditer(r'<section(?: id="' + key + r'")?><h2><span>' + re.escape(head) + r'(?:, continued)?</span></h2>(.*?)</section>', h, re.S):
+                rows += SCORE_ROW.findall(m.group(1))
+        return rows
+
+    def test_next_reaches_every_pool_on_a_score_once_in_order(self):
+        self.assertEqual(self.broken, [])
+        href = lambda k: self.c.href(self.c.tabs[k])
+        self.assertEqual(self.part('scores', 'On a Score'), [(href('a'), '2099-01-31'), (href('b'), '2099-01-31'), (href('q1'), '2099-02-28')])
+        self.assertEqual(self.part('scored', 'On a Score, settled'), [(href('b'), '2020-03-31'), (href('a'), '2020-02-29')], 'settled pools are not the latest first')
+        total = 0
+        for name, h in self.files:
+            held = len(re.findall(r'<tr><td class="t">', h))
+            self.assertLessEqual(held, 2, f'{name} holds more than a file of the list may')
+            total += held
+        self.assertEqual(total, len(PRED.tracker(self.c)['overdue']) + len(PRED.tracker(self.c)['soon']) + len(PRED.tracker(self.c)['undated'])
+                         + len(PRED.tracker(self.c)['resolved']) + len({r['page'] for r in PRED.tracker(self.c)['later']}) + 5,
+                         'the files together do not hold every prediction and every pool once')
+
+    def test_the_pools_follow_the_predictions_and_each_part_starts_once(self):
+        order = [k for _, h in self.files for k in re.findall(r'<section id="([a-z]+)">', h) if k != 'accounts' and k != 'about']
+        self.assertEqual(order, ['overdue', 'soon', 'later', 'undated', 'settled', 'scores', 'scored'])
+        cut = [n for n, h in self.files if '<section><h2><span>On a Score, continued</span></h2>' in h]
+        self.assertTrue(cut, 'the fixture no longer cuts the open pools across files, so this tests nothing')
+        names = [n for n, _ in self.files]
+        start = next(n for n, h in self.files if '<section id="scores">' in h)
+        self.assertTrue(all(names.index(n) > names.index(start) for n in cut), 'a part is continued before it starts')
+
+    def test_every_file_links_both_parts_where_they_start(self):
+        files = dict(self.files)
+        for name, h in self.files:
+            facts = re.search(r'<p class="facts">.*?</p>', h, re.S).group(0)
+            for key, words in (('scores', 'On a Score'), ('scored', 'On a Score, settled')):
+                m = re.search(r'<a href="([^"#]*)#' + key + r'">' + words + '</a>', facts)
+                self.assertIsNotNone(m, f'{name} has no link to {words}')
+                self.assertIn(f'<section id="{key}">', files[m.group(1) or name], f'{name} links {words} on a file it does not start on')
+
+    def test_a_later_file_says_the_list_holds_bets(self):
+        self.assertGreaterEqual(len(self.files), 5)
+        for i, (name, h) in enumerate(self.files[1:], 2):
+            self.assertIn(f'<title>Betting: Bets, page {i}</title>', h); self.assertIn(f'<h1>Betting: Bets, page {i}</h1>', h)
+
+    def test_a_settled_pool_says_what_became_of_the_money(self):
+        said = ' '.join(text(h) for _, h in self.files)
+        # 10 on higher took the 20 on lower when the Score ended at +1.50 against -5.00; the other page was gone
+        self.assertIn('Paid out: 30 to the side that said higher.', said)
+        self.assertIn('The page was gone on the day, so every stake was returned.', said)
+        book = self.RS.book_of(self.c)
+        self.assertAlmostEqual(sum(a['net'] for a in book.accounts.values()), M.START * len(book.accounts), msg='the pools paid out more or less than was put in')
+
+
 class TestFlowingParts(unittest.TestCase):
 
     def setUp(self):
@@ -231,18 +315,23 @@ class TestFlowingParts(unittest.TestCase):
     def tearDown(self):
         self.RS.LIST_PER = self.was
 
-    def test_parts_flow_in_order_and_an_empty_part_sits_after_the_part_before_it(self):
+    def test_parts_flow_in_order_and_a_part_with_nothing_in_it_is_on_no_file(self):
+        """A part nothing is filed in is not shown and has no link (the owner, December 2026: hide what has nothing)."""
         pages, where = self.RS.flow_parts('x', 'Exes', '', [('a', [1, 2, 3]), ('b', []), ('c', [4]), ('d', [])])
         self.assertEqual([p['file'] for p in pages], ['x.html', 'x-2.html'])
-        self.assertEqual([p['parts'] for p in pages], [[('a', [1, 2], False)], [('a', [3], True), ('b', [], False), ('c', [4], False), ('d', [], False)]])
-        self.assertEqual(where, {'a': 'x.html', 'b': 'x-2.html', 'c': 'x-2.html', 'd': 'x-2.html'})
+        self.assertEqual([p['parts'] for p in pages], [[('a', [1, 2], False)], [('a', [3], True), ('c', [4], False)]])
+        self.assertEqual(where, {'a': 'x.html', 'c': 'x-2.html'})
+        links = self.RS.part_links([('overdue', [1, 2, 3]), ('soon', []), ('later', [4]), ('undated', [])], {'overdue': 'x.html', 'later': 'x-2.html'}, 'x.html')
+        self.assertEqual(re.findall(r'href="([^"]*)"', links), ['#overdue', 'x-2.html#later'], 'the line over the list links a part that is on no file')
 
-    def test_an_empty_first_part_and_an_empty_list_still_open_on_the_first_file(self):
+    def test_an_empty_first_part_is_left_off_and_an_empty_list_is_one_file_with_no_parts(self):
         pages, where = self.RS.flow_parts('x', 'Exes', '', [('a', []), ('b', [1, 2, 3])])
-        self.assertEqual(pages[0]['parts'], [('a', [], False), ('b', [1, 2], False)])
+        self.assertEqual(pages[0]['parts'], [('b', [1, 2], False)])
         self.assertEqual(pages[1]['parts'], [('b', [3], True)])
+        self.assertEqual(where, {'b': 'x.html'})
         pages, where = self.RS.flow_parts('x', 'Exes', '', [('a', []), ('b', [])])
-        self.assertEqual([(p['file'], p['parts']) for p in pages], [('x.html', [('a', [], False), ('b', [], False)])])
+        self.assertEqual([(p['file'], p['parts']) for p in pages], [('x.html', [])])
+        self.assertEqual(where, {})
         self.assertEqual(self.RS.pager(pages, 0), '', 'a list with nothing in it is given a pager')
 
 
