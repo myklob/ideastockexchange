@@ -541,6 +541,21 @@ class Filer:
         rep['first_person'] += sorted({e['section'] for e in mine if speaks(said_by_page(e))})
 
 
+def mark_misfits(edges, key, entries):
+    """Mark the entries two page readers found filed under the wrong heading (misfit.json: a story the group is not
+    shown to tell, a division that is about people outside the group). The entry keeps its place in the tables, since
+    nothing filed is taken down; the group page lists it last under its heading with the reason. `entries` are
+    {section, opens, why}: the row is the one in that section whose words open that way. Returns how many rows changed."""
+    n = 0
+    for m in entries:
+        for e in edges:
+            if e.get('page') == key and e.get('section') == m['section'] and clean(e.get('text')).startswith(m['opens']):
+                x = IT.parse_extra(e.get('extra'))
+                if clean(x.get('misfit')).replace('%7C', '|') != clean(m['why']):
+                    x['misfit'] = cell(m['why']); e['extra'] = IT.fmt_extra(x); n += 1
+    return n
+
+
 def mark_filed(tables, key, found, audit):
     """Mark the rows of a group filed before its ties were audited: the need's row takes the same marks a new filing
     gives it, and nothing else on the row or anywhere else changes. Returns how many rows were marked."""
@@ -761,6 +776,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(get('--waves', HERE), 'wave_*.json'))):
         for g in json.load(open(f))['groups']: waves[g['key']] = g
     audits = json.load(open(get('--audit', os.path.join(HERE, 'audit.json')))) if os.path.exists(get('--audit', os.path.join(HERE, 'audit.json'))) else {}
+    misfits = json.load(open(get('--misfit', os.path.join(HERE, 'misfit.json')))) if os.path.exists(get('--misfit', os.path.join(HERE, 'misfit.json'))) else {}
     tables = K.Tables(content)
     have = {g['key'] for g in tables.groups}
     filer = Filer(tables, today)
@@ -805,6 +821,10 @@ def main():
         print(f"{key}: {rep['needs']} needs, {rep['findings']} findings, {len(rep['not_shown'])} ties not shown, "
               f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {len(rep['unfit'])} unfit ties, {rep['rows']} group rows")
         if rep.get('first_person'): print(f"  {key}: first person left in {', '.join(rep['first_person'])}; reword it in IMPERSONAL")
+    for key, entries in sorted(misfits.items()):
+        if only and key not in only: continue
+        n = mark_misfits(tables.edges + filer.edges, key, entries)
+        if n: print(f'{key}: {n} entries marked as filed under a heading they may not belong under'); changed = True
     print(f'new pages {len(filer.pages)}, new rows {len(filer.edges)}, new groups {len(filer.groups)}')
     if get('--report'): json.dump(filer.report, open(get('--report'), 'w'), indent=1, ensure_ascii=False)
     if '--dry' in a or not (filer.groups or changed): return

@@ -41,7 +41,7 @@
     "religious nones"
    ],
    "stem": "nones",
-   "compare": "U.S. adults, and Christians where a source reports them separately"
+   "compare": "U.S. adults, or, where a source gives no figure for all adults, the group named beside each figure"
   },
   {
    "key": "progressive-activists",
@@ -92,7 +92,7 @@
     "independents"
    ],
    "stem": "independents",
-   "compare": "U.S. adults who call themselves Democrats or Republicans"
+   "compare": "Democrats and Republicans"
   },
   {
    "key": "rural-residents",

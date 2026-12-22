@@ -1,0 +1,56 @@
+{
+ "abortion-rights-activists": [
+  {"section": "group_story", "opens": "Many abortion-rights activists hold that voters protect abortion rights",
+   "why": "Its only evidence is a record of how voters voted on ballot measures, which does not show that activists tell this story."},
+  {"section": "group_conclusion", "opens": "The decision about whether to have an abortion should belong solely",
+   "why": "Most of the people the group is compared with hold it too (54% of U.S. adults in the finding above), so it does not set the group apart."},
+  {"section": "group_conclusion", "opens": "Medication abortion should be legal",
+   "why": "Most of the people the group is compared with hold it too (55% of U.S. adults in the finding above), so it does not set the group apart."},
+  {"section": "group_conclusion", "opens": "The right to contraception in the United States is under threat",
+   "why": "The finding above gives 38% of the Democrats who stand in for the group, a minority, so it does not show more of the group accepting it than rejecting it."},
+  {"section": "group_conclusion", "opens": "Getting an abortion in one's own area should be easier",
+   "why": "The finding above gives 48% of the Democrats and Democratic-leaning independents who stand in for the group, short of a majority, so it does not show more of the group accepting it than rejecting it."},
+  {"section": "group_conclusion", "opens": "A voter should back only candidates for major office",
+   "why": "The finding above gives 40% of pro-choice voters, a minority, so it does not show more of the group accepting it than rejecting it."},
+  {"section": "group_split", "opens": "Partisan mix of the wider base",
+   "why": "Its evidence is about voters who backed abortion-access measures, not about activists, so it does not show a division among activists."},
+  {"section": "group_split", "opens": "Active core versus broad supporters",
+   "why": "Its evidence is about the wider public that favors legal abortion, not about activists, so it does not show a division among activists."},
+  {"section": "group_record", "opens": "In November 2026, Missouri voters rejected",
+   "why": "It records what voters did. Its source, a tracker of ballot results, does not say what activists did."}
+ ],
+ "billionaires": [
+  {"section": "group_story", "opens": "Members of Patriotic Millionaires",
+   "why": "It is told by members of Patriotic Millionaires, whom the entry itself calls mostly millionaires, and no source cited here names a billionaire among its tellers."},
+  {"section": "group_story", "opens": "Marc Andreessen and Ben Horowitz",
+   "why": "It is the stated view of two named people. No source cited here shows that billionaires widely tell it."},
+  {"section": "group_premise", "opens": "One federal set of AI rules",
+   "why": "The donors its evidence names are technology donors and an investment firm. No source cited here shows that any of them is a billionaire."},
+  {"section": "group_record", "opens": "In 2010 a group of wealthy Americans formed Patriotic Millionaires",
+   "why": "It records an act of wealthy Americans, and no source cited here names a billionaire among them."},
+  {"section": "group_split", "opens": "Taxes: some wealthy people ask to be taxed more",
+   "why": "No source cited here names a billionaire on the side asking to be taxed more, so it is not shown to be a division inside the group."}
+ ],
+ "catholics": [
+  {"section": "group_story", "opens": "Many U.S. Catholic bishops hold that the threat of abortion is preeminent",
+   "why": "It is the bishops' account, shown only by the bishops' own vote, and the line above names most lay Catholics among those who reject it."},
+  {"section": "group_conclusion", "opens": "Pope Leo XIV deserves a favorable rating",
+   "why": "The people the group is compared with do not lean the other way: the same poll found 44% of U.S. adults favorable and 46% who did not know enough to say."},
+  {"section": "group_conclusion", "opens": "States should give parents tax-funded vouchers",
+   "why": "The people the group is compared with do not lean the other way: the finding above has U.S. adults roughly split."},
+  {"section": "group_split", "opens": "In Gallup surveys from 2001 to 2016",
+   "why": "It compares Catholics with Protestants and people with no religion and names no two sides within the group."}
+ ],
+ "maga-republicans": [
+  {"section": "group_record", "opens": "Donald Trump won the November 5, 2024 presidential election",
+   "why": "It is the result among all voters, not something MAGA Republicans did as a group."},
+  {"section": "group_record", "opens": "The Republican Party adopted a 2024 platform",
+   "why": "It is an act of the Republican Party. Its source shows no action by MAGA Republicans as a group."}
+ ],
+ "technology-founders-and-investors": [
+  {"section": "group_split", "opens": "Founders and investors differ from rank-and-file technology workers",
+   "why": "Rank-and-file technology workers are outside the group as this page defines it, so this sets the group against other people and is not a division inside it."},
+  {"section": "group_split", "opens": "A few donors give sums so large",
+   "why": "Its evidence is one donor's gifts, which does not show two parts of the group taking different sides."}
+ ]
+}
