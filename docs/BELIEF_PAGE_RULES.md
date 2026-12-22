@@ -708,6 +708,16 @@ feed it. Renders nothing when no open contract exists.
     part of the guide page of its own (`reading.html#ranked`), ahead of the sections because
     it is about every table, and the part the section heading links to
     (`reading.html#numbers`) points to it.
+14a. **Share this argument** *(built site; belief pages)*: the argument as plain text to copy,
+    both sides in it, with links that share it. On the page of a dated prediction that has not
+    come due, has no outcome recorded and says how it is checked, **Market Question** comes at
+    this point, after it when a page has both: the prediction worded as Kalshi and Polymarket ask for a suggested market
+    (`Title` / `The case for it` / `Settlement source` / `Close date`), every cell the
+    prediction's own, as text to copy, with Kalshi's instructions, a post that tags Polymarket
+    and a form that links a market already listed. A linked market is shown among the page's
+    numbers under the exchange's name, **On Kalshi** or **On Polymarket**, and under the
+    prediction wherever it is listed. Neither exchange lets a site open a market, no price is
+    copied onto a page, and no score reads an exchange (`tools/static-site/exchanges.py`).
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the

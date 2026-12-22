@@ -123,6 +123,7 @@ FIELDS = {
     'vote': {'Page': 'page', 'Vote': 'vote', 'On page': 'on', 'Why': 'why'},
     'outline': {'The outline': 'text', 'Note': 'note'},
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
+    'market': {'Page': 'page', 'Exchange': 'exchange', 'Market address': 'address', 'Market title': 'title'},
 }
 FORMS = tuple(FIELDS)
 # a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
@@ -138,7 +139,9 @@ OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the pa
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
-SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount'}
+SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount',
+             'market': 'Market address'}
+TITLE_ROOM = 200    # the longest title of an outside market a page will show
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
@@ -1197,6 +1200,57 @@ def process_stake(sub, tables, git, matcher, content):
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
 
 
+def process_market(sub, tables, git, content):
+    """A market on Kalshi or Polymarket linked to a page: one row of content/markets.csv, through a pull request, so
+    somebody reads the market before the page shows it (exchanges.py). The address has to be on the exchange's own
+    site, and what follows its path is dropped; nothing a scorer reads is touched. A link that cannot be taken (no
+    such page, an address somewhere else, no title) is answered in a comment and the issue closed, because it is the
+    sender's to correct and not a fault to fail on."""
+    import exchanges as EX
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key, exchange = f['page'], f['exchange'].strip().lower()
+
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} Nothing was linked.' + (' Correct the form and submit it again.' if again else ''))
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    if not tables.has(key):
+        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+    if tables.by_key[key].get('kind') not in ('belief', 'claim'):
+        return refuse('A market is linked to a belief, a claim or a prediction, and that page is none of them.', 'not a claim')
+    if exchange not in EX.EXCHANGES:
+        return refuse('The exchange has to be Kalshi or Polymarket.', 'unknown exchange')
+    address, title = EX.clean(f['address']), ' '.join(f['title'].split())
+    why = EX.fault(exchange, address)
+    if why:
+        return refuse(f'That address cannot be linked: {why}. Paste the address of the market\'s own page on '
+                      f'{EX.EXCHANGES[exchange]["hosts"][0]}.', 'bad address')
+    if not title or len(title) > TITLE_ROOM:
+        return refuse(f'Give the market\'s title as the exchange words it, in {TITLE_ROOM} characters or fewer.', 'no title')
+    rows = EX.read(content)
+    name, page = EX.EXCHANGES[exchange]['name'], tables.by_key[key].get('text') or key
+    if any(r['page'] == key and r['address'] == address and r['title'] == title for r in rows):
+        git.comment(n, f'That market is already linked to [{page}]({page_link(key)}), so there is nothing to add.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already linked'}
+    git.identity()
+    git.branch(n)
+    EX.write(content, EX.record(rows, key, exchange, address, title, sub['date'], login, n))
+    head = inert(f'Link a market on {name}: {page[:60]}')
+    git.commit([EX.path(content)], f'{head}\n\nFrom #{n} by @{login}.')
+    body = [f'From #{n}, submitted by @{login}.', '', f'Links a market on {name} to `{key}` ({page_link(key)}):', '',
+            f'- Market title, as typed: {inert(title)}', f'- Address: {address}', '',
+            'Before merging, open the address and check that the market exists and that its outcome, by its own rules, '
+            'would settle what the page asks one way or the other. No score reads this table.', '', f'Closes #{n}']
+    url, existed = git.open_pr(n, head, '\n'.join(body))
+    git.comment(n, (f'Updated: the pull request now carries the link as you edited it: {url}.' if existed else
+                    f'Thank you. A pull request now links that market on {name} to [{page}]({page_link(key)}): {url}. Once somebody has '
+                    f'checked that the market\'s outcome would settle what the page asks and merged it, the page shows it under {name}. '
+                    f'A market\'s price is the exchange\'s, and no score reads it.'))
+    return {'did': 'pr', 'kind': 'market', 'key': key, 'exchange': exchange, 'address': address, 'title': title, 'url': url}
+
+
 def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
     """One issue in, and out: a vote recorded, a duplicate turned into a vote, rows added and a pull request
     opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests."""
@@ -1250,6 +1304,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
 
     if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
     if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
+    if sub['form'] == 'market': return process_market(sub, tables, git, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):

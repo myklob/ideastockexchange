@@ -131,13 +131,18 @@ The readout, deliberately placed after the arguments (its lines are assembled in
 - **Importance**, **Confidence** with its two weakest parts ([[Confidence Stability Scores]]), and **Relied on** ([[ReasonRank]]).
 - **Strongest reason for** and **against**, each with what it weighs in the Score, **What would move this most**, **Prediction with the most at stake**, the **Net expected value** (only when some cost or benefit is priced), the **Kind of dispute** (linked to how the kind is worked out on the method page) and **Coverage**.
 - **Shares in this belief** (or claim): what a play-money share costs (the truth score, and the rest of the dollar). Money never moves the price.
-- **Bottom line (typed by the author)**: the one sentence that is not computed, flagged when every row on the page scores 0.
+- **Bets on this Score**: play-money bets that the Score will be higher or lower on a set day than when the month's first bet was recorded, with the pool once one is open. No score reads a bet.
+- **On Kalshi**, **On Polymarket**: a market on that exchange linked to the page because it asks the same question, with the day it was checked. Shown only when one is linked; its price is the exchange's and is not copied here.
 
 The rules every table is ranked by, and what an unargued factor reads, are the first part of the guide page ([reading.html#ranked](https://myklob.github.io/ideastockexchange/beliefs/reading.html#ranked), built by [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py)); the readout's own part of the guide points there. When the readout prints a grey number, its one caption line says what grey means: "A grey number is a starting point nothing stands behind yet."
 
 ## Share this argument
 
 The argument as plain text to paste into a reply wherever the question is being fought over, with both sides in it, and share links for Facebook, X, Reddit and email (`share_section` in `render_site.py`). Belief pages only.
+
+## Market Question
+
+On the page of a dated prediction that has not come due, has no outcome recorded and says how it is checked: the prediction worded as Kalshi and Polymarket ask for a suggested market, as text to copy (`market_question` in `render_site.py`; engine `exchanges.py`). Title is the prediction's sentence, the case for it is the belief it tests, settlement source is what its row says it is checked against, close date is its day. Under it are Kalshi's own instructions, a post on X that tags Polymarket, and a form that links a market already listed. Neither exchange lets a site open a market, and each decides what it lists. An exchange that already has a market linked to the page is not offered a suggestion, and the linked market shows among the page's numbers as **On Kalshi** or **On Polymarket**. No score reads an exchange.
 
 ## Structural Checks
 

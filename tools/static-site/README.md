@@ -150,6 +150,9 @@ discount and is meant to be.
                          content/stakes.csv, and nothing that scores reads it
     marks.py             the daily job behind a bet on a Score: the day after a pool's day it writes the page's Score
                          to content/marks.csv, once, and the pool is paid from that record
+    exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
+                         (title, case, settlement source, close date), from the prediction's own cells, and the table
+                         of markets linked to a page, content/markets.csv; nothing that scores reads either
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
@@ -209,6 +212,9 @@ discount and is meant to be.
     test_market.py       the ledger's arithmetic worked by hand, the firewall (a build with money in it publishes the
                          same numbers as one without), the stake form through intake, and bets on a Score: the pool,
                          the pages, and the record of Scores marks.py keeps
+    test_exchanges.py    a market question holds only what its prediction holds, an address off an exchange's own site
+                         is refused everywhere, the form that links a market, and a build with markets linked publishes
+                         the same numbers as one without
     test_outline_*.py    the outline's names, reader, printer and filer, and the round trip: every page printed and read
                          back adds nothing
     make_artifact.py     variant of the built site with the stylesheet inlined (for hosted previews)
@@ -391,7 +397,24 @@ money on the side that was wrong is shared among the accounts on the side that w
 the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
-that has already posted. Not built: ready-made questions for outside prediction markets.
+that has already posted.
+
+**Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
+(their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
+the case for it, a settlement source and a close date; Polymarket for a title, a resolution source and evidence of
+demand. A dated prediction already holds those, so `exchanges.questions()` words every prediction that has a day, has
+not come due, has no outcome recorded and says how it is checked as that question, from its own cells and nothing
+else: the title is its sentence, the case is the belief it tests, the source is what its `deadline` cell says after the
+day. Its page shows it under Market Question as text to copy, with Kalshi's instructions, a post on X that tags
+Polymarket, and a form that links a market; all of them are in `data/market_questions.csv`. A market that already asks
+a page's question is one row of `content/markets.csv` (page, exchange, address, title, the day it was checked), added by
+`.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
+its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
+the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
+only: no price or outcome on an exchange is fetched, shown or read by a score. A Score is not offered as a market
+question, because anyone can move a Score by posting and an outside exchange could not bar a poster from winning as
+the site's own pools do (a judgment, recorded on the method page as one). Not built: a linked market's price beside
+its link, and a search of both exchanges for markets that match the predictions.
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

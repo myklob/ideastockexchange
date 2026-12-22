@@ -410,13 +410,29 @@ def sections(min_voters=3):
             'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
-            'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>).',
+            'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
+            '<strong>On Kalshi</strong> and <strong>On Polymarket</strong> appear once somebody has linked a market there that asks '
+            'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. Its price '
+            'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [
             'On a belief page. An argument settles nothing on a page nobody reads. The box holds the claim, its Score and the two strongest '
             'reasons on each side as plain text: paste it into a reply wherever the question is being fought over, or share '
             'the page itself. Both sides go with it, so nobody is handed half the case.',
+        ], None),
+        ('market-question', 'Market Question', [
+            'On the page of a dated prediction that has not come due. Kalshi and Polymarket both take suggestions for new markets '
+            'and decide for themselves what to list; neither lets a site open one. Kalshi asks for a title, the case for it, a '
+            'settlement source and a close date, and Polymarket for a title, a resolution source and evidence of demand. The box '
+            'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
+            'row says it is checked, and the day it falls due. Nothing in the box is written for the page.',
+            '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
+            '<strong>Post it to @Polymarket on X</strong> opens a post that tags Polymarket with the title, the close date and the '
+            'page&rsquo;s address. <strong>Link a market that asks this</strong> is for a market already listed on either exchange: '
+            'once linked it is shown under the exchange&rsquo;s name, among this page&rsquo;s numbers and under the prediction wherever it '
+            'is listed, and the exchange is no longer offered a suggestion here. A market&rsquo;s price is the exchange&rsquo;s and no '
+            'score reads it (<a href="method.html#exchanges">the rules</a>).',
         ], None),
         ('checks', 'Structural Checks', [
             'What the shape of the argument shows, each finding marked by how serious it is. Serious: circular support, '

@@ -424,7 +424,30 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a bet from an account that has '
              'posted since the pool opened is refused. The rule stops one account doing both; it cannot tell when two accounts act '
              'together. A share remains the way to gain by arguing, because its price is the truth score, which '
-             'waits for evidence. No score reads the ledger or the record of Scores.</p></section>')
+             'waits for evidence. No score reads the ledger or the record of Scores.</p>')
+    import exchanges as EXCH
+    K, P = EXCH.EXCHANGES['kalshi'], EXCH.EXCHANGES['polymarket']
+    out_link = lambda href, words: f'<a href="{esc(href)}" target="_blank" rel="nofollow noopener">{esc(words)}</a>'
+    issue = ('https://github.com/myklob/ideastockexchange/issues/new?template=market.yml&amp;labels=market&amp;title=Link%20a%20market')
+    o.append('<p class="blurb" id="exchanges"><b>Kalshi and Polymarket.</b> Neither exchange lets a site open a market. Both take '
+             f'suggestions from anyone and decide for themselves what to list. Kalshi asks for {K["asks"]}, sent {K["sent"]} '
+             f'({out_link(K["how"], "Kalshi on suggesting a market")}). Polymarket asks for {P["asks"]}, sent {P["sent"]} '
+             f'({out_link(P["how"], "Polymarket on how markets are made")}). Both pages were read on {EXCH.CHECKED}. A dated prediction '
+             'already holds what they ask for: its sentence is the title, the belief it tests is the case for asking, and the row that makes '
+             'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome '
+             'recorded and names a way of checking has a part headed Market Question, holding those cells as text to paste, with the way each '
+             f'exchange takes a suggestion. Nothing in it is written for the page. All {len(EXCH.questions(c))} are in one file, '
+             f'<a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>. <b>A market that already asks it</b> can be linked to its page '
+             f'(<a href="{issue}" target="_blank" rel="nofollow noopener">the form</a>, which takes the key of any belief, claim or '
+             'prediction page). A market is linked when its outcome, by its own rules, would settle the page&rsquo;s question one way or '
+             'the other; a market on the same subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own title and the day somebody '
+             'checked it, and is shown under the name of its exchange: among the page&rsquo;s numbers, and under the prediction wherever it is '
+             'listed. An address that is not on the exchange&rsquo;s own site is refused, and would stop the build if it reached the table. '
+             f'{len(getattr(c, "markets", []))} are linked today. <b>One way only.</b> The site&rsquo;s questions go out; no price, volume or '
+             'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. <b>A Score is not offered as '
+             'a market question.</b> A Score counts every reason from the day it is posted, so anyone can move it by posting. The '
+             'site&rsquo;s own pools keep an account from winning that way; an outside exchange could not, and real money on the number would '
+             'pay people to post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p></section>')
 
     # ---------------------------------------------------------------- kind of dispute
     o.append(sec('Kind of dispute', 'Each belief page names what kind of disagreement it is, from four numbers read off its own tables. None of them changes a score.', a='dispute'))

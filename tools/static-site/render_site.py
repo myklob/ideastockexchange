@@ -34,6 +34,7 @@ from engagement import Engagement, HOME_FLOOR
 import publish as PUBLISH
 import views as VW
 import market as MARKET
+import exchanges as EXCH
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -111,6 +112,7 @@ class Corpus:
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
+        self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
         self.relevance = {}     # (key, on) -> counts of votes on whether a claim bears on a page; shown, never scored
         # every equivalence page, seen from both of the pages it connects: pid -> [(other, equivalence truth, equivalence page)]
         self.equivalents = {}
@@ -1169,6 +1171,7 @@ def render_belief(c, pid):
                  + f'Buy shares: {stake_links(c, pid, "invest", ("for", "against"))}.{sell_links(c, pid, held)} {PLAY_NOTE} '
                  '<a href="../invest.html">Investing</a> lists every belief by what a share costs.'))
     read.append(('Bets on this Score', score_bets(c, pid)))
+    read.extend(on_exchanges(c, pid))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
     # weights appear where they come from: under each table, and in the derivation at the end. A number a
@@ -1264,6 +1267,7 @@ def render_belief(c, pid):
             order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
         for d, r in ((specs_rows[i], side_rows[i]) for i in order):
             dl = f'<div class="src">By when, and how it is checked: {esc(d["deadline"])}</div>' if d.get('deadline') else ''
+            if is_page(d.get('id')): dl += market_line(c, d['id'])   # a market on Kalshi or Polymarket that asks it
             vl = row_votes(c, d['id'], d, H.pid, noun='prediction') if is_page(d.get('id')) else ''
             if counting:
                 line = factor_line(H, c, d, r, weighs_fact(r), counting=True)
@@ -1532,6 +1536,7 @@ def render_belief(c, pid):
         here = [(t, a) for t, a in BELIEF_PARTS if f' id="{a}"' in built]
         o[o.index(VIEWS_HERE)] = ('<p class="views">' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for t, a in here) + '</p>') if len(here) > 1 else ''
     if k == 'belief': o.append(share_section(c, pid))
+    o.append(market_question(H, c, pid))
     o.append(checks_section(H, c, pid))
     # the working of a score nothing stands behind is a table of zeros and starting points, so it waits for a first entry
     o.append(engine_table(H, c, pid))
@@ -5005,6 +5010,58 @@ def sell_links(c, pid, held):
     if not sides: return ''
     return ' Sell shares back: ' + ' · '.join(f'<a href="{esc(stake_url(key, "sell", s, c.standalone(pid)))}"{LEAVES}>{w}</a>' for s, w in sides) + '.'
 
+def market_url(c, pid):
+    """A prefilled issue that links a market on Kalshi or Polymarket to a page; intake checks the address and opens a
+    pull request (exchanges.py)."""
+    return f'{NEW_ISSUE}?' + _q([('template', 'market.yml'), ('labels', 'market'), ('title', f'Link a market: {clip(c.standalone(pid), 110)}'),
+                                 ('page', c.key[pid])])
+
+def questions_of(c):
+    """pid -> the prediction as a market question (exchanges.py), made once a build."""
+    if getattr(c, '_questions', None) is None: c._questions = {q['pid']: q for q in EXCH.questions(c)}
+    return c._questions
+
+def markets_of(c, pid):
+    """The outside markets linked to a page."""
+    if getattr(c, '_linked', None) is None: c._linked = EXCH.linked(getattr(c, 'markets', []))
+    return c._linked.get(c.key.get(pid), [])
+
+def market_names(c, pid):
+    """Each exchange with a market linked to this page, as (its name, the links): a market under its own title, as the
+    exchange words it, and the day somebody checked that it asks this."""
+    by = {}
+    for m in markets_of(c, pid):
+        by.setdefault(EXCH.EXCHANGES[m['exchange']]['name'], []).append(
+            f'<a href="{esc(m["address"])}"{LEAVES}>{esc(m["title"])}</a>, checked {esc(m["checked"])}')
+    return [(name, ' · '.join(links)) for name, links in sorted(by.items())]
+
+def on_exchanges(c, pid):
+    """The lines a page's numbers end with when a market is linked to it. A market's price is the exchange's and is
+    not shown here; no score reads anything about it."""
+    return [(f'On {name}', links + '. <a href="../method.html#exchanges">The rules</a>.') for name, links in market_names(c, pid)]
+
+def market_line(c, pid):
+    """The same, as one line under a prediction where it is listed."""
+    return ''.join(f'<div class="src">On {esc(name)}: {links}</div>' for name, links in market_names(c, pid))
+
+def market_question(H, c, pid):
+    """A dated prediction worded as Kalshi and Polymarket ask for a suggested market: the cells its own row holds, as
+    text to copy, and the way each exchange takes a suggestion. An exchange that already has a market linked to the
+    page is not offered again, and with both linked the part is left off."""
+    q = questions_of(c).get(pid)
+    if not q: return ''
+    on = {m['exchange'] for m in markets_of(c, pid)}
+    ways = []
+    if 'kalshi' not in on: ways.append(f'<a href="{esc(EXCH.EXCHANGES["kalshi"]["how"])}"{LEAVES}>How Kalshi takes a suggestion</a>')
+    if 'polymarket' not in on: ways.append(f'<a href="{esc(EXCH.post_url(c, q, PUBLIC))}"{LEAVES}>Post it to @Polymarket on X</a>')
+    if not ways: return ''
+    ways.append(f'<a href="{esc(market_url(c, pid))}"{LEAVES}>Link a market that asks this</a>')
+    text = EXCH.as_text(c, q, PUBLIC)
+    return (H.section('Market Question', 'What Kalshi and Polymarket ask of a suggested market. Neither lets a site open one, and each decides what it lists.',
+                      GUIDE.link('market-question'), anchor='market-question')
+            + f'<textarea class="share" readonly rows="{text.count(chr(10)) + 4}" aria-label="This prediction as a market question, to copy">{esc(text)}</textarea>'
+            + '<p class="fine">' + ' · '.join(ways) + '</p></section>')
+
 def pool_money(p):
     """What a pool on a Score holds, each way."""
     return f'{play(p["agree"])} on higher and {play(p["disagree"])} on lower'
@@ -5214,6 +5271,7 @@ def render_bets(c, title):
             else:
                 first = f'<td>{r["due"].isoformat() if r["due"] else ""}</td>'
                 under += f'<div class="src">Bet that it: {stake_links(c, r["page"], "bet", ("happens", "does not"))}</div>'
+            under += market_line(c, r['page'])
             pool = ((f'<td>{play(p["agree"])}</td><td>{play(p["disagree"])}</td><td class="sc">{pct(p["share"])}</td>' if p['share'] is not None
                      else '<td></td><td></td><td class="sc"></td>') if money else '')
             h.append(f'<tr><td class="t"><a href="p/{c.href(r["page"])}">{esc(c.standalone(r["page"]))}</a>{under}</td>{first}'
@@ -5230,7 +5288,10 @@ def render_bets(c, title):
                                    'when it was right, and no winnings.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. No amount invested or bet moves a score.'),
-        ('Placing a bet', GITHUB_FORM % 'Each link that places a bet' + ' An account here is that GitHub login.')],
+        ('Placing a bet', GITHUB_FORM % 'Each link that places a bet' + ' An account here is that GitHub login.'),
+        ('Kalshi and Polymarket', 'A dated prediction&rsquo;s own page words it as a market question, with the close date and settlement source both '
+                                  'exchanges ask for, ready to suggest. A market that already asks it is linked under the prediction. '
+                                  '<a href="method.html#exchanges">The rules</a>.')],
         [('predictions.html', 'Record what happened')])
     heads = {key: (head, blurb) for key, _, head, blurb in parts}
     heads.update({key: (head, blurb) for key, head, blurb in on_scores})
@@ -7904,6 +7965,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
     c.marks = MARKET.read_marks(content)
+    # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
+    c.markets = EXCH.read(content)
     load_people(c, content)
     if os.path.isdir(outdir): shutil.rmtree(outdir)
     os.makedirs(os.path.join(outdir, 'p')); os.makedirs(os.path.join(outdir, 'data'))
@@ -7980,6 +8043,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
+    # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
+    EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
     with open(os.path.join(outdir, 'data', 'accounts.json'), 'w', encoding='utf-8') as fh:
         json.dump(MARKET.as_json(book_of(c), c.prov.get('rev'), c.prov.get('date')), fh, indent=1, ensure_ascii=False)
     js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contribute.js')

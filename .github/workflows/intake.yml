@@ -3,7 +3,8 @@ name: Intake
 # A reader's form on the site opens a prefilled issue here. This reads it back, checks it against every claim
 # already in the tables, and either counts a vote, turns a duplicate into a vote, or opens a pull request
 # with the new rows; a Reason Outline (label outline) is read, filed and answered with the post printed back;
-# a stake (label stake) is play money recorded in content/stakes.csv, which no score reads.
+# a stake (label stake) is play money recorded in content/stakes.csv, which no score reads; a market on Kalshi or
+# Polymarket linked to a page (label market) opens a pull request that adds one row of content/markets.csv.
 # intake.py drives gh and git; this only gives it a checkout and a token.
 on:
   issues:
@@ -21,7 +22,7 @@ permissions:
 
 jobs:
   intake:
-    # Only the five forms. The label is what the form sets; the heading is the fallback for an issue whose
+    # Only the six forms. The label is what the form sets; the heading is the fallback for an issue whose
     # label did not stick, which happens when the label does not exist in the repository yet.
     if: >-
       github.event.issue.state == 'open' && (
@@ -30,11 +31,13 @@ jobs:
         contains(github.event.issue.labels.*.name, 'vote') ||
         contains(github.event.issue.labels.*.name, 'outline') ||
         contains(github.event.issue.labels.*.name, 'stake') ||
+        contains(github.event.issue.labels.*.name, 'market') ||
         contains(github.event.issue.body, '### The claim') ||
         contains(github.event.issue.body, '### The belief') ||
         contains(github.event.issue.body, '### Vote') ||
         contains(github.event.issue.body, '### The outline') ||
-        contains(github.event.issue.body, '### Amount')
+        contains(github.event.issue.body, '### Amount') ||
+        contains(github.event.issue.body, '### Market address')
       )
     runs-on: ubuntu-latest
     steps:
@@ -55,6 +58,7 @@ jobs:
           gh label create vote --force --color fbca04 --description 'A vote on a claim, from the site' >/dev/null
           gh label create outline --force --color 5319e7 --description 'A Reason Outline, many rows in one post' >/dev/null
           gh label create stake --force --color c2e0c6 --description 'Play money on a claim, from the site' >/dev/null
+          gh label create market --force --color bfd4f2 --description 'A market on Kalshi or Polymarket linked to a page' >/dev/null
       - name: Read the issue, check for duplicates, and file the result
         # If this fails with "::error::" naming a repository setting, the pull request was refused because
         # "Allow GitHub Actions to create and approve pull requests" is off: Settings, Actions, General,

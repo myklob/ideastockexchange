@@ -16,6 +16,7 @@ Everything a reader sees is generated from flat tables. Nothing typed in them is
 | `content/proposals.csv` | Who proposed a belief and when; never scored |
 | `content/users.csv`, `content/user_links.csv` | Profiles for contributor pages; never scored |
 | `content/stakes.csv` | The play-money ledger, written by intake from the stake form and absent until the first stake (`market.py:39`); never scored |
+| `content/markets.csv` | Markets on Kalshi and Polymarket linked to a page, added by intake from the market form through a pull request and absent until the first link (`exchanges.py`); never scored. A row whose address is not on its exchange's own site stops the build |
 
 **Neither surface is the master** (`sync_content.py:14`). They are the same tables, and CI fails if they disagree. CI renders the site from the workbook (`.github/workflows/pages.yml:75`), and `render_site.py content/ site/` builds the identical site from the CSVs.
 
@@ -110,7 +111,7 @@ Three settings live outside the repository's files, and each workflow fails with
 2. **Settings, Pages, Build and deployment: Source set to "GitHub Actions".** The workflow token can read but not change it, so the publish workflow stops with this instruction (`pages.yml:36-46`).
 3. **Settings, Environments, github-pages: the branch policy must allow `master`.** Otherwise the deploy job dies before its first step (`pages.yml:86-87`).
 
-Two things need no setting: intake creates the five labels its forms use on every run (`intake.yml:48-57`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
+Two things need no setting: intake creates the six labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
 
 ## The page templates, and this wiki
 

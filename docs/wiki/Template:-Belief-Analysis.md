@@ -185,7 +185,12 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       readout) + "How to read this page" box. It sits here, after the
 >       arguments, because no score or verdict is announced before them.
 >   14a. Share this argument (built site; the argument as plain text to copy,
->       with links that share it)
+>       with links that share it). On the page of a dated prediction that is
+>       still open and says how it is checked, Market Question comes at this
+>       point, after it when a page has both
+>       (built site; the prediction as the title, case, settlement source and
+>       close date Kalshi and Polymarket ask of a suggested market, as text to
+>       copy, with the way each takes a suggestion; no score reads an exchange)
 >   14b. Add to This Page (the participation block: one form per table on the
 >       built site, vote links on the heading line; a vote never moves a score)
 >   14c. Structural Checks (built site; Finding / How serious / What it means;

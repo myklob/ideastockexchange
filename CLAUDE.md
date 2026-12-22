@@ -682,7 +682,25 @@ kind is corrected only on the day it is made:** an edited stake form replaces it
 (intake's `stake stands`), or a player could price shares again at a later day's price or take a bet back out of a pool
 once the Score had moved. A page is read long after it is built, so the bet line names the
 month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
-Scores (`test_market.py` scans for both). Questions ready to list on Kalshi or Polymarket are a separate task on the list.
+Scores (`test_market.py` scans for both).
+
+**Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
+for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
+to list (their own help pages, read 2026-12-22 and linked from the method page). Kalshi asks for a title, the case for it, a
+settlement source and a close date; Polymarket for a title, a resolution source and evidence of demand. A dated prediction
+already holds all of that, so the page of every prediction that has a day, has not come due, has no outcome recorded and
+says how it is checked has a part headed Market Question (`market_question()`): those cells as text to copy, a link to
+Kalshi's instructions (its form needs a signed-in account and takes no filled-in link), a post on X that tags Polymarket,
+and a form that links a market. Nothing in it is written for the page, and every one is in `data/market_questions.csv`. A
+market that already asks a page's question is a row of `content/markets.csv`, added by the `market` issue form through a
+pull request so somebody reads the market before the page shows it; it is shown among the page's numbers as On Kalshi or
+On Polymarket and under the prediction wherever it is listed (`on_exchanges()`, `market_line()`). An address is https on the
+exchange's own site or it is refused (`exchanges.fault`), by intake and by the build. No price, volume or outcome on an
+exchange is fetched, shown or read by any score, and no scorer imports the module (`test_exchanges.py`). **A Score is not
+offered as an exchange question**, which is this site's judgment and is said so on the method page: anyone can move a Score
+by posting, the site's own pools can bar a poster from winning and an outside exchange could not, so real money on the
+number would pay people to post junk. If the owner wants it anyway, the question to offer is a pool's own: higher or lower
+on its day than the Score it opened at.
 
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
 every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of

@@ -60,6 +60,8 @@ A computed similarity never moves a score. It decides only whether a submission 
 
 A stake is checked against the account's balance (every account starts with 10,000 play dollars, `market.py:58`), written to `content/stakes.csv` and pushed like a vote (`process_stake`, `intake.py:1047`). A stake that cannot be taken is answered in a comment and closed. No score reads the ledger.
 
+A market on Kalshi or Polymarket that asks the same question as a page is linked with the market form (`.github/ISSUE_TEMPLATE/market.yml`): the page, the exchange, the market's address and its title. Intake checks that the address is https on the exchange's own site, drops whatever follows its path, and opens a pull request that adds one row to `content/markets.csv` (`process_market` in `intake.py`), so somebody reads the market before the page shows it. An address anywhere else is answered in a comment and closed. No score reads the table, and a market's price is never copied onto a page.
+
 Typed words that reach a pull request, its title, a commit message or a comment are made inert first: `#12` and `@name` are written with full-width characters and a `[skip ci]` marker with full-width brackets, so a post cannot close another issue, notify anyone or skip the checks (`inert`, `intake.py:894`).
 
 ## Where your name shows
