@@ -100,7 +100,7 @@ Books, studies and films, Supporting on the left and Weakening on the right, eac
 
 - **Legal Framework**: **Supporting Laws** beside **Contradicting Laws**, the owner's words for the two sides (until December 2026, "Supporting" and "Complicating"), under one caption line: "These laws are shown, not counted; a statute filed as a finding counts as a primary official record." Institutional agreement is a datum, not proof.
 - **General to Specific Belief Mapping** (cut to "General to Specific" until December 2026): **Upstream (More General)**, the broader principles this belief inherits from, and **Downstream (More Specific)**, the narrower beliefs that inherit from it, each split into Support and Oppose. See [[Belief Web Navigation]].
-- **Similar Beliefs**: More extreme beside More moderate wordings, each with Equiv, the truth of an equivalence page, ranked by Equiv with unargued rows last. A row with no equivalence page prints no number: its Equiv cell says **not argued yet** and links the post that would open one (Rule 6). Near 1 means a merge candidate, not a new page. See [[Equivalency Score:]].
+- **Similar Beliefs**: More extreme beside More moderate wordings, each with Equivalence, the truth of an equivalence page, ranked by Equivalence with unargued rows last. A row with no equivalence page shows no number: its Equivalence cell holds only the link to the post that would open one (Rule 6). Near 1 means a merge candidate, not a new page. See [[Equivalency Score:]].
 
 ## Ways of Saying the Same Thing, and Where This Page Is Used
 
@@ -112,11 +112,11 @@ Books, studies and films, Supporting on the left and Weakening on the right, eac
 
 **People on the Record**: **On record agreeing** beside **On record disagreeing**, and what each said. Who holds a belief never changes its score; these names carry history, not weight.
 
-## Not filled in yet, and What this page needs right now
+## Add to this page, and What this page needs right now
 
-**Not filled in yet** names every part of the template nobody has filled in on this page, with what it is missing, and puts a first-row form under it. An empty table is not a finding, so the page names the gap instead of printing a blank table, and each one is a reason the page's confidence is not higher.
+**Add to this page** holds the link that posts the first entry of every part of the template nothing is filed in on this page. A part with nothing filed is not shown and not listed as missing: an empty table is not a finding, and a line saying a part is empty is not one either. Each empty part is still a reason the page's confidence is not higher.
 
-**What this page needs right now** (`page_gaps` in `render_site.py`) is at most three concrete gaps read off the tables above (# / The gap / Where it goes / Who is best placed to fill it): the missing counterargument on the thinner side, a study for the reason resting on argument alone, a yardstick or its first reading, and a criterion that fails. None of them requires agreeing with the page, and each links to the form it goes in.
+**What this page needs right now** (`page_gaps` in `render_site.py`) is at most three concrete gaps read off the tables above (# / The gap / Where it goes / Who is best placed to fill it): the missing counterargument on the thinner side, a study for the reason resting on argument alone, a first reading for a yardstick the page lists, and a criterion that fails. Each points at something the page holds, never at a part that is empty. None of them requires agreeing with the page, and each links to the form it goes in.
 
 ## What the numbers are made of
 

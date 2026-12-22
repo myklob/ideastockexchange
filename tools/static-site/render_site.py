@@ -5041,8 +5041,10 @@ def score_bets(c, pid):
 def posted_since(c, key, opened_at, opened):
     """The accounts that added anything to a page, or to a page beneath it, after a pool on its Score opened: an entry
     past the count the edges table held then (entries are only ever appended, so its place says when it arrived, even
-    for one posted earlier and merged later), or one dated on or after the day the pool opened. Such an account cannot
-    win from that pool (market.py), so nobody gains by posting to move a Score they have bet on."""
+    for one posted earlier and merged later), or, should the order ever be disturbed, one dated after the day the pool
+    opened. An entry already in the tables when the pool opened is in the Score the pool has to beat, so it bars
+    nobody, even one added earlier that same day. Such an account cannot win from that pool (market.py), so nobody
+    gains by posting to move a Score they have bet on."""
     if key not in c.tabs: return set()
     seen, todo = {c.tabs[key]}, [c.tabs[key]]
     while todo:
@@ -5053,7 +5055,7 @@ def posted_since(c, key, opened_at, opened):
     for i, e in enumerate(c.rows[1]):
         if e.get('page') not in keys or 'added_by' not in (e.get('extra') or ''): continue
         x = IT.parse_extra(e.get('extra'))
-        if x.get('added_by') and (i >= int(opened_at) or (x.get('added') or '') >= str(opened)): out.add(x['added_by'])
+        if x.get('added_by') and (i >= int(opened_at) or (x.get('added') or '') > str(opened)): out.add(x['added_by'])
     return out
 
 def book_of(c):

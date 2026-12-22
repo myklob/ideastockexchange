@@ -94,6 +94,8 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 
 **`intake.yml`** reads each issue opened from a form on the site and records a vote or opens a pull request ([[Taking Part]]). It needs `actions: write` so that a vote pushed to `master` can start the publish workflow; a push made with the workflow's own token starts no run on its own (`intake.yml:12-13`).
 
+**`marks.yml`, "Record Scores for bets"** runs once a day. A play-money bet on a Score settles on the Score its page had on a set day, and no later build can say what that was, so once a pool's day is over this job writes the Score to `content/marks.csv`, pushes it to `master` and starts the publish (`marks.py`). On a day with no pool waiting it stops after its first step, which reads two small files and installs nothing. It needs `contents: write` for the push and `actions: write` to start the publish, as intake does.
+
 **`wiki.yml`, "Publish wiki"** runs on a push to `master` that touches `docs/wiki/`. It checks the generated template pages, then copies `docs/wiki/*.md` into the wiki repository and pushes. Pages are added and updated, never deleted: a page removed from `docs/wiki/` stays on the wiki until someone removes it there (`wiki.yml:3-6`, `:29-43`).
 
 **The gates are tested too.** `test_gates.py` breaks each of four gates on purpose (a CSV row the workbook lacks, a loop in the content, a changed rule, a link to nothing) and asserts the gate fires (`test_gates.py:41-79`), because "a gate nobody has watched fail is a gate nobody has shown can fail" (`test_gates.py:5-6`).

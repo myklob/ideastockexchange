@@ -1146,7 +1146,7 @@ def process_stake(sub, tables, git, matcher, content):
         # question is the Score on the day its first bet was recorded, which later bets copy
         due = MK.due_of(sub['date']).isoformat()
         pool = book.line(key, due)
-        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (c.score(pid), len(c.rows[1]), sub['date'])
+        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (RS.score_value(c, pid), len(c.rows[1]), sub['date'])
         if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')

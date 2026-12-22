@@ -697,7 +697,9 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
         try:
             score_of = self.MARKS.scores(content)
             c = RS.Corpus(content, 'x')
-            self.assertEqual(score_of('a'), c.score(c.tabs['a'])); self.assertEqual(score_of('r1'), c.score(c.tabs['r1']))
+            for key in ('a', 'b', 'r1'):
+                self.assertEqual(score_of(key), RS.score_value(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')
+                self.assertEqual(RS.sf(score_of(key)), RS.score_text(c, c.tabs[key]))
             self.assertIsNone(score_of('no-such-page')); self.assertIsNone(score_of('i1'), 'an interest page was given a Score to bet on')
         finally: shutil.rmtree(content, ignore_errors=True)
 
@@ -822,6 +824,24 @@ class TestTheStakeForm(unittest.TestCase):
         self.assertEqual(sorted(x['login'] for x in M.read(self.content)), ['ann', 'bob'])
         # cat's reason is on a's page, so a bet on another page is cat's to make
         self.assertEqual(self.run_(stake(page='b', kind='score', side='higher', amount='40', number=34, login='cat'))[0]['did'], 'stake')
+
+    def test_what_an_account_added_before_the_pool_opened_does_not_bar_it(self):
+        """A reason already in the tables when the pool opens is part of the Score the pool has to beat, so whoever
+        added it can still bet, even when they added it earlier the same day."""
+        import render_site as RS
+        pages, edges = IT.read_csv(self.content)[:2]
+        topics = IT.read_topics(self.content)
+        pages += [dict(key='z8', kind='claim', text='Trees slow storm water.', parent='a')]
+        edges += [dict(page='a', section='argument', side='agree', claim='z8', extra='added_by: dan | added: 2026-09-29')]
+        IT.write_csv(pages, edges, self.content, topics=topics)
+        done, _ = self.run_(stake(kind='score', side='higher', amount='25', number=61, login='dan'))
+        self.assertEqual(done['did'], 'stake', 'an account was refused for a reason it added before the pool opened')
+        first = M.read(self.content)[0]
+        c = RS.Corpus(self.content, 'x')
+        self.assertEqual(RS.posted_since(c, 'a', first['rows'], first['date']), set())
+        # the backstop for a table whose order was disturbed: an entry dated after the opening day counts wherever it sits
+        self.assertEqual(RS.posted_since(c, 'a', first['rows'], '2026-09-28'), {'dan'})
+        self.assertEqual(RS.posted_since(c, 'a', 0, '2026-09-29'), {'dan'}, 'an entry past the count the pool opened at is not counted')
 
     def test_a_bet_on_a_score_goes_on_a_belief_or_a_claim_and_comes_out_of_the_same_money(self):
         done, r = self.run_(stake(page='i1', kind='score', side='higher', amount='5'))

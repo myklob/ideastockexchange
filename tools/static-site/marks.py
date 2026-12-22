@@ -50,7 +50,7 @@ def scores(content):
     c = RS.Corpus(content, 'marks')
     def score_of(key):
         pid = c.tabs.get(key)
-        return c.score(pid) if pid is not None and c.kind(pid) in ('belief', 'claim') else None
+        return RS.score_value(c, pid) if pid is not None and c.kind(pid) in ('belief', 'claim') else None
     return score_of
 
 

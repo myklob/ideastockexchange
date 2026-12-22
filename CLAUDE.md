@@ -669,13 +669,18 @@ lower (`score_bets()`). A bet is ledger kind `score`, and every bet placed on on
 settles on the last day of the month after (`market.due_of`). The pool's first bet fixes the question: the Score that day,
 compared at the two decimals a page shows (`market.shown`), and the number of entries the tables held, both carried on
 every row of the pool (`line`, `rows`). A build cannot say later what a Score was on a past day, so `marks.py` writes it to
-`content/marks.csv` the day after and never rewrites it (`.github/workflows/marks.yml`, daily; it installs nothing on a day
-with no pool waiting), and a page that is gone that day is recorded as gone. The money on the side that was wrong is shared
+`content/marks.csv` once that day is over and never rewrites it (`.github/workflows/marks.yml`, daily; it installs nothing
+on a day with no pool waiting), and a page that is gone that day is recorded as gone. The Score opened at and the Score
+written down are both `render_site.score_value`, the number the page leads with. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
 (`render_site.posted_since`) gets a winning stake back with no winnings, a losing stake is lost, and intake refuses a bet
-from an account that has posted since the pool opened. A page is read long after it is built, so the bet line names the
+from an account that has posted since the pool opened. After the pool opened means an entry past the count the pool
+opened at, or one dated after the opening day: an entry the opening Score already counted bars nobody. **A stake of any
+kind is corrected only on the day it is made:** an edited stake form replaces its stake that day and is refused after it
+(intake's `stake stands`), or a player could price shares again at a later day's price or take a bet back out of a pool
+once the Score had moved. A page is read long after it is built, so the bet line names the
 month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
 Scores (`test_market.py` scans for both). Questions ready to list on Kalshi or Polymarket are a separate task on the list.
 
