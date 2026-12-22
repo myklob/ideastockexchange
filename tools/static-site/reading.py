@@ -482,6 +482,16 @@ EXACT_FOR = {'importance': ('Importance page', 'method.html#importance-page'),
              'equivalence': ('Computed equivalency', 'method.html#equivalency'), 'media': ('Media page', 'method.html#media')}
 FORMULA = ('The one formula', 'method.html#formula')
 OTHER_MORE = {
+    'linkage': ['<h3 class="sub" id="linkage-counted">How a Linkage Is Counted</h3>',
+                'Three questions decide whether a reason bears on the claim it is filed under: is it about the same subject, does it '
+                'answer the claim as stated and not a changed version of it, and would the claim have to move if the reason were '
+                'true. Being listed under the claim counts as one reason, not yet argued, that it does. Every reason filed on the '
+                'linkage page counts beside that from the moment it is posted, so a link nobody has questioned reads 100%, one '
+                'objection nobody has answered halves it, and a reason filed for the link raises it again. Each reason&rsquo;s '
+                'line ends in what it weighs, and the line under the two tables adds them up. The Score on the heading opens '
+                'the working, with the linkage a truth score reads beside it: that one counts a reason only once something stands '
+                'behind it. A work&rsquo;s linkage to a belief and a reason&rsquo;s linkage to an interest are multiplied into no '
+                'Score, so those two kinds of linkage page count a reason once it is argued.'],
     'equivalence': ['<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
                     'Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same '
                     'findings behave as one claim. Shown, not counted: none of it moves a score.'],

@@ -35,6 +35,12 @@ SCORE_RULES = {
                         'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '
                         'somebody argues it up or down.',
                    formula='Score = (reasons to agree + w × start) ÷ (reasons to agree + reasons to disagree + w)'),
+    'linkage': dict(name='Counting every reason on a linkage', href='method.html#linkage-counted',
+                    says='Listing a reason under a claim counts as one reason, not yet argued, that it bears on the claim. Every reason '
+                         'filed on the linkage page for or against that counts beside it from the moment it is posted, and weighs what a '
+                         'reason weighs in any Score. So a linkage nobody has questioned reads 100%, one objection nobody has answered '
+                         'halves it, and a reason filed for the link raises it again. A reason loses weight only when somebody argues it down.',
+                    formula='Score = (weight for + listing × start) ÷ (weight for + weight against + listing)'),
     'importance': dict(name='The most valid interest at stake', href='method.html#importance-page',
                        says='Each interest the reason speaks to scores how valid the interest is, argued on its own page, times how far the '
                             'reason bears on it. The Score is the largest of those, not their sum: one interest that matters makes a reason '
@@ -46,7 +52,7 @@ SCORE_RULES = {
 # scores it.
 DEBATE_RULE = {'empirical': 'count', 'causal': 'count', 'predictive': 'count', 'comparative': 'count',
                'definitional': 'count', 'value': 'count', 'policy': 'count', 'legal': 'count',
-               'linkage': 'argued', 'uniqueness': 'argued', 'equivalence': 'argued', 'driver': 'argued',
+               'linkage': 'linkage', 'uniqueness': 'argued', 'equivalence': 'argued', 'driver': 'argued',
                'interest': 'argued', 'importance': 'importance'}
 # The question each factor page asks, in a reader's words. claim_types words them for whoever fills in a template, so
 # they speak of rows there; a reader on the page meets a reason.

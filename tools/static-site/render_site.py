@@ -47,6 +47,9 @@ def has(d):
 CONST = {k: v for k, _, v, _ in CONSTS}
 CONST_MEANING = {k: m for k, _, _, m in CONSTS}
 K, UNARG, DEFLINK, DEFIMP, DEFUNIQ = CONST['K'], CONST['UNARG'], CONST['DEFLINK'], CONST['DEFIMP'], CONST['DEFUNIQ']
+# What one reason nobody has argued yet weighs in a Score. Listing a reason under a claim counts as one such reason
+# that it bears on the claim (tally.linkage).
+LISTING = UNARG * DEFLINK * DEFIMP * DEFUNIQ
 EQUIV_MERGE = EQUIV_BANDS[0][0]   # the score at which two claims are a merge candidate, and a wording may stand in
 # A blank cell in a column of numbers reads as a zero. Where a number genuinely cannot be computed, say which.
 UNPRICED = '<span class="c" title="No magnitude typed for it, so no expected value">not priced</span>'
@@ -224,6 +227,55 @@ class Corpus:
         """A belief or claim page's Score: the net of everything filed on it, signed and open ended."""
         return self.stats(pid)['score']
 
+    def link_counts(self, lid):
+        """Whether a linkage page's Score counts every reason filed on it (tally.linkage). It does where the linkage is
+        a reason's, a finding's or a prediction's to the claim it is filed under, which is the number a Score
+        multiplies by. A work's linkage to a belief and a reason's to an interest are read by the media truth score
+        and the importance rule, which count a reason once it is argued; those two keep that rule, so that one number
+        has one name on every page."""
+        return is_page(lid) and self.kind(lid) == 'linkage' and (self.specs[lid].get('typ') or '') not in ('Interest', 'Media')
+
+    def link_shown(self, lid):
+        """A row's linkage as a Score reads it and a page that counts every reason shows it: the linkage page's own
+        Score where it counts every reason, else its truth, or the labelled start where there is no page."""
+        return self.stats(lid)['score'] if self.link_counts(lid) else self.pg(lid, DEFLINK)
+
+    def _counting(self, ids, rows):
+        """What a Score reads on each row that the truth score does not, set on the rows in place: the listed claim's
+        own Score, its linkage with every reason on the linkage page counted, and its share of a point said more
+        than once."""
+        # what each listed claim brings with it: its own Score, the net of everything filed on its own page
+        for sec in rows:
+            for d, r in zip(ids[sec], rows[sec]):
+                own = is_page(d.get('id')) and self.kind(d['id']) in ('belief', 'claim')
+                r['below'] = self.score(d['id']) if own else 0.0
+                if own:
+                    m_ = self.model.evaluate(d['id'])
+                    r['parts'] = (m_['validity'], m_['w_validity'], m_['verification'], m_['w_verification'])
+                # the truth score keeps the linkage page's truth, which r['score'] was worked out from above
+                r['link_argued'] = r['link']
+                if self.link_counts(d.get('link')): r['link'] = self.link_shown(d['link'])
+        # Uniqueness is automatic until somebody argues it (the owner, December 2026: say the same thing two ways
+        # and each can add half its score, three ways a third). Reasons on one side whose wording is near
+        # identical (similarity.MERGE, the bar for "probably one page") share one reason's worth. A row with a
+        # uniqueness page keeps what that page says. The truth score does not read this: it has its own rule.
+        for sec in ('agree', 'disagree'):
+            open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq'))]
+            group = {i: i for i in open_}
+            def find(i):
+                while group[i] != i: i = group[i]
+                return i
+            for n_, i in enumerate(open_):
+                for j in open_[n_ + 1:]:
+                    a, b = ids[sec][i]['id'], ids[sec][j]['id']
+                    if a != b and self.sim.between(a, b) >= SIM.MERGE and not SIM.opposite(self.text(a), self.text(b)):
+                        group[find(j)] = find(i)
+            sizes = {}
+            for i in open_: sizes[find(i)] = sizes.get(find(i), 0) + 1
+            for i in open_:
+                if sizes[find(i)] > 1:
+                    rows[sec][i]['said'] = sizes[find(i)]; rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / sizes[find(i)]
+
     # ---- everything a belief page's scorecard and engine show, mirroring the workbook's engine cells
     def stats(self, pid):
         # A what-if must never reach the page cache. Sensitivity swaps the model's memo while a pin is live, but
@@ -242,34 +294,7 @@ class Corpus:
                     'pt': [self.row(d, 1) for d in PT], 'pf': [self.row(d, -1) for d in PF]}
             s['rows'] = rows
             ids = {'agree': A, 'disagree': D, 'for': EF, 'against': EA, 'pt': PT, 'pf': PF}
-            # what each listed claim brings with it: its own Score, the net of everything filed on its own page
-            for sec in rows:
-                for d, r in zip(ids[sec], rows[sec]):
-                    own = is_page(d.get('id')) and self.kind(d['id']) in ('belief', 'claim')
-                    r['below'] = self.score(d['id']) if own else 0.0
-                    if own:
-                        m_ = self.model.evaluate(d['id'])
-                        r['parts'] = (m_['validity'], m_['w_validity'], m_['verification'], m_['w_verification'])
-            # Uniqueness is automatic until somebody argues it (the owner, December 2026: say the same thing two ways
-            # and each can add half its score, three ways a third). Reasons on one side whose wording is near
-            # identical (similarity.MERGE, the bar for "probably one page") share one reason's worth. A row with a
-            # uniqueness page keeps what that page says. The truth score does not read this: it has its own rule.
-            for sec in ('agree', 'disagree'):
-                open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq'))]
-                group = {i: i for i in open_}
-                def find(i):
-                    while group[i] != i: i = group[i]
-                    return i
-                for n_, i in enumerate(open_):
-                    for j in open_[n_ + 1:]:
-                        a, b = ids[sec][i]['id'], ids[sec][j]['id']
-                        if a != b and self.sim.between(a, b) >= SIM.MERGE and not SIM.opposite(self.text(a), self.text(b)):
-                            group[find(j)] = find(i)
-                sizes = {}
-                for i in open_: sizes[find(i)] = sizes.get(find(i), 0) + 1
-                for i in open_:
-                    if sizes[find(i)] > 1:
-                        rows[sec][i]['said'] = sizes[find(i)]; rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / sizes[find(i)]
+            self._counting(ids, rows)
             # the scorer counts a claim page once per page and side, at its strongest reading
             # (score_reference.Model._once); the rows it drops print as +0.00 and say so, so the table still adds up
             best = {}
@@ -408,6 +433,14 @@ class Corpus:
             s['rows'] = {'agree': [self.row(d, 1) for d in A], 'disagree': [self.row(d, -1) for d in D]}
             s['nagree'], s['ndis'] = len(A), len(D)
             s['share'] = (s['pro'] / (s['pro'] + s['con'])) if s['pro'] + s['con'] > 0 else None
+            if self.link_counts(pid):
+                # the Score of a linkage a Score multiplies by: every reason filed here counts from the day it is posted
+                ids = {'agree': A, 'disagree': D}
+                self._counting(ids, s['rows'])
+                for sec, ws in TALLY.row_weights(s['rows'], self.specs, ids).items():
+                    for r, (w, counted) in zip(s['rows'][sec], ws): r['weight'], r['counted'] = w, counted
+                s['counted'] = TALLY.linkage(s['rows'], self.specs, ids, EV.prior(sp, K)['p0'], LISTING)
+                s['score'] = s['counted']['value']
             if k == 'importance':
                 items = [(d, self.truth(d['id']), self.pg(d.get('addresses'), DEFLINK)) for d in sp.get('interests', []) if is_page(d.get('id'))]
                 s['interests'] = [(d, v, b, v * b) for d, v, b in items]
@@ -716,7 +749,7 @@ def fact(word, value, letter=None, tip=None):
     w = f'<abbr title="{esc(tip)}">{esc(word)}</abbr>' if tip else esc(word)
     return f'<span class="f">{k}<span class="w">{w}</span> {value}</span>'
 
-def factor_line(H, c, d, r, results, lead='', counting=False, strength=''):
+def factor_line(H, c, d, r, results, lead='', counting=False, strength='', question=False):
     """The numbers a row's score is made of, on one line under its text, and what they come to at the end of it.
     With `counting`, the numbers it weighs by in a Score that counts every reason (a finding's Strength last), so
     the weights printed under a page's reasons add up to the Score on its heading.
@@ -739,7 +772,8 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength=''):
     if strength: names, vals = names + (STRENGTH,), vals + (strength,)
     # on a page that counts every reason the words are always spelled out, each with what it measures as hover text:
     # the initials alone left a reader guessing what S and L were
-    facts = (''.join(fact(word, v, None, COUNT_TIPS.get(word)) for (_, word), v in zip(names, vals)) if counting else
+    tip = (lambda w: on_question(COUNT_TIPS[w]) if question and w in COUNT_TIPS else COUNT_TIPS.get(w))
+    facts = (''.join(fact(word, v, None, tip(word)) for (_, word), v in zip(names, vals)) if counting else
              ''.join(fact(word, v, letter) for (letter, word), v in zip(names, vals)))
     return '<div class="fx">' + lead + facts + f'<span class="r">{results}</span></div>'
 
@@ -747,10 +781,16 @@ def score_fact(v, word=TOTAL):
     """What a row comes to on a page the row rule scores: the number its table is ranked by."""
     return fact(word, f'<b class="sc">{sf(v)}</b>', tip=ROW_TOTAL_TIP if word == TOTAL else None)
 
-def weighs_fact(r):
+def on_question(tip):
+    """A hover text written for a belief or claim page, reworded for a linkage page, whose heading is a question."""
+    return (tip.replace('the score of the belief at the top of this page', 'its side of the question at the top of this page')
+            .replace('the belief at the top of this page', 'the question at the top of this page')
+            .replace('every other belief that lists it', 'every other page that lists it'))
+
+def weighs_fact(r, question=False):
     """What a reason, finding or prediction weighs in a Score that counts every reason: the number its table is
     ranked by, and the one the Score's own working adds up."""
-    return fact(TOTAL, f'<b class="sc">{f2(counted_weight(r))}</b>', tip=TOTAL_TIP)
+    return fact(TOTAL, f'<b class="sc">{f2(counted_weight(r))}</b>', tip=on_question(TOTAL_TIP) if question else TOTAL_TIP)
 
 def strength_cell(sp):
     """A finding's Strength, 1 + ESIW x ERQ x ERP/100: how many times what a reason with the same four numbers weighs
@@ -968,7 +1008,7 @@ def render_belief(c, pid):
     # The lines under the reasons, findings and predictions print the inputs of the rule the heading's Score is
     # counted by, so they add up to that Score; under the truth score's rule every reason nobody had argued read 0
     # beneath a belief whose Score read 56%.
-    counting = SR.rule_for(debate_of(c, pid)['id'])['id'] == 'count'
+    counting = rule_of(c, pid)['id'] == 'count'
     weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
     o = [head(c, pid, c.short(pid, 80, full=True), json_ld(c, pid))]
     o.append(f'{kind_label(c, k)}<h1>{esc(c.standalone(pid))} {score_button(c, pid)} {vote_links(c, pid, detail=True)}</h1>')
@@ -1031,7 +1071,7 @@ def render_belief(c, pid):
               if s["share"] is not None else 'Nothing the truth score counts carries weight either way.') + cap)]
     # the Score first, worked through by the rule for this kind of debate, then the truth score, which is what the page
     # passes up, so the two are read side by side and neither is a stranger to the other
-    rule = SR.rule_for(debate_of(c, pid)['id'])
+    rule = rule_of(c, pid)
     # pro against con beside the net (rules doc 14), the working itself in the Score's popover only
     sides = (f' ({f2(s["tally"]["weight_for"])} for, {f2(s["tally"]["weight_against"])} against)'
              if rule['id'] == 'count' and s['nrows'] and not settled_outcome(s) else '')
@@ -1507,7 +1547,7 @@ def share_text(c, pid):
     here before anyone has argued it, as it does in that readout."""
     s = c.stats(pid); sp = c.specs[pid]
     lines = [c.standalone(pid), '']
-    lines.append(f'Score so far: {score_text(c, pid)}, by {SR.rule_for(debate_of(c, pid)["id"])["name"].lower()}.')
+    lines.append(f'Score so far: {score_text(c, pid)}, by {rule_of(c, pid)["name"].lower()}.')
     for side, head in (('agree', 'Strongest reasons for'), ('disagree', 'Strongest reasons against')):
         pairs = sorted(zip(sp['args'][side], s['rows'][side]), key=lambda x: -TALLY.weight(x[1]))[:2]
         if pairs:
@@ -1761,10 +1801,22 @@ def engine_table(H, c, pid):
             r('Interests listed', str(len(s.get('interests', []))), 'interest pages in the table above')
             r('Importance score', f2(s['truth']), 'the largest Validity x Linkage above, or the neutral constant when none is listed')
         else:
-            r('Reasons to agree, total', f2(s['pro']), 'sum of the agree side'); r('Reasons to disagree, total', f2(s['con']), 'sum of the disagree side')
             b = EV.prior(sp, K)
-            if b['grounded']: r('Starting point', f2(b['p0']), 'where this page starts before anything filed on it counts: ' + EV.label(sp, K))
-            r('Validity score' if k == 'interest' else f'{lab} score', f2(s['truth']), f'(agree + weight x starting point) / (agree + disagree + weight), starting point {f2(b["p0"])}, weight {f2(b["weight"])}')
+            argued = f'(agree + weight x starting point) / (agree + disagree + weight), starting point {f2(b["p0"])}, weight {f2(b["weight"])}'
+            if c.link_counts(pid):
+                # one number has one name: the linkage score is the one on the heading, and the truth score's reading of the
+                # same page is named for what it is
+                t = s['counted']
+                r('Weight for', f2(t['weight_for']), 'the Total scores of the reasons to agree, added'); r('Weight against', f2(t['weight_against']), 'the Total scores of the reasons to disagree, added')
+                r('Being listed', f2(t['listing']), 'what one reason nobody has argued yet weighs: listing X under Y counts as one')
+                r('Linkage score', f2(t['value']), f'(weight for + being listed x start) / (weight for + weight against + being listed), start {f2(t["start"])}')
+                r('Argued reasons to agree, total', f2(s['pro']), 'sum of the agree side, counting a reason only once something stands behind it')
+                r('Argued reasons to disagree, total', f2(s['con']), 'sum of the disagree side, counted the same way')
+                r('Truth score\'s reading', f2(s['truth']), argued + ': what a truth score multiplies X by')
+            else:
+                r('Reasons to agree, total', f2(s['pro']), 'sum of the agree side'); r('Reasons to disagree, total', f2(s['con']), 'sum of the disagree side')
+                if b['grounded']: r('Starting point', f2(b['p0']), 'where this page starts before anything filed on it counts: ' + EV.label(sp, K))
+                r('Validity score' if k == 'interest' else f'{lab} score', f2(s['truth']), argued)
             if k == 'media':
                 r('Influence score', f2(s['impact']), 'the same rule applied to the Influence Arguments table')
                 acc = work_accuracy(c, pid)
@@ -1877,6 +1929,18 @@ SPECIAL_CAP = {
               'is legitimate.',
 }
 
+def LINKAGE_DEFS(defs):
+    """A linkage page's definitions where its Score counts every reason filed on it: the workbook's first and last
+    definitions describe the rule that waits for an argument, which is the truth score's reading here."""
+    return ['Linkage score: the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has '
+            'argued yet, and every reason filed here counts from the moment it is posted, so a link nobody has questioned counts in '
+            'full. Y\'s page shows it as the Linkage of X. A truth score reads this page\'s truth instead, which counts a reason only '
+            'once something stands behind it; the Score on the heading opens both.',
+            *defs[1:-1],
+            'A relevance fallacy (a different subject, a changed version of the claim, whataboutism, ad hominem) is a reason to '
+            'disagree on this page, weighed like any other reason: it counts from the moment it is posted, and it is argued up or '
+            'down on its own page.']
+
 def render_special(c, pid):
     H = Html(c); H.pid = pid; sp = c.specs[pid]; s = c.stats(pid); k = c.kind(pid); KD = KINDS[k]
     if k == 'media': return render_media(c, pid)
@@ -1917,15 +1981,18 @@ def render_special(c, pid):
     t = s['truth']; kv = c.conf.of(pid)
     o.append('</section>')
     # the argued table(s)
+    # a linkage a Score multiplies by counts every reason filed on it, so its reasons show what they weigh in that count
+    counting = rule_of(c, pid)['id'] == 'linkage'
     def pat_table(specs_rows, side_rows, pats):
-        order = side_order(side_rows)
+        order = weight_order(side_rows) if counting else side_order(side_rows)
         out = ['<table class="scored flat"><tbody>']
         for rank, i in enumerate(order, 1):
             d, r = specs_rows[i], side_rows[i]
             pat = f'<span class="patl">{esc(d["pattern"])}</span>' if d.get('pattern') else ''
             vl = row_votes(c, d['id'], d, H.pid) if is_page(d.get('id')) else ''
             out.append(f'<tr><td class="rk">{rank}</td><td class="t">{pat}{H.rowtext(d)}{repeat_note(r)}'
-                       f'{factor_line(H, c, d, r, score_fact(r["score"]))}{vl}</td></tr>')
+                       + (factor_line(H, c, d, r, weighs_fact(r, question=True), counting=True, question=True) if counting else
+                          factor_line(H, c, d, r, score_fact(r["score"]))) + f'{vl}</td></tr>')
         if not specs_rows: out.append(NOTHING % f'Nothing here yet. Starter patterns: {esc(", ".join(pats))}.')
         return ''.join(out) + '</tbody></table>'
     if k == 'importance':
@@ -1944,7 +2011,10 @@ def render_special(c, pid):
                            pat_table(sp['args']['agree'], s['rows']['agree'], KD['patterns'][0]) + add_form(H.up, 'argument', 'agree', key),
                            pat_table(sp['args']['disagree'], s['rows']['disagree'], KD['patterns'][1]) + add_form(H.up, 'argument', 'disagree', key)))
         tot_name = 'quality score' if k == 'media' else 'validity score' if k == 'interest' else KD['label'].lower() + ' score'
-        o.append(f'<p class="tot">Total agree {f2(s["pro"])} · total disagree {f2(s["con"])} · {tot_name} {f2(s["truth"])}</p>'
+        tot = (f'Weight for {f2(s["counted"]["weight_for"])} · weight against {f2(s["counted"]["weight_against"])} · being listed '
+               f'{f2(s["counted"]["listing"])} · {tot_name} {f2(s["score"])}' if counting else
+               f'Total agree {f2(s["pro"])} · total disagree {f2(s["con"])} · {tot_name} {f2(s["truth"])}')
+        o.append(f'<p class="tot">{tot}</p>'
                  + (f'<p class="fine">{esc(KD["pattern_note"])}</p>' if k == 'equivalence' and KD.get('pattern_note') else '') + '</section>')
         if k == 'media':
             o.append(H.section(KD['section2'], KD['blurb2']))
@@ -1953,9 +2023,10 @@ def render_special(c, pid):
     # check table
     checks = []
     if k == 'linkage':
+        lk = s['score'] if counting else t
         checks = [('Exact wording of Y, read from its page', esc(c.text(y)) if is_page(y) else ''), ('Exact wording of X, read from its page', esc(c.text(x)) if is_page(x) else ''),
-                  ('How X bears on Y, in one sentence', esc(sp.get('bridge') or '')), ('Computed linkage score', f'{f2(t)} from {reasons_n(s["nagree"])} to agree and {s["ndis"]} to disagree'),
-                  ('Flag if below 0.7 (a working rule of thumb)', 'Flagged: the action is to find better evidence for Y, not to reach with X.' if t < 0.7 else 'Not flagged')]
+                  ('How X bears on Y, in one sentence', esc(sp.get('bridge') or '')), ('Computed linkage score', f'{f2(lk)} from {reasons_n(s["nagree"])} to agree and {s["ndis"]} to disagree'),
+                  ('Flag if below 0.7 (a working rule of thumb)', 'Flagged: the action is to find better evidence for Y, not to reach with X.' if lk < 0.7 else 'Not flagged')]
     elif k == 'importance':
         top = max(s['interests'], key=lambda t_: t_[3]) if s['interests'] else None
         checks = [(f'The {sp.get("rowkind") or "reason"}, read from its page', esc(c.text(x)) if is_page(x) else ''), ('The belief, read from its page', esc(c.text(y)) if is_page(y) else ''),
@@ -2002,7 +2073,8 @@ def render_special(c, pid):
         o.append('<div class="forms">' + add_form(H.up, 'assumption', 'agree', key, first=True, override={'sides': tuple(a_.lower() for a_ in KD['assume'])})
                  + add_form(H.up, 'bias', 'agree', key, first=True, override={'sides': tuple(b_.lower() for b_ in KD['bias'])}) + '</div></section>')
     if k == 'equivalence': o.append(network_overlap(H, c, x, y))
-    o.append(H.section('Definitions', None, GUIDE.exact_for(k)) + '<ul class="defs">' + ''.join(f'<li>{esc(d)}</li>' for d in KD['defs']) + '</ul></section>')
+    defs = LINKAGE_DEFS(KD['defs']) if counting else KD['defs']
+    o.append(H.section('Definitions', None, GUIDE.exact_for(k)) + '<ul class="defs">' + ''.join(f'<li>{esc(d)}</li>' for d in defs) + '</ul></section>')
     o.append(wordings(H, c, pid))
     o.append(used_on(H, c, pid))
     o.append(checks_section(H, c, pid))
@@ -2279,6 +2351,16 @@ def debate_of(c, pid):
     if k in ('belief', 'claim'): return SR.debate(claim_kind(c, pid)[0])
     return SR.debate(k) if k in SR.DEBATE_RULE else None
 
+def rule_of(c, pid):
+    """The rule a page's Score is counted by (score_rules), None for a work. A kind of debate has one rule, with one
+    exception: a linkage page that a Score does not multiply by (a work's linkage to a belief, a reason's to an
+    interest) keeps the rule that counts a reason once it is argued, because that is the number the media truth
+    score and the importance rule read from it (Corpus.link_counts)."""
+    d = debate_of(c, pid)
+    if d is None: return None
+    if d['id'] == 'linkage' and not c.link_counts(pid): return dict(SR.SCORE_RULES['argued'], id='argued')
+    return SR.rule_for(d['id'])
+
 def score_value(c, pid):
     """The one number a page leads with, by the rule for its kind of debate; None for a work. On a belief or claim page
     it is the net of everything filed, signed and open ended; on a page that argues a factor it runs from 0 to 1,
@@ -2286,14 +2368,14 @@ def score_value(c, pid):
     d = debate_of(c, pid)
     if d is None: return None
     s = c.stats(pid)
-    return s['score'] if SR.rule_for(d['id'])['id'] == 'count' else s['truth']
+    return s['score'] if rule_of(c, pid)['id'] in ('count', 'linkage') else s['truth']
 
 def score_text(c, pid):
     """The Score as the page shows it: a signed number where every reason is counted, a percent on a factor page."""
     d = debate_of(c, pid)
     if d is None: return ''
     v = score_value(c, pid)
-    return sf(v) if SR.rule_for(d['id'])['id'] == 'count' else pct(v)
+    return sf(v) if rule_of(c, pid)['id'] == 'count' else pct(v)
 
 def settled_outcome(s):
     """A belief's recorded outcome (outcome.reading) when it settles any part of the question, else None. What a belief
@@ -2335,7 +2417,7 @@ def start_why(sp):
 
 def score_here(H, c, pid):
     """The rule worked through with this page's own numbers, so the Score can be checked without the method page."""
-    d = debate_of(c, pid); rule = SR.rule_for(d['id'])['id']; s = c.stats(pid); sp = c.specs[pid]
+    d = debate_of(c, pid); rule = rule_of(c, pid)['id']; s = c.stats(pid); sp = c.specs[pid]
     b = EV.prior(sp, K); w = f2(b['weight']); p0 = f2(b['p0'])
     if rule == 'count':
         t = s['tally']
@@ -2349,6 +2431,15 @@ def score_here(H, c, pid):
                 f'{f2(t["weight_against"])}{found(t["findings_against"])}, each the sum of the Total scores shown under the reasons, '
                 f'findings and predictions filed on it: {f2(t["weight_for"])} − {f2(t["weight_against"])} = {sf(t["net"])}.'
                 + outcome_step(H, c, pid))
+    if rule == 'linkage':
+        t = s['counted']; held = f'{f2(t["listing"])} × {f2(t["start"])}'
+        if not (s['nagree'] + s['ndis']):
+            return (f'Nobody has filed a reason for or against it yet, so its Score is where it starts, {pct(t["start"])}: '
+                    f'{start_why(sp)}.')
+        return (f'{reasons_n(s["nagree"])} filed for it and {s["ndis"]} against. Being listed counts as one reason nobody has argued '
+                f'yet, {f2(t["listing"])}. Everything for weighs {f2(t["weight_for"])} and everything against '
+                f'{f2(t["weight_against"])}, each the sum of the Total scores shown under the reasons: ({f2(t["weight_for"])} + {held}) ÷ '
+                f'({f2(t["weight_for"])} + {f2(t["weight_against"])} + {f2(t["listing"])}) = {pct(t["value"])}.')
     if rule == 'importance':
         if not s.get('interests'):
             return f'No interest is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
@@ -2368,7 +2459,7 @@ def score_panel(H, c, pid):
     arguments, and nothing is announced above them."""
     d = debate_of(c, pid)
     if d is None: return ''
-    up = H.up; rule = SR.rule_for(d['id']); rid = rule['id']; s = c.stats(pid); k = c.kind(pid)
+    up = H.up; rule = rule_of(c, pid); rid = rule['id']; s = c.stats(pid); k = c.kind(pid)
     kind = f'<a href="{up}{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
     o = ['<div class="how" id="score-how" popover aria-labelledby="score-how-title">',
          '<button type="button" class="x" popovertarget="score-how" popovertargetaction="hide" aria-label="Close">×</button>',
@@ -2385,6 +2476,10 @@ def score_panel(H, c, pid):
                  f'reason. It counts a reason only once something stands behind it, an argument on its page or a source its page '
                  f'names, so a reason with neither adds nothing to it.{cap} '
                  f'<a href="{up}method.html#compared">How the two compare</a>.</p>')
+    if rid == 'linkage':
+        o.append(f'<p><span class="lab">Truth score&apos;s reading</span> {f2(s["truth"])}. What a truth score multiplies the reason by. It counts a '
+                 f'reason filed here only once something stands behind it, an argument on its page or a source its page names, so a '
+                 f'reason with neither moves it nowhere. <a href="{up}method.html#linkage-counted">How the two compare</a>.</p>')
     if d['id'] == 'policy' and k in ('belief', 'claim'):
         if (s['cba']['ben'] or s['cba']['cos']) and not s['ev_range']['priced']:
             net = 'none of its costs and benefits is priced yet'
@@ -4492,7 +4587,7 @@ def scores_order(c):
         d = debate_of(c, p)
         if d is None: return 0.0
         v = score_value(c, p)
-        return round(v, 2) if SR.rule_for(d['id'])['id'] == 'count' else float(round(v * 100))
+        return round(v, 2) if rule_of(c, p)['id'] == 'count' else float(round(v * 100))
     by = {}
     for p in c.specs: by.setdefault(c.kind(p), []).append(p)
     return [(k, sorted(by[k], key=lambda p: (not c.complete(p), -shown(p), -c.rank.of(p), p))) for k in KINDNAME if k in by]
@@ -6456,7 +6551,7 @@ def page_json(c, pid):
         out['claim_kind'] = {'kind': ck, 'read': how, 'from': words}
     d = debate_of(c, pid)
     if d is not None:
-        rule = SR.rule_for(d['id'])
+        rule = rule_of(c, pid)
         out['score'] = {'value': round(score_value(c, pid), 6), 'debate': d['id'], 'rule': rule['id'], 'rule_name': rule['name']}
     if k == 'equivalence':
         x, y = c.specs[pid].get('x'), c.specs[pid].get('y')

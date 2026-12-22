@@ -187,6 +187,27 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'It feeds no truth score: what a page passes up to the truth score of '
              'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
+    # the linkage a Score multiplies by: counted, beside the linkage page's own truth
+    counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
+    fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)
+    listing = CONST['UNARG'] * CONST['DEFLINK'] * CONST['DEFIMP'] * CONST['DEFUNIQ']
+    still = sum(1 for p in counted if abs(c.stats(p)['truth'] - EV.prior(c.specs[p], CONST['K'])['p0']) <= 0.005)
+    low = min((c.stats(p)['score'] for p in counted), default=1.0); high = max((c.stats(p)['score'] for p in counted), default=1.0)
+    o.append('<p class="blurb" id="linkage-counted"><b>A linkage is counted the same way.</b> Whether a reason bears on the claim it is filed '
+             'under is a question of logic: is it about the same subject, does it answer the claim as stated or a changed version of it, '
+             'and would the claim have to move if the reason were true. No finding settles that, so under the rule that counts a reason only '
+             'once something stands behind it, an objection to a link could be filed and move nothing. In a Score, then, a linkage counts '
+             'every reason filed on its linkage page from the moment it is posted. Being listed under the claim counts as one reason nobody '
+             'has argued yet that the reason bears on it, and each reason filed for or against that weighs what a reason weighs in any Score: '
+             '<span class="form">Linkage = (weight for + listing × start) ÷ (weight for + weight against + listing)</span>, with the listing at '
+             f'{f2(listing)}, what one reason nobody has argued weighs, and the start at {f2(CONST["DEFLINK"])}. '
+             'A linkage nobody has questioned reads where it starts; one objection nobody has answered halves it; a reason filed for the link '
+             'raises it again. '
+             + (f'Of the {len(counted)} linkage pages with a reason filed on them, the rule that waits for an argument leaves {still} exactly where '
+                f'they started; counted this way, {fell} read lower, from {f2(low)} to {f2(high)}. ' if counted else '')
+             + 'A truth score keeps the linkage page&rsquo;s own truth, which the linkage page shows beside its Score. A work&rsquo;s linkage to a '
+             'belief and a reason&rsquo;s linkage to an interest are not multiplied into any Score, so those pages keep the rule that counts '
+             'a reason once it is argued.</p>')
     o.append('</section>')
 
     # ---------------------------------------------------------------- the two parts of a truth score

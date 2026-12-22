@@ -221,6 +221,26 @@ with the page's own numbers and prints the truth score beside it. The method pag
 strengths, which counts volume as `tally.py` does; the static site now leads with the
 signed sum of those weights and the app still shows the share.
 
+**In a Score a linkage counts every reason filed on its linkage page** (the owner, December 2026, of a reason to disagree
+that answered a softer claim than the one it was filed under: the two "are talking past each other and have different
+subjects", so "the linkage score would be low (not 100%)", and "Start developing linkage scores based on true topic overlap,
+straw-man changes to subjects, and a pure analysis of 'if x were true, would it weaken y'"). Whether one claim bears on
+another is a point of logic with no finding to cite, so under the rule that waits for an argument no objection to a link
+could ever lower it: all 35 linkage pages with reasons filed read 0.99 or 1.00. Now being listed under a claim counts as one
+reason nobody has argued yet that the reason bears on it, and every reason filed on the linkage page counts beside it from
+the day it is posted: `Linkage = (weight for + listing x start) / (weight for + weight against + listing)`
+(`tally.linkage`, `Corpus.link_shown`, `LISTING` = 0.25, start = DEFLINK). A linkage nobody has questioned still reads 1, one
+unanswered objection halves it, and a reason filed for the link raises it. The linkage page's heading shows that number
+(`score_rules` rule `linkage`, `rule_of`), its reasons' lines end in what they weigh, and its Score panel shows the truth
+score's reading beside it. No truth score moves: `Corpus.row` keeps `link_argued`, and `score_reference.py`, conformance
+and the TypeScript port are untouched. A work's linkage to a belief and a reason's linkage to an interest are multiplied
+into no Score, so those pages keep the argued rule (`Corpus.link_counts`), which keeps one number under one name. When it
+went in it moved four beliefs' Scores (the stock-ban belief from +4.16 to +2.16, because nearly every one of its rows has a
+linkage page with two objections filed) and no truth score. Linkage pages ask two more questions, same subject and claim as
+stated (`link.different-subject`, `link.straw-man`). Word overlap must never set a linkage: 7 percent of listed reasons share
+no word stem with their claim and most of those are sound. `outcome.py` still reads the linkage page's truth for a
+prediction; no prediction with a recorded outcome has a linkage page with reasons, so nothing differs yet.
+
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
 need to be between them", shown after them as a Total "so you can see that the result

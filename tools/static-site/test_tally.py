@@ -262,5 +262,93 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
+class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
+    """The owner's direction (December 2026), of a reason to disagree that answered a softer claim than the one it was
+    filed under: the two "are talking past each other and have different subjects", so "the linkage score would be
+    low (not 100%)". An objection to a link is a point of logic with no finding to cite, so the rule that waits for an
+    argument could never lower a linkage for it. In a Score a linkage counts every reason filed on its linkage page."""
+
+    OBJECTIONS = ('Tree roots cracking sidewalks is a different subject from planting more trees.',
+                  'Planting more trees is not the same claim as planting trees beside every sidewalk.')
+
+    def build(self, against=0, agree=0, typ='Argument'):
+        pages, edges = belief(('argument', 'disagree'), ('argument', 'agree'))
+        pages[1]['text'] = 'Tree roots crack sidewalks and raise repair bills for the city.'
+        pages.append(dict(key='l', kind='linkage', text='', parent='b', x='r0', y='b', type=typ, direction='Weakens'))
+        edges[0]['link'] = 'l'
+        for i in range(against):
+            pages.append(dict(key=f'o{i}', kind='claim', text=self.OBJECTIONS[i], parent='l'))
+            edges.append(dict(page='l', section='argument', side='disagree', claim=f'o{i}'))
+        for i in range(agree):
+            pages.append(dict(key=f'f{i}', kind='claim', text='Sidewalk repair is a cost of every street tree a city plants.', parent='l'))
+            edges.append(dict(page='l', section='argument', side='agree', claim=f'f{i}'))
+        return corpus(pages, edges)
+
+    def link(self, c): return c.stats(c.tabs['b'])['rows']['disagree'][0]
+
+    def test_a_linkage_nobody_has_questioned_reads_where_it_starts(self):
+        c = self.build()
+        self.assertAlmostEqual(self.link(c)['link'], 1.0)
+        self.assertAlmostEqual(c.score(c.tabs['l']), 1.0)
+        self.assertAlmostEqual(c.score(c.tabs['b']), 0.0, msg='one unargued reason each way, both in full')
+
+    def test_one_unanswered_objection_halves_it_and_a_second_takes_it_to_a_third(self):
+        for n, want in ((1, 1 / 2), (2, 1 / 3)):
+            c = self.build(against=n)
+            self.assertAlmostEqual(self.link(c)['link'], want)
+            self.assertAlmostEqual(self.link(c)['weight'], 0.25 * want, msg='the reason weighs that much less on the belief')
+            self.assertAlmostEqual(c.score(c.tabs['b']), 0.25 - 0.25 * want)
+
+    def test_a_reason_filed_for_the_link_raises_it_again(self):
+        self.assertAlmostEqual(self.link(self.build(against=1, agree=1))['link'], 2 / 3)
+        self.assertGreater(self.link(self.build(against=1, agree=1))['link'], self.link(self.build(against=1))['link'])
+
+    def test_no_truth_score_moves(self):
+        """What a page passes up is its truth score, and an objection nobody has argued still moves none."""
+        plain, argued = self.build(), self.build(against=2)
+        for key in ('b', 'l', 'r0'):
+            self.assertAlmostEqual(plain.truth(plain.tabs[key]), argued.truth(argued.tabs[key]), places=12, msg=key)
+        self.assertAlmostEqual(self.link(argued)['link_argued'], 1.0, msg='the truth score keeps the linkage it read before')
+        self.assertAlmostEqual(self.link(argued)['score'], self.link(plain)['score'], places=12)
+
+    def test_the_linkage_page_and_the_row_it_is_listed_on_show_one_number(self):
+        c = self.build(against=2)
+        self.assertEqual(RS.score_text(c, c.tabs['l']), '33%')
+        row = RS.render_belief(c, c.tabs['b'])
+        self.assertRegex(row, r'Linkage</abbr></span> <a\b[^>]*href="l\.html"[^>]*>0\.33</a>')
+        page = RS.render_special(c, c.tabs['l'])
+        self.assertIn('Weight for 0.00 · weight against 0.50 · being listed 0.25 · linkage score 0.33', page)
+        self.assertIn('(0.00 + 0.25 × 1.00) ÷ (0.00 + 0.50 + 0.25) = 33%', page, msg='the Score opens its own working')
+        self.assertIn('Truth score&apos;s reading</span> 1.00', page)
+        engine = RS.engine_table(RS.Html(c), c, c.tabs['l'])
+        self.assertRegex(engine, r'<td\b[^>]*>Linkage score</td><td\b[^>]*>0\.33</td>', msg='one number, one name, in the engine table too')
+        self.assertRegex(engine, r'<td\b[^>]*>Truth score&#x27;s reading</td><td\b[^>]*>1\.00</td>')
+        self.assertNotRegex(engine, r'<td\b[^>]*>Linkage score</td><td\b[^>]*>1\.00</td>')
+
+    def test_the_weights_under_the_reasons_add_up_to_the_linkage(self):
+        c = self.build(against=2, agree=1); s = c.stats(c.tabs['l'])
+        f = sum(r['weight'] for r in s['rows']['agree'] if r['counted']); a = sum(r['weight'] for r in s['rows']['disagree'] if r['counted'])
+        self.assertAlmostEqual((f + RS.LISTING) / (f + a + RS.LISTING), s['score'])
+        self.assertAlmostEqual(s['score'], s['counted']['value'])
+
+    def test_a_reason_argued_below_zero_counts_for_the_other_side(self):
+        rows = {'agree': [dict(truth=0.5, link=1.0, imp=0.5, uniq=1.0, below=-2.5)], 'disagree': []}
+        ids = {'agree': [{}], 'disagree': []}
+        got = T.linkage(rows, {}, ids, 1.0, 0.25)
+        self.assertAlmostEqual(got['weight_for'], 0.0); self.assertAlmostEqual(got['weight_against'], 1.0)
+        self.assertAlmostEqual(got['value'], 0.25 / 1.25)
+
+    def test_a_works_linkage_and_a_linkage_to_an_interest_keep_the_rule_that_waits_for_an_argument(self):
+        """Neither is multiplied into a Score: the media truth score and the importance rule read the page's truth, so
+        its heading has to show that number."""
+        for typ in ('Media', 'Interest'):
+            c = self.build(against=2, typ=typ); l = c.tabs['l']
+            self.assertFalse(c.link_counts(l))
+            self.assertEqual(RS.rule_of(c, l)['id'], 'argued')
+            self.assertAlmostEqual(RS.score_value(c, l), c.truth(l))
+        c = self.build(against=2)
+        self.assertEqual(RS.rule_of(c, c.tabs['l'])['id'], 'linkage')
+
+
 if __name__ == '__main__':
     unittest.main()

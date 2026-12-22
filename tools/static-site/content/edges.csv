@@ -13966,7 +13966,7 @@ artists-keep-rights-own,argument,agree,artists-no-longer-need-label,,,,,,,,,,,,,
 losing-booking-censorship-venues,argument,agree,venues-networks-free-decide-who,,,,,,,,,,,,,,,,
 comedians-generally-able-joke,argument,disagree,working-within-limits-set-audience,,,,,,,,,,,,,,,,
 people-mocked-group-hear,argument,agree,people-group-joke-mocks-hear,,,,,,,,,,,,,,,,
-jokes-mock-people-race,argument,disagree,audiences-understand-difference-between-poking,,,,,,,,,,,,,,,,
+jokes-mock-people-race,argument,disagree,audiences-understand-difference-between-poking,,,argu-audiences-understand-difference-jokes-mock,,,,,,,,,,,,,
 local-governments-have-blocked,argument,agree,existing-residents-vote-local-elections,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx
 california-generally-override-local,argument,agree,only-state-government-answers-both,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx
 teachers-nurses-service-workers,argument,agree,teachers-nurses-service-workers-california-2,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx
@@ -17254,3 +17254,5 @@ disagreement-settled-working-interests,argument,disagree,people-misstate-own-int
 disagreement-settled-working-interests,argument,disagree,disputes-single-thing-one,,,,,,,,,,,,,,,,
 disagreement-settled-working-interests,argument,disagree,naming-interests-group-outside,,,,,,,,,,,,,,,,
 disagreement-settled-working-interests,argument,disagree,two-groups-distrust-each,,,,,,,,,,,,,,,,
+argu-audiences-understand-difference-jokes-mock,argument,disagree,jokes-poke-stereotype-different-subject,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-22 | tag: link.different-subject
+argu-audiences-understand-difference-jokes-mock,argument,disagree,treating-jokes-mock-people-jokes,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-22 | tag: link.straw-man
