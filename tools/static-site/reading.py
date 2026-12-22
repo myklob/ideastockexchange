@@ -580,7 +580,9 @@ GROUP_PARTS = [
      'Votes, spending, ballot measures, lawsuits and decisions, each beside the needs it fits and the needs it cuts against. '
      'A record that cuts against a need is a reason to doubt the need moves the group, and belongs on the page of its tie.'),
     ('group-splits', 'Divisions Inside the Group',
-     'Documented divisions a reader should know before treating the group as one bloc.'),
+     'Documented divisions a reader should know before treating the group as one bloc. Under this heading and the four '
+     'before it, an entry that readers of the page found filed in the wrong place (a story the group is not shown to '
+     'tell, a division that is about people outside the group) is kept, listed last, and followed by the reason.'),
     ('group-gaps', 'Looked For and Not Found',
      'What the research looked for and could not source. A missing figure is reported here and never filled in.'),
 ]

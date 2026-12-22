@@ -1024,6 +1024,69 @@ EDITS = [
 ]
 
 
+class AnEntryUnderTheWrongHeading(unittest.TestCase):
+    """Two page readers found entries on the first group pages filed under a heading they do not belong under: a story
+    shown only by its tellers' critics, a division that is about people outside the group. Nothing filed is taken
+    down, so the entry stays; it is listed last under its heading with the reason (groups/misfit.json)."""
+
+    def test_the_filer_marks_the_entry_and_a_second_run_changes_nothing(self):
+        from groups import apply as A
+        _, edges, _ = tables()
+        entries = [dict(section='group_story', opens='Many Denver cyclists hold that the streets were built for cars',
+                        why='Its only source is one advocacy group | not riders.')]
+        self.assertEqual(A.mark_misfits(edges, 'cyclists', entries), 1)
+        story = next(e for e in edges if e['section'] == 'group_story')
+        x = IT.parse_extra(story['extra'])
+        self.assertEqual(x['misfit'].replace('%7C', '|'), entries[0]['why'])
+        self.assertEqual(x['rejected_by'], 'Most drivers', 'marking an entry lost what was already on it')
+        self.assertEqual(A.mark_misfits(edges, 'cyclists', entries), 0, 'a second run marked the same entry again')
+        self.assertEqual(A.mark_misfits(edges, 'cyclists', [dict(entries[0], section='group_split')]), 0, 'an entry was matched under another heading')
+        self.assertEqual(A.mark_misfits(edges, 'riders', entries), 0, 'an entry was matched on another group')
+
+    def test_the_page_lists_it_last_under_its_heading_with_the_reason(self):
+        import render_site as RS
+        pages, edges, groups = tables()
+        at = next(i for i, e in enumerate(edges) if e['section'] == 'group_story')
+        edges.insert(at + 1, dict(page='cyclists', section='group_story', text='Many Denver cyclists hold that winter riding is safe when lanes are plowed.',
+                                  source='City of Denver, 2023', extra='finding: Riders said so at a hearing.'))
+        edges[at]['extra'] += ' | misfit: Its only source is one advocacy group, which does not show riders widely tell it.'
+        src = tempfile.mkdtemp(prefix='groups-misfit-'); out = tempfile.mkdtemp(prefix='groups-misfit-out-')
+        try:
+            IT.write_csv(pages, edges, src, topics=[dict(key='t', name='Cities')], groups=groups)
+            RS.build(src, os.path.join(out, 's'))
+            with open(os.path.join(out, 's', 'g', 'cyclists.html'), encoding='utf-8') as fh: page = fh.read()
+        finally:
+            shutil.rmtree(src); shutil.rmtree(out)
+        sec = page[page.index('id="stories"'):]; sec = sec[:sec.index('</section>')]
+        rows = re.findall(r'<tr><td class="t">(.*?)</td></tr>', sec, re.S)
+        self.assertEqual(len(rows), 2)
+        self.assertIn('winter riding', rows[0], 'the entry found under the wrong heading is not listed last')
+        self.assertIn('built for cars', rows[1])
+        self.assertIn(RS.MISFIT_LABEL + ': Its only source is one advocacy group', text(rows[1]))
+        self.assertNotIn(RS.MISFIT_LABEL, rows[0], 'an entry nobody objected to carries the mark')
+        self.assertLess(rows[1].index('Who rejects it'), rows[1].index(RS.MISFIT_LABEL), 'the reason comes after everything typed for the entry')
+
+    def test_every_entry_on_record_is_marked_on_exactly_one_published_entry(self):
+        from groups import apply as A
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, 'groups', 'misfit.json'), encoding='utf-8') as fh: record = json.load(fh)
+        _, edges = IT.read_csv(os.path.join(here, 'content'))
+        keys = {g['key'] for g in IT.read_groups(os.path.join(here, 'content'))}
+        marked = [e for e in edges if (IT.parse_extra(e.get('extra')).get('misfit') or '').strip()]
+        self.assertTrue(record, 'the record of entries under the wrong heading is empty')
+        n = 0
+        for key, entries in record.items():
+            self.assertIn(key, keys, f'{key} is not a group')
+            for m in entries:
+                self.assertIn(m['section'], IT.GROUP_SECTIONS); self.assertNotIn(m['section'], ('group_need', 'group_gap'))
+                hits = [e for e in edges if e['page'] == key and e['section'] == m['section'] and (e.get('text') or '').startswith(m['opens'])]
+                self.assertEqual(len(hits), 1, f'{key}: {m["opens"]!r} names {len(hits)} entries')
+                self.assertEqual(IT.parse_extra(hits[0]['extra']).get('misfit', '').replace('%7C', '|'), m['why'], f'{key}: {m["opens"]!r} is not marked as the record says')
+                self.assertNotIn('\u2014', m['why']); n += 1
+        self.assertEqual(len(marked), n, 'an entry is marked that the record does not name')
+        self.assertEqual(A.mark_misfits(edges, *next(iter(record.items()))), 0, 'filing the record again changed a published entry')
+
+
 class TheAudit(unittest.TestCase):
     """groups/collect.py keeps three readers' verdict on each tie in audit.json, and a tie judged again keeps the first."""
 

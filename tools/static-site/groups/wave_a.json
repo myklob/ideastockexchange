@@ -11,7 +11,6 @@
    "leads": "forwardparty.com (platform, principles, about, states, news), the Colorado and Utah state party pages, Colorado Secretary of State voter registration statistics by party, Gallup's annual third-party poll, Pew Research Center on independents and on the two-party system (2022 and 2023 'Americans dismal views of the nation's politics'), More in Common 'Hidden Tribes', FairVote and Unite America on the 2024 ballot measures, Ballotpedia pages for Forward Party and for Colorado Proposition 131 (2024), Republican National Committee 2023 resolution opposing ranked-choice voting",
    "also": [
     "Forward Party supporters",
-    "registered Forward voters",
     "Forwardists"
    ],
    "stem": "forward",
@@ -28,7 +27,7 @@
     "the ultra-wealthy"
    ],
    "stem": "billionaires",
-   "compare": "U.S. adults, and other political donors where a source reports them separately"
+   "compare": "U.S. adults"
   },
   {
    "key": "technology-founders-and-investors",
@@ -57,7 +56,7 @@
     "members of The Church of Jesus Christ of Latter-day Saints"
    ],
    "stem": "lds",
-   "compare": "U.S. adults, and other religious groups where a source reports them separately"
+   "compare": "U.S. adults, or, where a source gives no figure for all adults, the group named beside each figure"
   },
   {
    "key": "reform-jews",
@@ -82,7 +81,7 @@
     "Roman Catholics"
    ],
    "stem": "catholics",
-   "compare": "U.S. adults, and white evangelicals and the unaffiliated where a source reports them separately"
+   "compare": "U.S. adults, and white evangelical Protestants and the unaffiliated where a source reports them separately"
   },
   {
    "key": "muslim-americans",
@@ -96,7 +95,7 @@
     "U.S. Muslims"
    ],
    "stem": "muslims",
-   "compare": "U.S. adults, and other religious groups where a source reports them separately"
+   "compare": "U.S. adults, or other religious groups where a survey reports only those"
   },
   {
    "key": "abortion-rights-activists",
@@ -111,7 +110,7 @@
     "pro-abortion rights activists"
    ],
    "stem": "abortion-rights",
-   "compare": "U.S. adults, and people who favor legal abortion but are not active"
+   "compare": "U.S. adults"
   },
   {
    "key": "maga-republicans",
@@ -167,7 +166,7 @@
     "childless women"
    ],
    "stem": "no-kids-women",
-   "compare": "mothers, or U.S. adults where a source does not report mothers separately"
+   "compare": "mothers, or, where a source gives no figure for mothers, the group named beside each figure"
   }
  ]
 }

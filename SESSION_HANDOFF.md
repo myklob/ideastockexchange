@@ -1,17 +1,24 @@
 # Session handoff
 
-## Paused at the owner's request (2026-12-20): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
+## Finished at the owner's request (2026-12-22): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
 
-**Where it stands.** All 32 group pages are published, and every one has now had the same checks: sourced research, a
-second reader on every source, three readers on every tie, and two rounds of page review and edits. On 2026-12-20 the
-owner asked to capture the progress in a pull request and stop until his token week resets, so no agent run is in
-flight and the hourly check-in is deleted. Nothing is half done. What could come next, none of it started:
+**Where it stands.** All 32 group pages are published, and every one has had the same checks: sourced research, a
+second reader on every source, three readers on every tie, and two rounds of page review and edits. On 2026-12-21 the
+owner asked for the group pages and the conflicts list to be reachable from the home page and for anything left to be
+finished. Both are done, and no agent run is in flight:
 
-- The 59 faults the editors of the seven early groups could not fix by rewording (28 from the first round, 31 from
-  the second) are listed under `unfixed` in each `groups/edits/<key>.json`, with the reason. Most need a row taken
-  off a section it does not fit (a conclusion most U.S. adults share listed under Conclusions Others Do Not Share, a
-  division that is not inside the group), and a published group takes no drop. A way to refile a row under another
-  section, or to mark one "does not fit here" the way an unfit tie is marked, would settle them.
+- The home page has a Groups card and a Conflicts card in its second row.
+- The faults the editors could not fix by rewording are settled where a fix exists. 22 entries on five of the seven
+  early groups that sit under a heading they do not belong under are marked and listed last with the reason
+  (`groups/misfit.json`). The line under eight groups' titles, one name under Also called, fifteen tie readers'
+  reasons and five wrong links from a record entry to a need were changed by hand, and the group pages' British
+  spellings were made American.
+- What is left in the `unfixed` lists has no fix without new research: a figure the sources do not give (the opposed
+  share on an LGBTQ adults row, a Democratic citizens' share on three technology founders rows, a suburban figure on a
+  rural residents row), an entry that could only be added as a new one, and figures two entries share.
+
+What could come next, none of it started:
+
 - Every need's Validity reads 0.50 because nobody has argued any need's own page, so sorting by Validity does nothing
   yet and Interest score is Drives halved.
 - More groups: `research.js` takes any list (see the steps below).

@@ -82,7 +82,8 @@ TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis', 'dewey']
 # gets no truth score and no place on the Scores list. Its cells are rows of `edges` whose page is the group's key
 # and whose section is one of these, exactly as a topic's are, and the scorer never sees them (tables_to_specs skips
 # them). What is scored is what a row points at: the need is an interest page, and the claim that the need moves
-# this group more than it moves other people is a claim page argued like any other.
+# this group more than it moves other people is a claim page argued like any other. Any row but a need or a gap can
+# carry extra: misfit, the reason two page readers gave for finding it filed under the wrong heading; the row stays.
 GROUP_SECTIONS = {
  'group_need':       'A need the group is tied to. claim = the need (an interest page). drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely need, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
  'group_story':      'An account of what went wrong or how the world works that the group widely tells. text = the story. source. extra: finding (what shows the group holds it), rejected_by.',

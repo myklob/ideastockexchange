@@ -358,7 +358,13 @@ unlink takes one wrong need off a record entry's Fits or Cuts against line and k
 takes none, except that a group filed before its page was read, whose edits file says `filed_after_round`, takes the
 later rounds into its published sentences where they stand, every page keeping its address and every row its place, a
 drop refused, and a cell a person has changed since left alone: `restate_edits`). A fault in the layout is fixed in
-`render_site.py` for every group instead.
+`render_site.py` for every group instead. An entry the page readers found filed under the wrong heading on a group
+already published (a story the group is not shown to tell, a division that is about people outside the group) cannot be
+dropped or moved, so `groups/misfit.json` records it with the reason, `apply.mark_misfits` puts the reason on the row
+(`misfit` in its `extra`), and the page lists it last under its heading with "Why it may not belong under this heading".
+What no edit could reach (the line under a title, a name in Also called, a tie reader's reason, a record entry linked to
+a need it does not bear on) is changed by hand, in the wave file and `audit.json` as well as the tables, so a later
+filing agrees with the page.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a

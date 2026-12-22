@@ -5607,16 +5607,22 @@ def against_line(x, col, label):
     return f'<div class="src">{label}: {esc(t)}</div>' if t else ''
 
 
+MISFIT_LABEL = 'Why it may not belong under this heading'
+
+
 def said_table(H, rows, head, extra=None):
-    """A table of things a group says or did, each typed with its source: a story, a premise, a division."""
+    """A table of things a group says or did, each typed with its source: a story, a premise, a division. An entry
+    two page readers found filed under the wrong heading (misfit) keeps its place in the tables and is listed last
+    here, with the reason."""
     o = [f'<table class="plain whole"><thead><tr><th>{esc(head)}</th></tr></thead><tbody>']
-    for e in rows:
+    for e in sorted(rows, key=lambda e: bool((group_extra(e).get('misfit') or '').strip())):
         x = group_extra(e)
         more = ''
         if (x.get('finding') or '').strip(): more += f'<div class="src">What shows it: {esc(x["finding"])}</div>'
         # the source backs what shows it, so it comes straight after it and not after who rejects the line
         more += source_line(e, x)
         if extra: more += extra(e, x)
+        if (x.get('misfit') or '').strip(): more += f'<div class="src">{MISFIT_LABEL}: {esc(x["misfit"])}</div>'
         o.append(f'<tr><td class="t"><span class="typed">{esc(e.get("text") or "")}</span>{more}</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
