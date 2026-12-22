@@ -1,7 +1,7 @@
 """What each view of the beliefs reads off the tables: scores, costs and benefits, who is for and against, conflict.
 
 A belief is one set of rows, and people come to it with different questions. Is it true? What would acting on it
-cost, and who pays? Who wants it, who does not, and what does each side actually need? Where is the deal? The belief
+cost, and who pays? Who wants it, who does not, and what does each side actually want? Where is the deal? The belief
 page answers all of them one after another; the list pages answer one each, for every belief at once. This file is
 the arithmetic those lists share, so a number printed on a list is the number the belief page prints.
 
@@ -61,7 +61,7 @@ def _interest_rows(sp):
 def importance(c, pid):
     """How much a belief matters, by the rule every importance page on the site already uses: the most valid
     interest at stake. Here the interests are the ones the belief lists on its own page, on either side, because
-    a need is at stake whichever side holds it. None when no interest is listed, so the page prints a blank
+    an interest is at stake whichever side holds it. None when no interest is listed, so the page prints a blank
     rather than a constant. `argued` is False while nothing on the leading interest's own page carries weight,
     which is when the number is still the neutral start."""
     rows = _interest_rows(c.specs[pid])
@@ -99,7 +99,7 @@ def supports(c, pid, index, DEFLINK=1, DEFIMP=0.5):
     out = []
     for parent, label, d in index.get(pid, []):
         out.append(dict(page=parent, role=label,
-                        link=c.pg(d.get('link'), DEFLINK), link_page=d.get('link') if _is(d.get('link')) else None,
+                        link=c.link_shown(d.get('link')), link_page=d.get('link') if _is(d.get('link')) else None,
                         imp=c.pg(d.get('imp'), DEFIMP), imp_page=d.get('imp') if _is(d.get('imp')) else None))
     return out
 
@@ -237,7 +237,7 @@ def category_totals(rows):
 def primary_interest(c, rows, UNARG=0.5):
     """The interest leading a side: the highest Validity x Drives among the interests listed for it, the same
     product the belief page's primary conflict pair uses. Validity is the truth score of the interest's own page;
-    Drives is whether the need is really why the side holds its position. Returns None for a side with no
+    Drives is whether the interest is really why the side holds its position. Returns None for a side with no
     interest that has a page."""
     best = None
     for d in rows:
@@ -268,7 +268,7 @@ def _listed(rows):
 def conflict(c, pid, UNARG=0.5):
     """What a belief page holds for settling the disagreement, in the three parts the conflict view is read in.
 
-    Interests: who needs what (sides() above). Mutual gain: the interests both sides share and the compromises
+    Interests: who wants what (sides() above). Mutual gain: the interests both sides share and the compromises
     proposed, each compromise read at the truth score of its own page. Other factors: the kind of dispute the
     tables show, how far apart the two sides rank the same values, how easy a settlement looks, and the obstacles
     and biases listed. Every number is one the belief page already prints."""

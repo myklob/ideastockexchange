@@ -89,7 +89,8 @@ class TheTables(unittest.TestCase):
         d = tempfile.mkdtemp()
         try:
             write(d)
-            self.assertEqual(IT.read_groups(d), [{k: v for k, v in GROUP.items() if v}])
+            self.assertEqual(IT.read_groups(d), [{k: v for k, v in GROUP.items() if v and k not in IT.RETIRED['groups']}],
+                             'a group is read back with its name, other names, comparison and size, and no paragraph written for it')
             p, e = IT.read_csv(d)
             x = os.path.join(d, 'w.xlsx')
             IT.write_entry(p, e, x, topics=IT.read_topics(d), groups=IT.read_groups(d))
@@ -166,13 +167,13 @@ class ThePages(unittest.TestCase):
         self.assertGreater(len(rows), 1)
         scores = [float(s) for s, _ in rows]
         # each table is ranked on its own; the first table is the distinctive current needs
-        first = self.page.split('id="needs"')[1].split('</table>')[0]
+        first = self.page.split('id="interests"')[1].split('</table>')[0]
         keys = re.findall(r'<td class="t"><a href="../p/([^"]+)\.html"', first)
         self.assertEqual(keys, ['n1', 'n2'])
         self.assertTrue(all(scores))
 
     def test_each_need_carries_validity_drives_and_interest_score(self):
-        first = self.page.split('id="needs"')[1].split('</table>')[0]
+        first = self.page.split('id="interests"')[1].split('</table>')[0]
         cells = re.findall(r'<td class="t">(.*?)</td>', first)
         self.assertEqual(len(cells), 2)
         for cell in cells:
@@ -186,9 +187,9 @@ class ThePages(unittest.TestCase):
         likely = self.page.split('id="likely"')[1].split('</section>')[0]
         self.assertIn('Scenario: If the city cuts its snow budget', text(likely))
         self.assertIn('What would show it: Riders testify', text(likely))
-        common = self.page.split('id="common"')[1].split('</section>')[0]
+        common = self.page.split('id="shared"')[1].split('</section>')[0]
         self.assertIn('href="../p/n3.html"', common)
-        self.assertNotIn('href="../p/n3.html"', self.page.split('id="needs"')[1].split('</section>')[0])
+        self.assertNotIn('href="../p/n3.html"', self.page.split('id="interests"')[1].split('</section>')[0])
 
     def test_the_page_has_every_part_and_each_heading_links_its_part_of_the_guide(self):
         guide = self.read('reading.html')
@@ -208,7 +209,7 @@ class ThePages(unittest.TestCase):
         self.assertNotIn('Most of the group', sides)
 
     def test_a_measured_line_says_what_it_answers_and_a_conclusion_repeats_no_figure(self):
-        needs = text(self.page.split('id="needs"')[1].split('</section>')[0])
+        needs = text(self.page.split('id="interests"')[1].split('</section>')[0])
         self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults, on “Which worry about city streets comes first?” (City of Denver, 2023)', needs)
         con = text(self.page.split('id="conclusions"')[1].split('</section>')[0])
         self.assertIn('Measured (typed): 80% of cyclists, 40% of other adults', con, 'a reading the finding does not give is shown')
@@ -225,8 +226,8 @@ class ThePages(unittest.TestCase):
         self.assertLess(row.index('Bike advocacy group, 2024'), row.index('Who rejects it'), 'the source backs what shows it, so it comes before who rejects the story')
 
     def test_a_need_says_what_its_kind_is_and_the_captions_name_the_comparison(self):
-        needs = self.page.split('id="needs"')[1].split('</section>')[0]
-        self.assertRegex(needs, r'<abbr title="[^"]*Maslow[^"]*">Kind of need</abbr>: ')
+        needs = self.page.split('id="interests"')[1].split('</section>')[0]
+        self.assertRegex(needs, r'<abbr title="[^"]*Maslow[^"]*">Core interest</abbr>: ')
         self.assertIn('more than the people it is compared with', text(needs))
         self.assertIn('Interest score, the two multiplied', text(needs), 'the caption says what the needs are ranked by')
         self.assertNotIn('other people', text(needs))
@@ -237,9 +238,9 @@ class ThePages(unittest.TestCase):
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', self.page, re.S)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertIn('Value it serves: Safety', street)
-        self.assertNotIn('Kind of need', street, 'the value already says Safety')
+        self.assertNotIn('Core interest', street, 'the value already says Safety')
         lock = next(t for t in cells if 'lock a bike' in t)
-        self.assertRegex(lock, r'Value it serves: Security Kind of need ?: Safety', 'a value that says something else keeps the rung')
+        self.assertRegex(lock, r'Value it serves: Security Core interest ?: Safety', 'a value that says something else keeps the rung')
 
     def test_the_record_note_does_not_repeat_the_comparison_under_the_title(self):
         from groups import apply as A
@@ -256,7 +257,7 @@ class ThePages(unittest.TestCase):
     def test_the_conflicts_table_marks_a_need_that_follows_a_scenario_or_is_shared(self):
         at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])
         self.assertIn('Denver cyclists need lanes kept clear of snow (if things change)', at)
-        self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
+        self.assertIn('Denver cyclists need a city budget that holds (shared interest)', at)
         raw = self.page.split('id="conflicts"')[1].split('</section>')[0]
         self.assertRegex(raw, r'<div><a [^>]*>Denver cyclists need streets where a driver cannot hit them</a></div>',
                          'a current need carries no mark, and each need has a line of its own')
@@ -282,7 +283,7 @@ class ThePages(unittest.TestCase):
         self.assertEqual(RS.lower_lead('U.S. adults'), 'U.S. adults')
         self.assertEqual(RS.shown_product(0.5, 0.586), RS.shown_product(0.5, 0.594), 'the same factors shown give the same product')
         self.assertEqual(RS.shown_product(0.5, 0.594), '0.30')
-        first = self.page.split('id="needs"')[1].split('</table>')[0]
+        first = self.page.split('id="interests"')[1].split('</table>')[0]
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
@@ -290,7 +291,7 @@ class ThePages(unittest.TestCase):
         lock = next(t for t in cells if 'lock a bike' in t)
         self.assertIn('Measured: no figure sets this group against its comparison Tied to this group by:', lock,
                       'a need with no figure says so, and nothing is filed under its tie')
-        self.assertIn('Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
+        self.assertIn('Anything this page is missing (an interest, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
 
     def test_the_build_stamp_says_what_it_promises_in_plain_words(self):
         import types
@@ -334,9 +335,28 @@ class ThePages(unittest.TestCase):
         self.assertIn('data-rank', body)
         self.assertIn("table[data-rank]", self.page)
 
+    def test_the_page_carries_no_paragraph_written_for_the_group(self):
+        """The fixture's group row is given an account of how it is organised, who speaks for it and how well the record
+        speaks for it. None of it reaches the page, the tables or an export: a group page is its scored entries."""
+        for words in ('Through advocacy groups and neighborhood rides', 'Local advocacy groups.', 'The only survey is a small city poll',
+                      'Who They Are', 'How they are organi', 'Who speaks for them', 'Looked For and Not Found', 'No count of cyclists by income could be found'):
+            self.assertNotIn(words, self.page)
+            self.assertNotIn(words, self.read('groups.html'))
+        self.assertNotIn('id="who"', self.page); self.assertNotIn('id="gaps"', self.page)
+        self.assertEqual([p for p, _ in self.RS.GROUP_PARTS][:4], ['interests', 'likely', 'shared', 'conflicts'])
+
+    def test_a_ranking_button_is_offered_only_where_it_would_change_the_order(self):
+        """The owner, December 2026: "Nothing seems to change when I click on Interest score or Drives". Every Validity
+        read 0.50, so ranking by Drives gave the order already shown. The script now leaves out a button whose values
+        are all alike or whose order is the one shown, and draws no Rank by line for fewer than two buttons."""
+        js = self.RS.RANK_JS
+        self.assertIn('keys.length<2', js)
+        self.assertRegex(js, r"Object\.keys\(seen\)\.length>1&&!same\(by\(k\[0\]\),base\)")
+        self.assertIn(js, self.page)
+
     def test_the_trail_and_the_heading(self):
         self.assertIn('<p class="crumb"><em><a href="../index.html">Home</a> › <a href="../groups.html">Groups</a></em></p>', self.page)
-        self.assertIn('<p class="kind">Group</p><h1>Denver cyclists</h1>', self.page)
+        self.assertIn('<p class="kind"><a href="../reading.html#group-page">Group</a></p><h1>Denver cyclists</h1>', self.page)
         self.assertIn('Also called bike commuters; people who ride to work. Compared with Denver adults who do not ride.', text(self.page))
 
     def test_a_name_ending_in_an_abbreviation_ends_its_sentence_once(self):
@@ -552,7 +572,7 @@ class TheFiler(unittest.TestCase):
     def test_the_line_under_the_title_names_the_comparison_group_and_the_record_does_not_say_it_again(self):
         g, = self.groups
         self.assertEqual(g['compare'], 'Denver adults who do not ride')
-        self.assertEqual(g['record'], 'One small city poll.', 'the researcher\'s comparison only named the title line\'s group')
+        for col in IT.RETIRED['groups']: self.assertNotIn(col, g, 'the filer wrote a paragraph for the group')
 
     def test_a_need_whose_tie_two_readers_found_unfit_is_filed_with_the_fault_and_a_reason(self):
         shop = next(e for e in self.rows('group_need') if self.by[e['claim']]['text'] == 'Denver bike commuters need bike shops close to home.')
@@ -734,17 +754,17 @@ class TheFiler(unittest.TestCase):
         self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
         c.prov = {}  # set by build(), which this does not run
         h = RS.render_group(c, 'riders', 'x')
-        self.assertIn('Why the need would follow: Denver bike commuters already ride in winter.', text(h))
+        self.assertIn('Why the interest would follow: Denver bike commuters already ride in winter.', text(h))
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
-        common = h[h.index('id="common"'):]
+        common = h[h.index('id="shared"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
         shop = next(n for n in needs.values() if RS.strip_period(c.text(n['pid'])) == 'Denver bike commuters need bike shops close to home')
         self.assertIsNone(shop['drives']); self.assertIsNone(shop['score'])
-        now = h[h.index('id="needs"'):h.index('id="likely"')]
+        now = h[h.index('id="interests"'):h.index('id="likely"')]
         last = now.rindex('<tr data-score')
         self.assertIn('bike shops close to home', text(now[last:]), 'a need whose tie does not bear on it is listed last')
         self.assertIn('Tie offered:', text(now[last:]))
-        self.assertIn('Why the tie does not show this need: The tie is about how bike shop owners view the riders.', text(now[last:]))
+        self.assertIn('Why the tie does not show this interest: The tie is about how bike shop owners view the riders.', text(now[last:]))
         self.assertEqual(text(now[last:]).count('not shown'), 2, 'Drives and the Interest score both read not shown')
         self.assertIn('data-score="-1.000000"', now[last:])
 
@@ -814,25 +834,6 @@ class TheFiler(unittest.TestCase):
                               '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         return out.stdout
-
-    def test_a_group_filed_when_its_record_repeated_the_comparison_is_restated_and_an_edited_note_is_not(self):
-        import csv
-        for note, want in (('One small city poll. Compared with Denver adults', 'One small city poll.'),
-                           ('One small city poll, read by hand. Compared with Denver adults', 'One small city poll, read by hand. Compared with Denver adults')):
-            d = tempfile.mkdtemp()
-            try:
-                content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
-                path = os.path.join(content, 'groups.csv')
-                with open(path, newline='') as fh: rows = list(csv.DictReader(fh)); cols = list(rows[0])
-                rows[0]['record'] = note
-                with open(path, 'w', newline='') as fh: w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
-                out = self.refile(d)
-                self.assertEqual(want != note, 'no longer repeats the comparison' in out, out)
-                g, = IT.read_groups(content)
-                self.assertEqual(g['record'], want)
-                self.assertEqual(IT.read_csv(content), (self.pages, self.edges), 'only the note moves')
-            finally:
-                shutil.rmtree(d, ignore_errors=True)
 
     def test_a_reading_filed_the_first_way_is_restated_and_an_edited_one_is_not(self):
         from groups import apply as A

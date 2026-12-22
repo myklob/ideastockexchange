@@ -187,6 +187,27 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'It feeds no truth score: what a page passes up to the truth score of '
              'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
+    # the linkage a Score multiplies by: counted, beside the linkage page's own truth
+    counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
+    fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)
+    listing = CONST['UNARG'] * CONST['DEFLINK'] * CONST['DEFIMP'] * CONST['DEFUNIQ']
+    still = sum(1 for p in counted if abs(c.stats(p)['truth'] - EV.prior(c.specs[p], CONST['K'])['p0']) <= 0.005)
+    low = min((c.stats(p)['score'] for p in counted), default=1.0); high = max((c.stats(p)['score'] for p in counted), default=1.0)
+    o.append('<p class="blurb" id="linkage-counted"><b>A linkage is counted the same way.</b> Whether a reason bears on the claim it is filed '
+             'under is a question of logic: is it about the same subject, does it answer the claim as stated or a changed version of it, '
+             'and would the claim have to move if the reason were true. No finding settles that, so under the rule that counts a reason only '
+             'once something stands behind it, an objection to a link could be filed and move nothing. In a Score, then, a linkage counts '
+             'every reason filed on its linkage page from the moment it is posted. Being listed under the claim counts as one reason nobody '
+             'has argued yet that the reason bears on it, and each reason filed for or against that weighs what a reason weighs in any Score: '
+             '<span class="form">Linkage = (weight for + listing × start) ÷ (weight for + weight against + listing)</span>, with the listing at '
+             f'{f2(listing)}, what one reason nobody has argued weighs, and the start at {f2(CONST["DEFLINK"])}. '
+             'A linkage nobody has questioned reads where it starts; one objection nobody has answered halves it; a reason filed for the link '
+             'raises it again. '
+             + (f'Of the {len(counted)} linkage pages with a reason filed on them, the rule that waits for an argument leaves {still} exactly where '
+                f'they started; counted this way, {fell} read lower, from {f2(low)} to {f2(high)}. ' if counted else '')
+             + 'A truth score keeps the linkage page&rsquo;s own truth, which the linkage page shows beside its Score. A work&rsquo;s linkage to a '
+             'belief and a reason&rsquo;s linkage to an interest are not multiplied into any Score, so those pages keep the rule that counts '
+             'a reason once it is argued.</p>')
     o.append('</section>')
 
     # ---------------------------------------------------------------- the two parts of a truth score
@@ -223,7 +244,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append(sec('How much a belief matters', 'The importance a belief is given, by the rule an importance page already uses.', a='importance'))
     o.append('<p class="form"><span class="lab">Importance of a belief</span> the highest validity among the interests listed on its page, on either side</p>')
     o.append('<p class="blurb">A row&rsquo;s importance page scores the most valid interest the row speaks to. A belief is given the same '
-             'reading from the interests listed on its own page, for supporters and for opponents alike, because a need is at stake whichever '
+             'reading from the interests listed on its own page, for supporters and for opponents alike, because an interest is at stake whichever '
              'side holds it. It is left blank when no interest is listed, and shown in grey while the leading interest&rsquo;s own page has '
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
@@ -323,7 +344,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                  + (f'; {len(rep["unreached"])} claims were left unexamined at the working limit of '
                     f'{rep["paircap"]:,} candidate pairs' if rep['unreached'] else ', which covered every claim')
                  + '.'
-                 + (f' {rep["one_group"]:,} more pairs above the flag are two parts of one group&rsquo;s page (two of its needs, '
+                 + (f' {rep["one_group"]:,} more pairs above the flag are two parts of one group&rsquo;s page (two of its interests, '
                     'the claims tying them to the group, or findings under two different ties) and are not listed: they read alike '
                     'because each names the group and the people it is compared with, and no page weighs them side by side.'
                     if rep.get('one_group') else '')
@@ -498,7 +519,6 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
         ('One-at-a-time sensitivity misses correlated failure.', 'Named above, repeated here because it is the failure mode most likely to matter in a real decision.'),
         ('The duplicate detector reads words, not meaning.', 'It has no language model. It will miss a paraphrase that shares no vocabulary, which is the case that pads a score most effectively.'),
         ('Some inputs are typed, not computed.', 'Magnitudes in the cost and benefit tables, the evidence classifications (source type, replications, share that agreed), the supporters’ and opponents’ value rankings, the four labels on each objective criterion, the load-bearing flag on a premise and a claim’s position on its topic’s axis are typed by an author. Every other number is derived from the tables; these are not, so treat them as an author’s judgement with an author’s error. ' + ranged_note),
-        ('The bottom line on a page is typed by the author.', 'It is the one sentence on a page that is not computed. Read it as a comment on the tables, not a result of them: it cannot be checked against the numbers beside it, and where every row on the page scores zero the page says so next to it.'),
         ('The sensitivity sweep stops a fixed number of levels down.', 'Each page says how deep it looked and how many pages sit below that. ' + deep_note + ' On a deeper graph a claim below the line can still be the thing the conclusion rests on, and the sweep will not have touched it.'),
         ('The duplicate detector has a work limit.', 'A word is skipped only when it carries no weight in the score, which is when almost every claim has it, so how common a word is cannot on its own hide a duplicate. What remains is a limit on how many candidate pairs are held at once and a bar on how little two claims may share before the expensive half of the score is computed for them. Both are stated, and whatever the limit stopped it from examining is named rather than left out.'),
         ('The price of a share is the truth score, not a market price.', 'Shares and bets are play money. A share is bought and sold at what the argument on the page is worth that day, so its price says nothing about what people expect and no amount of buying moves it. What people expect is the pool on a prediction, which is empty until somebody bets. No score reads either.'),

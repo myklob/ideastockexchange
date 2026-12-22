@@ -14,11 +14,11 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > **Builder notes**
 >
 > ===== ISE IMPORTANCE EVALUATION TEMPLATE (2026-12-06, generated) =====
-> The template for an importance page. What it says: A row carries a lot of weight in the claim it is filed under, or little, because of the needs it bears on.
+> The template for an importance page. What it says: A row carries a lot of weight in the claim it is filed under, or little, because of the interests it bears on.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
 > of templates ends where every chain of argument on this site has to end: in what was observed,
-> or in what people need.
+> or in what people want.
 >
 > GENERATED from tools/static-site/claim_types.py. Edit the lists there and run
 > python3 tools/static-site/claim_types.py --write; test_claim_types.py refuses a template that
@@ -32,13 +32,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      answered is listed as open, not filled with a guess.
 >   3. Is it true, is it good, and how much does it matter are three questions on three pages. Only
 >      the first moves this page's truth score; the second is a value claim; the third is argued
->      through the needs it serves or harms, here and on the importance page of any row it sits on.
+>      through the interests it serves or harms, here and on the importance page of any row it sits on.
 >   4. A kind moves no score. It says which questions the page is held to.
 >   5. Square-bracketed text is the author's to fill. Score cells stay blank until a page stands behind them.
 >
 > SECTION ORDER:
 >   Breadcrumb
->   Heading: the claim, in the form "[Row] matters to [the claim above] because it bears on [what a group needs]"
+>   Heading: the claim, in the form "[Row] matters to [the claim above] because it bears on [what a group wants]"
 >   The kind, what settles it, where its chain ends
 >   1. How much does it matter here?
 >   Where the chain ends
@@ -50,25 +50,25 @@ AUTHORING RULES (hidden text; leave in place, readers never see this). This page
 
 *[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html)*
 
-# [Row] matters to [the claim above] because it bears on [what a group needs]
+# [Row] matters to [the claim above] because it bears on [what a group wants]
 
-Kind: Importance. The question it answers: How much does it matter here? What it says: A row carries a lot of weight in the claim it is filed under, or little, because of the needs it bears on.
+Kind: Importance. The question it answers: How much does it matter here? What it says: A row carries a lot of weight in the claim it is filed under, or little, because of the interests it bears on.
 
-What settles it: The most valid need the row bears on, Validity x Linkage, where Validity is argued on the need's own page and Linkage on a linkage page of its own. Where its chain ends: what people need (an interest, whose validity is argued by the mirror test) and what was observed (a finding, whose kind of source sets where its page starts). What it moves, once argued: the Importance of one row.
+What settles it: The most valid interest the row bears on, Validity x Linkage, where Validity is argued on the interest's own page and Linkage on a linkage page of its own. Where its chain ends: what people want (an interest, whose validity is argued by the mirror test) and what was observed (a finding, whose kind of source sets where its page starts). What it moves, once argued: the Importance of one row.
 
 ---
 
 ## 1. How much does it matter here?
 
-These questions are argued on this page, and what they settle moves one factor of one row: the Importance of one row. In the published engine the number is the strongest Validity x Linkage among the needs listed (questions 1 to 3). Questions 4 to 7 are argued here and read by nothing yet, so a reason filed under them moves no score until the engine reads them.
+These questions are argued on this page, and what they settle moves one factor of one row: the Importance of one row. In the published engine the number is the strongest Validity x Linkage among the interests listed (questions 1 to 3). Questions 4 to 7 are argued here and read by nothing yet, so a reason filed under them moves no score until the engine reads them.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
-| 1 | Which needs does the row bear on?<br>Importance on this site is the most valid need a row bears on, so naming the needs comes first. Trust in government, transparency, freedom from corruption and progress each enter here as a need someone has. | [Group] needs [what] | [Interest](https://github.com/myklob/ideastockexchange/blob/master/templates/interest-validity-debate-template.html) | the row's importance page<br>[`imp.interest`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.interest) |
-| 2 | Should each need be honoured?<br>Validity is argued once, on the need's own page, and read by every row that bears on the need. | [The need] passes [a mirror-test criterion] | [Interest](https://github.com/myklob/ideastockexchange/blob/master/templates/interest-validity-debate-template.html) | the interest's own page<br>[`interest.valid`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#interest.valid) |
-| 3 | How far does the row bear on each need?<br>The causal half of the pair. The row counts at its largest Validity x Linkage. | [Row] [protects / threatens] [the need] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | the page that argues how far the row bears on the need<br>[`link.interest-bears`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#link.interest-bears) |
-| 4 | How big is the effect?<br>A need that is real and valid can be touched only slightly. | [Row] changes [the need] by [amount] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the row's importance page<br>[`imp.more`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.more) |
-| 5 | How many people does it touch?<br>One person's need and a nation's are both needs, and they are not the same weight. | [Row] affects [number] people | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the row's importance page<br>[`imp.many-people`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.many-people) |
+| 1 | Which interests does the row bear on?<br>Importance on this site is the most valid interest a row bears on, so naming the interests comes first. Trust in government, transparency, freedom from corruption and progress each enter here as an interest someone has. | [Group] wants [what] | [Interest](https://github.com/myklob/ideastockexchange/blob/master/templates/interest-validity-debate-template.html) | the row's importance page<br>[`imp.interest`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.interest) |
+| 2 | Should each interest be honoured?<br>Validity is argued once, on the interest's own page, and read by every row that bears on the interest. | [The interest] passes [a mirror-test criterion] | [Interest](https://github.com/myklob/ideastockexchange/blob/master/templates/interest-validity-debate-template.html) | the interest's own page<br>[`interest.valid`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#interest.valid) |
+| 3 | How far does the row bear on each interest?<br>The causal half of the pair. The row counts at its largest Validity x Linkage. | [Row] [protects / threatens] [the interest] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | the page that argues how far the row bears on the interest<br>[`link.interest-bears`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#link.interest-bears) |
+| 4 | How big is the effect?<br>An interest that is real and valid can be touched only slightly. | [Row] changes [the interest] by [amount] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the row's importance page<br>[`imp.more`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.more) |
+| 5 | How many people does it touch?<br>One person's interest and a nation's are both interests, and they are not the same weight. | [Row] affects [number] people | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the row's importance page<br>[`imp.many-people`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.many-people) |
 | 6 | How long does it last, and can it be undone?<br>An effect the next legislature can undo weighs less than one nobody can. | [Effect] lasts [period] and [can / cannot] be reversed | [Predictive](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-predictive-template.html) | the row's importance page<br>[`imp.lasting`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.lasting) |
 | 7 | Does it go to the heart of the question, or is it a side issue?<br>Some rows settle a question; others decorate it. | [Row] decides [the question] if [condition] | [Value](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-value-template.html) | the row's importance page<br>[`imp.central`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp.central) |
 

@@ -19,7 +19,7 @@
     prediction: 'Prediction', criterion: 'Criterion', cba: 'Cost or benefit', interest: 'Interest',
     belief: 'Belief'};
   /* The kinds of claim a section's duplicate check looks at: an interest form matches interests, every other
-     form matches beliefs and claims, so a need is never offered as a duplicate of a reason. */
+     form matches beliefs and claims, so an interest is never offered as a duplicate of a reason. */
   var INTEREST_SECTIONS = ['interest', 'interest_listing'];
   /* Field ids -> the labels GitHub renders them under, for Copy as text: the copied text is the issue as the
      intake Action reads it, so it can be pasted into an issue, an email or a message and still parse. */

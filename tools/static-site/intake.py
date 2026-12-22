@@ -472,7 +472,7 @@ def aim(sub, tables):
         if x.get('section') == e.get('section'): x[col] = key
     f['page'] = key
     return [f'Opened the {kind} page `{key}` for the row `{row}` on `{page}`. It reads {"1.00" if kind in ("linkage", "uniqueness") else "its starting point"} '
-            f'until something is argued on it, the same as before it existed.']
+            f'until {"a reason is filed" if kind == "linkage" else "something is argued"} on it, the same as before it existed.']
 
 
 def check_contribution(f, tables):

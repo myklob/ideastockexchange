@@ -122,6 +122,35 @@ def row_weights(rows, specs, ids, fw=None):
     return {k: [tuple(x) for x in v] for k, v in out.items()}
 
 
+def linkage(rows, specs, ids, start=1.0, listing=0.25, fw=None):
+    """A reason's linkage as a Score reads it: every reason filed on the linkage page counts from the day it is posted.
+
+    The owner's direction (December 2026), of a reason to disagree that answered a softer claim than the one it was
+    filed under: the two "are talking past each other and have different subjects", so "the linkage score would be
+    low (not 100%)". Under the rule that counts a reason only once it is argued, that objection moved nothing: whether
+    one claim bears on another is a question of logic, with no finding to cite, so no linkage could ever fall for the
+    reason the owner gave.
+
+    Here the listing itself counts as one reason nobody has argued yet, for (`listing`, the weight of such a reason,
+    at `start`, where an empty linkage page starts), and each reason filed on the linkage page weighs what a reason
+    weighs anywhere in a Score:
+
+        Linkage = (weight for + listing x start) / (weight for + weight against + listing)
+
+    So a linkage nobody has questioned reads where it starts, one unargued objection halves it, and a reason filed
+    for the link raises it again. A reason argued below 0 counts for the other side, as it does in a Score. The truth
+    score does not read this: it keeps the linkage page's own truth."""
+    rw = row_weights(rows, specs, ids, fw)
+    w_for = w_against = 0.0
+    for key, filed_for in (('agree', True), ('disagree', False)):
+        for wt, counted in rw.get(key, []):
+            if not counted: continue
+            if (wt >= 0) == filed_for: w_for += abs(wt)
+            else: w_against += abs(wt)
+    return dict(weight_for=w_for, weight_against=w_against, start=start, listing=listing,
+                value=(w_for + listing * start) / (w_for + w_against + listing))
+
+
 def tally(rows, specs, ids, basis=None, fw=None):
     """rows: the Corpus.stats rows dict ('agree', 'disagree', 'for', 'against', 'pt', 'pf'); ids: the same keys
     mapping to the row specs, so a finding's own page can be read for its source; basis: the page's evidence.prior,

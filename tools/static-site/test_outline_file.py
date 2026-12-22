@@ -393,7 +393,8 @@ class TestPrintouts(unittest.TestCase):
              'members-regularly-trade-industries', 'the words', stored, "Members trade in their own committees' industries."),
             ('a row cell', edit('Source: ' + source, 'Source: Ziobrowski and others, 2004'),
              f'the finding (for) [senators-stock-purchases-beat] listed on [{BARRING}]', 'Source', source, 'Ziobrowski and others, 2004'),
-            ('a page cell', edit('Question:', 'Question: Would a ban work?'), BARRING, 'Question', base().by_key[BARRING]['question'], 'Would a ban work?'),
+            ('a page cell', edit('Logical form:', 'Logical form: (A ban can be enacted) AND (a ban can be enforced)'), BARRING, 'Logical form',
+             base().by_key[BARRING]['form'], '(A ban can be enacted) AND (a ban can be enforced)'),
         ]
         linkage = printout('argu-members-regularly-trade-barring-members').split('\n')
         i = at(linkage, '+ The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.')
@@ -1497,8 +1498,8 @@ Page: [barring-members-congress-president]: Barring members of Congress and the 
       + A rule aimed at conflicts has to reach the decisions where the conflict sits, and committee work is where it sits.
     Importance: [imp-members-regularly-trade-barring-members]
       Bridge: Citizens whose decisions are made by someone holding a stake, and investors on the other side of the trades.
-      At stake: [citizens-need-government-decisions]: Citizens need government decisions made on the merits rather than on what enriches the decider.
-      At stake: [investors-need-markets-where]: Investors need markets where nobody trades on information the government has not released.
+      At stake: [citizens-need-government-decisions]: Citizens want government decisions made on the merits rather than on what enriches the decider.
+      At stake: [investors-need-markets-where]: Investors want markets where nobody trades on information the government has not released.
     + Committee assignments are public and so are members' stock transaction reports, so the overlap between the two is directly observable.
       Own page: no
     + \A member's conflict of interest does not require proving intent: owning stock in an industry the member's committee oversees is what creates it.

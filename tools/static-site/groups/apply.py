@@ -376,8 +376,9 @@ def apply_edits(found, edits):
 
 
 def after_need(text):
-    """What a need asks for: the words after its first "need" or "needs"."""
-    m = re.search(r'\bneeds?\b\s*(.*)', text)
+    """What an interest asks for: the words after its first "want" or "wants" (or "need", the verb the first groups
+    were researched in, which their keys still carry)."""
+    m = re.search(r'\b(?:wants?|needs?)\b\s*(.*)', text)
     return m.group(1) if m else text
 
 
@@ -444,11 +445,8 @@ class Filer:
         # the line under the title names the comparison group; the researcher's account of which figures compare
         # with whom goes with the note on how well the record speaks for the group
         short = clean(g.get('compare') or g.get('comparison') or r.get('comparison'))
-        how = more_than(short, clean(r.get('comparison')))
-        record = impersonal(' '.join(x for x in (clean(r.get('record_note')), how) if x))
-        row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': impersonal(clean(r.get('definition'))),
-               'compare': short, 'organised': impersonal(clean(r.get('organised'))),
-               'speaks_for': impersonal(clean(r.get('speaks_for'))), 'record': record}
+        # no paragraph written for the group is filed (ise_tables.RETIRED): its page is its scored entries
+        row = {'key': key, 'name': name, 'also': '; '.join(also), 'compare': short}
         size = judged(verdicts, 'size', r.get('size_evidence'))
         if size:
             row.update(size=clean(r.get('size')) if size['_verdict'] == 'confirmed' else cap(size['finding']),
@@ -577,24 +575,6 @@ def mark_filed(tables, key, found, audit):
                 x.update({k: cell(v) for k, v in mark.items()})
                 e['extra'] = IT.fmt_extra(x); n += 1
     return n
-
-
-def restate_record(tables, key, found):
-    """Restate the record note of a group filed when it ended in "Compared with" and the researcher's account of the
-    comparison, which repeated the line under the title as a fragment. Only a note that is word for word what that
-    filing wrote is restated, so a note anyone has edited since is left alone. Returns whether it changed."""
-    r = found.get('research') or {}
-    g = next((g for g in tables.groups if g.get('key') == key), None)
-    if not g: return False
-    short, how = clean(g.get('compare')), clean(r.get('comparison'))
-    if not how or how == short or how.lower().startswith('the comparison'): return False
-    note = clean(r.get('record_note'))
-    old = impersonal(' '.join(x for x in (note, 'Compared with ' + how) if x))
-    if clean(g.get('record')) != old: return False
-    new = impersonal(' '.join(x for x in (note, more_than(short, how)) if x))
-    if new == old: return False
-    g['record'] = new
-    return True
 
 
 def question_of(ev):
@@ -804,12 +784,10 @@ def main():
             found = apply_edits(found, edits)[0]
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
             asked = ask_filed(tables, key, found)
-            restated = restate_record(tables, key, found)
             reread = restate_reading(tables, key, found)
             print(f'{key}: already filed' + (said or ', left as it is') + (f'; {marked} unfit ties marked on its rows' if marked else '')
                   + (f'; {asked} typed figures given the question they answer' if asked else '')
-                  + ('; its record note no longer repeats the comparison' if restated else '')
-                  + (f'; {reread} typed figures restated' if reread else '')); changed |= bool(marked or asked or restated or reread)
+                  + (f'; {reread} typed figures restated' if reread else '')); changed |= bool(marked or asked or reread)
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue

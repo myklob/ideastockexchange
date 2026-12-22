@@ -329,24 +329,20 @@ HELP = {
  'erp': 'Percent of those replications that agreed. Blank counts as 100. At 50 the claim starts at a coin flip '
         'whatever its source type, because a contested literature has established nothing.', 'if_true': 'interest: what the measure shows if the belief is true.',
  'if_false': 'interest: what it shows if the belief is false.', 'latest': 'interest: the latest reading, with source.',
- 'bridge': 'The one-sentence answer in the check table.', 'bottom_line': 'The one typed line in the scorecard.',
+ 'bridge': 'The one-sentence answer in the check table.', 'bottom_line': 'Retired: left empty. No page carries a sentence written for it.',
  'positivity': 'belief: -100 to +100 on the topic page.', 'form': 'belief: the logical form of the claim.',
- 'hook': 'belief: one or two sentences naming an itch the reader already feels. Concrete, not abstract. Shown in the box under the heading.',
- 'question': 'belief: one sentence ending in a question mark, stating exactly what the page dissects. Answerable, not rhetorical.',
- 'ask': 'belief: one specific slot a newcomer can fill in five minutes. Leave blank and the box under the heading leaves it out.',
+ 'hook': 'Retired: left empty.', 'question': 'Retired: left empty.', 'ask': 'Retired: left empty.',
  'topic': 'belief: the key of the topic page this belief is filed under (a row in the topics sheet). Pages beneath the belief inherit it.',
  'strength': 'belief: how absolute the claim is, as a label. Modest (hedged), Moderate (definite but bounded), Strong (near-universal) or Total (no exceptions). Typed, never scored: it places the belief on the topic page and nothing reads it as a number.',
  'name': 'topic: the name a reader sees. A noun phrase, not a claim: "Public office and private gain", not "Public office should not be usable for private gain".',
- 'definition': 'topic: one sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.',
+ 'definition': 'topic: one sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here. group: retired, left empty.',
  'scope': 'topic: what sits inside this page and what belongs to a neighbouring topic with its own page.',
  'axis': 'topic: what a positive position means on this topic and what a negative one means, so a reader can place a belief on Continuum 1 without guessing. Blank means the site says only Oppose and Support.',
  'also': 'group: the other names people use for the group, separated by semicolons.',
- 'compare': 'group: who the group is compared with when a need is called distinctive ("U.S. adults").',
+ 'compare': 'group: who the group is compared with when an interest is called distinctive ("U.S. adults").',
  'size': 'group: how many people, in words, with the year.', 'size_source': 'group: who counted, and when.',
  'size_url': 'group: where that count can be read.',
- 'organised': 'group: how the group is organised, and which bodies act in its name.',
- 'speaks_for': 'group: who speaks for the group on the record.',
- 'record': 'group: how well the available record speaks for the whole group. Say plainly when the only evidence is an organisation\'s platform or a small or old survey.',
+ 'organised': 'group: retired, left empty.', 'speaks_for': 'group: retired, left empty.', 'record': 'group: retired, left empty.',
  'heading': 'group: the heading the Interests list files this group\'s interests under, when it differs from the name.',
  'page': 'The page this row sits on (its key). A topic\'s cells name the topic\'s key and a group\'s cells the group\'s.',
  'section': 'Which table on that page: argument, evidence, prediction, cba, component, interest, media, law, and so on.',
@@ -384,9 +380,9 @@ def write_entry(pages, edges, path, topics=None, groups=None):
             'measured_by': 50, 'if_true': 40, 'if_false': 40, 'latest': 50, 'form': 60, 'where_found': 40,
             'category': 40, 'deadline': 40, 'source': 50, 'parent': 26, 'x': 26, 'y': 26, 'link': 26, 'imp': 26,
             'uniq': 26, 'drives': 26, 'equiv': 26, 'who': 26, 'bearing': 26, 'pattern': 22, 'rowkind': 26}
-    sheets = [('pages', PAGE_COLS, pages), ('edges', EDGE_COLS, edges)]
+    sheets = [('pages', PAGE_COLS, _live('pages', pages)), ('edges', EDGE_COLS, edges)]
     if topics is not None: sheets.append(('topics', TOPIC_COLS, topics))
-    if groups is not None: sheets.append(('groups', GROUP_COLS, groups))
+    if groups is not None: sheets.append(('groups', GROUP_COLS, _live('groups', groups)))
     for name, cols, rows in sheets:
         ws = wb.create_sheet(name)
         for i, c in enumerate(cols, 1):
@@ -443,6 +439,19 @@ def write_entry(pages, edges, path, topics=None, groups=None):
 # by line, so a change to an argument reads as a change to an argument.
 CSV_NUMERIC = ('tab', 'positivity', 'erq', 'erp', 'magnitude', 'mag_low', 'mag_high')
 CSV_NAMES = {'pages': PAGE_COLS, 'edges': EDGE_COLS, 'topics': TOPIC_COLS, 'groups': GROUP_COLS}
+# Cells that held a paragraph written for one page: a belief's hook, question, ask and bottom line, and a group's
+# account of who it is, how it is organised, who speaks for it and how well the record speaks for it. No page carries
+# one any more (the owner, December 2026: "I don't want essays written for each page... a simple template and form that
+# all similar pages share with no differences between any page except what rises to the top of a specific page based on
+# score results... remember never to put them back"). The columns stay, so a workbook or a file written before still
+# reads, and they are empty: nothing read from either surface or written to it carries one, whoever typed it and by
+# whatever route. What they held on 2026-12-22 is kept in _archive/removed-page-commentary/.
+RETIRED = {'pages': ('bottom_line', 'hook', 'question', 'ask'), 'groups': ('definition', 'organised', 'speaks_for', 'record')}
+
+
+def _live(name, rows):
+    gone = RETIRED.get(name)
+    return [{k: v for k, v in r.items() if k not in gone} for r in rows] if gone else rows
 
 
 def _csvnum(v):
@@ -476,7 +485,7 @@ def write_csv(pages, edges, outdir, topics=None, groups=None):
         with open(os.path.join(outdir, name + '.csv'), 'w', newline='', encoding='utf-8') as fh:
             w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore', lineterminator='\n')
             w.writeheader()
-            for r in rows:
+            for r in _live(name, rows):
                 w.writerow({c: ('' if r.get(c) in (None, '') else r[c]) for c in cols})
     return outdir
 
@@ -493,7 +502,7 @@ def read_csv(indir):
                     if not k or v in (None, ''): continue
                     row[k] = _csvnum(v) if k in CSV_NUMERIC else v
                 if row: rows.append(row)
-        out.append(rows)
+        out.append(_live(name, rows))
     return out[0], out[1]
 
 
@@ -509,7 +518,7 @@ def _read_table(path, name):
         fn = os.path.join(path, name + '.csv')
         if not os.path.exists(fn): return []
         with open(fn, newline='', encoding='utf-8') as fh:
-            return [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(fh) if any(d.values())]
+            return _live(name, [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(fh) if any(d.values())])
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True)
     if name not in wb.sheetnames: return []
@@ -518,7 +527,7 @@ def _read_table(path, name):
     for r in ws.iter_rows(min_row=2, values_only=True):
         d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
         if d: rows.append(d)
-    return rows
+    return _live(name, rows)
 
 
 def read_topics(path):
@@ -588,7 +597,7 @@ def read_entry(path):
         for r in ws.iter_rows(min_row=2, values_only=True):
             d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
             if d: rows.append(d)
-        out.append(rows)
+        out.append(_live(name, rows))
     return out[0], out[1]
 
 def entry_keys(pages):
