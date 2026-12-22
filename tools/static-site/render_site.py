@@ -4065,6 +4065,16 @@ def render_index(c, title):
     # The question beside each link says what the list is, so the card needs no line of its own under its title.
     cards.append(card('Lists of every belief', '',
                       '<ul class="doors">' + ''.join(f'<li><a href="{h}"><strong>{esc(t)}</strong></a> {esc(VIEW_ASKS[h])}</li>' for h, t in VIEWS) + '</ul>'))
+    # a group's own page and the conflicts its needs are at stake in were reachable only from the site map, so nobody
+    # arriving at the home page found them (the owner, December 2026); they sit in the second row, not at the foot
+    if c.groups:
+        cards.append(card('Groups', 'What each group of people needs, the stories it tells and the conclusions others reject. The best documented first.',
+                          groups_card(c, TOP), see_all('groups.html', len(c.groups), 'group pages'), 'groups'))
+        at_stake = conflicts_card(c, TOP)
+        if at_stake:
+            cards.append(card('Conflicts', 'What every group has at stake in each conflict, side by side, so the needs that clash and the ones two '
+                              'sides share can be read together. The conflicts that touch the most groups first.',
+                              at_stake, see_all('conflicts.html', None, 'conflicts'), 'conflicts'))
     cards.append(card('Highest belief scores', 'The best argued first, and fully worked pages before drafts. The number is the belief score: the argued weight '
                       'for the belief minus the weight against it, open ended, where 0 means balanced or not yet argued. The truth score under each '
                       'belief is the one its own page shows, 0 to 1, where 0.50 means the evidence so far has not moved it either way.',
@@ -5815,6 +5825,31 @@ def render_conflicts(c, title):
         return ''.join(o) + pager(pages, i, 'Pages of this list, at its foot') + '</div>'
     return list_files(c, pages, 'Conflicts', 'Conflicts',
                       deck('Each conflict, with what every group has at stake in it.'), section, about)
+
+def groups_card(c, n):
+    """The home card for the groups: the best documented first, each with the need that weighs most under its name and
+    how many of its needs have something standing behind the tie, the column the list of groups ranks by."""
+    o = ['<table class="scored mini"><thead><tr><th class="rk">#</th><th>Group</th><th><a href="lists.html#groups">Tied</a></th></tr></thead><tbody>']
+    for i, g in enumerate(sorted(c.groups, key=lambda g: group_rank(c, g))[:n], 1):
+        ns = group_needs(c, g)
+        under = f'<div class="src">{esc(strip_period(c.text(min(ns, key=need_order)["pid"])))}</div>' if ns else ''
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a>{under}</td>'
+                 f'<td class="sc">{sum(1 for x in ns if tied(x))}</td></tr>')
+    return ''.join(o) + '</tbody></table>'
+
+
+def conflicts_card(c, n):
+    """The home card for the conflicts: the ones with needs from the most groups first, as the list of conflicts
+    orders them, each with the need that weighs most in it."""
+    by = {}
+    for k, g, nd in conflict_items(c): by.setdefault(k, []).append((g, nd))
+    if not by: return ''
+    o = ['<table class="scored mini"><thead><tr><th class="rk">#</th><th>Conflict</th><th><a href="lists.html#conflicts">Groups</a></th></tr></thead><tbody>']
+    for i, k in enumerate(list(by)[:n], 1):
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{conflict_href(c, k)}">{esc(k)}</a>'
+                 f'<div class="src">{esc(strip_period(c.text(by[k][0][1]["pid"])))}</div></td><td class="sc">{len({g for g, _ in by[k]})}</td></tr>')
+    return ''.join(o) + '</tbody></table>'
+
 
 KINDS_OF_WORK = [('Book', 'Best books'), ('Study', 'Best studies'), ('Report', 'Best reports'), ('Article', 'Best articles'),
                  ('Film', 'Best films'), ('Podcast', 'Best podcasts'), ('Video', 'Best videos'), ('', 'Other works')]

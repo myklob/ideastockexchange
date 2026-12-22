@@ -338,7 +338,10 @@ by how confidently a need belongs to the group and by how valid it is). A group 
 cells are edge rows in `ise_tables.GROUP_SECTIONS`, skipped by `tables_to_specs` like topic cells, so no scorer reads them
 (`test_groups.py::test_group_rows_reach_no_scorer`). A need is an interest page, whose truth is its Validity; the claim that
 the need moves the group more than the group it is compared with is a claim page, whose truth is Drives, with the sourced
-findings beneath it; Interest score = Validity x Drives ranks the needs, and buttons re-rank by either. `research.js` (one
+findings beneath it; Interest score = Validity x Drives ranks the needs, and buttons re-rank by either. The home page has a Groups card and a
+Conflicts card in its upper half (`groups_card`, `conflicts_card`; the owner, December 2026, asked for both to be
+reachable from the main page, where only the site map on `about.html` had linked them), each ordered as its list is.
+`research.js` (one
 researcher, then a second reader in three parts), `collect.py` (rebuilds `found/` from run journals) and `apply.py` (files
 only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it. `audit.js` has three
 readers judge whether each tie, if true, would show the need moves the group more than its comparison group; a tie two of
