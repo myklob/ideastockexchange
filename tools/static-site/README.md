@@ -148,11 +148,17 @@ discount and is meant to be.
     market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
                          pool on whether a page's Score will be higher or lower on a set day; the ledger is
                          content/stakes.csv, and nothing that scores reads it
-    marks.py             the daily job behind a bet on a Score: the day after a pool's day it writes the page's Score
-                         to content/marks.csv, once, and the pool is paid from that record
+    marks.py             the daily job behind a bet on a Score and a war of ideas with a last day: the day after
+                         that day it writes the page's Score to content/marks.csv, once, and the pool is paid, and
+                         the war fixed, from that record
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either
+    wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
+                         side's Player strength, which follows how far the Score has moved since; the table is
+                         content/wars.csv, and nothing that scores reads it
+    site_api.py          the files a game or any other program reads, written under api/v1/ at every build: every
+                         belief with its Score and every war of ideas, with the field lists api.html shows
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
@@ -415,6 +421,26 @@ only: no price or outcome on an exchange is fetched, shown or read by a score. A
 question, because anyone can move a Score by posting and an outside exchange could not bar a poster from winning as
 the site's own pools do (a judgment, recorded on the method page as one). Not built: a linked market's price beside
 its link, and a search of both exchanges for markets that match the predictions.
+
+**A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
+he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
+once a day. A war is one row of `content/wars.csv`: a belief or claim page, the day it started, the Score the page had
+that day, and a last day when it has one. `.github/ISSUE_TEMPLATE/war.yml` starts one from the link among the numbers
+on every belief and claim page, and intake writes the row straight to the default branch, as it does a stake, because
+nothing typed reaches a page (`process_war`). Both sides start with a Player strength of `wars.BASE`; the side for the
+belief gains `wars.PER_POINT` for every point the Score has risen since and loses it for every point it has fallen,
+the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
+page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
+a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
+down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
+once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
+belief with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
+documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
+under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
+the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
+(`test_wars.py` scans the scoring modules), and a war moves no number on any page. Not built: a daily record of every
+belief's Score, a war page's account of what was added since it began, joining a side under an account, and a
+tournament over several beliefs.
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

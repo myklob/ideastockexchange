@@ -1,0 +1,27 @@
+name: Start a war of ideas
+description: A war of ideas over one belief or claim. What happens next, in one sentence, is that the page's Score today is written down as the starting line, and from then on the side for it gains Player strength as the Score rises and the side against it gains as it falls, where a game or program can read it; no score reads a war.
+title: "Start a war of ideas: "
+labels: [war]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You are starting a war of ideas over one belief or claim.** Both sides start with a Player strength of 1,000. The side for it gains one point for every hundredth of a point its Score rises from today and loses one for every hundredth it falls; the side against it gets the opposite. The page is filled in when you come from a link on the site.
+
+        The only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it, so a war is fought by adding them. A game or program reads the war from the site's API. No score reads a war.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you. The page's address on the site, or the last part of its link before .html. A belief or a claim.
+      placeholder: federal-reserve-will-raise
+    validations:
+      required: true
+  - type: input
+    id: ends
+    attributes:
+      label: Ends on
+      description: Optional. The last day of the war, written as YYYY-MM-DD. The war is then fixed at the Score the page had on that day. Leave it empty for a war with no last day.
+      placeholder: "2027-03-31"
+    validations:
+      required: false

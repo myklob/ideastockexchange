@@ -124,6 +124,7 @@ FIELDS = {
     'outline': {'The outline': 'text', 'Note': 'note'},
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
     'market': {'Page': 'page', 'Exchange': 'exchange', 'Market address': 'address', 'Market title': 'title'},
+    'war': {'Page': 'page', 'Ends on': 'ends'},
 }
 FORMS = tuple(FIELDS)
 # a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
@@ -135,12 +136,12 @@ RENDERED = {'The outline'}
 # the headings a form renders even when left empty; a form read back by its headings alone need not carry them
 OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the page', 'Topic', 'A reason to agree',
             'A reason to disagree', 'Why', 'On page', 'Estimate', 'Low end', 'High end', 'Units', 'Who gains or pays',
-            'Kind of post', 'Argument listed on the page', 'Note'}
+            'Kind of post', 'Argument listed on the page', 'Note', 'Ends on'}
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
 SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount',
-             'market': 'Market address'}
+             'market': 'Market address', 'war': 'Ends on'}
 TITLE_ROOM = 200    # the longest title of an outside market a page will show
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
@@ -1251,6 +1252,83 @@ def process_market(sub, tables, git, content):
     return {'did': 'pr', 'kind': 'market', 'key': key, 'exchange': exchange, 'address': address, 'title': title, 'url': url}
 
 
+def key_typed(v):
+    """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
+    part after #. Anything else is handed back as typed, and is then no page."""
+    v = (v or '').strip()
+    m = re.fullmatch(re.escape(SITE) + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
+    return m.group(1) if m else v
+
+
+def process_war(sub, tables, git, matcher, content):
+    """A war form in, and a row in content/wars.csv out: a war of ideas over one belief or claim (wars.py), started at
+    the Score the page has in the tables as they stand, which is computed here and written beside the day. Nothing a
+    scorer reads is touched. It goes straight to the default branch, as a stake does, because nothing typed reaches a
+    page: a war is a page, a day and an optional last day. A war that cannot be started (no such page, a page with no
+    Score of this kind, a last day that is not a later day) is answered in a comment and the issue closed."""
+    import wars as WARS, render_site as RS
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key, typed_end = key_typed(f['page']), (f.get('ends') or '').strip()
+
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} No war was started.' + (' Correct the form and submit it again.' if again else ''))
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    def links(war):
+        return (f'The war\'s page: {SITE}w/{war}.html. For a game or a program: {SITE}api/v1/wars/{war}.json, which '
+                f'{SITE}api.html explains.')
+
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    rows = WARS.read(content)
+    mine = next((r for r in rows if r['war'] == str(n)), None)
+    if mine:
+        # a war stands as it was started: an edit would move its starting line to a later day's Score
+        git.comment(n, f'This form already started war of ideas {n} on {mine["started"]}, and a war stands as it was started. '
+                       f'{links(n)} To start another, use the link on a page, which opens a new form.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already started', 'war': str(n)}
+    if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
+    ends = None
+    if typed_end:
+        ends = WARS._day(typed_end) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', typed_end) else None
+        if ends is None: return refuse(f'The last day must be a date written as YYYY-MM-DD, and {said(typed_end)} is not one.', 'bad end day')
+        if ends.isoformat() <= sub['date']:
+            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {sub["date"]}.', 'end day passed')
+    c = matcher.c if matcher is not None else RS.Corpus(content, 'intake')
+    pid = c.tabs[key]
+    name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
+    if c.kind(pid) not in ('belief', 'claim'):
+        return refuse(f'A war of ideas is over a belief or a claim, and {name} is neither.', 'not a claim')
+    twin = WARS.same(rows, key, sub['date'], ends)
+    if twin:
+        git.comment(n, f'A war of ideas over {name} with the same last day was already started today, so no second one was: it is war '
+                       f'{twin["war"]}. {links(twin["war"])}')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already running', 'war': twin['war']}
+    if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
+        return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
+                      'too many', again=False)
+    start, entries = RS.score_value(c, pid), len(c.rows[1])
+    path = WARS.path(content)
+
+    def apply():
+        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n))
+    apply()
+    git.identity()
+    git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {start:+.2f}', apply)
+    until = (f'It runs to the end of {ends.isoformat()} and is then fixed at the Score the page had that day.' if ends
+             else 'It has no last day.')
+    git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {start:+.2f}, and that is the starting line. Both sides start '
+                   f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
+                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. {until} The '
+                   f'only thing that moves the Score is a reason, a finding or a prediction added to the page or to a page beneath it: '
+                   f'{page_link(key)}#take-part. {links(n)} Both appear once the site has been rebuilt, usually within the hour. No '
+                   f'score reads a war.')
+    git.close(n)
+    return {'did': 'war', 'war': str(n), 'key': key, 'start': start, 'ends': ends.isoformat() if ends else ''}
+
+
 def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
     """One issue in, and out: a vote recorded, a duplicate turned into a vote, rows added and a pull request
     opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests."""
@@ -1305,6 +1383,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
     if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
     if sub['form'] == 'market': return process_market(sub, tables, git, content)
+    if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):

@@ -14,6 +14,7 @@ from score_reference import CONSTS
 from sensitivity import INERT, FLIP
 from evidence import REP_CAP
 import html
+import wars as WARS
 
 from build_subpages import EQUIV_BANDS, KINDS
 
@@ -411,6 +412,8 @@ def sections(min_voters=3):
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
+            '<strong>War of ideas</strong>: a link that starts a war over the page&rsquo;s Score, and any war already started over it '
+            'with both sides&rsquo; Player strength (<a href="#war-page">a war&rsquo;s page</a>, <a href="method.html#wars">the rules</a>). '
             '<strong>On Kalshi</strong> and <strong>On Polymarket</strong> appear once somebody has linked a market there that asks '
             'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. Its price '
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>).',
@@ -611,6 +614,22 @@ GROUP_PARTS = [
      'before it, an entry that readers of the page found filed in the wrong place (a story the group is not shown to '
      'tell, a division that is about people outside the group) is kept, listed last, and followed by the reason.'),
 ]
+# a war of ideas (wars.py): one template for every war, so its account is one part
+WAR_PAGE = [
+    'A war of ideas is over one belief or claim. Its title is that belief and opens its page; the line under it gives the '
+    'war&rsquo;s number, the day it started and, when it has one, its last day.',
+    '<strong>Score at the start</strong> is the Score the page had on the day the war started, and it never changes. '
+    '<strong>Score</strong> is the page&rsquo;s Score now; on a war that has ended it reads <strong>Score at the end</strong>, the '
+    'Score the page had on the war&rsquo;s last day, written down once that day was over. <strong>Change</strong> is the second '
+    'less the first, both at the two decimals a page shows.',
+    f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
+    'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
+    f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
+    'argued gives no head start: only what has changed since the war began counts.',
+    'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
+    'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
+    'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',
+]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
 CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
                'the line under it says which answers an author typed. <strong>Hidden assumptions and bias risks</strong>, '
@@ -637,6 +656,7 @@ def other_pages():
     for a, t, text in GROUP_PARTS:
         group += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
     out.append(('group-page', 'A page for a group of people', group, FORMULA))
+    out.append(('war-page', 'A page for a war of ideas', WAR_PAGE, ('How a war of ideas is counted', 'method.html#wars')))
     return out
 
 

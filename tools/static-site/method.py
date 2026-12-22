@@ -443,11 +443,30 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'the other; a market on the same subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own title and the day somebody '
              'checked it, and is shown under the name of its exchange: among the page&rsquo;s numbers, and under the prediction wherever it is '
              'listed. An address that is not on the exchange&rsquo;s own site is refused, and would stop the build if it reached the table. '
-             f'{len(getattr(c, "markets", []))} are linked today. <b>One way only.</b> The site&rsquo;s questions go out; no price, volume or '
+             f'{len(getattr(c, "markets", []))} are linked. <b>One way only.</b> The site&rsquo;s questions go out; no price, volume or '
              'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. <b>A Score is not offered as '
              'a market question.</b> A Score counts every reason from the day it is posted, so anyone can move it by posting. The '
              'site&rsquo;s own pools keep an account from winning that way; an outside exchange could not, and real money on the number would '
-             'pay people to post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p></section>')
+             'pay people to post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p>')
+    import wars as WARS
+    o.append('<p class="blurb" id="wars"><b>A war of ideas.</b> A war is over one belief or claim, and anyone can start one from the link '
+             'among that page&rsquo;s numbers. The Score the page has that day is written down as the starting line, with the day. Both '
+             f'sides start with a Player strength of {WARS.BASE:,}. The side for the belief gains {WARS.PER_POINT} for every point the Score '
+             f'has risen since the start and loses {WARS.PER_POINT} for every point it has fallen; the side against it gets the opposite; '
+             f'neither goes below {WARS.FLOOR}. Both Scores are taken at the two decimals a page shows, so a strength is a whole number and '
+             'moves one point for every hundredth of a point the Score moves. A belief that was already well argued gives no head start: '
+             'only what has changed since the war began counts. The two numbers are a judgment about what makes a game: one reason '
+             'added to a belief moves its Score by about 0.25 to 0.33 on these tables and one finding by about 0.8, so a reason is worth '
+             f'about 30 of a side&rsquo;s {WARS.BASE:,} and a finding about 80. <b>A last day.</b> A war may be given one. Once that day is over, the daily '
+             'job that records Scores for bets writes down the Score the page had on it, and the war reads that number from then on. '
+             '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. The '
+             'only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it; each counts '
+             'from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
+             'other side can answer it. <b>Limits.</b> An account can start '
+             f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. A '
+             'change to the rule a Score is counted by moves a war&rsquo;s numbers as it moves the Score. <b>For a game.</b> Every war is a '
+             'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
+             '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p></section>')
 
     # ---------------------------------------------------------------- kind of dispute
     o.append(sec('Kind of dispute', 'Each belief page names what kind of disagreement it is, from four numbers read off its own tables. None of them changes a score.', a='dispute'))
@@ -572,6 +591,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<ul class="links"><li>The two tables, the topics, the groups and the votes, in every shape: <a href="data/ise.json">JSON</a>, <a href="data/ise.xml">XML</a>, <a href="data/schema.sql">SQL schema</a>, <a href="data/ise_data.sql">SQL data</a> or a <a href="data/ise.sqlite">SQLite database</a>.</li>'
              '<li><a href="data/pages_index.json">Every page\'s computed numbers</a>, indexed, and <a href="data/claims_index.json">every claim in the tables</a>, drafts included.</li>'
              '<li><a href="data/drafts.json">Every draft and what it still needs</a>.</li>'
+             '<li>Every belief&rsquo;s Score and every war of ideas, as files a game or program reads: <a href="api.html">API</a>.</li>'
              '<li><a href="data/stakes.csv">The play-money ledger</a>, one row per stake; no score reads it. <a href="data/accounts.json">What it adds up to</a>: every account by what it is worth today, and what each holds.</li>'
              '<li>Every page and topic as a <a href="outline.html">Reason Outline</a>, the plain text a post is written in, beside it at '
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '

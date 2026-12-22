@@ -702,6 +702,34 @@ by posting, the site's own pools can bar a poster from winning and an outside ex
 number would pay people to post junk. If the owner wants it anyway, the question to offer is a pool's own: higher or lower
 on its day than the Score it opened at.
 
+**A war of ideas ties a game to a Score, and nothing comes back** (`wars.py`, `site_api.py`; the owner, December 2026: "an
+API that would let people have a 'war of ideas' that allows them to start from scratch with today's belief score (about god
+or anything else) and if the score goes up their game's player's strength score would go up"). His own account of the game is
+in an early note of his, "Battle Field of Ideas": a player goes "looking for the idea that he thought was the best", and
+"maybe once a day, your game would download the strengths for your character from our database". The site has no server, so
+the API is files written at every build under `api/v1/` and served to any origin: `index.json`, `beliefs.json` (every belief
+with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. A war is one row of
+`content/wars.csv`: a belief or claim, the day it started, the Score the page had that day and a last day when it has one. The
+war form (`war.yml`, the link among the numbers on every belief and claim page) starts one, and intake writes the row straight
+to the default branch as it does a stake, because nothing typed reaches a page (`process_war`); a war is known by its number,
+the number of the issue that started it. **Both sides start level**, which is the "from scratch" of the request: a Player
+strength of `wars.BASE` (1,000) each, the side for the belief gaining `wars.PER_POINT` (100) for every point the Score has
+risen since the start and losing it for every point it has fallen, the side against it the opposite, neither below 0, Scores
+compared at the two decimals a page shows. The two numbers are a judgment about what makes a game, set from a measurement:
+one reason added to a belief moves its Score by about 0.25 to 0.33 and one finding by about 0.8, so a reason is worth about
+30 of a side's 1,000. A war with a last day is fixed at the Score `marks.py` writes down for that day, in the same file as a
+bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: the only thing that moves
+a Score is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
+line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
+is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change and both
+strengths, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
+and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
+both directions. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
+Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
+scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
+"Battlefield of Ideas" prototype is a separate thing and is not wired to this.
+
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
 every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
 page to it. The method page, `types.html`, `outline.html` and the tables' own files keep the word where they document how

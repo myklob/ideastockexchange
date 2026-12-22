@@ -35,6 +35,7 @@ import publish as PUBLISH
 import views as VW
 import market as MARKET
 import exchanges as EXCH
+import wars as WARS, site_api as API
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -1171,6 +1172,7 @@ def render_belief(c, pid):
                  + f'Buy shares: {stake_links(c, pid, "invest", ("for", "against"))}.{sell_links(c, pid, held)} {PLAY_NOTE} '
                  '<a href="../invest.html">Investing</a> lists every belief by what a share costs.'))
     read.append(('Bets on this Score', score_bets(c, pid)))
+    read.append(('War of ideas', wars_line(c, pid)))
     read.extend(on_exchanges(c, pid))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
@@ -3932,6 +3934,11 @@ EXPLAIN = [
      'Each belief is filed under one topic. A topic page places every belief on three scales: which way it points, how strongly it is worded, and how general or specific it is. Its metrics are counted from the same entries its tables show. Evidence Depth is how many findings are listed under the topic\'s beliefs, and how many of those name a source type. Controversy is the share of the topic\'s beliefs with scored weight on both sides; a reason nobody has argued yet carries no weight, so it does not count. The "Most argued" line at the top of the shelf orders topics by the reasons counted beneath their beliefs, at every level, the same count Most argued over uses; a topic and the topic above it are never both listed.',
      'So that two ways of saying the same thing land in the same place, and so a reader can see the whole range of positions on a subject at once.',
      None),
+    ('wars', 'Wars of ideas',
+     'Every war of ideas: one belief or claim, the Score it had on the day the war started, the Score it is compared with, and each side\'s Player strength.',
+     f'A war starts at the Score its page has that day, and both sides start with a Player strength of {WARS.BASE:,}. The side for the belief gains {WARS.PER_POINT} for every point the Score has risen since and loses {WARS.PER_POINT} for every point it has fallen. The side against it gets the opposite. Neither goes below {WARS.FLOOR}. Scores are compared at the two decimals a page shows, so a strength is a whole number. A war with a last day is fixed at the Score the page had on that day. Running wars come first, then ended ones, and within each the war whose Score has moved furthest comes first.',
+     'So that arguing a belief well can be played as a game. The only thing that moves a Score is a reason, a finding or a prediction on the page or beneath it, so a side that wants its strength to rise has to make its case where everyone can answer it. A game or a program reads each war as a file.',
+     'method.html#wars'),
 ]
 EXPLAIN_BY = {k: (t, w, h, y, m) for k, t, w, h, y, m in EXPLAIN}
 
@@ -3980,7 +3987,10 @@ LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons':
              'hardest': 'hardest.html', 'relied': 'relied.html', 'next': 'next.html', 'predictions': 'predictions.html',
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
-             'stake': 'interests.html', 'works': 'media.html', 'topics': 'topics.html', 'groups': 'groups.html', 'conflicts': 'conflicts.html'}
+             'stake': 'interests.html', 'works': 'media.html', 'topics': 'topics.html', 'groups': 'groups.html', 'conflicts': 'conflicts.html',
+             'wars': 'wars.html'}
+# a list that is written only once it holds something: its explanation links it only then
+LIST_IF = {'wars': lambda c: bool(wars_of(c))}
 
 def render_lists(c, title):
     """One page that says, for every list and ranking on the site, what it shows, how it is worked out and why it is
@@ -3992,7 +4002,7 @@ def render_lists(c, title):
     o.append('<ul class="toc">' + ''.join(f'<li><a href="#{k}">{esc(t)}</a></li>' for k, t, *_ in EXPLAIN) + '</ul>')
     for k, t, w, h, y, m in EXPLAIN:
         tech = f' <a href="{m}">The exact rule, with its numbers &rarr;</a>' if m else ''
-        there = f'<a class="wiki" href="{LIST_PAGE[k]}">Open the list &rarr;</a>' if k in LIST_PAGE else ''
+        there = f'<a class="wiki" href="{LIST_PAGE[k]}">Open the list &rarr;</a>' if k in LIST_PAGE and LIST_IF.get(k, bool)(c) else ''
         o.append(f'<section id="{k}"><h2><span>{esc(t)}</span>{there}</h2><div class="explain"><p><strong>What it shows.</strong> {esc(w)}</p>'
                  f'<p><strong>How it is worked out.</strong> {esc(h)}{tech}</p><p><strong>Why it is tracked.</strong> {esc(y)}</p></div></section>')
     o.append(goes([('method.html', 'Method')]))
@@ -4129,11 +4139,12 @@ def site_map(c):
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
-                        ('media.html', 'Best books, studies and reports')]),
+                        ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
         ('Taking part', [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
-                          ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page')]),
+                          ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
+                          ('api.html', API_TITLE)]),
     ]
     return ''.join(f'<h3>{esc(g)}</h3><ul class="links">' + ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links) + '</ul>'
                    for g, links in groups)
@@ -5114,6 +5125,202 @@ def posted_since(c, key, opened_at, opened):
         x = IT.parse_extra(e.get('extra'))
         if x.get('added_by') and (i >= int(opened_at) or (x.get('added') or '') > str(opened)): out.add(x['added_by'])
     return out
+
+# ------------------------------------------------------------------------------------------------ a war of ideas
+# The owner's request (December 2026): "an API that would let people have a 'war of ideas' that allows them to start
+# from scratch with today's belief score (about god or anything else) and if the score goes up their game's player's
+# strength score would go up." wars.py is the rule and site_api.py the files a game reads; these are the pages. A war's
+# page is one template, so nothing on it is written for one war, and no scorer reads a war (test_wars.py).
+WARS_TITLE = 'Wars of ideas'
+API_TITLE = 'API'
+WAR_SHOWN = 3     # the wars a belief or claim page names among its numbers before it sends the reader to the list
+
+def war_url(key, text=None):
+    """A prefilled issue that starts a war of ideas over a page; intake writes down the Score the page has that day."""
+    return f'{NEW_ISSUE}?' + _q([('template', 'war.yml'), ('labels', 'war'), ('title', f'Start a war of ideas: {clip(text or key, 110)}'),
+                                 ('page', key)])
+
+def wars_of(c):
+    """Every war of ideas over a belief or claim page of this build, with its numbers (wars.py), in the order the list
+    shows them. Made once. A war over a page this build does not write (a draft, in the build that leaves drafts out)
+    is left out with it."""
+    if getattr(c, '_wars', None) is None:
+        marks, today = getattr(c, 'marks', {}), PRED.today_of(c)
+        def pid_of(key):
+            pid = c.tabs.get(key)
+            return pid if pid is not None and pid in c.specs and c.kind(pid) in ('belief', 'claim') else None
+        def score_of(key):
+            pid = pid_of(key)
+            return score_value(c, pid) if pid is not None else None
+        live = [r for r in getattr(c, 'wars', []) if pid_of(r['page']) is not None]
+        c._wars = WARS.ranked([WARS.reading(r, today, score_of, lambda k, d: marks.get((k, d))) for r in live])
+    return c._wars
+
+def war_num(v):
+    """A Score or a change on a war's page: signed, and blank when there is none (the page was gone on the war's last day)."""
+    return sf(v) if v is not None else ''
+
+def strength_words(w):
+    """Both sides' Player strength, in words."""
+    s = w['strength']
+    return f'{s["for"]:,} for and {s["against"]:,} against' if s else ''
+
+def war_dates(w):
+    """The day a war started and, when it has a last day, the day it ends or ended."""
+    return f'Started {w["started"]}' + (f' · {"Ended" if w["state"] == WARS.ENDED else "Ends"} {w["ends"]}' if w['ends'] else '')
+
+def wars_line(c, pid):
+    """What a belief or claim page says of wars of ideas among its numbers: the wars over it, each with both sides'
+    Player strength, and the link that starts one. A page with many names the first few and the list."""
+    key = c.key[pid]; mine = [w for w in wars_of(c) if w['page'] == key]
+    start = f'<a href="{esc(war_url(key, c.standalone(pid)))}"{LEAVES}>Start {"another" if mine else "a war of ideas"}</a>'
+    rules = '<a href="../method.html#wars">The rules</a>.'
+    if not mine:
+        return (f'{start} over this Score. Both sides start with a Player strength of {WARS.BASE:,}; the side for it gains as the Score '
+                f'rises, and the side against it as it falls. {rules}')
+    def when(w): return f'started {w["started"]}' + (f', {"ended" if w["state"] == WARS.ENDED else "ends"} {w["ends"]}' if w['ends'] else '')
+    said = [f'<a href="../w/{esc(w["war"])}.html">War {esc(w["war"])}</a>, {when(w)}'
+            + (f': Player strength {strength_words(w)}' if w['strength'] else '') for w in mine[:WAR_SHOWN]]
+    more = f' More on <a href="../wars.html">{WARS_TITLE}</a>.' if len(mine) > WAR_SHOWN else ''
+    return '. '.join(said) + f'.{more} {start}. {rules}'
+
+WAR_RULE = (f'Player strength = {WARS.BASE:,} + {WARS.PER_POINT} &times; Change for the side for it, and {WARS.BASE:,} &minus; {WARS.PER_POINT} '
+            f'&times; Change for the side against it, never below {WARS.FLOOR}.')
+
+def render_war(c, w, title):
+    """One war of ideas: what it is over, the Score it started at, the Score it is compared with, and each side's
+    Player strength. Every war's page is this template and differs only in its numbers."""
+    pid = c.tabs[w['page']]; name = c.standalone(pid); ended = w['state'] == WARS.ENDED
+    o = [root_head(f'War of ideas {w["war"]}: {name}', [('Home', '../index.html'), (WARS_TITLE, '../wars.html'), (f'War {w["war"]}', '')],
+                   up='../', main_class='index')]
+    o.append(f'{kind_label(c, "war", "War of ideas")}<h1><a href="../p/{c.href(pid)}">{esc(name)}</a></h1>')
+    o.append(f'<p class="meta">War {esc(w["war"])} · {war_dates(w)}</p>')
+    read = [('Score at the start', war_num(w['start'])),
+            ('Score at the end' if ended else 'Score', war_num(w['score'])),
+            ('Change', war_num(w['change'])),
+            ('Player strength', strength_words(w))]
+    o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
+             f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
+    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {"belief" if c.kind(pid) == "belief" else "claim"}'),
+          (f'../{API.DIR}wars/{w["war"]}.json', 'This war as data'), ('../api.html', API_TITLE)]
+    o.append('<p class="views">' + ' · '.join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in go) + '</p>')
+    o.append(stamp(c, up='../') + FOOT)
+    return ''.join(o)
+
+def render_wars(c, title):
+    """Every war of ideas, as {file: page}: the running wars first and then the ended ones, within each the war whose
+    Score has moved furthest first, a hundred to a file (flow_parts). No file is written while no war has been started."""
+    ws = wars_of(c)
+    if not ws: return {}
+    listed = [('running', [w for w in ws if w['state'] == WARS.RUNNING]), ('ended', [w for w in ws if w['state'] == WARS.ENDED])]
+    pages, where = flow_parts('wars', 'Wars', 'running first, and the Score that has moved furthest first', listed)
+    heads = {'running': 'Running', 'ended': 'Ended'}
+    def table(rows, first, ended):
+        h = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Belief or claim</th><th>Score at the start</th>'
+             f'<th>{"Score at the end" if ended else "Score"}</th><th>Change</th><th>Player strength</th></tr></thead><tbody>']
+        for i, w in enumerate(rows, first):
+            pid = c.tabs[w['page']]
+            under = f'<div class="src"><a href="w/{esc(w["war"])}.html">War {esc(w["war"])}</a> · {war_dates(w)}</div>'
+            h.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>{under}</td>'
+                     f'<td>{war_num(w["start"])}</td><td>{war_num(w["score"])}</td><td>{war_num(w["change"])}</td>'
+                     f'<td class="sc">{strength_words(w)}</td></tr>')
+        return ''.join(h) + '</tbody></table>'
+    about = about_list('wars', [
+        ('Player strength', WAR_RULE + ' A Score is compared at the two decimals a page shows, so a strength is a whole number.'),
+        ('How a war is fought', 'The only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page '
+                                'beneath it. Each counts from the day it is posted and is argued down like any other.'),
+        ('A war with a last day', 'Once that day is over the war is fixed at the Score the page had on it, written down by a job that runs daily.'),
+        ('Starting one', GITHUB_FORM % 'The link among the numbers on every belief and claim page'),
+        ('For a game', f'Every war is a file a game or a program reads, as often as once a day. <a href="api.html">{API_TITLE}</a> lists the addresses.')],
+        [('api.html', API_TITLE)])
+    out, place = {}, {}
+    for i, pg in enumerate(pages):
+        here = pg['file']
+        o = [list_head(pages, i, WARS_TITLE, WARS_TITLE), list_h1(pages, i, WARS_TITLE)]
+        o.append(deck('Each war is over one belief or claim. Both sides start level; one gains as its Score rises, the other as it falls.'))
+        if len(where) > 1:
+            o.append('<p class="facts">' + ' · '.join(f'<a href="{"" if where[k] == here else where[k]}#{k}">{heads[k]}</a>' for k, _ in listed if k in where) + '</p>')
+        o.append('<div>' + pager(pages, i))
+        for key, rows, continued in pg['parts']:
+            first = place.get(key, 1); place[key] = first + len(rows)
+            o.append(f'{part_head(key, heads[key], continued)}{table(rows, first, key == "ended")}</section>')
+        o.append(pager(pages, i, 'Pages of this list, at its foot') + '</div>')
+        o.append(about)
+        o.append(stamp(c) + FOOT)
+        out[here] = ''.join(o)
+    return out
+
+def api_files(c):
+    """Every file under api/v1/ (site_api.py), as {path under the site: data}: every belief with its Score, in the
+    order the list of beliefs shows them, and every war of ideas."""
+    beliefs = [dict(key=c.key[b], statement=c.standalone(b), score=MARKET.shown(score_value(c, b)), truth=round(c.truth(b), 4),
+                    topic=(c.topics.get(c.topic_of(b)) or {}).get('name') or None, complete=bool(c.complete(b)))
+               for b in best_beliefs(c)]
+    wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC) for w in wars_of(c)]
+    return API.files(PUBLIC, NEW_ISSUE, c.prov.get('rev') or None, c.prov.get('date') or None, beliefs, wars)
+
+def render_api(c, title):
+    """The reference page for the files a game or program reads (site_api.py): every address, every field, the rule for
+    Player strength, how a war is started, and a few lines that read one. It is written from the same lists the files
+    are checked against."""
+    at = PUBLIC + API.DIR
+    def table(rows, first='Field'):
+        # a field's name is short and stays on one line; an address is long and may break anywhere
+        return (f'<table class="plain{" fields" if first == "Field" else ""}"><thead><tr><th>{first}</th><th>What it holds</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td class="t"><code>{esc(a)}</code></td><td class="u">{b}</td></tr>' for a, b in rows) + '</tbody></table>')
+    def code(text): return f'<pre class="brief"><code>{esc(text)}</code></pre>'
+    o = [root_head(API_TITLE, [('Home', 'index.html'), ('Method', 'method.html'), (API_TITLE, '')], main_class='index')]
+    o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{API_TITLE}</h1>')
+    o.append(deck('Every belief\'s Score and every war of ideas, as files a game or any other program reads.', 'About these files'))
+    parts = [('addresses', 'Addresses'), ('strength', 'Player strength'), ('start', 'Starting a war'), ('war', 'A war of ideas'),
+             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game')]
+    o.append('<p class="facts">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t in parts) + '</p>')
+    o.append('<section id="addresses"><h2><span>Addresses</span></h2>'
+             + table([(at + a, b) for a, b in API.ADDRESSES] + [(PUBLIC + 'p/{key}.json', 'Everything worked out for one page, a claim as well as a belief. Its Score, at the two decimals its page shows, is at score.shown.')], 'Address')
+             + '<p class="blurb">{war} is a war&rsquo;s number and {key} the last part of a page&rsquo;s address. Every file under '
+               f'<code>{API.DIR}</code> carries ' + ' and '.join(f'<code>{a}</code>' for a, _ in API.EVERY_FILE)
+               + ', the revision and the day its numbers are as of.</p></section>')
+    o.append('<section id="strength"><h2><span>Player strength</span></h2>'
+             f'<p class="form"><span class="lab">For it</span> {WARS.BASE:,} + {WARS.PER_POINT} &times; (Score &minus; Score at the start), never below {WARS.FLOOR}</p>'
+             f'<p class="form"><span class="lab">Against it</span> {WARS.BASE:,} &minus; {WARS.PER_POINT} &times; (Score &minus; Score at the start), never below {WARS.FLOOR}</p>'
+             '<p class="blurb">Both Scores are taken at the two decimals a page shows, so a strength is a whole number and moves one point for '
+             'every hundredth of a point the Score moves. <a href="method.html#wars">The rules</a>.</p></section>')
+    o.append('<section id="start"><h2><span>Starting a war</span></h2><p class="blurb">Every belief and claim page has a link among its numbers that '
+             'starts a war of ideas over it. ' + GITHUB_FORM % 'It' + ' The Score the page has that day is written down as the starting '
+             f'line, the war gets a number, and its file is at <code>{esc(at)}wars/{{war}}.json</code> from the next build of the site, usually '
+             'within the hour. A war may be given a last day. A program that keeps its own starting line needs no war: it reads a '
+             'belief&rsquo;s Score, keeps it, and applies the rule above.</p></section>')
+    o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS)
+             + f'<p class="blurb"><code>{esc(at)}wars.json</code> holds every war in this shape under <code>wars</code>, running wars first. '
+               'It and a war&rsquo;s own file also carry <code>strength_rule</code>, the rule as <code>index.json</code> gives it.</p></section>')
+    o.append('<section id="beliefs"><h2><span>Every belief</span></h2>' + table(API.BELIEF_FIELDS)
+             + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}beliefs.json</code>.</p></section>')
+    o.append('<section id="index"><h2><span>Where everything is</span></h2>' + table(API.INDEX_FIELDS) + '</section>')
+    js = (f"const war = await (await fetch('{at}wars/WAR.json')).json();\n"
+          "const mine = war.player_strength ? war.player_strength.for : null;   // or .against\n"
+          "// war.state is 'running' or 'ended'; war.built_on is the day the numbers are as of")
+    py = ("import json, urllib.request\n"
+          f"war = json.load(urllib.request.urlopen('{at}wars/WAR.json'))\n"
+          "mine = war['player_strength']['for'] if war['player_strength'] else None")
+    # each sample is under a heading that names it, and the one caption follows them, where blurbs_below would put it anyway
+    o.append('<section id="reading"><h2><span>Reading a war from a game</span></h2>'
+             '<h3 class="sub">In a browser, or a game engine that runs JavaScript</h3>' + code(js)
+             + '<h3 class="sub">In Python</h3>' + code(py)
+             + '<p class="blurb">Put the war&rsquo;s number where WAR is. A war&rsquo;s number is on its page and in the reply to the form '
+               'that started it.</p></section>')
+    o.append(about_foot([
+        ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
+                              'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),
+        ('What stays the same', 'An address or a field under api/v1/ is never removed or renamed and never changes what it means. A field '
+                                'may be added. A change that would break a program goes under api/v2/.'),
+        ('Any origin', 'The files are plain JSON served to any site, so a game in a browser reads them directly, with no key and no account.'),
+        ('One way only', 'Scores go out to a game. Nothing a game does comes back, and no score reads a war.'),
+        ('Everything else', 'The tables every number is worked out from, in several shapes, are listed on the Method page.')],
+        [('method.html#wars', 'The rules of a war of ideas')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else []) + [('method.html#data', 'The tables behind every page')],
+        heading='About these files'))
+    o.append(stamp(c) + FOOT)
+    return ''.join(o)
+
 
 def book_of(c):
     """The ledger against this build's scores, made once. A build with no ledger has an empty book."""
@@ -6519,8 +6726,8 @@ CSS = r'''
 main{max-width:1180px;margin:0 auto;padding-block:20px 56px;padding-inline:20px}
 a{color:var(--navy);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--navy) 35%,transparent)}a:hover{border-bottom-color:var(--navy)}a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 abbr[title]{text-decoration:none;cursor:inherit}
-td.t>a:first-child,h2 a,h3 a,.views a,.goes a,.links a,.toc a,.sibs a,.dir a,.facts a,.help a,a.argue,a.post{border-bottom-color:transparent}
-td.t>a:first-child:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a:hover,.links a:hover,.toc a:hover,.sibs a:hover,.dir a:hover,.facts a:hover,.help a:hover,a.argue:hover,a.post:hover{border-bottom-color:currentColor}
+td.t>a:first-child,h1 a,h2 a,h3 a,.views a,.goes a,.links a,.toc a,.sibs a,.dir a,.facts a,.help a,a.argue,a.post{border-bottom-color:transparent}
+td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a:hover,.links a:hover,.toc a:hover,.sibs a:hover,.dir a:hover,.facts a:hover,.help a:hover,a.argue:hover,a.post:hover{border-bottom-color:currentColor}
 .crumb{text-align:right;margin:0 0 6px;font-size:13px;color:var(--ink2)}.crumb a{border:none}
 .kind{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}.kind a{color:inherit;border-bottom-color:transparent}.kind a:hover,.kind a:focus-visible{border-bottom-color:currentColor}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.22;margin:4px 0 8px;text-wrap:pretty}
@@ -6596,7 +6803,7 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}.vnote{color:var(--mute)}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
-td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
+td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code,p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}
 .b-gen{background:#eef3f8;color:#1b2130}.b-sub{background:#f4f9ff;color:#1b2130}.e-1{background:#e8f5e9;color:#0f3a14}.e-2{background:#c8e6c9;color:#0f3a14}.e-3{background:#fff9c4;color:#3a3410}.e-4{background:#ffe082;color:#3a2a10}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}th{background:var(--head);color:var(--ink2);font-weight:600;text-align:left;padding:6px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
@@ -6728,6 +6935,9 @@ def page_json(c, pid):
     if d is not None:
         rule = rule_of(c, pid)
         out['score'] = {'value': round(score_value(c, pid), 6), 'debate': d['id'], 'rule': rule['id'], 'rule_name': rule['name']}
+        # a belief or claim's Score at the two decimals its page shows, which is what a bet and a war of ideas compare:
+        # rounding the six decimals above a second time can land a hundredth away
+        if k in ('belief', 'claim'): out['score']['shown'] = MARKET.shown(score_value(c, pid))
     if k == 'equivalence':
         x, y = c.specs[pid].get('x'), c.specs[pid].get('y')
         sc = scorecard_rule(c, pid)
@@ -7967,6 +8177,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.marks = MARKET.read_marks(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
     c.markets = EXCH.read(content)
+    # wars of ideas: a belief, a start day and the Score it had then; shown on their own pages and read by no score (wars.py)
+    c.wars = WARS.read(content)
     load_people(c, content)
     if os.path.isdir(outdir): shutil.rmtree(outdir)
     os.makedirs(os.path.join(outdir, 'p')); os.makedirs(os.path.join(outdir, 'data'))
@@ -8045,6 +8257,16 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
+    # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
+    if wars_of(c):
+        os.makedirs(os.path.join(outdir, 'w'))
+        for w in wars_of(c): _write(os.path.join(outdir, 'w', w['war'] + '.html'), blurbs_below(ths(render_war(c, w, title))))
+        shutil.copy(WARS.path(content), os.path.join(outdir, 'data', WARS.FILE))
+    for fname, page in render_wars(c, title).items(): _write(os.path.join(outdir, fname), blurbs_below(ths(page)))
+    _write(os.path.join(outdir, 'api.html'), blurbs_below(ths(render_api(c, title))))
+    for rel, data in api_files(c).items():
+        os.makedirs(os.path.dirname(os.path.join(outdir, rel)), exist_ok=True)
+        with open(os.path.join(outdir, rel), 'w', encoding='utf-8') as fh: json.dump(data, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, 'data', 'accounts.json'), 'w', encoding='utf-8') as fh:
         json.dump(MARKET.as_json(book_of(c), c.prov.get('rev'), c.prov.get('date')), fh, indent=1, ensure_ascii=False)
     js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contribute.js')

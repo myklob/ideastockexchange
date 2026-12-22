@@ -1,9 +1,10 @@
-name: Record Scores for bets
+name: Record Scores for bets and wars
 
-# A bet on a Score (tools/static-site/market.py) settles on the Score its page had on a set day, and a build cannot
-# say afterwards what that was. Once a day this writes it down, in content/marks.csv, for every pool whose day is
-# over, and starts the publish so the pool shows as paid. On a day with nothing waiting it stops after its first
-# step, which reads two small files with the standard library and loads no tables.
+# A bet on a Score (tools/static-site/market.py) settles on the Score its page had on a set day, a war of ideas with
+# an end day (tools/static-site/wars.py) stops at the Score its page had on that day, and a build cannot say
+# afterwards what either was. Once a day this writes it down, in content/marks.csv, for every pool and every war
+# whose day is over, and starts the publish so the pool shows as paid and the war as ended. On a day with nothing
+# waiting it stops after its first step, which reads three small files with the standard library and loads no tables.
 on:
   schedule:
     - cron: '17 0 * * *'
@@ -25,7 +26,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Count the pools waiting for their Score
+      - name: Count the pools and wars waiting for their Score
         id: due
         run: echo "n=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
