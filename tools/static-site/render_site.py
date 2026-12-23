@@ -4185,7 +4185,7 @@ def site_map(c):
                          ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
-                          ('api.html', API_TITLE), ('privacy.html', PRIVACY_TITLE)]
+                          ('api.html', API_TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
                          + ([(f't/{c.topic_href(FOUNDATIONS)}', c.topics[FOUNDATIONS]['name'])] if FOUNDATIONS in c.topics else [])),
     ]
     return ''.join(f'<h3>{esc(g)}</h3><ul class="links">' + ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links) + '</ul>'
@@ -4231,6 +4231,71 @@ def render_tasks(c, title):
                                  'The list is one file in the site&rsquo;s repository, so every change to it is on record.')],
         [('about.html#map', 'Where everything is'),
          (f'{REPO}/blob/master/tools/static-site/tasks.csv', 'The list as a file, with where each task starts')]))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+# Other attempts to map and score arguments, and what this site took its ideas from (the owner, December 2026: "a public
+# page of all the similar efforts and inspirations", his own earlier videos among them: "These are all sort of cringe
+# but need to be listed"). One file, similar.csv beside this module, a line a listing: which part of the page it sits
+# in, its name, who made it, a year, its address and at most one sentence. Being listed says nothing for or against it.
+SIMILAR_TITLE = 'Similar efforts and inspirations'
+SIMILAR_COLS = ('part', 'name', 'by', 'year', 'address', 'what')
+SIMILAR_PARTS = (('inspiration', 'Inspirations'), ('earlier', 'Earlier attempts at the Idea Stock Exchange'),
+                 ('talk', 'Talks and interviews'), ('effort', 'Similar efforts'), ('community', 'Communities'))
+
+def read_similar(path=None):
+    """similar.csv as rows, in the file's order. A line that could not be shown as it should be stops the build: a part
+    the page does not have, no name, an address that is not https, a year that is not one, or more than one sentence."""
+    import csv
+    from urllib.parse import urlsplit
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'similar.csv')
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8-sig') as fh: rows = list(csv.DictReader(fh))
+    parts, seen = {k for k, _ in SIMILAR_PARTS}, set()
+    for i, r in enumerate(rows, 2):
+        if tuple(r) != SIMILAR_COLS: raise ValueError(f'similar.csv has columns {tuple(r)}, not {SIMILAR_COLS}')
+        for k in SIMILAR_COLS: r[k] = (r[k] or '').strip()
+        if r['part'] not in parts: raise ValueError(f'similar.csv line {i}: part {r["part"]!r} is not one of {sorted(parts)}')
+        if not r['name']: raise ValueError(f'similar.csv line {i} has no name')
+        a = r['address']
+        try: u = urlsplit(a)
+        except ValueError: u = None
+        if not u or u.scheme != 'https' or not u.hostname or re.search(r'[\s"<>\\^`{|}]', a) or u.username or u.password:
+            raise ValueError(f'similar.csv line {i}: the address is not a plain https address')
+        if a in seen: raise ValueError(f'similar.csv line {i}: the address is listed twice')
+        seen.add(a)
+        if r['year'] and not re.fullmatch(r'(19|20)\d\d', r['year']): raise ValueError(f'similar.csv line {i}: the year is not a year')
+        w = r['what']
+        if w and (len(w) > 220 or not w.endswith('.') or re.search(r'[.!?]\s+[A-Z]', w) or re.search(r'[\u2013\u2014]', w)):
+            raise ValueError(f'similar.csv line {i}: what it is must be one sentence of at most 220 characters, with no long dash')
+    return rows
+
+def render_similar(c, title):
+    """Other attempts to map and score arguments, what this site took ideas from, and its own earlier attempts: one
+    table for each part of the list that has a line, in the file's order."""
+    o = [root_head(SIMILAR_TITLE, [('Home', 'index.html'), (SIMILAR_TITLE, '')], main_class='index')]
+    o.append(f'<h1>{SIMILAR_TITLE}</h1>' + deck('Other attempts to map and score arguments, and what this site grew out of.'))
+    rows = read_similar()
+    for part, head in SIMILAR_PARTS:
+        mine = [r for r in rows if r['part'] == part]
+        if not mine: continue
+        o.append(f'<section id="{part}"><h2><span>{esc(head)}</span></h2><table class="scored"><tbody>')
+        for r in mine:
+            who = ', '.join(x for x in (r['by'], r['year']) if x)
+            under = ' '.join(x for x in (who + '.' if who else '', r['what']) if x)
+            o.append(f'<tr><td class="t"><a href="{esc(r["address"])}"{LEAVES}>{esc(r["name"])}</a>'
+                     + (f'<div class="src">{esc(under)}</div>' if under else '') + '</td></tr>')
+        o.append('</tbody></table></section>')
+    o.append(about_foot([
+        ('What is listed', 'A project, a book, a talk or a community that tries to map or score arguments, or that this site took an idea '
+                           'from. Being listed says nothing for or against it, and every link leaves this site.'),
+        ('The line under a name', 'Who made it and the year, where a source gave them, then at most one sentence on what it is, in its '
+                                  'makers&rsquo; own words where they are quoted.'),
+        ('How the list is kept', 'The list is one file in the site&rsquo;s repository, a line for each listing, so every change to it '
+                                 'is on record.')],
+        [('about.html#map', 'Where everything is'),
+         (f'{REPO}/blob/master/tools/static-site/similar.csv', 'The list as a file')]))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -4445,7 +4510,8 @@ def render_index(c, title):
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
     o.append(f'<p class="under">{meta}<a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
-             '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a></p>')
+             '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
+             f'<a href="similar.html">{SIMILAR_TITLE}</a></p>')
     o.append(stamp(c))
     o.append(contribute_script(''))
     o.append('</main>' + JS + '</body></html>')
@@ -8303,7 +8369,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
