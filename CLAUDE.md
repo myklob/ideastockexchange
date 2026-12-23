@@ -532,17 +532,85 @@ entries. A card none of whose pages clears it is left off; the full list it link
 among its numbers, and `lists.html#engagement` explains it. Visits are not counted, because the site is static files with no
 visitor counter; counting them would take an outside service that records visits.
 
+**The home page lists no claim that is losing its own argument** (the owner, December 2026, of a reason with one reason for
+it and two sourced reasons against it that stood first under "Short reasons that carry weight": "We can't have stupid
+arguments on the front of the page", and "The wording makes it sound like it is a strong belief"). That card ranked by how
+many pages lean on a claim and left out whether the claim held up; its first entry had a Score of -0.25. So a claim whose
+Score is below zero is taken off every home page card (`argued_down()`, applied in `home_rows()`), whatever the card ranks
+by, and the two short cards are named for strength and held to it: a belief or reason is listed there only while its Score
+is above zero and its truth score is not below 0.50 (`ahead()`), and Short and strong reasons takes the top quarter of
+those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
+can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
+last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the
+older belief score, so it also leaves out a belief whose own page leads with a Score below zero (`behind()`), until the
+lists rank by Score. Each entry on both short cards shows its Score. The full lists stay whole,
+nothing is deleted, and a claim comes back the day the reasons for it outweigh the reasons against it. The front page
+follows Scores and nobody's taste: the way to take a weak argument off it is a reason against it on its own page.
+`test_render.py::test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it` holds it. A rule
+like this one changes nothing on the day it goes in if every card's first three already pass, and then a test that only
+reads the built page cannot fail: the two tests beside that one hold a page to be losing and build the home page again
+(`test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order`). A card may
+never be given a title that says its entries are strong, important or true unless its bar checks that.
+
 ### The label over a title opens the reasons for that kind of page
 
 The word over a page's title (Interest, Group, Linkage, and so on) is a link (`kind_label()`; the owner, December 2026: "you
 should be able to click on 'interest' to have an explanation or even see arguments why we need to focus on interests instead
 of positions", on "an 'idea stock exchange foundation' topics page" laid out like other topic pages, with its beliefs and
-their scores). `FOUNDATION` names the sub-topic of Idea Stock Exchange foundations that argues a kind of page; today that is
-Interests, not positions, for interest, driver and group pages, holding one belief with reasons both ways in the owner's
-own wording from `docs/wiki/`. A kind with no such topic yet opens the guide's account of that page. The reasons for a
+their scores). `FOUNDATION` names the sub-topic of Idea Stock Exchange foundations that argues a kind of page: Interests,
+not positions, for interest, driver and group pages, and One scored page per belief for belief and claim pages, each
+holding beliefs with reasons both ways in the owner's own wording from `docs/wiki/` and his older pages. A kind with no
+such topic yet opens the guide's account of that page. The reasons for a
 design are beliefs like any other, scored like any other, so a design that loses its argument shows it. Add a foundation by
 adding a sub-topic and its beliefs to the tables and a line to `FOUNDATION`; never write the case for a design as prose on a
 page.
+
+**What the site is for is argued there too** (the owner, December 2026: "develop the meta page for the strength of
+arguments related to this forum and how it could and should be used"). The foundations topic has a second new sub-topic,
+Uses of the Idea Stock Exchange: whether a political party should tie each platform position to the strength of the
+evidence, whether a new party that promises to can win seats, and whether the site should be paid for by advertising. The
+home page links the foundations topic from the line under its cards. These are beliefs like any other: several opened with
+a Score below zero, because the record of third parties in United States elections and the owner's own earlier writing
+against advertising are filed on the side they support. Never raise one by leaving out a sourced finding against it; add
+the reasons and findings for it. That holds inside one source too: the two Gallup polls filed for the new-party belief
+are on its page with what the same two articles say against the inference (most self-described independents lean toward
+a major party; 15 percent say they are very likely to vote for a third-party candidate), each on the finding's linkage
+page. **File an outline only after running its lines past the pages already there** (`similarity`): nine entries of the
+first filing restated claims the site already had pages for, because an outline filed directly never meets the duplicate
+check a contributor's form meets. The rule the home page follows is itself one of them ("A forum that scores arguments
+should list on its front page only arguments with more filed for them than against them"), still a draft with no finding.
+
+### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
+
+The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside
+every page, and **none is shown until `ads.csv` holds a line**; the file ships with its heading only. A line is an AdSense
+publisher id with an ad unit's slot number, or a sponsor's sentence and https address (several sponsors rotate by page,
+the same one on a page at every build). The build adds the advertisement to each finished page after `</main>`
+(`ADS.place`, the last step before the link check), so no page's own writer knows about it: at 1400 pixels and wider it
+sits in the margin to the right of the 1180-pixel column (160 wide, 300 from 1560), and on anything narrower it sits at
+the foot, because a two-sided table needs the whole column. **The label is plain words with no link in it:**
+Advertisements over a unit of Google's, because Google's ad placement policy says "Publishers may only label Google ads
+with either 'Advertisements' or 'Sponsored Links'" and warns against a site's own links beside its ads, and Advertisement
+over a sponsor's line. The label once read Advertisement with a link beside it over both. Over a unit of Google's the
+label shows only once Google marks the unit filled (`data-ad-status`), and a unit Google found no ad for is taken off the
+page; never hide the unit itself while it waits, because Google makes no ad request for a unit set to `display:none`. The way to `privacy.html` is a
+line at the foot of every page (`ads.foot`), added with the advertising and outside `<main>`, so nothing between a page's
+opening and closing `<main>` changes when advertising is turned on. The advertisement is not printed and does not follow
+the reader down the page. An ad unit and a sponsor line cannot both be filed, because the unit would take the page's one
+place and the sponsor would never be shown. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
+(a mark before the first column's name, a space or a capital in a cell); a kind typed with a space after it was once read
+as a sponsor with no words. A publisher id with no slot loads
+Google's script and draws no unit, which is what AdSense's own Auto ads need. `ads.txt` is written beside the pages when
+an id is set, but an ad network reads that file at the top of a web address, and this site is a folder of
+`myklob.github.io`, so advertising by a network needs the site on an address of its own first. `privacy.html` says what
+the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
+what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
+file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
+imports and calls, not by searching for one spelling of an import (a search for `import ads` passed `from tally import`
+and `import zlib, tally` alike). The owner's earlier
+writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
+test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
+publisher id is public by design. Turning advertising on is the first line of `tasks.csv` and waits on the owner.
 
 ### The views (`views.py`, `market.py`)
 
