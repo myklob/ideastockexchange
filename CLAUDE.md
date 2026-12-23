@@ -695,7 +695,12 @@ and a form that links a market. Nothing in it is written for the page, and every
 market that already asks a page's question is a row of `content/markets.csv`, added by the `market` issue form through a
 pull request so somebody reads the market before the page shows it; it is shown among the page's numbers as On Kalshi or
 On Polymarket and under the prediction wherever it is listed (`on_exchanges()`, `market_line()`). An address is https on the
-exchange's own site or it is refused (`exchanges.fault`), by intake and by the build. No price, volume or outcome on an
+exchange's own site or it is refused (`exchanges.fault`), by intake and by the build. A market is linked only when its own
+rules, not its title, would settle the page's question: the same measure, the same line and the same day (the bar on the
+method page). A market that has closed is not linked;
+what happened is recorded from the primary source. `kalshi.com` answers a script with a bot checkpoint, so a Kalshi address
+is confirmed another way (a search index) and never by getting past it; `polymarket.com` answers 200 for any address, so the
+page's own title is checked. No price, volume or outcome on an
 exchange is fetched, shown or read by any score, and no scorer imports the module (`test_exchanges.py`). **A Score is not
 offered as an exchange question**, which is this site's judgment and is said so on the method page: anyone can move a Score
 by posting, the site's own pools can bar a poster from winning and an outside exchange could not, so real money on the
