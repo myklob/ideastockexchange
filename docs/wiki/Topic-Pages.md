@@ -12,7 +12,7 @@ Topics are the third table, `content/topics.csv`, one row per topic: `key, name,
 
 A topic's own cells are rows in `edges.csv` with `page` set to the topic key and a section from `TOPIC_SECTIONS` (`ise_tables.py:65-76`): `direction`, `strength`, `rung`, `stack`, `topic_values`, `engagement`, `common`, `criteria`, `topic_media` and `related`.
 
-**Every score on a topic page is read from a page, never typed.** A cell that is a page carries that page's score; a cell that is only words carries none. A cell the topic has no row for is filled from the belief pages beneath it where they can supply it, or left empty with "Nothing here yet.", never invented (`render_site.py:2374-2377`).
+**Every score on a topic page is read from a page, never typed.** A cell that is a page carries that page's score; a cell that is only words carries none. A cell the topic has no row for is filled from the belief pages beneath it where they can supply it, or left off the page with its Add link under Add to this page, never invented (`render_site.py:2374-2377`).
 
 ## Two kinds of topic page
 

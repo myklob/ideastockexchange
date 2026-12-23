@@ -203,11 +203,18 @@ class TestTheScore(unittest.TestCase):
         self.assertGreater(seen, 20)
 
     def test_the_page_json_and_the_share_text_carry_the_score(self):
+        shown = 0
         for key, pid in self.scored():
             v = RS.score_value(self.c, pid); d = RS.debate_of(self.c, pid)
             with open(os.path.join(self.out, 'p', key + '.json'), encoding='utf-8') as fh: j = json.load(fh)
-            self.assertEqual(j['score'], {'value': round(v, 6), 'debate': d['id'], 'rule': SR.rule_for(d['id'])['id'],
-                                          'rule_name': SR.rule_for(d['id'])['name']}, key)
+            want = {'value': round(v, 6), 'debate': d['id'], 'rule': SR.rule_for(d['id'])['id'], 'rule_name': SR.rule_for(d['id'])['name']}
+            if self.c.kind(pid) in ('belief', 'claim'):
+                # the Score at the two decimals the page shows, rounded once from the Score itself and written as the page writes it
+                want['shown'] = RS.MARKET.shown(v)
+                self.assertEqual(RS.sf(want['shown']), RS.score_text(self.c, pid), key)
+                shown += 1
+            self.assertEqual(j['score'], want, key)
+        self.assertGreater(shown, 1, 'no belief or claim page was read')
         self.assertIn(f'Score so far: {RS.score_text(self.c, self.c.tabs["b"])}, by counting every reason.',
                       RS.share_text(self.c, self.c.tabs['b']))
 

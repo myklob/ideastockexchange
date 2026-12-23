@@ -1,0 +1,45 @@
+name: Link a market on Kalshi or Polymarket
+description: A market already listed on Kalshi or Polymarket whose outcome would settle the question a page on the site asks. What happens next, in one sentence, is that the address is checked, a pull request adds the link, and once it is merged the page shows the market under the exchange's name; no score reads it.
+title: "Link a market: "
+labels: [market]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You are linking a market that already exists on Kalshi or Polymarket to a page on the site.** Link a market when its outcome, by its own rules, would settle the page's question one way or the other; a market on the same subject with another deadline or another threshold is not the same question. The page is filled in when you come from a link on the site. Choose the exchange, paste the market's address and its title as the exchange words it, press the green button at the bottom, and you are done.
+
+        The link is shown beside the page under the exchange's name, with the day it was checked. A market's price is the exchange's: it is not copied onto the page and no score reads it. To suggest a market that does not exist yet, use the page's Market Question part instead; neither exchange lets a site open one.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you. The page's address on the site (the last part of its link, before .html). A belief, a claim or a prediction.
+      placeholder: federal-reserve-will-raise
+    validations:
+      required: true
+  - type: dropdown
+    id: exchange
+    attributes:
+      label: Exchange
+      description: Which exchange lists the market.
+      options:
+        - Kalshi
+        - Polymarket
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Market address
+      description: The market's own page on kalshi.com or polymarket.com, starting with https. An address anywhere else is refused.
+      placeholder: https://kalshi.com/markets/
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Market title
+      description: The market's title exactly as the exchange words it, so a reader can see what it asks before following the link.
+      placeholder: "Will the Fed raise rates in January?"
+    validations:
+      required: true

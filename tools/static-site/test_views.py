@@ -348,7 +348,9 @@ class TestTheListPages(Site):
         self.assertIn('<td class="part"><span class="g">0.50</span><small class="wt">weight 1.00</small></td>'
                       '<td class="part"><span class="g">0.50</span><small class="wt">weight 0.00</small></td><td class="total">0.50</td><td></td>', s1,
                       'a claim with nothing behind either part, and no interest, shows two starting values and a blank')
-        self.assertIn('<td class="u">none</td>', s1, 'a claim with no reasons filed shows a count of them')
+        # a claim with no reasons filed has a blank there, never a count and never a word saying there are none
+        self.assertIn('<td class="u"></td>', s1, 'a claim with no reasons filed shows something in that cell')
+        self.assertNotRegex(s1, r'<td\b[^>]*>(?:none|0 and 0)</td>')
         b = by['Cities should pave their parks.']
         tb = V.truth_parts(self.c, self.b)
         self.assertIn(f'<td class="part">{tb["validity"]:.2f}<small class="wt">weight {tb["w_validity"]:.2f}</small></td>'

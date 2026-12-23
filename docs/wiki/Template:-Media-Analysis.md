@@ -42,7 +42,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       arguments, so the same values are rows of the Scoring Engine at the
 >       foot of the page, with the Bottom line just above it. Reach and
 >       Epistemic Impact are software only until a work carries a typed Reach
->       with its source; the site prints "not recorded" rather than a guess.
+>       with its source; until then the site leaves both rows off, never a guess.
 >       The site shows the Media Truth Score under that name.)
 >   Beliefs This Work Carries (built site: read from the belief pages that
 >       cite the work under Media Resources; Linkage is the truth score of that

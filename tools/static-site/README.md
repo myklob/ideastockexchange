@@ -145,8 +145,20 @@ discount and is meant to be.
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
                          totals that are allowed to add, and the interests, mutual gain and other factors of a conflict
-    market.py            play money: shares in a claim priced at its truth score, and a pool on a dated prediction;
-                         the ledger is content/stakes.csv, and nothing that scores reads it
+    market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
+                         pool on whether a page's Score will be higher or lower on a set day; the ledger is
+                         content/stakes.csv, and nothing that scores reads it
+    marks.py             the daily job behind a bet on a Score and a war of ideas with a last day: the day after
+                         that day it writes the page's Score to content/marks.csv, once, and the pool is paid, and
+                         the war fixed, from that record
+    exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
+                         (title, case, settlement source, close date), from the prediction's own cells, and the table
+                         of markets linked to a page, content/markets.csv; nothing that scores reads either
+    wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
+                         side's Player strength, which follows how far the Score has moved since; the table is
+                         content/wars.csv, and nothing that scores reads it
+    site_api.py          the files a game or any other program reads, written under api/v1/ at every build: every
+                         belief with its Score and every war of ideas, with the field lists api.html shows
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
@@ -204,7 +216,11 @@ discount and is meant to be.
     test_views.py        the views: both parts of a truth score, importance, linkage per use, categories and what may
                          be added, the conflict view, and the list pages that print them
     test_market.py       the ledger's arithmetic worked by hand, the firewall (a build with money in it publishes the
-                         same numbers as one without), and the stake form through intake
+                         same numbers as one without), the stake form through intake, and bets on a Score: the pool,
+                         the pages, and the record of Scores marks.py keeps
+    test_exchanges.py    a market question holds only what its prediction holds, an address off an exchange's own site
+                         is refused everywhere, the form that links a market, and a build with markets linked publishes
+                         the same numbers as one without
     test_outline_*.py    the outline's names, reader, printer and filer, and the round trip: every page printed and read
                          back adds nothing
     make_artifact.py     variant of the built site with the stylesheet inlined (for hosted previews)
@@ -378,6 +394,54 @@ because a sale can only sell what was bought before it. Every account starts wit
 market layer runs under (`docs/MARKET_LAYER_SPEC.md`): scores go to the market and nothing comes back. Not built: the
 ledger in the SQL, SQLite and XML exports (it is published as `data/stakes.csv`).
 
+**A bet on a Score.** A belief or claim page also takes bets on whether its Score will be higher or lower on a set day
+than it was when the betting opened (ledger kind `score`). Every bet placed on one page in one month is one pool, which
+settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
+shows, and every row of the pool carries it. A build cannot say later what a Score was on a past day, so `marks.py`
+writes it to `content/marks.csv` the day after (`.github/workflows/marks.yml` runs it daily) and never rewrites it. The
+money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
+the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
+to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
+from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
+that has already posted.
+
+**Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
+(their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
+the case for it, a settlement source and a close date; Polymarket for a title, a resolution source and evidence of
+demand. A dated prediction already holds those, so `exchanges.questions()` words every prediction that has a day, has
+not come due, has no outcome recorded and says how it is checked as that question, from its own cells and nothing
+else: the title is its sentence, the case is the belief it tests, the source is what its `deadline` cell says after the
+day. Its page shows it under Market Question as text to copy, with Kalshi's instructions, a post on X that tags
+Polymarket, and a form that links a market; all of them are in `data/market_questions.csv`. A market that already asks
+a page's question is one row of `content/markets.csv` (page, exchange, address, title, the day it was checked), added by
+`.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
+its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
+the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
+only: no price or outcome on an exchange is fetched, shown or read by a score. A Score is not offered as a market
+question, because anyone can move a Score by posting and an outside exchange could not bar a poster from winning as
+the site's own pools do (a judgment, recorded on the method page as one). Not built: a linked market's price beside
+its link, and a search of both exchanges for markets that match the predictions.
+
+**A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
+he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
+once a day. A war is one row of `content/wars.csv`: a belief or claim page, the day it started, the Score the page had
+that day, and a last day when it has one. `.github/ISSUE_TEMPLATE/war.yml` starts one from the link among the numbers
+on every belief and claim page, and intake writes the row straight to the default branch, as it does a stake, because
+nothing typed reaches a page (`process_war`). Both sides start with a Player strength of `wars.BASE`; the side for the
+belief gains `wars.PER_POINT` for every point the Score has risen since and loses it for every point it has fallen,
+the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
+page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
+a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
+down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
+once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
+belief with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
+documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
+under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
+the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
+(`test_wars.py` scans the scoring modules), and a war moves no number on any page. Not built: a daily record of every
+belief's Score, a war page's account of what was added since it began, joining a side under an account, and a
+tournament over several beliefs.
+
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever
 `content/proposals.csv` names for it, which intake writes when the belief is proposed, so a belief proposed with no
@@ -446,7 +510,7 @@ has (`render_site.BELIEF_FORMS` lists the twenty-five: reasons by side, findings
 criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared
 interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
 beliefs, definitions, people on the record) and a propose-a-belief form under Related Beliefs; a part of the
-template nobody has filled in gets a form for its first row, under "Not filled in yet". Linkage, importance,
+template nobody has filled in is left off the page and gets a form for its first row, under "Add to this page". Linkage, importance,
 uniqueness, interest, equivalence and media pages carry forms under their argued tables (an importance page for an
 interest at stake) and a Contribute line. A work's page follows templates/media-analysis-template.html: its Influence
 table, findings and yardsticks for a great work, predictions it made, who gains, assumptions and biases each take a
@@ -540,10 +604,11 @@ Play money works the same way and is just as inert. The "Buy shares: for · agai
 every belief and claim page, and the "Bet that it: happens · does not" links on `bets.html`, open the stake form
 (`.github/ISSUE_TEMPLATE/stake.yml`: page, kind, side, amount). A side somebody holds also carries a "Sell shares
 back" link. `intake.process_stake` checks that the page exists, that an investment or a sale goes on a belief or a
-claim and a bet on a dated prediction that has not settled, that the account has the amount left of the 10,000 it
+claim, a bet on a dated prediction that has not settled, and a bet on a Score on a belief or claim from an account that
+has added nothing to that page since the month's pool opened, that the account has the amount left of the 10,000 it
 started with, and for a sale that it holds that much on that side (the amount can be the word all); it computes the
 price from the tables as they stand, writes one row to `content/stakes.csv`, pushes it to the default branch the
-way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An edited issue replaces its own stake. A stake that cannot be taken is answered
+way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A stake that cannot be taken is answered
 in a comment and closed, not failed. It touches no table a score is computed from, and `test_market.py` checks that.
 
 ## Reason Outline

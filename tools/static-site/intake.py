@@ -123,6 +123,8 @@ FIELDS = {
     'vote': {'Page': 'page', 'Vote': 'vote', 'On page': 'on', 'Why': 'why'},
     'outline': {'The outline': 'text', 'Note': 'note'},
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
+    'market': {'Page': 'page', 'Exchange': 'exchange', 'Market address': 'address', 'Market title': 'title'},
+    'war': {'Page': 'page', 'Ends on': 'ends'},
 }
 FORMS = tuple(FIELDS)
 # a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
@@ -134,11 +136,13 @@ RENDERED = {'The outline'}
 # the headings a form renders even when left empty; a form read back by its headings alone need not carry them
 OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the page', 'Topic', 'A reason to agree',
             'A reason to disagree', 'Why', 'On page', 'Estimate', 'Low end', 'High end', 'Units', 'Who gains or pays',
-            'Kind of post', 'Argument listed on the page', 'Note'}
+            'Kind of post', 'Argument listed on the page', 'Note', 'Ends on'}
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
-SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount'}
+SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount',
+             'market': 'Market address', 'war': 'Ends on'}
+TITLE_ROOM = 200    # the longest title of an outside market a page will show
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
@@ -152,7 +156,7 @@ PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
 PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
 # what the stake form's two dropdowns say, and what the ledger calls it
-STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree'}
+STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree', 'higher': 'agree', 'lower': 'disagree'}
 
 
 class IntakeError(Exception):
@@ -1074,26 +1078,36 @@ def page_link(key, site=SITE): return f'{site}p/{key}.html'
 
 # ------------------------------------------------------------------------------------------- play money
 def process_stake(sub, tables, git, matcher, content):
-    """A stake form in, and a row in content/stakes.csv out: play money put on a page, as shares in a claim or as a
-    bet on a prediction, or shares sold back (market.py). The price of a share is the page's truth score in the
-    tables as they stand, so it is computed here and written beside the amount; nothing a scorer reads is touched. A stake that cannot
+    """A stake form in, and a row in content/stakes.csv out: play money put on a page, as shares in a claim, as a
+    bet on a prediction or as a bet on which way a Score moves, or shares sold back (market.py). The price of a share
+    is the page's truth score in the tables as they stand, so it is computed here and written beside the amount, and
+    the Score a pool on a Score opens at is written the same way; nothing a scorer reads is touched. A stake that cannot
     be taken (no such page, a bet on something that is not a prediction, more than the account has left) is
     answered in a comment and the issue closed, because it is the sender's to correct and not a fault to fail on."""
-    import market as MK, predictions as PR
+    import market as MK, predictions as PR, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, kind = f['page'], f['kind'].strip().lower()
     side = STAKE_SIDE.get(f['side'].strip().lower())
 
-    def refuse(why, code):
-        git.comment(n, f'{why} Nothing was recorded. Correct the form and submit it again.')
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} Nothing was recorded.' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
+
+    # A form that is edited and sent again replaces the stake it made, which is how a typo is put right, and only on the
+    # day the stake was made. After that the stake stands: an edit would otherwise price shares again at a later day's
+    # price, or take a bet back out of a pool once it was clear which way the pool was going.
+    earlier = next((r for r in MK.read(content) if str(r.get('issue') or '') == str(n)), None)
+    if earlier and earlier.get('date') != sub['date']:
+        return refuse(f'This form already recorded a stake on {earlier.get("date") or "an earlier day"}. A stake can be corrected on the day '
+                      f'it is made, and after that it stands. To stake again, use the link on the page, which opens a new form.',
+                      'stake stands', again=False)
 
     # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
     said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
-    if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell or bet, not {said(f["kind"])}.', 'unknown kind')
-    if side is None: return refuse(f'Side must be for or against, not {said(f["side"])}.', 'unknown side')
+    if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell, bet or score, not {said(f["kind"])}.', 'unknown kind')
+    if side is None: return refuse(f'Side must be for or against, or higher or lower for a bet on a Score, not {said(f["side"])}.', 'unknown side')
     everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
     amount = None if everything else MK._num(f['amount'])
     if not everything and (amount is None or amount < (0.01 if kind == 'sell' else MK.MIN_STAKE)):
@@ -1110,6 +1124,9 @@ def process_stake(sub, tables, git, matcher, content):
     if kind in MK.PRICED:
         if c.kind(pid) not in ('belief', 'claim'):
             return refuse(f'Shares can be bought in a belief or a claim, and {name} is neither.', 'not a claim')
+    elif kind == MK.ON_SCORE:
+        if c.kind(pid) not in ('belief', 'claim'):
+            return refuse(f'A bet on a Score goes on a belief or a claim, and {name} is neither.', 'not a claim')
     else:
         predictions = {c.key[r['page']] for rows in tracked.values() for r in rows}
         if key not in predictions:
@@ -1121,10 +1138,22 @@ def process_stake(sub, tables, git, matcher, content):
     path = MK.path_of(content)
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
-    book = MK.Book(before(), truth_of, settled.get)
+    marks = MK.read_marks(content)
+    posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
+    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of)
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     words = 'for' if side == 'agree' else 'against'
+    due = line = opened_at = None
+    if kind == MK.ON_SCORE:
+        # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
+        # question is the Score on the day its first bet was recorded, which later bets copy
+        due = MK.due_of(sub['date']).isoformat()
+        pool = book.line(key, due)
+        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (RS.score_value(c, pid), len(c.rows[1]), sub['date'])
+        if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
+            return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
+                          f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
     if kind == 'sell':
         held = book.held(login, key, side)
         worth = held['shares'] * price
@@ -1140,7 +1169,7 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date']))
+        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1149,6 +1178,14 @@ def process_stake(sub, tables, git, matcher, content):
         git.push_master([path], f'Record a stake from #{n}: {login} sells {amount:g} of {words} {key}', apply)
         git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
                        f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
+    elif kind == MK.ON_SCORE:
+        way = 'higher' if side == 'agree' else 'lower'
+        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {line:+.2f} on {due}', apply)
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {line:+.2f} on {due}. The Score is '
+                       f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
+                       f'in proportion to what each person put in. If the Score reads {line:+.2f} that day, every stake is returned. If this account adds anything '
+                       f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
+                       f'{left:,.2f} play dollars left. It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
@@ -1162,6 +1199,134 @@ def process_stake(sub, tables, git, matcher, content):
                        f'in. You have {left:,.2f} play dollars left. {PLAY}')
     git.close(n)
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
+
+
+def process_market(sub, tables, git, content):
+    """A market on Kalshi or Polymarket linked to a page: one row of content/markets.csv, through a pull request, so
+    somebody reads the market before the page shows it (exchanges.py). The address has to be on the exchange's own
+    site, and what follows its path is dropped; nothing a scorer reads is touched. A link that cannot be taken (no
+    such page, an address somewhere else, no title) is answered in a comment and the issue closed, because it is the
+    sender's to correct and not a fault to fail on."""
+    import exchanges as EX
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key, exchange = f['page'], f['exchange'].strip().lower()
+
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} Nothing was linked.' + (' Correct the form and submit it again.' if again else ''))
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    if not tables.has(key):
+        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+    if tables.by_key[key].get('kind') not in ('belief', 'claim'):
+        return refuse('A market is linked to a belief, a claim or a prediction, and that page is none of them.', 'not a claim')
+    if exchange not in EX.EXCHANGES:
+        return refuse('The exchange has to be Kalshi or Polymarket.', 'unknown exchange')
+    address, title = EX.clean(f['address']), ' '.join(f['title'].split())
+    why = EX.fault(exchange, address)
+    if why:
+        return refuse(f'That address cannot be linked: {why}. Paste the address of the market\'s own page on '
+                      f'{EX.EXCHANGES[exchange]["hosts"][0]}.', 'bad address')
+    if not title or len(title) > TITLE_ROOM:
+        return refuse(f'Give the market\'s title as the exchange words it, in {TITLE_ROOM} characters or fewer.', 'no title')
+    rows = EX.read(content)
+    name, page = EX.EXCHANGES[exchange]['name'], tables.by_key[key].get('text') or key
+    if any(r['page'] == key and r['address'] == address and r['title'] == title for r in rows):
+        git.comment(n, f'That market is already linked to [{page}]({page_link(key)}), so there is nothing to add.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already linked'}
+    git.identity()
+    git.branch(n)
+    EX.write(content, EX.record(rows, key, exchange, address, title, sub['date'], login, n))
+    head = inert(f'Link a market on {name}: {page[:60]}')
+    git.commit([EX.path(content)], f'{head}\n\nFrom #{n} by @{login}.')
+    body = [f'From #{n}, submitted by @{login}.', '', f'Links a market on {name} to `{key}` ({page_link(key)}):', '',
+            f'- Market title, as typed: {inert(title)}', f'- Address: {address}', '',
+            'Before merging, open the address and check that the market exists and that its outcome, by its own rules, '
+            'would settle what the page asks one way or the other. No score reads this table.', '', f'Closes #{n}']
+    url, existed = git.open_pr(n, head, '\n'.join(body))
+    git.comment(n, (f'Updated: the pull request now carries the link as you edited it: {url}.' if existed else
+                    f'Thank you. A pull request now links that market on {name} to [{page}]({page_link(key)}): {url}. Once somebody has '
+                    f'checked that the market\'s outcome would settle what the page asks and merged it, the page shows it under {name}. '
+                    f'A market\'s price is the exchange\'s, and no score reads it.'))
+    return {'did': 'pr', 'kind': 'market', 'key': key, 'exchange': exchange, 'address': address, 'title': title, 'url': url}
+
+
+def key_typed(v):
+    """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
+    part after #. Anything else is handed back as typed, and is then no page."""
+    v = (v or '').strip()
+    m = re.fullmatch(re.escape(SITE) + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
+    return m.group(1) if m else v
+
+
+def process_war(sub, tables, git, matcher, content):
+    """A war form in, and a row in content/wars.csv out: a war of ideas over one belief or claim (wars.py), started at
+    the Score the page has in the tables as they stand, which is computed here and written beside the day. Nothing a
+    scorer reads is touched. It goes straight to the default branch, as a stake does, because nothing typed reaches a
+    page: a war is a page, a day and an optional last day. A war that cannot be started (no such page, a page with no
+    Score of this kind, a last day that is not a later day) is answered in a comment and the issue closed."""
+    import wars as WARS, render_site as RS
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key, typed_end = key_typed(f['page']), (f.get('ends') or '').strip()
+
+    def refuse(why, code, again=True):
+        git.comment(n, f'{why} No war was started.' + (' Correct the form and submit it again.' if again else ''))
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    def links(war):
+        return (f'The war\'s page: {SITE}w/{war}.html. For a game or a program: {SITE}api/v1/wars/{war}.json, which '
+                f'{SITE}api.html explains.')
+
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    rows = WARS.read(content)
+    mine = next((r for r in rows if r['war'] == str(n)), None)
+    if mine:
+        # a war stands as it was started: an edit would move its starting line to a later day's Score
+        git.comment(n, f'This form already started war of ideas {n} on {mine["started"]}, and a war stands as it was started. '
+                       f'{links(n)} To start another, use the link on a page, which opens a new form.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already started', 'war': str(n)}
+    if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
+    ends = None
+    if typed_end:
+        ends = WARS._day(typed_end) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', typed_end) else None
+        if ends is None: return refuse(f'The last day must be a date written as YYYY-MM-DD, and {said(typed_end)} is not one.', 'bad end day')
+        if ends.isoformat() <= sub['date']:
+            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {sub["date"]}.', 'end day passed')
+    c = matcher.c if matcher is not None else RS.Corpus(content, 'intake')
+    pid = c.tabs[key]
+    name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
+    if c.kind(pid) not in ('belief', 'claim'):
+        return refuse(f'A war of ideas is over a belief or a claim, and {name} is neither.', 'not a claim')
+    twin = WARS.same(rows, key, sub['date'], ends)
+    if twin:
+        git.comment(n, f'A war of ideas over {name} with the same last day was already started today, so no second one was: it is war '
+                       f'{twin["war"]}. {links(twin["war"])}')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already running', 'war': twin['war']}
+    if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
+        return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
+                      'too many', again=False)
+    start, entries = RS.score_value(c, pid), len(c.rows[1])
+    path = WARS.path(content)
+
+    def apply():
+        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n))
+    apply()
+    git.identity()
+    git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {RS.sf(start)}', apply)
+    until = (f'It runs to the end of {ends.isoformat()} and is then fixed at the Score the page had that day.' if ends
+             else 'It has no last day.')
+    git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {RS.sf(start)}, and that is the starting line. Both sides start '
+                   f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
+                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. {until} The '
+                   f'only thing that moves the Score is a reason, a finding or a prediction added to the page or to a page beneath it: '
+                   f'{page_link(key)}#take-part. {links(n)} Both appear once the site has been rebuilt, usually within the hour. No '
+                   f'score reads a war.')
+    git.close(n)
+    return {'did': 'war', 'war': str(n), 'key': key, 'start': start, 'ends': ends.isoformat() if ends else ''}
 
 
 def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
@@ -1217,6 +1382,8 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
 
     if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
     if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
+    if sub['form'] == 'market': return process_market(sub, tables, git, content)
+    if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):

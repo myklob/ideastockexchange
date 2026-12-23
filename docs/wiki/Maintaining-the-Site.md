@@ -16,6 +16,8 @@ Everything a reader sees is generated from flat tables. Nothing typed in them is
 | `content/proposals.csv` | Who proposed a belief and when; never scored |
 | `content/users.csv`, `content/user_links.csv` | Profiles for contributor pages; never scored |
 | `content/stakes.csv` | The play-money ledger, written by intake from the stake form and absent until the first stake (`market.py:39`); never scored |
+| `content/markets.csv` | Markets on Kalshi and Polymarket linked to a page, added by intake from the market form through a pull request and absent until the first link (`exchanges.py`); never scored. A row whose address is not on its exchange's own site stops the build |
+| `content/wars.csv` | Wars of ideas, one row each: a belief or claim, the day the war started, the Score the page had that day and a last day when it has one. Written by intake from the war form straight to `master` and absent until the first war (`wars.py`); never scored |
 
 **Neither surface is the master** (`sync_content.py:14`). They are the same tables, and CI fails if they disagree. CI renders the site from the workbook (`.github/workflows/pages.yml:75`), and `render_site.py content/ site/` builds the identical site from the CSVs.
 
@@ -94,6 +96,8 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 
 **`intake.yml`** reads each issue opened from a form on the site and records a vote or opens a pull request ([[Taking Part]]). It needs `actions: write` so that a vote pushed to `master` can start the publish workflow; a push made with the workflow's own token starts no run on its own (`intake.yml:12-13`).
 
+**`marks.yml`, "Record Scores for bets and wars"** runs once a day. A play-money bet on a Score settles on the Score its page had on a set day, a war of ideas with a last day stops at the Score its page had on that day, and no later build can say what either was, so once the day is over this job writes the Score to `content/marks.csv`, pushes it to `master` and starts the publish (`marks.py`). On a day with no pool and no war waiting it stops after its first step, which reads three small files and installs nothing. It needs `contents: write` for the push and `actions: write` to start the publish, as intake does.
+
 **`wiki.yml`, "Publish wiki"** runs on a push to `master` that touches `docs/wiki/`. It checks the generated template pages, then copies `docs/wiki/*.md` into the wiki repository and pushes. Pages are added and updated, never deleted: a page removed from `docs/wiki/` stays on the wiki until someone removes it there (`wiki.yml:3-6`, `:29-43`).
 
 **The gates are tested too.** `test_gates.py` breaks each of four gates on purpose (a CSV row the workbook lacks, a loop in the content, a changed rule, a link to nothing) and asserts the gate fires (`test_gates.py:41-79`), because "a gate nobody has watched fail is a gate nobody has shown can fail" (`test_gates.py:5-6`).
@@ -108,7 +112,7 @@ Three settings live outside the repository's files, and each workflow fails with
 2. **Settings, Pages, Build and deployment: Source set to "GitHub Actions".** The workflow token can read but not change it, so the publish workflow stops with this instruction (`pages.yml:36-46`).
 3. **Settings, Environments, github-pages: the branch policy must allow `master`.** Otherwise the deploy job dies before its first step (`pages.yml:86-87`).
 
-Two things need no setting: intake creates the five labels its forms use on every run (`intake.yml:48-57`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
+Two things need no setting: intake creates the six labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
 
 ## The page templates, and this wiki
 

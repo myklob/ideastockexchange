@@ -1,0 +1,95 @@
+"""The site as files a game or any other program reads: every belief's Score, and every war of ideas.
+
+The owner's request (December 2026): "an API that would let people have a 'war of ideas' that allows them to start
+from scratch with today's belief score (about god or anything else) and if the score goes up their game's player's
+strength score would go up." And from an early note of his: "maybe once a day, your game would download the strengths
+for your character from our database."
+
+The site has no server, so the API is files, written again at every build under api/v1/ and served to any origin.
+A game reads a war's file, or the list of every war, as often as once a day, and takes each side's Player strength
+from it (wars.py is the rule). A game that would rather keep its own starting line for each player reads
+beliefs.json, keeps the Score it saw on the day a player started, and applies the same rule itself.
+
+v1 is a promise: an address or a field under api/v1/ is never removed or renamed and never changes what it means.
+A field may be added. A change that would break a program that reads v1 goes under api/v2/ instead. ADDRESSES and
+the field lists below are what api.html shows, and test_wars.py holds them to the files, so the page cannot describe
+a field a file does not carry or miss one it does.
+
+Nothing here is read by any scorer, and this module computes no number: it is handed every one."""
+import wars as WARS
+
+VERSION = 'v1'
+DIR = f'api/{VERSION}/'
+NAME = 'Idea Stock Exchange API'
+
+# every address under api/v1/: (address, what it holds). {war} is a war's number and {key} a page's key.
+ADDRESSES = [
+    ('index.json', 'Where everything is: every address here, the rule for Player strength with its numbers, and the form that starts a war.'),
+    ('beliefs.json', 'Every belief with its Score.'),
+    ('wars.json', 'Every war of ideas with its numbers, running wars first.'),
+    ('wars/{war}.json', 'One war of ideas.'),
+]
+EVERY_FILE = [
+    ('built_from', 'The revision of the site&rsquo;s tables the file was worked out from.'),
+    ('built_on', 'The day of that revision, as YYYY-MM-DD. The numbers are as of that day.'),
+]
+# what the list of wars and a war's own file carry beside the war
+WITH_A_WAR = [('strength_rule', 'The rule for Player strength, as index.json gives it.')]
+INDEX_FIELDS = [
+    ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
+    ('explained', 'The page that explains these files.'),
+    ('beliefs', 'The address of every belief with its Score.'), ('wars', 'The address of every war of ideas.'),
+    ('war', 'The address of one war, with {war} where its number goes.'),
+    ('page', 'The address of everything worked out for one page, with {key} where the page&rsquo;s key goes. It serves a claim as well as a belief.'),
+    ('strength_rule', 'The rule for Player strength: base, per_point, floor and the formula in words.'),
+    ('start_a_war', 'The form that starts a war, with {key} where the page&rsquo;s key goes.'),
+]
+BELIEF_FIELDS = [
+    ('key', 'The belief&rsquo;s key: the last part of its page&rsquo;s address.'),
+    ('statement', 'The belief in words.'),
+    ('score', 'Its Score, to the two decimals its page shows: everything filed for it less everything filed against it.'),
+    ('truth', 'Its truth score, from 0 to 1.'),
+    ('topic', 'The topic it is filed under, or null.'),
+    ('complete', 'false for a draft, which still lacks a part a complete page has.'),
+    ('page', 'Its page.'), ('data', 'Everything worked out for its page, as data.'),
+    ('start_a_war', 'The form that starts a war of ideas over it, filled in.'),
+]
+WAR_FIELDS = [
+    ('war', 'The war&rsquo;s number.'),
+    ('state', 'running, or ended once the Score for its last day has been written down.'),
+    ('started', 'The day it started, as YYYY-MM-DD.'),
+    ('ends', 'Its last day, or null for a war with none.'),
+    ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data.'),
+    ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
+    ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day.'),
+    ('change', 'score less score_at_start, both at two decimals.'),
+    ('player_strength', 'for and against: each side&rsquo;s Player strength, a whole number. null when score is.'),
+    ('started_by', 'The GitHub account that started it, or null.'),
+    ('page', 'The war&rsquo;s page.'), ('data', 'The address of this war as data.'),
+]
+
+
+def start_a_war(new_issue, key='{key}'):
+    """The address of the form that starts a war over a page, with the page filled in."""
+    return f'{new_issue}?template=war.yml&labels=war&page={key}'
+
+
+def files(site, new_issue, built_from, built_on, beliefs, wars):
+    """Every file under api/v1/, as {path under the site: data}. `beliefs` is one dict a belief with key, statement,
+    score, truth, topic and complete; `wars` is every war as wars.as_json gives it, in the order the list shows them."""
+    stamp = {'built_from': built_from, 'built_on': built_on}
+    at = site + DIR
+    out = {
+        DIR + 'index.json': dict(
+            name=NAME, version=VERSION, **stamp, site=site, explained=site + 'api.html', beliefs=at + 'beliefs.json',
+            wars=at + 'wars.json', war=at + 'wars/{war}.json', page=site + 'p/{key}.json',
+            strength_rule=WARS.rule_json(), start_a_war=start_a_war(new_issue)),
+        DIR + 'beliefs.json': dict(stamp, beliefs=[
+            dict(key=b['key'], statement=b['statement'], score=b['score'], truth=b['truth'], topic=b['topic'], complete=b['complete'],
+                 page=f'{site}p/{b["key"]}.html', data=f'{site}p/{b["key"]}.json', start_a_war=start_a_war(new_issue, b['key']))
+            for b in beliefs]),
+        DIR + 'wars.json': dict(stamp, strength_rule=WARS.rule_json(), wars=list(wars)),
+    }
+    for w in wars:
+        out[f'{DIR}wars/{w["war"]}.json'] = dict(stamp, strength_rule=WARS.rule_json(), **w)
+    return out

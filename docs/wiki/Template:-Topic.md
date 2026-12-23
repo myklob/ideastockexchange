@@ -46,8 +46,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   routes, never an outside wiki, so a template stays correct wherever it is rendered.
 > - Use inline styles, not script tags or CSS class blocks, so the markup survives
 >   any renderer it is pasted into. Table header rows are #f0f3f6.
-> - A section with no rows at all collapses to its heading, its caption, one line
->   reading "Nothing here yet." and its form. A table of empty cells is not a finding.
+> - A section with no rows at all is left off the built page, and the link that adds
+>   its first row sits under Add to this page. A table of empty cells is not a finding.
 > - Headings are words. No pictures in front of them and no "Key insight" boxes:
 >   a box that reads the same on every topic says nothing about this one.
 > - The built site (tools/static-site/render_site.py, render_topic) follows this

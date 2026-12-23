@@ -73,7 +73,7 @@ Each yardstick is itself a claim: one that cannot tell a great work from a poor 
 | Best made<br>How well does it make its case? | The Quality Arguments on the work's own page; starts at 0.50 until argued | [status] |
 | Most entertaining<br>Does it hold the people it reaches? | A measurement typed on a work's page, under Objective Criteria (`/algorithms/objective-criteria`), with its latest reading and source | [nobody has proposed a way to measure it yet / read for N works] |
 | Most cited here<br>How many beliefs on this site cite it? | A count of the belief pages that list it under Media Resources | [status] |
-| Net push on belief (software only)<br>How much is it moving what people believe, for better or worse? | Most accurate × Reach, once the work carries a typed Reach with its source | [not recorded until a work has a Reach] |
+| Net push on belief (software only)<br>How much is it moving what people believe, for better or worse? | Most accurate × Reach, once the work carries a typed Reach with its source | [blank until a work has a Reach] |
 | [A yardstick a reader proposed]<br>Proposed by a reader | Readings typed on each work's page; ranked only when every reading is a number | [read for N works] |
 
 ---
@@ -91,8 +91,6 @@ One short list per yardstick that tells these books apart, top five shown and th
 | 2 | [Title, Author, Year] (ties share a rank) (`/media/[id]`) | [same value] |
 
 Not ranked yet, because every book reads the same: [most important (all 0.50); best made (all 0.50)]. Nobody has argued one of them up or down yet, so a numbered order here would be made up.
-
-No book has a reading yet for [most entertaining]: nobody has proposed a way to measure it. Propose one with the form at the foot of this page.
 
 ### Every book, by title
 

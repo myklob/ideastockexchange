@@ -100,7 +100,7 @@ Books, studies and films, Supporting on the left and Weakening on the right, eac
 
 - **Legal Framework**: **Supporting Laws** beside **Contradicting Laws**, the owner's words for the two sides (until December 2026, "Supporting" and "Complicating"), under one caption line: "These laws are shown, not counted; a statute filed as a finding counts as a primary official record." Institutional agreement is a datum, not proof.
 - **General to Specific Belief Mapping** (cut to "General to Specific" until December 2026): **Upstream (More General)**, the broader principles this belief inherits from, and **Downstream (More Specific)**, the narrower beliefs that inherit from it, each split into Support and Oppose. See [[Belief Web Navigation]].
-- **Similar Beliefs**: More extreme beside More moderate wordings, each with Equiv, the truth of an equivalence page, ranked by Equiv with unargued rows last. A row with no equivalence page prints no number: its Equiv cell says **not argued yet** and links the post that would open one (Rule 6). Near 1 means a merge candidate, not a new page. See [[Equivalency Score:]].
+- **Similar Beliefs**: More extreme beside More moderate wordings, each with Equivalence, the truth of an equivalence page, ranked by Equivalence with unargued rows last. A row with no equivalence page shows no number: its Equivalence cell holds only the link to the post that would open one (Rule 6). Near 1 means a merge candidate, not a new page. See [[Equivalency Score:]].
 
 ## Ways of Saying the Same Thing, and Where This Page Is Used
 
@@ -112,11 +112,11 @@ Books, studies and films, Supporting on the left and Weakening on the right, eac
 
 **People on the Record**: **On record agreeing** beside **On record disagreeing**, and what each said. Who holds a belief never changes its score; these names carry history, not weight.
 
-## Not filled in yet, and What this page needs right now
+## Add to this page, and What this page needs right now
 
-**Not filled in yet** names every part of the template nobody has filled in on this page, with what it is missing, and puts a first-row form under it. An empty table is not a finding, so the page names the gap instead of printing a blank table, and each one is a reason the page's confidence is not higher.
+**Add to this page** holds the link that posts the first entry of every part of the template nothing is filed in on this page. A part with nothing filed is not shown and not listed as missing: an empty table is not a finding, and a line saying a part is empty is not one either. Each empty part is still a reason the page's confidence is not higher.
 
-**What this page needs right now** (`page_gaps` in `render_site.py`) is at most three concrete gaps read off the tables above (# / The gap / Where it goes / Who is best placed to fill it): the missing counterargument on the thinner side, a study for the reason resting on argument alone, a yardstick or its first reading, and a criterion that fails. None of them requires agreeing with the page, and each links to the form it goes in.
+**What this page needs right now** (`page_gaps` in `render_site.py`) is at most three concrete gaps read off the tables above (# / The gap / Where it goes / Who is best placed to fill it): the missing counterargument on the thinner side, a study for the reason resting on argument alone, a first reading for a yardstick the page lists, and a criterion that fails. Each points at something the page holds, never at a part that is empty. None of them requires agreeing with the page, and each links to the form it goes in.
 
 ## What the numbers are made of
 
@@ -131,13 +131,19 @@ The readout, deliberately placed after the arguments (its lines are assembled in
 - **Importance**, **Confidence** with its two weakest parts ([[Confidence Stability Scores]]), and **Relied on** ([[ReasonRank]]).
 - **Strongest reason for** and **against**, each with what it weighs in the Score, **What would move this most**, **Prediction with the most at stake**, the **Net expected value** (only when some cost or benefit is priced), the **Kind of dispute** (linked to how the kind is worked out on the method page) and **Coverage**.
 - **Shares in this belief** (or claim): what a play-money share costs (the truth score, and the rest of the dollar). Money never moves the price.
-- **Bottom line (typed by the author)**: the one sentence that is not computed, flagged when every row on the page scores 0.
+- **Bets on this Score**: play-money bets that the Score will be higher or lower on a set day than when the month's first bet was recorded, with the pool once one is open. No score reads a bet.
+- **War of ideas**: a link that starts a war over the page's Score, and any war already started over it with both sides' Player strength. A war starts at the Score the page has that day; the side for the belief gains as the Score rises from there and the side against it gains as it falls. No score reads a war.
+- **On Kalshi**, **On Polymarket**: a market on that exchange linked to the page because it asks the same question, with the day it was checked. Shown only when one is linked; its price is the exchange's and is not copied here.
 
 The rules every table is ranked by, and what an unargued factor reads, are the first part of the guide page ([reading.html#ranked](https://myklob.github.io/ideastockexchange/beliefs/reading.html#ranked), built by [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py)); the readout's own part of the guide points there. When the readout prints a grey number, its one caption line says what grey means: "A grey number is a starting point nothing stands behind yet."
 
 ## Share this argument
 
 The argument as plain text to paste into a reply wherever the question is being fought over, with both sides in it, and share links for Facebook, X, Reddit and email (`share_section` in `render_site.py`). Belief pages only.
+
+## Market Question
+
+On the page of a dated prediction that has not come due, has no outcome recorded and says how it is checked: the prediction worded as Kalshi and Polymarket ask for a suggested market, as text to copy (`market_question` in `render_site.py`; engine `exchanges.py`). Title is the prediction's sentence, the case for it is the belief it tests, settlement source is what its row says it is checked against, close date is its day. Under it are Kalshi's own instructions, a post on X that tags Polymarket, and a form that links a market already listed. Neither exchange lets a site open a market, and each decides what it lists. An exchange that already has a market linked to the page is not offered a suggestion, and the linked market shows among the page's numbers as **On Kalshi** or **On Polymarket**. No score reads an exchange.
 
 ## Structural Checks
 

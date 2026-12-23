@@ -34,8 +34,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
 >      or more, the bottom line (typed))
 >   3. Hidden assumptions and bias risks (when either has rows: required for the two to be the same / to
->      differ; biases toward merging / splitting). With no row in any of the four, the part is named under
->      Not filled in yet with the forms for its first rows, never dropped.
+>      differ; biases toward merging / splitting). With no row in any of the four, the part is left off and
+>      the Add links for its first rows sit under Add to this page.
 >   4. Where the Two Sit Among the Other Pages (Layer / Belief X / Belief Y / Shared for the pages that read
 >      each, the pages each reads and the findings each cites; then Shared / Only on X / Only on Y for their
 >      reasons and findings). Counted from the tables; moves no score.
@@ -49,7 +49,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > and nothing reads it (the owner's direction: publish a rule beside the current one, never replace it unseen). It
 > is computed only from inputs the tables hold: the balance is the page's agree share of argued weight, and
 > synonym agreement, overlap (0.25 / 0.35 / 0.20 / 0.20 over subject, predicate, context and mechanism) and the
-> penalties have no input yet, so the row reads "inputs not filled in". The network readout is not used as the
+> penalties have no input yet, so the row is left off the check table until they do (a part with nothing to show
+> is not shown). The network readout is not used as the
 > overlap: it counts shared pages, which is the scorecard's Steps 11 and 14, not its overlap of meaning.
 
 The belief: [X] makes the same claim as: [Y] [Equivalence_Score]
@@ -94,7 +95,7 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 3 | What separates them, in one sentence (typed) | [The single difference that would make a reader keep both pages, or "nothing".] |
 | 4 | Computed equivalence score | [Score], read from the two tables above, never typed |
 | 5 | Verdict | [Merge candidate: the arguments should live on one page (0.90 or more) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
-| 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value when every input is in the tables; until then "inputs not filled in", naming the missing inputs and the argument balance when anything is argued here] |
+| 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value. This row is shown only once every input is in the tables.] |
 | 7 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
 | 8 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
 | 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence. Where every row on the page scores 0, the page says so beside it.] |

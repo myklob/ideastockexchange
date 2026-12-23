@@ -14,6 +14,7 @@ from score_reference import CONSTS
 from sensitivity import INERT, FLIP
 from evidence import REP_CAP
 import html
+import wars as WARS
 
 from build_subpages import EQUIV_BANDS, KINDS
 
@@ -328,7 +329,7 @@ def sections(min_voters=3):
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
-            'wording nobody has opened an equivalence page for says not argued yet, with a link to post whether it is the same claim.',
+            'wording nobody has opened an equivalence page for has a link to post whether it is the same claim, and no number.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
             'Each wording is a claim with its own page; Equivalence is the truth score of the equivalence page that says it makes the '
@@ -358,9 +359,11 @@ def sections(min_voters=3):
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
         ], None),
         ('needs', 'What this page needs right now', [
-            'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
-            'requires agreeing with the page, and each one links to the form it goes in, or to Contribute when no form takes '
-            'it (a criterion&rsquo;s first reading).',
+            'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
+            'at something the page already holds: the strongest reason nobody has answered, a reason with no finding under '
+            'it, a criterion nobody has read. A part with nothing filed in it is not listed here; its Add link is under Add '
+            'to this page. None of them requires agreeing with the page, and each one links to the form it goes in, or to '
+            'Contribute when no form takes it (a criterion&rsquo;s first reading).',
         ], None),
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
@@ -402,15 +405,37 @@ def sections(min_voters=3):
             'not counted), and names the pages beneath this one that are one-sided or empty.',
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
-            'score (<a href="method.html#market">the rules</a>). <strong>Truth score, counting what has happened first</strong> appears on a '
+            'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
+            'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
+            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page after '
+            'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
+            '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
-            'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>).',
+            'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
+            '<strong>War of ideas</strong>: a link that starts a war over the page&rsquo;s Score, and any war already started over it '
+            'with both sides&rsquo; Player strength (<a href="#war-page">a war&rsquo;s page</a>, <a href="method.html#wars">the rules</a>). '
+            '<strong>On Kalshi</strong> and <strong>On Polymarket</strong> appear once somebody has linked a market there that asks '
+            'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. Its price '
+            'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [
             'On a belief page. An argument settles nothing on a page nobody reads. The box holds the claim, its Score and the two strongest '
             'reasons on each side as plain text: paste it into a reply wherever the question is being fought over, or share '
             'the page itself. Both sides go with it, so nobody is handed half the case.',
+        ], None),
+        ('market-question', 'Market Question', [
+            'On the page of a dated prediction that has not come due. Kalshi and Polymarket both take suggestions for new markets '
+            'and decide for themselves what to list; neither lets a site open one. Kalshi asks for a title, the case for it, a '
+            'settlement source and a close date, and Polymarket for a title, a resolution source and evidence of demand. The box '
+            'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
+            'row says it is checked, and the day it falls due. Nothing in the box is written for the page.',
+            '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
+            '<strong>Post it to @Polymarket on X</strong> opens a post that tags Polymarket with the title, the close date and the '
+            'page&rsquo;s address. <strong>Link a market that asks this</strong> is for a market already listed on either exchange: '
+            'once linked it is shown under the exchange&rsquo;s name, among this page&rsquo;s numbers and under the prediction wherever it '
+            'is listed, and the exchange is no longer offered a suggestion here. A market&rsquo;s price is the exchange&rsquo;s and no '
+            'score reads it (<a href="method.html#exchanges">the rules</a>).',
         ], None),
         ('checks', 'Structural Checks', [
             'What the shape of the argument shows, each finding marked by how serious it is. Serious: circular support, '
@@ -589,6 +614,22 @@ GROUP_PARTS = [
      'before it, an entry that readers of the page found filed in the wrong place (a story the group is not shown to '
      'tell, a division that is about people outside the group) is kept, listed last, and followed by the reason.'),
 ]
+# a war of ideas (wars.py): one template for every war, so its account is one part
+WAR_PAGE = [
+    'A war of ideas is over one belief or claim. Its title is that belief and opens its page; the line under it gives the '
+    'war&rsquo;s number, the day it started and, when it has one, its last day.',
+    '<strong>Score at the start</strong> is the Score the page had on the day the war started, and it never changes. '
+    '<strong>Score</strong> is the page&rsquo;s Score now; on a war that has ended it reads <strong>Score at the end</strong>, the '
+    'Score the page had on the war&rsquo;s last day, written down once that day was over. <strong>Change</strong> is the second '
+    'less the first, both at the two decimals a page shows.',
+    f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
+    'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
+    f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
+    'argued gives no head start: only what has changed since the war began counts.',
+    'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
+    'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
+    'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',
+]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
 CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
                'the line under it says which answers an author typed. <strong>Hidden assumptions and bias risks</strong>, '
@@ -615,6 +656,7 @@ def other_pages():
     for a, t, text in GROUP_PARTS:
         group += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
     out.append(('group-page', 'A page for a group of people', group, FORMULA))
+    out.append(('war-page', 'A page for a war of ideas', WAR_PAGE, ('How a war of ideas is counted', 'method.html#wars')))
     return out
 
 

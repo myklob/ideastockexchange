@@ -645,8 +645,8 @@ feed it. Renders nothing when no open contract exists.
     Oppose / Score`
 11. **Similar Beliefs** (`More Extreme / Equivalence / More Moderate / Equivalence`, Equivalence the truth
     of an equivalence page). Rows rank by Equivalence, highest first, with unargued rows last.
-    A row with no equivalence page prints no number: its Equivalence cell says "not argued yet"
-    and links the post that would open one (Rule 6). Same-strength paraphrases
+    A row with no equivalence page prints no number: its Equivalence cell holds only the link
+    to the post that would open one (Rule 6). Same-strength paraphrases
     (equivalency 0.90 or more, the merge band) render as prose merge candidates above the
     table, not as table rows; the React page's `PARAPHRASE_THRESHOLD` still reads 0.95
     until it is migrated.
@@ -661,7 +661,7 @@ feed it. Renders nothing when no open contract exists.
     equivalence score is the equivalence page's argued truth. Beside it the page prints the
     scorecard rule (0.40 x synonym + 0.40 x overlap + 0.20 x argument balance, minus
     penalties), marked printed for comparison and not used, from the inputs the tables hold;
-    while any input is missing it reads "inputs not filled in" rather than a number (Rule 6).
+    while any input is missing the row is left off and no number is shown (Rule 6).
 11b. **Where This Belief Is Used** *(renders only when the belief serves as a
     reason somewhere)*: what-links-here, every parent debate using this belief
     as a reason (`Used as a reason in / Side / Impact`), ranked by impact
@@ -708,6 +708,16 @@ feed it. Renders nothing when no open contract exists.
     part of the guide page of its own (`reading.html#ranked`), ahead of the sections because
     it is about every table, and the part the section heading links to
     (`reading.html#numbers`) points to it.
+14a. **Share this argument** *(built site; belief pages)*: the argument as plain text to copy,
+    both sides in it, with links that share it. On the page of a dated prediction that has not
+    come due, has no outcome recorded and says how it is checked, **Market Question** comes at
+    this point, after it when a page has both: the prediction worded as Kalshi and Polymarket ask for a suggested market
+    (`Title` / `The case for it` / `Settlement source` / `Close date`), every cell the
+    prediction's own, as text to copy, with Kalshi's instructions, a post that tags Polymarket
+    and a form that links a market already listed. A linked market is shown among the page's
+    numbers under the exchange's name, **On Kalshi** or **On Polymarket**, and under the
+    prediction wherever it is listed. Neither exchange lets a site open a market, no price is
+    copied onto a page, and no score reads an exchange (`tools/static-site/exchanges.py`).
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the

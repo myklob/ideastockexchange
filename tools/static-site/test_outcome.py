@@ -197,7 +197,10 @@ class TestCountingWhatHasHappened(unittest.TestCase):
             out = {}
             for p in sorted(c.specs):
                 j = RS.page_json(c, p); j.pop('counting_what_happened', None)
-                if c.key[p] == 'b': j['score'].pop('value')
+                if c.key[p] == 'b':
+                    j['score'].pop('value')
+                    # the same Score once more, at the two decimals the page shows
+                    self.assertEqual(j['score'].pop('shown'), RS.MARKET.shown(RS.score_value(c, p)))
                 out[c.key[p]] = json.dumps(j, sort_keys=True, default=str)
             return out, [c.key[b] for b in RS.best_beliefs(c)]
         with_it = corpus(spec)
