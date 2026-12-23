@@ -18,14 +18,15 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 ### Short and strong beliefs
 
 - **Lives at:** [short.html#beliefs](https://myklob.github.io/ideastockexchange/beliefs/short.html#beliefs); home card; [lists.html#short](https://myklob.github.io/ideastockexchange/beliefs/lists.html#short).
-- **Rule:** take the top quarter of the best-beliefs list (at least three, `max(3, len(bs) // 4)`), keep those with a belief score above zero, order by the number of words in the belief's standalone wording, fewest first, and among equals keep the best-list order (`short_beliefs()` in `render_site.py`). The page shows up to 50 (`SHORT_SHOWN` in `render_site.py`).
+- **Rule:** take the top quarter of the best-beliefs list (at least three, `max(3, len(bs) // 4)`), keep those with a belief score above zero whose own page also shows a Score above zero and a truth score of 0.50 or more (`ahead()`), order by the number of words in the belief's standalone wording, fewest first, and among equals keep the best-list order (`short_beliefs()` in `render_site.py`). The page shows up to 50 (`SHORT_SHOWN` in `render_site.py`).
 - **Today:** 52 qualify; "Pineapple belongs on pizza." leads at four words, belief score +0.13.
 
-### Short reasons that carry weight
+### Short and strong reasons
 
 - **Lives at:** [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons); home card; [lists.html#shortreasons](https://myklob.github.io/ideastockexchange/beliefs/lists.html#shortreasons).
-- **Rule:** every claim (not belief) whose ReasonRank share is at least the average page's share, `1 / (number of pages)`, ordered by word count, fewest first, then by rank (`short_reasons()` in `render_site.py`). Truth is left out of the bar and printed beside each row instead.
-- **Today:** 788 clear the bar.
+- **Rule:** every claim a page beneath a belief lists as a reason to agree or disagree (`is_reason()`), kept only while it is ahead on its own page: a Score above zero and a truth score of 0.50 or more (`ahead()`). Of those, the top quarter by Score (at least three), ordered by word count, fewest first, then by Score (`short_reasons()` in `render_site.py`). How much of the site rests on a reason is not part of the bar.
+- **History:** until December 2026 this list was "Short reasons that carry weight": every claim with at least an average ReasonRank share, with truth left out of the bar. It led the home page with a reason whose own Score was -0.25, and the owner's objection was that the name called a weak argument strong. Where a claim sits in the tables no longer stands in for how well it is argued.
+- **On the home page:** no card lists a claim whose Score is below zero, whatever the card ranks by (`argued_down()`); the full lists keep it.
 
 ### Most argued over
 

@@ -854,6 +854,8 @@ class TestNoPageCarriesAParagraphWrittenForIt(unittest.TestCase):
         The case for a design is beliefs with scores, never prose on the page."""
         import render_site as RS
         topic = f'../t/{self.c.topic_href("interests-not-positions")}'
+        self.assertEqual(RS.FOUNDATION['interest'], 'interests-not-positions')
+        self.assertEqual(RS.FOUNDATION['belief'], 'one-scored-page-per-belief'); self.assertEqual(RS.FOUNDATION['claim'], 'one-scored-page-per-belief')
         seen = Counter()
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
@@ -861,7 +863,8 @@ class TestNoPageCarriesAParagraphWrittenForIt(unittest.TestCase):
             m = re.search(r'<p class="kind"><a href="([^"]+)">([^<]+)</a></p>\s*<h1', h)
             self.assertTrue(m, f'{self.c.key[pid]}: the label over the title is not a link')
             seen[k] += 1
-            if k in RS.FOUNDATION: self.assertEqual(m.group(1), topic, f'{self.c.key[pid]} ({k}) does not open the reasons for its design')
+            if k in RS.FOUNDATION:
+                self.assertEqual(m.group(1), f'../t/{self.c.topic_href(RS.FOUNDATION[k])}', f'{self.c.key[pid]} ({k}) does not open the reasons for its design')
             else: self.assertTrue(m.group(1).startswith('../reading.html'), f'{self.c.key[pid]} ({k}) opens {m.group(1)}')
         for k in ('belief', 'claim', 'interest', 'linkage'): self.assertGreater(seen[k], 0, f'no {k} page was read')
         gdir = os.path.join(self.parent.dir, 'g')
@@ -882,6 +885,15 @@ class TestNoPageCarriesAParagraphWrittenForIt(unittest.TestCase):
             sp = c.specs[b]
             self.assertTrue(sp['args']['agree'] and sp['args']['disagree'], f'{c.key[b]} argues its design one way only')
         self.assertIn(f'href="{c.topic_href("interests-not-positions")}"', above, 'the foundations topic does not list its sub-topic')
+        # every topic a label opens argues its design both ways, and the home page links the topic they sit under
+        for t in sorted(set(RS.FOUNDATION.values())):
+            held = c.topic_beliefs(t)
+            self.assertTrue(held, f'{t} argues a design and holds no belief')
+            for b in held:
+                sp = c.specs[b]
+                self.assertTrue(sp['args']['agree'] and sp['args']['disagree'], f'{c.key[b]} argues its design one way only')
+            self.assertIn(f'href="{c.topic_href(t)}"', above, f'the foundations topic does not list {t}')
+        self.assertIn(f'href="t/{c.topic_href(RS.FOUNDATIONS)}"', self.parent.html['index.html'], 'the home page does not link the beliefs about the site itself')
 
     def test_every_group_page_has_the_same_parts_under_the_same_captions(self):
         """Group pages differ in their entries and in nothing else: the line under a part's heading reads the same on
@@ -1115,23 +1127,33 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
     def test_the_short_and_strong_cards_come_first_and_clear_their_bars(self):
         import render_site as RS
         self.assertLess(self.h.find('<span>Short and strong beliefs</span>'), self.h.find('<span>Search</span>'))
-        self.assertLess(self.h.find('<span>Short reasons that carry weight</span>'), self.h.find('<span>Search</span>'))
+        self.assertLess(self.h.find('<span>Short and strong reasons</span>'), self.h.find('<span>Search</span>'))
         bs, rs = RS.short_beliefs(self.c), RS.short_reasons(self.c)
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         best = RS.best_beliefs(self.c)[:max(3, len(self.c.beliefs) // 4)]
         for b in bs:
             self.assertIn(b, best); self.assertGreater(self.c.stats(b)['belief'], 0)
-        avg = 1 / len(self.c.specs)
         for p in rs:
-            self.assertEqual(self.c.kind(p), 'claim'); self.assertGreaterEqual(self.c.rank.of(p), avg)
+            self.assertEqual(self.c.kind(p), 'claim')
+            self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
+        # strong is read from the page's own numbers, never from where a claim sits in the tables: the reasons list once
+        # took every claim many pages lean on, and led with one whose Score was below zero
+        for p in bs + rs:
+            self.assertGreater(RS.score_value(self.c, p), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
+            self.assertGreaterEqual(self.c.truth(p), 0.5)
+        ahead = [RS.score_value(self.c, p) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)]
+        self.assertLessEqual(len(rs), max(3, len(ahead) // 4))
+        self.assertGreaterEqual(min(RS.score_value(self.c, p) for p in rs), sorted(ahead, reverse=True)[len(rs) - 1] - 1e-9,
+                                'a reason outside the top quarter by Score is on the list')
         for rows in (bs, rs):
             n = [RS.words(self.c, p) for p in rows]
             self.assertEqual(n, sorted(n), 'not shortest first')
         # the card takes the first of each list that clear the home page's bar (engagement.py); the full list has them all
-        for rows, title in ((bs, 'Short and strong beliefs'), (rs, 'Short reasons that carry weight')):
+        for rows, title in ((bs, 'Short and strong beliefs'), (rs, 'Short and strong reasons')):
             shown = RS.engaged(self.c, rows)
             self.assertTrue(shown, f'no page of {title} clears the bar, so its card is untested')
             self.assertIn(f'href="p/{self.c.href(shown[0])}"', self.card(title))
+            self.assertIn(f'Score {RS.score_text(self.c, shown[0])}', self.card(title), 'the card does not show the number the page leads with')
             for p in rows:
                 if p not in shown: self.assertNotIn(f'href="p/{self.c.href(p)}"', self.card(title), 'a page under the bar is on the home page')
         self.assertIn('href="lists.html#short"', self.h)
@@ -1139,6 +1161,22 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         with open(os.path.join(self.parent.dir, 'short.html')) as fh: page = fh.read()
         self.assertIn('id="reasons"', page)
         self.assertIn(f'href="p/{self.c.href(rs[0])}"', page)
+
+    def test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it(self):
+        """The owner, December 2026, of a reason with a Score of -0.25 that led a card: "We can't have stupid arguments
+        on the front of the page". Which arguments are weak is read from their own pages and never typed in, so the
+        rule is the Score: a claim below zero is on no card, whatever the card ranks by. The full lists keep it."""
+        import render_site as RS
+        cards = self.h[self.h.find('<div class="cards'):self.h.find('<p class="lede" id="about">')]
+        by_href = {self.c.href(p): p for p in self.c.specs}
+        seen = [by_href[h] for h in re.findall(r'href="p/([^"#]+)"', cards) if h in by_href]
+        claims = [p for p in seen if self.c.kind(p) == 'claim']
+        self.assertTrue(claims, 'no card lists a claim, so the rule is untested')
+        for p in claims:
+            self.assertGreaterEqual(RS.score_value(self.c, p), 0, f'{self.c.standalone(p)!r} is on the home page with a Score below zero')
+        down = [p for p in self.c.specs if RS.argued_down(self.c, p) and self.c.engaged.home(p)]
+        self.assertTrue(down, 'no claim with a Score below zero clears the engagement bar, so nothing was there to leave out')
+        self.assertIn('a claim only while its Score is not below zero', readable(self.h))
 
     def test_the_best_beliefs_card_says_what_each_number_is(self):
         card = self.card('Highest belief scores')

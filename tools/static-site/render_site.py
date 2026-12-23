@@ -36,6 +36,7 @@ import views as VW
 import market as MARKET
 import exchanges as EXCH
 import wars as WARS, site_api as API
+import ads as ADS
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -66,7 +67,8 @@ KINDNAME = {'belief': 'Belief', 'claim': 'Claim', 'linkage': 'Linkage', 'importa
 # kind of page; a kind with no such topic yet opens the guide's account of the page. The reasons for a design are
 # beliefs like any other, so a design that loses its argument shows it in its Score.
 FOUNDATIONS = 'idea-stock-exchange-foundations'
-FOUNDATION = {'interest': 'interests-not-positions', 'driver': 'interests-not-positions', 'group': 'interests-not-positions'}
+FOUNDATION = {'interest': 'interests-not-positions', 'driver': 'interests-not-positions', 'group': 'interests-not-positions',
+              'belief': 'one-scored-page-per-belief', 'claim': 'one-scored-page-per-belief'}
 KIND_GUIDE = {'belief': '', 'claim': '', 'media': '#work-page', 'group': '#group-page'}
 
 
@@ -3738,17 +3740,40 @@ def short_beliefs(c):
     argued to a belief score above zero, shortest wording first and the better argued first among equals. Short
     is the order; strong is the bar, so a three-word belief nobody has argued for never makes the list."""
     bs = best_beliefs(c)
-    strong = [b for b in bs[:max(3, len(bs) // 4)] if c.stats(b)['belief'] > 0]
+    strong = [b for b in bs[:max(3, len(bs) // 4)] if c.stats(b)['belief'] > 0 and ahead(c, b)]
     at = {b: i for i, b in enumerate(strong)}
     return sorted(strong, key=lambda b: (words(c, b), at[b]))
 
+# A list that calls its pages strong shows only pages that are ahead on their own numbers (the owner, December 2026,
+# of a reason with a Score of -0.25 listed first under "Short reasons that carry weight": "We can't have stupid
+# arguments on the front of the page", and "The wording makes it sound like it is a strong belief"). That list took
+# every claim many pages lean on and left out whether the claim held up, so where a claim sat in the tables stood in
+# for how well it was argued. Whether an argument is weak is never typed in by anyone: it is read from the argument's
+# own page, where a reason against it lowers its Score.
+def ahead(c, pid):
+    """More is filed for a belief or claim than against it, by both numbers its page shows: a Score above zero and a
+    truth score of 0.50 or more."""
+    v = score_value(c, pid)
+    return v is not None and v > 0 and c.truth(pid) >= 0.5
+
+def argued_down(c, pid):
+    """A claim with more filed against it than for it: a Score below zero. The home page lists none, on any card."""
+    return c.kind(pid) == 'claim' and score_value(c, pid) < 0
+
+def is_reason(c, pid):
+    """A claim some page lists as a reason to agree or disagree, beneath a belief."""
+    return (c.kind(pid) == 'claim' and bool(c.rank.beliefs_reached(pid))
+            and any(sec == 'argument' and col == 'claim_id' for _, sec, col in c.uses.get(pid, ())))
+
 def short_reasons(c):
-    """The shortest reasons among the important ones: claims beneath a belief that at least as much of the site
-    rests on as on the average page, shortest wording first and the most relied on first among equals."""
-    avg = 1 / len(c.specs)
-    rows = [r['page'] for r in c.rank.top(len(c.specs)) if c.kind(r['page']) == 'claim' and c.rank.of(r['page']) >= avg]
-    at = {p: i for i, p in enumerate(rows)}
-    return sorted(rows, key=lambda p: (words(c, p), at[p]))
+    """The shortest reasons among the strong ones: reasons beneath a belief that are ahead on their own pages (ahead),
+    the top quarter of those by Score, shortest wording first and the higher Score first among equals. Short is the
+    order and strength is the bar, as for short_beliefs. How much of the site rests on a reason is not part of the
+    bar: a reason can sit under many pages and be losing its own argument."""
+    up = sorted((p for p in c.specs if is_reason(c, p) and ahead(c, p)), key=lambda p: (-score_value(c, p), c.standalone(p)))
+    strong = up[:max(3, len(up) // 4)]
+    at = {p: i for i, p in enumerate(strong)}
+    return sorted(strong, key=lambda p: (words(c, p), at[p]))
 
 SHORT_SHOWN = 50
 
@@ -3763,18 +3788,20 @@ def short_table(c, rows, head, value):
 def render_short(c, title):
     o = [root_head('Short and strong', [('Home', 'index.html'), ('Short and strong', '')], main_class='index')]
     o.append('<p class="kind">Idea Stock Exchange</p><h1>Short and strong</h1>')
-    o.append(deck('Claims you can read in one breath that hold up, or that a lot rests on.', 'About these lists'))
+    o.append(deck('Beliefs and reasons you can read in one breath that hold up on their own pages.', 'About these lists'))
     bs, rs = short_beliefs(c), short_reasons(c)
     o.append(H_section_plain(EXPLAIN_BY['short'][0], anchor='beliefs')
              + short_table(c, bs[:SHORT_SHOWN], 'Belief score', lambda p: sf(c.stats(p)['belief'])) + '</section>')
     o.append(H_section_plain(EXPLAIN_BY['shortreasons'][0], anchor='reasons')
-             + short_table(c, rs[:SHORT_SHOWN], 'Relied on', lambda p: times_avg(c, c.rank.of(p))) + '</section>')
+             + short_table(c, rs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p)) + '</section>')
     o.append(about_foot([
         (EXPLAIN_BY['short'][0], esc(EXPLAIN_BY['short'][1]) + ' <a href="lists.html#short">How they are picked</a>.'),
         (EXPLAIN_BY['shortreasons'][0], esc(EXPLAIN_BY['shortreasons'][1]) + ' <a href="lists.html#shortreasons">How they are picked</a>.'),
-        ('The order, and the bar', 'Each list is ordered by how few words the claim takes. Only claims that clear a bar for strength or importance are on it at all.'),
-        ('Relied on', 'How much of the site rests on a reason, against the average page: 3&times; means three times as much. '
-                      '<a href="method.html#reasonrank">The rule</a>.')], heading='About these lists'))
+        ('The order, and the bar', 'Each list is ordered by how few words the claim takes. Only a claim with more filed for it than against it, '
+                                   'and in the top quarter for strength, is on it at all.'),
+        ('Score', 'Everything filed for a claim less everything filed against it, as its own page counts it. One more good reason '
+                  'against a claim lowers its Score, and a claim at zero or below leaves these lists. <a href="method.html#score">The rule</a>.')],
+        heading='About these lists'))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -3786,14 +3813,14 @@ EXPLAIN = [
      'method.html#formula'),
     ('short', 'Short and strong beliefs',
      'Beliefs you can read in one breath that are also among the best argued on the site.',
-     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears.',
+     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score of 0.50 or more. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
      'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that hold up. It is also the quickest way in for a reader with five minutes.',
      None),
-    ('shortreasons', 'Short reasons that carry weight',
-     'Reasons you can read in one breath that a lot of the site rests on.',
-     'Take every reason, finding or assumption beneath a belief whose Relied on share is at least that of the average page. Order those by how many words the claim takes on its own page, fewest first; among claims of the same length, the more relied on comes first. Whether the claim is true is left out of the bar, as it is for Most relied on, so the truth score is shown beside it instead.',
-     'Because a short claim that many beliefs depend on is the one most worth checking: it is easy to state, easy to repeat, and settling it moves everything above it.',
-     'method.html#reasonrank'),
+    ('shortreasons', 'Short and strong reasons',
+     'Reasons you can read in one breath that hold up on their own pages.',
+     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score of 0.50 or more. Of those, keep the top quarter by Score. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
+     'Because a short reason that holds up is the one worth repeating, and a reason that is losing on its own page should never be offered as a strong one. Nobody decides by hand which reasons are weak. A reason is here only while its own page says it is ahead, so the way to take a bad reason off this list is to post a good reason against it.',
+     'method.html#score'),
     ('argued', 'Most argued over',
      'Beliefs with the most reasons for and against, counted at every level beneath them.',
      'Every reason under the belief is counted, then every reason under each of those, and so on down, each once. A reason that appears in two places beneath the same belief is counted once.',
@@ -3806,7 +3833,7 @@ EXPLAIN = [
      'method.html#dispute'),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
-     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
+     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim with a Score below zero, which means more is filed against it than for it, is not shown there either, on any card. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
      'Because the home page should show pages a visitor can get into, not a bare sentence. Engagement measures attention and never worth: a page with a hundred weak reasons beneath it has a high Engagement score and can have a low truth score, and no score reads it.',
      None),
     ('relied', 'Most relied on',
@@ -4127,7 +4154,9 @@ def faq(c):
         ('Can I check the numbers myself?',
          'Yes. The tables behind every page are free to download, and every page names the revision it was built from. '
          '<a href="method.html#data">The tables behind every page</a>.'),
-    ]
+    ] + ([('Does advertising change a score?',
+           'No. An advertiser buys space beside a page and nothing else: no advertisement moves a score, the order of a list or what a '
+           f'page says. <a href="privacy.html#ads">{PRIVACY_TITLE}</a>.')] if ADS.on(ads_of(c)) else [])
 
 def site_map(c):
     """Where everything is: every page at the top level of the site, in the groups a reader would look under."""
@@ -4144,7 +4173,8 @@ def site_map(c):
                          ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
-                          ('api.html', API_TITLE)]),
+                          ('api.html', API_TITLE), ('privacy.html', PRIVACY_TITLE)]
+                         + ([(f't/{c.topic_href(FOUNDATIONS)}', c.topics[FOUNDATIONS]['name'])] if FOUNDATIONS in c.topics else [])),
     ]
     return ''.join(f'<h3>{esc(g)}</h3><ul class="links">' + ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links) + '</ul>'
                    for g, links in groups)
@@ -4211,6 +4241,49 @@ def render_about(c, title):
     return ''.join(o)
 
 
+PRIVACY_TITLE = 'Privacy and advertising'
+
+def ads_of(c):
+    """The advertising this build runs (ads.py), read once. Nothing that scores a page reads it."""
+    if '_ads' not in c.__dict__: c._ads = ADS.read()
+    return c._ads
+
+def render_privacy(c, title):
+    """What a visit to the site tells anyone, and how advertising is kept apart from the pages: the same short notes
+    whatever is running, with the advertising note saying what runs today. An ad network asks for this page before it
+    approves a site, and each advertisement links to its last note."""
+    cfg = ads_of(c)
+    o = [root_head(PRIVACY_TITLE, [('Home', 'index.html'), (PRIVACY_TITLE, '')], main_class='index')]
+    o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{PRIVACY_TITLE}</h1>')
+    o.append(deck('What a visit to this site tells anyone, and what an advertiser gets.', ''))
+    if cfg['client']:
+        runs = ('Advertising here is served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on '
+                'your earlier visits to this site and to other sites. Google&rsquo;s advertising cookies let it and its partners serve ads '
+                'to you based on those visits. You can turn personalized advertising off in '
+                '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
+                '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.')
+    elif cfg['sponsors']:
+        runs = ('Advertising here is sold directly to the advertiser named under each advertisement. It is plain words and one link, '
+                'with no cookie and no tracking from this site.')
+    else:
+        runs = 'No advertising runs on this site today.'
+    o.append('<section>' + notes([
+        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.'),
+        ('Who serves the files', 'GitHub Pages serves every page and keeps its own server logs, under '
+                                 '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
+                                 'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
+        ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
+                        'your account name on it, and stays in the site&rsquo;s public history.'),
+        ('What runs today', runs, 'ads'),
+        ('What an advertiser gets', 'Space beside a page, under the word Advertisement, and nothing else. No advertisement moves a score, '
+                                    'the order of a list or what a page says, and none sits inside a table or between two reasons. '
+                                    '<a href="method.html#score">How a score is worked out</a>.'),
+        ('Where it is shown', 'One advertisement to a page: beside the page on a screen wide enough to hold both without narrowing the page, '
+                              'and at the foot of the page on a smaller one.')]) + '</section>')
+    o.append(stamp(c) + FOOT)
+    return ''.join(o)
+
+
 def render_reading(c, title):
     """How to read a belief page (reading.py): every explanation the belief page links to from its section headings."""
     return GUIDE.render(c, root_head, lambda c: stamp(c) + FOOT, MIN_VOTERS)
@@ -4232,22 +4305,23 @@ def render_index(c, title):
     # it that a card had shown because many beliefs rest on it). Each card keeps its own order and takes the first
     # pages of it that clear the bar in engagement.py; a card none of whose pages clears it is left off, and the full
     # list it links stays whole.
+    # A claim with more filed against it than for it is on no card, whatever the card ranks by (argued_down).
     def add(rows, make):
-        rows = engaged(c, rows)[:TOP]
+        rows = [p for p in engaged(c, rows) if not argued_down(c, p)][:TOP]
         if rows: cards.append(make(rows))
 
     shorts = short_beliefs(c)
     add(shorts, lambda rows: card('Short and strong beliefs', 'Readable in one breath and among the best argued here. Fewest words first; only beliefs from '
-                  'the top quarter of the best-beliefs list, argued above zero, qualify.',
+                  'the top quarter of the best-beliefs list, with more filed for them than against them, qualify.',
                   mini(c, rows, 'Words', lambda p: str(words(c, p)), 'short', what='Belief',
-                       note=lambda p: f'belief score {sf(c.stats(p)["belief"])}, truth score {f2(c.truth(p))}'),
+                       note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
                   see_all('short.html', len(shorts), 'short and strong beliefs'), 'short'))
     shortr = short_reasons(c)
-    add(shortr, lambda rows: card('Short reasons that carry weight', 'Readable in one breath, and at least as much of the site rests on each as on the average '
-                      'page. Fewest words first.',
-                      mini(c, rows, 'Words', lambda p: str(words(c, p)), 'shortreasons',
-                           note=lambda p: f'relied on {times_avg(c, c.rank.of(p))} the average page, truth score {f2(c.truth(p))}'),
-                      see_all('short.html#reasons', len(shortr), 'short reasons that carry weight'), 'shortreasons'))
+    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it. Fewest words first; only '
+                      'reasons from the top quarter by Score qualify.',
+                      mini(c, rows, 'Words', lambda p: str(words(c, p)), 'shortreasons', what='Reason',
+                           note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
+                      see_all('short.html#reasons', len(shortr), 'short and strong reasons'), 'shortreasons'))
     search_at = len(cards)
     cards.append(card('Search', '', SEARCH))
     # one belief is several questions, and each has a list built for it: the same beliefs every time, different columns.
@@ -4342,9 +4416,12 @@ def render_index(c, title):
     o.append(f'<p class="lede" id="about">Each belief gets one page, with every reason for it and against it and the evidence under each '
              f'reason. Only a better argument or better evidence moves a score. {brief} <a href="about.html">More &rarr;</a></p>')
     o.append('<p class="facts">A page is listed above only when its <a href="lists.html#engagement">Engagement</a> score is in the top '
-             f'quarter of pages of its kind and at least {HOME_FLOOR}. Every page is in the full lists. What is left to build is in '
+             f'quarter of pages of its kind and at least {HOME_FLOOR}, and a claim only while its Score is not below zero. Every page is in '
+             'the full lists. What is left to build is in '
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
-    o.append('<p class="under"><a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
+    # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
+    meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
+    o.append(f'<p class="under">{meta}<a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a></p>')
     o.append(stamp(c))
     o.append(contribute_script(''))
@@ -8203,7 +8280,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks)):
+                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
@@ -8235,7 +8312,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     for tkey in c.topics: _write(os.path.join(outdir, 't', tkey + '.txt'), OP.print_page(tables, tkey, 1, 'words', now))
     with open(os.path.join(outdir, 'method.html'), 'w') as fh:
         fh.write(blurbs_below(ths(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, help_line()))))
-    _write(os.path.join(outdir, 'ise.css'), CSS)
+    _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS)
     _write(os.path.join(outdir, '.nojekyll'), '')
     # taking part: the duplicate check on the page reads every claim in the FULL tables, drafts included,
     # and the script that runs it is copied beside the pages
@@ -8293,6 +8370,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conformance', name)
         if os.path.exists(src):
             with open(src, encoding='utf-8') as fh: _write(os.path.join(outdir, 'data', 'conformance_' + name), fh.read())
+    # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
+    ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
     # an id on that page. A link whose part is missing still opens the page, at its top, so nothing else shows it.
     files = set(os.listdir(os.path.join(outdir, 'p')))

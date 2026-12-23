@@ -3,6 +3,90 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-23: the front page, advertising, and the site's own case (branch `claude/admiring-bardeen-o0syrg`)
+
+**What the owner asked for (his words).** Of `p/forced-divestiture-imposes-real.html`, first on the home page under
+"Short reasons that carry weight": "We can't have stupid arguments on the front of the page", "The wording makes it sound
+like it is a strong belief". "Please word on having add sense or other advertising on the side of the page." "Please
+develop the meta page for the strength of arguments related to this forum and how it could and should be used." And the
+aim behind all three: "I want hundreds or thousands of contributors. I want to start a new political party that promises
+to tie the strength of conclusions to the strength of the evidence with this approach. I want to make money with adds on
+the side of the page."
+
+**The front page.** The card ranked reasons by how many pages lean on them and left truth out of its bar on purpose. Seven
+reasons cleared the engagement bar, the first two with a Score below zero; the one he named had one reason for it and two
+sourced reasons against it (Score -0.25, truth 0.50). Now no home page card lists a claim whose Score is below zero, the
+card is Short and strong reasons, and both short cards require a Score above zero and a truth score of 0.50 or more and
+show the Score. Of 2,167 reasons beneath a belief, 661 are ahead, 87 behind and 1,417 at zero; the card takes the top
+quarter of the 661 by Score. Nothing was deleted and the claim's page is unchanged. One of the three reasons now shown
+("The best-identified studies of actual returns find congressional portfolios underperform the market") also cuts against
+the stock ban; it is there because it is ahead on its own page. The rule follows Scores and nobody's taste, and CLAUDE.md
+says so.
+
+Seen and not changed: the home cards Highest belief scores and Best beliefs still show the older "belief score" and not
+the Score a page leads with (the stock ban reads +0.79 on the card and +2.16 on its page). That is the task line "Show
+and rank by Score".
+
+**Advertising.** Built and off. `ads.py` adds one labelled advertisement to each finished page, in the right margin on a
+screen 1400 pixels or wider and at the foot below that, from `ads.csv`, which ships empty. `privacy.html` is new and says
+what the site records. What was found and has not been settled, because only the owner can:
+
+- An ad network reads `ads.txt` at the top of a web address. This site is a folder of `myklob.github.io`, whose top
+  belongs to another repository, so the site needs an address of its own before AdSense can verify it. Reports from site
+  owners (not a Google statement) say applications from `github.io` addresses without a custom domain do not reach review.
+- GitHub's terms do not ban advertising on Pages but say Pages is not meant as free hosting for a business; display
+  advertising is not addressed either way.
+- Visitors in the EEA and the UK must be asked for consent before a personalised ad loads; AdSense's own consent message
+  (Privacy and messaging) does that and has to be turned on in the AdSense account.
+- A sponsor's line needs none of the above and can run today.
+- His earlier writing argues against ranking for revenue (`docs/wiki/Pros-and-Cons-on-the-Same-Page.md`: "Can't buy
+  rankings (no ad revenue motive)"; `src/app/faq/page.tsx`: "Google ranks for profit"). `docs/COMPETITIVE_STRATEGY.md`
+  says "Never: ads, sponsored content, or manipulated scores" and `docs/MONETIZATION.md` plans an ad-supported free tier;
+  who wrote those two is not confirmed. No statement by him in favour of advertising was found before this request. His
+  words against are filed as reasons to disagree on the advertising belief's page, and no scorer can read the
+  advertising (`test_ads.py`).
+
+**The site's own case.** Idea Stock Exchange foundations has two new sub-topics and six new beliefs, each with reasons
+both ways, measures, and (all but one) predictions, a cost, a benefit, two interests and sourced findings:
+
+- One scored page per belief: a contested question is argued better on one scored page than in threads; the strength of
+  a conclusion should be scored in proportion to the strength of the evidence; a forum that scores arguments should list
+  on its front page only arguments with more filed for them than against them (a draft, no finding).
+- Uses of the Idea Stock Exchange: a political party should tie each platform position to the strength of the evidence;
+  a new party that promises to can win seats in United States elections; the site should be paid for by advertising.
+
+The Belief and Claim labels over a title now open the first sub-topic, and the home page links the foundations topic.
+Scores when filed: one scored page +1.08; strength in proportion to evidence -0.38; the front page rule -0.25; a party
+should tie positions to evidence -0.63; a new party can win seats -0.87; paid for by advertising -1.15. Five are below
+zero. Every reason on them is unargued, so each counts a quarter of a point and the side with more reasons leads by
+count; the party belief has five sourced findings for it and four against, and the findings against are the stronger
+records. Nobody but this session has read any of it.
+
+**His sources for the reasons** (quoted or adapted; the second-reader task in `tasks.csv` points here):
+`docs/wiki/Pros-and-Cons-on-the-Same-Page.md`, `One-Page-per-Debate-Topic.md`, `The-Redundancy-Problem.md`,
+`Electronic-Democracy.md` (the five aims of a party), `Automated-Conflict-Resolution-Platform.md`, `Taking-Part.md` and
+`Home.md`; `src/app/faq/page.tsx` (his answers on gaming, false precision, who decides, values); his older page
+`_archive/legacy-root/index.html` ("How the Idea Stock Exchange Works"); and the auditor's transcriptions of his PBworks
+pages under `docs/audit-2026-11/pbworks/export/b8-vision-essays/`: `03-we-finish-the-work-of-enlightenment-...` (his own
+belief page with reasons both ways, which also asks for "Meta-Scoring the System Itself") and
+`01-use-data-to-drive-collaborative-and-effective-solutions.txt`. Nothing in his words was found on journalists or
+schools using the site, on the maintainer's own bias, or on how a party would work beyond those five aims, so no reason
+was written for him on those.
+
+**How the findings were checked.** One reader with web access confirmed each of the 16 sentences against its source (9
+as written, 5 reworded to what the source says: Gallup's 2025 figures, the November 2024 House elections, the Wikimedia
+figures, the Nature comparison, and "won re-election" for the two independent senators; the two state-legislature counts
+were read off the NCSL table by the reader and again by this session). That is one pass, not the three-stage run in
+`factcheck/`, so none of them is in `factcheck/judged.json`, and the next fact-check wave will hand them out. The
+replication finding is filed against two beliefs with one objection on each linkage page (it is a reason to weigh a
+finding by its replications, which is what both beliefs ask for), so it counts half there. The reasons are unargued and nobody but this
+session has read them: that is the last line of `tasks.csv`.
+
+**Learned.** The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
+keys up after filing. It stamps `added_by: anonymous`; a session's own rows carry no author, so strip the stamp.
+`Evidence type:` in an outline is a request to the maintainer and sets nothing; set `etype` in `pages.csv` afterwards.
+`tasks.csv` has Windows line endings; write it back with them or every line shows as changed.
+
 ## Finished at the owner's request (2026-12-22): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
 
 **Where it stands.** All 32 group pages are published, and every one has had the same checks: sourced research, a
