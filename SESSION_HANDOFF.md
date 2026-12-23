@@ -59,8 +59,8 @@ The Belief and Claim labels over a title now open the first sub-topic, and the h
 Scores when filed: one scored page +1.08; strength in proportion to evidence -0.38; the front page rule -0.25; a party
 should tie positions to evidence -0.63; a new party can win seats -0.87; paid for by advertising -1.15. Five are below
 zero. Every reason on them is unargued, so each counts a quarter of a point and the side with more reasons leads by
-count; the party belief has five sourced findings for it and four against, and the findings against are the stronger
-records. Nobody but this session has read any of it.
+count; the party belief has five sourced findings for it and four against, which weigh 3.49 and 3.61, and it trails
+because eight reasons are listed against it and five for it. Nobody but this session has read any of it.
 
 **His sources for the reasons** (quoted or adapted; the second-reader task in `tasks.csv` points here):
 `docs/wiki/Pros-and-Cons-on-the-Same-Page.md`, `One-Page-per-Debate-Topic.md`, `The-Redundancy-Problem.md`,
