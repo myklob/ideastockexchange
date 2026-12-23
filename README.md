@@ -71,6 +71,8 @@ The methodology is being applied to real debates on Kialo:
 - [Should arguments be debated in separate pro/con sections for Truth, Relevance, and Importance?](https://www.kialo.com/should-arguments-be-debated-in-separate-procon-sections-for-logical-validity-verification-importance-and-relevance-65463): adoption of the three-dimension scoring on Kialo
 - [Should politicians publicly rank the top ten pros and cons for each vote?](https://www.kialo.com/should-we-require-politicians-to-publicly-rank-the-top-10-procon-arguments-for-each-of-their-votes-60142): show-your-work transparency for elected officials
 
+Other attempts to map and score arguments, the book and talks this project took ideas from, and its own earlier attempts are listed on one page: [Similar efforts and inspirations](https://myklob.github.io/ideastockexchange/beliefs/similar.html).
+
 ## The Code
 
 The published site is built by `tools/static-site/` (Python, no server); see its README. The rest of this repository is a [Next.js](https://nextjs.org) application, not published:

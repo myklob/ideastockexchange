@@ -893,6 +893,24 @@ uniqueness) or a labelled constant when no such page exists yet.
   linkage as a ratio of counts). All three share the zoning argument tree as
   their example set; they must produce identical numbers on it.
 
+### Similar efforts and inspirations (`similar.csv`, `similar.html`)
+
+The owner, December 2026: "a public page of all the similar efforts and inspirations including the book David's Sling",
+then six addresses (five videos and playlists, one LinkedIn event), some of them his own earlier attempts: "These are all
+sort of cringe but need to be listed", and "Can you make sure you link to all of those?", then a podcast episode on Spotify
+and one more video the same way. `similar.csv`, beside the builder, is the list: `part` (inspiration, earlier, talk,
+effort, community), `name`, `by`, `year`, `address`, `what`. `render_similar`
+shows each part that has a line, in the file's order, the name as a link that leaves the site and, on the line under it,
+who made it, the year and at most one sentence. `read_similar` stops the build on a line that cannot be shown (an address
+that is not https, two sentences, a part the page does not have). The page is linked from the line under the home page's
+cards, from the site map and from the README. **Never take one of the owner's own links off it**
+(`test_similar.ASKED_FOR`). A listing goes in only with an address that answered on the day it was added: three tools in
+the Collaborative Reasoning Tech community's table whose sites no longer answer are left to that table, which is listed.
+The years of the owner's three videos and his playlist come from his "N years ago" and not from YouTube, which turned the
+page reads away, so each may be a year off; the last video he sent has no year for the same reason; the LinkedIn event
+has no title because LinkedIn shows it only to a reader who is signed in. Being listed says nothing for or against a project. The case for or against working the way another tool
+does is argued as beliefs under the foundations topic, never as sentences on this page.
+
 ## Remaining development tasks
 
 `tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`

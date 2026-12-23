@@ -3,6 +3,27 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-23: similar efforts and inspirations (branch `claude/awesome-feynman-krt9a9`)
+
+**What the owner asked for (his words).** "Can you create a public page of all the similar efforts and inspirations
+including the book David's Sling", an explanation of redundancy (a TruthMapping.com video), three of his own videos, his
+playlist and a LinkedIn event from 2022: "These are all sort of cringe but need to be listed... Can you make sure you link
+to all of those?"
+
+**What was built.** `similar.html`, from `tools/static-site/similar.csv` (`read_similar`, `render_similar`,
+`test_similar.py`): Inspirations, Earlier attempts at the Idea Stock Exchange, Talks and interviews, Similar efforts,
+Communities. A Spotify episode and one more video the owner sent while the page was being built are on it too. Linked from
+the home page, the site map and the README. See CLAUDE.md, "Similar efforts and inspirations".
+
+**What is not known.** The exact dates of the owner's videos (YouTube refused the reads; the years are from his "N years
+ago"), the LinkedIn event's title (sign-in wall), and whether YouTube's playlist title, which it gives as "Reason Ranks:
+The Idea Stock Exchange Podcas", is cut off there or typed that way; the page says Podcast.
+
+**Still in progress in the same session, not in this change.** The owner also asked, earlier the same day, for the site to
+explain its overlap with the Collaborative Reasoning Tech community (Joel Keyser's email) and for all his Kialo arguments
+to be brought onto the site. His 54 public Kialo debates are fetched and a two-reader editing run is written; a usage
+limit stopped the trial run before its second readers finished. That work follows in its own change.
+
 ## 2026-12-23: the front page, advertising, and the site's own case (branch `claude/admiring-bardeen-o0syrg`)
 
 **What the owner asked for (his words).** Of `p/forced-divestiture-imposes-real.html`, first on the home page under
