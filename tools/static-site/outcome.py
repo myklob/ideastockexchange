@@ -15,6 +15,11 @@ counted first, and evidence that only predicted the answer adds nothing to the p
     a record of what happened weighs   max(0, 2 x Truth - 1) x Linkage, read from the finding's own page and its
                                        row on the prediction's page: a news report starts at 0.30 and an official
                                        record at 0.90, lower once argued down, higher once corroborated
+    Linkage                            the one the page shows on that line and a Score multiplies by
+                                       (Corpus.link_shown): being listed counts as one reason nobody has argued
+                                       yet, and every reason filed on the linkage page counts beside it from the
+                                       day it is posted, so a link nobody has questioned reads 1 and one
+                                       unanswered objection halves it
     a prediction happened, did not     the strongest record each way on its page
     toward the belief                  the strongest, over the page's predictions, of Linkage x happened for a
                                        prediction that follows if the belief is true, and Linkage x did not for
@@ -42,9 +47,13 @@ the other way: a report that was wrong does not show the opposite happened.
 
 Two limits a reader should know, both stated on the method page. A prediction's Linkage is the only guard against
 affirming the consequent: a prediction that follows from the belief and came true is counted as if nothing else
-could have produced it until its linkage page is argued down, an unargued row reads 1, and under the truth score's
-rule a linkage page moves slowly. And one Linkage discounts both directions, what the prediction's coming true
-shows and what its failing shows, because the linkage page is the only place either is argued.
+could have produced it until somebody files a reason against the link on its linkage page. Until December 2026
+this read the linkage page's truth score, which waits for a reason to be argued before it counts; whether one claim
+bears on another is a point of logic with no finding to cite, so no objection could lower what a result settled,
+and the line on the belief's page showed one Linkage while the result was weighed by another. A signpost (a rate
+rise as a test of where rates will be a year later) then settled as much as the belief's own outcome. And one
+Linkage discounts both directions, what the prediction's coming true shows and what its failing shows, because the
+linkage page is the only place either is argued.
 
 A belief's Score counts it first: the part of the question what happened settles, and the count of every reason
 (tally.py) for the part it leaves open, worked out where the page prints it: rest x (weight for - weight against)
@@ -58,7 +67,6 @@ Score of the page that lists it. The predictions tracker reads only whether a re
 
 from score_reference import is_page
 
-DEFLINK = 1.0
 OUTCOME_TAGS = ('test.came-true', 'test.came-false')
 
 
@@ -66,7 +74,7 @@ def finding_weight(c, d):
     """How far one record on a prediction's page settles what happened, in 0 to 1."""
     cid = d.get('id')
     if not is_page(cid) or cid not in c.specs: return 0.0
-    return max(0.0, 2.0 * c.truth(cid) - 1.0) * c.pg(d.get('link'), DEFLINK)
+    return max(0.0, 2.0 * c.truth(cid) - 1.0) * c.link_shown(d.get('link'))
 
 
 def records(c, pid):
@@ -110,7 +118,7 @@ def reading(c, pid):
             if not is_page(p) or p not in c.specs: continue
             s = settled(c, p)
             if s is None: continue
-            link = c.pg(d.get('link'), DEFLINK)
+            link = float(c.link_shown(d.get('link')))
             toward, against = (s['happened'], s['did_not']) if side > 0 else (s['did_not'], s['happened'])
             rows.append(dict(page=p, side=side, link=link, argued=argued(c, d.get('link')), toward=link * toward,
                              against=link * against, settles=link * (toward - against) + 0.0, **s))

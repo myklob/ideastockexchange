@@ -266,7 +266,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                  'predicted has been observed, the observation is counted first, and evidence that only predicted the answer adds nothing '
                  'to the part it settles.',
                  a='outcome'))
-    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page</p>')
+    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page and its line on the prediction&rsquo;s page</p>')
     o.append('<p class="form"><span class="lab">Toward the belief</span> the strongest of Linkage × happened (a prediction that follows if it is true) and Linkage × did not (one that follows if it is false)</p>')
     o.append('<p class="form"><span class="lab">Against the belief</span> the same with the two cases swapped</p>')
     o.append('<p class="form"><span class="lab">Settled</span> toward − against, over all the page&rsquo;s predictions</p>')
@@ -283,8 +283,10 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="blurb">What this leaves out of the truth score&rsquo;s rule, for a record and for the prediction it settles, is '
              'confidence, importance and uniqueness. Two limits follow, and they are the reason it leads the Score '
              'and not the truth score a page passes up. A prediction&rsquo;s Linkage is the only guard against a familiar mistake: a prediction that follows from the '
-             'belief and came true is counted as if nothing else could have produced it, until its linkage page is argued down, and a row '
-             'nobody has argued reads the starting value in full. Each page says when that is the case. And one Linkage discounts both what '
+             'belief and came true is counted as if nothing else could have produced it, until somebody files a reason against the link on '
+             'its linkage page. The Linkage is the one the belief&rsquo;s page shows on the prediction&rsquo;s line '
+             '(<a href="#linkage-counted">counted</a> with every reason filed on the linkage page), so one objection nobody has answered '
+             'halves what the result settles, and a link nobody has questioned is counted in full. Each page says when that is the case. And one Linkage discounts both what '
              'a prediction&rsquo;s coming true shows and what its failing shows, because the linkage page is the only place either is argued. '
              f'No other number on the site reads it. Today {count_words(weighing)} belief{"" if weighing == 1 else "s"} '
              f'{"has" if weighing == 1 else "have"} a recorded outcome that weighs anything, and {"its" if weighing == 1 else "their"} '

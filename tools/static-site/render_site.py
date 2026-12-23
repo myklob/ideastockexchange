@@ -1111,6 +1111,8 @@ def render_belief(c, pid):
             if not r0['argued']:
                 body += (' How far that prediction tells the two sides apart has not been argued on its linkage page, so it is '
                          'counted in full.')
+            elif not (oc['toward'] > 0 and oc['against'] > 0):
+                body += f' What is recorded weighs {f2(record_weight(r0, way))}, and the prediction’s Linkage to this belief is {f2(r0["link"])}.'
             read.append(('Truth score, counting what has happened first', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
     tp = VW.truth_parts(c, pid, K)
     if tp['argued'] or tp['verified'] or cap: read.append(('The two parts of the truth score',
@@ -2392,6 +2394,11 @@ def settled_outcome(s):
     oc = s.get('outcome')
     return oc if oc and oc['up'] + oc['down'] > 0 else None
 
+def record_weight(r, way):
+    """What is recorded on a settled prediction's own page weighs, toward the belief or against it, before the
+    prediction's Linkage to the belief is counted (r is one row of outcome.reading)."""
+    return r['happened'] if (r['side'] > 0) == (way == 'toward') else r['did_not']
+
 def outcome_step(H, c, pid):
     """The Score's working once something the belief predicted has been observed: how much of the question what is
     recorded settles, which way, and the net of the reasons for the rest. '' when nothing recorded settles anything."""
@@ -2400,12 +2407,15 @@ def outcome_step(H, c, pid):
     t = s['tally']
     way = 'toward' if oc['up'] > 0 else 'against'
     part = oc['up'] + oc['down']
+    by = ''
     if oc['toward'] > 0 and oc['against'] > 0:
         what = f'the records of what happened point both ways and leave {f2(part)} of the question settled'
     else:
         r0, _ = OUTCOME.lead(c, oc, way)
         what = f'what is recorded on {H.a(r0["page"], strip_period(c.standalone(r0["page"])))} settles {f2(part)} of the question'
-    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief. That part of '
+        # a link somebody has questioned: show the two numbers the settled part is the product of
+        if r0['argued']: by = f' ({f2(record_weight(r0, way))} on record × Linkage {f2(r0["link"])})'
+    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief{by}. That part of '
             f'everything filed, {f2(part)} × {f2(t["gross"])}, goes to the side it came out on, and the reasons keep the other '
             f'{f2(oc["rest"])}: {f2(oc["rest"])} × {sf(t["net"])} {"+" if way == "toward" else "−"} {f2(part)} × {f2(t["gross"])} = {sf(s["score"])}.')
 

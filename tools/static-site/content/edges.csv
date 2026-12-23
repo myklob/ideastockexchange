@@ -9026,7 +9026,7 @@ federal-reserve-will-cut,evidence,disagree,september-2026-projections-median,,"B
 federal-reserve-will-cut,evidence,disagree,prices-federal-funds-futures,,"Investing.com, Fed Rate Monitor Tool (based on CME Group 30-Day Fed Fund futures), 2026",,,,,,,,,,,,,,
 federal-reserve-will-cut,evidence,disagree,federal-open-market-committee,,"Board of Governors of the Federal Reserve System, Federal Reserve issues FOMC statement (press release), September 16, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm | checked: 2026-11-14
 federal-reserve-will-cut,evidence,disagree,federal-reserve-officials-projected,,"Board of Governors of the Federal Reserve System, Summary of Economic Projections, September 16, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm | checked: 2026-11-14
-federal-reserve-will-cut,prediction,disagree,federal-reserve-will-raise,,,,,,,,,,,,,,,"By December 31, 2026; checked against the FOMC statements of October 28 and December 9, 2026.",
+federal-reserve-will-cut,prediction,disagree,federal-reserve-will-raise,,,pred-federal-reserve-will-federal-reserve,,,,,,,,,,,,"By December 31, 2026; checked against the FOMC statements of October 28 and December 9, 2026.",
 federal-reserve-will-cut,prediction,disagree,upper-bound-federal-funds,,,,,,,,,,,,,,,"By December 9, 2027; checked against the FOMC statement for the December 7-8, 2027 meeting.",
 federal-reserve-will-cut,falsify,disagree,core-pce-inflation-rises,,,,,,,,,,,,,,,,
 federal-reserve-will-cut,falsify,disagree,december-2026-summary-economic,,,,,,,,,,,,,,,,
@@ -9225,7 +9225,7 @@ u-s-unemployment-rate-3,evidence,disagree,september-2026-federal-reserve,,"Board
 u-s-unemployment-rate-3,evidence,disagree,professional-forecasters-surveyed-august,,"Federal Reserve Bank of Philadelphia, ""Third Quarter 2026 Survey of Professional Forecasters,"" 2026",,,,,,,,,,,,,,url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q3-2026 | checked: 2026-11-08
 u-s-unemployment-rate-3,evidence,disagree,since-1948-u-s,,"U.S. Bureau of Labor Statistics unemployment rate (UNRATE) and NBER recession dates (USREC), both via FRED, Federal Reserve Bank of St. Louis, computed for this page, 2026",,,,,,,,,,,,,,url: https://fred.stlouisfed.org/series/UNRATE | checked: 2026-11-08
 u-s-unemployment-rate-3,prediction,disagree,four-week-average-u,,,,,,,,,,,,,,,"By July 2, 2027; checked against the Labor Department's weekly claims report (FRED series ICSA).",
-u-s-unemployment-rate-3,prediction,disagree,federal-reserve-will-raise-2,,,,,,,,,,,,,,,"By June 30, 2027; checked against FOMC policy statements.",url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm | checked: 2026-11-08
+u-s-unemployment-rate-3,prediction,disagree,federal-reserve-will-raise-2,,,pred-federal-reserve-will-u-s,,,,,,,,,,,,"By June 30, 2027; checked against FOMC policy statements.",url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm | checked: 2026-11-08
 u-s-unemployment-rate-3,falsify,disagree,new-census-cbo-estimates,,,,,,,,,,,,,,,,
 u-s-unemployment-rate-3,falsify,disagree,u-s-hires-rate,,,,,,,,,,,,,,,,
 u-s-unemployment-rate-3,assumption,disagree,lower-immigration-has-lowered,,,,,,,,,,,,,,,,
@@ -17256,3 +17256,8 @@ disagreement-settled-working-interests,argument,disagree,naming-interests-group-
 disagreement-settled-working-interests,argument,disagree,two-groups-distrust-each,,,,,,,,,,,,,,,,
 argu-audiences-understand-difference-jokes-mock,argument,disagree,jokes-poke-stereotype-different-subject,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-22 | tag: link.different-subject
 argu-audiences-understand-difference-jokes-mock,argument,disagree,treating-jokes-mock-people-jokes,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-22 | tag: link.straw-man
+federal-reserve-will-raise,evidence,agree,federal-open-market-committee-raised,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23 | tag: test.came-true
+federal-reserve-will-raise-2,evidence,agree,federal-open-market-committee-raised,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23 | tag: test.came-true
+federal-reserve-will-raise-2,evidence,agree,federal-open-market-committee-s,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23
+pred-federal-reserve-will-federal-reserve,argument,disagree,federal-reserve-has-eight-meetings,,,,,,,,,,,,,,,,url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm | checked: 2026-12-23 | tag: link.not-diagnostic
+pred-federal-reserve-will-u-s,argument,disagree,federal-reserve-rate-rise-december,,,,,,,,,,,,,,,,tag: link.not-diagnostic

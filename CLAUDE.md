@@ -242,8 +242,12 @@ its words either: 8 percent of listed reasons share no word stem with their clai
 nothing but the site's commonest words, one was about a different subject (the owner's own example) and 35 were sound
 reasons in other words (a vaccine belief, "children who cannot be vaccinated"). A word rule for an objection that answers a
 stronger claim than the one stated (a hedge in the claim, an absolute in the objection) fired 16 times and was right on
-none. Whether a reason is on its claim's subject takes a reader. `outcome.py` still reads the linkage page's truth for a
-prediction; no prediction with a recorded outcome has a linkage page with reasons, so nothing differs yet.
+none. Whether a reason is on its claim's subject takes a reader. A recorded outcome is weighed by the same
+number (`outcome.py` reads `Corpus.link_shown` for the prediction's linkage to its belief and for the record's to its
+prediction), so one unanswered objection halves what a result settles. It had read the linkage page's truth, under which a
+signpost prediction (a rate rise as a test of where rates will be a year later) settled as much as the belief's own outcome
+and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
+ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
