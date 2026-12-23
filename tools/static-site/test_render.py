@@ -1138,13 +1138,19 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
         # strong is read from the page's own numbers, never from where a claim sits in the tables: the reasons list once
         # took every claim many pages lean on, and led with one whose Score was below zero
+        # each bar is held at the two decimals a page shows, so a reader can check it against the page
+        shown = RS.MARKET.shown
         for p in bs + rs:
-            self.assertGreater(RS.score_value(self.c, p), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
-            self.assertGreaterEqual(self.c.truth(p), 0.5)
-        ahead = [RS.score_value(self.c, p) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)]
-        self.assertLessEqual(len(rs), max(3, len(ahead) // 4))
-        self.assertGreaterEqual(min(RS.score_value(self.c, p) for p in rs), sorted(ahead, reverse=True)[len(rs) - 1] - 1e-9,
-                                'a reason outside the top quarter by Score is on the list')
+            self.assertGreater(shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
+            self.assertGreaterEqual(shown(self.c.truth(p)), 0.5)
+        for p in self.c.specs:
+            if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0 and f2(self.c.truth(p)) == '0.50':
+                self.assertTrue(RS.ahead(self.c, p), f'{self.c.standalone(p)!r} shows a Score above zero and a truth score of 0.50 and is held to be behind')
+        # the top quarter by Score, and the bar is that Score and not a count: a reason tied with the last one in is in
+        ahead = sorted((shown(RS.score_value(self.c, p)) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)), reverse=True)
+        bar = ahead[min(len(ahead), max(3, len(ahead) // 4)) - 1]
+        self.assertGreaterEqual(min(shown(RS.score_value(self.c, p)) for p in rs), bar, 'a reason outside the top quarter by Score is on the list')
+        self.assertEqual(len(rs), sum(1 for v in ahead if v >= bar), 'a reason whose page shows the Score of the last one in was left off the list')
         for rows in (bs, rs):
             n = [RS.words(self.c, p) for p in rows]
             self.assertEqual(n, sorted(n), 'not shortest first')
@@ -1177,6 +1183,51 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         down = [p for p in self.c.specs if RS.argued_down(self.c, p) and self.c.engaged.home(p)]
         self.assertTrue(down, 'no claim with a Score below zero clears the engagement bar, so nothing was there to leave out')
         self.assertIn('a claim only while its Score is not below zero', readable(self.h))
+
+    def test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order(self):
+        """The filter itself, and not the luck of an order. On the day the rule went in, the first three pages of every
+        card happened to be ahead, so the home page was the same with the filter taken out and no test could tell."""
+        import render_site as RS
+        c = self.c
+        down = [p for p in c.specs if RS.argued_down(c, p) and c.engaged.home(p)]
+        up = [p for p in c.specs if c.kind(p) == 'claim' and c.engaged.home(p) and not RS.argued_down(c, p)]
+        self.assertTrue(down and len(up) >= 3, 'the live tables hold nothing to try the filter on')
+        self.assertEqual(RS.home_rows(c, down[:5] + up[:5], 3), up[:3], 'a claim with a Score below zero was taken for a card')
+        # and on the page as built: hold the first reason of a card to be losing, and the card must drop it
+        name = '<span>Short and strong reasons</span>'
+        card = lambda h: h[h.find(name):h.find('</section>', h.find(name))]
+        victim = RS.home_rows(c, RS.short_reasons(c), 1)[0]
+        self.assertIn(f'href="p/{c.href(victim)}"', card(self.h))
+        real = RS.argued_down
+        RS.argued_down = lambda c, p: p == victim or real(c, p)
+        try: h = RS.render_index(c, 'Idea Stock Exchange')
+        finally: RS.argued_down = real
+        self.assertIn(name, h)
+        self.assertNotIn(f'href="p/{c.href(victim)}"', card(h), 'a card listed a page the rule holds to be losing its own argument')
+
+    def test_the_highest_belief_scores_card_lists_no_belief_that_is_behind_on_its_own_page(self):
+        """A belief's page leads with its Score, which counts every reason from the day it is posted; the card ranks by
+        the belief score, which waits for an argument. Twelve beliefs in the top quarter of that list had a Score below
+        zero when this was written, and the card says highest."""
+        import render_site as RS
+        c = self.c
+        card = lambda h: h[h.find('<span>Highest belief scores</span>'):h.find('</section>', h.find('<span>Highest belief scores</span>'))]
+        by_href = {c.href(p): p for p in c.specs}
+        listed = [by_href[h] for h in re.findall(r'href="p/([^"#]+)"', card(self.h)) if h in by_href]
+        self.assertTrue(listed, 'the card lists nothing, so the rule is untested')
+        for b in listed:
+            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(c, b)), 0, f'{c.standalone(b)!r} is under Highest belief scores with a Score below zero')
+        real = RS.behind
+        RS.behind = lambda c, p: p == listed[0] or real(c, p)
+        try: h = RS.render_index(c, 'Idea Stock Exchange')
+        finally: RS.behind = real
+        self.assertNotIn(f'href="p/{c.href(listed[0])}"', card(h), 'the card kept a belief its own page shows to be behind')
+        # a list that does not call its beliefs the highest keeps a belief that is behind: that is what contested means
+        ok = [b for b in RS.best_beliefs(c) if c.engaged.home(b)]
+        self.assertTrue(ok)
+        RS.behind = lambda c, p: p == ok[0] or real(c, p)
+        try: self.assertEqual(RS.home_rows(c, ok, 1), ok[:1])
+        finally: RS.behind = real
 
     def test_the_best_beliefs_card_says_what_each_number_is(self):
         card = self.card('Highest belief scores')

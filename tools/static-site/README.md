@@ -93,7 +93,7 @@ finding, and that needs a reason, not a fix to the test.
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
     A recorded outcome moves a belief's Score and      test_outcome  test_it_moves_the_score_of_a_belief_and_no_other_number_on_any_page
       no other number
-    An advertisement moves nothing                     test_ads      test_no_scorer_reads_the_advertising, test_the_module_reads_no_table_and_no_score
+    An advertisement moves nothing                     test_ads      test_nothing_but_the_page_builder_imports_the_advertising, test_the_module_imports_nothing_of_the_sites_and_opens_no_table
     The home page lists no claim with more filed       test_render   test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it
       against it than for it
     Every port gives the same numbers                  conformance.py, run in CI

@@ -77,7 +77,7 @@ The market is play money behind a firewall: scores go to it and nothing comes ba
 | [outline.html](https://myklob.github.io/ideastockexchange/beliefs/outline.html) | The Reason Outline: a plain-text post of any number of rows, `+` and `-` lines nested by two spaces | `render_outline()` |
 | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) | Every page in one table, beliefs first; also the no-script search | `render_all()` |
 | [contributors.html](https://myklob.github.io/ideastockexchange/beliefs/contributors.html) and `u/<login>.html` | See below | `render_contributors()`; `render_user()` |
-| [privacy.html](https://myklob.github.io/ideastockexchange/beliefs/privacy.html) | What the site records about a visitor (nothing of its own), who serves the files, and what advertising runs, read from `ads.csv`; the label on an advertisement links here | `render_privacy()`; `ads.py` |
+| [privacy.html](https://myklob.github.io/ideastockexchange/beliefs/privacy.html) | What the site records about a visitor (nothing of its own), who serves the files, and what advertising runs, read from `ads.csv`; a line at the foot of every page links here once advertising runs | `render_privacy()`; `ads.py` |
 
 ## Contributors
 

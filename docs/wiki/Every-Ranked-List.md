@@ -24,9 +24,9 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 ### Short and strong reasons
 
 - **Lives at:** [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons); home card; [lists.html#shortreasons](https://myklob.github.io/ideastockexchange/beliefs/lists.html#shortreasons).
-- **Rule:** every claim a page beneath a belief lists as a reason to agree or disagree (`is_reason()`), kept only while it is ahead on its own page: a Score above zero and a truth score of 0.50 or more (`ahead()`). Of those, the top quarter by Score (at least three), ordered by word count, fewest first, then by Score (`short_reasons()` in `render_site.py`). How much of the site rests on a reason is not part of the bar.
+- **Rule:** every claim a page beneath a belief lists as a reason to agree or disagree (`is_reason()`), kept only while it is ahead on its own page: a Score above zero and a truth score of 0.50 or more (`ahead()`), both compared at the two decimals a page shows. Of those, the top quarter by Score (at least three), with every reason whose page shows the same Score as the last one in, ordered by word count, fewest first, then by Score (`short_reasons()` in `render_site.py`). How much of the site rests on a reason is not part of the bar.
 - **History:** until December 2026 this list was "Short reasons that carry weight": every claim with at least an average ReasonRank share, with truth left out of the bar. It led the home page with a reason whose own Score was -0.25, and the owner's objection was that the name called a weak argument strong. Where a claim sits in the tables no longer stands in for how well it is argued.
-- **On the home page:** no card lists a claim whose Score is below zero, whatever the card ranks by (`argued_down()`); the full lists keep it.
+- **On the home page:** no card lists a claim whose Score is below zero, whatever the card ranks by (`argued_down()`, applied in `home_rows()`), and the Highest belief scores card lists no belief whose own page leads with a Score below zero (`behind()`); the full lists keep both.
 
 ### Most argued over
 
