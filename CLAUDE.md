@@ -323,7 +323,10 @@ forecast it): a belief's Score counts it first, the settled part and then the co
 (December 2026, after both beliefs it applied to had held their pre-election Score through the result), and the readout prints the
 truth score counted the same way; no other number reads it. An outcome is a finding on the prediction's page posted as
 `test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
-forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
+forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened. The words came true
+and did not on the predictions list are read from those reports alone (`predictions.SETTLED_AT`: what is recorded weighs 0.50 or
+more one way, so an official record settles it and a news report alone reads recorded, still unclear), never from the page's truth
+score, under which one sourced forecast hid a certified result; `evidence.py` sets where a page starts;
 `confidence.py` how much a page's score counts; `sensitivity.py` which single
 input would change the answer; `reasonrank.py` how much of the corpus depends on
 a page; `similarity.py` which claims say the same thing; `integrity.py` the
@@ -797,6 +800,12 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
   demand. Locally, run it in the background with a long timeout. A publish now takes about ten minutes, not 70 to 106,
   so it finishes before the next merge usually lands.
+- Recording what happened (December 2026): a result is a finding on the prediction's own page tagged `test.came-true` or
+  `test.came-false`, read from the source its deadline names and never from an exchange. An official record or a published
+  figure settles 0.90 of the belief's question and a news report 0.30, and the belief's Score moves by about that share of
+  everything filed on it (eight to eleven points on two beliefs). File one objection on the prediction's linkage page, which
+  halves what the result settles, only where both sides would have expected the result (a later year, a vote share against a
+  value claim), and none where the result is the belief's own outcome. `tasks.csv` names the entries to copy.
 - Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;

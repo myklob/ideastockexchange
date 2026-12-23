@@ -63,7 +63,8 @@ beside the truth score until it had been compared on the beliefs it applies to (
 had been held and its recorded result had moved the Score by less than a point), and a Score that ignores what was
 observed demotes nothing the world has shown wrong. No truth score, confidence or ranking reads it, so what a
 page passes up to a truth score is unchanged; a belief listed as a reason brings its Score, outcome counted, to the
-Score of the page that lists it. The predictions tracker reads only whether a record exists."""
+Score of the page that lists it. The predictions tracker reads settled() for whether a prediction came true, did not, or
+is still unclear (predictions.SETTLED_AT), so a forecast filed before the event never hides what happened."""
 
 from score_reference import is_page
 

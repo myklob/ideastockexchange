@@ -1,5 +1,5 @@
 """The prediction tracker (predictions.py): deadlines read as dates, predictions sorted by when they fall due, and an
-outcome recorded as a finding on the prediction's own page settling it through the ordinary rules."""
+outcome recorded as a finding on the prediction's own page settling it by what the reports of what happened weigh."""
 import datetime as dt, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,24 @@ def corpus(outcome=None, third='Checked by aerial survey'):
                           etype='record', erq='3', erp='100'))
         edges.append(dict(page='p1', section='evidence', side=outcome, claim='o1', source='City forestry report, 2026',
                           extra='tag: test.came-true' if outcome == 'agree' else 'tag: test.came-false'))
+    d = tempfile.mkdtemp(prefix='pred-')
+    IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
+    c = RS.Corpus(d, 'x'); c.prov = {'rev': 'r', 'date': '2026-10-17', 'dirty': False}
+    shutil.rmtree(d, ignore_errors=True)
+    return c
+
+
+def with_findings(*found):
+    """corpus() with findings on the first prediction's page: (key, kind of source, side, tag), the tag None for a
+    forecast and test.came-true or test.came-false for a report of what happened."""
+    pages = [dict(key='b', kind='belief', text='The city will plant ten thousand trees.', topic='t'),
+             dict(key='p1', kind='claim', text='The city will report ten thousand trees planted.', parent='b')]
+    edges = [dict(page='b', section='prediction', side='agree', claim='p1', deadline='By December 31, 2026; the city forestry report')]
+    for i, (key, etype, side, tag) in enumerate(found):
+        pages.append(dict(key=key, kind='claim', text=f'The forestry office published count number {i + 1} of the trees planted.', parent='p1',
+                          etype=etype, erq='3', erp='100'))
+        edges.append(dict(page='p1', section='evidence', side=side, claim=key, source=f'City forestry office, paper {i + 1}',
+                          extra=f'tag: {tag}' if tag else ''))
     d = tempfile.mkdtemp(prefix='pred-')
     IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
     c = RS.Corpus(d, 'x'); c.prov = {'rev': 'r', 'date': '2026-10-17', 'dirty': False}
@@ -148,6 +166,36 @@ class TestTracker(unittest.TestCase):
         failed = P.tracker(corpus('disagree'), today=D(2027, 1, 15))['resolved'][0]
         self.assertEqual(failed['outcome'], 'did not', f'truth {failed["truth"]}')
         self.assertEqual(P.record(failed), 'undercuts the belief')
+
+    def test_a_forecast_filed_before_the_event_does_not_hide_what_happened(self):
+        """A prediction with one sourced forecast for it and an official record that it did not happen read
+        "recorded, still unclear": the two findings cancel in the page's truth score, which the word was read from."""
+        c = with_findings(('f1', 'record', 'agree', None), ('o1', 'record', 'disagree', 'test.came-false'))
+        r = P.tracker(c, today=D(2027, 1, 15))['resolved'][0]
+        self.assertTrue(0.45 < r['truth'] < 0.55, f'the forecast no longer cancels the record in the truth score ({r["truth"]}), so this proves nothing')
+        self.assertEqual(r['outcome'], 'did not')
+        self.assertEqual(P.record(r), 'undercuts the belief')
+
+    def test_a_report_that_it_did_not_happen_never_reads_as_came_true(self):
+        """Forecasts can lift a prediction's truth past the old line before the event; a report that it did not
+        happen then read "came true", and a pool would have paid the side that was wrong."""
+        c = with_findings(('f1', 'record', 'agree', None), ('f2', 'statistics', 'agree', None), ('o1', 'news', 'disagree', 'test.came-false'))
+        r = P.tracker(c, today=D(2027, 1, 15))['resolved'][0]
+        self.assertGreaterEqual(r['truth'], 0.55, 'the forecasts no longer lift the truth score past the old line, so this proves nothing')
+        self.assertEqual(r['outcome'], 'recorded, still unclear', 'a news report alone weighs 0.30, short of what either word takes')
+        self.assertEqual(P.record(r), 'unclear')
+
+    def test_a_news_report_alone_leaves_it_unclear_and_an_official_record_settles_it(self):
+        for etype, want in (('news', 'recorded, still unclear'), ('record', 'came true'), ('statistics', 'came true')):
+            r = P.tracker(with_findings(('o1', etype, 'agree', 'test.came-true')), today=D(2027, 1, 15))['resolved'][0]
+            self.assertEqual(r['outcome'], want, etype)
+
+    def test_records_both_ways_read_by_how_far_the_stronger_outweighs_the_weaker(self):
+        c = with_findings(('o1', 'record', 'agree', 'test.came-true'), ('o2', 'news', 'disagree', 'test.came-false'))
+        r = P.tracker(c, today=D(2027, 1, 15))['resolved'][0]
+        self.assertEqual(r['outcome'], 'came true', '0.90 that it happened less 0.30 that it did not is 0.60')
+        c = with_findings(('o1', 'record', 'agree', 'test.came-true'), ('o2', 'statistics', 'disagree', 'test.came-false'))
+        self.assertEqual(P.tracker(c, today=D(2027, 1, 15))['resolved'][0]['outcome'], 'recorded, still unclear', 'two official records that disagree cancel')
 
     def test_the_page_lists_every_prediction_with_forms_to_record_it(self):
         c = corpus()
