@@ -242,22 +242,59 @@ class TestOnTheCorpus(unittest.TestCase):
         valid need at stake, so a reason under a need pushes one way until that need overtakes another and both ways
         after it: the belief bends partway through the sweep, both ends land on the same side of where it stands, and
         the gap between them says nothing of the width. A sweep that bends is held to how far it takes the belief
-        from where it stands, and only a bend the live sweep shows is let through to that."""
+        from where it stands, and only a bend the live sweep shows is let through to that.
+
+        One input can also push its belief both ways at once: a certified result filed as what happened under a
+        prediction that follows if the belief is true and under one that follows if it is false. The two pushes
+        cancel, and what is left over can be smaller once the input is settled although each push alone is larger
+        (Colorado's 2026 Senate count under two predictions of one belief: 0.011 either way alone, 0.00004 together).
+        Such an input is held to the rule one way at a time, every other page that lists it kept where it stands,
+        and is let through only where two of its ways are shown to push opposite directions."""
         c = self.c
-        swept = 0
+        swept = both_ways = 0
         for pid in sorted(c.beliefs):
             a = c.sens.of(pid)
             base = a['base']
             for r in a['all']:
                 swept += 1
                 if r['settled_swing'] + 1e-9 >= r['swing']: continue
-                self.assertGreater((r['lo'] - base) * (r['hi'] - base), 0.0,
-                                   f'{r["page"]} shrank when its confidence was settled, and its belief does not bend')
+                if (r['lo'] - base) * (r['hi'] - base) <= 0.0:
+                    ways = self._one_way_at_a_time(pid, r['page'])
+                    self.assertGreater(len(ways), 1, f'{r["page"]} shrank when its confidence was settled, its belief does not '
+                                                     'bend, and one page alone carries it to the belief')
+                    for via, (lo, hi, slo, shi) in sorted(ways.items()):
+                        self.assertGreaterEqual(abs(shi - slo) + 1e-9, abs(hi - lo),
+                                                f'{r["page"]} through {via} alone shrank when its confidence was settled')
+                    self.assertTrue(any(hi - lo > 1e-9 for lo, hi, _, _ in ways.values())
+                                    and any(lo - hi > 1e-9 for lo, hi, _, _ in ways.values()),
+                                    f'{r["page"]} shrank when its confidence was settled, and every way it reaches its belief '
+                                    'pushes the same direction')
+                    both_ways += 1
+                    continue
                 live = max(abs(r['lo'] - base), abs(r['hi'] - base))
                 settled = max(abs(r['settled_lo'] - base), abs(r['settled_hi'] - base))
                 self.assertGreaterEqual(settled + 1e-9, live,
                                         f'{r["page"]} can move its belief less far once its confidence is settled')
         self.assertGreater(swept, 1000, 'hardly any input was swept')
+        self.assertLess(both_ways * 200, swept, 'more than one input in two hundred is let through as pushing both ways')
+
+    def _one_way_at_a_time(self, pid, q):
+        """The sweep of q through each page beneath pid that lists it, the others held at the truth they have:
+        {page: (if false, if true, if false and settled, if true and settled)}. Empty when pid itself lists q,
+        because the belief cannot be held still while it is the thing being read."""
+        c = self.c; s = c.sens; m = c.model
+        below = set(s.inputs(pid))
+        via = sorted({parent for parent, _sec, _col in c.uses.get(q, ()) if parent in below or parent == pid})
+        if pid in via: return {}
+        ways = {}
+        for one in via:
+            held = {o: c.truth(o) for o in via if o != one}
+            m.pinned_truth.update(held)
+            try:
+                ways[one] = (s._at(pid, q, 0.0, False), s._at(pid, q, 1.0, False), s._at(pid, q, 0.0, True), s._at(pid, q, 1.0, True))
+            finally:
+                for o in held: m.pinned_truth.pop(o, None)
+        return ways
 
     def test_the_joint_move_is_at_least_as_bad_as_the_worst_single_one(self):
         c = self.c
