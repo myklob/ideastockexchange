@@ -1,0 +1,559 @@
+{
+ "id": 57539,
+ "title": "With access to so much better objective data and with GPTs is the use of college admissions essays ethically wrong?",
+ "address": "https://www.kialo.com/with-access-to-so-much-better-objective-data-57539",
+ "created": "2022-03-11",
+ "tags": [
+  "College",
+  "Meritocracy",
+  "Students",
+  "StandardizedTests"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57539.3",
+   "text": "The use of college admissions essays is evil.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/the-use-of-college-admissions-essays-is-evil-57539.3"
+  },
+  {
+   "id": "57539.5",
+   "text": "The use of college essays (to determine if kids get into schools) sets up perverse incentives where kids beg, grovel, persuade and manipulate college admissions deciders.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/the-use-of-college-essays-to-determine-if-57539.5"
+  },
+  {
+   "id": "57539.7",
+   "text": "\"Holistic\" Admissions (college essays) were invented to limit the number of Jews in Ivy League schools. They are now being used to limit the number of Asians.",
+   "addresses": [
+    "https://www.thecrimson.com/article/2018/6/21/holistic-admissions-origin/"
+   ],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/holistic-admissions-college-essays-were-invented-to-limit-57539.7"
+  },
+  {
+   "id": "57539.9",
+   "text": "There is no reason for colleges to use college essays other than that they get off hearing students beg, plead, and subjugate themselves.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/there-is-no-reason-for-colleges-to-use-57539.9"
+  },
+  {
+   "id": "57539.11",
+   "text": "The persuasive essay, which is the foundation of the college essay, is evil because it teaches the art of manipulation and lying through propaganda (one-sided persuasion).",
+   "addresses": [],
+   "parent": "57539.9",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/the-persuasive-essay-which-is-the-foundation-of-57539.11"
+  },
+  {
+   "id": "57539.64",
+   "text": "Propaganda harms the reader and the writer. Also, one-sided arguments, like that found in the persuasive essay, is propaganda.",
+   "addresses": [],
+   "parent": "57539.11",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/propaganda-harms-the-reader-and-the-writer-also-57539.64"
+  },
+  {
+   "id": "57539.69",
+   "text": "There are many problems with aiming to persuade others.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/there-are-many-problems-with-aiming-to-persuade-57539.69"
+  },
+  {
+   "id": "57539.75",
+   "text": "Kids should try to learn before they persuade.",
+   "addresses": [],
+   "parent": "57539.69",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/kids-should-try-to-learn-before-they-persuade-57539.75"
+  },
+  {
+   "id": "57539.79",
+   "text": "We should fit our experiences and information into the larger world of facts and objective reality, instead of trying to force the world into supporting our stories.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/we-should-fit-our-experiences-and-information-into-57539.79"
+  },
+  {
+   "id": "57539.80",
+   "text": "The problems we are having with social media and democracy are a result of people trying to persuade, convince, and control with one-sided memes and arguments instead of weighing pro/con evidence.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/the-problems-we-are-having-with-social-media-57539.80"
+  },
+  {
+   "id": "57539.73",
+   "text": "The persuasive essay is wrong and dangerous to just use one-sided supporting facts or evidence.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/the-persuasive-essay-is-wrong-and-dangerous-to-57539.73"
+  },
+  {
+   "id": "57539.71",
+   "text": "Propaganda is one-sided advertising. When the persuasive essay is just one-sided, it fits the definition of propaganda. Propaganda is bad.",
+   "addresses": [],
+   "parent": "57539.73",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/propaganda-is-one-sided-advertising-when-the-persuasive-57539.71"
+  },
+  {
+   "id": "57539.66",
+   "text": "The persuasive essay is the opposite of the scientific method.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/the-persuasive-essay-is-the-opposite-of-the-57539.66"
+  },
+  {
+   "id": "57539.77",
+   "text": "With the scientific method you try to remove bias, and follow the evidence. With the persuasive essay, you embrace your bias and try to sell the reader.",
+   "addresses": [],
+   "parent": "57539.66",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/with-the-scientific-method-you-try-to-remove-57539.77"
+  },
+  {
+   "id": "57539.72",
+   "text": "One-sided advertising, like the persuasive essay, is manipulative, deceitful, and sneaky.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/one-sided-advertising-like-the-persuasive-essay-is-57539.72"
+  },
+  {
+   "id": "57539.65",
+   "text": "We harm ourselves and others when we teach and use one-side advertising.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/we-harm-ourselves-and-others-when-we-teach-57539.65"
+  },
+  {
+   "id": "57539.70",
+   "text": "Oxford defines Propaganda as \"information, especially of a biased or misleading nature, used to promote or publicize a particular political cause or point of view.\"",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/oxford-defines-propaganda-as-information-especially-of-a-57539.70"
+  },
+  {
+   "id": "57539.68",
+   "text": "2) One-sided political advertising is propaganda.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/2-one-sided-political-advertising-is-propaganda-57539.68"
+  },
+  {
+   "id": "57539.67",
+   "text": "1) The persuasive essay is one-sided advertising.",
+   "addresses": [],
+   "parent": "57539.64",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/1-the-persuasive-essay-is-one-sided-advertising-57539.67"
+  },
+  {
+   "id": "57539.76",
+   "text": "The persuasive essay is one-sided.",
+   "addresses": [],
+   "parent": "57539.67",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/the-persuasive-essay-is-one-sided-57539.76"
+  },
+  {
+   "id": "57539.78",
+   "text": "With the persuasive essay, students are taught to only use supporting facts or evidence.",
+   "addresses": [],
+   "parent": "57539.76",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/with-the-persuasive-essay-students-are-taught-to-57539.78"
+  },
+  {
+   "id": "57539.74",
+   "text": "Education is showing pros and cons of each issue, but the persuasive essay picks teams and uses one-sided advertising.",
+   "addresses": [],
+   "parent": "57539.67",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/education-is-showing-pros-and-cons-of-each-57539.74"
+  },
+  {
+   "id": "57539.38",
+   "text": "Using the persuasive essay feeds the inner propagandist, dictator, and sociopath and starves the inner scientist, philosopher, and judge.",
+   "addresses": [],
+   "parent": "57539.11",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/using-the-persuasive-essay-feeds-the-inner-propagandist-57539.38"
+  },
+  {
+   "id": "57539.39",
+   "text": "When teaching the persuasive essay, we teach children that it is good to manipulate and control others and that we should focus on removing the mote from their eye instead of the beam from our own.",
+   "addresses": [],
+   "parent": "57539.38",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/when-teaching-the-persuasive-essay-we-teach-children-57539.39"
+  },
+  {
+   "id": "57539.42",
+   "text": "Propaganda is a one-sided political argument. Therefore, persuasive essays that ignore the other side are, by definition, propaganda.",
+   "addresses": [],
+   "parent": "57539.38",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/propaganda-is-a-one-sided-political-argument-therefore-57539.42"
+  },
+  {
+   "id": "57539.40",
+   "text": "No example of persuasive essay formats on the internet or schoolroom tells students to equally give weight to the evidence from each side.",
+   "addresses": [],
+   "parent": "57539.42",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/no-example-of-persuasive-essay-formats-on-the-57539.40"
+  },
+  {
+   "id": "57539.43",
+   "text": "Instructions tell authors to replace indecisive language like: \"I think\" or \"the evidence seems to suggest\" with statements of fact, even when the facts are disputed.",
+   "addresses": [],
+   "parent": "57539.40",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/instructions-tell-authors-to-replace-indecisive-language-like-57539.43"
+  },
+  {
+   "id": "57539.41",
+   "text": "A propagandist confidently seeks to convince others that they have the correct answer or solution. Scientists, philosophers, and judges are supposed to ask questions and humbly, bolding, and collaboratively follow the evidence.",
+   "addresses": [],
+   "parent": "57539.42",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/a-propagandist-confidently-seeks-to-convince-others-that-57539.41"
+  },
+  {
+   "id": "57539.37",
+   "text": "Guidance for persuasive essays instructs the author to DICTATE the reader's attention in non-democratic, non-collaborative, and manipulative ways.",
+   "addresses": [],
+   "parent": "57539.38",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/guidance-for-persuasive-essays-instructs-the-author-to-57539.37"
+  },
+  {
+   "id": "57539.23",
+   "text": "The persuasive essay harms us and others by telling us to use white lies to oversimplify the issues and to omit counterevidence.",
+   "addresses": [],
+   "parent": "57539.11",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/the-persuasive-essay-harms-us-and-others-by-57539.23"
+  },
+  {
+   "id": "57539.26",
+   "text": "The persuasive essay abandons the search for objective truth for a version of \"our truth\" buried in the attempt to control others.",
+   "addresses": [],
+   "parent": "57539.23",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/the-persuasive-essay-abandons-the-search-for-objective-57539.26"
+  },
+  {
+   "id": "57539.27",
+   "text": "It discards inconvenient truths that don't fit our narrative. This leading to a convincing argument that breaks from more complex reality.",
+   "addresses": [],
+   "parent": "57539.26",
+   "side": "pro",
+   "created": "2020-12-24",
+   "address": "https://www.kialo.com/it-discards-inconvenient-truths-that-don-t-fit-57539.27"
+  },
+  {
+   "id": "57539.28",
+   "text": "Ignoring the other side, or straw-manning them, is an oversimplification and a lie of omission.",
+   "addresses": [],
+   "parent": "57539.26",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/ignoring-the-other-side-or-straw-manning-them-57539.28"
+  },
+  {
+   "id": "57539.25",
+   "text": "The persuasive essay approach is the opposite of that used by justice, why uses a scale to weigh the pros and cons, and a blindfold to remove bias.",
+   "addresses": [],
+   "parent": "57539.28",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/the-persuasive-essay-approach-is-the-opposite-of-57539.25"
+  },
+  {
+   "id": "57539.29",
+   "text": "We shouldn't teach our kids to lie, even if it is the path to power.",
+   "addresses": [],
+   "parent": "57539.26",
+   "side": "pro",
+   "created": "2020-09-27",
+   "address": "https://www.kialo.com/we-shouldn-t-teach-our-kids-to-lie-57539.29"
+  },
+  {
+   "id": "57539.13",
+   "text": "It shouldn't matter what evidence I can bring to an argument, from a narrative standpoint, that I think I should be able to attend a specific university. The only evidence that should matter is objective criteria. Narrative formats of persuasion appeal to deep dark parts of human psychology that are prone to manipulating the weak and evil parts of ourselves. Demonstrations of the expert use of manipulation capacity should not be rewarded.",
+   "addresses": [],
+   "parent": "57539.11",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/it-shouldn-t-matter-what-evidence-i-can-57539.13"
+  },
+  {
+   "id": "57539.100",
+   "text": "College essays cannot be \"fact-checked\" and so they reward good liars and manipulators.",
+   "addresses": [],
+   "parent": "57539.9",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/college-essays-cannot-be-fact-checked-and-so-57539.100"
+  },
+  {
+   "id": "57539.98",
+   "text": "The \"quality\" of college essays is subjective.",
+   "addresses": [],
+   "parent": "57539.9",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/the-quality-of-college-essays-is-subjective-57539.98"
+  },
+  {
+   "id": "57539.86",
+   "text": "College essays favor wealthier people.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/college-essays-favor-wealthier-people-57539.86"
+  },
+  {
+   "id": "57539.88",
+   "text": "Wealthier kids are more likely to articulate their desire to attend Ivy League schools in fake pseudo-intellectual ways appeal to the egos and self-righteousness of administrative staff than poor people who see college in more practical terms escaping poverty and addressing needs further down on Maslow's hierarchy.",
+   "addresses": [],
+   "parent": "57539.86",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/wealthier-kids-are-more-likely-to-articulate-their-57539.88"
+  },
+  {
+   "id": "57539.90",
+   "text": "Wealthy kids think about culture, literature, music, and the arts more than kids who are just trying to get by. College admissions people will think their obscure obsessions are vitally important, while poorer kids are more concerned with providing their basic needs. You get into college by kissing the ass of those reading the essays. It is all a racket.",
+   "addresses": [],
+   "parent": "57539.88",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/wealthy-kids-think-about-culture-literature-music-and-57539.90"
+  },
+  {
+   "id": "57539.92",
+   "text": "College essays discriminate against autistic kids who love learning but struggle at explaining themselves and relating to others.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/college-essays-discriminate-against-autistic-kids-who-love-57539.92"
+  },
+  {
+   "id": "57539.94",
+   "text": "College essays encourage people to lie and misrepresent their histories.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/college-essays-encourage-people-to-lie-and-misrepresent-57539.94"
+  },
+  {
+   "id": "57539.107",
+   "text": "The college admissions essay is dehumanizing.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/the-college-admissions-essay-is-dehumanizing-57539.107"
+  },
+  {
+   "id": "57539.110",
+   "text": "Words are how we form stories that ultimately build our self identity. We are not endlessly pliable. We break ourselves when we have to prostitute ourselves and tell 4 to 7 institutions they are the only ones for us.",
+   "addresses": [],
+   "parent": "57539.107",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/words-are-how-we-form-stories-that-ultimately-57539.110"
+  },
+  {
+   "id": "57539.105",
+   "text": "Forcing kids to say why they want to go to THIS school requires unnecessary emotional investment and risk. It doesn't mean anything other than you are willing to prostitute and tell 4 to 7 different organizations that they are the only ones for you.",
+   "addresses": [],
+   "parent": "57539.110",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/forcing-kids-to-say-why-they-want-to-57539.105"
+  },
+  {
+   "id": "57539.82",
+   "text": "The admissions essay teaches kids that they must be fake and inauthentic, define themselves by appeals to emotional sob stories, and submit themselves to the whims of authority without any recourse to subjective criteria if they want to participate in higher learning.",
+   "addresses": [],
+   "parent": "57539.107",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/the-admissions-essay-teaches-kids-that-they-must-57539.82"
+  },
+  {
+   "id": "57539.84",
+   "text": "It can feel inauthentic to pat yourself on the back and say how great you are.",
+   "addresses": [],
+   "parent": "57539.82",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/it-can-feel-inauthentic-to-pat-yourself-on-57539.84"
+  },
+  {
+   "id": "57539.96",
+   "text": "College essays are a tool for enforcing a mono-culture of thinking on college campuses.",
+   "addresses": [],
+   "parent": "57539.107",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/college-essays-are-a-tool-for-enforcing-a-57539.96"
+  },
+  {
+   "id": "57539.121",
+   "text": "State colleges get their funding from the government. Those in education chose it over a business career. A fundamental difference between liberals and conservatives is their level of trust in the ability of government officials to use money wisely. You can't make someone believe something that their paycheck prevents them from believing. Therefore those reviewing the essays will, out of paycheck solidarity, promote liberalism.",
+   "addresses": [],
+   "parent": "57539.96",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/state-colleges-get-their-funding-from-the-government-57539.121"
+  },
+  {
+   "id": "57539.119",
+   "text": "If the people reviewing the essays represent a diverse background then they won't represent a monoculture.",
+   "addresses": [],
+   "parent": "57539.96",
+   "side": "con",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/if-the-people-reviewing-the-essays-represent-a-57539.119"
+  },
+  {
+   "id": "57539.123",
+   "text": "The college essay is like the flair requirement from office space, and college admissions is the manager.",
+   "addresses": [],
+   "parent": "57539.107",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/the-college-essay-is-like-the-flair-requirement-57539.123"
+  },
+  {
+   "id": "57539.125",
+   "text": "Kids ask, \"how much do we have to say that we love learning for the sake of learning, and aren't just trying to get ahead in life.\"",
+   "addresses": [],
+   "parent": "57539.123",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/kids-ask-how-much-do-we-have-to-57539.125"
+  },
+  {
+   "id": "57539.127",
+   "text": "Management says: \"People can get a degree anywhere, okay? They come to [this college] for the atmosphere and the attitude. Okay? That's what the this college is about. It's about our 100% unique learning you can't get by reading, Khan, or Stanford online.\"",
+   "addresses": [],
+   "parent": "57539.123",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/management-says-people-can-get-a-degree-anywhere-57539.127"
+  },
+  {
+   "id": "57539.129",
+   "text": "Stan: We need to talk about your flair. Joanna: Really? I... I have 15 pieces. I... Stan: Well, OK. 15 is the minimum, OK? Joanna: OK. Stan: Now, you know it's up to you whether or not you want to just do the bare minimum. Or... well, like Brian, for example, has 37 pieces of flair, OK. And a terrific smile. Joanna: OK. So you... you want me to wear more? Stan: People can get a cheeseburger anywhere, OK? They come to Chotchkie's for the atmosphere and the attitude. OK? That's what flair's about.",
+   "addresses": [
+    "https://www.imdb.com/name/nm0431918/?ref_=tt_ch",
+    "https://www.imdb.com/name/nm0000098/?ref_=tt_ch"
+   ],
+   "parent": "57539.123",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/stan-we-need-to-talk-about-your-flair-57539.129"
+  },
+  {
+   "id": "57539.116",
+   "text": "Having kids articulate why they want to go to a school can focus their minds on figuring out their past and where they want to go.",
+   "addresses": [],
+   "parent": "57539.3",
+   "side": "con",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/having-kids-articulate-why-they-want-to-go-57539.116"
+  }
+ ],
+ "also": [
+  {
+   "id": "57539.100",
+   "parent": "57539.98",
+   "side": "pro"
+  },
+  {
+   "id": "57539.100",
+   "parent": "57539.94",
+   "side": "pro"
+  },
+  {
+   "id": "57539.98",
+   "parent": "57539.3",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "57539.133",
+   "text": "ACT, SAT, and GPAs provide more objective information than college essays that measure someone's ability to manipulate, potentially lie, and for college admissions to ensure uniformity of thought and ass-kissing.",
+   "addresses": [],
+   "answers": "57539.131",
+   "side": "con",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/act-sat-and-gpas-provide-more-objective-information-57539.133"
+  }
+ ],
+ "left_out": {
+  "archived": 11,
+  "suggestions": 0,
+  "others": 2,
+  "under_others": 1
+ },
+ "fetched": "2026-12-23"
+}

@@ -1,0 +1,354 @@
+{
+ "id": 57672,
+ "title": "Are capitalism, socialism, progressivism, liberalism, conservatism, or libertarianism dogmas helping or hurting?",
+ "address": "https://www.kialo.com/are-capitalism-socialism-progressivism-liberalism-conservatism-or-libertarianism-57672",
+ "created": "2022-03-22",
+ "tags": [
+  "Capitalism",
+  "Socialism",
+  "Progressivism",
+  "Liberal",
+  "Conservatism",
+  "Libertarianism"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57672.3",
+   "text": "We need a blend of liberal and conservative approaches in politics and life.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/we-need-a-blend-of-liberal-and-conservative-57672.3"
+  },
+  {
+   "id": "57672.5",
+   "text": "We need judges and scientists to balance multiple truths, not missionaries to proselyte isolated truths. Conservatives and liberals all have isolated truths (aka propaganda) if they refuse to integrate “their truth” into the larger world of facts.",
+   "addresses": [],
+   "parent": "57672.3",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/we-need-judges-and-scientists-to-balance-multiple-57672.5"
+  },
+  {
+   "id": "57672.9",
+   "text": "No concept is valid unless you can incorporate it, without contradiction, into the sum of human knowledge.",
+   "addresses": [],
+   "parent": "57672.5",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/no-concept-is-valid-unless-you-can-incorporate-57672.9"
+  },
+  {
+   "id": "57672.7",
+   "text": "We need honest dialogue between liberals and conservatives, not the other side's \"defeat.\"",
+   "addresses": [],
+   "parent": "57672.3",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/we-need-honest-dialogue-between-liberals-and-conservatives-57672.7"
+  },
+  {
+   "id": "57672.11",
+   "text": "We need both liberal and conservative approaches to politics and life.",
+   "addresses": [],
+   "parent": "57672.7",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/we-need-both-liberal-and-conservative-approaches-to-57672.11"
+  },
+  {
+   "id": "57672.28",
+   "text": "Liberals and conservatives both have essential truths.",
+   "addresses": [],
+   "parent": "57672.11",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/liberals-and-conservatives-both-have-essential-truths-57672.28"
+  },
+  {
+   "id": "57672.30",
+   "text": "“The central conservative truth is that it is culture, not politics, that determines the success of a society. The central liberal truth is that politics can change a culture and save it from itself.” ~ Daniel Patrick Moynihan",
+   "addresses": [],
+   "parent": "57672.28",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/the-central-conservative-truth-is-that-it-is-57672.30"
+  },
+  {
+   "id": "57672.23",
+   "text": "We need liberals to improve society, but they would drive it off a cliff if they didn't have conservatives to question their plans. We need conservatives to resist change and defend tradition. Still, they would never allow society to improve if it wasn't for liberals.",
+   "addresses": [],
+   "parent": "57672.28",
+   "side": "pro",
+   "created": "2022-03-22",
+   "address": "https://www.kialo.com/we-need-liberals-to-improve-society-but-they-57672.23"
+  },
+  {
+   "id": "57672.147",
+   "text": "It takes productive conversations between both conservatives and liberals to adjust to changing times and still hold to unchanging principles.",
+   "addresses": [],
+   "parent": "57672.11",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/it-takes-productive-conversations-between-both-conservatives-and-57672.147"
+  },
+  {
+   "id": "57672.151",
+   "text": "\"Our Government must at the same time be both competent and compassionate.\" Liberals often want to take actions that punish good behavior and reward bad behavior. Yes, we need compassion. Yes, we need to make sure the competition is fair, and everyone has a fair start, as much as possible. But the destruction of competition destroys competency. Equality of outcome has failed enough that it is no longer naïve to support it. Support for equality of outcome is now pathological.",
+   "addresses": [
+    "https://avalon.law.yale.edu/20th_century/carter.asp"
+   ],
+   "parent": "57672.11",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/our-government-must-at-the-same-time-be-57672.151"
+  },
+  {
+   "id": "57672.153",
+   "text": "\"We can neither answer all questions nor solve all problems. We cannot afford to do everything, nor can we afford to lack boldness as we meet the future.\" Jimmy Carter, 1977",
+   "addresses": [
+    "https://avalon.law.yale.edu/20th_century/carter.asp"
+   ],
+   "parent": "57672.11",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/we-can-neither-answer-all-questions-nor-solve-57672.153"
+  },
+  {
+   "id": "57672.33",
+   "text": "The other side is not your enemy—they would be yourselves if you had different experiences.",
+   "addresses": [],
+   "parent": "57672.7",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/the-other-side-is-not-your-enemy-they-57672.33"
+  },
+  {
+   "id": "57672.157",
+   "text": "There's an urgent need for honest dialogue between liberals and conservatives.",
+   "addresses": [],
+   "parent": "57672.7",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/there-s-an-urgent-need-for-honest-dialogue-57672.157"
+  },
+  {
+   "id": "57672.159",
+   "text": "The goal should not be the \"defeat\" of the opposing side, as those on the other side could just as easily be us, given different experiences.",
+   "addresses": [],
+   "parent": "57672.3",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/the-goal-should-not-be-the-defeat-of-57672.159"
+  },
+  {
+   "id": "57672.182",
+   "text": "Liberals and conservatives both hold essential truths.",
+   "addresses": [],
+   "parent": "57672.3",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/liberals-and-conservatives-both-hold-essential-truths-57672.182"
+  },
+  {
+   "id": "57672.39",
+   "text": "We need liberals, but without conservatives voices they would go too far.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/we-need-liberals-but-without-conservatives-voices-they-57672.39"
+  },
+  {
+   "id": "57672.165",
+   "text": "We need liberals.",
+   "addresses": [],
+   "parent": "57672.39",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/we-need-liberals-57672.165"
+  },
+  {
+   "id": "57672.149",
+   "text": "We cannot dwell upon remembered glory.",
+   "addresses": [],
+   "parent": "57672.165",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/we-cannot-dwell-upon-remembered-glory-57672.149"
+  },
+  {
+   "id": "57672.174",
+   "text": "Life isn't fair, and people who are struggling need second and third chances. Compassion and fairness are also important. We need to ensure a level playing field.",
+   "addresses": [],
+   "parent": "57672.165",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/life-isn-t-fair-and-people-who-are-57672.174"
+  },
+  {
+   "id": "57672.170",
+   "text": "Liberalism can go too far. Without conservative voices, liberals would go too far.",
+   "addresses": [],
+   "parent": "57672.39",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/liberalism-can-go-too-far-without-conservative-voices-57672.170"
+  },
+  {
+   "id": "57672.172",
+   "text": "When liberals only talk to liberals, and everyone tries to outdo each other's liberalness, it accelerates to communism. Communists have been known to kill anyone with glasses or nice clothes because they were too \"elete.\"",
+   "addresses": [],
+   "parent": "57672.170",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/when-liberals-only-talk-to-liberals-and-everyone-57672.172"
+  },
+  {
+   "id": "57672.176",
+   "text": "Blind pursuit of equality of outcome has proven to be unrealistic and destructive to competition and competency.",
+   "addresses": [],
+   "parent": "57672.170",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/blind-pursuit-of-equality-of-outcome-has-proven-57672.176"
+  },
+  {
+   "id": "57672.41",
+   "text": "We need conservatives, but without liberal voices they wouldn't change society enough, or challenge the existing status quo.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/we-need-conservatives-but-without-liberal-voices-they-57672.41"
+  },
+  {
+   "id": "57672.45",
+   "text": "Society has limitations set by physical laws and historical legacies. A functional society is, in many ways, a miracle to our ancestors. That said, it is unwise to discard a system that sort of works.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/society-has-limitations-set-by-physical-laws-and-57672.45"
+  },
+  {
+   "id": "57672.35",
+   "text": "Many utopian visions end up as disasters because most ideas don't work out.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/many-utopian-visions-end-up-as-disasters-because-57672.35"
+  },
+  {
+   "id": "57672.37",
+   "text": "We are limited by physics and our own past.",
+   "addresses": [],
+   "parent": "57672.35",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/we-are-limited-by-physics-and-our-own-57672.37"
+  },
+  {
+   "id": "57672.155",
+   "text": "It is essential to help people who are having a hard time, and give people second and third chances. But if society didn’t have conservatives all things need moderation. Eventually you are just rewarding bad behavior, punishing good behavior, and you eventually run out of bad guys to take your money from.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/it-is-essential-to-help-people-who-are-57672.155"
+  },
+  {
+   "id": "57672.178",
+   "text": "Places with allmot no conservatives are not utopian paradices. The imbalance in cities like San Francisco, which lean heavily liberal, underscores this point.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/places-with-allmot-no-conservatives-are-not-utopian-57672.178"
+  },
+  {
+   "id": "57672.180",
+   "text": "It's essential to understand that life isn't always fair, but at some point, we must encourage others to accept enough responsibility to inspire them to make their own destiny.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/it-s-essential-to-understand-that-life-isn-57672.180"
+  },
+  {
+   "id": "57672.47",
+   "text": "Conservatism is irresponsible and stands in the way of progression.",
+   "addresses": [],
+   "parent": "57672.41",
+   "side": "con",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/conservatism-is-irresponsible-and-stands-in-the-way-57672.47"
+  },
+  {
+   "id": "57672.186",
+   "text": "Liberals drive societal improvements, but without conservatives' caution, they could lead society astray.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/liberals-drive-societal-improvements-but-without-conservatives-caution-57672.186"
+  },
+  {
+   "id": "57672.188",
+   "text": "Conservatives resist change and uphold tradition, but without liberal prodding, society might stagnate.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/conservatives-resist-change-and-uphold-tradition-but-without-57672.188"
+  },
+  {
+   "id": "57672.190",
+   "text": "Daniel Patrick Moynihan aptly said, \"The central conservative truth is that it is culture, not politics, that determines the success of a society. The central liberal truth is that politics can change a culture and save it from itself.\"",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/daniel-patrick-moynihan-aptly-said-the-central-conservative-57672.190"
+  },
+  {
+   "id": "57672.192",
+   "text": "Our need is for judges and scientists who can balance multiple truths, not for missionaries who disseminate isolated truths.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/our-need-is-for-judges-and-scientists-who-57672.192"
+  },
+  {
+   "id": "57672.194",
+   "text": "Unless we can incorporate our truths into the wider world of facts, they are merely propaganda.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/unless-we-can-incorporate-our-truths-into-the-57672.194"
+  },
+  {
+   "id": "57672.196",
+   "text": "A concept is only valid if it can be integrated, without contradiction, into the sum of human knowledge.",
+   "addresses": [],
+   "parent": "57672.182",
+   "side": "pro",
+   "created": "2023-06-18",
+   "address": "https://www.kialo.com/a-concept-is-only-valid-if-it-can-57672.196"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 32,
+  "suggestions": 0,
+  "others": 44,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

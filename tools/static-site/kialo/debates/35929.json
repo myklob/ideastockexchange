@@ -1,0 +1,206 @@
+{
+ "id": 35929,
+ "title": "Can we find convincing arguments for Republicans that the New York Times, though biased, is better than Fox News?",
+ "address": "https://www.kialo.com/can-we-find-convincing-arguments-for-republicans-that-35929",
+ "created": "2020-04-11",
+ "tags": [
+  "News",
+  "FoxNews",
+  "NewYorkTimes",
+  "Bias"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "35929.3",
+   "text": "The New York Times is better than Fox News. Better for society. More honest. Higher journalistic integrity. It is also biased, but it is less biased. The opinion page is more separate than the opinion on Fox News, and infotainment. The real news part of the New York Times is better than the \"real news\" part of Fox News.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/the-new-york-times-is-better-than-fox-35929.3"
+  },
+  {
+   "id": "35929.5",
+   "text": "The written word format is a better format for ideas, politics, and information than 24-hour news broadcasts.",
+   "addresses": [],
+   "parent": "35929.3",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/the-written-word-format-is-a-better-format-35929.5"
+  },
+  {
+   "id": "35929.7",
+   "text": "We give opinions a better hearing with the written word. At the same time, TV focuses on all fake things conservatives should hate from Hollywood like botox, make-up, boob implants and cleavage, style, and personality emotionalism, anger.",
+   "addresses": [],
+   "parent": "35929.5",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/we-give-opinions-a-better-hearing-with-the-35929.7"
+  },
+  {
+   "id": "35929.9",
+   "text": "Having pros/cons together on Fox News is better than only hearing one side from the New York Times, or having both sides but keeping them unlinked and separate.",
+   "addresses": [],
+   "parent": "35929.5",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/having-pros-cons-together-on-fox-news-is-35929.9"
+  },
+  {
+   "id": "35929.12",
+   "text": "Even if the live TV format is more open to back and forth debate, the commercial breaks, and people's limited attention spans keep the discussion from ever breaking new ground.",
+   "addresses": [],
+   "parent": "35929.9",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/even-if-the-live-tv-format-is-more-35929.12"
+  },
+  {
+   "id": "35929.14",
+   "text": "The fact that people must respond off the top of their heads prevents anything from being very well thought out, researched, and supported.",
+   "addresses": [],
+   "parent": "35929.12",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/the-fact-that-people-must-respond-off-the-35929.14"
+  },
+  {
+   "id": "35929.16",
+   "text": "The business model, of having readers pay subscriptions for a News Paper is better than all the commercials on Fox News.",
+   "addresses": [],
+   "parent": "35929.3",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/the-business-model-of-having-readers-pay-subscriptions-35929.16"
+  },
+  {
+   "id": "35929.18",
+   "text": "Appealing to people who read is better than the entertainment that will creep into a business model that tries to keep people watching Commercials.",
+   "addresses": [],
+   "parent": "35929.16",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/appealing-to-people-who-read-is-better-than-35929.18"
+  },
+  {
+   "id": "35929.20",
+   "text": "The important question isn't if the NYT or Fox is better. A better question is if we need Fox. And we do need media that gives conservative ideas a fair deal, like Fox.",
+   "addresses": [],
+   "parent": "35929.3",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/the-important-question-isn-t-if-the-nyt-35929.20"
+  },
+  {
+   "id": "35929.61",
+   "text": "It is valid to know which is better, and The New York Times is more fair to Republicans than Fox is to Liberals, and so it is better.",
+   "addresses": [],
+   "parent": "35929.20",
+   "side": "con",
+   "created": "2022-01-26",
+   "address": "https://www.kialo.com/it-is-valid-to-know-which-is-better-35929.61"
+  },
+  {
+   "id": "35929.59",
+   "text": "The New York Times sometimes point out liberal hypocrisy on housing, taxing the rich, homelessness, and education equality.",
+   "addresses": [
+    "https://www.youtube.com/watch?v=hNDgcjVGHIw"
+   ],
+   "parent": "35929.61",
+   "side": "pro",
+   "created": "2022-01-26",
+   "address": "https://www.kialo.com/the-new-york-times-sometimes-point-out-liberal-35929.59"
+  },
+  {
+   "id": "35929.22",
+   "text": "David Brooks writes for the New York Times. He is conservative. nytimes.com",
+   "addresses": [
+    "https://www.nytimes.com/2020/02/27/opinion/bernie-sanders.html"
+   ],
+   "parent": "35929.61",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/david-brooks-writes-for-the-new-york-times-35929.22"
+  },
+  {
+   "id": "35929.65",
+   "text": "Fox sometimes gives air time to liberals.",
+   "addresses": [],
+   "parent": "35929.61",
+   "side": "con",
+   "created": "2022-01-26",
+   "address": "https://www.kialo.com/fox-sometimes-gives-air-time-to-liberals-35929.65"
+  }
+ ],
+ "also": [
+  {
+   "id": "35929.9",
+   "parent": "35929.3",
+   "side": "con"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "35929.34",
+   "text": "An online subscription to the NYT is $4/month. That costs less than the cable subscription required for Fox News.",
+   "addresses": [],
+   "answers": "35929.30",
+   "side": "con",
+   "created": "2020-04-16",
+   "address": "https://www.kialo.com/an-online-subscription-to-the-nyt-is-4-35929.34"
+  },
+  {
+   "id": "35929.26",
+   "text": "Vastly different things can't be equally good for society.",
+   "addresses": [],
+   "answers": "35929.24",
+   "side": "con",
+   "created": "2020-04-14",
+   "address": "https://www.kialo.com/vastly-different-things-can-t-be-equally-good-35929.26"
+  },
+  {
+   "id": "35929.36",
+   "text": "The question isn't which produces more enjoyable content for \"audiences and consumers\". The question is which is better for society? Which is more honest. Which has more journalistic integrity?",
+   "addresses": [],
+   "answers": "35929.24",
+   "side": "con",
+   "created": "2020-04-16",
+   "address": "https://www.kialo.com/the-question-isn-t-which-produces-more-enjoyable-35929.36"
+  },
+  {
+   "id": "35929.53",
+   "text": "Better is not subjective. All human goals can be classified within Maslow's hierarchy of needs. Better means that it will meet more of these needs for more people.",
+   "addresses": [],
+   "answers": "35929.39",
+   "side": "con",
+   "created": "2022-01-24",
+   "address": "https://www.kialo.com/better-is-not-subjective-all-human-goals-can-35929.53"
+  },
+  {
+   "id": "35929.55",
+   "text": "Even if theoretically \"better\" is hard to define in some scenarios, because people want different things, the whole purpose of having a discussion is to identify which needs are more valid, and which arguments that these needs are more valid.",
+   "addresses": [],
+   "answers": "35929.39",
+   "side": "con",
+   "created": "2022-01-24",
+   "address": "https://www.kialo.com/even-if-theoretically-better-is-hard-to-define-35929.55"
+  },
+  {
+   "id": "35929.57",
+   "text": "There is nothing to say after saying \"better is subjective\" except go to war and start saying what you want is \"better.\" Arguments assume we can talk to each other and work out a path forward. Saying better is subjective, is just a way to stop talking.",
+   "addresses": [],
+   "answers": "35929.39",
+   "side": "con",
+   "created": "2022-01-24",
+   "address": "https://www.kialo.com/there-is-nothing-to-say-after-saying-better-35929.57"
+  }
+ ],
+ "left_out": {
+  "archived": 3,
+  "suggestions": 0,
+  "others": 11,
+  "under_others": 6
+ },
+ "fetched": "2026-12-23"
+}

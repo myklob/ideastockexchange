@@ -1,0 +1,116 @@
+{
+ "id": 57844,
+ "title": "How can we transform the internet into a space that promotes democratic values and fosters meaningful conversations?",
+ "address": "https://www.kialo.com/how-can-we-transform-the-internet-into-a-57844",
+ "created": "2022-04-03",
+ "tags": [
+  "Debate",
+  "Pro_cons",
+  "Reasons",
+  "Reason",
+  "Democracy",
+  "Internet"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57844.3",
+   "text": "By implementing automated cost-benefit analysis and conflict resolution tools, we can move beyond the chaos and divisiveness of social media and build a platform that encourages rational, data-driven decisions.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-04-03",
+   "address": "https://www.kialo.com/by-implementing-automated-cost-benefit-analysis-and-conflict-57844.3"
+  },
+  {
+   "id": "57844.51",
+   "text": "This would promotes Evidence-Based Decision Making",
+   "addresses": [],
+   "parent": "57844.3",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-promotes-evidence-based-decision-making-57844.51"
+  },
+  {
+   "id": "57844.45",
+   "text": "Automated cost-benefit analysis ensures that decisions are grounded in robust data and evidence. This process systematically considers both costs and benefits for each policy. It reduces the impact of misinformation by focusing on quantifiable metrics.",
+   "addresses": [],
+   "parent": "57844.51",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/automated-cost-benefit-analysis-ensures-that-decisions-are-57844.45"
+  },
+  {
+   "id": "57844.47",
+   "text": "Measuring and weighing outcomes from a cost-benefit analysis standpoint moves the conversation away from rhetorical \"winning.\" It encourages a more productive discussion by evaluating the likelihood of outcomes. Shifts focus to the practical implications and effectiveness of policies.",
+   "addresses": [],
+   "parent": "57844.51",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/measuring-and-weighing-outcomes-from-a-cost-benefit-57844.47"
+  },
+  {
+   "id": "57844.55",
+   "text": "This would facilitate Constructive Policy-Making.",
+   "addresses": [],
+   "parent": "57844.3",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-facilitate-constructive-policy-making-57844.55"
+  },
+  {
+   "id": "57844.49",
+   "text": "Structured conflict resolution tools facilitate productive debates. They can be used to objectively evaluate the strength of arguments by the performance of their sub-arguments, leading to more informed and balanced conclusions.",
+   "addresses": [],
+   "parent": "57844.55",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/structured-conflict-resolution-tools-facilitate-productive-debates-they-57844.49"
+  },
+  {
+   "id": "57844.59",
+   "text": "This would Foster Democratic Values.",
+   "addresses": [],
+   "parent": "57844.3",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-foster-democratic-values-57844.59"
+  },
+  {
+   "id": "57844.61",
+   "text": "This would ensures diverse voices are heard and respected.",
+   "addresses": [],
+   "parent": "57844.59",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-ensures-diverse-voices-are-heard-and-57844.61"
+  },
+  {
+   "id": "57844.63",
+   "text": "This would promote transparency and accountability in online interactions.",
+   "addresses": [],
+   "parent": "57844.61",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-promote-transparency-and-accountability-in-online-57844.63"
+  },
+  {
+   "id": "57844.65",
+   "text": "This would create a more inclusive decision-making process.",
+   "addresses": [],
+   "parent": "57844.61",
+   "side": "pro",
+   "created": "2024-05-18",
+   "address": "https://www.kialo.com/this-would-create-a-more-inclusive-decision-making-57844.65"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 10,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

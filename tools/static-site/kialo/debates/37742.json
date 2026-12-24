@@ -1,0 +1,886 @@
+{
+ "id": 37742,
+ "title": "What are the best solutions to police brutality, abuse of power, and racism?",
+ "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742",
+ "created": "2020-05-30",
+ "tags": [
+  "PoliceBrutality",
+  "LawEnforcement",
+  "Crimes",
+  "GeorgeFloyd"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "37742.30",
+   "text": "...Citizens, especially persons of color, obtaining and using recording devices, that are not easy to detect, remove, or disable.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/citizens-especially-persons-of-color-obtaining-and-using-37742.30"
+  },
+  {
+   "id": "37742.34",
+   "text": "A combination of reforming police forces, and the justice system to stop harassing minorities, and providing equal justice for poorer people, but also changing some cultural norms within minority groups.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/a-combination-of-reforming-police-forces-and-the-37742.34"
+  },
+  {
+   "id": "37742.36",
+   "text": "Anti-cop rhetoric, attitudes, and lack of cooperation help make it more difficult for even black police to provide safety or justice to some areas.",
+   "addresses": [],
+   "parent": "37742.34",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/anti-cop-rhetoric-attitudes-and-lack-of-cooperation-37742.36"
+  },
+  {
+   "id": "37742.38",
+   "text": "When black-on-black violence kills 19 times the number of people as cop-on-black deaths, white twitter and Facebook users need to realize that their anti-cop rhetoric is a quick way to pat themselves on the back, but lack of policing actually result in more black deaths than over-policing. This should in no way be misrepresented as denying the problem of racism, just a call to base solutions on data, and trying to weigh costs and benefits and doing the most actual good, & saving the most lives.",
+   "addresses": [],
+   "parent": "37742.36",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/when-black-on-black-violence-kills-19-times-37742.38"
+  },
+  {
+   "id": "37742.416",
+   "text": "We shouldn't blame victims.",
+   "addresses": [],
+   "parent": "37742.34",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-shouldn-t-blame-victims-37742.416"
+  },
+  {
+   "id": "37742.418",
+   "text": "Pointing out victims made unwise choices doesn't feel right emotionally, but it is very important to do to keep people safe in the future.",
+   "addresses": [],
+   "parent": "37742.416",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/pointing-out-victims-made-unwise-choices-doesn-t-37742.418"
+  },
+  {
+   "id": "37742.53",
+   "text": "...reform our legal system by changing our laws.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/reform-our-legal-system-by-changing-our-laws-37742.53"
+  },
+  {
+   "id": "37742.437",
+   "text": "We need to reform our laws to stop our police unions from protecting the bad cops.",
+   "addresses": [],
+   "parent": "37742.53",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-need-to-reform-our-laws-to-stop-37742.437"
+  },
+  {
+   "id": "37742.444",
+   "text": "Many people who try to be friendly towards unions agree that Police unions slow down police discipline.",
+   "addresses": [],
+   "parent": "37742.437",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/many-people-who-try-to-be-friendly-towards-37742.444"
+  },
+  {
+   "id": "37742.450",
+   "text": "New York mayor Bill de Blasio had to admit “We need faster, speedier discipline when it comes to policing.”",
+   "addresses": [],
+   "parent": "37742.444",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/new-york-mayor-bill-de-blasio-had-to-37742.450"
+  },
+  {
+   "id": "37742.446",
+   "text": "Police unions often use their power to cover up and deflect charges of police misconduct.",
+   "addresses": [],
+   "parent": "37742.437",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/police-unions-often-use-their-power-to-cover-37742.446"
+  },
+  {
+   "id": "37742.461",
+   "text": "Many scholars agree that police unions too often use their power to cover up and deflect police misconduct in a way that undermines the democratic values of transparency and accountability.",
+   "addresses": [],
+   "parent": "37742.446",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/many-scholars-agree-that-police-unions-too-often-37742.461"
+  },
+  {
+   "id": "37742.463",
+   "text": "Writing in the Stanford Law Review, scholar Katherine Bies writes. “The power of police unions over policymakers in the criminal justice context distorts the political process and generates political outcomes that undermine the democratic values of transparency and accountability.” nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/2020/05/george-floyd-death-focus-on-police-unions-protecting-bad-cops/?fbclid=IwAR2p9IG9X4msWanlJwToFRIPAp4V1wGADEA2VXGF7bHKtKpTyANdrVbSCvs"
+   ],
+   "parent": "37742.461",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/writing-in-the-stanford-law-review-scholar-katherine-37742.463"
+  },
+  {
+   "id": "37742.477",
+   "text": "Every special interest will try to go too far in accomplishing its mission, instead of doing the most good.",
+   "addresses": [],
+   "parent": "37742.446",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/every-special-interest-will-try-to-go-too-37742.477"
+  },
+  {
+   "id": "37742.479",
+   "text": "Once you establish a special interest or group, group dynamics will kick in, and its members will gather stories and data that justify its presence, and growth, and establish and demonize a common enemy that threatens its growth. Confirmation bias will justify anything that threatens the group, and group dynamics will foster us vs. them mentality and further need for power to defeat the other bad guys.",
+   "addresses": [],
+   "parent": "37742.477",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/once-you-establish-a-special-interest-or-group-37742.479"
+  },
+  {
+   "id": "37742.485",
+   "text": "Derek Chauvin, the former Minneapolis police officer who held his knee on George Floyd’s neck, had 18 prior complaints filed against him with the Minneapolis Police Department. Like many departments, “privacy” regulations negotiated as part of police-union contracts make it impossible to know the details. nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/2020/05/george-floyd-death-focus-on-police-unions-protecting-bad-cops/?fbclid=IwAR2p9IG9X4msWanlJwToFRIPAp4V1wGADEA2VXGF7bHKtKpTyANdrVbSCvs"
+   ],
+   "parent": "37742.446",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/derek-chauvin-the-former-minneapolis-police-officer-who-37742.485"
+  },
+  {
+   "id": "37742.452",
+   "text": "Former police often speak out against the corruption of police unions.",
+   "addresses": [],
+   "parent": "37742.437",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/former-police-often-speak-out-against-the-corruption-37742.452"
+  },
+  {
+   "id": "37742.448",
+   "text": "Retired NYPD commander Corey Pegues wrote in his memoir, Once a Cop, \"The unions, at least in New York City, outright just protect, protect, protect the cops.” “It’s a blanket system of covering up police officers.” nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/2020/05/george-floyd-death-focus-on-police-unions-protecting-bad-cops/?fbclid=IwAR2p9IG9X4msWanlJwToFRIPAp4V1wGADEA2VXGF7bHKtKpTyANdrVbSCvs"
+   ],
+   "parent": "37742.452",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/retired-nypd-commander-corey-pegues-wrote-in-his-37742.448"
+  },
+  {
+   "id": "37742.481",
+   "text": "Booker Hodges is the assistant commissioner for the Minnesota Department of Public Safety. He is a longtime union member, but in 2018, writing in PoliceOne.com, he acknowledged that “a union is required to represent an officer, but in cases where someone has clearly violated our oath of office, publicly defending an officer who has clearly violated our oath of office strains neighborhood relations and erodes trust.” nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/2020/05/george-floyd-death-focus-on-police-unions-protecting-bad-cops/?fbclid=IwAR2p9IG9X4msWanlJwToFRIPAp4V1wGADEA2VXGF7bHKtKpTyANdrVbSCvs"
+   ],
+   "parent": "37742.452",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/booker-hodges-is-the-assistant-commissioner-for-the-37742.481"
+  },
+  {
+   "id": "37742.483",
+   "text": "Skoogman told Chris Wallace that the arbitration process that police-union contracts have imposed often prevent the removal of bad apples: “We have officers that violate public policy, they have a pattern of doing that, and chiefs and sheriffs try to fire them, and our courts reinstate those jobs.” nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/2020/05/george-floyd-death-focus-on-police-unions-protecting-bad-cops/?fbclid=IwAR2p9IG9X4msWanlJwToFRIPAp4V1wGADEA2VXGF7bHKtKpTyANdrVbSCvs"
+   ],
+   "parent": "37742.452",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/skoogman-told-chris-wallace-that-the-arbitration-process-37742.483"
+  },
+  {
+   "id": "37742.455",
+   "text": "Some police unions have too much power.",
+   "addresses": [],
+   "parent": "37742.437",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/some-police-unions-have-too-much-power-37742.455"
+  },
+  {
+   "id": "37742.457",
+   "text": "Many scholars agree that police unions have too much power.",
+   "addresses": [],
+   "parent": "37742.455",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/many-scholars-agree-that-police-unions-have-too-37742.457"
+  },
+  {
+   "id": "37742.459",
+   "text": "Writing in the Stanford Law Review, scholar Katherine Bies notes that ever since “the rise of police unions to political power in the 1970s,” they have succeeded in shielding their members from public accountability. “Police unions have established highly developed political machinery that exerts significant political and financial pressure on all three branches of government.”",
+   "addresses": [],
+   "parent": "37742.457",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/writing-in-the-stanford-law-review-scholar-katherine-37742.459"
+  },
+  {
+   "id": "37742.465",
+   "text": "Some police unions that promote bad policy that undermine the democratic values of transparency and accountability",
+   "addresses": [],
+   "parent": "37742.437",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/some-police-unions-that-promote-bad-policy-that-37742.465"
+  },
+  {
+   "id": "37742.467",
+   "text": "The leader of the largest police union, Jim Pasco, believes it should be illegal to record cops with cell phones.",
+   "addresses": [],
+   "parent": "37742.465",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/the-leader-of-the-largest-police-union-jim-37742.467"
+  },
+  {
+   "id": "37742.471",
+   "text": "He even supported a now-defunct Illinois law that made recording an on-duty police officer punishable by 15 years in prison.",
+   "addresses": [],
+   "parent": "37742.467",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/he-even-supported-a-now-defunct-illinois-law-37742.471"
+  },
+  {
+   "id": "37742.473",
+   "text": "“At some point, we have to put some faith and trust in our authority figures,” he told Radley Balko of Reason magazine in 2011.",
+   "addresses": [],
+   "parent": "37742.467",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/at-some-point-we-have-to-put-some-37742.473"
+  },
+  {
+   "id": "37742.469",
+   "text": "Jim Pasco, the 73-year-old executive director of the Fraternal Order of Police, the nation’s largest police union, with 342,000 members, is a clear obstacle to transparency.",
+   "addresses": [],
+   "parent": "37742.465",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/jim-pasco-the-73-year-old-executive-director-37742.469"
+  },
+  {
+   "id": "37742.55",
+   "text": "...provide deep societal reform.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/provide-deep-societal-reform-37742.55"
+  },
+  {
+   "id": "37742.428",
+   "text": "It is not fiar that poor kids should go to schools that spend less money per student than rich kids. Property taxes shouldn't fund schools.",
+   "addresses": [],
+   "parent": "37742.55",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/it-is-not-fiar-that-poor-kids-should-37742.428"
+  },
+  {
+   "id": "37742.430",
+   "text": "Our society will be more stable if we can ensure the government spends as much on poor kids, as rich kids, by not funding schools with property taxes.",
+   "addresses": [],
+   "parent": "37742.428",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/our-society-will-be-more-stable-if-we-37742.430"
+  },
+  {
+   "id": "37742.432",
+   "text": "Wealthy parents should still be able to spend more money on their kids, but they should do it out of their checkbook, not through the government with property taxes.",
+   "addresses": [],
+   "parent": "37742.428",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/wealthy-parents-should-still-be-able-to-spend-37742.432"
+  },
+  {
+   "id": "37742.434",
+   "text": "We need to be very specific with our speech, and when some people hear \"deep societal reform,\" they think, burning things down, lynch mobs, civil war, and riots. We don't need the equal distribution of laws, not anarchy or mob violence. Maybe we should change 10% of our rules, but some changes should make us more liberal, and some of them should be more conservative.",
+   "addresses": [],
+   "parent": "37742.55",
+   "side": "con",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-need-to-be-very-specific-with-our-37742.434"
+  },
+  {
+   "id": "37742.342",
+   "text": "Our society gets many things wrong, but change often brings more harm than good, even when the people who propose the change have perfect intentions. Our community has many problems, but all societies will always have problems, and many of the solutions are worse than the problem. We are still more diverse and well functioning than most any other country.",
+   "addresses": [],
+   "parent": "37742.434",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/our-society-gets-many-things-wrong-but-change-37742.342"
+  },
+  {
+   "id": "37742.487",
+   "text": "...reform our police departments.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/reform-our-police-departments-37742.487"
+  },
+  {
+   "id": "37742.475",
+   "text": "We should pay police more, so we can keep better cops.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-should-pay-police-more-so-we-can-37742.475"
+  },
+  {
+   "id": "37742.441",
+   "text": "We should hire a more diverse police force and strive to ensure the police force looks like the community.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-should-hire-a-more-diverse-police-force-37742.441"
+  },
+  {
+   "id": "37742.439",
+   "text": "We should provide more civilian oversight of police departments.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-should-provide-more-civilian-oversight-of-police-37742.439"
+  },
+  {
+   "id": "37742.32",
+   "text": "We should ensure our police departments use de-escalation techniques and training and initiatives aimed at reaching out and involving the communities they protect.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-ensure-our-police-departments-use-de-37742.32"
+  },
+  {
+   "id": "37742.420",
+   "text": "It doesn't matter if police are mostly good, police must overcome the perception that they are mostly bad.",
+   "addresses": [],
+   "parent": "37742.32",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/it-doesn-t-matter-if-police-are-mostly-37742.420"
+  },
+  {
+   "id": "37742.497",
+   "text": "We should do a better job to ensure our police forces do not hire racist.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/we-should-do-a-better-job-to-ensure-37742.497"
+  },
+  {
+   "id": "37742.5",
+   "text": "We should ensure police departments do more pre-hire psychological analysis and screening of potential cops.",
+   "addresses": [],
+   "parent": "37742.497",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-ensure-police-departments-do-more-pre-37742.5"
+  },
+  {
+   "id": "37742.424",
+   "text": "We need to keep people with something to prove, a chip on their shoulder, and a lust for power and authority out of the police force.",
+   "addresses": [],
+   "parent": "37742.5",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-need-to-keep-people-with-something-to-37742.424"
+  },
+  {
+   "id": "37742.422",
+   "text": "We need to keep racists from becoming police officers.",
+   "addresses": [],
+   "parent": "37742.5",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-need-to-keep-racists-from-becoming-police-37742.422"
+  },
+  {
+   "id": "37742.28",
+   "text": "We should ensure police forces use psychological analysis and screening while candidates take our most effective truth serums (alcohol?) and are observed with our best lie detectors (CT sans?).",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-ensure-police-forces-use-psychological-analysis-37742.28"
+  },
+  {
+   "id": "37742.7",
+   "text": "We should ensure our police departments use uniform, high quality, better training to address abuse of power and police brutality.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-ensure-our-police-departments-use-uniform-37742.7"
+  },
+  {
+   "id": "37742.22",
+   "text": "Police officers need to act better than those in the George Floyd case.",
+   "addresses": [],
+   "parent": "37742.7",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-officers-need-to-act-better-than-those-37742.22"
+  },
+  {
+   "id": "37742.19",
+   "text": "Police officers need to be trained to administer first aid to victims and suspects who go unconscious.",
+   "addresses": [],
+   "parent": "37742.22",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-officers-need-to-be-trained-to-administer-37742.19"
+  },
+  {
+   "id": "37742.11",
+   "text": "Police departments need to pass on lessons learned and need to prevent their cops from making the same mistake twice, even if some of these things seem obvious because they keep making the same mistakes.",
+   "addresses": [],
+   "parent": "37742.22",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-departments-need-to-pass-on-lessons-learned-37742.11"
+  },
+  {
+   "id": "37742.9",
+   "text": "Police need to be trained to avoid excessive force.",
+   "addresses": [],
+   "parent": "37742.22",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-need-to-be-trained-to-avoid-excessive-37742.9"
+  },
+  {
+   "id": "37742.13",
+   "text": "Police should not hold someone down, even after they pass out, with a knee to the neck.",
+   "addresses": [],
+   "parent": "37742.9",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-should-not-hold-someone-down-even-after-37742.13"
+  },
+  {
+   "id": "37742.15",
+   "text": "Police need to be trained to pay attention to the other officers and make sure they are not using excessive force. The Asian police officer refused to even look at what his partner was doing. He was not aware of his surroundings.",
+   "addresses": [],
+   "parent": "37742.22",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/police-need-to-be-trained-to-pay-attention-37742.15"
+  },
+  {
+   "id": "37742.40",
+   "text": "We should provide more implicit bias training within police forces.",
+   "addresses": [],
+   "parent": "37742.7",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-provide-more-implicit-bias-training-within-37742.40"
+  },
+  {
+   "id": "37742.50",
+   "text": "Implicit bias training doesn't seem to work in reducing implicit bias.",
+   "addresses": [],
+   "parent": "37742.40",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/implicit-bias-training-doesn-t-seem-to-work-37742.50"
+  },
+  {
+   "id": "37742.3",
+   "text": "We should ensure police cameras are on every officer recording everything, with public access released by an independent ombudsperson.",
+   "addresses": [],
+   "parent": "37742.487",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-should-ensure-police-cameras-are-on-every-37742.3"
+  },
+  {
+   "id": "37742.493",
+   "text": "Very specific reforms to our legal system is the best path to brutality, abuse of power, and racism from American police.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-06-02",
+   "address": "https://www.kialo.com/very-specific-reforms-to-our-legal-system-is-37742.493"
+  },
+  {
+   "id": "37742.412",
+   "text": "America's justice system is more expensive, and less fair than many other countries.",
+   "addresses": [],
+   "parent": "37742.493",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/america-s-justice-system-is-more-expensive-and-37742.412"
+  },
+  {
+   "id": "37742.414",
+   "text": "The rich shouldn't get vastly better lawyers. This is not the rule of law when rich people get more justice than poor people.",
+   "addresses": [],
+   "parent": "37742.412",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/the-rich-shouldn-t-get-vastly-better-lawyers-37742.414"
+  },
+  {
+   "id": "37742.516",
+   "text": "The American justice system is more political than those found in other countries.",
+   "addresses": [],
+   "parent": "37742.493",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/the-american-justice-system-is-more-political-than-37742.516"
+  },
+  {
+   "id": "37742.518",
+   "text": "In most U.S. state and local jurisdictions, prosecutors are elected to office.",
+   "addresses": [],
+   "parent": "37742.516",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/in-most-u-s-state-and-local-jurisdictions-37742.518"
+  },
+  {
+   "id": "37742.520",
+   "text": "Most judges are elected.",
+   "addresses": [],
+   "parent": "37742.516",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/most-judges-are-elected-37742.520"
+  },
+  {
+   "id": "37742.522",
+   "text": "We need specific reforms, not just generic calls for changes to our criminal justice system.",
+   "addresses": [],
+   "parent": "37742.493",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/we-need-specific-reforms-not-just-generic-calls-37742.522"
+  },
+  {
+   "id": "37742.524",
+   "text": "President Obama said: \"Finally, the more specific we can make demands for criminal justice and police reform, the harder it will be for elected officials to just offer lip service to the cause and then fall back into business as usual once protests have gone away.\" facebook.com",
+   "addresses": [
+    "https://www.facebook.com/myclob/posts/10163423146590104?__tn__=K-R"
+   ],
+   "parent": "37742.522",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/president-obama-said-finally-the-more-specific-we-37742.524"
+  },
+  {
+   "id": "37742.506",
+   "text": "Standing against mob violence must be included in a solution to the brutality, abuse of power, and racism from American police.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/standing-against-mob-violence-must-be-included-in-37742.506"
+  },
+  {
+   "id": "37742.508",
+   "text": "President Obama said: \"So let’s not excuse violence, or rationalize it, or participate in it. If we want our criminal justice system, and American society at large, to operate on a higher ethical code, then we have to model that code ourselves.\" facebook.com",
+   "addresses": [
+    "https://www.facebook.com/myclob/posts/10163423146590104?__tn__=K-R"
+   ],
+   "parent": "37742.506",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/president-obama-said-so-let-s-not-excuse-37742.508"
+  },
+  {
+   "id": "37742.510",
+   "text": "President Obama Said: \"On the other hand, the small minority of folks who’ve resorted to violence in various forms, whether out of genuine anger or mere opportunism, are putting innocent people at risk, compounding the destruction of neighborhoods that are often already short on services and investment and detracting from the larger cause.\" facebook.com",
+   "addresses": [
+    "https://www.facebook.com/myclob/posts/10163423146590104?__tn__=K-R"
+   ],
+   "parent": "37742.506",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/president-obama-said-on-the-other-hand-the-37742.510"
+  },
+  {
+   "id": "37742.512",
+   "text": "Electing different leaders is a good solution to the brutality, abuse of power, and racism coming from American police.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/electing-different-leaders-is-a-good-solution-to-37742.512"
+  },
+  {
+   "id": "37742.514",
+   "text": "President Obama Said: \"But eventually, aspirations have to be translated into specific laws and institutional practices – and in a democracy, that only happens when we elect government officials who are responsive to our demands.\" facebook.com",
+   "addresses": [
+    "https://www.facebook.com/myclob/posts/10163423146590104?__tn__=K-R"
+   ],
+   "parent": "37742.512",
+   "side": "pro",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/president-obama-said-but-eventually-aspirations-have-to-37742.514"
+  },
+  {
+   "id": "37742.526",
+   "text": "If they don't give us justice, then we won't give them peace is a good solution to the brutality, abuse of power, and racism from American police.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/if-they-don-t-give-us-justice-then-37742.526"
+  },
+  {
+   "id": "37742.528",
+   "text": "The world will never have perfect Justice.",
+   "addresses": [],
+   "parent": "37742.526",
+   "side": "con",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/the-world-will-never-have-perfect-justice-37742.528"
+  },
+  {
+   "id": "37742.530",
+   "text": "We can not trust the media, confirmation bias, anecdote, social media, and other outrage machines to accurately portray the level of justice given to each group when those groups are rewarded for spreading outrage, and each group tends to share outrage affecting their group more often.",
+   "addresses": [],
+   "parent": "37742.526",
+   "side": "con",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/we-can-not-trust-the-media-confirmation-bias-37742.530"
+  },
+  {
+   "id": "37742.532",
+   "text": "It depends on what \"no justice no peace\" means, but \"no peace\" should not be a call to more violence.",
+   "addresses": [],
+   "parent": "37742.526",
+   "side": "con",
+   "created": "2020-06-07",
+   "address": "https://www.kialo.com/it-depends-on-what-no-justice-no-peace-37742.532"
+  }
+ ],
+ "also": [
+  {
+   "id": "37742.422",
+   "parent": "37742.28",
+   "side": "pro"
+  },
+  {
+   "id": "37742.424",
+   "parent": "37742.28",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "37742.376",
+   "text": "A law being made during a more racist part of our history doesn't make the law racist if it equally applies to all people regardless of their race.",
+   "addresses": [],
+   "answers": "37742.366",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/a-law-being-made-during-a-more-racist-37742.376"
+  },
+  {
+   "id": "37742.378",
+   "text": "We need to be very careful not to make the justice system and cops the enemy because communities must embrace cops if they want their neighborhoods to be safe from crime.",
+   "addresses": [],
+   "answers": "37742.362",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-need-to-be-very-careful-not-to-37742.378"
+  },
+  {
+   "id": "37742.394",
+   "text": "If cop hatred is generalized, even against black cops, or good white cops, then black neighborhoods will not be adequately protected from criminals.",
+   "addresses": [],
+   "answers": "37742.378",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/if-cop-hatred-is-generalized-even-against-black-37742.394"
+  },
+  {
+   "id": "37742.398",
+   "text": "We shouldn't have to compare. They are both serious problems that need to be dealt with. But if you had to choose between solving gang violence, or deaths from cops, perhaps you should choose the thing that is killing 17 times as many people (gang violence) and not focus only on cop hatred, that only results in less trust from cops from the people that need their protection the most.",
+   "addresses": [],
+   "answers": "37742.394",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/we-shouldn-t-have-to-compare-they-are-37742.398"
+  },
+  {
+   "id": "37742.380",
+   "text": "From 1976 to 2005, 94 percent of black victims were killed by other African Americans.nationalreview.com",
+   "addresses": [
+    "https://www.nationalreview.com/magazine/2019/12/22/the-need-to-discuss-black-on-black-crime/"
+   ],
+   "answers": "37742.398",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/from-1976-to-2005-94-percent-of-black-37742.380"
+  },
+  {
+   "id": "37742.382",
+   "text": "There is a deep strain of mistrust of police in poor black neighborhoods, and this, along with fear of reprisals by black criminals, leads to a refusal to cooperate with the authorities. Such noncooperation only worsens the black-crime problem by providing impunity for the most violent.",
+   "addresses": [],
+   "answers": "37742.398",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/there-is-a-deep-strain-of-mistrust-of-37742.382"
+  },
+  {
+   "id": "37742.388",
+   "text": "The “stop snitching ethos perpetuates itself by preventing criminals who victimize communities from being brought to justice.”",
+   "addresses": [],
+   "answers": "37742.382",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/the-stop-snitching-ethos-perpetuates-itself-by-preventing-37742.388"
+  },
+  {
+   "id": "37742.386",
+   "text": "When rapper Lil’ Kim lied to police about her friends’ involvement in another shooting — earning her a year in jail for perjury — she became a hero in black communities.",
+   "addresses": [],
+   "answers": "37742.388",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/when-rapper-lil-kim-lied-to-police-about-37742.386"
+  },
+  {
+   "id": "37742.384",
+   "text": "Though several dozen people were present when rap star Busta Rhymes’s unarmed security guard was shot to death in 2006, not one would talk to detectives.",
+   "addresses": [],
+   "answers": "37742.388",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/though-several-dozen-people-were-present-when-rap-37742.384"
+  },
+  {
+   "id": "37742.402",
+   "text": "It's not the justice system that is the problem for blacks.",
+   "addresses": [],
+   "answers": "37742.378",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/it-s-not-the-justice-system-that-is-37742.402"
+  },
+  {
+   "id": "37742.392",
+   "text": "It's not racist to not want murder, gang violence, robbery, and other crimes stopped by the judicial system.",
+   "addresses": [],
+   "answers": "37742.402",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/it-s-not-racist-to-not-want-murder-37742.392"
+  },
+  {
+   "id": "37742.407",
+   "text": "Society as a whole, is what keeps Blacks down, not just the criminal justice system.",
+   "addresses": [],
+   "answers": "37742.362",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/society-as-a-whole-is-what-keeps-blacks-37742.407"
+  },
+  {
+   "id": "37742.409",
+   "text": "Had blacks been permitted to advance socioeconomically, their story would have been more like the Irish and Italian immigrant narrative, with a rise from violence and poverty to affluence and law-abidingness.",
+   "addresses": [],
+   "answers": "37742.407",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/had-blacks-been-permitted-to-advance-socioeconomically-their-37742.409"
+  },
+  {
+   "id": "37742.359",
+   "text": "The laws are not inherently racist in and of themselves. If they were applied to everyone equally, and rich people couldn't get better lawyers, then we would have a much better world, but the laws aren't the problem.",
+   "addresses": [],
+   "answers": "37742.357",
+   "side": "con",
+   "created": "2020-05-28",
+   "address": "https://www.kialo.com/the-laws-are-not-inherently-racist-in-and-37742.359"
+  },
+  {
+   "id": "37742.352",
+   "text": "Good people must struggle to overcome implicit bias because if it is unchecked it can lead to racism. However, the fact that most people have not completely removed bias does not make them racist.",
+   "addresses": [],
+   "answers": "37742.344",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/good-people-must-struggle-to-overcome-implicit-bias-37742.352"
+  },
+  {
+   "id": "37742.354",
+   "text": "Even babies have implicit bias. parents.com",
+   "addresses": [
+    "https://www.parents.com/baby/all-about-babies/science-says-everyones-a-little-bit-racist-even-babies/"
+   ],
+   "answers": "37742.352",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/even-babies-have-implicit-bias-parents-com-37742.354"
+  },
+  {
+   "id": "37742.347",
+   "text": "Saying that most people are racist isn't very accurate, because it doesn't describe the situation very well. It treats racism as something that it is not: either 100% on, or 100% off.",
+   "addresses": [],
+   "answers": "37742.344",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/saying-that-most-people-are-racist-isn-t-37742.347"
+  },
+  {
+   "id": "37742.349",
+   "text": "Racism is a continuum with everyone changing at different times in their life and in different scenarios, and to different degrees.",
+   "addresses": [],
+   "answers": "37742.347",
+   "side": "pro",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/racism-is-a-continuum-with-everyone-changing-at-37742.349"
+  },
+  {
+   "id": "37742.559",
+   "text": "It is unlikely that you would find that lower-paid cops are \"more sensitive\" or better to minorities.",
+   "addresses": [],
+   "answers": "37742.547",
+   "side": "con",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/it-is-unlikely-that-you-would-find-that-37742.559"
+  },
+  {
+   "id": "37742.44",
+   "text": "Implicit bias training doesn't seem to work in reducing implicit bias.",
+   "addresses": [],
+   "answers": "37742.42",
+   "side": "con",
+   "created": "2020-05-30",
+   "address": "https://www.kialo.com/implicit-bias-training-doesn-t-seem-to-work-37742.44"
+  }
+ ],
+ "left_out": {
+  "archived": 34,
+  "suggestions": 0,
+  "others": 164,
+  "under_others": 20
+ },
+ "fetched": "2026-12-23"
+}

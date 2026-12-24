@@ -906,10 +906,86 @@ that is not https, two sentences, a part the page does not have). The page is li
 cards, from the site map and from the README. **Never take one of the owner's own links off it**
 (`test_similar.ASKED_FOR`). A listing goes in only with an address that answered on the day it was added: three tools in
 the Collaborative Reasoning Tech community's table whose sites no longer answer are left to that table, which is listed.
+LogicLens came from the introductions in that community's channel, which the owner pasted (the channel itself opens only
+for a signed-in member); Clarify, from the same introductions, answered with an error each time it was tried and is on the
+task list until it answers.
 The years of the owner's three videos and his playlist come from his "N years ago" and not from YouTube, which turned the
 page reads away, so each may be a year off; the last video he sent has no year for the same reason; the LinkedIn event
 has no title because LinkedIn shows it only to a reader who is signed in. Being listed says nothing for or against a project. The case for or against working the way another tool
 does is argued as beliefs under the foundations topic, never as sentences on this page.
+
+### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
+
+The owner, December 2026, forwarding a note from Joel Keyser of the Collaborative Reasoning Tech community (it grew out of
+the Canonical Debate Lab), who found the site "a bit hard to read through": "Can you update the site to explain our overlap
+to people like Joel?" and "strengthen the week portions of the site and code to better explain and ensure work with
+collaborative reasoning". `builders.html` is the way in for someone who builds another tool: the questions that
+community's table of projects asks of every tool, answered for this site in that table's order (`builders.QUESTIONS`); that
+community's shared terms beside this site's names, marked Same, Close or Differs (`TERMS`: their Confidence, Topic and
+Strength all mean something else here); and every file a program can read (`FILES`, each one held by a test to be a file
+the build wrote). It is linked from the line under the home page's cards, the site map, one answer on `about.html`, the
+foot of `api.html` and the README. **Every answer is a fact about the site with a link to the longer account. Whether this
+site's way of working is better than another tool's is never said there**: "How is this better than Kialo?" is answered
+with what differs and a link to the foundations topic, where it is argued as beliefs. No answer holds a count of the site's
+pages.
+
+**The page's last table is that community's list of interests, each with whether it is built here** (`builders.INTERESTS`:
+Yes, In part or No, one sentence, and a link whose words are the heading of the page it opens, `NAMES`). The owner,
+December 2026, of the sheet in which that community's members each mark how much every interest matters to them: "Should
+we have a tool like this for organizing interests for those who contribute to our page? Should we organize our efforts
+along these lines?" What was decided, as this site's judgment: the list is a good map of the field and a poor plan for one
+project, so it is shown as a table a member of that community can scan, and the order of work stays the task list's. No
+grid of contributors by interest is built while nearly everything is added by one account (a task line says what to build
+when there are several). **A mark of interest or concern is a preference with no reason attached, and this site records no
+such mark about its own design**: where that community's members disagree (scores worked out from arguments or typed by
+readers, a maintainer merging every post, claims drafted by AI, earning money), each is a belief to argue under the
+foundations topic. **Never show who marked what, a count of marks, or a link to that sheet**: the marks are its members'
+(`test_builders.py::test_who_marked_which_interest_is_not_on_the_page`). A builder comes for the files, so the files
+table stays above this one, which is the longest on the page.
+
+Two things were added so the page could tell the truth about what a program can read:
+
+- **`p/<key>.json` names what a page lists by address.** It had named them by a number that changes from build to build
+  and held no figures for a line. A belief or claim's file now has `entries` (each reason, finding and prediction: the
+  listed page's key, its words, section, side, Truth, Argument score, Linkage, Importance, Uniqueness, a finding's
+  Strength, Total score, whether it is counted, and the keys of its linkage, importance and uniqueness pages), and every
+  page's file has `listed_on`. The entries counted on a side add up to `counting_every_reason` for that side
+  (`test_builders.py`). `id`, `used_on` and `reads` keep their numbers, because the Android app and older readers use them.
+- **`aif/<key>.json` is each belief with everything beneath it as an argument map** in the JSON that AIFdb stores and the
+  mapping tool OVA opens (the Argument Interchange Format). A claim is an `I` node, one for a page however many pages list
+  it; a reason or finding filed for a claim is `reason -> RA -> claim`, against it `reason -> CA -> claim`, one step node
+  for each listing; and a reason on a listing's linkage page points at that listing's step node, which is the format's own
+  undercut when it is filed against the link. Importance and uniqueness pages, predictions, costs and interests have no
+  counterpart and are left out, and the file says so. `aif.faults` holds a map to the format's rules and the build refuses
+  to write one that breaks them. A file of this shape, made by `aif.nodeset` from textbook sentences, was opened in OVA on
+  2026-12-23 (13 nodes, 12 edges, schemes set). **Never give a node a property `x` or the file a top-level key `OVA`**:
+  OVA picks its reader by those two. Loading a file in OVA sends its sentences to OVA's server, so test with made-up
+  sentences, never with the site's. No score is in the graph, `aif.py` imports nothing of the site's, and no scorer imports
+  it (`test_aif.py`, by each file's parsed imports).
+
+The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
+wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
+side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
+box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
+the published site has no market.
+
+**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`, absent until the first
+link). A row is a page, the other site, the claim's address there and how the two are related: `from`, where the person who
+wrote the claim there carried the words over to this site, and `same`, where the page there makes the claim this page makes.
+The page shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows
+the claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+`builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
+`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's own
+hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has answered.
+No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports nothing of the
+site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports). Nothing writes a
+row yet but `kialo/apply.py`; a form for a reader to say a claim also stands elsewhere is a line on the task list.
+
+`kialo/` is work in progress, wired to nothing, and the task list says where it stands: the owner asked for all his Kialo
+arguments to be brought in ("Can you include all my Kialo arguments on our example page?"), 54 public debates were read
+through Kialo's public API, and the run that rewords each argument into a single claim that stands on its own was cut off
+by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
+which holds other people's.
 
 ## Remaining development tasks
 

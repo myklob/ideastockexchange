@@ -1,0 +1,522 @@
+{
+ "id": 59106,
+ "title": "Should politicians be held to a higher standard of transparency?",
+ "address": "https://www.kialo.com/should-politicians-be-held-to-a-higher-standard-59106",
+ "created": "2022-07-31",
+ "tags": [
+  "PoliticalReform",
+  "Politics",
+  "RequirementsForPoliticians"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "59106.3",
+   "text": "Politicians should embrace high transparency during their official duties.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/politicians-should-embrace-high-transparency-during-their-official-59106.3"
+  },
+  {
+   "id": "59106.15",
+   "text": "Potential benefits: We could learn many essential things about politicians willing to give up their privacy.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/potential-benefits-we-could-learn-many-essential-things-59106.15"
+  },
+  {
+   "id": "59106.17",
+   "text": "For example, we could verify that politicians write their speeches.",
+   "addresses": [],
+   "parent": "59106.15",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/for-example-we-could-verify-that-politicians-write-59106.17"
+  },
+  {
+   "id": "59106.9",
+   "text": "We see what type of many Abraham Lincoln was because he wrote the Gettysburg address. No one knows what type of men lead our country now.",
+   "addresses": [],
+   "parent": "59106.15",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/we-see-what-type-of-many-abraham-lincoln-59106.9"
+  },
+  {
+   "id": "59106.7",
+   "text": "We need good information if we are going to select good leaders.",
+   "addresses": [],
+   "parent": "59106.15",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/we-need-good-information-if-we-are-going-59106.7"
+  },
+  {
+   "id": "59106.27",
+   "text": "Without greater transparency, our trust in our leaders will further degrade, and our country will not be able to do anything significant.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/without-greater-transparency-our-trust-in-our-leaders-59106.27"
+  },
+  {
+   "id": "59106.29",
+   "text": "We can't trust our leaders since they all stopped writing their speeches and become actors, empty suits, and zombies.",
+   "addresses": [],
+   "parent": "59106.27",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/we-can-t-trust-our-leaders-since-they-59106.29"
+  },
+  {
+   "id": "59106.31",
+   "text": "We are stupid to allow this charade to continue, in which we pretend to improve our country by continuing to vote for politicians who pretend to be people.",
+   "addresses": [],
+   "parent": "59106.29",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/we-are-stupid-to-allow-this-charade-to-59106.31"
+  },
+  {
+   "id": "59106.33",
+   "text": "Examples of great transparency in the past: Mesopotamian kings would strip naked, reenacting the battle with Marduk, and confess their failures as leaders from the year before to the people. We should reembrace this level of transparency.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2022-07-31",
+   "address": "https://www.kialo.com/examples-of-great-transparency-in-the-past-mesopotamian-59106.33"
+  },
+  {
+   "id": "59106.65",
+   "text": "Research indicates that political transparency can significantly influence public trust in government.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/research-indicates-that-political-transparency-can-significantly-influence-59106.65"
+  },
+  {
+   "id": "59106.150",
+   "text": "A meta-analysis of 49 studies found a positive and significant effect of transparency on trust, suggesting that increased transparency could improve public governance (Wang & Guan, 2022).",
+   "addresses": [
+    "https://typeset.io/papers/can-sunlight-disperse-mistrust-a-meta-analysis-of-the-effect-2togal6z"
+   ],
+   "parent": "59106.65",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/a-meta-analysis-of-49-studies-found-a-59106.150"
+  },
+  {
+   "id": "59106.152",
+   "text": "The perceived end of political secrecy through transparency is seen as essential for democracy and could enhance trust within the political system (The Trust–Transparency Nexus, 2022)",
+   "addresses": [
+    "https://typeset.io/papers/the-trust-transparency-nexus-2khjwwzm"
+   ],
+   "parent": "59106.65",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/the-perceived-end-of-political-secrecy-through-transparency-59106.152"
+  },
+  {
+   "id": "59106.154",
+   "text": "In Ireland, a study revealed that higher information disclosure during the COVID-19 crisis led to increased political trust among those with initially higher trust levels (Crepaz & Arikan, 2021)",
+   "addresses": [
+    "https://typeset.io/papers/information-disclosure-and-political-trust-during-the-covid-1g0gbk6h3g"
+   ],
+   "parent": "59106.65",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/in-ireland-a-study-revealed-that-higher-information-59106.154"
+  },
+  {
+   "id": "59106.156",
+   "text": "Open government efforts, especially when citizens feel empowered, are linked to higher trust (Schmidthuber et al., 2021).",
+   "addresses": [
+    "https://typeset.io/papers/government-openness-and-public-trust-the-mediating-role-of-avnsofnfq2"
+   ],
+   "parent": "59106.65",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/open-government-efforts-especially-when-citizens-feel-empowered-59106.156"
+  },
+  {
+   "id": "59106.158",
+   "text": "The effects of transparency on reducing corruption and increasing trust vary, especially at local government levels, suggesting a complex relationship influenced by various factors (Řádek & Bušša, 2021).",
+   "addresses": [
+    "https://typeset.io/papers/transparency-and-corruption-at-the-level-of-local-government-3dhyvnuhne"
+   ],
+   "parent": "59106.65",
+   "side": "con",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/the-effects-of-transparency-on-reducing-corruption-and-59106.158"
+  },
+  {
+   "id": "59106.71",
+   "text": "Pro Media",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/pro-media-59106.71"
+  },
+  {
+   "id": "59106.73",
+   "text": "Book: \"Open Government: Collaboration, Transparency, and Participation in Practice\" by Daniel Lathrop and Laurel Ruma",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/book-open-government-collaboration-transparency-and-participation-in-59106.73"
+  },
+  {
+   "id": "59106.75",
+   "text": "Book: \"The Ethics of Dissent: Managing Guerrilla Government\" by Rosemary O'Leary",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/book-the-ethics-of-dissent-managing-guerrilla-government-59106.75"
+  },
+  {
+   "id": "59106.77",
+   "text": "Videos: TED Talk: \"Why open a government?\" by Beth Simone Noveck",
+   "addresses": [
+    "https://www.youtube.com/watch?v=bLGTrz1Zolk"
+   ],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/videos-ted-talk-why-open-a-government-by-59106.77"
+  },
+  {
+   "id": "59106.79",
+   "text": "\"The Price of Democracy\" documentary, highlighting the need for transparency in politics.",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/the-price-of-democracy-documentary-highlighting-the-need-59106.79"
+  },
+  {
+   "id": "59106.81",
+   "text": "Pro Organizations",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/pro-organizations-59106.81"
+  },
+  {
+   "id": "59106.83",
+   "text": "Transparency International",
+   "addresses": [
+    "https://www.transparency.org/"
+   ],
+   "parent": "59106.81",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/transparency-international-59106.83"
+  },
+  {
+   "id": "59106.85",
+   "text": "Open Government Partnership",
+   "addresses": [
+    "https://www.opengovpartnership.org/"
+   ],
+   "parent": "59106.81",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/open-government-partnership-59106.85"
+  },
+  {
+   "id": "59106.87",
+   "text": "Podcast: \"Open Government\" by the Center for Democracy & Technology",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/podcast-open-government-by-the-center-for-democracy-59106.87"
+  },
+  {
+   "id": "59106.89",
+   "text": "Podcast: \"The Transparency Project\" by Guy Grieve",
+   "addresses": [],
+   "parent": "59106.71",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/podcast-the-transparency-project-by-guy-grieve-59106.89"
+  },
+  {
+   "id": "59106.91",
+   "text": "Unbiased Experts:",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/unbiased-experts-59106.91"
+  },
+  {
+   "id": "59106.93",
+   "text": "Beth Simone Noveck, Director of The Governance Lab",
+   "addresses": [],
+   "parent": "59106.91",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/beth-simone-noveck-director-of-the-governance-lab-59106.93"
+  },
+  {
+   "id": "59106.95",
+   "text": "Richard Hodgett, Fellow in the Business School at the University of Leeds",
+   "addresses": [],
+   "parent": "59106.91",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/richard-hodgett-fellow-in-the-business-school-at-59106.95"
+  },
+  {
+   "id": "59106.148",
+   "text": "Richard Hodgett's stance on the privacy of politicians is not directly addressed in the identified papers. Instead, they focus on the broader issues of privacy related to political parties and their use of voter data, discussing practices and implications in Western democracies and offering comparative perspectives on political parties in various countries.",
+   "addresses": [
+    "https://typeset.io/search?q=Richard%20Hodgett%20privacy%20politicians"
+   ],
+   "parent": "59106.95",
+   "side": "con",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/richard-hodgett-s-stance-on-the-privacy-of-59106.148"
+  },
+  {
+   "id": "59106.134",
+   "text": "Daniel J. Solove, Professor of Law at George Washington University Law School",
+   "addresses": [],
+   "parent": "59106.91",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/daniel-j-solove-professor-of-law-at-george-59106.134"
+  },
+  {
+   "id": "59106.136",
+   "text": "Shoshana Zuboff, author and scholar at Harvard Business School",
+   "addresses": [],
+   "parent": "59106.91",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/shoshana-zuboff-author-and-scholar-at-harvard-business-59106.136"
+  },
+  {
+   "id": "59106.101",
+   "text": "Supporting Values / Deontological Ethics: Transparency in governance can be viewed as an ethical duty or obligation, as politicians have a moral responsibility to be honest and accountable to the public they serve.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/supporting-values-deontological-ethics-transparency-in-governance-can-59106.101"
+  },
+  {
+   "id": "59106.99",
+   "text": "Supporting Values / Utilitarianism: Greater transparency could lead to the greatest good for the greatest number of people by promoting accountability, reducing corruption, and enhancing decision-making processes. Transparent processes are likely to result in more considered and effective governance. Reduces long-term costs associated with corruption and inefficient government spending.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/supporting-values-utilitarianism-greater-transparency-could-lead-to-59106.99"
+  },
+  {
+   "id": "59106.59",
+   "text": "Potential Benefit (to society) / Fosters Trust: Builds trust between the public and government by making the political process open and understandable (Trust increases efficiency and cohesion).",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/potential-benefit-to-society-fosters-trust-builds-trust-59106.59"
+  },
+  {
+   "id": "59106.54",
+   "text": "Potential Benefits (to the Public) / Promotes Accountability: Enables citizens to monitor and evaluate the actions and decisions of politicians.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/potential-benefits-to-the-public-promotes-accountability-enables-59106.54"
+  },
+  {
+   "id": "59106.160",
+   "text": "Potential Benefits (to the public) Reduces Corruption: Deters unethical behavior by subjecting political activities to public scrutiny.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/potential-benefits-to-the-public-reduces-corruption-deters-59106.160"
+  },
+  {
+   "id": "59106.162",
+   "text": "Supporting Values / Democratic Values: Transparency is a cornerstone of democratic governance, as it enables citizens to make informed decisions, participate in the political process, and hold their representatives accountable. Empowers citizens with the knowledge to participate meaningfully in democratic processes.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/supporting-values-democratic-values-transparency-is-a-cornerstone-59106.162"
+  },
+  {
+   "id": "59106.164",
+   "text": "Supporting Values / Social Contract Theory: Transparency can be seen as a fundamental part of the social contract between the government and the governed, where citizens grant authority to politicians in exchange for accountability and responsible governance.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "pro",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/supporting-values-social-contract-theory-transparency-can-be-59106.164"
+  },
+  {
+   "id": "59106.109",
+   "text": "Con Media",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/con-media-59106.109"
+  },
+  {
+   "id": "59106.111",
+   "text": "Book: \"The Future of Reputation: Gossip, Rumor, and Privacy on the Internet\" by Daniel J. Solove",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/book-the-future-of-reputation-gossip-rumor-and-59106.111"
+  },
+  {
+   "id": "59106.113",
+   "text": "Books: \"Privacy in Context: Technology, Policy, and the Integrity of Social Life\" by Helen Nissenbaum",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/books-privacy-in-context-technology-policy-and-the-59106.113"
+  },
+  {
+   "id": "59106.115",
+   "text": "Video: TED Talk: \"Why privacy matters\" by Glenn Greenwald",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/video-ted-talk-why-privacy-matters-by-glenn-59106.115"
+  },
+  {
+   "id": "59106.117",
+   "text": "Video: \"Nothing to Hide\" documentary, discussing the balance between privacy and security.",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/video-nothing-to-hide-documentary-discussing-the-balance-59106.117"
+  },
+  {
+   "id": "59106.130",
+   "text": "Podcasts: \"Privacy Matters\" by Dr. Ansgar Koene",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/podcasts-privacy-matters-by-dr-ansgar-koene-59106.130"
+  },
+  {
+   "id": "59106.132",
+   "text": "Podcast: \"The Privacy Advisor Podcast\" by Angelique Carson",
+   "addresses": [],
+   "parent": "59106.109",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/podcast-the-privacy-advisor-podcast-by-angelique-carson-59106.132"
+  },
+  {
+   "id": "59106.124",
+   "text": "Con Organizations",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/con-organizations-59106.124"
+  },
+  {
+   "id": "59106.126",
+   "text": "Privacy International",
+   "addresses": [
+    "https://privacyinternational.org/"
+   ],
+   "parent": "59106.124",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/privacy-international-59106.126"
+  },
+  {
+   "id": "59106.128",
+   "text": "Electronic Frontier Foundation",
+   "addresses": [
+    "https://www.eff.org/"
+   ],
+   "parent": "59106.124",
+   "side": "pro",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/electronic-frontier-foundation-59106.128"
+  },
+  {
+   "id": "59106.107",
+   "text": "There are many examples of examples of misinterpretation of politicians' actions without adequate context, by the media. Politicians need space to speak freely.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/there-are-many-examples-of-examples-of-misinterpretation-59106.107"
+  },
+  {
+   "id": "59106.105",
+   "text": "Objective Criteria: If we had studies showing negative psychological effects on individuals under constant surveillance.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2023-06-15",
+   "address": "https://www.kialo.com/objective-criteria-if-we-had-studies-showing-negative-59106.105"
+  },
+  {
+   "id": "59106.166",
+   "text": "Potential Costs and Challenges / Implementation Expenses: Initial investment in technology and training for transparency infrastructure. Usually, things that are sort of working are not replaced until a crisis forces us to replace them.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/potential-costs-and-challenges-implementation-expenses-initial-investment-59106.166"
+  },
+  {
+   "id": "59106.168",
+   "text": "Potential Costs / Challenges / Ongoing Operational Costs: Maintenance of transparency platforms and handling information requests.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/potential-costs-challenges-ongoing-operational-costs-maintenance-of-59106.168"
+  },
+  {
+   "id": "59106.170",
+   "text": "Potential Costs (to government officials) / Privacy Concerns: Balancing transparency with privacy for politicians and associated individuals.",
+   "addresses": [],
+   "parent": "59106.3",
+   "side": "con",
+   "created": "2024-05-05",
+   "address": "https://www.kialo.com/potential-costs-to-government-officials-privacy-concerns-balancing-59106.170"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 31,
+  "suggestions": 0,
+  "others": 7,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

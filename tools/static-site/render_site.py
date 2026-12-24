@@ -37,6 +37,9 @@ import market as MARKET
 import exchanges as EXCH
 import wars as WARS, site_api as API
 import ads as ADS
+import builders as BUILDERS
+import aif as AIF
+import elsewhere as ELSE
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -116,6 +119,7 @@ class Corpus:
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
+        self.elsewhere = []     # the same claim on another argument site (content/elsewhere.csv, elsewhere.py); a link, never scored
         self.relevance = {}     # (key, on) -> counts of votes on whether a claim bears on a page; shown, never scored
         # every equivalence page, seen from both of the pages it connects: pid -> [(other, equivalence truth, equivalence page)]
         self.equivalents = {}
@@ -656,7 +660,10 @@ def json_ld(c, pid):
            'text': c.standalone(pid), 'truthScore': round(s['truth'], 6), 'beliefScore': round(s['belief'], 6) + 0.0,
            'confidence': round(c.conf.of(pid), 6), 'rows': rows}
     if tk: out['topic'] = PUBLIC + 't/' + c.topic_href(tk)
-    return ('<link rel="alternate" type="application/json" href="' + esc(c.key[pid]) + '.json">'
+    out.update(ELSE.same_as(elsewhere_of(c, pid)))
+    aif = (f'<link rel="alternate" type="application/json" title="Argument map (AIF)" href="../aif/{esc(c.key[pid])}.json">'
+           if c.kind(pid) == 'belief' else '')
+    return ('<link rel="alternate" type="application/json" href="' + esc(c.key[pid]) + '.json">' + aif +
             '<script type="application/ld+json">' + json.dumps(out, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
 
 
@@ -1176,6 +1183,7 @@ def render_belief(c, pid):
     read.append(('Bets on this Score', score_bets(c, pid)))
     read.append(('War of ideas', wars_line(c, pid)))
     read.extend(on_exchanges(c, pid))
+    read.extend(on_other_sites(c, pid))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
     # weights appear where they come from: under each table, and in the derivation at the end. A number a
@@ -4158,6 +4166,12 @@ def faq(c):
         ('What if what I post is already here?',
          'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy. '
          '<a href="grouping.html#duplicates">How the check works</a>.'),
+        ('What happens to what I post?',
+         'A vote counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
+         f'maintainer merges it, and nothing you leave out is deleted. <a href="{GUIDE.PAGE}#take-part">How to take part</a>.'),
+        ('I build another tool for mapping arguments. Where do I start?',
+         'One page answers the questions builders ask of every tool, lines their terms up with this site&rsquo;s and lists every file a '
+         f'program can read. <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a> · <a href="similar.html">{SIMILAR_TITLE}</a>.'),
         ('Who decides what is true?',
          'Nobody types in a verdict. Every number is worked out from the reasons and the evidence on the pages, by rules anyone can read. '
          '<a href="method.html">Method</a>.'),
@@ -4185,7 +4199,7 @@ def site_map(c):
                          ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
-                          ('api.html', API_TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
+                          ('api.html', API_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
                          + ([(f't/{c.topic_href(FOUNDATIONS)}', c.topics[FOUNDATIONS]['name'])] if FOUNDATIONS in c.topics else [])),
     ]
     return ''.join(f'<h3>{esc(g)}</h3><ul class="links">' + ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links) + '</ul>'
@@ -4231,6 +4245,70 @@ def render_tasks(c, title):
                                  'The list is one file in the site&rsquo;s repository, so every change to it is on record.')],
         [('about.html#map', 'Where everything is'),
          (f'{REPO}/blob/master/tools/static-site/tasks.csv', 'The list as a file, with where each task starts')]))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+def builders_href(c, h):
+    """An address builders.py names: the repository, the foundations topic, the uses sub-topic and the maintainer's page
+    are looked up, and one this build does not have is None, so the link is left off instead of going nowhere."""
+    if h == '{repo}': return REPO
+    if h == '{foundations}': return f't/{c.topic_href(FOUNDATIONS)}' if FOUNDATIONS in c.topics else None
+    if h == '{uses}': return f't/{c.topic_href("uses-idea-stock-exchange")}' if 'uses-idea-stock-exchange' in c.topics else None
+    if h == '{maintainer}':
+        m = getattr(c, 'maintainer', None)
+        return f'u/{user_slug(m)}.html' if m else None
+    return h
+
+def render_builders(c, title):
+    """For people who build other tools for mapping arguments (builders.py): the questions the Collaborative Reasoning
+    Tech community's table of projects asks of every tool, answered for this site; that community's shared terms beside
+    this site's names for them; every file a program can read; and the interests that community's members mark their own
+    against, each with whether it is built here. Who marked what is theirs and is never shown."""
+    B = BUILDERS
+    def links(pairs):
+        got = [(builders_href(c, h), t) for h, t in pairs]
+        return ' · '.join(f'<a href="{esc(h)}"{LEAVES if h.startswith("https://") else ""}>{esc(t)}</a>' for h, t in got if h)
+    o = [root_head(B.TITLE, [('Home', 'index.html'), (B.TITLE, '')], main_class='index')]
+    o.append(f'<h1>{B.TITLE}</h1>' + deck('What this site shares with other tools for mapping arguments, in the words their builders use.', jump='About this page'))
+    o.append('<section id="questions"><h2><span>The questions asked of every tool</span></h2><table class="scored"><tbody>')
+    for asked, head, answer, more in B.QUESTIONS:
+        go = links(more)
+        o.append(f'<tr><td class="t"><strong>{esc(head)}</strong><div class="src">{answer}</div>'
+                 + (f'<div class="src">{go}</div>' if go else '') + '</td></tr>')
+    o.append('</tbody></table></section>')
+    o.append('<section id="terms"><h2><span>Their terms and this site&rsquo;s</span></h2><table class="scored" data-stack="off"><thead><tr>'
+             '<th>Their term</th><th>Here</th><th>Same meaning</th></tr></thead><tbody>')
+    for theirs, here, same, note, href in B.TERMS:
+        o.append(f'<tr><td>{esc(theirs)}</td><td class="t"><a href="{esc(href)}">{here}</a><div class="src">{note}</div></td>'
+                 f'<td>{esc(same)}</td></tr>')
+    o.append('</tbody></table></section>')
+    o.append('<section id="files"><h2><span>What a program can read</span></h2><table class="scored"><tbody>')
+    for address, holds in B.FILES:
+        o.append(f'<tr><td class="t"><code>{esc(address)}</code><div class="src">{holds}</div></td></tr>')
+    o.append('</tbody></table></section>')
+    o.append('<section id="interests"><h2><span>Their interests and what is built here</span></h2><table class="scored" data-stack="off"><thead><tr>'
+             '<th>Their interest</th><th>Their heading</th><th>Built</th></tr></thead><tbody>')
+    for group, theirs, standing, note, href in B.INTERESTS:
+        at = builders_href(c, href)
+        more = f' <a href="{esc(at)}">{esc(B.NAMES[href.partition("#")[0]])}</a>' if at else ''
+        o.append(f'<tr><td class="t"><strong>{esc(theirs)}</strong><div class="src">{note}{more}</div></td><td>{esc(group)}</td>'
+                 f'<td>{esc(standing)}</td></tr>')
+    o.append('</tbody></table></section>')
+    o.append(about_foot([
+        ('Where the questions come from', f'The <a href="{esc(B.SOURCE)}"{LEAVES}>{esc(B.SOURCE_NAME)}</a> table kept by the Collaborative '
+                                          'Reasoning Tech community asks them of every tool it lists, the terms are the ones that community shares, '
+                                          'and the interests are the ones its members mark their own against. '
+                                          f'All three were read on {esc(B.READ)}.'),
+        ('Bringing a debate in', 'A debate from another tool comes in as a Reason Outline: one line a claim, a plus or a minus for the side, '
+                                 'pushed in under the claim it answers. Each line is checked against the claims already here.'),
+        ('Taking a debate out', 'Every address under What a program can read is a plain file, open to any program on any site. In an address, {key} is '
+                                'the last part of a page&rsquo;s address.'),
+        ('The same claim on another site', 'A page whose claim also stands on another argument site names the address there among its numbers: '
+                                           'Brought in from, where the person who wrote the claim there carried the words over, and Also argued on, '
+                                           'where the page there makes the same claim. Nothing on the other site is fetched, shown or scored.', 'elsewhere')],
+        [('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
+         ('similar.html', SIMILAR_TITLE), ('about.html#map', 'Where everything is')], heading='About this page'))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -4511,7 +4589,7 @@ def render_index(c, title):
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
     o.append(f'<p class="under">{meta}<a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
-             f'<a href="similar.html">{SIMILAR_TITLE}</a></p>')
+             f'<a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
     o.append(stamp(c))
     o.append(contribute_script(''))
     o.append('</main>' + JS + '</body></html>')
@@ -5217,6 +5295,21 @@ def on_exchanges(c, pid):
     not shown here; no score reads anything about it."""
     return [(f'On {name}', links + '. <a href="../method.html#exchanges">The rules</a>.') for name, links in market_names(c, pid)]
 
+def elsewhere_of(c, pid):
+    """Where a page's claim also stands on another argument site, or where its words were brought in from."""
+    if getattr(c, '_elsewhere', None) is None: c._elsewhere = ELSE.linked(getattr(c, 'elsewhere', []))
+    return c._elsewhere.get(c.key.get(pid), [])
+
+def on_other_sites(c, pid):
+    """The lines a page's numbers end with when its claim is linked on another argument site: the site by name and a
+    link to the claim there. Nothing about the claim there is fetched or shown, and no score reads the table."""
+    by = {}
+    for r in elsewhere_of(c, pid):
+        name = ELSE.SITES[r['site']]['name']
+        label = f'Brought in from {name}' if r['how'] == 'from' else f'Also argued on {name}'
+        by.setdefault(label, []).append(f'<a href="{esc(r["address"])}"{LEAVES}>{esc(ELSE.words(r))}</a>')
+    return [(label, ' · '.join(links) + f'. <a href="../{BUILDERS.PAGE}#elsewhere">What this link is</a>.') for label, links in by.items()]
+
 def market_line(c, pid):
     """The same, as one line under a prediction where it is listed."""
     return ''.join(f'<div class="src">On {esc(name)}: {links}</div>' for name, links in market_names(c, pid))
@@ -5482,7 +5575,8 @@ def render_api(c, title):
         ('Any origin', 'The files are plain JSON served to any site, so a game in a browser reads them directly, with no key and no account.'),
         ('One way only', 'Scores go out to a game. Nothing a game does comes back, and no score reads a war.'),
         ('Everything else', 'The tables every number is worked out from, in several shapes, are listed on the Method page.')],
-        [('method.html#wars', 'The rules of a war of ideas')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else []) + [('method.html#data', 'The tables behind every page')],
+        [('method.html#wars', 'The rules of a war of ideas')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else []) + [('method.html#data', 'The tables behind every page'),
+         (BUILDERS.PAGE, 'Every file a program can read')],
         heading='About these files'))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
@@ -7067,6 +7161,53 @@ table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-num
 '''
 
 # ------------------------------------------------------------------------------------------------ main
+AIF_PARTS = (('args', 'agree', 1), ('args', 'disagree', -1), ('evid', 'for', 1), ('evid', 'against', -1))
+
+def aif_map(c, pid):
+    """A belief with everything beneath it as an argument map another tool opens (aif.py): its reasons and findings,
+    theirs in turn, and the reasons filed on each listing's linkage page. A listing that points at a page this build
+    does not publish keeps its words, as it does on the page."""
+    def filed(p):
+        sp = c.specs.get(p) or {}
+        for part, side, sign in AIF_PARTS:
+            for d in (sp.get(part) or {}).get(side, []):
+                page = d['id'] if is_page(d.get('id')) and d['id'] in c.key else None
+                words = c.standalone(page) if page is not None else c.rowtext(d)
+                if str(words or '').strip():
+                    yield page, words, sign, (d['link'] if is_page(d.get('link')) and d['link'] in c.specs else None)
+    at = lambda p: PUBLIC + 'p/' + c.href(p)
+    return AIF.nodeset(pid, c.standalone, lambda p: list(filed(p)), lambda l: [(q, w, sign) for q, w, sign, _ in filed(l)], url=at,
+                       generator={'name': 'Idea Stock Exchange', 'page': at(pid), 'about': PUBLIC + BUILDERS.PAGE,
+                                  'holds': 'reasons and findings, and the reasons filed on each linkage page',
+                                  'left_out': AIF.LEFT_OUT})
+
+
+ENTRY_PARTS = (('agree', 'reasons', 'for'), ('disagree', 'reasons', 'against'), ('for', 'evidence', 'for'),
+               ('against', 'evidence', 'against'), ('pt', 'predictions', 'for'), ('pf', 'predictions', 'against'))
+
+def entries_json(c, pid):
+    """Each reason, finding and prediction listed on a belief or claim page, named by the listed page's key, with the
+    figures on its line. A program that wants a belief's tree with its numbers walks these from file to file: before
+    this the page's file named what it lists by a number that changes from build to build, and no file held the
+    figures on a line at all. The names are the page's own (Truth, Argument score, Linkage, Importance, Uniqueness,
+    Total score); `counted` is false for a claim listed twice on a side, which counts once, at its heaviest."""
+    sp, s = c.specs[pid], c.stats(pid)
+    filed = {'agree': sp['args']['agree'], 'disagree': sp['args']['disagree'], 'for': sp['evid']['for'], 'against': sp['evid']['against'],
+             'pt': sp.get('pred_true', []), 'pf': sp.get('pred_false', [])}
+    key = lambda v: c.key.get(v) if is_page(v) else None
+    out = []
+    for sec, section, side in ENTRY_PARTS:
+        for d, r in zip(filed[sec], s['rows'][sec]):
+            e = {'page': key(d.get('id')), 'text': c.rowtext(d), 'section': section, 'side': side,
+                 'truth': round(float(r['truth']), 6), 'argument_score': round(float(r['below']), 6) + 0.0,
+                 'linkage': round(float(r['link']), 6), 'importance': round(float(r['imp']), 6), 'uniqueness': round(float(r['uniq']), 6)}
+            if section == 'evidence': e['strength'] = round(TALLY.finding_strength(c.specs.get(d.get('id'))), 6)
+            e.update(total_score=round(float(r['weight']), 6) + 0.0, counted=bool(r['counted']),
+                     linkage_page=key(d.get('link')), importance_page=key(d.get('imp')), uniqueness_page=key(d.get('uniq')))
+            out.append(e)
+    return out
+
+
 def page_json(c, pid):
     """Everything the site computed for one page, as data. The whole-corpus export is the two tables and no
     scores; this is the other half, so somebody with a script can read a conclusion and what it rests on without
@@ -7088,6 +7229,8 @@ def page_json(c, pid):
         # same revision on different machines disagreed in the last bit on 133 of 261 pages. A number nobody
         # can reproduce byte for byte is a number somebody has to take on trust.
         'used_on': sorted({u[0] for u in c.uses.get(pid, [])}),
+        'listed_on': sorted({c.key[u[0]] for u in c.uses.get(pid, []) if u[0] in c.key}),
+        'elsewhere': ELSE.as_json(elsewhere_of(c, pid)),
         'reads': s['children'],
         'url': c.href(pid),
         'cite': (f'{strip_period(c.standalone(pid))}. Idea Stock Exchange, {KINDNAME[c.kind(pid)].lower()} page '
@@ -7097,6 +7240,7 @@ def page_json(c, pid):
     if k in ('belief', 'claim'):
         ck, how, words = claim_kind(c, pid)
         out['claim_kind'] = {'kind': ck, 'read': how, 'from': words}
+        out['entries'] = entries_json(c, pid)
     d = debate_of(c, pid)
     if d is not None:
         rule = rule_of(c, pid)
@@ -7394,7 +7538,8 @@ def render_grouping(c, title):
     o.append('<p><strong>The same claim listed again</strong> counts once, at its strongest reading, whichever table it sits in. Listing a '
              'claim five times weighs exactly what listing it once does, and the extra copies read +0.00 with a note saying why. '
              '<em>This moves a score.</em></p>')
-    o.append(f'<p><strong>A reworded copy</strong> is a different page, so it counts in full until somebody argues the overlap. The '
+    o.append(f'<p><strong>A reworded copy</strong> is a different page, so in a truth score it counts in full until somebody argues the overlap. '
+             f'In a Score, reasons on one side whose wording is nearly identical share the worth of one from the start. The '
              f'duplicate check flags it on the page ("Reasons that may be the same point twice"; {flagged} page{"s" if flagged != 1 else ""} '
              f'carry the flag today), and the way to answer it is a uniqueness page: a claim of its own, "this reason makes a different '
              f'point from that one", argued like any other. Its truth score multiplies the reason, so one argued to repeat another adds '
@@ -7486,10 +7631,11 @@ def render_grouping(c, title):
     for m, yes, how in (
             ('The duplicate check', 'No', 'A match becomes a vote, and a vote is shown beside the score, never inside it.'),
             ('The same claim listed again on a page', 'Yes', 'It counts once, at its strongest reading.'),
-            ('A reworded copy', 'Only once argued', 'It counts in full until a uniqueness page argues the overlap.'),
+            ('A reworded copy', 'Only once argued', 'In a truth score it counts in full until a uniqueness page argues the overlap.'),
             ('A uniqueness page', 'Yes', 'Its truth score multiplies the reason it is attached to.'),
             ('An equivalence page', 'No', 'At 0.90 or more it decides which wording is shown.'),
-            ('How alike two claims read', 'No', 'It flags pairs for somebody to argue and decides nothing.'),
+            ('How alike two claims read', 'A Score only', 'In a Score, reasons on one side whose wording is nearly identical share the worth of one. '
+                                                          'In a truth score it flags pairs for somebody to argue and decides nothing.'),
             ('Topic, position, strength, rung', 'No', 'They place a belief; nothing reads them into a number.')):
         o.append(f'<tr><td class="t">{m}</td><td>{yes}</td><td class="u">{how}</td></tr>')
     o.append('</tbody></table></section>')
@@ -7498,7 +7644,7 @@ def render_grouping(c, title):
     o.append('<section id="not-built"><h2><span>Not built yet</span></h2>')
     o.append('<p>Four things the project&apos;s writing describes are not run here, and nothing on the site should be read as if they were. '
              'Two beliefs at the same address on a topic (the same direction band, strength and rung) are not merged or flagged by it; only '
-             'their wording is compared. How alike two claims read never sets a uniqueness score by itself; a person has to open the page. '
+             'their wording is compared. In a truth score, how alike two claims read never sets a uniqueness score by itself; a person has to open the page. '
              'There is no clustering of many restatements into one entry with a summary. And the measure reads spelling, not meaning: two '
              'claims that say the same thing in entirely different words are missed, which is why the uniqueness and equivalence pages exist '
              'for people to argue.</p></section>')
@@ -7772,7 +7918,9 @@ def render_vocab(c, title):
     o.append('<p>The same list as data: <a href="data/vocab.json">data/vocab.json</a>. Every claim page carries its numbers and rows as '
              'structured data in the page itself, in the schema.org vocabulary search engines read, with the terms schema.org has no word '
              'for defined in <a href="data/ise-context.jsonld">data/ise-context.jsonld</a>; the full numbers for a page are beside it at '
-             '<code>p/&lt;key&gt;.json</code>, and the two tables behind everything are on the <a href="method.html#data">method page</a>.</p>')
+             '<code>p/&lt;key&gt;.json</code>, and the two tables behind everything are on the <a href="method.html#data">method page</a>. '
+             f'Each belief with everything beneath it is also an argument map in the Argument Interchange Format, at <code>aif/&lt;key&gt;.json</code>; '
+             f'every file a program can read is listed on <a href="{BUILDERS.PAGE}#files">{BUILDERS.TITLE}</a>.</p>')
     o.append('<p>The outside names in small type under each kind line this site up with the published standards for exchanging arguments: '
              'the Argument Interchange Format (Chesñevar, Rahwan, Reed and others, 2006), whose I-node is a claim, RA-node a reason for, '
              'CA-node a reason against, PA-node a preference and MA-node a rewording; the three ways ASPIC+ (Prakken, 2010) says an '
@@ -8343,6 +8491,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.marks = MARKET.read_marks(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
     c.markets = EXCH.read(content)
+    # the same claim on another argument site, or where a page's words were brought in from: a link beside the page's
+    # numbers, and read by no score (elsewhere.py)
+    c.elsewhere = ELSE.read(content)
     # wars of ideas: a belief, a start day and the Score it had then; shown on their own pages and read by no score (wars.py)
     c.wars = WARS.read(content)
     load_people(c, content)
@@ -8369,7 +8520,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
@@ -8423,6 +8574,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
+    with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
+        json.dump([dict(page=r['page'], **x) for r in c.elsewhere if r['page'] in c.tabs for x in ELSE.as_json([r])],
+                  fh, indent=1, ensure_ascii=False)
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
@@ -8459,6 +8613,14 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conformance', name)
         if os.path.exists(src):
             with open(src, encoding='utf-8') as fh: _write(os.path.join(outdir, 'data', 'conformance_' + name), fh.read())
+    # each belief with everything beneath it as an argument map other tools open; a map the format's own rules fault
+    # is not written, because a reader written to those rules could not load it
+    os.makedirs(os.path.join(outdir, 'aif'))
+    for pid in sorted(c.beliefs):
+        if pid not in c.key: continue
+        ns = aif_map(c, pid); wrong = AIF.faults(ns)
+        if wrong: raise ValueError(f'aif/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
+        _write(os.path.join(outdir, 'aif', c.key[pid] + '.json'), AIF.dumps(ns))
     # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
     ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to

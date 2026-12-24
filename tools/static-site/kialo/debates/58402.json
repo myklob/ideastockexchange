@@ -1,0 +1,781 @@
+{
+ "id": 58402,
+ "title": "Should state governments remove local restrictions on housing density, such as building height limits?",
+ "address": "https://www.kialo.com/should-state-governments-remove-local-restrictions-on-housing-58402",
+ "created": "2022-05-22",
+ "tags": [
+  "Housing",
+  "Homes",
+  "Growth",
+  "Development",
+  "Environment"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "58402.3",
+   "text": "To safeguard the economic freedom of developers and the individual liberty of potential buyers and renters, while protecting environmental health, we must eliminate outdated legal restrictions on housing density and building height. This will ensure future generations have the opportunity to thrive in a more sustainable and equitable environment",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/to-safeguard-the-economic-freedom-of-developers-and-58402.3"
+  },
+  {
+   "id": "58402.74",
+   "text": "Local housing rules are flawed.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/local-housing-rules-are-flawed-58402.74"
+  },
+  {
+   "id": "58402.21",
+   "text": "Individual Freedom: - Personal preferences shouldn't restrict others' housing options through legal limits on building height.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/individual-freedom-personal-preferences-shouldn-t-restrict-others-58402.21"
+  },
+  {
+   "id": "58402.165",
+   "text": "Your preference for single-story housing shouldn't force the construction of multiple single-story buildings over a single multi-story building, limiting opportunities for others.",
+   "addresses": [],
+   "parent": "58402.21",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/your-preference-for-single-story-housing-shouldn-t-58402.165"
+  },
+  {
+   "id": "58402.167",
+   "text": "Blanket bans on tall buildings infringe on the freedom to choose.",
+   "addresses": [],
+   "parent": "58402.21",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/blanket-bans-on-tall-buildings-infringe-on-the-58402.167"
+  },
+  {
+   "id": "58402.169",
+   "text": "Diversity of housing choices, including density, is essential for individual liberty and self-determination.",
+   "addresses": [],
+   "parent": "58402.21",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/diversity-of-housing-choices-including-density-is-essential-58402.169"
+  },
+  {
+   "id": "58402.171",
+   "text": "Varied housing options allows people to self-actualize by selecting what best suits their needs.",
+   "addresses": [],
+   "parent": "58402.21",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/varied-housing-options-allows-people-to-self-actualize-58402.171"
+  },
+  {
+   "id": "58402.173",
+   "text": "Preserving freedom in housing aligns with the ethical principle of personal autonomy.",
+   "addresses": [],
+   "parent": "58402.21",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/preserving-freedom-in-housing-aligns-with-the-ethical-58402.173"
+  },
+  {
+   "id": "58402.81",
+   "text": "Development is something that requires a national strategy, not local.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/development-is-something-that-requires-a-national-strategy-58402.81"
+  },
+  {
+   "id": "58402.79",
+   "text": "We need a pro-development pro-growth national strategy if we are going to compete successfully with China.",
+   "addresses": [],
+   "parent": "58402.81",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/we-need-a-pro-development-pro-growth-national-58402.79"
+  },
+  {
+   "id": "58402.70",
+   "text": "In the USA housing markets are plagued by grassroots \"Not In My Back Yard\" (NIMBY) activists who stop building townhomes & apartments in their local neighborhoods.",
+   "addresses": [],
+   "parent": "58402.79",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/in-the-usa-housing-markets-are-plagued-by-58402.70"
+  },
+  {
+   "id": "58402.72",
+   "text": "Because every construction project is near somebody, little housing gets built anywhere.",
+   "addresses": [],
+   "parent": "58402.70",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/because-every-construction-project-is-near-somebody-little-58402.72"
+  },
+  {
+   "id": "58402.73",
+   "text": "Japan sets housing regulations at the national level. As a result, if a Tokyo landowner wants to knock down his single-family home and replace it with a six-unit condo building, there's little that his neighbors can do to stop it. That can be annoying to individual homeowners. But it also has the massive upside of keeping housing costs under control.",
+   "addresses": [],
+   "parent": "58402.70",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/japan-sets-housing-regulations-at-the-national-level-58402.73"
+  },
+  {
+   "id": "58402.82",
+   "text": "The Bay Area added 64,000 new jobs in 2015, but it added fewer than 5,000 new homes. This resulted in rents soaring across the region.",
+   "addresses": [
+    "http://www.vox.com/2016/4/23/11490758/oakland-housing-crisis"
+   ],
+   "parent": "58402.70",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/the-bay-area-added-64-000-new-jobs-58402.82"
+  },
+  {
+   "id": "58402.75",
+   "text": "Like many other major cities around the world, Tokyo is experiencing a population boom (even as Japan’s overall population has stagnated). Unlike other cities, Tokyo has managed to keep its housing costs under control.",
+   "addresses": [
+    "https://www.vox.com/2016/8/8/12390048/san-francisco-housing-costs-tokyo"
+   ],
+   "parent": "58402.70",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/like-many-other-major-cities-around-the-world-58402.75"
+  },
+  {
+   "id": "58402.77",
+   "text": "In 2014, Tokyo issued permits for 142,417 new housing units. In contrast, the entire state of California — which has three times the population of Tokyo — issued permits for only 83,657 new housing units. Little wonder that demand for housing has outstripped supply in the Bay Area.",
+   "addresses": [],
+   "parent": "58402.75",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/in-2014-tokyo-issued-permits-for-142-417-58402.77"
+  },
+  {
+   "id": "58402.78",
+   "text": "67% of dwelling units in the USA are single-family. This means they are the majority. If they get to choose the future, their choice will be to limit apartments. This will increase their home value by decreasing the supply. It is not right for the majority to limit the options of the poorer minority.",
+   "addresses": [],
+   "parent": "58402.79",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/67-of-dwelling-units-in-the-usa-are-58402.78"
+  },
+  {
+   "id": "58402.76",
+   "text": "You might like your home values going up, but it is getting ridiculous in most places, and future generations will never be able to purchase homes in desirable places at this rate.",
+   "addresses": [],
+   "parent": "58402.78",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/you-might-like-your-home-values-going-up-58402.76"
+  },
+  {
+   "id": "58402.80",
+   "text": "Should democracies embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia?",
+   "addresses": [],
+   "parent": "58402.79",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/should-democracies-embrace-well-organized-immigration-of-skilled-58402.80"
+  },
+  {
+   "id": "58402.69",
+   "text": "We should use regulation to protect competition, the greater good, the market, not entrenched protect special interests who want to control what their neighbors can do.",
+   "addresses": [],
+   "parent": "58402.79",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/we-should-use-regulation-to-protect-competition-the-58402.69"
+  },
+  {
+   "id": "58402.71",
+   "text": "Americans should be free to vote with their feet to better places. Locals shouldn't be allowed to keep out their fellow Americans by preventing development.",
+   "addresses": [],
+   "parent": "58402.81",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/americans-should-be-free-to-vote-with-their-58402.71"
+  },
+  {
+   "id": "58402.134",
+   "text": "We must allow dense urban environments, to protect the Environment.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/we-must-allow-dense-urban-environments-to-protect-58402.134"
+  },
+  {
+   "id": "58402.148",
+   "text": "Higher density housing reduces sprawl and protects environmentally sensitive lands.",
+   "addresses": [],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/higher-density-housing-reduces-sprawl-and-protects-environmentally-58402.148"
+  },
+  {
+   "id": "58402.150",
+   "text": "Compact urban development mitigates global warming by reducing carbon footprints.",
+   "addresses": [],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/compact-urban-development-mitigates-global-warming-by-reducing-58402.150"
+  },
+  {
+   "id": "58402.128",
+   "text": "Implementation of housing density can decrease energy consumption and losses associated with electric distribution systems (Ewing, Reid, and Fang Rong. \"The impact of urban form on U.S. residential energy use.\" Housing Policy Debate, 2008. Link). This empirical EvidenceEvidence comes in quantitative data from an academic journal, adding high credibility to the claim.",
+   "addresses": [
+    "https://www.tandfonline.com/doi/abs/10.1080/10511482.2008.9521624"
+   ],
+   "parent": "58402.150",
+   "side": "pro",
+   "created": "2023-06-16",
+   "address": "https://www.kialo.com/implementation-of-housing-density-can-decrease-energy-consumption-58402.128"
+  },
+  {
+   "id": "58402.126",
+   "text": "Housing density increases can effectively mitigate the urban heat island effect (Akbari, Hashem. \"Energy Saving Potentials and Air Quality Benefits of Urban Heat Island Mitigation.\" Lawrence Berkeley National Laboratory, 2005. Link). This empirical evidence is based on experimental results reported in an academic journal, lending high credibility to the findings.",
+   "addresses": [
+    "https://www.osti.gov/servlets/purl/860475"
+   ],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2023-06-16",
+   "address": "https://www.kialo.com/housing-density-increases-can-effectively-mitigate-the-urban-58402.126"
+  },
+  {
+   "id": "58402.31",
+   "text": "Building height restrictions contribute to urban sprawl, leading to fragmentation and destruction of animal habitats (Güneralp, Burak, and Karen C. Seto. \"Futures of global urban expansion: uncertainties and implications for biodiversity conservation.\" Environmental Research Letters, 2013. Link). This quantitative data is taken from an academic journal, offering high credibility empirical evidence.",
+   "addresses": [
+    "https://iopscience.iop.org/article/10.1088/1748-9326/8/1/014025/meta"
+   ],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/building-height-restrictions-contribute-to-urban-sprawl-leading-58402.31"
+  },
+  {
+   "id": "58402.47",
+   "text": "Housing density reduces prime farmland conversion to support suburban sprawl.",
+   "addresses": [],
+   "parent": "58402.31",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/housing-density-reduces-prime-farmland-conversion-to-support-58402.47"
+  },
+  {
+   "id": "58402.49",
+   "text": "Implementing policies that facilitate housing affordability and allow increased housing density in cities with high demand will directly contribute to maintaining functioning societies in the West. This policy approach is critical in protecting environmentally sensitive lands, mitigating global warming, and ensuring our competitiveness against authoritarian regimes. These benefits are anticipated outcomes resulting from the proposed cause (housing density policies).",
+   "addresses": [],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/implementing-policies-that-facilitate-housing-affordability-and-allow-58402.49"
+  },
+  {
+   "id": "58402.85",
+   "text": "America must grow in order to compete with China. It is a national requirements. However, local jurisdictions will never want to grow, because allowing growth (development) hurts the home values of the existing residents, who will try to prevent growth and keep exaggerating housing need. You can’t expect locals to act for the countries long term best entrance, when it goes against their wallets.",
+   "addresses": [],
+   "parent": "58402.49",
+   "side": "pro",
+   "created": "2022-03-17",
+   "address": "https://www.kialo.com/america-must-grow-in-order-to-compete-with-58402.85"
+  },
+  {
+   "id": "58402.86",
+   "text": "Should democracies embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia?",
+   "addresses": [],
+   "parent": "58402.85",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/should-democracies-embrace-well-organized-immigration-of-skilled-58402.86"
+  },
+  {
+   "id": "58402.5",
+   "text": "The only feasible way to safeguard the environment and land is by allowing more density through building height.",
+   "addresses": [],
+   "parent": "58402.134",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/the-only-feasible-way-to-safeguard-the-environment-58402.5"
+  },
+  {
+   "id": "58402.7",
+   "text": "Not everyone WANTS to live in a 13-story tall building, but it is MUCH better than living in a two-story apartment complex.",
+   "addresses": [],
+   "parent": "58402.5",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/not-everyone-wants-to-live-in-a-13-58402.7"
+  },
+  {
+   "id": "58402.9",
+   "text": "13-story buildings with elevators can still use low-cost construction techniques and offer many more benefits than taller buildings.",
+   "addresses": [],
+   "parent": "58402.7",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/13-story-buildings-with-elevators-can-still-use-58402.9"
+  },
+  {
+   "id": "58402.11",
+   "text": "13-story buildings are much better for the environment than two-story apartment complexes and are more economical. With higher density, developers can offer many more amenities.",
+   "addresses": [],
+   "parent": "58402.9",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/13-story-buildings-are-much-better-for-the-58402.11"
+  },
+  {
+   "id": "58402.13",
+   "text": "13 Story buildings put 13 families in the same space as two-story apartment complexes. This saves 6.5 times as much land as a two-story apartment complex. Not everyone wants to live in a 13-story apartment building, but often the views, amenities, and local \"things to do\" are better because services (places to eat, drink, and things to do) will pop up around more people than a two-story apartment.",
+   "addresses": [],
+   "parent": "58402.9",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/13-story-buildings-put-13-families-in-the-58402.13"
+  },
+  {
+   "id": "58402.137",
+   "text": "Ethical Obligation to Future Generations: We must ensure fairness for posterity through thoughtful housing policy.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/ethical-obligation-to-future-generations-we-must-ensure-58402.137"
+  },
+  {
+   "id": "58402.140",
+   "text": "Equal Opportunities: Each generation deserves similar opportunities to thrive. Wealth Building: High housing costs currently hinder younger people from building wealth. Affordability Through Density: Removing density limits can make housing more affordable for future generations.",
+   "addresses": [],
+   "parent": "58402.137",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/equal-opportunities-each-generation-deserves-similar-opportunities-to-58402.140"
+  },
+  {
+   "id": "58402.102",
+   "text": "Everyone deserves the opportunity to secure affordable housing close to jobs and essential services in urban areas.",
+   "addresses": [],
+   "parent": "58402.137",
+   "side": "pro",
+   "created": "2023-06-16",
+   "address": "https://www.kialo.com/everyone-deserves-the-opportunity-to-secure-affordable-housing-58402.102"
+  },
+  {
+   "id": "58402.142",
+   "text": "This would maximize affordability by increasing the number of units within limited urban spaces.",
+   "addresses": [],
+   "parent": "58402.102",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/this-would-maximize-affordability-by-increasing-the-number-58402.142"
+  },
+  {
+   "id": "58402.144",
+   "text": "This would enhances access to public transportation and services concentrated in city centers",
+   "addresses": [],
+   "parent": "58402.102",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/this-would-enhances-access-to-public-transportation-and-58402.144"
+  },
+  {
+   "id": "58402.146",
+   "text": "This would promote equity by preventing urban spaces from being monopolized by the wealthy.",
+   "addresses": [],
+   "parent": "58402.102",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/this-would-promote-equity-by-preventing-urban-spaces-58402.146"
+  },
+  {
+   "id": "58402.157",
+   "text": "We must allow dense construction to prevent housing bubbles.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/we-must-allow-dense-construction-to-prevent-housing-58402.157"
+  },
+  {
+   "id": "58402.105",
+   "text": "Case study: Tokyo, which imposes no building height limits, has managed to avoid housing bubbles and affordability crises common in cities such as New York, San Francisco, and London with height restrictions (Glaeser, Edward L., et al. \"Why Is Manhattan So Expensive? Regulation and the Rise in House Prices.\" The Journal of Law and Economics, 2005. Link). This is a case study from an academic journal, providing high credibility empirical evidence.",
+   "addresses": [
+    "https://www.jstor.org/stable/10.1086/429979"
+   ],
+   "parent": "58402.157",
+   "side": "pro",
+   "created": "2023-06-16",
+   "address": "https://www.kialo.com/case-study-tokyo-which-imposes-no-building-height-58402.105"
+  },
+  {
+   "id": "58402.160",
+   "text": "Efficient provision of government services is impossible without density around transportation corridors.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/efficient-provision-of-government-services-is-impossible-without-58402.160"
+  },
+  {
+   "id": "58402.37",
+   "text": "Economic Efficiency: The housing crisis can be alleviated without additional government funding by easing regulations that hinder developers from meeting housing demand. The criteria for evaluation here are economic efficiency and regulatory effectiveness. Success could be measured by increased housing supply and decreased crisis indicators without an increase in government spending.",
+   "addresses": [],
+   "parent": "58402.160",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/economic-efficiency-the-housing-crisis-can-be-alleviated-58402.37"
+  },
+  {
+   "id": "58402.33",
+   "text": "Height restrictions on development inhibit economic reuse or restoration of previously developed or blighted lands. Developing blighted land is not economically viable if you can only put in a single story.",
+   "addresses": [],
+   "parent": "58402.160",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/height-restrictions-on-development-inhibit-economic-reuse-or-58402.33"
+  },
+  {
+   "id": "58402.35",
+   "text": "It is not economically valid (worth the squeeze) to restore blighted land, if you can only place two story apartment buildings. Developers aren't stupid, and aren't going to fix the environment, if they are prevented from efficiently meeting market demand.",
+   "addresses": [],
+   "parent": "58402.33",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/it-is-not-economically-valid-worth-the-squeeze-58402.35"
+  },
+  {
+   "id": "58402.27",
+   "text": "Denser development allows housing, jobs, schools, shops, and other destinations to be closer together, reducing unnecessary transportation and making public transit more viable.",
+   "addresses": [],
+   "parent": "58402.160",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/denser-development-allows-housing-jobs-schools-shops-and-58402.27"
+  },
+  {
+   "id": "58402.29",
+   "text": "You can live wherever you want, but we shouldn't allow local cities to hold back pent up demand, and distort markets with excessive regulation that protects hidden land ownership monopolies, that prevent our cities that succeed at providing opportunities from also providing housing affordability.",
+   "addresses": [],
+   "parent": "58402.27",
+   "side": "pro",
+   "created": "2022-05-22",
+   "address": "https://www.kialo.com/you-can-live-wherever-you-want-but-we-58402.29"
+  },
+  {
+   "id": "58402.176",
+   "text": "Laws are necessary to counter NIMBY opposition, which often impedes the development of new housing essential for meeting societal demands for affordability and accessibility.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/laws-are-necessary-to-counter-nimby-opposition-which-58402.176"
+  },
+  {
+   "id": "58402.178",
+   "text": "NIMBY attitudes often block vital housing developments.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/nimby-attitudes-often-block-vital-housing-developments-58402.178"
+  },
+  {
+   "id": "58402.180",
+   "text": "Legal reforms can override NIMBY opposition to facilitate housing projects.",
+   "addresses": [],
+   "parent": "58402.178",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/legal-reforms-can-override-nimby-opposition-to-facilitate-58402.180"
+  },
+  {
+   "id": "58402.182",
+   "text": "Privileged homeowners disproportionately influence housing laws.",
+   "addresses": [],
+   "parent": "58402.180",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/privileged-homeowners-disproportionately-influence-housing-laws-58402.182"
+  },
+  {
+   "id": "58402.184",
+   "text": "Legal action is necessary to balance this influence and promote fair policies.",
+   "addresses": [],
+   "parent": "58402.180",
+   "side": "pro",
+   "created": "2024-05-08",
+   "address": "https://www.kialo.com/legal-action-is-necessary-to-balance-this-influence-58402.184"
+  },
+  {
+   "id": "58402.186",
+   "text": "Representation Bias: Laws and regulations can disproportionately favor the well-resourced interests of individual homeowners who have the time and resources to focus on blocking specific housing projects in their own 'backyard.' Their collective actions frequently prevent necessary development, even if they only oppose projects in their immediate vicinity.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/representation-bias-laws-and-regulations-can-disproportionately-favor-58402.186"
+  },
+  {
+   "id": "58402.188",
+   "text": "Capacity Disparity: Young families and potential buyers/renters, who stand to benefit most from increased housing availability, typically lack the resources to advocate for individual projects, placing them at a disadvantage in the political process.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/capacity-disparity-young-families-and-potential-buyers-renters-58402.188"
+  },
+  {
+   "id": "58402.190",
+   "text": "Legal and Regulatory Barriers: Zoning laws and bureaucratic hurdles impede the necessary increase in housing supply and density.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/legal-and-regulatory-barriers-zoning-laws-and-bureaucratic-58402.190"
+  },
+  {
+   "id": "58402.198",
+   "text": "Relaxing restrictions on building heights, densities, and housing types in urban areas is crucial for high-density development.",
+   "addresses": [],
+   "parent": "58402.190",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/relaxing-restrictions-on-building-heights-densities-and-housing-58402.198"
+  },
+  {
+   "id": "58402.200",
+   "text": "Streamlining the construction process by reducing bureaucracy will speed up housing development.",
+   "addresses": [],
+   "parent": "58402.190",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/streamlining-the-construction-process-by-reducing-bureaucracy-will-58402.200"
+  },
+  {
+   "id": "58402.202",
+   "text": "Infrastructure Investment: Sustainable growth requires investment in infrastructure. Higher-density development can more efficiently utilize existing infrastructure and justify targeted investments in public transit, schools, and utilities to support growing communities.",
+   "addresses": [],
+   "parent": "58402.190",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/infrastructure-investment-sustainable-growth-requires-investment-in-infrastructure-58402.202"
+  },
+  {
+   "id": "58402.204",
+   "text": "Environmental Considerations: Compact urban living is more sustainable than suburban sprawl. Higher-density housing can reduce per capita energy consumption by up to 40% compared to low-density suburban development, while also preserving green spaces and biodiversity.",
+   "addresses": [],
+   "parent": "58402.190",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/environmental-considerations-compact-urban-living-is-more-sustainable-58402.204"
+  },
+  {
+   "id": "58402.192",
+   "text": "Cumulative Impact: Society might not require any specific housing project, but it does need a steady supply of new housing in areas with abundant job opportunities to meet demand and improve affordability. However, widespread opposition often blocks numerous projects, exacerbating the housing shortage. Eliminating restrictions on density and height could enable more projects to proceed, effectively addressing the cumulative impact of this opposition.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/cumulative-impact-society-might-not-require-any-specific-58402.192"
+  },
+  {
+   "id": "58402.194",
+   "text": "Environmental Protection: Allowing greater housing density and taller buildings in developed areas will reduce pressure to sprawl outwards and pave over environmentally sensitive natural habitats, farmland, and open spaces. Concentrating housing vertically is more sustainable and protects environmental health for future generations.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/environmental-protection-allowing-greater-housing-density-and-taller-58402.194"
+  },
+  {
+   "id": "58402.206",
+   "text": "In Seattle, zoning changes that allowed for taller buildings and greater density in urban centers have helped to concentrate growth, reducing the need for suburban expansion and protecting the surrounding natural environment.",
+   "addresses": [],
+   "parent": "58402.194",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/in-seattle-zoning-changes-that-allowed-for-taller-58402.206"
+  },
+  {
+   "id": "58402.196",
+   "text": "In San Francisco, NIMBY opposition has significantly delayed or blocked numerous housing projects, exacerbating the city's housing shortage and affordability crisis. Overcoming this opposition has led to successful developments that have benefitted the community.",
+   "addresses": [],
+   "parent": "58402.176",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/in-san-francisco-nimby-opposition-has-significantly-delayed-58402.196"
+  },
+  {
+   "id": "58402.208",
+   "text": "Increasing urban density can strain existing resources like parking, public transportation, schools, and green spaces,creating legitimate concerns among residents.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/increasing-urban-density-can-strain-existing-resources-like-58402.208"
+  },
+  {
+   "id": "58402.240",
+   "text": "To build support for sustainable urban growth, addressing these apprehensions through proactive planning, investment in infrastructure, and community engagement is crucial.",
+   "addresses": [],
+   "parent": "58402.208",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/to-build-support-for-sustainable-urban-growth-addressing-58402.240"
+  },
+  {
+   "id": "58402.210",
+   "text": "While higher-density development may place additional demands on infrastructure, it also provides opportunities for more efficient use of resources and targeted investments in public services. Proactive planning and investment can mitigate potential strains on infrastructure.",
+   "addresses": [],
+   "parent": "58402.208",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/while-higher-density-development-may-place-additional-demands-58402.210"
+  },
+  {
+   "id": "58402.212",
+   "text": "Community impacts",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/community-impacts-58402.212"
+  },
+  {
+   "id": "58402.214",
+   "text": "Many people prioritize living in neighborhoods with people who make at least as much money as them.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/many-people-prioritize-living-in-neighborhoods-with-people-58402.214"
+  },
+  {
+   "id": "58402.218",
+   "text": "Humans are naturally self-interested, prioritizing their own privacy, safety, and immediate wants and needs (i.e., playing music loudly, mowing the lawn early in the morning, burning stuff). This fundamentally drives the desire for distance from others, as seen in the preference for larger yards that create separation from neighbors. High-density urban living compromises these fundamental needs, leading many to oppose it.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/humans-are-naturally-self-interested-prioritizing-their-own-58402.218"
+  },
+  {
+   "id": "58402.220",
+   "text": "Humans have extremely limited capacity for community with those who do not share their core values. Despite this, we often force people together, pretending all values are equal, and then wonder why it doesn't work out.",
+   "addresses": [],
+   "parent": "58402.218",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/humans-have-extremely-limited-capacity-for-community-with-58402.220"
+  },
+  {
+   "id": "58402.222",
+   "text": "Humans naturally form stronger communities with those who share their core values. Differences in fundamental beliefs can create barriers to true connection and cooperation.",
+   "addresses": [],
+   "parent": "58402.220",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/humans-naturally-form-stronger-communities-with-those-who-58402.222"
+  },
+  {
+   "id": "58402.224",
+   "text": "Enforced closeness with people of vastly different values can lead to conflict, distrust, and social disintegration.",
+   "addresses": [],
+   "parent": "58402.220",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/enforced-closeness-with-people-of-vastly-different-values-58402.224"
+  },
+  {
+   "id": "58402.226",
+   "text": "Problems with \"All Values are Equal\": While tolerance is essential, some values actively undermine the well-being of others and hinder community-building.",
+   "addresses": [],
+   "parent": "58402.220",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/problems-with-all-values-are-equal-while-tolerance-58402.226"
+  },
+  {
+   "id": "58402.236",
+   "text": "Privacy Concerns: High-density living can mean less control over noise, visual privacy, and the ability to create a personalized sanctuary away from others.",
+   "addresses": [],
+   "parent": "58402.218",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/privacy-concerns-high-density-living-can-mean-less-58402.236"
+  },
+  {
+   "id": "58402.238",
+   "text": "Safety Concerns: Dense areas can lead to a sense of vulnerability due to a higher number of people in close proximity. Fears about petty crime, property damage, and personal safety are common.",
+   "addresses": [],
+   "parent": "58402.218",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/safety-concerns-dense-areas-can-lead-to-a-58402.238"
+  },
+  {
+   "id": "58402.228",
+   "text": "Let's fix the problems of crime, homelessness, public defecation, and drug abuse before expecting communities to embrace the shift towards denser, urban living.",
+   "addresses": [],
+   "parent": "58402.3",
+   "side": "con",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/let-s-fix-the-problems-of-crime-homelessness-58402.228"
+  },
+  {
+   "id": "58402.230",
+   "text": "For denser urban environments to gain widespread acceptance, issues like public defecation, visible drug use, homelessness, crime, and poor education must be addressed.",
+   "addresses": [],
+   "parent": "58402.228",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/for-denser-urban-environments-to-gain-widespread-acceptance-58402.230"
+  },
+  {
+   "id": "58402.232",
+   "text": "These issues directly impact safety, quality of life, and the economic vitality of urban areas, making people hesitant to live in, work in, or invest in denser urban environments.",
+   "addresses": [],
+   "parent": "58402.230",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/these-issues-directly-impact-safety-quality-of-life-58402.232"
+  },
+  {
+   "id": "58402.234",
+   "text": "Unresolved social problems negatively impact the perception of urban areas, undermining efforts to promote denser living. People may fear these issues will spread to surrounding areas, negatively impacting their property values and sense of security, and thus resist the development of denser urban environments nearby.",
+   "addresses": [],
+   "parent": "58402.230",
+   "side": "pro",
+   "created": "2024-05-09",
+   "address": "https://www.kialo.com/unresolved-social-problems-negatively-impact-the-perception-of-58402.234"
+  }
+ ],
+ "also": [
+  {
+   "id": "58402.69",
+   "parent": "58402.71",
+   "side": "pro"
+  }
+ ],
+ "under_others": [],
+ "left_out": {
+  "archived": 50,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

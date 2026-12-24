@@ -1,0 +1,123 @@
+{
+ "id": 63740,
+ "title": "Could an evidence-based Semantic Web of Beliefs transform politics for the better?",
+ "address": "https://www.kialo.com/could-an-evidence-based-semantic-web-of-beliefs-63740",
+ "created": "2023-08-09",
+ "tags": [
+  "Debate",
+  "Reform",
+  "Politics",
+  "Web3.0"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "63740.3",
+   "text": "Crowdsource a semantic web of beliefs: each belief gets its own canonical page, equivalent statements get grouped, variations across tone and intensity get linked along a common spectrum, and supporting media (books, videos, articles) attaches to the belief rather than to scattered chronological posts. Organizing by meaning instead of by post date is the structural change.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/crowdsource-a-semantic-web-of-beliefs-each-belief-63740.3"
+  },
+  {
+   "id": "63740.5",
+   "text": "This approach would allow us to sort content by severity but within the same thematic spectrum (e.g., ranging from \"Trump is genius\" to \"Trump is a moron\"). This system would enable us to categorize remarks not only by likeness but also by intensity along a common spectrum.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/this-approach-would-allow-us-to-sort-content-63740.5"
+  },
+  {
+   "id": "63740.7",
+   "text": "By focusing on the underlying meaning, rather than the time or the author, we can assemble a comprehensive collection of media—including books, videos, movies, poetry, and songs—that share common opinions or positions.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/by-focusing-on-the-underlying-meaning-rather-than-63740.7"
+  },
+  {
+   "id": "63740.9",
+   "text": "Having the same argument repeatedly is futile and inefficient.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/having-the-same-argument-repeatedly-is-futile-and-63740.9"
+  },
+  {
+   "id": "63740.13",
+   "text": "The pervasive duplication of the same ideas and statements is a veritable zombie apocalypse in the world of information. Like relentless undead, we find ourselves repeatedly battling the same misguided notions, killing them over and over again.",
+   "addresses": [],
+   "parent": "63740.9",
+   "side": "pro",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/the-pervasive-duplication-of-the-same-ideas-and-63740.13"
+  },
+  {
+   "id": "63740.11",
+   "text": "By grouping together expressions that convey the same meaning—perhaps and pointing to \"better ways of saying the same thing\"—and mutually agreeing that they indeed communicate the same idea, we can consolidate the accompanying pro and con arguments.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-09",
+   "address": "https://www.kialo.com/by-grouping-together-expressions-that-convey-the-same-63740.11"
+  },
+  {
+   "id": "63740.17",
+   "text": "Virginia Woolf, in her seminal work \"A Room of One's Own,\" eloquently illustrated the importance of personal spaces for authentic self-expression, the exploration of beliefs, and the nurturing of intellectual growth. Analogously, we must establish a unique, unchanging page to so we can fully understand each idea on their own merits, without distraction or interruption giving it room to develop.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-10",
+   "address": "https://www.kialo.com/virginia-woolf-in-her-seminal-work-a-room-63740.17"
+  },
+  {
+   "id": "63740.19",
+   "text": "We need to create a dedicated page for each belief that can serve as a hub for linking to expressions that convey the same idea, or views that address the same topic but vary in tone and perspective.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-13",
+   "address": "https://www.kialo.com/we-need-to-create-a-dedicated-page-for-63740.19"
+  },
+  {
+   "id": "63740.21",
+   "text": "These variations can differ in positivity (for instance, contrasting opinions like \"Trump is a genius\" versus \"Trump is a moron\"), specificity (such as more nuanced statements like \"Trump overestimates his mental capacities and lacks interest in intricate details\"), and intensity (comparing milder expressions like \"Trump isn’t very smart\" with more forceful ones like \"Trump is an idiot\").",
+   "addresses": [],
+   "parent": "63740.19",
+   "side": "pro",
+   "created": "2023-08-13",
+   "address": "https://www.kialo.com/these-variations-can-differ-in-positivity-for-instance-63740.21"
+  },
+  {
+   "id": "63740.23",
+   "text": "This organized approach facilitates a comprehensive understanding of the multifaceted views surrounding a particular subject.",
+   "addresses": [],
+   "parent": "63740.19",
+   "side": "pro",
+   "created": "2023-08-13",
+   "address": "https://www.kialo.com/this-organized-approach-facilitates-a-comprehensive-understanding-of-63740.23"
+  },
+  {
+   "id": "63740.25",
+   "text": "Organizing our beliefs by meaning (instead of chronologically, creating a new \"post\" each time the same person, let along millions of different people say the same thing) has a number of benefits.",
+   "addresses": [],
+   "parent": "63740.3",
+   "side": "pro",
+   "created": "2023-08-13",
+   "address": "https://www.kialo.com/organizing-our-beliefs-by-meaning-instead-of-chronologically-63740.25"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

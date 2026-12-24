@@ -1,0 +1,292 @@
+{
+ "id": 34013,
+ "title": "A relatively well managed crowd-sourced cost-benefit analysis (Github) would do a better job than our political parties.",
+ "address": "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-34013",
+ "created": "2020-02-28",
+ "tags": [
+  "Policy",
+  "OpenSource",
+  "DecisionMaking",
+  "Government"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34013.3",
+   "text": "We should start a cost/benefit/risk political party. We could first design a forum that promotes reason, and punishes logical fallacies. Then we would link the likelihood of each cost, benefit, or risk to the strength of reasons that they are more ore less likely.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/we-should-start-a-cost-benefit-risk-political-34013.3"
+  },
+  {
+   "id": "34013.5",
+   "text": "It is better to think in terms of cost benefits and risks than political dogma and good guys and bad guys.",
+   "addresses": [],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/it-is-better-to-think-in-terms-of-34013.5"
+  },
+  {
+   "id": "34013.15",
+   "text": "Cost-Benefit analysis is better than interest groups, anecdotes, and intuition because all political theories are true to a point and anecdotes and intuition don't tell you when to not take your theory that you love too far.",
+   "addresses": [],
+   "parent": "34013.5",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/cost-benefit-analysis-is-better-than-interest-groups-34013.15"
+  },
+  {
+   "id": "34013.35",
+   "text": "Governments should not do things that have more costs or likely risks than benefits.",
+   "addresses": [],
+   "parent": "34013.5",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/governments-should-not-do-things-that-have-more-34013.35"
+  },
+  {
+   "id": "34013.9",
+   "text": "Team thinking, us good guys victims vs those bad guys, is bad.",
+   "addresses": [],
+   "parent": "34013.5",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/team-thinking-us-good-guys-victims-vs-those-34013.9"
+  },
+  {
+   "id": "34013.11",
+   "text": "You only have to look at sports to realize how team thinking can make you mad.",
+   "addresses": [],
+   "parent": "34013.9",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/you-only-have-to-look-at-sports-to-34013.11"
+  },
+  {
+   "id": "34013.13",
+   "text": "People develop extreme hatred for those on other sports teams, and love for people who support their own sports team for invalid reasons.",
+   "addresses": [],
+   "parent": "34013.11",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/people-develop-extreme-hatred-for-those-on-other-34013.13"
+  },
+  {
+   "id": "34013.83",
+   "text": "Everyone can show their side has benefits, and the other side has costs, but without math and independent ways of measuring the likelihood and impact of each, both sides will walk away feeling they have won the argument.",
+   "addresses": [],
+   "parent": "34013.5",
+   "side": "pro",
+   "created": "2020-03-10",
+   "address": "https://www.kialo.com/everyone-can-show-their-side-has-benefits-and-34013.83"
+  },
+  {
+   "id": "34013.57",
+   "text": "Books that should be said to agree: David's Sling by Marc Stiegler can be said to support the belief that cost-benefit analysis ran by an open Github crowdsourced effort would do a better job than our political parties.",
+   "addresses": [
+    "https://www.kialo.com/it-would-be-helpful-to-have-a-list-of-the-media-that-most-strongly-be-said-to-support-or-weaken-an-argument-34034.9?path=34034.0~34034.3_34034.9&active=_34034.9"
+   ],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/books-that-should-be-said-to-agree-david-34013.57"
+  },
+  {
+   "id": "34013.59",
+   "text": "David's Sling discusses a world in which politicians really debate the issues, with complex links similar to how Kialo works. Kialo is much better than any US presidential debate, but the debates in David's Sling are much better and within our technological abilities.",
+   "addresses": [],
+   "parent": "34013.57",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/david-s-sling-discusses-a-world-in-which-34013.59"
+  },
+  {
+   "id": "34013.70",
+   "text": "Books that should be said to Agree: The Cost-Benefit Revolution by Cass R. Sunstein supports the belief that well managed crowd-sourced cost-benefit analysis, would do a better job than our political parties.",
+   "addresses": [
+    "https://www.kialo.com/it-would-be-helpful-to-have-a-list-of-the-media-that-most-strongly-be-said-to-support-or-weaken-an-argument-34034.9?path=34034.0~34034.3_34034.9&active=_34034.9"
+   ],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/books-that-should-be-said-to-agree-the-34013.70"
+  },
+  {
+   "id": "34013.33",
+   "text": "The only valid reason for government to take an action is because it will likely provide more benefits than costs or likely risks.",
+   "addresses": [],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/the-only-valid-reason-for-government-to-take-34013.33"
+  },
+  {
+   "id": "34013.37",
+   "text": "Governments should do things that have more benefits than costs or likely risks.",
+   "addresses": [],
+   "parent": "34013.33",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/governments-should-do-things-that-have-more-benefits-34013.37"
+  },
+  {
+   "id": "34013.81",
+   "text": "It is better to make decisions with cold hard facts and math than with stories, creative writing, propaganda, feelings, and emotion.",
+   "addresses": [],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-03-10",
+   "address": "https://www.kialo.com/it-is-better-to-make-decisions-with-cold-34013.81"
+  },
+  {
+   "id": "34013.86",
+   "text": "The solution is for all sides to agree that reason from science, statistics, & economics are preferred to disorganized anecdotes & motivated reasoning from interest groups. We must agree on objective criteria, not dogma, for choosing between two paths. The only valid objective criterion for choosing a path is showing, with reason, that it is likely to have more benefits & fewer costs or risks than other paths. Let's make a Political Party that makes systems that produce this debate and analysis.",
+   "addresses": [],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/the-solution-is-for-all-sides-to-agree-34013.86"
+  },
+  {
+   "id": "34013.88",
+   "text": "Political extremes are all about personalities and verge on cults of personality for followers of Trump and Bernie. People invest all their hopes and dreams in this emotional bomb throwers that pretend they have easy solutions to all our problems.",
+   "addresses": [],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/political-extremes-are-all-about-personalities-and-verge-34013.88"
+  },
+  {
+   "id": "34013.92",
+   "text": "Scientists already have \"confidence weighting.\" We could kick off an evidence-based revolution by building open-crowd-based forums for connecting these weights to the likelihood of costs or benefits of different policies.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Confidence_weighting",
+    "https://www.kialo.com/we-need-to-create-a-movement-that-constructs-evidence-based-policy-recommendations-using-the-scientific-method-56081?path=56081.0~56081.3"
+   ],
+   "parent": "34013.3",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/scientists-already-have-confidence-weighting-we-could-kick-34013.92"
+  },
+  {
+   "id": "34013.95",
+   "text": "Tom Gilovich at Cornell studied motivated reasoning and showed that we just look for one reason to justify what we want to believe. We don't follow the evidence on our selves. edge.org",
+   "addresses": [
+    "https://www.edge.org/response-detail/27218"
+   ],
+   "parent": "34013.92",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/tom-gilovich-at-cornell-studied-motivated-reasoning-and-34013.95"
+  }
+ ],
+ "also": [
+  {
+   "id": "34013.35",
+   "parent": "34013.33",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "34013.53",
+   "text": "The number of websites that discuss policy does not mitigate the fact that none of them do a good cost-benefit-risk analysis.",
+   "addresses": [],
+   "answers": "34013.17",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/the-number-of-websites-that-discuss-policy-does-34013.53"
+  },
+  {
+   "id": "34013.55",
+   "text": "Things change. Just because popularity currently has more power than the actual relative benefits of policy, doesn’t mean that a political party that was committed to cost-benefit analysis wouldn’t help.",
+   "addresses": [],
+   "answers": "34013.17",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/things-change-just-because-popularity-currently-has-more-34013.55"
+  },
+  {
+   "id": "34013.47",
+   "text": "The fact that existing political parties do not aim to benefit all citizens is an argument for new political parties.",
+   "addresses": [],
+   "answers": "34013.19",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/the-fact-that-existing-political-parties-do-not-34013.47"
+  },
+  {
+   "id": "34013.49",
+   "text": "The question of it is fair to have a political party that represents the interests of the wealthy elite is irrelevant. A political party that supported candidates that promised to tie their votes to the result of cost-benefit analysis wouldn’t stop the right of other political parties to exists.",
+   "addresses": [],
+   "answers": "34013.19",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/the-question-of-it-is-fair-to-have-34013.49"
+  },
+  {
+   "id": "34013.51",
+   "text": "Our democracies are not doing a good job of keeping bad people out of power.",
+   "addresses": [],
+   "answers": "34013.19",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/our-democracies-are-not-doing-a-good-job-34013.51"
+  },
+  {
+   "id": "34013.41",
+   "text": "The fact that different societies have organizations that use costs benefit analysis does not mean that those analysis are open enough to public participation, or have the power that political parties have to promote candidates.",
+   "addresses": [],
+   "answers": "34013.21",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/the-fact-that-different-societies-have-organizations-that-34013.41"
+  },
+  {
+   "id": "34013.43",
+   "text": "No society is doing a good job of integrating the results of costs benefits analysis into political discussions.",
+   "addresses": [],
+   "answers": "34013.21",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/no-society-is-doing-a-good-job-of-34013.43"
+  },
+  {
+   "id": "34013.45",
+   "text": "Those that make arguments on TV, newspaper, and radio are always pointing out the benefits of their policy and the costs of the other side, but never in a framework that addresses the total costs or benefits based on the likelihood of each.",
+   "addresses": [],
+   "answers": "34013.43",
+   "side": "pro",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/those-that-make-arguments-on-tv-newspaper-and-34013.45"
+  },
+  {
+   "id": "34013.29",
+   "text": "Their is no reason that we can’t discuss values and ideas and also discuss costs, benefits, and risks.",
+   "addresses": [],
+   "answers": "34013.27",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/their-is-no-reason-that-we-can-t-34013.29"
+  },
+  {
+   "id": "34013.31",
+   "text": "Their is no reason to leave anything to Artificial Intelligence when humans are currently doing a better job and humans are doing better jobs of cost benefit analysis at this time than AI.",
+   "addresses": [],
+   "answers": "34013.27",
+   "side": "con",
+   "created": "2020-02-29",
+   "address": "https://www.kialo.com/their-is-no-reason-to-leave-anything-to-34013.31"
+  }
+ ],
+ "left_out": {
+  "archived": 12,
+  "suggestions": 0,
+  "others": 7,
+  "under_others": 10
+ },
+ "fetched": "2026-12-23"
+}

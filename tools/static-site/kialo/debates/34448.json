@@ -1,0 +1,481 @@
+{
+ "id": 34448,
+ "title": "What are the most important changes to Kialo?",
+ "address": "https://www.kialo.com/what-are-the-most-important-changes-to-kialo-34448",
+ "created": "2020-03-16",
+ "tags": [
+  "Meta",
+  "KialoShould"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34448.3",
+   "text": "The most important change Kialo should make would be to separate debates about importance, truth, and relevance and develop scores for each linked to the performance of the sub-arguments.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-16",
+   "address": "https://www.kialo.com/the-most-important-change-kialo-should-make-would-34448.3"
+  },
+  {
+   "id": "34448.15",
+   "text": "Separating debates about importance, truth, and relevance allows for more precise evaluation of each aspect of an argument.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/separating-debates-about-importance-truth-and-relevance-allows-34448.15"
+  },
+  {
+   "id": "34448.17",
+   "text": "Developing individual scores for importance, truth, and relevance linked to sub-argument performance ensures that conclusions are based on a comprehensive assessment of each argument’s components.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/developing-individual-scores-for-importance-truth-and-relevance-34448.17"
+  },
+  {
+   "id": "34448.19",
+   "text": "Assigning separate scores helps users understand the distinct value and contribution of each argument type, promoting a more nuanced and informed decision-making process.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/assigning-separate-scores-helps-users-understand-the-distinct-34448.19"
+  },
+  {
+   "id": "34448.21",
+   "text": "This approach allows for dynamic updating of scores, ensuring that conclusions remain aligned with the latest and most robust evidence and arguments.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-approach-allows-for-dynamic-updating-of-scores-34448.21"
+  },
+  {
+   "id": "34448.23",
+   "text": "It reduces the impact of redundant arguments by evaluating the uniqueness and relevance of each argument, making debates more efficient and meaningful.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/it-reduces-the-impact-of-redundant-arguments-by-34448.23"
+  },
+  {
+   "id": "34448.25",
+   "text": "Encouraging user participation in scoring promotes transparency and collective wisdom, enhancing the credibility of the conclusions drawn.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/encouraging-user-participation-in-scoring-promotes-transparency-and-34448.25"
+  },
+  {
+   "id": "34448.27",
+   "text": "The separation of debates helps prevent logical fallacies and misinformation by clearly delineating the basis on which arguments are evaluated.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/the-separation-of-debates-helps-prevent-logical-fallacies-34448.27"
+  },
+  {
+   "id": "34448.29",
+   "text": "Linking scores to the performance of sub-arguments provides a detailed and objective measure of an argument’s strength, improving the overall quality of debates.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/linking-scores-to-the-performance-of-sub-arguments-34448.29"
+  },
+  {
+   "id": "34448.31",
+   "text": "This method aligns with Enlightenment principles by promoting rational discourse, empirical evaluation, and skepticism towards unfounded claims.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-method-aligns-with-enlightenment-principles-by-promoting-34448.31"
+  },
+  {
+   "id": "34448.33",
+   "text": "Implementing these changes fosters a culture of collaboration and continuous improvement, reflecting the collective intelligence and informed decision-making central to Kialo’s mission.",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/implementing-these-changes-fosters-a-culture-of-collaboration-34448.33"
+  },
+  {
+   "id": "34448.5",
+   "text": "Implement separate truth scores and debates that are comprised of separate debates and scores that are \"free from logical fallacies\" and \"sufficiently independently verified.\"",
+   "addresses": [],
+   "parent": "34448.3",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/implement-separate-truth-scores-and-debates-that-are-34448.5"
+  },
+  {
+   "id": "34448.7",
+   "text": "The most important change Kialo could make would be to take steps that automate the conflict resolution process (between those who agree and disagree with each issue) by establishing separate debates to identify the most likely and valid interests of those who agree and disagree with each belief.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/the-most-important-change-kialo-could-make-would-34448.7"
+  },
+  {
+   "id": "34448.36",
+   "text": "Automating the conflict resolution process reduces the time and effort required to reach consensus, making debates more efficient and productive.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-the-conflict-resolution-process-reduces-the-time-34448.36"
+  },
+  {
+   "id": "34448.38",
+   "text": "Establishing separate debates to identify the most likely and valid interests of those who agree and disagree with each belief ensures a comprehensive understanding of all perspectives involved.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/establishing-separate-debates-to-identify-the-most-likely-34448.38"
+  },
+  {
+   "id": "34448.40",
+   "text": "This approach promotes a deeper exploration of the underlying reasons behind each belief, leading to more informed and balanced conclusions.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-approach-promotes-a-deeper-exploration-of-the-34448.40"
+  },
+  {
+   "id": "34448.42",
+   "text": "Automating the resolution process allows for the dynamic updating of arguments and interests, keeping the debate relevant and up-to-date with new information.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-the-resolution-process-allows-for-the-dynamic-34448.42"
+  },
+  {
+   "id": "34448.44",
+   "text": "Separate debates for interests help prevent the conflation of different issues, allowing for a more focused and clear analysis of each aspect of the conflict.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/separate-debates-for-interests-help-prevent-the-conflation-34448.44"
+  },
+  {
+   "id": "34448.46",
+   "text": "This method ensures that the interests of all parties are systematically considered and addressed, fostering a more inclusive and fair debate environment.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-method-ensures-that-the-interests-of-all-34448.46"
+  },
+  {
+   "id": "34448.48",
+   "text": "By identifying valid interests, the platform can better facilitate the discovery of mutually beneficial solutions, enhancing the potential for consensus and collaboration.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/by-identifying-valid-interests-the-platform-can-better-34448.48"
+  },
+  {
+   "id": "34448.50",
+   "text": "Automating this process minimizes the impact of emotional biases and personal attacks, promoting a more rational and evidence-based discourse.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-this-process-minimizes-the-impact-of-emotional-34448.50"
+  },
+  {
+   "id": "34448.52",
+   "text": "Establishing separate debates for interests helps in highlighting common ground between opposing parties, paving the way for more constructive and solution-oriented discussions.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/establishing-separate-debates-for-interests-helps-in-highlighting-34448.52"
+  },
+  {
+   "id": "34448.54",
+   "text": "This change aligns with Kialo’s mission to foster well-informed and reasoned debates by systematically addressing the core interests and concerns of all participants.",
+   "addresses": [],
+   "parent": "34448.7",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-change-aligns-with-kialo-s-mission-to-34448.54"
+  },
+  {
+   "id": "34448.9",
+   "text": "The most important change Kialo could make would be to automate cost-benefit analysis for each belief by enabling users to submit, categorize, and debate the likely costs, benefits, and risks of each proposal.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/the-most-important-change-kialo-could-make-would-34448.9"
+  },
+  {
+   "id": "34448.56",
+   "text": "Automating cost-benefit analysis streamlines the evaluation process, making it easier for users to assess the viability of each belief.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-cost-benefit-analysis-streamlines-the-evaluation-process-34448.56"
+  },
+  {
+   "id": "34448.58",
+   "text": "Enabling users to submit and categorize costs, benefits, and risks ensures that all relevant factors are considered in the debate.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/enabling-users-to-submit-and-categorize-costs-benefits-34448.58"
+  },
+  {
+   "id": "34448.60",
+   "text": "This approach promotes a more structured and organized analysis, helping users to systematically evaluate the implications of each proposal.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-approach-promotes-a-more-structured-and-organized-34448.60"
+  },
+  {
+   "id": "34448.62",
+   "text": "Categorizing costs, benefits, and risks allows for more targeted and relevant discussions, improving the overall quality of the debate.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/categorizing-costs-benefits-and-risks-allows-for-more-34448.62"
+  },
+  {
+   "id": "34448.64",
+   "text": "Automating this process reduces the manual effort required to sort and evaluate arguments, making the platform more user-friendly and efficient.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-this-process-reduces-the-manual-effort-required-34448.64"
+  },
+  {
+   "id": "34448.66",
+   "text": "By facilitating detailed cost-benefit analysis, Kialo can help users make more informed and rational decisions based on comprehensive data.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/by-facilitating-detailed-cost-benefit-analysis-kialo-can-34448.66"
+  },
+  {
+   "id": "34448.68",
+   "text": "This method ensures that both positive and negative aspects of each proposal are thoroughly explored, leading to more balanced and nuanced conclusions.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-method-ensures-that-both-positive-and-negative-34448.68"
+  },
+  {
+   "id": "34448.70",
+   "text": "Enabling users to debate categorized costs, benefits, and risks helps prevent the oversimplification of complex issues, promoting a deeper understanding of each belief.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/enabling-users-to-debate-categorized-costs-benefits-and-34448.70"
+  },
+  {
+   "id": "34448.72",
+   "text": "Automating cost-benefit analysis helps identify the most critical factors influencing each belief, aiding in prioritizing key issues in the debate.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/automating-cost-benefit-analysis-helps-identify-the-most-34448.72"
+  },
+  {
+   "id": "34448.74",
+   "text": "This change aligns with Kialo’s mission to foster well-informed and reasoned debates by providing users with the tools to thoroughly evaluate and discuss each proposal's implications.",
+   "addresses": [],
+   "parent": "34448.9",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-change-aligns-with-kialo-s-mission-to-34448.74"
+  },
+  {
+   "id": "34448.11",
+   "text": "The most important change Kialo could make would be to reduce redundancy by grouping similar ways of expressing the same idea, developing equivalency scores, and sorting beliefs on the same topic from positive to negative and generic to specific.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/the-most-important-change-kialo-could-make-would-34448.11"
+  },
+  {
+   "id": "34448.76",
+   "text": "Grouping similar ways of expressing the same idea helps to eliminate redundancy, making debates more concise and focused.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/grouping-similar-ways-of-expressing-the-same-idea-34448.76"
+  },
+  {
+   "id": "34448.78",
+   "text": "Developing equivalency scores allows users to identify and compare similar arguments, improving the efficiency of the debate process.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/developing-equivalency-scores-allows-users-to-identify-and-34448.78"
+  },
+  {
+   "id": "34448.80",
+   "text": "Sorting beliefs on the same topic from positive to negative and generic to specific helps users to navigate and understand the spectrum of opinions more easily.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/sorting-beliefs-on-the-same-topic-from-positive-34448.80"
+  },
+  {
+   "id": "34448.82",
+   "text": "This approach promotes clarity and organization, making it easier for users to follow and engage in debates.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-approach-promotes-clarity-and-organization-making-it-34448.82"
+  },
+  {
+   "id": "34448.84",
+   "text": "Reducing redundancy by grouping similar arguments prevents repetitive discussions, saving time and effort for users.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/reducing-redundancy-by-grouping-similar-arguments-prevents-repetitive-34448.84"
+  },
+  {
+   "id": "34448.86",
+   "text": "Equivalency scores provide a quantitative measure of how closely arguments align, helping users to quickly identify the most relevant points.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/equivalency-scores-provide-a-quantitative-measure-of-how-34448.86"
+  },
+  {
+   "id": "34448.88",
+   "text": "Sorting beliefs by their nature (positive to negative, generic to specific) allows for a more structured and logical presentation of ideas.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/sorting-beliefs-by-their-nature-positive-to-negative-34448.88"
+  },
+  {
+   "id": "34448.90",
+   "text": "This method enhances the overall quality of debates by ensuring that unique and significant arguments are highlighted and given due attention.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-method-enhances-the-overall-quality-of-debates-34448.90"
+  },
+  {
+   "id": "34448.92",
+   "text": "By reducing redundancy, Kialo can foster more meaningful and productive discussions, leading to better-informed conclusions.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/by-reducing-redundancy-kialo-can-foster-more-meaningful-34448.92"
+  },
+  {
+   "id": "34448.94",
+   "text": "This change aligns with Kialo’s mission to promote well-organized, reasoned debates by optimizing the presentation and comparison of similar beliefs.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-change-aligns-with-kialo-s-mission-to-34448.94"
+  },
+  {
+   "id": "34448.13",
+   "text": "Redundancy on the internet, in which we keep having the same debates over and over but never gathering all the pro/con evidence, is a central problem of the internet and one of the greatest benefits of a well-organized pro/con debate forum. We just need to re-direct all the similar ways of saying the same thing by naming them, sorting their quality, and doing a little SEO.",
+   "addresses": [],
+   "parent": "34448.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/redundancy-on-the-internet-in-which-we-keep-34448.13"
+  },
+  {
+   "id": "34448.97",
+   "text": "Reducing redundancy helps to consolidate similar arguments, making debates more efficient and less repetitive.",
+   "addresses": [],
+   "parent": "34448.13",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/reducing-redundancy-helps-to-consolidate-similar-arguments-making-34448.97"
+  },
+  {
+   "id": "34448.99",
+   "text": "Naming and categorizing similar arguments allows users to easily identify and compare related points, improving the quality of discussions.",
+   "addresses": [],
+   "parent": "34448.13",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/naming-and-categorizing-similar-arguments-allows-users-to-34448.99"
+  },
+  {
+   "id": "34448.101",
+   "text": "Sorting arguments by quality ensures that the most well-supported and relevant points are prioritized, enhancing the debate’s effectiveness. Implementing SEO techniques helps to make the most pertinent arguments more visible, drawing attention to high-quality content. Redirecting similar arguments into unified threads prevents fragmentation of discussions, fostering a more cohesive debate environment.",
+   "addresses": [],
+   "parent": "34448.13",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/sorting-arguments-by-quality-ensures-that-the-most-34448.101"
+  },
+  {
+   "id": "34448.103",
+   "text": "This approach enables users to see the full spectrum of evidence for and against each belief, promoting more informed decision-making. Organizing arguments by their quality and relevance helps users navigate complex debates more easily, improving user experience. Reducing redundancy saves time and effort for users, allowing them to focus on unique and significant contributions rather than repetitive points. By systematically gathering and sorting pro/con evidence,",
+   "addresses": [],
+   "parent": "34448.13",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/this-approach-enables-users-to-see-the-full-34448.103"
+  },
+  {
+   "id": "34448.105",
+   "text": "Kialo can create a more comprehensive and reliable repository of knowledge. This change aligns with Kialo’s mission to facilitate well-organized, reasoned debates by leveraging the power of collective intelligence and reducing redundant discussions.",
+   "addresses": [],
+   "parent": "34448.13",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/kialo-can-create-a-more-comprehensive-and-reliable-34448.105"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 2,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

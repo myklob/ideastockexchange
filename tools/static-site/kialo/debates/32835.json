@@ -1,0 +1,184 @@
+{
+ "id": 32835,
+ "title": "Should political parties stop endorsing specific policies or dogma and support decision-making processes and procedures?",
+ "address": "https://www.kialo.com/should-political-parties-stop-endorsing-specific-policies-or-32835",
+ "created": "2019-12-31",
+ "tags": [
+  "Democracy",
+  "Crowdsourcing",
+  "Reason",
+  "Algorithms",
+  "Reform",
+  "PoliticalParty"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "32835.3",
+   "text": "Political parties should stop promoting dogma, principles laid down as beyond debate, and support algorithms (processes or sets of rules) that we can show to encourage better thinking, discussion, reasoning, and conclusions.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2019-12-31",
+   "address": "https://www.kialo.com/political-parties-should-stop-promoting-dogma-principles-laid-32835.3"
+  },
+  {
+   "id": "32835.5",
+   "text": "Many political algorithms (rules and processes) have been shown to promote better policy.",
+   "addresses": [],
+   "parent": "32835.3",
+   "side": "pro",
+   "created": "2019-12-31",
+   "address": "https://www.kialo.com/many-political-algorithms-rules-and-processes-have-been-32835.5"
+  },
+  {
+   "id": "32835.7",
+   "text": "The Separation of Powers needs specific rules, processes, and procedures to promote quality. When good processes, procedures, and rules are in place the Separation of Power has allowed different parts of government to provide appropriate checks and balances and has improved Government policy and actions.",
+   "addresses": [],
+   "parent": "32835.5",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/the-separation-of-powers-needs-specific-rules-processes-32835.7"
+  },
+  {
+   "id": "32835.9",
+   "text": "The Separation of Powers prevents any one group (that has the singular power to reward and punish people within that organization) from doing things without approval from separate organizations (with their own power structures).",
+   "addresses": [],
+   "parent": "32835.7",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/the-separation-of-powers-prevents-any-one-group-32835.9"
+  },
+  {
+   "id": "32835.11",
+   "text": "A US president can fire anyone in the Executive Branch of government, and so it doesn't really prove anything when he can get people that he can fire to agree with him.",
+   "addresses": [],
+   "parent": "32835.9",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/a-us-president-can-fire-anyone-in-the-32835.11"
+  },
+  {
+   "id": "32835.13",
+   "text": "People are willing to do a lot of bad things, to provide for their family.",
+   "addresses": [],
+   "parent": "32835.11",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/people-are-willing-to-do-a-lot-of-32835.13"
+  },
+  {
+   "id": "32835.15",
+   "text": "Having Term Limits (that prevent government officials from serving more than a specific number of years) is a rule that tends to promote quality.",
+   "addresses": [],
+   "parent": "32835.5",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/having-term-limits-that-prevent-government-officials-from-32835.15"
+  },
+  {
+   "id": "32835.23",
+   "text": "Term Limits can help prevent the cult of personality, careerism, and the corruption of our leaders, and add new perspectives and energy.",
+   "addresses": [],
+   "parent": "32835.15",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/term-limits-can-help-prevent-the-cult-of-32835.23"
+  },
+  {
+   "id": "32835.17",
+   "text": "In the USA each House Member receives nearly a million dollars per year to pay for free mail, staff salaries, and office and travel expenses. While campaigning, incumbents continue to receive salaries upwards of $130k / year, which typically dwarf the income of challengers, who often must resign from their jobs while running for office. heritage.org",
+   "addresses": [
+    "https://www.heritage.org/political-process/report/term-limits-the-only-way-clean-congress"
+   ],
+   "parent": "32835.23",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/in-the-usa-each-house-member-receives-nearly-32835.17"
+  },
+  {
+   "id": "32835.25",
+   "text": "Term Limits help remove the problem of incumbents having the advantage over more qualified challengers.",
+   "addresses": [],
+   "parent": "32835.15",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/term-limits-help-remove-the-problem-of-incumbents-32835.25"
+  },
+  {
+   "id": "32835.19",
+   "text": "The US founding fathers believed in the power of algorithms. They wanted to construct systems that would input difficult problems, and output good solutions. The US Constitution is the process or set of rules the founders of America believed would secure the principles of \"Life, Liberty, and the pursuit of Happiness.\"",
+   "addresses": [],
+   "parent": "32835.5",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/the-us-founding-fathers-believed-in-the-power-32835.19"
+  },
+  {
+   "id": "32835.21",
+   "text": "The Declaration of Independence says countries should be constructed by \"organizing its powers in such form, as to them shall seem most likely to affect their Safety and Happiness. \" In other words, how the government is structured will alter our safety and happiness.",
+   "addresses": [],
+   "parent": "32835.19",
+   "side": "pro",
+   "created": "2020-01-01",
+   "address": "https://www.kialo.com/the-declaration-of-independence-says-countries-should-be-32835.21"
+  },
+  {
+   "id": "32835.37",
+   "text": "The parties should be devoted to the process described in their names.",
+   "addresses": [],
+   "parent": "32835.3",
+   "side": "pro",
+   "created": "2020-03-15",
+   "address": "https://www.kialo.com/the-parties-should-be-devoted-to-the-process-32835.37"
+  },
+  {
+   "id": "32835.34",
+   "text": "The Republican party should be devoted to improving the process of \"representation,\" the thing that the party is named after.",
+   "addresses": [],
+   "parent": "32835.37",
+   "side": "pro",
+   "created": "2020-03-15",
+   "address": "https://www.kialo.com/the-republican-party-should-be-devoted-to-improving-32835.34"
+  },
+  {
+   "id": "32835.40",
+   "text": "The Democratic Party should be using open crowd-based tools, like Wikipedia and Kialo, to crowd-source solutions.",
+   "addresses": [],
+   "parent": "32835.37",
+   "side": "pro",
+   "created": "2020-03-15",
+   "address": "https://www.kialo.com/the-democratic-party-should-be-using-open-crowd-32835.40"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "32835.43",
+   "text": "These issues should be resolved using reason to allow for greater productivity instead of debate. This video from SNL shows politicians fighting for credit and trying to make political decisions instead of reason-based decisions.",
+   "addresses": [
+    "https://www.youtube.com/watch?v=H4qvO0StKto"
+   ],
+   "answers": "32835.28",
+   "side": "pro",
+   "created": "2020-03-15",
+   "address": "https://www.kialo.com/these-issues-should-be-resolved-using-reason-to-32835.43"
+  },
+  {
+   "id": "32835.32",
+   "text": "Political parties should act to improve our world not give themselves more power.",
+   "addresses": [],
+   "answers": "32835.30",
+   "side": "con",
+   "created": "2020-03-15",
+   "address": "https://www.kialo.com/political-parties-should-act-to-improve-our-world-32835.32"
+  }
+ ],
+ "left_out": {
+  "archived": 4,
+  "suggestions": 0,
+  "others": 2,
+  "under_others": 2
+ },
+ "fetched": "2026-12-23"
+}

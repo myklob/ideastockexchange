@@ -1,0 +1,209 @@
+"""Tests for elsewhere.py, the table that links a page to the same claim on another argument site, and what a page shows of it.
+
+Two rules matter here. An address that is not on the other site's own hosts never reaches a page. And everything goes
+one way: the table is a link and nothing else, so no score reads it and nothing on the other site is fetched.
+"""
+import ast, json, os, re, shutil, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builders as B
+import elsewhere as EL
+from test_views import corpus
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CLAIM, THESIS = 'https://www.kialo.com/trees-cool-the-streets-15551.2', 'https://www.kialo.com/cities-should-plant-more-trees-15551'
+SCORERS = ('score_reference', 'evidence', 'confidence', 'tally', 'sensitivity', 'reasonrank', 'similarity', 'integrity', 'conformance',
+           'views', 'predictions', 'ise_tables', 'outcome', 'score_rules', 'engagement', 'market', 'marks', 'wars', 'exchanges', 'aif')
+
+
+def imports(name):
+    with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: tree = ast.parse(fh.read())
+    got = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import): got.update(a.name.split('.')[0] for a in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module: got.add(node.module.split('.')[0])
+    return got
+
+
+class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
+
+    def test_a_claim_on_the_sites_own_hosts_is_taken(self):
+        for site, address in (('kialo', CLAIM), ('kialo', 'https://kialo.com/a-debate-1234'), ('howdju', 'https://www.howdju.com/p/1234'),
+                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', 'https://debatemap.app/debates/a-map.abc')):
+            self.assertIsNone(EL.fault(site, address), address)
+
+    def test_an_address_anywhere_else_is_refused_however_it_is_dressed(self):
+        for site, address in (('kialo', 'http://www.kialo.com/a-debate-1234'), ('kialo', 'https://www.kialo.com.evil.example/a-debate-1234'),
+                              ('kialo', 'https://evil.example/www.kialo.com/a-1'), ('kialo', 'https://user:pw@www.kialo.com/a-debate-1234'),
+                              ('kialo', 'https://www.kialo.com:8443/a-debate-1234'), ('kialo', 'https://www.kialo.com/'), ('kialo', ''),
+                              ('kialo', 'https://www.kialo.com/a"onmouseover="x'), ('kialo', 'javascript:alert(1)'),
+                              ('kialo', 'https://www.kialo.com/a debate'), ('howdju', CLAIM), ('nowhere', CLAIM)):
+            self.assertIsNotNone(EL.fault(site, address), f'{site}: {address}')
+
+    def test_what_follows_the_path_is_dropped(self):
+        self.assertEqual(EL.clean(CLAIM + '?path=15551.0~15551.2&active=x#frag'), CLAIM)
+        self.assertEqual(EL.clean('HTTPS://WWW.Kialo.com/a-debate-1234/'), 'https://www.kialo.com/a-debate-1234')
+
+    def test_every_site_listed_is_https_on_its_own_host(self):
+        self.assertGreater(len(EL.SITES), 1)
+        for key, x in EL.SITES.items():
+            self.assertTrue(x['name'] and x['hosts'], key)
+            m = re.fullmatch(r'https://([^/]+)/', x['home'])
+            self.assertIsNotNone(m, key); self.assertIn(m.group(1), x['hosts'], key)
+
+    def test_a_link_says_the_number_the_other_site_knows_the_claim_by(self):
+        row = lambda site, address: {'site': site, 'address': address}
+        self.assertEqual(EL.words(row('kialo', CLAIM)), 'claim 15551.2')
+        self.assertEqual(EL.words(row('kialo', THESIS)), 'debate 15551')
+        self.assertEqual(EL.words(row('wikidata', 'https://www.wikidata.org/wiki/Q42')), 'Q42')
+        self.assertLessEqual(len(EL.words(row('howdju', 'https://www.howdju.com/p/' + 'x' * 90))), 40)
+
+
+class TheTable(unittest.TestCase):
+
+    def setUp(self): self.d = tempfile.mkdtemp(prefix='elsewhere-')
+    def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_no_table_is_no_links(self):
+        self.assertEqual(EL.read(self.d), [])
+
+    def test_a_link_reads_back_as_it_was_recorded(self):
+        rows = EL.record([], 'r1', 'kialo', CLAIM + '?active=x', 'from', '2026-12-24', 'ann')
+        EL.write(self.d, rows)
+        self.assertEqual(EL.read(self.d), [{'page': 'r1', 'site': 'kialo', 'address': CLAIM, 'how': 'from', 'date': '2026-12-24', 'added_by': 'ann'}])
+
+    def test_the_same_address_on_the_same_page_is_one_row_the_later_one(self):
+        rows = EL.record([], 'r1', 'kialo', CLAIM, 'same', '2026-12-01')
+        rows = EL.record(rows, 'r1', 'kialo', CLAIM + '#x', 'from', '2026-12-24')
+        rows = EL.record(rows, 'a', 'kialo', CLAIM, 'same', '2026-12-24')
+        self.assertEqual([(r['page'], r['how'], r['date']) for r in rows], [('r1', 'from', '2026-12-24'), ('a', 'same', '2026-12-24')])
+
+    def test_a_row_that_is_not_a_claim_on_its_site_stops_the_read(self):
+        good = {'page': 'r1', 'site': 'kialo', 'address': CLAIM, 'how': 'from', 'date': '2026-12-24', 'added_by': ''}
+        for change in ({'address': 'https://evil.example/x-1'}, {'site': 'nowhere'}, {'how': 'copied'}, {'date': 'yesterday'}, {'page': ''}):
+            EL.write(self.d, [dict(good, **change)])
+            with self.assertRaises(ValueError, msg=str(change)): EL.read(self.d)
+        EL.write(self.d, [good]); self.assertEqual(len(EL.read(self.d)), 1)
+
+    def test_a_pages_links_put_where_its_words_came_from_first(self):
+        rows = EL.record([], 'r1', 'wikidata', 'https://www.wikidata.org/wiki/Q42', 'same', '2026-12-24')
+        rows = EL.record(rows, 'r1', 'kialo', CLAIM, 'from', '2026-12-24')
+        rows = EL.record(rows, 'a', 'kialo', THESIS, 'from', '2026-12-24')
+        by = EL.linked(rows)
+        self.assertEqual([r['how'] for r in by['r1']], ['from', 'same']); self.assertEqual(len(by['a']), 1)
+        self.assertEqual(EL.same_as(by['r1']), {'isBasedOn': [CLAIM], 'sameAs': ['https://www.wikidata.org/wiki/Q42']})
+
+
+class NoScoreReadsIt(unittest.TestCase):
+
+    def test_no_scorer_imports_it_or_names_its_table(self):
+        for name in SCORERS:
+            self.assertNotIn('elsewhere', imports(name), f'{name}.py imports elsewhere')
+            with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
+            self.assertNotRegex(src, r'elsewhere\.csv|\.elsewhere\b', f'{name}.py reads the table of links to other sites')
+
+    def test_it_imports_nothing_of_the_sites_and_fetches_nothing(self):
+        mine = {f[:-3] for f in os.listdir(HERE) if f.endswith('.py')}
+        self.assertEqual(imports('elsewhere') & mine, set(), 'elsewhere.py is handed rows; it reads no table but its own')
+        with open(os.path.join(HERE, 'elsewhere.py'), encoding='utf-8') as fh: src = fh.read()
+        self.assertNotRegex(src, r'urlopen|requests\.|http\.client|socket', 'nothing on another site is fetched')
+
+
+class WhatAPageShows(unittest.TestCase):
+    """One small site built twice: with a reason brought in from Kialo, a belief brought in from Kialo that is also the
+    same claim as a Wikidata item, and with no table at all."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        cls.with_, cls.without = corpus(), corpus()
+        rows = EL.record([], 'r1', 'kialo', CLAIM, 'from', '2026-12-24', 'ann')
+        rows = EL.record(rows, 'a', 'kialo', THESIS, 'from', '2026-12-24', 'ann')
+        rows = EL.record(rows, 'a', 'wikidata', 'https://www.wikidata.org/wiki/Q42', 'same', '2026-12-24')
+        rows = EL.record(rows, 'gone', 'kialo', CLAIM + '9', 'same', '2026-12-24')
+        EL.write(cls.with_, rows)
+        cls.out_w, cls.out_n = tempfile.mkdtemp(prefix='el-w-'), tempfile.mkdtemp(prefix='el-n-')
+        cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
+        cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in ('with_', 'without', 'out_w', 'out_n'): shutil.rmtree(getattr(cls, d, ''), ignore_errors=True)
+
+    def page(self, out, name):
+        with open(os.path.join(out, name), encoding='utf-8') as fh: return fh.read()
+
+    def numbers(self, out, key):
+        m = re.search(r'<dl\b[^>]*class="readout"[^>]*>(.*?)</dl>', self.page(out, f'p/{key}.html'), re.S)
+        self.assertIsNotNone(m, f'{key} has no numbers')
+        return dict(re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', m.group(1), re.S))
+
+    def test_both_builds_are_whole(self):
+        self.assertEqual((self.broken_w, self.broken_n), ([], []))
+        self.assertEqual(len(self.cw.elsewhere), 4); self.assertEqual(self.cn.elsewhere, [])
+
+    def test_no_link_moves_any_number(self):
+        moved = 0
+        for pid in self.cw.specs:
+            key = self.cw.key[pid]
+            self.assertEqual(self.cw.truth(pid), self.cn.truth(pid), f'{key}: a link moved the truth score')
+            if self.cw.kind(pid) in ('belief', 'claim'):
+                self.assertEqual(self.cw.score(pid), self.cn.score(pid), f'{key}: a link moved the Score')
+                moved += abs(self.cw.score(pid)) > 0.01
+            self.assertEqual(self.cw.conf.of(pid), self.cn.conf.of(pid)); self.assertEqual(self.cw.rank.of(pid), self.cn.rank.of(pid))
+        self.assertTrue(moved, 'every Score here is 0, so the comparison above shows nothing')
+        for key in ('b', 'r2', 'e1'):
+            self.assertEqual(self.page(self.out_w, f'p/{key}.html'), self.page(self.out_n, f'p/{key}.html'), key)
+
+    def test_a_linked_page_names_the_other_site_among_its_numbers(self):
+        r1 = self.numbers(self.out_w, 'r1')
+        self.assertIn('Brought in from Kialo', r1); self.assertNotIn('Also argued on Kialo', r1)
+        self.assertIn(f'<a href="{CLAIM}" target="_blank" rel="nofollow noopener">claim 15551.2</a>', r1['Brought in from Kialo'])
+        self.assertIn(f'href="../{B.PAGE}#elsewhere"', r1['Brought in from Kialo'])
+        a = self.numbers(self.out_w, 'a')
+        self.assertIn('debate 15551', a['Brought in from Kialo']); self.assertIn('>Q42</a>', a['Also argued on Wikidata'])
+        seen = 0
+        for key in ('a', 'b', 'r1', 'r2'):
+            for name in self.numbers(self.out_n, key):
+                self.assertNotRegex(name, r'^(Brought in from|Also argued on) ', f'{key}: nothing is linked in this build'); seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_the_link_on_a_page_opens_a_note_that_exists(self):
+        m = re.search(r'<div class="note" id="elsewhere"><h3>(.*?)</h3><p>(.*?)</p></div>', self.page(self.out_w, B.PAGE), re.S)
+        self.assertIsNotNone(m, 'the builders page has no note for the link to open')
+        self.assertIn('Brought in from', m.group(2)); self.assertIn('Also argued on', m.group(2))
+
+    def test_the_links_are_in_the_pages_own_files_and_in_one_file_for_all(self):
+        with open(os.path.join(self.out_w, 'p', 'r1.json'), encoding='utf-8') as fh: one = json.load(fh)
+        self.assertEqual(one['elsewhere'], [{'site': 'kialo', 'name': 'Kialo', 'address': CLAIM, 'how': 'from', 'date': '2026-12-24'}])
+        with open(os.path.join(self.out_n, 'p', 'r1.json'), encoding='utf-8') as fh: self.assertEqual(json.load(fh)['elsewhere'], [])
+        with open(os.path.join(self.out_w, 'data', 'elsewhere.json'), encoding='utf-8') as fh: every = json.load(fh)
+        self.assertEqual(sorted((x['page'], x['site'], x['how']) for x in every), [('a', 'kialo', 'from'), ('a', 'wikidata', 'same'), ('r1', 'kialo', 'from')],
+                         'a link to a page the tables do not hold is not published')
+        with open(os.path.join(self.out_n, 'data', 'elsewhere.json'), encoding='utf-8') as fh: self.assertEqual(json.load(fh), [])
+        self.assertNotIn('ann', json.dumps(every), 'who recorded a link is in the table and not in the published file')
+
+    def test_the_pages_json_ld_names_the_claim_there(self):
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(self.out_w, 'p/a.html'), re.S)
+        self.assertTrue(blocks)
+        got = {}
+        for b in blocks:
+            d = json.loads(b)
+            for k in ('sameAs', 'isBasedOn'):
+                if k in d: got[k] = d[k]
+        self.assertEqual(got, {'sameAs': ['https://www.wikidata.org/wiki/Q42'], 'isBasedOn': [THESIS]})
+        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(self.out_n, 'p/a.html'), re.S):
+            self.assertNotIn('isBasedOn', json.loads(b)); self.assertNotIn('sameAs', json.loads(b))
+
+    def test_an_address_off_the_other_site_stops_the_build(self):
+        import render_site as RS
+        d, out = corpus(), tempfile.mkdtemp(prefix='el-bad-')
+        try:
+            with open(EL.path(d), 'w', encoding='utf-8') as fh:
+                fh.write(','.join(EL.COLS) + '\nr1,kialo,https://evil.example/trees-15551.2,from,2026-12-24,\n')
+            with self.assertRaises(ValueError): RS.build(d, out)
+        finally:
+            shutil.rmtree(d, ignore_errors=True); shutil.rmtree(out, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

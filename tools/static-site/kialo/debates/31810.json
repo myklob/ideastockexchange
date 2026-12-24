@@ -1,0 +1,66 @@
+{
+ "id": 31810,
+ "title": "What Is the Future of Democracy?",
+ "address": "https://www.kialo.com/what-is-the-future-of-democracy-31810",
+ "created": "2019-11-06",
+ "tags": [
+  "Democracy",
+  "Government",
+  "China",
+  "USA",
+  "UN",
+  "21stCentury"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "31810.521",
+   "text": "Democracies (rule by the people) will use technology to find ways (like Wikipedia) to crowd-source solutions that show that benefits justify the costs.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/democracies-rule-by-the-people-will-use-technology-31810.521"
+  },
+  {
+   "id": "31810.525",
+   "text": "For communication to be effective, we need to find ways to express our collective intelligence, stay organized, and identify potential costs, benefits, and risks.",
+   "addresses": [],
+   "parent": "31810.521",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/for-communication-to-be-effective-we-need-to-31810.525"
+  },
+  {
+   "id": "31810.529",
+   "text": "The most natural method to make decisions is an online version of Ben Franklin's pro/con list. Arguments can be considered to identify the likelihood of each cost, benefit, and risk and the policies most likely to be successful.",
+   "addresses": [
+    "https://owlcation.com/humanities/Benjamin-Franklin-Pros-and-Cons"
+   ],
+   "parent": "31810.525",
+   "side": "pro",
+   "created": "2022-02-10",
+   "address": "https://www.kialo.com/the-most-natural-method-to-make-decisions-is-31810.529"
+  },
+  {
+   "id": "31810.527",
+   "text": "This whole process can be mediated with a web forum that uses conflict resolution techniques found in \"Getting to Yes\" including: \"Separate the people from the problem\", \"Focus on interests, not positions\", \"Invent options for mutual gain\", and \"Insist on using objective criteria.\"",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Getting_to_Yes"
+   ],
+   "parent": "31810.529",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/this-whole-process-can-be-mediated-with-a-31810.527"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 58,
+  "suggestions": 0,
+  "others": 197,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

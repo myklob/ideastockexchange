@@ -1,0 +1,396 @@
+{
+ "id": 57918,
+ "title": "Should we limit immigration from poor countries to reduce consumption?",
+ "address": "https://www.kialo.com/should-we-limit-immigration-from-poor-countries-to-57918",
+ "created": "2022-04-11",
+ "tags": [
+  "Environment",
+  "GlobalWarming",
+  "Threats",
+  "Consumerism",
+  "Consumption"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57918.3",
+   "text": "Everyone has the right to leave their home country and try to move to another country. The countries they want to move to can set their own rules for who gets in, considering things like how well someone might fit in, their language skills, and their job skills. But ethically, it's more important to focus on helping people thrive and making the most of their talents than to stop them from coming because of worries about global warming.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/everyone-has-the-right-to-leave-their-home-57918.3"
+  },
+  {
+   "id": "57918.5",
+   "text": "Global warming is not our only or worse existential threat.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/global-warming-is-not-our-only-or-worse-57918.5"
+  },
+  {
+   "id": "57918.21",
+   "text": "Global warming isn't an existential threat.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/global-warming-isn-t-an-existential-threat-57918.21"
+  },
+  {
+   "id": "57918.23",
+   "text": "There’s a standard meaning of existential threat: that it’s going to wipe out all humanity. It will delete our existence as a species. That is stupid.",
+   "addresses": [],
+   "parent": "57918.21",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/there-s-a-standard-meaning-of-existential-threat-57918.23"
+  },
+  {
+   "id": "57918.32",
+   "text": "You can't say overpopulation will lead to underpopulation, or population destruction. If we die, it will be by war or suicide, not by man made global warming.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/you-can-t-say-overpopulation-will-lead-to-57918.32"
+  },
+  {
+   "id": "57918.34",
+   "text": "We are actually living longer.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/we-are-actually-living-longer-57918.34"
+  },
+  {
+   "id": "57918.36",
+   "text": "Deaths from weather events are going down, not up.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/deaths-from-weather-events-are-going-down-not-57918.36"
+  },
+  {
+   "id": "57918.38",
+   "text": "If extreme poverty gets as bad as it was in 1980 due to climate change, that will be an immeasurable humanitarian failure, and hundreds of millions of people will die. But the 1980s definitely did have human civilization, and the future in this version would too.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/if-extreme-poverty-gets-as-bad-as-it-57918.38"
+  },
+  {
+   "id": "57918.40",
+   "text": "Global warming would likely mostly kill the poor, and so we should fight poverty not global warming. Poor people in the future will probably starve because lack of access to fertilizer or tractors, not because the soil will stop producing food.",
+   "addresses": [],
+   "parent": "57918.5",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/global-warming-would-likely-mostly-kill-the-poor-57918.40"
+  },
+  {
+   "id": "57918.42",
+   "text": "Our ability to dig wells will improve, not go backwards.",
+   "addresses": [],
+   "parent": "57918.40",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/our-ability-to-dig-wells-will-improve-not-57918.42"
+  },
+  {
+   "id": "57918.17",
+   "text": "Elizabeth Warren said during CNN’s climate town hall on Wednesday night, “is the existential threat. It is the one that threatens all life on this planet.”",
+   "addresses": [
+    "https://www.vox.com/2019/9/5/20850009/cnn-climate-town-hall-2020-presidential-democrats-winners-and-losers"
+   ],
+   "parent": "57918.5",
+   "side": "con",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/elizabeth-warren-said-during-cnn-s-climate-town-57918.17"
+  },
+  {
+   "id": "57918.19",
+   "text": "Kamala Harris and former candidate Jay Inslee have used the phrase “existential threat” to describe climate change as well.",
+   "addresses": [
+    "https://grist.org/article/dnc-jay-inslee-no-climate-change-debate-cnn/"
+   ],
+   "parent": "57918.5",
+   "side": "con",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/kamala-harris-and-former-candidate-jay-inslee-have-57918.19"
+  },
+  {
+   "id": "57918.25",
+   "text": "One of the most prominent arguments that climate change poses an existential threat went viral in Vice: “New Report Warns ‘High Likelihood of Human Civilization Coming to an End’ Within 30 Years.’”",
+   "addresses": [
+    "https://www.vice.com/en_us/article/597kpd/new-report-suggests-high-likelihood-of-human-civilization-coming-to-an-end-in-2050"
+   ],
+   "parent": "57918.5",
+   "side": "con",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/one-of-the-most-prominent-arguments-that-climate-57918.25"
+  },
+  {
+   "id": "57918.27",
+   "text": "A report from the Breakthrough National Centre for Climate Restoration arguing that the IPCC analysis of the impacts of climate change understates how much harm it’ll do, and that in reality we face something much worse, with runaway feedback effects amplifying the initial warming until the Earth is “largely uninhabitable.” It doesn’t actually argue that the world will end in 30 years, but it suggests we’ll reach the tipping point by then.",
+   "addresses": [
+    "http://www.climatecodered.org/2019/05/can-we-think-in-new-ways-about.html"
+   ],
+   "parent": "57918.25",
+   "side": "con",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/a-report-from-the-breakthrough-national-centre-for-57918.27"
+  },
+  {
+   "id": "57918.30",
+   "text": "Vice later altered the headline to “New Report Warns ‘High Likelihood Of Human Civilization Coming To An End’ Starting Within 30 Years’ — and even published a rebuttal.",
+   "addresses": [
+    "https://www.vice.com/en_us/article/597kpd/new-report-suggests-high-likelihood-of-human-civilization-coming-to-an-end-in-2050",
+    "https://www.vice.com/en_us/article/nea93d/actually-humans-probably-will-survive-the-climate-crisis?utm_campaign=sharebutton"
+   ],
+   "parent": "57918.27",
+   "side": "con",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/vice-later-altered-the-headline-to-new-report-57918.30"
+  },
+  {
+   "id": "57918.7",
+   "text": "Restricting immigration from less developed countries to more affluent nations under the premise of controlling 'consumption' and combating global warming is both ethically unjust and logically inconsistent.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/restricting-immigration-from-less-developed-countries-to-more-57918.7"
+  },
+  {
+   "id": "57918.9",
+   "text": "Quality of life is closely linked to consumption. If one suggests that immigrants should limit their 'consumption', the argument's proponents should be willing to relinquish their own access to services such as clean water and sanitation. A truly equitable approach would involve everyone making consumption sacrifices, not just potential immigrants that we must stop to prevent THEM from causing global warming.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/quality-of-life-is-closely-linked-to-consumption-57918.9"
+  },
+  {
+   "id": "57918.11",
+   "text": "Preventing global warming by preventing immigration to more prosperous places is an incoherent pro-death policy that doesn't even make logical sense.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/preventing-global-warming-by-preventing-immigration-to-more-57918.11"
+  },
+  {
+   "id": "57918.52",
+   "text": "Appeal to emotion: Labeling restrictive immigration policies as \"pro-death\" is a charged statement intended to invoke strong emotions rather than presenting a logical argument.",
+   "addresses": [],
+   "parent": "57918.11",
+   "side": "con",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/appeal-to-emotion-labeling-restrictive-immigration-policies-as-57918.52"
+  },
+  {
+   "id": "57918.56",
+   "text": "The term \"pro-death\" could be seen as an appeal to emotion because it's a strongly worded phrase that elicits strong emotional reactions. This doesn't necessarily mean the claim is incorrect or invalid, but it's a rhetorical strategy that goes beyond pure logic or factual presentation and directly appeals to the audience's emotions.",
+   "addresses": [],
+   "parent": "57918.52",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/the-term-pro-death-could-be-seen-as-57918.56"
+  },
+  {
+   "id": "57918.58",
+   "text": "It is a somewhat indirect argument because it doesn't engage directly with the specific claim that immigration increases consumption and contributes to climate change. Instead, it challenges the morality of the people making that claim. This may be appropriate. The cost of increased warming shouldn't all be paid by people we want to keep out of wealthy countries. But you also need to make clear arguments of what is more important (life vs CO2).",
+   "addresses": [],
+   "parent": "57918.52",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/it-is-a-somewhat-indirect-argument-because-it-57918.58"
+  },
+  {
+   "id": "57918.60",
+   "text": "In many cases, nuanced issues like this are not just about calling a spade a spade. There can be many facets to consider, and reducing them to emotionally charged terms could oversimplify the discussion.",
+   "addresses": [],
+   "parent": "57918.52",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/in-many-cases-nuanced-issues-like-this-are-57918.60"
+  },
+  {
+   "id": "57918.54",
+   "text": "The concept of \"pro-death\" indeed has significant implications. However, in some contexts it might be an accurate characterization of policies that prevent people from escaping harsh, life-threatening conditions.",
+   "addresses": [],
+   "parent": "57918.52",
+   "side": "con",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/the-concept-of-pro-death-indeed-has-significant-57918.54"
+  },
+  {
+   "id": "57918.13",
+   "text": "The bad part of global warming is what it could do to people. However, if you keep them in poverty, you don't need global warming to harm them. Keeping them in poverty has already harmed them and done the damage you say you are trying to prevent.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/the-bad-part-of-global-warming-is-what-57918.13"
+  },
+  {
+   "id": "57918.15",
+   "text": "You want to keep people in poverty because they consume less and contribute less to global warming. However, if they are in poverty, they will have less ability to respond to global warming.",
+   "addresses": [],
+   "parent": "57918.13",
+   "side": "pro",
+   "created": "2022-04-11",
+   "address": "https://www.kialo.com/you-want-to-keep-people-in-poverty-because-57918.15"
+  },
+  {
+   "id": "57918.46",
+   "text": "From a utilitarian perspective, allowing people to migrate could lead to the greatest overall good, as it could significantly improve the migrants' quality of life, and minimizing needless human suffering should be our primary objective.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/from-a-utilitarian-perspective-allowing-people-to-migrate-57918.46"
+  },
+  {
+   "id": "57918.48",
+   "text": "False Dilemma: The assumption that immigration leads to increased consumption, and hence, climate change. It is a narrow perspective that does not consider sustainable ways of improving living standards or the potential for immigrants to contribute to green economies.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/false-dilemma-the-assumption-that-immigration-leads-to-57918.48"
+  },
+  {
+   "id": "57918.44",
+   "text": "From a deontological standpoint, it might be argued that it's our duty to prevent excessive carbon emissions, regardless of the context.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "con",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/from-a-deontological-standpoint-it-might-be-argued-57918.44"
+  },
+  {
+   "id": "57918.50",
+   "text": "Appeal to hypocrisy (tu quoque): The argument suggests that those opposed to immigration due to 'consumption' concerns are hypocritical if they are not willing to reduce their own consumption. While this may highlight inconsistency, it does not necessarily refute the argument's validity about consumption and climate change.",
+   "addresses": [],
+   "parent": "57918.7",
+   "side": "con",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/appeal-to-hypocrisy-tu-quoque-the-argument-suggests-57918.50"
+  },
+  {
+   "id": "57918.62",
+   "text": "The argument presents a false dilemma by assuming that immigration necessarily leads to increased consumption and climate change.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/the-argument-presents-a-false-dilemma-by-assuming-57918.62"
+  },
+  {
+   "id": "57918.66",
+   "text": "This argument assumes that the lack of global warming has inherent value, separate from its impact on now and future human well-being. However, considering that Earth will eventually be consumed by the sun, the long-term survival and flourishing of human civilization, which has the potential to spread life beyond our planet, should be our primary concern.",
+   "addresses": [],
+   "parent": "57918.62",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/this-argument-assumes-that-the-lack-of-global-57918.66"
+  },
+  {
+   "id": "57918.70",
+   "text": "Addressing the fundamental issues within human societies should take precedence over a narrow emphasis on reducing consumption.",
+   "addresses": [],
+   "parent": "57918.66",
+   "side": "con",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/addressing-the-fundamental-issues-within-human-societies-should-57918.70"
+  },
+  {
+   "id": "57918.68",
+   "text": "It is more important that we integrate people into functional societies with access to education and relatively successful representative governments than to solely focus on limiting carbon emissions.",
+   "addresses": [],
+   "parent": "57918.70",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/it-is-more-important-that-we-integrate-people-57918.68"
+  },
+  {
+   "id": "57918.64",
+   "text": "This narrow perspective overlooks the potential for sustainable ways of improving living standards and the contributions immigrants can make to green economies.",
+   "addresses": [],
+   "parent": "57918.62",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/this-narrow-perspective-overlooks-the-potential-for-sustainable-57918.64"
+  },
+  {
+   "id": "57918.75",
+   "text": "By prioritizing the improvement of human societies, we create the conditions necessary for people to thrive and reach their full potential, which in turn increases our capacity to find creative solutions to complex problems like climate change.",
+   "addresses": [],
+   "parent": "57918.62",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/by-prioritizing-the-improvement-of-human-societies-we-57918.75"
+  },
+  {
+   "id": "57918.77",
+   "text": "Investing in education and good governance has far-reaching benefits beyond climate change mitigation, including improved health outcomes, reduced poverty and inequality, and increased social stability. These factors contribute to a more resilient and adaptable global community, better equipped to face the challenges posed by a changing climate.",
+   "addresses": [],
+   "parent": "57918.62",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/investing-in-education-and-good-governance-has-far-57918.77"
+  },
+  {
+   "id": "57918.79",
+   "text": "Human Rights First: The freedom to move and seek a better life is a basic human right that shouldn't be overlooked just because of environmental worries.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/human-rights-first-the-freedom-to-move-and-57918.79"
+  },
+  {
+   "id": "57918.81",
+   "text": "Unlocking Potential: When people from less developed countries move to places with more opportunities, they get to reach their full potential. This not only helps them but also boosts their new home through new ideas, innovations, and integration with more successful countries.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/unlocking-potential-when-people-from-less-developed-countries-57918.81"
+  },
+  {
+   "id": "57918.83",
+   "text": "Better Solutions for the Future: By focusing on human development, we might just spark new ways to deal with climate change that we hadn't thought of before.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/better-solutions-for-the-future-by-focusing-on-57918.83"
+  },
+  {
+   "id": "57918.85",
+   "text": "Limited Scope: Immigration from poorer to wealthier countries accounts for a relatively small portion of global carbon emissions. The majority of emissions come from the consumption patterns and production methods within the wealthier countries themselves. Focusing solely on immigration, therefore, has a limited impact on overall global emissions.",
+   "addresses": [],
+   "parent": "57918.3",
+   "side": "pro",
+   "created": "2024-05-12",
+   "address": "https://www.kialo.com/limited-scope-immigration-from-poorer-to-wealthier-countries-57918.85"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 4,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}
