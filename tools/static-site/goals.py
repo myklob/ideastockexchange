@@ -53,7 +53,8 @@ GOALS = [
          standing=PART,
          built='Every cost and benefit is a claim with a page of its own. Its likelihood is that page&rsquo;s truth score, and its '
                'predicted value is the typed estimate times that likelihood. Predicted values add only inside one unit, so dollars are '
-               'never added to lives. Nearly every estimate is one figure with no range.',
+               'never added to lives. Most beliefs price their costs in one unit and their benefits in another, so the site can seldom say '
+               'which outweighs the other, and nearly every estimate is one figure with no range.',
          where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'),
                 ('method.html#categories', 'Categories of cost and benefit')],
          reads=[('data/ise.json', 'Every cost and benefit with its typed estimate and unit, as an entry of the belief it is listed on.'),
@@ -65,7 +66,8 @@ GOALS = [
          goal='Evidence-based voting: Starting a political party where I tie my vote to the results of a process that automates '
               'conflict resolution and cost-benefit analysis.',
          standing=NOT,
-         built='No page says how a party that followed the scores would vote. Whether a party should tie each position to the '
+         built='No page says how a party that followed the two analyses would vote, because few beliefs can yet be read both ways: most '
+               'price their costs and benefits in different units and list no compromise. Whether a party should tie each position to the '
                'strength of the evidence, and whether a new party that promises to could win seats, are argued as beliefs with '
                'reasons both ways.',
          where=[('{topic:uses-idea-stock-exchange}', 'Uses of the Idea Stock Exchange')],
@@ -79,9 +81,9 @@ GOALS = [
          standing=PART,
          built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
                'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score and every war is a file a game reads, '
-               'as often as once a day. A war gives each side one number, over one belief: nothing yet ties speed, recovery or another '
-               'ability to a belief of its own, and no game is built.',
-         where=[('api.html', 'API'), ('reading.html#war-page', 'A page for a war of ideas'),
+               'as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+               'own. The site keeps no characters, and no game is built.',
+         where=[('api.html', 'API'), ('api.html#character', 'A character with several abilities'), ('reading.html#war-page', 'A page for a war of ideas'),
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),

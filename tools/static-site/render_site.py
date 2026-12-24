@@ -5603,7 +5603,8 @@ def render_api(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{API_TITLE}</h1>')
     o.append(deck('Every belief\'s Score and every war of ideas, as files a game or any other program reads.', 'About these files'))
     parts = [('addresses', 'Addresses'), ('strength', 'Player strength'), ('start', 'Starting a war'), ('war', 'A war of ideas'),
-             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game')]
+             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game'),
+             ('character', 'A character with several abilities')]
     o.append('<p class="facts">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t in parts) + '</p>')
     o.append('<section id="addresses"><h2><span>Addresses</span></h2>'
              + table([(at + a, b) for a, b in API.ADDRESSES] + [(PUBLIC + 'p/{key}.json', 'Everything worked out for one page, a claim as well as a belief. Its Score, at the two decimals its page shows, is at score.shown.')], 'Address')
@@ -5638,6 +5639,37 @@ def render_api(c, title):
              + '<h3 class="sub">In Python</h3>' + code(py)
              + '<p class="blurb">Put the war&rsquo;s number where WAR is. A war&rsquo;s number is on its page and in the reply to the form '
                'that started it.</p></section>')
+    # a character needs no war: the game keeps each ability's belief, side and starting Score, and the rule is the same one.
+    # test_wars.py runs the Python against the files of a build, so the sample cannot drift from the rule or the fields.
+    cjs = ("// kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "const abilities = {strength: ['KEY1', 'for', 0.00], speed: ['KEY2', 'against', 0.00], recovery: ['KEY3', 'for', 0.00]};\n"
+           f"const read = async f => (await fetch('{at}' + f)).json();\n"
+           "const rule = (await read('index.json')).strength_rule;\n"
+           "const scores = Object.fromEntries((await read('beliefs.json')).beliefs.map(b => [b.key, b.score]));\n"
+           "const character = {};\n"
+           "for (const [name, [key, side, start]] of Object.entries(abilities)) {\n"
+           "  if (!(key in scores)) { character[name] = null; continue; }   // the belief is gone\n"
+           "  const gained = Math.round(rule.per_point * (scores[key] - start));\n"
+           "  character[name] = Math.max(rule.floor, rule.base + (side === 'for' ? gained : -gained));\n"
+           "}")
+    cpy = ("import json, urllib.request\n"
+           "# kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "abilities = {'strength': ('KEY1', 'for', 0.00), 'speed': ('KEY2', 'against', 0.00), 'recovery': ('KEY3', 'for', 0.00)}\n"
+           f"read = lambda f: json.load(urllib.request.urlopen('{at}' + f))\n"
+           "rule = read('index.json')['strength_rule']\n"
+           "scores = {b['key']: b['score'] for b in read('beliefs.json')['beliefs']}\n"
+           "character = {}\n"
+           "for name, (key, side, start) in abilities.items():\n"
+           "    if key not in scores: character[name] = None; continue   # the belief is gone\n"
+           "    gained = round(rule['per_point'] * (scores[key] - start))\n"
+           "    character[name] = max(rule['floor'], rule['base'] + (gained if side == 'for' else -gained))")
+    o.append('<section id="character"><h2><span>A character with several abilities</span></h2>'
+             '<h3 class="sub">In a browser, or a game engine that runs JavaScript</h3>' + code(cjs)
+             + '<h3 class="sub">In Python</h3>' + code(cpy)
+             + f'<p class="blurb">Give each ability a belief of its own and a side. Every ability starts at {WARS.BASE:,} on the day the character '
+               'is made and moves by the rule for <a href="#strength">Player strength</a>, so a character grows stronger, faster or quicker to '
+               'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its Score that day where KEY1 and 0.00 '
+               'are. The game keeps that list, and nothing about a character is stored here.</p></section>')
     o.append(about_foot([
         ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
                               'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),

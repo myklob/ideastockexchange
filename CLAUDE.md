@@ -1001,6 +1001,13 @@ a goal deletes its task and corrects that goal's `built` and `standing` in `goal
 that page; the case for one is argued as beliefs. The Discord channel opens only for a signed-in member, so nothing in it has
 been read, and no page may say what it holds.
 
+**No page shows how the party would vote yet, on purpose.** Measured before building (2026-12-24): of the 14 complete policy
+beliefs none prices a cost and a benefit in the same unit, and 2 have an ease of resolution, so a vote tied to both analyses
+would read "not settled" fourteen times, and a vote read from the Score alone is not the goal the owner set. The costs come
+first (`tasks.csv`). A game character with several abilities needs nothing stored here: `api.html#character` gives each
+ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
+that sample against a build's own files, so change the sample and the rule together.
+
 ## Remaining development tasks
 
 `tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`
