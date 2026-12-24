@@ -858,6 +858,11 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
+  It counts an assertion as run when its line is reached, so one written on the line of its own `if` or `for` counts
+  even when it is skipped: give an assertion a line of its own. An assertion in a branch only a few live rows reach
+  passes until those rows' numbers move, and then fails the nightly check on content alone: state the rule as a
+  function, hold every row to it with one assertion, and show each branch on numbers built to reach it
+  (`test_engines.narrowed`), or build a small site that reaches it (`test_builders`, `test_similar`).
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.

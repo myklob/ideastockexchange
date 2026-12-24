@@ -3,7 +3,7 @@
 Same rule as test_scoring.py: pin the rules, not the content. Where a number appears it is derived in the test
 from the rule being checked, so changing a rule fails loudly and editing the workbook does not.
 """
-import os, sys, unittest
+import collections, os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import evidence as EV
 from score_reference import Model, CONSTS
@@ -19,6 +19,29 @@ def _pg(v): return isinstance(v, int) and not isinstance(v, bool) and v >= 1
 def _rows(corpus, pid):
     from reasonrank import rows_of
     return rows_of(corpus.specs[pid])
+
+
+def narrowed(base, r, ways):
+    """What a sweep that is narrower once its input's confidence is settled is held to: (the fault or None, what the
+    sweep was let through as). 'wider' is the rule itself, 'bends' a sweep whose two ends land on the same side of
+    where the belief stands, 'both ways' an input that reaches its belief through pages that push opposite directions.
+    `ways` is called only for a sweep that is narrower and does not bend, and gives the input's sweep through one
+    page that lists it at a time: {page: (if false, if true, if false and settled, if true and settled)}."""
+    if r['settled_swing'] + 1e-9 >= r['swing']: return None, 'wider'
+    if (r['lo'] - base) * (r['hi'] - base) > 0.0:
+        live = max(abs(r['lo'] - base), abs(r['hi'] - base))
+        settled = max(abs(r['settled_lo'] - base), abs(r['settled_hi'] - base))
+        return (None if settled + 1e-9 >= live else 'can move its belief less far once its confidence is settled'), 'bends'
+    one = ways()
+    if len(one) < 2:
+        return ('shrank when its confidence was settled, its belief does not bend, and one page alone carries it to '
+                'the belief'), 'both ways'
+    for via, (lo, hi, slo, shi) in sorted(one.items()):
+        if abs(shi - slo) + 1e-9 < abs(hi - lo): return f'through {via} alone shrank when its confidence was settled', 'both ways'
+    if not (any(hi - lo > 1e-9 for lo, hi, _, _ in one.values()) and any(lo - hi > 1e-9 for lo, hi, _, _ in one.values())):
+        return ('shrank when its confidence was settled, and every way it reaches its belief pushes the same '
+                'direction'), 'both ways'
+    return None, 'both ways'
 
 
 # ------------------------------------------------------------------------------------ evidence as a prior
@@ -160,6 +183,47 @@ class TestEvidenceAsAPrior(unittest.TestCase):
 
 
 # ------------------------------------------------------------------------------------ the real corpus
+class TestWhatANarrowerSweepIsHeldTo(unittest.TestCase):
+    """narrowed() is what TestOnTheCorpus holds every swept input to. The live tables reach its two allowances
+    through a handful of inputs whose numbers can move, so each is shown here on numbers built to reach it, beside
+    the fault it must still catch."""
+
+    @staticmethod
+    def sweep(lo, hi, slo, shi):
+        return dict(page=7, lo=lo, hi=hi, settled_lo=slo, settled_hi=shi, swing=abs(hi - lo), settled_swing=abs(shi - slo))
+
+    def never(self): self.fail('a sweep that needs no second look was taken one way at a time')
+
+    def test_a_sweep_at_least_as_wide_once_settled_needs_nothing_else(self):
+        self.assertEqual(narrowed(0.5, self.sweep(0.4, 0.6, 0.3, 0.7), self.never), (None, 'wider'))
+        self.assertEqual(narrowed(0.5, self.sweep(0.4, 0.6, 0.4, 0.6), self.never), (None, 'wider'))
+        self.assertEqual(narrowed(0.5, self.sweep(0.5, 0.5, 0.5, 0.5), self.never), (None, 'wider'))
+
+    def test_a_bend_is_held_to_how_far_it_takes_the_belief(self):
+        """Both ends above where the belief stands. End to end the settled sweep is half as wide, and it still takes
+        the belief further: 0.12 against 0.10."""
+        self.assertEqual(narrowed(0.5, self.sweep(0.52, 0.60, 0.58, 0.62), self.never), (None, 'bends'))
+        fault, how = narrowed(0.5, self.sweep(0.52, 0.60, 0.55, 0.58), self.never)
+        self.assertIn('less far', fault); self.assertEqual(how, 'bends')
+
+    def test_one_page_alone_cannot_excuse_a_narrower_sweep(self):
+        narrower = self.sweep(0.4, 0.6, 0.45, 0.55)
+        for ways in ({3: (0.4, 0.6, 0.45, 0.55)}, {}):
+            fault, _ = narrowed(0.5, narrower, lambda: ways)
+            self.assertIn('one page alone', fault)
+
+    def test_an_input_that_pushes_both_ways_is_held_to_the_rule_one_way_at_a_time(self):
+        """Each way alone is wider once settled, 0.012 to 0.030, and they oppose, so what is left when they cancel
+        may shrink. A way that is itself narrower, or two ways that push the same direction, is still a fault."""
+        together = self.sweep(0.50002, 0.49998, 0.500015, 0.499985)
+        ways = {3: (0.494, 0.506, 0.485, 0.515), 4: (0.506, 0.494, 0.515, 0.485)}
+        self.assertEqual(narrowed(0.5, together, lambda: ways), (None, 'both ways'))
+        fault, _ = narrowed(0.5, together, lambda: {3: ways[3], 4: (0.506, 0.494, 0.504, 0.496)})
+        self.assertIn('through 4 alone', fault)
+        fault, _ = narrowed(0.5, together, lambda: {3: ways[3], 4: ways[3]})
+        self.assertIn('same direction', fault)
+
+
 class TestOnTheCorpus(unittest.TestCase):
 
     @classmethod
@@ -249,34 +313,22 @@ class TestOnTheCorpus(unittest.TestCase):
         cancel, and what is left over can be smaller once the input is settled although each push alone is larger
         (Colorado's 2026 Senate count under two predictions of one belief: 0.011 either way alone, 0.00004 together).
         Such an input is held to the rule one way at a time, every other page that lists it kept where it stands,
-        and is let through only where two of its ways are shown to push opposite directions."""
+        and is let through only where two of its ways are shown to push opposite directions.
+
+        narrowed() is the rule, and every swept input is held to it. Which inputs bend or push both ways depends on
+        numbers that move as the tables grow, so TestWhatANarrowerSweepIsHeldTo shows each case on numbers built to
+        reach it, and nothing here waits for the tables to supply one."""
         c = self.c
-        swept = both_ways = 0
+        let = collections.Counter()
         for pid in sorted(c.beliefs):
             a = c.sens.of(pid)
-            base = a['base']
             for r in a['all']:
-                swept += 1
-                if r['settled_swing'] + 1e-9 >= r['swing']: continue
-                if (r['lo'] - base) * (r['hi'] - base) <= 0.0:
-                    ways = self._one_way_at_a_time(pid, r['page'])
-                    self.assertGreater(len(ways), 1, f'{r["page"]} shrank when its confidence was settled, its belief does not '
-                                                     'bend, and one page alone carries it to the belief')
-                    for via, (lo, hi, slo, shi) in sorted(ways.items()):
-                        self.assertGreaterEqual(abs(shi - slo) + 1e-9, abs(hi - lo),
-                                                f'{r["page"]} through {via} alone shrank when its confidence was settled')
-                    self.assertTrue(any(hi - lo > 1e-9 for lo, hi, _, _ in ways.values())
-                                    and any(lo - hi > 1e-9 for lo, hi, _, _ in ways.values()),
-                                    f'{r["page"]} shrank when its confidence was settled, and every way it reaches its belief '
-                                    'pushes the same direction')
-                    both_ways += 1
-                    continue
-                live = max(abs(r['lo'] - base), abs(r['hi'] - base))
-                settled = max(abs(r['settled_lo'] - base), abs(r['settled_hi'] - base))
-                self.assertGreaterEqual(settled + 1e-9, live,
-                                        f'{r["page"]} can move its belief less far once its confidence is settled')
+                fault, how = narrowed(a['base'], r, lambda: self._one_way_at_a_time(pid, r['page']))
+                self.assertIsNone(fault, f'{r["page"]} {fault}')
+                let[how] += 1
+        swept = sum(let.values())
         self.assertGreater(swept, 1000, 'hardly any input was swept')
-        self.assertLess(both_ways * 200, swept, 'more than one input in two hundred is let through as pushing both ways')
+        self.assertLess(let['both ways'] * 200, swept, 'more than one input in two hundred is let through as pushing both ways')
 
     def _one_way_at_a_time(self, pid, q):
         """The sweep of q through each page beneath pid that lists it, the others held at the truth they have:

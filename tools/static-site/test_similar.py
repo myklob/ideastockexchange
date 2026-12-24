@@ -83,25 +83,32 @@ class ThePage(unittest.TestCase):
         shutil.rmtree(cls.src); shutil.rmtree(cls.out)
 
     def test_every_line_is_on_the_page_under_its_part_as_a_link_that_leaves_the_site(self):
-        rows = RS.read_similar()
-        found = 0
-        for part, head in RS.SIMILAR_PARTS:
-            mine = [r for r in rows if r['part'] == part]
-            m = re.search(rf'<section\b[^>]*id="{part}"[^>]*>(.*?)</section>', self.page, re.S)
-            if not mine:
-                self.assertIsNone(m, f'{head} is shown with nothing in it')
-                continue
-            self.assertIsNotNone(m, head)
-            self.assertIn(html.escape(head), m.group(1))
-            links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*target="_blank"[^>]*>(.*?)</a>', m.group(1), re.S)
-            self.assertEqual([(html.unescape(h), html.unescape(t)) for h, t in links], [(r['address'], r['name']) for r in mine])
-            text = html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))
-            for r in mine:
-                for cell in ('what', 'by', 'year'):
-                    if r[cell]: self.assertIn(r[cell], text)
-                found += 1
-            self.assertNotRegex(m.group(1), r'<td\b[^>]*>\s*</td>', 'a cell with nothing in it')
-        self.assertEqual(found, len(rows)); self.assertGreater(found, 0)
+        """Read twice: the list as the file holds it, then the same list with one part's lines taken out. The file has a
+        line in every part now, and a part with nothing in it must still not be shown."""
+        whole = RS.read_similar()
+        fewer = [r for r in whole if r['part'] != whole[0]['part']]
+        left_out = 0
+        for rows, page in ((whole, self.page), (fewer, RS.render_similar(self.c, RS.SIMILAR_TITLE, fewer))):
+            found = 0
+            for part, head in RS.SIMILAR_PARTS:
+                mine = [r for r in rows if r['part'] == part]
+                m = re.search(rf'<section\b[^>]*id="{part}"[^>]*>(.*?)</section>', page, re.S)
+                if not mine:
+                    self.assertIsNone(m, f'{head} is shown with nothing in it')
+                    left_out += 1
+                    continue
+                self.assertIsNotNone(m, head)
+                self.assertIn(html.escape(head), m.group(1))
+                links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*target="_blank"[^>]*>(.*?)</a>', m.group(1), re.S)
+                self.assertEqual([(html.unescape(h), html.unescape(t)) for h, t in links], [(r['address'], r['name']) for r in mine])
+                text = html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))
+                for r in mine:
+                    for cell in ('what', 'by', 'year'):
+                        if r[cell]: self.assertIn(r[cell], text)
+                    found += 1
+                self.assertNotRegex(m.group(1), r'<td\b[^>]*>\s*</td>', 'a cell with nothing in it')
+            self.assertEqual(found, len(rows)); self.assertGreater(found, 0)
+        self.assertGreater(left_out, 0, 'no part was left with nothing in it, so nothing checked that such a part is not shown')
         for a in ASKED_FOR: self.assertIn(html.escape(a), self.page)
 
     def test_it_is_headed_as_every_link_to_it_reads(self):

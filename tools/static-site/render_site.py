@@ -4361,12 +4361,13 @@ def read_similar(path=None):
             raise ValueError(f'similar.csv line {i}: what it is must be one sentence of at most 220 characters, with no long dash')
     return rows
 
-def render_similar(c, title):
+def render_similar(c, title, rows=None):
     """Other attempts to map and score arguments, what this site took ideas from, and its own earlier attempts: one
-    table for each part of the list that has a line, in the file's order."""
+    table for each part of the list that has a line, in the file's order. `rows` stands in for the file where a test
+    needs a list the file does not hold."""
     o = [root_head(SIMILAR_TITLE, [('Home', 'index.html'), (SIMILAR_TITLE, '')], main_class='index')]
     o.append(f'<h1>{SIMILAR_TITLE}</h1>' + deck('Other attempts to map and score arguments, and what this site grew out of.'))
-    rows = read_similar()
+    rows = read_similar() if rows is None else rows
     for part, head in SIMILAR_PARTS:
         mine = [r for r in rows if r['part'] == part]
         if not mine: continue
