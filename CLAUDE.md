@@ -969,11 +969,23 @@ side that read nearly alike share the worth of one there), so each now says whic
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
 the published site has no market.
 
-`kialo/` and `elsewhere.py` are work in progress, wired to nothing, and the task list says where each stands: the owner
-asked for all his Kialo arguments to be brought in ("Can you include all my Kialo arguments on our example page?"), 54
-public debates were read through Kialo's public API, and the run that rewords each argument into a single claim that
-stands on its own was cut off by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own
-words. Never commit a raw fetch, which holds other people's.
+**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`, absent until the first
+link). A row is a page, the other site, the claim's address there and how the two are related: `from`, where the person who
+wrote the claim there carried the words over to this site, and `same`, where the page there makes the claim this page makes.
+The page shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows
+the claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+`builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
+`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's own
+hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has answered.
+No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports nothing of the
+site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports). Nothing writes a
+row yet but `kialo/apply.py`; a form for a reader to say a claim also stands elsewhere is a line on the task list.
+
+`kialo/` is work in progress, wired to nothing, and the task list says where it stands: the owner asked for all his Kialo
+arguments to be brought in ("Can you include all my Kialo arguments on our example page?"), 54 public debates were read
+through Kialo's public API, and the run that rewords each argument into a single claim that stands on its own was cut off
+by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
+which holds other people's.
 
 ## Remaining development tasks
 

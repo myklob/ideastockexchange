@@ -96,6 +96,17 @@ def linked(rows):
     return out
 
 
+def words(r):
+    """What a link to the claim there says. Nothing is fetched, so the claim's wording there is not known: the link says
+    the number the other site knows the claim by, which is the end of its address (on Kialo a claim is debate.number
+    and a debate's own thesis is the debate's number)."""
+    last = urlsplit(r['address']).path.rstrip('/').rsplit('/', 1)[-1]
+    if r['site'] == 'kialo':
+        m = re.search(r'(\d+)(\.\d+)?$', last)
+        if m: return ('claim ' if m.group(2) else 'debate ') + m.group(0)
+    return last[:40] or SITES[r['site']]['name']
+
+
 def as_json(rows):
     """A page's links as its own JSON file carries them."""
     return [{'site': r['site'], 'name': SITES[r['site']]['name'], 'address': r['address'], 'how': r['how'], 'date': r['date']}

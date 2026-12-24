@@ -39,6 +39,7 @@ import wars as WARS, site_api as API
 import ads as ADS
 import builders as BUILDERS
 import aif as AIF
+import elsewhere as ELSE
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -118,6 +119,7 @@ class Corpus:
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
+        self.elsewhere = []     # the same claim on another argument site (content/elsewhere.csv, elsewhere.py); a link, never scored
         self.relevance = {}     # (key, on) -> counts of votes on whether a claim bears on a page; shown, never scored
         # every equivalence page, seen from both of the pages it connects: pid -> [(other, equivalence truth, equivalence page)]
         self.equivalents = {}
@@ -658,6 +660,7 @@ def json_ld(c, pid):
            'text': c.standalone(pid), 'truthScore': round(s['truth'], 6), 'beliefScore': round(s['belief'], 6) + 0.0,
            'confidence': round(c.conf.of(pid), 6), 'rows': rows}
     if tk: out['topic'] = PUBLIC + 't/' + c.topic_href(tk)
+    out.update(ELSE.same_as(elsewhere_of(c, pid)))
     aif = (f'<link rel="alternate" type="application/json" title="Argument map (AIF)" href="../aif/{esc(c.key[pid])}.json">'
            if c.kind(pid) == 'belief' else '')
     return ('<link rel="alternate" type="application/json" href="' + esc(c.key[pid]) + '.json">' + aif +
@@ -1180,6 +1183,7 @@ def render_belief(c, pid):
     read.append(('Bets on this Score', score_bets(c, pid)))
     read.append(('War of ideas', wars_line(c, pid)))
     read.extend(on_exchanges(c, pid))
+    read.extend(on_other_sites(c, pid))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
     # weights appear where they come from: under each table, and in the derivation at the end. A number a
@@ -4299,7 +4303,10 @@ def render_builders(c, title):
         ('Bringing a debate in', 'A debate from another tool comes in as a Reason Outline: one line a claim, a plus or a minus for the side, '
                                  'pushed in under the claim it answers. Each line is checked against the claims already here.'),
         ('Taking a debate out', 'Every address under What a program can read is a plain file, open to any program on any site. In an address, {key} is '
-                                'the last part of a page&rsquo;s address.')],
+                                'the last part of a page&rsquo;s address.'),
+        ('The same claim on another site', 'A page whose claim also stands on another argument site names the address there among its numbers: '
+                                           'Brought in from, where the person who wrote the claim there carried the words over, and Also argued on, '
+                                           'where the page there makes the same claim. Nothing on the other site is fetched, shown or scored.', 'elsewhere')],
         [('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
          ('similar.html', SIMILAR_TITLE), ('about.html#map', 'Where everything is')], heading='About this page'))
     o.append(stamp(c, help=False) + FOOT)
@@ -5287,6 +5294,21 @@ def on_exchanges(c, pid):
     """The lines a page's numbers end with when a market is linked to it. A market's price is the exchange's and is
     not shown here; no score reads anything about it."""
     return [(f'On {name}', links + '. <a href="../method.html#exchanges">The rules</a>.') for name, links in market_names(c, pid)]
+
+def elsewhere_of(c, pid):
+    """Where a page's claim also stands on another argument site, or where its words were brought in from."""
+    if getattr(c, '_elsewhere', None) is None: c._elsewhere = ELSE.linked(getattr(c, 'elsewhere', []))
+    return c._elsewhere.get(c.key.get(pid), [])
+
+def on_other_sites(c, pid):
+    """The lines a page's numbers end with when its claim is linked on another argument site: the site by name and a
+    link to the claim there. Nothing about the claim there is fetched or shown, and no score reads the table."""
+    by = {}
+    for r in elsewhere_of(c, pid):
+        name = ELSE.SITES[r['site']]['name']
+        label = f'Brought in from {name}' if r['how'] == 'from' else f'Also argued on {name}'
+        by.setdefault(label, []).append(f'<a href="{esc(r["address"])}"{LEAVES}>{esc(ELSE.words(r))}</a>')
+    return [(label, ' · '.join(links) + f'. <a href="../{BUILDERS.PAGE}#elsewhere">What this link is</a>.') for label, links in by.items()]
 
 def market_line(c, pid):
     """The same, as one line under a prediction where it is listed."""
@@ -7208,6 +7230,7 @@ def page_json(c, pid):
         # can reproduce byte for byte is a number somebody has to take on trust.
         'used_on': sorted({u[0] for u in c.uses.get(pid, [])}),
         'listed_on': sorted({c.key[u[0]] for u in c.uses.get(pid, []) if u[0] in c.key}),
+        'elsewhere': ELSE.as_json(elsewhere_of(c, pid)),
         'reads': s['children'],
         'url': c.href(pid),
         'cite': (f'{strip_period(c.standalone(pid))}. Idea Stock Exchange, {KINDNAME[c.kind(pid)].lower()} page '
@@ -8468,6 +8491,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.marks = MARKET.read_marks(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
     c.markets = EXCH.read(content)
+    # the same claim on another argument site, or where a page's words were brought in from: a link beside the page's
+    # numbers, and read by no score (elsewhere.py)
+    c.elsewhere = ELSE.read(content)
     # wars of ideas: a belief, a start day and the Score it had then; shown on their own pages and read by no score (wars.py)
     c.wars = WARS.read(content)
     load_people(c, content)
@@ -8548,6 +8574,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
+    with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
+        json.dump([dict(page=r['page'], **x) for r in c.elsewhere if r['page'] in c.tabs for x in ELSE.as_json([r])],
+                  fh, indent=1, ensure_ascii=False)
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))

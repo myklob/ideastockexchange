@@ -136,6 +136,8 @@ FILES = [
     ('data/ise-context.jsonld', 'The JSON-LD context the pages use.'),
     ('data/outline-spec.json', 'The Reason Outline&rsquo;s grammar, for a program that writes one.'),
     ('data/claim_types.json', 'The kinds of claim and the questions each has to answer.'),
+    ('data/elsewhere.json', 'Every link from a page here to the same claim on another argument site: the page, the site, the '
+                           'address there, and whether the words were brought in from there.'),
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
 ]
 

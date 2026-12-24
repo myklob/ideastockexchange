@@ -413,7 +413,11 @@ def sections(min_voters=3):
             'with both sides&rsquo; Player strength (<a href="#war-page">a war&rsquo;s page</a>, <a href="method.html#wars">the rules</a>). '
             '<strong>On Kalshi</strong> and <strong>On Polymarket</strong> appear once somebody has linked a market there that asks '
             'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. Its price '
-            'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>).',
+            'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
+            '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
+            'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
+            'also argued on, where the page there makes the same claim. Nothing on the other site is fetched or scored '
+            '(<a href="builders.html#elsewhere">what the link is</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [

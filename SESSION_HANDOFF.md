@@ -17,13 +17,16 @@ the overlap to people like him and for the weak parts to be strengthened so the 
   describes a box under a belief's heading; the README describes the Score and the play-money market.
 - Two questions added to `about.html` (what happens to a post; where a builder starts).
 - Not done, and on the task list: the Kialo import (tooling in `kialo/`, nothing filed: the editing run was cut off by a
-  usage limit), links to the same claim on other sites (`elsewhere.py`, unwired), the overlap argued as foundations
+  usage limit), a form for linking the same claim on another site, the overlap argued as foundations
   beliefs, an Argdown file per belief, and the project's line in the community's table (the owner's to add).
 - Research that fed this is not in the repository: the community's table and terms, the AIF and Argdown formats (read from
   AIFdb's and OVA's source), and a newcomer's read of the site. What it found that is still open: lists and topic pages
   rank by the older belief score while a page leads with its Score (already a task), and the front page at the top of
   the repository still shows mock-up scores (already a task).
 - Two of the three Kialo debates the README links (65470 and 65463) now ask for a Kialo login.
+- Added on 2026-12-24: a page can name the same claim on another argument site (`elsewhere.py`, `test_elsewhere.py`;
+  Brought in from, Also argued on). The table is absent until the Kialo import writes its first row, so no page shows
+  it yet. A form for a reader to add such a link is a task line.
 - Added on 2026-12-24, after the owner sent that community's interests sheet ("Should we have a tool like this for
   organizing interests for those who contribute to our page? Should we organize our efforts along these lines?") and three
   introductions from its channel: the builders page ends with that community's list of interests, each with whether it is
