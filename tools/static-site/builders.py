@@ -14,6 +14,10 @@ a count typed here goes stale at the next build.
 
 QUESTIONS  (the community's question in its own table's words, this page's heading for it, the answer, links)
 TERMS      (their term, this site's name for it, Same / Close / Differs, the difference in one sentence, link)
+WORDS      (a project, a word it uses, this site's name for it, Same / Close / Differs, the difference in one sentence, link);
+           the project is a name on the list of similar efforts (similar.csv), whose address its link opens. Words for
+           one thing here stand together, so a word several projects share shows as one.
+PROJECTS   (a project on the same list, what works between it and this site today, what comes next)
 FILES      (an address under the site, what it holds); '{key}' is the last part of a page's address
 INTERESTS  (their heading, the interest as that community lists it, whether it is built here: Yes / In part / No, one sentence, link);
            the list is the options of that community's interests sheet, where each member marks how much each
@@ -119,6 +123,98 @@ TERMS = [
      'grouping.html'),
 ]
 
+# The owner, December 2026, of the projects below: "Track what words I should be using instead". Each word was read in that
+# project's own pages or code on READ_WORDS: reasontracker.com and its repository; Debate Map's source; the Canonical
+# Debate paper; Ameliorate's source and docs; LokiTalk's help page; Alex Weissenfels's articles on the three steps and on
+# the vocabulary behind them.
+READ_WORDS = '2026-12-24'
+PAPER, MAP, TRACKER = 'The Canonical Debate', 'Debate Map', 'Reason Tracker'
+AMELIORATE, LOKI, VALUES = 'Ameliorate', 'LokiTalk', 'Visionary Vocabularies'
+WORDS = [
+    (LOKI, 'Argument post', 'A claim, on a page of its own', SAME,
+     'It is a statement that can be answered True or False and has to make sense on its own, so it can be reused under other claims.', 'types.html'),
+    (AMELIORATE, 'Node', 'A claim, on a page of its own', CLOSE,
+     'A node is a clause of at most 200 characters, and a claim here is a full sentence.', 'types.html'),
+    (PAPER, 'Argument', 'An argument', SAME,
+     'It is one claim listed for or against another, and the same claim can be listed under many.', 'types.html#row'),
+    (MAP, 'Argument', 'An argument', CLOSE,
+     'It can hold several premises, of which all, any or any two have to hold. Here each premise is a claim of its own.', 'types.html#row'),
+    (TRACKER, 'Confidence connector', 'An argument', SAME,
+     'It joins one claim to another as a pro or a con.', 'types.html#row'),
+    (AMELIORATE, 'Support and critique', 'Reasons to agree and reasons to disagree', SAME,
+     'Both can be filed on a link between two things as well as on a thing.', 'reading.html#reasons'),
+    (LOKI, 'Arguments for and against', 'Reasons to agree and reasons to disagree', SAME,
+     'General comments go in a third list there, and have no place here.', 'reading.html#reasons'),
+    (PAPER, 'Relevance', 'Linkage', CLOSE,
+     'The paper counts whether a reason bears on the claim and how much it matters as one score. Here they are Linkage and Importance.',
+     'reading.html#linkage-page'),
+    (MAP, 'Relevance', 'Linkage', CLOSE,
+     'Readers rate it from Not Relevant to Extremely Relevant. Here it is worked out from the reasons filed on the linkage page.',
+     'reading.html#linkage-page'),
+    (TRACKER, 'Relevance', 'Linkage', CLOSE,
+     'It starts at 1, has no upper limit and also says how much a reason matters. Linkage never passes 1.', 'reading.html#linkage-page'),
+    (LOKI, 'Useful or misplaced', 'Linkage', CLOSE,
+     'Readers vote on it, apart from their vote on whether the reply is true. Here that vote is shown and moves no score.',
+     'reading.html#linkage-page'),
+    (LOKI, 'Adjust', 'The sentence that joins a reason to its claim', SAME,
+     'A few words added when an argument is reused, to say what it has to do with this one.', 'reading.html#linkage-page'),
+    (PAPER, 'Truth score', 'Truth score', CLOSE,
+     'The paper asks for several ways to work it out, some from opinion. Here there is one, and it reads no opinion.', 'method.html#formula'),
+    (TRACKER, 'Score', 'Truth score', DIFFERS,
+     'It is an average, and a claim nobody has challenged scores 1. Here a claim nobody has argued or sourced reads 0.50.',
+     'method.html#formula'),
+    (MAP, 'Agreement', 'The Agree and Disagree votes', SAME,
+     'It is what readers say, and Debate Map stores it as the claim&rsquo;s truth rating.', 'lists.html#votes'),
+    (LOKI, 'Percent true', 'The Agree and Disagree votes', SAME,
+     'It is the share of True among the votes, for everybody or only for the people a reader trusts.', 'lists.html#votes'),
+    (AMELIORATE, 'Score', 'The votes on Importance and on Linkage', CLOSE,
+     'It is one reader&rsquo;s number from 1 to 9 for how much a node matters or how far a link holds.', 'lists.html#votes'),
+    (PAPER, 'Strength', 'Total score', CLOSE,
+     'It is truth and relevance together. Strength here names how strong a finding&rsquo;s evidence is.', 'method.html#tally'),
+    (AMELIORATE, 'Fact and source', 'A finding, with its source', SAME,
+     'A fact is usually a statistic, and its source is a node beside it.', 'reading.html#evidence'),
+    (AMELIORATE, 'Detriment', 'A cost', CLOSE,
+     'A cost here carries a size, a likelihood and a unit.', 'reading.html#costs'),
+    (VALUES, 'Contingency planning', 'Testable Predictions', DIFFERS,
+     'It is a plan that holds up whichever forecast is right, so the forecast need not be settled first. A prediction here has a day '
+     'on which it is settled.', 'reading.html#predictions'),
+    (VALUES, 'Values and goals', 'Interests', CLOSE,
+     'Steps one and two of the method ask what each side cares about and keep it apart from the means it has chosen.',
+     'reading.html#interests'),
+    (VALUES, 'Motivations', 'Interests', CLOSE,
+     'They are eight general kinds of want, such as curiosity, control and relaxation. An interest here says who wants what.',
+     'reading.html#interests'),
+    (VALUES, 'Tradeoffs', 'Core Values Conflict', CLOSE,
+     'They come in pairs, such as wastefulness and austerity, that each side fears in the other.', 'reading.html#interests'),
+    (VALUES, 'Frame the problem constructively', 'Best Compromise Solutions', CLOSE,
+     'Step three looks for a solution that meets what both sides want, and not a midpoint between their positions.',
+     'reading.html#interests'),
+    (AMELIORATE, 'Mitigation', 'Best Compromise Solutions', DIFFERS,
+     'It answers one downside of a solution. A compromise here is a deal both sides could live with.', 'reading.html#interests'),
+    (PAPER, 'Context', 'A claim that stands on its own words', DIFFERS,
+     'The paper attaches a meaning to each name in a claim. Here the sentence itself has to name what it is about.', 'method.html#standalone'),
+]
+
+# The owner, the same day: "search these projects for ways we could integrate our efforts, merge, share resources, share code,
+# get our APIs to do stuff together". What works today is held by a test where it is a file or an address of this site's.
+PROJECTS = [
+    (AMELIORATE, 'Each belief is written as a topic file, <code>ameliorate/{key}.json</code>, which Ameliorate&rsquo;s playground opens under '
+                 'More, Upload, with no account. A page here can also name the same claim there.',
+     'A topic there can be read by a program with no account, and its text can be copied in here once Ameliorate says what license its '
+     'readers&rsquo; words carry.'),
+    (MAP, 'A page here can name the same claim there. Its public maps can be read by any program with no account.',
+     'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),
+    (LOKI, 'Every argument there has an address of its own and stands on its own words, so a page here can name the same claim there.',
+     'LokiTalk has no published way for a program to read or post, so anything more takes an agreement with its maker.'),
+    (TRACKER, 'It publishes its whole scoring rule, and the tables here are free to run it over.',
+     'It gives a claim no address and states no license for its code or its maps, so nothing of it can be linked claim by claim or copied yet.'),
+    (PAPER, 'The paper asks for one page for each claim, reused wherever it is needed, with a reason&rsquo;s relevance argued apart from its truth, '
+            'and this site works that way.',
+     'It also asks for several scoring rules side by side and a way for any program to add to a debate. Here a post goes in through a form.'),
+    (VALUES, 'Its three steps match three parts of a belief page: what each side wants, the interests they share, and the compromises that would meet both.',
+     'Someone who has run a workshop could file what each side said it wanted as interests, and each solution they reached as a compromise.'),
+]
+
 FILES = [
     ('p/{key}.html', 'One page. Inside it, as JSON-LD, the claim and each entry listed on it, with each kind of post&rsquo;s name in '
                      'the Argument Interchange Format.'),
@@ -129,6 +225,8 @@ FILES = [
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
                        'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
                        'linkage page.'),
+    ('ameliorate/{key}.json', 'A belief with its costs, its benefits and its reasons as a topic file that Ameliorate opens in its playground. '
+                              'It holds no score, because a score there is one reader&rsquo;s opinion.'),
     ('data/ise.json', 'Every page and every entry, with no score stored. The same tables are data/ise.xml, data/ise.sqlite, and '
                       'data/schema.sql with data/ise_data.sql.'),
     ('data/vocab.json', 'Every kind of post, with its names in the Argument Interchange Format, ASPIC+, Walton&rsquo;s schemes and '

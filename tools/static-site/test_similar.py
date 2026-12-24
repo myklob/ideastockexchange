@@ -4,7 +4,8 @@ The owner, December 2026: "Can you create a public page of all the similar effor
 David's Sling", then six addresses of videos and one event, some of them his own earlier attempts ("These are all
 sort of cringe but need to be listed"), and: "Can you make sure you link to all of those?" A podcast episode on Spotify
 followed ("Also make sure you link to this page"), listed without the tracking part of its address, and one more
-video ("aLSO MAKE SURE you link to this video"). The file is the list; the
+video ("aLSO MAKE SURE you link to this video"), then six more addresses ("Make sure to add a link to similar efforts
+such as"), two of them people's own pages, and two more from introductions he pasted. The file is the list; the
 page shows every line of it under the part it belongs to, and every name is a link that leaves the site.
 """
 import csv, html, os, re, shutil, sys, tempfile, unittest
@@ -23,6 +24,14 @@ ASKED_FOR = (
     'https://www.linkedin.com/events/6976043663038541824/',
     'https://open.spotify.com/episode/1NnHpWEV0J3YSc5Dj56bOO',
     'https://www.youtube.com/watch?v=2kerHdPSZ88',
+    'https://reasontracker.com/',
+    'https://bentleydavis.com/',
+    'https://github.com/debate-map/app',
+    'https://ameliorate.app/',
+    'https://stjohns.academia.edu/StephenLlano',
+    'https://github.com/canonical-debate-lab/paper/blob/master/README.mediawiki',
+    'https://www.visionaryvocabularies.com/',
+    'https://lokitalk.com/',
 )
 
 

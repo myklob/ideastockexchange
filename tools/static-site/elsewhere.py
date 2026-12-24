@@ -17,12 +17,13 @@ by any score, and no scorer imports this file or reads that table (test_elsewher
 import csv, os, re
 from urllib.parse import urlsplit, urlunsplit
 
-CHECKED = '2026-12-23'
+CHECKED = '2026-12-24'
 SITES = {
     'kialo': {'name': 'Kialo', 'hosts': ('www.kialo.com', 'kialo.com'), 'home': 'https://www.kialo.com/'},
     'ameliorate': {'name': 'Ameliorate', 'hosts': ('ameliorate.app',), 'home': 'https://ameliorate.app/'},
     'debatemap': {'name': 'Debate Map', 'hosts': ('debatemap.app',), 'home': 'https://debatemap.app/'},
     'howdju': {'name': 'Howdju', 'hosts': ('www.howdju.com', 'howdju.com'), 'home': 'https://www.howdju.com/'},
+    'lokitalk': {'name': 'LokiTalk', 'hosts': ('lokitalk.com', 'www.lokitalk.com'), 'home': 'https://lokitalk.com/'},
     'wikidata': {'name': 'Wikidata', 'hosts': ('www.wikidata.org',), 'home': 'https://www.wikidata.org/'},
 }
 HOW = {'same': 'The same claim there', 'from': 'Where its words were carried over from'}
