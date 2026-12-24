@@ -27,7 +27,7 @@ The wall between the games and the scores is a set of tests, so taking it down b
 | Kalshi and Polymarket | No scoring module reads a linked market. `exchanges.py` contains nothing that could fetch a price. | [`test_exchanges.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_exchanges.py): `test_no_scorer_reads_the_linked_markets_or_the_questions`, `test_no_linked_market_moves_any_number` |
 | Battlefield and Arena | No scoring module in the app names a game module, and no game file writes a belief, an argument, a piece of evidence or a vote. | [`games-firewall.test.ts`](https://github.com/myklob/ideastockexchange/blob/master/tests/unit/lib/games-firewall.test.ts) |
 
-Two things this does not say. A war is fought by posting reasons, and a reason moves a Score whether or not a war is on; it is the war's own numbers that nothing reads. And in the unpublished app, votes on linkage can set a linkage when nobody has argued it ([[Votes Are Shown, Never Scored]]). Those same votes feed a player's character below. The character is read by no score, but in that app the votes behind it can be.
+One thing this does not say: a war is fought by posting reasons, and a reason moves a Score whether or not a war is on. It is the war's own numbers that nothing reads.
 
 ## Wars of ideas
 
@@ -127,28 +127,28 @@ This is the project's judgment about what would happen. Neither exchange has sai
 | **HP** | stability score × 100 | Yes |
 | **Strength** | (net score + 100) ÷ 2 | Yes |
 | **Attack** | 10 + 50 × **Verification score** + 8 × log2(arguments + 1) + 0.5 × pieces of evidence | Yes |
-| **Defense** | 10 + 6 × supporting laws + 2 × reasons to agree + 3 × supporting broader beliefs + 5 × people who changed a vote; × 1.2 if the net score is above zero with three or more reasons to disagree | Yes |
+| **Defense** | 10 + 6 × supporting laws + 2 × reasons to agree + 3 × supporting broader beliefs; × 1.2 if the net score is above zero with three or more reasons to disagree | Yes |
 | **AoE** | 12 × beliefs that depend on it | Yes |
 | **Speed** | 10 + 8 × log2(content + 1) + 6 × log2(voters + 1) + 3 × voters in the last day, counting at most ten | **No** |
 
 Overall power is the mean of the five marked Yes (`POWER_STATS`). Content is the belief's arguments, evidence, media works and criteria added together. The Verification score is the evidence half of the belief's truth score: the share of its weighed evidence that supports it. It reads 0.5 when no evidence is filed, and a falsified study counts for nothing.
 
-### Why Speed and boldness were taken out
+### Why votes and boldness were taken out
 
-Until December 2026, Speed was a sixth part of overall power, and Attack was built on claim strength, which is how much a belief asserts. "This policy must be abolished" hit harder than "this policy has problems" because it was worded harder. That rewarded a crowd and a loud voice, the two things this project exists to discount.
+Until December 2026, a crowd could help a belief win in two ways: Speed was a sixth part of overall power, and Defense rose by 5 for each person who changed a vote, whichever way they changed it. And Attack was built on claim strength, which is how much a belief asserts. "This policy must be abolished" hit harder than "this policy has problems" because it was worded harder. That rewarded a crowd and a loud voice, the two things this project exists to discount.
 
-Here are two beliefs with the same net score, eight arguments and five pieces of evidence each. The loud one is worded as strongly as possible and has 200 voters, but most of its evidence points the other way (verification 0.30). The quiet one is worded modestly and has no voters, and its evidence checks out (0.90).
+Here are two beliefs with the same net score, eight arguments and five pieces of evidence each. The loud one is worded as strongly as possible and has 200 voters, 20 of whom changed a vote, but most of its evidence points the other way (verification 0.30). The quiet one is worded modestly and has no voters, and its evidence checks out (0.90).
 
 | | Loud | Quiet | Winner |
 |---|---|---|---|
-| Overall power, old rule | 57.3 | 40.7 | Loud |
+| Overall power, old rule | 70.3 | 40.7 | Loud |
 | Overall power, new rule | 41.7 | 47.7 | Quiet |
 
-**One way a crowd still helps.** Defense gains 5 for each person who voted on one of a belief's reasons and later changed that vote. The idea is that a belief people have reconsidered has been tested. But the rule counts a change in either direction, and enough of them outweigh the evidence: twenty such people would lift the loud belief to 57.4, and it would win again.
+No vote is part of what decides a round now, and a test holds it to that ([`battlefield.test.ts`](https://github.com/myklob/ideastockexchange/blob/master/tests/unit/lib/battlefield.test.ts)). Evidence is not the only thing that counts: a belief can still win on a better net score, a steadier one, or more reasons and laws behind it.
 
 ### Players
 
-A person gets a character too, from their votes on linkage and their trades in the app.
+A person gets a character too, from their votes on linkage and their trades in the app. No belief's score reads the character or those votes. The app counts the votes only to suggest what to argue next.
 
 | Stat | Rule (each held between 0 and 100) |
 |---|---|

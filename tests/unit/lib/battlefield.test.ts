@@ -182,16 +182,23 @@ describe('computeBeliefUnitStats', () => {
     expect(stats.speed).toBeGreaterThan(0)
   })
 
-  it('the people voting on a belief raise its speed and leave its overall power alone', () => {
-    const quiet = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4 })
-    const crowded = computeBeliefUnitStats({
-      ...baseUnit(),
-      argumentCount: 4,
-      contributorCount: 10_000,
-      dailyContributorCount: 5_000,
-    })
-    expect(crowded.speed).toBeGreaterThan(quiet.speed)
-    expect(crowded.overall).toBe(quiet.overall)
+  it('no vote of any kind moves a stat that decides a round', () => {
+    const quiet = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4, agreeArgumentCount: 2 })
+    for (const votes of [
+      { contributorCount: 10_000 },
+      { dailyContributorCount: 5_000 },
+      { supportChangerCount: 5_000 },
+      { contributorCount: 10_000, dailyContributorCount: 5_000, supportChangerCount: 5_000 },
+    ]) {
+      const crowded = computeBeliefUnitStats({
+        ...baseUnit(),
+        argumentCount: 4,
+        agreeArgumentCount: 2,
+        ...votes,
+      })
+      for (const key of POWER_STATS) expect(crowded[key]).toBe(quiet[key])
+      expect(crowded.overall).toBe(quiet.overall)
+    }
   })
 
   it('a bolder, more popular belief loses the round to a better-evidenced one, all else equal', () => {
@@ -201,6 +208,7 @@ describe('computeBeliefUnitStats', () => {
       claimStrength: 1,
       contributorCount: 10_000,
       dailyContributorCount: 5_000,
+      supportChangerCount: 5_000,
       verificationScore: 0.3,
     })
     const evidenced = computeBeliefUnitStats({
@@ -225,18 +233,6 @@ describe('computeBeliefUnitStats', () => {
     })
     expect(allTime.speed).toBeGreaterThan(none.speed)
     expect(today.speed).toBeGreaterThan(allTime.speed)
-  })
-
-  it('defense rises with the number of people who changed their level of support', () => {
-    const base = { ...baseUnit(), argumentCount: 3, agreeArgumentCount: 3 }
-    const steady = computeBeliefUnitStats(base)
-    const reconsidered = computeBeliefUnitStats({ ...base, supportChangerCount: 4 })
-    expect(reconsidered.defense).toBeGreaterThan(steady.defense)
-  })
-
-  it('a belief whose only activity is people changing their support has left Recruit', () => {
-    const stats = computeBeliefUnitStats({ ...baseUnit(), supportChangerCount: 4 })
-    expect(stats.unitClass).not.toBe('Recruit')
   })
 })
 
