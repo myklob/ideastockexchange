@@ -2958,6 +2958,15 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         line = RS.fact('Truth', '0.50', None, 'How true the argument has been shown to be')
         self.assertRegex(line, r'<abbr title="[^"]+">Truth</abbr>', 'the factor word lost the hover text that says what it measures')
 
+    def test_the_style_of_a_question_heading_reaches_its_two_clauses_and_nothing_inside_them(self):
+        """A linkage page is headed by two clauses, the second set in under the first. The style reached every span in
+        them, so the vote beside the Score dropped to a line of its own with the foot of its label cut off by the
+        thumbs, and each count stood a gap away from its thumb."""
+        import render_site as RS
+        rules = re.findall(r'(h1\.q[^{},]*)\{', RS.CSS)
+        self.assertGreaterEqual(len(rules), 2, 'nothing sets the two clauses on lines of their own')
+        for sel in rules: self.assertRegex(sel, r'^h1\.q>span(?:\+span)?$', sel)
+
     def test_pointing_at_an_initial_shows_its_word_and_not_a_question_mark(self):
         """The page draws the word itself. It was once the initial's title, which left it to the browser: nothing
         showed until the pointer had rested still for about a second on a letter seven pixels wide, some viewers
