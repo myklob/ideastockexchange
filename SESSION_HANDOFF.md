@@ -3,6 +3,32 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-24: the owner's Kialo arguments, with his replies under restatements (branch `claude/awesome-feynman-krt9a9`)
+
+The owner asked for all his Kialo arguments ("Can you include all my Kialo arguments on our example page?") and, asked
+whether his replies to other people's arguments should come in too, said "Bring replies in".
+
+- A reply needs the claim it answers, and that claim is somebody else's sentence. It comes in as a restatement written
+  here in new words (`kialo/restated.json`, 157 of them, each read by a second reader), filed as a reason for or against
+  the claim it answered and linked `same` to that person's claim on Kialo. Nothing another person wrote is stored: not in
+  the debate files, the tables, the records or the tests. `CLAUDE.md` has the rules.
+- An independent review of the first version found the checks too weak: a copy with one word changed passed, a short
+  claim could be repeated whole inside a longer sentence, only Latin letters were compared, a reply could carry the
+  other person's sentence beside a long run of the owner's own, and a reader's note that quoted a claim was stored. All
+  fixed, and `test_kialo.py` was rewritten around those cases. Each rule was then broken on purpose in a copy to see a
+  test fail.
+- The reader walks a debate twice, so a claim Kialo shows in two places is kept where every claim above it is the
+  owner's. Eight claims moved from replies to the owner's own chains.
+- Seven claims in the debate on bishops' interviews say a named private person was convicted of or charged with abuse.
+  They are held (`kialo/held.json`) until each is checked against a source, with the two replies beneath one of them.
+- A new sub-topic, How a debate site should work, holds the thirteen debates about features of a debate site.
+- A page for another person's claim opens with a Score below zero, because the only things filed under it are the
+  owner's replies. That is what the tables hold, not a fault.
+- Learned: a helper that puts a flag before the positional arguments made one test unable to fail (the debate number
+  was read as a folder); a check of two run lengths against each other let a lifted sentence through whenever the
+  owner's own words ran longer; an agent's test runs share the machine, so a long harness and a review at once take
+  several times as long.
+
 ## 2026-12-23: a page for builders of other argument tools, and two files they can read (branch `claude/awesome-feynman-krt9a9`)
 
 The owner forwarded a note from Joel Keyser of the Collaborative Reasoning Tech community and asked for the site to explain

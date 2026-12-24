@@ -1,0 +1,1338 @@
+{
+"16562.1": {
+"dropped": "The abbreviations \"(AS)\", \"(LS)\", \"(CS)\" and \"(CS)\" and the colon after \"current\" (labels only; they argue nothing). The two sentences were joined into one.",
+"filed": "2026-12-24",
+"key": "kialo-emphasize-current-argument-scores",
+"note": "Put back the author's \"these scores\" where the first editor wrote \"those scores\"; the scores are named earlier in the same sentence, so the author's word stands.",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Kialo should emphasize the current: \"Argument Scores\" (AS), and Linkage (LS) between arguments and conclusions. They should also emphasize the Unique Score (CS) for each argument, and use these scores to produce a well advertised Conclusion Score (CS) for each belief."
+},
+"16562.10": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "linkage-score-can-calculated-simply",
+"note": "In the because sentence, put back the author's \"the belief that\" before \"we should have an estate tax\": points are contributed to a belief, and without those words the sentence gives points to a bare quotation.",
+"parts": {
+"b1": "multiplying-argument-s-score-its"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We would simply ask users to evaluate: \"If we assume the argument to be true, would it strengthen the conclusion?\" This way \"the grass is green\" can still have a high score, but it won't contribute any points to the belief that \"we should have an estate tax\", because we would multiply the argument score (assumed to be positive for the belief that grass is green) by the linkage score (assumed to be 0% or single digits) between the two."
+},
+"16562.11": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "kialo-much-more-interesting-if",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "It would make this website much more interesting to have \"this weeks arguments with the most improved\" score."
+},
+"16562.12": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "there-many-things-kialo-could",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "There are many things Kialo could do if they tracked the score for each argument and conclusion."
+},
+"16562.15": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "listing-highest-scoring-arguments-within",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "It would be great to list the highest scoring arguments within each topic."
+},
+"16562.16": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "if-kialo-did-better-job",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "If we did a better job scoring arguments, it would be easier to put the best arguments at the top of each list of \"pros\" and \"cons\"."
+},
+"16562.17": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "people-could-post-reasons-support",
+"note": "Same three claims in the same places, in the author's words. The sibling is the author's first sentence, which already stood on its own, so it is filed word for word (the first editor had restyled \"up or down-vote\" to \"up-vote or down-vote\"). The core and the because sentence keep his \"People could ... up or down-vote\" and \"People could post all categories of reasons\" where the first editor had reworded both (\"up-votes or down-votes on those reasons\", \"The reasons posted ... could be of all categories\"), and the because sentence now says what a linkage is between.",
+"parts": {
+"b1": "people-could-post-all-categories",
+"s1": "lazy-users-allowed-just-up"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Lazy users should be allowed to just up or down-vote a linkage between an argument and its conclusion. However, people could also post reasons to support or oppose a linkage. People could up or down-vote these arguments, which would also affect the linkage score. People could post all all categories of reasons to support or oppose a linkage. For example, they could post scientific studies that support the linkage between high sugar diets and diabetes."
+},
+"16562.18": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "there-many-ways-use-algorithms",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "There are many ways to use algorithms to create good Conclusion Scores."
+},
+"16562.19": {
+"dropped": "The abbreviations \"(#As)\", \"(Ds)\", \"(AA)\", \"(AD, DA, DD)\", \"(AS)\", \"(LS)\" and \"AS*LS\" (labels only), and \"I would suggest this framework:\" (a lead-in before a colon; folded into the sentence)",
+"filed": "2026-12-24",
+"key": "if-each-argument-has-its",
+"note": "",
+"parts": {
+"b1": "count-reasons-agree-minus-reasons",
+"s1": "algorithm-conclusion-scores-can-start"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "I would start with the concept of adding the number of reasons to agree (#As) and subtracting the number of reasons to disagree (Ds). But what to do with reasons to agree with reasons to agree (AA) and so on (AD, DA, DD)? I would suggest this framework: each argument has its own unique Argument Score (AS). It also gets Linkage Scores (LS) to each conclusion. LS are in %. You multiply AS*LS, to determine strength given to each conclusion by a argument through a linkage."
+},
+"16562.2": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "sports-stock-market-reason-kialo",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Sports, the Stock Market, reason, and Kialo all need scores."
+},
+"16562.20": {
+"dropped": "\"(US)\" (an abbreviation; a label only)",
+"filed": "2026-12-24",
+"key": "unique-score-each-argument-used",
+"note": "",
+"parts": {
+"b1": "set-unique-score-people-suggest",
+"b2": "if-argument-has-low-unique"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "A unique score (US) should be used to remove duplication. People would suggest arguments are saying \"essentially the same thing\". Then people would support or weaken this belief. If an argument has a low unique score between 2 other arguments, and they are all used to support the same conclusion, they would each give 1/3 (or 33%) of their individual score. 2 ideas, each with 50% US, would each give 50% of their points."
+},
+"16562.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "if-we-don-t-evaluate",
+"note": "Was KEEP. The text reads \"whoever speaks the loaded, longest, or most hatefully\", where \"loaded\" is a plain slip for \"loudest\" (the other two words of the list are superlatives of how someone speaks). One word corrected, every other word and the punctuation left as the author wrote them. If the author meant \"loaded\", put the row back to KEEP.",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "If we don't evaluate scores intelligently whoever speaks the loaded, longest, or most hatefully will get all the attention."
+},
+"16562.4": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "idea-all-ideas-valid-will",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The idea that all ideas are valid will destroy us."
+},
+"16562.40": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "we-need-confidence-level-each",
+"note": "",
+"parts": {
+"b1": "if-every-belief-had-confidence",
+"b2": "confidence-interval-belief-represented-strength"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We need a confidence level that represents how likely it is that it is true. We would have confidence intervals for evolution, the big bang, and 2+2 = 4. The confidence interval, would be represented by the strength, and weight, of supporting and weakening evidence."
+},
+"16562.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "only-path-forward-us-politically",
+"note": "Put back the author's quotation marks around \"score\", which the first editor removed without saying so; nothing else changed.",
+"parts": {
+"b1": "scientists-stand-shoulders-giants-because"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Scientist stand on the shoulders of giants because they have built frameworks for evaluating the validity of claims, such as double blind experiments. The only path forward for us politically is to build the \"score\" for each policy based on the validity of the arguments for and against that policy."
+},
+"16562.6": {
+"dropped": "\"Therefore\" (a connective to the sentence before it)",
+"filed": "2026-12-24",
+"key": "only-valid-thing-us-do",
+"note": "",
+"parts": {
+"b1": "some-arguments-more-likely-true"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Some arguments are more likely to be true than others. Therefore the only valid thing for us to do is give probabilities that something might be true based on the evidence to support or weaken its truthfulness."
+},
+"16562.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "score-changes-over-time-ends",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "A score that changes over time, and ends up having a far different score hundreds of years in the future, is better than never scoring arguments in the first place."
+},
+"16562.8": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "expecting-people-calculate-likely-truthfulness",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Expecting people to calculate the likely truthfulness in their heads for 10s of thousands of different beliefs they hear on the internet is not working."
+},
+"16562.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "there-good-ways-calculate-meaningful",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Their are good ways to calculate a meaningful \"linkage score\" between arguments and conclusions."
+},
+"32808.11": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "great-kialo-allows-us-re",
+"note": "Put back to KEEP. The text is one sentence that stands on its own: the \"It\" of \"It is great that Kialo ...\" stands for nothing and points at nothing outside the sentence, and the word-list checker passes it. The first editor's \"The fact that ... is great.\" only restyled the author's words.",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "It is great that Kialo allows us to re-use arguments to strengthen or weaken multiple conclusions."
+},
+"32808.13": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "we-can-t-live-systems",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "We can't live with systems that require us to re-argue the merits of an argument each time its truthfulness could strengthen or weaken another argument."
+},
+"32808.15": {
+"dropped": "\"For example,\" (a connective; the example is filed as a sentence of its own)",
+"filed": "2026-12-24",
+"key": "having-repeat-same-argument-over",
+"note": "Core only: \"is in question\" became \"comes into question\", because the word-list checker reads \"in question\" as a pointer (\"the grants in question\"). The meaning is the author's. Siblings and dropped are the first editor's.",
+"parts": {
+"s1": "we-need-set-up-systems",
+"s2": "if-you-strengthen-weaken-belief"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Having to repeat the same argument over and over again every time and place an argument's validity is in question, will ensure that we never make any progress on any issue. We need to set up systems that strengthen every conclusion based on an argument, when you strengthen that argument. For example, if you strengthen or weaken the belief that mankind is responsible for global warming, then it should strengthen or weaken all conclusions based on that belief (carbon taxes, etc.)."
+},
+"32808.17": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "if-we-have-continually-re",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "If we have to continually re-fight each battle we will never make any progress."
+},
+"32808.19": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "progress-requires-we-stand-shoulders",
+"note": "",
+"parts": {
+"s1": "if-argument-has-been-thoroughly",
+"s2": "only-valid-way-defeat-idea",
+"s3": "forums-well-trafficked-pro-con"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Progress requires that we stand on the shoulder of giants and not have to continually re-fight the same old ground. If an argument has been thoroughly defeated, we need to document how and why it is invalid, so we don't have to be harmed by believing invalid arguments. The only valid way to defeat an idea is in a well trafficked pro/con format, because other forums leave you doubting if their was a valid argument you might have missed."
+},
+"32808.23": {
+"filed": "2026-12-24",
+"key": "kialo-falls-short-perfection-though",
+"of": "a39e90fc6e42511a",
+"restated": "Kialo falls short of perfection, though nothing else is perfect either."
+},
+"32808.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "kialo-great",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Kialo is great."
+},
+"32808.36": {
+"filed": "2026-12-24",
+"key": "moderators-kialo-almost-always-defeat",
+"parts": {
+"b1": "defeating-sub-arguments-kialo-using"
+},
+"second_reader": true,
+"under": "32808.23",
+"verdict": "rewrite",
+"words": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them, promoting engagement, transparency, and continuous improvement in discussions."
+},
+"32808.38": {
+"filed": "2026-12-24",
+"key": "kialo-implement-system-allows-users",
+"parts": {
+"b1": "if-kialo-let-users-identify"
+},
+"second_reader": true,
+"under": "32808.23",
+"verdict": "rewrite",
+"words": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests, thus improving conflict resolution and policy formulation."
+},
+"32808.40": {
+"filed": "2026-12-24",
+"key": "kialo-allow-users-post-media",
+"parts": {
+"b1": "allowing-kialo-users-post-media"
+},
+"second_reader": true,
+"under": "32808.23",
+"verdict": "rewrite",
+"words": "Kialo should allow users to post media that supports or contradicts beliefs, enhancing debate quality and potentially generating revenue through affiliate links."
+},
+"32808.42": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "kialohq-blocked-me-biggest-fan",
+"note": "The first editor joined three sentences into one with a \"so\" the author did not write (\"A, so B\" is two claims). The block is the core, with \"their biggest fan\" kept in it because alone it would read as a reason for Kialo, not against it; what the author can no longer do is its own sentence under the core, as the sign of the block, with \"them\" and \"they\" named. \"me\" and \"I\" stay: the batch does not name the author, and no name may be added.",
+"parts": {
+"b1": "i-can-t-even-follow"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "KialoHQ blocked me on Twitter for some reason. I can't even follow them or see what they are doing. I am their biggest fan."
+},
+"32808.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "kialo-accomplishes-interaction-those-disagree",
+"note": "The author wrote that Kialo \"accomplishes this\"; the first editor's \"lets us interact\" is weaker (a site can let people interact without it happening), so the core keeps his verb with \"this\" named.",
+"parts": {
+"b1": "we-need-interact-those-disagree"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We need to interact with those that disagree with us, and Kialo accomplishes this by giving us discussion pages."
+},
+"32808.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "kialo-helps-us-interact-reasons",
+"note": "",
+"parts": {
+"b1": "we-need-interact-reasons-disagree"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We need to interact with reasons to disagree with things we believe, and Kialo helps us do this by putting reasons to agree and disagree on the same page."
+},
+"32808.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "when-we-don-t-fully",
+"note": "",
+"parts": {
+"b1": "echo-chambers-have-led-terrible",
+"s1": "yes-men-lead-decisions-fully"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Echo chambers have lead to terrible decisions, and \"yes-men\" lead to decisions that are not fully examined. When we don't fully examine our beliefs we greatly increase the likelihood of making terrible mistakes."
+},
+"32835.11": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "us-president-getting-people-he",
+"note": "",
+"parts": {
+"b1": "us-president-can-fire-anyone"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "A US president can fire anyone in the Executive Branch of government, and so it doesn't really prove anything when he can get people that he can fire to agree with him."
+},
+"32835.13": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "people-willing-do-lot-bad",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "People are willing to do a lot of bad things, to provide for their family."
+},
+"32835.15": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "having-term-limits-prevent-government",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Having Term Limits (that prevent government officials from serving more than a specific number of years) is a rule that tends to promote quality."
+},
+"32835.17": {
+"dropped": "\"heritage.org\" (the name of the linked source, not a claim; its address is kept)",
+"filed": "2026-12-24",
+"key": "while-campaigning-incumbent-house-members",
+"note": "The first editor's core held two claims a reader could judge differently: that incumbents' salaries typically dwarf challengers' income, and that challengers often must resign from their jobs while running. The second is why the first is so, so it is now a reason on the core's page, with \"often\" kept and the challengers named. The sibling, the address and what was dropped stand.",
+"parts": {
+"b1": "challengers-incumbent-house-members-usa",
+"s1": "usa-each-house-member-receives"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "In the USA each House Member receives nearly a million dollars per year to pay for free mail, staff salaries, and office and travel expenses. While campaigning, incumbents continue to receive salaries upwards of $130k / year, which typically dwarf the income of challengers, who often must resign from their jobs while running for office. heritage.org"
+},
+"32835.19": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "us-founding-fathers-believed-power",
+"note": "",
+"parts": {
+"b1": "us-founding-fathers-wanted-construct",
+"b2": "us-constitution-process-set-rules"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The US founding fathers believed in the power of algorithms. They wanted to construct systems that would input difficult problems, and output good solutions. The US Constitution is the process or set of rules the founders of America believed would secure the principles of \"Life, Liberty, and the pursuit of Happiness.\""
+},
+"32835.21": {
+"dropped": "\"In other words,\" (a connective; the sentence after it is filed as the core, attributed to the Declaration as the author meant)",
+"filed": "2026-12-24",
+"key": "declaration-independence-says-how-government",
+"note": "",
+"parts": {
+"b1": "declaration-independence-says-countries-constructed"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The Declaration of Independence says countries should be constructed by \"organizing its powers in such form, as to them shall seem most likely to affect their Safety and Happiness. \" In other words, how the government is structured will alter our safety and happiness."
+},
+"32835.23": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "term-limits-can-help-prevent",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Term Limits can help prevent the cult of personality, careerism, and the corruption of our leaders, and add new perspectives and energy."
+},
+"32835.25": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "term-limits-help-remove-problem",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Term Limits help remove the problem of incumbents having the advantage over more qualified challengers."
+},
+"32835.28": {
+"filed": "2026-12-24",
+"key": "too-often-issues-bipartisan-ought",
+"of": "1adf420b1f96b30e",
+"restated": "Too often, issues that are bipartisan and ought not to be politicized are politicized anyway."
+},
+"32835.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "political-parties-stop-promoting-dogma",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Political parties should stop promoting dogma, principles laid down as beyond debate, and support algorithms (processes or sets of rules) that we can show to encourage better thinking, discussion, reasoning, and conclusions."
+},
+"32835.30": {
+"filed": "2026-12-24",
+"key": "when-something-could-put-party",
+"of": "803148dd7b09e539",
+"restated": "When something could put a party's political strength at risk or lower the standing of its beliefs, a political party has little reason to support it."
+},
+"32835.32": {
+"filed": "2026-12-24",
+"key": "political-parties-act-improve-our",
+"parts": {},
+"second_reader": true,
+"under": "32835.30",
+"verdict": "keep",
+"words": "Political parties should act to improve our world not give themselves more power."
+},
+"32835.34": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "republican-party-devoted-improving-process",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The Republican party should be devoted to improving the process of \"representation,\" the thing that the party is named after."
+},
+"32835.37": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "political-parties-devoted-process-described",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The parties should be devoted to the process described in their names."
+},
+"32835.40": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "democratic-party-using-open-crowd",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The Democratic Party should be using open crowd-based tools, like Wikipedia and Kialo, to crowd-source solutions."
+},
+"32835.43": {
+"filed": "2026-12-24",
+"key": "video-snl-shows-politicians-fighting",
+"parts": {
+"s1": "issues-bipartisan-ought-politicized-resolved"
+},
+"second_reader": true,
+"under": "32835.28",
+"verdict": "rewrite",
+"words": "These issues should be resolved using reason to allow for greater productivity instead of debate. This video from SNL shows politicians fighting for credit and trying to make political decisions instead of reason-based decisions."
+},
+"32835.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "many-political-algorithms-rules-processes",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Many political algorithms (rules and processes) have been shown to promote better policy."
+},
+"32835.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "when-good-processes-procedures-rules",
+"note": "Put back the author's capital in \"Government policy and actions\", which the first editor lowered without saying so; the split, the comma after \"in place\" and \"Separation of Powers\" for the slip \"Separation of Power\" stand.",
+"parts": {
+"b1": "separation-powers-needs-specific-rules"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The Separation of Powers needs specific rules, processes, and procedures to promote quality. When good processes, procedures, and rules are in place the Separation of Power has allowed different parts of government to provide appropriate checks and balances and has improved Government policy and actions."
+},
+"32835.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "separation-powers-prevents-any-one",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The Separation of Powers prevents any one group (that has the singular power to reward and punish people within that organization) from doing things without approval from separate organizations (with their own power structures)."
+},
+"33463.11": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "quality-broadcast-news-infotainment-harmed",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The quality of broadcast news and infotainment is harmed by their time-based nature."
+},
+"33463.13": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "when-you-can-t-go",
+"note": "Same structure as the first editor (the conclusion is the core, the two steps that lead to it are its reasons). Put the author's words back in two places. The core is his third sentence word for word: it is one sentence that passes every rule as it stands, a general \"you\" is not a pointer (two other claims of this debate are kept with it), and the first editor's \"a broadcaster\", \"cannot\", \"in depth\" and the dropped \"the\" were restyling. In the second reason only \"This\" is replaced, by what it points at (a different audience for each broadcast); \"prevents the ability to build upon\" and \"limits the depth to\" are the author's, where the first editor wrote \"prevents broadcasters from building upon\" and \"the depth of each broadcast\".",
+"parts": {
+"b1": "putting-out-specific-content-specific",
+"b2": "having-different-audience-each-broadcast"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Putting out specific content at specific times ensures a different audience for each broadcast. This prevents the ability to build upon previous broadcasts and limits the depth to the average attention span of the audience. When you can't go in-depth, but you must fill a time slot, you must put out the trash that oversimplifies complex issues."
+},
+"33463.15": {
+"dropped": "\"Truth Mapping on Youtube\" (the name of the linked video, not a claim; the link is kept as the address)",
+"filed": "2026-12-24",
+"key": "broadcasting-content-organized-time-prevents",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Broadcasting content that is organized by time prevents content from being grouped by topic and removes context and links between related issues. Truth Mapping on Youtube"
+},
+"33463.17": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "when-you-organize-information-time",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "When you organize information by time you can't break up each part of a broadcast into their different parts and organize them with other perspectives on the same topic."
+},
+"33463.19": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "broadcasting-information-within-time-based",
+"note": "",
+"parts": {
+"b1": "broadcasting-information-within-time-based-2"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Broadcasting information within time-based slots results in appealing to the average attention span of people who cannot be assumed to have caught previous broadcasts. This prevents any topic from being addressed with any depth and results in continually re-hashing the same old topics that happen to grab the average person's attention span."
+},
+"33463.21": {
+"filed": "2026-12-24",
+"key": "citizens-better-informed-because-broadcast",
+"of": "2dbe9b0cd0bdb429",
+"restated": "Citizens are better informed because of broadcast news."
+},
+"33463.25": {
+"filed": "2026-12-24",
+"key": "broadcast-news-creates-impression-being",
+"parts": {
+"s1": "analysis-broadcast-news-must-remain"
+},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "rewrite",
+"words": "Broadcast news creates the impression of being informed to its viewers, but its lack of depth within its analysis must remain so simplistic that it can only cause harm."
+},
+"33463.27": {
+"filed": "2026-12-24",
+"key": "analysis-avoids-oversimplification-immune-bias",
+"parts": {
+"b1": "analysis-avoids-oversimplification-immune-bias-2",
+"s1": "analysis-avoids-oversimplification-immune-bias-3"
+},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "rewrite",
+"words": "An analysis that avoids oversimplification, that is immune to bias, and that only uses valid arguments and verified facts does not exist and is not marketable to a large audience because it does not fulfill human desires to have assumptions confirmed and enemies identified."
+},
+"33463.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "broadcast-news-its-one-directional",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Broadcast news, with its one-directional, time-constrained format, hinders in-depth political discourse and promotes sensationalism, thereby harming the political process."
+},
+"33463.30": {
+"filed": "2026-12-24",
+"key": "analysis-avoids-oversimplification-immune-bias-4",
+"parts": {},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "keep",
+"words": "An analysis that avoids oversimplification that is immune to bias, and that only uses valid arguments and verified facts cannot exist without references and links with a continuous stream of words."
+},
+"33463.32": {
+"filed": "2026-12-24",
+"key": "companies-get-more-viewers-money",
+"parts": {},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "keep",
+"words": "Companies that get more viewers and money when people are afraid and angry should not be trusted to moderate the analysis of problems that cause people to be afraid and angry."
+},
+"33463.34": {
+"filed": "2026-12-24",
+"key": "broadcast-news-transmits-very-worst",
+"parts": {},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "keep",
+"words": "Broadcast news transmits the very worst thing for an intelligent conversation: disorganized information, arguments and conclusions coming in bits and pieces with continual changes of topic between commercial breaks."
+},
+"33463.36": {
+"filed": "2026-12-24",
+"key": "information-news-broadcasts-lacks-context",
+"parts": {
+"b1": "information-news-broadcasts-comes-disembodied",
+"s1": "shallow-depth-chaotic-nature-information"
+},
+"second_reader": true,
+"under": "33463.34",
+"verdict": "rewrite",
+"words": "Information from news broadcasts lacks context. Coming in disembodied bits and pieces with continual changes in the conversation topic prevents their integration into a larger understanding without contradiction. The shallow depth and chaotic nature can only be used to serve confirmation bias and demonization of the other."
+},
+"33463.38": {
+"filed": "2026-12-24",
+"key": "better-fully-uninformed-than-partially",
+"parts": {},
+"second_reader": true,
+"under": "33463.21",
+"verdict": "keep",
+"words": "It would be better to be fully uninformed than to be partially informed by broadcast news on our problems."
+},
+"33463.40": {
+"filed": "2026-12-24",
+"key": "broadcast-news-must-oversimplify-our",
+"parts": {
+"b1": "our-problems-problems-because-complex"
+},
+"second_reader": true,
+"under": "33463.38",
+"verdict": "rewrite",
+"words": "Our problems are problems because they are complex. However, broadcast news must oversimplify them while maintaining the air of being authoritative."
+},
+"33463.42": {
+"filed": "2026-12-24",
+"key": "broadcast-news-must-try-sound",
+"parts": {},
+"second_reader": true,
+"under": "33463.40",
+"verdict": "keep",
+"words": "Broadcast news must try to sound authoritative to compete in the marketplace of ideas."
+},
+"33463.44": {
+"filed": "2026-12-24",
+"key": "those-who-run-broadcast-news",
+"parts": {},
+"second_reader": true,
+"under": "33463.42",
+"verdict": "keep",
+"words": "Those who run broadcast news will never tell you that you would be better served by reading a book about a subject."
+},
+"33463.46": {
+"filed": "2026-12-24",
+"key": "people-jobs-will-tend-think",
+"parts": {},
+"second_reader": true,
+"under": "33463.42",
+"verdict": "keep",
+"words": "People with jobs will tend to think that their jobs are important."
+},
+"33463.48": {
+"filed": "2026-12-24",
+"key": "broadcast-news-does-have-time",
+"parts": {
+"b1": "broadcast-news-must-always-filter"
+},
+"second_reader": true,
+"under": "33463.40",
+"verdict": "rewrite",
+"words": "Broadcast news does not have the time or ability to frame each issue within the context of the most relevant data and pro/con arguments. They must always filter their analysis within our attention span, which will never be sufficient for the thousands of complex decisions we must make within our complex societies."
+},
+"33463.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "broadcasts-one-way-don-t",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Broadcasts are one-way and don't allow effective feedback or correction."
+},
+"33463.50": {
+"filed": "2026-12-24",
+"key": "broadcast-news-will-make-more",
+"parts": {
+"s1": "broadcast-news-does-get-better"
+},
+"second_reader": true,
+"under": "33463.40",
+"verdict": "rewrite",
+"words": "Broadcast news will make more money by appealing to our human shortcomings including in-group confirmation bias and out-group demonization. It doesn't get better with government-sponsored news that should be assumed to have a pro-government bias."
+},
+"33463.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "you-can-t-trust-people",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "You can't trust people to not abuse the power of spreading information in formats that don't allow feedback."
+},
+"33463.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "people-who-own-media-will",
+"note": "Agreed with the split and with naming \"us\" as the public. Put the author's word order back: he wrote \"to promote their dogma or sell us stuff by addicting us\", and the first editor's \"or to sell stuff to the public\" added a second \"to\" that ties \"by addicting\" to selling alone, which the author's sentence does not. Now only \"us\" is replaced.",
+"parts": {
+"b1": "people-who-own-media-motivated"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The people who own the media are motivated by power or money, and they will use their control of the media to promote their dogma or sell us stuff by addicting us to media that promotes rage or hatred."
+},
+"35929.12": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "even-if-live-tv-format",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Even if the live TV format is more open to back and forth debate, the commercial breaks, and people's limited attention spans keep the discussion from ever breaking new ground."
+},
+"35929.14": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "live-tv-fact-people-must",
+"note": "Agreed: the text does not say where people must respond, so the setting from the claim it answers is named. Not changed, only flagged: the author filed this as a con, yet it reads as one more reason live TV discussion breaks no new ground, which is what the claim it answers says. The side is the author's and is left as he filed it.",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The fact that people must respond off the top of their heads prevents anything from being very well thought out, researched, and supported."
+},
+"35929.16": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "business-model-having-readers-pay",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The business model, of having readers pay subscriptions for a News Paper is better than all the commercials on Fox News."
+},
+"35929.18": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "appealing-people-who-read-better",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Appealing to people who read is better than the entertainment that will creep into a business model that tries to keep people watching Commercials."
+},
+"35929.20": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "we-need-media-gives-conservative",
+"note": "Sibling reworded. The first editor wrote \"The important question is not whether ... is better, but whether we need Fox News\", which makes whether we need Fox News the important question; the author called it only \"a better question\". The sibling now says both things in his terms and no stronger. Core unchanged.",
+"parts": {
+"s1": "important-question-whether-new-york"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The important question isn't if the NYT or Fox is better. A better question is if we need Fox. And we do need media that gives conservative ideas a fair deal, like Fox."
+},
+"35929.22": {
+"dropped": "\"nytimes.com\" (the label of the link; it claims nothing)",
+"filed": "2026-12-24",
+"key": "david-brooks-conservative-writes-new",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "David Brooks writes for the New York Times. He is conservative. nytimes.com"
+},
+"35929.24": {
+"filed": "2026-12-24",
+"key": "fox-news-new-york-times",
+"of": "bc1c1f13c87a0f83",
+"restated": "Fox News and the New York Times are each very good for their own audiences and consumers."
+},
+"35929.26": {
+"filed": "2026-12-24",
+"key": "vastly-different-things-can-t",
+"parts": {},
+"second_reader": true,
+"under": "35929.24",
+"verdict": "keep",
+"words": "Vastly different things can't be equally good for society."
+},
+"35929.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "new-york-times-better-than",
+"note": "",
+"parts": {
+"b1": "new-york-times-better-society",
+"b2": "new-york-times-more-honest",
+"b3": "new-york-times-has-higher",
+"b4": "new-york-times-biased-but",
+"b5": "opinion-page-new-york-times",
+"b6": "real-news-part-new-york"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The New York Times is better than Fox News. Better for society. More honest. Higher journalistic integrity. It is also biased, but it is less biased. The opinion page is more separate than the opinion on Fox News, and infotainment. The real news part of the New York Times is better than the \"real news\" part of Fox News."
+},
+"35929.30": {
+"filed": "2026-12-24",
+"key": "subscription-charge-new-york-times",
+"of": "113003997d2982af",
+"restated": "The subscription charge for the New York Times has probably kept many people away from its content, whether because they lack the money or because they do not want to pay."
+},
+"35929.34": {
+"filed": "2026-12-24",
+"key": "online-subscription-new-york-times",
+"parts": {
+"b1": "online-subscription-new-york-times-2"
+},
+"second_reader": true,
+"under": "35929.30",
+"verdict": "rewrite",
+"words": "An online subscription to the NYT is $4/month. That costs less than the cable subscription required for Fox News."
+},
+"35929.36": {
+"filed": "2026-12-24",
+"key": "comparing-fox-news-new-york",
+"parts": {},
+"second_reader": true,
+"under": "35929.24",
+"verdict": "rewrite",
+"words": "The question isn't which produces more enjoyable content for \"audiences and consumers\". The question is which is better for society? Which is more honest. Which has more journalistic integrity?"
+},
+"35929.39": {
+"filed": "2026-12-24",
+"key": "what-counts-better-society-ambiguous",
+"of": "ac1b320c8b04ab81",
+"restated": "What counts as better for society is ambiguous and depends on point of view, and if it means better meeting what society demands, Fox News and the New York Times both do that, since each delivers media fitting its consumers' worldview and bias."
+},
+"35929.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "written-word-format-better-format",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "The written word format is a better format for ideas, politics, and information than 24-hour news broadcasts."
+},
+"35929.53": {
+"filed": "2026-12-24",
+"key": "what-counts-better-subjective",
+"parts": {
+"b1": "all-human-goals-can-classified",
+"b2": "better-means-meeting-more-needs"
+},
+"second_reader": true,
+"under": "35929.39",
+"verdict": "rewrite",
+"words": "Better is not subjective. All human goals can be classified within Maslow's hierarchy of needs. Better means that it will meet more of these needs for more people."
+},
+"35929.55": {
+"filed": "2026-12-24",
+"key": "even-if-theoretically-better-hard",
+"parts": {},
+"second_reader": true,
+"under": "35929.39",
+"verdict": "keep",
+"words": "Even if theoretically \"better\" is hard to define in some scenarios, because people want different things, the whole purpose of having a discussion is to identify which needs are more valid, and which arguments that these needs are more valid."
+},
+"35929.57": {
+"filed": "2026-12-24",
+"key": "saying-better-subjective-just-way",
+"parts": {
+"b1": "there-nothing-say-after-saying",
+"b2": "arguments-assume-we-can-talk"
+},
+"second_reader": true,
+"under": "35929.39",
+"verdict": "rewrite",
+"words": "There is nothing to say after saying \"better is subjective\" except go to war and start saying what you want is \"better.\" Arguments assume we can talk to each other and work out a path forward. Saying better is subjective, is just a way to stop talking."
+},
+"35929.59": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "new-york-times-sometimes-points",
+"note": "Agreed, and not put back to keep: the only change to the words is \"point\" to \"points\", but a keep leaves the address empty and this claim rests on the video the author linked.",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The New York Times sometimes point out liberal hypocrisy on housing, taxing the rich, homelessness, and education equality."
+},
+"35929.61": {
+"dropped": "\"and so it is better\" (restates the debate's own thesis, that the New York Times is better than Fox News, which already has its page above this row; filing it again beneath a claim that answers the thesis would make the thesis a reason about itself)",
+"filed": "2026-12-24",
+"key": "new-york-times-more-fair",
+"note": "",
+"parts": {
+"s1": "whether-new-york-times-fox"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "It is valid to know which is better, and The New York Times is more fair to Republicans than Fox is to Liberals, and so it is better."
+},
+"35929.65": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "fox-sometimes-gives-air-time",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Fox sometimes gives air time to liberals."
+},
+"35929.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "we-give-opinions-better-hearing",
+"note": "",
+"parts": {
+"s1": "tv-focuses-all-fake-things"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We give opinions a better hearing with the written word. At the same time, TV focuses on all fake things conservatives should hate from Hollywood like botox, make-up, boob implants and cleavage, style, and personality emotionalism, anger."
+},
+"35929.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "having-pros-cons-together-fox",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Having pros/cons together on Fox News is better than only hearing one side from the New York Times, or having both sides but keeping them unlinked and separate."
+},
+"60142.11": {
+"dropped": "\"Promoting Balanced Perspectives:\" (a headline in front of the claim); \"Linkage Score: 80% (directly relevant to belief) Evidence Strength Score: 75% (supported by examples of political decision-making processes)\" (the author's score labels for the claim, not part of what it argues)",
+"filed": "2026-12-24",
+"key": "requiring-politicians-weigh-up-opposing",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Promoting Balanced Perspectives: \"Requiring politicians to weigh up opposing evidence allows them to feel the heft and significance of contrasting views.\" Linkage Score: 80% (directly relevant to belief) Evidence Strength Score: 75% (supported by examples of political decision-making processes)"
+},
+"60142.13": {
+"dropped": "\"Unfortunately,\" (a flourish in front of the last claim; it argues nothing)",
+"filed": "2026-12-24",
+"key": "ranking-other-side-s-arguments",
+"note": "",
+"parts": {
+"b1": "lady-justice-blinds-her-bias",
+"b2": "process-giving-devil-his-due",
+"s1": "we-usually-make-informal-subconscious"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The process of \"giving the devil his due\" takes you out of propaganda, \"our side is great,\" and \"their side is evil\" mode. Ranking the other side's arguments will force our politicians to briefly enact the role of lady justice. She blinds her bias with a handkerchief covering her eyes. She uses a scale to weigh the supporting and opposing evidence. Unfortunately, we usually make informal subconscious decisions unrelated to the supporting or opposing evidence."
+},
+"60142.15": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "we-usually-make-decisions-information",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "We usually make decisions in information bubbles, only listening to people who agree with us."
+},
+"60142.17": {
+"dropped": "\"Dismantling Echo Chambers:\" (a headline in front of the claim); \"[Linkage Score: 85% (high relevance to the belief) Evidence Strength Score: 80% (well-supported by examples of current political echo chambers)]\" (the author's score labels for the claim, not part of what it argues)",
+"filed": "2026-12-24",
+"key": "expecting-politicians-rank-top-10",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Dismantling Echo Chambers: This method could help dismantle the echo chambers and information bubbles that often prevent politicians from considering differing perspectives [Linkage Score: 85% (high relevance to the belief) Evidence Strength Score: 80% (well-supported by examples of current political echo chambers)]"
+},
+"60142.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "politicians-expected-clearly-articulate-rank",
+"note": "Second because: the practice the author means is to articulate and rank, and the first editor's sentence said only ranking, so \"articulating and\" is put back. Nothing else changed.",
+"parts": {
+"b1": "when-politicians-articulate-rank-top",
+"b2": "practice-politicians-articulating-ranking-top"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Politicians should be expected to clearly articulate and rank the top 10 pros and cons influencing each of their voting decisions. This transparency demonstrates their interaction with the issue at hand, free from partisan bias, and how the available evidence has influenced their decisions. This practice could be encouraged by establishing a political party that endorses candidates committed to such an approach."
+},
+"60142.5": {
+"dropped": "\"Evidence-Based Decisions:\" (a headline in front of the claim); \"Linkage Score: 92% (directly supports the main belief) Evidence Strength Score: 90% (fundamental principle of evidence-based decision making)\" (the author's score labels for the claim, not part of what it argues)",
+"filed": "2026-12-24",
+"key": "conclusions-we-reach-grounded-guided",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Evidence-Based Decisions: \"The conclusions we reach should be grounded in and guided by the evidence available.\" Linkage Score: 92% (directly supports the main belief) Evidence Strength Score: 90% (fundamental principle of evidence-based decision making)"
+},
+"60142.7": {
+"dropped": "\"Methodology Transparency:\" (a headline in front of the claim); \"Linkage: 90% Evidence Strength Score: 85%\" (the author's score labels for the claim, not part of what it argues)",
+"filed": "2026-12-24",
+"key": "same-principles-lead-teachers-ask",
+"note": "",
+"parts": {
+"b1": "mathematics-students-must-demonstrate-understanding",
+"b2": "when-students-show-work-mathematics"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Methodology Transparency: \"The logic behind this is similar to why teachers ask students to 'show their work' in mathematics. It's not enough to arrive at the 'correct' answer; students must demonstrate their understanding of the problem-solving process. Teachers can then confirm that the correct methodology has been used, rather than unreliable shortcuts or simple regurgitation of the correct answer. The same principles should apply to politicians.\" Linkage: 90% Evidence Strength Score: 85%"
+},
+"60142.9": {
+"dropped": "\"Reducing Information Bubbles:\" (a headline in front of the claim); \"Linkage Score: 78% (relevant, with emphasis on information accessibility) Evidence Strength Score: 70% (needs more empirical evidence to support the claim)\" (the author's score labels for the claim, not part of what it argues)",
+"filed": "2026-12-24",
+"key": "requiring-politicians-read-top-opposing",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Reducing Information Bubbles: \"Requiring politicians to read the top opposing arguments would significantly damage the echo chambers and information bubbles that prevent them from seeing opposing evidence.\" Linkage Score: 78% (relevant, with emphasis on information accessibility) Evidence Strength Score: 70% (needs more empirical evidence to support the claim)"
+},
+"67365.11": {
+"dropped": "\"Afghanistan:\" (a headline; folded into the sentences)",
+"filed": "2026-12-24",
+"key": "united-states-support-mujahideen-afghanistan",
+"note": "",
+"parts": {
+"b1": "united-states-justified-its-support",
+"s1": "instead-partnering-groups-like-taliban"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Afghanistan: The U.S. justified its support for the Mujahideen as a short-term strategy to defeat the Soviets. However, this decision fueled a destructive cycle where Russia now justifies supporting our enemies in retaliation. Instead of partnering with groups like the Taliban, we should have adhered to our principles, opposing Russia’s involvement by strengthening our stance with economic measures—such as increased tariffs—based on their abuse of neighboring countries."
+},
+"67365.13": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "attempts-united-states-counter-evil",
+"note": "",
+"parts": {
+"b1": "when-united-states-tries-counter"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Trying to counter evil by partnering with “our own bad guys” has consistently backfired. It undermines our values, erodes global trust, and perpetuates instability."
+},
+"67365.15": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "united-states-sent-mixed-signals",
+"note": "",
+"parts": {
+"b1": "united-states-aligning-those-who"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Attempting to outmaneuver our adversaries by aligning with those who didn't share our values sent mixed signals. It suggested that we're indifferent to the principles we claim to uphold, and that our only real concern was ensuring our victory and their defeat."
+},
+"67365.19": {
+"dropped": "\"Iraq: The Perils of Strategic (instead of shared value) Alliances\" (a headline; Iraq is named in the sentences and its point is the core)",
+"filed": "2026-12-24",
+"key": "united-states-support-saddam-hussein",
+"note": "",
+"parts": {
+"b1": "empowering-saddam-hussein-brutal-dictator",
+"s1": "failure-united-states-support-saddam"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Iraq: The Perils of Strategic (instead of shared value) Alliances U.S. support for Saddam Hussein during the Iran-Iraq War exemplifies the dangers of prioritizing short-term geopolitical goals over shared values. By empowering a brutal dictator, the U.S. enabled human rights abuses and set the stage for future conflicts, including the Gulf War. This failure highlights the risks of transactional diplomacy and underscores the need for alliances rooted in democratic principles and mutual respect."
+},
+"67365.21": {
+"dropped": "\"Vietnam: The Perils of Quid Pro Quo Diplomacy\" (a headline; Vietnam is named in the sentences). \"This failure highlights how\" (points back at the core, which already says the support illustrates the danger; the claim after it is filed as a sibling)",
+"filed": "2026-12-24",
+"key": "united-states-support-corrupt-south",
+"note": "",
+"parts": {
+"b1": "propping-up-kleptocratic-regimes-south",
+"s1": "quid-pro-quo-deals-erode"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Vietnam: The Perils of Quid Pro Quo Diplomacy U.S. support for corrupt South Vietnamese leaders like Ngo Dinh Diem and Nguyen Van Thieu during the Vietnam War illustrates the dangers of transactional alliances. Propping up kleptocratic regimes to counter communism undermined U.S. objectives as these leaders siphoned aid, lost popular support, and hastened a communist victory. This failure highlights how quid pro quo deals erode principled foreign policy and long-term stability."
+},
+"67365.23": {
+"dropped": "\"The Perils of Expediency: South America\" (a headline; South America is folded into the sentences)",
+"filed": "2026-12-24",
+"key": "short-sighted-united-states-alliances",
+"note": "",
+"parts": {
+"b1": "during-cold-war-united-states",
+"s1": "true-security-stability-arise-principled"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "The Perils of Expediency: South America During the Cold War, U.S. support for dictators like Pinochet sacrificed democratic principles for anti-communist strategy, enabling horrific human rights abuses. These short-sighted alliances fueled regional instability, deepened inequality, and eroded U.S. credibility. True security and stability arise from principled engagement rooted in shared values, not expedient compromises with oppressive regimes."
+},
+"67365.25": {
+"dropped": "\"Saudi Arabia: The Cost of Compromise\" (a headline; Saudi Arabia is named in the sentences)",
+"filed": "2026-12-24",
+"key": "united-states-reliance-saudi-arabia",
+"note": "",
+"parts": {
+"b1": "overlooking-systemic-oppression-saudi-arabia",
+"s1": "true-stability-arises-principled-alliances",
+"s2": "trade-policy-must-reward-democratic"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Saudi Arabia: The Cost of Compromise The U.S.'s reliance on Saudi Arabia shows the dangers of prioritizing economic interests over human rights. Overlooking systemic oppression, including Jamal Khashoggi's murder and women's rights suppression, emboldens authoritarianism and erodes U.S. credibility. True stability arises from principled alliances with democracies, not deals with repressive regimes. Trade policy must reward democratic governance, not excuse oppression."
+},
+"67365.27": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "trading-authoritarian-regimes-legitimizes-oppressive",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Trading with authoritarian regimes legitimizes their oppressive practices and signals tolerance for human rights abuses, weakening the moral foundation of democracies."
+},
+"67365.29": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "trade-restrictions-economic-isolation-can",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Trade restrictions and economic isolation can serve as powerful tools to pressure authoritarian regimes into reform."
+},
+"67365.3": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "import-tariffs-determined-transparent-formula",
+"note": "",
+"parts": {
+"b1": "tariff-formula-based-freedom-corruption",
+"b2": "tariff-formula-based-freedom-corruption-2",
+"b3": "tariff-formula-based-freedom-corruption-3"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Import tariffs should be determined by a transparent formula based on objective scores from reputable indices, such as Freedom House’s Freedom in the World report and Transparency International’s Corruption Perceptions Index. This system replaces politically motivated trade deals with a values-based approach that rewards nations fostering democratic governance, free expression, and rule of law, while penalizing authoritarian regimes that undermine human rights and global stability."
+},
+"67365.31": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "collaborative-trade-between-democracies-creates",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Collaborative trade between democracies creates strong economic networks that reduce reliance on authoritarian states, fostering collective resilience."
+},
+"67365.33": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "economic-engagement-authoritarian-regimes-often",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Economic engagement with authoritarian regimes often empowers and sustains their leadership, allowing them to further entrench their power and fund oppressive practices."
+},
+"67365.35": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "authoritarian-regimes-often-contribute-global",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Authoritarian regimes often contribute to global instability, whether through regional conflicts, corruption, or undermining democratic institutions in other countries."
+},
+"67365.37": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "authoritarian-states-often-pose-significant",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Authoritarian states often pose significant economic risks, including sudden policy changes, trade manipulation, and coercive practices like energy blackmail."
+},
+"67365.39": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "refusing-trade-oppressive-regimes-democracies",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "By refusing to trade with oppressive regimes, democracies can lead by example, showcasing the advantages of a values-driven global order."
+},
+"67365.41": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "historical-alliances-authoritarian-regimes-such",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "keep",
+"words": "Historical alliances with authoritarian regimes, such as U.S. support for dictators during the Cold War, have often backfired, leading to long-term instability and damaged credibility."
+},
+"67365.43": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "trade-offers-short-term-benefits",
+"note": "",
+"parts": {
+"s1": "principled-trade-policy-limit-adversaries",
+"s2": "aligning-trade-values-safeguards-prosperity"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Trade offers short-term benefits, but empowering regimes that oppose democracy threatens long-term prosperity and security. A principled trade policy should: Limit adversaries’ leverage: Prevent economic gains from being used against justice and freedom. Strengthen alliances: Partner with nations upholding democracy and human rights. Promote stability: Reduce future conflict risks by encouraging ethical governance. By aligning trade with values, we safeguard prosperity and global stability."
+},
+"67365.5": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "trade-policy-must-guided-transparent",
+"note": "",
+"parts": {
+"b1": "linking-tariffs-measurable-criteria-like",
+"b2": "principled-approach-trade-policy-guided"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Trade policy must be guided by transparent, objective formulas rooted in core values—not personal whims, flattery, or special interests. Linking tariffs to measurable criteria like democracy, human rights, and the rule of law ensures fairness, reduces corruption, and holds nations accountable. This principled approach advances global stability, strengthens alliances, and prioritizes long-term national interests over short-term political favors."
+},
+"67365.7": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "united-states-trade-those-who",
+"note": "",
+"parts": {
+"s1": "democracies-stand-together"
+},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "We Should Not Trade with Those Who Undermine Democracy and Democracies should stand together."
+},
+"67365.9": {
+"dropped": "",
+"filed": "2026-12-24",
+"key": "engaging-authoritarian-leaders-through-deals",
+"note": "",
+"parts": {},
+"second_reader": true,
+"verdict": "rewrite",
+"words": "Engaging with authoritarian leaders through deals or reciprocal arrangements, rather than prioritizing partnerships with those who share our values, inevitably backfires."
+}
+}

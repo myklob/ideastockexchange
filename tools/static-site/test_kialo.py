@@ -560,11 +560,11 @@ class Filing(unittest.TestCase):
     def put(self, folder, name, value):
         with open(os.path.join(self.dir, folder, name), 'w', encoding='utf-8') as fh: json.dump(value, fh)
 
-    def run_apply(self, *flags):
+    def run_apply(self, *flags, only=()):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             A.main(list(flags) + [os.path.join(self.dir, 'decisions'), os.path.join(self.dir, 'batches'),
-                                   '--content', self.content, '--date', '2026-12-24', '--login', 'somebody'])
+                                   '--content', self.content, '--date', '2026-12-24', '--login', 'somebody'] + list(only))
         return out.getvalue()
 
     def own_chains(self):
@@ -752,6 +752,10 @@ class TestTheRepliesAreFiledUnderRestatements(Filing):
         self.assertNotIn('cannot be read', kept)
         self.assertTrue(json.loads(kept)['900.5']['hold'])
         self.assert_none_of_their_words()
+        # read again on a later day, what is already recorded is left as it is
+        with contextlib.redirect_stdout(io.StringIO()):
+            A.main(['--restated', os.path.join(self.dir, 'decisions'), os.path.join(self.dir, 'batches'), '--date', '2026-12-25'])
+        with open(B.RESTATED, encoding='utf-8') as fh: self.assertEqual(fh.read(), kept)
 
     def test_a_restatement_is_filed_only_with_a_reply_of_the_persons_under_it(self):
         self.own_chains(); self.run_apply(); self.restate(*ALL_FOUR)
@@ -808,8 +812,9 @@ class TestTheRepliesAreFiledUnderRestatements(Filing):
     def test_a_run_for_another_debate_leaves_this_one_alone(self):
         self.own_chains()
         before = self.kept_files()
-        self.run_apply('901')
+        self.assertEqual(self.run_apply(only=['901']).strip(), 'nothing to file')
         self.assertEqual(self.kept_files(), before)
+        self.assertIn('900 filed: 3 claims', self.run_apply(only=['901', '900']))
 
     def test_a_reply_edited_against_an_earlier_restatement_waits_once_the_claim_is_restated_again(self):
         self.own_chains(); self.run_apply(); self.restate(*ALL_FOUR); self.replies()
@@ -964,6 +969,19 @@ class TestAClaimHeldForAPersonToCheck(Filing):
         before = self.kept_files()
         self.assertNotIn('filed', self.run_apply())
         self.assertEqual(self.kept_files(), before)
+
+    def test_a_claim_let_through_is_filed_in_its_second_place_too(self):
+        self.debate = read(raw(places=PLACES + [('900.9', '900.2', -1)]))
+        self.write_debate()
+        first = {c['id']: c['parent'] for c in self.debate['claims']}['900.9']
+        self.assertEqual({first} | {a['parent'] for a in self.debate['also'] if a['id'] == '900.9'}, {'900.1', '900.2'})
+        self.hold('900.9'); self.own_chains()
+        self.assertIn('0 second places', self.run_apply())
+        self.hold(); self.own_chains()
+        self.assertIn('1 second places', self.run_apply())
+        by = self.by_words()
+        self.assertEqual(self.sides(by[MINE['900.1']], by[MINE['900.9']]), ['disagree'])
+        self.assertEqual(self.sides(by[MINE['900.2']], by[MINE['900.9']]), ['disagree'])
 
     def test_a_claim_let_through_waits_when_the_claim_it_answers_was_dropped(self):
         self.hold('900.9'); self.own_chains(); self.run_apply()
