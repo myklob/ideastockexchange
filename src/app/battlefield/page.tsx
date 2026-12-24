@@ -243,10 +243,13 @@ export default async function BattlefieldPage() {
           Each topic is an arena. Beliefs from the same topic with opposite
           stances fight head-to-head &mdash; e.g. &ldquo;Trump is a genius&rdquo;
           vs &ldquo;Trump is a moron.&rdquo; Stats come from the argument
-          ledger: strength is the belief&apos;s score, speed counts the people
-          voting on its reasons (today and all-time), and defense grows with
-          every person who has reconsidered and changed their level of
-          support. The higher overall power wins the round. The same
+          ledger: strength is the belief&apos;s score, attack follows its
+          verification score (how well its evidence checks out), and defense
+          grows with every person who has reconsidered and changed their
+          level of support. The higher overall power wins the round. Speed
+          counts the people voting on a belief&apos;s reasons (today and
+          all-time); it is shown and is not part of power, and neither is how
+          boldly a belief is worded. The same
           numbers feed{' '}
           <Link href="/api/battlefield/units" className="underline">
             /api/battlefield/units
