@@ -987,6 +987,20 @@ through Kialo's public API, and the run that rewords each argument into a single
 by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
 which holds other people's.
 
+### The goals (`goals.py`, `goals.html`)
+
+The owner, December 2026, set out nine goals, "These efforts could be developed independently but eventually work together as
+parts of the larger Collaborative Reasoning Tech project", and gave a channel of that community's Discord to integrate with:
+automated conflict resolution, automated cost-benefit analysis, evidence-based voting (a party whose votes follow the two), a
+game whose character's abilities follow belief scores, betting on Scores through Kalshi and Polymarket, a PageRank-style score
+for arguments, grouping arguments that say the same thing, truth in two parts, and linkage. `goals.html` gives each in the
+owner's words with whether it is built (Yes, In part, No), what is and is not, the headings to open, the files a program reads
+to use that part alone, the code, where it is argued, which parts it depends on, and what is left: the lines of `tasks.csv`
+whose `goal` column names it. So a goal's work is planned in `tasks.csv` and nowhere else, and a session that builds a piece of
+a goal deletes its task and corrects that goal's `built` and `standing` in `goals.py`. A goal is described and never praised on
+that page; the case for one is argued as beliefs. The Discord channel opens only for a signed-in member, so nothing in it has
+been read, and no page may say what it holds.
+
 ## Remaining development tasks
 
 `tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`
@@ -995,8 +1009,9 @@ can always work on stuff"). A session with nothing else asked of it takes the fi
 that needs a reader run is started only when the owner says he has tokens to spend, and one that needs the owner's answer
 is asked in plain words. A session that finishes a task deletes its line, one that starts a task sets `state` to `started`
 and rewrites `start` so the next session can pick it up, and one that finds new work adds a line where it belongs in the
-order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `start` is for the session and
-is not shown on the page. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `goal` holds the keys of the goals the
+task serves (`goals.KEYS`), or nothing; `start` is for the session and is not shown on the page. The file has Windows line
+endings; keep them. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
 `test_tasks.py` holds the file and the page to this.
 
 ## Conventions

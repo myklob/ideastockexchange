@@ -79,6 +79,8 @@ Other attempts to map and score arguments, the book and talks this project took 
 
 If you build another tool for mapping arguments, start at [For builders of argument tools](https://myklob.github.io/ideastockexchange/beliefs/builders.html): the questions the Collaborative Reasoning Tech community asks of every tool, answered for this site, that community's terms beside this site's names for them, and every file a program can read.
 
+What the project is being built to do is on one page, a part at a time: [Goals](https://myklob.github.io/ideastockexchange/beliefs/goals.html) says for each goal whether it is built, where it is on the site, the files a program reads to use that part alone, the code that holds its rule and what is left to build.
+
 ## The Code
 
 The published site is built by `tools/static-site/` (Python, no server); see its README. The rest of this repository is a [Next.js](https://nextjs.org) application, not published:
