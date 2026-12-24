@@ -128,7 +128,8 @@ Scores when filed: one scored page +1.08; strength in proportion to evidence -0.
 should tie positions to evidence -0.85; a new party can win seats -0.75; paid for by advertising -1.15. Five are below
 zero. Nearly every reason on them is unargued, so each counts a quarter of a point and the side with more reasons leads
 by count; the new-party belief has five sourced findings for it and four against, which weigh 3.61 each, and it trails
-because eight reasons are listed against it and five for it. Nobody but this session has read any of it.
+because eight reasons are listed against it and five for it. These are the numbers on the day of filing; the second
+review below moved all six.
 
 Nine of the entries first filed restated a claim the site already had a page for (six reasons from "Public policy should
 be driven by data", two Gallup findings and the 2024 presidential vote share), because the outlines were filed directly
@@ -158,10 +159,8 @@ figures, the Nature comparison, and "won re-election" for the two independent se
 were read off the NCSL table by the reader and again by this session). That is one pass, not the three-stage run in
 `factcheck/`, so none of them is in `factcheck/judged.json`. The rows carry their source's address and no `checked` date,
 because `factcheck/batches.py` skips a row that has one: the next fact-check wave hands them out like any row nobody has
-judged. The three findings that reuse a page already fact-checked carry that page's date. The
-replication finding is filed against two beliefs with one objection on each linkage page (it is a reason to weigh a
-finding by its replications, which is what both beliefs ask for), so it counts half there. The reasons are unargued and nobody but this
-session has read them: that is the last line of `tasks.csv`.
+judged. The three findings that reuse a page already fact-checked carry that page's date. Nearly all the reasons are
+still unargued: that is the last line of `tasks.csv`.
 
 **The review that did not report.** After the pull request opened, ten reviewers were started (four on the code and the
 written record, six second readers on the new pages, each followed by a checker told to refute it). All ten were stopped
@@ -171,7 +170,35 @@ box (a space after `adsense`, a file saved by a spreadsheet, a short line); a sp
 1400-pixel screen; Google's label rule; the ties at the cut, the 0.497, and a home page that was identical with its new
 filter taken out; the nine restated entries; and the two wrong file names above. All of that is fixed, each with a test
 that fails when the fix is undone (40 of 40 deliberate breakages of `ads.py` are now caught). What the six second readers
-concluded about the pages is lost, so the last line of `tasks.csv` stands as written.
+concluded about the pages was lost, and the review was run again.
+
+**The second review, and what it changed (2026-12-24, a pull request of its own).** Ten readers, all finished: 60 faults
+confirmed, 17 in the code and 43 in the six beliefs. The first pull request had been merged and published by then, so
+entries that were live for a day were reworded, merged or taken off the list they stood on. They were this session's own
+drafts, nothing anybody else argued was removed, and every row older than the first pull request is unchanged but two
+compound reasons split by `atomic/apply.py` (each keeps its page and key). Every finding taken off one of the six is
+listed on the page it bears on. Four pages are gone, each a draft with nothing argued on it whose point another page
+already made. What moved:
+
+| Belief | Filed | Now | Why |
+|---|---|---|---|
+| A contested question is argued better on one scored page | +1.08 | +0.45 | his concession that earlier pro and con sites did not last was missing and is now a reason to disagree (-0.46); the Nature count of errors in Wikipedia moved to the page of the objection it answers (-0.42) |
+| The strength of a conclusion follows the strength of the evidence | -0.38 | +0.83 | the replication study was filed on the wrong side (his own page lists it as support), which alone is 0.77; two reasons to agree were added |
+| The front page lists only arguments that are ahead | -0.25 | -0.75 | one reason to agree only answered an objection, so it moved under that objection, and a reason to disagree was added: the rule leaves every new argument off the front page until somebody files a reason for it |
+| A party ties each position to the evidence | -0.85 | -0.22 | the replication study again (0.77), and three of his five reasons to agree that had been left out; against it, one of his objections and his finding that measuring a failed policy does not get it corrected (-0.90) |
+| A new party that promises to can win seats | -0.75 | -0.38 | the Forward Party's results are now on both sides, and findings about presidents and about incumbents say on their linkage pages that they are about something else |
+| The site is paid for by advertising | -1.15 | -1.28 | two reasons moved under the reasons they support, and one was added on each side |
+
+In the code: the build that publishes is the only one that carries advertising, so a sponsor's words cannot fail the
+site's own wording tests; `ads.txt` and Google's tags go to the top of the published folder; the privacy page promises
+only what the build can hold once Google's script runs; a file saved by Excel in its other formats is read. On the home
+page: the line at the foot says which rule covers claims and which covers beliefs, and Best books, studies and reports
+no longer ranks by the side of a belief a work is filed on (it listed a sound study at -0.35). Its next yardstick
+numbered three works 1, 1, 1, so the card now numbers works only when something separates them and lists them by title
+until then.
+
+Two fixers were each cut off twice by a usage limit after most of their edits, so the end of that work was finished and
+read through by hand.
 
 **Learned.** The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
 keys up after filing. It stamps `added_by: anonymous`; a session's own rows carry no author, so strip the stamp.

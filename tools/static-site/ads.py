@@ -2,10 +2,11 @@
 and "having add sense or other advertising on the side of the page").
 
 An advertiser buys space beside a page and nothing else. No scorer imports this module or reads its file
-(test_ads.py), an ad is never inside a table or between two reasons, and every ad is under a label that says it is
-advertising: Advertisements over a unit of Google's, the word Google's rules allow there, and Advertisement over a
-sponsor's line. The label is plain words. The way to the page that explains the advertising is a line at the foot of
-the page, away from the advertisement, because Google's rules warn against a site's own links beside its ads.
+(test_ads.py), an advertisement this module places is never inside a table or between two reasons, and each one is
+under a label that says it is advertising: Advertisements over a unit of Google's, the word Google's rules allow
+there, and Advertisement over a sponsor's line. The label is plain words. The way to the page that explains the
+advertising is a line at the foot of the page, away from the advertisement, because Google's rules warn against a
+site's own links beside its ads.
 
 What runs is `ads.csv` beside this module, one line per thing to run, and nothing is shown while it holds no line:
 
@@ -13,18 +14,27 @@ What runs is `ads.csv` beside this module, one line per thing to run, and nothin
     adsense   ca-pub-0000000000000000 (optional)   the owner's Google AdSense publisher id, and one ad unit's id
     sponsor                                        an advertiser's own words, where they lead, and who paid
 
-With the publisher id alone every page loads Google's script, which is what Google checks before it approves a site,
-and which lets the account's own settings place ads at the sides of the page (Auto ads, the side rail format). With
-a unit's id as well, every page carries that one unit: beside the page where the screen has room for it without
+With the publisher id alone every page loads Google's script, which is what Google checks before it approves a site.
+With a unit's id as well, every page carries that one unit: beside the page where the screen has room for it without
 narrowing the page (1400 pixels and up, so the two sides of an argument still sit next to each other), and at the foot
 of the page below that. A sponsor line is an advertiser dealt with directly, for a site no network has approved yet:
 plain words and one link, marked as paid for. Sponsors take turns by page, so one build is the same every time.
 
+Google's script is also its Auto ads code, with or without a unit's id. With Auto ads turned on in the AdSense
+account, Google places advertisements where the account's settings allow, inside a page's content included, and no
+build can hold that to one advertisement beside the page. So the owner leaves only the side rail format on there, and
+the privacy page says who places what for as long as a publisher id is filed (render_site.ad_notes).
+
 The build writes every page first and `place` adds the advertising afterwards, to every page alike, so with no line
-in the file the site is byte for byte what it was. `ads.txt`, the file an ad network reads to see who may sell a
-site's space, is written with the site; a network reads it at the top of a domain, so it counts only once the site
-is served from a domain of its own."""
-import csv, html, os, re, zlib
+in the file the site is byte for byte what it was. Only the build that publishes does it (render_site.build's
+`advertise`): a test build carries no advertisement, so the site's tests never read a sponsor's words as the site's.
+
+`ads.txt`, the file an ad network reads to see who may sell a site's space, is read at the top of a web address and
+nowhere else. `place` writes it beside the pages, and the pages are published in a folder (beliefs/) under a top page
+that is not one of them. So the publish workflow also runs `python3 ads.py top <the published folder>`, which writes
+ads.txt there and adds Google's two tags to the head of the top page (`top`). While the site is itself a folder of
+somebody else's address neither copy is read; on an address of its own the top one is."""
+import csv, html, io, os, re, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'ads.csv')
@@ -38,6 +48,9 @@ PRIVACY = 'Privacy and advertising'
 CLIENT = re.compile(r'^ca-pub-\d{16}$')
 SLOT = re.compile(r'^\d{6,12}$')
 TEXT_MAX = 140
+BY_MAX = 80
+# what a spreadsheet may put between two cells: a comma, or the semicolon or tab it writes where a comma is the decimal mark
+SEPS = (',', ';', '\t')
 # Google's own line for a publisher's ads.txt; the last field is Google's certification id, the same for everyone.
 GOOGLE_TXT = 'google.com, {pub}, DIRECT, f08c47fec0942fa0'
 SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
@@ -79,21 +92,57 @@ def fault(row):
     text, link, by = ((row.get(k) or '').strip() for k in ('text', 'link', 'by'))
     if not text or not by: return 'a sponsor line needs its words and who paid for it'
     if len(text) > TEXT_MAX: return f'a sponsor line runs to {TEXT_MAX} characters at most'
+    if len(by) > BY_MAX: return f'who paid for a sponsor line runs to {BY_MAX} characters at most'
+    if '\n' in by or '\r' in by: return 'who paid for a sponsor line is one line, with no line break in the cell'
     if not re.match(r'^https://[^\s"<>]+$', link): return 'a sponsor link is an https address'
     return ''
 
 
+def text_of(path):
+    """The file as text. A spreadsheet's "CSV UTF-8" save is UTF-8 with a mark in front of the first cell. Its plain
+    "CSV" save on Windows is Windows-1252, so bytes that are not UTF-8 are read as that: a sponsor called Café is
+    not a reason to stop a publish. Bytes that are neither stop the build with what to do about it, and so does a
+    "Unicode Text" save, which is two bytes to a letter and known by the empty byte in each plain one."""
+    with open(path, 'rb') as fh: raw = fh.read()
+    if b'\x00' in raw:
+        raise ValueError('ads.csv was saved as Unicode text (UTF-16), which is not read: save it as "CSV UTF-8"')
+    try: return raw.decode('utf-8-sig')
+    except UnicodeDecodeError: pass
+    try: return raw.decode('cp1252')
+    except UnicodeDecodeError:
+        raise ValueError('ads.csv is neither UTF-8 nor Windows-1252 text: save it as "CSV UTF-8"') from None
+
+
+def cells_of(text):
+    """Every line of the file that holds anything, as (its number, its cells). The separator is the one the first
+    such line uses (SEPS). Spaces around a cell are dropped, and so are the empty cells a spreadsheet writes past the
+    last column once anything to the right of it has been touched. Only those: a line cut short stays short, and a
+    seventh cell with words in it stays, so both still stop the build."""
+    first = next((ln for ln in text.splitlines() if ln.strip()), '')
+    sep = max(SEPS, key=first.count)
+    out = []
+    for i, cells in enumerate(csv.reader(io.StringIO(text, newline=''), delimiter=sep), 1):
+        cells = [x.strip() for x in cells]
+        while len(cells) > len(COLS) and not cells[-1]: cells.pop()
+        if any(cells): out.append((i, cells))
+    return out
+
+
 def read(path=None):
     """The advertising to run: {'client', 'slot', 'sponsors'}, each empty when the file has no line for it. A line that
-    cannot run stops the build, because a wrong publisher id pays somebody else or nobody. The file is read as a
-    spreadsheet saves it: a mark in front of the first column's name, spaces around a cell and a capital letter in the
-    kind are all taken as meant, and a blank line is no line."""
+    cannot run stops the build, because a wrong publisher id pays somebody else or nobody.
+
+    The owner edits the file in a spreadsheet, so it is read as one saves it. Accepted: UTF-8, with or without the
+    mark a "CSV UTF-8" save puts in front of the first column's name, and Windows-1252 when the bytes are not UTF-8
+    (text_of); cells separated by commas, semicolons or tabs, whichever the first line uses; spaces around a cell; a
+    capital letter in the kind; empty cells past the sixth column; and blank lines, which are no line. Not accepted,
+    each stopping the build with a message that names ads.csv and, where one line is at fault, the line: other
+    column names or another order, a line with fewer than six cells or with words in a seventh, a file saved as
+    Unicode text (UTF-16), bytes that are no letter in either reading, and a line fault() finds a fault in."""
     path = path or FILE
     out = {'client': '', 'slot': '', 'sponsors': []}
     if not os.path.exists(path): return out
-    with open(path, newline='', encoding='utf-8-sig') as fh:
-        lines = [(i, [x.strip() for x in cells]) for i, cells in enumerate(csv.reader(fh), 1)]
-    lines = [(i, cells) for i, cells in lines if any(cells)]
+    lines = cells_of(text_of(path))
     if not lines: return out
     if tuple(lines[0][1]) != COLS: raise ValueError(f'ads.csv has columns {tuple(lines[0][1])}, not {COLS}')
     for i, cells in lines[1:]:
@@ -131,19 +180,19 @@ def head(cfg):
 
 def unit(cfg, name, up=''):
     """The one advertisement a page carries, under its label: the AdSense unit when there is one, else the sponsor
-    whose turn it is on this page. '' when nothing is to be drawn."""
+    whose turn it is on this page. '' when nothing is to be drawn. The label a screen reader speaks is the one shown."""
     if not shows(cfg): return ''
     if cfg['client'] and cfg['slot']:
-        label = f'<p class="adl">{GOOGLE_LABEL}</p>'
+        says = GOOGLE_LABEL
         body = (f'<ins class="adsbygoogle" style="display:block" data-ad-client="{cfg["client"]}" data-ad-slot="{cfg["slot"]}" '
                 'data-ad-format="auto" data-full-width-responsive="true"></ins>'
                 '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>')
     else:
-        label = f'<p class="adl">{LABEL}</p>'
+        says = LABEL
         s = cfg['sponsors'][zlib.crc32(name.encode('utf-8')) % len(cfg['sponsors'])]
         body = (f'<a class="sp" href="{html.escape(s["link"], quote=True)}" rel="sponsored nofollow noopener">{html.escape(s["text"])}'
                 f'<small>Paid for by {html.escape(s["by"])}</small></a>')
-    return f'<aside class="ad" aria-label="{LABEL}">{label}{body}</aside>'
+    return f'<aside class="ad" aria-label="{says}"><p class="adl">{says}</p>{body}</aside>'
 
 
 def foot(up=''):
@@ -188,3 +237,27 @@ def place(outdir, cfg):
 def ads_txt(cfg):
     """The lines of ads.txt: who may sell this site's advertising space. '' when no network is named."""
     return GOOGLE_TXT.format(pub=cfg['client'][3:]) + '\n' if cfg['client'] else ''
+
+
+def top(folder, cfg):
+    """What the top of the site's address needs when the pages are published in a folder beneath it: ads.txt, which
+    a network reads only there, and Google's two tags in the head of the page that stands there. That page is not one
+    of the built pages and carries its own styles, so it gains no advertisement and no line at its foot. Nothing is
+    written while no publisher id is filed. Returns the names of the files written."""
+    txt = ads_txt(cfg)
+    if not txt: return []
+    with open(os.path.join(folder, 'ads.txt'), 'w', encoding='utf-8') as fh: fh.write(txt)
+    done = ['ads.txt']
+    path = os.path.join(folder, 'index.html')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fh: page = fh.read()
+        if SCRIPT not in page and '</head>' in page:
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(page.replace('</head>', head(cfg) + '</head>', 1))
+            done.append('index.html')
+    return done
+
+
+if __name__ == '__main__':
+    # the publish workflow runs this on the folder it publishes, after the top page has been copied into it
+    if len(sys.argv) != 3 or sys.argv[1] != 'top': sys.exit('usage: python3 ads.py top <the folder the site is published from>')
+    print('advertising at the top of the site:', ', '.join(top(sys.argv[2], read())) or 'nothing to add, no publisher id is filed')

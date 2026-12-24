@@ -1,6 +1,6 @@
 """Advertising beside the page (ads.py): what runs is one file, nothing is shown while that file is empty, a page
 carries one advertisement after its content and never inside it, and no score reads any of it."""
-import ast, csv, glob, os, re, shutil, subprocess, sys, tempfile, unittest
+import ast, csv, glob, inspect, os, re, shutil, subprocess, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -9,9 +9,13 @@ import ads as ADS
 CLIENT = 'ca-pub-1234567890123456'
 ADSENSE = {'client': CLIENT, 'slot': '1234567890', 'sponsors': []}
 VERIFY = {'client': CLIENT, 'slot': '', 'sponsors': []}
+# the second sponsor's three cells each hold what a page must never take as its own markup
 SPONSOR = {'client': '', 'slot': '', 'sponsors': [{'text': 'Debate night at the library, Thursdays', 'link': 'https://example.org/debate', 'by': 'Example Library'},
-                                                 {'text': 'A second sponsor <b>&</b> co', 'link': 'https://example.org/two?a=1&b=2', 'by': 'Two & Co'}]}
+                                                 {'text': 'A second sponsor <b>&</b> co', 'link': 'https://example.org/two?a=1&b=2',
+                                                  'by': 'Two & Co <img src=x onerror=alert(1)>'}]}
+BOTH = {'client': CLIENT, 'slot': '', 'sponsors': SPONSOR['sponsors'][:1]}
 OFF = {'client': '', 'slot': '', 'sponsors': []}
+HEADING = ','.join(ADS.COLS)
 PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T</title></head><body><a class="skip" href="#main">Skip</a>'
         '<main id="main"><h1>T</h1><table class="scored"><tbody><tr><td>a reason</td></tr></tbody></table></main><script>1</script></body></html>')
 
@@ -23,22 +27,86 @@ def write_file(rows, head=ADS.COLS, encoding='utf-8'):
     return d, path
 
 
-def imports(path):
-    """Every module a file imports, by its first name, read from the file's syntax and not from its text."""
-    with open(path, encoding='utf-8') as fh: tree = ast.parse(fh.read())
+def write_raw(raw):
+    """A file of exactly these bytes, as a spreadsheet's save leaves it."""
+    d = tempfile.mkdtemp(prefix='ise-ads-'); path = os.path.join(d, 'ads.csv')
+    with open(path, 'wb') as fh: fh.write(raw)
+    return d, path
+
+
+def tree_of(path):
+    with open(path, encoding='utf-8') as fh: return ast.parse(fh.read())
+
+
+# the calls that import a module by a name handed to them
+BY_NAME = ('__import__', 'import_module')
+
+def imports(tree):
+    """Every module a file imports, by its first name, read from the file's syntax and not from its text: an import
+    statement, and a call that imports by name, read for the name it passes. A call whose name is not a plain string
+    cannot be read, so it is reported as '?' and whoever asks can refuse it."""
+    if isinstance(tree, str): tree = tree_of(tree)
     out = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import): out.update(a.name.split('.')[0] for a in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module: out.add(node.module.split('.')[0])
+        elif isinstance(node, ast.ImportFrom): out.update([node.module.split('.')[0]] if node.module else [a.name for a in node.names])
+        elif isinstance(node, ast.Call):
+            f = node.func
+            if (f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else '') not in BY_NAME: continue
+            arg = node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == 'name'), None)
+            out.add(arg.value.split('.')[0] if isinstance(arg, ast.Constant) and isinstance(arg.value, str) else '?')
     return out
 
 
+# a piece of text that, as a whole, is the advertising module's name, its file's, or the name its settings are kept
+# under: the parts a file would join to reach it without ever writing the name out
+ITS_NAME = re.compile(r'\s*(?:.*[/\\])?_?ads(?:_of)?(?:\.csv|\.py)?\s*', re.I)
+
+def reaches_for_the_advertising(tree):
+    """Every way a file's syntax reaches for the advertising, as words for a failure message: the module's name, the
+    page builder's name for it or for its settings, or a string that is one of those names."""
+    out = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and n.id in ('ADS', 'ads_of'): out.append(f'the name {n.id} (line {n.lineno})')
+        elif isinstance(n, ast.Attribute) and n.attr in ('ADS', '_ads', 'ads_of'): out.append(f'.{n.attr} (line {n.lineno})')
+        elif isinstance(n, ast.alias) and {n.name, n.asname} & {'ADS', 'ads_of'}: out.append(f'an import of {n.name}')
+        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and ITS_NAME.fullmatch(n.value): out.append(f'the string {n.value!r} (line {n.lineno})')
+    return out
+
+
+def uses_of(tree, name):
+    """How a file uses one name: the attributes it reads off it, the calls it makes through it with every argument
+    of each, and how many times it uses the name any other way (handed on, given another name, looked into)."""
+    parent = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    attrs, calls, other = set(), set(), 0
+    for n in ast.walk(tree):
+        if not (isinstance(n, ast.Name) and n.id == name): continue
+        p = parent.get(n)
+        if not (isinstance(p, ast.Attribute) and p.value is n): other += 1; continue
+        call = parent.get(p)
+        if isinstance(call, ast.Call) and call.func is p:
+            calls.add((p.attr, tuple(ast.unparse(a) for a in call.args), tuple(sorted((k.arg or '**', ast.unparse(k.value)) for k in call.keywords))))
+        else: attrs.add(p.attr)
+    return attrs, calls, other
+
+
 class TestTheFile(unittest.TestCase):
-    def test_the_file_checked_in_can_be_read(self):
-        cfg = ADS.read()
+    def readable(self, path):
+        """What a publish needs of the file: that read() takes it. read() refuses a wrong heading itself, so the
+        heading is not read here a second time. A second reading, as plain UTF-8, once failed this test on a file the
+        build accepted: the owner's first save from a spreadsheet, which puts a mark in front of the first name."""
+        cfg = ADS.read(path)
         self.assertEqual(set(cfg), {'client', 'slot', 'sponsors'})
-        with open(ADS.FILE, newline='', encoding='utf-8') as fh:
-            self.assertEqual(tuple(next(csv.reader(fh))), ADS.COLS)
+        return cfg
+
+    def test_the_file_checked_in_can_be_read(self):
+        self.readable(ADS.FILE)
+
+    def test_the_file_can_be_checked_in_as_a_spreadsheet_saves_it(self):
+        line = 'sponsor,,,Debate night at the library,https://example.org/debate,Example Library'
+        d, path = write_raw(('\ufeff' + HEADING + '\r\n' + line + '\r\n').encode('utf-8'))
+        try: self.assertEqual(len(self.readable(path)['sponsors']), 1)
+        finally: shutil.rmtree(d)
 
     def test_no_file_and_an_empty_file_run_nothing(self):
         d, path = write_file([])
@@ -73,6 +141,66 @@ class TestTheFile(unittest.TestCase):
         d, path = write_file([['Sponsor ', '', '', ' Debate night ', ' https://example.org/x ', ' Example Library ']], encoding='utf-8-sig')
         try: self.assertEqual(ADS.read(path)['sponsors'], [{'text': 'Debate night', 'link': 'https://example.org/x', 'by': 'Example Library'}])
         finally: shutil.rmtree(d)
+
+    def test_a_plain_csv_save_from_a_spreadsheet_is_read_with_its_letters_right(self):
+        """A spreadsheet's plain CSV save on Windows is not UTF-8. A sponsor called Café once stopped the build with a
+        message about a byte at a position, which named neither the file nor anything the owner could do."""
+        words = 'Caf\u00e9 night \u2013 Thursdays, it\u2019s free'   # an accent, a dash and a curled apostrophe, as a spreadsheet types them
+        want = [{'text': words, 'link': 'https://example.org/x', 'by': 'Bibliothèque'}]
+        line = f'sponsor,,,"{words}",https://example.org/x,Bibliothèque'
+        for enc in ('cp1252', 'utf-8', 'utf-8-sig'):
+            d, path = write_raw((HEADING + '\r\n' + line + '\r\n').encode(enc))
+            try: self.assertEqual(ADS.read(path)['sponsors'], want, enc)
+            finally: shutil.rmtree(d)
+
+    def test_bytes_that_are_no_text_stop_the_build_and_say_what_to_do(self):
+        line = 'sponsor,,,Words,https://example.org,Someone'
+        for raw in ((HEADING + '\n').encode() + b'sponsor,,,W\x81rds,https://example.org,Someone\n',   # no letter in either reading
+                    ('\ufeff' + HEADING + '\n' + line + '\n').encode('utf-16-le'), ('\ufeff' + HEADING + '\n' + line + '\n').encode('utf-16-be'),
+                    # two bytes to a letter with no mark in front: plain letters with an empty byte in each, which read as
+                    # UTF-8 without complaint, as column names nobody typed
+                    (HEADING + '\n' + line + '\n').encode('utf-16-le'), (HEADING + '\n' + line + '\n').encode('utf-16-be')):
+            d, path = write_raw(raw)
+            try:
+                with self.assertRaises(ValueError) as e: ADS.read(path)
+                # the error Python raises on a bad byte is a ValueError too, and says none of this
+                self.assertNotIsInstance(e.exception, UnicodeError)
+                self.assertIn('ads.csv', str(e.exception)); self.assertIn('CSV UTF-8', str(e.exception))
+            finally: shutil.rmtree(d)
+
+    def test_empty_cells_past_the_last_column_are_dropped_and_no_others(self):
+        """A spreadsheet writes an empty seventh cell on every line once anything right of the last column has been
+        touched. Those are dropped. A line's own empty cells are not: an AdSense line ends in three of them."""
+        want = {'client': CLIENT, 'slot': '1234567890', 'sponsors': []}
+        for more in (',', ',,,'):
+            d, path = write_raw(f'{HEADING}{more}\nadsense,{CLIENT},1234567890,,,{more}\n{more},,,,,\n'.encode())
+            try: self.assertEqual(ADS.read(path), want, more)
+            finally: shutil.rmtree(d)
+        d, path = write_raw(f'{HEADING}\nadsense,{CLIENT},,,,\n'.encode())
+        try: self.assertEqual(ADS.read(path), {'client': CLIENT, 'slot': '', 'sponsors': []})
+        finally: shutil.rmtree(d)
+        for bad in (f'{HEADING},\nadsense,{CLIENT},\n',                                       # cut short, under a heading with a spare cell
+                    f'{HEADING},\nsponsor,,,Words,https://example.org,Someone,extra\n',      # words in a seventh cell
+                    f'{HEADING},note\nadsense,{CLIENT},,,,,\n'):                             # a seventh column with a name
+            d, path = write_raw(bad.encode())
+            try:
+                with self.assertRaises(ValueError, msg=bad): ADS.read(path)
+            finally: shutil.rmtree(d)
+
+    def test_a_semicolon_or_tab_separated_save_is_read(self):
+        """Where a comma is the decimal mark a spreadsheet separates cells with a semicolon, and its text save uses a
+        tab. The file's first line says which, and a comma inside a sponsor's words then needs no quoting."""
+        want = [{'text': 'Debate night, Thursdays', 'link': 'https://example.org/x', 'by': 'Example Library'}]
+        for sep in (';', '\t'):
+            cells = ['sponsor', '', '', 'Debate night, Thursdays', 'https://example.org/x', 'Example Library']
+            for tail in ('', sep):
+                d, path = write_raw((sep.join(ADS.COLS) + tail + '\r\n' + sep.join(cells) + tail + '\r\n').encode('cp1252'))
+                try: self.assertEqual(ADS.read(path)['sponsors'], want, repr(sep + tail))
+                finally: shutil.rmtree(d)
+            d, path = write_raw((sep.join(ADS.COLS) + '\n' + sep.join(['adsense', CLIENT]) + '\n').encode())
+            try:
+                with self.assertRaises(ValueError, msg='a line cut short was taken'): ADS.read(path)
+            finally: shutil.rmtree(d)
 
     def test_a_file_that_is_not_laid_out_as_the_file_is_stops_the_build(self):
         for head, rows in ((('kind', 'id', 'slot', 'text', 'link'), []),                       # a column short, and no line yet
@@ -109,7 +237,10 @@ class TestTheFile(unittest.TestCase):
                ['sponsor', '', '', 'Words', 'http://example.org', 'Someone'], # not https
                ['sponsor', '', '', 'Words', 'javascript:alert(1)', 'Someone'],
                ['sponsor', '', '', 'Words', 'https://example.org/"><script>', 'Someone'],
-               ['sponsor', '', '', 'w' * (ADS.TEXT_MAX + 1), 'https://example.org', 'Someone']]
+               ['sponsor', '', '', 'w' * (ADS.TEXT_MAX + 1), 'https://example.org', 'Someone'],
+               ['sponsor', '', '', 'Words', 'https://example.org', 'w' * (ADS.BY_MAX + 1)],   # who paid, run on past a line
+               ['sponsor', '', '', 'Words', 'https://example.org', 'Some\none'],              # a line break in the cell
+               ['sponsor', '', '', 'Words', 'https://example.org', 'Some\rone']]
         for row in bad:
             d, path = write_file([row])
             try:
@@ -119,6 +250,11 @@ class TestTheFile(unittest.TestCase):
         try:
             with self.assertRaises(ValueError): ADS.read(path)
         finally: shutil.rmtree(d)
+        # and the longest of each that may run, does
+        d, path = write_file([['sponsor', '', '', 'w' * ADS.TEXT_MAX, 'https://example.org', 'b' * ADS.BY_MAX]])
+        try: self.assertEqual(len(ADS.read(path)['sponsors']), 1)
+        finally: shutil.rmtree(d)
+        self.assertLessEqual(ADS.BY_MAX, ADS.TEXT_MAX, 'who paid may run longer than the advertisement it stands under')
 
 
 class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
@@ -140,7 +276,6 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
             inside = out[out.index('<main'):out.index('</main>')]
             self.assertNotIn('adsbygoogle', inside); self.assertNotIn('class="sp"', inside)
             aside = out[out.index('<aside'):out.index('</aside>')]
-            self.assertIn(f'aria-label="{ADS.LABEL}"', aside)
             self.assertIn('<body class="ads">', out)
             self.assertEqual(out[out.index('<main'):out.index('</main>')], PAGE[PAGE.index('<main'):PAGE.index('</main>')], 'the content was touched')
             self.assertEqual(out.replace(aside + '</aside>', '').replace(ADS.foot('../'), '').replace(ADS.head(cfg), '').replace('<body class="ads">', '<body>'), PAGE,
@@ -150,9 +285,11 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
         """Google's rule for its ads: "Publishers may only label Google ads with either 'Advertisements' or 'Sponsored
         Links'", and its guidance warns against a site's own links beside one. The label once read Advertisement with a
         link to the privacy page next to it."""
-        for cfg, label in ((ADSENSE, 'Advertisements'), (SPONSOR, 'Advertisement')):
+        for cfg, label in ((ADSENSE, 'Advertisements'), (SPONSOR, 'Advertisement'), (BOTH, 'Advertisement')):
             aside = ADS.unit(cfg, 'p/some-claim.html', '../')
             self.assertEqual(re.findall(r'<p class="adl">(.*?)</p>', aside), [label])
+            # what a screen reader says over the advertisement is the label a sighted reader sees over it
+            self.assertEqual(re.findall(r'<aside\b[^>]*\baria-label="([^"]*)"', aside), [label])
         self.assertNotIn('<a ', ADS.unit(ADSENSE, 'index.html'), 'a link of the site\'s own sits inside the advertisement beside Google\'s unit')
         self.assertEqual(len(re.findall(r'<a ', ADS.unit(SPONSOR, 'index.html'))), 1, 'a sponsor\'s line holds a link besides the sponsor\'s own')
 
@@ -181,10 +318,24 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
             self.assertEqual(set(links[0][1].split()), {'sponsored', 'nofollow', 'noopener'})
             self.assertIn('Paid for by ', aside)
             self.assertNotIn('<b>', aside, 'a sponsor\'s words reached the page as markup')
-            self.assertNotIn('<script', aside)
+            self.assertNotIn('<img', aside, 'who paid reached the page as markup')
+            self.assertEqual(re.findall(r'<(\w+)', aside), ['aside', 'p', 'a', 'small'], 'the advertisement holds markup besides its own')
             seen.add(links[0][0])
             self.assertEqual(out, ADS.dress(PAGE, SPONSOR, name), 'the same page drew a different sponsor on a second build')
         self.assertEqual(len(seen), 2, 'the sponsors do not take turns across pages')
+        # each cell of the sponsor with markup in it is on a page as the letters typed, so the checks above did not
+        # pass on an empty advertisement
+        second = next(ADS.unit(SPONSOR, n) for n in ('index.html', 'p/a.html', 'p/b.html', 'p/c.html', 't/x.html') if 'two?' in ADS.unit(SPONSOR, n))
+        self.assertIn('>A second sponsor &lt;b&gt;&amp;&lt;/b&gt; co<small>', second)
+        self.assertIn('<small>Paid for by Two &amp; Co &lt;img src=x onerror=alert(1)&gt;</small>', second)
+        self.assertIn('href="https://example.org/two?a=1&amp;b=2"', second)
+
+    def test_what_a_sponsor_types_in_the_file_reaches_a_page_as_letters(self):
+        d, path = write_file([['sponsor', '', '', 'Half <i>price</i> & more', 'https://example.org/x?a=1&b=2', 'A <b>Co</b> & "Sons"']])
+        try: aside = ADS.unit(ADS.read(path), 'index.html')
+        finally: shutil.rmtree(d)
+        self.assertIn('>Half &lt;i&gt;price&lt;/i&gt; &amp; more<small>Paid for by A &lt;b&gt;Co&lt;/b&gt; &amp; &quot;Sons&quot;</small></a>', aside)
+        self.assertEqual(re.findall(r'<(\w+)', aside), ['aside', 'p', 'a', 'small'])
 
     def test_a_page_draws_the_same_sponsor_at_every_build(self):
         """Python's own hash of a name changes from one run to the next, so a rotation built on it would hand each page
@@ -230,6 +381,203 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
         finally: shutil.rmtree(d)
 
 
+TOP_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Idea Stock Exchange</title><style>body{margin:0}</style></head>'
+            '<body><header>How it works</header><main><a href="beliefs/index.html">The beliefs</a></main></body></html>')
+
+
+class TestTheTopOfTheSitesAddress(unittest.TestCase):
+    """An ad network reads ads.txt at the top of a web address and nowhere else, and Google checks the page that
+    stands there for its tags. The pages are published in a folder (beliefs/) under a top page the build does not
+    write, so on an address of the site's own the file would have sat one folder too deep and the top page would have
+    carried neither tag. `ads.py top` is run on the published folder, after that page has been copied into it."""
+
+    def site(self):
+        d = tempfile.mkdtemp(prefix='ise-ads-top-'); self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, 'beliefs'))
+        for rel in ('index.html', 'beliefs/index.html'):
+            with open(os.path.join(d, rel), 'w', encoding='utf-8') as fh: fh.write(TOP_PAGE if rel == 'index.html' else PAGE)
+        return d
+
+    def read(self, d, rel):
+        with open(os.path.join(d, rel), encoding='utf-8') as fh: return fh.read()
+
+    def test_a_publisher_id_puts_ads_txt_and_googles_tags_there_and_no_advertisement(self):
+        for cfg in (VERIFY, ADSENSE, BOTH):
+            d = self.site()
+            self.assertEqual(ADS.top(d, cfg), ['ads.txt', 'index.html'])
+            self.assertEqual(self.read(d, 'ads.txt'), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n')
+            self.assertEqual(self.read(d, 'ads.txt'), ADS.ads_txt(cfg))
+            page = self.read(d, 'index.html')
+            self.assertIn(f'<meta name="google-adsense-account" content="{CLIENT}">', page)
+            self.assertEqual(page.count(f'{ADS.SCRIPT}?client={CLIENT}'), 1)
+            self.assertLess(page.index(ADS.SCRIPT), page.index('</head>'), 'the tags are not in the head, where Google reads them')
+            # the top page has its own styles and none of the site's, so an advertisement there would be unstyled
+            for part in ('<aside', 'class="ads"', 'class="adf"', 'adsbygoogle"', 'class="sp"'): self.assertNotIn(part, page)
+            self.assertEqual(page.replace(ADS.head(cfg), ''), TOP_PAGE, 'the top page changed in more than its head')
+            self.assertEqual(self.read(d, 'beliefs/index.html'), PAGE, 'a page of the built site was touched')
+            self.assertEqual(ADS.top(d, cfg), ['ads.txt'], 'a second run added the tags again')
+            self.assertEqual(self.read(d, 'index.html'), page)
+
+    def test_with_no_publisher_id_nothing_is_written(self):
+        """The publish runs this step every time, so it has to be safe on the file as it ships: no ads.txt to copy,
+        and nothing to fail on."""
+        for cfg in (OFF, SPONSOR):
+            d = self.site()
+            self.assertEqual(ADS.top(d, cfg), [])
+            self.assertFalse(os.path.exists(os.path.join(d, 'ads.txt')))
+            self.assertEqual(self.read(d, 'index.html'), TOP_PAGE)
+
+    def test_a_folder_with_no_top_page_still_gets_ads_txt(self):
+        d = tempfile.mkdtemp(prefix='ise-ads-top-'); self.addCleanup(shutil.rmtree, d, True)
+        self.assertEqual(ADS.top(d, VERIFY), ['ads.txt'])
+
+    def test_the_command_the_publish_runs_reads_the_file_beside_it(self):
+        """Run as the workflow runs it, on a copy of the module beside a file of its own, so the file checked in is
+        never the one under test."""
+        d = self.site()
+        tool = tempfile.mkdtemp(prefix='ise-ads-tool-'); self.addCleanup(shutil.rmtree, tool, True)
+        shutil.copy(os.path.join(HERE, 'ads.py'), tool)
+        run = lambda *args: subprocess.run([sys.executable, os.path.join(tool, 'ads.py'), *args], capture_output=True, text=True)
+        with open(os.path.join(tool, 'ads.csv'), 'w', encoding='utf-8') as fh: fh.write(HEADING + '\n')
+        r = run('top', d)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(d, 'ads.txt'))); self.assertEqual(self.read(d, 'index.html'), TOP_PAGE)
+        with open(os.path.join(tool, 'ads.csv'), 'w', encoding='utf-8') as fh: fh.write(f'{HEADING}\nadsense,{CLIENT},,,,\n')
+        r = run('top', d)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read(d, 'ads.txt'), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n')
+        self.assertIn(f'{ADS.SCRIPT}?client={CLIENT}', self.read(d, 'index.html'))
+        for args in ((), ('top',), ('place', d), ('top', d, d)):
+            self.assertNotEqual(run(*args).returncode, 0, f'{args}: a command that is not the one command was taken')
+        with open(os.path.join(tool, 'ads.csv'), 'w', encoding='utf-8') as fh: fh.write(f'{HEADING}\nadsense,ca-pub-12,,,,\n')
+        self.assertNotEqual(run('top', d).returncode, 0, 'a publisher id that cannot run did not stop the publish')
+
+    def test_the_publish_workflow_runs_it_on_the_folder_it_publishes(self):
+        path = os.path.join(HERE, '..', '..', '.github', 'workflows', 'pages.yml')
+        if not os.path.exists(path): self.skipTest('this checkout holds no publish workflow')
+        with open(path, encoding='utf-8') as fh: flow = fh.read()
+        steps = [flow.find(part) for part in ('render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs', 'cp index.html _site/index.html',
+                                              'python3 tools/static-site/ads.py top _site\n', 'upload-pages-artifact')]
+        self.assertNotIn(-1, steps, 'the publish no longer builds into _site/beliefs, copies the top page in, runs ads.py top on _site and uploads it')
+        self.assertEqual(steps, sorted(steps), 'ads.py top runs before the top page is in the folder, or after the folder is uploaded')
+
+
+class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
+    """The tests that hold the site's own wording read built pages, and a sponsor's sentence on every page would be
+    read as the site's: a sponsor line with a dash in it, or the word row, once failed two of them and would have
+    stopped a publish over words no rule forbids an advertiser. So a build places advertising only when asked
+    (render_site.build's `advertise`), only the command that publishes asks, and no test's build ever does."""
+    WORDS = 'Front row seats at debate night \u2014 Thursdays'
+
+    @classmethod
+    def setUpClass(cls):
+        import ise_tables as IT, render_site as RS
+        cls.RS = RS
+        cls.src = tempfile.mkdtemp(prefix='ise-ads-src-')
+        pages = [dict(key='a', kind='belief', text='Cities should plant more street trees.', topic='t'),
+                 dict(key='r1', kind='claim', text='Trees cool the streets beneath them.', parent='a'),
+                 dict(key='r2', kind='claim', text='Trees cost money to water and prune.', parent='a')]
+        edges = [dict(page='a', section='argument', side='agree', claim='r1'), dict(page='a', section='argument', side='disagree', claim='r2')]
+        IT.write_csv(pages, edges, cls.src, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+
+    @classmethod
+    def tearDownClass(cls): shutil.rmtree(cls.src, True)
+
+    def built(self, cfg, **how):
+        """Every page of a small site built while the advertising file is held to say `cfg`, as {name: html}."""
+        out = tempfile.mkdtemp(prefix='ise-ads-out-'); self.addCleanup(shutil.rmtree, out, True)
+        site = os.path.join(out, 's')
+        real = ADS.read
+        ADS.read = lambda path=None: cfg
+        try: c, broken = self.RS.build(self.src, site, **how)
+        finally: ADS.read = real
+        self.assertEqual(broken, [])
+        pages = {}
+        for folder, _, files in os.walk(site):
+            for f in files:
+                if not f.endswith('.html'): continue
+                with open(os.path.join(folder, f), encoding='utf-8') as fh: pages[os.path.relpath(os.path.join(folder, f), site)] = fh.read()
+        return pages, os.path.exists(os.path.join(site, 'ads.txt'))
+
+    def sponsor(self):
+        return {'client': '', 'slot': '', 'sponsors': [{'text': self.WORDS, 'link': 'https://example.org/debate', 'by': 'Example Library'}]}
+
+    def test_a_build_carries_no_advertisement_unless_it_is_asked_to(self):
+        for cfg in (self.sponsor(), ADSENSE):
+            pages, txt = self.built(cfg)
+            self.assertGreater(len(pages), 30, 'the small site was not built, so nothing was checked')
+            self.assertFalse(txt, 'a build that was not asked to advertise wrote ads.txt')
+            for name, h in pages.items():
+                for part in ('<aside class="ad"', '<footer class="adf"', ADS.SCRIPT, 'class="ads"', 'row seats'):
+                    self.assertNotIn(part, h, f'{name}: a build that was not asked to advertise carries advertising')
+
+    def test_the_build_asked_to_advertise_dresses_every_page(self):
+        pages, _ = self.built(self.sponsor(), advertise=True)
+        whole = {n: h for n, h in pages.items() if '</main>' in h}
+        self.assertGreater(len(whole), 30)
+        for name, h in whole.items():
+            self.assertEqual(h.count('<aside class="ad"'), 1, name)
+            self.assertIn('Front row seats at debate night \u2014 Thursdays<small>Paid for by Example Library</small>', h, name)
+        pages, txt = self.built(ADSENSE, advertise=True)
+        self.assertTrue(txt)
+        self.assertIn(f'data-ad-client="{CLIENT}"', pages['index.html'])
+
+    def test_only_the_command_that_publishes_asks(self):
+        RS = self.RS
+        self.assertIs(inspect.signature(RS.build).parameters['advertise'].default, False, 'a build advertises without being asked, so every test build would')
+        tree = tree_of(os.path.join(HERE, 'render_site.py'))
+        main = [n for n in tree.body if isinstance(n, ast.If) and ast.unparse(n.test) == "__name__ == '__main__'"]
+        self.assertEqual(len(main), 1)
+        asks = [ast.unparse(k.value) for n in ast.walk(main[0]) if isinstance(n, ast.Call) and ast.unparse(n.func) == 'build'
+                for k in n.keywords if k.arg == 'advertise']
+        self.assertEqual(asks, ['True'], 'the command that publishes the site does not ask for the advertising, so none would ever run')
+        # and no test asks: a test file that built with advertising on would put a sponsor's words under the word tests
+        tests = [f for f in glob.glob(os.path.join(HERE, 'test_*.py')) if os.path.basename(f) != 'test_ads.py']
+        self.assertGreater(len(tests), 20)
+        for f in tests:
+            asked = [n.lineno for n in ast.walk(tree_of(f)) if isinstance(n, ast.Call) and any(k.arg == 'advertise' or k.arg is None for k in n.keywords)
+                     and ast.unparse(n.func).split('.')[-1] == 'build']
+            self.assertEqual(asked, [], f'{os.path.basename(f)} builds a site with advertising on, or with settings this cannot read')
+
+    def test_the_privacy_page_promises_only_what_the_build_holds(self):
+        """With a publisher id filed, Google's script is on every page, and with Auto ads on in the account Google
+        places advertisements by the account's settings, inside a page's content included. The page once promised one
+        advertisement to a page and none inside a table whatever was filed, which no build can hold for Google."""
+        RS = self.RS
+        plain = lambda text: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text.replace('&rsquo;', "'")))
+        for cfg in (OFF, SPONSOR):
+            notes = dict(RS.ad_notes(cfg)); both = ' '.join(notes.values())
+            self.assertTrue(notes['Where it is shown'].startswith('One advertisement to a page: beside the page'))
+            self.assertIn('Space beside a page, under a label that says it is advertising', notes['What an advertiser gets'])
+            self.assertIn('none sits inside a table or between two reasons', notes['What an advertiser gets'])
+            self.assertNotIn('Google', both)
+        for cfg, places in ((VERIFY, False), (ADSENSE, True), (BOTH, True)):
+            notes = dict(RS.ad_notes(cfg)); both = plain(' '.join(notes.values()))
+            self.assertNotIn('none sits inside', both, 'a promise about where Google places its advertisements')
+            self.assertNotIn('beside a page', notes['What an advertiser gets'])
+            self.assertNotIn('under a label', both, 'a promise about how Google labels what it places')
+            self.assertIn("Google's script runs on every page", both)
+            self.assertIn("the settings of this site's AdSense account decide whether Google places advertisements of its own and where on the page", both)
+            self.assertIn('inside its content', both)
+            self.assertEqual(notes['Where it is shown'].startswith('This site places one advertisement to a page: beside the page'), places)
+            self.assertEqual('One advertisement' in both or 'one advertisement' in both, places, 'the id alone draws nothing of the site\'s own')
+        for cfg in (OFF, SPONSOR, VERIFY, ADSENSE, BOTH):
+            notes = RS.ad_notes(cfg)
+            # one template: the same two headings whatever is filed, each a short note
+            self.assertEqual([h for h, _ in notes], ['What an advertiser gets', 'Where it is shown'])
+            self.assertIn('No advertisement moves a score, the order of a list or what a page says', notes[0][1])
+            for _, text in notes: self.assertLessEqual(len(plain(text).split()), 70, text)
+
+    def test_the_pages_say_it_as_the_notes_do(self):
+        for cfg in (OFF, self.sponsor(), VERIFY, ADSENSE):
+            pages, _ = self.built(cfg)
+            for head, text in self.RS.ad_notes(cfg):
+                self.assertIn(f'<h3>{head}</h3><p>{text}</p>', pages['privacy.html'])
+            gets = 'An advertiser buys space on a page and nothing else' if cfg['client'] else 'An advertiser buys space beside a page and nothing else'
+            self.assertEqual(gets in pages['about.html'], ADS.on(cfg), 'the answer about advertising is not the one for what is filed')
+            self.assertEqual('Does advertising change a score?' in pages['about.html'], ADS.on(cfg))
+
+
 class TestTheRailNeverNarrowsThePage(unittest.TestCase):
     """Everything for a claim sits on the left and everything against it on the right, which takes the page's full
     width. The advertisement goes beside the page only where the screen holds both."""
@@ -258,8 +606,27 @@ class TestTheRailNeverNarrowsThePage(unittest.TestCase):
         self.assertIn('width:var(--rail)', narrow)
 
     def test_the_page_keeps_its_width_beside_the_rail(self):
+        """Beside the rail the page is moved over and never squeezed. This once looked only for a width in a rule that
+        named main, so a right margin of 300 pixels on the page, or padding on the body, narrowed the page with every
+        test passing. No browser runs where the site is published, so the rules that place the rail are held to their
+        letters, built from the page's own width and the rail's, and nothing outside them may style the page."""
+        import render_site as RS
+        width = int(re.search(r'(?m)^main\{max-width:(\d+)px', RS.CSS).group(1))
         for rule in re.findall(r'[^{}]*main[^{}]*\{([^}]*)\}', ADS.CSS):
             self.assertNotRegex(rule, r'(?<![-\w])(?:max-)?width\s*:', 'the page is narrowed to make room for the advertisement')
+        at = ADS.CSS.index('@media')
+        own = re.findall(r'([^{}]+)\{', ADS.CSS[:at])
+        self.assertTrue(own)
+        for sel in own: self.assertRegex(sel, r'^\.adf?\b', f'{sel!r}: a rule below the rail\'s widths styles something besides the advertisement')
+        self.assertEqual(ADS.CSS[at:ADS.CSS.index('@media print')],
+                         f'@media screen and (min-width:{ADS.RAIL_AT}px){{body.ads{{position:relative;--rail:{ADS.RAIL}px;'
+                         f'--edge:calc((100% - {width}px - var(--rail) - 20px) / 2)}}'
+                         'body.ads>main,body.ads>.adf{margin-left:var(--edge);margin-right:0}'
+                         f'body.ads>.ad{{position:absolute;top:20px;left:calc(var(--edge) + {width + 20}px);width:var(--rail);max-width:none;margin:0;padding:0}}}}'
+                         f'@media screen and (min-width:{ADS.WIDE_AT}px){{body.ads{{--rail:{ADS.WIDE}px}}}}',
+                         'the rules that put the rail beside the page changed: measure the page at both widths before changing this')
+        # at the foot of a narrower page the advertisement and its line are as wide as the page and no wider
+        for sel in ('.ad', '.adf'): self.assertIn(f'{sel}{{max-width:{width}px;margin:0 auto', ADS.CSS)
 
     def test_the_advertisement_does_not_follow_the_reader_down_the_page(self):
         self.assertNotRegex(ADS.CSS, r'position\s*:\s*(?:sticky|fixed)')
@@ -291,40 +658,148 @@ class TestNoScoreReadsTheAdvertising(unittest.TestCase):
     not by a search for one way of spelling an import."""
     # the site builder places the advertising on finished pages, and this file tests it; nothing else may know of it
     MAY_IMPORT = {'render_site.py', 'test_ads.py'}
+    SCORERS = ('score_reference', 'tally', 'outcome', 'evidence', 'confidence', 'sensitivity', 'reasonrank', 'similarity', 'integrity',
+               'engagement', 'ise_tables', 'market', 'views', 'score_rules', 'publish', 'predictions')
+
+    def test_an_import_is_read_however_it_is_spelled(self):
+        """The checks below stand on these three readers, so each is tried on what it has to catch. `import ads` was once
+        the only spelling looked for, and `__import__('ads')`, which a module in this folder uses for another module,
+        went through inside a scorer."""
+        for src, want in (('import ads', {'ads'}), ('import os, ads as A', {'os', 'ads'}), ('from ads import read', {'ads'}),
+                          ('from . import ads', {'ads'}), ('def f():\n    import ads.x', {'ads'}),
+                          ("A = __import__('ads').read()", {'ads'}), ("import importlib\nA = importlib.import_module('ads')", {'importlib', 'ads'}),
+                          ("from importlib import import_module as im, import_module\nA = import_module(name='ads')", {'importlib', 'ads'}),
+                          ("E = sorted(__import__('evidence').ESIW)", {'evidence'}), ("H = __import__('html.parser').parser", {'html'}),
+                          ("n = 'a' + 'ds'\nA = __import__(n)", {'?'}), ("A = __import__('a' + 'ds')", {'?'}), ('A = __import__(*names)', {'?'})):
+            self.assertEqual(imports(ast.parse(src)), want, src)
+        for src in ("open(os.path.join(d, 'ads' + '.csv'))", "sys.modules['ads']", "getattr(RS, 'ADS')", "c.__dict__['_ads']", "runpy.run_path('../ads.py')",
+                    "open(d + '/ads.csv')", "ADS.unit(cfg, name)", "RS.ADS.read()", "RS.ads_of(c)", "c._ads", "from render_site import ADS", "from render_site import ads_of as f",
+                    "import render_site\nx = render_site.ADS"):
+            self.assertTrue(reaches_for_the_advertising(ast.parse(src)), src)
+        for src in ("note = 'Realtor ads that list tree cover'", "x = 'heads'", "N.HEADS.items()", "loads = 1", "import render_site as RS\nRS.build(a, b)"):
+            self.assertEqual(reaches_for_the_advertising(ast.parse(src)), [], src)
+        tree = ast.parse('import ads as ADS\nT = ADS.PRIVACY\nADS.place(outdir, ads_of(c), c, corpus=c)\nu = ADS\ngetattr(u, "unit")(cfg)\nN.HEADS.items()')
+        self.assertEqual(uses_of(tree, 'ADS'), ({'PRIVACY'}, {('place', ('outdir', 'ads_of(c)', 'c'), (('corpus', 'c'),))}, 1))
 
     def test_nothing_but_the_page_builder_imports_the_advertising(self):
         files = [f for f in glob.glob(os.path.join(HERE, '**', '*.py'), recursive=True) if os.path.basename(f) != 'ads.py']
         self.assertGreater(len(files), 40, 'the modules were not found, so nothing was checked')
-        for name in ('score_reference.py', 'tally.py', 'outcome.py', 'evidence.py', 'confidence.py', 'engagement.py', 'ise_tables.py', 'market.py'):
-            self.assertIn(os.path.join(HERE, name), files)
+        for name in self.SCORERS + ('intake', 'marks', 'wars', 'site_api', 'exchanges'):
+            self.assertIn(os.path.join(HERE, name + '.py'), files)
         for f in files:
             rel = os.path.relpath(f, HERE)
             with open(f, encoding='utf-8') as fh: src = fh.read()
+            tree = ast.parse(src)
+            # a name this file cannot read is refused everywhere, the page builder included: it could be any module
+            self.assertNotIn('?', imports(tree), f'{rel} imports a module by a name that is worked out when it runs')
             if rel in self.MAY_IMPORT: continue
-            self.assertNotIn('ads', imports(f), f'{rel} imports the advertising')
+            self.assertNotIn('ads', imports(tree), f'{rel} imports the advertising')
             self.assertNotRegex(src, r'ads\.csv|\bADS\.', f'{rel} reads the advertising')
+            self.assertEqual(reaches_for_the_advertising(tree), [], f'{rel} reaches for the advertising')
 
     def test_the_module_imports_nothing_of_the_sites_and_opens_no_table(self):
         own = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(HERE, '*.py'))}
         path = os.path.join(HERE, 'ads.py')
-        self.assertEqual(imports(path), {'csv', 'html', 'os', 're', 'zlib'}, 'ads.py imports something new: if it is a module of the site, the wall is down')
+        self.assertEqual(imports(path), {'csv', 'html', 'io', 'os', 're', 'sys', 'zlib'}, 'ads.py imports something new: if it is a module of the site, the wall is down')
         self.assertFalse(imports(path) & own)
-        with open(path, encoding='utf-8') as fh: tree = ast.parse(fh.read())
+        tree = tree_of(path)
         named = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
         files = {m for text in named for m in re.findall(r'[\w./-]+\.(?:csv|xlsx|json|sqlite|db)\b', text)}
         self.assertEqual(files, {'ads.csv'}, 'ads.py names a file besides its own')
         self.assertNotRegex(' '.join(named), r'\bcontent/', 'ads.py names the folder the tables are in')
 
+    def test_at_run_time_no_scorer_loads_the_advertising(self):
+        """What the syntax checks cannot see is what a module does when it runs, so each scorer is loaded in a process
+        of its own and the modules that came with it are read. A fresh process, because this one has loaded both."""
+        code = ('import sys; sys.path.insert(0, sys.argv[1])\n'
+                'for m in sys.argv[2:]: __import__(m)\n'
+                'print(len(sys.argv[2:]), sorted(m for m in sys.modules if m in ("ads", "render_site")))')
+        r = subprocess.run([sys.executable, '-c', code, HERE, *self.SCORERS], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(r.stdout.strip(), f'{len(self.SCORERS)} []', 'loading the scorers loaded the advertising, or the page builder that places it')
+
+    def test_at_run_time_the_module_loads_nothing_of_the_sites_and_opens_no_file_of_theirs(self):
+        """Every public function of ads.py is run in a process of its own, on a site in a folder elsewhere, with Python
+        told to report each file opened. The only module of this folder it may load is itself and the only files of
+        this folder it may open are its own two, however a name was put together."""
+        code = r"""
+import os, shutil, sys, tempfile
+here = sys.argv[1]; sys.path.insert(0, here)
+opened, watching = [], [True]
+def hook(event, args):
+    if watching[0] and event == 'open' and isinstance(args[0], (str, bytes)): opened.append(os.path.realpath(os.fsdecode(args[0])))
+sys.addaudithook(hook)
+before = set(sys.modules)
+import ads
+unit = {'client': 'ca-pub-1234567890123456', 'slot': '1234567890', 'sponsors': []}
+sponsor = {'client': '', 'slot': '', 'sponsors': [{'text': 'w', 'link': 'https://example.org', 'by': 'b'}]}
+page = '<html><head></head><body><main></main></body></html>'
+d = tempfile.mkdtemp(prefix='ise-ads-run-')
+try:
+    os.makedirs(os.path.join(d, 'p'))
+    for rel in ('index.html', 'p/a.html'):
+        with open(os.path.join(d, rel), 'w') as fh: fh.write(page)
+    ads.read(); ads.fault({'kind': 'sponsor'})
+    for cfg in (unit, sponsor):
+        ads.on(cfg); ads.shows(cfg); ads.head(cfg); ads.unit(cfg, 'index.html'); ads.foot(); ads.ads_txt(cfg); ads.dress(page, cfg, 'index.html')
+        ads.place(d, cfg); ads.top(d, cfg)
+finally:
+    watching[0] = False
+    shutil.rmtree(d)
+own = {os.path.splitext(f)[0] for f in os.listdir(here) if f.endswith('.py')}
+print(sorted((set(sys.modules) - before) & own))
+root = os.path.realpath(here) + os.sep
+print(sorted({p[len(root):] for p in opened if p.startswith(root) and '__pycache__' not in p}))
+"""
+        # run from a folder that is not the site's, so a file named without its folder is not found by luck
+        away = tempfile.mkdtemp(prefix='ise-ads-away-')
+        try: r = subprocess.run([sys.executable, '-c', code, HERE], capture_output=True, text=True, cwd=away)
+        finally: shutil.rmtree(away)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        loaded, files = r.stdout.strip().splitlines()
+        self.assertEqual(loaded, "['ads']", 'ads.py loaded a module of the site')
+        self.assertIn(files, ("['ads.csv']", "['ads.csv', 'ads.py']"), 'ads.py opened a file of the site besides its own')
+
     def test_the_page_builder_hands_the_advertising_no_score(self):
-        """Every call the builder makes into ads.py, by its arguments: the file's own settings, a page's finished HTML,
-        its file name, the folder the site was written to. A score, a table or a page's record passed in would be the
-        way a number could reach an advertisement."""
-        with open(os.path.join(HERE, 'render_site.py'), encoding='utf-8') as fh: tree = ast.parse(fh.read())
-        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
-                 and isinstance(n.func.value, ast.Name) and n.func.value.id == 'ADS']
-        seen = sorted({(n.func.attr, ast.unparse(n.args[0]) if n.args else '') for n in calls})
-        self.assertEqual(seen, [('on', 'ads_of(c)'), ('place', 'outdir'), ('read', '')],
+        """Every use the builder makes of ads.py, read from its syntax: the two words it reads off the module, and each
+        call with every argument it passes, which are the file's own settings and the folder the site was written to.
+        A score, a table or a page's record passed in, in any position or by any name, would be the way a number could
+        reach an advertisement. So would the module under another name, so any other use of its name is refused. This
+        once read the first argument of each call and nothing else."""
+        tree = tree_of(os.path.join(HERE, 'render_site.py'))
+        attrs, calls, other = uses_of(tree, 'ADS')
+        self.assertEqual(other, 0, 'the page builder hands the advertising module on, or uses it under another name')
+        self.assertEqual(attrs, {'CSS', 'PRIVACY'}, 'the page builder reads something new off the advertising module')
+        self.assertEqual(calls, {('on', ('ads_of(c)',), ()), ('place', ('outdir', 'ads_of(c)'), ()), ('read', (), ())},
                          'the page builder calls the advertising in a new way: check what it hands over')
+        # one way in: the import at the top, and no other spelling of it
+        self.assertEqual([(a.name, a.asname) for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names if a.name.split('.')[0] == 'ads'], [('ads', 'ADS')])
+        self.assertEqual([n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and (n.module or '').split('.')[0] == 'ads'], [])
+        self.assertNotIn('?', imports(tree))
+        by_name = [n.args[0].value for n in ast.walk(tree) if isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant)
+                   and (n.func.id if isinstance(n.func, ast.Name) else getattr(n.func, 'attr', '')) in BY_NAME]
+        self.assertNotIn('ads', by_name, 'the page builder imports the advertising a second way')
+        # the settings are kept on the build under one name, which only the function that reads them touches
+        kept = lambda n: (isinstance(n, ast.Attribute) and n.attr == '_ads') or (isinstance(n, ast.Constant) and n.value == '_ads')
+        keeps = [f.name for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) for n in ast.walk(f) if kept(n)]
+        self.assertEqual(set(keeps), {'ads_of'}, 'something besides ads_of reads or sets the advertising settings kept on the build')
+        self.assertEqual(sum(1 for n in ast.walk(tree) if kept(n)), len(keeps))
+        # and the other way round: the settings are read where the site says what advertising runs (the privacy page and
+        # one answer on the about page) and where the finished pages are dressed. A function that works out a score, an
+        # order or what a card lists and asked for them would be a number reading the advertising.
+        inside = {}
+        for f in ast.walk(tree):
+            if isinstance(f, (ast.FunctionDef, ast.Lambda)):
+                for n in ast.walk(f):
+                    if isinstance(n, ast.Name) and n.id == 'ads_of': inside.setdefault(n, getattr(f, 'name', 'a lambda'))
+        asks = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == 'ads_of']
+        self.assertEqual(len(asks), len(inside), 'the advertising settings are read outside any function')
+        self.assertEqual(set(inside.values()), {'faq', 'render_privacy', 'build'}, 'a new part of the page builder reads the advertising settings: check it is no score')
+        # the module's name as a string would be a way round all of the above (sys.modules, getattr, a path to its file)
+        names = sorted((f.name, n.value) for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) for n in ast.walk(f)
+                       if isinstance(n, ast.Constant) and isinstance(n.value, str) and ITS_NAME.fullmatch(n.value))
+        self.assertEqual(names, [('ads_of', '_ads'), ('render_privacy', 'ads')], 'the page builder names the advertising module or its file in a string')
+        self.assertEqual(len(names), sum(1 for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and ITS_NAME.fullmatch(n.value)))
 
 
 if __name__ == '__main__':
