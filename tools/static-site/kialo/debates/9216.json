@@ -1,0 +1,2809 @@
+{
+ "id": 9216,
+ "title": "A NEW POLITICAL PARTY would be successful if it used Kialo to debate the likelihood of policy costs, benefits, and risk.",
+ "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216",
+ "created": "2018-02-11",
+ "tags": [
+  "Meta",
+  "Government",
+  "Crowdsource",
+  "Reform",
+  "Politics"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "9216.1",
+   "text": "We should create a NEW POLITICAL PARTY that makes its decisions with online debate (like Kialo) and cost/benefit analysis forums.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-should-create-a-new-political-party-that-9216.1"
+  },
+  {
+   "id": "9216.166",
+   "text": "We can do a better than other political parties of rewarding good ideas (if we created a political party based on Kialo).",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2018-02-19",
+   "address": "https://www.kialo.com/we-can-do-a-better-than-other-political-9216.166"
+  },
+  {
+   "id": "9216.183",
+   "text": "Existing political parties are inferior to any future political party that uses pro/con forums to set policy.",
+   "addresses": [],
+   "parent": "9216.166",
+   "side": "pro",
+   "created": "2018-02-19",
+   "address": "https://www.kialo.com/existing-political-parties-are-inferior-to-any-future-9216.183"
+  },
+  {
+   "id": "9216.2",
+   "text": "We could create a well functioning political party that promises to support whatever policies do the best on Kialo.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-could-create-a-well-functioning-political-party-9216.2"
+  },
+  {
+   "id": "9216.10",
+   "text": "Any party that builds its platform from a place of order and openness will be better than the existing political parties.",
+   "addresses": [],
+   "parent": "9216.2",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/any-party-that-builds-its-platform-from-a-9216.10"
+  },
+  {
+   "id": "9216.11",
+   "text": "The existing political parties try to manipulate instead of finding the truth.",
+   "addresses": [],
+   "parent": "9216.10",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-existing-political-parties-try-to-manipulate-instead-9216.11"
+  },
+  {
+   "id": "9216.12",
+   "text": "If politicians were interested in finding the truth they would have week long debate, invite all the experts, and weed through the details.",
+   "addresses": [],
+   "parent": "9216.11",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/if-politicians-were-interested-in-finding-the-truth-9216.12"
+  },
+  {
+   "id": "9216.13",
+   "text": "A political party built on Kialo couldn't be worse than the existing political parties.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/a-political-party-built-on-kialo-couldn-t-9216.13"
+  },
+  {
+   "id": "9216.3",
+   "text": "Kialo is already good enough tool to build a pretty good political party.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-is-already-good-enough-tool-to-build-9216.3"
+  },
+  {
+   "id": "9216.5",
+   "text": "It is great that Kialo puts reasons to agree and disagree on the same page.",
+   "addresses": [],
+   "parent": "9216.3",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/it-is-great-that-kialo-puts-reasons-to-9216.5"
+  },
+  {
+   "id": "9216.6",
+   "text": "We can't be sure we have good beliefs unless we consider both sides of an issue.",
+   "addresses": [],
+   "parent": "9216.5",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-can-t-be-sure-we-have-good-9216.6"
+  },
+  {
+   "id": "9216.36",
+   "text": "Putting reasons to agree and disagree on the same page will reduce partisanship.",
+   "addresses": [],
+   "parent": "9216.5",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/putting-reasons-to-agree-and-disagree-on-the-9216.36"
+  },
+  {
+   "id": "9216.37",
+   "text": "You aren't able to assume your own side is better than it really is when you see valid reasons to disagree with you on the same page.",
+   "addresses": [],
+   "parent": "9216.36",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/you-aren-t-able-to-assume-your-own-9216.37"
+  },
+  {
+   "id": "9216.51",
+   "text": "Having reasons to agree and disagree shows respect to both sides of an issue. This respect is imperative if we are going to make progress in the future.",
+   "addresses": [],
+   "parent": "9216.5",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/having-reasons-to-agree-and-disagree-shows-respect-9216.51"
+  },
+  {
+   "id": "9216.52",
+   "text": "The major problem with social media today is that people ignore the other side, and only talk to people that already agree with them.",
+   "addresses": [],
+   "parent": "9216.51",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-major-problem-with-social-media-today-is-9216.52"
+  },
+  {
+   "id": "9216.81",
+   "text": "Many smart people have suggested that we put reasons to agree and disagree on the same page, and try to measure the strength of each argument (pro and con).",
+   "addresses": [],
+   "parent": "9216.5",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/many-smart-people-have-suggested-that-we-put-9216.81"
+  },
+  {
+   "id": "9216.82",
+   "text": "Ben Franklin: “My way is to divide a sheet of paper by a line into 2 columns; writing over the one Pro and over the other Con. Then during 3 or 4 days’ consideration, I put under the different heads short hints of the different motives, that at different time occur to me, for or against the measure. When I have thus got them altogether in one view, I endeavor to estimate their respective weights; and where I find two, one on each side, that seem equal, I strike them both out.” artofmanliness.com",
+   "addresses": [
+    "https://www.artofmanliness.com/2009/08/17/how-to-make-a-decision-like-ben-franklin/"
+   ],
+   "parent": "9216.81",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/ben-franklin-my-way-is-to-divide-a-9216.82"
+  },
+  {
+   "id": "9216.38",
+   "text": "Kialo is a way of bringing us direct democracy, which is a good thing.",
+   "addresses": [],
+   "parent": "9216.3",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-is-a-way-of-bringing-us-direct-9216.38"
+  },
+  {
+   "id": "9216.39",
+   "text": "Representative democracies should move towards direct democracy.",
+   "addresses": [],
+   "parent": "9216.38",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/representative-democracies-should-move-towards-direct-democracy-9216.39"
+  },
+  {
+   "id": "9216.53",
+   "text": "Having separate websites for different candidates politician is not as good as having reasons to support one over the other on the same website, like Kialo.",
+   "addresses": [],
+   "parent": "9216.3",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/having-separate-websites-for-different-candidates-politician-is-9216.53"
+  },
+  {
+   "id": "9216.54",
+   "text": "People shouldn't be allowed to create forums where they are able to distort the truth or over simplify the issues.",
+   "addresses": [],
+   "parent": "9216.53",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/people-shouldn-t-be-allowed-to-create-forums-9216.54"
+  },
+  {
+   "id": "9216.55",
+   "text": "Freedom of speech doesn't mean you are free to ignore or silence the other side, by only having web designers put facts on websites that support your side. Freedom of speech implies open forums, but political candidates never allow people to post data, scientific studies, or reasons to disagree with their side. Each side seems to be trying to create a totalitarian dictatorship of ideas on their websites.",
+   "addresses": [],
+   "parent": "9216.53",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/freedom-of-speech-doesn-t-mean-you-are-9216.55"
+  },
+  {
+   "id": "9216.56",
+   "text": "Only those who are afraid their ideas won't stand up to scrutiny will voice their opinions on websites that they control the back and forth.",
+   "addresses": [],
+   "parent": "9216.55",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/only-those-who-are-afraid-their-ideas-won-9216.56"
+  },
+  {
+   "id": "9216.110",
+   "text": "Kialo is already doing some things better than other pro/con websites.",
+   "addresses": [],
+   "parent": "9216.3",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-is-already-doing-some-things-better-than-9216.110"
+  },
+  {
+   "id": "9216.7",
+   "text": "It is great that Kialo lets you re-use arguments.",
+   "addresses": [],
+   "parent": "9216.110",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/it-is-great-that-kialo-lets-you-re-9216.7"
+  },
+  {
+   "id": "9216.8",
+   "text": "Arguments are inter-related in such a way that trying to outline all of the arguments and making them stand on their own, would result in continuous redundancy.",
+   "addresses": [],
+   "parent": "9216.7",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/arguments-are-inter-related-in-such-a-way-9216.8"
+  },
+  {
+   "id": "9216.9",
+   "text": "All good beliefs go back to minimizing suffering and maximizing flourishing withing conscious beings. Having to say that we should minimize suffering and maximize flourishing for ever argument is stupid. We should just create that belief, and re-use it for every argument.",
+   "addresses": [],
+   "parent": "9216.8",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/all-good-beliefs-go-back-to-minimizing-suffering-9216.9"
+  },
+  {
+   "id": "9216.4",
+   "text": "There are many ways that we could improve Kialo that would allow it to run a good political party, and even a nation.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/there-are-many-ways-that-we-could-improve-9216.4"
+  },
+  {
+   "id": "9216.18",
+   "text": "Adding \"likely motivation\", \"shared interest\", and opposing interest for those who agree and disagree would improve Kialo",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/adding-likely-motivation-shared-interest-and-opposing-interest-9216.18"
+  },
+  {
+   "id": "9216.19",
+   "text": "Those who attend conflict resolution training say that you should talk interest instead of positions. Focusing on interest will allow you to find ways to meet the interest of both parties, and identify the real motivations behind the stated interest.Getting to Yes, from William Ury",
+   "addresses": [
+    "https://youtu.be/MuJyDRgONls"
+   ],
+   "parent": "9216.18",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/those-who-attend-conflict-resolution-training-say-that-9216.19"
+  },
+  {
+   "id": "9216.20",
+   "text": "Trying to identify shared interest will allow the parities to build on common ground. Getting to Yes, Book Notes",
+   "addresses": [
+    "https://github.com/mgp/book-notes/blob/master/getting-to-yes-negotiating-agreement-without-giving-in.markdown"
+   ],
+   "parent": "9216.18",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/trying-to-identify-shared-interest-will-allow-the-9216.20"
+  },
+  {
+   "id": "9216.21",
+   "text": "Adding media (Books, Movies, Scientific Studies, etc.) that can be said to agree or disagree would allow each argument to be more comprehensive and would be a fun way to outline arguments.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/adding-media-books-movies-scientific-studies-etc-that-9216.21"
+  },
+  {
+   "id": "9216.28",
+   "text": "We Need to Help Users Create Lists of Pro/Con Media for Each Idea.",
+   "addresses": [],
+   "parent": "9216.21",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-need-to-help-users-create-lists-of-9216.28"
+  },
+  {
+   "id": "9216.22",
+   "text": "We could use Kialo to mediate open, online cost-benefit analysis, that could be use to set public policy.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-could-use-kialo-to-mediate-open-online-9216.22"
+  },
+  {
+   "id": "9216.23",
+   "text": "We could have an argument supporting each cost or benefit and use the strength of the argument to represent how likely each cost or benefit is likely to occur.",
+   "addresses": [],
+   "parent": "9216.22",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-could-have-an-argument-supporting-each-cost-9216.23"
+  },
+  {
+   "id": "9216.24",
+   "text": "If this sounds clunky or confusing its just because no one has built it, but I know it would work.",
+   "addresses": [],
+   "parent": "9216.23",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/if-this-sounds-clunky-or-confusing-its-just-9216.24"
+  },
+  {
+   "id": "9216.25",
+   "text": "The idea behind Google (count links) sounds boring, and stupid until you have hindsight and see its power, similar to counting reasons to agree vs disagree.",
+   "addresses": [],
+   "parent": "9216.24",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-idea-behind-google-count-links-sounds-boring-9216.25"
+  },
+  {
+   "id": "9216.26",
+   "text": "Google's algorithm simply counted links. The more links to a webpage with keywords, from websites with similar keywords, the higher that website's score is. Links from high ranking websites count more. We could do something similar with arguments. The arguments with more reasons to agree, including sub-arguments, are more likely to be good ones.",
+   "addresses": [],
+   "parent": "9216.25",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/google-s-algorithm-simply-counted-links-the-more-9216.26"
+  },
+  {
+   "id": "9216.29",
+   "text": "Cost benefits analysis are the best way to make public policy.",
+   "addresses": [],
+   "parent": "9216.22",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/cost-benefits-analysis-are-the-best-way-to-9216.29"
+  },
+  {
+   "id": "9216.30",
+   "text": "Without actually weighing the cost or benefit, we will all just assume our side is winning, when we see enough cost or benefits to let confirmation bias kick in",
+   "addresses": [],
+   "parent": "9216.29",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/without-actually-weighing-the-cost-or-benefit-we-9216.30"
+  },
+  {
+   "id": "9216.31",
+   "text": "Their are many different ways to measure costs and benefits.",
+   "addresses": [],
+   "parent": "9216.29",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/their-are-many-different-ways-to-measure-costs-9216.31"
+  },
+  {
+   "id": "9216.32",
+   "text": "We should compare apples to apples and dollar to dollars. Things that improve the GDP are assumed to be better, all other things being equal.",
+   "addresses": [],
+   "parent": "9216.31",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-should-compare-apples-to-apples-and-dollar-9216.32"
+  },
+  {
+   "id": "9216.33",
+   "text": "Serious people try to measure and improve Gross National Happiness. We should try to predict likely amounts of happiness improved or harmed by each public policy.",
+   "addresses": [],
+   "parent": "9216.31",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/serious-people-try-to-measure-and-improve-gross-9216.33"
+  },
+  {
+   "id": "9216.34",
+   "text": "Four potential ways of measuring impacts of each bill include positive an negative impacts to: 1) sustainable and equitable socio-economic development; 2) environmental conservation; 3) preservation and promotion of culture; and 4) good governance.",
+   "addresses": [],
+   "parent": "9216.31",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/four-potential-ways-of-measuring-impacts-of-each-9216.34"
+  },
+  {
+   "id": "9216.35",
+   "text": "Nine ways of measuring the impact of public policy could include: psychological well-being, health, time use, education, cultural diversity and resilience, good governance, community vitality, ecological diversity and resilience, and living standards.",
+   "addresses": [],
+   "parent": "9216.31",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/nine-ways-of-measuring-the-impact-of-public-9216.35"
+  },
+  {
+   "id": "9216.27",
+   "text": "We need to clearly differentiate our analysis into two parts: one, assessing if an argument would logically back up a conclusion assuming the argument was true (conditional support), and two, debating the actual truth of the argument itself (factual validity). This would help us stay focused and keep everyone on the same page",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-need-to-clearly-differentiate-our-analysis-into-9216.27"
+  },
+  {
+   "id": "9216.62",
+   "text": "The owners of Kialo should research conflict resolution and try to modify Kialo to naturally guide people into actions that tend to lead to successful dispute resolution.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-owners-of-kialo-should-research-conflict-resolution-9216.62"
+  },
+  {
+   "id": "9216.63",
+   "text": "Successful dispute resolution requires that each side understand each other. Their are ways of Kialo to reward people that demonstrate that they understand the other side, before they vote against it.",
+   "addresses": [],
+   "parent": "9216.62",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/successful-dispute-resolution-requires-that-each-side-understand-9216.63"
+  },
+  {
+   "id": "9216.64",
+   "text": "Successful dispute resolution has simple rules that can be encouraged through good web design.",
+   "addresses": [],
+   "parent": "9216.62",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/successful-dispute-resolution-has-simple-rules-that-can-9216.64"
+  },
+  {
+   "id": "9216.65",
+   "text": "Moderators who are trained in dispute resolution are taught to focus on interests and needs instead of positions. We could brainstorm likely interest or needs of each side, in addition to just looking at stated logical arguments.",
+   "addresses": [],
+   "parent": "9216.64",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/moderators-who-are-trained-in-dispute-resolution-are-9216.65"
+  },
+  {
+   "id": "9216.113",
+   "text": "There are many ways a website can promote good logic and punishing bad logic.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/there-are-many-ways-a-website-can-promote-9216.113"
+  },
+  {
+   "id": "9216.69",
+   "text": "Kialo should have an easy way of tagging arguments as using specific logical fallacies.",
+   "addresses": [],
+   "parent": "9216.113",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-should-have-an-easy-way-of-tagging-9216.69"
+  },
+  {
+   "id": "9216.94",
+   "text": "Kialo should continually brainstorm ways of rewarding good logic and punishing bad logic.",
+   "addresses": [],
+   "parent": "9216.69",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/kialo-should-continually-brainstorm-ways-of-rewarding-good-9216.94"
+  },
+  {
+   "id": "9216.97",
+   "text": "Rewarding good arguments can be as simple as highlighting them, putting them at the top of the page, or putting them in places that are more likely to be seen.",
+   "addresses": [],
+   "parent": "9216.94",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/rewarding-good-arguments-can-be-as-simple-as-9216.97"
+  },
+  {
+   "id": "9216.98",
+   "text": "Wikipedia puts a lot of effort into rewarding, highlighting, and ranking it's sites. Wikipedia Assessment",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Wikipedia/Assessment"
+   ],
+   "parent": "9216.94",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/wikipedia-puts-a-lot-of-effort-into-rewarding-9216.98"
+  },
+  {
+   "id": "9216.128",
+   "text": "Kialo should give people who's names show up as professors in certain fields more credit on issues within those fields.",
+   "addresses": [],
+   "parent": "9216.113",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-give-people-who-s-names-show-9216.128"
+  },
+  {
+   "id": "9216.129",
+   "text": "Kialo should give people who's names show up as professors in philosophy departments more credibility on philosophical questions.",
+   "addresses": [],
+   "parent": "9216.128",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-give-people-who-s-names-show-9216.129"
+  },
+  {
+   "id": "9216.130",
+   "text": "Kialo could easily identify email addresses from university faculty websites of people who have specific minimum qualifications in different issues. economics.harvard.edu",
+   "addresses": [
+    "https://economics.harvard.edu/people/people-type/faculty"
+   ],
+   "parent": "9216.128",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-could-easily-identify-email-addresses-from-university-9216.130"
+  },
+  {
+   "id": "9216.116",
+   "text": "There are many ways that Kialo can show the relative strength of each conclusion, and what arguments harm or support each conclusion the most.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/there-are-many-ways-that-kialo-can-show-9216.116"
+  },
+  {
+   "id": "9216.86",
+   "text": "Their are a lot of ways that Kialo could experiment with measuring the strength of each argument, and representing the total strength of each conclusion (based on the strength of the sub-arguments).",
+   "addresses": [],
+   "parent": "9216.116",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/their-are-a-lot-of-ways-that-kialo-9216.86"
+  },
+  {
+   "id": "9216.70",
+   "text": "Kialo should have a price for each belief (or conclusion), and allow people to \"purchase\" \"stock\" in the belief that those prices will go up.",
+   "addresses": [],
+   "parent": "9216.86",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-should-have-a-price-for-each-belief-9216.70"
+  },
+  {
+   "id": "9216.71",
+   "text": "Talk is cheep, but people would put extra effort into finding and supporting undervalued beliefs if they were rewarded for this effort, even if the reward used fake money and it was all just a game.",
+   "addresses": [],
+   "parent": "9216.70",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/talk-is-cheep-but-people-would-put-extra-9216.71"
+  },
+  {
+   "id": "9216.72",
+   "text": "They money could be fake, and it could be a game.",
+   "addresses": [],
+   "parent": "9216.70",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/they-money-could-be-fake-and-it-could-9216.72"
+  },
+  {
+   "id": "9216.73",
+   "text": "Each user could be given $100,000 fake money and every few months you could declare a winner as the person who is best able to purchase undervalued ideas, and sell them when they reach their peak score.",
+   "addresses": [],
+   "parent": "9216.72",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/each-user-could-be-given-100-000-fake-9216.73"
+  },
+  {
+   "id": "9216.74",
+   "text": "If having to get a seller and a purchaser at a particular price is too complex, Kialo could just set the price of each argument as the percentage of people who agree. For example, if 87% of the arguments supported the conclusion, they could purchase the idea at $0.87. If the argument goes poorly they would loose money, if it goes well they would gain money...",
+   "addresses": [],
+   "parent": "9216.72",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/if-having-to-get-a-seller-and-a-9216.74"
+  },
+  {
+   "id": "9216.75",
+   "text": "People often support conclusions because they want to tell themselves stories that make them feel good (virtue signaling) not because they actually believe the idea will stand-up to unrelenting, well organized, open scrutiny.",
+   "addresses": [],
+   "parent": "9216.70",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/people-often-support-conclusions-because-they-want-to-9216.75"
+  },
+  {
+   "id": "9216.76",
+   "text": "We should only support beliefs that stand-up to unrelenting, well organized, open scrutiny. Having people invest in ideas that they think will perform well in the future, will reward people who are able to accurately judge the strength of each position.",
+   "addresses": [],
+   "parent": "9216.70",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-should-only-support-beliefs-that-stand-up-9216.76"
+  },
+  {
+   "id": "9216.77",
+   "text": "It will improve Kialo (and the world) to weigh the strength of conclusions based on the cumulative strength of reasons to support or oppose the conclusion.",
+   "addresses": [],
+   "parent": "9216.70",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/it-will-improve-kialo-and-the-world-to-9216.77"
+  },
+  {
+   "id": "9216.78",
+   "text": "The belief that we should all find our own truth (tabula rasa or clean slate) or that all beliefs should be given respect or are equal in some way, is wrong.",
+   "addresses": [],
+   "parent": "9216.77",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-belief-that-we-should-all-find-our-9216.78"
+  },
+  {
+   "id": "9216.79",
+   "text": "Earth is not flat but spherical.",
+   "addresses": [],
+   "parent": "9216.78",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/earth-is-not-flat-but-spherical-9216.79"
+  },
+  {
+   "id": "9216.66",
+   "text": "Kialo should keep track of the total number of reasons to agree vs the number of reasons to disagree for each argument. The website \"Create Debate\" sort of does this",
+   "addresses": [
+    "http://www.createdebate.com/debate/show/Should_guns_be_banned_in_America"
+   ],
+   "parent": "9216.86",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-should-keep-track-of-the-total-number-9216.66"
+  },
+  {
+   "id": "9216.67",
+   "text": "When the debate branches out too far it is hard to keep score. Its not that the score means anything now, but eventually we could refine the scoring algorithm so that the highest scoring arguments would really have a higher probability of being true.",
+   "addresses": [],
+   "parent": "9216.66",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/when-the-debate-branches-out-too-far-it-9216.67"
+  },
+  {
+   "id": "9216.68",
+   "text": "Our problems are too complex for people to keep track of all of the potential way the arguments can branch off.",
+   "addresses": [],
+   "parent": "9216.67",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/our-problems-are-too-complex-for-people-to-9216.68"
+  },
+  {
+   "id": "9216.80",
+   "text": "Kialo already has the structure to allow a system so that when you strengthen an assumption, it will automatically strengthen all conclusions built on that assumption. The only thing missing is great ways of measuring strength. Now we just need \"measures of strength\" to be built off the structure (quantity and quality) of sub-arguments...",
+   "addresses": [],
+   "parent": "9216.66",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/kialo-already-has-the-structure-to-allow-a-9216.80"
+  },
+  {
+   "id": "9216.91",
+   "text": "The score could get more sophisticated over time, but we could start by +1 point for each reason to agree and -1 point for each reason to disagree (including sub-arguments). For example a reason to agree with a reason to agree would be a +1 point.",
+   "addresses": [],
+   "parent": "9216.86",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/the-score-could-get-more-sophisticated-over-time-9216.91"
+  },
+  {
+   "id": "9216.92",
+   "text": "After that is working Kialo could experiment with ways of counting reasons to agree with reasons to agree (twice removed from the conclusion) to reduce the strength an argument contributes to the conclusion based on how far away the argument is. And a reason to agree, with a reason to agree, with a reason to agree (three times removed) might contribute 1/3 (1/n) of its points to the linked conclusion.",
+   "addresses": [],
+   "parent": "9216.91",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/after-that-is-working-kialo-could-experiment-with-9216.92"
+  },
+  {
+   "id": "9216.93",
+   "text": "Scores are important, but don't mean anything. In football the team with higher scores is more likely to be a better team, but it doesn't prove anything 100%. We, as humans, need scores. Some arguments are more likely to be valid, or are currently supported by better arguments. It doesn't prove anything for all time and eternity, but we still need scores.",
+   "addresses": [],
+   "parent": "9216.86",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/scores-are-important-but-don-t-mean-anything-9216.93"
+  },
+  {
+   "id": "9216.83",
+   "text": "Kialo should give a score to each sub-argument and put the highest scoring arguments at the top of each list (pro and con).",
+   "addresses": [],
+   "parent": "9216.116",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/kialo-should-give-a-score-to-each-sub-9216.83"
+  },
+  {
+   "id": "9216.84",
+   "text": "You could further refine this by using linkage scores. For example, lets say that an argument has a score of +50, and a linkage of 50%. It would contribute +25 points to the linked conclusion. It might also have a linkage point of 100% to a different conclusion. It would give 50 points to that conclusion.",
+   "addresses": [],
+   "parent": "9216.83",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/you-could-further-refine-this-by-using-linkage-9216.84"
+  },
+  {
+   "id": "9216.85",
+   "text": "You could further refine this by having \"unique scores\" for each sub-argument that is used to support a particular conclusion. It would work like this: you could tag two arguments as \"saying essentially the same thing\". This belief would get a score based on the percentage of votes and reasons you can generate to support you conclusion. For example, saying trump is dumb and stupid are saying essentially the same thing, and should only contribute 1/2 of their points to a specific conclusion.",
+   "addresses": [],
+   "parent": "9216.83",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/you-could-further-refine-this-by-having-unique-9216.85"
+  },
+  {
+   "id": "9216.137",
+   "text": "Their are many ways of measuring the validity of an argument, and Kialo should show all the ways that an argument is performing.",
+   "addresses": [],
+   "parent": "9216.116",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/their-are-many-ways-of-measuring-the-validity-9216.137"
+  },
+  {
+   "id": "9216.139",
+   "text": "Kialo should have an \"Ethical Means\" and \"Ethical Ends\" score for each proposal or argument.",
+   "addresses": [],
+   "parent": "9216.137",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-have-an-ethical-means-and-ethical-9216.139"
+  },
+  {
+   "id": "9216.316",
+   "text": "We should rank the goals of those from each side of an issue by their accuracy (are the goals really the most likely motivation of the average person who supports or opposes an issue) & by their ethical score (are the goals ethical)? We would do a similar comparison of the MEANS (or methods) used by this particular solution, as a way to accomplish the goal. Is the method efficient at accomplishing the goal, is the goal even ethical, and is the method of accomplishing the goal ethical?",
+   "addresses": [],
+   "parent": "9216.139",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/we-should-rank-the-goals-of-those-from-9216.316"
+  },
+  {
+   "id": "9216.121",
+   "text": "Their are many ways that Kialo could generate money necessary to fund continuous improvement.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/their-are-many-ways-that-kialo-could-generate-9216.121"
+  },
+  {
+   "id": "9216.58",
+   "text": "The owners of Kialo should put advertising on the side of their websites.",
+   "addresses": [],
+   "parent": "9216.121",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/the-owners-of-kialo-should-put-advertising-on-9216.58"
+  },
+  {
+   "id": "9216.59",
+   "text": "Google makes all their money through advertising. However, people search for \"Best 2018 car\" and google sends them to biased websites from each manufacturer, trying to lie to the consumer. A much better system would be for consumers to make purchasing decisions with unbiased websites like Kialo. If they find that a particular argument seems to support the belief that a product is \"the best deal\" they should be able to click that link from Kialo and support this website.",
+   "addresses": [],
+   "parent": "9216.58",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/google-makes-all-their-money-through-advertising-however-9216.59"
+  },
+  {
+   "id": "9216.60",
+   "text": "If their was a good \"products\" portion of Kialo, web traffic from Kialo could support the owners of Kialo improving their website. We need Kialo to improve their website.",
+   "addresses": [],
+   "parent": "9216.58",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/if-their-was-a-good-products-portion-of-9216.60"
+  },
+  {
+   "id": "9216.61",
+   "text": "We need to have the best \"collective intelligence\" if we hope to communicate with super artificial intelligence. Websites like Kialo are out best chances of creating \"collective intelligence\".",
+   "addresses": [],
+   "parent": "9216.60",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-need-to-have-the-best-collective-intelligence-9216.61"
+  },
+  {
+   "id": "9216.124",
+   "text": "If the owners of Kialo created a political party that promised to use reasons to make political decisions, they could take a portion of the billions spent each year on political campaigns.",
+   "addresses": [],
+   "parent": "9216.121",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-the-owners-of-kialo-created-a-political-9216.124"
+  },
+  {
+   "id": "9216.125",
+   "text": "If Kialo became a religion, they could advocate worship of Athena (the Godess of wisdom) and get some of the billions of dollars given to religion each year. Athena would demand that we outline pros and cons for each belief, and build the strength of our conclusions from the apparent strength of each argument. She told me so.",
+   "addresses": [],
+   "parent": "9216.121",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-kialo-became-a-religion-they-could-advocate-9216.125"
+  },
+  {
+   "id": "9216.126",
+   "text": "If Kialo had a portion of their website dedicated to the best electric car, non-fiction book, or other products, they could make money from links to those products.",
+   "addresses": [],
+   "parent": "9216.121",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-kialo-had-a-portion-of-their-website-9216.126"
+  },
+  {
+   "id": "9216.127",
+   "text": "Kialo could create a dating service, and you could say you only want to date other people that agree with you (or specific arguments) about important things (having kids is important, its important to maintain a job, exercise, or whatever).",
+   "addresses": [],
+   "parent": "9216.121",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-could-create-a-dating-service-and-you-9216.127"
+  },
+  {
+   "id": "9216.131",
+   "text": "Their are many additional actions Kialo could take to reduce possible duplicate arguments being made.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/their-are-many-additional-actions-kialo-could-take-9216.131"
+  },
+  {
+   "id": "9216.132",
+   "text": "Kialo should create a way of tagging an arguments as being a “better way of saying essentially the same thing” as another argument.",
+   "addresses": [],
+   "parent": "9216.131",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-create-a-way-of-tagging-an-9216.132"
+  },
+  {
+   "id": "9216.133",
+   "text": "Tagging two arguments as saying essentially the same things could allow us to do some cool things.",
+   "addresses": [],
+   "parent": "9216.132",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/tagging-two-arguments-as-saying-essentially-the-same-9216.133"
+  },
+  {
+   "id": "9216.134",
+   "text": "If two arguments were tagged as saying essentially the same thing it would be cool to have this generate a place for \"pro\" and \"con\" arguments supporting the belief that the two statements are essentially the same thing or of varying degrees of the same thing.",
+   "addresses": [],
+   "parent": "9216.133",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-two-arguments-were-tagged-as-saying-essentially-9216.134"
+  },
+  {
+   "id": "9216.135",
+   "text": "If would be cool if he had arguments supporting or opposing the belief that two statements are essentially the same things because we could count up or down-votes on those arguments and use the quantity and strength of arguments to generate a score (that changes over time) that the two arguments are essentially equal.",
+   "addresses": [],
+   "parent": "9216.134",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-would-be-cool-if-he-had-arguments-9216.135"
+  },
+  {
+   "id": "9216.136",
+   "text": "If we had a \"unique\" strength for two arguments of 98% if they are both used to support the same conclusion then the second argument would only give 2% of its strength to the conclusion.",
+   "addresses": [],
+   "parent": "9216.135",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-we-had-a-unique-strength-for-two-9216.136"
+  },
+  {
+   "id": "9216.140",
+   "text": "Their are many beneficial ways that Kialo could reward people for good behavior.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/their-are-many-beneficial-ways-that-kialo-could-9216.140"
+  },
+  {
+   "id": "9216.141",
+   "text": "Its funner to type stuff than evaluate other people's stuff but Kialo needs people to evaluate arguments for complex weaknesses.",
+   "addresses": [],
+   "parent": "9216.140",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/its-funner-to-type-stuff-than-evaluate-other-9216.141"
+  },
+  {
+   "id": "9216.142",
+   "text": "Kialo should allow users to assign scores to each argument based on their belief that the argument is likely to result in more people having their needs and desires met.",
+   "addresses": [],
+   "parent": "9216.141",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-assign-scores-to-9216.142"
+  },
+  {
+   "id": "9216.143",
+   "text": "The benefit or cost of each proposal goes back to helping people navigate towards thriving and away from pointlessly suffering. People who are thriving are having their basic physiological, safety, love/belonging, and esteem needs met. Kialo can help us sort which proposals will benefit people in all the ways they can be effected by public policy decisions.",
+   "addresses": [],
+   "parent": "9216.142",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/the-benefit-or-cost-of-each-proposal-goes-9216.143"
+  },
+  {
+   "id": "9216.144",
+   "text": "People who are thriving are having their physiological need for air, food, water, sex, sleep, and shelter met. Suggestions to Kialo that result in more people having these physiological needs met are (all other things equal) better.",
+   "addresses": [],
+   "parent": "9216.143",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/people-who-are-thriving-are-having-their-physiological-9216.144"
+  },
+  {
+   "id": "9216.145",
+   "text": "People who are thriving are having their safety needs met. These safety needs break down into body, employment, resources, morality, family, health, and property sub-categories. In summary, the total increase in safety is a valid way of evaluating the \"benefits\" of proposed actions.",
+   "addresses": [],
+   "parent": "9216.143",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/people-who-are-thriving-are-having-their-safety-9216.145"
+  },
+  {
+   "id": "9216.146",
+   "text": "Each argument might improve or harm people's likelihood of finding love or belonging within circles of friends, family, or sexual intimacy. Better solutions will have more love/belonging benefits than costs.",
+   "addresses": [],
+   "parent": "9216.143",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/each-argument-might-improve-or-harm-people-s-9216.146"
+  },
+  {
+   "id": "9216.147",
+   "text": "If we were to do a cost/benefit analysis for each argument their would be financial impacts, but we should also try to understand impact of societal actions on people's esteem. Esteem breaks down to: self esteem, confidence, achievement, respect of others, and respect by others. These potential costs and benefits should be discussed in separate sub-arguments within Kialo.",
+   "addresses": [],
+   "parent": "9216.143",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/if-we-were-to-do-a-cost-benefit-9216.147"
+  },
+  {
+   "id": "9216.148",
+   "text": "People with more esteem will have a moral code, outlets for their creativity, outlets for their spontaneity, the ability to solve problems, overcome limiting prejudice, and will come to accept important facts.",
+   "addresses": [],
+   "parent": "9216.147",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/people-with-more-esteem-will-have-a-moral-9216.148"
+  },
+  {
+   "id": "9216.149",
+   "text": "Kialo should evaluate the likelihood and impact of possible pros and cons associated with each proposal.",
+   "addresses": [],
+   "parent": "9216.4",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/kialo-should-evaluate-the-likelihood-and-impact-of-9216.149"
+  },
+  {
+   "id": "9216.150",
+   "text": "Pros and cons can easily be broken into separate categories that will allow users to evaluate the likelihood of each result from a proposal and the likelihood level of impact.",
+   "addresses": [],
+   "parent": "9216.149",
+   "side": "pro",
+   "created": "2018-02-17",
+   "address": "https://www.kialo.com/pros-and-cons-can-easily-be-broken-into-9216.150"
+  },
+  {
+   "id": "9216.40",
+   "text": "Direct participation in democracy is better than traditional views of \"direct\" democracy, in which everyone has to be involved in one time-based back and forth discussion or everyone has to vote on the same issues.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/direct-participation-in-democracy-is-better-than-traditional-9216.40"
+  },
+  {
+   "id": "9216.41",
+   "text": "We can directly participate in democracy, by making it clear which policies are best. If we had a Wikipedia for public policy, we could empower the crowd to improve our decisions.",
+   "addresses": [],
+   "parent": "9216.40",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-can-directly-participate-in-democracy-by-making-9216.41"
+  },
+  {
+   "id": "9216.42",
+   "text": "Direct democracy as traditionally understood (people getting together to discuss and make group decisions) doesn't work in large groups.",
+   "addresses": [],
+   "parent": "9216.40",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/direct-democracy-as-traditionally-understood-people-getting-together-9216.42"
+  },
+  {
+   "id": "9216.43",
+   "text": "With linear time based decision making the group has to be small enough that everyone can truly participate without the meeting taking too long.",
+   "addresses": [],
+   "parent": "9216.42",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/with-linear-time-based-decision-making-the-group-9216.43"
+  },
+  {
+   "id": "9216.44",
+   "text": "With linear time based decision making the group has to be big enough to represent a good representation of potential perspectives.",
+   "addresses": [],
+   "parent": "9216.42",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/with-linear-time-based-decision-making-the-group-9216.44"
+  },
+  {
+   "id": "9216.155",
+   "text": "Social goals are best served when scientific evidence is used rigorously and comprehensively to inform decisions, rather than in a piecemeal, manipulated, or cherry-picked manner.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/social-goals-are-best-served-when-scientific-evidence-9216.155"
+  },
+  {
+   "id": "9216.154",
+   "text": "We need to make political decisions based on the strength of evidence to support those decisions.",
+   "addresses": [],
+   "parent": "9216.155",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/we-need-to-make-political-decisions-based-on-9216.154"
+  },
+  {
+   "id": "9216.47",
+   "text": "We need Evidence Based Political Parties (EBPPs). We can only make EBPPs if we create sophisticated pro/con forums.",
+   "addresses": [],
+   "parent": "9216.155",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-need-evidence-based-political-parties-ebpps-we-9216.47"
+  },
+  {
+   "id": "9216.48",
+   "text": "We have got to stop winning arguments through advertising, appealing to people's emotions, their group identity, or fears. We have to start making decisions because that side of an argument seem more valid.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/we-have-got-to-stop-winning-arguments-through-9216.48"
+  },
+  {
+   "id": "9216.105",
+   "text": "Advertisers, including political advertisers, stopped appealing to reason a long time ago but we need reason.",
+   "addresses": [],
+   "parent": "9216.48",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/advertisers-including-political-advertisers-stopped-appealing-to-reason-9216.105"
+  },
+  {
+   "id": "9216.106",
+   "text": "Reason in an open organized format is less likely than emotional to lead you astray.",
+   "addresses": [],
+   "parent": "9216.105",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/reason-in-an-open-organized-format-is-less-9216.106"
+  },
+  {
+   "id": "9216.107",
+   "text": "You tend to be emotionally motivated towards people who are like you and away from people that are different than you.psychologytoday.com",
+   "addresses": [
+    "https://www.psychologytoday.com/blog/evolution-the-self/201403/the-downside-compassion"
+   ],
+   "parent": "9216.106",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/you-tend-to-be-emotionally-motivated-towards-people-9216.107"
+  },
+  {
+   "id": "9216.108",
+   "text": "Books that agree: Paul Bloom Against Empathy: The Case for Rational Compassion",
+   "addresses": [],
+   "parent": "9216.106",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/books-that-agree-paul-bloom-against-empathy-the-9216.108"
+  },
+  {
+   "id": "9216.109",
+   "text": "Books that agree: \"The moral landscape\" by Sam Harris",
+   "addresses": [],
+   "parent": "9216.106",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/books-that-agree-the-moral-landscape-by-sam-9216.109"
+  },
+  {
+   "id": "9216.49",
+   "text": "No society in human history has ever suffered because its people became too desirous of evidence in support of their core beliefs.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/no-society-in-human-history-has-ever-suffered-9216.49"
+  },
+  {
+   "id": "9216.50",
+   "text": "If we can't have successful conversations, we will have violence.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/if-we-can-t-have-successful-conversations-we-9216.50"
+  },
+  {
+   "id": "9216.99",
+   "text": "Most websites don't even try to put the best arguments for each side on the same page.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/most-websites-don-t-even-try-to-put-9216.99"
+  },
+  {
+   "id": "9216.100",
+   "text": "Even when advertisers tell you the truth they do it in a way that is designed to manipulate you and take your money.",
+   "addresses": [],
+   "parent": "9216.99",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/even-when-advertisers-tell-you-the-truth-they-9216.100"
+  },
+  {
+   "id": "9216.101",
+   "text": "We find it laughable to think of a product website (Nissan leaf) telling us the advantages of another product (Tesla model 3). We shouldn't accept this level of continual manipulation in our society. We choose the world we live in and putting our kids in a world where they are continually scammed and manipulated isn't the only option.",
+   "addresses": [],
+   "parent": "9216.100",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/we-find-it-laughable-to-think-of-a-9216.101"
+  },
+  {
+   "id": "9216.102",
+   "text": "Even when politicians tells the truth they do it in a way that is designed to manipulate you into voting for them.",
+   "addresses": [],
+   "parent": "9216.99",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/even-when-politicians-tells-the-truth-they-do-9216.102"
+  },
+  {
+   "id": "9216.103",
+   "text": "We find it laughable to think of a politician's website (Trump) telling us the advantages of another politician (Bernie Sanders). We shouldn't accept this level of continual manipulation in our society. We choose the world we live in and putting our kids in a world where they are continually scammed and manipulated isn't the only option.",
+   "addresses": [],
+   "parent": "9216.102",
+   "side": "pro",
+   "created": "2018-02-12",
+   "address": "https://www.kialo.com/we-find-it-laughable-to-think-of-a-9216.103"
+  },
+  {
+   "id": "9216.104",
+   "text": "Kialo is inherently bipartisan and collaborative in a way that seems fundamentally opposed by political parties.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-16",
+   "address": "https://www.kialo.com/kialo-is-inherently-bipartisan-and-collaborative-in-a-9216.104"
+  },
+  {
+   "id": "9216.153",
+   "text": "We need evidence based Political Parties.",
+   "addresses": [],
+   "parent": "9216.47",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/we-need-evidence-based-political-parties-9216.153"
+  },
+  {
+   "id": "9216.160",
+   "text": "Our current political parties don’t use evidence to build their conclusions. docs.google.com",
+   "addresses": [
+    "https://docs.google.com/document/d/1vU0E6WEM0S2KdGqGxdvCUweWn6mb1xtLX-0I4KY3IxI/edit?usp=sharing"
+   ],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/our-current-political-parties-don-t-use-evidence-9216.160"
+  },
+  {
+   "id": "9216.161",
+   "text": "Evidence-based policy is possible because we can use scientific processes to rank which aspects of human flourishing are most valued by a particular society. Once we have our goals, we can use the same process to evaluate which policies have evidence to believe they lead to the stated goals.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/evidence-based-policy-is-possible-because-we-can-9216.161"
+  },
+  {
+   "id": "9216.162",
+   "text": "Methods similar to the Scientific Approach, formal logic, and sound reason can be used to identify stronger and weaker lines of argument, and we can promote policy that is supported by more strong arguments.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/methods-similar-to-the-scientific-approach-formal-logic-9216.162"
+  },
+  {
+   "id": "9216.163",
+   "text": "Web forums can encourage scientific approaches to evidence by giving more credit to to evidence that comes from more rigorous methods. wikipedia.org/wiki/Scientific_evidence",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Scientific_evidence"
+   ],
+   "parent": "9216.162",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/web-forums-can-encourage-scientific-approaches-to-evidence-9216.163"
+  },
+  {
+   "id": "9216.165",
+   "text": "Triple-blind trials are more sound that double blind, but double-blind trials are better than single blind experiments. wikipedia.org/wiki/Blinded_experiment",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Blinded_experiment"
+   ],
+   "parent": "9216.163",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/triple-blind-trials-are-more-sound-that-double-9216.165"
+  },
+  {
+   "id": "9216.164",
+   "text": "To be termed scientific, a method of inquiry is commonly based on empirical or measurable evidence subject to specific principles of reasoning. We can promote those principles of reasoning.",
+   "addresses": [],
+   "parent": "9216.162",
+   "side": "pro",
+   "created": "2018-02-18",
+   "address": "https://www.kialo.com/to-be-termed-scientific-a-method-of-inquiry-9216.164"
+  },
+  {
+   "id": "9216.193",
+   "text": "Our current political parties talk too much and don’t listen to the other side in ways that would be impossible if we made public policy on pro/con web forums.",
+   "addresses": [],
+   "parent": "9216.183",
+   "side": "pro",
+   "created": "2018-02-19",
+   "address": "https://www.kialo.com/our-current-political-parties-talk-too-much-and-9216.193"
+  },
+  {
+   "id": "9216.194",
+   "text": "Websites ran by political parties don't allow you to post reasons to disagree with their beliefs.",
+   "addresses": [],
+   "parent": "9216.193",
+   "side": "pro",
+   "created": "2018-02-19",
+   "address": "https://www.kialo.com/websites-ran-by-political-parties-don-t-allow-9216.194"
+  },
+  {
+   "id": "9216.196",
+   "text": "We can design forums in such a way that they usually give more points to arguments that are more valid.",
+   "addresses": [],
+   "parent": "9216.166",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/we-can-design-forums-in-such-a-way-9216.196"
+  },
+  {
+   "id": "9216.310",
+   "text": "Kialo should track the average performances of those that agree vs disagree with each issue. We would be be tracking their performance, similar to how we use data-metrics to track every aspect of professional athletics.",
+   "addresses": [],
+   "parent": "9216.196",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/kialo-should-track-the-average-performances-of-those-9216.310"
+  },
+  {
+   "id": "9216.311",
+   "text": "It is easy. We would track their: knowledge of the subject, credentials, how well their arguments tend to perform, how prone they are to use logical fallacies, how prone they are to site faulty data, etc. We would continually improve how we track & weigh these scores & have a list of \"best people that agree\" and \"disagree\" with each issue, sorting the people by their score, how confidently it can be said that they support or oppose the belief in question (the person to conclusion linkage score).",
+   "addresses": [],
+   "parent": "9216.310",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/it-is-easy-we-would-track-their-knowledge-9216.311"
+  },
+  {
+   "id": "9216.312",
+   "text": "Kialo should have sorted list of the highest ranked scientific studies that support and oppose political beliefs.",
+   "addresses": [],
+   "parent": "9216.196",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/kialo-should-have-sorted-list-of-the-highest-9216.312"
+  },
+  {
+   "id": "9216.313",
+   "text": "The scientific studies rank will be determined by the following: - The type of study (blind, double-blind) - The # of: study participants, times that the results have been repeated by independent studies, number of citations or Google Scholar Rank. The score of arguments supporting the belief that the study actually supports the belief that it is said to support. Other data that we can identify to rank the quality of a scientific study",
+   "addresses": [],
+   "parent": "9216.312",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/the-scientific-studies-rank-will-be-determined-by-9216.313"
+  },
+  {
+   "id": "9216.314",
+   "text": "We need sorted list of the most likely goals (ends, interest, or motivation) of those who agree or disagree with each government policy.",
+   "addresses": [],
+   "parent": "9216.196",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/we-need-sorted-list-of-the-most-likely-9216.314"
+  },
+  {
+   "id": "9216.315",
+   "text": "We should rank the goals of those from each side of an issue by their accuracy (are the goals really the most likely motivation of the average person who supports or opposes an issue) & by their ethical score (are the goals ethical)? We would do a similar comparison of the MEANS (or methods) used by this particular solution, as a way to accomplish the goal. Is the method efficient at accomplishing the goal, is the goal even ethical, and is the method of accomplishing the goal ethical?",
+   "addresses": [],
+   "parent": "9216.314",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/we-should-rank-the-goals-of-those-from-9216.315"
+  },
+  {
+   "id": "9216.197",
+   "text": "We can and should provide full evaluation of government policy proposal on Kialo.",
+   "addresses": [],
+   "parent": "9216.166",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/we-can-and-should-provide-full-evaluation-of-9216.197"
+  },
+  {
+   "id": "9216.195",
+   "text": "Existing political parties are not open to feedback in the same way that a party built from pro/con forums would be.",
+   "addresses": [],
+   "parent": "9216.197",
+   "side": "pro",
+   "created": "2018-02-19",
+   "address": "https://www.kialo.com/existing-political-parties-are-not-open-to-feedback-9216.195"
+  },
+  {
+   "id": "9216.225",
+   "text": "We have done a better job of outlining pros and cons associated with policy decisions than the existing political parties.",
+   "addresses": [],
+   "parent": "9216.197",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/we-have-done-a-better-job-of-outlining-9216.225"
+  },
+  {
+   "id": "9216.236",
+   "text": "Kialo has done a good job outlining reasons to agree and disagree with Gun control in the United States.",
+   "addresses": [],
+   "parent": "9216.225",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/kialo-has-done-a-good-job-outlining-reasons-9216.236"
+  },
+  {
+   "id": "9216.235",
+   "text": "The Second Amendment right to bear arms should be revoked.",
+   "addresses": [],
+   "parent": "9216.236",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/the-second-amendment-right-to-bear-arms-should-9216.235"
+  },
+  {
+   "id": "9216.239",
+   "text": "Gun control is working in Australia",
+   "addresses": [],
+   "parent": "9216.236",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/gun-control-is-working-in-australia-9216.239"
+  },
+  {
+   "id": "9216.226",
+   "text": "The US should adopt stricter gun control legislation.",
+   "addresses": [
+    "https://www.kialo.com/should-the-us-adopt-stricter-gun-controls-3346/settings?back=%2Fshould-the-us-adopt-stricter-gun-controls-3346%3Fpath%3D3346.0~3346.1"
+   ],
+   "parent": "9216.236",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/the-us-should-adopt-stricter-gun-control-legislation-9216.226"
+  },
+  {
+   "id": "9216.242",
+   "text": "In order to do a better job Kialo should have every Gun Law on the books in every state/nation and have reasons to agree and disagree with each law.",
+   "addresses": [],
+   "parent": "9216.236",
+   "side": "con",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/in-order-to-do-a-better-job-kialo-9216.242"
+  },
+  {
+   "id": "9216.289",
+   "text": "The only way to identify valid conclusions is to: 1. put reasons to agree/disagree on the same page and 2. link the strength of a conclusion to the strength of their sub-arguments.Google Spreadsheet of this belief",
+   "addresses": [
+    "https://docs.google.com/spreadsheets/d/13DYjw1eUqEWWVbXx7Gn2gOJzbR4Kq_66ZUAssaPDvio/edit?usp=sharing"
+   ],
+   "parent": "9216.197",
+   "side": "pro",
+   "created": "2018-06-11",
+   "address": "https://www.kialo.com/the-only-way-to-identify-valid-conclusions-is-9216.289"
+  },
+  {
+   "id": "9216.290",
+   "text": "Rationality is the quality or state of being reasonable, based on facts or reason. You can't be sure you are being rational unless you directly link the strength of your conclusions (with math) to the strength of your arguments that are trying to assert themselves as fact or reason.",
+   "addresses": [],
+   "parent": "9216.289",
+   "side": "pro",
+   "created": "2018-06-11",
+   "address": "https://www.kialo.com/rationality-is-the-quality-or-state-of-being-9216.290"
+  },
+  {
+   "id": "9216.291",
+   "text": "You can't formally establish facts or reasons without a formal process to quantify the strength of the evidence to support evidence trying to be factual or reasonable.",
+   "addresses": [],
+   "parent": "9216.289",
+   "side": "pro",
+   "created": "2018-06-11",
+   "address": "https://www.kialo.com/you-can-t-formally-establish-facts-or-reasons-9216.291"
+  },
+  {
+   "id": "9216.292",
+   "text": "Rationality implies the conformity of one's beliefs with one's reasons to believe, or of one's actions with one's reasons for action. The only way to do this is to take away your subjective evaluation of the evidence, and create a conclusion ranking algorithm, that makes its decision based on precise formulas that are outside the emotions and randomness coming from picking a side.",
+   "addresses": [],
+   "parent": "9216.289",
+   "side": "pro",
+   "created": "2018-06-11",
+   "address": "https://www.kialo.com/rationality-implies-the-conformity-of-one-s-beliefs-9216.292"
+  },
+  {
+   "id": "9216.318",
+   "text": "Existing political parties are stupid and evil.",
+   "addresses": [],
+   "parent": "9216.166",
+   "side": "pro",
+   "created": "2019-08-05",
+   "address": "https://www.kialo.com/existing-political-parties-are-stupid-and-evil-9216.318"
+  },
+  {
+   "id": "9216.689",
+   "text": "Existing political parties obtain power by misrepresenting, oversimplifying, and demonizing the other side.",
+   "addresses": [],
+   "parent": "9216.318",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/existing-political-parties-obtain-power-by-misrepresenting-oversimplifying-9216.689"
+  },
+  {
+   "id": "9216.691",
+   "text": "Existing political parties function by ignoring facts, arguments, and data that don't support their side.",
+   "addresses": [],
+   "parent": "9216.318",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/existing-political-parties-function-by-ignoring-facts-arguments-9216.691"
+  },
+  {
+   "id": "9216.57",
+   "text": "Kialo is no different than any other internet forum, where moderators are de facto \"gatekeepers\" who have the power to control the discussion and change posts.",
+   "addresses": [],
+   "parent": "9216.166",
+   "side": "con",
+   "created": "2018-02-11",
+   "address": "https://www.kialo.com/kialo-is-no-different-than-any-other-internet-9216.57"
+  },
+  {
+   "id": "9216.217",
+   "text": "We will be able to convince people to support us and our candidates (if we create a political party based on Kialo).",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/we-will-be-able-to-convince-people-to-9216.217"
+  },
+  {
+   "id": "9216.205",
+   "text": "People will join our party and vote for our candidates (if we create a political party based on Kialo).",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/people-will-join-our-party-and-vote-for-9216.205"
+  },
+  {
+   "id": "9216.208",
+   "text": "If we build better political parties that show why the policy we support is built on valid arguments, and why the other party's policy is not valid, people will join (WE CAN SHOW WHY WE ARE BETTER IN A WAY THAT PEOPLE WILL SEE).",
+   "addresses": [],
+   "parent": "9216.205",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/if-we-build-better-political-parties-that-show-9216.208"
+  },
+  {
+   "id": "9216.203",
+   "text": "Existing political parties are weak.",
+   "addresses": [],
+   "parent": "9216.208",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/existing-political-parties-are-weak-9216.203"
+  },
+  {
+   "id": "9216.210",
+   "text": "People are tired of blindly partisan extremest from each side of the isle.",
+   "addresses": [],
+   "parent": "9216.203",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/people-are-tired-of-blindly-partisan-extremest-from-9216.210"
+  },
+  {
+   "id": "9216.211",
+   "text": "\"None\" is the fastest growing political party.",
+   "addresses": [],
+   "parent": "9216.203",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/none-is-the-fastest-growing-political-party-9216.211"
+  },
+  {
+   "id": "9216.263",
+   "text": "In Gallup's most recent analysis, 42 percent of Americans identify as independent, compared with 29 percent who say they are Democrats and 26 percent who say they are Republicans. washingtonpost.com",
+   "addresses": [
+    "https://www.washingtonpost.com/news/the-fix/wp/2016/01/11/independents-outnumber-democrats-and-republicans-but-theyre-not-very-independent/?utm_term=.14d2cf6c7f07"
+   ],
+   "parent": "9216.211",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/in-gallup-s-most-recent-analysis-42-percent-9216.263"
+  },
+  {
+   "id": "9216.212",
+   "text": "The republican party is falling apart in the USA.",
+   "addresses": [],
+   "parent": "9216.203",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/the-republican-party-is-falling-apart-in-the-9216.212"
+  },
+  {
+   "id": "9216.213",
+   "text": "The Democratic party seems dedicated to tribalism and identity politics, and seems unwilling to care about appealing to the working class.",
+   "addresses": [],
+   "parent": "9216.203",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/the-democratic-party-seems-dedicated-to-tribalism-and-9216.213"
+  },
+  {
+   "id": "9216.214",
+   "text": "The existing political parties are loosing commitment to ideas and are lost in a swamp of hero worship, identity politics, us-vs them, the revenge cycle, and tribalism.",
+   "addresses": [],
+   "parent": "9216.203",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/the-existing-political-parties-are-loosing-commitment-to-9216.214"
+  },
+  {
+   "id": "9216.297",
+   "text": "Websites that focus on ideas can quickly renew the best parts of Western and Eastern political thinking.",
+   "addresses": [],
+   "parent": "9216.214",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/websites-that-focus-on-ideas-can-quickly-renew-9216.297"
+  },
+  {
+   "id": "9216.204",
+   "text": "People will be more likely to participate in pro/con forums if they feel their contribution will affect the policies that a political party will support.",
+   "addresses": [],
+   "parent": "9216.205",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/people-will-be-more-likely-to-participate-in-9216.204"
+  },
+  {
+   "id": "9216.201",
+   "text": "People will give us money if we create a political party based on Kialo.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/people-will-give-us-money-if-we-create-9216.201"
+  },
+  {
+   "id": "9216.202",
+   "text": "Their is a lot of money in politics for those who present a compelling vision of the future.",
+   "addresses": [],
+   "parent": "9216.201",
+   "side": "pro",
+   "created": "2018-02-23",
+   "address": "https://www.kialo.com/their-is-a-lot-of-money-in-politics-9216.202"
+  },
+  {
+   "id": "9216.299",
+   "text": "Technology Billionaires like Bill Gates often talk about the problem of politics in the Modern Age. Facebook is looking to clean their image after acknowledging they were used by Russia to spread fake news and stupid heated debate. Someone will build a rational system for making decisions in the electronic age. It might as well be us. Echo chambers are boring, dysfunctional, and won’t be able to compete with us if we do a good job of promoting good arguments.",
+   "addresses": [],
+   "parent": "9216.202",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/technology-billionaires-like-bill-gates-often-talk-about-9216.299"
+  },
+  {
+   "id": "9216.300",
+   "text": "There are technological solutions to confirmation bias, blind partisanship, and fake news. We can create structures that make people aware of confirmation bias, and encourage people to judge conclusions directly by the merit of the arguments, without giving more weight to arguments from their side. If they see that the math adds up, and they see how the other side has logical data, and good arguments, and they see how the algorithm supports them some of the time, they will embrace the algorithm.",
+   "addresses": [],
+   "parent": "9216.202",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/there-are-technological-solutions-to-confirmation-bias-blind-9216.300"
+  },
+  {
+   "id": "9216.258",
+   "text": "People will see that parties that make their decisions by measuring the relative strength of pros and cons for each decision is the only viable path forward.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/people-will-see-that-parties-that-make-their-9216.258"
+  },
+  {
+   "id": "9216.264",
+   "text": "People will see how easy it was for the Russians to manipulate social media (Facebook, Twitter, etc.), and how hard it is to get them to change their minds in data poor environments, and they will see the need of open, transparent, pro con environments like Kialo. To keep doing the same thing, and expecting different results in insanity.",
+   "addresses": [],
+   "parent": "9216.258",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/people-will-see-how-easy-it-was-for-9216.264"
+  },
+  {
+   "id": "9216.265",
+   "text": "Blind dogmatism will get us all killed, and political parties that start with the process for finding better policy is the only antidote to blindly dogmatic political parties that \"know\" they already have the truth.",
+   "addresses": [],
+   "parent": "9216.258",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/blind-dogmatism-will-get-us-all-killed-and-9216.265"
+  },
+  {
+   "id": "9216.266",
+   "text": "Dogmatism is \"the tendency to lay down principles as incontrovertibly true, without consideration of evidence or the opinions of others.\" The inability to see or hear, has gotten many people killed in the past. Let us make sure we do not blindly destroy the gifts that have been given to us by proceeding generations. Instead let us create the bridge to the future by organizing their structure of reason, with solid linkages between our conclusions and their assumptions.",
+   "addresses": [],
+   "parent": "9216.265",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/dogmatism-is-the-tendency-to-lay-down-principles-9216.266"
+  },
+  {
+   "id": "9216.267",
+   "text": "The inability to reason, communicate, or understand the other has almost started nuclear war in the past and could in the future. en.wikipedia.org",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/List_of_nuclear_close_calls"
+   ],
+   "parent": "9216.265",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/the-inability-to-reason-communicate-or-understand-the-9216.267"
+  },
+  {
+   "id": "9216.268",
+   "text": "If we do a very good job of creating systems that promote reason we can be pretty sure reason will eventually win.",
+   "addresses": [],
+   "parent": "9216.258",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/if-we-do-a-very-good-job-of-9216.268"
+  },
+  {
+   "id": "9216.269",
+   "text": "We can help reason win by creating systems that give more points to data that has been more thoroughly verified, and causal relationships that have been more thoroughly tested.",
+   "addresses": [],
+   "parent": "9216.268",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/we-can-help-reason-win-by-creating-systems-9216.269"
+  },
+  {
+   "id": "9216.270",
+   "text": "We can help reason by crowd sourcing the scientific method.",
+   "addresses": [],
+   "parent": "9216.258",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/we-can-help-reason-by-crowd-sourcing-the-9216.270"
+  },
+  {
+   "id": "9216.298",
+   "text": "We have waited too long to apply the scientific method to our policy proposals. We are running out time. We are being left in the past, embracing the symbolism of past success but spurning the reason, logic, and thinking that caused our past glory.",
+   "addresses": [],
+   "parent": "9216.270",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/we-have-waited-too-long-to-apply-the-9216.298"
+  },
+  {
+   "id": "9216.261",
+   "text": "People hate existing political parties.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-03-04",
+   "address": "https://www.kialo.com/people-hate-existing-political-parties-9216.261"
+  },
+  {
+   "id": "9216.271",
+   "text": "Many people wisely see partisanship, narrow-mindedness, and dogmatism as the problem not the solution.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/many-people-wisely-see-partisanship-narrow-mindedness-and-9216.271"
+  },
+  {
+   "id": "9216.272",
+   "text": "George Washington, the \"father of the United States\", warned of the problems with \"factions\" or political parties.",
+   "addresses": [],
+   "parent": "9216.271",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/george-washington-the-father-of-the-united-states-9216.272"
+  },
+  {
+   "id": "9216.273",
+   "text": "In his farwell address, Washington said: \"The alternate domination of one faction over another, sharpened by the spirit of revenge, natural to party dissension, which in different ages and countries has perpetrated the most horrid enormities, is itself a frightful despotism. But this leads at length to a more formal and permanent despotism. The disorders and miseries, which result, gradually incline the minds of men to seek security and repose in the absolute power of an individual.\"",
+   "addresses": [],
+   "parent": "9216.272",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/in-his-farwell-address-washington-said-the-alternate-9216.273"
+  },
+  {
+   "id": "9216.274",
+   "text": "The National Review, the leading Conservative periodical in the USA, regularly has articles about the problems with \"Blind partisanship\" nationalreview.com.",
+   "addresses": [
+    "https://www.nationalreview.com/2016/09/blind-partisanship-hurts-american-politics/"
+   ],
+   "parent": "9216.271",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/the-national-review-the-leading-conservative-periodical-in-9216.274"
+  },
+  {
+   "id": "9216.275",
+   "text": "People will look for tools, like Kialo, that get people out of their silos and trenches acknowledging their are two sides to every story.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/people-will-look-for-tools-like-kialo-that-9216.275"
+  },
+  {
+   "id": "9216.277",
+   "text": "We can help institutions fight confirmation bias, blind partisanship, and fake news.",
+   "addresses": [],
+   "parent": "9216.275",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/we-can-help-institutions-fight-confirmation-bias-blind-9216.277"
+  },
+  {
+   "id": "9216.278",
+   "text": "The concept of confirmation bias, logical fallacies, and fake news are easy to defend against.",
+   "addresses": [],
+   "parent": "9216.277",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/the-concept-of-confirmation-bias-logical-fallacies-and-9216.278"
+  },
+  {
+   "id": "9216.296",
+   "text": "We can create structures that make people aware of confirmation bias, and encourage people to judge conclusions directly by the merit of the arguments, without giving more weight to arguments from their side. If they see that the math adds up, and they see how the other side has logical data, and good arguments, and they see how the algorithm supports them some of the time, they will embrace the algorithm.",
+   "addresses": [],
+   "parent": "9216.278",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/we-can-create-structures-that-make-people-aware-9216.296"
+  },
+  {
+   "id": "9216.279",
+   "text": "Echo chambers are boring, dysfunctional, and won't be able to compete with well ran websites (like Kialo).",
+   "addresses": [],
+   "parent": "9216.275",
+   "side": "pro",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/echo-chambers-are-boring-dysfunctional-and-won-t-9216.279"
+  },
+  {
+   "id": "9216.282",
+   "text": "Emotionally shallow and stupid people strong attachments to their blind dogmatism.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "con",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/emotionally-shallow-and-stupid-people-strong-attachments-to-9216.282"
+  },
+  {
+   "id": "9216.283",
+   "text": "People give money to their side because they want to see their side win. People don't give money to political parties because they want the party to do whatever is right.",
+   "addresses": [],
+   "parent": "9216.217",
+   "side": "con",
+   "created": "2018-03-05",
+   "address": "https://www.kialo.com/people-give-money-to-their-side-because-they-9216.283"
+  },
+  {
+   "id": "9216.232",
+   "text": "It will be easy to create a good political party with Kialo.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/it-will-be-easy-to-create-a-good-9216.232"
+  },
+  {
+   "id": "9216.230",
+   "text": "It would be easy to create a Party Platform, an important part of a political party, with Kialo.",
+   "addresses": [],
+   "parent": "9216.232",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/it-would-be-easy-to-create-a-party-9216.230"
+  },
+  {
+   "id": "9216.231",
+   "text": "Good political party platforms are lists of policy and plans that stand up to scrutiny.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Party_platform"
+   ],
+   "parent": "9216.230",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/good-political-party-platforms-are-lists-of-policy-9216.231"
+  },
+  {
+   "id": "9216.244",
+   "text": "Kialo is good at identifying policy that stands up to scrutiny.",
+   "addresses": [],
+   "parent": "9216.231",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/kialo-is-good-at-identifying-policy-that-stands-9216.244"
+  },
+  {
+   "id": "9216.245",
+   "text": "Kialo should do a better job of tracking, over time, the score of each conclusion, and the relative strength of each pro/con argument.",
+   "addresses": [],
+   "parent": "9216.244",
+   "side": "con",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/kialo-should-do-a-better-job-of-tracking-9216.245"
+  },
+  {
+   "id": "9216.246",
+   "text": "Their are many ways of developing scores that are likely to promote better arguments, and demote bad arguments.",
+   "addresses": [],
+   "parent": "9216.245",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/their-are-many-ways-of-developing-scores-that-9216.246"
+  },
+  {
+   "id": "9216.247",
+   "text": "The ratio of support to opposition shouldn't be all that matters, if the number of arguments is very low or not very many people have participated in the debate.",
+   "addresses": [],
+   "parent": "9216.246",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/the-ratio-of-support-to-opposition-shouldn-t-9216.247"
+  },
+  {
+   "id": "9216.248",
+   "text": "High scores don't mean much, if not very many people art participating in a debate, because the high score might just be someone with an agenda who hasn't considered the other side.",
+   "addresses": [],
+   "parent": "9216.247",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/high-scores-don-t-mean-much-if-not-9216.248"
+  },
+  {
+   "id": "9216.249",
+   "text": "It means more if a score has a high ratio of support, even if a lot of people with different backgrounds have looked for weaknesses in all the arguments supporting the conclusion.",
+   "addresses": [],
+   "parent": "9216.247",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/it-means-more-if-a-score-has-a-9216.249"
+  },
+  {
+   "id": "9216.250",
+   "text": "Kialo could be very good at identifying policy that stand up to scrutiny.",
+   "addresses": [],
+   "parent": "9216.231",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/kialo-could-be-very-good-at-identifying-policy-9216.250"
+  },
+  {
+   "id": "9216.307",
+   "text": "All the arguments listing things Kialo could do better shouldn't weaken the belief that Kialo could be used to make public policy decisions. They should only weaken the belief that Kialo in its current form is the best of all potential websites that could ever be used to make public policy decisions.",
+   "addresses": [],
+   "parent": "9216.250",
+   "side": "pro",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/all-the-arguments-listing-things-kialo-could-do-9216.307"
+  },
+  {
+   "id": "9216.301",
+   "text": "There are many things Kialo could do to improve their Website to make it even better of a starting place for electronic democracy.",
+   "addresses": [],
+   "parent": "9216.307",
+   "side": "pro",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/there-are-many-things-kialo-could-do-to-9216.301"
+  },
+  {
+   "id": "9216.302",
+   "text": "Pro/Con Websites should create a separate place for brainstorming and evaluating the validity of \"Likely Interest of those who Agree and Disagree.\"",
+   "addresses": [],
+   "parent": "9216.301",
+   "side": "pro",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/pro-con-websites-should-create-a-separate-place-9216.302"
+  },
+  {
+   "id": "9216.305",
+   "text": "Getting at the true motivation of each side is the only real way to resolve conflict. There are shared interest, and opposing interest. There are opposing interest that are huge obstacles to progress. However, the only path to success is showing each side that their shared interest can be more valuable than a compromise on their opposing interest.",
+   "addresses": [],
+   "parent": "9216.302",
+   "side": "pro",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/getting-at-the-true-motivation-of-each-side-9216.305"
+  },
+  {
+   "id": "9216.317",
+   "text": "Debate moderators are taught to focus on interests not positions. This helps the creation of solutions that meet the needs of both sides. Needs should be be graded & sorted by accuracy & validity. The accuracy of saying a side has a particular interest will be measured by how well arguments to that affect perform on our forum. The validity of the interest or need is determined by Maslow's hierarchy of needs & by the score of arguments that a need is more important than another.",
+   "addresses": [],
+   "parent": "9216.305",
+   "side": "pro",
+   "created": "2018-11-17",
+   "address": "https://www.kialo.com/debate-moderators-are-taught-to-focus-on-interests-9216.317"
+  },
+  {
+   "id": "9216.303",
+   "text": "It would require difficult changes to the code to classify responses as \"pro/con arguments\" or \"likely motivations of those who support or oppose a belief\".",
+   "addresses": [],
+   "parent": "9216.302",
+   "side": "con",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/it-would-require-difficult-changes-to-the-code-9216.303"
+  },
+  {
+   "id": "9216.304",
+   "text": "Allowing people to guess at the likely motivation of each side would result in assuming the worst motivation of those who disagree with them.",
+   "addresses": [],
+   "parent": "9216.302",
+   "side": "con",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/allowing-people-to-guess-at-the-likely-motivation-9216.304"
+  },
+  {
+   "id": "9216.306",
+   "text": "Oversimplifying the other side would get boring after a while. Eventually the community would get bored enough to try to understand the true motivations of complex people supporting and opposing issues. Real people would dispute the characterizations. If people accurately describe their misguided motivations, they will eventually be shamed into acting more decently.",
+   "addresses": [],
+   "parent": "9216.304",
+   "side": "con",
+   "created": "2018-09-30",
+   "address": "https://www.kialo.com/oversimplifying-the-other-side-would-get-boring-after-9216.306"
+  },
+  {
+   "id": "9216.243",
+   "text": "A good Political Party Platform could easily be built with Kialo by simply selecting the highest performing policy proposals.",
+   "addresses": [],
+   "parent": "9216.230",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/a-good-political-party-platform-could-easily-be-9216.243"
+  },
+  {
+   "id": "9216.252",
+   "text": "There are many quantifiable ways of identifying the highest performing policy proposals in a data rich environment.",
+   "addresses": [],
+   "parent": "9216.243",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/there-are-many-quantifiable-ways-of-identifying-the-9216.252"
+  },
+  {
+   "id": "9216.251",
+   "text": "We would continually try to improve our algorithms by selecting policy that has lots of comments, from lots of different people, that still maintains many well vetted lines of argument that support the policy, and relatively few good arguments that withstand scrutiny that oppose the policies.",
+   "addresses": [],
+   "parent": "9216.252",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/we-would-continually-try-to-improve-our-algorithms-9216.251"
+  },
+  {
+   "id": "9216.255",
+   "text": "All things being equal conclusions (and arguments) with more unique pros (and fewer unique cons) are better, assuming the argument has been sufficiently debated.",
+   "addresses": [],
+   "parent": "9216.252",
+   "side": "pro",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/all-things-being-equal-conclusions-and-arguments-with-9216.255"
+  },
+  {
+   "id": "9216.257",
+   "text": "We can never be 100% sure that a proposal is a good one, but governments make decisions all the time. We can't hold all new systems to a higher standard than the existing systems, and any system that builds the strength of the conclusion by the strength of the arguments starts us off on the right foot, and after 100 years of improvement, and better algorithms we will have an awesome government.",
+   "addresses": [],
+   "parent": "9216.255",
+   "side": "pro",
+   "created": "2018-02-25",
+   "address": "https://www.kialo.com/we-can-never-be-100-sure-that-a-9216.257"
+  },
+  {
+   "id": "9216.256",
+   "text": "It would be easy for us to improve Kialo, so it would make it easier to identify logical fallacies. Kialo could offer pull down menus with each type of logical fallacy.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/List_of_fallacies"
+   ],
+   "parent": "9216.252",
+   "side": "pro",
+   "created": "2018-02-25",
+   "address": "https://www.kialo.com/it-would-be-easy-for-us-to-improve-9216.256"
+  },
+  {
+   "id": "9216.680",
+   "text": "There are established and proven collective communication systems for the sort of collaboration that crowd sourcing of laws and debating their language would require. Wikipedia.org/wiki/Collaborative_intelligence, Wikipedia.org/wiki/E-democracy, Wikipedia.org/wiki/Deliberative_democracy",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Collaborative_intelligence",
+    "https://en.wikipedia.org/wiki/E-democracy",
+    "https://en.wikipedia.org/wiki/Deliberative_democracy"
+   ],
+   "parent": "9216.230",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/there-are-established-and-proven-collective-communication-systems-9216.680"
+  },
+  {
+   "id": "9216.682",
+   "text": "Collaborative software (e.g. Wiki, Kialo, and Github) have developed enough sophistication to allow high quality crowd sourced debate and editing of laws. Wikipedia.org/wiki/Collaborative_intelligence",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Collaborative_intelligence"
+   ],
+   "parent": "9216.680",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/collaborative-software-e-g-wiki-kialo-and-github-9216.682"
+  },
+  {
+   "id": "9216.684",
+   "text": "The existing Electronic and Deliberative Democracy movements seem to be moving towards a maturity level that would be required to successfully crowd source and debate the wording of laws online.",
+   "addresses": [],
+   "parent": "9216.680",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/the-existing-electronic-and-deliberative-democracy-movements-seem-9216.684"
+  },
+  {
+   "id": "9216.667",
+   "text": "Kialo is a great debate format.",
+   "addresses": [],
+   "parent": "9216.232",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/kialo-is-a-great-debate-format-9216.667"
+  },
+  {
+   "id": "9216.674",
+   "text": "The pro/con format is the only valid way to come to conclusions.",
+   "addresses": [],
+   "parent": "9216.667",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/the-pro-con-format-is-the-only-valid-9216.674"
+  },
+  {
+   "id": "9216.676",
+   "text": "Pro/con debate forums should treat each pro/con argument as a new conclusion that can have it's own reasons to agree or disagree with it (like Kialo).",
+   "addresses": [],
+   "parent": "9216.667",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/pro-con-debate-forums-should-treat-each-pro-9216.676"
+  },
+  {
+   "id": "9216.523",
+   "text": "Attempting to accurately weigh likely costs and benefits is the only valid way to make important decisions.",
+   "addresses": [],
+   "parent": "9216.667",
+   "side": "pro",
+   "created": "2019-10-05",
+   "address": "https://www.kialo.com/attempting-to-accurately-weigh-likely-costs-and-benefits-9216.523"
+  },
+  {
+   "id": "9216.229",
+   "text": "It would be hard to make a political party based on Kialo.",
+   "addresses": [],
+   "parent": "9216.232",
+   "side": "con",
+   "created": "2018-02-24",
+   "address": "https://www.kialo.com/it-would-be-hard-to-make-a-political-9216.229"
+  },
+  {
+   "id": "9216.284",
+   "text": "We should require our governments to use transparent decision making processes in which they collaborate with the public in outlining why they should or should not support or oppose each law.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-should-require-our-governments-to-use-transparent-9216.284"
+  },
+  {
+   "id": "9216.285",
+   "text": "This process works well for the US Supreme Court, that gives a majority and minority opinion after each vote. All elected officials should have to explain themselves, and explain why major criticisms of their side are invalid.",
+   "addresses": [],
+   "parent": "9216.284",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/this-process-works-well-for-the-us-supreme-9216.285"
+  },
+  {
+   "id": "9216.286",
+   "text": "Having to explain yourselves works in engineering classes, where students are not only required to get the right answer, but are required to show their work, indicating to the professor how they came to their conclusion. We should do the same thing in public policy. We should focus much less on what people believe, and much more on the data and arguments they use to support their beliefs.",
+   "addresses": [],
+   "parent": "9216.284",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/having-to-explain-yourselves-works-in-engineering-classes-9216.286"
+  },
+  {
+   "id": "9216.287",
+   "text": "Currently, we don't even require politicians to pretend that they are acting in our interest by having a formal procedure that they account and explain their actions.",
+   "addresses": [],
+   "parent": "9216.284",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/currently-we-don-t-even-require-politicians-to-9216.287"
+  },
+  {
+   "id": "9216.295",
+   "text": "Politicians should have to point out what they believe to be the greatest weaknesses of at least the top 5 or 10 reasons to disagree with their actions.",
+   "addresses": [],
+   "parent": "9216.287",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/politicians-should-have-to-point-out-what-they-9216.295"
+  },
+  {
+   "id": "9216.288",
+   "text": "There are many ways we could expose the decision making progress to the light of transparency.",
+   "addresses": [],
+   "parent": "9216.284",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/there-are-many-ways-we-could-expose-the-9216.288"
+  },
+  {
+   "id": "9216.293",
+   "text": "We could require candidates at least up-vote the arguments that they consider to be valid. We could alter the recommended course of action for each user, so that the website will recommend different policies based on which policies they consider to be valid. Obviously, this is a step in the right direction and not ideal. However we could reward politicians for at least clicking on or evaluating more arguments.",
+   "addresses": [],
+   "parent": "9216.288",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/we-could-require-candidates-at-least-up-vote-9216.293"
+  },
+  {
+   "id": "9216.294",
+   "text": "The website could give each politician a score based on how often they agree with arguments from the other side.",
+   "addresses": [],
+   "parent": "9216.288",
+   "side": "pro",
+   "created": "2018-07-04",
+   "address": "https://www.kialo.com/the-website-could-give-each-politician-a-score-9216.294"
+  },
+  {
+   "id": "9216.686",
+   "text": "Online collaboration tools, like Kialo, are great but no one cares because the stakes are too low.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/online-collaboration-tools-like-kialo-are-great-but-9216.686"
+  },
+  {
+   "id": "9216.525",
+   "text": "The stakes are too low for these debates. No one cares. Once you see all the pros and cons the excitement of clarity is gone and you go and do something else. Reasonable forums will never catch on unless we tie the outcome to something that matters in the real world.",
+   "addresses": [],
+   "parent": "9216.686",
+   "side": "pro",
+   "created": "2019-12-18",
+   "address": "https://www.kialo.com/the-stakes-are-too-low-for-these-debates-9216.525"
+  },
+  {
+   "id": "9216.694",
+   "text": "Crowd sourcing laws will benefit society.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/crowd-sourcing-laws-will-benefit-society-9216.694"
+  },
+  {
+   "id": "9216.970",
+   "text": "Crowdsourcing has the potential to improve law-making by utilizing collective potential that currently remains untapped.",
+   "addresses": [],
+   "parent": "9216.694",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/crowdsourcing-has-the-potential-to-improve-law-making-9216.970"
+  },
+  {
+   "id": "9216.976",
+   "text": "Places with more data are better for making complex decisions, than places that have less access to data.",
+   "addresses": [],
+   "parent": "9216.970",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/places-with-more-data-are-better-for-making-9216.976"
+  },
+  {
+   "id": "9216.980",
+   "text": "The \"big data\" revolutions are allowing us to figure a lot of things out.",
+   "addresses": [],
+   "parent": "9216.976",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/the-big-data-revolutions-are-allowing-us-to-9216.980"
+  },
+  {
+   "id": "9216.978",
+   "text": "Places with more perspectives are better for making complex decisions, than places that have fewer perspectives.",
+   "addresses": [],
+   "parent": "9216.970",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/places-with-more-perspectives-are-better-for-making-9216.978"
+  },
+  {
+   "id": "9216.982",
+   "text": "Things done online are more transparent than things done in the halls of congress, away from microphones and television screens, and transparency usually leads to quality.",
+   "addresses": [],
+   "parent": "9216.970",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/things-done-online-are-more-transparent-than-things-9216.982"
+  },
+  {
+   "id": "9216.989",
+   "text": "Crowd Sourcing, collaboration, and debating laws online will allow everyone to participate in the same linked debate instead of having millions of separate debates scattered across every types of media in forums elected officials don't usually see.",
+   "addresses": [],
+   "parent": "9216.970",
+   "side": "pro",
+   "created": "2020-01-07",
+   "address": "https://www.kialo.com/crowd-sourcing-collaboration-and-debating-laws-online-will-9216.989"
+  },
+  {
+   "id": "9216.1008",
+   "text": "Crowdsourcing allows for a more comprehensive evaluation of the likely consequences a law will have.",
+   "addresses": [],
+   "parent": "9216.970",
+   "side": "pro",
+   "created": "2020-01-24",
+   "address": "https://www.kialo.com/crowdsourcing-allows-for-a-more-comprehensive-evaluation-of-9216.1008"
+  },
+  {
+   "id": "9216.699",
+   "text": "A candidate could use Kialo to determine how to vote.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/a-candidate-could-use-kialo-to-determine-how-9216.699"
+  },
+  {
+   "id": "9216.701",
+   "text": "Their are many things Kialo needs to do in order to be taken seriously for real policy discussions.",
+   "addresses": [],
+   "parent": "9216.699",
+   "side": "con",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/their-are-many-things-kialo-needs-to-do-9216.701"
+  },
+  {
+   "id": "9216.703",
+   "text": "Kialo should separate impact voting into relevance and veracity of claim.",
+   "addresses": [],
+   "parent": "9216.701",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/kialo-should-separate-impact-voting-into-relevance-and-9216.703"
+  },
+  {
+   "id": "9216.705",
+   "text": "Kialo should let us classify our pro/con arguments as specific costs, benefits, or risks (financial, access to food shelter housing, happiness increased, lives saved, time saved, freedom increased, etc.)",
+   "addresses": [],
+   "parent": "9216.701",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/kialo-should-let-us-classify-our-pro-con-9216.705"
+  },
+  {
+   "id": "9216.712",
+   "text": "Kialo should emphasize the current: \"Argument Scores\" (AS), and Linkage (LS) between arguments and conclusions. They should also emphasize the Unique Score (CS) for each argument, and use these scores to produce a well advertised Conclusion Score (CS) for each belief.",
+   "addresses": [],
+   "parent": "9216.701",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/kialo-should-emphasize-the-current-argument-scores-as-9216.712"
+  },
+  {
+   "id": "9216.708",
+   "text": "Politicians should use deliberative forums to determine how they will vote.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/politicians-should-use-deliberative-forums-to-determine-how-9216.708"
+  },
+  {
+   "id": "9216.710",
+   "text": "Politicians should use objective criteria to determine which side of an issue has better arguments.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/politicians-should-use-objective-criteria-to-determine-which-9216.710"
+  },
+  {
+   "id": "9216.715",
+   "text": "Our political parties are destroying us.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-23",
+   "address": "https://www.kialo.com/our-political-parties-are-destroying-us-9216.715"
+  },
+  {
+   "id": "9216.717",
+   "text": "Our political parties demonize the people we need to work with.",
+   "addresses": [],
+   "parent": "9216.715",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/our-political-parties-demonize-the-people-we-need-9216.717"
+  },
+  {
+   "id": "9216.719",
+   "text": "Our political parties need us to be afraid of the other side, in order for us to give them money.",
+   "addresses": [],
+   "parent": "9216.717",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/our-political-parties-need-us-to-be-afraid-9216.719"
+  },
+  {
+   "id": "9216.721",
+   "text": "We need the left and the right to talk to respect each other, value each other's perspectives, and listen to each other.",
+   "addresses": [],
+   "parent": "9216.717",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/we-need-the-left-and-the-right-to-9216.721"
+  },
+  {
+   "id": "9216.723",
+   "text": "We need the left.",
+   "addresses": [],
+   "parent": "9216.721",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/we-need-the-left-9216.723"
+  },
+  {
+   "id": "9216.729",
+   "text": "The left pushes for change, and sometimes our society needs to change.",
+   "addresses": [],
+   "parent": "9216.723",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/the-left-pushes-for-change-and-sometimes-our-9216.729"
+  },
+  {
+   "id": "9216.731",
+   "text": "Change involves the introduction of chaos, and we need both order and chaos (yin and yang).",
+   "addresses": [],
+   "parent": "9216.723",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/change-involves-the-introduction-of-chaos-and-we-9216.731"
+  },
+  {
+   "id": "9216.727",
+   "text": "We need the right.",
+   "addresses": [],
+   "parent": "9216.721",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/we-need-the-right-9216.727"
+  },
+  {
+   "id": "9216.733",
+   "text": "Bad ideas probably killed off a lot of societies in the past. All societies alive now are filled with ideas that, if nothing else, allowed the societies that carried them to out complete the societies that are lost to history. Traditional thinking, at least won't kill us off in ways that societies that are lost to the ages were killed off.",
+   "addresses": [],
+   "parent": "9216.727",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/bad-ideas-probably-killed-off-a-lot-of-9216.733"
+  },
+  {
+   "id": "9216.735",
+   "text": "Both the left and right can go to far.",
+   "addresses": [],
+   "parent": "9216.717",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/both-the-left-and-right-can-go-to-9216.735"
+  },
+  {
+   "id": "9216.738",
+   "text": "Extremism and authoritarianism should be our enemy, not the left or the right.",
+   "addresses": [],
+   "parent": "9216.735",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/extremism-and-authoritarianism-should-be-our-enemy-not-9216.738"
+  },
+  {
+   "id": "9216.740",
+   "text": "The left has gone too far.",
+   "addresses": [],
+   "parent": "9216.735",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/the-left-has-gone-too-far-9216.740"
+  },
+  {
+   "id": "9216.744",
+   "text": "The full name of Adolf Hitler’s Nazi Party was the \"Nationalsozialistische Deutsche Arbeiterpartei\" or the National Socialist German Workers’ Party. Forced socialism, is not good.",
+   "addresses": [],
+   "parent": "9216.740",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/the-full-name-of-adolf-hitler-s-nazi-9216.744"
+  },
+  {
+   "id": "9216.749",
+   "text": "Whenever the right or the left justify bad things for a very specific view of the greater good, that doesn't listen to those who disagree, they are pushing their dogma too far.",
+   "addresses": [],
+   "parent": "9216.740",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/whenever-the-right-or-the-left-justify-bad-9216.749"
+  },
+  {
+   "id": "9216.742",
+   "text": "The right has gone too far.",
+   "addresses": [],
+   "parent": "9216.735",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/the-right-has-gone-too-far-9216.742"
+  },
+  {
+   "id": "9216.747",
+   "text": "The Nazis were ethno-nationalists, something often associated with tradition and avoiding change, and the right.",
+   "addresses": [],
+   "parent": "9216.742",
+   "side": "pro",
+   "created": "2019-12-24",
+   "address": "https://www.kialo.com/the-nazis-were-ethno-nationalists-something-often-associated-9216.747"
+  },
+  {
+   "id": "9216.924",
+   "text": "Our political parties use anecdotes, intuition, dogma, interest groups, and self-interests to make decisions instead of following the data.",
+   "addresses": [],
+   "parent": "9216.715",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/our-political-parties-use-anecdotes-intuition-dogma-interest-9216.924"
+  },
+  {
+   "id": "9216.926",
+   "text": "If our political parties were really interested in following the data, they would let people post reasons to disagree with their conclusions on their websites.",
+   "addresses": [],
+   "parent": "9216.924",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/if-our-political-parties-were-really-interested-in-9216.926"
+  },
+  {
+   "id": "9216.904",
+   "text": "It is often more helpful to think of processes that produce good results, instead of trying to advance a political dogma or principle.",
+   "addresses": [],
+   "parent": "9216.1",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/it-is-often-more-helpful-to-think-of-9216.904"
+  },
+  {
+   "id": "9216.906",
+   "text": "We need to balance competing principles (justice and mercy, order and chaos, new vs old or tradition).",
+   "addresses": [],
+   "parent": "9216.904",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/we-need-to-balance-competing-principles-justice-and-9216.906"
+  },
+  {
+   "id": "9216.914",
+   "text": "Political beliefs that have lost their ability to listen to criticism or see opposition often go too far.",
+   "addresses": [],
+   "parent": "9216.906",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/political-beliefs-that-have-lost-their-ability-to-9216.914"
+  },
+  {
+   "id": "9216.918",
+   "text": "Their is a time for most beliefs. Things are true, to a point. Very few are still good when taken to extremes.",
+   "addresses": [],
+   "parent": "9216.906",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/their-is-a-time-for-most-beliefs-things-9216.918"
+  },
+  {
+   "id": "9216.912",
+   "text": "Mercy, without Justice, can go too far.",
+   "addresses": [],
+   "parent": "9216.918",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/mercy-without-justice-can-go-too-far-9216.912"
+  },
+  {
+   "id": "9216.910",
+   "text": "Justice, without mercy, can go too far.",
+   "addresses": [],
+   "parent": "9216.918",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/justice-without-mercy-can-go-too-far-9216.910"
+  },
+  {
+   "id": "9216.922",
+   "text": "Processes (e.g. dialogue, listening, truthful speech, the scientific process, conflict resolution and mediation) are required to mediate between principles (order vs chaos, new vs old, justice vs mercy).",
+   "addresses": [],
+   "parent": "9216.904",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/processes-e-g-dialogue-listening-truthful-speech-the-9216.922"
+  }
+ ],
+ "also": [
+  {
+   "id": "9216.143",
+   "parent": "9216.150",
+   "side": "pro"
+  },
+  {
+   "id": "9216.203",
+   "parent": "9216.261",
+   "side": "pro"
+  },
+  {
+   "id": "9216.230",
+   "parent": "9216.229",
+   "side": "con"
+  },
+  {
+   "id": "9216.749",
+   "parent": "9216.742",
+   "side": "pro"
+  },
+  {
+   "id": "9216.740",
+   "parent": "9216.914",
+   "side": "pro"
+  },
+  {
+   "id": "9216.742",
+   "parent": "9216.914",
+   "side": "pro"
+  },
+  {
+   "id": "9216.229",
+   "parent": "9216.1",
+   "side": "con"
+  },
+  {
+   "id": "9216.701",
+   "parent": "9216.1",
+   "side": "con"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "9216.46",
+   "text": "Debates do not have to be live, or time based. For example this website, Wikipedia, Reddit, and many other sites have forums that allow multiple people to participate at the same time.",
+   "addresses": [],
+   "answers": "9216.45",
+   "side": "con",
+   "created": "2018-01-29",
+   "address": "https://www.kialo.com/debates-do-not-have-to-be-live-or-9216.46"
+  },
+  {
+   "id": "9216.1061",
+   "text": "Crowdsourcing is moderated with back and forth words that attempts logic. Even when words without borders, such as time limits, fail the process is better than making decisions by broadcasting to the public propaganda & using Sabermetrics social media manipulation & trusting up/down votes.",
+   "addresses": [],
+   "answers": "9216.1044",
+   "side": "pro",
+   "created": "2020-01-27",
+   "address": "https://www.kialo.com/crowdsourcing-is-moderated-with-back-and-forth-words-9216.1061"
+  },
+  {
+   "id": "9216.1051",
+   "text": "Parliamentary systems of debate lack many capabilities of online debate forums.",
+   "addresses": [],
+   "answers": "9216.1025",
+   "side": "con",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-lack-many-capabilities-of-9216.1051"
+  },
+  {
+   "id": "9216.1053",
+   "text": "Parliamentary systems of debate can only debate one issue at a time, in chronological formats. Online forums can debate hundreds of issues at the same time, and can debate the validity of thousands of sub arguments at a time. The former can have one person talking, and everyone else listening. The latter can have millions of participants all contributing to different parts of the debate at the same time.",
+   "addresses": [],
+   "answers": "9216.1051",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-can-only-debate-one-9216.1053"
+  },
+  {
+   "id": "9216.1055",
+   "text": "Parliamentary systems of debate require speaking in chronological back and forth format that doesn't allow for thorough investigation of each claim, when compared to pro/con forums, because the topic is continually changing.",
+   "addresses": [],
+   "answers": "9216.1051",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-require-speaking-in-chronological-9216.1055"
+  },
+  {
+   "id": "9216.1057",
+   "text": "With pro/con debate forums, the person must put their comment in context of other arguments, and the last person to speak doesn't get the last word.",
+   "addresses": [],
+   "answers": "9216.1055",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/with-pro-con-debate-forums-the-person-must-9216.1057"
+  },
+  {
+   "id": "9216.1110",
+   "text": "Crowdsourcing is moderated with back and forth words that attempts logic. Even when words without borders, such as time limits, fail the process is better than making decisions by broadcasting to the public propaganda & using Sabermetrics social media manipulation & trusting up/down votes.",
+   "addresses": [],
+   "answers": "9216.1093",
+   "side": "pro",
+   "created": "2020-01-27",
+   "address": "https://www.kialo.com/crowdsourcing-is-moderated-with-back-and-forth-words-9216.1110"
+  },
+  {
+   "id": "9216.1100",
+   "text": "Parliamentary systems of debate lack many capabilities of online debate forums.",
+   "addresses": [],
+   "answers": "9216.1074",
+   "side": "con",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-lack-many-capabilities-of-9216.1100"
+  },
+  {
+   "id": "9216.1102",
+   "text": "Parliamentary systems of debate can only debate one issue at a time, in chronological formats. Online forums can debate hundreds of issues at the same time, and can debate the validity of thousands of sub arguments at a time. The former can have one person talking, and everyone else listening. The latter can have millions of participants all contributing to different parts of the debate at the same time.",
+   "addresses": [],
+   "answers": "9216.1100",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-can-only-debate-one-9216.1102"
+  },
+  {
+   "id": "9216.1104",
+   "text": "Parliamentary systems of debate require speaking in chronological back and forth format that doesn't allow for thorough investigation of each claim, when compared to pro/con forums, because the topic is continually changing.",
+   "addresses": [],
+   "answers": "9216.1100",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/parliamentary-systems-of-debate-require-speaking-in-chronological-9216.1104"
+  },
+  {
+   "id": "9216.1106",
+   "text": "With pro/con debate forums, the person must put their comment in context of other arguments, and the last person to speak doesn't get the last word.",
+   "addresses": [],
+   "answers": "9216.1104",
+   "side": "pro",
+   "created": "2019-12-21",
+   "address": "https://www.kialo.com/with-pro-con-debate-forums-the-person-must-9216.1106"
+  },
+  {
+   "id": "9216.1154",
+   "text": "Crowdsourcing would utilize the unused potential and time of millions of citizens for the common good that are currently under-utilized.",
+   "addresses": [],
+   "answers": "9216.1136",
+   "side": "pro",
+   "created": "2019-12-29",
+   "address": "https://www.kialo.com/crowdsourcing-would-utilize-the-unused-potential-and-time-9216.1154"
+  },
+  {
+   "id": "9216.594",
+   "text": "The top post is an argument for a crowd-sourcing (or direct participation) and \"collaborating and debating\" the language of laws online\". This is closer to \"electronic democracy\" (AKA e-democracy) and is not the same thing as old fashioned “direct-democracy”. Electronic democracy is not prone to oversimplification by the media in the same way as old fashioned ballot initiatives and other forms of direct democracy. Wikipedia.org/wiki/E-democracy",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/E-democracy"
+   ],
+   "answers": "9216.590",
+   "side": "con",
+   "created": "2019-12-10",
+   "address": "https://www.kialo.com/the-top-post-is-an-argument-for-a-9216.594"
+  },
+  {
+   "id": "9216.604",
+   "text": "Crowdsourcing doesn't require the average intelligence of participants to be high in order to promote intelligent results.",
+   "addresses": [],
+   "answers": "9216.601",
+   "side": "con",
+   "created": "2019-12-12",
+   "address": "https://www.kialo.com/crowdsourcing-doesn-t-require-the-average-intelligence-of-9216.604"
+  },
+  {
+   "id": "9216.606",
+   "text": "If crowdsourcing is designed such that it sufficiently rewards quality, only a relatively small number of people have to be highly educated.",
+   "addresses": [],
+   "answers": "9216.604",
+   "side": "pro",
+   "created": "2019-12-12",
+   "address": "https://www.kialo.com/if-crowdsourcing-is-designed-such-that-it-sufficiently-9216.606"
+  },
+  {
+   "id": "9216.608",
+   "text": "Crowdsourcing can be done in such a way that people won't want to correct the existing product unless it is low quality (inaccurate, incomplete, illogical, or based on conclusions are unsupported).",
+   "addresses": [],
+   "answers": "9216.606",
+   "side": "pro",
+   "created": "2019-12-12",
+   "address": "https://www.kialo.com/crowdsourcing-can-be-done-in-such-a-way-9216.608"
+  },
+  {
+   "id": "9216.610",
+   "text": "People love correcting other people's mistakes.",
+   "addresses": [],
+   "answers": "9216.608",
+   "side": "pro",
+   "created": "2019-12-12",
+   "address": "https://www.kialo.com/people-love-correcting-other-people-s-mistakes-9216.610"
+  },
+  {
+   "id": "9216.602",
+   "text": "The fact that Quality is easier to recognize than construct allows highly skilled people in groups of different skill levels, to produce quality work that is acceptable to the group. With the proper forum, they should be able to explain why their work is high quality.",
+   "addresses": [],
+   "answers": "9216.608",
+   "side": "pro",
+   "created": "2019-12-03",
+   "address": "https://www.kialo.com/the-fact-that-quality-is-easier-to-recognize-9216.602"
+  }
+ ],
+ "left_out": {
+  "archived": 115,
+  "suggestions": 0,
+  "others": 132,
+  "under_others": 18
+ },
+ "fetched": "2026-12-23"
+}

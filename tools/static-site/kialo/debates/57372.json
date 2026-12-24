@@ -1,0 +1,114 @@
+{
+ "id": 57372,
+ "title": "Should we move floodwater from the Mississippi River system to the West to mitigate droughts and improve water supply?",
+ "address": "https://www.kialo.com/should-we-move-floodwater-from-the-mississippi-river-57372",
+ "created": "2022-02-26",
+ "tags": [
+  "Water",
+  "Drought",
+  "Civil",
+  "Engineering"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57372.3",
+   "text": "We should move floodwater from the Mississippi River system to the West.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/we-should-move-floodwater-from-the-mississippi-river-57372.3"
+  },
+  {
+   "id": "57372.5",
+   "text": "We could use a combination of canals, lakes, and horizontal boring to porous aquifers.",
+   "addresses": [],
+   "parent": "57372.3",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/we-could-use-a-combination-of-canals-lakes-57372.5"
+  },
+  {
+   "id": "57372.7",
+   "text": "There would be two categories of funding to move water west: 1) government and developers that want the water in the west 2) people that don't want the flooding on the Mississippi.",
+   "addresses": [],
+   "parent": "57372.5",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/there-would-be-two-categories-of-funding-to-57372.7"
+  },
+  {
+   "id": "57372.9",
+   "text": "The western USA needs water for irrigation, human use, and to fight global warming.",
+   "addresses": [],
+   "parent": "57372.7",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/the-western-usa-needs-water-for-irrigation-human-57372.9"
+  },
+  {
+   "id": "57372.11",
+   "text": "People shouldn't live in dry locations and then complain about lack of water.",
+   "addresses": [],
+   "parent": "57372.9",
+   "side": "con",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/people-shouldn-t-live-in-dry-locations-and-57372.11"
+  },
+  {
+   "id": "57372.13",
+   "text": "There is nothing wrong with bringing an oasis to the desert, fighting for life and against desertification, storing carbon, and increasing biodiversity.",
+   "addresses": [],
+   "parent": "57372.11",
+   "side": "con",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/there-is-nothing-wrong-with-bringing-an-oasis-57372.13"
+  },
+  {
+   "id": "57372.15",
+   "text": "The USA must use our vast, primarily empty spaces more effectively with more intelligent design.",
+   "addresses": [],
+   "parent": "57372.13",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/the-usa-must-use-our-vast-primarily-empty-57372.15"
+  },
+  {
+   "id": "57372.17",
+   "text": "We should ensure every part of our country has viable communities.",
+   "addresses": [],
+   "parent": "57372.15",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/we-should-ensure-every-part-of-our-country-57372.17"
+  },
+  {
+   "id": "57372.19",
+   "text": "We should let the freedom-loving people of the world move to America and fill in our \"empty\" spaces.",
+   "addresses": [],
+   "parent": "57372.15",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/we-should-let-the-freedom-loving-people-of-57372.19"
+  },
+  {
+   "id": "57372.29",
+   "text": "Those threatened by autocratic or authoritarian regimes should be allowed to relocate to safer democratic countries.",
+   "addresses": [],
+   "parent": "57372.19",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/those-threatened-by-autocratic-or-authoritarian-regimes-should-57372.29"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 4,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

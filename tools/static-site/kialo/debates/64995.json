@@ -1,0 +1,160 @@
+{
+ "id": 64995,
+ "title": "Should debates use separate pro/con arguments to identify the best objective criteria for evaluating each belief?",
+ "address": "https://www.kialo.com/should-debates-use-separate-pro-con-arguments-to-64995",
+ "created": "2024-01-28",
+ "tags": [
+  "Meta",
+  "Order",
+  "Chaos",
+  "SocialMedia",
+  "Twitter"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "64995.3",
+   "text": "We need separate pros and cons for ideal and practical \"objective criteria\" for measuring the strength of each belief.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/we-need-separate-pros-and-cons-for-ideal-64995.3"
+  },
+  {
+   "id": "64995.5",
+   "text": "Identifying objective criteria for each issue will help us defeat bias.",
+   "addresses": [],
+   "parent": "64995.3",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/identifying-objective-criteria-for-each-issue-will-help-64995.5"
+  },
+  {
+   "id": "64995.7",
+   "text": "When we don't systematically ask what is important, confirmation bias assures us that whatever portion of the debate we win is the most important.",
+   "addresses": [],
+   "parent": "64995.5",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/when-we-don-t-systematically-ask-what-is-64995.7"
+  },
+  {
+   "id": "64995.9",
+   "text": "Our unconscious biases aren't concerned with consistency. They will allow us to selectively choose what is important in separate debates to defend cherished beliefs.",
+   "addresses": [],
+   "parent": "64995.7",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/our-unconscious-biases-aren-t-concerned-with-consistency-64995.9"
+  },
+  {
+   "id": "64995.11",
+   "text": "This is why people can say that being a cheater is unimportant when evaluating their candidate (e.g., Trump) but unforgivable for politicians on the other side (e.g., Clinton).",
+   "addresses": [],
+   "parent": "64995.9",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/this-is-why-people-can-say-that-being-64995.11"
+  },
+  {
+   "id": "64995.13",
+   "text": "Asking what is important for different sorts of questions will allow us to define the game's rules categorically instead of continually changing the rules to match our current performance.",
+   "addresses": [],
+   "parent": "64995.7",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/asking-what-is-important-for-different-sorts-of-64995.13"
+  },
+  {
+   "id": "64995.15",
+   "text": "Progress requires concern for the practical (conservative, traditional, or achievable) and the ideal (liberal, progressive, and ultimate goal).",
+   "addresses": [],
+   "parent": "64995.3",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/progress-requires-concern-for-the-practical-conservative-traditional-64995.15"
+  },
+  {
+   "id": "64995.17",
+   "text": "Achieving consensus on the ideal objective criteria sets a clear goal of what would be beneficial, identifies areas of potentially productive research, and creative ways to gain clarity.",
+   "addresses": [],
+   "parent": "64995.15",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/achieving-consensus-on-the-ideal-objective-criteria-sets-64995.17"
+  },
+  {
+   "id": "64995.19",
+   "text": "We must find ways of advancing past what others have assumed are the limitations of available solutions and information.",
+   "addresses": [],
+   "parent": "64995.15",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/we-must-find-ways-of-advancing-past-what-64995.19"
+  },
+  {
+   "id": "64995.21",
+   "text": "People have to make decisions now, with the available information. They can't wait until their lives are over for the perfect decision. Sometimes, a weaker plan that is actually executed is better than the perfect one that is always doubted.",
+   "addresses": [],
+   "parent": "64995.15",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/people-have-to-make-decisions-now-with-the-64995.21"
+  },
+  {
+   "id": "64995.23",
+   "text": "We must separate the different aspects of a debate so that others can build on our progress.",
+   "addresses": [],
+   "parent": "64995.3",
+   "side": "pro",
+   "created": "2024-01-28",
+   "address": "https://www.kialo.com/we-must-separate-the-different-aspects-of-a-64995.23"
+  },
+  {
+   "id": "64995.29",
+   "text": "Complex debates organized chronologically (i.e., posts, responses, etc.) could continue forever, branching out infinitely if they weren’t buried by new content. Therefore, we need clear street signs to ensure those who post pro/con evidence and arguments stay on topic, allowing others to pick up where we left off.",
+   "addresses": [],
+   "parent": "64995.23",
+   "side": "pro",
+   "created": "2024-01-29",
+   "address": "https://www.kialo.com/complex-debates-organized-chronologically-i-e-posts-responses-64995.29"
+  },
+  {
+   "id": "64995.25",
+   "text": "Without agreed-upon objective criteria before the debate, disputing sides will keep moving the goalpost.",
+   "addresses": [],
+   "parent": "64995.3",
+   "side": "pro",
+   "created": "2024-01-29",
+   "address": "https://www.kialo.com/without-agreed-upon-objective-criteria-before-the-debate-64995.25"
+  },
+  {
+   "id": "64995.27",
+   "text": "Without objective criteria for measuring the strength of the belief that tie it to reality (such as history, customs, market value, president, scientific judgment, professional standards, efficiency, costs, what a court would decide, moral standards, equal treatment, tradition, and reciprocity), confirmation bias and motivated reasoning will take over. Each side will see anything that harms their cause, even in the short run, as wrong or bad.",
+   "addresses": [],
+   "parent": "64995.25",
+   "side": "pro",
+   "created": "2024-01-29",
+   "address": "https://www.kialo.com/without-objective-criteria-for-measuring-the-strength-of-64995.27"
+  },
+  {
+   "id": "64995.31",
+   "text": "We need to separate the different aspects of a debate to weigh each sub-arguments relative strength and importance and identify the number of unique supporting evidence and arguments to measure the strength of a belief objectively.",
+   "addresses": [],
+   "parent": "64995.3",
+   "side": "pro",
+   "created": "2024-01-29",
+   "address": "https://www.kialo.com/we-need-to-separate-the-different-aspects-of-64995.31"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

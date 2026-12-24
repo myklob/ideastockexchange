@@ -1,0 +1,349 @@
+{
+ "id": 35065,
+ "title": "Could a website that promotes the best pro/con sub-arguments improve algorithmic decision-making and enhance AI systems?",
+ "address": "https://www.kialo.com/could-a-website-that-promotes-the-best-pro-35065",
+ "created": "2020-03-26",
+ "tags": [
+  "AI",
+  "Meta",
+  "Kialo",
+  "DecisionMaking"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "35065.3",
+   "text": "A website that promotes the best pro/con sub-argument could attain a sort of artificial intelligence.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/a-website-that-promotes-the-best-pro-con-35065.3"
+  },
+  {
+   "id": "35065.7",
+   "text": "AI would most likely grow from pro/con algorithms the way we evolved from slime.",
+   "addresses": [],
+   "parent": "35065.3",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/ai-would-most-likely-grow-from-pro-con-35065.7"
+  },
+  {
+   "id": "35065.5",
+   "text": "A key component of consciousness and intelligence is the ability to make decisions.",
+   "addresses": [],
+   "parent": "35065.7",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/a-key-component-of-consciousness-and-intelligence-is-35065.5"
+  },
+  {
+   "id": "35065.10",
+   "text": "Intelligence has been defined as \"the capacity for logic, understanding, self-awareness, learning, emotional knowledge, reasoning, planning, creativity, critical thinking, and problem-solving.\" These skills are all tools in the service of weighing the pros and cons to make better decisions.",
+   "addresses": [],
+   "parent": "35065.5",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/intelligence-has-been-defined-as-the-capacity-for-35065.10"
+  },
+  {
+   "id": "35065.12",
+   "text": "There is no way for artificial intelligence to make decisions without a pro/con evaluation algorithm.",
+   "addresses": [],
+   "parent": "35065.3",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/there-is-no-way-for-artificial-intelligence-to-35065.12"
+  },
+  {
+   "id": "35065.14",
+   "text": "Machine learning is built on the strategy of trying new things but focus on what has worked before. Said more simply, it is the belief that we should repeat successful strategies. To define success, we must weigh costs and benefits.",
+   "addresses": [],
+   "parent": "35065.12",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/machine-learning-is-built-on-the-strategy-of-35065.14"
+  },
+  {
+   "id": "35065.16",
+   "text": "Intelligence, artificial or biological, can only be found in weighing the validity (truth) and impact (cost, benefit, risk) of pros AND cons.",
+   "addresses": [],
+   "parent": "35065.3",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/intelligence-artificial-or-biological-can-only-be-found-35065.16"
+  },
+  {
+   "id": "35065.18",
+   "text": "Intelligence is tying the strength of your conventions to the force of evidence. Evidence can either be a pro or a con, and it can have a more significant or smaller impact.",
+   "addresses": [],
+   "parent": "35065.16",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/intelligence-is-tying-the-strength-of-your-conventions-35065.18"
+  },
+  {
+   "id": "35065.20",
+   "text": "Intelligence is promoted by careful thinking that examines both sides dispassionately and systematically. There are many ways to structure pro/con and cost/benefit lists that encourage dispassionately and systematic analysis.",
+   "addresses": [],
+   "parent": "35065.16",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/intelligence-is-promoted-by-careful-thinking-that-examines-35065.20"
+  },
+  {
+   "id": "35065.26",
+   "text": "If we could evaluate the strength of sub-arguments, we could define \"better beliefs\" as those with more \"good\" pros and fewer \"good\" cons. We can evaluate the strength of sub-arguments.",
+   "addresses": [],
+   "parent": "35065.20",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/if-we-could-evaluate-the-strength-of-sub-35065.26"
+  },
+  {
+   "id": "35065.28",
+   "text": "Better arguments would perform better in a survival of the fittest deathmatch. We can make an argument survival of the fittest deathmatch.",
+   "addresses": [],
+   "parent": "35065.26",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/better-arguments-would-perform-better-in-a-survival-35065.28"
+  },
+  {
+   "id": "35065.30",
+   "text": "There are hundreds of ways of promoting better arguments.",
+   "addresses": [],
+   "parent": "35065.28",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/there-are-hundreds-of-ways-of-promoting-better-35065.30"
+  },
+  {
+   "id": "35065.36",
+   "text": "We could rank specific dimensions of an argument. For example, if the reasoning supports the conclusion, it is logically sound, or redundant.",
+   "addresses": [],
+   "parent": "35065.30",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/we-could-rank-specific-dimensions-of-an-argument-35065.36"
+  },
+  {
+   "id": "35065.38",
+   "text": "We could design a forum that helps the users tag the argument as a specific logical fallacy. We could even help users select which part of an argument fits particular elements of a logical fallacy.",
+   "addresses": [],
+   "parent": "35065.30",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/we-could-design-a-forum-that-helps-the-35065.38"
+  },
+  {
+   "id": "35065.40",
+   "text": "We should separate arguments about 1) truth (veracity), 2) relevance (or linkage), 3) and significance (importance or weight).",
+   "addresses": [],
+   "parent": "35065.30",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/we-should-separate-arguments-about-1-truth-veracity-35065.40"
+  },
+  {
+   "id": "35065.47",
+   "text": "If we separate these arguments, we can use the performance of each type of argument to generate separate useful scores.",
+   "addresses": [],
+   "parent": "35065.40",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/if-we-separate-these-arguments-we-can-use-35065.47"
+  },
+  {
+   "id": "35065.49",
+   "text": "An argument should have a truth score that is based on how well something can be verified.",
+   "addresses": [],
+   "parent": "35065.47",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/an-argument-should-have-a-truth-score-that-35065.49"
+  },
+  {
+   "id": "35065.51",
+   "text": "Arguments need linkage scores, to identify how much of its truth and importance scores should be transferred to each conclusion that tries to use that \"truth\" as evidence.",
+   "addresses": [],
+   "parent": "35065.47",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/arguments-need-linkage-scores-to-identify-how-much-35065.51"
+  },
+  {
+   "id": "35065.42",
+   "text": "This would let us have a \"true score\" for \"mostly man-caused global warming.\" We would also have separate \"linkage scores\" for each policy that involves global warming. This way, if you strengthen the belief in man-caused global warming, it would automatically strengthen all conclusions that use its truth as an assumption (e.g. carbon tax, carbon credits, solar supplements, etc).",
+   "addresses": [],
+   "parent": "35065.51",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/this-would-let-us-have-a-true-score-35065.42"
+  },
+  {
+   "id": "35065.56",
+   "text": "Not everything that is true is relevant.",
+   "addresses": [],
+   "parent": "35065.51",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/not-everything-that-is-true-is-relevant-35065.56"
+  },
+  {
+   "id": "35065.58",
+   "text": "It may be true that cows fart, but that doesn't mean we should go to war with Iran. If someone put that as a pro for war, people could argue that it is true, but this the point that is irrelevant. There are many more subtle examples, that are harder to separate.",
+   "addresses": [],
+   "parent": "35065.56",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/it-may-be-true-that-cows-fart-but-35065.58"
+  },
+  {
+   "id": "35065.60",
+   "text": "It may be proven to be true that cows fart. However, this fact should not be used as a reason to go to war with Iran, because even if we assume it is true that cows fart [A], that fact will NOT strengthen the conclusion [C1] that war with Iran is a good policy. It could be used to support C2, the belief that raising cows is bad for the environment. They would have the same truth scores, but different relevance scores.",
+   "addresses": [],
+   "parent": "35065.58",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/it-may-be-proven-to-be-true-that-35065.60"
+  },
+  {
+   "id": "35065.62",
+   "text": "Just because global warming is real, doesn't mean that we should do everything claimed to reduce global warming, no matter the cost.",
+   "addresses": [],
+   "parent": "35065.56",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/just-because-global-warming-is-real-doesn-t-35065.62"
+  },
+  {
+   "id": "35065.64",
+   "text": "The fact of man-caused global warming should be used to support policies that most efficiently address climate change.",
+   "addresses": [],
+   "parent": "35065.62",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/the-fact-of-man-caused-global-warming-should-35065.64"
+  },
+  {
+   "id": "35065.53",
+   "text": "Arguments need \"importance scores\" (IS) because not everything true and relevant is equally as important.",
+   "addresses": [],
+   "parent": "35065.47",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/arguments-need-importance-scores-is-because-not-everything-35065.53"
+  },
+  {
+   "id": "35065.66",
+   "text": "There are many different ways of voting for arguments.",
+   "addresses": [],
+   "parent": "35065.30",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/there-are-many-different-ways-of-voting-for-35065.66"
+  },
+  {
+   "id": "35065.44",
+   "text": "We can and should count and contrast the number of upvotes vs. downvotes.",
+   "addresses": [],
+   "parent": "35065.66",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/we-can-and-should-count-and-contrast-the-35065.44"
+  },
+  {
+   "id": "35065.32",
+   "text": "Upvotes are easy and fast for forum users to use and for us to score.",
+   "addresses": [],
+   "parent": "35065.44",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/upvotes-are-easy-and-fast-for-forum-users-35065.32"
+  },
+  {
+   "id": "35065.34",
+   "text": "Ranking something generally (e.g. on a scale of 1 to 10) provides higher resolution than simple upvotes, but takes more effort.",
+   "addresses": [],
+   "parent": "35065.66",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/ranking-something-generally-e-g-on-a-scale-35065.34"
+  },
+  {
+   "id": "35065.22",
+   "text": "Intelligence is promoted by deliberate efforts to remove bias and emotion, like pro/con cost/benefit analysis.",
+   "addresses": [],
+   "parent": "35065.16",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/intelligence-is-promoted-by-deliberate-efforts-to-remove-35065.22"
+  },
+  {
+   "id": "35065.24",
+   "text": "The scientific process, reason, order, and truth all require processes that remove emotion, bias, anecdote, and stories.",
+   "addresses": [],
+   "parent": "35065.22",
+   "side": "pro",
+   "created": "2020-03-26",
+   "address": "https://www.kialo.com/the-scientific-process-reason-order-and-truth-all-35065.24"
+  },
+  {
+   "id": "35065.72",
+   "text": "We would need some simple but powerful algorithms to promote the best pro/con arguments. Advanced decision algorithms would be built on weighing the validity of pro/con arguments. Decisions are key to achieving AI, just as making intelligent decisions is important to biological intelligence. This can't be done outside of weighing pros and cons.",
+   "addresses": [],
+   "parent": "35065.3",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/we-would-need-some-simple-but-powerful-algorithms-35065.72"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "35065.79",
+   "text": "My algorithm doesn't just use pro/con. It uses cost/benefit/risk analysis, with pro/con arguments why each cost, benefit, or risk is more or less likely.",
+   "addresses": [],
+   "answers": "35065.77",
+   "side": "con",
+   "created": "2020-05-12",
+   "address": "https://www.kialo.com/my-algorithm-doesn-t-just-use-pro-con-35065.79"
+  },
+  {
+   "id": "35065.81",
+   "text": "It is possible that consciousness is connected to wanting one thing over another, and making choices.",
+   "addresses": [],
+   "answers": "35065.70",
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/it-is-possible-that-consciousness-is-connected-to-35065.81"
+  },
+  {
+   "id": "35065.83",
+   "text": "It is possible that outlining pros and cons is the way AI will be born.",
+   "addresses": [],
+   "answers": "35065.70",
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/it-is-possible-that-outlining-pros-and-cons-35065.83"
+  },
+  {
+   "id": "35065.85",
+   "text": "It is a lie to pretend to know what causes consciousness: no one knows.",
+   "addresses": [],
+   "answers": "35065.70",
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/it-is-a-lie-to-pretend-to-know-35065.85"
+  }
+ ],
+ "left_out": {
+  "archived": 5,
+  "suggestions": 0,
+  "others": 3,
+  "under_others": 4
+ },
+ "fetched": "2026-12-23"
+}

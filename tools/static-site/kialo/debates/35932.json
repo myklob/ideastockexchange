@@ -1,0 +1,505 @@
+{
+ "id": 35932,
+ "title": "Trump's MAGA movement has hurt our position in the world our institutions, economy, the people it promised to help.",
+ "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932",
+ "created": "2020-04-11",
+ "tags": [
+  "Trump",
+  "Obama",
+  "Politics",
+  "USA",
+  "USAPolitics"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "35932.3",
+   "text": "Trump's MAGA movement has weakened America's standing abroad, the institutions that constrain power, the regulatory and economic protections for working people, the cultural standards that hold a republic together, and the conservative movement itself, which it captured and bent toward one man. The harms have different mechanisms but follow the same pattern: power concentrated in fewer hands, with fewer constraints, accountable to fewer people.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-weakened-america-s-35932.3"
+  },
+  {
+   "id": "35932.2441",
+   "text": "MAGA captured the conservative movement, turning a contest of ideas into a cult fighting for the power of one man, his family, and his loyalists.",
+   "addresses": [],
+   "parent": "35932.3",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/maga-captured-the-conservative-movement-turning-a-contest-35932.2441"
+  },
+  {
+   "id": "35932.2443",
+   "text": "At the end of Trump's presidency, the Left, the media, the swamp, the Democrat Party, and Big Tech are all more powerful than they’ve ever been.\"",
+   "addresses": [],
+   "parent": "35932.2441",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/at-the-end-of-trump-s-presidency-the-35932.2443"
+  },
+  {
+   "id": "35932.2445",
+   "text": "Democrats now control the White House, the House, and the Senate.",
+   "addresses": [],
+   "parent": "35932.2443",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/democrats-now-control-the-white-house-the-house-35932.2445"
+  },
+  {
+   "id": "35932.2447",
+   "text": "Trump tainted the image of the Republican Party, making it harder for us to make a persuasive argument for freedom, limited Federal power, or trade with countries that share our values.",
+   "addresses": [],
+   "parent": "35932.2441",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/trump-tainted-the-image-of-the-republican-party-35932.2447"
+  },
+  {
+   "id": "35932.2449",
+   "text": "Some supported trump because they were tired of being called #Racists. Now, because of #Trump, they must start all conversations with non-republicans by proving that they are not also defenders of violent criminals, conspiracy theorists, or law and order hypocrites.",
+   "addresses": [],
+   "parent": "35932.2447",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/some-supported-trump-because-they-were-tired-of-35932.2449"
+  },
+  {
+   "id": "35932.2451",
+   "text": "Trump conned too many of his supporters into fighting dirty to support his cult of personality, instead of fighting fairly for conservative principles.",
+   "addresses": [],
+   "parent": "35932.2441",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/trump-conned-too-many-of-his-supporters-into-35932.2451"
+  },
+  {
+   "id": "35932.2453",
+   "text": "Trump didn't spend his time trying to help our country he just spent his time trying to help himself.",
+   "addresses": [],
+   "parent": "35932.2451",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/trump-didn-t-spend-his-time-trying-to-35932.2453"
+  },
+  {
+   "id": "35932.2455",
+   "text": "Trump conned too many people into risking their lives to violently support his power, ambition, and vanity.",
+   "addresses": [],
+   "parent": "35932.2451",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/trump-conned-too-many-people-into-risking-their-35932.2455"
+  },
+  {
+   "id": "35932.2457",
+   "text": "Republicans should not defend the use of politically motivated violence in order to \"get their point across.\"",
+   "addresses": [],
+   "parent": "35932.2455",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/republicans-should-not-defend-the-use-of-politically-35932.2457"
+  },
+  {
+   "id": "35932.2459",
+   "text": "In societies that still have freedom of speech and the press, the ends (our goals) do not justify the means (or way of accomplishing our goals), when the method is violence. In a Democracy, the solution is to figure out how to win elections, not to throw temper-tantrums or get violent when you lose. Don't go down that path. Those that call for violence, are not better than violent criminals themselves.",
+   "addresses": [],
+   "parent": "35932.2457",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/in-societies-that-still-have-freedom-of-speech-35932.2459"
+  },
+  {
+   "id": "35932.2463",
+   "text": "When Americans lose elections they must ask themselves what they did wrong, instead of lashing out at the unfair system. The media may be biased, but there is no conspiracy.",
+   "addresses": [],
+   "parent": "35932.2457",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/when-americans-lose-elections-they-must-ask-themselves-35932.2463"
+  },
+  {
+   "id": "35932.2461",
+   "text": "We need to make better arguments that can gain the support of more Americans, and we need to choose more effective leaders who are better at representing our interests and making our beliefs popular.",
+   "addresses": [],
+   "parent": "35932.2463",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/we-need-to-make-better-arguments-that-can-35932.2461"
+  },
+  {
+   "id": "35932.2471",
+   "text": "The founding fathers did not support mob violence. Yes, they supported violence but it was directed towards the monarchy and not towards a representative democracy with the bill of rights.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Boston_Massacre"
+   ],
+   "parent": "35932.2455",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/the-founding-fathers-did-not-support-mob-violence-35932.2471"
+  },
+  {
+   "id": "35932.2466",
+   "text": "Trump made the party about his personality and not about principles or ideas.",
+   "addresses": [],
+   "parent": "35932.2451",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/trump-made-the-party-about-his-personality-and-35932.2466"
+  },
+  {
+   "id": "35932.2469",
+   "text": "The conservative movement needs intelligent debate in order to win. Liberalism feels good, but conservatives need to show that their beliefs actually work and get results. However, Trump's lies and personal attacks make a nuanced discussion impossible and make conservative reason based policy impossible.",
+   "addresses": [],
+   "parent": "35932.2441",
+   "side": "pro",
+   "created": "2021-01-10",
+   "address": "https://www.kialo.com/the-conservative-movement-needs-intelligent-debate-in-order-35932.2469"
+  },
+  {
+   "id": "35932.2517",
+   "text": "MAGA is destroying the institutions that protect ordinary Americans.",
+   "addresses": [],
+   "parent": "35932.3",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/maga-is-destroying-the-institutions-that-protect-ordinary-35932.2517"
+  },
+  {
+   "id": "35932.2409",
+   "text": "Obama strengthened our institutions more than Trump.",
+   "addresses": [],
+   "parent": "35932.2517",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/obama-strengthened-our-institutions-more-than-trump-35932.2409"
+  },
+  {
+   "id": "35932.2512",
+   "text": "Trump has made our politics too dysfunctional to actually address and fix any of our problems.",
+   "addresses": [],
+   "parent": "35932.2517",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/trump-has-made-our-politics-too-dysfunctional-to-35932.2512"
+  },
+  {
+   "id": "35932.2529",
+   "text": "MAGA is selling out the people it promised to help.",
+   "addresses": [],
+   "parent": "35932.3",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/maga-is-selling-out-the-people-it-promised-35932.2529"
+  },
+  {
+   "id": "35932.2531",
+   "text": "MAGA is giving America's place in the world to its rivals.",
+   "addresses": [],
+   "parent": "35932.3",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/maga-is-giving-america-s-place-in-the-35932.2531"
+  },
+  {
+   "id": "35932.2526",
+   "text": "Trump has not leveraged American skills, powers, and influence skillfully to advance our interests or values.",
+   "addresses": [],
+   "parent": "35932.2531",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/trump-has-not-leveraged-american-skills-powers-and-35932.2526"
+  },
+  {
+   "id": "35932.2415",
+   "text": "Obama was a more talented leader and executive than Trump.",
+   "addresses": [],
+   "parent": "35932.2526",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/obama-was-a-more-talented-leader-and-executive-35932.2415"
+  },
+  {
+   "id": "35932.2520",
+   "text": "Trump has harmed America's place in the world.",
+   "addresses": [],
+   "parent": "35932.2531",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/trump-has-harmed-america-s-place-in-the-35932.2520"
+  },
+  {
+   "id": "35932.2523",
+   "text": "Trump's policies have not been well thought out to maximize benefits, minimize costs, to help Americans, to advance the values, and defend those who are trying to defend the kind of world we would want to live in.",
+   "addresses": [],
+   "parent": "35932.2531",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/trump-s-policies-have-not-been-well-thought-35932.2523"
+  },
+  {
+   "id": "35932.2537",
+   "text": "MAGA is abandoning the cultural standards that hold a republic together. theatlantic.com(Cultural standards aren't laws. They're the unwritten rules that make laws work: peaceful transfer of power, telling the truth in major speeches, respecting opponents' safety, accepting electoral losses. Each sub-node below documents one of these standards being broken under MAGA, with the receipt.)",
+   "addresses": [
+    "https://www.theatlantic.com/politics/archive/2024/11/trump-second-term-norms/"
+   ],
+   "parent": "35932.3",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/maga-is-abandoning-the-cultural-standards-that-hold-35932.2537"
+  },
+  {
+   "id": "35932.2475",
+   "text": "Trump has harmed the peaceful transfer of power, a pillar of democracy, made us more corrupt and less respected, hurt freedom of the press, and the rule of law.",
+   "addresses": [],
+   "parent": "35932.2537",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/trump-has-harmed-the-peaceful-transfer-of-power-35932.2475"
+  },
+  {
+   "id": "35932.2477",
+   "text": "Democracy needs politicians to tell the truth, and have honest respectful debate and dialogue. With regard to trolling the other side, Trump is the best. So if you want to have a great laugh, as Rome burns, Trump is your guy.",
+   "addresses": [],
+   "parent": "35932.2475",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/democracy-needs-politicians-to-tell-the-truth-and-35932.2477"
+  },
+  {
+   "id": "35932.2479",
+   "text": "On January 6, 2021, the United States lost the moral standing to lecture other countries about peaceful transfers of power. Authoritarian leaders noticed. Orbán cited it. Bukele cited it. The Chinese foreign ministry cited it. The American example, which deterred autocrats for eighty years, no longer does. gutenberg.org(Jimmy Carter, Farewell Address, January 14, 1981: \"The best way to enhance freedom in other lands is to demonstrate here that our democratic system is worthy of emulation.\" Carter was articulating the working principle of American foreign policy from Truman through Obama: the example was itself a strategic asset. After January 6, that asset is gone. The Chinese foreign ministry's spokesperson Hua Chunying tweeted side-by-side photos of the U.S. Capitol attack and the 2019 Hong Kong Legislative Council protest, with the caption asking why one was called violence and the other was called a beautiful sight. That comparison only works because of January 6. It would not have worked on January 5.)",
+   "addresses": [
+    "https://www.gutenberg.org/ebooks/4938.epub.images"
+   ],
+   "parent": "35932.2475",
+   "side": "pro",
+   "created": "2022-04-02",
+   "address": "https://www.kialo.com/on-january-6-2021-the-united-states-lost-35932.2479"
+  },
+  {
+   "id": "35932.2481",
+   "text": "The people staffing Trump's second-term administration aren't governing. They are performing courtier roles in something closer to an imperial court, with loyalty to the man replacing competence in the role. washingtonspectator.org(French Senator Claude Malhuret, March 2025: \"Washington has become the court of Nero, a fiery emperor, submissive courtiers and a ketamine-fueled jester in charge of purging the civil service.\" Malhuret is a former president of Doctors Without Borders and a sitting French senator. The Nero comparison is not a generic insult. It is a specific historical analogy about what happens to a republic when the executive's personal whims replace institutional procedure.)",
+   "addresses": [
+    "https://washingtonspectator.org/senator-claude-malhuret-on-the-end-of-american-democracy/"
+   ],
+   "parent": "35932.2475",
+   "side": "pro",
+   "created": "2025-03-06",
+   "address": "https://www.kialo.com/the-people-staffing-trump-s-second-term-administration-35932.2481"
+  },
+  {
+   "id": "35932.2487",
+   "text": "Chaos and Impulsivity Defined Leadership",
+   "addresses": [],
+   "parent": "35932.2481",
+   "side": "pro",
+   "created": "2025-03-06",
+   "address": "https://www.kialo.com/chaos-and-impulsivity-defined-leadership-35932.2487"
+  },
+  {
+   "id": "35932.2485",
+   "text": "Policies were shaped by ego and grievance rather than long-term national interests, mirroring Nero’s reckless rule, where personal whims dictated state affairs.",
+   "addresses": [],
+   "parent": "35932.2487",
+   "side": "pro",
+   "created": "2025-03-06",
+   "address": "https://www.kialo.com/policies-were-shaped-by-ego-and-grievance-rather-35932.2485"
+  },
+  {
+   "id": "35932.2483",
+   "text": "Trump’s erratic decisions—such as withdrawing from the Paris Climate Agreement, abandoning the Iran Nuclear Deal, and imposing tariffs on allies—destabilized global relations without strategic foresight.",
+   "addresses": [],
+   "parent": "35932.2487",
+   "side": "pro",
+   "created": "2025-03-06",
+   "address": "https://www.kialo.com/trump-s-erratic-decisions-such-as-withdrawing-from-35932.2483"
+  },
+  {
+   "id": "35932.2491",
+   "text": "Hannah Arendt named three symptoms that appear before democracies fall: lies that destroy truth, professionals who outsource their judgment to the role, and elites who think they can ride the populist tiger. Trump's second term shows all three. en.wikipedia.org(Arendt's three major works on this question: The Origins of Totalitarianism (1951) on the mob-elite alliance, Eichmann in Jerusalem (1963) on the banality of evil, and \"Truth and Politics\" (The New Yorker, 1967) on the destruction of factual reality. Each branch below maps one symptom to current evidence.)",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Hannah_Arendt"
+   ],
+   "parent": "35932.2475",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/hannah-arendt-named-three-symptoms-that-appear-before-35932.2491"
+  },
+  {
+   "id": "35932.2493",
+   "text": "Trump isn't just lying. He's killing the idea of truth itself. idanlandau.com(\"The result of a consistent and total substitution of lies for factual truth is not that the lie will now be accepted as truth, and truth be defamed as lie, but that the sense by which we take our bearings in the real world is being destroyed.\" Arendt, \"Truth and Politics,\" The New Yorker, Feb 25, 1967.)",
+   "addresses": [
+    "https://idanlandau.com/wp-content/uploads/2014/12/arendt-truth-and-politics.pdf"
+   ],
+   "parent": "35932.2491",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/trump-isn-t-just-lying-he-s-killing-35932.2493"
+  },
+  {
+   "id": "35932.2495",
+   "text": "The volume is the strategy: 30,573 false claims in one term, accelerating from 6 a day to 39 a day. washingtonpost.com(\"Trump made about six false or misleading claims a day in his first year as president, 16 a day in his second year, 22 a day in his third year, and 39 a day in his final year.\" Washington Post Fact Checker final report, Jan 24, 2021.)",
+   "addresses": [
+    "https://www.washingtonpost.com/politics/2021/01/24/trumps-false-or-misleading-claims-total-30573-over-four-years/"
+   ],
+   "parent": "35932.2493",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-volume-is-the-strategy-30-573-false-35932.2495"
+  },
+  {
+   "id": "35932.2497",
+   "text": "The contradictions are the point. The Post had to invent a new category for him: the \"Bottomless Pinocchio.\" en.wikipedia.org(\"The Washington Post fact-checker created a new category of falsehoods in 2018, the 'Bottomless Pinocchio,' for falsehoods repeated at least twenty times. Trump was the only politician who met the standard of the category, with 14 statements that immediately qualified.\")",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/False_or_misleading_statements_by_Donald_Trump"
+   ],
+   "parent": "35932.2493",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-contradictions-are-the-point-the-post-had-35932.2497"
+  },
+  {
+   "id": "35932.2499",
+   "text": "The 2020 election denial is the textbook case: not one big lie, but fifty contradictory ones. washingtonpost.com(Searchable database of every false or misleading claim Trump made as president, with topic and date filters. Filter by \"Election\" to see the volume and contradictions of the 2020 fraud claims documented in real time.)",
+   "addresses": [
+    "https://www.washingtonpost.com/graphics/politics/trump-claims-database/"
+   ],
+   "parent": "35932.2493",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-2020-election-denial-is-the-textbook-case-35932.2499"
+  },
+  {
+   "id": "35932.2501",
+   "text": "The lawyers drafting deportation memos. The judges refusing to answer constitutional questions. The officials processing orders they know are illegal. Arendt diagnosed this pattern sixty years ago and called it the banality of evil. liberalcurrents.com(Peter Gratton, Liberal Currents, May 2025: \"The bureaucrat who processes deportation orders, the lawyer who drafts legal justifications for renditions to El Salvador, the writer who normalizes extremism with cheery prose about administration moves, all are actively supporting systems they claim merely to serve.\")",
+   "addresses": [
+    "https://www.liberalcurrents.com/the-banality-of-complicity-arendts-guide-to-moral-resistance-in-the-age-of-trump/"
+   ],
+   "parent": "35932.2491",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-lawyers-drafting-deportation-memos-the-judges-refusing-35932.2501"
+  },
+  {
+   "id": "35932.2503",
+   "text": "On April 29, 2026, four Trump judicial nominees used \"Canon 5\" to avoid saying the 22nd Amendment bars a third term. They were not confused. They were doing the job the role now requires. youtube.com(Senator Chris Coons questioned Hendershot, Jones, Kuntz, and Marck before the Senate Judiciary Committee. The same nominees also refused to say Biden won in 2020, citing Canon 5 of the judicial code. Canon 5 addresses political activity. It does not require silence on whether the Constitution means what it says. Houston Public Media coverage: )",
+   "addresses": [
+    "https://www.youtube.com/watch?v=sBgRkXk8W_4",
+    "https://www.ktep.org/2026-05-01/trump-judicial-nominees-for-texas-sidestep-questions-on-2020-election-jan-6-capitol-attack"
+   ],
+   "parent": "35932.2501",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/on-april-29-2026-four-trump-judicial-nominees-35932.2503"
+  },
+  {
+   "id": "35932.2505",
+   "text": "In January 2026 alone, ICE violated 96 court orders in 74 cases, per the Chief Judge of the District of Minnesota. The lawyers and officials processing those orders knew the orders existed. They processed them anyway. peoplefor.org(Chief Judge Patrick Schiltz, January 28, 2026: \"[The list] identifies 96 court orders that ICE has violated in 74 cases. The extent of ICE's noncompliance is almost certainly substantially understated.\" Between August 2025 and February 2026, federal judges in eight states ordered the administration to explain why it should not be punished for violating court orders at least 35 times. Officials who violate court orders they have read are exactly the population Arendt diagnosed.)",
+   "addresses": [
+    "https://www.peoplefor.org/people-american-ways-letter-opposition-nominations-jeffrey-kuntz-michael-hendershot-arthur-roberts"
+   ],
+   "parent": "35932.2501",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/in-january-2026-alone-ice-violated-96-court-35932.2505"
+  },
+  {
+   "id": "35932.2507",
+   "text": "The lawyers writing the legal cover for renditions to El Salvador's CECOT prison are sitting in offices, drafting memos, and going home for dinner. The renditions are still happening. Arendt called this \"the rule of Nobody.\" liberalcurrents.com(Peter Gratton, Liberal Currents, May 2025, names the specific role: \"the lawyer who drafts legal justifications for renditions to El Salvador.\" Arendt's phrase \"the rule of Nobody\" is from On Violence (1970), and describes a bureaucracy in which everyone is following procedure and no one is responsible for the outcome. The phrase precisely captures the El Salvador rendition pipeline: an authorizing lawyer, a signing official, a flight crew, a receiving prison, and no single person who admits to the decision.)",
+   "addresses": [
+    "https://www.liberalcurrents.com/the-banality-of-complicity-arendts-guide-to-moral-resistance-in-the-age-of-trump/"
+   ],
+   "parent": "35932.2501",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-lawyers-writing-the-legal-cover-for-renditions-35932.2507"
+  },
+  {
+   "id": "35932.2509",
+   "text": "The Federalist Society spent forty years building a pipeline of judges committed to constitutional originalism. Most of those judges have now refused to apply the most unambiguous original text in the Constitution: the 22nd Amendment. judiciary.senate.gov(Senator Grassley's opening statement at the April 29, 2026 hearing praises the four nominees as having \"demonstrated a commitment to the rule of law.\" Within hours, those same nominees were refusing to apply the rule of law to a question with one possible answer. The contradiction is not accidental. The Federalist Society pipeline was always more committed to results than to the principles it cited as justification, and the third-term silence is the moment that became visible.)",
+   "addresses": [
+    "https://www.judiciary.senate.gov/press/rep/releases/grassley-opens-nominations-hearing-applauds-doj-action-to-address-splcs-extremist-ties"
+   ],
+   "parent": "35932.2501",
+   "side": "pro",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-federalist-society-spent-forty-years-building-a-35932.2509"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "35932.2398",
+   "text": "Trump shouldn't have given tax breaks when the economy was doing fine. You need to give tax breaks when the economy is doing bad, especially when you have MASSIVE deficits as we do. It is wrong to give tax breaks when you have a deficit.",
+   "addresses": [],
+   "answers": "35932.736",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/trump-shouldn-t-have-given-tax-breaks-when-35932.2398"
+  },
+  {
+   "id": "35932.2395",
+   "text": "Obama was better for the environment that Trump.",
+   "addresses": [],
+   "answers": "35932.2270",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/obama-was-better-for-the-environment-that-trump-35932.2395"
+  },
+  {
+   "id": "35932.2406",
+   "text": "Obama helped our culture more than Trump.",
+   "addresses": [],
+   "answers": "35932.2473",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/obama-helped-our-culture-more-than-trump-35932.2406"
+  },
+  {
+   "id": "35932.5",
+   "text": "Trump uses scorched earth demonization of the other side, more than Obama.",
+   "addresses": [],
+   "answers": "35932.2119",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/trump-uses-scorched-earth-demonization-of-the-other-35932.5"
+  },
+  {
+   "id": "35932.2432",
+   "text": "Not all change is good.",
+   "addresses": [],
+   "answers": "35932.1964",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/not-all-change-is-good-35932.2432"
+  },
+  {
+   "id": "35932.2435",
+   "text": "Trump uses more makeup than the stripper, Stormy Daniels, that he used campaign money to silence. He is all about being fake in front of the camera, and never doing any real work off-camera.",
+   "addresses": [],
+   "answers": "35932.2383",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/trump-uses-more-makeup-than-the-stripper-stormy-35932.2435"
+  },
+  {
+   "id": "35932.2429",
+   "text": "Trump didn't get Mexico to pay for the wall, his strongest campaign promise.",
+   "addresses": [],
+   "answers": "35932.1771",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/trump-didn-t-get-mexico-to-pay-for-35932.2429"
+  }
+ ],
+ "left_out": {
+  "archived": 224,
+  "suggestions": 0,
+  "others": 1004,
+  "under_others": 7
+ },
+ "fetched": "2026-12-23"
+}

@@ -1,0 +1,160 @@
+{
+ "id": 39761,
+ "title": "Could Kialo use Google's PageRank Algorithm, which made billions & whose copyright has expired, to rank belief validity?",
+ "address": "https://www.kialo.com/could-kialo-use-google-s-pagerank-algorithm-which-39761",
+ "created": "2020-08-26",
+ "tags": [
+  "Meta",
+  "Kialo",
+  "KialoShould",
+  "KialoChanges",
+  "Algorithm"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "39761.3",
+   "text": "We should use Google's PageRank Algorithm to rank the validity of beliefs by the strength of the evidence.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/we-should-use-google-s-pagerank-algorithm-to-39761.3"
+  },
+  {
+   "id": "39761.5",
+   "text": "We could very easily modify Google's Page Rank Algorithm to fit a pro/con forum.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/we-could-very-easily-modify-google-s-page-39761.5"
+  },
+  {
+   "id": "39761.7",
+   "text": "We could count reasons to agree, with their sub-arguments, similar to how Google counts links with PageRank.",
+   "addresses": [],
+   "parent": "39761.5",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/we-could-count-reasons-to-agree-with-their-39761.7"
+  },
+  {
+   "id": "39761.9",
+   "text": "PageRank counts links to a website, as votes for that website. However, they use a special algorithm to give websites with more links from other websites, more weight when they link to other websites. We could do the same thing by giving arguments with more pros and fewer con sub-arguments, more weight.",
+   "addresses": [],
+   "parent": "39761.7",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/pagerank-counts-links-to-a-website-as-votes-39761.9"
+  },
+  {
+   "id": "39761.11",
+   "text": "PageRank identifies how many times keywords appear on the two pages to determine if they are relevant to each other. This way they can determine if the linking website should really give its strength to the linked website. We could do the same thing, but just have pro/con arguments for an argument that if the parent argument were true, to what degree would it necessarily support the conclusion.",
+   "addresses": [],
+   "parent": "39761.9",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/pagerank-identifies-how-many-times-keywords-appear-on-39761.11"
+  },
+  {
+   "id": "39761.13",
+   "text": "We could also vote or upvote/downvote to support the linkage between the relevance of an argument to a conclusion.",
+   "addresses": [],
+   "parent": "39761.11",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/we-could-also-vote-or-upvote-downvote-to-39761.13"
+  },
+  {
+   "id": "39761.15",
+   "text": "Google's page rank is very powerful, and it brought google hundreds of billions of dollars.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/google-s-page-rank-is-very-powerful-and-39761.15"
+  },
+  {
+   "id": "39761.17",
+   "text": "It is more important that we identify the strength of our arguments, based on the pro/con sub-arguments than we figure out the popularity of websites by counting how many people are linking to each other.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/it-is-more-important-that-we-identify-the-39761.17"
+  },
+  {
+   "id": "39761.19",
+   "text": "Reason and the validity of arguments and strength of supporting evidence are more important than popularity.",
+   "addresses": [],
+   "parent": "39761.17",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/reason-and-the-validity-of-arguments-and-strength-39761.19"
+  },
+  {
+   "id": "39761.21",
+   "text": "Google just sends you to biased websites trying to sell you something. It is better to organize arguments directly on a pro/con forum than to be sent to some partisan person based on popularity.",
+   "addresses": [],
+   "parent": "39761.17",
+   "side": "pro",
+   "created": "2020-08-26",
+   "address": "https://www.kialo.com/google-just-sends-you-to-biased-websites-trying-39761.21"
+  },
+  {
+   "id": "39761.33",
+   "text": "Google's pageRank Algorithm, but used with reasons to agree or disagree wouldn't be a \"popularity contest.\"",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/google-s-pagerank-algorithm-but-used-with-reasons-39761.33"
+  },
+  {
+   "id": "39761.29",
+   "text": "Following the strength of conclusions to the strength of the evidence, with google page rank, is the opposite of following popularity.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2020-09-26",
+   "address": "https://www.kialo.com/following-the-strength-of-conclusions-to-the-strength-39761.29"
+  },
+  {
+   "id": "39761.31",
+   "text": "We can promote the strength of evidence without using popularity.",
+   "addresses": [],
+   "parent": "39761.29",
+   "side": "pro",
+   "created": "2020-09-26",
+   "address": "https://www.kialo.com/we-can-promote-the-strength-of-evidence-without-39761.31"
+  },
+  {
+   "id": "39761.27",
+   "text": "The strength of a conclusion should be proportional to the strength of the evidence.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2020-09-26",
+   "address": "https://www.kialo.com/the-strength-of-a-conclusion-should-be-proportional-39761.27"
+  },
+  {
+   "id": "39761.38",
+   "text": "Google Page Rank is a great way to accumulate strength from linked things to the strength of supported things. Google uses links as votes for websites, but looks at the strength of the site to determine the strength of the link. We can do the same thing with arguments. If you strengthen an argument, it should automatically strengthen every supported conclusion.",
+   "addresses": [],
+   "parent": "39761.3",
+   "side": "pro",
+   "created": "2021-11-26",
+   "address": "https://www.kialo.com/google-page-rank-is-a-great-way-to-39761.38"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 5,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

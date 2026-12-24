@@ -1,0 +1,338 @@
+{
+ "id": 9032,
+ "title": "We Need to Help Users Create Lists of Pro/Con Media for Each Idea",
+ "address": "https://www.kialo.com/we-need-to-help-users-create-lists-of-9032",
+ "created": "2018-02-05",
+ "tags": [
+  "Meta",
+  "Media",
+  "Kialo"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "9032.1",
+   "text": "We Need to Help Users Create Lists of Pro/Con Media for Each Idea.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/we-need-to-help-users-create-lists-of-9032.1"
+  },
+  {
+   "id": "9032.2",
+   "text": "It would be useful to have a list of books, movies (documentaries), images (political cartoons, photo-journalism), newspaper articles, scientific studies, poems, myths, and laws that can be said to support or weaken a particular belief.",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/it-would-be-useful-to-have-a-list-9032.2"
+  },
+  {
+   "id": "9032.3",
+   "text": "Defeating an argument on a webpage won’t defeat that idea in the real world.",
+   "addresses": [],
+   "parent": "9032.2",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/defeating-an-argument-on-a-webpage-won-t-9032.3"
+  },
+  {
+   "id": "9032.4",
+   "text": "Not everyone reads this website",
+   "addresses": [],
+   "parent": "9032.3",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/not-everyone-reads-this-website-9032.4"
+  },
+  {
+   "id": "9032.5",
+   "text": "Not everyone forms their conclusions because of rational evidence.",
+   "addresses": [],
+   "parent": "9032.3",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/not-everyone-forms-their-conclusions-because-of-rational-9032.5"
+  },
+  {
+   "id": "9032.6",
+   "text": "People believe things because their parents or church indoctrinated them at the right age, and got them saying stuff. Once you start saying stuff confirmation bias kicks in, and it is very hard to get you to change your mind.",
+   "addresses": [],
+   "parent": "9032.5",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/people-believe-things-because-their-parents-or-church-9032.6"
+  },
+  {
+   "id": "9032.7",
+   "text": "People believe things because teachers assigned books with appealing lead characters that said things in emotional ways that are able to appeal to undeveloped teen-aged brains. These books can be written by morons who don't even know they are recycling ideas and evidence that has been disproved hundreds of years ago.",
+   "addresses": [],
+   "parent": "9032.5",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/people-believe-things-because-teachers-assigned-books-with-9032.7"
+  },
+  {
+   "id": "9032.8",
+   "text": "People believe things because advertisements targeted them with multi-million dollar advertising campaigns that appeal to our insecurities and our greed.",
+   "addresses": [],
+   "parent": "9032.5",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/people-believe-things-because-advertisements-targeted-them-with-9032.8"
+  },
+  {
+   "id": "9032.9",
+   "text": "People believe things because they have been manipulated by those in power, who control fake-news, or who are able to draw a crowd on talk radio.",
+   "addresses": [],
+   "parent": "9032.5",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/people-believe-things-because-they-have-been-manipulated-9032.9"
+  },
+  {
+   "id": "9032.10",
+   "text": "We need to bring the ideas from books, movies, songs, and poetry into the internet so they can be taken apart and analyzed.",
+   "addresses": [],
+   "parent": "9032.2",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/we-need-to-bring-the-ideas-from-books-9032.10"
+  },
+  {
+   "id": "9032.11",
+   "text": "In order for our species to avert disaster we need to all be having the same conversation.",
+   "addresses": [],
+   "parent": "9032.10",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/in-order-for-our-species-to-avert-disaster-9032.11"
+  },
+  {
+   "id": "9032.12",
+   "text": "We need to take all the best arguments from each books, smash them into a survival of the fittest idea competition, and see which ones survive. We need to see which arguments are the strongest supporters and weakeners of each belief to start this process.",
+   "addresses": [],
+   "parent": "9032.11",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/we-need-to-take-all-the-best-arguments-9032.12"
+  },
+  {
+   "id": "9032.13",
+   "text": "You can't write a book that supports a belief, and have me write a book that opposes the belief, without ever talking to each other, or reading the hundreds of other books that have already been written on the same subject. This is talking past each other.",
+   "addresses": [],
+   "parent": "9032.12",
+   "side": "pro",
+   "created": "2018-02-05",
+   "address": "https://www.kialo.com/you-can-t-write-a-book-that-supports-9032.13"
+  },
+  {
+   "id": "9032.29",
+   "text": "We could make money organizing the media used to support or weaken different arguments (like documentaries, political cartoons, photojournalism).",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2020-03-16",
+   "address": "https://www.kialo.com/we-could-make-money-organizing-the-media-used-9032.29"
+  },
+  {
+   "id": "9032.31",
+   "text": "Having lists of essential media that spotlight personal knowledge gaps and promote humility is a prerequisite for productive engagement.",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/having-lists-of-essential-media-that-spotlight-personal-9032.31"
+  },
+  {
+   "id": "9032.39",
+   "text": "The Dunning-Kruger effect is a highly replicated cognitive bias that causes us to overestimate our knowledge or competence relative to objective criteria.",
+   "addresses": [],
+   "parent": "9032.31",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/the-dunning-kruger-effect-is-a-highly-replicated-9032.39"
+  },
+  {
+   "id": "9032.41",
+   "text": "Reading 20 to 100 pro/con arguments might take an hour. However, that hour doesn't make you an expert.",
+   "addresses": [],
+   "parent": "9032.31",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/reading-20-to-100-pro-con-arguments-might-9032.41"
+  },
+  {
+   "id": "9032.71",
+   "text": "While pro/con formats reduce bias, they are not yet sophisticated enough to outline years' worth of information. So, no pro/con forum is equal to a single textbook, let alone multiple textbooks and experts who demonstrated comprehension of those textbooks.",
+   "addresses": [],
+   "parent": "9032.41",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/while-pro-con-formats-reduce-bias-they-are-9032.71"
+  },
+  {
+   "id": "9032.69",
+   "text": "Reading a book might take 20 hours, and getting a degree in something will take 40 hours a week FOR 4 to 8 YEARS!",
+   "addresses": [],
+   "parent": "9032.71",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/reading-a-book-might-take-20-hours-and-9032.69"
+  },
+  {
+   "id": "9032.43",
+   "text": "Seeing media ranked by qualities like \"most unbiased\" or \"most honest\" would spark curiosity and encourages deeper research rather than passive acceptance of information.",
+   "addresses": [],
+   "parent": "9032.31",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/seeing-media-ranked-by-qualities-like-most-unbiased-9032.43"
+  },
+  {
+   "id": "9032.45",
+   "text": "AI needs to know the best supporting and weakening media, so it doesn't assume social media represents our best arguments.",
+   "addresses": [],
+   "parent": "9032.31",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/ai-needs-to-know-the-best-supporting-and-9032.45"
+  },
+  {
+   "id": "9032.65",
+   "text": "Recognizing well-articulated arguments on both sides of a belief compels participants to navigate discussions with increased sensitivity to complexity. Trying to ignore that there are well-written books that disagree with your conclusion is no way to run a society.",
+   "addresses": [],
+   "parent": "9032.31",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/recognizing-well-articulated-arguments-on-both-sides-of-9032.65"
+  },
+  {
+   "id": "9032.33",
+   "text": "Not providing a space to brainstorm and rank pro/con media assumes the general public can navigate complex issues without further education, underscoring a profound misunderstanding of the importance of knowledge and expertise.",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/not-providing-a-space-to-brainstorm-and-rank-9032.33"
+  },
+  {
+   "id": "9032.35",
+   "text": "We shouldn't overlook the necessity of informed debate grounded in a comprehensive understanding of issues for meaningful discourse and problem-solving.",
+   "addresses": [],
+   "parent": "9032.33",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/we-shouldn-t-overlook-the-necessity-of-informed-9032.35"
+  },
+  {
+   "id": "9032.37",
+   "text": "By recognizing and organizing key media, we emphasize the importance of continual learning and the value of diverse perspectives in enriching our collective wisdom.",
+   "addresses": [],
+   "parent": "9032.33",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/by-recognizing-and-organizing-key-media-we-emphasize-9032.37"
+  },
+  {
+   "id": "9032.53",
+   "text": "Seeing the breadth of perspectives and the time investment of fully understanding a topic through diverse media fosters humility, reducing overconfidence in one's understanding.",
+   "addresses": [],
+   "parent": "9032.33",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/seeing-the-breadth-of-perspectives-and-the-time-9032.53"
+  },
+  {
+   "id": "9032.63",
+   "text": "Highlighting the existence of significant yet unexplored media (and their associated viewpoints) encourages a shift from presumptive expertise and conclusion assertions, persuasion, and advertising to critical analysis.",
+   "addresses": [],
+   "parent": "9032.33",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/highlighting-the-existence-of-significant-yet-unexplored-media-9032.63"
+  },
+  {
+   "id": "9032.67",
+   "text": "You can't just get people off the street to debate the best way to operate on your heart, brain, or car.",
+   "addresses": [],
+   "parent": "9032.33",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/you-can-t-just-get-people-off-the-9032.67"
+  },
+  {
+   "id": "9032.47",
+   "text": "Bringing people to our forum to debate the merits of different media will improve the fun and quality of our forum.",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/bringing-people-to-our-forum-to-debate-the-9032.47"
+  },
+  {
+   "id": "9032.49",
+   "text": "Media overlaps with culture and people's interests in a way that pro/con arguments do not; however, we need unbiased pro/con arguments to identify which media is good.",
+   "addresses": [],
+   "parent": "9032.47",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/media-overlaps-with-culture-and-people-s-interests-9032.49"
+  },
+  {
+   "id": "9032.51",
+   "text": "Having people who are well-read and can identify the best supporting and weakening media for each belief, who don't assume that all pro/con arguments can be addressed sufficiently with our current structure, will bring in more humble experts, instead of our current group of blow-hard know-nothings me excluded (just kidding, but you know what I mean).",
+   "addresses": [],
+   "parent": "9032.47",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/having-people-who-are-well-read-and-can-9032.51"
+  },
+  {
+   "id": "9032.55",
+   "text": "Reference to essential supporting and opposing works elevates the quality of debate by grounding arguments in well-researched evidence.",
+   "addresses": [],
+   "parent": "9032.47",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/reference-to-essential-supporting-and-opposing-works-elevates-9032.55"
+  },
+  {
+   "id": "9032.57",
+   "text": "People will have to provide quotes and references from the media to show why it is good or bad. This process will require people to borrow, rent, and investigate the media, which will elevate the knowledge level of the participants and bring in arguments that have been more thoroughly vetted by editors, companies, peer-review processes, and institutions in the professional publishing world.",
+   "addresses": [],
+   "parent": "9032.55",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/people-will-have-to-provide-quotes-and-references-9032.57"
+  },
+  {
+   "id": "9032.59",
+   "text": "A common repository of pro/con referenced media transparently democratizes education, helping all participants see how to be equally informed and leveling the playing field for more equitable discussions.",
+   "addresses": [],
+   "parent": "9032.1",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/a-common-repository-of-pro-con-referenced-media-9032.59"
+  },
+  {
+   "id": "9032.61",
+   "text": "Instead of saying, \"I'm an expert because I read the book my professor wrote and forced me to read,\" or \"...that this school or that institution told me were the best, so you have to Trust me,\" we can say, \"Here are the pro/con books and why they are and are not: valid, verified, important, original, biased, outdated, etc.\" \"Let's figure out the 'best' media for this subject and why!\"",
+   "addresses": [],
+   "parent": "9032.59",
+   "side": "pro",
+   "created": "2024-03-17",
+   "address": "https://www.kialo.com/instead-of-saying-i-m-an-expert-because-9032.61"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

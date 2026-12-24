@@ -1,0 +1,141 @@
+{
+ "id": 56838,
+ "title": "What are the most valid \"best practices\" for Kialo? Why?",
+ "address": "https://www.kialo.com/what-are-the-most-valid-best-practices-for-56838",
+ "created": "2022-02-01",
+ "tags": [
+  "Meta",
+  "Kialo"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "56838.3",
+   "text": "We should use Wikipedia's \"Bold, revert, discuss cycle\" of seeking consensus.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Wikipedia:BOLD,_revert,_discuss_cycle"
+   ],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/we-should-use-wikipedia-s-bold-revert-discuss-56838.3"
+  },
+  {
+   "id": "56838.5",
+   "text": "Many people are busy, have careers, kids, and other interests. If they have to discuss every change they would rather just not participate.",
+   "addresses": [],
+   "parent": "56838.3",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/many-people-are-busy-have-careers-kids-and-56838.5"
+  },
+  {
+   "id": "56838.7",
+   "text": "The website is very good at tracking changes, so it is overly complex to try to propose your new wording, when you could just edit it and see if people like the new wording better.",
+   "addresses": [],
+   "parent": "56838.3",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/the-website-is-very-good-at-tracking-changes-56838.7"
+  },
+  {
+   "id": "56838.9",
+   "text": "If you think the new wording is better, it will probably be better. The awkward wording stands out, and will eventually get improved. The most recent person to make a change will most likely improve the wording.",
+   "addresses": [],
+   "parent": "56838.3",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/if-you-think-the-new-wording-is-better-56838.9"
+  },
+  {
+   "id": "56838.11",
+   "text": "Find a core set of contributors who will, as a group, post both sides of an issue. Once a core team has been established, keep them in the loop before making changes.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/find-a-core-set-of-contributors-who-will-56838.11"
+  },
+  {
+   "id": "56838.13",
+   "text": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them, promoting engagement, transparency, and continuous improvement in discussions.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/moderators-on-kialo-should-almost-always-defeat-sub-56838.13"
+  },
+  {
+   "id": "56838.15",
+   "text": "Don't change things too much too fast.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/don-t-change-things-too-much-too-fast-56838.15"
+  },
+  {
+   "id": "56838.17",
+   "text": "When people leave and come back, they should be able to find their selves.",
+   "addresses": [],
+   "parent": "56838.15",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/when-people-leave-and-come-back-they-should-56838.17"
+  },
+  {
+   "id": "56838.19",
+   "text": "It is OK to make big changes, before very many people have contributed. It is also OK to make big changes, if people are no longer participating in the debate.",
+   "addresses": [],
+   "parent": "56838.15",
+   "side": "con",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/it-is-ok-to-make-big-changes-before-56838.19"
+  },
+  {
+   "id": "56838.21",
+   "text": "At the end of the any change is good if it improves the wording, or makes logical sense.",
+   "addresses": [],
+   "parent": "56838.15",
+   "side": "con",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/at-the-end-of-the-any-change-is-56838.21"
+  },
+  {
+   "id": "56838.23",
+   "text": "Discuss changes before making them.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/discuss-changes-before-making-them-56838.23"
+  },
+  {
+   "id": "56838.25",
+   "text": "Saying: \"I want to make such and such a change\" requires too much overhead. Kialo does a great job of marking up the change in a way that would be too awkward to explain with words. If you make the change, it is clear that people understand that you wanted to make the change.",
+   "addresses": [],
+   "parent": "56838.23",
+   "side": "con",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/saying-i-want-to-make-such-and-such-56838.25"
+  },
+  {
+   "id": "56838.27",
+   "text": "Flag key contributors (those acting in good faith) as a sign of respect, so changes are not made without their knowing. Especially flag the person who wrote the arguments you edit.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/flag-key-contributors-those-acting-in-good-faith-56838.27"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 3,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

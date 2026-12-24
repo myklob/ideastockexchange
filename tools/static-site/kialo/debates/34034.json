@@ -1,0 +1,212 @@
+{
+ "id": 34034,
+ "title": "Should Kialo help users post media that can be said to agree or disagree with a belief?",
+ "address": "https://www.kialo.com/should-kialo-help-users-post-media-that-can-34034",
+ "created": "2020-03-01",
+ "tags": [
+  "Meta",
+  "Books",
+  "Movies",
+  "Media",
+  "Arguments"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34034.3",
+   "text": "Kialo should allow users to post media that supports or contradicts beliefs, enhancing debate quality and potentially generating revenue through affiliate links.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-post-media-that-34034.3"
+  },
+  {
+   "id": "34034.5",
+   "text": "Not everything can be simplified into isolated ideas on the internet.",
+   "addresses": [],
+   "parent": "34034.3",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/not-everything-can-be-simplified-into-isolated-ideas-34034.5"
+  },
+  {
+   "id": "34034.7",
+   "text": "Sometimes it takes a whole book to write a coherent argument.",
+   "addresses": [],
+   "parent": "34034.5",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/sometimes-it-takes-a-whole-book-to-write-34034.7"
+  },
+  {
+   "id": "34034.9",
+   "text": "Anything that helps further the analysis of an issue is relevant.",
+   "addresses": [],
+   "parent": "34034.3",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/anything-that-helps-further-the-analysis-of-an-34034.9"
+  },
+  {
+   "id": "34034.11",
+   "text": "If we had lists of pro/con media (books, movies, etc.), we could sort by the number of times the media has been sold to get a scale of the impact.",
+   "addresses": [],
+   "parent": "34034.9",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/if-we-had-lists-of-pro-con-media-34034.11"
+  },
+  {
+   "id": "34034.13",
+   "text": "If we grouped pro/con media with arguments, we could start to weigh the validity of the media by the average validity of the arguments taken from that media. Of course, this would be much easier with the great books that are open source.",
+   "addresses": [],
+   "parent": "34034.9",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/if-we-grouped-pro-con-media-with-arguments-34034.13"
+  },
+  {
+   "id": "34034.15",
+   "text": "Kialo could make a lot of money if they had a list of all the \"best\" books, movies, articles, scientific studies, and other media that can be said to support or weaken socialism, capitalism, Microsoft vs Linux, or any other debate that is relevant in today's world.",
+   "addresses": [],
+   "parent": "34034.9",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/kialo-could-make-a-lot-of-money-if-34034.15"
+  },
+  {
+   "id": "34034.76",
+   "text": "To participate in the world of ideas effectively, we must know how people are getting their valid data or misinformation. Tracking media that agrees/disagrees would be a great way to do this.",
+   "addresses": [],
+   "parent": "34034.3",
+   "side": "pro",
+   "created": "2020-04-02",
+   "address": "https://www.kialo.com/to-participate-in-the-world-of-ideas-effectively-34034.76"
+  },
+  {
+   "id": "34034.123",
+   "text": "This proposal is not a suggestion to have ads on the side. However, even if it was, if the argument was about the best global warming movie it wouldn't be harmful to our conversation to have links on the site to these movies. However, I am proposing integrating the media into the debate much more organically by having pro/con arguments as to why the movie is relevant, has accurate data, or has well-supported conclusions.",
+   "addresses": [],
+   "parent": "34034.3",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/this-proposal-is-not-a-suggestion-to-have-34034.123"
+  }
+ ],
+ "also": [
+  {
+   "id": "34034.105",
+   "parent": "34034.3",
+   "side": "con"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "34034.70",
+   "text": "There are costs and benefits to everything. I'm not saying we should have ads. I'm saying we should list the pro/con media. It would be a service to provide a link to our users so they can find more information about the media. It is called a win-win when both sides when. Kialo could get paid for the link to Amazon, each time it is clicked, and the users would benefit and only use the link when they WANTED TO.",
+   "addresses": [],
+   "answers": "34034.68",
+   "side": "con",
+   "created": "2020-04-02",
+   "address": "https://www.kialo.com/there-are-costs-and-benefits-to-everything-i-34034.70"
+  },
+  {
+   "id": "34034.48",
+   "text": "There are reason to gather pro con media other than making money.",
+   "addresses": [],
+   "answers": "34034.46",
+   "side": "con",
+   "created": "2020-03-27",
+   "address": "https://www.kialo.com/there-are-reason-to-gather-pro-con-media-34034.48"
+  },
+  {
+   "id": "34034.50",
+   "text": "I'm not sure I understand the relevance of the parent. It has many potential unstated assumptions that I would disagree with, including 1) It is wrong to make money, 2) Marketplaces are bad, 3) We can't have an honest conversation with adds on the side 4) Kialo will be unable to criticize companies (I'm not sure Kialo does that very much) if they are taking money from them, 5) We couldn't have links that would generate Kialo without harming the experience.",
+   "addresses": [],
+   "answers": "34034.46",
+   "side": "con",
+   "created": "2020-03-27",
+   "address": "https://www.kialo.com/i-m-not-sure-i-understand-the-relevance-34034.50"
+  },
+  {
+   "id": "34034.105",
+   "text": "It is a inherently wrong to make money.",
+   "addresses": [],
+   "answers": "34034.46",
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/it-is-a-inherently-wrong-to-make-money-34034.105"
+  },
+  {
+   "id": "34034.110",
+   "text": "Very few things are right or wrong, no matter how they are done.",
+   "addresses": [],
+   "answers": "34034.105",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/very-few-things-are-right-or-wrong-no-34034.110"
+  },
+  {
+   "id": "34034.112",
+   "text": "The devil is almost always \"in the details.\"",
+   "addresses": [],
+   "answers": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/the-devil-is-almost-always-in-the-details-34034.112"
+  },
+  {
+   "id": "34034.114",
+   "text": "Well regulated capitalism, is not the same as robber-baron-capitalism.",
+   "addresses": [],
+   "answers": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.114"
+  },
+  {
+   "id": "34034.116",
+   "text": "Well regulated capitalism is not the same as \"rent-seeking\" capitalism.",
+   "addresses": [],
+   "answers": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.116"
+  },
+  {
+   "id": "34034.120",
+   "text": "Money is a tool and can do good or bad.",
+   "addresses": [],
+   "answers": "34034.105",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/money-is-a-tool-and-can-do-good-34034.120"
+  },
+  {
+   "id": "34034.118",
+   "text": "NPR has to make money. They can pat themselves on the back for not being influenced by \"evil\" corporate interests, but their non-commercials are exactly the same thing as a commercial and they are just as controlled by the people who give them money as for profit media. Because they get money from the government, their workers will always have financial motivation to see large government (giving them jobs) as a solution not a problem.",
+   "addresses": [],
+   "answers": "34034.120",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/npr-has-to-make-money-they-can-pat-34034.118"
+  },
+  {
+   "id": "34034.108",
+   "text": "Having pro and con media, ranked by the quality of the media, relevance to the issue, accuracy of the claims, number of sales, etc is very different from product placement.",
+   "addresses": [],
+   "answers": "34034.46",
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/having-pro-and-con-media-ranked-by-the-34034.108"
+  }
+ ],
+ "left_out": {
+  "archived": 7,
+  "suggestions": 0,
+  "others": 4,
+  "under_others": 11
+ },
+ "fetched": "2026-12-23"
+}

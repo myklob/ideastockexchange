@@ -1,0 +1,114 @@
+{
+ "id": 56398,
+ "title": "Should the Democratic Party use open crowd-sourced tools, like Wikipedia and Kialo, to crowd-source solutions?",
+ "address": "https://www.kialo.com/should-the-democratic-party-use-open-crowd-sourced-56398",
+ "created": "2022-01-16",
+ "tags": [
+  "Democracy",
+  "Politics",
+  "Democraticparty",
+  "Usa"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "56398.3",
+   "text": "The democrat party should be using open crowd-sourced tools, like Wikipedia and Kialo, to crowd-source solutions.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/the-democrat-party-should-be-using-open-crowd-56398.3"
+  },
+  {
+   "id": "56398.5",
+   "text": "It is problematic that political parties have websites that ignore evidence and people that don't support their conclusions.",
+   "addresses": [],
+   "parent": "56398.3",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/it-is-problematic-that-political-parties-have-websites-56398.5"
+  },
+  {
+   "id": "56398.7",
+   "text": "It is easy to win all the arguments if you prevent anyone from responding. It is easy to make your findings sound convincing when you prevent your opponents from providing any counterevidence.",
+   "addresses": [],
+   "parent": "56398.5",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/it-is-easy-to-win-all-the-arguments-56398.7"
+  },
+  {
+   "id": "56398.11",
+   "text": "Wikipedia and Kialo are some of the only examples of systems that allow people to share their democratic will in an organized method.",
+   "addresses": [],
+   "parent": "56398.3",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/wikipedia-and-kialo-are-some-of-the-only-56398.11"
+  },
+  {
+   "id": "56398.9",
+   "text": "Wikipedia is an effort to allow \"the people\" (worldwide) to collaborate.",
+   "addresses": [],
+   "parent": "56398.11",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/wikipedia-is-an-effort-to-allow-the-people-56398.9"
+  },
+  {
+   "id": "56398.18",
+   "text": "We need systems like Wikipedia and Kialo to provide the framework and order that would enable millions of people to share their voices simultaneously.",
+   "addresses": [],
+   "parent": "56398.11",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/we-need-systems-like-wikipedia-and-kialo-to-56398.18"
+  },
+  {
+   "id": "56398.20",
+   "text": "Citizens should be able to crowdsource laws.",
+   "addresses": [],
+   "parent": "56398.11",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/citizens-should-be-able-to-crowdsource-laws-56398.20"
+  },
+  {
+   "id": "56398.22",
+   "text": "We should start a cost/benefit/risk political party. We could first design a forum that promotes reason, and punishes logical fallacies. Then we would link the likelihood of each cost, benefit, or risk to the strength of reasons that they are more ore less likely.",
+   "addresses": [],
+   "parent": "56398.11",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/we-should-start-a-cost-benefit-risk-political-56398.22"
+  },
+  {
+   "id": "56398.13",
+   "text": "The Democratic party should be democratic.",
+   "addresses": [],
+   "parent": "56398.3",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/the-democratic-party-should-be-democratic-56398.13"
+  },
+  {
+   "id": "56398.15",
+   "text": "The Democrat party is named after democracy or the \"rule of the people.\"",
+   "addresses": [],
+   "parent": "56398.13",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/the-democrat-party-is-named-after-democracy-or-56398.15"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

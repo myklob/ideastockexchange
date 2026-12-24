@@ -3,6 +3,36 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-23: a page for builders of other argument tools, and two files they can read (branch `claude/awesome-feynman-krt9a9`)
+
+The owner forwarded a note from Joel Keyser of the Collaborative Reasoning Tech community and asked for the site to explain
+the overlap to people like him and for the weak parts to be strengthened so the site works with that community's tools.
+
+- `builders.html` (`builders.py`, `test_builders.py`): that community's questions answered in its own table's order, its
+  terms beside this site's names, and every file a program can read. Facts and links only; "better than Kialo" is left to
+  the foundations beliefs.
+- `p/<key>.json` now has `entries` and `listed_on`, by page key, with the figures on each line.
+- `aif/<key>.json` (`aif.py`, `test_aif.py`): each belief's tree as an AIF map. A file of this shape was opened in OVA.
+- Corrected: four sentences about wording and a reason's weight now say which number they mean; the guide no longer
+  describes a box under a belief's heading; the README describes the Score and the play-money market.
+- Two questions added to `about.html` (what happens to a post; where a builder starts).
+- Not done, and on the task list: the Kialo import (tooling in `kialo/`, nothing filed: the editing run was cut off by a
+  usage limit), links to the same claim on other sites (`elsewhere.py`, unwired), the overlap argued as foundations
+  beliefs, an Argdown file per belief, and the project's line in the community's table (the owner's to add).
+- Research that fed this is not in the repository: the community's table and terms, the AIF and Argdown formats (read from
+  AIFdb's and OVA's source), and a newcomer's read of the site. What it found that is still open: lists and topic pages
+  rank by the older belief score while a page leads with its Score (already a task), and the front page at the top of
+  the repository still shows mock-up scores (already a task).
+- Two of the three Kialo debates the README links (65470 and 65463) now ask for a Kialo login.
+- Added on 2026-12-24, after the owner sent that community's interests sheet ("Should we have a tool like this for
+  organizing interests for those who contribute to our page? Should we organize our efforts along these lines?") and three
+  introductions from its channel: the builders page ends with that community's list of interests, each with whether it is
+  built here; LogicLens is on `similar.html`; Clarify's address returned an error (502) three times and is a task line; a
+  task line says what a contributor-interests tool here would be. Answer given to the owner: use the list as a map and not
+  as the plan, and argue the choices that community is split on as foundations beliefs. How its members marked the
+  sheet was told to the owner in the conversation and is kept out of the repository, as is a draft introduction for
+  him to post in that channel.
+
 ## 2026-12-23: similar efforts and inspirations (branch `claude/awesome-feynman-krt9a9`)
 
 **What the owner asked for (his words).** "Can you create a public page of all the similar efforts and inspirations

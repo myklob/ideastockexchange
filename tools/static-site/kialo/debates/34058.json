@@ -1,0 +1,298 @@
+{
+ "id": 34058,
+ "title": "Should Kialo help users invest fake money in the belief that an idea's score will go up, and 1st give beliefs scores?",
+ "address": "https://www.kialo.com/should-kialo-help-users-invest-fake-money-in-34058",
+ "created": "2020-03-02",
+ "tags": [
+  "Meta",
+  "Stock",
+  "Futures",
+  "IdeaFutures",
+  "IdeaStockExchange"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34058.3",
+   "text": "Kialo should implement a system allowing users to invest fake money in ideas, promoting engagement, intelligent debate, and the identification of high-quality arguments through a merit-based economic system.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/kialo-should-implement-a-system-allowing-users-to-34058.3"
+  },
+  {
+   "id": "34058.5",
+   "text": "Systems that reward intelligence, like Las Vegas and the stock market, encourage intelligence and get more of it.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/systems-that-reward-intelligence-like-las-vegas-and-34058.5"
+  },
+  {
+   "id": "34058.7",
+   "text": "It is usually effective to trust systems that create healthy competition and reward people for being smarter than each other.",
+   "addresses": [],
+   "parent": "34058.5",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/it-is-usually-effective-to-trust-systems-that-34058.7"
+  },
+  {
+   "id": "34058.89",
+   "text": "The most effective way to find a shipwreck is to let people bet that they will get the nearest GPS address, and to average the GPS coordinates, but give more weight to people who bet more.",
+   "addresses": [],
+   "parent": "34058.7",
+   "side": "pro",
+   "created": "2020-03-05",
+   "address": "https://www.kialo.com/the-most-effective-way-to-find-a-shipwreck-34058.89"
+  },
+  {
+   "id": "34058.21",
+   "text": "Stock Markets do a better job of identifying the likely value of a company than any individual or organization.",
+   "addresses": [],
+   "parent": "34058.5",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/stock-markets-do-a-better-job-of-identifying-34058.21"
+  },
+  {
+   "id": "34058.9",
+   "text": "Kialo could make money if they let people bet that an idea's score would go up in the future.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/kialo-could-make-money-if-they-let-people-34058.9"
+  },
+  {
+   "id": "34058.11",
+   "text": "We could make a game that would pay out the same amount of money that it took in, and we could break even or make money if we charged a transaction fee.",
+   "addresses": [],
+   "parent": "34058.9",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-could-make-a-game-that-would-pay-34058.11"
+  },
+  {
+   "id": "34058.19",
+   "text": "If you took the top 100 arguments on Kialo and compared their ratio of pro/con arguments, they would all have a rank. If you paid per rank change, if one stock went up two spots, two arguments would go down one place each, and everything would be even.",
+   "addresses": [],
+   "parent": "34058.11",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-you-took-the-top-100-arguments-on-34058.19"
+  },
+  {
+   "id": "34058.13",
+   "text": "People like games in which they can predict the future, identify undervalued items, outsmart others, or make money.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/people-like-games-in-which-they-can-predict-34058.13"
+  },
+  {
+   "id": "34058.15",
+   "text": "Purchasing stock in a company is for most people, just a bet that the company will do better in the future. We can do the same thing with ideas.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/purchasing-stock-in-a-company-is-for-most-34058.15"
+  },
+  {
+   "id": "34058.17",
+   "text": "With stock, you own a part of the company, but with cash you don't own anything of value outside of a game in which you can trade that cash for goods and services. If we convinced people to trust us that we would follow our own rules, that trust is all we would need for the system to work. We could build that trust by using fake money at first and maybe never using real money.",
+   "addresses": [],
+   "parent": "34058.15",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/with-stock-you-own-a-part-of-the-34058.17"
+  },
+  {
+   "id": "34058.61",
+   "text": "Letting users invest money in beliefs would help Kialo identify the best arguments and conclusions.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/letting-users-invest-money-in-beliefs-would-help-34058.61"
+  },
+  {
+   "id": "34058.63",
+   "text": "We should trust crowds when they are rewarded for acting intelligently.",
+   "addresses": [],
+   "parent": "34058.61",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/we-should-trust-crowds-when-they-are-rewarded-34058.63"
+  },
+  {
+   "id": "34058.65",
+   "text": "Letting users invest money in ideas would reward users who spent on undervalued ideas and punish users who invested in overvalued ideas.",
+   "addresses": [],
+   "parent": "34058.61",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/letting-users-invest-money-in-ideas-would-reward-34058.65"
+  },
+  {
+   "id": "34058.41",
+   "text": "Letting people invest in ideas, and rewarding and punishing them for bad decisions, will take money from passionate people who aren't very smart.",
+   "addresses": [],
+   "parent": "34058.3",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/letting-people-invest-in-ideas-and-rewarding-and-34058.41"
+  },
+  {
+   "id": "34058.43",
+   "text": "This may be true, but it should not stop us from rewarding good behavior and punishing bad behavior [linkage or relevance argument].",
+   "addresses": [],
+   "parent": "34058.41",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/this-may-be-true-but-it-should-not-34058.43"
+  },
+  {
+   "id": "34058.45",
+   "text": "Saying everyone has the right to bad logic and bias, and their own set of facts will cause our extinction.",
+   "addresses": [],
+   "parent": "34058.43",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/saying-everyone-has-the-right-to-bad-logic-34058.45"
+  },
+  {
+   "id": "34058.51",
+   "text": "Believing things because of bad logic or invalid claims doesn't just hurt the people who make bad decisions.",
+   "addresses": [],
+   "parent": "34058.45",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/believing-things-because-of-bad-logic-or-invalid-34058.51"
+  },
+  {
+   "id": "34058.49",
+   "text": "When people think poorly they vote poorly.",
+   "addresses": [],
+   "parent": "34058.51",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/when-people-think-poorly-they-vote-poorly-34058.49"
+  },
+  {
+   "id": "34058.47",
+   "text": "Everyone spreading misinformation on social media (Twitter and Facebook) has caused fake news, helped bad people get elected, and is keeping us from addressing our important challenges and could lead to our destruction.",
+   "addresses": [],
+   "parent": "34058.51",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/everyone-spreading-misinformation-on-social-media-twitter-and-34058.47"
+  },
+  {
+   "id": "34058.55",
+   "text": "Sometimes the only way people can learn is by letting them hurt themselves by not investigating the strength of their assumptions or arguments.",
+   "addresses": [],
+   "parent": "34058.43",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/sometimes-the-only-way-people-can-learn-is-34058.55"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "34058.97",
+   "text": "The stock market doesn't limit speech.",
+   "addresses": [],
+   "answers": "34058.95",
+   "side": "pro",
+   "created": "2020-03-13",
+   "address": "https://www.kialo.com/the-stock-market-doesn-t-limit-speech-34058.97"
+  },
+  {
+   "id": "34058.99",
+   "text": "People who don't invest money in the stock market aren't punished when stock prices go up or down.",
+   "addresses": [],
+   "answers": "34058.95",
+   "side": "pro",
+   "created": "2020-03-13",
+   "address": "https://www.kialo.com/people-who-don-t-invest-money-in-the-34058.99"
+  },
+  {
+   "id": "34058.59",
+   "text": "This may be true as a potential risk and something to avoid, but the benefit of increased competition, motivation, increased exposure, would be worth it.",
+   "addresses": [],
+   "answers": "34058.25",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/this-may-be-true-as-a-potential-risk-34058.59"
+  },
+  {
+   "id": "34058.57",
+   "text": "Games aren't always bad, a successful strategy might be to make good behavior more enjoyable, and we need to find ways of raising the stakes and making the outcome of these debates affect things in real life.",
+   "addresses": [],
+   "answers": "34058.27",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/games-aren-t-always-bad-a-successful-strategy-34058.57"
+  },
+  {
+   "id": "34058.39",
+   "text": "People get addicted to gambling systems with financial rewards and competitive tournaments that keep score.",
+   "addresses": [],
+   "answers": "34058.29",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/people-get-addicted-to-gambling-systems-with-financial-34058.39"
+  },
+  {
+   "id": "34058.31",
+   "text": "Saying something could go wrong is a bit of a logical fallacy. A valid \"con\" should attempt to show that costs, or risks, would be higher than the benefits.",
+   "addresses": [],
+   "answers": "34058.29",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/saying-something-could-go-wrong-is-a-bit-34058.31"
+  },
+  {
+   "id": "34058.33",
+   "text": "Everything could go wrong. Food can be abused, even kale.",
+   "addresses": [],
+   "answers": "34058.31",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/everything-could-go-wrong-food-can-be-abused-34058.33"
+  },
+  {
+   "id": "34058.35",
+   "text": "We shouldn't stop doing, or never start doing, all things that might be addictive.",
+   "addresses": [],
+   "answers": "34058.29",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/we-shouldn-t-stop-doing-or-never-start-34058.35"
+  },
+  {
+   "id": "34058.37",
+   "text": "People can become addicted to health food.",
+   "addresses": [
+    "https://health.usnews.com/health-news/blogs/eat-run/2014/11/10/can-we-become-addicted-to-healthy-eating"
+   ],
+   "answers": "34058.35",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/people-can-become-addicted-to-health-food-34058.37"
+  }
+ ],
+ "left_out": {
+  "archived": 4,
+  "suggestions": 0,
+  "others": 20,
+  "under_others": 9
+ },
+ "fetched": "2026-12-23"
+}

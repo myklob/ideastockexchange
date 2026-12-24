@@ -1,0 +1,690 @@
+{
+ "id": 34830,
+ "title": "Should group voting, where every 12 people get 1 vote only if they all agree, be implemented in elections?",
+ "address": "https://www.kialo.com/should-group-voting-where-every-12-people-get-34830",
+ "created": "2020-03-22",
+ "tags": [
+  "Voting",
+  "VotingReform",
+  "Democracy",
+  "DemocraticReform"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34830.3",
+   "text": "Implementing a group voting system where every 12 people must agree to cast a single vote could enhance democratic engagement and decision-making by fostering deliberation and consensus among voters.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/implementing-a-group-voting-system-where-every-12-34830.3"
+  },
+  {
+   "id": "34830.5",
+   "text": "The best way to make decisions is to follow the evidence, and unanimous decision-making requirements encourage evidence sharing and analysis.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-best-way-to-make-decisions-is-to-34830.5"
+  },
+  {
+   "id": "34830.7",
+   "text": "We could find suitable ways of picking individuals to participate in group votes.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-could-find-suitable-ways-of-picking-individuals-34830.7"
+  },
+  {
+   "id": "34830.9",
+   "text": "A suitable solution would be only to use anonymous volunteers.",
+   "addresses": [],
+   "parent": "34830.7",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/a-suitable-solution-would-be-only-to-use-34830.9"
+  },
+  {
+   "id": "34830.11",
+   "text": "Those who volunteer to debate the issue, and defend their positions with logic could be given slightly more of a vote (eg 1.1 or 1.2).",
+   "addresses": [],
+   "parent": "34830.9",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/those-who-volunteer-to-debate-the-issue-and-34830.11"
+  },
+  {
+   "id": "34830.13",
+   "text": "We must stop pretending that ignorance, misinformation, fake news, popular opinion, anecdotes, and intuition are just as good as valid reasoning.",
+   "addresses": [],
+   "parent": "34830.11",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-must-stop-pretending-that-ignorance-misinformation-fake-34830.13"
+  },
+  {
+   "id": "34830.15",
+   "text": "Education, validated data, the scientific method, and unbiased analysis are better than popular opinion, anecdote, and intuition.",
+   "addresses": [],
+   "parent": "34830.13",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/education-validated-data-the-scientific-method-and-unbiased-34830.15"
+  },
+  {
+   "id": "34830.17",
+   "text": "It has been said that everyone is entitled to their own opinion but not their individual facts. However, conclusions should be built from facts, in a system that automatically weakens the strength of the findings, when their assumptions are weakened.",
+   "addresses": [],
+   "parent": "34830.13",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/it-has-been-said-that-everyone-is-entitled-34830.17"
+  },
+  {
+   "id": "34830.19",
+   "text": "Volunteers could be given a number, and a random number generator could assign groups.",
+   "addresses": [],
+   "parent": "34830.9",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/volunteers-could-be-given-a-number-and-a-34830.19"
+  },
+  {
+   "id": "34830.38",
+   "text": "Volunteers could use phones to debate issues anonymously and use their keypads to vote.",
+   "addresses": [],
+   "parent": "34830.9",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/volunteers-could-use-phones-to-debate-issues-anonymously-34830.38"
+  },
+  {
+   "id": "34830.40",
+   "text": "Telephone conferences could be assigned based on volunteer availability.",
+   "addresses": [],
+   "parent": "34830.38",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/telephone-conferences-could-be-assigned-based-on-volunteer-34830.40"
+  },
+  {
+   "id": "34830.42",
+   "text": "Users could be grouped by how long they are willing to devote to each issue and schedule availability.",
+   "addresses": [],
+   "parent": "34830.40",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/users-could-be-grouped-by-how-long-they-34830.42"
+  },
+  {
+   "id": "34830.46",
+   "text": "The rules that apply to juries, of separating into different camps and arguing until everyone agrees or giving up, could be used over the phone.",
+   "addresses": [],
+   "parent": "34830.38",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-rules-that-apply-to-juries-of-separating-34830.46"
+  },
+  {
+   "id": "34830.44",
+   "text": "People could vote: yes, no, or for different candidates, anonymously with their keypad.",
+   "addresses": [],
+   "parent": "34830.46",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/people-could-vote-yes-no-or-for-different-34830.44"
+  },
+  {
+   "id": "34830.49",
+   "text": "Each person could be given 4 minutes to speak and press the pound key to yield their remaining time.",
+   "addresses": [],
+   "parent": "34830.46",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/each-person-could-be-given-4-minutes-to-34830.49"
+  },
+  {
+   "id": "34830.54",
+   "text": "Each time someone speaks, the group could push the pound key to indicate that they want to provide a rebuttal.",
+   "addresses": [],
+   "parent": "34830.46",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/each-time-someone-speaks-the-group-could-push-34830.54"
+  },
+  {
+   "id": "34830.56",
+   "text": "An automated system could prioritize those who haven't talked as much.",
+   "addresses": [],
+   "parent": "34830.46",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/an-automated-system-could-prioritize-those-who-haven-34830.56"
+  },
+  {
+   "id": "34830.58",
+   "text": "Anonymous telephone conversations could be designed to provide much less social pressure or fear than criminal justice juries.",
+   "addresses": [],
+   "parent": "34830.38",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/anonymous-telephone-conversations-could-be-designed-to-provide-34830.58"
+  },
+  {
+   "id": "34830.60",
+   "text": "Juries are not entirely anonymous in the criminal justice system.",
+   "addresses": [],
+   "parent": "34830.58",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/juries-are-not-entirely-anonymous-in-the-criminal-34830.60"
+  },
+  {
+   "id": "34830.62",
+   "text": "The jury selection process reveals many compromising details about individuals.",
+   "addresses": [],
+   "parent": "34830.58",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-jury-selection-process-reveals-many-compromising-details-34830.62"
+  },
+  {
+   "id": "34830.64",
+   "text": "The criminal, their family, and anyone who comes to the proceedings can see the juries and follow them when they leave the courthouse.",
+   "addresses": [],
+   "parent": "34830.62",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-criminal-their-family-and-anyone-who-comes-34830.64"
+  },
+  {
+   "id": "34830.66",
+   "text": "Jury members, criminals, and their families can learn to recognize each other by sight in ways that would not happen on a telephone conference.",
+   "addresses": [],
+   "parent": "34830.62",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/jury-members-criminals-and-their-families-can-learn-34830.66"
+  },
+  {
+   "id": "34830.21",
+   "text": "We could find ways to assign neighbors to debate the issues and come to a consensus.",
+   "addresses": [],
+   "parent": "34830.7",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-could-find-ways-to-assign-neighbors-to-34830.21"
+  },
+  {
+   "id": "34830.23",
+   "text": "The post office could divide up neighborhoods so that every 3, 5, or 10 households are assigned one vote.",
+   "addresses": [],
+   "parent": "34830.21",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-post-office-could-divide-up-neighborhoods-so-34830.23"
+  },
+  {
+   "id": "34830.25",
+   "text": "Neighborhood debates and consensus voting would force you to get to know your neighbors and interact with people you disagreed with.",
+   "addresses": [],
+   "parent": "34830.23",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/neighborhood-debates-and-consensus-voting-would-force-you-34830.25"
+  },
+  {
+   "id": "34830.29",
+   "text": "Politics is divisive, and neighborhood group debates and consensus voting could cause fights.",
+   "addresses": [],
+   "parent": "34830.25",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/politics-is-divisive-and-neighborhood-group-debates-and-34830.29"
+  },
+  {
+   "id": "34830.27",
+   "text": "If we can't even discuss important issues with our neighbors, we don't deserve to be a country.",
+   "addresses": [],
+   "parent": "34830.29",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/if-we-can-t-even-discuss-important-issues-34830.27"
+  },
+  {
+   "id": "34830.32",
+   "text": "We can't just keep making important decisions and thinking it is impolite to talk about them.",
+   "addresses": [],
+   "parent": "34830.27",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-can-t-just-keep-making-important-decisions-34830.32"
+  },
+  {
+   "id": "34830.34",
+   "text": "We have to start getting some things right, and it is better to have a crucial conversation with our neighbors than to blindly drive our country off a cliff, without any fights.",
+   "addresses": [],
+   "parent": "34830.27",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-have-to-start-getting-some-things-right-34830.34"
+  },
+  {
+   "id": "34830.36",
+   "text": "We could have rules to keep things calm and have police in the neighborhood for the debate.",
+   "addresses": [],
+   "parent": "34830.29",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-could-have-rules-to-keep-things-calm-34830.36"
+  },
+  {
+   "id": "34830.131",
+   "text": "We could divide phone numbers from cities or states and arrange phone conferences for simulated \"neighborhood debates\" with strangers from your jurisdiction.",
+   "addresses": [],
+   "parent": "34830.7",
+   "side": "pro",
+   "created": "2022-01-03",
+   "address": "https://www.kialo.com/we-could-divide-phone-numbers-from-cities-or-34830.131"
+  },
+  {
+   "id": "34830.68",
+   "text": "Small experiments can't hurt anything.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/small-experiments-can-t-hurt-anything-34830.68"
+  },
+  {
+   "id": "34830.70",
+   "text": "If Juries and debates work for the criminal justice system, it could work for our political decisions.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/if-juries-and-debates-work-for-the-criminal-34830.70"
+  },
+  {
+   "id": "34830.72",
+   "text": "Our political choices are as important as criminal justice jury decisions.",
+   "addresses": [],
+   "parent": "34830.70",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/our-political-choices-are-as-important-as-criminal-34830.72"
+  },
+  {
+   "id": "34830.74",
+   "text": "Our political decisions affect our future as a species and the fate of millions, trillions of dollars, our health, safety, and freedom.",
+   "addresses": [],
+   "parent": "34830.72",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/our-political-decisions-affect-our-future-as-a-34830.74"
+  },
+  {
+   "id": "34830.76",
+   "text": "In a war of ideas, the best ideas will only win if they are given organized forums to contend against each other over sufficient time.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/in-a-war-of-ideas-the-best-ideas-34830.76"
+  },
+  {
+   "id": "34830.78",
+   "text": "Group consensus debates would help because they would force Republicans and Democrats to talk to each other instead of talking trash about each other.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/group-consensus-debates-would-help-because-they-would-34830.78"
+  },
+  {
+   "id": "34830.80",
+   "text": "It is deeply troubling that we can make decisions shaping the future of our planet through private, uncontested voting without defending our positions or confronting contradictory evidence.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/it-is-deeply-troubling-that-we-can-make-34830.80"
+  },
+  {
+   "id": "34830.93",
+   "text": "Debating topics shouldn't just be for students on debate teams.",
+   "addresses": [],
+   "parent": "34830.80",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/debating-topics-shouldn-t-just-be-for-students-34830.93"
+  },
+  {
+   "id": "34830.84",
+   "text": "The complete lack of public discourse on important issues is a problem.",
+   "addresses": [],
+   "parent": "34830.93",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-complete-lack-of-public-discourse-on-important-34830.84"
+  },
+  {
+   "id": "34830.82",
+   "text": "People are discouraged from talking about politics.",
+   "addresses": [],
+   "parent": "34830.84",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/people-are-discouraged-from-talking-about-politics-34830.82"
+  },
+  {
+   "id": "34830.87",
+   "text": "Families and friends often avoid talking about politics because they don't want to harm the relationship.",
+   "addresses": [],
+   "parent": "34830.82",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/families-and-friends-often-avoid-talking-about-politics-34830.87"
+  },
+  {
+   "id": "34830.89",
+   "text": "Workers usually can't discuss politics openly for fear it will hurt their careers.",
+   "addresses": [],
+   "parent": "34830.82",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/workers-usually-can-t-discuss-politics-openly-for-34830.89"
+  },
+  {
+   "id": "34830.91",
+   "text": "We can't make good decisions as a society without encouraging healthy public debate.",
+   "addresses": [],
+   "parent": "34830.84",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-can-t-make-good-decisions-as-a-34830.91"
+  },
+  {
+   "id": "34830.147",
+   "text": "Many people want to refine their ideas on critical issues but fear the potential consequences of open discourse on their work or personal lives.",
+   "addresses": [],
+   "parent": "34830.93",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/many-people-want-to-refine-their-ideas-on-34830.147"
+  },
+  {
+   "id": "34830.159",
+   "text": "Workers often avoid political discussions at work, fearing career repercussions, while families and friends may steer clear of such topics to avoid straining relationships.",
+   "addresses": [],
+   "parent": "34830.147",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/workers-often-avoid-political-discussions-at-work-fearing-34830.159"
+  },
+  {
+   "id": "34830.149",
+   "text": "The absence of forums for citizens—not just Congress—to debate and deliberate reflects a missed opportunity by our government’s founders.",
+   "addresses": [],
+   "parent": "34830.93",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/the-absence-of-forums-for-citizens-not-just-34830.149"
+  },
+  {
+   "id": "34830.151",
+   "text": "While we should respect the founding fathers, it should not be because they were perfect or created an infallible system but because they sought to design systems that encouraged debate, mitigated groupthink, and prevented the concentration of power. Rather than worship or demonize them, we should continue their legacy by building on their work.",
+   "addresses": [],
+   "parent": "34830.149",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/while-we-should-respect-the-founding-fathers-it-34830.151"
+  },
+  {
+   "id": "34830.153",
+   "text": "Like them, we should experiment with innovations that achieve what we need today: reduced influence of special interests, factions, and political parties, as well as informed, engaged, and rational public discourse.",
+   "addresses": [],
+   "parent": "34830.149",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/like-them-we-should-experiment-with-innovations-that-34830.153"
+  },
+  {
+   "id": "34830.155",
+   "text": "This lack of public debate reflects a troubling devaluation of democratic principles, as our government fails to provide adequate forums for substantive citizen engagement on pressing concerns.",
+   "addresses": [],
+   "parent": "34830.93",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/this-lack-of-public-debate-reflects-a-troubling-34830.155"
+  },
+  {
+   "id": "34830.157",
+   "text": "Healthy, structured political debate is essential for a thriving democracy, yet many feel discouraged from participating.",
+   "addresses": [],
+   "parent": "34830.93",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/healthy-structured-political-debate-is-essential-for-a-34830.157"
+  },
+  {
+   "id": "34830.133",
+   "text": "A thriving democracy requires citizens to examine and defend their voting choices with reasoned arguments. Implementing a group voting system where groups of people are given a forum to try to convince others to agree with them would foster deliberation and reason-based beliefs among voters.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/a-thriving-democracy-requires-citizens-to-examine-and-34830.133"
+  },
+  {
+   "id": "34830.135",
+   "text": "Group deliberation fosters deliberation and reason-based beliefs.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/group-deliberation-fosters-deliberation-and-reason-based-beliefs-34830.135"
+  },
+  {
+   "id": "34830.137",
+   "text": "Current voting systems undermine the development of reasoned arguments.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/current-voting-systems-undermine-the-development-of-reasoned-34830.137"
+  },
+  {
+   "id": "34830.139",
+   "text": "Group voting systems, like juries, should be used more often and would shift arguments from remote media platforms back to structured, organized, and reasonable forums for citizens.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/group-voting-systems-like-juries-should-be-used-34830.139"
+  },
+  {
+   "id": "34830.141",
+   "text": "Actual participating in deliberation and debate with those who disagree can be structured to strengthen the democratic process.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/actual-participating-in-deliberation-and-debate-with-those-34830.141"
+  },
+  {
+   "id": "34830.125",
+   "text": "Putting a vote into a box every four years isn't enough to make democracy work.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/putting-a-vote-into-a-box-every-four-34830.125"
+  },
+  {
+   "id": "34830.127",
+   "text": "People need to carefully consider why they are voting the way they are and back that up with some reasoning. That won't happen unless you engage people in some political debate.",
+   "addresses": [],
+   "parent": "34830.125",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/people-need-to-carefully-consider-why-they-are-34830.127"
+  },
+  {
+   "id": "34830.129",
+   "text": "Right now, we do politics from the top down. The parties disseminate their policies via the media. The electorate mostly lets the media do the thinking and debate for them. To a large extent, our voting decisions are made for us by the media. Forcing us into a political discussion (especially with those of other persuasions) would shift some power away from the media and back to the electorate.",
+   "addresses": [],
+   "parent": "34830.125",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/right-now-we-do-politics-from-the-top-34830.129"
+  },
+  {
+   "id": "34830.107",
+   "text": "The best way to make decisions is to follow the evidence, and unanimous decision-making requirements encourage evidence sharing and analysis.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/the-best-way-to-make-decisions-is-to-34830.107"
+  },
+  {
+   "id": "34830.103",
+   "text": "Encouraging debate would result in a better-informed society.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/encouraging-debate-would-result-in-a-better-informed-34830.103"
+  },
+  {
+   "id": "34830.105",
+   "text": "People don't want to look foolish when expressing their beliefs, so they will research why they believe what they do.",
+   "addresses": [],
+   "parent": "34830.103",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/people-don-t-want-to-look-foolish-when-34830.105"
+  },
+  {
+   "id": "34830.100",
+   "text": "We should reward people who are willing to try to defend their beliefs.",
+   "addresses": [],
+   "parent": "34830.133",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-should-reward-people-who-are-willing-to-34830.100"
+  },
+  {
+   "id": "34830.96",
+   "text": "If people can't reach a consensus in a reasoned debate, their views are not rational, and their vote shouldn't count.",
+   "addresses": [],
+   "parent": "34830.100",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/if-people-can-t-reach-a-consensus-in-34830.96"
+  },
+  {
+   "id": "34830.98",
+   "text": "A better path should be identified with analysis, debate, and discussion if there is a better path.",
+   "addresses": [],
+   "parent": "34830.96",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/a-better-path-should-be-identified-with-analysis-34830.98"
+  },
+  {
+   "id": "34830.161",
+   "text": "Without creating spaces that actively encourage and support constructive public debate, our democratic processes will remain incomplete and ill-equipped to address the complex challenges we face. Restoring a culture of open, rigorous discourse on public issues is vital for strengthening the foundations of democracy.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "pro",
+   "created": "2024-11-23",
+   "address": "https://www.kialo.com/without-creating-spaces-that-actively-encourage-and-support-34830.161"
+  },
+  {
+   "id": "34830.109",
+   "text": "Drastically reducing the number of votes, would prevent action.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/drastically-reducing-the-number-of-votes-would-prevent-34830.109"
+  },
+  {
+   "id": "34830.111",
+   "text": "We had millions of individuals vote in the last election in America. In 2001 India had 1,027,015,247 persons. If you made groups of 3 and they only half of the came to a consensus, then that would still be 171,169,208 votes. Enough votes to determine what the will of the people is.",
+   "addresses": [],
+   "parent": "34830.109",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-had-millions-of-individuals-vote-in-the-34830.111"
+  },
+  {
+   "id": "34830.113",
+   "text": "We should not question the secrete ballot and one person one vote because they are sacred, and their benefits are self-evident.",
+   "addresses": [],
+   "parent": "34830.3",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-should-not-question-the-secrete-ballot-and-34830.113"
+  },
+  {
+   "id": "34830.115",
+   "text": "We can question Dogma if we are careful, do small experiments, and follow the data.",
+   "addresses": [],
+   "parent": "34830.113",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-can-question-dogma-if-we-are-careful-34830.115"
+  },
+  {
+   "id": "34830.117",
+   "text": "We have achieved a lot of human progress by carefully questioning Dogma.",
+   "addresses": [],
+   "parent": "34830.115",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-have-achieved-a-lot-of-human-progress-34830.117"
+  },
+  {
+   "id": "34830.119",
+   "text": "It is better to have questions that can't be answered than answers that can't be questioned.",
+   "addresses": [],
+   "parent": "34830.117",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/it-is-better-to-have-questions-that-can-34830.119"
+  },
+  {
+   "id": "34830.121",
+   "text": "Rewarding debate doesn't have to harm the secretive nature of someone's vote.",
+   "addresses": [],
+   "parent": "34830.113",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/rewarding-debate-doesn-t-have-to-harm-the-34830.121"
+  },
+  {
+   "id": "34830.123",
+   "text": "We can have anonymous debates on the telephone.",
+   "addresses": [],
+   "parent": "34830.121",
+   "side": "pro",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/we-can-have-anonymous-debates-on-the-telephone-34830.123"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 12,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

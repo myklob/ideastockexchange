@@ -1,0 +1,134 @@
+{
+ "id": 32670,
+ "title": "Kialo should allow users to post costs, benefits, and risks for each debate.",
+ "address": "https://www.kialo.com/kialo-should-allow-users-to-post-costs-benefits-32670",
+ "created": "2019-12-14",
+ "tags": [
+  "Meta",
+  "Debate",
+  "CostBenefitAnalysis",
+  "Reason",
+  "Logic",
+  "Policy"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "32670.3",
+   "text": "Kialo should let us classify our pro/con arguments as specific costs, benefits, or risks (financial, access to food shelter housing, happiness increased, lives saved, time saved, freedom increased, etc.)",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/kialo-should-let-us-classify-our-pro-con-32670.3"
+  },
+  {
+   "id": "32670.5",
+   "text": "A big pile of pro/con arguments is not actionable.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/a-big-pile-of-pro-con-arguments-is-32670.5"
+  },
+  {
+   "id": "32670.9",
+   "text": "We need to have a way of ranking the relative importance of each pro, con, or risk.",
+   "addresses": [],
+   "parent": "32670.5",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/we-need-to-have-a-way-of-ranking-32670.9"
+  },
+  {
+   "id": "32670.11",
+   "text": "We need to argue and vote if each conclusion would necessarily be strengthened, if the evidence were assumed to be true (linkage strength between evidence and conclusions).",
+   "addresses": [],
+   "parent": "32670.5",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/we-need-to-argue-and-vote-if-each-32670.11"
+  },
+  {
+   "id": "32670.7",
+   "text": "The only valid reason to support a policy over another is that it can be shown to likely have either: more benefits, fewer costs or risks, or more valid interests of those benefiting. Therefore, you can't analyze a policies virtues without also figuring out it's most likely costs, benefits, and risks and who be affected by these results.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/the-only-valid-reason-to-support-a-policy-32670.7"
+  },
+  {
+   "id": "32670.13",
+   "text": "If two policies can be said to only help one group of people, and have no costs or risk for any other group of people, then we should do the policy that has the most benefit.",
+   "addresses": [],
+   "parent": "32670.7",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/if-two-policies-can-be-said-to-only-32670.13"
+  },
+  {
+   "id": "32670.15",
+   "text": "In general governments should try to help all citizens equally. The complexity comes when one group will receive a different type of benefit than another. Then you have to look at the validty of the interest or motivation. For example, you shouldn't do a policy if it provides one group $5 of fun, when all their other needs have already been met, when the policy harms the other group $500 of food that they don't have access to.",
+   "addresses": [],
+   "parent": "32670.7",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/in-general-governments-should-try-to-help-all-32670.15"
+  },
+  {
+   "id": "32670.17",
+   "text": "Having arguments built around the likelihood of specific costs, benefits, or risks, and then adding them all up is a better solution than looking at pros and con's that can't be summed, categorized, or compared to each other.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/having-arguments-built-around-the-likelihood-of-specific-32670.17"
+  },
+  {
+   "id": "32670.19",
+   "text": "Looking at costs, benefits, and risks in a systematic way is better than trusting the disorganized fight between special interests groups, memes, anecdotes, intuition, appeals to authority, outrage, hatred, or political philosophy and dogma.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/looking-at-costs-benefits-and-risks-in-a-32670.19"
+  },
+  {
+   "id": "32670.21",
+   "text": "No action should be taken unless the benefits justify the costs.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/no-action-should-be-taken-unless-the-benefits-32670.21"
+  },
+  {
+   "id": "32670.23",
+   "text": "With enough promotion of valid logic, verified data, and conflict resolution practices, an online forum could do a good job of evaluating the likely costs, benefits, and risks of each policy.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2019-12-14",
+   "address": "https://www.kialo.com/with-enough-promotion-of-valid-logic-verified-data-32670.23"
+  },
+  {
+   "id": "32670.25",
+   "text": "We must score to what degree each argument is 1) true 2) related to conclusions 3) important. The importants will weigh the impact of cost and benefits if we assumed the argument were true and relevant. For example it maybe true or not that Joe Biden has dementia. That truth will have a relevance score to the belief that he should be president. If it is true and relevant it must be weighed against other factors.",
+   "addresses": [],
+   "parent": "32670.3",
+   "side": "pro",
+   "created": "2020-03-10",
+   "address": "https://www.kialo.com/we-must-score-to-what-degree-each-argument-32670.25"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

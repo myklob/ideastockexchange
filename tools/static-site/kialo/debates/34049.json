@@ -1,0 +1,386 @@
+{
+ "id": 34049,
+ "title": "Should Kialo help us post likely interests of those who agree/disagree, organized within Maslow's Hierarchy of Needs?",
+ "address": "https://www.kialo.com/should-kialo-help-us-post-likely-interests-of-34049",
+ "created": "2020-03-01",
+ "tags": [
+  "Meta",
+  "Kialo",
+  "Interests",
+  "Motivation",
+  "Values",
+  "Conflict"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34049.3",
+   "text": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests, thus improving conflict resolution and policy formulation.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/kialo-should-implement-a-system-that-allows-users-34049.3"
+  },
+  {
+   "id": "34049.39",
+   "text": "Good books that agree: \"Getting to Yes, Negotiating Agreement Without Giving in\" by Roger Fisher and William Ury, is a Good book that agrees that we should look at interests instead of pro/con reasons to agree.",
+   "addresses": [
+    "https://www.kialo.com/kialo-should-allow-users-to-post-media-that-can-be-said-to-agree-or-disagree-with-a-belief-34034?path=34034.0~34034.3",
+    "https://www.amazon.com/Getting-Yes-Negotiating-Agreement-Without/dp/0143118757"
+   ],
+   "parent": "34049.3",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/good-books-that-agree-getting-to-yes-negotiating-34049.39"
+  },
+  {
+   "id": "34049.41",
+   "text": "Chapter 2 is \"Focus on Interests, Not Positions\". Pro/Con arguments try to leave one side a winner, and the other side a looser. If you focus on the interest you can come up with solutions that meet the valid interests of all sides.",
+   "addresses": [],
+   "parent": "34049.39",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/chapter-2-is-focus-on-interests-not-positions-34049.41"
+  },
+  {
+   "id": "34049.43",
+   "text": "\"Interests define the problem. The basic problem in a negotiation lies not in conflicting positions, but in the conflict between each side's needs, desires, concerns, and fears.\"",
+   "addresses": [],
+   "parent": "34049.41",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/interests-define-the-problem-the-basic-problem-in-34049.43"
+  },
+  {
+   "id": "34049.45",
+   "text": "\"Interests motivate people; they are the silent movers behind the hubbub of positions. Your position is something you have decided upon. Your interests are what caused you to so decide.\"",
+   "addresses": [],
+   "parent": "34049.41",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/interests-motivate-people-they-are-the-silent-movers-34049.45"
+  },
+  {
+   "id": "34049.47",
+   "text": "\"Behind opposed positions lie shared and compatible interests, as well as conflicting ones. We tend to assume that because the other side's positions are opposed to ours, their interests must also be opposed. If we have an interest in defending ourselves, then they must want to attack us... In many negotiations, however, a close examination of the underlying interests will reveal the existence of many more interests that are shared or compatible than ones that are opposed.\"",
+   "addresses": [],
+   "parent": "34049.41",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/behind-opposed-positions-lie-shared-and-compatible-interests-34049.47"
+  },
+  {
+   "id": "34049.49",
+   "text": "We must identify the opposing interests of people on all sides of any issue.",
+   "addresses": [],
+   "parent": "34049.3",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-must-identify-the-opposing-interests-of-people-34049.49"
+  },
+  {
+   "id": "34049.33",
+   "text": "Discussing interest is the best way to create win-win solutions that will meet the needs of both sides.",
+   "addresses": [],
+   "parent": "34049.49",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/discussing-interest-is-the-best-way-to-create-34049.33"
+  },
+  {
+   "id": "34049.5",
+   "text": "To solve a conflict well, you have to meet the valid interest of each party. To do this, you must identify the real legitimate interest of each group.",
+   "addresses": [],
+   "parent": "34049.49",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/to-solve-a-conflict-well-you-have-to-34049.5"
+  },
+  {
+   "id": "34049.7",
+   "text": "Some interests (motivations, needs, or wants) are more valid (urgent and essential) than others.",
+   "addresses": [],
+   "parent": "34049.5",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/some-interests-motivations-needs-or-wants-are-more-34049.7"
+  },
+  {
+   "id": "34049.9",
+   "text": "Urgent physiological needs (such as food, water, shelter, sleep, basic clothes, health, and homeostasis) are more critical (urgent) than someone's aversion for slight boredom.",
+   "addresses": [],
+   "parent": "34049.7",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/urgent-physiological-needs-such-as-food-water-shelter-34049.9"
+  },
+  {
+   "id": "34049.11",
+   "text": "Providing for some interests will result in less suffering than others.",
+   "addresses": [],
+   "parent": "34049.7",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/providing-for-some-interests-will-result-in-less-34049.11"
+  },
+  {
+   "id": "34049.13",
+   "text": "The desire for long-lasting peace, to provide basic things of life (food, water, shelter) for you and your family are more valid than the desire to dominate or destroy others.",
+   "addresses": [],
+   "parent": "34049.7",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/the-desire-for-long-lasting-peace-to-provide-34049.13"
+  },
+  {
+   "id": "34049.29",
+   "text": "We must weigh the validity of interests before we can evaluate which solutions provide the most benefits and fewest costs to legitimate interests.",
+   "addresses": [],
+   "parent": "34049.5",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-must-weigh-the-validity-of-interests-before-34049.29"
+  },
+  {
+   "id": "34049.31",
+   "text": "Most debates skip the steps of listing, sorting, and weighing which solution provides the most benefit to the most vital interests.",
+   "addresses": [],
+   "parent": "34049.5",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/most-debates-skip-the-steps-of-listing-sorting-34049.31"
+  },
+  {
+   "id": "34049.59",
+   "text": "\"Agreement is often made possible precisely because interests differ.\"",
+   "addresses": [],
+   "parent": "34049.49",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/agreement-is-often-made-possible-precisely-because-interests-34049.59"
+  },
+  {
+   "id": "34049.61",
+   "text": "You and a shoe-seller may both like money and shoes. Relatively, his interests in the fifty dollars exceed his interests in the shoes. For you, the situation is reversed: you like the shoes better than the fifty dollars. Hense the deal. Shared interests and differing but complementary interests can both serve as the building blocks for wise agreement.\"",
+   "addresses": [],
+   "parent": "34049.59",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/you-and-a-shoe-seller-may-both-like-34049.61"
+  },
+  {
+   "id": "34049.51",
+   "text": "We must identify shared or compatible interests between people on both sides of the conflict.",
+   "addresses": [],
+   "parent": "34049.3",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-must-identify-shared-or-compatible-interests-between-34049.51"
+  },
+  {
+   "id": "34049.63",
+   "text": "We need to be able to sort lists of interests, with the most likely interest of each side at the top of the list.",
+   "addresses": [],
+   "parent": "34049.3",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-need-to-be-able-to-sort-lists-34049.63"
+  },
+  {
+   "id": "34049.65",
+   "text": "We need to realize that each side has multiple interests.",
+   "addresses": [],
+   "parent": "34049.63",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-need-to-realize-that-each-side-has-34049.65"
+  },
+  {
+   "id": "34049.67",
+   "text": "Best books that agree: \"Getting to Yes\" by Fisher & Ury supports the belief that we should outline the multiple interests of disputing parties.",
+   "addresses": [
+    "https://www.kialo.com/kialo-should-allow-users-to-post-media-that-can-be-said-to-agree-or-disagree-with-a-belief-34034?path=34034.0~34034.3"
+   ],
+   "parent": "34049.65",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/best-books-that-agree-getting-to-yes-by-34049.67"
+  },
+  {
+   "id": "34049.69",
+   "text": "\"Realize that each side has multiple interests. In almost every negotiation each side will have many interests, not just one. As a tenant negotiating a lease... you may want to obtain a favorable rental agreement, to reach it quickly with little effort, and to maintain a good working relationship with your landlord...you will be simultaneously pursuing both your independent and your shared interests.\" Page 47",
+   "addresses": [],
+   "parent": "34049.67",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/realize-that-each-side-has-multiple-interests-in-34049.69"
+  },
+  {
+   "id": "34049.71",
+   "text": "\"A common error in diagnosing a negotiating situation is to assume that each person on the other side has the same interests\" (p 47).",
+   "addresses": [],
+   "parent": "34049.67",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/a-common-error-in-diagnosing-a-negotiating-situation-34049.71"
+  },
+  {
+   "id": "34049.73",
+   "text": "During the Vietnam war, President Johnson was in the habit of lumping together all the different members of the government of North Vietnam, the Vietcong in the south, and their Soviet and Chinese advisers and calling them collectively \"he.\"",
+   "addresses": [],
+   "parent": "34049.71",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/during-the-vietnam-war-president-johnson-was-in-34049.73"
+  },
+  {
+   "id": "34049.75",
+   "text": "\"The enemy has to learn that he can't cross the United States with impunity. He is going to have to learn that aggression doesn't pay.\"",
+   "addresses": [],
+   "parent": "34049.73",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/the-enemy-has-to-learn-that-he-can-34049.75"
+  },
+  {
+   "id": "34049.77",
+   "text": "\"It will be difficult to influence any such \"him\" (or even \"them\") to agree to anything if you fail to appreciate the differing interests of the various people and factions involved\".",
+   "addresses": [],
+   "parent": "34049.71",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/it-will-be-difficult-to-influence-any-such-34049.77"
+  },
+  {
+   "id": "34049.79",
+   "text": "We must identify shared & compatible or opposing interest, and can't do it with just the pro/con format.",
+   "addresses": [],
+   "parent": "34049.3",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-must-identify-shared-compatible-or-opposing-interest-34049.79"
+  },
+  {
+   "id": "34049.81",
+   "text": "A shared interest isn't a pro or a con.",
+   "addresses": [],
+   "parent": "34049.79",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/a-shared-interest-isn-t-a-pro-or-34049.81"
+  },
+  {
+   "id": "34049.83",
+   "text": "We won't be able to sort interests by their validity, or accuracy (of actually being held by those who agree/disagree), or importance if we have them all mixed in with arguments.",
+   "addresses": [],
+   "parent": "34049.79",
+   "side": "pro",
+   "created": "2020-03-14",
+   "address": "https://www.kialo.com/we-won-t-be-able-to-sort-interests-34049.83"
+  },
+  {
+   "id": "34049.15",
+   "text": "It will be challenging to crowdsource accurate lists of the interests of those on each side of a conflict.",
+   "addresses": [],
+   "parent": "34049.3",
+   "side": "con",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/it-will-be-challenging-to-crowdsource-accurate-lists-34049.15"
+  },
+  {
+   "id": "34049.17",
+   "text": "People are complicated and have many: conflicting, hidden, and unconscious motivations.",
+   "addresses": [],
+   "parent": "34049.15",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/people-are-complicated-and-have-many-conflicting-hidden-34049.17"
+  },
+  {
+   "id": "34049.27",
+   "text": "Crowdsourced efforts will have people from each side of a conflict, who want to misrepresent or oversimplify the motivation of the other side.",
+   "addresses": [],
+   "parent": "34049.15",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/crowdsourced-efforts-will-have-people-from-each-side-34049.27"
+  },
+  {
+   "id": "34049.19",
+   "text": "We should sometimes do difficult things.",
+   "addresses": [],
+   "parent": "34049.15",
+   "side": "con",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/we-should-sometimes-do-difficult-things-34049.19"
+  },
+  {
+   "id": "34049.21",
+   "text": "It will be challenging to slow global warming, but we should try.",
+   "addresses": [],
+   "parent": "34049.19",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/it-will-be-challenging-to-slow-global-warming-34049.21"
+  },
+  {
+   "id": "34049.23",
+   "text": "It will be hard to build a safety net, without punishing hard work or rewarding bad behavior.",
+   "addresses": [],
+   "parent": "34049.19",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/it-will-be-hard-to-build-a-safety-34049.23"
+  },
+  {
+   "id": "34049.25",
+   "text": "It is hard to reward hard or intelligent work without rewarding those who are lucky or had good parents.",
+   "addresses": [],
+   "parent": "34049.19",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/it-is-hard-to-reward-hard-or-intelligent-34049.25"
+  }
+ ],
+ "also": [
+  {
+   "id": "34049.39",
+   "parent": "34049.5",
+   "side": "pro"
+  },
+  {
+   "id": "34049.39",
+   "parent": "34049.49",
+   "side": "pro"
+  },
+  {
+   "id": "34049.47",
+   "parent": "34049.49",
+   "side": "pro"
+  },
+  {
+   "id": "34049.39",
+   "parent": "34049.51",
+   "side": "pro"
+  },
+  {
+   "id": "34049.39",
+   "parent": "34049.83",
+   "side": "pro"
+  },
+  {
+   "id": "34049.39",
+   "parent": "34049.79",
+   "side": "pro"
+  }
+ ],
+ "under_others": [],
+ "left_out": {
+  "archived": 4,
+  "suggestions": 0,
+  "others": 1,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

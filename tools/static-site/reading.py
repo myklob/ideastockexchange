@@ -100,7 +100,7 @@ def sections(min_voters=3):
             'that page starts, as a link. A cell nobody has typed stays blank or says what is missing (not yet read, '
             'unpriced, none stated).',
         ], None),
-        ('heading', 'The heading and the box under it', [
+        ('heading', 'The heading', [
             'The claim is the page&rsquo;s heading, and its <strong>Score</strong>, on the same line, is the number the '
             'page leads with; the figure beside each thumb after it counts the votes cast that way. On a belief or claim page the Score counts every reason, finding and prediction '
             'from the moment it is posted, each by what it weighs, and a reason loses weight only when somebody argues it '
@@ -118,11 +118,8 @@ def sections(min_voters=3):
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument.',
-            'The box under the heading holds what an author typed for the page: the itch it is about, the one question it '
-            'takes apart, and one specific slot a reader could fill in five minutes. A page with none of them typed has no '
-            'box. It explains nothing about the topic, on purpose; the reasons do that.',
             'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
-            'there: the page itself is the heading. The line under the heading and its box files the page: the topic&rsquo;s Dewey '
+            'there: the page itself is the heading. The line under the heading files the page: the topic&rsquo;s Dewey '
             'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
             'the page has to answer and the '
             'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '

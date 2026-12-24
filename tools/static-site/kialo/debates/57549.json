@@ -1,0 +1,177 @@
+{
+ "id": 57549,
+ "title": "Does competition in educational opportunities (charter schools, school vouchers) make traditional public schools better?",
+ "address": "https://www.kialo.com/does-competition-in-educational-opportunities-charter-schools-school-57549",
+ "created": "2022-03-13",
+ "tags": [
+  "Schools",
+  "CharterSchools",
+  "SchoolVouchers",
+  "EducationReform"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57549.3",
+   "text": "Competition in Educational opportunities (charter schools, school vouchers, school choice) makes traditional public schools better.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/competition-in-educational-opportunities-charter-schools-school-vouchers-57549.3"
+  },
+  {
+   "id": "57549.5",
+   "text": "Monopolies are bad.",
+   "addresses": [],
+   "parent": "57549.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/monopolies-are-bad-57549.5"
+  },
+  {
+   "id": "57549.7",
+   "text": "When parents and kids are free to choose their school everyone benefits.",
+   "addresses": [],
+   "parent": "57549.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/when-parents-and-kids-are-free-to-choose-57549.7"
+  },
+  {
+   "id": "57549.9",
+   "text": "Public schools have no motivation besides doing the right thing to do a good job. People need external motivation. Sure, people want to do the right things, but people don't stick to diets; they cheat on their spouses and watch too much TV, even when there is a direct reward or punishment that would seem to motivate them. Many teachers are great people, but they are no better than the rest of us, and the rest of us often need economic incentives to do what is right.",
+   "addresses": [],
+   "parent": "57549.7",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/public-schools-have-no-motivation-besides-doing-the-57549.9"
+  },
+  {
+   "id": "57549.11",
+   "text": "The competition will help schools all schools do better. Good schools will attract more kids and will be able to charge more money and pay better. Just go into any DMV, and you will see what government control does to quality and motivation to excel and offer the best customer service.",
+   "addresses": [],
+   "parent": "57549.7",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/the-competition-will-help-schools-all-schools-do-57549.11"
+  },
+  {
+   "id": "57549.13",
+   "text": "Poor kids should have the opportunity to choose what schools to send their kids to, just like rich people.",
+   "addresses": [],
+   "parent": "57549.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/poor-kids-should-have-the-opportunity-to-choose-57549.13"
+  },
+  {
+   "id": "57549.15",
+   "text": "It is best for all the kids in one neighborhood to go to the same school, for social reasons.",
+   "addresses": [],
+   "parent": "57549.3",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/it-is-best-for-all-the-kids-in-57549.15"
+  },
+  {
+   "id": "57549.17",
+   "text": "School isn't government-funded social lives. Kids in our schools are already overly concerned with the social aspect of school and learning. You will never see most of the kids from your school when you grow up anyway, so it is dumb to care what they think so much.",
+   "addresses": [],
+   "parent": "57549.15",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/school-isn-t-government-funded-social-lives-kids-57549.17"
+  },
+  {
+   "id": "57549.19",
+   "text": "It is usually better to let individuals and the market decide what they want to do with their own life instead of local officials trying to limit their options because they know what is best. Freedom is usually the best unless the regulation addresses monopolies or market failures (externality).",
+   "addresses": [],
+   "parent": "57549.15",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/it-is-usually-better-to-let-individuals-and-57549.19"
+  },
+  {
+   "id": "57549.21",
+   "text": "As long as your not hurting anyone else, you should be able to run your life how ever you want.",
+   "addresses": [],
+   "parent": "57549.19",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/as-long-as-your-not-hurting-anyone-else-57549.21"
+  },
+  {
+   "id": "57549.23",
+   "text": "Choice is good.",
+   "addresses": [],
+   "parent": "57549.21",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/choice-is-good-57549.23"
+  },
+  {
+   "id": "57549.25",
+   "text": "People learn by making good and bad choices.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/people-learn-by-making-good-and-bad-choices-57549.25"
+  },
+  {
+   "id": "57549.27",
+   "text": "When people have real choices, quality is promoted, because people tend to pick better things over time, in general, when given good information.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/when-people-have-real-choices-quality-is-promoted-57549.27"
+  },
+  {
+   "id": "57549.29",
+   "text": "Freedom is good. There is no freedom without choice.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/freedom-is-good-there-is-no-freedom-without-57549.29"
+  },
+  {
+   "id": "57549.31",
+   "text": "Nothing is always good or always bad. Of course it is good to have freedom, but everyone on the planet should not be given the freedom to have nuclear weapons.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/nothing-is-always-good-or-always-bad-of-57549.31"
+  },
+  {
+   "id": "57549.33",
+   "text": "People shouldn't try to limit our choices, but they say that it is so stressful to live today because we have so many choices. The British Behavioral Insights Team (BIT), also known unofficially as the \"Nudge Unit,\" is a UK-based global social purpose organization that generates and applies behavioral insights to inform policy and improve public services, following nudge theory. Nudge theory can encourage people to make the decision that is generally the best but still leaves freedom.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/people-shouldn-t-try-to-limit-our-choices-57549.33"
+  },
+  {
+   "id": "57549.35",
+   "text": "People shouldn't be allowed to kill. That is a choice.",
+   "addresses": [],
+   "parent": "57549.23",
+   "side": "con",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/people-shouldn-t-be-allowed-to-kill-that-57549.35"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 2293,
+  "suggestions": 0,
+  "others": 307,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

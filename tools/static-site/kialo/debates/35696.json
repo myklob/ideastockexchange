@@ -1,0 +1,249 @@
+{
+ "id": 35696,
+ "title": "What methods of unequal voting rights (age, past crimes, etc.) are valid? Could we use equations instead of all or none?",
+ "address": "https://www.kialo.com/what-methods-of-unequal-voting-rights-age-past-35696",
+ "created": "2020-04-06",
+ "tags": [
+  "Voting",
+  "Equality",
+  "VotingRights",
+  "WeightedVoting"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "35696.3",
+   "text": "Age-Based Voting: Equation: Voting power = Age * 5% Example: A 16-year-old would have 80% voting power (16 * 5%).",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/age-based-voting-equation-voting-power-age-5-35696.3"
+  },
+  {
+   "id": "35696.5",
+   "text": "Criminal History: Equation: Voting power = 100% - (Severity of crime * 10%) Example: A minor felony might result in 90% voting power, while a severe felony results in 50%.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/criminal-history-equation-voting-power-100-severity-of-35696.5"
+  },
+  {
+   "id": "35696.7",
+   "text": "Educational Attainment: Equation: Voting power = 50% + (Education Level * 10%) Example: A high school diploma might result in 60% voting power, while a Ph.D. results in 100%.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/educational-attainment-equation-voting-power-50-education-level-35696.7"
+  },
+  {
+   "id": "35696.9",
+   "text": "Community Service: Equation: Voting power = Base power + (Community service hours / 10) Example: Base power of 50%, with 200 hours of community service adds 20%, resulting in 70%.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/community-service-equation-voting-power-base-power-community-35696.9"
+  },
+  {
+   "id": "35696.11",
+   "text": "Military Service: Equation: Voting power = Base power + (Years of service * 5%) + (Medals and Honors * 2%) Example: A veteran with 10 years of service and 3 medals would have 70% base power + 50% (years) + 6% (medals) = 126% (capped at 100%).",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/military-service-equation-voting-power-base-power-years-35696.11"
+  },
+  {
+   "id": "35696.13",
+   "text": "Fractional voting rights provide a more balanced approach, reflecting varying levels of maturity, rehabilitation, and education.",
+   "addresses": [],
+   "parent": "35696.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/fractional-voting-rights-provide-a-more-balanced-approach-35696.13"
+  },
+  {
+   "id": "35696.15",
+   "text": "Allowing younger individuals and rehabilitated felons to vote partially might increase overall voter engagement and participation.",
+   "addresses": [],
+   "parent": "35696.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/allowing-younger-individuals-and-rehabilitated-felons-to-vote-35696.15"
+  },
+  {
+   "id": "35696.17",
+   "text": "Offering partial voting rights as a reward could incentivize educational achievements and positive behavior among citizens.",
+   "addresses": [],
+   "parent": "35696.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/offering-partial-voting-rights-as-a-reward-could-35696.17"
+  },
+  {
+   "id": "35696.19",
+   "text": "Society should clearly communicate and promote good behavior while discouraging bad behavior.",
+   "addresses": [],
+   "parent": "35696.17",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/society-should-clearly-communicate-and-promote-good-behavior-35696.19"
+  },
+  {
+   "id": "35696.21",
+   "text": "Clearly defining good and bad behavior provides a moral compass for individuals to navigate their lives and make positive choices.",
+   "addresses": [],
+   "parent": "35696.19",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/clearly-defining-good-and-bad-behavior-provides-a-35696.21"
+  },
+  {
+   "id": "35696.23",
+   "text": "Promoting good behavior encourages individuals to contribute positively to society, leading to a more harmonious and prosperous community.",
+   "addresses": [],
+   "parent": "35696.19",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/promoting-good-behavior-encourages-individuals-to-contribute-positively-35696.23"
+  },
+  {
+   "id": "35696.25",
+   "text": "Discouraging bad behavior helps to reduce social problems such as crime, addiction, and violence, creating a safer environment for all.",
+   "addresses": [],
+   "parent": "35696.19",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/discouraging-bad-behavior-helps-to-reduce-social-problems-35696.25"
+  },
+  {
+   "id": "35696.27",
+   "text": "We should move away from a relativistic worldview that suggests there are no shared values, history, or plans for the future.",
+   "addresses": [],
+   "parent": "35696.17",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/we-should-move-away-from-a-relativistic-worldview-35696.27"
+  },
+  {
+   "id": "35696.29",
+   "text": "Shared values, such as honesty, compassion, and respect, create a foundation for a cohesive and stable society.",
+   "addresses": [],
+   "parent": "35696.27",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/shared-values-such-as-honesty-compassion-and-respect-35696.29"
+  },
+  {
+   "id": "35696.31",
+   "text": "A common understanding of history helps to foster a sense of identity, belonging, and pride in one's community or nation.",
+   "addresses": [],
+   "parent": "35696.27",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/a-common-understanding-of-history-helps-to-foster-35696.31"
+  },
+  {
+   "id": "35696.33",
+   "text": "Shared plans for the future give society a sense of purpose and direction, encouraging collaboration and collective progress.",
+   "addresses": [],
+   "parent": "35696.27",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/shared-plans-for-the-future-give-society-a-35696.33"
+  },
+  {
+   "id": "35696.35",
+   "text": "We should not consider all lifestyle choices as equally valid or desirable.",
+   "addresses": [],
+   "parent": "35696.17",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/we-should-not-consider-all-lifestyle-choices-as-35696.35"
+  },
+  {
+   "id": "35696.37",
+   "text": "Promoting the idea that being a homeless drug addict or jihadist is as valid as being a community-minded, law-abiding citizen can lead to the normalization of harmful behaviors.",
+   "addresses": [],
+   "parent": "35696.35",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/promoting-the-idea-that-being-a-homeless-drug-35696.37"
+  },
+  {
+   "id": "35696.39",
+   "text": "Celebrating and rewarding positive contributions to society, such as heroism, community service, and personal responsibility, encourages more people to adopt these behaviors.",
+   "addresses": [],
+   "parent": "35696.35",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/celebrating-and-rewarding-positive-contributions-to-society-such-35696.39"
+  },
+  {
+   "id": "35696.41",
+   "text": "Recognizing the value of individuals who apply themselves, stay out of trouble, and work towards personal and societal betterment creates role models and inspires others to follow their example.",
+   "addresses": [],
+   "parent": "35696.35",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/recognizing-the-value-of-individuals-who-apply-themselves-35696.41"
+  },
+  {
+   "id": "35696.43",
+   "text": "Society should actively encourage and celebrate positive behaviors and contributions.",
+   "addresses": [],
+   "parent": "35696.35",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/society-should-actively-encourage-and-celebrate-positive-behaviors-35696.43"
+  },
+  {
+   "id": "35696.45",
+   "text": "Society should actively encourage and celebrate positive behaviors and contributions.",
+   "addresses": [],
+   "parent": "35696.11",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/society-should-actively-encourage-and-celebrate-positive-behaviors-35696.45"
+  },
+  {
+   "id": "35696.47",
+   "text": "Publicly acknowledging and rewarding individuals who demonstrate heroism, selflessness, and dedication to their community reinforces the importance of these values.",
+   "addresses": [],
+   "parent": "35696.45",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/publicly-acknowledging-and-rewarding-individuals-who-demonstrate-heroism-35696.47"
+  },
+  {
+   "id": "35696.49",
+   "text": "Highlighting the achievements of those who apply themselves and overcome challenges promotes a strong work ethic and personal responsibility.",
+   "addresses": [],
+   "parent": "35696.45",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/highlighting-the-achievements-of-those-who-apply-themselves-35696.49"
+  },
+  {
+   "id": "35696.51",
+   "text": "Celebrating individuals who stay out of jail and contribute positively to society sends a clear message about the value of being a law-abiding citizen.",
+   "addresses": [],
+   "parent": "35696.45",
+   "side": "pro",
+   "created": "2024-05-27",
+   "address": "https://www.kialo.com/celebrating-individuals-who-stay-out-of-jail-and-35696.51"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

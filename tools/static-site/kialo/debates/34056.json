@@ -1,0 +1,1518 @@
+{
+ "id": 34056,
+ "title": "Should moderators on Kialo almost always defeat sub-arguments using the pro/con format instead of deleting them?",
+ "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056",
+ "created": "2020-03-02",
+ "tags": [
+  "Kialo",
+  "Meta"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34056.3",
+   "text": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them, promoting engagement, transparency, and continuous improvement in discussions.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/moderators-on-kialo-should-almost-always-defeat-sub-34056.3"
+  },
+  {
+   "id": "34056.13",
+   "text": "Fewer people will stick around and continue using Kialo if a lot of their arguments are deleted.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/fewer-people-will-stick-around-and-continue-using-34056.13"
+  },
+  {
+   "id": "34056.7",
+   "text": "It is depressing having your arguments deleted.",
+   "addresses": [],
+   "parent": "34056.13",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/it-is-depressing-having-your-arguments-deleted-34056.7"
+  },
+  {
+   "id": "34056.9",
+   "text": "Why participate in a forum if your post doesn't last? I'm not saying everyone with unconventional views and who hate group-think will leave, but allowing deletion of comments surely results in many people enjoying Kialo less, and not sticking around. Why drive people away with an arbitrary process that is 100% at the whim of the one person who controls the debate.",
+   "addresses": [],
+   "parent": "34056.7",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/why-participate-in-a-forum-if-your-post-34056.9"
+  },
+  {
+   "id": "34056.11",
+   "text": "At least with blogger, twitter, and about 100 other social media websites you won't have your efforts removed just because someone disagrees.",
+   "addresses": [],
+   "parent": "34056.9",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/at-least-with-blogger-twitter-and-about-100-34056.11"
+  },
+  {
+   "id": "34056.179",
+   "text": "A tremendous benefit of debate is the ability to work out the validity of your pro-sub-arguments arguments. Just having someone delete your argument doesn't prove to you your beliefs were wrong in the same way as seeing all your supporting sub-arguments defeated.",
+   "addresses": [],
+   "parent": "34056.9",
+   "side": "pro",
+   "created": "2020-03-31",
+   "address": "https://www.kialo.com/a-tremendous-benefit-of-debate-is-the-ability-34056.179"
+  },
+  {
+   "id": "34056.346",
+   "text": "Every time that someone posts something, they are putting a part of their soul out there.",
+   "addresses": [],
+   "parent": "34056.7",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/every-time-that-someone-posts-something-they-are-34056.346"
+  },
+  {
+   "id": "34056.24",
+   "text": "Most successful online forums don't delete a lot of people's content.",
+   "addresses": [],
+   "parent": "34056.13",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/most-successful-online-forums-don-t-delete-a-34056.24"
+  },
+  {
+   "id": "34056.389",
+   "text": "Allowing moderators to delete arguments results in an unnecessary insult to people we want to continue enjoying this forum.",
+   "addresses": [],
+   "parent": "34056.13",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/allowing-moderators-to-delete-arguments-results-in-an-34056.389"
+  },
+  {
+   "id": "34056.363",
+   "text": "There are better methods of promoting quality than allowing moderators to delete arguments.",
+   "addresses": [],
+   "parent": "34056.389",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/there-are-better-methods-of-promoting-quality-than-34056.363"
+  },
+  {
+   "id": "34056.16",
+   "text": "We can come up with better methods of defeating bad arguments, than letting moderators remove whatever they want. These methods can minimize the harm caused by low quality (redundant or invalid) arguments.",
+   "addresses": [],
+   "parent": "34056.363",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-can-come-up-with-better-methods-of-34056.16"
+  },
+  {
+   "id": "34056.385",
+   "text": "If we clearly mark bad arguments but still feel the need to remove some of them we should require some degree of consensus more than whatever the person who started the debate wants to do.",
+   "addresses": [],
+   "parent": "34056.16",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/if-we-clearly-mark-bad-arguments-but-still-34056.385"
+  },
+  {
+   "id": "34056.405",
+   "text": "A potentially workable solution would be to require at least 2 votes or 15% of the active participants in a debate with more than 8 participants to allow the deletion.",
+   "addresses": [],
+   "parent": "34056.385",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/a-potentially-workable-solution-would-be-to-require-34056.405"
+  },
+  {
+   "id": "34056.350",
+   "text": "The pro/con format is a sufficient method of dealing with low-quality arguments.",
+   "addresses": [],
+   "parent": "34056.16",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/the-pro-con-format-is-a-sufficient-method-34056.350"
+  },
+  {
+   "id": "34056.26",
+   "text": "The people that built Kialo put a lot of effort into voting and building a pro/con structure. Why not just use them to determine if a belief is invalid?",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/the-people-that-built-kialo-put-a-lot-34056.26"
+  },
+  {
+   "id": "34056.348",
+   "text": "Deleting an argument, without defeating all it's sub-arguments is necessarily rude to people and their beliefs.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/deleting-an-argument-without-defeating-all-it-s-34056.348"
+  },
+  {
+   "id": "34056.81",
+   "text": "Trusting moderators to be unbiased, outside of the strength of sub arguments, is impossible and destined to fail.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/trusting-moderators-to-be-unbiased-outside-of-the-34056.81"
+  },
+  {
+   "id": "34056.83",
+   "text": "Confirmation bias causes us to see arguments from the other side as invalid.",
+   "addresses": [],
+   "parent": "34056.81",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/confirmation-bias-causes-us-to-see-arguments-from-34056.83"
+  },
+  {
+   "id": "34056.612",
+   "text": "Moderators are no better equipped to identify truth than other users, and so giving them extra powers is not justified.",
+   "addresses": [],
+   "parent": "34056.81",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/moderators-are-no-better-equipped-to-identify-truth-34056.612"
+  },
+  {
+   "id": "34056.61",
+   "text": "It is true that moderators “could” provide benefit, but that is irrelevant to an argument of what we \"SHOULD\" do. To advance a valid argument you must show that it would harm debate by limiting moderators' ability to delete arguments they disagree with, more than any benefits to limiting their ability to delete arguments without any consensus.",
+   "addresses": [],
+   "parent": "34056.612",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/it-is-true-that-moderators-could-provide-benefit-34056.61"
+  },
+  {
+   "id": "34056.63",
+   "text": "To show that we SHOULD do something we must show that the benefits outweigh the cost and risks. Just showing the possibility of potential costs or risks that could happen does not address the question. The question is if something has more costs than benefits than cost, not if it COULD cause harm or benefit. Their is a chance that almost anything could cause harm or benefit.",
+   "addresses": [],
+   "parent": "34056.61",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/to-show-that-we-should-do-something-we-34056.63"
+  },
+  {
+   "id": "34056.314",
+   "text": "The world doesn't need more truths. Every truth has been stated thousands of times. The world needs better-organized sub-arguments showing WHY beliefs are valid or invalid.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/the-world-doesn-t-need-more-truths-every-34056.314"
+  },
+  {
+   "id": "34056.277",
+   "text": "Truth is not absolute in ways that work well with deletion and complete removal.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/truth-is-not-absolute-in-ways-that-work-34056.277"
+  },
+  {
+   "id": "34056.279",
+   "text": "Scientific studies are more or less valid, not 100% valid or 100% invalid.",
+   "addresses": [],
+   "parent": "34056.277",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/scientific-studies-are-more-or-less-valid-not-34056.279"
+  },
+  {
+   "id": "34056.281",
+   "text": "The more people participate in a scientific study, the more valid it is. A scientific study with 1,000,000 participants is more valid than one with 12 participants, all things being equal. But it is all relative. Even a scientific study with 12 Billion participants, could still be invalid.",
+   "addresses": [],
+   "parent": "34056.279",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/the-more-people-participate-in-a-scientific-study-34056.281"
+  },
+  {
+   "id": "34056.283",
+   "text": "Scientist speak in terms of confidence intervals, not absolutes. Even evolution isn't 100% proven. They still call it a theory.",
+   "addresses": [],
+   "parent": "34056.279",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/scientist-speak-in-terms-of-confidence-intervals-not-34056.283"
+  },
+  {
+   "id": "34056.285",
+   "text": "Aspiring lawyers who study for the LSAT are told not to speak of truths, but to speak of information STRENGTHENING or WEAKENING conclusions, on a continuum. It's not black or white.",
+   "addresses": [],
+   "parent": "34056.279",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/aspiring-lawyers-who-study-for-the-lsat-are-34056.285"
+  },
+  {
+   "id": "34056.308",
+   "text": "\"One common LSAT reasoning question is the kind that asks you to “strengthen” the argument.\" kaptest.com",
+   "addresses": [
+    "https://www.kaptest.com/study/lsat/lsat-logical-reasoning-strengthen-weaken-questions/"
+   ],
+   "parent": "34056.285",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/one-common-lsat-reasoning-question-is-the-kind-34056.308"
+  },
+  {
+   "id": "34056.310",
+   "text": "\"Strengthen and Weaken questions ask you to find info that would make the conclusion of an argument more or less likely to be true, based on the evidence that's provided. A strengthener or weakener won’t necessarily prove or disprove an argument beyond a shadow of a doubt—it’ll just increase or decrease the likelihood that the conclusion follows from its support.\" khanacademy.org",
+   "addresses": [
+    "https://www.khanacademy.org/test-prep/lsat/lsat-lessons/logical-reasoning/a/logical-reasoning--article--strengthen-and-weaken--learn-more"
+   ],
+   "parent": "34056.285",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/strengthen-and-weaken-questions-ask-you-to-find-34056.310"
+  },
+  {
+   "id": "34056.312",
+   "text": "\"Just as presenting an alternate cause weakens the argument, eliminating an alternate cause strengthens the argument.\" blog.blueprintlsat.com",
+   "addresses": [
+    "https://blog.blueprintlsat.com/lsat/understanding-causal-relationships-results-in-a-better-lsat-score/"
+   ],
+   "parent": "34056.285",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/just-as-presenting-an-alternate-cause-weakens-the-34056.312"
+  },
+  {
+   "id": "34056.354",
+   "text": "The comment page is an ineffective method of resolving deletion disputes.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/the-comment-page-is-an-ineffective-method-of-34056.354"
+  },
+  {
+   "id": "34056.105",
+   "text": "Conclusions should not stand or fall based on how much time you are able to put into convincing moderators under the talk page, their bias, special interest motivations, feelings, or popular opinion.",
+   "addresses": [],
+   "parent": "34056.354",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/conclusions-should-not-stand-or-fall-based-on-34056.105"
+  },
+  {
+   "id": "34056.99",
+   "text": "Putting arguments through the talk page forces un-necessary inequality and social situations when arguments should stand or fall based on the strength of the sub arguments.",
+   "addresses": [],
+   "parent": "34056.105",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/putting-arguments-through-the-talk-page-forces-un-34056.99"
+  },
+  {
+   "id": "34056.101",
+   "text": "Nothing can be said well in one or two sentences. You can’t judge a statement on Kialo, without judging the sub-arguments.",
+   "addresses": [],
+   "parent": "34056.99",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/nothing-can-be-said-well-in-one-or-34056.101"
+  },
+  {
+   "id": "34056.103",
+   "text": "Breaking things up into structures with small bits and pieces only works if you use the process and let the conclusions strength naturally flow from the strength of the sub arguments.",
+   "addresses": [],
+   "parent": "34056.101",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/breaking-things-up-into-structures-with-small-bits-34056.103"
+  },
+  {
+   "id": "34056.361",
+   "text": "The pro/cons format, that branches out by topic, is better than the chronologically based method of discussion used in the talk page.",
+   "addresses": [],
+   "parent": "34056.354",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/the-pro-cons-format-that-branches-out-by-34056.361"
+  },
+  {
+   "id": "34056.85",
+   "text": "Deleting arguments is a shortcut and a less valid way of winning an argument than defeating sub-arguments.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-arguments-is-a-shortcut-and-a-less-34056.85"
+  },
+  {
+   "id": "34056.172",
+   "text": "Arguments should be left to stand or fall based on the pro/con sub-arguments.",
+   "addresses": [],
+   "parent": "34056.85",
+   "side": "pro",
+   "created": "2020-03-31",
+   "address": "https://www.kialo.com/arguments-should-be-left-to-stand-or-fall-34056.172"
+  },
+  {
+   "id": "34056.75",
+   "text": "Deleting an argument makes the world dumber, by preventing a system in which conclusions stand or fall based on the strength of their sub-arguments.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-an-argument-makes-the-world-dumber-by-34056.75"
+  },
+  {
+   "id": "34056.77",
+   "text": "Deleting an argument is a dictator or authoritarian way to win an argument.",
+   "addresses": [],
+   "parent": "34056.75",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-an-argument-is-a-dictator-or-authoritarian-34056.77"
+  },
+  {
+   "id": "34056.79",
+   "text": "It’s easy to win an argument if you can just delete any argument you don’t like.",
+   "addresses": [],
+   "parent": "34056.77",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/it-s-easy-to-win-an-argument-if-34056.79"
+  },
+  {
+   "id": "34056.5",
+   "text": "Deleting arguments, without defeating their sub-arguments, prevents people from learning why their sub-arguments are invalid. Deletion is a bigger problem with popular misconceptions, that need to be corrected, but also crucial to the user who took the time to post the argument.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-arguments-without-defeating-their-sub-arguments-prevents-34056.5"
+  },
+  {
+   "id": "34056.408",
+   "text": "We could use the number and structure of pro/con arguments to identify sub-argument scores for each argument.",
+   "addresses": [],
+   "parent": "34056.350",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/we-could-use-the-number-and-structure-of-34056.408"
+  },
+  {
+   "id": "34056.18",
+   "text": "If you post one reason to disagree with a bad argument, you negate its negative influence on the score (+1-1=0). If you post more than one reason to disagree with a bad argument, you strengthen your side. Two \"reasons to disagree\" with a \"reason to disagree\" are two \"reasons to agree\" because of the effect of double negatives within logic systems.",
+   "addresses": [],
+   "parent": "34056.408",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-you-post-one-reason-to-disagree-with-34056.18"
+  },
+  {
+   "id": "34056.365",
+   "text": "If we give arguments scores according to their sub-argument performance, we can keep them from doing damage.",
+   "addresses": [],
+   "parent": "34056.16",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/if-we-give-arguments-scores-according-to-their-34056.365"
+  },
+  {
+   "id": "34056.367",
+   "text": "The text for underperforming arguments could be modified so that people don't confuse them as more valid arguments.",
+   "addresses": [],
+   "parent": "34056.365",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/the-text-for-underperforming-arguments-could-be-modified-34056.367"
+  },
+  {
+   "id": "34056.369",
+   "text": "It would be effortless to alter font characteristics based on the ratio of pro or con sub-arguments.",
+   "addresses": [],
+   "parent": "34056.367",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/it-would-be-effortless-to-alter-font-characteristics-34056.369"
+  },
+  {
+   "id": "34056.371",
+   "text": "We could use \"strikethrough\" fonts that cross out the text of very low performing ideas.",
+   "addresses": [],
+   "parent": "34056.367",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/we-could-use-strikethrough-fonts-that-cross-out-34056.371"
+  },
+  {
+   "id": "34056.456",
+   "text": "Strikethrough means that you want to keep it for historical reasons. The thickness and lack of transparency (opaqueness) of the strike-through would be proportional to the amount of opposition.",
+   "addresses": [],
+   "parent": "34056.371",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/strikethrough-means-that-you-want-to-keep-it-34056.456"
+  },
+  {
+   "id": "34056.374",
+   "text": "We could use: lighter (less bold), lighter shades of gray, and smaller fonts for arguments with a higher ratio of con to pro-sub-arguments.",
+   "addresses": [],
+   "parent": "34056.367",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/we-could-use-lighter-less-bold-lighter-shades-34056.374"
+  },
+  {
+   "id": "34056.20",
+   "text": "If arguments are ranked by their score, and scores are linked to pro/con sub-arguments, having bad arguments won't be a problem because they will be out of the way at the bottom of the lists. We can also modify their font or show their score, to further identify and demote arguments that would otherwise be deleting.",
+   "addresses": [],
+   "parent": "34056.365",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-arguments-are-ranked-by-their-score-and-34056.20"
+  },
+  {
+   "id": "34056.22",
+   "text": "The encyclopedias length isn't a problem, because people can navigate it. Similarly, having lots of low ranked arguments won't clutter a dispute, if they are all at the bottom of a list.",
+   "addresses": [],
+   "parent": "34056.20",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/the-encyclopedias-length-isn-t-a-problem-because-34056.22"
+  },
+  {
+   "id": "34056.419",
+   "text": "This would allow users to improve their wording or sub-arguments.",
+   "addresses": [],
+   "parent": "34056.20",
+   "side": "pro",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/this-would-allow-users-to-improve-their-wording-34056.419"
+  },
+  {
+   "id": "34056.403",
+   "text": "There are many methods that can remove spam or very low-quality arguments without giving moderators absolute unchallengeable authority to remove whatever they want.",
+   "addresses": [],
+   "parent": "34056.16",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/there-are-many-methods-that-can-remove-spam-34056.403"
+  },
+  {
+   "id": "34056.442",
+   "text": "Valid Interests of those who agree: Showing WHY an argument is wrong, and using the pro/con format to do it, so those who believe something can come to accept it, once they go through all the sub-arguments and deal with each one being defeated.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-12",
+   "address": "https://www.kialo.com/valid-interests-of-those-who-agree-showing-why-34056.442"
+  },
+  {
+   "id": "34056.537",
+   "text": "Allowing us to delete arguments we disagree with unnecessarily feeds something evil inside us and follows the trend that is causing such disfunction in societies.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/allowing-us-to-delete-arguments-we-disagree-with-34056.537"
+  },
+  {
+   "id": "34056.519",
+   "text": "Preventing debate and using un-earned authority and advantage against those we disagree with is a totalitarian or despotic move by want-to-be-dictators, and homicidal chimpanzees.",
+   "addresses": [],
+   "parent": "34056.537",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/preventing-debate-and-using-un-earned-authority-and-34056.519"
+  },
+  {
+   "id": "34056.540",
+   "text": "Us, Democrats, Republicans, Fox News, are all on that spectrum when we prevent debate on the forums we run. We should allow people to post cons. We shouldn't delete a single idea. We would just judge it's quality and send the bad arguments further down the list.",
+   "addresses": [],
+   "parent": "34056.537",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/us-democrats-republicans-fox-news-are-all-on-34056.540"
+  },
+  {
+   "id": "34056.516",
+   "text": "Fox News wants to silence or delete the New York Times vice versa.",
+   "addresses": [],
+   "parent": "34056.540",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/fox-news-wants-to-silence-or-delete-the-34056.516"
+  },
+  {
+   "id": "34056.512",
+   "text": "We strengthen something bad inside us when we delete arguments we disagree with.",
+   "addresses": [],
+   "parent": "34056.537",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/we-strengthen-something-bad-inside-us-when-we-34056.512"
+  },
+  {
+   "id": "34056.514",
+   "text": "The only path forwards is the scientific method with open reason in which Fox News, the New York Times, Democrats, and Republicans all go in the same room and can't come out until they have outlined all the pro/con arguments belief, and ranked them by the strength of the arguments using cost-benefit analysis to identify importance, ranking relevance, and veracity. They need to open their websites, allow reasons to disagree, & follow the evidence. They won't do that, so we have to do it for them.",
+   "addresses": [],
+   "parent": "34056.512",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/the-only-path-forwards-is-the-scientific-method-34056.514"
+  },
+  {
+   "id": "34056.535",
+   "text": "The popularity contest leads to idiocracy.",
+   "addresses": [],
+   "parent": "34056.514",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/the-popularity-contest-leads-to-idiocracy-34056.535"
+  },
+  {
+   "id": "34056.525",
+   "text": "Those who are not afraid of the truth have no reason to silence debate.",
+   "addresses": [],
+   "parent": "34056.512",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/those-who-are-not-afraid-of-the-truth-34056.525"
+  },
+  {
+   "id": "34056.547",
+   "text": "Humans have a tendency to strive towards banal (obvious and boring) evil and boring despotic authoritarianism that wants to silence those we disagree with. This comes out in boring small ways from police officers, teachers, and anyone who gets a little authority. Debate moderators are not immune to this, and they are not angles.",
+   "addresses": [],
+   "parent": "34056.525",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/humans-have-a-tendency-to-strive-towards-banal-34056.547"
+  },
+  {
+   "id": "34056.469",
+   "text": "The desire to delete ideas is similar to the desire to burn books you disagree with.",
+   "addresses": [],
+   "parent": "34056.525",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/the-desire-to-delete-ideas-is-similar-to-34056.469"
+  },
+  {
+   "id": "34056.471",
+   "text": "For those who delete, defeating the idea is not enough -- They must erase the idea, clean it from the earth, and remove it. The problem is, pushing delete doesn't delete it from a person's head. Therefore, a much better path is to defeat the idea, be patient with it, and to go through all the pros and cons.",
+   "addresses": [],
+   "parent": "34056.469",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/for-those-who-delete-defeating-the-idea-is-34056.471"
+  },
+  {
+   "id": "34056.545",
+   "text": "We strengthen something good inside us when we listen to them, but use reason to analyze their pro/con sub-arguments. This is called the Sacratic method.",
+   "addresses": [],
+   "parent": "34056.537",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/we-strengthen-something-good-inside-us-when-we-34056.545"
+  },
+  {
+   "id": "34056.71",
+   "text": "If we stop deleting arguments we don’t like it will become a norm to read the sub-arguments, which is a very good norm to promote.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-we-stop-deleting-arguments-we-don-t-34056.71"
+  },
+  {
+   "id": "34056.73",
+   "text": "The whole problem with the world of ideas is when a conclusions strength are not related or measured against the strength of the sub arguments.",
+   "addresses": [],
+   "parent": "34056.71",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/the-whole-problem-with-the-world-of-ideas-34056.73"
+  },
+  {
+   "id": "34056.67",
+   "text": "We shouldn’t make a forum that assumes bad behavior on the part of the forum participants.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-shouldn-t-make-a-forum-that-assumes-34056.67"
+  },
+  {
+   "id": "34056.69",
+   "text": "We should design forums for smart fair people.",
+   "addresses": [],
+   "parent": "34056.67",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-should-design-forums-for-smart-fair-people-34056.69"
+  },
+  {
+   "id": "34056.620",
+   "text": "With a proper voting system, we wouldn't need moderators.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/with-a-proper-voting-system-we-wouldn-t-34056.620"
+  },
+  {
+   "id": "34056.626",
+   "text": "Pro/con arguments are rarely 100% false in a way that should require deletion.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/pro-con-arguments-are-rarely-100-false-in-34056.626"
+  },
+  {
+   "id": "34056.637",
+   "text": "Deleting an argument implies that there is nothing valid behind what someone is trying to say.",
+   "addresses": [],
+   "parent": "34056.626",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/deleting-an-argument-implies-that-there-is-nothing-34056.637"
+  },
+  {
+   "id": "34056.628",
+   "text": "Even if something is 100% false, the best way to show falsehood is with pro/con arguments.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/even-if-something-is-100-false-the-best-34056.628"
+  },
+  {
+   "id": "34056.630",
+   "text": "Moderators on Kialo don't currently have to show any qualifications to justify them having more power and authority than anyone else.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/moderators-on-kialo-don-t-currently-have-to-34056.630"
+  },
+  {
+   "id": "34056.632",
+   "text": "Deleting an argument that you disagree with is a way of silencing debate, and is a tool of authoritarianism.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/deleting-an-argument-that-you-disagree-with-is-34056.632"
+  },
+  {
+   "id": "34056.634",
+   "text": "Using pro/con sub-arguments is a way of \"following the evidence\" which is a cornerstone of reason and the scientific method.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/using-pro-con-sub-arguments-is-a-way-34056.634"
+  },
+  {
+   "id": "34056.649",
+   "text": "An evidence-based practice (EBP) is any practice that relies on scientific & mathematical evidence to form strong inductive or deductive arguments for guidance & decision-making. Practices that are not evidence-based may rely on tradition, intuition, or other unproven methods. Evidence-based practices have been gaining ground since the formal introduction of evidence-based medicine in 1992, & have spread to education, management, law, public policy, and other fields. en.wikipedia.org",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_practice"
+   ],
+   "parent": "34056.634",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/an-evidence-based-practice-ebp-is-any-practice-34056.649"
+  },
+  {
+   "id": "34056.49",
+   "text": "Very few claims on Kialo can be shown to be false, with universally accepted criteria that are better than pro/con sub-arguments.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/very-few-claims-on-kialo-can-be-shown-34056.49"
+  },
+  {
+   "id": "34056.51",
+   "text": "When people speak, they usually have a bit of truth that animates them. The difficulty is determining how far to take one bit of truth, and balance it with other truths.",
+   "addresses": [],
+   "parent": "34056.49",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/when-people-speak-they-usually-have-a-bit-34056.51"
+  },
+  {
+   "id": "34056.206",
+   "text": "The statement that socialism is good, is true. So is the statement that socialism is bad. Socialism is good or bad depending on how far it is applied, and how skillfully it is used. Social security, medicare, and medicare are on a socialism scale. Everything is on a scale.",
+   "addresses": [],
+   "parent": "34056.49",
+   "side": "pro",
+   "created": "2020-04-02",
+   "address": "https://www.kialo.com/the-statement-that-socialism-is-good-is-true-34056.206"
+  },
+  {
+   "id": "34056.208",
+   "text": "Capitalism is good and bad. Competition, the survival of the finest business, and rewarding people for smart hard work are good ways to get more smart hard work. However, free-market competition doesn't always pick the best and capitalism doesn't always reward smart hard work. Sometimes, it is a monopoly. Sometimes it rewards people who are well connected, sociopaths, users, and ass-kissers. Capitalism is good and bad.",
+   "addresses": [],
+   "parent": "34056.49",
+   "side": "pro",
+   "created": "2020-04-02",
+   "address": "https://www.kialo.com/capitalism-is-good-and-bad-competition-the-survival-34056.208"
+  },
+  {
+   "id": "34056.645",
+   "text": "Deleting the argument doesn't defeat it in the mind of the person who posted it, the way allowing it to stay and defeating the pro-sub-arguments would.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/deleting-the-argument-doesn-t-defeat-it-in-34056.645"
+  },
+  {
+   "id": "34056.647",
+   "text": "\"Convince a man against his will, He's of the same opinion still.\" ~Mary Wollstonecraft",
+   "addresses": [],
+   "parent": "34056.645",
+   "side": "pro",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/convince-a-man-against-his-will-he-s-34056.647"
+  },
+  {
+   "id": "34056.444",
+   "text": "Valid Interests of those who disagree: Keeping a clean presentation with only the best high-quality arguments.",
+   "addresses": [],
+   "parent": "34056.3",
+   "side": "con",
+   "created": "2020-04-12",
+   "address": "https://www.kialo.com/valid-interests-of-those-who-disagree-keeping-a-34056.444"
+  },
+  {
+   "id": "34056.446",
+   "text": "This is not a valid motivation. Arguments are messy. We can't know what a valid argument is until we go through all of the sub-arguments. Arguments are messy. We can't keep a clean presentation. There are hundreds of sub-arguments for anything important. There is no universally approved standard of truth that does better than looking at the pro/con sub-arguments. People who post things need the time and the pro/con format to make their case. Requiring them to use that talk page is insufficient.",
+   "addresses": [],
+   "parent": "34056.444",
+   "side": "con",
+   "created": "2020-04-12",
+   "address": "https://www.kialo.com/this-is-not-a-valid-motivation-arguments-are-34056.446"
+  }
+ ],
+ "also": [
+  {
+   "id": "34056.179",
+   "parent": "34056.350",
+   "side": "pro"
+  },
+  {
+   "id": "34056.465",
+   "parent": "34056.374",
+   "side": "pro"
+  },
+  {
+   "id": "34056.81",
+   "parent": "34056.3",
+   "side": "pro"
+  },
+  {
+   "id": "34056.179",
+   "parent": "34056.3",
+   "side": "pro"
+  },
+  {
+   "id": "34056.525",
+   "parent": "34056.537",
+   "side": "pro"
+  },
+  {
+   "id": "34056.61",
+   "parent": "34056.3",
+   "side": "pro"
+  },
+  {
+   "id": "34056.525",
+   "parent": "34056.3",
+   "side": "pro"
+  },
+  {
+   "id": "34056.67",
+   "parent": "34056.637",
+   "side": "pro"
+  },
+  {
+   "id": "34056.363",
+   "parent": "34056.628",
+   "side": "pro"
+  },
+  {
+   "id": "34056.612",
+   "parent": "34056.3",
+   "side": "pro"
+  },
+  {
+   "id": "34056.537",
+   "parent": "34056.444",
+   "side": "con"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "34056.214",
+   "text": "Social Media is defined as: \"websites and applications that enable users to create and share content.\" This is Kialo.",
+   "addresses": [],
+   "answers": "34056.186",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/social-media-is-defined-as-websites-and-applications-34056.214"
+  },
+  {
+   "id": "34056.273",
+   "text": "No it doesn't. I gave a valid definition of social media. You are entitled to your own opinion, but you don't define words however you want.",
+   "addresses": [],
+   "answers": "34056.254",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/no-it-doesn-t-i-gave-a-valid-34056.273"
+  },
+  {
+   "id": "34056.266",
+   "text": "Unstated Assumptions: That the moderator of the debate, who has the power of deletion, is more skilled in logic, reasoning, argumentation, and research. Reason to disagree with the unstated assumption: there is no reason to assume moderators are more skilled in logic, reasoning, argumentation, and research.",
+   "addresses": [],
+   "answers": "34056.200",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/unstated-assumptions-that-the-moderator-of-the-debate-34056.266"
+  },
+  {
+   "id": "34056.174",
+   "text": "If an argument doesn't get deleted, nothing bad happens.",
+   "addresses": [],
+   "answers": "34056.170",
+   "side": "con",
+   "created": "2020-03-31",
+   "address": "https://www.kialo.com/if-an-argument-doesn-t-get-deleted-nothing-34056.174"
+  },
+  {
+   "id": "34056.177",
+   "text": "People can judge for themselves the validity of arguments, or they can simply look at the sub pros & cons & let the argument stand or fall based on the sub-argument performance. Kialo is already a bureaucracy in which everyone has to appeal to the almighty moderator who gets to arbitrarily decide \"if an argument is valid or not\" independent of the quality and performance of sub-arguments. Having more arguments and sorting them by their performance would result in more argument, not bureaucracy.",
+   "addresses": [],
+   "answers": "34056.170",
+   "side": "con",
+   "created": "2020-03-31",
+   "address": "https://www.kialo.com/people-can-judge-for-themselves-the-validity-of-34056.177"
+  },
+  {
+   "id": "34056.248",
+   "text": "Letting users vote on each aspect of an argument (if an argument objectively inane) is better than deletion. It would allow us to have separate pros and cons for WHY the argument is inane. We don't want one person to delete whatever they FEEL is inane. Letting one person decide the truth is not how science works. Science works by following the evidence, and pro/con sub-arguments of why the argument is or isn't a fallacy is so easy. We already have the tools to do it.",
+   "addresses": [],
+   "answers": "34056.190",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/letting-users-vote-on-each-aspect-of-an-34056.248"
+  },
+  {
+   "id": "34056.246",
+   "text": "Letting users vote on each aspect of an argument (if an argument fits a specific logical fallacy) is better than deletion. It would allow us to have separate pros and cons for WHY the argument is that fallacy. We don't want one person to delete whatever they FEEL is a fallacy. Letting one person decide the truth is not how science works. Science works by following the evidence, and pro/con sub-arguments are the argument is or isn't a fallacy is so easy. We already have the tools to do it.",
+   "addresses": [],
+   "answers": "34056.192",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/letting-users-vote-on-each-aspect-of-an-34056.246"
+  },
+  {
+   "id": "34056.242",
+   "text": "Letting users vote on each aspect of an argument (an argument's truth, relevance, and importance) and have separate pros and cons why the argument is true, relevant, or important, would be much better than just allowing the created of an argument to delete whatever they want to call untrue. Letting one person decide the truth is not how science works. Science works by following the evidence, and pro/con analysis is the only way to establish arguments validity.",
+   "addresses": [],
+   "answers": "34056.194",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/letting-users-vote-on-each-aspect-of-an-34056.242"
+  },
+  {
+   "id": "34056.240",
+   "text": "Letting users vote on each aspect of an argument (such as if the argument is opinion or conjecture) and have separate pros and cons why the argument is opinion and conjecture, would be much better than just allowing the created of an argument to delete whatever they want to call opinion or conjecture. You could have a separate \"opinion score\" and \"conjecture score\". Low scoring arguments would go towards the bottom of lists, but be kept.",
+   "addresses": [],
+   "answers": "34056.196",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/letting-users-vote-on-each-aspect-of-an-34056.240"
+  },
+  {
+   "id": "34056.216",
+   "text": "The pro/con argument forum used by Kialo ensures better conversations than Facebook.",
+   "addresses": [],
+   "answers": "34056.188",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/the-pro-con-argument-forum-used-by-kialo-34056.216"
+  },
+  {
+   "id": "34056.218",
+   "text": "Pro/con formats keep discussions on the topic.",
+   "addresses": [],
+   "answers": "34056.216",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/pro-con-formats-keep-discussions-on-the-topic-34056.218"
+  },
+  {
+   "id": "34056.271",
+   "text": "Our current system also allows off-topic claims.",
+   "addresses": [],
+   "answers": "34056.252",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/our-current-system-also-allows-off-topic-claims-34056.271"
+  },
+  {
+   "id": "34056.340",
+   "text": "Allowing off-topic claims wouldn't be so bad if we could identify them as off-topic and they didn't take the prime real estate at the top of pro/con lists.",
+   "addresses": [],
+   "answers": "34056.252",
+   "side": "con",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/allowing-off-topic-claims-wouldn-t-be-so-34056.340"
+  },
+  {
+   "id": "34056.473",
+   "text": "\"There's no need to\" is not a valid argument type.",
+   "addresses": [],
+   "answers": "34056.415",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/there-s-no-need-to-is-not-a-34056.473"
+  },
+  {
+   "id": "34056.475",
+   "text": "There's no need to do anything. The question of need is irrelevant. The relevant question is what action will provide the most benefit and fewest costs.",
+   "addresses": [],
+   "answers": "34056.473",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/there-s-no-need-to-do-anything-the-34056.475"
+  },
+  {
+   "id": "34056.477",
+   "text": "There is no need for the world to exist.",
+   "addresses": [],
+   "answers": "34056.475",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/there-is-no-need-for-the-world-to-34056.477"
+  },
+  {
+   "id": "34056.479",
+   "text": "There is no need for us to prevent WWIV.",
+   "addresses": [],
+   "answers": "34056.475",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/there-is-no-need-for-us-to-prevent-34056.479"
+  },
+  {
+   "id": "34056.481",
+   "text": "The only valid way to recommend a path is to show that it has more benefits than costs.",
+   "addresses": [],
+   "answers": "34056.473",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/the-only-valid-way-to-recommend-a-path-34056.481"
+  },
+  {
+   "id": "34056.483",
+   "text": "I advocate making political decisions on the internet using pro/con formats, and algorithms that take into consideration linkage (relevance), importance (with costs benefit analysis), truth, and redundancy. These decisions will be important enough to investigate all pros/cons and not just to delete them. You don't run out of real estate, you run out of the good real estate. But we only give the bad arguments the bad real estate, at the bottom of each list of pro/con arguments.",
+   "addresses": [],
+   "answers": "34056.415",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/i-advocate-making-political-decisions-on-the-internet-34056.483"
+  },
+  {
+   "id": "34056.342",
+   "text": "Moderators don't always do a good job of removing off-topic claims.",
+   "addresses": [],
+   "answers": "34056.252",
+   "side": "con",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/moderators-don-t-always-do-a-good-job-34056.342"
+  },
+  {
+   "id": "34056.344",
+   "text": "Moderators don't have to pass a test or have any other qualifications that other Kialo users don't have. Moderators are just regular Kialo users who happened to start a claim.",
+   "addresses": [],
+   "answers": "34056.342",
+   "side": "pro",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/moderators-don-t-have-to-pass-a-test-34056.344"
+  },
+  {
+   "id": "34056.467",
+   "text": "The desire to delete ideas is similar to the desire to burn books you disagree with. For those who delete, defeating the idea is not enough. They must erase it. They must clean it from the earth. They must remove it. A much better path is to defeat the idea, be patient with it, and to go through all the pros and cons. You just showed that you are not satisfied with deleting ideas, you want to go and delete moderators now?",
+   "addresses": [],
+   "answers": "34056.413",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/the-desire-to-delete-ideas-is-similar-to-34056.467"
+  },
+  {
+   "id": "34056.269",
+   "text": "The benefits of pro/con branches are not dependent on the deletion of arguments.",
+   "addresses": [],
+   "answers": "34056.250",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/the-benefits-of-pro-con-branches-are-not-34056.269"
+  },
+  {
+   "id": "34056.220",
+   "text": "Organizing pro/con arguments by the strength of their sub-arguments will keep Kialo better than Facebook.",
+   "addresses": [],
+   "answers": "34056.188",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/organizing-pro-con-arguments-by-the-strength-of-34056.220"
+  },
+  {
+   "id": "34056.222",
+   "text": "The fact that Facebook doesn't allow other users the ability to delete some of your posts, makes facebook better than Kialo.",
+   "addresses": [],
+   "answers": "34056.188",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/the-fact-that-facebook-doesn-t-allow-other-34056.222"
+  },
+  {
+   "id": "34056.224",
+   "text": "If Kialo used some of my ideas, it would be better than Facebook.",
+   "addresses": [],
+   "answers": "34056.188",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/if-kialo-used-some-of-my-ideas-it-34056.224"
+  },
+  {
+   "id": "34056.226",
+   "text": "1) \"Truth\" or \"Veracity.\" This score would combine with \"Importance Scores\" to determine a \"Conclusion Score.\" The Conclusion Score would attempt to identify a belief's value, aside from claims that it supports other conclusions.",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/1-truth-or-veracity-this-score-would-combine-34056.226"
+  },
+  {
+   "id": "34056.228",
+   "text": "Sorting pro/con arguments by the ratio of supporting evidence on Kialo will enhance the quality of debates by promoting well-supported arguments and reducing the visibility of poorly supported claims.",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/sorting-pro-con-arguments-by-the-ratio-of-34056.228"
+  },
+  {
+   "id": "34056.230",
+   "text": "Kialo should implement a system allowing users to invest fake money in ideas, promoting engagement, intelligent debate, and the identification of high-quality arguments through a merit-based economic system.",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/kialo-should-implement-a-system-allowing-users-to-34056.230"
+  },
+  {
+   "id": "34056.232",
+   "text": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests, thus improving conflict resolution and policy formulation.",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/kialo-should-implement-a-system-that-allows-users-34056.232"
+  },
+  {
+   "id": "34056.234",
+   "text": "Kialo should help users to post laws, from highly successful countries or that have lots of reasons to support them, as reasons to support different beliefs.",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/kialo-should-help-users-to-post-laws-from-34056.234"
+  },
+  {
+   "id": "34056.236",
+   "text": "Kialo should let us classify our pro/con arguments as specific costs, benefits, or risks (financial, access to food shelter housing, happiness increased, lives saved, time saved, freedom increased, etc.)",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/kialo-should-let-us-classify-our-pro-con-34056.236"
+  },
+  {
+   "id": "34056.238",
+   "text": "We need to clearly differentiate our analysis into two parts: one, assessing if an argument would logically back up a conclusion assuming the argument was true (conditional support), and two, debating the actual truth of the argument itself (factual validity). This would help us stay focused and keep everyone on the same page",
+   "addresses": [],
+   "answers": "34056.224",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/we-need-to-clearly-differentiate-our-analysis-into-34056.238"
+  },
+  {
+   "id": "34056.210",
+   "text": "Requiring some degree of consensus is good.",
+   "addresses": [],
+   "answers": "34056.170",
+   "side": "con",
+   "created": "2020-04-02",
+   "address": "https://www.kialo.com/requiring-some-degree-of-consensus-is-good-34056.210"
+  },
+  {
+   "id": "34056.91",
+   "text": "[Relevance or linkage strength between argument and conclusion argument] The use of “can be” or “could” is referring to a percentage of the time. I acknowledge that the statement is true, that other moderators could, sometimes, balance the views of moderators who are biased. However, the 2nd or 3rd moderators could also be biased. Also these arguments do not strengthen the belief that their are benefits for deleting or that they outweigh the costs.",
+   "addresses": [],
+   "answers": "34056.89",
+   "side": "con",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/relevance-or-linkage-strength-between-argument-and-conclusion-34056.91"
+  },
+  {
+   "id": "34056.93",
+   "text": "History shows us that it is very difficult to introduce new ideas, especially when the idea must appeal to a group or committee. Groups or committees take new ideas into back allies and struggle them.",
+   "addresses": [],
+   "answers": "34056.91",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/history-shows-us-that-it-is-very-difficult-34056.93"
+  },
+  {
+   "id": "34056.95",
+   "text": "“A committee is a cul-de-sac down which ideas are lured and then quietly strangled.” Sir Barnett Cocks, (1907 - 1989)",
+   "addresses": [],
+   "answers": "34056.93",
+   "side": "pro",
+   "created": "2020-03-03",
+   "address": "https://www.kialo.com/a-committee-is-a-cul-de-sac-down-34056.95"
+  },
+  {
+   "id": "34056.258",
+   "text": "There is no one on the planet that is worthy of being fully trusted to be able to identify the validity of arguments. The Catholic, Mormon, Muslim, and every other Church think they are using valid arguments. So are the flat earthers. I am sure we have Flat Earthers on Kialo. Should they be given the ability to determine \"clear standards\" for valid arguments? Why not just follow the strength of the sub-arguments?",
+   "addresses": [],
+   "answers": "34056.198",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/there-is-no-one-on-the-planet-that-34056.258"
+  },
+  {
+   "id": "34056.264",
+   "text": "Many things that people say are true or valid aren't. Conflicting declarations of truth is why we invented the scientific method. It allows us to proportion our level of trust in conclusions to the strength of the evidence. It is a nonbinary. We don't have to trust institutional authority, moderator status, when they declare truth or validity. We should show WHY something is valid or invalid with pros/cons, instead of just trusting moderators to be the arbiter of all truth and righteousness.",
+   "addresses": [],
+   "answers": "34056.198",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/many-things-that-people-say-are-true-or-34056.264"
+  },
+  {
+   "id": "34056.459",
+   "text": "If strikethrough meant to remove, people would just remove the text.",
+   "addresses": [],
+   "answers": "34056.454",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/if-strikethrough-meant-to-remove-people-would-just-34056.459"
+  },
+  {
+   "id": "34056.461",
+   "text": "There is no reason for every single computer system to have maintained a separate font for strikethrough if the user could delete the text.",
+   "addresses": [],
+   "answers": "34056.459",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/there-is-no-reason-for-every-single-computer-34056.461"
+  },
+  {
+   "id": "34056.463",
+   "text": "Strikethrough is used by more than just editors telling someone else, they need to remove things.",
+   "addresses": [],
+   "answers": "34056.459",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/strikethrough-is-used-by-more-than-just-editors-34056.463"
+  },
+  {
+   "id": "34056.465",
+   "text": "It is abundantly clear when you see the large bold font, that it is more important. It is also abundantly clear when you see the small, non-bold font, in gray, with strikethrough that is less important, or less valid, in our case.",
+   "addresses": [],
+   "answers": "34056.454",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/it-is-abundantly-clear-when-you-see-the-34056.465"
+  },
+  {
+   "id": "34056.567",
+   "text": "It is not difficult to change font characteristics or to tie font characteristics to a number. Each argument's font would change, based on the performance of sub-arguments. We would totalize the relative performance of pro/con sub-arguments. We would use my algorithm that takes into account validity scores (AKA veracity or truthfulness), relevance scores (or linkage scores), unique scores, and importance scores (from a cost/benefit analysis), for each sub-argument.",
+   "addresses": [],
+   "answers": "34056.452",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/it-is-not-difficult-to-change-font-characteristics-34056.567"
+  },
+  {
+   "id": "34056.421",
+   "text": "Basing the strength or score of an argument/claim on the ratio of pro/con sub-claims invites spam-claims",
+   "addresses": [],
+   "answers": "34056.152",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/basing-the-strength-or-score-of-an-argument-34056.421"
+  },
+  {
+   "id": "34056.423",
+   "text": "Eventually, poor arguments will have higher ratios of con sub-arguments, and better arguments will have higher ratios of pros. Especially if you use linkage (relevance) scores, importance (costs, benefits, and risks) scores, truth scores, and unique scores. We would use upvotes, and downvotes and every other method to promote quality and punish spam. Every system can fail, but we would just try not to fail, and improve over time.",
+   "addresses": [],
+   "answers": "34056.421",
+   "side": "con",
+   "created": "2020-04-11",
+   "address": "https://www.kialo.com/eventually-poor-arguments-will-have-higher-ratios-of-34056.423"
+  },
+  {
+   "id": "34056.487",
+   "text": "Relevance argument: It is true that some claims have no reason for belief. However, the solution to addressing claims that have no reason for belief is to show that their supporting arguments are invalid, less important, or unrelated to pro/con analysis. The solution shouldn't be giving moderators unmoderated power to delete arguments they don't like. This assumes 1) there is nothing of value worth trying to save from a post, 2) moderators are better than other debate contributors, 3) etc.",
+   "addresses": [],
+   "answers": "34056.425",
+   "side": "con",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/relevance-argument-it-is-true-that-some-claims-34056.487"
+  },
+  {
+   "id": "34056.42",
+   "text": "The harm caused from “that’s not true” is not as bad as the harm caused from deleting arguments.",
+   "addresses": [],
+   "answers": "34056.34",
+   "side": "con",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/the-harm-caused-from-that-s-not-true-34056.42"
+  },
+  {
+   "id": "34056.40",
+   "text": "If the overall score is the important thing, a reason to disagree with a reason to disagree is really a reason to agree.",
+   "addresses": [],
+   "answers": "34056.42",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-the-overall-score-is-the-important-thing-34056.40"
+  },
+  {
+   "id": "34056.45",
+   "text": "Invalid branches should be marked as \"dead\" or \"invalid\" but we shouldn't delete them. We need to see which arguments are invalid, and why. This is especially important with widely held misconceptions.",
+   "addresses": [],
+   "answers": "34056.42",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/invalid-branches-should-be-marked-as-dead-or-34056.45"
+  },
+  {
+   "id": "34056.47",
+   "text": "If we delete the dead branches (or disproven arguments), people will keep putting them back and not see why they are invalid. This is especially important with widely held misconceptions.",
+   "addresses": [],
+   "answers": "34056.45",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-we-delete-the-dead-branches-or-disproven-34056.47"
+  },
+  {
+   "id": "34056.320",
+   "text": "We can't prove the truth on Kialo. We can only hope to help organize the pros/cons and start the process of weighing them.",
+   "addresses": [],
+   "answers": "34056.45",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/we-can-t-prove-the-truth-on-kialo-34056.320"
+  },
+  {
+   "id": "34056.128",
+   "text": "Pro con branches do not have to be circular.",
+   "addresses": [],
+   "answers": "34056.124",
+   "side": "con",
+   "created": "2020-03-27",
+   "address": "https://www.kialo.com/pro-con-branches-do-not-have-to-be-34056.128"
+  },
+  {
+   "id": "34056.317",
+   "text": "This is true, but arguments must be true, relevant, and important. This argument is less important because the harm caused by keeping low-value arguments must be weighed against the harm of trusting imperfect people with the ability to potentially delete valid arguments and the harm of people not seeing the pro/con reason WHY an argument is invalid when it is deleted instead of investigated with pro/con sub-arguments.",
+   "addresses": [],
+   "answers": "34056.160",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/this-is-true-but-arguments-must-be-true-34056.317"
+  },
+  {
+   "id": "34056.614",
+   "text": "Pro/con arguments are the best method for addressing \"that's not true\" claims.",
+   "addresses": [],
+   "answers": "34056.34",
+   "side": "con",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/pro-con-arguments-are-the-best-method-for-34056.614"
+  },
+  {
+   "id": "34056.57",
+   "text": "Deleting things can be used as biased confirmation.",
+   "addresses": [],
+   "answers": "34056.36",
+   "side": "con",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-things-can-be-used-as-biased-confirmation-34056.57"
+  },
+  {
+   "id": "34056.59",
+   "text": "Deleting things can be based on uneducated opinion.",
+   "addresses": [],
+   "answers": "34056.36",
+   "side": "con",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/deleting-things-can-be-based-on-uneducated-opinion-34056.59"
+  },
+  {
+   "id": "34056.610",
+   "text": "The fact that people can be biased when impact voting, strengthens the belief that people are biased. Why should we then trust moderators to have an unquestioned ability to delete arguments?",
+   "addresses": [],
+   "answers": "34056.36",
+   "side": "con",
+   "created": "2020-04-25",
+   "address": "https://www.kialo.com/the-fact-that-people-can-be-biased-when-34056.610"
+  },
+  {
+   "id": "34056.118",
+   "text": "You can't know how well something is supported until you view the validity of the sub-arguments.",
+   "addresses": [],
+   "answers": "34056.114",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/you-can-t-know-how-well-something-is-34056.118"
+  },
+  {
+   "id": "34056.120",
+   "text": "Supported/not supported is an opinion.",
+   "addresses": [],
+   "answers": "34056.114",
+   "side": "con",
+   "created": "2020-03-22",
+   "address": "https://www.kialo.com/supported-not-supported-is-an-opinion-34056.120"
+  },
+  {
+   "id": "34056.212",
+   "text": "Finding a link of people who agree with you is less relevant than winning a well-organized pro/con analysis.",
+   "addresses": [],
+   "answers": "34056.156",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/finding-a-link-of-people-who-agree-with-34056.212"
+  },
+  {
+   "id": "34056.295",
+   "text": "You can find links of \"support\" for all sorts of invalid beliefs.",
+   "addresses": [],
+   "answers": "34056.212",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/you-can-find-links-of-support-for-all-34056.295"
+  },
+  {
+   "id": "34056.297",
+   "text": "You can find \"proof\" that the earth is flat, online. Having a link to support the belief that the earth should be less valid than winning the pro/con back and forth within sub-arguments.",
+   "addresses": [],
+   "answers": "34056.295",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/you-can-find-proof-that-the-earth-is-34056.297"
+  },
+  {
+   "id": "34056.299",
+   "text": "Some people are inappropriately obsessed with providing links to \"strengthen\" each assertion, and under-focused on winning the pro/con back and forth assessment.",
+   "addresses": [],
+   "answers": "34056.295",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/some-people-are-inappropriately-obsessed-with-providing-links-34056.299"
+  },
+  {
+   "id": "34056.301",
+   "text": "Arguments should stand or fall based on the performance of sub-arguments, not if you can find someone on the internet that agrees with you. That is an appeal to authority and is a logical fallacy.",
+   "addresses": [],
+   "answers": "34056.299",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/arguments-should-stand-or-fall-based-on-the-34056.301"
+  },
+  {
+   "id": "34056.275",
+   "text": "Pro/cons are the only valid way of disputing the validity of evidence.",
+   "addresses": [],
+   "answers": "34056.212",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/pro-cons-are-the-only-valid-way-of-34056.275"
+  },
+  {
+   "id": "34056.305",
+   "text": "Requiring users to provide links for every argument is an appeal to the authority of the person who wrote the other link or an appeal to process when we should just appeal to the logical validity of the pro/con arguments.",
+   "addresses": [],
+   "answers": "34056.212",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/requiring-users-to-provide-links-for-every-argument-34056.305"
+  },
+  {
+   "id": "34056.324",
+   "text": "You have accepted links to supporting arguments as \"evidence\". But those links don't prove anything as well as pro/con sub-arguments.",
+   "addresses": [],
+   "answers": "34056.322",
+   "side": "con",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/you-have-accepted-links-to-supporting-arguments-as-34056.324"
+  },
+  {
+   "id": "34056.338",
+   "text": "An ad hominem argument is one that is directed against a person rather than the position they are maintaining. I am addressing my complaint against the belief that \"evidence,\" in the form of a link to someone who agrees with you, is better evidence or proof than sub-arguments that defend the validity of a belief. I'm not directing my argument against you personally, but against your belief and actions.",
+   "addresses": [],
+   "answers": "34056.326",
+   "side": "con",
+   "created": "2020-04-05",
+   "address": "https://www.kialo.com/an-ad-hominem-argument-is-one-that-is-34056.338"
+  },
+  {
+   "id": "34056.292",
+   "text": "Requiring people to \"providing evidence\" or you will delete their comments on Kialo is an appeal to authority, because the moderator has 100% authority to determine the validity of evidence. However, if we used pro/cons, the way we are supposed to on Kialo, we can appeal to reason, as opposed to authority.",
+   "addresses": [],
+   "answers": "34056.256",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/requiring-people-to-providing-evidence-or-you-will-34056.292"
+  },
+  {
+   "id": "34056.287",
+   "text": "Stupid morons should be attacked.",
+   "addresses": [],
+   "answers": "34056.260",
+   "side": "con",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/stupid-morons-should-be-attacked-34056.287"
+  },
+  {
+   "id": "34056.289",
+   "text": "If you treat people badly enough, they should go away, eventually.",
+   "addresses": [],
+   "answers": "34056.287",
+   "side": "pro",
+   "created": "2020-04-04",
+   "address": "https://www.kialo.com/if-you-treat-people-badly-enough-they-should-34056.289"
+  }
+ ],
+ "left_out": {
+  "archived": 70,
+  "suggestions": 0,
+  "others": 150,
+  "under_others": 72
+ },
+ "fetched": "2026-12-23"
+}

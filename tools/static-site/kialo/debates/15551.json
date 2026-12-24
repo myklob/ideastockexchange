@@ -1,0 +1,112 @@
+{
+ "id": 15551,
+ "title": "There is no such thing as a dumb question",
+ "address": "https://www.kialo.com/there-is-no-such-thing-as-a-dumb-15551",
+ "created": "2018-06-02",
+ "tags": [
+  "Society",
+  "WorkCulture"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "15551.1",
+   "text": "There is no such thing as a dumb question",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/there-is-no-such-thing-as-a-dumb-15551.1"
+  },
+  {
+   "id": "15551.2",
+   "text": "If you don't know something important, you will be found out. It is better to ask a question that someone will call stupid, than to make a big mistake.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "pro",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/if-you-don-t-know-something-important-you-15551.2"
+  },
+  {
+   "id": "15551.3",
+   "text": "If people are busy, they should be able to tell you to come back later.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "pro",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/if-people-are-busy-they-should-be-able-15551.3"
+  },
+  {
+   "id": "15551.4",
+   "text": "If people people are busy, and don't think you need to know the answer they can tell you that they are not going to teach you.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "pro",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/if-people-people-are-busy-and-don-t-15551.4"
+  },
+  {
+   "id": "15551.5",
+   "text": "Asking someone who is busy a question that you could figure out yourself, is a stupid question.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/asking-someone-who-is-busy-a-question-that-15551.5"
+  },
+  {
+   "id": "15551.6",
+   "text": "Asking someone who is busy a question with an answer that you don't need to know in order to perform your job is a stupid question.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/asking-someone-who-is-busy-a-question-with-15551.6"
+  },
+  {
+   "id": "15551.7",
+   "text": "You are paid money because a company thinks you know something, are capable of learning something, or doing something. If you ask too many questions, it will make your employer question if you are really capable of doing those things. And so from a self preservation standpoint, you don't want to appear stupid, or like you don't know things, if you think you can eventually figure them out.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/you-are-paid-money-because-a-company-thinks-15551.7"
+  },
+  {
+   "id": "15551.8",
+   "text": "From a business standpoint the only judge is money. Everyone's time is worth money. Businesses pay you to work. You ask questions when you are no longer are able to make progress. So a business would want you to ask a question if there was no way for you to find the answer yourself. However, only a moron could never find the answer themselves.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/from-a-business-standpoint-the-only-judge-is-15551.8"
+  },
+  {
+   "id": "15551.9",
+   "text": "If you and your co worker make the same amount of money, the question is the process of asking them the question will result in less time devoted to the question. However if your coworker makes twice as much money as you, you should be willing to spend twice as much time trying to figure out the question yourself, instead of spending 1/2 the time bugging them.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/if-you-and-your-co-worker-make-the-15551.9"
+  },
+  {
+   "id": "15551.10",
+   "text": "From a personal standpoint, if you value a relationship with a coworker it depends on if they like answering questions. Also your approach effects the equation. If they like talking, and they are not in the middle of something, asking the question may help your relationship. So a stupid question is one that annoys your coworker, and makes them not want to help you in the future.",
+   "addresses": [],
+   "parent": "15551.1",
+   "side": "con",
+   "created": "2018-06-02",
+   "address": "https://www.kialo.com/from-a-personal-standpoint-if-you-value-a-15551.10"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}
