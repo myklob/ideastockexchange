@@ -153,7 +153,7 @@ CATALOGUE = [
 # The explanation pages of the live wiki (github.com/myklob/ideastockexchange/wiki), by title, in sidebar order.
 WIKI_PAGES = [
     'Home', 'A Tour of the Site', 'Reading a Belief Page', 'Topic Pages', 'Every Ranked List', 'Predictions',
-    'Votes Are Shown, Never Scored', 'Taking Part', 'The Reason Outline', 'What a Post Can Be', 'How Rows Are Fact-Checked',
+    'Games and Gamification', 'Votes Are Shown, Never Scored', 'Taking Part', 'The Reason Outline', 'What a Post Can Be', 'How Rows Are Fact-Checked',
     'Data and Downloads', 'Guarantees and Conformance', 'Pros and Cons on the Same Page', 'One Page per Debate Topic', 'ReasonRank',
     "ReasonRank: Google's PageRank for Arguments", 'Argument Scores from Sub-Argument Scores', 'Truth Score',
     'Quantifying Reason: The Power of Truth Scores', 'Evidence Verification Score (EVS)',

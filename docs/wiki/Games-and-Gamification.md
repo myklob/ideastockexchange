@@ -1,0 +1,194 @@
+# Games and Gamification
+
+A game gives people a reason to come back. It also gives them a reason to cheat, and on a site that scores arguments the cheapest way to cheat is to move the score. So every game here is built like a scoreboard at a ball park: it shows what happened on the field, and nobody wins the game by climbing up and changing the numbers.
+
+This page lists every way the project turns an argument into a game, with each rule as the code has it. They all share one: **scores go out to the games, and no scorer reads any game or market number.**
+
+| Game | What you do | What decides it | Code | Published? |
+|---|---|---|---|---|
+| **War of ideas** | Take a side on a belief and argue for it | How far its Score has moved since the war began | [`wars.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/wars.py), [`site_api.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/site_api.py) | Yes |
+| **Shares** | Buy a claim you think is underrated, or its opposite | Where its truth score goes | [`market.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/market.py) | Yes |
+| **Bet on a prediction** | Say whether it will come true | What happens | `market.py` | Yes |
+| **Bet on a Score** | Say whether a Score will be higher or lower on a set day | The Score written down for that day | `market.py`, [`marks.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/marks.py) | Yes |
+| **Market questions** | Carry a prediction to Kalshi or Polymarket | Those exchanges, by their own rules | [`exchanges.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/exchanges.py) | Yes |
+| **Battlefield of Ideas** | Watch two beliefs on one topic face off | The higher overall power | [`battlefield.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/battlefield.ts) | No |
+| **Idea Arena** | Drive a belief around as a tank | Your aim, and the belief you picked | [`arena-tank.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/arena-tank.ts) | No |
+
+"Published" means it is on the site at [myklob.github.io/ideastockexchange/beliefs](https://myklob.github.io/ideastockexchange/beliefs/index.html). The last two are in the older app, which is not ([[The Unpublished App]]). On 24 December 2026 nobody had started a war or placed a stake: the tables that would hold them, `wars.csv` and `stakes.csv`, are written by the first one and did not exist yet.
+
+## The rule they all share
+
+The wall between the games and the scores is a set of tests, so taking it down breaks the build.
+
+| Game | What the test checks | Test |
+|---|---|---|
+| Wars | No scoring module imports the wars, names their table or names a Player strength. The site built with nine wars and with none has the same truth score, Score, confidence and rank on every page. | [`test_wars.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_wars.py): `test_no_scorer_reads_the_wars_or_the_files_a_game_reads`, `test_no_war_moves_any_number` |
+| Shares and bets | No scoring module imports the market or names its ledger or its record of Scores. No stake moves any score. | [`test_market.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_market.py): `test_no_scorer_reads_the_ledger`, `test_no_stake_moves_any_score` |
+| Kalshi and Polymarket | No scoring module reads a linked market. `exchanges.py` contains nothing that could fetch a price. | [`test_exchanges.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_exchanges.py): `test_no_scorer_reads_the_linked_markets_or_the_questions`, `test_no_linked_market_moves_any_number` |
+| Battlefield and Arena | No scoring module in the app names a game module, and no game file writes a belief, an argument, a piece of evidence or a vote. | [`games-firewall.test.ts`](https://github.com/myklob/ideastockexchange/blob/master/tests/unit/lib/games-firewall.test.ts) |
+
+Two things this does not say. A war is fought by posting reasons, and a reason moves a Score whether or not a war is on; it is the war's own numbers that nothing reads. And in the unpublished app, votes on linkage can set a linkage when nobody has argued it ([[Votes Are Shown, Never Scored]]). Those same votes feed a player's character below. The character is read by no score, but in that app the votes behind it can be.
+
+## Wars of ideas
+
+Pick a belief. Write down its Score today. Two sides start level, and from then on the only weapon is a better argument.
+
+- **What it is over.** One belief or claim page. The link is among that page's numbers.
+- **The start.** Both sides get a **Player strength** of 1,000 (`BASE`), whatever the Score is that day. A belief that was already well argued gives no head start.
+- **The rule.** The side for the belief gains 100 (`PER_POINT`) for each point the Score rises and loses 100 for each point it falls. The side against gets the opposite. Neither goes below 0 (`FLOOR`).
+- **Rounding.** Scores are compared at the two decimals a page shows, so a strength is always a whole number. A move nobody can see on the page is no move.
+- **The end.** A war may have a last day. Once that day is over, a daily job writes down the Score the page had, and the war reads that number from then on. A war with no last day keeps running.
+- **Limits.** One account can start three wars a day (`A_DAY`). A second war over the same page, started the same day with the same last day, is the first one. Editing the form does not move the starting line.
+
+A war that starts at a Score of 4.16:
+
+| Score now | Change | For | Against |
+|---|---|---|---|
+| 4.16 | 0.00 | 1,000 | 1,000 |
+| 4.49 (about one new reason for it) | +0.33 | 1,033 | 967 |
+| 3.36 (about one new finding against it) | −0.80 | 920 | 1,080 |
+
+The 1,000 and the 100 are a judgment about what makes a good game. `wars.py` gives the measurement behind them: on the site's tables in December 2026, one reason moved a belief's Score by about 0.25 to 0.33, and one finding by about 0.8.
+
+### Building a game on it
+
+The site has no server, so its API is a set of files rewritten at every build, which a game on any website can read. A game can fetch a war once a day and set its player's strength from it.
+
+| File under `api/v1/` | What it holds |
+|---|---|
+| [`index.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/index.json) | Every address, the strength rule with its numbers, and the form that starts a war |
+| [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score, for a game that keeps its own starting line |
+| [`wars.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/wars.json) | Every war with its numbers, running wars first |
+| `wars/<number>.json` | One war |
+
+`site_api.py` calls v1 a promise: no address or field is removed, renamed or given a new meaning. A field may be added. A change that would break a program goes under `api/v2/`. Every field is described on the [API page](https://myklob.github.io/ideastockexchange/beliefs/api.html).
+
+## Play money: shares and bets
+
+Every GitHub account starts with 10,000 play dollars (`START`), and the smallest stake is 1 (`MIN_STAKE`). It is not real money and none of it can be withdrawn. A stake can be corrected on the day it is made. After that it stands, or a player could reprice shares at a later day's price, or pull a bet out once it was clear who was winning.
+
+### Shares
+
+On most exchanges a rich fool can push a price up. Here the price is the truth score, so a billion play dollars on a false claim moves it by nothing.
+
+- A share **for** a belief or claim costs its truth score. At 0.62, it costs 0.62.
+- A share **against** costs the rest of the dollar, here 0.38.
+- A holding is worth its shares times today's price, and any part of it can be sold back at that price.
+- One of each always costs one play dollar and is always worth one, so holding both gains nothing.
+
+The only way to gain is for the truth score to move your way, and a truth score waits for evidence. That makes a share the one game here that pays you for arguing well about something you have money on.
+
+### Bets on a prediction
+
+A bet goes on a dated prediction that has not been settled. All the money on it is one pool, the way a racetrack runs one. When an outcome is recorded on the prediction's page, the whole pool goes to the side that was right, in proportion to what each person put in. If nobody backed that side, every stake is returned.
+
+For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann is paid 400. How an outcome gets recorded is on [[Predictions]].
+
+### Bets on a Score
+
+- **The question.** Will this page's Score be higher or lower than it was when the pool opened?
+- **The pool.** Every bet placed on one page in one month is one pool. Its first bet fixes the Score to beat, at two decimals.
+- **The day.** It settles on the last day of the month after. A bet placed on 24 December 2026 settles on 31 January 2027.
+- **The record.** Once the day is over, `marks.py` writes the Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
+- **The payout.** The money on the wrong side is shared among the accounts on the right side, in proportion to their stakes.
+- **Refunds.** Every stake is returned if the Score shows the same number, if the page is gone, or if nobody who can be paid was right.
+
+**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back with no winnings, and loses a losing one. A bet from an account that has already posted since the pool opened is refused.
+
+For example, Ann and Cat each put 100 on higher, and Bob puts 300 on lower. The Score goes from 1.50 to 1.75, but Cat posted a reason after the pool opened. Ann is paid 400, Cat gets her 100 back, and Bob loses his 300. The rule has one known gap: it cannot tell when two accounts act together.
+
+A bet and a war treat posting in opposite ways, on purpose. In a war, posting is how you fight. In a bet, it is how you would cheat.
+
+## Kalshi and Polymarket
+
+Neither exchange lets another site open a market. Both take suggestions from anyone and decide for themselves what to list (their help pages, read 22 December 2026 and linked from the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#exchanges)). So the site hands over questions.
+
+- **Which predictions.** One that has a date, has not come due, has no outcome recorded, and says how it will be checked. Without a way of checking, there is nothing to settle it by, so it is left out.
+- **What is handed over.** Its page gets a part headed Market Question: the title, the case for it, the settlement source and the close date. Each is read from the tables and none is written for the page. All of them are in [`market_questions.csv`](https://myklob.github.io/ideastockexchange/beliefs/data/market_questions.csv).
+- **Kalshi** takes a suggestion from a signed-in account, so the page gives text to paste and a link to Kalshi's instructions.
+- **Polymarket** takes one on X, so the page gives a post that tags it.
+- **A market that already asks the question** can be linked to the page with a form. The link goes through a pull request, so somebody reads the market first. The address has to be https and on that exchange's own site, or the build stops.
+- **What comes back.** Nothing. No price, volume or outcome on an exchange is fetched, shown or read by any score.
+
+### Why a Score is not offered there
+
+The site takes play-money bets on a Score, so why not let people bet real money on one? Because anyone can move a Score by posting. The site's own pools can refuse to pay a player who posted. Kalshi and Polymarket would have no way to know. In the words of `exchanges.py`, "real money on the number would pay people to post junk."
+
+A prediction does not have that problem. Nobody can make a hurricane arrive by posting about it.
+
+This is the project's judgment about what would happen. Neither exchange has said it.
+
+## The Battlefield of Ideas (not published)
+
+`/battlefield` in the older app turns each belief into a fighter. On each topic, the belief with the highest net score meets the one with the lowest. The higher **overall power** wins the round, and a tie goes to the higher-scored belief.
+
+| Stat | Rule in `battlefield.ts` (each held between 0 and 100) | In overall power? |
+|---|---|---|
+| **HP** | stability score × 100 | Yes |
+| **Strength** | (net score + 100) ÷ 2 | Yes |
+| **Attack** | 10 + 50 × **Verification score** + 8 × log2(arguments + 1) + 0.5 × pieces of evidence | Yes |
+| **Defense** | 10 + 6 × supporting laws + 2 × reasons to agree + 3 × supporting broader beliefs + 5 × people who changed a vote; × 1.2 if the net score is above zero with three or more reasons to disagree | Yes |
+| **AoE** | 12 × beliefs that depend on it | Yes |
+| **Speed** | 10 + 8 × log2(content + 1) + 6 × log2(voters + 1) + 3 × voters in the last day, counting at most ten | **No** |
+
+Overall power is the mean of the five marked Yes (`POWER_STATS`). Content is the belief's arguments, evidence, media works and criteria added together. The Verification score is the evidence half of the belief's truth score: the share of its weighed evidence that supports it. It reads 0.5 when no evidence is filed, and a falsified study counts for nothing.
+
+### Why Speed and boldness were taken out
+
+Until December 2026, Speed was a sixth part of overall power, and Attack was built on claim strength, which is how much a belief asserts. "This policy must be abolished" hit harder than "this policy has problems" because it was worded harder. That rewarded a crowd and a loud voice, the two things this project exists to discount.
+
+Here are two beliefs with the same net score, eight arguments and five pieces of evidence each. The loud one is worded as strongly as possible and has 200 voters, but most of its evidence points the other way (verification 0.30). The quiet one is worded modestly and has no voters, and its evidence checks out (0.90).
+
+| | Loud | Quiet | Winner |
+|---|---|---|---|
+| Overall power, old rule | 57.3 | 40.7 | Loud |
+| Overall power, new rule | 41.7 | 47.7 | Quiet |
+
+**One way a crowd still helps.** Defense gains 5 for each person who voted on one of a belief's reasons and later changed that vote. The idea is that a belief people have reconsidered has been tested. But the rule counts a change in either direction, and enough of them outweigh the evidence: twenty such people would lift the loud belief to 57.4, and it would win again.
+
+### Players
+
+A person gets a character too, from their votes on linkage and their trades in the app.
+
+| Stat | Rule (each held between 0 and 100) |
+|---|---|
+| **Prowess** | 10 + 50 × average linkage vote + 0.4 × votes |
+| **Research** | 10 + 2 × different arguments voted on + 4 × log2(votes + 1) |
+| **Persuasion** | 10 + trading gains ÷ 100 + 30 × return, when positive + 0.3 × trades |
+| **Wisdom** | 10 + 50 × how evenly the votes split between agree and disagree + 4 × votes changed |
+
+Experience is 50 a vote, 25 a trade, 75 a changed vote and a tenth of trading gains. Changing your mind earns more than casting the vote did.
+
+## The Idea Arena (not published)
+
+In `/arena` you pick a belief and drive it as a tank against the others. `arena-tank.ts` turns the belief into eight stats.
+
+| Stat | Rule |
+|---|---|
+| **Max Health** | 60 + 100 × stability + 2 × reasons to agree, counting at most 30 |
+| **Health Regen** | 0.2 + 0.4 × supporting broader beliefs + 0.2 × supporting laws |
+| **Body Damage** | 6 + 22 × claim strength |
+| **Bullet Damage** | 5 + 15 × claim strength + 5 × log2(pieces of evidence + 1) |
+| **Bullet Penetration** | 1 + 0.5 × supporting laws + 0.3 × media works, at most 5 |
+| **Bullet Speed** | 320 + 200 × specificity + 150 × claim strength |
+| **Reload** (seconds) | 0.40 − 0.04 × log2(arguments + evidence + 1), never below 0.10 |
+| **Movement Speed** | 160 + 120 × (1 − claim strength) + 0.4 × net score, when positive |
+
+Defeating a belief earns 1 plus its level in experience. The first level costs 5, and each one after costs half as much again. Every level buys one upgrade, up to seven per stat. Your best run and career total are kept in your own browser.
+
+The Arena still reads claim strength, so a bold belief hits harder there. It pays for that by moving slower. The Arena is a game of aim and decides nothing about which belief is better.
+
+`/arena/spectate` has no player: beliefs fight on their Battlefield stats until one is left. There, Speed still sets how fast a belief moves and reloads, so a popular belief keeps an edge in that show, though not in a Battlefield round.
+
+## Also in the repository
+
+- **Monthly contracts in the app**: play-money markets on where a belief's score will land at the end of the month, described on [[The Unpublished App]]. The published site does not use them.
+- **The Android app** shows the published site's own market and its real accounts, and keeps no ledger ([`android/README.md`](https://github.com/myklob/ideastockexchange/blob/master/android/README.md)).
+- **The iPhone app** has a separate $10,000 game stored on the phone. Nine of the ten names on its leaderboard are made up ([`ios/README.md`](https://github.com/myklob/ideastockexchange/blob/master/ios/README.md)).
+
+## Read next
+
+- [[Votes Are Shown, Never Scored]]: the same wall, for popularity.
+- [[Predictions]]: how something people bet on gets settled.
+- [[Taking Part]]: the forms that start a war, place a stake or link a market.
+- [Play money on the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#market): the same rules, with the site's current numbers.
