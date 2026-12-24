@@ -12,13 +12,22 @@ where somebody else edited last; pass the ids of any others.
     python3 kialo/fetch.py ACCOUNT --find            list the account's debates the search shows
     python3 kialo/fetch.py ACCOUNT ID [ID ...]       fetch those debates
     python3 kialo/fetch.py ACCOUNT --find --fetch    both
+    python3 kialo/fetch.py ACCOUNT ID --raw DIR      also keep what Kialo sent, whole, as DIR/<id>.json
+    python3 kialo/fetch.py ACCOUNT --reread DIR      write debates/ again from the files in DIR, fetching nothing
 
 One request a second, a plain browser name, and nothing about this site or its owner in any request. A debate that
 needs a sign-in is reported and skipped.
+
+What Kialo sends holds every participant's words. The account's replies to other people are brought in under a
+restatement of each claim they answer, and whoever writes the restatement has to read the claim, so --raw keeps the
+whole reply for that. DIR must be outside this repository: a folder inside it is refused, because those words are
+other people's and are never committed.
 """
 import datetime, json, os, subprocess, sys, time, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.realpath(os.path.join(HERE, '..', '..', '..'))
+DEBATES = os.path.join(HERE, 'debates')
 sys.path.insert(0, HERE)
 import read as KR
 
@@ -50,36 +59,82 @@ def find(account, words=WORDS):
     return found
 
 
-def fetch(account, ident, today):
-    raw = {'discussion': get(f'discussions/{ident}'), 'graph': get(f'discussiongraph?discussionId={ident}'),
-           'participants': get(f'discussions/{ident}/participants')}
-    if 'discussion' not in raw['discussion'] or 'claims' not in raw['graph']: return None
-    d = KR.from_graph(raw['discussion'], raw['graph'], raw['participants'], account)
+def outside(folder):
+    """The folder as a full path, or None when it is inside this repository, where other people's words do not go."""
+    full = os.path.realpath(folder)
+    return None if (full + os.sep).startswith(REPO + os.sep) else full
+
+
+def read_raw(account, raw, today):
+    if 'discussion' not in raw.get('discussion', {}) or 'claims' not in raw.get('graph', {}): return None
+    d = KR.from_graph(raw['discussion'], raw['graph'], raw.get('participants'), account)
     d['fetched'] = today
     return d
 
 
+def fetch(account, ident, today, keep=None):
+    raw = {'discussion': get(f'discussions/{ident}'), 'graph': get(f'discussiongraph?discussionId={ident}'),
+           'participants': get(f'discussions/{ident}/participants')}
+    d = read_raw(account, raw, today)
+    if d is not None and keep:
+        os.makedirs(keep, exist_ok=True)
+        with open(os.path.join(keep, f'{ident}.json'), 'w', encoding='utf-8') as fh: json.dump(raw, fh)
+    return d
+
+
+def fetched(ident, folder=None):
+    """The day the debate's file says it was fetched, so that reading a kept copy again does not move it."""
+    try:
+        with open(os.path.join(folder or DEBATES, f'{ident}.json'), encoding='utf-8') as fh:
+            return json.load(fh).get('fetched', '')
+    except (OSError, ValueError): return ''
+
+
 def write(d, folder=None):
-    folder = folder or os.path.join(HERE, 'debates')
+    folder = folder or DEBATES
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, f'{d["id"]}.json'), 'w', encoding='utf-8') as fh:
         json.dump(d, fh, indent=1, ensure_ascii=False)
         fh.write('\n')
 
 
-if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+def said(d):
+    return (f'{d["id"]} {len(d["claims"])} claims kept, {len(d["under_others"])} answer somebody else under '
+            f'{len(d.get("others", []))} claims of theirs, {d["left_out"]["others"]} other people\'s left out')
+
+
+def main(argv):
+    def opt(name):
+        return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else None
+    keep, again = opt('--raw'), opt('--reread')
+    args = [a for a in argv if not a.startswith('--') and a not in (keep, again)]
     if not args: sys.exit(__doc__)
     account, ids = args[0], args[1:]
     today = datetime.date.today().isoformat()
-    if '--find' in sys.argv:
+    for folder in (keep, again):
+        if folder and not outside(folder): sys.exit(f'{folder} is inside the repository; what Kialo sends holds other people\'s words and is kept outside it')
+    if again:
+        for f in sorted(os.listdir(again), key=lambda n: (len(n), n)):
+            if not f.endswith('.json') or (ids and f[:-5] not in ids): continue
+            with open(os.path.join(again, f), encoding='utf-8') as fh: raw = json.load(fh)
+            d = read_raw(account, raw, fetched(f[:-5]) or today)
+            if d is None or not (d['claims'] or d['under_others']):
+                print(f[:-5], 'holds nothing of the account\'s; no file written')
+                continue
+            write(d)
+            print(said(d))
+        return
+    if '--find' in argv:
         found = find(account)
         for i, title in sorted(found.items()): print(i, title)
-        if '--fetch' in sys.argv: ids += [str(i) for i in found]
+        if '--fetch' in argv: ids += [str(i) for i in found]
     for ident in ids:
-        d = fetch(account, ident, today)
+        d = fetch(account, ident, today, keep and outside(keep))
         if d is None:
             print(ident, 'did not open without a sign-in; skipped')
             continue
         write(d)
-        print(ident, len(d['claims']), 'claims kept,', len(d['under_others']), 'answer somebody else,', d['left_out']['others'], "other people's left out")
+        print(said(d))
+
+
+if __name__ == '__main__': main(sys.argv[1:])

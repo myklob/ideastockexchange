@@ -1,7 +1,7 @@
 {
  "id": 31810,
- "title": "What Is the Future of Democracy?",
- "address": "https://www.kialo.com/what-is-the-future-of-democracy-31810",
+ "title": "",
+ "address": "https://www.kialo.com/debate-31810",
  "created": "2019-11-06",
  "tags": [
   "Democracy",
@@ -56,10 +56,12 @@
  ],
  "also": [],
  "under_others": [],
+ "others": [],
  "left_out": {
   "archived": 58,
   "suggestions": 0,
   "others": 197,
+  "under_other_thesis": 0,
   "under_others": 0
  },
  "fetched": "2026-12-23"

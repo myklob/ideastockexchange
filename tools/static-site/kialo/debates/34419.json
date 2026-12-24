@@ -1180,10 +1180,146 @@
    "address": "https://www.kialo.com/it-is-a-nirvana-fallacy-to-reject-a-34419.70"
   }
  ],
+ "others": [
+  {
+   "id": "34419.60",
+   "parent": "34419.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.60",
+   "mark": "2e0aecb8dcb2476d"
+  },
+  {
+   "id": "34419.374",
+   "parent": "34419.378",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.374",
+   "mark": "90c75589d2a80b45"
+  },
+  {
+   "id": "34419.370",
+   "parent": "34419.382",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.370",
+   "mark": "a8b71360d7a3213b"
+  },
+  {
+   "id": "34419.376",
+   "parent": "34419.370",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.376",
+   "mark": "652c6a9fc4ae46c5"
+  },
+  {
+   "id": "34419.310",
+   "parent": "34419.370",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.310",
+   "mark": "0aec66b00490bd5d"
+  },
+  {
+   "id": "34419.334",
+   "parent": "34419.370",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.334",
+   "mark": "a74719a3185345f1"
+  },
+  {
+   "id": "34419.281",
+   "parent": "34419.370",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.281",
+   "mark": "ffadf441f43be548"
+  },
+  {
+   "id": "34419.350",
+   "parent": "34419.379",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.350",
+   "mark": "ca320628f79da852"
+  },
+  {
+   "id": "34419.299",
+   "parent": "34419.269",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.299",
+   "mark": "f74bfa17fe9e578d"
+  },
+  {
+   "id": "34419.368",
+   "parent": "34419.340",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.368",
+   "mark": "007bed337c3b07b3"
+  },
+  {
+   "id": "34419.312",
+   "parent": "34419.316",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.312",
+   "mark": "47e360b3aa0a0972"
+  },
+  {
+   "id": "34419.308",
+   "parent": "34419.375",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.308",
+   "mark": "66b3909f745ddf01"
+  },
+  {
+   "id": "34419.329",
+   "parent": "34419.384",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.329",
+   "mark": "712839391bf1d542"
+  },
+  {
+   "id": "34419.263",
+   "parent": "34419.313",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.263",
+   "mark": "431bd99f6b1d15cd"
+  },
+  {
+   "id": "34419.383",
+   "parent": "34419.289",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.383",
+   "mark": "a9b969f3a51cb245"
+  },
+  {
+   "id": "34419.359",
+   "parent": "34419.339",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.359",
+   "mark": "239a453c310e08b3"
+  },
+  {
+   "id": "34419.390",
+   "parent": "34419.393",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.390",
+   "mark": "13c9f7b04da9d920"
+  },
+  {
+   "id": "34419.260",
+   "parent": "34419.282",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.260",
+   "mark": "f9012428f6d22a9b"
+  },
+  {
+   "id": "34419.58",
+   "parent": "34419.44",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-provide-each-pro-con-argument-with-34419.58",
+   "mark": "c6aafcffab3c8d55"
+  }
+ ],
  "left_out": {
   "archived": 21,
   "suggestions": 0,
-  "others": 53,
+  "others": 51,
+  "under_other_thesis": 0,
   "under_others": 107
  },
  "fetched": "2026-12-23"
