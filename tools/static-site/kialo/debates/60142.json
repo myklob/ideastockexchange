@@ -1,0 +1,95 @@
+{
+ "id": 60142,
+ "title": "Should we require politicians to publicly rank the top 10 pro/con arguments for each of their votes?",
+ "address": "https://www.kialo.com/should-we-require-politicians-to-publicly-rank-the-60142",
+ "created": "2022-10-22",
+ "tags": [
+  "Politics",
+  "Reform",
+  "PoliticalReform"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "60142.3",
+   "text": "Politicians should be expected to clearly articulate and rank the top 10 pros and cons influencing each of their voting decisions. This transparency demonstrates their interaction with the issue at hand, free from partisan bias, and how the available evidence has influenced their decisions. This practice could be encouraged by establishing a political party that endorses candidates committed to such an approach.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/politicians-should-be-expected-to-clearly-articulate-and-60142.3"
+  },
+  {
+   "id": "60142.5",
+   "text": "Evidence-Based Decisions: \"The conclusions we reach should be grounded in and guided by the evidence available.\" Linkage Score: 92% (directly supports the main belief) Evidence Strength Score: 90% (fundamental principle of evidence-based decision making)",
+   "addresses": [],
+   "parent": "60142.3",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/evidence-based-decisions-the-conclusions-we-reach-should-60142.5"
+  },
+  {
+   "id": "60142.7",
+   "text": "Methodology Transparency: \"The logic behind this is similar to why teachers ask students to 'show their work' in mathematics. It's not enough to arrive at the 'correct' answer; students must demonstrate their understanding of the problem-solving process. Teachers can then confirm that the correct methodology has been used, rather than unreliable shortcuts or simple regurgitation of the correct answer. The same principles should apply to politicians.\" Linkage: 90% Evidence Strength Score: 85%",
+   "addresses": [],
+   "parent": "60142.3",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/methodology-transparency-the-logic-behind-this-is-similar-60142.7"
+  },
+  {
+   "id": "60142.9",
+   "text": "Reducing Information Bubbles: \"Requiring politicians to read the top opposing arguments would significantly damage the echo chambers and information bubbles that prevent them from seeing opposing evidence.\" Linkage Score: 78% (relevant, with emphasis on information accessibility) Evidence Strength Score: 70% (needs more empirical evidence to support the claim)",
+   "addresses": [],
+   "parent": "60142.3",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/reducing-information-bubbles-requiring-politicians-to-read-the-60142.9"
+  },
+  {
+   "id": "60142.15",
+   "text": "We usually make decisions in information bubbles, only listening to people who agree with us.",
+   "addresses": [],
+   "parent": "60142.9",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/we-usually-make-decisions-in-information-bubbles-only-60142.15"
+  },
+  {
+   "id": "60142.11",
+   "text": "Promoting Balanced Perspectives: \"Requiring politicians to weigh up opposing evidence allows them to feel the heft and significance of contrasting views.\" Linkage Score: 80% (directly relevant to belief) Evidence Strength Score: 75% (supported by examples of political decision-making processes)",
+   "addresses": [],
+   "parent": "60142.3",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/promoting-balanced-perspectives-requiring-politicians-to-weigh-up-60142.11"
+  },
+  {
+   "id": "60142.13",
+   "text": "The process of \"giving the devil his due\" takes you out of propaganda, \"our side is great,\" and \"their side is evil\" mode. Ranking the other side's arguments will force our politicians to briefly enact the role of lady justice. She blinds her bias with a handkerchief covering her eyes. She uses a scale to weigh the supporting and opposing evidence. Unfortunately, we usually make informal subconscious decisions unrelated to the supporting or opposing evidence.",
+   "addresses": [],
+   "parent": "60142.11",
+   "side": "pro",
+   "created": "2022-10-22",
+   "address": "https://www.kialo.com/the-process-of-giving-the-devil-his-due-60142.13"
+  },
+  {
+   "id": "60142.17",
+   "text": "Dismantling Echo Chambers: This method could help dismantle the echo chambers and information bubbles that often prevent politicians from considering differing perspectives [Linkage Score: 85% (high relevance to the belief) Evidence Strength Score: 80% (well-supported by examples of current political echo chambers)]",
+   "addresses": [],
+   "parent": "60142.3",
+   "side": "pro",
+   "created": "2023-06-13",
+   "address": "https://www.kialo.com/dismantling-echo-chambers-this-method-could-help-dismantle-60142.17"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

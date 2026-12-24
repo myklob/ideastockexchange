@@ -1,0 +1,348 @@
+{
+ "id": 15602,
+ "title": "Rich countries should relax their immigration laws",
+ "address": "https://www.kialo.com/rich-countries-should-relax-their-immigration-laws-15602",
+ "created": "2018-06-03",
+ "tags": [
+  "Immigration"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "15602.1",
+   "text": "Rich countries could relax their immigration laws but decrease their charity.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/rich-countries-could-relax-their-immigration-laws-but-15602.1"
+  },
+  {
+   "id": "15602.6",
+   "text": "Minimize human suffering: We should do things that help the most number of people. It will help the most number of people if rich countries relax their immigration laws.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/minimize-human-suffering-we-should-do-things-that-15602.6"
+  },
+  {
+   "id": "15602.2",
+   "text": "Rich countries should help poor countries.",
+   "addresses": [],
+   "parent": "15602.6",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/rich-countries-should-help-poor-countries-15602.2"
+  },
+  {
+   "id": "15602.34",
+   "text": "The devil is in the details. Does the help create dependence? Does the help compete with home grown entrepreneur? Does the help go to the politically well connected in the poor country? Does it prop up failing institutions or ways of life that should be replaced? Every country is a conversation and a competition between different ideas. Some ideas and ways of life should play out in the home country, instead of being given new birth in the rich country.",
+   "addresses": [],
+   "parent": "15602.2",
+   "side": "con",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/the-devil-is-in-the-details-does-the-15602.34"
+  },
+  {
+   "id": "15602.3",
+   "text": "It helps poor countries to let people leave that country, and go to richer countries.",
+   "addresses": [],
+   "parent": "15602.6",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/it-helps-poor-countries-to-let-people-leave-15602.3"
+  },
+  {
+   "id": "15602.24",
+   "text": "The devil is in the details. Immigration is good for a society, until it isn't. Many factors would affect if a rich country should relax it's immigration laws. The type of immigrant, the situations of the host country, if immigration is orderly and legal, all alter equation.",
+   "addresses": [],
+   "parent": "15602.3",
+   "side": "con",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/the-devil-is-in-the-details-immigration-is-15602.24"
+  },
+  {
+   "id": "15602.32",
+   "text": "Different cultures have different integration rates. Different cultures vary how much they want to: adopt the good norms, or values, learn the history, language, and culture of the host nation.",
+   "addresses": [],
+   "parent": "15602.24",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/different-cultures-have-different-integration-rates-different-cultures-15602.32"
+  },
+  {
+   "id": "15602.33",
+   "text": "Immigration can be good or bad for rich countries or poor countries. Illegal immigration threatens the rule of law, and builds resentment.",
+   "addresses": [],
+   "parent": "15602.24",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/immigration-can-be-good-or-bad-for-rich-15602.33"
+  },
+  {
+   "id": "15602.80",
+   "text": "Practicality and Political reality: It may be the best that we can do politically to tie charitable deductions to immigration increases.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/practicality-and-political-reality-it-may-be-the-15602.80"
+  },
+  {
+   "id": "15602.40",
+   "text": "We should make immigration a net positive, for both the Host Country and the Immigrant, instead of charity.",
+   "addresses": [],
+   "parent": "15602.80",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/we-should-make-immigration-a-net-positive-for-15602.40"
+  },
+  {
+   "id": "15602.76",
+   "text": "If we address the concerns of those who currently oppose immigration, instead of just calling them racist, we can help immigrants and the host nations.",
+   "addresses": [],
+   "parent": "15602.40",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/if-we-address-the-concerns-of-those-who-15602.76"
+  },
+  {
+   "id": "15602.78",
+   "text": "If a rich country is good at teaching and sharing the values, ideas, and culture that made it rich, and the immigrants are willing to be open to new ideas and leave the ideas that caused their country to be backward and poor, then immigration can be good for both sides.",
+   "addresses": [],
+   "parent": "15602.40",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/if-a-rich-country-is-good-at-teaching-15602.78"
+  },
+  {
+   "id": "15602.82",
+   "text": "Culture and Diversity: To have diverse communities/countries can enrich countries' cultures.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/culture-and-diversity-to-have-diverse-communities-countries-15602.82"
+  },
+  {
+   "id": "15602.84",
+   "text": "Immigration can be beneficial for countries' economies creating a more competitive workforce.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/immigration-can-be-beneficial-for-countries-economies-creating-15602.84"
+  },
+  {
+   "id": "15602.86",
+   "text": "When unemployment is low, allowing more immigration would allow lower-cost daycares and home cleaning, and other benefits to middle-class citizens. It would also drastically increase the amount of money the immigrants can make.",
+   "addresses": [],
+   "parent": "15602.84",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/when-unemployment-is-low-allowing-more-immigration-would-15602.86"
+  },
+  {
+   "id": "15602.10",
+   "text": "We should help poor countries fix their problems, instead of just taking all their citizens.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "con",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-should-help-poor-countries-fix-their-problems-15602.10"
+  },
+  {
+   "id": "15602.9",
+   "text": "Poor people should stay in their own country, and fix their problems, instead of going to rich countries.",
+   "addresses": [],
+   "parent": "15602.10",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/poor-people-should-stay-in-their-own-country-15602.9"
+  },
+  {
+   "id": "15602.11",
+   "text": "If all the poor people were allowed to leave poor countries, they would make all the rich countries poor.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "con",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/if-all-the-poor-people-were-allowed-to-15602.11"
+  },
+  {
+   "id": "15602.12",
+   "text": "Allowing poor countries to unload all their criminals or uneducated peasants on rich countries is unfair.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "con",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/allowing-poor-countries-to-unload-all-their-criminals-15602.12"
+  },
+  {
+   "id": "15602.38",
+   "text": "Sometimes the rich countries are doing truly important things like standing up to dictators, nuclear armed cults (North Korea), standing up for freedom of speech, freedom of religion, gay rights, and western philosophy and values, against truly evil countries, and they shouldn't have to be distracted with taking care of citizens from countries that have every ability to care for themselves, but want to take advantage of professional do-gooders.",
+   "addresses": [],
+   "parent": "15602.12",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/sometimes-the-rich-countries-are-doing-truly-important-15602.38"
+  },
+  {
+   "id": "15602.39",
+   "text": "Often times, if poor countries had better policies, they wouldn't be poor.",
+   "addresses": [],
+   "parent": "15602.12",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/often-times-if-poor-countries-had-better-policies-15602.39"
+  },
+  {
+   "id": "15602.13",
+   "text": "We should do things that respect national boundaries.",
+   "addresses": [],
+   "parent": "15602.1",
+   "side": "con",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-should-do-things-that-respect-national-boundaries-15602.13"
+  },
+  {
+   "id": "15602.35",
+   "text": "Countries are a group of people that have agreed to live with each other toward a common goal. Idealist say that our monkey brains should be able to work together with anyone, but politics is application of reality, and people need countries and they need agreed open standards and norms in order to work together. Bad things happen when countrymen hate each other, don't understand or appreciate each other. There is idealism and reality. Better to go with reality, and accept some limitation.",
+   "addresses": [],
+   "parent": "15602.13",
+   "side": "pro",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/countries-are-a-group-of-people-that-have-15602.35"
+  },
+  {
+   "id": "15602.15",
+   "text": "Borders are important.",
+   "addresses": [],
+   "parent": "15602.13",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/borders-are-important-15602.15"
+  },
+  {
+   "id": "15602.17",
+   "text": "Mexico has boarders, and doesn't let anyone walk into their country.",
+   "addresses": [],
+   "parent": "15602.15",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/mexico-has-boarders-and-doesn-t-let-anyone-15602.17"
+  },
+  {
+   "id": "15602.18",
+   "text": "Allowing millions of people into a nation without any paper work poses a very real security issue",
+   "addresses": [],
+   "parent": "15602.15",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/allowing-millions-of-people-into-a-nation-without-15602.18"
+  },
+  {
+   "id": "15602.19",
+   "text": "People from Russia, China, North Korea, Saudi Arabia, and Iran can all just get 1 way flights to Mexico, and walk into the USA.",
+   "addresses": [],
+   "parent": "15602.18",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/people-from-russia-china-north-korea-saudi-arabia-15602.19"
+  },
+  {
+   "id": "15602.14",
+   "text": "Countries are important.",
+   "addresses": [],
+   "parent": "15602.13",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/countries-are-important-15602.14"
+  }
+ ],
+ "also": [
+  {
+   "id": "15602.24",
+   "parent": "15602.6",
+   "side": "con"
+  },
+  {
+   "id": "15602.35",
+   "parent": "15602.14",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "15602.8",
+   "text": "People should be able to vote with their feet. If a country is acting stupid or smart, people should be able to easily leave or enter it.",
+   "addresses": [],
+   "answers": "15602.22",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/people-should-be-able-to-vote-with-their-15602.8"
+  },
+  {
+   "id": "15602.16",
+   "text": "Within the boarders of a country, people should be able to vote with their feet. States all pay taxes to the federal government, and in theory, are working towards the same goal.",
+   "addresses": [],
+   "answers": "15602.8",
+   "side": "con",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/within-the-boarders-of-a-country-people-should-15602.16"
+  },
+  {
+   "id": "15602.25",
+   "text": "People should be able to vote with their feet up to a point.",
+   "addresses": [],
+   "answers": "15602.8",
+   "side": "con",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/people-should-be-able-to-vote-with-their-15602.25"
+  },
+  {
+   "id": "15602.7",
+   "text": "Freedom is good, including freedom of movement. It will help the cause of freedom if rich countries relax their immigration laws.",
+   "addresses": [],
+   "answers": "15602.22",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/freedom-is-good-including-freedom-of-movement-it-15602.7"
+  },
+  {
+   "id": "15602.5",
+   "text": "Libertarian principles say that people should be able to do what they want. If someone wants to leave a poor country and go to a rich country, they should be able to",
+   "addresses": [],
+   "answers": "15602.22",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/libertarian-principles-say-that-people-should-be-able-15602.5"
+  },
+  {
+   "id": "15602.4",
+   "text": "Some poor countries don't have enough natural resources to support their population.",
+   "addresses": [],
+   "answers": "15602.22",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/some-poor-countries-don-t-have-enough-natural-15602.4"
+  },
+  {
+   "id": "15602.23",
+   "text": "Our monkey brains need something to unify us to make us come together. Just wishing we didn't, and being idealistic isn't a good policy. Having countries is a way to invest in people and ideas and see which ones work. There is a set of principals the led to the foundation of each country. Each country has ideas about collectivism vs individual responsibility, freedom of the press, freedom of religion. A country negotiates norms. Norms are needed.",
+   "addresses": [],
+   "answers": "15602.22",
+   "side": "con",
+   "created": "2019-03-16",
+   "address": "https://www.kialo.com/our-monkey-brains-need-something-to-unify-us-15602.23"
+  }
+ ],
+ "left_out": {
+  "archived": 10,
+  "suggestions": 0,
+  "others": 3,
+  "under_others": 7
+ },
+ "fetched": "2026-12-23"
+}

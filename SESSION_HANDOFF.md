@@ -3,6 +3,181 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-23: a page for builders of other argument tools, and two files they can read (branch `claude/awesome-feynman-krt9a9`)
+
+The owner forwarded a note from Joel Keyser of the Collaborative Reasoning Tech community and asked for the site to explain
+the overlap to people like him and for the weak parts to be strengthened so the site works with that community's tools.
+
+- `builders.html` (`builders.py`, `test_builders.py`): that community's questions answered in its own table's order, its
+  terms beside this site's names, and every file a program can read. Facts and links only; "better than Kialo" is left to
+  the foundations beliefs.
+- `p/<key>.json` now has `entries` and `listed_on`, by page key, with the figures on each line.
+- `aif/<key>.json` (`aif.py`, `test_aif.py`): each belief's tree as an AIF map. A file of this shape was opened in OVA.
+- Corrected: four sentences about wording and a reason's weight now say which number they mean; the guide no longer
+  describes a box under a belief's heading; the README describes the Score and the play-money market.
+- Two questions added to `about.html` (what happens to a post; where a builder starts).
+- Not done, and on the task list: the Kialo import (tooling in `kialo/`, nothing filed: the editing run was cut off by a
+  usage limit), a form for linking the same claim on another site, the overlap argued as foundations
+  beliefs, an Argdown file per belief, and the project's line in the community's table (the owner's to add).
+- Research that fed this is not in the repository: the community's table and terms, the AIF and Argdown formats (read from
+  AIFdb's and OVA's source), and a newcomer's read of the site. What it found that is still open: lists and topic pages
+  rank by the older belief score while a page leads with its Score (already a task), and the front page at the top of
+  the repository still shows mock-up scores (already a task).
+- Two of the three Kialo debates the README links (65470 and 65463) now ask for a Kialo login.
+- Added on 2026-12-24: a page can name the same claim on another argument site (`elsewhere.py`, `test_elsewhere.py`;
+  Brought in from, Also argued on). The table is absent until the Kialo import writes its first row, so no page shows
+  it yet. A form for a reader to add such a link is a task line.
+- Added on 2026-12-24, after the owner sent that community's interests sheet ("Should we have a tool like this for
+  organizing interests for those who contribute to our page? Should we organize our efforts along these lines?") and three
+  introductions from its channel: the builders page ends with that community's list of interests, each with whether it is
+  built here; LogicLens is on `similar.html`; Clarify's address returned an error (502) three times and is a task line; a
+  task line says what a contributor-interests tool here would be. Answer given to the owner: use the list as a map and not
+  as the plan, and argue the choices that community is split on as foundations beliefs. How its members marked the
+  sheet was told to the owner in the conversation and is kept out of the repository, as is a draft introduction for
+  him to post in that channel.
+
+## 2026-12-23: similar efforts and inspirations (branch `claude/awesome-feynman-krt9a9`)
+
+**What the owner asked for (his words).** "Can you create a public page of all the similar efforts and inspirations
+including the book David's Sling", an explanation of redundancy (a TruthMapping.com video), three of his own videos, his
+playlist and a LinkedIn event from 2022: "These are all sort of cringe but need to be listed... Can you make sure you link
+to all of those?"
+
+**What was built.** `similar.html`, from `tools/static-site/similar.csv` (`read_similar`, `render_similar`,
+`test_similar.py`): Inspirations, Earlier attempts at the Idea Stock Exchange, Talks and interviews, Similar efforts,
+Communities. A Spotify episode and one more video the owner sent while the page was being built are on it too. Linked from
+the home page, the site map and the README. See CLAUDE.md, "Similar efforts and inspirations".
+
+**What is not known.** The exact dates of the owner's videos (YouTube refused the reads; the years are from his "N years
+ago"), the LinkedIn event's title (sign-in wall), and whether YouTube's playlist title, which it gives as "Reason Ranks:
+The Idea Stock Exchange Podcas", is cut off there or typed that way; the page says Podcast.
+
+**Still in progress in the same session, not in this change.** The owner also asked, earlier the same day, for the site to
+explain its overlap with the Collaborative Reasoning Tech community (Joel Keyser's email) and for all his Kialo arguments
+to be brought onto the site. His 54 public Kialo debates are fetched and a two-reader editing run is written; a usage
+limit stopped the trial run before its second readers finished. That work follows in its own change.
+
+## 2026-12-23: the front page, advertising, and the site's own case (branch `claude/admiring-bardeen-o0syrg`)
+
+**What the owner asked for (his words).** Of `p/forced-divestiture-imposes-real.html`, first on the home page under
+"Short reasons that carry weight": "We can't have stupid arguments on the front of the page", "The wording makes it sound
+like it is a strong belief". "Please word on having add sense or other advertising on the side of the page." "Please
+develop the meta page for the strength of arguments related to this forum and how it could and should be used." And the
+aim behind all three: "I want hundreds or thousands of contributors. I want to start a new political party that promises
+to tie the strength of conclusions to the strength of the evidence with this approach. I want to make money with adds on
+the side of the page."
+
+**The front page.** The card ranked reasons by how many pages lean on them and left truth out of its bar on purpose. Seven
+reasons cleared the engagement bar, the first two with a Score below zero; the one he named had one reason for it and two
+sourced reasons against it (Score -0.25, truth 0.50). Now no home page card lists a claim whose Score is below zero, the
+card is Short and strong reasons, and both short cards require a Score above zero and a truth score of 0.50 or more and
+show the Score. Of 2,167 reasons beneath a belief, 661 are ahead, 87 behind and 1,417 at zero; the card takes the top
+quarter of the 661 by Score, with every reason whose page shows the same Score as the last one in (eight tied at the cut
+and the alphabet had picked three). Both bars are held at the two decimals a page shows: one belief with a Score of +2.25
+had been left off because its truth score was 0.497 behind the 0.50 its page showed. Nothing was deleted and the claim's page is unchanged. One of the three reasons now shown
+("The best-identified studies of actual returns find congressional portfolios underperform the market") also cuts against
+the stock ban; it is there because it is ahead on its own page. The rule follows Scores and nobody's taste, and CLAUDE.md
+says so.
+
+Seen and not changed: the home cards Highest belief scores and Best beliefs still show the older "belief score" and not
+the Score a page leads with (the stock ban reads +0.79 on the card and +2.16 on its page). That is the task line "Show
+and rank by Score". Until then the Highest belief scores card lists no belief whose own page leads with a Score below
+zero (`behind()`): twelve beliefs in the top quarter of that list had one, none of them among the three the card showed.
+
+**Advertising.** Built and off. `ads.py` adds one labelled advertisement to each finished page, in the right margin on a
+screen 1400 pixels or wider and at the foot below that, from `ads.csv`, which ships empty. `privacy.html` is new and says
+what the site records. The label over a unit of Google's reads Advertisements and holds no link, because Google's ad
+placement policy allows that word or Sponsored Links and nothing else over its ads
+(support.google.com/adsense/answer/1346295, read 2026-12-23); the way to the privacy page is a line at the foot of every
+page once anything runs. The label waits until Google marks the unit filled and a unit Google found no ad for is taken
+off the page, so a reader whose browser blocks the script sees no label over nothing; the unit itself is never hidden
+while it waits, because Google makes no ad request for a unit set to `display:none`
+(support.google.com/adsense/answer/9183363). `ads.csv` is read as a spreadsheet saves it. The layout was measured in a
+browser at six widths from 390 to 1920 pixels with a sponsor line of one 60-letter word and with a blocked Google unit:
+no sideways scroll, the page no narrower, no overlap. What was found and has not been settled, because
+only the owner can:
+
+- An ad network reads `ads.txt` at the top of a web address. This site is a folder of `myklob.github.io`, whose top
+  belongs to another repository, so the site needs an address of its own before AdSense can verify it. Reports from site
+  owners (not a Google statement) say applications from `github.io` addresses without a custom domain do not reach review.
+- GitHub's terms do not ban advertising on Pages but say Pages is not meant as free hosting for a business; display
+  advertising is not addressed either way.
+- Visitors in the EEA and the UK must be asked for consent before a personalised ad loads; AdSense's own consent message
+  (Privacy and messaging) does that and has to be turned on in the AdSense account.
+- A sponsor's line needs none of the above and can run today.
+- His earlier writing argues against ranking for revenue: "Can't buy rankings (no ad revenue motive)" and "Google ranks
+  for profit" are both on his PBworks page transcribed at
+  `docs/audit-2026-11/pbworks/export/b7-media-books-laws/15-the-best-webpages-that-agree-and-disagree-with-each-belief-listed-by-q.txt`
+  (an earlier note here named two other files, which do not hold them). `docs/COMPETITIVE_STRATEGY.md`
+  says "Never: ads, sponsored content, or manipulated scores" and `docs/MONETIZATION.md` plans an ad-supported free tier;
+  who wrote those two is not confirmed. No statement by him in favour of advertising was found before this request. His
+  words against are filed as reasons to disagree on the advertising belief's page, and no scorer can read the
+  advertising (`test_ads.py`).
+
+**The site's own case.** Idea Stock Exchange foundations has two new sub-topics and six new beliefs, each with reasons
+both ways, measures, and (all but one) predictions, a cost, a benefit, two interests and sourced findings:
+
+- One scored page per belief: a contested question is argued better on one scored page than in threads; the strength of
+  a conclusion should be scored in proportion to the strength of the evidence; a forum that scores arguments should list
+  on its front page only arguments with more filed for them than against them (a draft, no finding).
+- Uses of the Idea Stock Exchange: a political party should tie each platform position to the strength of the evidence;
+  a new party that promises to can win seats in United States elections; the site should be paid for by advertising.
+
+The Belief and Claim labels over a title now open the first sub-topic, and the home page links the foundations topic.
+Scores when filed: one scored page +1.08; strength in proportion to evidence -0.38; the front page rule -0.25; a party
+should tie positions to evidence -0.85; a new party can win seats -0.75; paid for by advertising -1.15. Five are below
+zero. Nearly every reason on them is unargued, so each counts a quarter of a point and the side with more reasons leads
+by count; the new-party belief has five sourced findings for it and four against, which weigh 3.61 each, and it trails
+because eight reasons are listed against it and five for it. Nobody but this session has read any of it.
+
+Nine of the entries first filed restated a claim the site already had a page for (six reasons from "Public policy should
+be driven by data", two Gallup findings and the 2024 presidential vote share), because the outlines were filed directly
+and never met the duplicate check a contributor's form meets. Each now uses the page that was there and the nine new
+pages are gone; nothing argued was on them. That moved two Scores: the party belief from -0.63 to -0.85, because the
+existing reasons against it have findings argued under them, and the new-party belief, because the existing Gallup pages
+are filed as statistics where this session had filed them as surveys. Counted at that strength with nothing said about
+what they show, the two polls took that belief to +0.15, so the numbers the same two Gallup articles give against the
+inference are filed on each finding's linkage page (35 of the 45 percent who call themselves independents lean toward a
+major party; 15 percent say they are very likely to vote for a third-party candidate), which is where the belief's -0.75
+comes from. Before filing an outline, run its lines past `similarity` against the pages already there.
+
+**His sources for the reasons** (quoted or adapted; the second-reader task in `tasks.csv` points here):
+`docs/wiki/Pros-and-Cons-on-the-Same-Page.md`, `One-Page-per-Debate-Topic.md`, `The-Redundancy-Problem.md`,
+`Electronic-Democracy.md` (the five aims of a party), `Automated-Conflict-Resolution-Platform.md`, `Taking-Part.md` and
+`Home.md`; `src/app/faq/page.tsx` (his answers on gaming, false precision, who decides, values); his older page
+`_archive/legacy-root/index.html` ("How the Idea Stock Exchange Works"); and the auditor's transcriptions of his PBworks
+pages under `docs/audit-2026-11/pbworks/export/b8-vision-essays/`: `03-we-finish-the-work-of-enlightenment-...` (his own
+belief page with reasons both ways, which also asks for "Meta-Scoring the System Itself") and
+`01-use-data-to-drive-collaborative-and-effective-solutions.txt`. Nothing in his words was found on journalists or
+schools using the site, on the maintainer's own bias, or on how a party would work beyond those five aims, so no reason
+was written for him on those.
+
+**How the findings were checked.** One reader with web access confirmed each of the 16 sentences against its source (9
+as written, 5 reworded to what the source says: Gallup's 2025 figures, the November 2024 House elections, the Wikimedia
+figures, the Nature comparison, and "won re-election" for the two independent senators; the two state-legislature counts
+were read off the NCSL table by the reader and again by this session). That is one pass, not the three-stage run in
+`factcheck/`, so none of them is in `factcheck/judged.json`. The rows carry their source's address and no `checked` date,
+because `factcheck/batches.py` skips a row that has one: the next fact-check wave hands them out like any row nobody has
+judged. The three findings that reuse a page already fact-checked carry that page's date. The
+replication finding is filed against two beliefs with one objection on each linkage page (it is a reason to weigh a
+finding by its replications, which is what both beliefs ask for), so it counts half there. The reasons are unargued and nobody but this
+session has read them: that is the last line of `tasks.csv`.
+
+**The review that did not report.** After the pull request opened, ten reviewers were started (four on the code and the
+written record, six second readers on the new pages, each followed by a checker told to refute it). All ten were stopped
+by the plan's usage limit before writing a word of findings. What they had run was still on disk, and this session read
+it: a harness that broke `ads.py` 26 ways and found 16 that no test caught; `ads.csv` cases that crashed or drew an empty
+box (a space after `adsense`, a file saved by a spreadsheet, a short line); a sponsor's long word pushing the rail off a
+1400-pixel screen; Google's label rule; the ties at the cut, the 0.497, and a home page that was identical with its new
+filter taken out; the nine restated entries; and the two wrong file names above. All of that is fixed, each with a test
+that fails when the fix is undone (40 of 40 deliberate breakages of `ads.py` are now caught). What the six second readers
+concluded about the pages is lost, so the last line of `tasks.csv` stands as written.
+
+**Learned.** The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
+keys up after filing. It stamps `added_by: anonymous`; a session's own rows carry no author, so strip the stamp.
+`Evidence type:` in an outline is a request to the maintainer and sets nothing; set `etype` in `pages.csv` afterwards.
+`tasks.csv` has Windows line endings; write it back with them or every line shows as changed.
+
 ## Finished at the owner's request (2026-12-22): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
 
 **Where it stands.** All 32 group pages are published, and every one has had the same checks: sourced research, a

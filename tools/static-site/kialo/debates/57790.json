@@ -1,0 +1,261 @@
+{
+ "id": 57790,
+ "title": "Can we take in more immigrants & refugees with creative housing that meets security, cultural, and integration concerns?",
+ "address": "https://www.kialo.com/can-we-take-in-more-immigrants-refugees-with-57790",
+ "created": "2022-03-31",
+ "tags": [
+  "Alzheimer's",
+  "Immigration",
+  "Housing",
+  "Refugees",
+  "Race",
+  "Culture"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57790.3",
+   "text": "To address the ongoing humanitarian crises around the globe and honor our commitment to offer aid while also addressing the concerns of immigration skeptics, it is proposed that we adopt a comprehensive and considerate strategy within our nation. This strategy includes the establishment of dedicated Safe Zones, the implementation of robust cultural integration programs, and the introduction of conditional residency and a new partial citizenship status.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/to-address-the-ongoing-humanitarian-crises-around-the-57790.3"
+  },
+  {
+   "id": "57790.9",
+   "text": "We must also address the housing needs of incoming immigrants and refugees. This includes developing institutional housing for those yet to fully earn the trust of existing citizens and special accommodation for those with unique needs. It is also necessary to explore intermediate housing solutions that fall between absolute freedom and incarceration.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/we-must-also-address-the-housing-needs-of-57790.9"
+  },
+  {
+   "id": "57790.17",
+   "text": "Instead of letting conservatives win and drastically limit immigration and thinking they will change their minds if we keep calling them racist, we should do things that address their security concerns.",
+   "addresses": [],
+   "parent": "57790.9",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/instead-of-letting-conservatives-win-and-drastically-limit-57790.17"
+  },
+  {
+   "id": "57790.19",
+   "text": "Even if they are wrong, and we can trust immigrants, immigrants would probably come here without complete trust than to be left in places that leave them exposed to potential death and murder from warlords or lawless gangs.",
+   "addresses": [],
+   "parent": "57790.17",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/even-if-they-are-wrong-and-we-can-57790.19"
+  },
+  {
+   "id": "57790.7",
+   "text": "We need better institutional housing for those with special needs.",
+   "addresses": [],
+   "parent": "57790.9",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/we-need-better-institutional-housing-for-those-with-57790.7"
+  },
+  {
+   "id": "57790.41",
+   "text": "We should consider facilitating the development of living environments that prioritize security over certain liberties. Having these would address concerns over too much immigration.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/we-should-consider-facilitating-the-development-of-living-57790.41"
+  },
+  {
+   "id": "57790.21",
+   "text": "We should give people the ability to vote with their feet within a city, instead of trying to capture and control a city or a state with our Values.",
+   "addresses": [],
+   "parent": "57790.41",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/we-should-give-people-the-ability-to-vote-57790.21"
+  },
+  {
+   "id": "57790.23",
+   "text": "The only way to see what type of society works best is to allow experiments.",
+   "addresses": [],
+   "parent": "57790.21",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/the-only-way-to-see-what-type-of-57790.23"
+  },
+  {
+   "id": "57790.11",
+   "text": "The spectrum between absolute freedom and incarceration is wide, and there's a need for intermediate solutions.",
+   "addresses": [],
+   "parent": "57790.41",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/the-spectrum-between-absolute-freedom-and-incarceration-is-57790.11"
+  },
+  {
+   "id": "57790.13",
+   "text": "Our current approach to individuals with schizophrenia, who often live on the streets in harsh conditions, puts both themselves and others at risk. This stark dichotomy of either absolute self-determination or imprisonment is overly simplistic and necessitates a more nuanced approach.",
+   "addresses": [],
+   "parent": "57790.11",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/our-current-approach-to-individuals-with-schizophrenia-who-57790.13"
+  },
+  {
+   "id": "57790.15",
+   "text": "Those who prefer a lifestyle devoid of substances such as drugs and alcohol, or those who prioritize early bedtimes, it could be beneficial to forego some freedoms in exchange for safety and the companionship of like-minded individuals.",
+   "addresses": [],
+   "parent": "57790.11",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/those-who-prefer-a-lifestyle-devoid-of-substances-57790.15"
+  },
+  {
+   "id": "57790.25",
+   "text": "Schizophrenic people live on the streets in terrible conditions, endangering themselves and others because of our unsophisticated all-or-nothing approach to absolute self-determination or jail.",
+   "addresses": [],
+   "parent": "57790.15",
+   "side": "pro",
+   "created": "2022-03-31",
+   "address": "https://www.kialo.com/schizophrenic-people-live-on-the-streets-in-terrible-57790.25"
+  },
+  {
+   "id": "57790.47",
+   "text": "While immigration critics might argue for a unified culture and English as our primary language, it may be unrealistic to expect a swift change in their viewpoint. Therefore, a more pragmatic approach could involve crafting policies that promote English language acquisition and cultural understanding before granting citizenship. Such an approach could assuage their concerns and foster a more receptive attitude towards immigration, sidestepping blanket accusations of xenophobia.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/while-immigration-critics-might-argue-for-a-unified-57790.47"
+  },
+  {
+   "id": "57790.49",
+   "text": "We could give temporary workers an ankle collar, and keep them in a nice compound, until they speak English and pass other test. This might not sound great to our high morals, but we are trillions of dollars in debt and can't afford unrealistic luxury sensibilities. Millions of people who face war crimes, gang violence, rape, walk miles just for water, live in filth, would risk death just to have an opportunity to become US Citizens over a 5 year trial period.",
+   "addresses": [],
+   "parent": "57790.47",
+   "side": "pro",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/we-could-give-temporary-workers-an-ankle-collar-57790.49"
+  },
+  {
+   "id": "57790.52",
+   "text": "We need practical and humane solution for addressing global humanitarian crises.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/we-need-practical-and-humane-solution-for-addressing-57790.52"
+  },
+  {
+   "id": "57790.54",
+   "text": "We need structured and controlled environment for cultural integration.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/we-need-structured-and-controlled-environment-for-cultural-57790.54"
+  },
+  {
+   "id": "57790.56",
+   "text": "We live in a democracy, and if we are going to increase immigration we must also protect the interests of current citizens by alleviating fears of cultural disruption and economic instability.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/we-live-in-a-democracy-and-if-we-57790.56"
+  },
+  {
+   "id": "57790.58",
+   "text": "We need to enables the nation to tap into the skills and productivity of immigrants and refugees.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/we-need-to-enables-the-nation-to-tap-57790.58"
+  },
+  {
+   "id": "57790.60",
+   "text": "We need to suppor our nation's core values of humanitarianism, justice, and opportunity for all.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/we-need-to-suppor-our-nation-s-core-57790.60"
+  },
+  {
+   "id": "57790.62",
+   "text": "Likelihood of failure.",
+   "addresses": [],
+   "parent": "57790.3",
+   "side": "con",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/likelihood-of-failure-57790.62"
+  },
+  {
+   "id": "57790.64",
+   "text": "Fiscal conservatives may not be able to overlook our nation's significant budget deficits and may resist any policy that appears to increase these deficits, such as expansive immigration policies.",
+   "addresses": [],
+   "parent": "57790.62",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/fiscal-conservatives-may-not-be-able-to-overlook-57790.64"
+  },
+  {
+   "id": "57790.66",
+   "text": "Progressives may view any immigration policy that does not offer immediate full citizenship as exploitative, thus hindering the acceptance of such strategies.",
+   "addresses": [],
+   "parent": "57790.62",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/progressives-may-view-any-immigration-policy-that-does-57790.66"
+  },
+  {
+   "id": "57790.68",
+   "text": "Certain living or working arrangements short of full citizenship may elicit discomfort among some Americans due to potential similarities with correctional facilities, even if these arrangements offer improvement over the conditions from which immigrants are fleeing.",
+   "addresses": [],
+   "parent": "57790.62",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/certain-living-or-working-arrangements-short-of-full-57790.68"
+  },
+  {
+   "id": "57790.70",
+   "text": "Unfortunately, for a subset of immigration skeptics, their resistance to immigration is not based on concerns of crime or cultural integration, but rather, deeply ingrained prejudice. Such individuals may continue to resist immigration even if new arrivals thoroughly assimilate, including learning our language, history, and values.",
+   "addresses": [],
+   "parent": "57790.62",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/unfortunately-for-a-subset-of-immigration-skeptics-their-57790.70"
+  },
+  {
+   "id": "57790.72",
+   "text": "Neither of the major political parties in the United States sees the goal of reaching a population size comparable to China or India as desirable in the long term. This perspective holds true even though such growth could potentially help the U.S. maintain global leadership, assert its influence, and remain as the world's dominant market in the future.",
+   "addresses": [],
+   "parent": "57790.62",
+   "side": "pro",
+   "created": "2023-06-17",
+   "address": "https://www.kialo.com/neither-of-the-major-political-parties-in-the-57790.72"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "57790.39",
+   "text": "Some people like to live in Vegas. Some like to live in Salt Lake/Singapore. There is no clear evidence that one is more desirable. They are just different. The Vegas part would get prostitution, weed taxes. The Singapore portion would have to spend less money on crime prevention. The pros and cons are too complex to predict what way has what benefits. That is why we need real experiments.",
+   "addresses": [],
+   "answers": "57790.35",
+   "side": "con",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/some-people-like-to-live-in-vegas-some-57790.39"
+  }
+ ],
+ "left_out": {
+  "archived": 6,
+  "suggestions": 0,
+  "others": 6,
+  "under_others": 1
+ },
+ "fetched": "2026-12-23"
+}

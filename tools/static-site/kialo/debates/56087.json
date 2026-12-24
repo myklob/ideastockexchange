@@ -1,0 +1,211 @@
+{
+ "id": 56087,
+ "title": "Should we use nonpartisan primaries (in which voters can vote for candidates from each party)?",
+ "address": "https://www.kialo.com/should-we-use-nonpartisan-primaries-in-which-voters-56087",
+ "created": "2022-01-01",
+ "tags": [
+  "Nonpartisan",
+  "Politics",
+  "Nonpartisanpolitics",
+  "Elections",
+  "Electionreform"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "56087.3",
+   "text": "We should use nonpartisan primaries. (Background: they allow all candidates to run together in the same primary. All voters get a voice in who will run in the general election. The general removes the bottom candidates. Washington and California remove all but two for the general election).",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/we-should-use-nonpartisan-primaries-background-they-allow-56087.3"
+  },
+  {
+   "id": "56087.5",
+   "text": "Partisan primaries result in extreme candidates making it to the general election.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/partisan-primaries-result-in-extreme-candidates-making-it-56087.5"
+  },
+  {
+   "id": "56087.7",
+   "text": "Partisan gerrymandering has resulted in most districts being “safe” allowing candidates to run more extreme candidates. By the time most voters make their voices heard, the winner has all but already been decided.",
+   "addresses": [],
+   "parent": "56087.5",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/partisan-gerrymandering-has-resulted-in-most-districts-being-56087.7"
+  },
+  {
+   "id": "56087.35",
+   "text": "We shouldn’t prevent moderate candidates who love their country more than their political party. We need candidates who refuse to exaggerate how extreme they are during the primary and how mild they are during the general election.",
+   "addresses": [],
+   "parent": "56087.5",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/we-shouldn-t-prevent-moderate-candidates-who-love-56087.35"
+  },
+  {
+   "id": "56087.9",
+   "text": "Partisan primaries disproportionately empowers partisan gatekeepers, who decide the candidates who receive support and publicity.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/partisan-primaries-disproportionately-empowers-partisan-gatekeepers-who-decide-56087.9"
+  },
+  {
+   "id": "56087.11",
+   "text": "Trump has tried to destroy anyone from the Republican party who has opposed his accumulation of power. He usually succeeds.",
+   "addresses": [],
+   "parent": "56087.9",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/trump-has-tried-to-destroy-anyone-from-the-56087.11"
+  },
+  {
+   "id": "56087.13",
+   "text": "\"If Donald Trump can't lead the GOP, he will destroy it. Trump is a man who would rather reign in hell than serve in heaven. President Donald Trump has never bothered with pretense. He's never pretended to care about the Republican Party as a set of ideas or ideologies. He's never craved like-minded companions. He wants the adulation of the masses who identify with the Republican Party and the unwavering, unblinking loyalty of his fellow party members.\"",
+   "addresses": [
+    "https://www.msnbc.com/opinion/if-donald-trump-can-t-lead-gop-he-will-destroy-n1252795"
+   ],
+   "parent": "56087.11",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/if-donald-trump-can-t-lead-the-gop-56087.13"
+  },
+  {
+   "id": "56087.15",
+   "text": "President Trump bragged about his prowess in defeating the Republicans who oppose him, saying at an Ohio rally that he “destroys” the careers of GOP politicians who dare defy him. “How do you get 100 percent of anything? We always have somebody who says ‘I don’t like Trump, I don’t like our president, he destroyed my career,' ” Trump said. “I only destroy their career because they said bad things about me and you fight back and they go down the tubes and that’s OK,” he added.",
+   "addresses": [
+    "https://thehill.com/homenews/administration/400423-trump-i-destroy-careers-of-republicans-who-say-bad-things-about-me"
+   ],
+   "parent": "56087.13",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/president-trump-bragged-about-his-prowess-in-defeating-56087.15"
+  },
+  {
+   "id": "56087.17",
+   "text": "Partisan primaries do a poor job of reflecting the preferences of a district's voters.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/partisan-primaries-do-a-poor-job-of-reflecting-56087.17"
+  },
+  {
+   "id": "56087.19",
+   "text": "Only a small percentage of party voters show up for primaries. Small turnout allows the extreme 10% of each party to decide who is on the ballot.",
+   "addresses": [],
+   "parent": "56087.17",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/only-a-small-percentage-of-party-voters-show-56087.19"
+  },
+  {
+   "id": "56087.21",
+   "text": "Nonpartisan primaries are easy to implement.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/nonpartisan-primaries-are-easy-to-implement-56087.21"
+  },
+  {
+   "id": "56087.23",
+   "text": "1) Everyone who wants to run for a given office enters the same primary. 2) The top vote-getters vote-getters move on to the general election. 3) Candidates identify themselves with a party or not.",
+   "addresses": [],
+   "parent": "56087.21",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/1-everyone-who-wants-to-run-for-a-56087.23"
+  },
+  {
+   "id": "56087.27",
+   "text": "When the top 2 candidates are from different parties, a familiar general election dynamic usually promotes more moderate candidates.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/when-the-top-2-candidates-are-from-different-56087.27"
+  },
+  {
+   "id": "56087.29",
+   "text": "All parties feel more connected and less divided from the election’s eventual winner.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/all-parties-feel-more-connected-and-less-divided-56087.29"
+  },
+  {
+   "id": "56087.31",
+   "text": "Everyone will have more choices.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/everyone-will-have-more-choices-56087.31"
+  },
+  {
+   "id": "56087.33",
+   "text": "In partisan primaries, you have to declare your party. Then you can only vote for republicans or democrats in the primary. However, with an open primary, you could support 90% of people from one party and some honest, war hero, or super-intelligent person from the other party.",
+   "addresses": [],
+   "parent": "56087.31",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/in-partisan-primaries-you-have-to-declare-your-56087.33"
+  },
+  {
+   "id": "56087.37",
+   "text": "Nonpartisan primaries will open up politics to candidates who aren’t super partisan but have been very successful outside of politics. To make it in a primary, you have to drum up support by saying half Americans are either evil or stupid. We will have access to Americans who don’t make it a habit to denigrate, demonize, and misrepresent people from the wrong party.",
+   "addresses": [],
+   "parent": "56087.31",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/nonpartisan-primaries-will-open-up-politics-to-candidates-56087.37"
+  },
+  {
+   "id": "56087.42",
+   "text": "Closed primaries give political parties too much power in determining who gets to run in the general election. You almost have to pledge loyalty to the party over principals or your country.",
+   "addresses": [],
+   "parent": "56087.31",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/closed-primaries-give-political-parties-too-much-power-56087.42"
+  },
+  {
+   "id": "56087.25",
+   "text": "California and Washington have already implemented \"top-two primaries,\" and they are working well.",
+   "addresses": [],
+   "parent": "56087.3",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/california-and-washington-have-already-implemented-top-two-56087.25"
+  },
+  {
+   "id": "56087.40",
+   "text": "California made this change in 2012. The number of races deemed competitive immediately doubled. Legislators seemed to notice and became more responsive. The approval rating of California’s legislature shot up from 10% in 2010 to 50% in 2016. (I found these claims on the Forward party site, but I can't find the study that they are referencing).",
+   "addresses": [
+    "https://www.forwardparty.com/nonpartisan-primaries"
+   ],
+   "parent": "56087.25",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/california-made-this-change-in-2012-the-number-56087.40"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

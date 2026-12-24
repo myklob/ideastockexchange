@@ -1,0 +1,225 @@
+{
+ "id": 33463,
+ "title": "Is broadcast news harmful to the political process?",
+ "address": "https://www.kialo.com/is-broadcast-news-harmful-to-the-political-process-33463",
+ "created": "2020-02-02",
+ "tags": [
+  "News",
+  "BroadcastNews",
+  "Politics",
+  "Media"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "33463.3",
+   "text": "Broadcast news, with its one-directional, time-constrained format, hinders in-depth political discourse and promotes sensationalism, thereby harming the political process.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/broadcast-news-with-its-one-directional-time-constrained-33463.3"
+  },
+  {
+   "id": "33463.5",
+   "text": "Broadcasts are one-way and don't allow effective feedback or correction.",
+   "addresses": [],
+   "parent": "33463.3",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/broadcasts-are-one-way-and-don-t-allow-33463.5"
+  },
+  {
+   "id": "33463.7",
+   "text": "You can't trust people to not abuse the power of spreading information in formats that don't allow feedback.",
+   "addresses": [],
+   "parent": "33463.5",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/you-can-t-trust-people-to-not-abuse-33463.7"
+  },
+  {
+   "id": "33463.9",
+   "text": "The people who own the media are motivated by power or money, and they will use their control of the media to promote their dogma or sell us stuff by addicting us to media that promotes rage or hatred.",
+   "addresses": [],
+   "parent": "33463.7",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/the-people-who-own-the-media-are-motivated-33463.9"
+  },
+  {
+   "id": "33463.11",
+   "text": "The quality of broadcast news and infotainment is harmed by their time-based nature.",
+   "addresses": [],
+   "parent": "33463.3",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/the-quality-of-broadcast-news-and-infotainment-is-33463.11"
+  },
+  {
+   "id": "33463.13",
+   "text": "Putting out specific content at specific times ensures a different audience for each broadcast. This prevents the ability to build upon previous broadcasts and limits the depth to the average attention span of the audience. When you can't go in-depth, but you must fill a time slot, you must put out the trash that oversimplifies complex issues.",
+   "addresses": [],
+   "parent": "33463.11",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/putting-out-specific-content-at-specific-times-ensures-33463.13"
+  },
+  {
+   "id": "33463.15",
+   "text": "Broadcasting content that is organized by time prevents content from being grouped by topic and removes context and links between related issues. Truth Mapping on Youtube",
+   "addresses": [
+    "https://youtu.be/T8XgPDs_pHc"
+   ],
+   "parent": "33463.11",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/broadcasting-content-that-is-organized-by-time-prevents-33463.15"
+  },
+  {
+   "id": "33463.17",
+   "text": "When you organize information by time you can't break up each part of a broadcast into their different parts and organize them with other perspectives on the same topic.",
+   "addresses": [],
+   "parent": "33463.15",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/when-you-organize-information-by-time-you-can-33463.17"
+  },
+  {
+   "id": "33463.19",
+   "text": "Broadcasting information within time-based slots results in appealing to the average attention span of people who cannot be assumed to have caught previous broadcasts. This prevents any topic from being addressed with any depth and results in continually re-hashing the same old topics that happen to grab the average person's attention span.",
+   "addresses": [],
+   "parent": "33463.11",
+   "side": "pro",
+   "created": "2020-02-02",
+   "address": "https://www.kialo.com/broadcasting-information-within-time-based-slots-results-in-33463.19"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "33463.25",
+   "text": "Broadcast news creates the impression of being informed to its viewers, but its lack of depth within its analysis must remain so simplistic that it can only cause harm.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/broadcast-news-creates-the-impression-of-being-informed-33463.25"
+  },
+  {
+   "id": "33463.27",
+   "text": "An analysis that avoids oversimplification, that is immune to bias, and that only uses valid arguments and verified facts does not exist and is not marketable to a large audience because it does not fulfill human desires to have assumptions confirmed and enemies identified.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/an-analysis-that-avoids-oversimplification-that-is-immune-33463.27"
+  },
+  {
+   "id": "33463.30",
+   "text": "An analysis that avoids oversimplification that is immune to bias, and that only uses valid arguments and verified facts cannot exist without references and links with a continuous stream of words.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/an-analysis-that-avoids-oversimplification-that-is-immune-33463.30"
+  },
+  {
+   "id": "33463.32",
+   "text": "Companies that get more viewers and money when people are afraid and angry should not be trusted to moderate the analysis of problems that cause people to be afraid and angry.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/companies-that-get-more-viewers-and-money-when-33463.32"
+  },
+  {
+   "id": "33463.34",
+   "text": "Broadcast news transmits the very worst thing for an intelligent conversation: disorganized information, arguments and conclusions coming in bits and pieces with continual changes of topic between commercial breaks.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/broadcast-news-transmits-the-very-worst-thing-for-33463.34"
+  },
+  {
+   "id": "33463.36",
+   "text": "Information from news broadcasts lacks context. Coming in disembodied bits and pieces with continual changes in the conversation topic prevents their integration into a larger understanding without contradiction. The shallow depth and chaotic nature can only be used to serve confirmation bias and demonization of the other.",
+   "addresses": [],
+   "answers": "33463.34",
+   "side": "pro",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/information-from-news-broadcasts-lacks-context-coming-in-33463.36"
+  },
+  {
+   "id": "33463.38",
+   "text": "It would be better to be fully uninformed than to be partially informed by broadcast news on our problems.",
+   "addresses": [],
+   "answers": "33463.21",
+   "side": "con",
+   "created": "2020-02-03",
+   "address": "https://www.kialo.com/it-would-be-better-to-be-fully-uninformed-33463.38"
+  },
+  {
+   "id": "33463.40",
+   "text": "Our problems are problems because they are complex. However, broadcast news must oversimplify them while maintaining the air of being authoritative.",
+   "addresses": [],
+   "answers": "33463.38",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/our-problems-are-problems-because-they-are-complex-33463.40"
+  },
+  {
+   "id": "33463.42",
+   "text": "Broadcast news must try to sound authoritative to compete in the marketplace of ideas.",
+   "addresses": [],
+   "answers": "33463.40",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/broadcast-news-must-try-to-sound-authoritative-to-33463.42"
+  },
+  {
+   "id": "33463.44",
+   "text": "Those who run broadcast news will never tell you that you would be better served by reading a book about a subject.",
+   "addresses": [],
+   "answers": "33463.42",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/those-who-run-broadcast-news-will-never-tell-33463.44"
+  },
+  {
+   "id": "33463.46",
+   "text": "People with jobs will tend to think that their jobs are important.",
+   "addresses": [],
+   "answers": "33463.42",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/people-with-jobs-will-tend-to-think-that-33463.46"
+  },
+  {
+   "id": "33463.48",
+   "text": "Broadcast news does not have the time or ability to frame each issue within the context of the most relevant data and pro/con arguments. They must always filter their analysis within our attention span, which will never be sufficient for the thousands of complex decisions we must make within our complex societies.",
+   "addresses": [],
+   "answers": "33463.40",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/broadcast-news-does-not-have-the-time-or-33463.48"
+  },
+  {
+   "id": "33463.50",
+   "text": "Broadcast news will make more money by appealing to our human shortcomings including in-group confirmation bias and out-group demonization. It doesn't get better with government-sponsored news that should be assumed to have a pro-government bias.",
+   "addresses": [],
+   "answers": "33463.40",
+   "side": "pro",
+   "created": "2020-02-05",
+   "address": "https://www.kialo.com/broadcast-news-will-make-more-money-by-appealing-33463.50"
+  }
+ ],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 2,
+  "under_others": 13
+ },
+ "fetched": "2026-12-23"
+}

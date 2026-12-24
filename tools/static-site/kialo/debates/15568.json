@@ -1,0 +1,77 @@
+{
+ "id": 15568,
+ "title": "We should spend at lest 4% of GDP on defense",
+ "address": "https://www.kialo.com/we-should-spend-at-lest-4-of-gdp-15568",
+ "created": "2018-06-03",
+ "tags": [
+  "Military",
+  "MilitarySpending",
+  "DefenceBudget"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "15568.1",
+   "text": "We should spend at lest 4% of GDP on defense",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-should-spend-at-lest-4-of-gdp-15568.1"
+  },
+  {
+   "id": "15568.2",
+   "text": "We have typically spent about 4% of GDP on defense.",
+   "addresses": [],
+   "parent": "15568.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-have-typically-spent-about-4-of-gdp-15568.2"
+  },
+  {
+   "id": "15568.3",
+   "text": "4% is a good amount, given our challenges.",
+   "addresses": [],
+   "parent": "15568.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/4-is-a-good-amount-given-our-challenges-15568.3"
+  },
+  {
+   "id": "15568.4",
+   "text": "Most countries spend about 4% of their GDP. Sometimes people try to make a big deal about how we spend more than other countries, but that is just because our economy is so much bigger than most other countries. Indonesia spends a higher percent of GDP, so does China. Saudi Arabia spend about twice as much as we do. We have a lot of land. Our people are spread out over a large distance. Everyone wants to take out the big dog.",
+   "addresses": [],
+   "parent": "15568.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/most-countries-spend-about-4-of-their-gdp-15568.4"
+  },
+  {
+   "id": "15568.5",
+   "text": "We are the protectors of the free world from despotic, tyrannical countries that want to rule the world, and are willing to kill others to be in charge... We would like it if other democracies carried their portion of the responsibilities, but because they won't, we have to protect them.",
+   "addresses": [],
+   "parent": "15568.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/we-are-the-protectors-of-the-free-world-15568.5"
+  },
+  {
+   "id": "15568.6",
+   "text": "Our GDP is 13.84 Trillion dollars. 4% of that is 553.6 Billion. The US population is 304,059,724 people. So 553.6 billion dollars per 304 million people is $1,820 per year. That is not too much to for each citizen to pay our government to protect us. That is really the only purpose of government.",
+   "addresses": [],
+   "parent": "15568.1",
+   "side": "pro",
+   "created": "2018-06-03",
+   "address": "https://www.kialo.com/our-gdp-is-13-84-trillion-dollars-4-15568.6"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

@@ -1,0 +1,440 @@
+{
+ "id": 34003,
+ "title": "Kialo should allow users to post laws, with their relative punishments, as reasons to agree or disagree with a belief.",
+ "address": "https://www.kialo.com/kialo-should-allow-users-to-post-laws-with-34003",
+ "created": "2020-02-28",
+ "tags": [
+  "Law",
+  "Meta",
+  "KialoShould",
+  "Legal",
+  "Reason",
+  "Policy"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34003.3",
+   "text": "Kialo should help users to post laws, from highly successful countries or that have lots of reasons to support them, as reasons to support different beliefs.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/kialo-should-help-users-to-post-laws-from-34003.3"
+  },
+  {
+   "id": "34003.27",
+   "text": "One of the most important things people can do is prevent laws that relly on faulty logic. To do this, we must group laws with their assumptions and arguments.",
+   "addresses": [],
+   "parent": "34003.3",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/one-of-the-most-important-things-people-can-34003.27"
+  },
+  {
+   "id": "34003.36",
+   "text": "Outlining the relationship between arguments and laws would make Kialo more relevant and exciting and could better identify valid beliefs.",
+   "addresses": [],
+   "parent": "34003.3",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/outlining-the-relationship-between-arguments-and-laws-would-34003.36"
+  },
+  {
+   "id": "34003.31",
+   "text": "It would be interesting to see the relationship between beliefs, arguments, and laws.",
+   "addresses": [],
+   "parent": "34003.36",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/it-would-be-interesting-to-see-the-relationship-34003.31"
+  },
+  {
+   "id": "34003.19",
+   "text": "It would be interesting to see the number of laws that can be said to support bad ideas that we no longer accept like the king can do whatever wants (I’m not sure that was written down).",
+   "addresses": [],
+   "parent": "34003.31",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/it-would-be-interesting-to-see-the-number-34003.19"
+  },
+  {
+   "id": "34003.17",
+   "text": "It would be interesting to see what ideas or norms (like it is wrong to kill) have the most laws that can be said to support that norm.",
+   "addresses": [],
+   "parent": "34003.19",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/it-would-be-interesting-to-see-what-ideas-34003.17"
+  },
+  {
+   "id": "34003.7",
+   "text": "The number of laws that support a belief can be used to determine what people in power wanted and how bad they wanted it.",
+   "addresses": [],
+   "parent": "34003.31",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/the-number-of-laws-that-support-a-belief-34003.7"
+  },
+  {
+   "id": "34003.21",
+   "text": "Kialo could use algorithms that use the number, quality, and weight of punishments laws that defend a \"norm\" to weigh the validity or usefulness of that norm or belief.",
+   "addresses": [],
+   "parent": "34003.36",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/kialo-could-use-algorithms-that-use-the-number-34003.21"
+  },
+  {
+   "id": "34003.23",
+   "text": "We could gain insight if we organized the relationship between laws and the beliefs that societies try to enforce.",
+   "addresses": [],
+   "parent": "34003.21",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/we-could-gain-insight-if-we-organized-the-34003.23"
+  },
+  {
+   "id": "34003.25",
+   "text": "We could try to see if there are correlations between the laws and beliefs that have more acceptance in more or less functional societies.",
+   "addresses": [],
+   "parent": "34003.23",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/we-could-try-to-see-if-there-are-34003.25"
+  },
+  {
+   "id": "34003.13",
+   "text": "The rule of laws is an extremely important concept in that no one should be above the law and the law should apply equally to every one.",
+   "addresses": [],
+   "parent": "34003.36",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/the-rule-of-laws-is-an-extremely-important-34003.13"
+  },
+  {
+   "id": "34003.15",
+   "text": "Societies made a giant leap forward when they said we should have rules in charge not just people or a king or queen.",
+   "addresses": [],
+   "parent": "34003.13",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/societies-made-a-giant-leap-forward-when-they-34003.15"
+  },
+  {
+   "id": "34003.11",
+   "text": "Recent laws from well functioning democracies tend to promote justice.",
+   "addresses": [],
+   "parent": "34003.36",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/recent-laws-from-well-functioning-democracies-tend-to-34003.11"
+  },
+  {
+   "id": "34003.43",
+   "text": "Our arguments will be much more interesting if we see how they tie in with the real world, as in what laws are strengthened or weakened with different ideas.",
+   "addresses": [],
+   "parent": "34003.36",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/our-arguments-will-be-much-more-interesting-if-34003.43"
+  },
+  {
+   "id": "34003.5",
+   "text": "A system that tries to measure the weight of ideas is incomplete that ignores the number of laws that have been used to support codify the norm and the severity of the punishment.",
+   "addresses": [],
+   "parent": "34003.43",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/a-system-that-tries-to-measure-the-weight-34003.5"
+  },
+  {
+   "id": "34003.9",
+   "text": "Citizens often wanted laws for self protection and retributive justice against criminals.",
+   "addresses": [],
+   "parent": "34003.5",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/citizens-often-wanted-laws-for-self-protection-and-34003.9"
+  },
+  {
+   "id": "34003.46",
+   "text": "Arguments can feel boring if there is no linkage to the real world.",
+   "addresses": [],
+   "parent": "34003.43",
+   "side": "pro",
+   "created": "2020-02-28",
+   "address": "https://www.kialo.com/arguments-can-feel-boring-if-there-is-no-34003.46"
+  },
+  {
+   "id": "34003.74",
+   "text": "Good laws do exist.",
+   "addresses": [],
+   "parent": "34003.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/good-laws-do-exist-34003.74"
+  },
+  {
+   "id": "34003.76",
+   "text": "Good Laws Protect Valid Interest.",
+   "addresses": [],
+   "parent": "34003.74",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/good-laws-protect-valid-interest-34003.76"
+  },
+  {
+   "id": "34003.78",
+   "text": "If we have good laws, then you will be less likely to break them in service of legitimate interest.",
+   "addresses": [],
+   "parent": "34003.76",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/if-we-have-good-laws-then-you-will-34003.78"
+  },
+  {
+   "id": "34003.72",
+   "text": "We could use laws that have lots of good reasons to support them as reasons to agree or disagree.",
+   "addresses": [],
+   "parent": "34003.74",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-could-use-laws-that-have-lots-of-34003.72"
+  },
+  {
+   "id": "34003.70",
+   "text": "We could use laws from the best countries as reasons to agree or disagree with a belief.",
+   "addresses": [],
+   "parent": "34003.74",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/we-could-use-laws-from-the-best-countries-34003.70"
+  },
+  {
+   "id": "34003.99",
+   "text": "Our online debate forums can't start by debating everything at once and must assume our current laws norms and consensuses as a starting place.",
+   "addresses": [],
+   "parent": "34003.3",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/our-online-debate-forums-can-t-start-by-34003.99"
+  },
+  {
+   "id": "34003.93",
+   "text": "Pro-con argument forums need to use things like laws to establish the self-evident facts, with which to build other conclusions.",
+   "addresses": [],
+   "parent": "34003.99",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/pro-con-argument-forums-need-to-use-things-34003.93"
+  },
+  {
+   "id": "34003.95",
+   "text": "Pro/con arguments could branch out forever, never hitting anything that looks like online consensus.",
+   "addresses": [],
+   "parent": "34003.93",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/pro-con-arguments-could-branch-out-forever-never-34003.95"
+  },
+  {
+   "id": "34003.97",
+   "text": "Schools of philosophy have difficulty getting from an \"is\" (a fact about how the world is) to an aught (beliefs about how we should act).",
+   "addresses": [],
+   "parent": "34003.95",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/schools-of-philosophy-have-difficulty-getting-from-an-34003.97"
+  },
+  {
+   "id": "34003.104",
+   "text": "Our legal system avoids having everything open for continual debate by using tradition as a way of establishing precedent and using higher courts to tread new territory.",
+   "addresses": [],
+   "parent": "34003.99",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/our-legal-system-avoids-having-everything-open-for-34003.104"
+  },
+  {
+   "id": "34003.108",
+   "text": "kialo.com, Linkage or Relevance Argument If it were true that we must start with our current laws, that would strengthen the belief we should organize laws with the beliefs they defend because this can't be done without grouping laws with the beliefs they formalize.",
+   "addresses": [
+    "https://www.kialo.com/kialo-should-separate-voting-into-relevance-and-veracity-of-claim-20564"
+   ],
+   "parent": "34003.99",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/kialo-com-linkage-or-relevance-argument-if-it-34003.108"
+  },
+  {
+   "id": "34003.110",
+   "text": "You can't say what laws need to change without figuring out which of them are based on faulty logic. You can't do that if you don't first group laws with beliefs, and then debate the validity of each belief.",
+   "addresses": [],
+   "parent": "34003.108",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/you-can-t-say-what-laws-need-to-34003.110"
+  },
+  {
+   "id": "34003.116",
+   "text": "We need to weigh the strength of beliefs by the performance of their sub arguments but we also need to compare and contrast that level of support to popularity in the public and formalization within the laws by the legal system.",
+   "addresses": [],
+   "parent": "34003.3",
+   "side": "pro",
+   "created": "2020-03-04",
+   "address": "https://www.kialo.com/we-need-to-weigh-the-strength-of-beliefs-34003.116"
+  },
+  {
+   "id": "34003.118",
+   "text": "We must use scores to track the amount of support from reasoned analysis, the public, and the legal system and identify when they are out of alignment if we want to know what actions we should take.",
+   "addresses": [],
+   "parent": "34003.116",
+   "side": "pro",
+   "created": "2020-03-04",
+   "address": "https://www.kialo.com/we-must-use-scores-to-track-the-amount-34003.118"
+  },
+  {
+   "id": "34003.120",
+   "text": "We need to have a validity score for each belief and law based on the relative strength of the pro/con arguments if we are going to know what changes we should make in society.",
+   "addresses": [],
+   "parent": "34003.118",
+   "side": "pro",
+   "created": "2020-03-04",
+   "address": "https://www.kialo.com/we-need-to-have-a-validity-score-for-34003.120"
+  },
+  {
+   "id": "34003.122",
+   "text": "No one can keep track of the relative merits of hundreds or thousands of sub arguments related to our important decisions.",
+   "addresses": [],
+   "parent": "34003.120",
+   "side": "pro",
+   "created": "2020-03-04",
+   "address": "https://www.kialo.com/no-one-can-keep-track-of-the-relative-34003.122"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "34003.62",
+   "text": "[Linkage / Relevance Argument]: We can brainstorm laws that can be said to formalize a belief, without assuming that that law is good or a valid \"argument\" for the belief.",
+   "addresses": [
+    "https://www.kialo.com/kialo-should-separate-voting-into-relevance-and-veracity-of-claim-20564"
+   ],
+   "answers": "34003.50",
+   "side": "con",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/linkage-relevance-argument-we-can-brainstorm-laws-that-34003.62"
+  },
+  {
+   "id": "34003.64",
+   "text": "It would be beneficial to just get everything that is related to be organized together. In fact, it could help you identify laws that are founded on inaccurate principles. For example, we are re-evaluating the death penalty, marijuana criminalization, and 3 strikes your out mentality. We are questioning the validity of their assumptions. It would be nice to group all laws that are based on the same assumption.",
+   "addresses": [],
+   "answers": "34003.62",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/it-would-be-beneficial-to-just-get-everything-34003.64"
+  },
+  {
+   "id": "34003.134",
+   "text": "We wouldn't use the laws to prove the beliefs are correct, we would just organize them so you could see what laws are supported by different beliefs. We would organize all sorts of pro/con information like the best pro/con: books, movies, images (political cartoons or photojournalism), links, scientific studies, and laws for each side. The reason we brainstorm pro/con laws and organize them by the arguments they formalize is that we have to know where we are if we want to know what to change.",
+   "addresses": [],
+   "answers": "34003.62",
+   "side": "pro",
+   "created": "2020-03-06",
+   "address": "https://www.kialo.com/we-wouldn-t-use-the-laws-to-prove-34003.134"
+  },
+  {
+   "id": "34003.58",
+   "text": "kialo.com [Book That Can Be Said to Agree]: On the Duty of Civil Disobedience by Henry David Thoreau",
+   "addresses": [
+    "https://www.kialo.com/it-would-be-helpful-to-have-a-list-of-the-media-that-most-strongly-be-said-to-support-or-weaken-an-argument-34034.9?path=34034.0~34034.3_34034.9&active=_34034.9"
+   ],
+   "answers": "34003.48",
+   "side": "pro",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/kialo-com-book-that-can-be-said-to-34003.58"
+  },
+  {
+   "id": "34003.56",
+   "text": "No man is a law unto himself. Individuals should follow the laws of their country. Each society has survived because based on evolutionary fitness. Therefore, it is dangerous carelessly to cast off our norms and laws.",
+   "addresses": [],
+   "answers": "34003.48",
+   "side": "con",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/no-man-is-a-law-unto-himself-individuals-34003.56"
+  },
+  {
+   "id": "34003.106",
+   "text": "Laws don't have to apply to the people in the debate. The goal would be to count the number of laws, across nations and time, to see which laws are the most universal or are based on beliefs we no longer hold.",
+   "addresses": [],
+   "answers": "34003.68",
+   "side": "con",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/laws-don-t-have-to-apply-to-the-34003.106"
+  },
+  {
+   "id": "34003.60",
+   "text": "[Kialo.com - Books that can be said to disagree]: Crime and Punishment by Fyodor Dostoevsky supports the belief that people should follow laws and be very careful when setting aside traditions.",
+   "addresses": [
+    "https://www.kialo.com/it-would-be-helpful-to-have-a-list-of-the-media-that-most-strongly-be-said-to-support-or-weaken-an-argument-34034.9?path=34034.0~34034.3_34034.9&active=_34034.9"
+   ],
+   "answers": "34003.48",
+   "side": "con",
+   "created": "2020-03-01",
+   "address": "https://www.kialo.com/kialo-com-books-that-can-be-said-to-34003.60"
+  },
+  {
+   "id": "34003.82",
+   "text": "Laws against many actions can be used to measure consensus around strong beliefs.",
+   "addresses": [],
+   "answers": "34003.48",
+   "side": "con",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/laws-against-many-actions-can-be-used-to-34003.82"
+  },
+  {
+   "id": "34003.85",
+   "text": "Everything shouldn't be open for debate.",
+   "addresses": [],
+   "answers": "34003.82",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/everything-shouldn-t-be-open-for-debate-34003.85"
+  },
+  {
+   "id": "34003.88",
+   "text": "Laws with severe punishments can point us towards things that should be self-evident.",
+   "addresses": [],
+   "answers": "34003.85",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/laws-with-severe-punishments-can-point-us-towards-34003.88"
+  },
+  {
+   "id": "34003.80",
+   "text": "Unchecked lust results in rape. The laws against rape tell us that we cannot accept the desire to act out extreme lust as a legitimate interest or viewpoint. Beliefs that go against laws with severe punishments should usually be considered invalid in well functioning societies.",
+   "addresses": [],
+   "answers": "34003.88",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/unchecked-lust-results-in-rape-the-laws-against-34003.80"
+  },
+  {
+   "id": "34003.91",
+   "text": "Unbridled jealousy and hatred results in murder. The fact that society so strongly condones murder should teach us that those motivations and interests that result in murder are less adequate for a well-functioning community.",
+   "addresses": [],
+   "answers": "34003.88",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/unbridled-jealousy-and-hatred-results-in-murder-the-34003.91"
+  }
+ ],
+ "left_out": {
+  "archived": 18,
+  "suggestions": 0,
+  "others": 9,
+  "under_others": 12
+ },
+ "fetched": "2026-12-23"
+}

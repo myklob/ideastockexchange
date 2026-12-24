@@ -1,0 +1,2799 @@
+{
+ "id": 56081,
+ "title": "Should policy decisions be based on scientific evidence?",
+ "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081",
+ "created": "2021-12-31",
+ "tags": [
+  "Evidence",
+  "Policy",
+  "Politics",
+  "Reform",
+  "Science"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "56081.3",
+   "text": "Policy decisions should be based on scientific evidence.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_legislation",
+    "https://en.wikipedia.org/wiki/Scientific_method",
+    "https://en.wikipedia.org/wiki/Evidence-based_practice"
+   ],
+   "parent": null,
+   "side": "thesis",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/policy-decisions-should-be-based-on-scientific-evidence-56081.3"
+  },
+  {
+   "id": "56081.625",
+   "text": "Using scientific evidence in public decisions will help us identify policies and politicians that don't work and have made a career, creating fear of non-issues.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/using-scientific-evidence-in-public-decisions-will-help-56081.625"
+  },
+  {
+   "id": "56081.582",
+   "text": "Baseline assessments and regular evaluations would yield pre-post data of policy effectiveness. This would increase accountability among politicians, as the evidence would be hard to oppose.",
+   "addresses": [
+    "https://www.forwardparty.com/whyforward"
+   ],
+   "parent": "56081.625",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/baseline-assessments-and-regular-evaluations-would-yield-pre-56081.582"
+  },
+  {
+   "id": "56081.584",
+   "text": "\"Parties can differ on what goals they would most like to pursue, but we need to share a baseline of where we are and how we are doing.\"",
+   "addresses": [
+    "https://www.forwardparty.com/whyforward"
+   ],
+   "parent": "56081.582",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/parties-can-differ-on-what-goals-they-would-56081.584"
+  },
+  {
+   "id": "56081.586",
+   "text": "\"The only way to know how you are doing is if you agree on facts and if all parties can agree on one version of reality.\"",
+   "addresses": [
+    "https://www.forwardparty.com/whyforward"
+   ],
+   "parent": "56081.584",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/the-only-way-to-know-how-you-are-56081.586"
+  },
+  {
+   "id": "56081.637",
+   "text": "Evidence-based policy is a way to say we don't want manipulative demagogues in our party that make fake wedge issues where data doesn't support their conclusions.",
+   "addresses": [],
+   "parent": "56081.625",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/evidence-based-policy-is-a-way-to-say-56081.637"
+  },
+  {
+   "id": "56081.640",
+   "text": "Many wedge issues are not based on facts and needlessly waste our time, preventing us from focusing on real emergencies and causing us to hate each other.",
+   "addresses": [],
+   "parent": "56081.637",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/many-wedge-issues-are-not-based-on-facts-56081.640"
+  },
+  {
+   "id": "56081.630",
+   "text": "The \"immigrants are criminals\" narrative is manipulative advertising and not fact-based.",
+   "addresses": [
+    "https://www.pnas.org/content/117/51/32340"
+   ],
+   "parent": "56081.640",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/the-immigrants-are-criminals-narrative-is-manipulative-advertising-56081.630"
+  },
+  {
+   "id": "56081.635",
+   "text": "Good data says immigrants (even the undocumented ones) are less likely to commit crimes than native-born.",
+   "addresses": [
+    "https://www.pnas.org/content/117/51/32340"
+   ],
+   "parent": "56081.630",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/good-data-says-immigrants-even-the-undocumented-ones-56081.635"
+  },
+  {
+   "id": "56081.655",
+   "text": "For example, a study from Princeton from 2020 indicated that: \"Contrary to public perception, we observe considerably lower felony arrest rates among undocumented immigrants compared to legal immigrants and native-born US citizens and find no evidence that undocumented criminality has increased in recent years.\"",
+   "addresses": [
+    "https://www.pnas.org/content/117/51/32340"
+   ],
+   "parent": "56081.635",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/for-example-a-study-from-princeton-from-2020-56081.655"
+  },
+  {
+   "id": "56081.801",
+   "text": "We should choose data over arguments on contentious wedge issues.",
+   "addresses": [],
+   "parent": "56081.640",
+   "side": "pro",
+   "created": "2022-02-21",
+   "address": "https://www.kialo.com/we-should-choose-data-over-arguments-on-contentious-56081.801"
+  },
+  {
+   "id": "56081.803",
+   "text": "What if we show, with high scientific confidence, that immigrants do not cause more crime than citizens. In that case, we should not be persuaded by arguments that go against the data, even if they are well-produced, are emotionally convincing, and convince many people to get angry. Because of limited time, it would be better to post the data for peer review and updated replication but then move on to arguments that have not yet been scientifically studied.",
+   "addresses": [],
+   "parent": "56081.801",
+   "side": "pro",
+   "created": "2022-02-21",
+   "address": "https://www.kialo.com/what-if-we-show-with-high-scientific-confidence-56081.803"
+  },
+  {
+   "id": "56081.633",
+   "text": "It would be best for everyone to put disproven or illogical arguments in the past, no matter their emotional or rhetorical appeal. A fact-based movement that judges politicians on the truthfulness of what they say instead of the emotions they can generate with their words, style, advertising campaign, and looks is essential to solving our problems.",
+   "addresses": [],
+   "parent": "56081.801",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/it-would-be-best-for-everyone-to-put-56081.633"
+  },
+  {
+   "id": "56081.695",
+   "text": "In politics, the focus should be more on the issue rather than on the politician.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/in-politics-the-focus-should-be-more-on-56081.695"
+  },
+  {
+   "id": "56081.707",
+   "text": "It is logically inconsistent to make an argument against evidence-based policy.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/it-is-logically-inconsistent-to-make-an-argument-56081.707"
+  },
+  {
+   "id": "56081.714",
+   "text": "Valid argument against evidence require evidence.",
+   "addresses": [],
+   "parent": "56081.707",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/valid-argument-against-evidence-require-evidence-56081.714"
+  },
+  {
+   "id": "56081.705",
+   "text": "It is impossible to make a valid argument without evidence.",
+   "addresses": [],
+   "parent": "56081.714",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/it-is-impossible-to-make-a-valid-argument-56081.705"
+  },
+  {
+   "id": "56081.717",
+   "text": "Valid arguments for or against an action require evidence to strengthen or weaken: 1) likelihood of costs, benefits, or risks, 2) the link between other evidence and possible conclusions, or 3) the severity of possible consequences (costs, benefits, or threats).",
+   "addresses": [],
+   "parent": "56081.705",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/valid-arguments-for-or-against-an-action-require-56081.717"
+  },
+  {
+   "id": "56081.721",
+   "text": "Valid decisions have more likely benefits than costs.",
+   "addresses": [],
+   "parent": "56081.717",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/valid-decisions-have-more-likely-benefits-than-costs-56081.721"
+  },
+  {
+   "id": "56081.719",
+   "text": "Invalid arguments include name calling, logical fallacies, and are all summarized by their lack of strengthening or weakening evidence.",
+   "addresses": [],
+   "parent": "56081.705",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/invalid-arguments-include-name-calling-logical-fallacies-and-56081.719"
+  },
+  {
+   "id": "56081.659",
+   "text": "Less prejudgment is better than more. So we should support evidence-based policy, a system searching for better and better ways to remove prejudgment.",
+   "addresses": [],
+   "parent": "56081.707",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/less-prejudgment-is-better-than-more-so-we-56081.659"
+  },
+  {
+   "id": "56081.532",
+   "text": "It is irrational to oppose humble evidence-based policy, by people who show they will be transparent and evidence (not so called expert) based.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/it-is-irrational-to-oppose-humble-evidence-based-56081.532"
+  },
+  {
+   "id": "56081.543",
+   "text": "In democracies, we must use evidence to have an argument. Evidence-based policy is just an effort to have quality (valid) arguments.",
+   "addresses": [],
+   "parent": "56081.532",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/in-democracies-we-must-use-evidence-to-have-56081.543"
+  },
+  {
+   "id": "56081.559",
+   "text": "Even if you \"knew\" what we \"should\" do, there is no way for you to use that knowledge without explaining yourself. We could use manipulative propaganda. However, a better solution is to honestly follow the data to the best of our ability.",
+   "addresses": [],
+   "parent": "56081.543",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/even-if-you-knew-what-we-should-do-56081.559"
+  },
+  {
+   "id": "56081.561",
+   "text": "Evidence-based policy is a noble attempt to use quality control in our arguments and conclusions.",
+   "addresses": [],
+   "parent": "56081.559",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/evidence-based-policy-is-a-noble-attempt-to-56081.561"
+  },
+  {
+   "id": "56081.571",
+   "text": "Quality is, by definition, good. Quality evidence is also, by extension, good. We can disagree on what counts as quality evidence. However, we can't rationally argue against efforts to improve quality on principle. Evidence-based policy is just an attempt to do quality control on our arguments.",
+   "addresses": [],
+   "parent": "56081.561",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/quality-is-by-definition-good-quality-evidence-is-56081.571"
+  },
+  {
+   "id": "56081.549",
+   "text": "The book \"Zen and the Art of Motorcycle Maintenance\" proves that, even if we can't define quality, we can't make rational arguments against it.",
+   "addresses": [],
+   "parent": "56081.571",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/the-book-zen-and-the-art-of-motorcycle-56081.549"
+  },
+  {
+   "id": "56081.552",
+   "text": "It is irrational to fully trust your own beliefs and assumptions of which way the country should go.",
+   "addresses": [],
+   "parent": "56081.543",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/it-is-irrational-to-fully-trust-your-own-56081.552"
+  },
+  {
+   "id": "56081.534",
+   "text": "A feeling of self-confidence that you know what we should do politically is irrelevant.",
+   "addresses": [],
+   "parent": "56081.552",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/a-feeling-of-self-confidence-that-you-know-56081.534"
+  },
+  {
+   "id": "56081.536",
+   "text": "Millions of Americans have convinced themselves that we must move the country to the left or it will be destroyed. Millions have also convinced themselves of the exact opposite conclusion. And so, it doesn't matter that it seems obvious to you that we should move left or right. Countless people who disagree are just as confident and passionate, so we need ways to sort through the evidence.",
+   "addresses": [],
+   "parent": "56081.534",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/millions-of-americans-have-convinced-themselves-that-we-56081.536"
+  },
+  {
+   "id": "56081.540",
+   "text": "No one knows everything.",
+   "addresses": [],
+   "parent": "56081.534",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/no-one-knows-everything-56081.540"
+  },
+  {
+   "id": "56081.541",
+   "text": "No one knows everything. In a country of 330 million people, many could likely improve your thinking processes, assumptions, or data set.",
+   "addresses": [],
+   "parent": "56081.540",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/no-one-knows-everything-in-a-country-of-56081.541"
+  },
+  {
+   "id": "56081.545",
+   "text": "We all have biases.",
+   "addresses": [],
+   "parent": "56081.534",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-all-have-biases-56081.545"
+  },
+  {
+   "id": "56081.557",
+   "text": "We need debate, compromise, and the scientific method to reach rational consensuses.",
+   "addresses": [],
+   "parent": "56081.534",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-need-debate-compromise-and-the-scientific-method-56081.557"
+  },
+  {
+   "id": "56081.575",
+   "text": "\"Quality evidence\" will convince rational beings, so it must address bias, verifiability, replicability, and valid logic.",
+   "addresses": [],
+   "parent": "56081.543",
+   "side": "pro",
+   "created": "2022-02-07",
+   "address": "https://www.kialo.com/quality-evidence-will-convince-rational-beings-so-it-56081.575"
+  },
+  {
+   "id": "56081.588",
+   "text": "Societal progress necessitates a shared vision of where we are now and where we would like to be. The best way to achieve this is through scientific analysis, as the alternative would be to leave this to the most persuasive speakers, who may not be well-informed on such issues. And the only way to verify how close something is to a fact, is to look at the level of evidence.",
+   "addresses": [],
+   "parent": "56081.532",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/societal-progress-necessitates-a-shared-vision-of-where-56081.588"
+  },
+  {
+   "id": "56081.590",
+   "text": "We must agree on one version of reality to work together.",
+   "addresses": [],
+   "parent": "56081.588",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/we-must-agree-on-one-version-of-reality-56081.590"
+  },
+  {
+   "id": "56081.592",
+   "text": "Groups can't know where they are or where they have been without agreeing on a framework for establishing \"facts.\"",
+   "addresses": [],
+   "parent": "56081.588",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/groups-can-t-know-where-they-are-or-56081.592"
+  },
+  {
+   "id": "56081.594",
+   "text": "Parties have always fought to sell us different visions of what we should want. They compete with messaging, news cycles, spin, and insults. They should compete with results, but they try to sell us different versions of reality. We can make them if we measure their performance with evidence-based approaches to data.",
+   "addresses": [],
+   "parent": "56081.588",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/parties-have-always-fought-to-sell-us-different-56081.594"
+  },
+  {
+   "id": "56081.596",
+   "text": "For example, when one side is in charge, everything is perfect! But if they are out of power, everything is falling apart.",
+   "addresses": [],
+   "parent": "56081.594",
+   "side": "pro",
+   "created": "2022-02-08",
+   "address": "https://www.kialo.com/for-example-when-one-side-is-in-charge-56081.596"
+  },
+  {
+   "id": "56081.341",
+   "text": "Determining which policies we recommend by the relative strength of pro/con evidence is a fundamental requirement of a rational society and would connect government action to the scientific method.",
+   "addresses": [],
+   "parent": "56081.532",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/determining-which-policies-we-recommend-by-the-relative-56081.341"
+  },
+  {
+   "id": "56081.343",
+   "text": "Many people have pointed out that simple reason requires the strength of your conclusions to be proportional to the strength of the evidence.",
+   "addresses": [],
+   "parent": "56081.341",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/many-people-have-pointed-out-that-simple-reason-56081.343"
+  },
+  {
+   "id": "56081.345",
+   "text": "David Hume said, \"a wise man proportions his belief to the evidence.\"",
+   "addresses": [],
+   "parent": "56081.343",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/david-hume-said-a-wise-man-proportions-his-56081.345"
+  },
+  {
+   "id": "56081.347",
+   "text": "Carl Sagan supported this idea by saying: \"Extraordinary claims require extraordinary evidence.\"",
+   "addresses": [],
+   "parent": "56081.343",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/carl-sagan-supported-this-idea-by-saying-extraordinary-56081.347"
+  },
+  {
+   "id": "56081.657",
+   "text": "Rationality is: \"the quality of being based on or in accordance with reason or logic.\" Valid evidence is evidence that stands up to analysis in a sophisticated or \"scientific\" way. The evidence-based policy movement also tries to base government actions \"on or in accordance with reason and logic.\" So by definition, the only rational society tries to be reasonable in a careful manner.",
+   "addresses": [
+    "https://www.google.com/search?q=rationality+definition"
+   ],
+   "parent": "56081.341",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/rationality-is-the-quality-of-being-based-on-56081.657"
+  },
+  {
+   "id": "56081.363",
+   "text": "We shouldn't try to pretend that we can get too far from human psychology, group dynamics, and the historical method of partisan politics, including the tendency to see things through in and out-group dynamics, emotion, and demonization of people on the other side.",
+   "addresses": [],
+   "parent": "56081.341",
+   "side": "con",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/we-shouldn-t-try-to-pretend-that-we-56081.363"
+  },
+  {
+   "id": "56081.365",
+   "text": "Within human and primate psychology, we see the tendency to rape, kill, brutalize. We see humans believe in their own propaganda, create echo chambers, and have civil wars and genocide. However, we also know the trend to doubt ourselves, try to remove our own bias, separate the people from the problems, focus on meeting shared interests instead of defeating the out-group, invent options for mutual gain, and insist on using objective criteria.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Lady_Justice",
+    "https://en.wikipedia.org/wiki/Bias",
+    "https://en.wikipedia.org/wiki/Conflict_resolution"
+   ],
+   "parent": "56081.363",
+   "side": "con",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/within-human-and-primate-psychology-we-see-the-56081.365"
+  },
+  {
+   "id": "56081.367",
+   "text": "The personification of lady justice balancing the scales dates back to the goddess Maat. Later Isis, of ancient Egypt, shows that ancient humans understood that the best path forward isn't to defeat those you disagree with but to find some objective criteria (scales) of measures the relative value of costs and benefits (scales) for each policy. Seeing which side can be SHOWN to be heavier is the scientific method. It says, \"Lets see which side actually weighs more with a test.\"",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Lady_Justice",
+    "https://en.wikipedia.org/wiki/Maat",
+    "https://en.wikipedia.org/wiki/Isis",
+    "https://en.wikipedia.org/wiki/Experiment"
+   ],
+   "parent": "56081.365",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/the-personification-of-lady-justice-balancing-the-scales-56081.367"
+  },
+  {
+   "id": "56081.369",
+   "text": "\"Many public officials work under a simple principle. It operates a little like a constitutional amendment. It text in full: No action may be taken unless the benefits justify the costs.\" Sunstein, Cass. The Cost-Benefit Revolution. London, England. The MIT Press. 2018.",
+   "addresses": [],
+   "parent": "56081.365",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/many-public-officials-work-under-a-simple-principle-56081.369"
+  },
+  {
+   "id": "56081.371",
+   "text": "The ancient Taoists understood that partisan) purity is not the path forward but a balance between different beliefs. The only way for conflicting views to find balance (conflict resolution) is through dialogue and negotiation. The only way to negotiate is through finding objective criteria to make decisions. The scientific method is the process of finding objective criteria to test and either strengthen or weaken hypothesis.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Taoism",
+    "https://en.wikipedia.org/wiki/Partisan_\\(politics\\",
+    "https://en.wikipedia.org/wiki/The_Book_of_Balance_and_Harmony",
+    "https://en.wikipedia.org/wiki/Conflict_resolution",
+    "https://en.wikipedia.org/wiki/Negotiation",
+    "https://en.wikipedia.org/wiki/Getting_to_Yes#%22Insist_on_using_objective_criteria%22",
+    "https://en.wikipedia.org/wiki/Scientific_method",
+    "https://en.wikipedia.org/wiki/Abductive_reasoning"
+   ],
+   "parent": "56081.365",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/the-ancient-taoists-understood-that-partisan-purity-is-56081.371"
+  },
+  {
+   "id": "56081.662",
+   "text": "Many so-called experts use their qualifications to rent-seek, steal from, and exclude non-experts, but that means we need better ways of promoting data, not ignoring valid expertise.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/many-so-called-experts-use-their-qualifications-to-56081.662"
+  },
+  {
+   "id": "56081.664",
+   "text": "No matter how good your idea is, no one will listen to you if you don't have a PHD or have a degree from a prestigious Ivy-League school.",
+   "addresses": [],
+   "parent": "56081.662",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/no-matter-how-good-your-idea-is-no-56081.664"
+  },
+  {
+   "id": "56081.666",
+   "text": "Many professional organizations set qualification to entry into their exclusive clubs, that are self serving and don't actual increase the quality of their work.",
+   "addresses": [],
+   "parent": "56081.662",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/many-professional-organizations-set-qualification-to-entry-into-56081.666"
+  },
+  {
+   "id": "56081.668",
+   "text": "The scientific method says not to trust anything without valid data. So, if this was hundreds of years ago, we could use the scientific method to question the value of the scientific method. However, the scientific method has held up over time and provided enough results that we would be stupid to doubt the value of randomized controlled trials.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/the-scientific-method-says-not-to-trust-anything-56081.668"
+  },
+  {
+   "id": "56081.674",
+   "text": "There is no valid criticism of the scientific method or its use in policy (evidence-based policy).",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/there-is-no-valid-criticism-of-the-scientific-56081.674"
+  },
+  {
+   "id": "56081.670",
+   "text": "It isn't valid to criticize evidence-based policy ambitions because they might be biased or done poorly.",
+   "addresses": [],
+   "parent": "56081.674",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/it-isn-t-valid-to-criticize-evidence-based-56081.670"
+  },
+  {
+   "id": "56081.677",
+   "text": "The scientific method goes \"all the way down,\" or the scientific method is the only valid way to criticize those who are misusing the scientific method.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Turtles_all_the_way_down"
+   ],
+   "parent": "56081.670",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/the-scientific-method-goes-all-the-way-down-56081.677"
+  },
+  {
+   "id": "56081.672",
+   "text": "Stopping evidence-based policy allows avoidable errors and stupidity that cause pointless suffering. Those who try to remove bias by pushing for evidence-based polity may not conduct their analysis flawlessly. However, criticizing efforts to remove bias shows a preference for a known pollutant (prejudgment).",
+   "addresses": [],
+   "parent": "56081.677",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/stopping-evidence-based-policy-allows-avoidable-errors-and-56081.672"
+  },
+  {
+   "id": "56081.681",
+   "text": "The purpose of science is to minimize the impact of pre-conceived notions, which cause errors. It is counterproductive to reject a method that removes known errors, especially if the alternative is a dopamine-fueled orgy of confirmation bias, echo-chamber construction, and virtue signaling for your side while demonizing the other side.",
+   "addresses": [],
+   "parent": "56081.672",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/the-purpose-of-science-is-to-minimize-the-56081.681"
+  },
+  {
+   "id": "56081.689",
+   "text": "Those who insist on evidence will get farther than those who celebrate the act of pre-judging solutions to fit small-minded dogmatic stories about the world that allow them to feel smug, more intelligent, or better than those who look at the other or both sides of the evidence.",
+   "addresses": [],
+   "parent": "56081.670",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/those-who-insist-on-evidence-will-get-farther-56081.689"
+  },
+  {
+   "id": "56081.683",
+   "text": "It is not insightful or noble to point out that we may fail to perfectly connect policy to scientific evidence.",
+   "addresses": [],
+   "parent": "56081.670",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/it-is-not-insightful-or-noble-to-point-56081.683"
+  },
+  {
+   "id": "56081.685",
+   "text": "Science, like everything else, is never perfect. Also, scientific inquiry does not provide absolute confidence. However, these are advertised weaknesses by those with no better alternatives.",
+   "addresses": [],
+   "parent": "56081.683",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/science-like-everything-else-is-never-perfect-also-56081.685"
+  },
+  {
+   "id": "56081.687",
+   "text": "Science requires us to show our math and assumptions to be open to peer review, clear thinking, and organized progress with proven processes (think randomized controlled trials). However, science does not fail because people are imperfect. Because of peer review and replication, science is self-correcting.",
+   "addresses": [],
+   "parent": "56081.685",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/science-requires-us-to-show-our-math-and-56081.687"
+  },
+  {
+   "id": "56081.697",
+   "text": "Arguments against evidence-based approaches are arguments for a dopamine-fueled orgy of confirmation bias, echo-chamber construction, and virtue signaling for your side while demonizing the other side.",
+   "addresses": [],
+   "parent": "56081.674",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/arguments-against-evidence-based-approaches-are-arguments-for-56081.697"
+  },
+  {
+   "id": "56081.699",
+   "text": "You can't argue against better evidence, the purpose of evidence-based policy, without arguing for worse evidence.",
+   "addresses": [],
+   "parent": "56081.674",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/you-can-t-argue-against-better-evidence-the-56081.699"
+  },
+  {
+   "id": "56081.701",
+   "text": "Criticism of evidence-based approach revolves around mistakes of science. However, this is a valid argument for more humility and better science, not less of science.",
+   "addresses": [],
+   "parent": "56081.674",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/criticism-of-evidence-based-approach-revolves-around-mistakes-56081.701"
+  },
+  {
+   "id": "56081.703",
+   "text": "The nirvana logical fallacy rejects something because of imperfection without showing that other alternatives are better.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Nirvana_fallacy"
+   ],
+   "parent": "56081.701",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/the-nirvana-logical-fallacy-rejects-something-because-of-56081.703"
+  },
+  {
+   "id": "56081.797",
+   "text": "We have to go into the future. It is not an optional journey. We must pick a method of transportation. No form of transportation is perfect. We have tried communism, religious wars, ethnic, racial, and political tribalism. The only path forward is to measure and see what actually works, instead of political theories that tell us to trust them that it will work.",
+   "addresses": [],
+   "parent": "56081.701",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/we-have-to-go-into-the-future-it-56081.797"
+  },
+  {
+   "id": "56081.710",
+   "text": "Arguments are necessary, and evidence-based arguments are just high quality arguments.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/arguments-are-necessary-and-evidence-based-arguments-are-56081.710"
+  },
+  {
+   "id": "56081.712",
+   "text": "We must choose between valid evidence or personal attacks, insults, confirmation bias, team mentality, and other dopamine-fueled stupidity.",
+   "addresses": [],
+   "parent": "56081.710",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/we-must-choose-between-valid-evidence-or-personal-56081.712"
+  },
+  {
+   "id": "56081.723",
+   "text": "Zen and the Art of Motorcycle maintenance proves that it is impossible to rationally reject quality, even if we can't agree with its definition.",
+   "addresses": [],
+   "parent": "56081.710",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/zen-and-the-art-of-motorcycle-maintenance-proves-56081.723"
+  },
+  {
+   "id": "56081.725",
+   "text": "We need more order in our decision making processes.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/we-need-more-order-in-our-decision-making-56081.725"
+  },
+  {
+   "id": "56081.799",
+   "text": "We should trust the scientific process of doubting those who say they have the answers and the data. The scientific method says to trust no one. It points out that appeals to authority are a logical fallacy. We should follow the sound data if that data is shown in the context of strengthening and weakening data, and conclusions about policy based on data include all the costs, benefits, and risks and compare each procedure with a proper optimization analysis.",
+   "addresses": [],
+   "parent": "56081.659",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/we-should-trust-the-scientific-process-of-doubting-56081.799"
+  },
+  {
+   "id": "56081.734",
+   "text": "We can do it (use objective criteria to link evidence to policy)!",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "pro",
+   "created": "2022-02-14",
+   "address": "https://www.kialo.com/we-can-do-it-use-objective-criteria-to-56081.734"
+  },
+  {
+   "id": "56081.753",
+   "text": "It is usually pretty easy to identify more or less efficient policies with simple calculations. We could use principles taught in Cass R. Sunstein's \"The Cost-Benefit Revolution\" to design a web forum that helps us rank the probable benefits of different policies for more complex issues.",
+   "addresses": [],
+   "parent": "56081.734",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/it-is-usually-pretty-easy-to-identify-more-56081.753"
+  },
+  {
+   "id": "56081.755",
+   "text": "We could use fairness as an objective standard (test of reciprocal application) in evidence-based policy.",
+   "addresses": [],
+   "parent": "56081.734",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/we-could-use-fairness-as-an-objective-standard-56081.755"
+  },
+  {
+   "id": "56081.758",
+   "text": "Laws that are not fair to different groups, such as the poor, are objectively \"bad\" because humans, and even animals, are born with basic ideas of fairness.",
+   "addresses": [],
+   "parent": "56081.755",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/laws-that-are-not-fair-to-different-groups-56081.758"
+  },
+  {
+   "id": "56081.763",
+   "text": "Once you see the data that clearly shows unfairness, you can't unsee it. Once you see the data for harsher sentencing for crack than cocaine, you can't unsee the elitism bias that forgives the rich-kid drug but fails to see that poor kids also might deserve second chances.",
+   "addresses": [],
+   "parent": "56081.758",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/once-you-see-the-data-that-clearly-shows-56081.763"
+  },
+  {
+   "id": "56081.761",
+   "text": "Despite what philosophy majors might try and tell you, every dictionary has a helpful definition for \"bad,\" \"fair,\" and \"better.\" Also, when things are not fair, we know they are \"bad\" for practical purposes. Therefore, we can exploit fairness as an objective criterion to help us make \"better\" decisions.",
+   "addresses": [],
+   "parent": "56081.758",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/despite-what-philosophy-majors-might-try-and-tell-56081.761"
+  },
+  {
+   "id": "56081.767",
+   "text": "Ensuring that laws are fair is a results-based method of using the concept of fairness to establish objective criteria. However, there is a more fundamental method of using fairness—we can use fairness to fix our debates themselves.",
+   "addresses": [],
+   "parent": "56081.755",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/ensuring-that-laws-are-fair-is-a-results-56081.767"
+  },
+  {
+   "id": "56081.769",
+   "text": "We should use the objective quality of fairness to structure forums to reduce arguments from people who say those arguments are invalid in the hands of their opponents.",
+   "addresses": [],
+   "parent": "56081.767",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/we-should-use-the-objective-quality-of-fairness-56081.769"
+  },
+  {
+   "id": "56081.771",
+   "text": "If a tactic is invalid for your opponents to use, fairness requires that it be nonbinding for your use.",
+   "addresses": [],
+   "parent": "56081.769",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/if-a-tactic-is-invalid-for-your-opponents-56081.771"
+  },
+  {
+   "id": "56081.773",
+   "text": "Bumper sticker slogans are invalid as \"evidence\" (and unfair) if they are valid in your hands but invalid in your opponent's.",
+   "addresses": [],
+   "parent": "56081.769",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/bumper-sticker-slogans-are-invalid-as-evidence-and-56081.773"
+  },
+  {
+   "id": "56081.775",
+   "text": "Many people use arguments that they say are invalid when their opponents try to use them.",
+   "addresses": [],
+   "parent": "56081.769",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/many-people-use-arguments-that-they-say-are-56081.775"
+  },
+  {
+   "id": "56081.777",
+   "text": "Politicians say the filibuster is evil, even though they used it in power.",
+   "addresses": [],
+   "parent": "56081.775",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/politicians-say-the-filibuster-is-evil-even-though-56081.777"
+  },
+  {
+   "id": "56081.779",
+   "text": "Many anti-mask-requirement advocates say, \"my body my choice,\" but don't see the argument by itself as convincing concerning abortion rights. The point is not to say that either side is wrong. It's just that specific arguments or slogans cannot be used as convincing proof against others if it is not effective when used against yourself.",
+   "addresses": [],
+   "parent": "56081.775",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/many-anti-mask-requirement-advocates-say-my-body-56081.779"
+  },
+  {
+   "id": "56081.785",
+   "text": "The best way to divide the cake between kids is a process that avoids accusations like having one kid cuts the cake while the other kid chooses which side they want. We can do things like this in politics.",
+   "addresses": [],
+   "parent": "56081.755",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/the-best-way-to-divide-the-cake-between-56081.785"
+  },
+  {
+   "id": "56081.787",
+   "text": "We need to develop similar political rules that determine the game's rules before each side knows who has the better hand. For example, a similar approach for divorces is to agree on visiting rights for the parent who won't get custody before determining which parent gets custody. These approaches use the ethics of a reason-based approach to ethics. You should design our country to be fair to you, even if you didn't know what situation you would be born into.",
+   "addresses": [],
+   "parent": "56081.785",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/we-need-to-develop-similar-political-rules-that-56081.787"
+  },
+  {
+   "id": "56081.781",
+   "text": "We can use precedent (what works well in other places) as an objective measure to promote evidence based policy.",
+   "addresses": [],
+   "parent": "56081.734",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/we-can-use-precedent-what-works-well-in-56081.781"
+  },
+  {
+   "id": "56081.783",
+   "text": "No one has to back down or appear weak when you use objective criteria to make decisions. You just look reasonable.",
+   "addresses": [],
+   "parent": "56081.734",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/no-one-has-to-back-down-or-appear-56081.783"
+  },
+  {
+   "id": "56081.806",
+   "text": "We need discussions about \"evidence\" to keep politics about how to accomplish great things rather than turning into a food fight over semi-imagined insults.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "pro",
+   "created": "2022-02-27",
+   "address": "https://www.kialo.com/we-need-discussions-about-evidence-to-keep-politics-56081.806"
+  },
+  {
+   "id": "56081.808",
+   "text": "Our international reputation is threatened because we let a staggering array of lingering problems fester and prevent us from being as big and as rich as we should have. It is not foreigners or immigrants threatening American prosperity or influence--it is the fact that we are not solving our problem, and we are not doing things as well as other countries.",
+   "addresses": [],
+   "parent": "56081.806",
+   "side": "pro",
+   "created": "2022-02-27",
+   "address": "https://www.kialo.com/our-international-reputation-is-threatened-because-we-let-56081.808"
+  },
+  {
+   "id": "56081.420",
+   "text": "Scientific processes can use evidence to show what is most likely to be true. It can also be arranged to show what is most likely to deliver specific results. However, it can't be used to say what we should want.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/scientific-processes-can-use-evidence-to-show-what-56081.420"
+  },
+  {
+   "id": "56081.791",
+   "text": "Evidence-based policy works great even when people have different values, desires, and risk tolerances.",
+   "addresses": [],
+   "parent": "56081.420",
+   "side": "con",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/evidence-based-policy-works-great-even-when-people-56081.791"
+  },
+  {
+   "id": "56081.789",
+   "text": "We already have to deal with different values, desires, and risk tolerances. Evidence-based policy would not make these issues any more complex. It would tie getting what we value (want) to the evidence of what will get it. Evidence-based policy is a tool. If you keep ordering apple pie but getting cherry, you realize something is lost in translation. You use evidence to see what will deliver what you want: apple pie.",
+   "addresses": [],
+   "parent": "56081.791",
+   "side": "pro",
+   "created": "2022-02-20",
+   "address": "https://www.kialo.com/we-already-have-to-deal-with-different-values-56081.789"
+  },
+  {
+   "id": "56081.440",
+   "text": "The best method to understand and weigh competing needs, values, and desires is science.",
+   "addresses": [],
+   "parent": "56081.791",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-best-method-to-understand-and-weigh-competing-56081.440"
+  },
+  {
+   "id": "56081.442",
+   "text": "Psychology is the scientific study of mind and behavior. Maslow's hierarchy of needs (values) is an idea in human developmental psychology which put universal deficiency needs at its base and proceeding to growth needs.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Scientific",
+    "https://en.wikipedia.org/wiki/Mind",
+    "https://en.wikipedia.org/wiki/Behavior",
+    "https://en.wikipedia.org/wiki/Developmental_psychology"
+   ],
+   "parent": "56081.440",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/psychology-is-the-scientific-study-of-mind-and-56081.442"
+  },
+  {
+   "id": "56081.444",
+   "text": "An evidence-based political science would develop theories and tests to determine the most universally shared needs and those approaches to government most likely to provide them. For example, evidence from San Francisco doesn't support a hands-off approach to crime and drugs.",
+   "addresses": [],
+   "parent": "56081.442",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/an-evidence-based-political-science-would-develop-theories-56081.444"
+  },
+  {
+   "id": "56081.424",
+   "text": "Our partisan ideological method of weighing competing values, desires, and risk tolerances is not working. Instead of a biased utopian approach, we could use a more formal evidence-based practice to sort needs within Maslow's hierarchy and rank the likelihood of risk by evidence.",
+   "addresses": [],
+   "parent": "56081.791",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/our-partisan-ideological-method-of-weighing-competing-values-56081.424"
+  },
+  {
+   "id": "56081.422",
+   "text": "The Nirvana logical fallacy demands that new ideas solve problems that our current systems do not and our partisan ideological method of weighing competing values, desires, and risk tolerances is not working.",
+   "addresses": [],
+   "parent": "56081.791",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-nirvana-logical-fallacy-demands-that-new-ideas-56081.422"
+  },
+  {
+   "id": "56081.822",
+   "text": "The Bill of Rights and declarations of commitments to specific values and freedoms make exotic preferences irrelevant. Constitutions limit Government's activities to specific actions and commit them to meeting well-defined specific goals.",
+   "addresses": [],
+   "parent": "56081.420",
+   "side": "con",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/the-bill-of-rights-and-declarations-of-commitments-56081.822"
+  },
+  {
+   "id": "56081.824",
+   "text": "The Government's activities are rightfully limited to providing universal basic needs, not the satisfaction of unique or exotic personal tastes and preferences or philosophies.",
+   "addresses": [],
+   "parent": "56081.822",
+   "side": "pro",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/the-government-s-activities-are-rightfully-limited-to-56081.824"
+  },
+  {
+   "id": "56081.826",
+   "text": "Because we share similar evolutionary processes, we want and need similar things (water, food, shelter, clothes, peace, and temperature ranges). Moving up Maslow's hierarchy, we find more challenging things for the Government to deliver. However, there is good news for those stuck with the \"aught/is\" problem concerning real-world life choices--We don't want the Government to try to give happiness to citizens.",
+   "addresses": [],
+   "parent": "56081.822",
+   "side": "pro",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/because-we-share-similar-evolutionary-processes-we-want-56081.826"
+  },
+  {
+   "id": "56081.732",
+   "text": "Just because people use the words \"evidence-based\" doesn't mean they really use the scientific method, peer review, looking at strengthening and weakening evidence, and removing bias.",
+   "addresses": [],
+   "parent": "56081.3",
+   "side": "con",
+   "created": "2022-02-14",
+   "address": "https://www.kialo.com/just-because-people-use-the-words-evidence-based-56081.732"
+  },
+  {
+   "id": "56081.693",
+   "text": "Scientific principles protect science from distortion and loss of objectivity.",
+   "addresses": [],
+   "parent": "56081.732",
+   "side": "pro",
+   "created": "2022-02-13",
+   "address": "https://www.kialo.com/scientific-principles-protect-science-from-distortion-and-loss-56081.693"
+  },
+  {
+   "id": "56081.528",
+   "text": "Politicians talk about \"scientific evidence-based policy,\" to tell us to trust their experts. They don't want real \"peer\" or public review to double-check the math behind their assumptions or the likelihood of different costs, benefits, or risks. They want less transparency into elite echo chambers and talk about \"evidence-based policy\" as advertising to say the analysis is over, not to invite us to participate.",
+   "addresses": [],
+   "parent": "56081.732",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/politicians-talk-about-scientific-evidence-based-policy-to-56081.528"
+  },
+  {
+   "id": "56081.530",
+   "text": "We shouldn't avoid real science when choosing policy just because some politicians oversimplify the evidence.",
+   "addresses": [],
+   "parent": "56081.528",
+   "side": "con",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/we-shouldn-t-avoid-real-science-when-choosing-56081.530"
+  },
+  {
+   "id": "56081.740",
+   "text": "Politicians who currently use the word \"evidence-based policy\" have not committed to doing any of the things required to be scientific.",
+   "addresses": [],
+   "parent": "56081.732",
+   "side": "pro",
+   "created": "2022-02-14",
+   "address": "https://www.kialo.com/politicians-who-currently-use-the-word-evidence-based-56081.740"
+  },
+  {
+   "id": "56081.394",
+   "text": "\"Those who say there is a straight line from science to policy are \"trying to hijack the might of science to serve and justify their will.\" ~Dr. Jordan Peterson",
+   "addresses": [
+    "https://twitter.com/jordanbpeterson/status/1487548112742846477"
+   ],
+   "parent": "56081.740",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/those-who-say-there-is-a-straight-line-56081.394"
+  },
+  {
+   "id": "56081.388",
+   "text": "\"There is no straight line from science to policy...\" Dr. Jordan B Peterson",
+   "addresses": [
+    "https://twitter.com/jordanbpeterson/status/1487548112742846477"
+   ],
+   "parent": "56081.394",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/there-is-no-straight-line-from-science-to-56081.388"
+  },
+  {
+   "id": "56081.403",
+   "text": "\"Science=policy is the claim that is=ought. \"What should be\"is an ethical and political question; \"what is\" is a scientific question. Policy cannot be derived unerringly from fact. To defer to \"the science\" is abdication of responsibility when a politician does it.\" Dr. Jordan B. Peterson",
+   "addresses": [
+    "https://twitter.com/jordanbpeterson/status/1487561971960532995"
+   ],
+   "parent": "56081.388",
+   "side": "pro",
+   "created": "2022-01-30",
+   "address": "https://www.kialo.com/science-policy-is-the-claim-that-is-ought-56081.403"
+  },
+  {
+   "id": "56081.405",
+   "text": "This is a false dichotomy. If we start with what we want (to minimize costs and maximize flourishing), we can use the scientific process (peer review, tests, etc.) to identify which policies have the most LIKELY benefits and fewest costs. The problem isn't too much scientific involvement in policy; the problem is bad science in politics.",
+   "addresses": [],
+   "parent": "56081.403",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/this-is-a-false-dichotomy-if-we-start-56081.405"
+  },
+  {
+   "id": "56081.407",
+   "text": "The difficulty of agreeing on the definition of \"costs\" and \"flourishing\" will prevent evidence-based politics.",
+   "addresses": [],
+   "parent": "56081.405",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-difficulty-of-agreeing-on-the-definition-of-56081.407"
+  },
+  {
+   "id": "56081.409",
+   "text": "The difficulty of agreeing on the definition of \"costs\" and \"flourishing\" is not a valid criticism of evidence-based politics. We don't currently have a system that does an excellent job of weighing costs and benefits or comparing the value of competing ideas of human flourishing.",
+   "addresses": [],
+   "parent": "56081.407",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-difficulty-of-agreeing-on-the-definition-of-56081.409"
+  },
+  {
+   "id": "56081.411",
+   "text": "Requiring a new idea to fix problems that our current system does not solve is an example of the Nirvana fallacy.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Nirvana_fallacy"
+   ],
+   "parent": "56081.409",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/requiring-a-new-idea-to-fix-problems-that-56081.411"
+  },
+  {
+   "id": "56081.414",
+   "text": "Our political processes do a terrible job defining costs, benefits, risks, & human flourishing. This difficulty is the whole purpose of evidence-based policy, so it is painful to have this bought up as an excuse not to support it.",
+   "addresses": [],
+   "parent": "56081.409",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/our-political-processes-do-a-terrible-job-defining-56081.414"
+  },
+  {
+   "id": "56081.416",
+   "text": "Political systems define \"costs\" as 1) when the \"other\" side wins 2) we don't have a topic that will grab the attention of our supporters so that I can get money from them so that I can fund my re-election campaign 3) we \"loose ground\" in a left/right ideological deathmatch.",
+   "addresses": [],
+   "parent": "56081.414",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/political-systems-define-costs-as-1-when-the-56081.416"
+  },
+  {
+   "id": "56081.418",
+   "text": "The goal of cost-benefit analyses, #effectivealtruism, and science-based policy is to define costs in concrete terms as possible, so decisions are not made in generic big picture stories of left/right as always being better/worse or losing/gaining ground but in specific choices.",
+   "addresses": [],
+   "parent": "56081.416",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-goal-of-cost-benefit-analyses-effectivealtruism-and-56081.418"
+  },
+  {
+   "id": "56081.448",
+   "text": "The is/ought debate is a pointless distraction to discussing the merits of evidence-based practices.",
+   "addresses": [],
+   "parent": "56081.403",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-is-ought-debate-is-a-pointless-distraction-56081.448"
+  },
+  {
+   "id": "56081.450",
+   "text": "The is/ought point is invalid.",
+   "addresses": [],
+   "parent": "56081.448",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-is-ought-point-is-invalid-56081.450"
+  },
+  {
+   "id": "56081.452",
+   "text": "It says there is no way to say that genocide is worse than a stubbed toe.",
+   "addresses": [],
+   "parent": "56081.450",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/it-says-there-is-no-way-to-say-56081.452"
+  },
+  {
+   "id": "56081.454",
+   "text": "It is pointless to say that just because the public supports something and laws support it, there is no reason the government ought to comply with the law.",
+   "addresses": [],
+   "parent": "56081.450",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/it-is-pointless-to-say-that-just-because-56081.454"
+  },
+  {
+   "id": "56081.390",
+   "text": "Just because a road between science and policy isn't straight doesn't mean we shouldn't try to stay on it.",
+   "addresses": [],
+   "parent": "56081.388",
+   "side": "con",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/just-because-a-road-between-science-and-policy-56081.390"
+  },
+  {
+   "id": "56081.392",
+   "text": "If we must disconnect beliefs from the strength of the non-biased scientific peer-reviewed evidence, to go after the devil, what can we defend ourselves with when he attacks, now that we have questioned the validity of scientific evidence?",
+   "addresses": [
+    "https://www.youtube.com/watch?v=PDBiLT3LASk"
+   ],
+   "parent": "56081.390",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/if-we-must-disconnect-beliefs-from-the-strength-56081.392"
+  },
+  {
+   "id": "56081.396",
+   "text": "There isn't a straight line from science to policy. There isn't even linear progress in science. However, the evidence-based, peer-reviewed, hypothesis testing approach works in science, it has worked in effective altruism, and we can also make it work in policy.",
+   "addresses": [],
+   "parent": "56081.394",
+   "side": "con",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/there-isn-t-a-straight-line-from-science-56081.396"
+  },
+  {
+   "id": "56081.398",
+   "text": "Just because many technocrats believe science-based policy puts them in charge doesn't mean we should avoid peer-reviewed, evidence-based approaches. They are not advocating evidence-based policy if they don't show their math, listen to critics, and test their hypotheses.",
+   "addresses": [],
+   "parent": "56081.394",
+   "side": "con",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/just-because-many-technocrats-believe-science-based-policy-56081.398"
+  },
+  {
+   "id": "56081.743",
+   "text": "They don't tie their decisions to the data that objectivly thrives in a survival of the fittest idea death matches.",
+   "addresses": [],
+   "parent": "56081.740",
+   "side": "pro",
+   "created": "2022-02-14",
+   "address": "https://www.kialo.com/they-don-t-tie-their-decisions-to-the-56081.743"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "56081.381",
+   "text": "Morality requires solving serious problems that threaten humanity, such as war, inequality, Uyghur genocide, totalitarian regimes with state-owned media, lack of freedoms, climate change.",
+   "addresses": [],
+   "answers": "56081.373",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/morality-requires-solving-serious-problems-that-threaten-humanity-56081.381"
+  },
+  {
+   "id": "56081.383",
+   "text": "Most political activities can be categorized as propaganda, manipulation, and advertising instead of problem-solving.",
+   "addresses": [],
+   "answers": "56081.373",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/most-political-activities-can-be-categorized-as-propaganda-56081.383"
+  },
+  {
+   "id": "56081.463",
+   "text": "The needless suffering and loss of millions of women and children's lives stand witness to the need for evidence-based decisions.",
+   "addresses": [],
+   "answers": "56081.373",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/the-needless-suffering-and-loss-of-millions-of-56081.463"
+  },
+  {
+   "id": "56081.459",
+   "text": "An evidence-based approach to policy decisions would have helped us avoid tragic costs in Iraq, Afghanistan, Vietnam, Korea, and World War 2.",
+   "addresses": [],
+   "answers": "56081.463",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/an-evidence-based-approach-to-policy-decisions-would-56081.459"
+  },
+  {
+   "id": "56081.466",
+   "text": "England conducted a study of the effectiveness of bombing military or civilian targets. Instead of following the data, Churchill used the typical decision-making process of listening to the advice of a friend. Experts now agree that bombing German cities instead of military targets prolonged the war & murdered innocent sleeping women and kids.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.459",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/england-conducted-a-study-of-the-effectiveness-of-56081.466"
+  },
+  {
+   "id": "56081.478",
+   "text": "England had clear evidence from the Blitz that targeting civilians with bombs was ineffective because it was not effective against them.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.466",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/england-had-clear-evidence-from-the-blitz-that-56081.478"
+  },
+  {
+   "id": "56081.474",
+   "text": "The study said: \"In neither town was there any evidence of panic resulting from either a series of raids or from a single raid.\" But, Churchill's friend said: Having one's house demolished is most dangerous to morale. People mind it more than having friends or relatives killed.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.478",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/the-study-said-in-neither-town-was-there-56081.474"
+  },
+  {
+   "id": "56081.480",
+   "text": "American generals didn't modify their assumptions to match the data coming out of Vietnam, resulting in the pointless suffering and death of millions of innocent lives.",
+   "addresses": [
+    "https://www.bbc.com/news/magazine-23037957"
+   ],
+   "answers": "56081.459",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/american-generals-didn-t-modify-their-assumptions-to-56081.480"
+  },
+  {
+   "id": "56081.502",
+   "text": "High-quality evidence isn't expensive, when compared to the high cost of governments doing the wrong thing.",
+   "addresses": [],
+   "answers": "56081.459",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/high-quality-evidence-isn-t-expensive-when-compared-56081.502"
+  },
+  {
+   "id": "56081.461",
+   "text": "The cost of ENSURING Iraq was perusing weapons-of-mass-destruction before war, would have been much smaller than the blood and gold we lost in the sands of Iraq.",
+   "addresses": [],
+   "answers": "56081.502",
+   "side": "pro",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/the-cost-of-ensuring-iraq-was-perusing-weapons-56081.461"
+  },
+  {
+   "id": "56081.505",
+   "text": "Better processes don't have to cost anything but a change in mindsets. Evidence-based policy aims to test theories (hypothesizes) to see if they stand up to peer review analysis. This openness and transparency are obvious requirements for people making decisions on our behalf. They should show us WHY they made their decisions instead of requiring us to trust them.",
+   "addresses": [],
+   "answers": "56081.502",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/better-processes-don-t-have-to-cost-anything-56081.505"
+  },
+  {
+   "id": "56081.349",
+   "text": "Requiring government officials to \"Show their math\" allows us to \"trust but verify,\" and identify faulty assumptions, logical fallacies, and insufficient data.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/requiring-government-officials-to-show-their-math-allows-56081.349"
+  },
+  {
+   "id": "56081.270",
+   "text": "Following the evidence, with unbiased measurements, to determine which policies best accomplish our goals and results in flourishing (happiness, sustainability, and harmony) uses the only problem-solving approach that has ever worked.",
+   "addresses": [],
+   "answers": "56081.349",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/following-the-evidence-with-unbiased-measurements-to-determine-56081.270"
+  },
+  {
+   "id": "56081.352",
+   "text": "We will get good results from politicians who say: \"Here are potential pros/cons, my assumed likelihood and impact of each potential cost, benefit, and risk, shared and opposing interests of each side. These show me that this seems to be the best path. What did I miss?\"",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/we-will-get-good-results-from-politicians-who-56081.352"
+  },
+  {
+   "id": "56081.354",
+   "text": "We will get bad results and a dysfunctional society if our discourse is: \"Trust our side. We won't allow any evidence that doesn't support our conclusions in the echo chambers that we control. However, we will oversimplify, misrepresent, and demonize our opponents.\"",
+   "addresses": [],
+   "answers": "56081.352",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/we-will-get-bad-results-and-a-dysfunctional-56081.354"
+  },
+  {
+   "id": "56081.608",
+   "text": "Evidence-based policy would allow us to make politics about solutions. We must make politics about the best solutions instead of partisan revenge and hatred.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/evidence-based-policy-would-allow-us-to-make-56081.608"
+  },
+  {
+   "id": "56081.598",
+   "text": "Suppose we tie our policy recommendations to plans with the most likely benefits-to-cost ratios. In that case, we have forced politics to be about ideas and problem-solving instead of simply providing group solidarity based on a shared hatred of the other side.",
+   "addresses": [
+    "https://www.inquirer.com/opinion/presidential-election-2020-democrats-republicans-20191027.html"
+   ],
+   "answers": "56081.608",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/suppose-we-tie-our-policy-recommendations-to-plans-56081.598"
+  },
+  {
+   "id": "56081.600",
+   "text": "The increase in partisanship is not about different ideas. Rival tribalism is untethered from ideology. Increased polarization has less to do with ideas than hostile feelings (negative partisanship) towards others.",
+   "addresses": [
+    "https://www.inquirer.com/opinion/presidential-election-2020-democrats-republicans-20191027.html"
+   ],
+   "answers": "56081.598",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/the-increase-in-partisanship-is-not-about-different-56081.600"
+  },
+  {
+   "id": "56081.602",
+   "text": "The angriest self-described conservatives don't seem to care about conservative substance: limited government, a balanced budget, free trade, curbs to executive power, balancing the budget, entitlement reform, collective security. They just want a president who insults cultural liberals, which isn't really about ideas, it is just the educated people on the coasts in big cities they wish to criticize.",
+   "addresses": [
+    "https://www.inquirer.com/opinion/presidential-election-2020-democrats-republicans-20191027.html"
+   ],
+   "answers": "56081.600",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/the-angriest-self-described-conservatives-don-t-seem-56081.602"
+  },
+  {
+   "id": "56081.618",
+   "text": "Resistance to Romney and love of Trump shows that the Republican party is not interested in making intelligent arguments to Democrats, standing up for conservative ideas but working with them at times to solve problems, appealing to educated people, or fixing problems. They are only interested in insulting and rejecting tribal others.",
+   "addresses": [],
+   "answers": "56081.602",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/resistance-to-romney-and-love-of-trump-shows-56081.618"
+  },
+  {
+   "id": "56081.620",
+   "text": "Romney was able to balance the budget every year in office, unlike his predecessors in Massachusetts, without raising taxes.",
+   "addresses": [],
+   "answers": "56081.618",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/romney-was-able-to-balance-the-budget-every-56081.620"
+  },
+  {
+   "id": "56081.604",
+   "text": "Neither party has plans for solving problems like immigration or one trillion-dollar deficit at full employment. They use straw-man arguments of the other party's position on these issues as ways to stoke outrage, raise money, and get re-elected.",
+   "addresses": [],
+   "answers": "56081.600",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/neither-party-has-plans-for-solving-problems-like-56081.604"
+  },
+  {
+   "id": "56081.606",
+   "text": "Our deficit is a problem.",
+   "addresses": [],
+   "answers": "56081.604",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/our-deficit-is-a-problem-56081.606"
+  },
+  {
+   "id": "56081.616",
+   "text": "We shouldn't be in debt when the economy generates higher levels of tax revenue. We should mostly go into debt when the economy needs a boost or jobs.",
+   "addresses": [],
+   "answers": "56081.606",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/we-shouldn-t-be-in-debt-when-the-56081.616"
+  },
+  {
+   "id": "56081.613",
+   "text": "When we disconnect politics from solutions with the most evidence for success, it will devolve to senseless and destructive tribal hatred.",
+   "addresses": [
+    "https://www.inquirer.com/opinion/presidential-election-2020-democrats-republicans-20191027.html"
+   ],
+   "answers": "56081.608",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/when-we-disconnect-politics-from-solutions-with-the-56081.613"
+  },
+  {
+   "id": "56081.622",
+   "text": "Both parties have given up trying to find implemental solutions for the problems we face (substance) with a full-time display of their hatred of the other side. This non-evidence-based debate is like re-arrange the chairs on the deck of the Titanic while it sinks.",
+   "addresses": [],
+   "answers": "56081.613",
+   "side": "pro",
+   "created": "2022-02-09",
+   "address": "https://www.kialo.com/both-parties-have-given-up-trying-to-find-56081.622"
+  },
+  {
+   "id": "56081.272",
+   "text": "Ideological partisan possession (big/small government, left/right, red/blue, compassion/justice, hierarchy/anarchy) is not solving our problems, tearing us apart, and destroying democracy. The solution is less partisan more evidence-based scientific thinking.",
+   "addresses": [
+    "https://www.quora.com/What-does-it-mean-to-be-ideologically-possessed",
+    "https://en.wikipedia.org/wiki/List_of_political_ideologies",
+    "https://greatergood.berkeley.edu/article/item/what_are_the_solutions_to_political_polarization"
+   ],
+   "answers": "56081.622",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/ideological-partisan-possession-big-small-government-left-right-56081.272"
+  },
+  {
+   "id": "56081.274",
+   "text": "True believing ideologues are self-deceivers. They have killed the sane internal voice that knows we need a balance between competing needs (offered through peer review, bias removal, and science). They have sacrificed complex reality for simplified stories that hide from truth.",
+   "addresses": [],
+   "answers": "56081.272",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/true-believing-ideologues-are-self-deceivers-they-have-56081.274"
+  },
+  {
+   "id": "56081.276",
+   "text": "We need to balance trying new things (liberals) and preserve what has worked in the past (conservative). We need to balance order (traditional) and chaos (new). This moderate middle-of-the-road, nonideological approach that asks what can be shown to be true is scientific.",
+   "addresses": [],
+   "answers": "56081.274",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/we-need-to-balance-trying-new-things-liberals-56081.276"
+  },
+  {
+   "id": "56081.278",
+   "text": "There are many examples of older generations failing to view the evidence and seeing that their racist and homophobic views were wrong. Also, when overly confident, new generations often ignore apparent evidence that their new ideas will not work as well as they think.",
+   "addresses": [],
+   "answers": "56081.276",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/there-are-many-examples-of-older-generations-failing-56081.278"
+  },
+  {
+   "id": "56081.282",
+   "text": "Hippy drug culture arrogantly believed their own dogma instead of cautiously following the evidence about the risks of overdose, addiction, and crime. The free-love revolution could have prevented suffering if they had followed evidence instead of dogma.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/The_Needle_and_the_Damage_Done",
+    "https://en.wikipedia.org/wiki/List_of_deaths_from_drug_overdose_and_intoxication",
+    "http://pitjournal.unc.edu/content/lsd-and-hippies-focused-analysis-criminalization-and-persecution-sixties",
+    "https://www.theatlantic.com/entertainment/archive/2015/07/the-death-of-the-hippies/397739/"
+   ],
+   "answers": "56081.278",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/hippy-drug-culture-arrogantly-believed-their-own-dogma-56081.282"
+  },
+  {
+   "id": "56081.280",
+   "text": "Part of the sexual revolution has improved society, but it did not bring the promised utopia.",
+   "addresses": [],
+   "answers": "56081.282",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/part-of-the-sexual-revolution-has-improved-society-56081.280"
+  },
+  {
+   "id": "56081.285",
+   "text": "Suppose we insult previous generations for being overly prudish or hypocritical. In that case, it is also fair to point out that new generations have overly commercialized sex into a capitalist framework, to the degree that women are viewed as sexual objects when previous generations at least pretended they had more substantial value.",
+   "addresses": [],
+   "answers": "56081.280",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/suppose-we-insult-previous-generations-for-being-overly-56081.285"
+  },
+  {
+   "id": "56081.287",
+   "text": "The movement towards accepting and celebrating single-motherhood has dramatically increased broken homes and fatherless kids and children of unmarried moms face more obstacles in life.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.282",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/the-movement-towards-accepting-and-celebrating-single-motherhood-56081.287"
+  },
+  {
+   "id": "56081.289",
+   "text": "Single motherhood has grown so common in America that demographers now believe half of all children will live with a single mom at some point before the age of 18.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.287",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/single-motherhood-has-grown-so-common-in-america-56081.289"
+  },
+  {
+   "id": "56081.291",
+   "text": "Research suggests that children with two parents fare better in many ways — in school, in their own relationships — than children with only one at home. And those implications are unevenly distributed in society.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.287",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/research-suggests-that-children-with-two-parents-fare-56081.291"
+  },
+  {
+   "id": "56081.293",
+   "text": "More than 70 percent of all black children today are born to an unmarried mom, a three-fold increase in that rate since the 1960s.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.287",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/more-than-70-percent-of-all-black-children-56081.293"
+  },
+  {
+   "id": "56081.295",
+   "text": "Children of unmarried moms are far more likely to live in poverty than children of married parents.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.287",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/children-of-unmarried-moms-are-far-more-likely-56081.295"
+  },
+  {
+   "id": "56081.297",
+   "text": "A growing number of studies shows that children of single-mothers have more problem behaviors and more trouble finishing school.",
+   "addresses": [
+    "https://www.washingtonpost.com/news/wonk/wp/2014/12/18/the-unbelievable-rise-of-single-motherhood-in-america-over-the-last-50-years/"
+   ],
+   "answers": "56081.287",
+   "side": "pro",
+   "created": "2022-01-24",
+   "address": "https://www.kialo.com/a-growing-number-of-studies-shows-that-children-56081.297"
+  },
+  {
+   "id": "56081.303",
+   "text": "Despite good intentions, it is not clear that the new focus on race consciousness, with separate spaces for people of different races (aka further segregation), will improve society in measurable ways. So we should follow the evidence, instead of stories why our beliefs are good and our opponents are stupid or evil.",
+   "addresses": [
+    "https://thesocietypages.org/specials/colorblindness-vs-race-consciousness/"
+   ],
+   "answers": "56081.278",
+   "side": "pro",
+   "created": "2022-01-24",
+   "address": "https://www.kialo.com/despite-good-intentions-it-is-not-clear-that-56081.303"
+  },
+  {
+   "id": "56081.7",
+   "text": "The only chance we have to solve our problems is to identify likely costs and benefits, follow the evidence, rank the validity and verifiability of pro/con evidence and arguments, and identify likely facts in scientific ways.",
+   "addresses": [],
+   "answers": "56081.272",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-only-chance-we-have-to-solve-our-56081.7"
+  },
+  {
+   "id": "56081.386",
+   "text": "\"Turning and turning in the widening gyre; The falcon cannot hear the falconer (we can't hear each other when we fail to listen); Things fall apart; the centre cannot hold; Mere anarchy is loosed upon the world, The blood-dimmed tide is loosed, and everywhere The ceremony of innocence is drowned; The best lack all conviction, while the worst Are full of passionate intensity.\" ~The Second Coming, By William Butler Yeats",
+   "addresses": [],
+   "answers": "56081.272",
+   "side": "pro",
+   "created": "2022-01-29",
+   "address": "https://www.kialo.com/turning-and-turning-in-the-widening-gyre-the-56081.386"
+  },
+  {
+   "id": "56081.436",
+   "text": "Evidence-based policies based on randomized controlled trials are more likely to yield objective evidence than efforts by those who believe they already know what is true and are using the political process to advertise their subjective opinions.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/evidence-based-policies-based-on-randomized-controlled-trials-56081.436"
+  },
+  {
+   "id": "56081.446",
+   "text": "Scientific methods are more humble than partisan ones.",
+   "addresses": [],
+   "answers": "56081.436",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/scientific-methods-are-more-humble-than-partisan-ones-56081.446"
+  },
+  {
+   "id": "56081.490",
+   "text": "Science says: \"the evidence seems to suggest.\" Partisan politicians don't want claims from both sides arbitrated with evidence. They are know-it-alls who say they are correct, and the other side is wrong, evil, and stupid.",
+   "addresses": [],
+   "answers": "56081.446",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/science-says-the-evidence-seems-to-suggest-partisan-56081.490"
+  },
+  {
+   "id": "56081.492",
+   "text": "Renowned quantum physicist Richard Feynman once wrote, \"It is our capacity to doubt that will determine the future of civilization.\"",
+   "addresses": [],
+   "answers": "56081.446",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/renowned-quantum-physicist-richard-feynman-once-wrote-it-56081.492"
+  },
+  {
+   "id": "56081.498",
+   "text": "It is better to join evidence-based policy movements that ask us to help organize and rank data into supporting and weakening evidence. It is worse to trust people who say they have it all figured out and that we must follow them.",
+   "addresses": [],
+   "answers": "56081.446",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/it-is-better-to-join-evidence-based-policy-56081.498"
+  },
+  {
+   "id": "56081.580",
+   "text": "The scientific method requires us to show our math, be open to peer review, and to help others repeat your findings. This transparency, and willingness to have others double check your work is desperately needed in policy. On the contrary, Partisan politicians arrogantly sacrifice vision, balance, and sanity-checks in search of an angry mob to lead.",
+   "addresses": [],
+   "answers": "56081.446",
+   "side": "pro",
+   "created": "2022-02-07",
+   "address": "https://www.kialo.com/the-scientific-method-requires-us-to-show-our-56081.580"
+  },
+  {
+   "id": "56081.494",
+   "text": "Many randomized controlled trials find solutions that partisan politics would have never seen.",
+   "addresses": [],
+   "answers": "56081.436",
+   "side": "pro",
+   "created": "2022-02-04",
+   "address": "https://www.kialo.com/many-randomized-controlled-trials-find-solutions-that-partisan-56081.494"
+  },
+  {
+   "id": "56081.117",
+   "text": "For example, \"Michael Kremer & Rachel Glennerster conducted randomized controlled trials in Kenya to find the best way to improve students' test scores. They tried new textbooks, flip charts, and smaller class sizes but found that the only intervention that raised school attendance was treating intestinal worms in children. Based on their findings, they started the Deworm the World Initiative, which GiveWell rates as one of the best charities globally for cost-effectiveness.\"",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Effective_altruism"
+   ],
+   "answers": "56081.494",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/for-example-michael-kremer-rachel-glennerster-conducted-randomized-56081.117"
+  },
+  {
+   "id": "56081.507",
+   "text": "An evidence-based approach to policy decisions would have helped us avoid tragic costs in Iraq, Afghanistan, Vietnam, Korea, and World War 2.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/an-evidence-based-approach-to-policy-decisions-would-56081.507"
+  },
+  {
+   "id": "56081.519",
+   "text": "The American military does not seem to make evidence-based war decisions.",
+   "addresses": [],
+   "answers": "56081.507",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/the-american-military-does-not-seem-to-make-56081.519"
+  },
+  {
+   "id": "56081.517",
+   "text": "We assumed, without evidence, that the people we trained for 20 years would try to stand up to the Taliban. Instead of trusting our assumption, leaving all at once, and hoping they could defend themselves, we should have left one city at a time and updated our thesis and plan after each \"test\" with an open peer-reviewed feedback process.",
+   "addresses": [
+    "https://www.militarytimes.com/opinion/commentary/2021/08/21/flawed-assumptions-led-to-tragic-outcomes-in-afghanistan/"
+   ],
+   "answers": "56081.519",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/we-assumed-without-evidence-that-the-people-we-56081.517"
+  },
+  {
+   "id": "56081.509",
+   "text": "American generals didn't modify their assumptions to match the data coming out of Vietnam, resulting in the pointless suffering and death of millions of innocent lives.",
+   "addresses": [
+    "https://www.bbc.com/news/magazine-23037957"
+   ],
+   "answers": "56081.519",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/american-generals-didn-t-modify-their-assumptions-to-56081.509"
+  },
+  {
+   "id": "56081.523",
+   "text": "The American military does not seem to make evidence-based war decisions. The people in Washington assumed, without evidence, that we had a good working relationship with our allies in Afghanistan. However, we left many military bases without even telling them we were leaving. They just woke up, and we were gone, and the Taliban had taken our stuff from the people we counted on to defend democracy.",
+   "addresses": [
+    "https://www.militarytimes.com/opinion/commentary/2021/08/21/flawed-assumptions-led-to-tragic-outcomes-in-afghanistan/"
+   ],
+   "answers": "56081.519",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/the-american-military-does-not-seem-to-make-56081.523"
+  },
+  {
+   "id": "56081.525",
+   "text": "In WWII, British leaders often failed to make obvious evidence-based conclusions.",
+   "addresses": [],
+   "answers": "56081.507",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/in-wwii-british-leaders-often-failed-to-make-56081.525"
+  },
+  {
+   "id": "56081.511",
+   "text": "England conducted a study of the effectiveness of bombing military or civilian targets. Instead of following the data, Churchill used the typical decision-making process of listening to the advice of a friend. Experts now agree that bombing German cities instead of military targets prolonged the war & murdered innocent sleeping women and kids.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.525",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/england-conducted-a-study-of-the-effectiveness-of-56081.511"
+  },
+  {
+   "id": "56081.513",
+   "text": "England had clear evidence from the Blitz that targeting civilians with bombs was ineffective because it was not effective against them.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.511",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/england-had-clear-evidence-from-the-blitz-that-56081.513"
+  },
+  {
+   "id": "56081.515",
+   "text": "The study said: \"In neither town was there any evidence of panic resulting from either a series of raids or from a single raid.\" But, Churchill's friend said: Having one's house demolished is most dangerous to morale. People mind it more than having friends or relatives killed.",
+   "addresses": [
+    "https://www.simonsays.ai/blog/the-prime-minister-and-the-prof-with-malcolm-gladwell-s2-e5-revisionist-history-podcast-b352121f621b"
+   ],
+   "answers": "56081.511",
+   "side": "pro",
+   "created": "2022-02-05",
+   "address": "https://www.kialo.com/the-study-said-in-neither-town-was-there-56081.515"
+  },
+  {
+   "id": "56081.159",
+   "text": "Evidence-based policy is biased towards solutions that show measurable pros and cons. So our current partisan way of making decisions (political parties making arguments in the media ecosystem) will likely produce better results.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "con",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/evidence-based-policy-is-biased-towards-solutions-that-56081.159"
+  },
+  {
+   "id": "56081.126",
+   "text": "Evidence-based policy movements will struggle because it will be hard to arrange and compare the pro and con evidence. So our current partisan way of making decisions (political parties making arguments in the media ecosystem) will likely produce better results.",
+   "addresses": [],
+   "answers": "56081.159",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/evidence-based-policy-movements-will-struggle-because-it-56081.126"
+  },
+  {
+   "id": "56081.110",
+   "text": "The fact that people want different things, might be a problem for evidence-based policy.",
+   "addresses": [],
+   "answers": "56081.126",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/the-fact-that-people-want-different-things-might-56081.110"
+  },
+  {
+   "id": "56081.54",
+   "text": "Yes, but lawyers will argue using evidence that laws protect personal rights.",
+   "addresses": [],
+   "answers": "56081.35",
+   "side": "con",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/yes-but-lawyers-will-argue-using-evidence-that-56081.54"
+  },
+  {
+   "id": "56081.130",
+   "text": "Showing that an idea doesn't solve every problem is not a valid criticism of the legitimacy of the idea. It has to be shown that the idea would do worse than the status quo.",
+   "addresses": [],
+   "answers": "56081.35",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/showing-that-an-idea-doesn-t-solve-every-56081.130"
+  },
+  {
+   "id": "56081.87",
+   "text": "The \"Nirvana fallacy\" is to point out potential imperfections of something instead of comparing its likely costs or benefits to the status quo. It is not a valid criticism to say that something won't work perfectly and fix all our problems. It is only a valid criticism to show that that the idea, will produce more costs or fewer benefits than the status quote.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Nirvana_fallacy"
+   ],
+   "answers": "56081.130",
+   "side": "pro",
+   "created": "2022-01-08",
+   "address": "https://www.kialo.com/the-nirvana-fallacy-is-to-point-out-potential-56081.87"
+  },
+  {
+   "id": "56081.113",
+   "text": "It is not a valid criticism to say that something won't work perfectly and fix all our problems. It is only a valid criticism to show that that the idea, will produce more costs or fewer benefits than the status quote.",
+   "addresses": [],
+   "answers": "56081.87",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/it-is-not-a-valid-criticism-to-say-56081.113"
+  },
+  {
+   "id": "56081.133",
+   "text": "It would be beneficial to put the evidence of vaccines' likely costs/benefits on one page. We should also identify each side's potential interests sort them into Maslow's hierarchy of needs. Next, we should arrange the evidence that these needs will be met by a different policy. It is not enough to criticize an idea. You have to show that the status quo is better. How are the media, politics, and social media handling vaccines better than a detailed, open, transparent data analysis?",
+   "addresses": [],
+   "answers": "56081.35",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/it-would-be-beneficial-to-put-the-evidence-56081.133"
+  },
+  {
+   "id": "56081.140",
+   "text": "Our social media and regular media method of dealing with covid isn't working, And so it's odd that covered would be used as an example against evidence-based policy. This argument argument also assumes evidence-based policy would mandate vaccines. In this scenario, I assume evidence-based policy would try to identify the most effective ways of convincing people to get vaccines. Perhaps you would run test to see which methods are most effective at convincing people.",
+   "addresses": [],
+   "answers": "56081.35",
+   "side": "con",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/our-social-media-and-regular-media-method-of-56081.140"
+  },
+  {
+   "id": "56081.115",
+   "text": "That is the nirvana fallacy to say that evidence-based policy must fix all problems for everyone. People want different things in our current system. That won't change. The evidence-based approach aims to accomplish goals once you have them, by those paths that are shown most likely to achieve those goals.",
+   "addresses": [],
+   "answers": "56081.110",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/that-is-the-nirvana-fallacy-to-say-that-56081.115"
+  },
+  {
+   "id": "56081.119",
+   "text": "When it comes to the types of things Government should help you achieve, people mostly want the same things.",
+   "addresses": [],
+   "answers": "56081.110",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/when-it-comes-to-the-types-of-things-56081.119"
+  },
+  {
+   "id": "56081.121",
+   "text": "People want their kids to learn to be productive and happy, and evidence-based approaches to education will be more effective than dogmatic ones.",
+   "addresses": [],
+   "answers": "56081.119",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/people-want-their-kids-to-learn-to-be-56081.121"
+  },
+  {
+   "id": "56081.124",
+   "text": "People want their Government to accomplish those things that it attempts to do efficiently.",
+   "addresses": [],
+   "answers": "56081.119",
+   "side": "pro",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/people-want-their-government-to-accomplish-those-things-56081.124"
+  },
+  {
+   "id": "56081.52",
+   "text": "This doesn't make any sense. What do we base policies on then, if it is not what the evidence suggests has worked well in the past, or the evidence that different people want different things? For example, we would look at the evidence that societies that respect human rights are happier.",
+   "addresses": [],
+   "answers": "56081.33",
+   "side": "con",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/this-doesn-t-make-any-sense-what-do-56081.52"
+  },
+  {
+   "id": "56081.136",
+   "text": "I don't get it. What are we supposed to base our decisions on? What is \"not\" true? Lies? Assumptions? Rumors? Anecdotes? You can't just point out that an idea doesn't solve all problems. In order to harm an idea, you have to make a plausible argument that the idea will cause more harm than good.",
+   "addresses": [],
+   "answers": "56081.33",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/i-don-t-get-it-what-are-we-56081.136"
+  },
+  {
+   "id": "56081.138",
+   "text": "You can't pick up one end of a stick without picking up the other. Suppose you resist making decisions based on what can be shown to be true. In that case, you are forced to live in a world where decisions are made based on lies, exaggerations, rumors, anecdotes, logical fallacies, and emotional stories. You can't have it both ways. If you reject the former, you live and eventually die because of the latter.",
+   "addresses": [],
+   "answers": "56081.33",
+   "side": "con",
+   "created": "2022-01-12",
+   "address": "https://www.kialo.com/you-can-t-pick-up-one-end-of-56081.138"
+  },
+  {
+   "id": "56081.89",
+   "text": "For example, science suggests that vaccines are safe and effective, and global warming is mainly caused by human activity.",
+   "addresses": [
+    "https://www.kialo.com/should-covid-19-vaccines-be-mandatory-39517?sidebar=notifications.activity",
+    "https://www.kialo.com/global-warming-is-mostly-caused-by-human-activities-56207?path=56207.0~56207.3"
+   ],
+   "answers": "56081.31",
+   "side": "pro",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/for-example-science-suggests-that-vaccines-are-safe-56081.89"
+  },
+  {
+   "id": "56081.98",
+   "text": "Human activities are primarily responsible for global warming.",
+   "addresses": [],
+   "answers": "56081.89",
+   "side": "pro",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/human-activities-are-primarily-responsible-for-global-warming-56081.98"
+  },
+  {
+   "id": "56081.144",
+   "text": "A good solution don't have to solve all problems.",
+   "addresses": [],
+   "answers": "56081.126",
+   "side": "con",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/a-good-solution-don-t-have-to-solve-56081.144"
+  },
+  {
+   "id": "56081.163",
+   "text": "Just because cars can't fly doesn't mean we shouldn't use them. Just because a rocket doesn't make ice-cream doesn't mean we shouldn't use them.",
+   "addresses": [],
+   "answers": "56081.144",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/just-because-cars-can-t-fly-doesn-t-56081.163"
+  },
+  {
+   "id": "56081.161",
+   "text": "Valid criticism must do more than point out imperfection. It must show that the proposal is likely to have more costs than benefits, when compared to alternatives.",
+   "addresses": [],
+   "answers": "56081.144",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/valid-criticism-must-do-more-than-point-out-56081.161"
+  },
+  {
+   "id": "56081.173",
+   "text": "Evidence-based policy movements wouldn't destroy our media or political ecosystems. We would still have partisan political parties, think tanks, newspapers, podcasts, TV news. We would still have emotion and people with different goals competing for attention. It would just be SOME people getting together trying to tie their political decisions to evidence in formal ways. They would look at scientific, economic, psychological, and political evidence.",
+   "addresses": [],
+   "answers": "56081.126",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/evidence-based-policy-movements-wouldn-t-destroy-our-56081.173"
+  },
+  {
+   "id": "56081.218",
+   "text": "It is impossible to avoid using arguments and evidence to support our beliefs. The only question is if we will use valid proof) or become a slave to irrationality, logical fallacy, errors, and prejudice.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Reason",
+    "https://en.wikipedia.org/wiki/Validity_\\(logic\\",
+    "https://en.wikipedia.org/wiki/Irrationality",
+    "https://en.wikipedia.org/wiki/Fallacy",
+    "https://en.wikipedia.org/wiki/Bias"
+   ],
+   "answers": "56081.126",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/it-is-impossible-to-avoid-using-arguments-and-56081.218"
+  },
+  {
+   "id": "56081.106",
+   "text": "Because people disagree on \"common sense,\" and have emotions, dogmas, and partisan theories that tell them to do different things, we must find other ways of solving our problems. Therefore, everyone tries to use logic. However, politicians use anecdotes, intuition, and manipulative emotional advertising instead of rigorously objective ties between science and economics.",
+   "addresses": [],
+   "answers": "56081.218",
+   "side": "pro",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/because-people-disagree-on-common-sense-and-have-56081.106"
+  },
+  {
+   "id": "56081.45",
+   "text": "We can either make decisions based on no logic, bad logic, or good logic. The evidence based policy movement is just an effort to use good logic in policy.",
+   "addresses": [],
+   "answers": "56081.218",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/we-can-either-make-decisions-based-on-no-56081.45"
+  },
+  {
+   "id": "56081.47",
+   "text": "You can't argue without believing in reason and evidence-based discussions. Arguments require appeals to reason, which is just the application of evidence that what someone said is reasonable or not.",
+   "addresses": [],
+   "answers": "56081.45",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/you-can-t-argue-without-believing-in-reason-56081.47"
+  },
+  {
+   "id": "56081.65",
+   "text": "That's the problem.",
+   "addresses": [],
+   "answers": "56081.63",
+   "side": "con",
+   "created": "2022-01-07",
+   "address": "https://www.kialo.com/that-s-the-problem-56081.65"
+  },
+  {
+   "id": "56081.50",
+   "text": "Arguments are evidence that the previous statement is or isn't logically sound. So it is beyond stupid to argue against basing your conclusion on proof because your argument will rely on what you are trying to destroy. You have already wasted your credibility by appealing to logic, a type of evidence.",
+   "addresses": [],
+   "answers": "56081.218",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/arguments-are-evidence-that-the-previous-statement-is-56081.50"
+  },
+  {
+   "id": "56081.56",
+   "text": "If something is not practical or reasonable then you need to provide evidence that it is not practical or reasonable.",
+   "addresses": [],
+   "answers": "56081.218",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/if-something-is-not-practical-or-reasonable-then-56081.56"
+  },
+  {
+   "id": "56081.203",
+   "text": "If costs and benefits are hard to identify for those TRYING to remove their bias and use the scientific method, then this hard to find data will be impossible for those who do not even try to remove their bias. It is not enough to say that some evidence or data is hard to find. It has to be shown that using partisan politics will identify this data better than an evidence based policy movement. The scientific process is exactly built for this. It doubts itself when evidence is had to find.",
+   "addresses": [
+    "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-analysis-github-would-do-a-better-job-than-our-political-parties-34013",
+    "https://www.kialo.com/scientists-already-have-confidence-weighting-we-could-kick-off-an-evidence-based-revolution-by-building-open-crowd-based-34013.92?path=34013.0~34013.3_34013.92"
+   ],
+   "answers": "56081.159",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/if-costs-and-benefits-are-hard-to-identify-56081.203"
+  },
+  {
+   "id": "56081.165",
+   "text": "Using stories instead of data, flawed logic, anecdote, and emotion won't deliver better results than our best effort to remove bias and conduct scientific analysis.",
+   "addresses": [],
+   "answers": "56081.203",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/using-stories-instead-of-data-flawed-logic-anecdote-56081.165"
+  },
+  {
+   "id": "56081.142",
+   "text": "The scientific method cannot provide our goals or help us compare competing interests. So our current partisan way of making decisions (political parties making arguments in the media ecosystem) will likely produce better results.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "con",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/the-scientific-method-cannot-provide-our-goals-or-56081.142"
+  },
+  {
+   "id": "56081.146",
+   "text": "We should stop pretending that it is intelligent to pretend that you can't get an ought from an is. In other words, people say that you can't use knowledge about how the world is, to tell you about how it should be.",
+   "addresses": [],
+   "answers": "56081.142",
+   "side": "con",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/we-should-stop-pretending-that-it-is-intelligent-56081.146"
+  },
+  {
+   "id": "56081.148",
+   "text": "Why don’t we have a similar problem with reasoning itself? Why aren’t we tempted to worry, for instance: “The fact that A is bigger than B doesn’t allow us to say that we ought to believe that A is bigger than B”?",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/why-don-t-we-have-a-similar-problem-56081.148"
+  },
+  {
+   "id": "56081.150",
+   "text": "There is nothing wrong with accepting that math and practical ethics need some basic assumptions to get started.",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/there-is-nothing-wrong-with-accepting-that-math-56081.150"
+  },
+  {
+   "id": "56081.152",
+   "text": "It is evil to question that we can use information about how the world is (e.g., the stove is hot) to inform our decisions of what we ought to (e.g., remove their hand from the stove).",
+   "addresses": [],
+   "answers": "56081.150",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/it-is-evil-to-question-that-we-can-56081.152"
+  },
+  {
+   "id": "56081.157",
+   "text": "Suppose you are trying to create a world where all these things are debatable. In that case, you should stop using your senses (that tell how the world \"is\") to inform what you \"ought\" to do (removing your hand from a burning stove) with your life.",
+   "addresses": [],
+   "answers": "56081.152",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/suppose-you-are-trying-to-create-a-world-56081.157"
+  },
+  {
+   "id": "56081.155",
+   "text": "All ethics debates are pointless. The only valid question is the math that avoids the most pointless suffering.",
+   "addresses": [],
+   "answers": "56081.150",
+   "side": "pro",
+   "created": "2022-01-14",
+   "address": "https://www.kialo.com/all-ethics-debates-are-pointless-the-only-valid-56081.155"
+  },
+  {
+   "id": "56081.186",
+   "text": "A. N. Prior points out, from the statement \"He is a sea captain,\" it logically follows, \"He ought to do what a sea captain ought to do (Alasdair MacIntyre, After Virtue (2007), p. 57).",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Arthur_Prior",
+    "https://en.wikipedia.org/wiki/Alasdair_MacIntyre"
+   ],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/a-n-prior-points-out-from-the-statement-56081.186"
+  },
+  {
+   "id": "56081.188",
+   "text": "Alasdair MacIntyre points out, from the statement \"This watch is grossly inaccurate and irregular in time-keeping and too heavy to carry about comfortably,\" the evaluative conclusion validly follows, \"This is a bad watch.\"",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Alasdair_MacIntyre"
+   ],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/alasdair-macintyre-points-out-from-the-statement-this-56081.188"
+  },
+  {
+   "id": "56081.190",
+   "text": "John Searle points out, from the statement \"Jones promised to pay Smith five dollars,\" it logically follows that \"Jones ought to pay Smith five dollars.\" The act of promising by definition places the promiser under obligation.",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/john-searle-points-out-from-the-statement-jones-56081.190"
+  },
+  {
+   "id": "56081.192",
+   "text": "Various scholars have also indicated that, in the very work where Hume argues for the is–ought problem, Hume himself derives an \"ought\" from an \"is\" (Baier, Annette. \"Hume's Own 'Ought' Conclusions,\" in Hume on Is and Ought).",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/various-scholars-have-also-indicated-that-in-the-56081.192"
+  },
+  {
+   "id": "56081.194",
+   "text": "Inconsistencies in Hume have led to an ongoing debate over whether Hume actually held to the is–ought problem in the first place, or whether he meant that ought inferences can be made but only with good argumentation (Pidgen, Charles. \"Hume on Is and Ought\").",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/inconsistencies-in-hume-have-led-to-an-ongoing-56081.194"
+  },
+  {
+   "id": "56081.196",
+   "text": "The only way to talk to each other and have any sort of society is with moral realism.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Moral_realism#Advantages"
+   ],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/the-only-way-to-talk-to-each-other-56081.196"
+  },
+  {
+   "id": "56081.198",
+   "text": "There is no point in talking because there is no way of showing your values are \"better.\" In a morally relativistic society, the terms better or worse don't make sense. Everyone's values are just as good as everyone else's. Everyone is entitled to their own ethics that can't be compared to each other. If your ethics are strong enough, moral relativism could justify killing those who disagree with you. In a morally relativistic world, killing is just as \"good\" as not killing.",
+   "addresses": [],
+   "answers": "56081.196",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/there-is-no-point-in-talking-because-there-56081.198"
+  },
+  {
+   "id": "56081.200",
+   "text": "There are practical implications of using the word \"injury.\" If we want something (a fact) and we are injured (a truth), we are prevented from obtaining goals (a fact). Therefore, we use logic about facts (what we want) to say they should (ought) avoid injury. We, therefore, \"ought\" to be prudent. There is no way to separate the word damage from \"something to be avoided.\" The is-ought discussion is pointless and logically inconsistent with actual wants, needs, pain, and suffering levels.",
+   "addresses": [],
+   "answers": "56081.146",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/there-are-practical-implications-of-using-the-word-56081.200"
+  },
+  {
+   "id": "56081.100",
+   "text": "Emotion is more important than reason. So our current partisan way of making decisions (political parties making arguments in the media ecosystem) will likely produce better results.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "con",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/emotion-is-more-important-than-reason-so-our-56081.100"
+  },
+  {
+   "id": "56081.171",
+   "text": "Joining teams and demonizing the other side might make us dumb, but at least it keeps us interested.",
+   "addresses": [
+    "https://digest.bps.org.uk/2017/04/25/new-studies-suggest-liberals-are-as-blinkered-and-biased-as-conservatives/"
+   ],
+   "answers": "56081.100",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/joining-teams-and-demonizing-the-other-side-might-56081.171"
+  },
+  {
+   "id": "56081.102",
+   "text": "Love indeed binds us together. But genocidal hatred is also an emotion. Also, does the love of country provide when two warring ethnic groups both love the same piece of land? Anyone who has ever seen a street fight, a mob or lynching, a civil war, or a European soccer game can tell you that emotion is not the way to solve our problems.",
+   "addresses": [],
+   "answers": "56081.100",
+   "side": "con",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/love-indeed-binds-us-together-but-genocidal-hatred-56081.102"
+  },
+  {
+   "id": "56081.84",
+   "text": "Compared to partisan advocacy, evidence-based movements couldn't effectively deal with conflicting evidence.",
+   "addresses": [],
+   "answers": "56081.306",
+   "side": "con",
+   "created": "2022-01-08",
+   "address": "https://www.kialo.com/compared-to-partisan-advocacy-evidence-based-movements-couldn-56081.84"
+  },
+  {
+   "id": "56081.91",
+   "text": "Conspiracy theorists and anti-science activists claim they have \"evidence\" that supports their conclusions. However, it is propaganda when evidence is shared in a one-sided format that doesn't allow contradicting evidence.",
+   "addresses": [],
+   "answers": "56081.84",
+   "side": "con",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/conspiracy-theorists-and-anti-science-activists-claim-they-56081.91"
+  },
+  {
+   "id": "56081.95",
+   "text": "It is unfair to say that conflicting evidence would be a problem with evidence-based policy movement. Its main benefit is its systematic method of weighing the relative merit of contradictory evidence.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_policy"
+   ],
+   "answers": "56081.84",
+   "side": "con",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/it-is-unfair-to-say-that-conflicting-evidence-56081.95"
+  },
+  {
+   "id": "56081.649",
+   "text": "We should never value emotional appeals, accusations, name calling, demonization, or team loyalty more than good data.",
+   "addresses": [],
+   "answers": "56081.373",
+   "side": "pro",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/we-should-never-value-emotional-appeals-accusations-name-56081.649"
+  },
+  {
+   "id": "56081.651",
+   "text": "No matter how many arguments you have supporting a, we shouldn't do it if their are random are good random studies showing that it has more negative outcomes.",
+   "addresses": [],
+   "answers": "56081.649",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/no-matter-how-many-arguments-you-have-supporting-56081.651"
+  },
+  {
+   "id": "56081.747",
+   "text": "The point of evidence-based policy is to rank and sort the evidence by the number of participants, level of blindness, and randomness. So the potential of varying quality of evidence is something that we would be well prepared for.",
+   "addresses": [],
+   "answers": "56081.745",
+   "side": "con",
+   "created": "2022-02-15",
+   "address": "https://www.kialo.com/the-point-of-evidence-based-policy-is-to-56081.747"
+  },
+  {
+   "id": "56081.749",
+   "text": "Saying that something could go wrong is not a valid reason to not do something. If that was true we wouldn't fly airplanes or rockets or get in cars. We wouldn't do anything if \"something could go wrong\" was a valid objection.",
+   "addresses": [],
+   "answers": "56081.745",
+   "side": "con",
+   "created": "2022-02-15",
+   "address": "https://www.kialo.com/saying-that-something-could-go-wrong-is-not-56081.749"
+  },
+  {
+   "id": "56081.828",
+   "text": "If we have a debate, we should have a high-quality debate. A quality argument requires knowledge and pragmatism. You can't make an argument against quality, knowledge, or pragmatism. The Book: \"Zen and the Art of Motorcycle Maintenance\" shows that it can't be argued against; however someone defines quality.",
+   "addresses": [
+    "https://www.smithsonianmag.com/smithsonian-institution/robert-pirsig-zen-art-motorcycle-maintenance-resonates-today-180975768/"
+   ],
+   "answers": "56081.810",
+   "side": "con",
+   "created": "2022-04-01",
+   "address": "https://www.kialo.com/if-we-have-a-debate-we-should-have-56081.828"
+  },
+  {
+   "id": "56081.830",
+   "text": "You can't make a logical or pragmatic argument against knowledge or pragmatism.",
+   "addresses": [],
+   "answers": "56081.810",
+   "side": "con",
+   "created": "2022-04-06",
+   "address": "https://www.kialo.com/you-can-t-make-a-logical-or-pragmatic-56081.830"
+  },
+  {
+   "id": "56081.832",
+   "text": "Knowledge is \"facts, information, and skills acquired by a person through experience or education; the theoretical or practical understanding of a subject.\" People without any skill, information, or facts in their life will not be happy.",
+   "addresses": [],
+   "answers": "56081.810",
+   "side": "con",
+   "created": "2022-04-06",
+   "address": "https://www.kialo.com/knowledge-is-facts-information-and-skills-acquired-by-56081.832"
+  },
+  {
+   "id": "56081.834",
+   "text": "Pragmatism is \"dealing with things sensibly and realistically in a way that is based on practical rather than theoretical considerations..\" People that don't respond to life sensibly, realistically, or practically will not be happy.",
+   "addresses": [],
+   "answers": "56081.810",
+   "side": "con",
+   "created": "2022-04-06",
+   "address": "https://www.kialo.com/pragmatism-is-dealing-with-things-sensibly-and-realistically-56081.834"
+  },
+  {
+   "id": "56081.181",
+   "text": "Those who support Evidence-based policy want politicians who use formal methods to determine their vote by the relative merit of supporting or opposing evidence. No candidate has ever promised to tie their voting to the evidence.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_practice"
+   ],
+   "answers": "56081.39",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/those-who-support-evidence-based-policy-want-politicians-56081.181"
+  },
+  {
+   "id": "56081.312",
+   "text": "You can't have one-sided evidence, that is removed from context with potential counterevidence. Once it is removed from context or removed from the scientific process it becomes propaganda.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Propaganda"
+   ],
+   "answers": "56081.39",
+   "side": "con",
+   "created": "2022-01-25",
+   "address": "https://www.kialo.com/you-can-t-have-one-sided-evidence-that-56081.312"
+  },
+  {
+   "id": "56081.183",
+   "text": "Evidence that something is practical or enforceable would obviously be part of any decisions.",
+   "addresses": [],
+   "answers": "56081.27",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/evidence-that-something-is-practical-or-enforceable-would-56081.183"
+  },
+  {
+   "id": "56081.263",
+   "text": "Linking evidence to policy is unrealistic.",
+   "addresses": [],
+   "answers": "56081.308",
+   "side": "pro",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/linking-evidence-to-policy-is-unrealistic-56081.263"
+  },
+  {
+   "id": "56081.426",
+   "text": "An evidence based approach to policy would require us to know all the potential benefits and costs of every policy beforehand, and to be able to quantity those costs and benefits. Humans can not know all things, and exactly what to do with such knowledge.",
+   "addresses": [
+    "https://twitter.com/forward_human/status/1487786757907263492"
+   ],
+   "answers": "56081.308",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/an-evidence-based-approach-to-policy-would-require-56081.426"
+  },
+  {
+   "id": "56081.428",
+   "text": "Evidence-based approaches do not require us to know beforehand and quantify every policy's potential benefits and costs. The goal is to move to the real world of potential costs and benefits and their likelihood, away from viewing benefits as dogmatic winning or re-election.",
+   "addresses": [],
+   "answers": "56081.426",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/evidence-based-approaches-do-not-require-us-to-56081.428"
+  },
+  {
+   "id": "56081.430",
+   "text": "Those who support different policies can't escape claims about potential costs or benefits. The goal is to move decisions about the likelihood of those results away from propaganda-driven stereotypes about the other side being evil or stupid into data-rich environments.",
+   "addresses": [],
+   "answers": "56081.426",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/those-who-support-different-policies-can-t-escape-56081.430"
+  },
+  {
+   "id": "56081.432",
+   "text": "Using evidence to inform our decisions and the scientific method does not require us to know \"all things\" or \"exactly what to do with such knowledge.\" This ridiculous use of the nirvana fallacy requires perfection from opposing points of view.",
+   "addresses": [],
+   "answers": "56081.426",
+   "side": "con",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/using-evidence-to-inform-our-decisions-and-the-56081.432"
+  },
+  {
+   "id": "56081.434",
+   "text": "The scientific method (good science with peer review, replication, and blinding studies) is a more effective tool to solve our problems than ideology, dogma, partisan politics or propaganda-style one-sided use of evidence.",
+   "addresses": [],
+   "answers": "56081.432",
+   "side": "pro",
+   "created": "2022-01-31",
+   "address": "https://www.kialo.com/the-scientific-method-good-science-with-peer-review-56081.434"
+  },
+  {
+   "id": "56081.265",
+   "text": "There are many low-cost crowdsourced ways to connect evidence to policy.",
+   "addresses": [],
+   "answers": "56081.308",
+   "side": "con",
+   "created": "2022-01-23",
+   "address": "https://www.kialo.com/there-are-many-low-cost-crowdsourced-ways-to-56081.265"
+  },
+  {
+   "id": "56081.236",
+   "text": "We could construct an online system that links recommended government action to the relative strength of arguments about the likelihood of costs or benefits.",
+   "addresses": [],
+   "answers": "56081.265",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/we-could-construct-an-online-system-that-links-56081.236"
+  },
+  {
+   "id": "56081.108",
+   "text": "The USA spent $14 billion (mostly on manipulative one-sided advertisements) in the 2020 election in the USA. If Americans donate that much money to candidates that they want to win, they would probably donate similar amounts of money to fund evidence based analysis of policy, that determined the outcome of policy.",
+   "addresses": [
+    "https://www.opensecrets.org/news/2020/10/cost-of-2020-election-14billion-update/"
+   ],
+   "answers": "56081.236",
+   "side": "pro",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/the-usa-spent-14-billion-mostly-on-manipulative-56081.108"
+  },
+  {
+   "id": "56081.43",
+   "text": "We need to build a system that links recommendations for policy to the outcome of scientific studies. Studies are organized by the number of participants and times something has been independently replicated. These result in a confidence interval. We need all this math to be transparent when studies affect public policy.",
+   "addresses": [],
+   "answers": "56081.236",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/we-need-to-build-a-system-that-links-56081.43"
+  },
+  {
+   "id": "56081.233",
+   "text": "Scientists already have \"confidence weighting.\" We could kick off an evidence-based revolution by building open-crowd-based forums for connecting these weights to the likelihood of costs or benefits of different policies.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Confidence_weighting"
+   ],
+   "answers": "56081.236",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/scientists-already-have-confidence-weighting-we-could-kick-56081.233"
+  },
+  {
+   "id": "56081.232",
+   "text": "Tom Gilovich at Cornell studied motivated reasoning and showed that we just look for one reason to justify what we want to believe. We don't follow the evidence on our selves. edge.org",
+   "addresses": [
+    "https://www.edge.org/response-detail/27218"
+   ],
+   "answers": "56081.233",
+   "side": "pro",
+   "created": "2020-05-24",
+   "address": "https://www.kialo.com/tom-gilovich-at-cornell-studied-motivated-reasoning-and-56081.232"
+  },
+  {
+   "id": "56081.20",
+   "text": "We have many tools from the scientific community, psychology, logic, conflict resolution, and cost/benefit analysis to remove the subjectivity of evidence. Any movement towards evidence-based policy is just a call to do the obvious: looking at pros and cons, eliminating bias, and being more objective. This effort is hard and imperfect, but we can establish processes and procedures to help us. But first, we need to build support for the goal and ignore those who don’t even try to be subjective.",
+   "addresses": [],
+   "answers": "56081.233",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/we-have-many-tools-from-the-scientific-community-56081.20"
+  },
+  {
+   "id": "56081.260",
+   "text": "Political parties should stop promoting dogma, principles laid down as beyond debate, and support algorithms (processes or sets of rules) that we can show to encourage better thinking, discussion, reasoning, and conclusions.",
+   "addresses": [],
+   "answers": "56081.236",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/political-parties-should-stop-promoting-dogma-principles-laid-56081.260"
+  },
+  {
+   "id": "56081.239",
+   "text": "Following the evidence and measuring what public policy results in flourishing (happiness, sustainability, and harmony) uses methods that have been proven to work.",
+   "addresses": [],
+   "answers": "56081.236",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/following-the-evidence-and-measuring-what-public-policy-56081.239"
+  },
+  {
+   "id": "56081.104",
+   "text": "Decisions should be based on or informed by rigorously established objective evidence.",
+   "addresses": [],
+   "answers": "56081.239",
+   "side": "pro",
+   "created": "2022-01-09",
+   "address": "https://www.kialo.com/decisions-should-be-based-on-or-informed-by-56081.104"
+  },
+  {
+   "id": "56081.248",
+   "text": "We all know that what we are doing now isn't working. If we look into why policy doesn't work, we will see it was formed by partisan politicians trying to make the world match their beliefs instead of making their ideas match the evidence.",
+   "addresses": [],
+   "answers": "56081.239",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/we-all-know-that-what-we-are-doing-56081.248"
+  },
+  {
+   "id": "56081.14",
+   "text": "Tribalism, confirmation bias, politics, and logical fallacies will destroy us if we don't counter them with following evidence.",
+   "addresses": [],
+   "answers": "56081.248",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/tribalism-confirmation-bias-politics-and-logical-fallacies-will-56081.14"
+  },
+  {
+   "id": "56081.16",
+   "text": "We make the wrong decisions when we don't think clearly. We can't think without removing bias and following the evidence.",
+   "addresses": [],
+   "answers": "56081.14",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/we-make-the-wrong-decisions-when-we-don-56081.16"
+  },
+  {
+   "id": "56081.67",
+   "text": "That's the problem and what evidence based policy will address.",
+   "addresses": [],
+   "answers": "56081.37",
+   "side": "con",
+   "created": "2022-01-07",
+   "address": "https://www.kialo.com/that-s-the-problem-and-what-evidence-based-56081.67"
+  },
+  {
+   "id": "56081.12",
+   "text": "Our existing political parties are more interested in demonizing, distorting, and over-simplifying their enemies than solving problems.",
+   "addresses": [],
+   "answers": "56081.248",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/our-existing-political-parties-are-more-interested-in-56081.12"
+  },
+  {
+   "id": "56081.9",
+   "text": "We won't solve our problems well if we follow recommendations from interest groups, popular opinion, anecdotes, and intuition over evidence.",
+   "addresses": [],
+   "answers": "56081.248",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/we-won-t-solve-our-problems-well-if-56081.9"
+  },
+  {
+   "id": "56081.258",
+   "text": "Interests groups are trying to use policy to get advantages.",
+   "addresses": [],
+   "answers": "56081.9",
+   "side": "pro",
+   "created": "2022-01-16",
+   "address": "https://www.kialo.com/interests-groups-are-trying-to-use-policy-to-56081.258"
+  },
+  {
+   "id": "56081.331",
+   "text": "Linking cost/benefit analysis and scientific studies to public policy recommendations is more practical than our current political campaign method of solving our problems.",
+   "addresses": [],
+   "answers": "56081.308",
+   "side": "con",
+   "created": "2022-01-27",
+   "address": "https://www.kialo.com/linking-cost-benefit-analysis-and-scientific-studies-to-56081.331"
+  },
+  {
+   "id": "56081.333",
+   "text": "Evidence-based policy doesn't require negative advertising.",
+   "addresses": [],
+   "answers": "56081.331",
+   "side": "pro",
+   "created": "2022-01-27",
+   "address": "https://www.kialo.com/evidence-based-policy-doesn-t-require-negative-advertising-56081.333"
+  },
+  {
+   "id": "56081.335",
+   "text": "Evidence-based policy doesn't require oversimplifying the issues.",
+   "addresses": [],
+   "answers": "56081.331",
+   "side": "pro",
+   "created": "2022-01-27",
+   "address": "https://www.kialo.com/evidence-based-policy-doesn-t-require-oversimplifying-the-56081.335"
+  },
+  {
+   "id": "56081.337",
+   "text": "Evidence-based policy doesn't require demonizing your opponents.",
+   "addresses": [],
+   "answers": "56081.331",
+   "side": "pro",
+   "created": "2022-01-27",
+   "address": "https://www.kialo.com/evidence-based-policy-doesn-t-require-demonizing-your-56081.337"
+  },
+  {
+   "id": "56081.457",
+   "text": "Measurements of relative practicality should include the costs of dealing with the consequences of bad decisions, like wars, and not just the upfront ease of deciding in the first place.",
+   "addresses": [],
+   "answers": "56081.308",
+   "side": "con",
+   "created": "2022-02-01",
+   "address": "https://www.kialo.com/measurements-of-relative-practicality-should-include-the-costs-56081.457"
+  },
+  {
+   "id": "56081.179",
+   "text": "Very few people have even heard of evidence-based policy, let alone had the opportunity to vote for non-partisan candidates. However, the evidence does suggest that people are sick and tired of partisan politics, with people hating both political parties more than ever.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_practice"
+   ],
+   "answers": "56081.61",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/very-few-people-have-even-heard-of-evidence-56081.179"
+  },
+  {
+   "id": "56081.206",
+   "text": "Even if it is slow, moving society towards evidence-based policies can have significant outcomes.",
+   "addresses": [],
+   "answers": "56081.61",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/even-if-it-is-slow-moving-society-towards-56081.206"
+  },
+  {
+   "id": "56081.216",
+   "text": "Our government spends trillions of dollars and makes decisions that affect billions of alive people and trillions of future individuals.",
+   "addresses": [],
+   "answers": "56081.206",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/our-government-spends-trillions-of-dollars-and-makes-56081.216"
+  },
+  {
+   "id": "56081.208",
+   "text": "Many people have found success, despite people telling them there was no chance.",
+   "addresses": [],
+   "answers": "56081.61",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/many-people-have-found-success-despite-people-telling-56081.208"
+  },
+  {
+   "id": "56081.210",
+   "text": "The purpose of life isn't to win but to strive nobly for a great cause.",
+   "addresses": [],
+   "answers": "56081.61",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/the-purpose-of-life-isn-t-to-win-56081.210"
+  },
+  {
+   "id": "56081.212",
+   "text": "One person and one action can have untold consequences.",
+   "addresses": [],
+   "answers": "56081.61",
+   "side": "con",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/one-person-and-one-action-can-have-untold-56081.212"
+  },
+  {
+   "id": "56081.214",
+   "text": "Convincing one person can result in a completely different government policy. The margin of political victory in the USA is often narrow.",
+   "addresses": [],
+   "answers": "56081.212",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/convincing-one-person-can-result-in-a-completely-56081.214"
+  },
+  {
+   "id": "56081.327",
+   "text": "The question, as worded, isn't what would win. The question is, what would be best if it did win. Many people want to make the world better and enjoy supporting the right things, no matter who says it has more or less chance of gaining support. Many people are not interested in following the crowd and supporting things only if they can win.",
+   "addresses": [],
+   "answers": "56081.310",
+   "side": "con",
+   "created": "2022-01-27",
+   "address": "https://www.kialo.com/the-question-as-worded-isn-t-what-would-56081.327"
+  },
+  {
+   "id": "56081.356",
+   "text": "Independent political movements are ready to take off.",
+   "addresses": [],
+   "answers": "56081.310",
+   "side": "con",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/independent-political-movements-are-ready-to-take-off-56081.356"
+  },
+  {
+   "id": "56081.358",
+   "text": "Gallup identified 42% of people \"consider [themselves] independent and only 26% consider themselves Republicans and 30% consider themselves Democrats.",
+   "addresses": [
+    "https://news.gallup.com/poll/15370/party-affiliation.aspx"
+   ],
+   "answers": "56081.356",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/gallup-identified-42-of-people-consider-themselves-independent-56081.358"
+  },
+  {
+   "id": "56081.360",
+   "text": "The share of independent voters is forecast to increase steadily.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Independent_voter",
+    "https://thefulcrum.us/voting/percentage-of-independent-voters"
+   ],
+   "answers": "56081.356",
+   "side": "pro",
+   "created": "2022-01-28",
+   "address": "https://www.kialo.com/the-share-of-independent-voters-is-forecast-to-56081.360"
+  },
+  {
+   "id": "56081.483",
+   "text": "When related to war and spending trillions of dollars, the support from casual observers who are too busy to follow the evidence is less significant than making the right decision.",
+   "addresses": [],
+   "answers": "56081.310",
+   "side": "con",
+   "created": "2022-02-02",
+   "address": "https://www.kialo.com/when-related-to-war-and-spending-trillions-of-56081.483"
+  },
+  {
+   "id": "56081.487",
+   "text": "The process of organizing and ranking the validity of evidence would gather support for the better choice.",
+   "addresses": [],
+   "answers": "56081.310",
+   "side": "con",
+   "created": "2022-02-02",
+   "address": "https://www.kialo.com/the-process-of-organizing-and-ranking-the-validity-56081.487"
+  },
+  {
+   "id": "56081.485",
+   "text": "Evidence-based policy would need an open crowdsourced website like Wikipedia that shows the potential costs, benefits, risks, and arguments related to: 1) The TRUTH of claims about the likelihood or impact of each (cost, benefit, or risk). 2) Relevance of data to the claims (LINKAGE). 3) Redundancy of arguments saying essentially the same thing. The site would need math to show that the recommendation changes when evidence changes (i.e., moving from weak recommendation to \"do nothing\" advice).",
+   "addresses": [],
+   "answers": "56081.487",
+   "side": "pro",
+   "created": "2022-02-02",
+   "address": "https://www.kialo.com/evidence-based-policy-would-need-an-open-crowdsourced-56081.485"
+  }
+ ],
+ "left_out": {
+  "archived": 144,
+  "suggestions": 0,
+  "others": 75,
+  "under_others": 164
+ },
+ "fetched": "2026-12-23"
+}

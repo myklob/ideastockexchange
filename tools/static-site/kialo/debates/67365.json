@@ -1,0 +1,206 @@
+{
+ "id": 67365,
+ "title": "Freedom Tariff Formula: Tariffs that reward democracies, penalize oppression, and align trade with shared values.",
+ "address": "https://www.kialo.com/freedom-tariff-formula-tariffs-that-reward-democracies-penalize-67365",
+ "created": "2025-01-25",
+ "tags": [
+  "Trade",
+  "Tariffs",
+  "Democracy",
+  "HumanRights",
+  "Freedom",
+  "Transpaency"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "67365.3",
+   "text": "Import tariffs should be determined by a transparent formula based on objective scores from reputable indices, such as Freedom House’s Freedom in the World report and Transparency International’s Corruption Perceptions Index. This system replaces politically motivated trade deals with a values-based approach that rewards nations fostering democratic governance, free expression, and rule of law, while penalizing authoritarian regimes that undermine human rights and global stability.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/import-tariffs-should-be-determined-by-a-transparent-67365.3"
+  },
+  {
+   "id": "67365.5",
+   "text": "Trade policy must be guided by transparent, objective formulas rooted in core values—not personal whims, flattery, or special interests. Linking tariffs to measurable criteria like democracy, human rights, and the rule of law ensures fairness, reduces corruption, and holds nations accountable. This principled approach advances global stability, strengthens alliances, and prioritizes long-term national interests over short-term political favors.",
+   "addresses": [],
+   "parent": "67365.3",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/trade-policy-must-be-guided-by-transparent-objective-67365.5"
+  },
+  {
+   "id": "67365.7",
+   "text": "We Should Not Trade with Those Who Undermine Democracy and Democracies should stand together.",
+   "addresses": [],
+   "parent": "67365.3",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/we-should-not-trade-with-those-who-undermine-67365.7"
+  },
+  {
+   "id": "67365.27",
+   "text": "Trading with authoritarian regimes legitimizes their oppressive practices and signals tolerance for human rights abuses, weakening the moral foundation of democracies.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/trading-with-authoritarian-regimes-legitimizes-their-oppressive-practices-67365.27"
+  },
+  {
+   "id": "67365.29",
+   "text": "Trade restrictions and economic isolation can serve as powerful tools to pressure authoritarian regimes into reform.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/trade-restrictions-and-economic-isolation-can-serve-as-67365.29"
+  },
+  {
+   "id": "67365.31",
+   "text": "Collaborative trade between democracies creates strong economic networks that reduce reliance on authoritarian states, fostering collective resilience.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/collaborative-trade-between-democracies-creates-strong-economic-networks-67365.31"
+  },
+  {
+   "id": "67365.33",
+   "text": "Economic engagement with authoritarian regimes often empowers and sustains their leadership, allowing them to further entrench their power and fund oppressive practices.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/economic-engagement-with-authoritarian-regimes-often-empowers-and-67365.33"
+  },
+  {
+   "id": "67365.35",
+   "text": "Authoritarian regimes often contribute to global instability, whether through regional conflicts, corruption, or undermining democratic institutions in other countries.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/authoritarian-regimes-often-contribute-to-global-instability-whether-67365.35"
+  },
+  {
+   "id": "67365.37",
+   "text": "Authoritarian states often pose significant economic risks, including sudden policy changes, trade manipulation, and coercive practices like energy blackmail.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/authoritarian-states-often-pose-significant-economic-risks-including-67365.37"
+  },
+  {
+   "id": "67365.39",
+   "text": "By refusing to trade with oppressive regimes, democracies can lead by example, showcasing the advantages of a values-driven global order.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/by-refusing-to-trade-with-oppressive-regimes-democracies-67365.39"
+  },
+  {
+   "id": "67365.41",
+   "text": "Historical alliances with authoritarian regimes, such as U.S. support for dictators during the Cold War, have often backfired, leading to long-term instability and damaged credibility.",
+   "addresses": [],
+   "parent": "67365.7",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/historical-alliances-with-authoritarian-regimes-such-as-u-67365.41"
+  },
+  {
+   "id": "67365.9",
+   "text": "Engaging with authoritarian leaders through deals or reciprocal arrangements, rather than prioritizing partnerships with those who share our values, inevitably backfires.",
+   "addresses": [],
+   "parent": "67365.3",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/engaging-with-authoritarian-leaders-through-deals-or-reciprocal-67365.9"
+  },
+  {
+   "id": "67365.11",
+   "text": "Afghanistan: The U.S. justified its support for the Mujahideen as a short-term strategy to defeat the Soviets. However, this decision fueled a destructive cycle where Russia now justifies supporting our enemies in retaliation. Instead of partnering with groups like the Taliban, we should have adhered to our principles, opposing Russia’s involvement by strengthening our stance with economic measures—such as increased tariffs—based on their abuse of neighboring countries.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/afghanistan-the-u-s-justified-its-support-for-67365.11"
+  },
+  {
+   "id": "67365.15",
+   "text": "Attempting to outmaneuver our adversaries by aligning with those who didn't share our values sent mixed signals. It suggested that we're indifferent to the principles we claim to uphold, and that our only real concern was ensuring our victory and their defeat.",
+   "addresses": [],
+   "parent": "67365.11",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/attempting-to-outmaneuver-our-adversaries-by-aligning-with-67365.15"
+  },
+  {
+   "id": "67365.13",
+   "text": "Trying to counter evil by partnering with “our own bad guys” has consistently backfired. It undermines our values, erodes global trust, and perpetuates instability.",
+   "addresses": [],
+   "parent": "67365.11",
+   "side": "pro",
+   "created": "2025-01-25",
+   "address": "https://www.kialo.com/trying-to-counter-evil-by-partnering-with-our-67365.13"
+  },
+  {
+   "id": "67365.19",
+   "text": "Iraq: The Perils of Strategic (instead of shared value) Alliances U.S. support for Saddam Hussein during the Iran-Iraq War exemplifies the dangers of prioritizing short-term geopolitical goals over shared values. By empowering a brutal dictator, the U.S. enabled human rights abuses and set the stage for future conflicts, including the Gulf War. This failure highlights the risks of transactional diplomacy and underscores the need for alliances rooted in democratic principles and mutual respect.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/iraq-the-perils-of-strategic-instead-of-shared-67365.19"
+  },
+  {
+   "id": "67365.21",
+   "text": "Vietnam: The Perils of Quid Pro Quo Diplomacy U.S. support for corrupt South Vietnamese leaders like Ngo Dinh Diem and Nguyen Van Thieu during the Vietnam War illustrates the dangers of transactional alliances. Propping up kleptocratic regimes to counter communism undermined U.S. objectives as these leaders siphoned aid, lost popular support, and hastened a communist victory. This failure highlights how quid pro quo deals erode principled foreign policy and long-term stability.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/vietnam-the-perils-of-quid-pro-quo-diplomacy-67365.21"
+  },
+  {
+   "id": "67365.23",
+   "text": "The Perils of Expediency: South America During the Cold War, U.S. support for dictators like Pinochet sacrificed democratic principles for anti-communist strategy, enabling horrific human rights abuses. These short-sighted alliances fueled regional instability, deepened inequality, and eroded U.S. credibility. True security and stability arise from principled engagement rooted in shared values, not expedient compromises with oppressive regimes.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/the-perils-of-expediency-south-america-during-the-67365.23"
+  },
+  {
+   "id": "67365.25",
+   "text": "Saudi Arabia: The Cost of Compromise The U.S.'s reliance on Saudi Arabia shows the dangers of prioritizing economic interests over human rights. Overlooking systemic oppression, including Jamal Khashoggi's murder and women's rights suppression, emboldens authoritarianism and erodes U.S. credibility. True stability arises from principled alliances with democracies, not deals with repressive regimes. Trade policy must reward democratic governance, not excuse oppression.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/saudi-arabia-the-cost-of-compromise-the-u-67365.25"
+  },
+  {
+   "id": "67365.43",
+   "text": "Trade offers short-term benefits, but empowering regimes that oppose democracy threatens long-term prosperity and security. A principled trade policy should: Limit adversaries’ leverage: Prevent economic gains from being used against justice and freedom. Strengthen alliances: Partner with nations upholding democracy and human rights. Promote stability: Reduce future conflict risks by encouraging ethical governance. By aligning trade with values, we safeguard prosperity and global stability.",
+   "addresses": [],
+   "parent": "67365.9",
+   "side": "pro",
+   "created": "2025-01-26",
+   "address": "https://www.kialo.com/trade-offers-short-term-benefits-but-empowering-regimes-67365.43"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 2,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

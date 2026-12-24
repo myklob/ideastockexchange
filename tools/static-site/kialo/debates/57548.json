@@ -1,0 +1,183 @@
+{
+ "id": 57548,
+ "title": "Should we all set housing regulation at the state or national level, rather than at the city or county level?",
+ "address": "https://www.kialo.com/should-we-all-set-housing-regulation-at-the-57548",
+ "created": "2022-03-12",
+ "tags": [
+  "Housing",
+  "America",
+  "Immigration",
+  "Refugees"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57548.3",
+   "text": "Nations should regulate housing at the state or national level (like Japan), not city or county level (like the USA).",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/nations-should-regulate-housing-at-the-state-or-57548.3"
+  },
+  {
+   "id": "57548.17",
+   "text": "Local housing rules are bad.",
+   "addresses": [],
+   "parent": "57548.3",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/local-housing-rules-are-bad-57548.17"
+  },
+  {
+   "id": "57548.24",
+   "text": "Development is something that requires a national strategy, not local.",
+   "addresses": [],
+   "parent": "57548.17",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/development-is-something-that-requires-a-national-strategy-57548.24"
+  },
+  {
+   "id": "57548.29",
+   "text": "We need a pro-development pro-growth national strategy if we are going to compete successfully with China.",
+   "addresses": [],
+   "parent": "57548.24",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/we-need-a-pro-development-pro-growth-national-57548.29"
+  },
+  {
+   "id": "57548.5",
+   "text": "In the USA housing markets are plagued by grassroots \"Not In My Back Yard\" (NIMBY) activists who stop building townhomes & apartments in their local neighborhoods.",
+   "addresses": [],
+   "parent": "57548.29",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/in-the-usa-housing-markets-are-plagued-by-57548.5"
+  },
+  {
+   "id": "57548.7",
+   "text": "Because every construction project is near somebody, little housing gets built anywhere.",
+   "addresses": [],
+   "parent": "57548.5",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/because-every-construction-project-is-near-somebody-little-57548.7"
+  },
+  {
+   "id": "57548.9",
+   "text": "Japan sets housing regulations at the national level. As a result, if a Tokyo landowner wants to knock down his single-family home and replace it with a six-unit condo building, there's little that his neighbors can do to stop it. That can be annoying to individual homeowners. But it also has the massive upside of keeping housing costs under control.",
+   "addresses": [],
+   "parent": "57548.5",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/japan-sets-housing-regulations-at-the-national-level-57548.9"
+  },
+  {
+   "id": "57548.11",
+   "text": "The Bay Area added 64,000 new jobs in 2015, but it added fewer than 5,000 new homes. This resulted in rents soaring across the region.",
+   "addresses": [
+    "http://www.vox.com/2016/4/23/11490758/oakland-housing-crisis"
+   ],
+   "parent": "57548.5",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/the-bay-area-added-64-000-new-jobs-57548.11"
+  },
+  {
+   "id": "57548.13",
+   "text": "Like many other major cities around the world, Tokyo is experiencing a population boom (even as Japan’s overall population has stagnated). Unlike other cities, Tokyo has managed to keep its housing costs under control.",
+   "addresses": [
+    "https://www.vox.com/2016/8/8/12390048/san-francisco-housing-costs-tokyo"
+   ],
+   "parent": "57548.5",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/like-many-other-major-cities-around-the-world-57548.13"
+  },
+  {
+   "id": "57548.15",
+   "text": "In 2014, Tokyo issued permits for 142,417 new housing units. In contrast, the entire state of California — which has three times the population of Tokyo — issued permits for only 83,657 new housing units. Little wonder that demand for housing has outstripped supply in the Bay Area.",
+   "addresses": [],
+   "parent": "57548.13",
+   "side": "pro",
+   "created": "2022-03-12",
+   "address": "https://www.kialo.com/in-2014-tokyo-issued-permits-for-142-417-57548.15"
+  },
+  {
+   "id": "57548.20",
+   "text": "67% of dwelling units in the USA are single-family. This means they are the majority. If they get to choose the future, their choice will be to limit apartments. This will increase their home value by decreasing the supply. It is not right for the majority to limit the options of the poorer minority.",
+   "addresses": [],
+   "parent": "57548.29",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/67-of-dwelling-units-in-the-usa-are-57548.20"
+  },
+  {
+   "id": "57548.22",
+   "text": "You might like your home values going up, but it is getting ridiculous in most places, and future generations will never be able to purchase homes in desirable places at this rate.",
+   "addresses": [],
+   "parent": "57548.20",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/you-might-like-your-home-values-going-up-57548.22"
+  },
+  {
+   "id": "57548.33",
+   "text": "Should democracies embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia?",
+   "addresses": [],
+   "parent": "57548.29",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/should-democracies-embrace-well-organized-immigration-of-skilled-57548.33"
+  },
+  {
+   "id": "57548.37",
+   "text": "We should use regulation to protect competition, the greater good, the market, not entrenched protect special interests who want to control what their neighbors can do.",
+   "addresses": [],
+   "parent": "57548.29",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/we-should-use-regulation-to-protect-competition-the-57548.37"
+  },
+  {
+   "id": "57548.35",
+   "text": "Americans should be free to vote with their feet to better places. Locals shouldn't be allowed to keep out their fellow Americans by preventing development.",
+   "addresses": [],
+   "parent": "57548.24",
+   "side": "pro",
+   "created": "2022-03-13",
+   "address": "https://www.kialo.com/americans-should-be-free-to-vote-with-their-57548.35"
+  },
+  {
+   "id": "57548.40",
+   "text": "America must grow in order to compete with China. It is a national requirements. However, local jurisdictions will never want to grow, because allowing growth (development) hurts the home values of the existing residents, who will try to prevent growth and keep exaggerating housing need. You can’t expect locals to act for the countries long term best entrance, when it goes against their wallets.",
+   "addresses": [],
+   "parent": "57548.3",
+   "side": "pro",
+   "created": "2022-03-17",
+   "address": "https://www.kialo.com/america-must-grow-in-order-to-compete-with-57548.40"
+  }
+ ],
+ "also": [
+  {
+   "id": "57548.37",
+   "parent": "57548.35",
+   "side": "pro"
+  },
+  {
+   "id": "57548.33",
+   "parent": "57548.40",
+   "side": "pro"
+  }
+ ],
+ "under_others": [],
+ "left_out": {
+  "archived": 6,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

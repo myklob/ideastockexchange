@@ -93,6 +93,9 @@ finding, and that needs a reason, not a fix to the test.
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
     A recorded outcome moves a belief's Score and      test_outcome  test_it_moves_the_score_of_a_belief_and_no_other_number_on_any_page
       no other number
+    An advertisement moves nothing                     test_ads      test_nothing_but_the_page_builder_imports_the_advertising, test_the_module_imports_nothing_of_the_sites_and_opens_no_table
+    The home page lists no claim with more filed       test_render   test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it
+      against it than for it
     Every port gives the same numbers                  conformance.py, run in CI
 
 Two things the list does not promise, on purpose. Two different claims that say nearly the same thing still count
@@ -154,6 +157,10 @@ discount and is meant to be.
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either
+    ads.py               the one advertisement a page may carry beside its content, from ads.csv (an AdSense
+                         publisher id and slot, or sponsors' lines), added to each finished page by the build and
+                         shown in the margin only on a screen wide enough for the page and the advertisement both;
+                         the file ships empty, so nothing runs, and nothing that scores reads it
     wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
                          side's Player strength, which follows how far the Score has moved since; the table is
                          content/wars.csv, and nothing that scores reads it
@@ -221,6 +228,8 @@ discount and is meant to be.
     test_exchanges.py    a market question holds only what its prediction holds, an address off an exchange's own site
                          is refused everywhere, the form that links a market, and a build with markets linked publishes
                          the same numbers as one without
+    test_ads.py          the advertising file read and refused, one labelled advertisement after the content, the
+                         widths it is shown at against the page's own, ads.txt, and that no scorer reads any of it
     test_outline_*.py    the outline's names, reader, printer and filer, and the round trip: every page printed and read
                          back adds nothing
     make_artifact.py     variant of the built site with the stylesheet inlined (for hosted previews)

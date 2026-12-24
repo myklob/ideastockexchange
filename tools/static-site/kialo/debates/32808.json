@@ -1,0 +1,140 @@
+{
+ "id": 32808,
+ "title": "Kialo is great.",
+ "address": "https://www.kialo.com/kialo-is-great-32808",
+ "created": "2019-12-27",
+ "tags": [
+  "Kialo",
+  "Meta"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "32808.3",
+   "text": "Kialo is great.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/kialo-is-great-32808.3"
+  },
+  {
+   "id": "32808.5",
+   "text": "We need to interact with those that disagree with us, and Kialo accomplishes this by giving us discussion pages.",
+   "addresses": [],
+   "parent": "32808.3",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/we-need-to-interact-with-those-that-disagree-32808.5"
+  },
+  {
+   "id": "32808.7",
+   "text": "We need to interact with reasons to disagree with things we believe, and Kialo helps us do this by putting reasons to agree and disagree on the same page.",
+   "addresses": [],
+   "parent": "32808.3",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/we-need-to-interact-with-reasons-to-disagree-32808.7"
+  },
+  {
+   "id": "32808.9",
+   "text": "Echo chambers have lead to terrible decisions, and \"yes-men\" lead to decisions that are not fully examined. When we don't fully examine our beliefs we greatly increase the likelihood of making terrible mistakes.",
+   "addresses": [],
+   "parent": "32808.7",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/echo-chambers-have-lead-to-terrible-decisions-and-32808.9"
+  },
+  {
+   "id": "32808.11",
+   "text": "It is great that Kialo allows us to re-use arguments to strengthen or weaken multiple conclusions.",
+   "addresses": [],
+   "parent": "32808.3",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/it-is-great-that-kialo-allows-us-to-32808.11"
+  },
+  {
+   "id": "32808.13",
+   "text": "We can't live with systems that require us to re-argue the merits of an argument each time its truthfulness could strengthen or weaken another argument.",
+   "addresses": [],
+   "parent": "32808.11",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/we-can-t-live-with-systems-that-require-32808.13"
+  },
+  {
+   "id": "32808.15",
+   "text": "Having to repeat the same argument over and over again every time and place an argument's validity is in question, will ensure that we never make any progress on any issue. We need to set up systems that strengthen every conclusion based on an argument, when you strengthen that argument. For example, if you strengthen or weaken the belief that mankind is responsible for global warming, then it should strengthen or weaken all conclusions based on that belief (carbon taxes, etc.).",
+   "addresses": [],
+   "parent": "32808.13",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/having-to-repeat-the-same-argument-over-and-32808.15"
+  },
+  {
+   "id": "32808.17",
+   "text": "If we have to continually re-fight each battle we will never make any progress.",
+   "addresses": [],
+   "parent": "32808.15",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/if-we-have-to-continually-re-fight-each-32808.17"
+  },
+  {
+   "id": "32808.19",
+   "text": "Progress requires that we stand on the shoulder of giants and not have to continually re-fight the same old ground. If an argument has been thoroughly defeated, we need to document how and why it is invalid, so we don't have to be harmed by believing invalid arguments. The only valid way to defeat an idea is in a well trafficked pro/con format, because other forums leave you doubting if their was a valid argument you might have missed.",
+   "addresses": [],
+   "parent": "32808.11",
+   "side": "pro",
+   "created": "2019-12-27",
+   "address": "https://www.kialo.com/progress-requires-that-we-stand-on-the-shoulder-32808.19"
+  },
+  {
+   "id": "32808.42",
+   "text": "KialoHQ blocked me on Twitter for some reason. I can't even follow them or see what they are doing. I am their biggest fan.",
+   "addresses": [],
+   "parent": "32808.3",
+   "side": "con",
+   "created": "2020-09-26",
+   "address": "https://www.kialo.com/kialohq-blocked-me-on-twitter-for-some-reason-32808.42"
+  }
+ ],
+ "also": [],
+ "under_others": [
+  {
+   "id": "32808.36",
+   "text": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them, promoting engagement, transparency, and continuous improvement in discussions.",
+   "addresses": [],
+   "answers": "32808.23",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/moderators-on-kialo-should-almost-always-defeat-sub-32808.36"
+  },
+  {
+   "id": "32808.38",
+   "text": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests, thus improving conflict resolution and policy formulation.",
+   "addresses": [],
+   "answers": "32808.23",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/kialo-should-implement-a-system-that-allows-users-32808.38"
+  },
+  {
+   "id": "32808.40",
+   "text": "Kialo should allow users to post media that supports or contradicts beliefs, enhancing debate quality and potentially generating revenue through affiliate links.",
+   "addresses": [],
+   "answers": "32808.23",
+   "side": "pro",
+   "created": "2020-03-02",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-post-media-that-32808.40"
+  }
+ ],
+ "left_out": {
+  "archived": 1,
+  "suggestions": 0,
+  "others": 7,
+  "under_others": 3
+ },
+ "fetched": "2026-12-23"
+}

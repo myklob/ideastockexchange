@@ -1,0 +1,433 @@
+{
+ "id": 56079,
+ "title": "Does the Forward Party have the best platform (not most likely to win) of any political party in America?",
+ "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079",
+ "created": "2021-12-31",
+ "tags": [
+  "ForwardParty",
+  "Politics",
+  "PoliticalParty",
+  "AndrewYang"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "56079.3",
+   "text": "The Forward Party has the best platform (not most likely to win) of any Political Party in America.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-forward-party-has-the-best-platform-not-56079.3"
+  },
+  {
+   "id": "56079.13",
+   "text": "The Forward Party is the only party supporting important non-partisan democratic innovation.",
+   "addresses": [],
+   "parent": "56079.3",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-forward-party-is-the-only-party-supporting-56079.13"
+  },
+  {
+   "id": "56079.5",
+   "text": "The Forward Party is the only political party supporting Ranked-Choice Voting, which is an excellent reason to support them.",
+   "addresses": [
+    "https://www.forwardparty.com/rankedchoice-voting",
+    "https://www.kialo.com/ranked-choice-voting-36382"
+   ],
+   "parent": "56079.13",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-forward-party-is-the-only-political-party-56079.5"
+  },
+  {
+   "id": "56079.7",
+   "text": "We need nonpartisan ways of promoting better candidates.",
+   "addresses": [],
+   "parent": "56079.5",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/we-need-nonpartisan-ways-of-promoting-better-candidates-56079.7"
+  },
+  {
+   "id": "56079.9",
+   "text": "We need to turn down the partisan hatred from our elections.",
+   "addresses": [],
+   "parent": "56079.5",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/we-need-to-turn-down-the-partisan-hatred-56079.9"
+  },
+  {
+   "id": "56079.11",
+   "text": "Political parties get support by spreading outrage pornography, exaggerating, oversimplifying, and mischaracterizing the other side.",
+   "addresses": [],
+   "parent": "56079.9",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/political-parties-get-support-by-spreading-outrage-pornography-56079.11"
+  },
+  {
+   "id": "56079.16",
+   "text": "The Forward Party is the only political party supporting Term Limits, which is a valid reason to support them.",
+   "addresses": [
+    "https://www.forwardparty.com/term-limits",
+    "https://www.kialo.com/congress-and-the-senate-should-impose-term-limits-on-representatives-16035"
+   ],
+   "parent": "56079.13",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-forward-party-is-the-only-political-party-56079.16"
+  },
+  {
+   "id": "56079.18",
+   "text": "The Forward party supports evidence based policy, which is a valid reason to help them.",
+   "addresses": [
+    "https://www.kialo.com/we-need-to-create-an-evidence-based-policy-movement-56081"
+   ],
+   "parent": "56079.13",
+   "side": "pro",
+   "created": "2021-12-31",
+   "address": "https://www.kialo.com/the-forward-party-supports-evidence-based-policy-which-56079.18"
+  },
+  {
+   "id": "56079.20",
+   "text": "Andrew Yang said: “This is what we have to change: We have to give rise to the use of evidence, facts, and results and have legislator accountability based on whether they can demonstrate that they’ve helped move us in a better direction.”",
+   "addresses": [
+    "https://www.forwardparty.com/whyforward"
+   ],
+   "parent": "56079.18",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/andrew-yang-said-this-is-what-we-have-56079.20"
+  },
+  {
+   "id": "56079.22",
+   "text": "An American Scorecard is one of the platforms supported by the Forward party. It is an effort to judge the performance of our country from a specific measurement and evidence based perspective.",
+   "addresses": [
+    "https://www.forwardparty.com/whyforward"
+   ],
+   "parent": "56079.18",
+   "side": "pro",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/an-american-scorecard-is-one-of-the-platforms-56079.22"
+  },
+  {
+   "id": "56079.152",
+   "text": "Policy decisions should be based on scientific evidence.",
+   "addresses": [
+    "https://en.wikipedia.org/wiki/Evidence-based_legislation",
+    "https://en.wikipedia.org/wiki/Scientific_method",
+    "https://en.wikipedia.org/wiki/Evidence-based_practice"
+   ],
+   "parent": "56079.18",
+   "side": "pro",
+   "created": "2022-01-15",
+   "address": "https://www.kialo.com/policy-decisions-should-be-based-on-scientific-evidence-56079.152"
+  },
+  {
+   "id": "56079.31",
+   "text": "The Forward party supports nonpartisan primaries as one of their platform objectives, which is a valid reason to support them.",
+   "addresses": [
+    "https://www.forwardparty.com/nonpartisan-primaries",
+    "https://www.kialo.com/we-should-use-nonpartisan-primaries-56087"
+   ],
+   "parent": "56079.3",
+   "side": "pro",
+   "created": "2022-01-02",
+   "address": "https://www.kialo.com/the-forward-party-supports-nonpartisan-primaries-as-one-56079.31"
+  },
+  {
+   "id": "56079.33",
+   "text": "We should use nonpartisan primaries. (Background: they allow all candidates to run together in the same primary. All voters get a voice in who will run in the general election. The general removes the bottom candidates. Washington and California remove all but two for the general election).",
+   "addresses": [],
+   "parent": "56079.31",
+   "side": "pro",
+   "created": "2022-01-02",
+   "address": "https://www.kialo.com/we-should-use-nonpartisan-primaries-background-they-allow-56079.33"
+  }
+ ],
+ "also": [
+  {
+   "id": "56079.18",
+   "parent": "56079.3",
+   "side": "pro"
+  },
+  {
+   "id": "56079.16",
+   "parent": "56079.3",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "56079.87",
+   "text": "We can learn from other countries, but we shouldn't just treat decisions like popularity contests and do what other countries are doing. It might make sense to see what other countries are doing if we examine if it is working well and understand why. But it always needs to go back to logic, not just popularity, and likely costs benefits or benefits, and why the benefits are or aren't expected. However, no one made any of these arguments.",
+   "addresses": [],
+   "answers": "56079.80",
+   "side": "con",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/we-can-learn-from-other-countries-but-we-56079.87"
+  },
+  {
+   "id": "56079.103",
+   "text": "Power tends to corrupt. John Dalberg-Action, 1st Baron Action said: \"Power tends to corrupt, and absolute power corrupts absolutely. Great men are almost always bad men, even when they exercise influence and not authority, still more when you superadd the tendency or the certainty of corruption by authority.\"",
+   "addresses": [],
+   "answers": "56079.100",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/power-tends-to-corrupt-john-dalberg-action-1st-56079.103"
+  },
+  {
+   "id": "56079.105",
+   "text": "William Pitt said in 1770 that \"Unlimited power is apt to corrupt the minds of those who possess it.\"",
+   "addresses": [],
+   "answers": "56079.100",
+   "side": "pro",
+   "created": "2022-01-05",
+   "address": "https://www.kialo.com/william-pitt-said-in-1770-that-unlimited-power-56079.105"
+  },
+  {
+   "id": "56079.134",
+   "text": "We don't need to move right or left. We need to save democracy.",
+   "addresses": [],
+   "answers": "56079.132",
+   "side": "con",
+   "created": "2022-01-07",
+   "address": "https://www.kialo.com/we-don-t-need-to-move-right-or-56079.134"
+  },
+  {
+   "id": "56079.172",
+   "text": "We won't be able to make meaningful improvements in the well-being of most people in today's political environment.",
+   "addresses": [],
+   "answers": "56079.134",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-won-t-be-able-to-make-meaningful-56079.172"
+  },
+  {
+   "id": "56079.166",
+   "text": "It is impossible to have an intelligent discussion in today's hyper-partisan political environment, so we need to turn down the temperature before trying to have difficult conversations on complex issues.",
+   "addresses": [],
+   "answers": "56079.172",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/it-is-impossible-to-have-an-intelligent-discussion-56079.166"
+  },
+  {
+   "id": "56079.168",
+   "text": "We won't be able to do anything new to fix our real problems until we improve our ability to have nuanced conversations.",
+   "addresses": [],
+   "answers": "56079.166",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-won-t-be-able-to-do-anything-56079.168"
+  },
+  {
+   "id": "56079.170",
+   "text": "Our existing political parties want to re-hash the same old rage-based conversations. So we have to turn down the temperature before having rational discussions.",
+   "addresses": [],
+   "answers": "56079.168",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/our-existing-political-parties-want-to-re-hash-56079.170"
+  },
+  {
+   "id": "56079.158",
+   "text": "It is not self-evident from non-partisan independent observers that Mitch McConnel or Joe Manchin always hold back \"progress.\" They might prevent overreach when they prevent re-structuring our whole society from unpopular razer thin majorities. We have already spent trillions of dollars, are massively in debt, have massive inflation. It is not self-evident that we NEED trillions of more dollars spent in a partisan manner that doesn't engage the other side.",
+   "addresses": [],
+   "answers": "56079.148",
+   "side": "con",
+   "created": "2022-01-19",
+   "address": "https://www.kialo.com/it-is-not-self-evident-from-non-partisan-56079.158"
+  },
+  {
+   "id": "56079.176",
+   "text": "We should stop jumping back and forth between people trying to make liberal or conservative utopias and ensure our elections promote sane candidates.",
+   "addresses": [],
+   "answers": "56079.134",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-should-stop-jumping-back-and-forth-between-56079.176"
+  },
+  {
+   "id": "56079.183",
+   "text": "It is irrational to fully trust your own beliefs and assumptions of which way the country should go. We need others in politics, and we need debate, compromise, and the scientific method to reach rational consensuses.",
+   "addresses": [],
+   "answers": "56079.176",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/it-is-irrational-to-fully-trust-your-own-56079.183"
+  },
+  {
+   "id": "56079.150",
+   "text": "Not everyone agrees on what \"will meaningfully improve the wellbeing of most people.\"",
+   "addresses": [],
+   "answers": "56079.183",
+   "side": "pro",
+   "created": "2022-01-11",
+   "address": "https://www.kialo.com/not-everyone-agrees-on-what-will-meaningfully-improve-56079.150"
+  },
+  {
+   "id": "56079.181",
+   "text": "We need others in politics, and we need debate, compromise, and the scientific method to reach rational consensuses.",
+   "addresses": [],
+   "answers": "56079.183",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/we-need-others-in-politics-and-we-need-56079.181"
+  },
+  {
+   "id": "56079.186",
+   "text": "No matter how obvious it is to you that we should move left or right, countless people who disagree are just as confident and passionate. Millions of Americans have convinced themselves that we must move the country to the left or it will be destroyed. Millions have also convinced themselves of the exact opposite conclusion.",
+   "addresses": [],
+   "answers": "56079.181",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/no-matter-how-obvious-it-is-to-you-56079.186"
+  },
+  {
+   "id": "56079.179",
+   "text": "Millions of Americans have convinced themselves that we must move the country to the left or it will be destroyed. Millions have also convinced themselves of the exact opposite conclusion.",
+   "addresses": [],
+   "answers": "56079.186",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/millions-of-americans-have-convinced-themselves-that-we-56079.179"
+  },
+  {
+   "id": "56079.199",
+   "text": "In democracies, we must use evidence. Even if you \"knew\" what we should do, there is no way for non-dictators to use that knowledge without explaining themselves. The evidence-based policy movement is just an effort to use quality control in our arguments. And the book \"Zen and the Art of Motorcycle Maintenance\" proves we can't make rational arguments against quality, no matter how we define quality. Therefore, there can be no sensible argument against the evidence-based policy movement.",
+   "addresses": [],
+   "answers": "56079.183",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/in-democracies-we-must-use-evidence-even-if-56079.199"
+  },
+  {
+   "id": "56079.193",
+   "text": "You don't know everything.",
+   "addresses": [],
+   "answers": "56079.183",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/you-don-t-know-everything-56079.193"
+  },
+  {
+   "id": "56079.197",
+   "text": "In a country of 300 M there are likely myriad people who could improve your thinking processes, assumptions, and set of data.",
+   "addresses": [],
+   "answers": "56079.193",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/in-a-country-of-300-m-there-are-56079.197"
+  },
+  {
+   "id": "56079.189",
+   "text": "Your confidence in what we should do politically cannot be the deciding factor.",
+   "addresses": [],
+   "answers": "56079.183",
+   "side": "pro",
+   "created": "2022-02-06",
+   "address": "https://www.kialo.com/your-confidence-in-what-we-should-do-politically-56079.189"
+  },
+  {
+   "id": "56079.28",
+   "text": "Best does not imply \"will win.\"",
+   "addresses": [],
+   "answers": "56079.26",
+   "side": "con",
+   "created": "2022-01-01",
+   "address": "https://www.kialo.com/best-does-not-imply-will-win-56079.28"
+  },
+  {
+   "id": "56079.221",
+   "text": "The problem is left/right propaganda that tries to reframe the world along socialist/capitalist or tradition/reform framework, which the Forward Party does not do. Instead of fighting for specific outcomes, a political party that focuses on nondogmatic processes improvements to democracy itself can be nonpartisan.",
+   "addresses": [],
+   "answers": "56079.209",
+   "side": "con",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/the-problem-is-left-right-propaganda-that-tries-56079.221"
+  },
+  {
+   "id": "56079.223",
+   "text": "When data is only shared from one side of these approaches, it is partisan propaganda. Therefore, a political party trying to promote processes instead of fighting these partisan battles with propaganda is not the problem.",
+   "addresses": [],
+   "answers": "56079.221",
+   "side": "pro",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/when-data-is-only-shared-from-one-side-56079.223"
+  },
+  {
+   "id": "56079.225",
+   "text": "We don't need hatred, and virtue signaling for politics to keep our attention. A nonpartisan political party that focuses on process improvements will generate enough support.",
+   "addresses": [],
+   "answers": "56079.209",
+   "side": "con",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/we-don-t-need-hatred-and-virtue-signaling-56079.225"
+  },
+  {
+   "id": "56079.227",
+   "text": "The average person's attention and desire do not allow great things to be created. Individuals with an idea and the will to create something new are the only thing that has ever improved the world.",
+   "addresses": [],
+   "answers": "56079.225",
+   "side": "pro",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/the-average-person-s-attention-and-desire-do-56079.227"
+  },
+  {
+   "id": "56079.229",
+   "text": "Ellon Musk didn't need the approval or faith from the average American to believe in Electric vehicles or re-usable rockets to form the team of believers who could work with him and make them happen. Once everyone saw that they worked, they changed their mind. He didn't need their approval beforehand. So if we can show that something works on a small scale, we rump up. That is how everything has always worked. People resist change, then say that it was obviously going to happen all along.",
+   "addresses": [],
+   "answers": "56079.227",
+   "side": "pro",
+   "created": "2022-02-11",
+   "address": "https://www.kialo.com/ellon-musk-didn-t-need-the-approval-or-56079.229"
+  },
+  {
+   "id": "56079.231",
+   "text": "UBI is a solution to a problem we don't have right now. UBI is there to take care of the massive number of people who can't find jobs because of automation. We actually have the opposite problem. We can't find enough people to work, or who are willing to move to the location of available jobs.",
+   "addresses": [],
+   "answers": "56079.219",
+   "side": "pro",
+   "created": "2022-02-12",
+   "address": "https://www.kialo.com/ubi-is-a-solution-to-a-problem-we-56079.231"
+  },
+  {
+   "id": "56079.247",
+   "text": "Politics often change from thinking about and debating issues to exploiting team loyalty, and \"my side is good and your side is either evil\" or \"naïve\" group psychology.",
+   "addresses": [],
+   "answers": "56079.241",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/politics-often-change-from-thinking-about-and-debating-56079.247"
+  },
+  {
+   "id": "56079.249",
+   "text": "If party members think their leader came up with an idea, they will support it. However, we have all seen people shown that the quote came from the other party's leader. We know the problem with party politics as they now work out in real-time why the quote was an error instead of examining themselves and seeing the reality of party loyalty and lack of reason.",
+   "addresses": [],
+   "answers": "56079.247",
+   "side": "pro",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/if-party-members-think-their-leader-came-up-56079.249"
+  },
+  {
+   "id": "56079.7090",
+   "text": "Bitcoin's energy consumption will cause its own failure.",
+   "addresses": [],
+   "answers": "56079.7112",
+   "side": "con",
+   "created": "2022-02-19",
+   "address": "https://www.kialo.com/bitcoin-s-energy-consumption-will-cause-its-own-56079.7090"
+  }
+ ],
+ "left_out": {
+  "archived": 1485,
+  "suggestions": 0,
+  "others": 296,
+  "under_others": 29
+ },
+ "fetched": "2026-12-23"
+}

@@ -1,0 +1,595 @@
+{
+ "id": 57374,
+ "title": "Should democracies accept Ukrainian refugees and Russians seeking to escape Putin's tyranny?",
+ "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374",
+ "created": "2022-02-26",
+ "tags": [
+  "Ukraine",
+  "Russia",
+  "War",
+  "Invasion",
+  "Putin",
+  "Charity"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "57374.3",
+   "text": "Democracies should open their doors both to Ukrainian refugees fleeing the conflict and to Russians seeking to escape Mr. Putin’s tyranny.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/democracies-should-open-their-doors-both-to-ukrainian-57374.3"
+  },
+  {
+   "id": "57374.151",
+   "text": "We need to change our policy in order for more Russians and Ukrainians to make it to the USA.",
+   "addresses": [],
+   "parent": "57374.3",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/we-need-to-change-our-policy-in-order-57374.151"
+  },
+  {
+   "id": "57374.153",
+   "text": "Due to restrictions on air travel and visa requirements, Russians who don't like Putin essentially end up in Turkey and former Soviet countries.",
+   "addresses": [],
+   "parent": "57374.151",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/due-to-restrictions-on-air-travel-and-visa-57374.153"
+  },
+  {
+   "id": "57374.174",
+   "text": "Russians seeking to escape Mr. Putin's tyranny need the help of the US.",
+   "addresses": [],
+   "parent": "57374.151",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/russians-seeking-to-escape-mr-putin-s-tyranny-57374.174"
+  },
+  {
+   "id": "57374.93",
+   "text": "We could help Ukraine and the planet by helping Russians trying to escape Mr. Putin's tyranny.",
+   "addresses": [],
+   "parent": "57374.174",
+   "side": "pro",
+   "created": "2022-03-23",
+   "address": "https://www.kialo.com/we-could-help-ukraine-and-the-planet-by-57374.93"
+  },
+  {
+   "id": "57374.13",
+   "text": "If Russian soldiers and citizens defected, they could significantly improve the future of humanity.",
+   "addresses": [],
+   "parent": "57374.93",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/if-russian-soldiers-and-citizens-defected-they-could-57374.13"
+  },
+  {
+   "id": "57374.15",
+   "text": "There is only one nuclear super-power with a leader willing to risk the world's fate to expand his power slightly.",
+   "addresses": [],
+   "parent": "57374.13",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/there-is-only-one-nuclear-super-power-with-57374.15"
+  },
+  {
+   "id": "57374.33",
+   "text": "People will always be safer the farther they are away from dictators. Many high profile people in the west are able to criticize Putin without too much fear.",
+   "addresses": [],
+   "parent": "57374.174",
+   "side": "pro",
+   "created": "2022-03-05",
+   "address": "https://www.kialo.com/people-will-always-be-safer-the-farther-they-57374.33"
+  },
+  {
+   "id": "57374.160",
+   "text": "The United States has a unique opportunity to challenge Putin’s regime, while also advancing its own national interests. It should drain Russia of one of its most valuable—but clearly underappreciated—assets: its own people.",
+   "addresses": [],
+   "parent": "57374.3",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/the-united-states-has-a-unique-opportunity-to-57374.160"
+  },
+  {
+   "id": "57374.167",
+   "text": "It would allow receiving countries to benefit from an influx of skills and expertise.",
+   "addresses": [],
+   "parent": "57374.160",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/it-would-allow-receiving-countries-to-benefit-from-57374.167"
+  },
+  {
+   "id": "57374.186",
+   "text": "With 679,000 workers in research and development, Russia is home to the fourth-largest such workforce in the world, trailing only the United States, China, and Japan.",
+   "addresses": [
+    "https://rosstat.gov.ru/storage/mediabank/science.pdf"
+   ],
+   "parent": "57374.167",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/with-679-000-workers-in-research-and-development-57374.186"
+  },
+  {
+   "id": "57374.188",
+   "text": "The average age of researchers in Russia is also decreasing, signifying a younger workforce.",
+   "addresses": [],
+   "parent": "57374.186",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/the-average-age-of-researchers-in-russia-is-57374.188"
+  },
+  {
+   "id": "57374.199",
+   "text": "That’s exactly what happened following World War II, when both the United States and the Soviet Union recognized the power of German innovation—which produced missiles, nerve agents, and biological weapons—and resettled German scientists.",
+   "addresses": [],
+   "parent": "57374.167",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/that-s-exactly-what-happened-following-world-war-57374.199"
+  },
+  {
+   "id": "57374.201",
+   "text": "For the United States in particular, it led to major advancements in aviation, missile technologies, nuclear weaponry, and, perhaps most famously, the space program.",
+   "addresses": [
+    "https://time.com/5627637/nasa-nazi-von-braun/"
+   ],
+   "parent": "57374.199",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/for-the-united-states-in-particular-it-led-57374.201"
+  },
+  {
+   "id": "57374.194",
+   "text": "Poaching Russia’s top talent in these fields would not only boost the US economy through an influx of new skills and innovation, but it would also benefit national-security interests.",
+   "addresses": [],
+   "parent": "57374.199",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/poaching-russia-s-top-talent-in-these-fields-57374.194"
+  },
+  {
+   "id": "57374.192",
+   "text": "Russia has advanced significantly in the areas of hypersonic missiles (which it says it has used in Ukraine), AI, and autonomous systems, and the US Department of Defense has recognized all of these as critical technology areas for the military.",
+   "addresses": [
+    "https://www.forbes.com/sites/sebastienroblin/2022/02/08/russia-deploys-hypersonic-missile-to-baltic-in-range-of-nato-capitols/?sh=4b877433217e",
+    "https://www.cna.org/CNA_files/centers/CNA/sppp/rsp/russia-ai/Russia-Artificial-Intelligence-Autonomy-Putin-Military.pdf",
+    "https://www.fedscoop.com/heidi-shyu-reveals-new-vision-for-dod-technology-research/"
+   ],
+   "parent": "57374.194",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/russia-has-advanced-significantly-in-the-areas-of-57374.192"
+  },
+  {
+   "id": "57374.190",
+   "text": "Russia is counted among the world leaders in physics, engineering, mathematics, and chemistry, and its scientific output on artificial intelligence (AI) and robotics has grown at one of the fastest rates in the world in recent years.",
+   "addresses": [
+    "https://unesdoc.unesco.org/in/documentViewer.xhtml?v=2.1.196&id=p::usmarcdef_0000377433&file=/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_a8477af4-1d6a-442f-af2f-7e77b02e5c31?_=377433eng.pdf&updateUrl=updateUrl7576&ark=/ark:/48223/pf0000377433/PDF/377433eng.pdf.multi&fullScreen=true&locale=en#page=368"
+   ],
+   "parent": "57374.194",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/russia-is-counted-among-the-world-leaders-in-57374.190"
+  },
+  {
+   "id": "57374.182",
+   "text": "Science, technology, engineering, and math (STEM) majors account for the largest share of new Russian entrants at the bachelor’s level.",
+   "addresses": [],
+   "parent": "57374.194",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/science-technology-engineering-and-math-stem-majors-account-57374.182"
+  },
+  {
+   "id": "57374.170",
+   "text": "A low-cost policy option with a high impact on Russia, welcoming high-skill immigrants would dent Russia’s economy and stifle its burgeoning technology and defense industries.",
+   "addresses": [
+    "https://www.atlanticcouncil.org/blogs/new-atlanticist/want-to-hurt-putin-back-a-brain-drain-from-russia/"
+   ],
+   "parent": "57374.160",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/a-low-cost-policy-option-with-a-high-57374.170"
+  },
+  {
+   "id": "57374.140",
+   "text": "The best way to harm authoritarian countries (like Russia and China) is to allow their best citizens to move to your country.",
+   "addresses": [],
+   "parent": "57374.170",
+   "side": "pro",
+   "created": "2022-03-26",
+   "address": "https://www.kialo.com/the-best-way-to-harm-authoritarian-countries-like-57374.140"
+  },
+  {
+   "id": "57374.142",
+   "text": "For centuries, one of Russia and China's most significant weaknesses has been their disregard for their people.",
+   "addresses": [],
+   "parent": "57374.140",
+   "side": "pro",
+   "created": "2022-03-26",
+   "address": "https://www.kialo.com/for-centuries-one-of-russia-and-china-s-57374.142"
+  },
+  {
+   "id": "57374.144",
+   "text": "China violently suppressed protesters at Tiananmen Square in 1989.",
+   "addresses": [
+    "https://www.bbc.co.uk/news/world-asia-48445934"
+   ],
+   "parent": "57374.142",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/china-violently-suppressed-protesters-at-tiananmen-square-in-57374.144"
+  },
+  {
+   "id": "57374.146",
+   "text": "Many educated and skilled Russians and Chinese citizens would like freedom and individual human rights.",
+   "addresses": [],
+   "parent": "57374.140",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/many-educated-and-skilled-russians-and-chinese-citizens-57374.146"
+  },
+  {
+   "id": "57374.149",
+   "text": "Many Russians have technical knowledge.",
+   "addresses": [
+    "https://www.bbc.com/news/world-europe-60697763"
+   ],
+   "parent": "57374.146",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/many-russians-have-technical-knowledge-57374.149"
+  },
+  {
+   "id": "57374.7",
+   "text": "Russian military defectors could greatly help themselves and their families if they could defect in large quantities.",
+   "addresses": [],
+   "parent": "57374.170",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/russian-military-defectors-could-greatly-help-themselves-and-57374.7"
+  },
+  {
+   "id": "57374.5",
+   "text": "Russian soldiers and officers who don't like what they are doing could be punished if they stay within Russia's sphere of influence.",
+   "addresses": [],
+   "parent": "57374.7",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/russian-soldiers-and-officers-who-don-t-like-57374.5"
+  },
+  {
+   "id": "57374.9",
+   "text": "Russian citizens are slaves to Putin but could escape his grasp if they defected.",
+   "addresses": [],
+   "parent": "57374.7",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/russian-citizens-are-slaves-to-putin-but-could-57374.9"
+  },
+  {
+   "id": "57374.11",
+   "text": "Compared to citizens of countries that Russian soldiers could defect to, they do not have political, religious, or economic freedom.",
+   "addresses": [],
+   "parent": "57374.9",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/compared-to-citizens-of-countries-that-russian-soldiers-57374.11"
+  },
+  {
+   "id": "57374.209",
+   "text": "Every Russian living overseas weakens Putin. When Russians leave, it gives Putin fewer people to tax, brainwash, and threaten.",
+   "addresses": [],
+   "parent": "57374.160",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/every-russian-living-overseas-weakens-putin-when-russians-57374.209"
+  },
+  {
+   "id": "57374.211",
+   "text": "Citizens living away from Russia can tell relatives the truth in ways that make it past the official government-controlled media.",
+   "addresses": [],
+   "parent": "57374.209",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/citizens-living-away-from-russia-can-tell-relatives-57374.211"
+  },
+  {
+   "id": "57374.213",
+   "text": "Living away from Russia, former Russian citizens get more integrated into local communities every year.",
+   "addresses": [],
+   "parent": "57374.209",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/living-away-from-russia-former-russian-citizens-get-57374.213"
+  },
+  {
+   "id": "57374.215",
+   "text": "We shouldn't hate genetics. We hate bad ideas.",
+   "addresses": [],
+   "parent": "57374.209",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/we-shouldn-t-hate-genetics-we-hate-bad-57374.215"
+  },
+  {
+   "id": "57374.207",
+   "text": "The latest wave of Russian émigrés can ultimately serve as a bridge between the West and a Russia of the future.",
+   "addresses": [],
+   "parent": "57374.160",
+   "side": "con",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/the-latest-wave-of-russian-migr-s-can-57374.207"
+  },
+  {
+   "id": "57374.203",
+   "text": "US asylum could also serve as a propaganda coup against Putin’s regime, which has spread a narrative in which an adversarial West is the aggressor.",
+   "addresses": [
+    "https://edition.cnn.com/2022/03/02/media/rt-propaganda-network/index.html"
+   ],
+   "parent": "57374.207",
+   "side": "con",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/us-asylum-could-also-serve-as-a-propaganda-57374.203"
+  },
+  {
+   "id": "57374.205",
+   "text": "This would show the Russian people that they are not the West’s enemy—undermining Putin’s propaganda—and deny Russia their expertise and economic output, while the West would simultaneously benefit from those very factors.",
+   "addresses": [],
+   "parent": "57374.203",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/this-would-show-the-russian-people-that-they-57374.205"
+  }
+ ],
+ "also": [
+  {
+   "id": "57374.142",
+   "parent": "57374.146",
+   "side": "pro"
+  }
+ ],
+ "under_others": [
+  {
+   "id": "57374.180",
+   "text": "According to the OECD, 96 percent of Russians have the equivalent of at least a high-school diploma.",
+   "addresses": [],
+   "answers": "57374.325",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/according-to-the-oecd-96-percent-of-russians-57374.180"
+  },
+  {
+   "id": "57374.184",
+   "text": "In online course provider Coursera’s annual global skills report, Russia ranked ninth overall, including in the seventy-ninth percentile for business skills, the ninety-second percentile for technological skills, and the ninety-seventh percentile for data-science skills.",
+   "addresses": [
+    "https://pages.coursera-for-business.org/rs/748-MIV-116/images/coursera-global-skills-report-2021.pdf"
+   ],
+   "answers": "57374.325",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/in-online-course-provider-coursera-s-annual-global-57374.184"
+  },
+  {
+   "id": "57374.178",
+   "text": "Russia boasts the second-highest rate of higher education among Organization for Economic Cooperation and Development (OECD) countries (after Korea, but ahead of Canada, Ireland, Lithuania, Luxembourg, Australia, Switzerland, the UK and USA).",
+   "addresses": [
+    "https://www.oecd.org/education/education-at-a-glance/EAG2019_CN_RUS.pdf"
+   ],
+   "answers": "57374.325",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/russia-boasts-the-second-highest-rate-of-higher-57374.178"
+  },
+  {
+   "id": "57374.68",
+   "text": "If we offered the Russian troops asylum, citizenship, and a warm meal, we could take down many Russian fight forces without firing a shot. There is no need for more of Ukraine to be destroyed. There is no need for any more Russians to do. The objections are small and insufficient when discussing the destruction of a people, their history, cultural heritage, the bombing of hospitals, surrounding a town, cutting off its power and water, and letting the civilians die from dehydration.",
+   "addresses": [],
+   "answers": "57374.259",
+   "side": "pro",
+   "created": "2022-03-10",
+   "address": "https://www.kialo.com/if-we-offered-the-russian-troops-asylum-citizenship-57374.68"
+  },
+  {
+   "id": "57374.217",
+   "text": "There are steps that democratic countries can take to identify, and also assist, Russians that can help democratic societies.",
+   "addresses": [],
+   "answers": "57374.259",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/there-are-steps-that-democratic-countries-can-take-57374.217"
+  },
+  {
+   "id": "57374.223",
+   "text": "Those still supporting Putin should not be allowed into the West.",
+   "addresses": [],
+   "answers": "57374.217",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/those-still-supporting-putin-should-not-be-allowed-57374.223"
+  },
+  {
+   "id": "57374.225",
+   "text": "We could have temporary holding for people we don't want to have full citizenship from Russia, who we also don't want them returning to Putin.",
+   "addresses": [],
+   "answers": "57374.223",
+   "side": "con",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/we-could-have-temporary-holding-for-people-we-57374.225"
+  },
+  {
+   "id": "57374.221",
+   "text": "Russian refugees can be required to commit to recorded loyalty oaths in front of their peers, as group therapy methods have shown to increase commitment.",
+   "addresses": [],
+   "answers": "57374.217",
+   "side": "pro",
+   "created": "2022-03-27",
+   "address": "https://www.kialo.com/russian-refugees-can-be-required-to-commit-to-57374.221"
+  },
+  {
+   "id": "57374.35",
+   "text": "Russia hasn't forbade it's citizens from leaving. It can't keep track of everyone who went to war, died, survived, and left.",
+   "addresses": [],
+   "answers": "57374.27",
+   "side": "con",
+   "created": "2022-03-05",
+   "address": "https://www.kialo.com/russia-hasn-t-forbade-it-s-citizens-from-57374.35"
+  },
+  {
+   "id": "57374.41",
+   "text": "Ultimately, living in constant fear is unsustainable; societies should be designed to support those who choose democracy and freedom.",
+   "addresses": [],
+   "answers": "57374.37",
+   "side": "con",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/ultimately-living-in-constant-fear-is-unsustainable-societies-57374.41"
+  },
+  {
+   "id": "57374.54",
+   "text": "Sending weapons to Ukraine, to help Ukraine kill Russians, would seem more offensive to Russia (to me) than helping Russians escape from a nuclear armed Hitler.",
+   "addresses": [],
+   "answers": "57374.27",
+   "side": "con",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/sending-weapons-to-ukraine-to-help-ukraine-kill-57374.54"
+  },
+  {
+   "id": "57374.25",
+   "text": "Stopping totalitarian dictators from taking over other countries would be advantageous for democracies.",
+   "addresses": [],
+   "answers": "57374.19",
+   "side": "con",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/stopping-totalitarian-dictators-from-taking-over-other-countries-57374.25"
+  },
+  {
+   "id": "57374.48",
+   "text": "Everything can't be about the \"advantage\" for the democracies. At some point, you have to have humanity and support those in need, when it would take so little to help so much.",
+   "addresses": [],
+   "answers": "57374.347",
+   "side": "pro",
+   "created": "2022-03-06",
+   "address": "https://www.kialo.com/everything-can-t-be-about-the-advantage-for-57374.48"
+  },
+  {
+   "id": "57374.23",
+   "text": "It is pointless to worry about provoking a person that has already started a war.",
+   "addresses": [],
+   "answers": "57374.347",
+   "side": "pro",
+   "created": "2022-02-26",
+   "address": "https://www.kialo.com/it-is-pointless-to-worry-about-provoking-a-57374.23"
+  },
+  {
+   "id": "57374.70",
+   "text": "It is a humanitarian issue. No one in Russia is free. They are all prisoners of a mind-control cult. The more we help escape, especially if they are being forced to kill Ukrainians, the better.",
+   "addresses": [],
+   "answers": "57374.60",
+   "side": "pro",
+   "created": "2022-03-11",
+   "address": "https://www.kialo.com/it-is-a-humanitarian-issue-no-one-in-57374.70"
+  },
+  {
+   "id": "57374.295",
+   "text": "You don't have democracy, until your leaders put the will of the people first, instead of just paying lip service to sham-democracy that jails, kills, and tortures critics.",
+   "addresses": [],
+   "answers": "57374.304",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/you-don-t-have-democracy-until-your-leaders-57374.295"
+  },
+  {
+   "id": "57374.277",
+   "text": "It's not a democracy if you jail or kill your opponents.",
+   "addresses": [],
+   "answers": "57374.304",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/it-s-not-a-democracy-if-you-jail-57374.277"
+  },
+  {
+   "id": "57374.279",
+   "text": "It's not a democracy if the state controls the media.",
+   "addresses": [],
+   "answers": "57374.304",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/it-s-not-a-democracy-if-the-state-57374.279"
+  },
+  {
+   "id": "57374.275",
+   "text": "When one person is in charge, he is a czar, not a president. You need rotation of power for a democracy.",
+   "addresses": [],
+   "answers": "57374.304",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/when-one-person-is-in-charge-he-is-57374.275"
+  },
+  {
+   "id": "57374.291",
+   "text": "Citizens must have faith that political activity will result in change in order for it to be democracy. Democracy means will of the people. However, if the people think nothing, they do will make a change, they don't have any will, they are not free, and they do not have a democracy.",
+   "addresses": [],
+   "answers": "57374.308",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/citizens-must-have-faith-that-political-activity-will-57374.291"
+  },
+  {
+   "id": "57374.293",
+   "text": "In a democracy, people are free to form groups and try to make changes. They are not scared by a central figure of others, or of change, so they beg for the big strong man to protect them from the outsiders and change. They are not afraid of the future or others in order to protect national order past \"greatness.\"",
+   "addresses": [],
+   "answers": "57374.308",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/in-a-democracy-people-are-free-to-form-57374.293"
+  },
+  {
+   "id": "57374.285",
+   "text": "The government must be accountable to the people in a democracy. The people are not slaves of the powerful in a democracy.",
+   "addresses": [],
+   "answers": "57374.308",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/the-government-must-be-accountable-to-the-people-57374.285"
+  },
+  {
+   "id": "57374.283",
+   "text": "You need the rule of law to be a democracy. You can't have something be legal for the leaders, but illegal for the people in a democracy.",
+   "addresses": [],
+   "answers": "57374.315",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/you-need-the-rule-of-law-to-be-57374.283"
+  },
+  {
+   "id": "57374.281",
+   "text": "You need separation of powers to be a democracy.",
+   "addresses": [],
+   "answers": "57374.315",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/you-need-separation-of-powers-to-be-a-57374.281"
+  },
+  {
+   "id": "57374.287",
+   "text": "Independent courts are required for a democracy.",
+   "addresses": [],
+   "answers": "57374.281",
+   "side": "pro",
+   "created": "2022-09-10",
+   "address": "https://www.kialo.com/independent-courts-are-required-for-a-democracy-57374.287"
+  }
+ ],
+ "left_out": {
+  "archived": 78,
+  "suggestions": 0,
+  "others": 29,
+  "under_others": 25
+ },
+ "fetched": "2026-12-23"
+}

@@ -8,16 +8,20 @@ The Idea Stock Exchange is a long-term project to build systematic reasoning inf
 
 There are two things in this repository, and they do not do the same things:
 
-- **The published site** ([myklob.github.io/ideastockexchange/beliefs](https://myklob.github.io/ideastockexchange/beliefs/)), built by `tools/static-site/` from two flat tables. This is what is live. It scores claims and lets anyone vote on them; it has no market, no currency and no betting.
+- **The published site** ([myklob.github.io/ideastockexchange/beliefs](https://myklob.github.io/ideastockexchange/beliefs/)), built by `tools/static-site/` from two flat tables. This is what is live. It scores claims, lets anyone vote on them, and has a play-money market in which scores set the prices and no stake can move a score.
 - **The Next.js app** in `src/`, the older product, which is not published. It carries the market design described under "In the unpublished app" below.
 
 > *We do not need more civic engagement. We need better organization of the engagement that already exists.*
 
 ## What the published site does
 
-### ReasonRank: the logic score
+### The Score: the number a page leads with
 
-Every claim's score comes from the reasons and evidence beneath it, and each reason is itself a claim with its own page, so scoring is recursive, the way Google's PageRank computed page authority from inbound links. A reason contributes to the claim above it:
+Each belief and claim page leads with its **Score**: everything filed for the claim less everything filed against it. It is a signed sum with no ceiling, so one belief can read +12.40 and another -3.75. A reason adds **(Truth + its own Score) × Linkage × Importance × Uniqueness**, a finding weighs more the stronger its evidence, and every reason counts from the day it is posted and is argued down from there. Select the Score on any page and it opens the rule worked through with that page's own numbers.
+
+### ReasonRank: the truth score
+
+Beside the Score, every page has a truth score from 0 to 1, the number it passes up to the pages that list it as a reason. It comes from the reasons and evidence beneath it, and each reason is itself a claim with its own page, so scoring is recursive, the way Google's PageRank computed page authority from inbound links. A reason contributes to the claim above it:
 
 **sign × (2 × Truth − 1) × Confidence × Linkage × Importance × Uniqueness**
 
@@ -47,7 +51,7 @@ In that design, when ReasonRank and Market Price diverge, rational actors profit
 | Overvalued | Low | High | Buy NO | Popular claim that doesn't survive scrutiny. |
 | Fairly valued | Aligned | Aligned | Hold | No edge. |
 
-None of this is on the published site: there is no market, no currency and nothing to bet.
+None of that design is on the published site. Its market is simpler: play money, a share priced at the truth score, and pools on dated predictions and on whether a page's Score will rise or fall, with no stake able to move a score ([Investing](https://myklob.github.io/ideastockexchange/beliefs/invest.html), [Betting](https://myklob.github.io/ideastockexchange/beliefs/bets.html)).
 
 ## Read the Methodology
 
@@ -70,6 +74,10 @@ The methodology is being applied to real debates on Kialo:
 - [Should Kialo let users post media that supports or weakens each belief?](https://www.kialo.com/should-kialo-let-users-post-media-that-supports-or-weakens-each-belief-65470): proposal for a media-list feature with affiliate-revenue sustainability
 - [Should arguments be debated in separate pro/con sections for Truth, Relevance, and Importance?](https://www.kialo.com/should-arguments-be-debated-in-separate-procon-sections-for-logical-validity-verification-importance-and-relevance-65463): adoption of the three-dimension scoring on Kialo
 - [Should politicians publicly rank the top ten pros and cons for each vote?](https://www.kialo.com/should-we-require-politicians-to-publicly-rank-the-top-10-procon-arguments-for-each-of-their-votes-60142): show-your-work transparency for elected officials
+
+Other attempts to map and score arguments, the book and talks this project took ideas from, and its own earlier attempts are listed on one page: [Similar efforts and inspirations](https://myklob.github.io/ideastockexchange/beliefs/similar.html).
+
+If you build another tool for mapping arguments, start at [For builders of argument tools](https://myklob.github.io/ideastockexchange/beliefs/builders.html): the questions the Collaborative Reasoning Tech community asks of every tool, answered for this site, that community's terms beside this site's names for them, and every file a program can read.
 
 ## The Code
 

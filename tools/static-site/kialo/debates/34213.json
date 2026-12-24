@@ -1,0 +1,107 @@
+{
+ "id": 34213,
+ "title": "Should Kialo sort pro/con arguments by their ratio of pro/con evidence?",
+ "address": "https://www.kialo.com/should-kialo-sort-pro-con-arguments-by-their-34213",
+ "created": "2020-03-08",
+ "tags": [
+  "Kialo",
+  "Meta",
+  "KialoShould",
+  "Suggestions"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "34213.3",
+   "text": "Sorting pro/con arguments by the ratio of supporting evidence on Kialo will enhance the quality of debates by promoting well-supported arguments and reducing the visibility of poorly supported claims.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/sorting-pro-con-arguments-by-the-ratio-of-34213.3"
+  },
+  {
+   "id": "34213.5",
+   "text": "If we sorted pro/con arguments by the ratio of supporting pro/con evidence, it would generate lists of the best pro/con evidence.",
+   "addresses": [],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/if-we-sorted-pro-con-arguments-by-the-34213.5"
+  },
+  {
+   "id": "34213.7",
+   "text": "We wouldn't have to delete any arguments if Kialo put the poorly supported claims at the bottom of the list.",
+   "addresses": [],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/we-wouldn-t-have-to-delete-any-arguments-34213.7"
+  },
+  {
+   "id": "34213.9",
+   "text": "The quantity of arguments isn't a problem if we put all the highest-performing arguments (best ratio of pro/con evidence) at the top of the list.",
+   "addresses": [],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/the-quantity-of-arguments-isn-t-a-problem-34213.9"
+  },
+  {
+   "id": "34213.11",
+   "text": "We should reward arguments with more evidence to support them.",
+   "addresses": [],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/we-should-reward-arguments-with-more-evidence-to-34213.11"
+  },
+  {
+   "id": "34213.13",
+   "text": "We should punish arguments with little evidence to support them, by moving them to the bottom of the list.",
+   "addresses": [],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/we-should-punish-arguments-with-little-evidence-to-34213.13"
+  },
+  {
+   "id": "34213.15",
+   "text": "It's not ideal for your argument to be at the bottom of a list, but it is better than being deleted.",
+   "addresses": [],
+   "parent": "34213.13",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/it-s-not-ideal-for-your-argument-to-34213.15"
+  },
+  {
+   "id": "34213.17",
+   "text": "It wouldn't be that hard to give each argument a score based on the quantity of pro/con sub-arguments. Create Debate gives each conclusion a score based on the # of pro/con sub-arguments.",
+   "addresses": [
+    "https://www.createdebate.com/debate/show/We_should_create_a_political_party_that_uses_costs_benefit_analysis_to_make_it_s_decisions"
+   ],
+   "parent": "34213.3",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/it-wouldn-t-be-that-hard-to-give-34213.17"
+  },
+  {
+   "id": "34213.19",
+   "text": "A reason to agree with a reason to agree is a reason to agree. A reason to disagree with a reason to agree is a reason to disagree. A reason to agree with a reason to disagree is a reason to disagree. A reason to disagree with a reason to disagree is a reason to agree. Then you just count them up.",
+   "addresses": [],
+   "parent": "34213.17",
+   "side": "pro",
+   "created": "2020-03-08",
+   "address": "https://www.kialo.com/a-reason-to-agree-with-a-reason-to-34213.19"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 2,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}

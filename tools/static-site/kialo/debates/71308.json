@@ -1,0 +1,212 @@
+{
+ "id": 71308,
+ "title": "Protecting the rule of law (your constitution) is much more important than advancing any conservative or liberal agendas",
+ "address": "https://www.kialo.com/protecting-the-rule-of-law-your-constitution-is-71308",
+ "created": "2025-05-04",
+ "tags": [
+  "RuleOfLaw",
+  "Constitution",
+  "Checksandbalances"
+ ],
+ "source": "graph",
+ "claims": [
+  {
+   "id": "71308.3",
+   "text": "The rule of law should be more important than any particular policy you want to pass under it.",
+   "addresses": [],
+   "parent": null,
+   "side": "thesis",
+   "created": "2025-05-04",
+   "address": "https://www.kialo.com/the-rule-of-law-should-be-more-important-71308.3"
+  },
+  {
+   "id": "71308.5",
+   "text": "The Founders Didn’t Trust Anyone with too much Power.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/the-founders-didn-t-trust-anyone-with-too-71308.5"
+  },
+  {
+   "id": "71308.7",
+   "text": "The Founders built guardrails to stop us from becoming tyrants—not just to block our enemies. What protects “them” today protects you tomorrow. Trump’s “lock her up” chants and attacks on the Jan 6 committee show how easy it is to demand punishment when angry. But political violence always backfires. Once you normalize it, it turns on you. If we normalize cheating, the other side will just cheat harder. If we suspend rights “temporarily,” they’ll make it permanent.",
+   "addresses": [],
+   "parent": "71308.5",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/the-founders-built-guardrails-to-stop-us-from-71308.7"
+  },
+  {
+   "id": "71308.9",
+   "text": "You can’t count on always having more extremists. The other side has just as many. We cannot set bad precedents—once they’re set, they’re used against us. Breaking the rules to get what you want always backfires. We can’t claim to be the party of “law and order” only when it benefits our side. What’s good for the goose is good for the gander. Sacrificing constitutional integrity for partisan gain creates dangerous precedents that others will exploit—and it will backfire.",
+   "addresses": [],
+   "parent": "71308.5",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/you-can-t-count-on-always-having-more-71308.9"
+  },
+  {
+   "id": "71308.11",
+   "text": "Legal protections removed to hurt our opponents won’t be there to protect us when power flips. The Constitution and its fair rules are our last defense when we lose.",
+   "addresses": [],
+   "parent": "71308.5",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/legal-protections-removed-to-hurt-our-opponents-won-71308.11"
+  },
+  {
+   "id": "71308.13",
+   "text": "For America to step away from the rule of law would result in Tyranny, Escalation, and Chaos.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/for-america-to-step-away-from-the-rule-71308.13"
+  },
+  {
+   "id": "71308.15",
+   "text": "Separation of powers and federalism were designed to prevent tyranny by limiting government power. If we let politicians rewrite laws to target their enemies, there’s nothing stopping them from targeting you. If we break the rules, we radicalize the other side. A country only survives if everyone agrees to play by the same rules. The Founders warned: power always corrupts—no matter who holds it.",
+   "addresses": [],
+   "parent": "71308.13",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/separation-of-powers-and-federalism-were-designed-to-71308.15"
+  },
+  {
+   "id": "71308.17",
+   "text": "Runaway Presidential Power is already threatening the Constitution.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/runaway-presidential-power-is-already-threatening-the-constitution-71308.17"
+  },
+  {
+   "id": "71308.19",
+   "text": "We must stop both parties from using \"emergencies\" to grab permanent power. The Constitution exists to keep power in your hands—not Washington’s. “Emergency powers” always outlive the emergency.",
+   "addresses": [],
+   "parent": "71308.17",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/we-must-stop-both-parties-from-using-emergencies-71308.19"
+  },
+  {
+   "id": "71308.21",
+   "text": "Every authoritarian regime in modern history started with someone who said the rules didn't apply this one time.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/every-authoritarian-regime-in-modern-history-started-with-71308.21"
+  },
+  {
+   "id": "71308.23",
+   "text": "Problems should be fixed the right way—not through shady shortcuts.",
+   "addresses": [],
+   "parent": "71308.21",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/problems-should-be-fixed-the-right-way-not-71308.23"
+  },
+  {
+   "id": "71308.25",
+   "text": "Norm-breaking is a one-way ratchet. Once both sides cheat, there's no game left to play.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/norm-breaking-is-a-one-way-ratchet-once-71308.25"
+  },
+  {
+   "id": "71308.27",
+   "text": "Your freedom of speech, gun rights, and privacy only exist because the Constitution holds the government back. If we tear up that protection, those rights disappear.",
+   "addresses": [],
+   "parent": "71308.25",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/your-freedom-of-speech-gun-rights-and-privacy-71308.27"
+  },
+  {
+   "id": "71308.29",
+   "text": "Whichever side you're on, you will eventually lose an election. The rules that constrain the winners are the only thing protecting you when your side loses.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/whichever-side-you-re-on-you-will-eventually-71308.29"
+  },
+  {
+   "id": "71308.31",
+   "text": "Obsession with “Winning” Is How Democracies Die",
+   "addresses": [],
+   "parent": "71308.29",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/obsession-with-winning-is-how-democracies-die-71308.31"
+  },
+  {
+   "id": "71308.33",
+   "text": "When politics becomes war, compromise becomes betrayal—and that’s how we lose everything.",
+   "addresses": [],
+   "parent": "71308.31",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/when-politics-becomes-war-compromise-becomes-betrayal-and-71308.33"
+  },
+  {
+   "id": "71308.35",
+   "text": "If your side has to break the rules to win, then what are you really defending?",
+   "addresses": [],
+   "parent": "71308.31",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/if-your-side-has-to-break-the-rules-71308.35"
+  },
+  {
+   "id": "71308.37",
+   "text": "The Constitution wasn’t written so your team could win forever. It was built so no one could destroy the system when they lose—or abuse it when they win. We need to go back to compromise. To accountability. To shared rules. To respecting limits—even when it slows us down. Because once someone grabs power and rewrites the rules, the rest of us don’t get it back. Not without a fight. Not without blood. And by then—it’s already too late.",
+   "addresses": [],
+   "parent": "71308.31",
+   "side": "pro",
+   "created": "2025-05-05",
+   "address": "https://www.kialo.com/the-constitution-wasn-t-written-so-your-team-71308.37"
+  },
+  {
+   "id": "71308.39",
+   "text": "The rule of law is a cover for the existing distribution of power. When the law itself is unjust, \"follow the rules\" means \"accept injustice.\"",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "con",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-rule-of-law-is-a-cover-for-71308.39"
+  },
+  {
+   "id": "71308.41",
+   "text": "Procedural legitimacy isn't enough if the procedures produce catastrophic outcomes. A perfectly legal genocide is still a genocide.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "con",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/procedural-legitimacy-isn-t-enough-if-the-procedures-71308.41"
+  },
+  {
+   "id": "71308.43",
+   "text": "The rule of law claim is selectively invoked. The people loudest about it tend to be the people whose interests it currently protects.",
+   "addresses": [],
+   "parent": "71308.3",
+   "side": "con",
+   "created": "2026-05-02",
+   "address": "https://www.kialo.com/the-rule-of-law-claim-is-selectively-invoked-71308.43"
+  }
+ ],
+ "also": [],
+ "under_others": [],
+ "left_out": {
+  "archived": 0,
+  "suggestions": 0,
+  "others": 0,
+  "under_others": 0
+ },
+ "fetched": "2026-12-23"
+}
