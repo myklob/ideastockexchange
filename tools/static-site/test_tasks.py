@@ -34,11 +34,11 @@ class TheFile(unittest.TestCase):
             self.assertNotRegex(shown.lower(), r'\b(rows?|corpus|readout|provenance|conformance|epistemic|heuristic|semantic)\b', r['task'][:50])
             self.assertNotRegex(r['start'], r'[\u2013\u2014]', 'a dash')
 
-    def test_a_state_size_or_goal_nobody_defined_is_refused(self):
+    def test_a_state_or_size_nobody_defined_is_refused(self):
         d = tempfile.mkdtemp(prefix='tasks-')
         try:
-            for bad in (dict(state='maybe'), dict(size='huge'), dict(why=''), dict(goal='fame')):
-                row = dict(task='Build a thing.', why='It is missing.', needs='nothing', size='small', state='not started', goal='', start='here')
+            for bad in (dict(state='maybe'), dict(size='huge'), dict(why='')):
+                row = dict(task='Build a thing.', why='It is missing.', needs='nothing', size='small', state='not started', start='here')
                 row.update(bad)
                 p = os.path.join(d, 't.csv')
                 with open(p, 'w', newline='', encoding='utf-8') as fh:

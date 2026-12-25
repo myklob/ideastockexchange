@@ -39,8 +39,16 @@ class TheContent(unittest.TestCase):
         named = {k for r in RS.read_tasks() for k in r['goals']}
         for g in G.GOALS:
             if g['standing'] != G.BUILT: self.assertIn(g['key'], named, f'{g["name"]} is not finished and no task says what is left')
-        self.assertEqual(G.of('game  markets'), ['game', 'markets']); self.assertEqual(G.of(''), []); self.assertEqual(G.of('linkage conflict'), ['conflict', 'linkage'])
-        with self.assertRaises(ValueError): G.of('fame')
+        for words, keys in G.LEFT:
+            self.assertTrue(keys.split() and set(keys.split()) <= set(G.KEYS), f'{words!r} is tied to {keys!r}, which is not a goal')
+        self.assertEqual(len({w for w, _ in G.LEFT}), len(G.LEFT), 'a task is tied twice')
+
+    def test_a_task_taken_off_the_list_stops_nothing(self):
+        was = G.LEFT
+        try:
+            G.LEFT = [('Build a thing nobody listed', 'game'), ('Argue a thing', 'linkage conflict')]
+            self.assertEqual(G.of('Argue a thing here.'), ['conflict', 'linkage']); self.assertEqual(G.of('Another task.'), [])
+        finally: G.LEFT = was
 
     def test_it_states_facts_in_plain_words(self):
         for g in G.GOALS:

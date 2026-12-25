@@ -6,14 +6,14 @@ channel of that community's Discord to integrate with. So this page is the map a
 pick up one part and leave the rest: for each goal, the goal in the owner's words, whether it is built, what is built
 in a sentence or two of fact, where it is on the site, the files a program reads to use that part alone, the code that
 holds its rule, where the case for it is argued, which other parts it depends on, and what is left (the lines of
-tasks.csv that name the goal).
+tasks.csv that LEFT ties to the goal).
 
 Everything here is a fact about the site with a link to the longer account. Whether a goal is worth having is never
 said here: that is argued as beliefs under the foundations topic, like every other reason for the site's design. No
 sentence holds a count of the site's pages, because a count typed here goes stale at the next build.
 
 GOALS      one dict a goal, in the owner's order:
-           key       the goal's place on the page (goals.html#key) and its name in the goal column of tasks.csv
+           key       the goal's place on the page (goals.html#key) and its name in LEFT
            name      the heading
            goal      the goal as the owner wrote it
            standing  BUILT, PART or NOT
@@ -23,6 +23,9 @@ GOALS      one dict a goal, in the owner's order:
            code      paths in the repository that hold the rule
            argued    addresses where the case for it is argued: '{topic:<key>}' a topic, 'p/<key>' a belief
            uses      keys of the goals this one takes its numbers from, or will once it is built
+LEFT       (a task's opening words, the keys of the goals it serves). It is here and not a column of tasks.csv because
+           several sessions add to that list at once, and a new column changes every line of it, so each of them
+           would have had to be merged by hand
 CHANNEL    the channel of the community's Discord the owner named; Discord shows it only to a signed-in member, so
            nothing in it was read and the page says nothing about what it holds
 """
@@ -182,11 +185,44 @@ GOALS = [
 KEYS = [g['key'] for g in GOALS]
 NAME = {g['key']: g['name'] for g in GOALS}
 
+LEFT = [
+    ('Bring an Ameliorate topic in', 'costs'),
+    ('Compare the claims in Debate', 'grouping'),
+    ('Show on each prediction what', 'conflict'),
+    ("Run Reason Tracker's published scoring", 'rank'),
+    ('Decide whether Linkage should be', 'linkage'),
+    ('Have readers judge every listed', 'linkage'),
+    ('Price a cost and a', 'costs party'),
+    ('Give each cost and benefit', 'costs party'),
+    ('Show how a political party', 'party'),
+    ('Search Kalshi and Polymarket for', 'markets'),
+    ('Decide whether a question about', 'markets'),
+    ('Show what a linked market', 'markets'),
+    ('Keep a daily record of', 'game markets'),
+    ('Show on each war of', 'game'),
+    ('Let a player save a', 'game'),
+    ('Let a player join a', 'game'),
+    ('Let a war of ideas', 'game'),
+    ('Put a card for wars', 'game'),
+    ('Draft a belief page on', 'game'),
+    ('Give every other kind of', 'grouping linkage'),
+    ('Argue how valid each group', 'conflict'),
+    ('Propose compromises from the interests', 'conflict'),
+    ('Argue how much each reason', 'rank'),
+    ('Decide how much logic and', 'truth'),
+    ('Flag reasons that may make', 'grouping'),
+    ('Show and rank by Score', 'rank'),
+    ('Finish splitting compound reasons into', 'rank'),
+    ('Fact-check the published entries that', 'truth'),
+    ('Finish the draft beliefs.', 'conflict costs'),
+    ("Choose between the app's two", 'rank'),
+    ('Argue the reasons under the', 'party'),
+    ('Give each side its best', 'conflict'),
+]
 
-def of(text):
-    """The goals a task names in its goal column, in the order the page lists them. A word that is not a goal's key is
-    an error whoever reads it, so this raises on one."""
-    named = (text or '').split()
-    for k in named:
-        if k not in NAME: raise ValueError(f'{k!r} is not a goal: {KEYS}')
+
+def of(task):
+    """The goals a task serves, in the order the page lists them, looked up by the task's opening words. An entry of LEFT
+    whose task is no longer on the list names nothing and is passed over, so finishing a task never stops a build."""
+    named = {k for words, keys in LEFT if task.startswith(words) for k in keys.split()}
     return [k for k in KEYS if k in named]

@@ -195,7 +195,8 @@ result, and wanted a reader to know a linkage is to "this specific question" and
 the argument "might have another linkage score" elsewhere). That last part lives in the
 hover text, never in the label: "Linkage here" was tried and the owner turned it down
 ("It is the argument-to-conclusion linkage score. I would just use Linkage."), so the
-label is plain Linkage, and Importance beside it. The vote on linkage uses the
+label is plain Linkage, and Importance beside it. A vote on whether a claim is true is led by `Feels true:`
+(the owner, December 2026: a vote "is just saying what people feel"). The vote on linkage uses the
 same word, `Linkage: strong / weak`, never "not relevant". That is the rule for every label on the site
 (the owner, December 2026, after turning down "Linkage here": "Fix all these types of problems"): a column
 heading, a figure on a row's line and the word in front of a pair of thumbs is the score's own name, one
@@ -204,7 +205,7 @@ ends in Total score on every kind of page (an interest in Interest score, the in
 being its Validity score), a work's linkage is Linkage on the belief's page and on the work's own (it had
 been Bears on one and Centrality on the other), the average on a work's page is the Media truth score, the
 Similar Beliefs column is Equivalence, a column of truth scores is headed Truth (never "Its truth"), and the
-thumbs read `Truth:`, `Linkage:`, `Importance:`. The Reason Outline's headings follow: `Linkage:` and `Equivalence:`
+thumbs read `Feels true:`, `Linkage:`, `Importance:`. The Reason Outline's headings follow: `Linkage:` and `Equivalence:`
 are the names it prints, and `Relevance:`, `Sameness:` and the votes `bears on it` / `does not bear on it` are still read
 (`outline_names.HEAD_ALSO`, `VOTES`), because a stored format cannot drop a word people have already written.
 `docs/BELIEF_PAGE_RULES.md` lists the names. The line under the
@@ -593,6 +594,27 @@ first filing restated claims the site already had pages for, because an outline 
 check a contributor's form meets. The rule the home page follows is itself one of them ("A forum that scores arguments
 should list on its front page only arguments with more filed for them than against them"), still a draft with no finding.
 
+### A thumb is one click and reports a feeling
+
+The owner, December 2026, of a thumb that opened a GitHub issue: "It shouldn't do that. I don't want to create a new issue. I
+just want to say that this argument 'feels true'", and "I'm not saying it is true". So a thumb never leaves the page:
+`contribute.js` (`wireVotes`) keeps the vote in the reader's browser and sends nothing. There is no server, so such a vote is
+not in anybody else's count, and the note beside the thumb says so and links the GitHub form for a reader who wants it counted;
+never raise the figure beside a thumb for a vote nobody else can see. Asked about a
+service that counts one-click votes for everyone, the owner said "You would associate a vote with a user" (December 2026): a
+counted vote belongs to a named user, so never build an anonymous count. One-click votes tied to a user need a sign-in,
+which the task list carries. **Who sees a vote is the voter's choice** (the owner, December 2026: "I don't think we need to
+keep upvotes or downvotes private. THe user should be able to decide"). He also wants a dating service in which a user can
+"prohibit connecting with other users who upvoted specific thing" and move others up a list by their votes or by rankings from
+1 to 10. It reads votes and is read by no scorer, and a vote its owner keeps private is never used to block, rank or explain a
+match, because a person who vanishes from a list has had the vote revealed. **Two questions, two places** (the owner, December 2026): a thumb
+under a reason says "what feels right or wrong to you", and a belief or claim's own page asks "how much you support the belief on
+a scale of 1 to 10" (`support_scale`, drawn by `wireRating`, kept in `ise-ratings`); which question is better is argued at
+`site-scores-arguments-ask-readers`. No scorer reads either. Every word about a vote says what feels true, never what
+is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
+filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
+that people sincerely give reasons that were not the real cause of what they did, in a few patients.
+
 ### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
 
 The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside
@@ -686,8 +708,8 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
-beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and one clause
+beside the thumbs, "Votes say what feels true and never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
@@ -1092,7 +1114,7 @@ game whose character's abilities follow belief scores, betting on Scores through
 for arguments, grouping arguments that say the same thing, truth in two parts, and linkage. `goals.html` gives each in the
 owner's words with whether it is built (Yes, In part, No), what is and is not, the headings to open, the files a program reads
 to use that part alone, the code, where it is argued, which parts it depends on, and what is left: the lines of `tasks.csv`
-whose `goal` column names it. So a goal's work is planned in `tasks.csv` and nowhere else, and a session that builds a piece of
+that `goals.LEFT` ties to it by their opening words. So a goal's work is planned in `tasks.csv` and nowhere else, and a session that builds a piece of
 a goal deletes its task and corrects that goal's `built` and `standing` in `goals.py`. A goal is described and never praised on
 that page; the case for one is argued as beliefs. The Discord channel opens only for a signed-in member, so nothing in it has
 been read, and no page may say what it holds.
@@ -1124,9 +1146,10 @@ can always work on stuff"). A session with nothing else asked of it takes the fi
 that needs a reader run is started only when the owner says he has tokens to spend, and one that needs the owner's answer
 is asked in plain words. A session that finishes a task deletes its line, one that starts a task sets `state` to `started`
 and rewrites `start` so the next session can pick it up, and one that finds new work adds a line where it belongs in the
-order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `goal` holds the keys of the goals the
-task serves (`goals.KEYS`), or nothing; `start` is for the session and is not shown on the page. The file has Windows line
-endings; keep them. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `start` is for the session and
+is not shown on the page. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+The file has Windows line endings; keep them. A new task that serves one of the goals gets a line in `goals.LEFT`: the tie
+is kept there and not in a column, because a new column rewrites every line and several sessions add to this list at once.
 `test_tasks.py` holds the file and the page to this.
 
 ## Conventions
