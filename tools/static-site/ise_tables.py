@@ -315,7 +315,7 @@ HELP = {
  'standalone': 'A longer wording of the same claim for the heading of its own page, when the whole context will not fit a table row. Held to the same rule as text. Usually blank, because text already stands alone.',
  'parent': 'The page this one is used on.',
  'x': 'For a formula-built page: the row it is about.', 'y': 'For a formula-built page: the page that row is under.',
- 'type': 'linkage: Argument, Evidence, Prediction, Interest or Media. media: Book, Study, Article, Report, Film, Podcast, Video.',
+ 'type': 'linkage: Argument, Evidence, Prediction, Interest or Media. media: Book, Study, Article, Report, Film, Song, Poem, Scripture, Image, Website, Podcast, Video.',
  'direction': 'linkage: Supports or Weakens. driver: Support or Opposition.',
  'rowkind': 'importance: what kind of row this page scores.',
  'value': 'interest: the value it appeals to.', 'measured_by': 'interest: what a reading of it looks like.',
@@ -366,7 +366,7 @@ HELP = {
 }
 LISTS = {'etype': sorted(__import__('evidence').ESIW), 'kind': ['belief', 'claim', 'linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'driver', 'media'],
          'section': sorted(set(SECTIONS) | set(SPLIT) | set(TOPIC_SECTIONS) | set(GROUP_SECTIONS)), 'side': ['agree', 'disagree', 'extreme', 'moderate', 'x', 'y'] + GROUP_SIDES,
-         'type': ['Argument', 'Evidence', 'Prediction', 'Interest', 'Media', 'Book', 'Study', 'Article', 'Report', 'Film', 'Podcast', 'Video'],
+         'type': ['Argument', 'Evidence', 'Prediction', 'Interest', 'Media', 'Book', 'Study', 'Article', 'Report', 'Film', 'Song', 'Poem', 'Scripture', 'Image', 'Website', 'Podcast', 'Video'],
          'direction': ['Supports', 'Weakens', 'Support', 'Opposition'],
          'strength': ['Modest', 'Moderate', 'Strong', 'Total']}
 

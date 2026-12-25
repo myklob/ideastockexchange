@@ -335,7 +335,7 @@ typed-inputs and starting-values lines Rule 6 requires, and each section heading
 direction, December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
 `TestTheGuideCarriesTheExplanations` holds each section's caption paragraph to 30 words and every heading to a part of the
 guide that exists, on every kind of page;
-`sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (199 kinds, each mapped to
+`sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (each kind mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Argument listed on the page` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
@@ -871,13 +871,15 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
-- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it). Run it with
-  `python3 tools/static-site/run_tests.py`, which runs every module at once and the two slowest one class per process
-  (about 8 minutes on four cores) and checks the split modules ran every test they hold; CI uses it too.
+- Run the full suite with `python3 tools/static-site/run_tests.py`, never serially. Every module runs in a process of its
+  own, and the classes of `test_render` share one build of the site: one process builds it and forks a copy for each class
+  (`share()`), because each class building its own cost about thirty builds a run. A new test class that reads the live
+  site borrows `TestTheRenderedSite` and must not write into its folder. The full comparison of every pair of claims in
+  `test_similarity` is done as matrix products with scipy (30 seconds, 20 minutes without scipy), and its own test holds it to
+  `Similarity.between`. Never answer a slow suite by checking a sample: both of these still check everything.
   `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
   in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
-  demand. Locally, run it in the background with a long timeout. A publish now takes about ten minutes, not 70 to 106,
-  so it finishes before the next merge usually lands.
+  demand. Locally, run it in the background with a long timeout.
 - Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;

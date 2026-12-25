@@ -684,7 +684,10 @@ feed it. Renders nothing when no open contract exists.
     with no source is a rumour, not a record. Who holds a belief never changes its
     score: author identity is orthogonal to the final score, so these names carry
     history, not weight. Each listing is itself a debatable claim that the person
-    holds the position; contested listings are annotated.
+    holds the position; contested listings are annotated. **Earliest Found** comes first in the
+    section: the oldest record found so far of somebody saying the claim, and of somebody
+    denying it, each with its date. It says "found", never "first", because an older record
+    can always turn up, and an older one goes above it.
 13. **What This Page Needs Right Now** (`# / The gap / Where it goes / Who is best placed to fill
     it`): concrete gaps, updated as they fill: the strongest missing counterargument stated as the shape
     of the argument wanted (not a topic label), an evidence slot (a claim resting on argument alone), a

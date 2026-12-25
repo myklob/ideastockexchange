@@ -51,6 +51,63 @@ class TestTheMeasure(unittest.TestCase):
         self.assertEqual(w['president'], 0.0, 'a word on every page must carry no weight at all')
 
 
+def every_pair_near(s, slack=1e-6):
+    """Every pair of claims, compared in full with no index, that scores within `slack` of the flag or over it. The
+    same arithmetic as Similarity.between, done as matrix products: one pair at a time in Python this took twenty
+    minutes of every publish at 10,300 claims. The caller scores what comes back with between() itself, so rounding
+    here decides nothing. Without scipy it falls back to the one-pair-at-a-time sweep, which is slow and never skipped."""
+    ids = sorted(s.texts)
+    try:
+        import numpy as np
+        from scipy.sparse import csr_matrix
+    except ImportError:
+        return [(a, b) for i, a in enumerate(ids) for b in ids[i + 1:] if s.between(a, b) >= s.flag]
+
+    def matrix(rows):
+        col, data, where, ptr = {}, [], [], [0]
+        for r in rows:
+            for k, v in r.items(): where.append(col.setdefault(k, len(col))); data.append(v)
+            ptr.append(len(where))
+        return csr_matrix((data, where, ptr), shape=(len(rows), max(1, len(col))), dtype=np.float64)
+
+    has = [{w: 1.0 for w in s._w[p]} for p in ids]
+    weighted = [{w: s.widf.get(w, 0.0) for w in h} for h in has]
+    mass = np.array([sum(w.values()) for w in weighted])
+    H, W, G = matrix(has), matrix(weighted), matrix([s._gv[p] for p in ids])
+    # H and W number their words in the same order, because both read the same words in the same order
+    out, step = [], 400
+    for lo in range(0, len(ids), step):
+        shared = (W[lo:lo + step] @ H.T).toarray()
+        union = mass[lo:lo + step, None] + mass[None, :] - shared
+        words = np.divide(shared, union, out=np.zeros_like(shared), where=union > 0)
+        score = 0.5 * words + 0.5 * (G[lo:lo + step] @ G.T).toarray()
+        for i, j in zip(*np.nonzero(score >= s.flag - slack)):
+            if j > i + lo: out.append((ids[i + lo], ids[j]))
+    return out
+
+
+class TestTheFullSweep(unittest.TestCase):
+    def test_the_matrix_sweep_reads_every_pair_as_between_does(self):
+        """The sweep checks the index, so something has to check the sweep: on claims few enough to compare one at a
+        time, both must name the same pairs, at a bar low enough that hundreds clear it."""
+        try: import scipy  # noqa: F401
+        except ImportError: raise unittest.SkipTest('no scipy: the sweep is the one-at-a-time comparison itself')
+        import csv
+        with open(os.path.join(os.path.dirname(ENTRY), 'content', 'pages.csv'), encoding='utf-8') as fh:
+            texts = [r['text'] for r in csv.DictReader(fh) if r['kind'] in ('belief', 'claim') and r['text']][:400]
+
+        class C:
+            specs = {i: {} for i in range(len(texts))}
+            uses, equivalents = {}, {}
+            def kind(self, p): return 'claim'
+            def text(self, p): return texts[p]
+        s = S.Similarity(C(), flag=0.12)
+        ids = sorted(s.texts)
+        slow = {(a, b) for i, a in enumerate(ids) for b in ids[i + 1:] if s.between(a, b) >= s.flag}
+        self.assertGreater(len(slow), 100)
+        self.assertEqual({(a, b) for a, b in every_pair_near(s) if s.between(a, b) >= s.flag}, slow)
+
+
 class TestOnTheCorpus(unittest.TestCase):
 
     @classmethod
@@ -80,11 +137,10 @@ class TestOnTheCorpus(unittest.TestCase):
     def test_the_index_finds_what_a_full_sweep_would_find(self):
         """The inverted index is an optimisation. If it ever drops a pair the full comparison would have
         flagged, the detector is silently blind."""
-        ids = sorted(self.s.texts)
-        full = set()
-        for i, a in enumerate(ids):
-            for b in ids[i + 1:]:
-                if self.s.between(a, b) >= self.s.flag and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b): full.add((a, b))
+        near = every_pair_near(self.s)
+        self.assertGreater(len(near), len(self.s.pairs()) // 2, 'the sweep came back all but empty')
+        full = {(a, b) for a, b in near if self.s.between(a, b) >= self.s.flag
+                and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)}
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
