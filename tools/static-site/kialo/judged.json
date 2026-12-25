@@ -1245,7 +1245,7 @@
 "32835.40": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "democratic-party-using-open-crowd",
+"key": "democrat-party-using-open-crowd",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -2666,7 +2666,7 @@
 "key": "kialo-implement-system-allows-users",
 "note": "",
 "parts": {
-"b1": "if-kialo-allowed-users-identify"
+"b1": "if-kialo-let-users-identify"
 },
 "second_reader": true,
 "verdict": "rewrite",
@@ -3050,7 +3050,7 @@
 "34056.16": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "we-can-come-up-better",
+"key": "kialo-users-can-come-up",
 "note": "Added \"on Kialo\" to the supporting sentence, which read alone did not say whose moderators it was about.",
 "parts": {
 "b1": "better-methods-defeating-bad-arguments"
@@ -3074,7 +3074,7 @@
 "34056.172": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "arguments-left-stand-fall-based",
+"key": "arguments-stand-fall-based-strength",
 "note": "Put back to keep: the first edit only changed \"the\" to \"their\" in a sentence that already stands on its own.",
 "parts": {},
 "second_reader": true,
@@ -3135,7 +3135,7 @@
 },
 "34056.188": {
 "filed": "2026-12-25",
-"key": "kialo-essence-turn-into-facebook",
+"key": "kialo-essence-turn-into-facebook-2",
 "of": "a8b71360d7a3213b",
 "restated": "Kialo would in essence turn into a Facebook with slightly more organization if every claim had to be accepted, with no deletion and no demand that its author refine or change it, until 10 people agreed otherwise."
 },
@@ -3366,7 +3366,7 @@
 "filed": "2026-12-25",
 "key": "people-debating-kialo-need-clearly",
 "parts": {
-"b1": "clearly-separating-whether-argument-back"
+"b1": "separating-question-whether-argument-support"
 },
 "second_reader": true,
 "under": "34056.224",
@@ -3388,7 +3388,7 @@
 "key": "letting-kialo-users-vote-each-5",
 "parts": {
 "b1": "kialo-could-give-each-argument",
-"b2": "if-kialo-scored-arguments-opinion"
+"b2": "if-kialo-gave-arguments-opinion"
 },
 "second_reader": true,
 "under": "34056.196",
@@ -3497,7 +3497,7 @@
 "b1": "many-things-people-say-true",
 "b2": "conflicting-declarations-truth-why-people",
 "b3": "scientific-method-nonbinary-allows-people",
-"b4": "people-do-have-trust-institutional"
+"b4": "people-do-have-trust-those"
 },
 "second_reader": true,
 "under": "34056.198",
@@ -3906,7 +3906,7 @@
 "34056.365": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "if-arguments-kialo-given-scores",
+"key": "if-kialo-gives-arguments-scores",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -3956,7 +3956,7 @@
 "34056.385": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "if-we-clearly-mark-bad",
+"key": "if-kialo-users-clearly-mark",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -4121,7 +4121,7 @@
 },
 "34056.452": {
 "filed": "2026-12-25",
-"key": "if-underperforming-arguments-kialo-were",
+"key": "if-kialo-changed-how-text",
 "of": "13c9f7b04da9d920",
 "restated": "If underperforming arguments on Kialo were shown in altered text, users would end up confused anyway, because people would probably not read the explanation that Kialo's programmers would have to put on the information pages."
 },
@@ -4137,7 +4137,7 @@
 "key": "striking-through-text-idea-means",
 "note": "",
 "parts": {
-"s1": "if-kialo-struck-through-text"
+"s1": "if-kialo-crossed-out-text"
 },
 "second_reader": true,
 "verdict": "rewrite",
@@ -4278,7 +4278,7 @@
 "filed": "2026-12-25",
 "key": "site-ranks-pro-con-arguments",
 "parts": {
-"s1": "site-pro-con-arguments-does",
+"s1": "online-lists-pro-con-arguments",
 "s2": "political-decisions-made-internet-using",
 "s3": "political-decisions-made-internet-using-2"
 },
@@ -4451,7 +4451,7 @@
 "filed": "2026-12-25",
 "key": "changing-font-characteristics-tying-font",
 "parts": {
-"b1": "if-kialo-tied-each-argument",
+"b1": "if-kialo-tied-fonts-number",
 "b2": "if-kialo-tied-argument-s"
 },
 "second_reader": true,
@@ -4480,7 +4480,7 @@
 "34056.61": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "fact-moderators-kialo-could-provide",
+"key": "fact-kialo-moderators-could-provide-2",
 "note": "",
 "parts": {
 "b1": "advance-valid-argument-letting-moderators"
@@ -4554,7 +4554,7 @@
 "34056.63": {
 "dropped": "\"The question is if something has more costs than benefits than cost, not if it COULD cause harm or benefit.\" (says the core and the first supporting sentence again)",
 "filed": "2026-12-25",
-"key": "show-we-do-something-we",
+"key": "show-something-done-one-must",
 "note": "",
 "parts": {
 "b1": "just-showing-possibility-potential-costs",
@@ -5317,7 +5317,7 @@
 },
 "34419.259": {
 "filed": "2026-12-25",
-"key": "letting-kialo-users-vote-each-6",
+"key": "letting-kialo-users-vote-argument",
 "parts": {
 "b1": "science-works-following-evidence-letting",
 "b2": "pro-con-analysis-only-way"
@@ -5329,7 +5329,7 @@
 },
 "34419.260": {
 "filed": "2026-12-25",
-"key": "relying-argument-scores-push-bad",
+"key": "ranking-arguments-score-push-bad",
 "of": "f9012428f6d22a9b",
 "restated": "Relying on argument scores to push bad arguments to the bottom of a list assumes that everyone will score claims rationally and according to fact, which is not the case."
 },
@@ -5356,7 +5356,7 @@
 },
 "34419.263": {
 "filed": "2026-12-25",
-"key": "term-social-media-brings-associations",
+"key": "kialo-was-built-meant-avoid",
 "of": "431bd99f6b1d15cd",
 "restated": "The term social media brings with it associations that go beyond its bare definition, and Kialo was built and is meant to avoid them."
 },
@@ -5383,7 +5383,7 @@
 "key": "changing-font-characteristics-tying-font",
 "parts": {
 "b1": "if-kialo-tied-fonts-number",
-"b2": "if-kialo-tied-each-argument-2"
+"b2": "if-kialo-tied-argument-s"
 },
 "second_reader": true,
 "under": "34419.390",
@@ -5475,7 +5475,7 @@
 "filed": "2026-12-25",
 "key": "if-kialo-gave-arguments-truth",
 "parts": {
-"b1": "conclusion-score-built-truth-importance"
+"b1": "conclusion-score-combined-argument-s"
 },
 "second_reader": true,
 "under": "34419.372",
@@ -5544,7 +5544,7 @@
 },
 "34419.289": {
 "filed": "2026-12-25",
-"key": "arguments-left-stand-fall-based",
+"key": "arguments-stand-fall-based-strength",
 "parts": {},
 "second_reader": true,
 "under": "34419.355",
@@ -5571,7 +5571,7 @@
 },
 "34419.293": {
 "filed": "2026-12-25",
-"key": "conclusions-stand-fall-based-how",
+"key": "conclusions-kialo-stand-fall-based",
 "parts": {},
 "second_reader": true,
 "under": "34419.294",
@@ -5609,7 +5609,7 @@
 },
 "34419.298": {
 "filed": "2026-12-25",
-"key": "fact-kialo-moderators-could-provide",
+"key": "fact-kialo-moderators-could-provide-2",
 "parts": {
 "b1": "valid-argument-giving-kialo-moderators"
 },
@@ -5620,7 +5620,7 @@
 },
 "34419.299": {
 "filed": "2026-12-25",
-"key": "because-off-topic-claims-definition",
+"key": "since-off-topic-claims-definition",
 "of": "f74bfa17fe9e578d",
 "restated": "Because off-topic claims by definition do not belong in a debate, there is no need to let them occupy any space in it in the first place."
 },
@@ -5654,7 +5654,7 @@
 "key": "question-need-irrelevant-when-deciding",
 "parts": {
 "b1": "there-no-need-do-anything",
-"b2": "relevant-question-deciding-what-do"
+"b2": "relevant-question-choosing-action-which"
 },
 "second_reader": true,
 "under": "34419.324",
@@ -5730,7 +5730,7 @@
 },
 "34419.310": {
 "filed": "2026-12-25",
-"key": "rule-every-claim-kialo-must-2",
+"key": "if-every-claim-kialo-had-2",
 "of": "0aec66b00490bd5d",
 "restated": "A rule that every claim on Kialo must be accepted until 10 people agree otherwise would force Kialo to take in logical fallacies."
 },
@@ -5763,7 +5763,7 @@
 },
 "34419.315": {
 "filed": "2026-12-25",
-"key": "kialo-s-current-system-letting",
+"key": "kialo-already-allows-off-topic",
 "parts": {},
 "second_reader": true,
 "under": "34419.350",
@@ -5795,7 +5795,7 @@
 "key": "second-third-moderators-counted-balance",
 "parts": {
 "s1": "other-moderators-could-balance-views",
-"s2": "possibility-other-moderators-could-balance"
+"s2": "fact-other-kialo-moderators-could"
 },
 "second_reader": true,
 "under": "34419.308",
@@ -5885,7 +5885,7 @@
 "b1": "if-kialo-users-voted-whether",
 "b2": "kialo-let-one-person-delete",
 "b3": "science-works-following-evidence-letting",
-"b4": "pro-con-sub-arguments-why"
+"b4": "kialo-already-has-tools-show"
 },
 "second_reader": true,
 "under": "34419.376",
@@ -5905,7 +5905,7 @@
 "b1": "if-kialo-users-voted-whether-2",
 "b2": "kialo-let-one-person-delete-2",
 "b3": "science-works-following-evidence-letting",
-"b4": "pro-con-sub-arguments-why"
+"b4": "kialo-already-has-tools-show"
 },
 "second_reader": true,
 "under": "34419.310",
@@ -6130,7 +6130,7 @@
 },
 "34419.363": {
 "filed": "2026-12-25",
-"key": "kialo-could-use-lighter-less",
+"key": "kialo-could-use-less-bold",
 "parts": {},
 "second_reader": true,
 "under": "34419.393",
@@ -6232,7 +6232,7 @@
 },
 "34419.374": {
 "filed": "2026-12-25",
-"key": "although-agreement-2-participants-good",
+"key": "kialo-deleting-argument-only-when",
 "of": "90c75589d2a80b45",
 "restated": "Although agreement from 2 participants is a good minimum before an argument is deleted, needing 25% of the active participants would soon prove extremely tedious in larger debates and would, in effect, make Kialo a sluggish bureaucracy."
 },
@@ -6247,7 +6247,7 @@
 },
 "34419.376": {
 "filed": "2026-12-25",
-"key": "rule-every-claim-kialo-must",
+"key": "if-every-claim-kialo-had",
 "of": "652c6a9fc4ae46c5",
 "restated": "A rule that every claim on Kialo must be accepted until 10 people agree otherwise would force Kialo to take in objectively inane suggestions."
 },
@@ -6311,7 +6311,7 @@
 "key": "if-kialo-had-more-arguments",
 "parts": {
 "b1": "people-kialo-can-judge-validity",
-"s1": "kialo-already-bureaucracy-which-everyone-2"
+"s1": "kialo-already-bureaucracy-which-everyone"
 },
 "second_reader": true,
 "under": "34419.374",
@@ -6320,7 +6320,7 @@
 },
 "34419.383": {
 "filed": "2026-12-25",
-"key": "clear-standards-determine-whether-argument",
+"key": "whether-argument-valid-matter-agreeing",
 "of": "a9b969f3a51cb245",
 "restated": "Clear standards determine whether an argument is valid or invalid, so its validity is not a matter of disagreement."
 },
@@ -6348,7 +6348,7 @@
 },
 "34419.386": {
 "filed": "2026-12-25",
-"key": "breaking-arguments-up-into-structures",
+"key": "breaking-debate-up-into-structure",
 "parts": {},
 "second_reader": true,
 "under": "34419.392",
@@ -6644,7 +6644,7 @@
 },
 "34419.80": {
 "filed": "2026-12-25",
-"key": "show-we-do-something-we",
+"key": "show-something-done-one-must",
 "parts": {
 "b1": "just-showing-possibility-costs-risks",
 "b2": "there-chance-almost-anything-could"
@@ -11075,7 +11075,7 @@
 "56079.33": {
 "dropped": "\"(Background:\" and the closing parenthesis (a label in front of the explanation; the sentences after it are carried as reasons)",
 "filed": "2026-12-24",
-"key": "united-states-use-nonpartisan-primaries",
+"key": "united-states-use-nonpartisan-primaries-2",
 "note": "Split the first editor's third reason in two and reworded the second. The author wrote \"The general removes the bottom candidates.\" and \"Washington and California remove all but two for the general election\" as two sentences; the second is an example that is a claim by itself and can be true or false apart from the first, so it has its own sentence and names what the two states remove candidates from. The first editor's \"the general election removes the bottom candidates\" made the election the thing that removes them; the author's next sentence says candidates are removed for the general election, so the reason says that. The second reason now keeps his \"all voters get a voice\". For whoever files it: this text is word for word the thesis of the author's own debate on nonpartisan primaries (56087), and the four reasons here are worded as that debate's second reader worded them, so the two filings can share pages.",
 "parts": {
 "b1": "nonpartisan-primaries-allow-all-candidates",
@@ -11160,7 +11160,7 @@
 "filed": "2026-12-25",
 "key": "emotion-more-important-than-reason",
 "parts": {
-"s1": "our-current-partisan-way-making-2"
+"s1": "our-current-partisan-way-making"
 },
 "second_reader": true,
 "under": "56081.306",
@@ -11380,7 +11380,7 @@
 "filed": "2026-12-25",
 "key": "scientific-method-cannot-provide-our",
 "parts": {
-"s1": "our-current-partisan-way-making-2"
+"s1": "our-current-partisan-way-making"
 },
 "second_reader": true,
 "under": "56081.306",
@@ -12893,9 +12893,9 @@
 },
 "56081.515": {
 "filed": "2026-12-25",
-"key": "england-s-study-effectiveness-bombing",
+"key": "england-s-world-war-2",
 "parts": {
-"s1": "contrary-england-s-study-bombing"
+"s1": "churchill-s-friend-contrary-england"
 },
 "second_reader": true,
 "under": "56081.511",
@@ -13004,8 +13004,8 @@
 "key": "how-obvious-seems-you-we",
 "note": "",
 "parts": {
-"b1": "countless-people-who-disagree-you",
-"b2": "millions-americans-have-convinced-themselves-2",
+"b1": "no-matter-how-obvious-you",
+"b2": "millions-americans-have-convinced-themselves",
 "s1": "when-people-who-disagree-about"
 },
 "second_reader": true,
@@ -13076,7 +13076,7 @@
 "56081.552": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "fully-trusting-your-own-beliefs-2",
+"key": "fully-trusting-your-own-beliefs",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -13816,7 +13816,7 @@
 "56081.723": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "zen-art-motorcycle-maintenance-proves",
+"key": "book-zen-art-motorcycle-maintenance-2",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -14228,7 +14228,7 @@
 "parts": {
 "b1": "if-we-have-debate-we",
 "b2": "quality-argument-requires-knowledge-pragmatism",
-"b3": "book-zen-art-motorcycle-maintenance-3"
+"b3": "book-zen-art-motorcycle-maintenance"
 },
 "second_reader": true,
 "under": "56081.810",
@@ -14623,7 +14623,7 @@
 "key": "we-start-cost-benefit-risk",
 "note": "Core and first reason unchanged. In the second reason, put back the author's \"the strength of reasons that they are more or less likely\" where the first editor wrote \"the strength of the reasons that it is more or less likely\": after \"A cost/benefit/risk political party would\", \"it\" could be read as the party, and the author's \"they\" plainly means the costs, benefits and risks. Only his typo \"ore\" is corrected. \"We\" stays in the core because the debate does not make plain who is meant.",
 "parts": {
-"b1": "starting-cost-benefit-risk-political",
+"b1": "cost-benefit-risk-political-party",
 "b2": "after-designing-forum-promotes-reason"
 },
 "second_reader": true,
@@ -16646,7 +16646,7 @@
 "57465.306": {
 "dropped": "\"LOCATION:\" (a headline in front of the claim)",
 "filed": "2026-12-25",
-"key": "there-room-1-billion-americans",
+"key": "america-has-room-1-billion",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -19793,7 +19793,7 @@
 "57465.969": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "if-political-negotiations-indicate-americans",
+"key": "if-political-negotiations-show-americans",
 "note": "In the reason, \"it could still grow\" now says the population grows, and the salary test keeps the author's \"national or local\".",
 "parts": {
 "b1": "if-usa-allowed-immigration-only"
@@ -20721,7 +20721,7 @@
 "57548.20": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "majority-who-live-single-family",
+"key": "majority-usa-who-live-single",
 "note": "",
 "parts": {
 "b1": "67-dwelling-units-usa-single",
@@ -21249,7 +21249,7 @@
 "57672.190": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "daniel-patrick-moynihan-aptly-said",
+"key": "daniel-patrick-moynihan-said-central",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -21259,7 +21259,7 @@
 "57672.192": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "our-need-judges-scientists-who",
+"key": "we-need-judges-scientists-balance",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -21302,7 +21302,7 @@
 "57672.28": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "liberals-conservatives-both-have-essential",
+"key": "liberals-conservatives-both-hold-essential",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -21429,7 +21429,7 @@
 "57672.9": {
 "dropped": "",
 "filed": "2026-12-24",
-"key": "no-concept-valid-unless-you",
+"key": "concept-only-valid-if-can",
 "note": "",
 "parts": {},
 "second_reader": true,
@@ -22611,7 +22611,7 @@
 "key": "russia-s-overwhelming-nuclear-deterrent",
 "note": "",
 "parts": {
-"b1": "russia-boasts-arsenal-6-257",
+"b1": "russia-has-6-257-nuclear",
 "b2": "idea-physically-invading-nuclear-superpower"
 },
 "second_reader": true,
@@ -25233,7 +25233,7 @@
 "key": "japan-s-practice-setting-housing",
 "note": "",
 "parts": {
-"b1": "because-japan-sets-housing-regulations-2"
+"b1": "because-japan-sets-housing-regulations"
 },
 "second_reader": true,
 "verdict": "rewrite",
@@ -25335,7 +25335,7 @@
 "key": "bay-area-added-64-000",
 "note": "Split: the figures (which the linked source backs) and the claim that they made rents soar are two claims a reader can judge apart, so the consequence is a sibling.",
 "parts": {
-"s1": "adding-many-more-new-jobs"
+"s1": "rents-soared-across-bay-area"
 },
 "second_reader": true,
 "verdict": "rewrite",
@@ -30218,10 +30218,10 @@
 "9216.27": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "we-need-clearly-differentiate-analysis",
+"key": "people-debating-kialo-need-clearly",
 "note": "Reworded the because sentence: \"a conclusion if it were true separately from debating\" could be read as the conclusion being true. The point is the same.",
 "parts": {
-"b1": "judging-whether-argument-back-up"
+"b1": "separating-question-whether-argument-support"
 },
 "second_reader": true,
 "verdict": "rewrite",
@@ -30499,7 +30499,7 @@
 "9216.296": {
 "dropped": "",
 "filed": "2026-12-25",
-"key": "we-can-create-structures-make",
+"key": "structures-can-created-make-people",
 "note": "In the because sentence, \"supports them\" came right after \"the other side\" and read as supporting the other side; it now says \"their own side\", which is what the author meant.",
 "parts": {
 "b1": "people-will-embrace-algorithm-judges-2"
@@ -30573,7 +30573,7 @@
 "note": "",
 "parts": {
 "b1": "structures-can-created-make-people",
-"b2": "people-will-embrace-algorithm-judges"
+"b2": "people-will-embrace-algorithm-judges-2"
 },
 "second_reader": true,
 "verdict": "rewrite",

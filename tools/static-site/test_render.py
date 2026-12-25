@@ -1169,10 +1169,14 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         shown = RS.MARKET.shown
         for p in bs + rs:
             self.assertGreater(shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
-            self.assertGreaterEqual(shown(self.c.truth(p)), 0.5)
+            self.assertGreater(shown(self.c.truth(p)), 0.5, f'{self.c.standalone(p)!r} is called strong with nothing cited beneath it')
+        bare = cited = 0
         for p in self.c.specs:
-            if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0 and f2(self.c.truth(p)) == '0.50':
-                self.assertTrue(RS.ahead(self.c, p), f'{self.c.standalone(p)!r} shows a Score above zero and a truth score of 0.50 and is held to be behind')
+            if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0:
+                t = float(f2(self.c.truth(p)))
+                self.assertEqual(RS.ahead(self.c, p), t > 0.5, f'{self.c.standalone(p)!r} shows a Score above zero and a truth score of {t:.2f}')
+                bare += t == 0.5; cited += t > 0.5
+        self.assertTrue(bare and cited, 'no claim sits on one side of the bar, so it is untested')
         # the top quarter by Score, and the bar is that Score and not a count: a reason tied with the last one in is in
         ahead = sorted((shown(RS.score_value(self.c, p)) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)), reverse=True)
         bar = ahead[min(len(ahead), max(3, len(ahead) // 4)) - 1]

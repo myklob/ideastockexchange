@@ -3762,11 +3762,13 @@ def short_beliefs(c):
 # Each bar is held at the two decimals a page shows, so a reader can check it against the page: a truth score that
 # reads 0.50 is at 0.50, and one belief with a Score of +2.25 was once left off a list because its truth score was
 # 0.497 behind the 0.50 its page showed.
+# Strong takes a source. A truth score that shows 0.50 is what every claim reads until something cited stands beneath it,
+# however many bare reasons are listed, and while 0.50 was enough, 3 bare reasons put "We need liberals." first.
 def ahead(c, pid):
     """More is filed for a belief or claim than against it, by both numbers its page shows: a Score above zero and a
-    truth score of 0.50 or more."""
+    truth score above 0.50, which nothing reaches on uncited reasons alone."""
     v = score_value(c, pid)
-    return v is not None and MARKET.shown(v) > 0 and MARKET.shown(c.truth(pid)) >= 0.5
+    return v is not None and MARKET.shown(v) > 0 and MARKET.shown(c.truth(pid)) > 0.5
 
 def behind(c, pid):
     """More is filed against a belief or claim than for it: the Score its page leads with is below zero."""
@@ -3823,7 +3825,7 @@ def render_short(c, title):
         (EXPLAIN_BY['short'][0], esc(EXPLAIN_BY['short'][1]) + ' <a href="lists.html#short">How they are picked</a>.'),
         (EXPLAIN_BY['shortreasons'][0], esc(EXPLAIN_BY['shortreasons'][1]) + ' <a href="lists.html#shortreasons">How they are picked</a>.'),
         ('The order, and the bar', 'Each list is ordered by how few words the claim takes. Only a claim with more filed for it than against it, '
-                                   'and in the top quarter for strength, is on it at all.'),
+                                   'with a source somewhere beneath it and in the top quarter for strength, is on it at all.'),
         ('Score', 'Everything filed for a claim less everything filed against it, as its own page counts it. One more good reason '
                   'against a claim lowers its Score, and a claim at zero or below leaves these lists. <a href="method.html#score">The rule</a>.')],
         heading='About these lists'))
@@ -3838,12 +3840,12 @@ EXPLAIN = [
      'method.html#formula'),
     ('short', 'Short and strong beliefs',
      'Beliefs you can read in one breath that are also among the best argued on the site.',
-     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score of 0.50 or more. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
+     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score above 0.50, which takes a source somewhere beneath it. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
      'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that hold up. It is also the quickest way in for a reader with five minutes.',
      None),
     ('shortreasons', 'Short and strong reasons',
      'Reasons you can read in one breath that hold up on their own pages.',
-     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score of 0.50 or more. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
+     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score above 0.50. A claim whose reasons cite nothing reads 0.50, so being here takes a source somewhere beneath it. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
      'Because a short reason that holds up is the one worth repeating, and a reason that is losing on its own page should never be offered as a strong one. Nobody decides by hand which reasons are weak. A reason is here only while its own page says it is ahead, so the way to take a bad reason off this list is to post a good reason against it.',
      'method.html#score'),
     ('argued', 'Most argued over',
@@ -4505,12 +4507,12 @@ def render_index(c, title):
 
     shorts = short_beliefs(c)
     add(shorts, lambda rows: card('Short and strong beliefs', 'Readable in one breath and among the best argued here. Fewest words first; only beliefs from '
-                  'the top quarter of the best-beliefs list, with more filed for them than against them, qualify.',
+                  'the top quarter of the best-beliefs list, with more filed for them than against them and a source beneath them, qualify.',
                   mini(c, rows, 'Words', lambda p: str(words(c, p)), 'short', what='Belief',
                        note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
                   see_all('short.html', len(shorts), 'short and strong beliefs'), 'short'))
     shortr = short_reasons(c)
-    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it. Fewest words first; only '
+    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it and a source beneath it. Fewest words first; only '
                       'reasons from the top quarter by Score qualify.',
                       mini(c, rows, 'Words', lambda p: str(words(c, p)), 'shortreasons', what='Reason',
                            note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),

@@ -538,7 +538,8 @@ arguments on the front of the page", and "The wording makes it sound like it is 
 many pages lean on a claim and left out whether the claim held up; its first entry had a Score of -0.25. So a claim whose
 Score is below zero is taken off every home page card (`argued_down()`, applied in `home_rows()`), whatever the card ranks
 by, and the two short cards are named for strength and held to it: a belief or reason is listed there only while its Score
-is above zero and its truth score is not below 0.50 (`ahead()`), and Short and strong reasons takes the top quarter of
+is above zero and its truth score is above 0.50 (`ahead()`; 0.50 is what a claim reads while nothing cited stands beneath it,
+and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short and strong reasons takes the top quarter of
 those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the

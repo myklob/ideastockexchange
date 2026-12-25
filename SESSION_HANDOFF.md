@@ -31,6 +31,12 @@ whether his replies to other people's arguments should come in too, said "Bring 
 - Twice the owner had made one point in two places and it was split two ways (A because B, then B because A), which is a
   circular argument. The filer now leaves out the second listing of a reason it split off, says so, and files the rest;
   a claim of its own that closes a circle still stops the filing.
+- He had made many points in more than one debate, and near-identical sentences became separate pages. Before anything
+  was published, a reader judged all 630 look-alike pairs and a second reader tried to break each match; 59 pairs are now
+  one page listed in both places. The near-duplicate list was two pairs over the length its test allows, and that is why.
+- His debates hold thousands of short claims with nothing cited beneath them, and the home page's Short and strong reasons
+  would have led with "We need liberals." A card that says strong now takes a truth score above 0.50, which no claim
+  reaches on uncited reasons.
 - What the import made slow or long, fixed for every page of that kind: a contributor's page is cut into lists like any
   other list (the owner's had reached 1,108 lines), and the test that compares every pair of claims works from what two
   claims share instead of asking about each pair by turns (100 seconds instead of 17 minutes, held to the plain loop on a
