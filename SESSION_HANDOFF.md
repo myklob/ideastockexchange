@@ -11,7 +11,7 @@ why, with every existing score left as it is, and asked that the pull request wa
 - `docs/PERSONAL_CONCLUSIONS.md` holds the audit, the plan, the data, every formula and the limits. `personal.py` writes the
   files, `personal.js` does the arithmetic and draws `mine.html`, `test_personal.py` runs that script under node.
 - Four linkage pages run from the belief about the cause of warming to four conclusions, as the worked example.
-- No score moved on any of the 15,365 pages `master` held when it was merged.
+- No score moved on any of the 15,389 pages `master` held when it was merged.
 - Learned: a linkage page takes its key and direction from `intake.factor_page` (x the listed claim, y the page listing it);
   the full suite takes about 23 minutes here, nearly all of it one test in `test_similarity.py`.
 - On the task list: arguing more connections between beliefs, and arguing what each value means.

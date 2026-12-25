@@ -38,11 +38,10 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, HERE)
 import ise_tables as IT
 import intake as K
 import standalone as STANDALONE
-import batches as B
+from atomic import batches as B
 
 LISTS = ('because', 'siblings', 'findings')
 SOURCE = ('url',)
