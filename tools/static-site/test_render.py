@@ -1287,16 +1287,16 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             self.assertEqual(victim in now, stays, f'a belief argued to a belief score of {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
         self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
 
-    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_below_half(self):
-        """Strong is both numbers a page shows: a Score above zero and a truth score of 0.50 or more. No page that
-        reaches either list today has a truth score under 0.50, so with the truth half of the bar taken out every test
-        that only read the lists still passed. One listed belief and one listed reason are held under it here."""
+    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
+        """Strong is both numbers a page shows: a Score above zero and a truth score above 0.50, the number a claim
+        reads while nothing cited stands beneath it. A test that only read the lists could pass with the truth half of
+        the bar taken out, so one listed belief and one listed reason are held at it here."""
         import render_site as RS
         c = self.c
         bs, rs = RS.short_beliefs(c), RS.short_reasons(c)
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         held, real = {bs[0], rs[0]}, c.truth
-        for value, stays in ((0.494, False), (0.496, True)):
+        for value, stays in ((0.494, False), (0.5, False), (0.504, False), (0.506, True)):
             c.truth = lambda pid, value=value: value if pid in held else real(pid)
             try: nb, nr = RS.short_beliefs(c), RS.short_reasons(c)
             finally: del c.truth
@@ -2528,7 +2528,7 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         cls.parent = TestTheRenderedSite
         if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
         cls.corpus = cls.parent.c
-        cls.pages = dict(cls.parent.html)
+        cls.pages, cls.keys = dict(cls.parent.html), set(cls.corpus.key.values())
         del cls.pages['method.html']
         for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors', 'reading'):
@@ -2548,6 +2548,11 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         h = re.sub(r'(title|aria-label)="[^"]*"', ' ', h)
         return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
 
+    def _in_a_key(self, t, start, end):
+        """A page's key is made from its claim's words, and its address and its line under How to cite show it."""
+        while start and re.match('[a-z0-9-]', t[start - 1]): start -= 1
+        return re.match('[a-z0-9-]*', t[start:]).group().strip('-') in self.keys
+
     def test_no_page_but_the_method_page_uses_engine_words(self):
         bad = []
         # A work's title is its author's words, not the site's, and keeps its name wherever it is cited, even
@@ -2558,7 +2563,8 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
             t = self._visible(h).lower()
             for phrase in exempt: t = t.replace(phrase, ' ')
             for w in self.BANNED:
-                i = next((m.start() for m in re.finditer(w, t) if not in_filed_words(t, m.start(), m.end(), filed[w])), -1)
+                i = next((m.start() for m in re.finditer(w, t) if not in_filed_words(t, m.start(), m.end(), filed[w])
+                          and not self._in_a_key(t, m.start(), m.end())), -1)
                 if i >= 0:
                     name = key if isinstance(key, str) else self.corpus.key[key]
                     bad.append(f'{name}: {w!r} in "{t[max(0, i - 40):i + 40]}"')
@@ -5553,7 +5559,8 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
             self.assertRegex(line, r'^ ?Logical validity [\d.]+ ?, the argument-based score · verification [\d.]+ ?, the test-based score',
                              f'{self.c.key[pid]}: the readout words the two parts some other way')
             self.assertNotIn('alone', line, f'{self.c.key[pid]}: the readout defines a part as the score on half the page alone')
-        self.assertGreater(seen, len(self.claims) // 2, 'hardly any page gave the two parts, so the wording was barely checked')
+        # a page with nothing filed on it has no two parts to give, so this is a floor and not a share of every page
+        self.assertGreater(seen, 2000, 'hardly any page gave the two parts, so the wording was barely checked')
 
 
 class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
