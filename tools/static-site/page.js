@@ -1,0 +1,53 @@
+/* What every page of the site shares, read once and kept by the browser: the column headings a phone shows beside
+   each cell, and the hover texts that are word for word the same wherever they appear. A page names a text by a short
+   code (data-t) and the text is here once, because thousands of copies of the same sentences were a tenth of the
+   site's size. render_site.page_js fills in TIPS from the same constants the guide page is written from. With scripts
+   off the numbers and their names are all on the page and only the hover texts are missing; reading.html has them. */
+(function () {
+  'use strict';
+  var TIPS = {/*TIPS*/};
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* a phone lays a table out one cell to a line, each with its column's heading in front (ise.css reads data-l) */
+  function label(table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+      Array.prototype.forEach.call(row.children, function (cell, i) {
+        if (heads[i] && !cell.hasAttribute('data-l') && !/(^| )(t|rk|empty)( |$)/.test(cell.className)) cell.setAttribute('data-l', heads[i]);
+      });
+    });
+  }
+
+  /* the text behind a code. A number with a code is a starting value nobody has argued, and a screen reader is told so
+     after the number, as a pointer is told on hover. */
+  function tip(node) {
+    var text = TIPS[node.getAttribute('data-t')];
+    if (!text) return;
+    node.title = text;
+    if (/(^| )n( |$)/.test(node.className)) node.setAttribute('aria-label', node.textContent + '. ' + text);
+  }
+
+  /* a number that opens the page arguing it, read out with what it measures in front: the word before it on its line or
+     in its cell, or its column's heading */
+  function named(a) {
+    var line = a.closest('.f'), before = a.previousElementSibling, cell = a.closest('td');
+    var word = line ? line.querySelector('.w') : before && before.className === 'lab' ? before : null;
+    word = word ? word.textContent : (cell && cell.getAttribute('data-l')) || '';
+    if (word) a.setAttribute('aria-label', word + ' ' + (a.getAttribute('aria-label') || a.textContent));
+  }
+
+  /* how a line of the Scoring Engine is worked out, on the name of the line */
+  function how(cell) {
+    var text = (TIPS.engine || {})[cell.textContent];
+    if (text) cell.title = text;
+  }
+
+  each('table', label);
+  each('[data-t]', tip);
+  each('a.n', named);
+  each('table.engine td.t', how);
+  each('a.vote', function (a) {
+    a.title += (/(^| )down( |$)/.test(a.className) && a.parentNode.className.indexOf('rel') >= 0 ? ' ' + TIPS.weak : '') + ' ' + TIPS.vote;
+  });
+})();

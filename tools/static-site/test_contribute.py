@@ -244,7 +244,8 @@ class TestTheScoringPort(unittest.TestCase):
 OPENER = r"""
 var shown = [], scrolled = [];
 function form(id, attrs) {
-  return {id: id, showPopover: function () { shown.push(id); }, hasAttribute: function (a) { return attrs.indexOf(a) >= 0; }};
+  return {id: id, showPopover: function () { shown.push(id); }, hasAttribute: function (a) { return attrs.indexOf(a) >= 0; },
+    getAttribute: function () { return null; }};
 }
 var forms = {'add-argument-agree': form('add-argument-agree', ['popover', 'data-wired']),
              'add-evidence': form('add-evidence', ['popover']), 'add-old': form('add-old', ['data-wired'])};
@@ -310,6 +311,7 @@ P.getAttribute = function (k) { return this.attrs.hasOwnProperty(k) ? this.attrs
 P.hasAttribute = function (k) { return this.attrs.hasOwnProperty(k); };
 P.setAttribute = function (k, v) { if (!this.attrs.hasOwnProperty(k)) this.order.push(k); this.attrs[k] = String(v); };
 P.appendChild = function (n) { return this.insertBefore(n, null); };
+P.removeChild = function (n) { this.childNodes.splice(this.childNodes.indexOf(n), 1); n.parentNode = null; return n; };
 P.insertBefore = function (n, ref) {
   if (n.parentNode) n.parentNode.childNodes.splice(n.parentNode.childNodes.indexOf(n), 1);
   n.parentNode = this;
@@ -324,7 +326,7 @@ P.cloneNode = function () {
 };
 P.walk = function (fn) { this.childNodes.forEach(function (n) { if (n.tagName) { fn(n); n.walk(fn); } }); };
 function simple(sel) {
-  var m = /^([a-z]*)((?:\.[\w-]+|\[[^\]]+\]|:not\(\.[\w-]+\))*)$/.exec(sel.trim());
+  var m = /^([a-z][a-z0-9]*|)((?:\.[\w-]+|\[[^\]]+\]|:not\(\.[\w-]+\))*)$/.exec(sel.trim());
   if (!m) throw new Error('a selector this page cannot read: ' + sel);
   return {tag: m[1], rest: m[2].match(/\.[\w-]+|\[[^\]]+\]|:not\(\.[\w-]+\)/g) || []};
 }
@@ -336,9 +338,9 @@ P.matches = function (list) {
     return (!s.tag || s.tag === self.tagName) && s.rest.every(function (r) {
       if (r.charAt(0) === '.') return cls.indexOf(r.slice(1)) >= 0;
       if (r.charAt(0) === ':') return cls.indexOf(r.slice(6, -1)) < 0;
-      var a = /^\[([\w-]+)(?:([\^$]?=)"?([^"\]]*)"?)?\]$/.exec(r), v = self.getAttribute(a[1]);
+      var a = /^\[([\w-]+)(?:([\^$*]?=)"?([^"\]]*)"?)?\]$/.exec(r), v = self.getAttribute(a[1]);
       if (v === null) return false;
-      return !a[2] || (a[2] === '=' ? v === a[3] : a[2] === '^=' ? v.indexOf(a[3]) === 0 : v.slice(-a[3].length) === a[3]);
+      return !a[2] || (a[2] === '=' ? v === a[3] : a[2] === '^=' ? v.indexOf(a[3]) === 0 : a[2] === '*=' ? v.indexOf(a[3]) >= 0 : v.slice(-a[3].length) === a[3]);
     });
   });
 };
@@ -358,6 +360,9 @@ P.hidePopover = function () { this.open = false; };
 P.scrollIntoView = function () { scrolled.push(this.id); };
 P.focus = function () {};
 function prop(name, get, set) { Object.defineProperty(P, name, {get: get || undefined, set: set || undefined}); }
+prop('nodeType', function () { return this.tagName ? 1 : 3; });
+prop('nodeValue', function () { return this.text; });
+prop('className', function () { return this.attrs['class'] || ''; });
 prop('id', function () { return this.attrs.id || ''; }, function (v) { this.setAttribute('id', v); });
 prop('name', function () { return this.attrs.name || ''; });
 prop('form', function () { return this.closest('form'); });
@@ -411,7 +416,7 @@ global.window = {open: function (url) { opened.push(url); }, location: {hash: ''
   addEventListener: function (type, fn) { global.window.handlers[type] = fn; }, setTimeout: function (fn) { later.push(fn); }};
 /* the script afresh on an empty page: nothing fetched, nothing built, nobody listening */
 function load() {
-  body.childNodes = []; body.handlers = {}; asked.length = 0; later.length = 0; shown.length = 0; scrolled.length = 0;
+  body.childNodes = []; body.innerHTML = job.foot || ''; body.handlers = {}; asked.length = 0; later.length = 0; shown.length = 0; scrolled.length = 0;
   delete require.cache[require.resolve(process.argv[2])];
   return require(process.argv[2]);
 }
@@ -477,7 +482,7 @@ flow.unknown = C.openForm('add-nothing');
   C.wire();
   later.forEach(function (fn) { fn(); });
   if (how === 'refused') arrive(asked[0], 404, 'Not found');
-  r.asked = asked.length; r.click = a.fire('click').prevented; r.open = C.openForm(a.id); r.forms = body.querySelectorAll('form').length;
+  r.asked = asked.length; r.click = a.fire('click').prevented; r.open = C.openForm(a.id); r.forms = body.querySelectorAll('form.add').length;
 });
 process.stdout.write(JSON.stringify(out));
 """
@@ -512,14 +517,14 @@ class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
             cls.cases.append({'section': s, 'side': side, 'page': cls.PAGE_KEY, 'label': label, 'whole': whole, 'worded': bool(o),
                               'link': RS.add_form('../', s, side, cls.PAGE_KEY, first=first, override=o)})
         other = next(i for i, c in enumerate(cls.cases) if c['side'] == 'disagree')
-        cls.out = run_node({'script': '../contribute.js', 'forms': RS.forms_fragment(), 'repo': REPO, 'cases': cls.cases, 'other': other}, BUILDER)
+        cls.out = run_node({'script': '../contribute.js', 'foot': RS.github_forms(cls.PAGE_KEY), 'forms': RS.forms_fragment(), 'repo': REPO, 'cases': cls.cases, 'other': other}, BUILDER)
 
     def test_every_built_form_is_the_form_the_page_used_to_carry(self):
         self.assertGreater(len(self.cases), 2 * (len(self.RS.FORMS) - 1))
         self.assertEqual(len(self.out['cases']), len(self.cases))
         for c, r in zip(self.cases, self.out['cases']):
             what = f'{c["section"]} {c["side"]} "{c["label"]}"'
-            self.assertTrue(c['link'].startswith('<a class="addlink" id="'), f'{what}: the page would carry the form and not a link')
+            self.assertTrue(c['link'].startswith(f'<button class="addlink" form="{self.RS.ADD_FORM[c["side"]]}" id="'), f'{what}: the page would carry the form and not a link')
             self.assertEqual(r['built'], r['whole'], f'{what}: the form built for the link is not the form the page carried')
             self.assertIn(f'<label for="{r["id"]}-text">{html.escape(c["label"], quote=False)}</label>', r['built'], f"{what}: the form is not headed by its link's words")
             self.assertIn('data-index="../data/claims_index.json"', r['built'], f'{what}: the duplicate check would look for the claims in the wrong place')
@@ -553,8 +558,9 @@ class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
             self.assertEqual(q['side'], [r['side']], what)
             for name, typed in r['fields'].items():
                 if name not in ('title', 'side'): self.assertEqual(q[name], [typed], f'{what}: {name} did not reach the issue')
-            # with scripts off the link's own address opens the same issue form for the same page and table
-            link = parse_qs(urlsplit(html.unescape(re.search(r'href="([^"]+)"', c['link']).group(1))).query)
+            # with scripts off the link goes, as a button of its small form, to the same issue form for the same page and table
+            foot = re.search(r'<form id="%s"[^>]*>(.*?)</form>' % self.RS.ADD_FORM[c['side']], self.RS.github_forms(self.PAGE_KEY)).group(1)
+            link = {n: [html.unescape(v)] for n, v in re.findall(r'\bname="(\w+)" value="([^"]*)"', foot + c['link'])}
             self.assertEqual(link, {'template': q['template'], 'page': q['page'], 'section': q['section'], 'side': [c['side']]}, what)
             sides.add((c['side'], r['side']))
         self.assertIn(('agree', 'disagree'), sides, 'no form had its side switched before it was sent, so the switch was not checked')
@@ -622,6 +628,74 @@ class TestTheIssueFormsLoad(unittest.TestCase):
         self.assertGreater(checked, 50, 'the forms were not read')
 
 
+TITLER = PAGE + r"""
+global.document.location = global.window.location; global.window.location.pathname = '/beliefs/p/' + job.key + '.html';
+var C = load(), out = [];
+body.innerHTML = job.markup; C.wire();
+body.querySelectorAll('a[href^="https://github.com"]').forEach(function (a) {
+  var before = a.getAttribute('href');
+  a.fire('pointerdown'); a.fire('click');
+  out.push({words: a.textContent, before: before, after: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel')});
+});
+/* the page opened again: the link beside a vote this browser kept has the thumb's plain address until it is used */
+body.innerHTML = job.markup; C.wire();
+var notes = body.querySelectorAll('.mine').map(function (note) { var a = note.querySelector('a'), before = a.getAttribute('href'); a.fire('pointerdown'); return {before: before, after: a.getAttribute('href')}; });
+process.stdout.write(JSON.stringify({links: out, notes: notes}));
+"""
+
+
+class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
+    """The claim in words was written out again inside the address of every thumb, share and bet on a page. A page's own
+    links now hold the fields intake reads, and the script writes the title, the same one the build writes on a list,
+    from the heading and the row the link stands in. Run on the build's own markup for a heading, a row and a line."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
+        import render_site as RS
+        cls.RS = RS
+        cls.here, cls.row = 'Cities should plant more “street” trees & hedges.', 'Trees cool the streets beneath them.'
+        link = lambda url, words: f'<a href="{html.escape(url)}" rel="nofollow">{html.escape(words)}</a>'
+        thumbs = lambda key, on=None: '<span class="votes">' + ''.join(RS.thumb(RS.vote_url(key, v, on), v, v, 'tip', 0) for v in ('agree', 'disagree')) + '</span>'
+        stakes = ''.join(link(RS.NEW_ISSUE + '?' + RS._q(RS.stake_query('home', k, s)), f'{k} {s}')
+                         for k in ('invest', 'sell', 'bet', 'score') for s in ('agree', 'disagree'))
+        cls.markup = (f'<h1>{html.escape(cls.here)} <button>Score <b>+1.00</b></button> {thumbs("home")}</h1>'
+                      f'<table><tbody><tr><td class="t"><a href="reason.html">{html.escape(cls.row)}</a><a class="n" href="reason.html">0.50</a>'
+                      f'<div class="acts">{thumbs("reason")}{thumbs("reason", "home")}{thumbs("elsewhere")}</div></td></tr></tbody></table><p>{stakes}'
+                      + RS.github_link([('template', 'war.yml'), ('page', 'home')], 'Start a war of ideas')
+                      + RS.github_link([('template', 'market.yml'), ('page', 'home')], 'Link a market that asks this')
+                      + RS.github_link([('template', 'outline.yml')], 'outline form')
+                      + RS.github_link([('template', 'contribute.yml'), ('page', 'home'), ('section', 'argument'), ('side', 'disagree')], 'The finding is out of date')
+                      + link(RS.vote_url('home', 'agree', text='A title of its own'), 'titled') + '</p>')
+        got = run_node({'script': '../contribute.js', 'markup': cls.markup, 'key': 'home'}, TITLER)
+        cls.out, cls.notes = got['links'], got['notes']
+
+    def test_each_link_gets_the_title_the_build_would_write(self):
+        RS, here, row = self.RS, self.here, self.row
+        want = [RS.vote_title('home', v, None, here) for v in ('agree', 'disagree')]
+        want += [RS.vote_title('reason', v, None, row) for v in ('agree', 'disagree')]
+        want += [RS.vote_title('reason', v, 'home', row, here) for v in ('agree', 'disagree')]
+        want += [RS.vote_title('elsewhere', v, None, None) for v in ('agree', 'disagree')]   # nothing beside it says the claim, so its key does
+        want += [dict(RS.stake_query('home', k, s, here))['title'] for k in ('invest', 'sell', 'bet', 'score') for s in ('agree', 'disagree')]
+        want += [parse_qs(urlsplit(RS.war_url('home', here)).query)['title'][0], f'Link a market: {here}', 'Reason Outline: home', 'The finding is out of date: ',
+                 RS.vote_title('home', 'agree', None, 'A title of its own')]
+        got = [parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.out]
+        self.assertEqual(got, want)
+
+    def test_the_link_that_has_a_kept_vote_counted_gets_its_title_too(self):
+        RS, here, row = self.RS, self.here, self.row
+        want = [RS.vote_title('home', 'disagree', None, here), RS.vote_title('reason', 'disagree', None, row),
+                RS.vote_title('reason', 'disagree', 'home', row, here), RS.vote_title('elsewhere', 'disagree', None, None)]
+        self.assertEqual([parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.notes], want)
+        for x in self.notes: self.assertNotIn('title=', x['before'])
+
+    def test_nothing_else_about_the_link_changes_and_it_opens_in_a_new_tab(self):
+        self.assertGreater(len(self.out), 20)
+        for x in self.out:
+            self.assertTrue(x['after'].startswith(x['before']), x); self.assertEqual(x['after'].count('title='), 1, 'a second use added a second title')
+            self.assertEqual((x['target'], x['rel']), ('_blank', 'nofollow noopener'), x)
+
+
 class TestItIsPlainScript(unittest.TestCase):
 
     def test_no_em_dashes_and_no_es6_syntax(self):
@@ -629,7 +703,7 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 640)
+        self.assertLessEqual(src.count('\n'), 720)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')
