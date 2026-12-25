@@ -1369,10 +1369,10 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         # the entry the card's heading links says how the card ranks and what it leaves out
         how = RS.EXPLAIN_BY['works'][2]
         self.assertIn('It never ranks by Most accurate', how)
-        self.assertIn('the card leaves out a work that the arguments on its own page have moved below 0.50 on that yardstick', how)
+        self.assertIn('The card leaves out a work that the arguments on its own page have moved below 0.50', how)
         self.assertIn('the full list keeps every work', how)
         if key: self.assertIn(f'href="lists.html#works-{key}"', card(self.h))
-        for p in on: self.assertTrue(RS.stands_as_best(c, p, key), f'{c.standalone(p)!r} is under a title that says best and its own page argues it down')
+        for p in on: self.assertTrue(RS.stands_as_best(c, p), f'{c.standalone(p)!r} is under a title that says best and its own page argues it down')
         # which side of a belief a work is filed on, and how that belief reads, moves nothing on the card
         real_acc = RS.work_accuracy
         RS.work_accuracy = lambda c, mp: -0.9 if mp == on[0] else 0.9
@@ -1380,23 +1380,25 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         finally: RS.work_accuracy = real_acc
         self.assertEqual(still, key, 'the card took Most accurate for its yardstick once it told works apart')
         self.assertEqual(listed(h), on, 'a work left the card, or moved on it, for the side of a belief it is filed on')
-        # the bar follows the yardstick: below where every work starts, at the two decimals a page shows, and never for a count
+        # the bar is every yardstick argued on the work's own page: below where every work starts under any of them, at
+        # the two decimals a page shows, and never for how few beliefs cite it
         real_val = RS.work_value
         for k in RS.OF_THE_WORK:
             for value, stays in ((0.494, k not in RS.WORK_START), (0.496, True), (0.2, k not in RS.WORK_START)):
-                RS.work_value = lambda c, mp, kk, value=value: value if mp == on[0] else real_val(c, mp, kk)
-                try: got = RS.stands_as_best(c, on[0], k)
+                RS.work_value = lambda c, mp, kk, k=k, value=value: value if (mp == on[0] and kk == k) else real_val(c, mp, kk)
+                try: got = RS.stands_as_best(c, on[0])
                 finally: RS.work_value = real_val
                 self.assertEqual(got, stays, f'{k}: a work that reads {value} {"may not" if stays else "may"} stand on the card')
         self.assertEqual(set(RS.WORK_START), {'important', 'made'}, 'a yardstick argued on a work\'s own page has no bar, or one that is not has')
-        self.assertTrue(RS.stands_as_best(c, on[0], None), 'a list by title held a work back')
-        # and on the page as built, under each yardstick that has a bar: the first work listed is held to be argued down
+        # and on the page as built, whatever the card ranks by, a count and a list by title included: the line under
+        # its title says a work counts as best until an argument on its own page shows otherwise. The first work
+        # listed is held to be argued down
         real_measure = RS.home_measure
-        for k in RS.WORK_START:
-            RS.home_measure = lambda c, works, k=k: k
+        for k, by in [(k, by) for k in RS.WORK_START for by in RS.OF_THE_WORK + (None,)]:
+            RS.home_measure = lambda c, works, by=by: by
             try:
                 first = listed(RS.render_index(c, 'Idea Stock Exchange'))
-                self.assertTrue(first, f'no work is listed under {k}')
+                self.assertTrue(first, f'no work is listed under {by}')
                 victim = first[0]
                 RS.work_value = lambda c, mp, kk, k=k, victim=victim: 0.494 if (mp == victim and kk == k) else real_val(c, mp, kk)
                 h = RS.render_index(c, 'Idea Stock Exchange')
@@ -1407,9 +1409,9 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             finally:
                 RS.home_measure = real_measure
                 RS.work_value = real_val
-            self.assertNotIn(victim, listed(h), f'under {k} the card that says best kept a work its own page argues down')
-            for w in first[1:]: self.assertIn(w, listed(h), f'under {k} a work that stands left the card with the one that does not')
-            self.assertEqual(lone, [], f'under {k} the card that says best lists works their own pages argue down')
+            self.assertNotIn(victim, listed(h), f'ranked by {by}, the card that says best kept a work its own page argues down under {k}')
+            for w in first[1:]: self.assertIn(w, listed(h), f'ranked by {by}, a work that stands left the card with the one that does not')
+            self.assertEqual(lone, [], f'ranked by {by}, the card that says best lists works their own pages argue down under {k}')
             self.assertIn(c.href(victim), {c.href(w) for _, _, ps in RS.works_by_kind(c) for w in ps}, 'the full list lost the work')
 
     def test_the_works_card_does_not_rank_by_a_yardstick_that_only_argues_works_down(self):
@@ -1449,14 +1451,46 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         key, shown, _ = RS.home_works(c, 3)
         self.assertTrue(shown, 'the works card lists nothing, so it is untested')
         heads = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, flags=re.S)]
-        if key is None:
+        if key is None or RS.share_first(c, shown, key):
             self.assertEqual(heads, ['Work'], 'the card numbers works that nothing separates')
             self.assertIn('listed by title', card)
-            self.assertEqual([c.standalone(p) for p in shown], sorted((c.standalone(p) for p in shown), key=str.lower))
         else:
             self.assertGreater(len(heads), 1)
             top = max(real_val(c, m, key) for m in works)
             self.assertLess(sum(1 for m in works if real_val(c, m, key) == top), len(works), f'under {key} every work the card can list shares first place')
+
+    def test_the_works_card_does_not_number_works_that_tie_above_a_work_it_does_not_show(self):
+        """The yardstick is chosen over every work the card can list, so a fourth work below three that tie chose one,
+        and the card numbered the three 1, 1, 1 under a line that said one of them stood above the rest. Works that
+        share first place are listed by title, with no number and a line that says they share it."""
+        import render_site as RS
+        c = self.c
+        four = sorted((p for p in c.specs if c.kind(p) == 'media'), key=lambda m: (c.standalone(m).lower(), m))[:4]
+        self.assertEqual(len(four), 4, 'fewer than four works are cited, so the tie is untested')
+        name = 'Best books, studies and reports'
+        by_href = {c.href(p): p for p in c.specs}
+        real_val, real_home, real_engaged = RS.work_value, c.engaged.home, RS.engaged
+        def card(key, held):
+            RS.work_value = lambda c, mp, k: (held[four.index(mp)] if k == key and mp in four else RS.WORK_START.get(k, 1))
+            c.engaged.home = lambda p: p in four if c.kind(p) == 'media' else real_home(p)
+            try: h = self.cards_of(RS.render_index(c, 'Idea Stock Exchange')).get(name, '')
+            finally: RS.work_value = real_val; del c.engaged.home
+            heads = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', h, flags=re.S)]
+            return h, heads, [by_href[x] for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*<a\b[^>]*href="p/([^"#]+)"', h) if x in by_href]
+        # the odd one out stands first by title, so a card that ranked wrongly could not list the right three by luck
+        for key, held, wname in (('cited', (1, 2, 2, 2), 'most cited here'), ('important', (0.5, 0.6, 0.6, 0.6), 'most influential'),
+                                 ('important', (0.5, 0.6103, 0.6102, 0.6101), 'most influential')):
+            h, heads, on = card(key, held)
+            self.assertEqual(heads, ['Work'], f'{key} at {held}: the card numbers works that share first place')
+            self.assertEqual(on, four[1:], f'{key} at {held}: the card does not list the works that share first place by title')
+            self.assertIn(f'these works share first place under {wname}', h)
+            self.assertNotIn('stands above the rest', h)
+        # and one work above the others is still numbered
+        for key, held in (('cited', (1, 2, 3, 2)), ('important', (0.5, 0.6, 0.7, 0.6))):
+            h, heads, on = card(key, held)
+            self.assertGreater(len(heads), 1, f'{key} at {held}: the card does not number works the yardstick separates')
+            self.assertEqual(on[0], four[2])
+            self.assertNotIn('share first place', h)
 
     def test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order(self):
         """The filter itself, and not the luck of an order. On the day the rule went in, the first three pages of every
@@ -1779,6 +1813,12 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             card = h[i:h.find('</section>', i)]
             if '<table' not in card: continue
             self.assertRegex(card, r'<h2><span>[^<]+</span><a class="wiki" href="lists\.html#', 'a ranking card does not link to what it means')
+            # a card that ranks has a column of numbers, and its heading is the link. One list may carry no number: the
+            # best works while nothing separates them, which says that it is in the order of their titles
+            if len(re.findall(r'<th\b', card)) == 1:
+                self.assertIn('<span>Best books, studies and reports</span>', card, 'a ranking card shows no number')
+                self.assertIn('so they are listed by title', card, 'a list with no number does not say what order it is in')
+                continue
             self.assertRegex(card, r'<th[^>]*><a href="lists\.html#', 'a ranking card\'s number column does not link to what it means')
 
     def test_no_count_is_printed_twice_in_the_directory(self):

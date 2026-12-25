@@ -3938,7 +3938,7 @@ EXPLAIN = [
      None),
     ('works', 'Best books, studies and reports',
      'Every book, study, report, article and film cited on a belief page, by kind, each kind ranked under every yardstick for best that can be worked out, with each work\'s numbers in a table by title.',
-     'A work counts as one of the best on its question until somebody shows otherwise; it moves down only when an argument on its own page moves it, and it is never removed. Best by what is a separate question, so there is no single ranking: each kind of work (books, studies, reports, articles, films) gets a short list under each yardstick that tells its works apart. A yardstick that every work of that kind scores the same on is named and not ranked, because a numbered order among ties would be made up. A yardstick nobody can measure yet (most entertaining, so far) is named and left empty. Works that tie share a rank. The home page card lists works of every kind together, and only works over the Engagement bar. It numbers them under one yardstick: the first of Most influential and Best made under which one of those works has been argued above 0.50, where every work starts, or Most cited here when those works are cited by different numbers of beliefs. While nothing separates them, the card lists them by title with no number. It never ranks by Most accurate, which reads the beliefs a work is filed under and shows a sound study below zero when it is filed against a belief that reads as true. Under Most influential or Best made, the card leaves out a work that the arguments on its own page have moved below 0.50 on that yardstick, where every work starts; the full list keeps every work.',
+     'A work counts as one of the best on its question until somebody shows otherwise; it moves down only when an argument on its own page moves it, and it is never removed. Best by what is a separate question, so there is no single ranking: each kind of work (books, studies, reports, articles, films) gets a short list under each yardstick that tells its works apart. A yardstick that every work of that kind scores the same on is named and not ranked, because a numbered order among ties would be made up. A yardstick nobody can measure yet (most entertaining, so far) is named and left empty. Works that tie share a rank. The home page card lists works of every kind together, and only works over the Engagement bar. It numbers them under one yardstick: the first of Most influential and Best made under which one of those works has been argued above 0.50, where every work starts, or Most cited here when those works are cited by different numbers of beliefs. While nothing separates the works it lists, the card lists them by title with no number. It never ranks by Most accurate, which reads the beliefs a work is filed under and shows a sound study below zero when it is filed against a belief that reads as true. The card leaves out a work that the arguments on its own page have moved below 0.50, where every work starts, under Most influential or Best made; the full list keeps every work.',
      'Because a work reaches people in a way an argument never does: one film teaches its ethics to more people than every analysis of those ethics put together. The most accurate work on a question, the most influential one and the most entertaining one are often three different works. A reader looking for the best thing to read should be able to see which is which, and argue about which should count.',
      None),
     ('works-accurate', 'Most accurate (a yardstick for best works)',
@@ -4586,14 +4586,17 @@ def render_index(c, title):
                       stake_table(c, named, TOP), see_all('interests.html', len(named), 'groups'), 'stake'))
     wkey, shown_works, works = home_works(c, TOP)
     best_until = 'Every work cited here counts as best until an argument on its own page shows otherwise. Best by what is a yardstick, and the yardstick is argued too; '
-    if wkey:
+    tied = bool(wkey) and share_first(c, shown_works, wkey)
+    if wkey and not tied:
         wname = MEASURE[wkey][1]
         which = ('how many beliefs cite each work, because none of these works has been argued above the rest on its own page yet' if wkey == 'cited' else
                  f'{esc(wname.lower())}, the first yardstick argued on a work&rsquo;s own page under which one of these works stands above the rest')
         wblurb = f'{best_until}here, {which}. The full page ranks each kind under every yardstick.'
         wbody = works_table(c, shown_works, wkey, note=lambda p: work_note(c, p))
     else:
-        wblurb = best_until + 'none of these works has been argued above the rest on its own page yet, so they are listed by title.'
+        wblurb = best_until + (f'these works share first place under {esc(MEASURE[wkey][1].lower())}, so they are listed by title.' if tied else
+                               'none of these works has been argued above the rest on its own page yet, so they are listed by title.')
+        if tied: shown_works = sorted(shown_works, key=lambda m: (c.standalone(m).lower(), m))
         wbody = (f'<table class="scored mini"><thead><tr><th>Work</th></tr></thead><tbody>'
                  + ''.join(f'<tr><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a><div class="src">{work_note(c, p)}</div></td></tr>' for p in shown_works)
                  + '</tbody></table>')
@@ -6931,13 +6934,18 @@ OF_THE_WORK = ('important', 'made', 'cited')
 # where a work nobody has argued about starts under a yardstick argued on its own page
 WORK_START = {'important': 0.5, 'made': 0.5}
 
-def stands_as_best(c, mp, key):
-    """Whether the home card, whose title says best, may list a work under the yardstick it ranks by: not while the
-    arguments on the work's own page have moved it below where every work starts, at the two decimals a page shows.
-    A count of the beliefs that cite a work holds none back, and neither does a list by title."""
-    if key not in WORK_START: return True
-    v = work_value(c, mp, key)
-    return v is None or MARKET.shown(v) >= WORK_START[key]
+def stands_as_best(c, mp):
+    """Whether the home card, whose title says best, may list a work: not while the arguments on the work's own page
+    have moved it below where every work starts, at the two decimals a page shows, under any yardstick argued there.
+    That holds whatever the card ranks by, a list by title included, because the line under the title says a work
+    counts as best until an argument on its own page shows otherwise. How few beliefs cite a work holds none back."""
+    return all(v is None or MARKET.shown(v) >= start for v, start in ((work_value(c, mp, k), s) for k, s in WORK_START.items()))
+
+def share_first(c, works, key):
+    """Whether the works a card would number all read the same under its yardstick, as printed. The yardstick is chosen
+    over every work the card can list, so it can put a fourth work below three that tie, and the card would then number
+    three works 1, 1, 1: an order of nothing."""
+    return len(works) > 1 and len({measure_cell(key, work_value(c, p, key)) for p in works}) == 1
 
 def home_measure(c, works):
     """The first yardstick of the work itself (OF_THE_WORK) that puts one of these works above the rest, for the home
@@ -6965,11 +6973,11 @@ def home_works(c, n):
     the engagement bar, so the yardstick is the first that puts one of those above the rest (home_measure). Chosen
     over every work cited, Most cited here told works apart and the card numbered three works that each showed one
     belief. With no such yardstick the works are listed by title and carry no number. The card says best, so a work
-    its yardstick shows argued down on its own page is left off (stands_as_best); media.html keeps it."""
+    argued down on its own page is left off whichever yardstick the card takes (stands_as_best); media.html keeps it."""
     works = [p for p in c.specs if c.kind(p) == 'media']
     key = home_measure(c, engaged(c, works))
     order = best_works(c, len(works), key)
-    return key, home_rows(c, order, n, lambda c, p: stands_as_best(c, p, key)), order
+    return key, home_rows(c, order, n, stands_as_best), order
 
 def render_media_index(c, title):
     """Every work cited anywhere, by kind, each kind ranked under every yardstick for best that the tables can
@@ -8541,8 +8549,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     gate, only the complete beliefs and the pages beneath them are written (the --complete-only build).
 
     With advertise, the advertising the owner's file names is added to the finished pages. Only the build that
-    publishes asks for it (the command line, below). Every test builds without it, so a sponsor's words are on no
-    page a test reads: the tests that hold the site's own wording would otherwise read an advertiser's sentence as
+    publishes asks for it (the command line, below). Every test but test_ads.py builds without it, so a sponsor's words are
+    on no page another test reads: the tests that hold the site's own wording would otherwise read an advertiser's sentence as
     the site's and stop a publish over a word no rule forbids an advertiser."""
     source, drafts = (PUBLISH.staged(entry) if gate else (entry, None))
     if drafts is not None and not any(not m for m in drafts.values()):

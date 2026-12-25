@@ -227,10 +227,34 @@ class TestTheFile(unittest.TestCase):
             self.assertIn('class="sp"', ADS.unit(cfg, 'index.html')); self.assertIn(ADS.SCRIPT, ADS.head(cfg))
         finally: shutil.rmtree(d)
 
+    def test_a_name_saved_in_an_older_letter_set_is_not_published_misspelled(self):
+        """An MS-DOS or Macintosh save is bytes that read as other letters, and "Café" would have stood on every page as
+        "Caf\u201a" or "Caf\u017d" with nothing said. The marks such a save leaves stop the build; a plain Windows save
+        with a dash, curly quotes and accents in it does not."""
+        line = 'kind,id,slot,text,link,by\nsponsor,,,{},https://example.org,{}\n'
+        for text, by, enc in (('Café night', 'Example Library', 'cp850'), ('Café night', 'Example Library', 'cp437'), ('Café night', 'Example Library', 'mac_roman'),
+                              ('Debate night', 'Bibliothèque', 'cp850'), ('Debate night', 'Müller', 'mac_roman'), ('Debate night', 'Los niños', 'cp850'),
+                              ('Soirée française', 'Example Library', 'cp850'), ('Debate night', 'François', 'cp437')):
+            d = tempfile.mkdtemp()
+            try:
+                path = os.path.join(d, 'ads.csv')
+                with open(path, 'wb') as fh: fh.write(line.format(text, by).encode(enc))
+                with self.assertRaisesRegex(ValueError, 'CSV UTF-8', msg=f'{text!r} by {by!r} in {enc}'): ADS.read(path)
+            finally: shutil.rmtree(d)
+        words, by = 'Café night \u2013 Thursdays, it\u2019s \u201cfree\u201d, 50¢', 'Bibliothèque Müller, niños, LE CŒUR, Example Library\u2020'
+        d = tempfile.mkdtemp()
+        try:
+            path = os.path.join(d, 'ads.csv')
+            with open(path, 'wb') as fh: fh.write(line.format(f'"{words}"', f'"{by}"').encode('cp1252'))
+            self.assertEqual([(s['text'], s['by']) for s in ADS.read(path)['sponsors']], [(words, by)])
+        finally: shutil.rmtree(d)
+
     def test_a_line_that_cannot_run_stops_the_build(self):
         bad = [['adsense', 'pub-1234567890123456', '', '', '', ''],          # not the id AdSense gives
                ['adsense', 'ca-pub-123', '', '', '', ''],
                ['adsense', CLIENT, 'slot-one', '', '', ''],
+               ['adsense', CLIENT, '123456789', '', '', ''],                  # a zero at the front, dropped by a spreadsheet
+               ['adsense', CLIENT, '12345678901', '', '', ''],
                ['banner', '', '', 'x', 'https://example.org', 'y'],           # not a kind
                ['sponsor', '', '', '', 'https://example.org', 'Someone'],     # no words
                ['sponsor', '', '', 'Words', 'https://example.org', ''],       # nobody named as paying
@@ -466,7 +490,7 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
     """The tests that hold the site's own wording read built pages, and a sponsor's sentence on every page would be
     read as the site's: a sponsor line with a dash in it, or the word row, once failed two of them and would have
     stopped a publish over words no rule forbids an advertiser. So a build places advertising only when asked
-    (render_site.build's `advertise`), only the command that publishes asks, and no test's build ever does."""
+    (render_site.build's `advertise`), only the command that publishes asks, and no test's build outside this file ever does."""
     WORDS = 'Front row seats at debate night \u2014 Thursdays'
 
     @classmethod

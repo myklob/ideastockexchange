@@ -26,7 +26,7 @@ The cards, in the order `render_index()` adds them:
 | What to argue next | Relied on times the work still undone | [next.html](https://myklob.github.io/ideastockexchange/beliefs/next.html) |
 | Predictions | Overdue first, with counts of overdue, due soon and settled (headed "Predictions coming due" until December 2026) | [predictions.html](https://myklob.github.io/ideastockexchange/beliefs/predictions.html) |
 | Who has a stake | Groups ranked by how many beliefs touch them, each with its best-argued need | [interests.html](https://myklob.github.io/ideastockexchange/beliefs/interests.html) |
-| Best books, studies and reports | The cited works over the engagement bar, under the first yardstick of the work itself that puts one of them above the rest (influence or quality once one is argued above 0.50 on its own page, else how many beliefs cite it, else by title with no number; never Most accurate, which reads the side a work is filed on), leaving out a work its own page argues below 0.50 on the yardstick shown | [media.html](https://myklob.github.io/ideastockexchange/beliefs/media.html) |
+| Best books, studies and reports | The cited works over the engagement bar, under the first yardstick of the work itself that puts one of them above the rest (influence or quality once one is argued above 0.50 on its own page, else how many beliefs cite it, else by title with no number; never Most accurate, which reads the side a work is filed on), leaving out a work its own page argues below 0.50 for influence or quality | [media.html](https://myklob.github.io/ideastockexchange/beliefs/media.html) |
 
 Each of these lists is explained, one by one, on [[Every Ranked List]].
 

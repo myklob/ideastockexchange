@@ -182,11 +182,11 @@ already made. What moved:
 
 | Belief | Filed | Now | Why |
 |---|---|---|---|
-| A contested question is argued better on one scored page | +1.08 | +0.45 | his concession that earlier pro and con sites did not last was missing and is now a reason to disagree (-0.46); the Nature count of errors in Wikipedia moved to the page of the objection it answers (-0.42) |
-| The strength of a conclusion follows the strength of the evidence | -0.38 | +0.83 | the replication study was filed on the wrong side (his own page lists it as support), which alone is 0.77; two reasons to agree were added |
+| A contested question is argued better on one scored page | +1.08 | +0.51 | his concession that earlier pro and con sites did not last was missing and is now a reason to disagree (-0.46); the Nature count of errors in Wikipedia moved to the page of the objection it answers (-0.42) |
+| The strength of a conclusion follows the strength of the evidence | -0.38 | +1.04 | the replication study was filed on the wrong side (his page on data-driven policy lists it under supporting evidence, and also under opposing resources, which is the objection kept on its linkage page), which alone is 0.77; two reasons to agree and one reason to disagree were added; one reason to disagree that repeated another was merged into it, which raises this belief, one of the site's own, by 0.25; his answer to the objection that bad actors can flood the system (Wikipedia succeeds despite the same risk) moved from a linkage page to the objection it answers and gained the reason he gave for it, which raises it by another 0.16 |
 | The front page lists only arguments that are ahead | -0.25 | -0.75 | one reason to agree only answered an objection, so it moved under that objection, and a reason to disagree was added: the rule leaves every new argument off the front page until somebody files a reason for it |
-| A party ties each position to the evidence | -0.85 | -0.22 | the replication study again (0.77), and three of his five reasons to agree that had been left out; against it, one of his objections and his finding that measuring a failed policy does not get it corrected (-0.90) |
-| A new party that promises to can win seats | -0.75 | -0.38 | the Forward Party's results are now on both sides, and findings about presidents and about incumbents say on their linkage pages that they are about something else |
+| A party ties each position to the evidence | -0.85 | -0.06 | the replication study again (0.77), the answer about bad actors again (0.16), and three of his five reasons to agree that had been left out; against it, one of his objections and his finding that measuring a failed policy does not get it corrected (-0.90) |
+| A new party that promises to can win seats | -0.75 | -1.48 | the Forward Party's results are now on both sides, the Utah seat it lost in November 2026 among them (-0.96), and findings about presidents and about incumbents say on their linkage pages that they are about something else |
 | The site is paid for by advertising | -1.15 | -1.28 | two reasons moved under the reasons they support, and one was added on each side |
 
 In the code: the build that publishes is the only one that carries advertising, so a sponsor's words cannot fail the
@@ -194,13 +194,25 @@ site's own wording tests; `ads.txt` and Google's tags go to the top of the publi
 only what the build can hold once Google's script runs; a file saved by Excel in its other formats is read. On the home
 page: the line at the foot says which rule covers claims and which covers beliefs, and Best books, studies and reports
 no longer ranks by the side of a belief a work is filed on (it listed a sound study at -0.35). Its next yardstick
-numbered three works 1, 1, 1, so the card now numbers works only when something separates them and lists them by title
-until then.
+numbered three works 1, 1, 1, so the card now numbers works only when something separates the ones it lists and lists them
+by title until then. It leaves out a work its own page argues below 0.50 whatever it ranks by.
+
+**Three more readers then checked that work** (the code, the two party beliefs, the four about the site) and confirmed 17
+faults, all fixed in the same pull request. The one that mattered most: the Forward Party's Utah Senate seat stood as
+evidence that a new party can win seats, and the party had lost that seat in November 2026. The loss is now a finding
+against the belief, with its source (Deseret News, November 24, 2026, read by the session). The others: a 43-point loss
+in Colorado filed as support now says on its linkage page that it was a loss; a finding about failed programs named one
+source for three programs; the two predictions about the site's own truth scores read the score after the outcomes had
+already moved it, and now read it on January 1, 2027; a reworded reason kept the date its old words were checked. The
+prediction that fewer than 100 accounts will have posted here stands on the reason that few people have time, with a
+reason filed against that link, because no belief about the site gaining contributors exists yet.
 
 Two fixers were each cut off twice by a usage limit after most of their edits, so the end of that work was finished and
 read through by hand.
 
-**Learned.** The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
+**Learned.** `run_tests.py` ends with one line that says passed or names what failed, and that line is the result: run
+behind a pipe or a redirect with another command after it, the shell reports the other command's 0, and a session told
+the owner a run had passed that had failed one test. The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
 keys up after filing. It stamps `added_by: anonymous`; a session's own rows carry no author, so strip the stamp.
 `Evidence type:` in an outline is a request to the maintainer and sets nothing; set `etype` in `pages.csv` afterwards.
 `tasks.csv` has Windows line endings; write it back with them or every line shows as changed.

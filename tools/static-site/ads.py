@@ -27,7 +27,8 @@ the privacy page says who places what for as long as a publisher id is filed (re
 
 The build writes every page first and `place` adds the advertising afterwards, to every page alike, so with no line
 in the file the site is byte for byte what it was. Only the build that publishes does it (render_site.build's
-`advertise`): a test build carries no advertisement, so the site's tests never read a sponsor's words as the site's.
+`advertise`): a build made by any test but test_ads.py carries no advertisement, so the tests that hold the site's own
+wording never read a sponsor's words as the site's.
 
 `ads.txt`, the file an ad network reads to see who may sell a site's space, is read at the top of a web address and
 nowhere else. `place` writes it beside the pages, and the pages are published in a folder (beliefs/) under a top page
@@ -46,9 +47,14 @@ LABEL = 'Advertisement'
 GOOGLE_LABEL = 'Advertisements'
 PRIVACY = 'Privacy and advertising'
 CLIENT = re.compile(r'^ca-pub-\d{16}$')
-SLOT = re.compile(r'^\d{6,12}$')
+SLOT = re.compile(r'^[0-9]{10}$')
 TEXT_MAX = 140
 BY_MAX = 80
+# What an accented letter in an MS-DOS or Macintosh save turns into when it is read as Windows-1252: a mark, or a capital
+# in the middle of a word, where no word has one ("Café" comes out "Caf\u201a" or "Caf\u017d"). A name in capitals
+# (CŒUR) and a dagger after a word are spelled as somebody meant them, so neither counts.
+MISREAD = re.compile('[a-z][\u201a\u201e\u02c6\u2030\u2039\u0160\u0152\u017d\u0178\u00a1\u00a2\u00a4]|[A-Z][\u201a\u201e\u02c6\u2030\u2039]'
+                     '|[A-Za-z][\u2020\u2021][A-Za-z]|[A-Z][\u0160\u0152\u017d\u0178][a-z]')
 # what a spreadsheet may put between two cells: a comma, or the semicolon or tab it writes where a comma is the decimal mark
 SEPS = (',', ';', '\t')
 # Google's own line for a publisher's ads.txt; the last field is Google's certification id, the same for everyone.
@@ -87,7 +93,7 @@ def fault(row):
     if kind == 'adsense':
         if not CLIENT.match((row.get('id') or '').strip()): return 'an AdSense publisher id reads ca-pub- and sixteen digits'
         slot = (row.get('slot') or '').strip()
-        if slot and not SLOT.match(slot): return 'an ad unit id is digits only'
+        if slot and not SLOT.match(slot): return 'an ad unit id is ten digits; a spreadsheet drops a zero at the front, so if it has nine, put the zero back and set that cell to text'
         return ''
     text, link, by = ((row.get(k) or '').strip() for k in ('text', 'link', 'by'))
     if not text or not by: return 'a sponsor line needs its words and who paid for it'
@@ -102,15 +108,21 @@ def text_of(path):
     """The file as text. A spreadsheet's "CSV UTF-8" save is UTF-8 with a mark in front of the first cell. Its plain
     "CSV" save on Windows is Windows-1252, so bytes that are not UTF-8 are read as that: a sponsor called Café is
     not a reason to stop a publish. Bytes that are neither stop the build with what to do about it, and so does a
-    "Unicode Text" save, which is two bytes to a letter and known by the empty byte in each plain one."""
+    "Unicode Text" save, which is two bytes to a letter and known by the empty byte in each plain one. An MS-DOS or
+    Macintosh save is bytes Windows-1252 can read as other letters, so the text is looked over for the marks those
+    leave (MISREAD): a guess would put a sponsor's name on every page misspelled. It cannot tell every such save,
+    because a few of the letters land on marks a sentence does use."""
     with open(path, 'rb') as fh: raw = fh.read()
     if b'\x00' in raw:
         raise ValueError('ads.csv was saved as Unicode text (UTF-16), which is not read: save it as "CSV UTF-8"')
     try: return raw.decode('utf-8-sig')
     except UnicodeDecodeError: pass
-    try: return raw.decode('cp1252')
+    try: text = raw.decode('cp1252')
     except UnicodeDecodeError:
         raise ValueError('ads.csv is neither UTF-8 nor Windows-1252 text: save it as "CSV UTF-8"') from None
+    if MISREAD.search(text):
+        raise ValueError('ads.csv was saved in an older letter set (MS-DOS or Macintosh), so its accented letters would come out wrong: save it as "CSV UTF-8"')
+    return text
 
 
 def cells_of(text):

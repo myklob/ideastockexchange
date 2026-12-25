@@ -551,9 +551,10 @@ under a card that listed a belief at -0.75, and a belief's own page calls it a k
 reports card ranks by a yardstick of the work itself that puts one of the works it can list above the rest
 (`home_works()`, `OF_THE_WORK`: influence or quality once one is argued above 0.50 on its own page, else how many beliefs
 cite it, else by title with no number, which is where it stands today: three works clear the engagement bar and nothing
-separates them, and both yardsticks tried first numbered them 1, 1, 1) and never by Most accurate, which is turned round for a work filed against a belief: under a title that says best it
-had listed a sound study at -0.35 for the side it was filed on. Under influence or quality the card leaves out a work its
-own page argues below 0.50 (`stands_as_best()`); `media.html` keeps every work. Each entry on both short cards shows its
+separates them, and both yardsticks tried first numbered them 1, 1, 1; works that tie above a fourth it does not show are
+listed by title too, `share_first()`) and never by Most accurate, which is turned round for a work filed against a belief: under a title that says best it
+had listed a sound study at -0.35 for the side it was filed on. The card leaves out a work its own page
+argues below 0.50 for influence or quality, whatever it ranks by (`stands_as_best()`); `media.html` keeps every work. Each entry on both short cards shows its
 Score. The full lists stay whole,
 nothing is deleted, and a claim comes back the day the reasons for it outweigh the reasons against it. The front page
 follows Scores and nobody's taste: the way to take a weak argument off it is a reason against it on its own page.
@@ -611,9 +612,10 @@ the reader down the page. An ad unit and a sponsor line cannot both be filed, be
 place and the sponsor would never be shown. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
 (a mark before the first column's name, a space or a capital in a cell, Windows-1252 letters where the bytes are not
 UTF-8, semicolons or tabs between cells, empty cells past the last column); a kind typed with a space after it was once
-read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as.
-**Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no test
-does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
+read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as,
+which covers the MS-DOS and Macintosh saves whose accented letters would come out as others.
+**Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no
+test outside `test_ads.py` does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
 "row" in it would have stopped a publish over a word no rule forbids an advertiser. A publisher id with no slot loads
 Google's script and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
 or without a unit, and with Auto ads on in the account Google places advertisements of its own, inside a page's content
