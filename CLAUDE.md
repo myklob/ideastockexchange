@@ -939,7 +939,7 @@ The owner, December 2026: "a public page of all the similar efforts and inspirat
 then six addresses (five videos and playlists, one LinkedIn event), some of them his own earlier attempts: "These are all
 sort of cringe but need to be listed", and "Can you make sure you link to all of those?", then a podcast episode on Spotify
 and one more video the same way. `similar.csv`, beside the builder, is the list: `part` (inspiration, earlier, talk,
-effort, community), `name`, `by`, `year`, `address`, `what`. `render_similar`
+effort, person, community), `name`, `by`, `year`, `address`, `what`. `render_similar`
 shows each part that has a line, in the file's order, the name as a link that leaves the site and, on the line under it,
 who made it, the year and at most one sentence. `read_similar` stops the build on a line that cannot be shown (an address
 that is not https, two sentences, a part the page does not have). The page is linked from the line under the home page's
@@ -951,7 +951,9 @@ for a signed-in member); Clarify, from the same introductions, answered with an 
 task list until it answers.
 The years of the owner's three videos and his playlist come from his "N years ago" and not from YouTube, which turned the
 page reads away, so each may be a year off; the last video he sent has no year for the same reason; the LinkedIn event
-has no title because LinkedIn shows it only to a reader who is signed in. Being listed says nothing for or against a project. The case for or against working the way another tool
+has no title because LinkedIn shows it only to a reader who is signed in. A second batch from the owner, the same month (Reason Tracker, Bentley Davis, Debate Map's code, Ameliorate, Stephen Llano, the
+Canonical Debate, Visionary Vocabularies, LokiTalk), is listed the same way, two of them under People; academia.edu and
+github.com refuse a program's request from a session, which is not a dead address. Being listed says nothing for or against a project. The case for or against working the way another tool
 does is argued as beliefs under the foundations topic, never as sentences on this page.
 
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
@@ -1002,6 +1004,25 @@ Two things were added so the page could tell the truth about what a program can 
   OVA picks its reader by those two. Loading a file in OVA sends its sentences to OVA's server, so test with made-up
   sentences, never with the site's. No score is in the graph, `aif.py` imports nothing of the site's, and no scorer imports
   it (`test_aif.py`, by each file's parsed imports).
+
+**Six other projects each have their words beside this site's, and a line on working together** (the owner, December 2026, of
+Reason Tracker, Debate Map, Ameliorate, the Canonical Debate, Visionary Vocabularies and LokiTalk: "search these projects for
+ways we could integrate our efforts, merge, share resources, share code, get our APIs to do stuff together" and "Track what
+words I should be using instead"). `builders.WORDS` is a word a project uses, this site's name for it, Same, Close or Differs,
+and one sentence of difference, rows for one thing here standing together so a word several projects share shows as one;
+`builders.PROJECTS` is what works with each today and what is next. Both take the project's name from `similar.csv`, whose
+address the name opens, and the six are the same in both (`test_builders.py`). Each word was read in the project's own pages
+or code. **No label here was renamed**: three of the six say Relevance where this site says Linkage, theirs folding Importance
+in, and the owner chose Linkage, so the change is his and sits on the task list.
+
+**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Upload, with no
+account (`ameliorate.py`, modelled on `aif.py`: it is handed plain lists, imports nothing of the site's, and no scorer imports
+it). A policy belief is a solution there and any other a custom node named Belief; costs, benefits, obstacles and compromises
+join it; reasons and findings hang from a root claim, three steps down. `ameliorate.faults` holds a file to that tool's own
+limits (200 characters a node, UUIDs, its versions of three stores) and the build refuses to write one that breaks them. **No
+score goes in it**, because a score there is one reader's typed opinion. A made-up file was opened there on 2026-12-24, both
+its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
+are the versions to raise after reading its source again.
 
 The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
