@@ -284,8 +284,9 @@ anything, a row's position always traces to its score.
   "Linkage here", "Linkage to that conclusion"), no second word stands for the same number
   on another page (not "Bears" or "Centrality" for a work's Linkage, "Weighs" for a Total
   score, "Same claim?" or "Equiv" for Equivalence, "Accuracy of what it backs" for the Media
-  truth score), and a vote is led by the score it votes on (`Truth:`, `Linkage:`,
-  `Importance:`). Whatever a qualifier was trying to say (whose truth, linkage to which
+  truth score), and a vote is led by the score it votes on (`Linkage:`,
+  `Importance:`), except the vote on whether a claim is true, which is led by `Feels true:`, because a vote
+  reports a feeling and never the truth score. Whatever a qualifier was trying to say (whose truth, linkage to which
   claim) goes in the label's hover text.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
@@ -368,7 +369,7 @@ December 2026) → metadata line
 `dewey` column is typed and never a placeholder / Kind of claim, which sets the questions the page
 has to answer (built site: linked to `types.html` with how it was read; never scored) / Position on
 the topic axis (typed, not scored); on the built site also the draft mark with what a draft still
-needs, who proposed the belief, and the clause that votes never move a score (14b); the topic and the
+needs, who proposed the belief, and the clause that votes say what feels true and never move a score (14b); the topic and the
 page this belief is a row on are the breadcrumb's and are not repeated here; the Net Belief Score
 lives in What the numbers are made of, not here) → on a claim page whose wording differs where it is
 listed, one line, `As listed: "..."`, with no link, because the breadcrumb's last link already names
@@ -684,7 +685,10 @@ feed it. Renders nothing when no open contract exists.
     with no source is a rumour, not a record. Who holds a belief never changes its
     score: author identity is orthogonal to the final score, so these names carry
     history, not weight. Each listing is itself a debatable claim that the person
-    holds the position; contested listings are annotated.
+    holds the position; contested listings are annotated. **Earliest Found** comes first in the
+    section: the oldest record found so far of somebody saying the claim, and of somebody
+    denying it, each with its date. It says "found", never "first", because an older record
+    can always turn up, and an older one goes above it.
 13. **What This Page Needs Right Now** (`# / The gap / Where it goes / Who is best placed to fill
     it`): concrete gaps, updated as they fill: the strongest missing counterargument stated as the shape
     of the argument wanted (not a topic label), an evidence slot (a claim resting on argument alone), a
@@ -722,13 +726,15 @@ feed it. Renders nothing when no open contract exists.
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
     Related Beliefs section carries a propose-a-belief form; the heading line
-    carries Agree and Disagree links after the score badge, with their counts,
+    carries Feels true and Feels false thumbs after the score badge, with their counts,
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
-    a vote for the claim already here. A vote is shown as what people think,
+    a vote for the claim already here. A thumb is one click, kept in the
+    reader's own browser, with a link that has it counted for everyone on GitHub. Under the
+    heading's meta line the page asks how much the reader supports the belief, 1 to 10, kept the same way. A vote is shown as what a person feels,
     next to what the analysis says, and never moves a score. On the built site the
-    page says so in one clause on the meta line under the heading ("Votes never move a
-    score."), and the note that opens the Contribute section at the foot (where this item
+    page says so in one clause on the meta line under the heading ("Votes say what feels true
+    and never move a score."), and the note that opens the Contribute section at the foot (where this item
     sits in the order above, after the numbers; every table already ends with its own Add link)
     says what a form does and the account it needs and links the guide page for what
     happens after the button and the ways in without a form or an account.

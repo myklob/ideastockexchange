@@ -569,7 +569,7 @@ NOTES = {
     'cba': 'No estimate was typed, so the row is unpriced until somebody states one with its units and range.',
     'component': 'Type, whether it is stated, and whether it is load-bearing are left for the maintainer to mark.',
     'dispute': 'The kind of dispute (Empirical, Definitional, Causal, Values) is left for the maintainer; it is filed as an open question.',
-    'media': 'The kind of work (Book, Study, Report, Article, Film) is left for the maintainer to type on the new page.',
+    'media': 'The kind of work (Book, Study, Report, Article, Film, Song, Poem) is left for the maintainer to type on the new page.',
     'similar': 'No equivalence page yet: the Equivalence column says not argued yet until one argues how alike the two are.',
     'upstream': 'Filed as a claim under this page; a broader belief that already has a page should point at that page instead.',
     'downstream': 'Filed as a claim under this page; a narrower belief that already has a page should point at that page instead.',
@@ -1354,7 +1354,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
                            f'This is a vote on the argument as an argument, not on whether its claim is true. {why} {NO_MOVE}')
         else:
             git.push_master([votes_path], f'Record a vote from #{n}: {login} {vote}s with {key}', apply)
-            git.comment(n, f'Counted: your vote to {vote} with {name(key)}. {why} {NO_MOVE}')
+            git.comment(n, f'Counted: your vote that {name(key)} feels {"true" if vote == "agree" else "false"} to you. {why} {NO_MOVE}')
 
     if sub['form'] == 'vote':
         key, vote, on = sub['fields']['page'], sub['fields']['vote'], sub['fields'].get('on', '')

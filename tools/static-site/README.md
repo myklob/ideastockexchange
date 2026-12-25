@@ -386,7 +386,7 @@ lists a claim or gives a total, in `reading.py` as in the other two modules that
 work page the same rule puts the note on how to take part first under the Contribute heading at the foot
 (`take_part()`): every table already ends with its own Add link. The note is under 60 words and links
 `reading.html#take-part` for the rest. The line under a heading holds facts about the page and, beside the thumbs,
-five words: "Votes never move a score." On a topic page each section's caption follows its table, with the link
+one clause: "Votes say what feels true and never move a score." On a topic page each section's caption follows its table, with the link
 to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
 cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
 topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),
@@ -610,7 +610,9 @@ the linkage page for that row (when there is one) takes the same vote on its hea
 page carries the pair beside each belief the work carries, as a vote on whether the work is relevant to it. The
 hover says "this page" when the vote is about the page being read and names the page otherwise. A row with
 an importance page also carries "Importance:" thumbs (high / low), a vote on that page; a row with either labels its first
-pair "Truth:". Each pair is led by the name of the score it is a vote about. A thumb opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
+pair "Feels true:". A thumb is one click: `contribute.js` keeps the vote in the reader's browser (`localStorage`, `ise-votes`), marks the thumb,
+and takes it back on a second click; a belief or claim's own page also asks for 1 to 10 (`support_scale`, `ise-ratings`); nothing is sent, and the figure beside the thumb stays the count from `votes.csv`. The link in the note
+that appears ("Count it for everyone"), which is also the thumb's own address with scripts off, opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
 (`vote_title`, mirrored in `contribute.js`); the form says at its top that nothing needs filling in. Keep every
 value in the issue forms a word YAML 1.1 reads as a string: a bare `on`, `yes` or `no` is a boolean, GitHub then
 rejects the whole form and opens a blank issue instead, and `test_contribute.py` checks for it. `on` is the last column of `votes.csv`, so a file written before it existed reads as the same table. Once anyone has voted the home page gets a "Recently voted" card
