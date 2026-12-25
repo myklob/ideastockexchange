@@ -130,11 +130,21 @@
    "address": "https://www.kialo.com/kialo-should-allow-users-to-post-media-that-32808.40"
   }
  ],
+ "others": [
+  {
+   "id": "32808.23",
+   "parent": "32808.3",
+   "side": "con",
+   "address": "https://www.kialo.com/kialo-is-great-32808.23",
+   "mark": "a39e90fc6e42511a"
+  }
+ ],
  "left_out": {
   "archived": 1,
   "suggestions": 0,
   "others": 7,
+  "under_other_thesis": 0,
   "under_others": 3
  },
- "fetched": "2026-12-23"
+ "fetched": "2026-12-24"
 }

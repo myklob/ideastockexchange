@@ -1698,10 +1698,62 @@
    "address": "https://www.kialo.com/the-argument-isn-t-about-litigating-the-lds-9006.124"
   }
  ],
+ "others": [
+  {
+   "id": "9006.327",
+   "parent": "9006.23",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.327",
+   "mark": "e6949a27da2e8d37"
+  },
+  {
+   "id": "9006.328",
+   "parent": "9006.35",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.328",
+   "mark": "ffeb30531ef333fc"
+  },
+  {
+   "id": "9006.329",
+   "parent": "9006.35",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.329",
+   "mark": "19ef22869a0585e9"
+  },
+  {
+   "id": "9006.69",
+   "parent": "9006.36",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.69",
+   "mark": "dc332605b205011f"
+  },
+  {
+   "id": "9006.330",
+   "parent": "9006.81",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.330",
+   "mark": "63e9deeed4cba423"
+  },
+  {
+   "id": "9006.324",
+   "parent": "9006.1",
+   "side": "pro",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.324",
+   "mark": "d1b89543b63db2b6"
+  },
+  {
+   "id": "9006.82",
+   "parent": "9006.1",
+   "side": "con",
+   "address": "https://www.kialo.com/mormon-church-should-stop-questioning-children-about-their-9006.82",
+   "mark": "a3d43d2f9caeb5e2"
+  }
+ ],
  "left_out": {
   "archived": 60,
   "suggestions": 0,
-  "others": 59,
+  "others": 12,
+  "under_other_thesis": 0,
   "under_others": 9
  },
  "fetched": "2026-12-23"

@@ -2789,10 +2789,118 @@
    "address": "https://www.kialo.com/evidence-based-policy-would-need-an-open-crowdsourced-56081.485"
   }
  ],
+ "others": [
+  {
+   "id": "56081.373",
+   "parent": "56081.3",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.373",
+   "mark": "b6bf9c8e25c97c15"
+  },
+  {
+   "id": "56081.306",
+   "parent": "56081.373",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.306",
+   "mark": "ed17e449c57edd64"
+  },
+  {
+   "id": "56081.35",
+   "parent": "56081.110",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.35",
+   "mark": "6deedfc3c09fcec9"
+  },
+  {
+   "id": "56081.33",
+   "parent": "56081.126",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.33",
+   "mark": "c0fbaae24edd9782"
+  },
+  {
+   "id": "56081.18",
+   "parent": "56081.126",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.18",
+   "mark": "e32016d1c8201451"
+  },
+  {
+   "id": "56081.31",
+   "parent": "56081.18",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.31",
+   "mark": "6f3fbe000e69248c"
+  },
+  {
+   "id": "56081.63",
+   "parent": "56081.45",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.63",
+   "mark": "e21ab80aa8633113"
+  },
+  {
+   "id": "56081.745",
+   "parent": "56081.707",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.745",
+   "mark": "5046399766605dce"
+  },
+  {
+   "id": "56081.810",
+   "parent": "56081.707",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.810",
+   "mark": "c11b88ccde838e24"
+  },
+  {
+   "id": "56081.39",
+   "parent": "56081.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.39",
+   "mark": "e1e74134b37f8181"
+  },
+  {
+   "id": "56081.308",
+   "parent": "56081.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.308",
+   "mark": "ba38c0faa92a0f40"
+  },
+  {
+   "id": "56081.27",
+   "parent": "56081.308",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.27",
+   "mark": "5542a0f00650ae02"
+  },
+  {
+   "id": "56081.37",
+   "parent": "56081.14",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.37",
+   "mark": "33a29b119c5b62fa"
+  },
+  {
+   "id": "56081.310",
+   "parent": "56081.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.310",
+   "mark": "28d575e089327cd4"
+  },
+  {
+   "id": "56081.61",
+   "parent": "56081.310",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-policy-decisions-be-based-on-scientific-evidence-56081.61",
+   "mark": "1ce2062eaf7aaea3"
+  }
+ ],
  "left_out": {
   "archived": 144,
   "suggestions": 0,
-  "others": 75,
+  "others": 35,
+  "under_other_thesis": 0,
   "under_others": 164
  },
  "fetched": "2026-12-23"

@@ -172,7 +172,7 @@ values. The effects are measured one at a time and need not add up to the whole 
   works for any pair; the arguments still have to be written.
 - **No belief about a candidate for office is on the site**, so that part of the original example cannot be shown yet. A
   candidate would be one more belief with a connection to argue.
-- **152 of 253 beliefs have no costs or benefits filed.** On those, what a reader values changes nothing, and the page
+- **229 of the 330 beliefs published on 2026-12-25 have no costs or benefits filed.** On those, what a reader values changes nothing, and the page
   says so.
 - **Sizes are shown and not counted.** Dollars, deaths and hours do not add without an exchange rate, and that rate is a
   claim somebody has to argue. A large cost and a small one weigh the same if they are equally likely.

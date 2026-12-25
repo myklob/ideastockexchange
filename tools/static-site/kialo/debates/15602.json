@@ -338,10 +338,20 @@
    "address": "https://www.kialo.com/our-monkey-brains-need-something-to-unify-us-15602.23"
   }
  ],
+ "others": [
+  {
+   "id": "15602.22",
+   "parent": "15602.1",
+   "side": "pro",
+   "address": "https://www.kialo.com/rich-countries-should-relax-their-immigration-laws-15602.22",
+   "mark": "ae8a0b4992d2fbc7"
+  }
+ ],
  "left_out": {
   "archived": 10,
   "suggestions": 0,
   "others": 3,
+  "under_other_thesis": 0,
   "under_others": 7
  },
  "fetched": "2026-12-23"

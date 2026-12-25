@@ -876,10 +876,55 @@
    "address": "https://www.kialo.com/implicit-bias-training-doesn-t-seem-to-work-37742.44"
   }
  ],
+ "others": [
+  {
+   "id": "37742.362",
+   "parent": "37742.55",
+   "side": "pro",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.362",
+   "mark": "53e87c39569d48e1"
+  },
+  {
+   "id": "37742.366",
+   "parent": "37742.362",
+   "side": "pro",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.366",
+   "mark": "2c13165f499d5dc1"
+  },
+  {
+   "id": "37742.357",
+   "parent": "37742.55",
+   "side": "pro",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.357",
+   "mark": "af0a43d68ed5c651"
+  },
+  {
+   "id": "37742.344",
+   "parent": "37742.55",
+   "side": "con",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.344",
+   "mark": "60a1b35ed565b65a"
+  },
+  {
+   "id": "37742.547",
+   "parent": "37742.475",
+   "side": "con",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.547",
+   "mark": "50e34894d9088f5c"
+  },
+  {
+   "id": "37742.42",
+   "parent": "37742.40",
+   "side": "pro",
+   "address": "https://www.kialo.com/what-are-the-best-solutions-to-police-brutality-37742.42",
+   "mark": "671c62c5c2114c9d"
+  }
+ ],
  "left_out": {
   "archived": 34,
   "suggestions": 0,
-  "others": 164,
+  "others": 157,
+  "under_other_thesis": 0,
   "under_others": 20
  },
  "fetched": "2026-12-23"
