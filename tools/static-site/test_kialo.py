@@ -7,15 +7,10 @@ import contextlib, hashlib, io, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, 'kialo'))
 import ise_tables as IT
 import intake as K
 import elsewhere as E
-import read as KR
-import batches as B
-import check as C
-import apply as A
-import fetch as FETCH
+from kialo import read as KR, batches as B, check as C, apply as A, fetch as FETCH
 
 ME, THEM = 'account-of-the-importer', 'account-of-somebody-else'
 TITLE = 'Should Vellmark charge drivers to enter its old town?'

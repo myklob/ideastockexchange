@@ -59,15 +59,12 @@ import datetime, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 sys.path.insert(0, SITE)
-sys.path.insert(0, HERE)
 import intake as K
 import outline_read as R
 import outline_file as F
 import ise_tables as IT
 import elsewhere as E
-import batches as B
-import check as C
-import read as KR
+from kialo import batches as B, check as C, read as KR
 
 TOPICS = os.path.join(HERE, 'topics.json')
 LISTS = ('because', 'siblings')

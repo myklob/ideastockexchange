@@ -906,6 +906,10 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   passes until those rows' numbers move, and then fails the nightly check on content alone: state the rule as a
   function, hold every row to it with one assertion, and show each branch on numbers built to reach it
   (`test_engines.narrowed`), or build a small site that reaches it (`test_builders`, `test_similar`).
+- A helper inside a folder (`atomic/`, `factcheck/`, `groups/`, `kialo/`) is imported by the folder's name,
+  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and the nightly check runs
+  every test in one process, where the second test file to ask gets the first one's helper. 59 tests failed there that
+  passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
