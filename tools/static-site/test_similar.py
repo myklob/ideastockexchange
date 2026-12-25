@@ -91,15 +91,24 @@ class ThePage(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.src); shutil.rmtree(cls.out)
 
+    def test_a_part_with_no_line_is_not_shown(self):
+        rows, read = RS.read_similar(), RS.read_similar
+        gone = RS.SIMILAR_PARTS[-1][0]; kept = [r for r in rows if r['part'] != gone]
+        self.assertLess(len(kept), len(rows), 'the part to leave out has no line, so nothing is tested')
+        RS.read_similar = lambda *a: kept
+        try: page = RS.render_similar(self.c, RS.SIMILAR_TITLE)
+        finally: RS.read_similar = read
+        shown = re.findall(r'<section\b[^>]*id="([a-z]+)"', page)
+        self.assertNotIn(gone, shown)
+        for part in {r['part'] for r in kept}: self.assertIn(part, shown)
+
     def test_every_line_is_on_the_page_under_its_part_as_a_link_that_leaves_the_site(self):
         rows = RS.read_similar()
         found = 0
         for part, head in RS.SIMILAR_PARTS:
             mine = [r for r in rows if r['part'] == part]
             m = re.search(rf'<section\b[^>]*id="{part}"[^>]*>(.*?)</section>', self.page, re.S)
-            if not mine:
-                self.assertIsNone(m, f'{head} is shown with nothing in it')
-                continue
+            if not mine: continue
             self.assertIsNotNone(m, head)
             self.assertIn(html.escape(head), m.group(1))
             links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*target="_blank"[^>]*>(.*?)</a>', m.group(1), re.S)

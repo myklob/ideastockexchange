@@ -193,8 +193,7 @@ class ThePage(unittest.TestCase):
             if not os.path.exists(path): continue
             with open(path, encoding='utf-8') as fh: page = json.load(fh)
             for up in page['listed_on']: self.assertTrue(os.path.exists(os.path.join(self.site, 'p', up + '.json')), (key, up))
-            if self.c.kind(pid) not in ('belief', 'claim'):
-                self.assertNotIn('entries', page, key); continue
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
             walked += 1
             for e in page['entries']:
                 entries += 1
@@ -212,6 +211,24 @@ class ThePage(unittest.TestCase):
                 got = sum(e['total_score'] for e in page['entries'] if e['side'] == side and e['counted'])
                 self.assertAlmostEqual(got, total, places=4, msg=f'{key}: the entries {side} add up to {got}, the page says {total}')
         self.assertGreater(walked, 3); self.assertGreater(entries, 3)
+
+    def test_only_a_belief_or_claims_file_holds_entries(self):
+        """A linkage page's reasons are not counted the way a belief's are, so its file does not say they are."""
+        import json
+        from test_score_rules import PAGES, EDGES, TOPIC
+        src, out = tempfile.mkdtemp(prefix='builders-src-'), tempfile.mkdtemp(prefix='builders-out-')
+        try:
+            IT.write_csv(PAGES, EDGES, src, topics=TOPIC)
+            c, _ = RS.build(src, os.path.join(out, 's'))
+            seen = set()
+            for pid, key in c.key.items():
+                path = os.path.join(out, 's', 'p', key + '.json')
+                if not os.path.exists(path): continue
+                with open(path, encoding='utf-8') as fh: page = json.load(fh)
+                counted = c.kind(pid) in ('belief', 'claim'); seen.add(counted)
+                self.assertEqual('entries' in page, counted, key)
+            self.assertEqual(seen, {True, False}, 'the tables hold no page of the other kind, so nothing was compared')
+        finally: shutil.rmtree(src); shutil.rmtree(out)
 
     def test_it_is_headed_as_every_link_to_it_reads_and_no_link_on_it_is_dead(self):
         t = B.TITLE
