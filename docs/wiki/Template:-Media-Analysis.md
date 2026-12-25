@@ -69,7 +69,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Scoring Engine
 >   Contribute (built site: a form under every table, and Agree and Disagree
 >       vote links on the heading line; the note under how to take part says a
->         vote never moves a score)
+>       vote never moves a score)
 >   Version line
 > On the built site each section keeps one caption line, and its heading links
 > its part of reading.html (work-carries, work-quality, work-influence,

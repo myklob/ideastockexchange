@@ -3888,7 +3888,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             for d in rows:
                 if not is_page(d.get('id')): continue
                 k = self.c.key[d['id']]
-                self.assertIn(f'page={k}&amp;vote=agree" rel="nofollow"><span class="sr">Agree</span>', h, f'{self.c.key[pid]}: the row for {k} has no vote link')
+                self.assertIn(f'page={k}&amp;vote=agree" rel="nofollow"><span class="sr">Feels true</span>', h, f'{self.c.key[pid]}: the row for {k} has no vote link')
             for name, lst in (('evid', sp['evid']['for']), ('pred_true', sp.get('pred_true', [])), ('criteria', sp.get('criteria', [])), ('benefits', sp.get('benefits', [])),
                               ('int_sup', sp.get('int_sup', [])), ('law_for', sp.get('law_for', [])), ('falsify_for', sp.get('falsify_for', [])), ('people_for', sp.get('people_for', []))):
                 found[name] += sum(1 for d in lst if is_page(d.get('id')))
@@ -3925,7 +3925,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertIn('title="Strong: it bears on “', h1, f'{key}: the heading vote does not name the conclusion it is about')
             else:
                 for v in ('agree', 'disagree'):
-                    self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
+                    self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
             links = add_links(h)
             if k == 'importance': self.assertIn('add-interest_listing', links, f'{key} has no link to add an interest at stake')
             else:
@@ -3942,7 +3942,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertIn('id="take-part"', h); self.assertIn('<script src="../contribute.js" defer></script>', h, f'{key} carries forms and not the script')
             for d in self.c.specs[pid]['args']['agree'] + self.c.specs[pid]['args']['disagree']:
                 if d.get('id') in self.c.specs:
-                    self.assertIn(f'page={self.c.key[d["id"]]}&amp;vote=agree" rel="nofollow"><span class="sr">Agree</span>', h, f'{key}: a reason row has no vote link')
+                    self.assertIn(f'page={self.c.key[d["id"]]}&amp;vote=agree" rel="nofollow"><span class="sr">Feels true</span>', h, f'{key}: a reason row has no vote link')
             checked[k] = checked.get(k, 0) + 1
         for k in ('linkage', 'importance', 'uniqueness', 'interest', 'media', 'equivalence'):
             self.assertGreater(checked.get(k, 0), 0, f'no {k} page in the build, so that kind was not checked')
@@ -4012,7 +4012,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertLess(h1.find('class="hs"'), h1.find('class="votes"'), f'{key}: the votes come before the score badge')
             for v in ('agree', 'disagree'):
                 url = RS.vote_url(key, v, text=self.c.standalone(pid)).replace('&', '&amp;')
-                self.assertIn(f'href="{url}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1,
+                self.assertIn(f'href="{url}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', h1,
                               f'{key} has no {v} vote link on its heading line')
                 self.assertIn(f'class="vote {"up" if v == "agree" else "down"}"', h1, f'{key}: the {v} link is not a thumb')
             self._votes_are_explained_at_the_foot(h, key)
@@ -4033,7 +4033,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 k = self.c.key[d['id']]
                 self.assertIsNotNone(trees, f'{self.c.key[pid]} has argument rows but no scored table')
                 for v in ('agree', 'disagree'):
-                    self.assertIn(f'page={k}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', trees.group(0),
+                    self.assertIn(f'page={k}&amp;vote={v}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', trees.group(0),
                                   f'{self.c.key[pid]}: the row for {k} has no {v} vote link')
                 checked += 1
         self.assertGreater(checked, 0)
@@ -4203,7 +4203,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         shown from the first vote; the share and the gap appear on the heading line only once MIN_VOTERS people
         have voted, which is the same threshold the ranked list uses."""
         a = re.search(r'<h1>(.*?)</h1>', self._page(self.out_v, 'p/a.html'), re.S).group(1)
-        self.assertIn('67% of voters agree vs a truth score of', a)
+        self.assertIn('67% of voters say it feels true vs a truth score of', a)
         r1 = re.search(r'<h1>(.*?)</h1>', self._page(self.out_v, 'p/r1.html'), re.S).group(1)
         self.assertEqual(thumbs(r1), [(0, 1)])
         self.assertNotIn('of voters agree', r1, 'one vote is shown as a share with a gap')
@@ -4250,8 +4250,8 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertEqual([strip(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, re.S)], ['#', 'Page', 'Votes'])
         # the number column is the count of votes; the line under the claim says the share and the date once
         # MIN_VOTERS people have voted, and the plain counts before that, because one vote is always 0% or 100%
-        self.assertIn('67% agree, last on 2026-09-03', card)
-        self.assertEqual(RS.vote_count_words(self.cv.votes['r1']), '0 agree, 1 disagree', 'one vote is shown as a share')
+        self.assertIn('67% feel it is true, last on 2026-09-03', card)
+        self.assertEqual(RS.vote_count_words(self.cv.votes['r1']), 'feels true 0, feels false 1', 'one vote is shown as a share')
         self.assertRegex(card, r'<td class="sc">3</td>')
         self.assertEqual([self.cv.key[p] for p, *_ in RS.recently_voted(self.cv)], ['a', 'r1'], 'not newest vote first')
         self.assertIn(RS.VOTE_NOTE, card)
@@ -5570,8 +5570,8 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
         for word, tip in G.INTEREST_COLUMNS.items():
             self.assertRegex(self.html[listed], r'<span class="w"><abbr\b[^>]*title="' + re.escape(htmlmod.escape(tip)) + '"[^>]*>' + word + '</abbr>',
                              f'{self.c.key[listed]}: {word} under an interest does not say what it measures')
-        heading = self.part('heading')
-        for note in (RS.VOTE_HOW, RS.VOTE_NOTE): self.assertIn(note, heading)
+        self.assertIn('href="#votes"', self.part('heading'))
+        for note in (RS.VOTE_HOW, RS.VOTE_NOTE): self.assertIn(note, self.part('votes'))
 
     def test_what_left_the_page_is_on_the_guide(self):
         """Every explanation that used to sit under a table was moved, not deleted. One phrase from each."""

@@ -284,8 +284,9 @@ anything, a row's position always traces to its score.
   "Linkage here", "Linkage to that conclusion"), no second word stands for the same number
   on another page (not "Bears" or "Centrality" for a work's Linkage, "Weighs" for a Total
   score, "Same claim?" or "Equiv" for Equivalence, "Accuracy of what it backs" for the Media
-  truth score), and a vote is led by the score it votes on (`Truth:`, `Linkage:`,
-  `Importance:`). Whatever a qualifier was trying to say (whose truth, linkage to which
+  truth score), and a vote is led by the score it votes on (`Linkage:`,
+  `Importance:`), except the vote on whether a claim is true, which is led by `Feels true:`, because a vote
+  reports a feeling and never the truth score. Whatever a qualifier was trying to say (whose truth, linkage to which
   claim) goes in the label's hover text.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
@@ -725,10 +726,12 @@ feed it. Renders nothing when no open contract exists.
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
     Related Beliefs section carries a propose-a-belief form; the heading line
-    carries Agree and Disagree links after the score badge, with their counts,
+    carries Feels true and Feels false thumbs after the score badge, with their counts,
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
-    a vote for the claim already here. A vote is shown as what people think,
+    a vote for the claim already here. A thumb is one click, kept in the
+    reader's own browser, with a link that has it counted for everyone on GitHub. Under the
+    heading's meta line the page asks how much the reader supports the belief, 1 to 10, kept the same way. A vote is shown as what a person feels,
     next to what the analysis says, and never moves a score. On the built site the
     page says so once, in the note on votes under how to take part (what is popular and
     what is strong are tracked apart), never under the heading, and the note that opens the Contribute section at the foot (where this item

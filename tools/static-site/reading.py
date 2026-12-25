@@ -13,7 +13,7 @@ and each part here that has a rule there links to it."""
 from score_reference import CONSTS
 from sensitivity import INERT, FLIP
 from evidence import REP_CAP
-import html
+import html, re
 import wars as WARS
 
 from build_subpages import EQUIV_BANDS, KINDS
@@ -111,13 +111,7 @@ def sections(min_voters=3):
             'it. The truth score is what this page passes up to any page that lists it as a reason, and it counts a reason '
             'only once something stands behind it, an argument on its page or a source its page names, so a reason with '
             'neither adds nothing to it.',
-            'The thumbs are votes. Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub. Votes '
-            'are shown as what people think, next to what the analysis says, and never move a score. However many people '
-            'like a claim, its Score moves only with what is filed for and against it and with the source the page '
-            'itself rests on. Once '
-            f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
-            'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
-            'more time with the argument.',
+            'The thumbs are votes, and a vote says what a person feels: <a href="#votes">What a vote says</a>.',
             'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
             'there: the page itself is the heading. The line under the heading files the page: the topic&rsquo;s Dewey '
             'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
@@ -130,6 +124,26 @@ def sections(min_voters=3):
             'On a belief page, the line of links under that jumps to the parts of the page (Arguments, Evidence, Criteria, '
             'Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), and only to the parts it has.',
         ], ('counting every reason', 'method.html#tally')),
+        ('votes', 'What a vote says', [
+            'Thumbs up when a claim feels true to you, thumbs down when it feels false. One click is the whole vote, with no account. '
+            'A second click takes it back. It is a report of a feeling and never a finding: A vote says what a person feels is true, not what is true. '
+            'Votes are shown next to what the analysis says and never move a score. However many people like a claim, its Score moves only with '
+            'what is filed for and against it and with the source the page itself rests on.',
+            'Feeling sure and being right are different things. People accept a bad argument more often when they like where it '
+            'ends, repetition makes a false statement feel truer, and people feel more empathy for their own group than for a rival. '
+            'The findings, and the case that votes should count for more, are argued on '
+            '<a href="p/site-scores-arguments-never-let.html">the page about votes and scores</a>.',
+            'The page of a belief or claim also asks how much you support it, from 1 to 10. A thumb says what feels right or wrong '
+            'to you; the number says how strongly you stand behind the claim once you have read the reasons for it and against it. '
+            'It moves no score. Whether a thumb or a number is the better question is argued on '
+            '<a href="p/site-scores-arguments-ask-readers.html">its own page</a>.',
+            'Your thumbs and your numbers are kept in your own browser and nobody else sees them, because the site is a set of files with no server to '
+            'send them to. The link that appears after a vote sends that one vote to GitHub, which takes a free account, and it is '
+            'then counted for everyone. The figure beside a thumb is the votes counted that way. Once '
+            f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
+            'the share saying the claim feels true beside the truth score, with the gap between them: a wide gap says where people need '
+            'more time with the argument.',
+        ], None),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
             'screen), each side heaviest first. Each reason is a claim, linked from its words to its own page where it '
@@ -157,9 +171,9 @@ def sections(min_voters=3):
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
             'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
-            'Under each reason that has a page of its own, the Truth thumbs ask whether its claim is true and the Linkage thumbs whether it '
+            'Under each reason that has a page of its own, the Feels true thumbs ask whether its claim feels true to you and the Linkage thumbs whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
-            'it matters much or little to that claim. Each pair is named for the score it is a vote about. The Linkage thumbs say this page when the reason is filed '
+            'it matters much or little to that claim. The last two pairs are named for the score each is a vote about. The Linkage thumbs say this page when the reason is filed '
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
@@ -679,7 +693,10 @@ def render(c, root_head, foot, min_voters=3):
              'both. The last parts are for the other kinds of page. The exact formulas, with the numbers this version of '
              'the site uses, are on <a href="method.html">Method</a>.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in S) + '</p>')
+    # the beliefs the vote part links; a build of other tables may not hold them
+    gone = [k for k in ('site-scores-arguments-never-let', 'site-scores-arguments-ask-readers') if k not in c.key.values()]
     for a, t, paras, exact in S:
+        for case in gone: paras = [re.sub(rf'<a href="p/{case}\.html">(.*?)</a>', r'\1', p) for p in paras]
         body = ''.join(p if p.startswith(('<table', '<h3')) else f'<p class="blurb say">{p}</p>' for p in paras)
         tail = (f'<p class="blurb say">The exact rule, with the numbers this version uses: <a href="{exact[1]}">{exact[0]}</a>.</p>'
                 if exact else '')
