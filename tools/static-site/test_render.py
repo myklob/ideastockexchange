@@ -67,20 +67,31 @@ def readable(h):
 
 
 
-def add_links(h):
-    """The Add links on a page, by id. A page carries a link under each table and not a form (the forms are written once,
-    to data/forms.html, and contribute.js builds a link's form from there), so what a test once read off the form it now
-    reads off the link: the table and the side it names, the address it goes to with scripts off and what that address
-    fills in, its words, and any wording it hands the form."""
-    from urllib.parse import parse_qs, urlsplit
-    out = {}
-    for tag, text in re.findall(r'(<a\b[^>]*\bclass="addlink"[^>]*>)([^<]*)</a>', h):
+def add_links(h, page=None):
+    """The Add links on a page, or in a part `h` of the page `page`, by id. A page carries a link under each table and not a form (the forms are written once,
+    to data/forms.html, and contribute.js builds a link's form from there). Each link is a button of one of the two small
+    forms at the foot of the page, which hold the address, the page and the side, so what a browser with scripts off sends
+    is put together here as the browser puts it together: the form's fields and the button's own."""
+    from urllib.parse import parse_qs, urlencode, urlsplit
+    out, targets = {}, {}
+    for tag, body in re.findall(r'(<form id="g[hd]"[^>]*>)(.*?)</form>', page or h, re.S):
+        a = dict(re.findall(r'\s([\w-]+)="([^"]*)"', tag))
+        targets[a['id']] = (tag, a['action'], [(n, htmlmod.unescape(v)) for n, v in re.findall(r'<input type="hidden" name="(\w+)" value="([^"]*)">', body)])
+    for tag, text in re.findall(r'(<button\b[^>]*\bclass="addlink"(?![^>]*popovertarget)[^>]*>)([^<]*)</button>', h):
         a = dict(re.findall(r'\s([\w-]+)="([^"]*)"', tag))
         o = re.search(r"\sdata-o='([^']*)'", tag)
-        href = htmlmod.unescape(a['href'])
-        out[a['id']] = {'section': a['data-add'], 'side': a.get('data-side', 'agree'), 'text': text, 'href': href, 'tag': tag,
+        at, action, fields = targets[a['form']]
+        href = action + '?' + urlencode(fields + [(a['name'], a['value'])])
+        out[a['id']] = {'section': a['value'], 'side': dict(fields).get('side'), 'text': text, 'href': href, 'tag': tag, 'form': at,
                         'q': parse_qs(urlsplit(href).query), 'o': json.loads(htmlmod.unescape(o.group(1))) if o else {}}
     return out
+
+
+def pointed(h):
+    """The page with each shared hover text in its place. A page names it by a code (data-t), and page.js, which holds
+    every one of them once, writes the words on."""
+    import render_site as RS
+    return re.sub(r'\sdata-t="([^"]+)"', lambda m: f' title="{htmlmod.escape(RS.tips()[m.group(1)])}"', h)
 
 
 def forms_in(markup):
@@ -184,9 +195,11 @@ class TestTheRenderedSite(unittest.TestCase):
             self.assertGreater(args, 0, f'{self.c.key[pid]} has no argument trees')
             self.assertNotIn('class="tiles"', h[:args], f'{self.c.key[pid]} announces scores above its arguments')
             eng = self._engine(h)
-            for row in ('Belief score', 'Positive total', 'Negative total', 'Truth score'):
+            # the totals of what is filed are there once something is
+            totals = ('Belief score', 'Positive total', 'Negative total') if self.c.stats(pid)['nrows'] else ()
+            for row in (*totals, 'Truth score', 'Score', 'Starting point'):
                 self.assertIn(row, eng, f'{self.c.key[pid]} lost the {row} row from its derivation')
-                self.assertIsNotNone(self._num(eng[row]), f'{self.c.key[pid]} engine {row} is not a number: {eng[row]!r}')
+                self.assertIsNotNone(self._num(eng[row].split(', ')[0]), f'{self.c.key[pid]} engine {row} is not a number: {eng[row]!r}')
 
     def test_a_scored_table_never_shows_a_score_with_no_row(self):
         for pid, h in self.html.items():
@@ -2238,7 +2251,7 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
         for s in self.WORK_ALWAYS + ('Beliefs This Work Carries', 'Add to this page'): self.assertIn(s, names)
         for s in ('Persuasion Patterns', 'Is It a Great Work? Evidence and Objective Criteria', 'Predictions the Work Made', 'Hidden Assumptions and Bias Risks'):
             self.assertNotIn(s, names, f'{s} is shown with nothing filed in it')
-        i = h.find('<span>Add to this page</span>'); spare = add_links(h[i:h.find('</section>', i)])
+        i = h.find('<span>Add to this page</span>'); spare = add_links(h[i:h.find('</section>', i)], h)
         for f in ('evidence', 'criterion', 'prediction', 'assumption', 'bias'): self.assertIn('add-' + f, spare, f'the link that files the first {f} is gone')
         for said in self.WORK_SAYS_EMPTY: self.assertNotIn(said, h)
 
@@ -2269,7 +2282,7 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
             names = [n for _, n in self._shown(h)]
             great = bool(sp['evid']['for'] or sp['evid']['against'] or sp.get('criteria'))
             self.assertEqual('Is It a Great Work? Evidence and Objective Criteria' in names, great, f'{key}: the part is shown without an entry, or hidden with one')
-            i = h.find('<span>Add to this page</span>'); spare = add_links(h[i:h.find('</section>', i)]) if i > 0 else {}
+            i = h.find('<span>Add to this page</span>'); spare = add_links(h[i:h.find('</section>', i)], h) if i > 0 else {}
             if not (sp['evid']['for'] or sp['evid']['against']): self.assertIn('add-evidence', spare, f'{key}: the link that files its first finding is not under Add to this page')
             if not sp.get('criteria'): self.assertIn('add-criterion', spare, f'{key}: the link that files its first criterion is not under Add to this page')
 
@@ -3380,7 +3393,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         word stays on the page for a screen reader and for a touch screen, which has nothing to point with."""
         import render_site as RS
         for title in ('Argument Trees', 'Testable Predictions'):
-            lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, title), re.S)
+            lines = re.findall(r'<div class="fx">(.*?)</div>', pointed(self._section(self.a, title)), re.S)
             self.assertTrue(lines, f'{title}: no row carries its factor line')
             for line in lines:
                 self.assertEqual(self._words(line), [w for _, w in RS.COUNT_FACTORS] + [RS.TOTAL], f'{title}: {line}')
@@ -3689,13 +3702,13 @@ class TestPeopleCanTakePart(unittest.TestCase):
             h, key = self.html[pid], self.c.key[pid]
             links = add_links(h)
             self.assertGreaterEqual(len(links), len(self.SECTIONS), f'{key} lost a link')
-            self.assertEqual(len(links), h.count('class="addlink" id="'), f'{key}: two links carry one id')
+            self.assertEqual(len(links), h.count('<button class="addlink" form="'), f'{key}: two links carry one id')
             for fid, a in links.items():
                 label = re.search(r'<label\b[^>]*\bfor="%s-text"[^>]*>([^<]+)</label>' % re.escape(fid), self.written)
                 self.assertIsNotNone(label, f'{key} {fid}: the form the link opens has no heading')
                 self.assertIn(a['text'], (label.group(1), re.sub(r'^Add an? ', 'Add the first ', label.group(1))),
                               f'{key} {fid}: the link and the form it opens are named differently')
-                self.assertLessEqual(len(a['tag']) - len(key), 280, f'{key} {fid}: the link has grown, and it is under every table of every page')
+                self.assertLessEqual(len(a['tag']), 110 + len(re.sub(r"^.*? data-o='|'>$", '', a['tag']) if a['o'] else ''), f'{key} {fid}: the link has grown, and it is under every table of every page')
                 checked += 1
             forms = {re.search(r'\bid="([^"]+)"', t).group(1): t for t in re.findall(r'<form\b[^>]*\bclass="add"[^>]*>', h)}
             self.assertLessEqual(set(forms), {'add-belief'}, f'{key}: a form its link could have opened is on the page again')
@@ -3721,9 +3734,9 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertGreater(i, 0, 'the popover styles are not behind a check that the browser knows popovers'); self.assertGreater(j, i)
         inside, outside = css[i:j], css[:i] + css[j:]
         self.assertNotIn(':popover-open', outside, 'a browser that cannot open a popover is told to hide the forms')
-        self.assertIn('button.addlink,.add .x{display:none}', outside, 'a browser that cannot open a popover shows a button that does nothing')
-        self.assertIn('button.addlink{display:block}', inside)
-        self.assertIn('\n.addlink{display:block', outside, 'an Add link is hidden from a browser in which it would still open its form')
+        self.assertIn('button.addlink[popovertarget],.add .x{display:none}', outside, 'a browser that cannot open a popover shows a button that does nothing')
+        self.assertIn('button.addlink[popovertarget]{display:block}', inside)
+        self.assertRegex(outside, r'[\n}]\.addlink\{display:block', 'an Add link is hidden from a browser in which it would still open its form')
         self.assertIn('.add[popover]:not(:popover-open):not(:target),.add[data-wired]:not(:popover-open){display:none}', inside,
                       'with scripts off, a link to a form\'s address reaches nothing')
         self.assertIn('.add[popover]:popover-open{position:fixed', inside)
@@ -3747,7 +3760,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertGreater(seen, 0)
         with open(os.path.join(self.dir, 'contribute.js')) as fh: js = fh.read()
         self.assertIn('a[href^="#add-"]', js)
-        self.assertIn("hasAttribute('data-add')", js, 'the script does not know a link from a form when it is asked to open one')
+        self.assertIn("getAttribute('name') === 'section'", js, 'the script does not know a link from a form when it is asked to open one')
 
     def test_every_link_to_a_form_anywhere_on_the_site_lands_on_one(self):
         """From any page to any page: the lists that end "with no cost or benefit listed yet" link a belief's page at
@@ -3814,7 +3827,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         seen, worded = Counter(), Counter()
         for kind, key, h in pages:
             links = add_links(h)
-            self.assertEqual(len(links), h.count('class="addlink" id="'), f'{key}: two Add links carry one id')
+            self.assertEqual(len(links), h.count('<button class="addlink" form="'), f'{key}: two Add links carry one id')
             for fid, a in links.items():
                 sec, side = a['section'], a['side']
                 self.assertIn(sec, RS.FORMS, f'{key}: {fid} names a table no form is for'); self.assertNotEqual(sec, 'belief')
@@ -3824,7 +3837,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertIn(name, self.templates, f'{key}: {fid} opens a form that was never written')
                 self.assertEqual(a['q'], {'template': ['contribute.yml'], 'page': [key], 'section': [sec], 'side': [side]}, f'{key}: {fid}')
                 self.assertTrue(a['href'].startswith(RS.NEW_ISSUE + '?template=contribute.yml&page='), f'{key}: {fid} goes to {a["href"]}')
-                self.assertRegex(a['tag'], r'\starget="_blank" rel="nofollow noopener">$', f'{key}: {fid}')
+                self.assertRegex(a['form'], r'\starget="_blank" rel="noopener">$', f'{key}: {fid}')
                 self.assertTrue(a['text'].strip(), f'{key}: {fid} has no words')
                 f = self.templates[name]
                 self.assertLessEqual(set(a['o']), set(RS.SAID), f'{key}: {fid} hands its form wording the script does not place')
@@ -3851,26 +3864,70 @@ class TestPeopleCanTakePart(unittest.TestCase):
 
     def test_a_claim_nobody_has_argued_is_a_small_page(self):
         """A claim page with nothing on it weighed 63,000 bytes, 37,000 of them forms nobody had opened, and there are
-        thousands of such pages. It is now under 40,000, and its Add links together are a small part of that."""
+        thousands of such pages. They came to 40,000 once the forms were written
+        once, and to 21,000 once the addresses, hover texts and the scoring table's working were too, which is what keeps
+        the whole site under the size its host takes."""
         bare = [pid for pid in self.claims if self.c.kind(pid) == 'claim'
                 and not any(any(v.values()) if isinstance(v, dict) else v for k, v in self.c.specs[pid].items() if k in ('args', 'evid', 'pred_true', 'pred_false'))
                 and len(self.c.specs[pid].get('used_in') or []) <= 1]
         self.assertGreater(len(bare), 100, 'too few claims with nothing on them to say what one weighs')
         sizes = sorted(len(self.html[pid].encode('utf-8')) for pid in bare)
-        self.assertLess(sizes[len(sizes) // 2], 40000, 'a claim page with nothing on it has grown back')
-        self.assertLess(sizes[len(sizes) * 9 // 10], 40000, 'one bare claim page in ten is over the size the forms were taken off to reach')
+        self.assertLess(sizes[len(sizes) // 2], 23000, 'a claim page with nothing on it has grown back')
+        self.assertLess(sizes[len(sizes) * 9 // 10], 26000, 'one bare claim page in ten is over the size its repeated parts were taken off to reach')
         for pid in bare[:50]:
             links = add_links(self.html[pid])
-            self.assertLess(sum(len(a['tag']) + len(a['text']) + 4 for a in links.values()), 10000, f'{self.c.key[pid]}: its Add links have grown')
+            self.assertLess(sum(len(a['tag']) + len(a['text']) + 4 for a in links.values()), 4500, f'{self.c.key[pid]}: its Add links have grown')
 
-    def test_with_scripts_off_the_page_says_what_still_works(self):
-        for pid in self.claims[:10]:
-            h = self.html[pid]
-            i = h.find('id="take-part"')
-            self.assertIn('<noscript><p class="fine">With scripts turned off, each Add link opens the form on GitHub', h[i:i + 2000])
-            # which is what the address of each one is
-            for fid, a in add_links(h).items():
-                self.assertTrue(a['href'].startswith('https://github.com/myklob/ideastockexchange/issues/new?template=contribute.yml&'), f'{fid} goes to {a["href"]}')
+    def test_with_scripts_off_every_link_still_reaches_its_form(self):
+        """Each Add link goes to GitHub's form for its table by itself, and every other link to one of those forms holds
+        each field intake reads. Only the title is left to the script, and what needs scripts is on the guide."""
+        from urllib.parse import parse_qs, urlsplit
+        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'outline.yml': set(),
+                'contribute.yml': {'page', 'section', 'side'}}
+        seen, titled = Counter(), 0
+        for pid in self.claims:
+            h, key = self.html[pid], self.c.key[pid]
+            for href in re.findall(r'href="(https://github\.com/myklob/ideastockexchange/issues/new\?[^"]+)"', h):
+                q = parse_qs(urlsplit(htmlmod.unescape(href)).query); form = q['template'][0]
+                self.assertLessEqual(need[form], set(q), f'{key}: a link to {form} leaves a field empty: {href}')
+                if 'title' not in q: self.assertLessEqual(len(href) - sum(len(q[k][0]) for k in ('page', 'on') if k in q), 230, f'{key}: {href} has grown')
+                seen[form] += 1; titled += 'title' in q
+        for form in ('vote.yml', 'stake.yml', 'war.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
+        # a link whose claim the page does not have beside it keeps the title in its address, and there are few of those
+        self.assertGreater(titled, 0); self.assertLess(titled / seen['vote.yml'], 0.1, 'the claim is written out again inside the votes')
+        with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
+        part = readable(guide[guide.index('id="take-part"'):])
+        for want in ('With scripts turned off', 'the words a number or a factor shows when pointed at'): self.assertIn(want, part[:6000])
+
+    def test_the_words_every_page_shares_are_in_one_file(self):
+        """A hover text that reads the same on every row, and the working of the Scoring Engine table, were a tenth of the
+        site, one copy a page. page.js holds each once: every page loads it, every code a page uses is in it, and every
+        line of every page's Scoring Engine has its working there and on the guide."""
+        import reading as G, render_site as RS
+        with open(os.path.join(self.dir, 'page.js'), encoding='utf-8') as fh: js = fh.read()
+        shared = json.loads(re.search(r'var TIPS = (\{.*?\n\});', js, re.S).group(1))
+        self.assertEqual(shared['engine'], G.ENGINE_LINES)
+        self.assertEqual({k: shared[k] for k in RS.tips()}, RS.tips())
+        self.assertEqual(len(set(RS.tips().values())), len(RS.tips()), 'one text has two codes')
+        used, lines = set(), set()
+        for key, h in self.html.items():
+            name = key if isinstance(key, str) else self.c.key[key]
+            self.assertRegex(h, r'<script src="(\.\./)?page\.js" defer></script>', f'{name} does not load what every page shares')
+            used |= set(re.findall(r'\sdata-t="([^"]*)"', h))
+            for t in set(re.findall(r'\stitle="([^"]*)"', h)): self.assertNotIn(htmlmod.unescape(t), RS.tips().values(), f'{name} writes a shared text out in full')
+            i = h.find('class="plain engine"')
+            if i > 0: lines |= {htmlmod.unescape(x) for x in re.findall(r'<td class="t">([^<]*)</td>', h[i:h.index('</table>', i)])}
+        self.assertGreater(len(used), 20, 'hardly any page names a shared text, so this checked nothing')
+        self.assertLessEqual(used, set(RS.tips()))
+        self.assertGreater(len(lines), 30); self.assertEqual(lines - set(G.ENGINE_LINES), set(), 'a line of the Scoring Engine has no working anywhere')
+        self.assertEqual(set(G.ENGINE_LINES) - lines, set(), 'the guide explains a line no page has')
+
+    def test_the_whole_site_fits_its_host(self):
+        """GitHub Pages publishes at most 1 GB. A publish stops a tenth short of that, and says what to do."""
+        import render_site as RS
+        size = RS.site_size(self.dir)
+        self.assertGreater(size, 100e6); self.assertEqual(RS.size_fault(size), '', 'the site is too big to publish')
+        self.assertIn('Never remove an entry', RS.size_fault(RS.SIZE_LIMIT + 1)); self.assertLess(RS.SIZE_LIMIT, 1e9)
 
     def test_the_page_says_once_how_to_take_part_and_links_the_rest(self):
         """The note under the Contribute heading says what a form does and the account it needs, in a sentence or two,
@@ -4048,7 +4105,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             h1 = re.search(r'<h1>(.*?)</h1>', h, re.S).group(1)
             self.assertLess(h1.find('class="hs"'), h1.find('class="votes"'), f'{key}: the votes come before the score badge')
             for v in ('agree', 'disagree'):
-                url = RS.vote_url(key, v, text=self.c.standalone(pid)).replace('&', '&amp;')
+                url = RS.vote_url(key, v).replace('&', '&amp;')
                 self.assertIn(f'href="{url}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', h1,
                               f'{key} has no {v} vote link on its heading line')
                 self.assertIn(f'class="vote {"up" if v == "agree" else "down"}"', h1, f'{key}: the {v} link is not a thumb')
@@ -4808,7 +4865,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             self.assertNotIn('The wiki also specifies', t)
             self.assertNotIn("the wiki's own rule", t)
             for r in self.c.sens.of(b)['rows']:
-                self.assertRegex(self.html[b], r'<td class="u" title="[^"]+">' + re.escape(r['verdict']) + '</td>',
+                self.assertRegex(pointed(self.html[b]), r'<td class="u" title="[^"]+">' + re.escape(r['verdict']) + '</td>',
                                  f'{self.c.key[b]}: {r["verdict"]!r} in What it does here carries no meaning to point at')
             if self.c.specs[b].get('positivity') is not None and self.c.topic_has_sides(self.c.topic_of(b)):
                 self.assertIn('on a -100 to +100 scale', t, f'{self.c.key[b]}: the axis position has no scale')
@@ -5605,10 +5662,10 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
             self.assertIn(f'>{v}</td><td class="u">{meaning}</td>', change)
         swept = next(p for p in self.claims if self.c.sens.of(p)['rows'])
         for head, tip in G.SWEEP_COLUMNS.items():
-            self.assertRegex(self.html[swept], r'<th\b[^>]*title="' + re.escape(htmlmod.escape(tip)) + '"[^>]*>' + re.escape(head) + '</th>')
+            self.assertRegex(pointed(self.html[swept]), r'<th\b[^>]*title="' + re.escape(htmlmod.escape(tip)) + '"[^>]*>' + re.escape(head) + '</th>')
         listed = next(p for p in self.c.beliefs if self.c.specs[p].get('int_sup'))
         for word, tip in G.INTEREST_COLUMNS.items():
-            self.assertRegex(self.html[listed], r'<span class="w"><abbr\b[^>]*title="' + re.escape(htmlmod.escape(tip)) + '"[^>]*>' + word + '</abbr>',
+            self.assertRegex(pointed(self.html[listed]), r'<span class="w"><abbr\b[^>]*title="' + re.escape(htmlmod.escape(tip)) + '"[^>]*>' + word + '</abbr>',
                              f'{self.c.key[listed]}: {word} under an interest does not say what it measures')
         self.assertIn('href="#votes"', self.part('heading'))
         for note in (RS.VOTE_HOW, RS.VOTE_NOTE): self.assertIn(note, self.part('votes'))
@@ -5699,9 +5756,9 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
                 self.assertIsNone(table, f'{self.c.key[pid]} is a belief and lists a claim\'s questions'); continue
             ck = CT.BY_ID[RS.claim_kind(self.c, pid)[0]]
             self.assertIsNotNone(table, f'{self.c.key[pid]} does not list what a {ck["name"].lower()} claim has to show')
-            asked = [htmlmod.unescape(re.sub(r'<[^>]+>', '', m)) for m in re.findall(r'<strong>(.*?)</strong>', table.group(1), re.S)]
+            asked = [htmlmod.unescape(m) for m in re.findall(r'<td class="t">([^<]*)</td>', table.group(1))]
             self.assertEqual(asked, [q.ask for q in ck['truth']], f'{self.c.key[pid]}: the questions are not its kind\'s')
-            self.assertIn(f'../types.html#{ck["id"]}', h, f'{self.c.key[pid]} does not link its kind of claim')
+            self.assertIn(f'<a href="../types.html#{ck["id"]}">Why each is asked</a>', h, f'{self.c.key[pid]} does not link why each is asked')
             kinds.add(ck['id'])
         self.assertGreaterEqual(len(kinds), 4, 'too few kinds of claim were read for this check to mean much')
 
