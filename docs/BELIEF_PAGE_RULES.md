@@ -727,7 +727,8 @@ feed it. Renders nothing when no open contract exists.
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
     a vote for the claim already here. A thumb is one click, kept in the
-    reader's own browser, with a link that has it counted for everyone on GitHub. A vote is shown as what a person feels,
+    reader's own browser, with a link that has it counted for everyone on GitHub. Under the
+    heading's meta line the page asks how much the reader supports the belief, 1 to 10, kept the same way. A vote is shown as what a person feels,
     next to what the analysis says, and never moves a score. On the built site the
     page says so in one clause on the meta line under the heading ("Votes say what feels true
     and never move a score."), and the note that opens the Contribute section at the foot (where this item

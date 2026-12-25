@@ -36,6 +36,7 @@ out.voteOn = C.voteUrl(REPO, 'some-key', 'agree', 'some-page');
 out.parsed = [C.parseVote(out.vote), C.parseVote(out.voteOn), C.parseVote('https://example.org/issues/new?page=a')];
 var up = {id: 'a', vote: 'agree'}, down = {id: 'a', vote: 'disagree'}, one = C.castVote({b: 'agree'}, up);
 out.cast = [one, C.castVote(one, down), C.castVote(one, up)];
+out.rated = [C.castVote({}, {id: 'a', vote: 7}), C.castVote({a: 7}, {id: 'a', vote: 9}), C.castVote({a: 9}, {id: 'a', vote: 9})];
 out.titles = job.titles.map(function (t) { return C.voteTitle(t[0], t[1], t[2], t[3], t[4]); });
 process.stdout.write(JSON.stringify(out));
 """.replace('REPO', json.dumps(REPO))
@@ -205,6 +206,9 @@ class TestTheScoringPort(unittest.TestCase):
         with open(JS, encoding='utf-8') as fh: src = fh.read()
         use = src[src.index('function wireVotes'):src.index('function showMatches')]
         self.assertIn('ev.preventDefault()', use, 'a click on a thumb leaves the page')
+
+    def test_a_number_from_1_to_10_is_kept_changed_or_taken_back(self):
+        self.assertEqual(self.out['rated'], [{'a': 7}, {'a': 9}, {}])
 
     def test_a_vote_arrives_under_the_same_title_from_the_script_and_from_the_page(self):
         """The issue title is the first thing the GitHub page shows, so it names the thumb clicked and the claim in
@@ -625,7 +629,7 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 600)
+        self.assertLessEqual(src.count('\n'), 640)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')

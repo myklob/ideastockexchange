@@ -606,7 +606,10 @@ which the task list carries. **Who sees a vote is the voter's choice** (the owne
 keep upvotes or downvotes private. THe user should be able to decide"). He also wants a dating service in which a user can
 "prohibit connecting with other users who upvoted specific thing" and move others up a list by their votes or by rankings from
 1 to 10. It reads votes and is read by no scorer, and a vote its owner keeps private is never used to block, rank or explain a
-match, because a person who vanishes from a list has had the vote revealed. Every word about a vote says what feels true, never what
+match, because a person who vanishes from a list has had the vote revealed. **Two questions, two places** (the owner, December 2026): a thumb
+under a reason says "what feels right or wrong to you", and a belief or claim's own page asks "how much you support the belief on
+a scale of 1 to 10" (`support_scale`, drawn by `wireRating`, kept in `ise-ratings`); which question is better is argued at
+`site-scores-arguments-ask-readers`. No scorer reads either. Every word about a vote says what feels true, never what
 is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
 filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
 that people sincerely give reasons that were not the real cause of what they did, in a few patients.

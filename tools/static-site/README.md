@@ -606,7 +606,7 @@ page carries the pair beside each belief the work carries, as a vote on whether 
 hover says "this page" when the vote is about the page being read and names the page otherwise. A row with
 an importance page also carries "Importance:" thumbs (high / low), a vote on that page; a row with either labels its first
 pair "Feels true:". A thumb is one click: `contribute.js` keeps the vote in the reader's browser (`localStorage`, `ise-votes`), marks the thumb,
-and takes it back on a second click; nothing is sent, and the figure beside the thumb stays the count from `votes.csv`. The link in the note
+and takes it back on a second click; a belief or claim's own page also asks for 1 to 10 (`support_scale`, `ise-ratings`); nothing is sent, and the figure beside the thumb stays the count from `votes.csv`. The link in the note
 that appears ("Count it for everyone"), which is also the thumb's own address with scripts off, opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
 (`vote_title`, mirrored in `contribute.js`); the form says at its top that nothing needs filling in. Keep every
 value in the issue forms a word YAML 1.1 reads as a string: a bare `on`, `yes` or `no` is a boolean, GitHub then

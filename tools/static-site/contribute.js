@@ -311,7 +311,8 @@
      GitHub form, the thumb's own address, for a reader who wants it counted there. With scripts off, or with a key
      held, the thumb is that link. */
   var VOTES = 'ise-votes';
-  var held = {};                       /* the votes of this visit, for a browser that will not store them */
+  var RATINGS = 'ise-ratings';         /* page key -> 1 to 10, how much this reader supports it */
+  var held = {};                       /* what this visit chose, for a browser that will not store it */
   function parseVote(href) {
     var q = {}, parts = String(href || '').replace(/^[^?]*\??/, '').split('&');
     for (var i = 0; i < parts.length; i++) { var at = parts[i].indexOf('='); if (at > 0) q[parts[i].slice(0, at)] = decodeURIComponent(parts[i].slice(at + 1)); }
@@ -324,17 +325,16 @@
     if (out[v.id] === v.vote) delete out[v.id]; else out[v.id] = v.vote;
     return out;
   }
-  function readVotes() {
-    try { var got = JSON.parse(root.localStorage.getItem(VOTES) || '{}'); return got && typeof got === 'object' ? got : {}; }
-    catch (e) { return held; }
+  function readKept(name) {
+    try { var got = JSON.parse(root.localStorage.getItem(name) || '{}'); return got && typeof got === 'object' && !held[name] ? got : held[name] || {}; }
+    catch (e) { return held[name] || {}; }
   }
-  function saveVotes(votes) {
-    held = votes;
-    try { root.localStorage.setItem(VOTES, JSON.stringify(votes)); return true; } catch (e) { return false; }
+  function keep(name, all) {
+    try { root.localStorage.setItem(name, JSON.stringify(all)); delete held[name]; return true; } catch (e) { held[name] = all; return false; }
   }
   /* every thumb in a part of the page drawn as this reader left it; kept is false when the browser would not store the vote */
   function showVotes(scope, kept) {
-    var votes = readVotes(), thumbs = scope.querySelectorAll('a.vote');
+    var votes = readKept(VOTES), thumbs = scope.querySelectorAll('a.vote');
     for (var i = 0; i < thumbs.length; i++) {
       var a = thumbs[i], v = parseVote(a.getAttribute('href')), on = !!v && votes[v.id] === v.vote, box = a.parentNode;
       if (!v) continue;
@@ -350,13 +350,35 @@
       box.appendChild(note);
     }
   }
+  /* On a claim's own page: how much the reader supports it, 1 to 10. The same number again takes it back. */
+  function showRating(box, kept) {
+    var got = readKept(RATINGS)[box.getAttribute('data-rate')], buttons = box.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(got === i + 1));
+    box.querySelector('.said').textContent = !got ? '1 is not at all, 10 is completely.' :
+      'You said ' + got + '. ' + (kept === false ? 'This browser will not save it.' : 'Saved in this browser only.');
+  }
+  function wireRating(box) {
+    var ask = 'How much do you support this ' + box.getAttribute('data-noun') + '?';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', ask);
+    box.appendChild(el('span', ask, {'class': 'q'}));
+    for (var n = 1; n <= 10; n++) box.appendChild(el('button', String(n), {type: 'button'}));
+    box.appendChild(el('span', '', {'class': 'said', role: 'status'}));
+    box.addEventListener('click', function (ev) {
+      if (!ev.target || ev.target.tagName !== 'BUTTON') return;
+      showRating(box, keep(RATINGS, castVote(readKept(RATINGS), {id: box.getAttribute('data-rate'), vote: Number(ev.target.textContent)})));
+    });
+    showRating(box);
+  }
   function wireVotes() {
+    var scales = document.querySelectorAll('.rate[data-rate]');
+    for (var i = 0; i < scales.length; i++) wireRating(scales[i]);
     var use = function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null, v = a && parseVote(a.getAttribute('href'));
       if (!v || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       if (ev.type === 'keydown' && ev.key !== ' ') return;
       ev.preventDefault();
-      showVotes(document, saveVotes(castVote(readVotes(), v)));
+      showVotes(document, keep(VOTES, castVote(readKept(VOTES), v)));
     };
     document.addEventListener('click', use);
     document.addEventListener('keydown', use);     /* a button answers to the space bar; a link does not */

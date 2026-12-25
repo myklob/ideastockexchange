@@ -133,7 +133,11 @@ def sections(min_voters=3):
             'ends, repetition makes a false statement feel truer, and people feel more empathy for their own group than for a rival. '
             'The findings, and the case that votes should count for more, are argued on '
             '<a href="p/site-scores-arguments-never-let.html">the page about votes and scores</a>.',
-            'Your thumbs are kept in your own browser and nobody else sees them, because the site is a set of files with no server to '
+            'The page of a belief or claim also asks how much you support it, from 1 to 10. A thumb says what feels right or wrong '
+            'to you; the number says how strongly you stand behind the claim once you have read the reasons for it and against it. '
+            'It moves no score. Whether a thumb or a number is the better question is argued on '
+            '<a href="p/site-scores-arguments-ask-readers.html">its own page</a>.',
+            'Your thumbs and your numbers are kept in your own browser and nobody else sees them, because the site is a set of files with no server to '
             'send them to. The link that appears after a vote sends that one vote to GitHub, which takes a free account, and it is '
             'then counted for everyone. The figure beside a thumb is the votes counted that way. Once '
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
@@ -687,10 +691,10 @@ def render(c, root_head, foot, min_voters=3):
              'both. The last parts are for the other kinds of page. The exact formulas, with the numbers this version of '
              'the site uses, are on <a href="method.html">Method</a>.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in S) + '</p>')
-    case = 'site-scores-arguments-never-let'     # the belief the vote part links; a build of other tables may not hold it
-    held = case in c.key.values()
+    # the beliefs the vote part links; a build of other tables may not hold them
+    gone = [k for k in ('site-scores-arguments-never-let', 'site-scores-arguments-ask-readers') if k not in c.key.values()]
     for a, t, paras, exact in S:
-        if not held: paras = [re.sub(rf'<a href="p/{case}\.html">(.*?)</a>', r'\1', p) for p in paras]
+        for case in gone: paras = [re.sub(rf'<a href="p/{case}\.html">(.*?)</a>', r'\1', p) for p in paras]
         body = ''.join(p if p.startswith(('<table', '<h3')) else f'<p class="blurb say">{p}</p>' for p in paras)
         tail = (f'<p class="blurb say">The exact rule, with the numbers this version uses: <a href="{exact[1]}">{exact[0]}</a>.</p>'
                 if exact else '')
