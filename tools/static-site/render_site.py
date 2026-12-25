@@ -41,6 +41,7 @@ import builders as BUILDERS
 import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
+import argdown as ARGDOWN
 import elsewhere as ELSE
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
@@ -672,6 +673,7 @@ def json_ld(c, pid):
     if tk: out['topic'] = PUBLIC + 't/' + c.topic_href(tk)
     out.update(ELSE.same_as(elsewhere_of(c, pid)))
     aif = (f'<link rel="alternate" type="application/json" title="Argument map (AIF)" href="../aif/{esc(c.key[pid])}.json">'
+           f'<link rel="alternate" type="text/plain" title="Argdown" href="../argdown/{esc(c.key[pid])}.argdown">'
            f'<link rel="alternate" type="application/json" title="Topic file for Ameliorate" href="../ameliorate/{esc(c.key[pid])}.json">'
            if c.kind(pid) == 'belief' else '')
     return ('<link rel="alternate" type="application/json" href="' + esc(c.key[pid]) + '.json">' + aif +
@@ -7454,23 +7456,34 @@ table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-num
 # ------------------------------------------------------------------------------------------------ main
 AIF_PARTS = (('args', 'agree', 1), ('args', 'disagree', -1), ('evid', 'for', 1), ('evid', 'against', -1))
 
+def filed_as_argument(c, p):
+    """What a page lists as reasons and findings, for the files that hold the argument alone (aif.py, argdown.py): each
+    (page or None, words, side, linkage page or None). A listing that points at a page this build does not publish keeps
+    its words, as it does on the page."""
+    sp = c.specs.get(p) or {}
+    for part, side, sign in AIF_PARTS:
+        for d in (sp.get(part) or {}).get(side, []):
+            page = d['id'] if is_page(d.get('id')) and d['id'] in c.key else None
+            words = c.standalone(page) if page is not None else c.rowtext(d)
+            if str(words or '').strip():
+                yield page, words, sign, (d['link'] if is_page(d.get('link')) and d['link'] in c.specs else None)
+
+def filed_on_link(c, l): return [(q, w, sign) for q, w, sign, _ in filed_as_argument(c, l)]
+
 def aif_map(c, pid):
     """A belief with everything beneath it as an argument map another tool opens (aif.py): its reasons and findings,
-    theirs in turn, and the reasons filed on each listing's linkage page. A listing that points at a page this build
-    does not publish keeps its words, as it does on the page."""
-    def filed(p):
-        sp = c.specs.get(p) or {}
-        for part, side, sign in AIF_PARTS:
-            for d in (sp.get(part) or {}).get(side, []):
-                page = d['id'] if is_page(d.get('id')) and d['id'] in c.key else None
-                words = c.standalone(page) if page is not None else c.rowtext(d)
-                if str(words or '').strip():
-                    yield page, words, sign, (d['link'] if is_page(d.get('link')) and d['link'] in c.specs else None)
+    theirs in turn, and the reasons filed on each listing's linkage page."""
     at = lambda p: PUBLIC + 'p/' + c.href(p)
-    return AIF.nodeset(pid, c.standalone, lambda p: list(filed(p)), lambda l: [(q, w, sign) for q, w, sign, _ in filed(l)], url=at,
+    return AIF.nodeset(pid, c.standalone, lambda p: list(filed_as_argument(c, p)), lambda l: filed_on_link(c, l), url=at,
                        generator={'name': 'Idea Stock Exchange', 'page': at(pid), 'about': PUBLIC + BUILDERS.PAGE,
                                   'holds': 'reasons and findings, and the reasons filed on each linkage page',
                                   'left_out': AIF.LEFT_OUT})
+
+def argdown_file(c, pid):
+    """The same argument in Argdown, the plain-text format (argdown.py)."""
+    return ARGDOWN.document(pid, lambda p: c.key[p], c.standalone, lambda p: list(filed_as_argument(c, p)), lambda l: filed_on_link(c, l),
+                            head={'title': c.standalone(pid), 'author': 'Idea Stock Exchange', 'source': PUBLIC + 'p/' + c.href(pid),
+                                  'pages': PUBLIC + 'p/[title].html', 'about': PUBLIC + BUILDERS.PAGE, 'left_out': ARGDOWN.LEFT_OUT})
 
 AMEL_PARTS = (('benefits', 'benefit'), ('costs', 'detriment'), ('obst_sup', 'obstacle'), ('obst_opp', 'obstacle'), ('compromise', 'mitigation'))
 
@@ -9007,6 +9020,13 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         ns = aif_map(c, pid); wrong = AIF.faults(ns)
         if wrong: raise ValueError(f'aif/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
         _write(os.path.join(outdir, 'aif', c.key[pid] + '.json'), AIF.dumps(ns))
+    # the same argument in Argdown, held to that format's rules the same way
+    os.makedirs(os.path.join(outdir, 'argdown'))
+    for pid in sorted(c.beliefs):
+        if pid not in c.key: continue
+        doc = argdown_file(c, pid); wrong = ARGDOWN.faults(doc)
+        if wrong: raise ValueError(f'argdown/{c.key[pid]}.argdown: ' + '; '.join(wrong[:3]))
+        _write(os.path.join(outdir, 'argdown', c.key[pid] + '.argdown'), doc)
     # and as a topic file for Ameliorate, held to that tool's own limits the same way
     os.makedirs(os.path.join(outdir, 'ameliorate'))
     for pid in sorted(c.beliefs):
