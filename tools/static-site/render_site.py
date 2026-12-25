@@ -2982,7 +2982,7 @@ def vote_count_words(n):
     because one vote is always 100% or 0% and a share of one says nothing about what people think."""
     total = n['agree'] + n['disagree']
     if total >= MIN_VOTERS: return f'{pct(n["agree"] / total)} feel it is true'
-    return f'{n["agree"]} feel it is true, {n["disagree"]} feel it is false'
+    return f'feels true {n["agree"]}, feels false {n["disagree"]}'
 
 def disagreement(c):
     """Pages with votes from at least MIN_VOTERS people, ranked by how far the share of votes to agree sits from

@@ -4086,7 +4086,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         shown from the first vote; the share and the gap appear on the heading line only once MIN_VOTERS people
         have voted, which is the same threshold the ranked list uses."""
         a = re.search(r'<h1>(.*?)</h1>', self._page(self.out_v, 'p/a.html'), re.S).group(1)
-        self.assertIn('67% of voters agree vs a truth score of', a)
+        self.assertIn('67% of voters say it feels true vs a truth score of', a)
         r1 = re.search(r'<h1>(.*?)</h1>', self._page(self.out_v, 'p/r1.html'), re.S).group(1)
         self.assertEqual(thumbs(r1), [(0, 1)])
         self.assertNotIn('of voters agree', r1, 'one vote is shown as a share with a gap')
@@ -4133,8 +4133,8 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertEqual([strip(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, re.S)], ['#', 'Page', 'Votes'])
         # the number column is the count of votes; the line under the claim says the share and the date once
         # MIN_VOTERS people have voted, and the plain counts before that, because one vote is always 0% or 100%
-        self.assertIn('67% agree, last on 2026-09-03', card)
-        self.assertEqual(RS.vote_count_words(self.cv.votes['r1']), '0 agree, 1 disagree', 'one vote is shown as a share')
+        self.assertIn('67% feel it is true, last on 2026-09-03', card)
+        self.assertEqual(RS.vote_count_words(self.cv.votes['r1']), 'feels true 0, feels false 1', 'one vote is shown as a share')
         self.assertRegex(card, r'<td class="sc">3</td>')
         self.assertEqual([self.cv.key[p] for p, *_ in RS.recently_voted(self.cv)], ['a', 'r1'], 'not newest vote first')
         self.assertIn(RS.VOTE_NOTE, card)
