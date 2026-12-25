@@ -3003,6 +3003,25 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         self.assertGreater(read, len(self.beliefs) // 2, 'too few beliefs name a gap for this to have read the table')
 
 
+    def test_no_page_says_a_sourced_reason_rests_on_argument_alone(self):
+        """Six in ten of the pages with this line named a reason that had a source: the list looked only for findings on
+        the reason's own page, and not at the source filed with the reason or the strength its page declares."""
+        import render_site as RS
+        read = 0
+        for p in self.c.specs:
+            if self.c.kind(p) not in ('belief', 'claim'): continue
+            H = RS.Html(self.c); H.pid = p
+            said = [g for g, *_ in RS.page_gaps(H, self.c, p) if 'rests on argument alone' in g]
+            for g in said:
+                read += 1
+                d = next(d for side in ('agree', 'disagree') for d in self.c.specs[p]['args'][side]
+                         if RS.is_page(d.get('id')) and RS.rowref(H, self.c, d) in g)
+                sp = self.c.specs[d['id']]
+                self.assertFalse(d.get('source') or d.get('url') or sp.get('etype') or sp['evid']['for'] or sp['evid']['against'],
+                                 f'{self.c.key[p]} says {self.c.key[d["id"]]} rests on argument alone, and a source is filed for it')
+        self.assertGreater(read, 50, 'too few pages carry the line for this to have read it')
+
+
 class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
     """The owner's direction, December 2026: "You are duplicating the same thing twice ... I don't know why you have all
     these stupid things. I never said any of it. Its redundant, people don't care about the ways, just have boring simple

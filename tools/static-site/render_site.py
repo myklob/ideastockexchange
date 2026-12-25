@@ -2540,7 +2540,10 @@ def page_gaps(H, c, pid):
         top = max(pairs, key=lambda x: abs(x[1]['score']))[0] if pairs else None
         who = f'someone who holds the {noun}' if weak == 'agree' else f'someone who rejects the {noun}'
         if top: out.append((f'A reason to {weak} that answers: “{rowref(H, c, top)}”', f'{REASONS_TITLE[noun == "claim"]}, {side}', who, f'add-argument-{weak}'))
-    unsourced = [d for d in A + D if is_page(d.get('id')) and not (c.specs[d['id']]['evid']['for'] or c.specs[d['id']]['evid']['against'])]
+    # a source filed with the reason, or a strength its page declares, is a source: the line once read only the findings
+    # on the reason's own page, and told the reader of 604 pages that a sourced reason rested on argument alone
+    unsourced = [d for d in A + D if is_page(d.get('id')) and not (d.get('source') or d.get('url') or c.specs[d['id']].get('etype')
+                 or c.specs[d['id']]['evid']['for'] or c.specs[d['id']]['evid']['against'])]
     if unsourced:
         d = max(unsourced, key=lambda d: c.rank.of(d['id']))
         out.append((f'A study, record or dataset for “{rowref(H, c, d)}”, which rests on argument alone', 'Evidence Ledger', 'anyone with the source', 'add-evidence'))

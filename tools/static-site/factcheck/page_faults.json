@@ -1,0 +1,372 @@
+[
+ {
+  "page": "beatles-overrated",
+  "words": "Several innovations popularly credited to the Beatles were done first by others. / The Beatles are generally credited with ideas that earlier artists, such as Chuck Berry, Little Richard and the Shirelles, had already put on record.",
+  "wrong": "The top two reasons to agree make the same point, one with names and one without. Both are counted in full, and both are the \"Strongest reasons for\" in the text offered for sharing. The page stands at +0.04, so counting the point once would put it below zero.",
+  "fix": "Merge them into one reason, or make them different: one on rhythm and blues songwriting and singing, the other naming studio or album firsts, such as the concept album. Until then, argue the overlap on a uniqueness page.",
+  "second_reader": {
+   "real": true,
+   "why": "The two highest-ranked reasons to agree make one point as worded: others did first what the Beatles are credited with. Only their evidence differs (Sinatra and Pet Sounds against Chuck Berry, Little Richard and the Shirelles). Both are also the two reasons in the share text. The Score is +0.04 (5.97 for, 5.93 against), so counting them as one would put it below zero."
+  }
+ },
+ {
+  "page": "beatles-overrated",
+  "words": "The Beatles' widely repeated sales figure of 600 million records is about twice their total of 295.9 million certified units worldwide as compiled from national certification bodies.",
+  "wrong": "This is the first Supporting finding, and it does not support the belief. In the same Wikipedia table most big acts show the same gap: Elvis Presley 500 million claimed and 235.4 million certified, Madonna 400 and 193.4, Led Zeppelin 300 and 143.1. It shows how sales claims differ from certifications, not that the Beatles are overrated. The page also describes this Wikipedia list as a \"Primary official record: statute, judicial holding, agency rule, sworn filing\", which a reader can see is wrong.",
+  "fix": "Post a reason on its linkage page giving the figures for the other acts, so it counts for little here, and correct the source description to compiled statistics.",
+  "second_reader": {
+   "real": true,
+   "why": "I opened the Wikipedia list it cites. The Beatles show 600 million claimed and 295.9 certified, but Elvis shows 500 and 235.4, Madonna 400 and 193.4, and Led Zeppelin 300 and 143.1, so the gap is common among older acts and is not evidence about the Beatles in particular. The page also labels this Wikipedia list \"Primary official record: statute, judicial holding…\", which is wrong."
+  }
+ },
+ {
+  "page": "beatles-overrated",
+  "words": "Here, There and Everywhere: My Life Recording the Music of the Beatles, Geoff Emerick and Howard Massey, 2006",
+  "wrong": "It is listed as a work supporting \"The Beatles are overrated\". It is their own recording engineer's memoir of making the records, and nothing on the page shows it argues they are overrated. A Beatles fan would call it the wrong side at once.",
+  "fix": "List it on the page of the reason it bears on, \"Much of the sound credited to the Beatles' later records came from producer George Martin and engineers such as Geoff Emerick\", and replace it here with a work that argues the belief.",
+  "second_reader": {
+   "real": true,
+   "why": "It is the memoir of their recording engineer, Geoff Emerick, listed as Supporting \"The Beatles are overrated\". Nothing on the page shows that the book argues this, and the row's only address is a library catalogue search. The reviews my search returned describe studio detail and personalities, not a case that the band is overrated."
+  }
+ },
+ {
+  "page": "beatles-overrated",
+  "words": "The 2015 study of Billboard chart audio by Mauch and colleagues found that the largest of three bursts of change in the US charts between 1960 and 2010 came around 1991 with the rise of rap, not around 1964 with the British Invasion.",
+  "wrong": "The finding just above it comes from the same paper, so one study counts as two of the five supporting findings filed directly on this belief. This one also makes the same point as the reason \"The rise of hip hop changed the sound of American popular music more than the Beatles did\". Lower in the list, \"Paul McCartney has said the Beach Boys' Pet Sounds pushed the Beatles toward Sgt. Pepper\" appears twice as well, once inside a longer finding.",
+  "fix": "Keep the 1964 result here and move the 1991 result under the hip hop reason as its evidence. Show the McCartney statement once.",
+  "second_reader": {
+   "real": true,
+   "why": "Findings 2 and 3 both cite the same Mauch et al. 2015 paper, and finding 3 makes the point reason 6 already makes about hip hop, so one study counts more than once. One correction to the report: four supporting findings, not five, are filed directly on the belief. The McCartney and Pet Sounds statement also appears twice, in findings 6 and 8."
+  }
+ },
+ {
+  "page": "beatles-overrated",
+  "words": "Calling the Beatles overrated mistakes their wide influence for a lack of originality.",
+  "wrong": "The sentence is hard to follow alone, because influence and lack of originality are not things people confuse. The intended point seems to be that Beatles songs sound ordinary now because so many later acts copied them, and the sentence never says so.",
+  "fix": "Say it directly: \"Beatles songs can sound ordinary today because so many later musicians copied them.\"",
+  "second_reader": {
+   "real": true,
+   "why": "Minor, a clarity fault. The reason never says what it means: that the songs sound ordinary today because so many later acts copied them. That sentence exists only on the reason's own page, so a reader of this page meets a conclusion without its reason."
+  }
+ },
+ {
+  "page": "lebron-james-has-had",
+  "words": "Michael Jordan's career totals trail LeBron James's mainly because Jordan missed nearly four prime seasons to two retirements, not because he produced less when he played, and a career should be judged by quality of play rather than years logged.",
+  "wrong": "False on the page's own figures for two of the three totals. Per game, Jordan averaged 6.2 rebounds (6,672 in 1,072 games) against James's 7.5 (12,095 in 1,622), and 5.3 assists (5,633) against 7.4 (12,016). At his own rates Jordan would have needed about 11 more full seasons to match the rebounds and about 15 to match the assists. It holds only for points. The count is off too: the two retirements before his Washington return cost him nearly five seasons (1993-94, most of 1994-95, and 1998-99 through 2000-01), and the last three were at ages 35 to 37, not his prime. Any basketball fan will object at once, and it is in the visible reasons to disagree.",
+  "fix": "Limit it to scoring and drop the count and the second claim: \"Michael Jordan trails LeBron James in career points because he played 550 fewer games, not because he scored less in them: 30.1 points a game against 26.8.\" Put the line about quality over years on its own. Correct the matching finding (\"Jordan missed nearly four prime seasons to two retirements\") the same way.",
+  "second_reader": {
+   "real": true,
+   "why": "Wrong on the page's own figures for two of the three totals. Jordan had 6.2 rebounds a game (6,672 in 1,072) against 7.5 for James (12,095 in 1,622), and 5.3 assists against 7.4. At his own rates Jordan would need about 870 more games for the rebounds and about 1,200 for the assists, so missed seasons do not explain the gap. It holds only for points (30.1 against 26.8 a game). The finding beneath repeats the error."
+  }
+ },
+ {
+  "page": "lebron-james-has-had",
+  "words": "LeBron James has averaged at least 20 points in each of his 23 seasons, so his career includes a decade of starter-level play at ages when Michael Jordan was retired or finishing with the Washington Wizards.",
+  "wrong": "Out of date and overstated. James is now in his 24th season, and Basketball Reference shows him at 17.8 points a game after 23 games of 2026-27. \"A decade\" is also too many: James has played seven full seasons since age 35, the age at which Jordan left the Bulls, and nine only if Jordan's first retirement in his early thirties is counted. The career totals in reason 1 (\"43,440 regular season points\") carry no date and are already behind the live figure.",
+  "fix": "Date it and count it: \"LeBron James averaged at least 20 points in each of his first 23 seasons, seven of them from age 35 on, when Michael Jordan was retired or finishing with the Washington Wizards.\" Add \"through the 2025-26 season\" to the totals in reason 1.",
+  "second_reader": {
+   "real": true,
+   "why": "Out of date. Basketball Reference, opened now, shows 17.8 points a game over 23 games of 2026-27, his 24th season, so \"every season\" fails for the season under way and holds only for completed seasons. Career totals there are 43,850 points, 12,242 rebounds and 12,166 assists in 1,645 games, so the undated totals in reason 1 are behind too."
+  }
+ },
+ {
+  "page": "lebron-james-has-had",
+  "words": "Nick Wright of Fox Sports has argued on First Things First and in his 2020 column The Case Against Michael Jordan that LeBron James has the best career in NBA history and that the debate is over.",
+  "wrong": "Credits a real person with a column he did not write. The site's own check, filed on this entry's page, says Fox Sports wrote up his broadcast segment without a byline, and that he said the debate was over on The Dan Patrick Show on October 3, 2024, not in 2020. Media Resources repeats the error by listing \"The Case Against Michael Jordan, Nick Wright, 2020\" as his article.",
+  "fix": "\"Nick Wright of Fox Sports laid out the case against Michael Jordan on First Things First in October 2020, and said on The Dan Patrick Show in October 2024 that the debate is over and LeBron James won.\" Credit the article in Media Resources to Fox Sports.",
+  "second_reader": {
+   "real": true,
+   "why": "I opened the linked Fox Sports page. It carries no byline, was updated October 13, 2020, and does not say the debate is over, so it does not support the statement credited to Wright. The site's own filed correction says the same. Media Resources also credits \"The Case Against Michael Jordan\" to him. Yardbarker reports him calling the debate over on The Dan Patrick Show, which would be the source to cite once checked."
+  }
+ },
+ {
+  "page": "lebron-james-has-had",
+  "words": "LeBron James has 43,440 regular season points, 12,095 rebounds and 12,016 assists against Michael Jordan's 32,292 points, 6,672 rebounds and 5,633 assists.",
+  "wrong": "The same six numbers appear three times near the top of the page: as reason 1, as finding 1 and again as finding 3, all visible. The Weakening list does it too: the 6-0 Finals record is in findings 1 and 4, and the nine All-Defensive selections and Defensive Player of the Year award are in findings 3 and 7.",
+  "fix": "Keep the fuller finding of each pair on this page and leave the shorter one on the reason's own page. Minor; it would not hold the page back by itself.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. The same six numbers appear in reason 1 and in findings 1 and 3, the 6-0 Finals record appears in weakening findings 1 and 4, and the All-Defensive selections in 3 and 7. The repetition is real, though it does not mislead by itself."
+  }
+ },
+ {
+  "page": "streaming-has-made-harder",
+  "words": "The pro-rata payout system used by the major streaming services sends each subscriber's fee to the most-streamed artists overall rather than to the artists that subscriber actually played.",
+  "wrong": "False as worded, and the source linked under it says otherwise. The Tech Xplore article says subscription money is \"collected into one large pool and paid out via streamshare\", so every rights holder gets the fraction of the pool that matches its share of streams. The fee does not go only to the most-streamed artists, and the artists a subscriber played do get a share. This is the one that should hold the page back.",
+  "fix": "Reword to what the source says: \"The major streaming services pool subscribers' fees and split them by each artist's share of all streams, so part of a subscriber's fee goes to artists that subscriber never played.\"",
+  "second_reader": {
+   "real": true,
+   "why": "False as worded. The row's own link (Tech Xplore), opened, says subscription money is collected into one pool and paid out by share of streams, so every rights holder gets a fraction. A listener's fee goes mostly to artists that listener may not play. It does not go only to the most-streamed artists."
+  }
+ },
+ {
+  "page": "streaming-has-made-harder",
+  "words": "Streaming ended the piracy-driven collapse of record sales.",
+  "wrong": "This is the top reason to disagree, and it names the wrong thing. Sales of records and downloads kept falling as streaming grew (coverage of IFPI's figures for 2018 gives physical down 10.1 percent and downloads down 21.1 percent). What recovered was total recorded-music revenue. It also clashes with a reason on the other side, \"Streaming replaced the album and download sales that mid-level musicians relied on.\"",
+  "fix": "Change \"record sales\" to revenue: \"Streaming ended the piracy-driven fall in recorded-music revenue.\"",
+  "second_reader": {
+   "real": true,
+   "why": "What recovered is revenue, not record sales. IFPI's 2019 report, as shown in search results, gives physical sales down 10.1% and downloads down 21.2% in 2018 while total recorded-music revenue grew 9.7%. Record sales kept falling as streaming grew."
+  }
+ },
+ {
+  "page": "streaming-has-made-harder",
+  "words": "Global recorded-music revenue has grown every year since 2015.",
+  "wrong": "The same sentence is listed word for word as reason to disagree 4 and as weakening finding 3, and finding 2 says it again (\"its tenth consecutive year of growth\"). Spotify's 1,000-stream rule is also stated three times on the agree side: reason 3, finding 2 and finding 5.",
+  "fix": "Keep the fact once as a finding. Make the reason the inference drawn from it, or argue the overlap on a uniqueness page.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. The same claim page is both reason 4 and weakening finding 3, and finding 2 makes the point again as the \"tenth consecutive year\" of growth. The Spotify 1,000-stream rule is likewise a reason and findings 2 and 5."
+  }
+ },
+ {
+  "page": "streaming-has-made-harder",
+  "words": "A study, record or dataset for “ Global recorded-music revenue has grown every year since 2015 ”, which rests on argument alone",
+  "wrong": "Untrue on the page's own evidence. That reason has a \"read the source\" link beside it, and the Evidence Ledger lists the same sentence with an IFPI source.",
+  "fix": "Have the list of what the page needs skip any reason that already names a source or is already listed as a sourced finding.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. The same claim page is both reason 4 and weakening finding 3, and finding 2 makes the point again as the \"tenth consecutive year\" of growth. The Spotify 1,000-stream rule is likewise a reason and findings 2 and 5."
+  }
+ },
+ {
+  "page": "streaming-has-made-harder",
+  "words": "Honest public figures on streaming pay would let new musicians plan careers around touring, teaching and other work instead of expecting recordings to pay the rent.",
+  "wrong": "Reads as nonsense where it stands. The belief is a claim about cause and proposes nothing, but the costs and benefits weigh policies nobody has named: publishing figures here, \"Changing streaming payouts\" in another line, and \"Rules forcing streaming services to pay more per stream\" in a third.",
+  "fix": "Open each line with the action being weighed (\"If streaming services were required to pay more per stream, ...\"), or move these lines to a belief that proposes that action.",
+  "second_reader": {
+   "real": true,
+   "why": "The belief is a statement about cause and proposes nothing, yet the costs and benefits weigh at least three different unnamed policies (public payout figures, a changed payout system, a forced per-stream rate). A reader cannot tell what is being weighed."
+  }
+ },
+ {
+  "page": "ai-written-novels-will",
+  "words": "Sam Altman, chief executive of OpenAI, posted in March 2025 that a short story written by an unreleased OpenAI model was the first time he had been really struck by something written by AI.",
+  "wrong": "Listed under \"On record agreeing\" with the forecast that AI-written novels will outsell human-written ones. The sentence shows only that he liked one short story and says nothing about novels or sales. The page puts a named living person on record for a prediction it does not show him making.",
+  "fix": "Take it out from under \"On record agreeing\", or replace it with a sourced quotation from someone who actually forecasts AI novels outselling human ones.",
+  "second_reader": {
+   "real": true,
+   "why": "He is listed under \"On record agreeing\", but the sentence reports only that a machine-written short story struck him. It says nothing about novels, sales or overtaking human writers, so it does not show him agreeing with this belief."
+  }
+ },
+ {
+  "page": "ai-written-novels-will",
+  "words": "Stephen Marche, a Canadian novelist and journalist, produced the 2023 crime novella Death of an Author largely from AI-generated text and published it through Pushkin Industries under the pen name Aidan Marchine.",
+  "wrong": "Also listed under \"On record agreeing\", but making a book with AI is not predicting that such books will outsell human ones. In an interview he describes the future as \"Human/AI collaboration\", which is a different view. With Altman, both of the people listed as agreeing are misfiled.",
+  "fix": "Refile it as a finding or a work (an early AI-made novella from a known publisher), not as a person agreeing.",
+  "second_reader": {
+   "real": true,
+   "why": "Making a novella with AI is not a forecast that AI novels will outsell human ones. I read his May 2023 interview on The Creative Penn: he says AI will replace \"rote linguistic tasks\" and that human intention is \"not going anywhere\", and makes no prediction about sales. If anything it leans against listing him as agreeing."
+  }
+ },
+ {
+  "page": "ai-written-novels-will",
+  "words": "Most readers cannot reliably tell whether a novel was written by a person or by an AI.",
+  "wrong": "The source linked for this finding is the Scientific Reports study of poems, which the page itself describes two findings earlier as readers judging poems by ChatGPT 3.5. No study on the page tested novels, and a reason to disagree says short blind tests do not measure long novels. The same overreach opens reason to agree 3.",
+  "fix": "State what was tested: \"Most readers in blind tests could not reliably tell AI-written poems and short passages from human ones.\" Leave whether that carries over to novels to be argued.",
+  "second_reader": {
+   "real": true,
+   "why": "The linked source is Porter and Machery's study of poems by ChatGPT 3.5 (Scientific Reports, s41598-024-76900-1). It did not test novels, and no study on the page did. The claim should name poems, or short passages where that is what was tested. Reason 3 opens with the same overreach."
+  }
+ },
+ {
+  "page": "ai-written-novels-will",
+  "words": "A study, record or dataset for “ Large language models can already write fiction passages that ordinary readers, in blind tests, rate as highly as or higher than passages by professional human writers ”, which rests on argument alone",
+  "wrong": "Untrue on the page's own evidence. That reason carries a source link and a check date, and the Evidence Ledger lists a study of exactly this with 516 general readers.",
+  "fix": "Have the list of what the page needs skip any reason that already names a source.",
+  "second_reader": {
+   "real": true,
+   "why": "The page says this reason \"rests on argument alone\" while its own ledger lists a study for it with 516 general readers, and the reason's page is typed as an observational study. It is the same builder fault as on the streaming page: the check looks only for findings on the reason's own page and ignores its source."
+  }
+ },
+ {
+  "page": "ai-written-novels-will",
+  "words": "Text generated solely by AI cannot be copyrighted in the United States.",
+  "wrong": "The same point appears three times on the disagree side: as the first half of reason 1, as weakening finding 2, and as weakening finding 1 (the appeals court ruling). It is repetitive, not wrong.",
+  "fix": "Keep the court ruling and the Copyright Office report as the findings, and let the reason carry only the inference about publishers' marketing money.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. The same point is reason 1 to disagree and weakening findings 1 and 2, so one legal fact fills three places."
+  }
+ },
+ {
+  "page": "schools-ban-phones-during",
+  "words": "In the first month of a Florida district's bell-to-bell phone ban, suspensions rose 25% over the prior year, and in-school suspensions of Black students at high-use schools rose about 30%.",
+  "wrong": "The site's own fact-check marked this wrong on 2026-11-14, yet it still stands on the page as first written with no notice beside it. By the site's correction, the 25 percent is the first month of enforcement, after about a month of grace, and the 30 percent for Black students is over the whole first year and relative to low-use schools. The sentence puts both in the ban's first month. A wrong figure about Black students' discipline is a bad one to leave up.",
+  "fix": "Use the corrected wording already filed on the finding's own page (large-florida-district-s-whole), and add the link to the paper, which this finding lacks.",
+  "second_reader": {
+   "real": true,
+   "why": "I opened the authors' own Education Next article. The suspension rate jumped 25 percent against the same month a year earlier once the ban was enforced, after a grace period, and stayed high all year. The 30 percent rise in in-school suspensions of Black students is for \"the first year\", not the first month. The finding also leaves out that rates returned to pre-ban levels in year two. The site has a correction on file, but this page does not show it."
+  }
+ },
+ {
+  "page": "schools-ban-phones-during",
+  "words": "Victoria Goodyear of the University of Birmingham, lead author of the 2025 SMART Schools study, reported that its results do not provide evidence to support restrictive school phone policies as a way to improve teenagers' mental wellbeing or cut their overall phone use.",
+  "wrong": "Listed under \"On record disagreeing\" with banning phones at school. She told the BBC the findings were not \"against\" smartphone bans in schools, but that \"those bans in isolation are not enough to tackle the negative impacts\". The page puts a named living researcher on the side she publicly said she was not on. Her study is already listed as a finding and as a work, where it belongs.",
+  "fix": "Take her out from under \"On record disagreeing\" and list someone who opposes a school-day ban, or add her own statement that her findings are not against bans.",
+  "second_reader": {
+   "real": true,
+   "why": "She is listed as disagreeing with a ban, but RTE, opened, quotes her: \"What we're suggesting is that those bans in isolation are not enough to tackle the negative impacts\" and \"We need to do more than just ban phones in schools.\" That is a call for more than a ban and not opposition to one, so the listing misrepresents a living person's position."
+  }
+ },
+ {
+  "page": "schools-ban-phones-during",
+  "words": "The largest recent U.S. study of school phone bans found average effects on test scores close to zero, so full-day bans cost effort without a clear academic payoff.",
+  "wrong": "The first half is repeated word for word as weakening finding 2, and the source shown there is a radio station's site (wtop.com), although the study itself is listed lower down under Media Resources. \"Most U.S. high school teachers call phone distraction a major classroom problem\" is doubled the same way on the agree side.",
+  "fix": "Point the finding at the study (NBER Working Paper 35132) in place of the news report, and keep only the inference in the reason.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. Finding 2 repeats the reason and is sourced to a news site (wtop.com) when the study itself is NBER working paper 35132, whose abstract says average effects on test scores are \"consistently close to zero\". The claim is right, but it is duplicated and should cite the paper. The teachers' claim is doubled on the agree side in the same way."
+  }
+ },
+ {
+  "page": "hollywood-s-reliance-sequels",
+  "words": "so the films most moviegoers actually see are mostly continuations of earlier films",
+  "wrong": "This is the first reason on the page, and the page's own evidence contradicts it. The first supporting finding puts sequels at 45.8 percent of the North American box office in 2023 and 41.7 percent on average from 2014 to 2023. Both are under half, so 'mostly' is false on the figures shown.",
+  "fix": "Change the ending to what the figures support: 'so close to half of what moviegoers pay to see is a continuation of an earlier film'. The same sentence appears under Strongest reason for and in the Share text.",
+  "second_reader": {
+   "real": true,
+   "why": "Contradicted by the page's own finding. The cited Stephen Follows article, opened, gives sequels 45.8% of the box office in 2023 and an average of 41.7% for 2014 to 2023. Both are under half, so most of what moviegoers see is not sequels. This is a top reason and is repeated in the share text."
+  }
+ },
+ {
+  "page": "hollywood-s-reliance-sequels",
+  "words": "Original screenplays earned 73 percent of the North American box office in 1984 but only 30.6 percent in 2023, even though their share of films made barely moved (60.4 percent to 55.9 percent).",
+  "wrong": "The last figure is misquoted. I checked the cited Stephen Follows article. It says 'their production share being similar (i.e. 60.4% vs 62.8%)' for 1984 and 2023. The 55.9% in that article is the average for all of 2000 to 2023. Anyone who follows the source link will find the error.",
+  "fix": "Change '60.4 percent to 55.9 percent' to '60.4 percent to 62.8 percent', in the Evidence Ledger and in What Would Change the Answer.",
+  "second_reader": {
+   "real": true,
+   "why": "The percentages do not match the source as described. The Stephen Follows article, opened, gives a production share of 60.4% against 62.8%, and 55.9% is the average for 2000 to 2023. The sentence mixes figures for different periods."
+  }
+ },
+ {
+  "page": "hollywood-s-reliance-sequels",
+  "words": "Movie theaters would lose some of their surest crowd-drawers if studios made fewer sequels, remakes and reboots. ... Who pays: Screenwriters with original ideas want studios willing to buy and produce scripts that are not tied to an existing brand.",
+  "wrong": "The wrong group is named as paying. Screenwriters with original ideas gain from fewer sequels, and the benefit listed just above says so. The cost falls on theater owners. The Who gains, who pays table repeats the mistake by showing the screenwriters losing 4.00.",
+  "fix": "Name theater owners (or the studio employees and shareholders already listed) as the group that pays this cost.",
+  "second_reader": {
+   "real": true,
+   "why": "The \"who pays\" cell names screenwriters with original ideas, who would gain if Hollywood relied less on sequels. The interest table then shows them losing 4.00. The cost falls on theaters and on fans of the series, so the cell is wrong."
+  }
+ },
+ {
+  "page": "hollywood-s-reliance-sequels",
+  "words": "Rests on: Primary official record: statute, judicial holding, agency rule, sworn filing, no independent replication recorded",
+  "wrong": "This line sits under the finding about the box office of the film Sinners, whose sources are The Numbers and Box Office Mojo. Calling a box office chart a statute or court ruling reads as nonsense. Also, 'seventh-highest-grossing release of the year' is true only of money taken during calendar 2025. Box Office Mojo's chart of total grosses for 2025 releases puts Sinners eighth, behind Avatar: Fire and Ash.",
+  "fix": "File the finding as statistics and data with the source cited, and say 'seventh by ticket sales during calendar year 2025'.",
+  "second_reader": {
+   "real": true,
+   "why": "The source is a box office chart, and the page labels it \"Primary official record: statute, judicial holding…\", which overstates it. Box Office Mojo, opened, also puts Sinners 7th by money taken in calendar 2025 ($279.65 million) but 8th by total gross for 2025 releases, so \"seventh\" needs its basis stated."
+  }
+ },
+ {
+  "page": "hollywood-s-reliance-sequels",
+  "words": "Sequels now take a far larger share of the North American box office than they did a generation ago.",
+  "wrong": "The same point from the same Stephen Follows article is listed several times: as reason 1, as supporting finding 1 (with figures), as supporting finding 5 (without them), and as a component claim. The other side does the same with 'sequels were under 5 percent of US releases in 2023', which is reason 1 against and weakening findings 1 and 5. The evidence list looks padded.",
+  "fix": "Where a reason's own finding repeats a finding already listed on this page, show it once, keeping the version with the figures.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. The same point is reason 1, supporting findings 1 and 5 and a component claim, and the \"under 5 percent of releases\" figure is reason 1 to disagree and weakening findings 1 and 5."
+  }
+ },
+ {
+  "page": "pineapple-belongs-pizza",
+  "words": "Most Americans like pineapple on pizza.",
+  "wrong": "This is the first reason for the belief, and the newest poll I found contradicts it. YouGov's October 17, 2025 article 'Accounting for taste: 12 food fights that split Americans' has 48 percent who like or love pineapple on pizza and 44 percent who dislike or hate it. That is not most. The page relies on a March 2023 poll (59 percent) and does not mention the newer one.",
+  "fix": "Reword to 'More Americans like pineapple on pizza than dislike it' and add the 2025 YouGov poll (48 to 44) as its finding: https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans",
+  "second_reader": {
+   "real": true,
+   "why": "Out of date and no longer a majority. YouGov, October 17, 2025, opened: 48% of US adults like or love it and 44% dislike or hate it (1,126 adults, October 3 to 5, 2025). The page relies on a March 2023 poll (59% to 37%)."
+  }
+ },
+ {
+  "page": "pineapple-belongs-pizza",
+  "words": "More American adults dislike pineapple on pizza than like it.",
+  "wrong": "This is stated as a present fact, but both of the newest YouGov polls show the opposite: 59 to 37 in March 2023, which is on this same page, and 48 to 44 in October 2025. It rests on a February 2021 poll. A visitor sees it across from 'Most Americans like pineapple on pizza', so the page appears to assert two facts that cannot both be true.",
+  "fix": "Date it, as the finding beneath it already does: 'More American adults disliked pineapple on pizza than liked it in a February 2021 YouGov poll (35 percent to 26 percent)'.",
+  "second_reader": {
+   "real": true,
+   "why": "Written as a present fact but rests on a February 2021 question (35% to 26%). Both later YouGov polls, 2023 and 2025, show more people liking it than disliking it. It also contradicts the page's own reason that most Americans like it. The date has to be in the sentence."
+  }
+ },
+ {
+  "page": "pineapple-belongs-pizza",
+  "words": "The tomato reached Italy from the Americas, and a pizza topping was invented in Canada in 1962.",
+  "wrong": "The second half makes no sense as written. Nobody invented a topping. What was invented in Canada in 1962 is the Hawaiian pizza, and the sentence never says so or mentions pineapple. It also joins two separate facts.",
+  "fix": "Reword to 'The Hawaiian pizza was invented in Canada in 1962', and make the tomato a separate finding: 'The tomato, now standard on pizza, reached Italy from the Americas'.",
+  "second_reader": {
+   "real": true,
+   "why": "The phrase \"a pizza topping was invented in Canada in 1962\" makes no sense: Hawaiian pizza was invented there, not a topping. The sentence also joins two separate facts, which the site's own rule on single claims forbids."
+  }
+ },
+ {
+  "page": "pineapple-belongs-pizza",
+  "words": "Italians ranked pineapple on pizza among the three worst things done to Italian food in a 2022 YouGov survey.",
+  "wrong": "The same survey is listed again two entries later in the same list ('In a 2022 YouGov survey across 17 countries, Italians ranked pineapple on pizza as the third worst thing...'). The February 2021 American poll is also listed twice on that side, and the March 2023 poll twice on the other. The five weakening findings are really three.",
+  "fix": "Show each poll once on the page, keeping the version with the figures.",
+  "second_reader": {
+   "real": true,
+   "why": "Minor. Weakening findings 1 and 3 are one poll, 2 and 5 another, and supporting findings 2 and 6 a third, so five weakening findings are three polls. The page looks better sourced than it is."
+  }
+ },
+ {
+  "page": "pineapple-belongs-pizza",
+  "words": "only 15% of pizza lovers would ban it, fifth behind anchovies, olives and tuna",
+  "wrong": "Fifth place means four toppings rank ahead of it, and only three are named, so the sentence looks like a counting mistake. The YouGov article names only the top three: anchovies 35 percent, olives 20 percent and tuna 19 percent.",
+  "fix": "Reword to 'only 15% of pizza lovers would ban it, which puts it fifth on a list led by anchovies (35%), olives (20%) and tuna (19%)'.",
+  "second_reader": {
+   "real": true,
+   "why": "The claim about its rank does not match the source. YouGov 2017, opened, says pineapple \"only comes fifth\" among toppings people would ban, and names only anchovies (35%), olives (20%) and tuna (19%) above it. The fourth is not named, so the list as written on the page is not supported."
+  }
+ },
+ {
+  "page": "colorado-override-local-zoning",
+  "words": "Colorado's 2024 transit-oriented communities law (HB24-1313) has not yet reached its December 31, 2026 deadline for housing goal reports, so overriding local zoning now would replace a policy before anyone can see whether it works.",
+  "wrong": "This is the strongest reason against the belief, and it becomes false on January 1, 2027, a few days after this version of the page (December 25, 2026). The owner or a Google reviewer opening the page in January would meet a false statement at the top of the list, again in the weakening findings ('has not yet reached its December 31, 2026 deadline') and again in the Share text.",
+  "fix": "Reword to something that stays true: 'Colorado's 2024 transit-oriented communities law (HB24-1313) gives cities until December 31, 2027 to have their housing goals approved, so overriding local zoning before then would replace a policy before anyone can see whether it works.' Change the finding beneath it the same way.",
+  "second_reader": {
+   "real": true,
+   "why": "The sentence says the law \"has not yet reached\" its deadline of December 31, 2026, which the signed act confirms as the date. With the page dated December 25, 2026, the claim turns false on January 1, 2027, in the reason, the finding and the share text."
+  }
+ },
+ {
+  "page": "colorado-override-local-zoning",
+  "words": "uses grants and reports rather than penalties, so a city that does not want apartments near its stations can turn down the grant money and keep its zoning",
+  "wrong": "The signed act contradicts this. It says that on or before December 31, 2027 'a transit-oriented community shall' zone its transit centers to meet its housing goal, and that a city without an approved report gets written notice that it is 'in non-compliance'. The act carries no fine, but it is not an optional grant program. The site already has this correction on the reason's own page, while the belief page still lists the reason as written.",
+  "fix": "Reword to 'Colorado's 2024 transit-oriented communities law (HB24-1313) requires cities to zone for apartments near transit but sets no fine for a city that does not, so a city that refuses loses only its access to grants.'",
+  "second_reader": {
+   "real": true,
+   "why": "Misleading. The signed act, read in full text, says a transit-oriented community \"shall\" meet its criteria by December 31, 2027, and one that does not gets written notice that it \"is in non-compliance\". The duty is binding even though I found no fine in the text. The site already has a correction filed on the reason's own page. In rewording, do not say cities lose only grants: a 2025 governor's order threatened other state funds."
+  }
+ },
+ {
+  "page": "colorado-override-local-zoning",
+  "words": "A 2023 Colorado bill that would have required cities to allow dense housing near transit and on key corridors (SB23-213) passed the state Senate 20 to 12 and the House 37 to 28, then died when the Senate did not act on the House's amendments before the session ended.",
+  "wrong": "It is listed as evidence for the belief, but a bill that died does not show that the state should override zoning. If anything, a visitor will take it as a point against. It also misleads: the correction on the finding's own page, citing the legislature's fiscal note, says the version the Senate passed 20 to 12 did not contain the density requirements, which were only in the House version.",
+  "fix": "Reword to 'The Colorado House voted 37 to 28 in May 2023 for a bill requiring cities to allow dense housing near transit, and the Senate let it die', and present it as background or a record of votes, not as a supporting finding.",
+  "second_reader": {
+   "real": true,
+   "why": "A bill that failed is not evidence that the state should override zoning. The May 1, 2023 fiscal note, opened, describes the Senate-passed version as committees, growth objectives, housing plans and technical help, and I found no density requirement in it, so the sentence also describes a version that had already been changed. The site's own correction says the same."
+  }
+ },
+ {
+  "page": "colorado-override-local-zoning",
+  "words": "Within two years of a Colorado statewide override of transit-area zoning, at least one home-rule city would sue the state, arguing that zoning is a local matter under the Colorado constitution.",
+  "wrong": "This has in effect already happened, and the page never says so. In May 2025 Arvada, Aurora, Glendale, Greenwood Village, Lafayette and Westminster sued the state over HB24-1313 on exactly this ground. Anyone who follows Colorado news will notice that the page treats such a lawsuit as only a possibility, here and in the reason that an override 'invites lawsuits'.",
+  "fix": "Add the May 2025 lawsuit by the six cities as a finding under the lawsuit reason, and reword this effect to say that the cities already suing over HB24-1313 would challenge a stronger override too.",
+  "second_reader": {
+   "real": true,
+   "why": "Real as an omission, not as a false statement. The prediction and the home-rule reason treat a lawsuit as something that may happen, but Arvada, Aurora, Glendale, Greenwood Village, Lafayette and Westminster sued in May 2025 over HB24-1313 and HB24-1304 on home-rule grounds (Denver7, Colorado Politics). The page never mentions it. I found no ruling."
+  }
+ },
+ {
+  "page": "colorado-override-local-zoning",
+  "words": "Median rent in the city of Denver fell 3.1 percent in the year to September 2026 and rents in Aurora fell 3.3 percent, the fifth-largest drop among the 100 largest U.S. cities",
+  "wrong": "This is the first finding for the belief, but it never says what falling rents have to do with overriding zoning. Rents fell without an override, so many visitors will think it is on the wrong side. It has no 'read the source' link, unlike most other findings. It is also dated: Apartment List's December 2026 report has Denver down 1.5 percent over the year.",
+  "fix": "Lead with the link to the belief: 'Rents in Denver and Aurora fell in 2026 after a wave of new apartments, which suggests that adding apartments lowers rents', then the dated figures and a link to the Apartment List report.",
+  "second_reader": {
+   "real": true,
+   "why": "The sentence never says how falling rent bears on overriding zoning: it could show that building works or that no override is needed. The figures are also old: Apartment List's December 2026 report, opened, has Denver down 1.5% and Aurora down 1.6% over the year, about half what the page says for September."
+  }
+ }
+]
