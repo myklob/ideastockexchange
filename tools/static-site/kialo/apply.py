@@ -379,6 +379,19 @@ def file_replies(debate, got, done, ledger, tables, links, login, date):
             + f', {made} pages made from replies, {same} already on the site, {len(drops)} dropped' + ''.join(f'\n    {x}' for x in drops[:40]) + (f'\n  {waiting}' if waiting else '')), links, True
 
 
+def to_beliefs(debate, keys, topic, tables):
+    """A debate's main claim is a belief under the debate's topic, also when its words were filed first as a reason in
+    another debate: that page becomes a belief, keeps its address and stays listed where it is. Returns those pages."""
+    made = []
+    for c in debate['claims']:
+        page = tables.by_key.get(keys.get(c['id'])) if c['side'] == 'thesis' else None
+        if not page or page.get('kind') != 'claim': continue
+        page.update(kind='belief', topic=topic)
+        page.pop('parent', None)
+        made.append(page)
+    return made
+
+
 def second_places(debate, keys, tables, login, date):
     """File each claim under the second claim Kialo shows it under. Returns (placed, [left out and why])."""
     placed, left = 0, []
@@ -473,7 +486,7 @@ def main(argv):
                 made += how == 'from'; same += how == 'same'
                 links = E.record(links, key, 'kialo', by[cid]['address'], how, date, login)
             placed, left = second_places(debate, keys, tables, login, date)
-            new_beliefs = [p for p in filed.pages if p.get('kind') == 'belief']
+            new_beliefs = [p for p in filed.pages if p.get('kind') == 'belief'] + to_beliefs(debate, keys, topic, tables)
             if new_beliefs and '--dry' not in flags:
                 K.record_proposals(content, new_beliefs, {'login': login, 'date': date, 'number': ''})
             for c in debate['claims']:

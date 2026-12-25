@@ -1395,7 +1395,7 @@
 "parts": {},
 "second_reader": true,
 "under": "33463.21",
-"verdict": "keep",
+"verdict": "rewrite",
 "words": "An analysis that avoids oversimplification that is immune to bias, and that only uses valid arguments and verified facts cannot exist without references and links with a continuous stream of words."
 },
 "33463.32": {
@@ -3484,12 +3484,6 @@
 "verdict": "rewrite",
 "words": "The people that built Kialo put a lot of effort into voting and building a pro/con structure. Why not just use them to determine if a belief is invalid?"
 },
-"34056.260": {
-"filed": "2026-12-25",
-"key": "statement-finding-link-people-who",
-"of": "5aa3075ed4146a79",
-"restated": "The statement that finding a link of people who agree with you is less relevant than winning a well-organized pro/con analysis is phrased in a way that attacks a person."
-},
 "34056.264": {
 "filed": "2026-12-25",
 "key": "people-kialo-show-why-something",
@@ -3609,24 +3603,6 @@
 "second_reader": true,
 "verdict": "rewrite",
 "words": "Aspiring lawyers who study for the LSAT are told not to speak of truths, but to speak of information STRENGTHENING or WEAKENING conclusions, on a continuum. It's not black or white."
-},
-"34056.287": {
-"filed": "2026-12-25",
-"key": "stupid-morons-attacked",
-"parts": {},
-"second_reader": true,
-"under": "34056.260",
-"verdict": "keep",
-"words": "Stupid morons should be attacked."
-},
-"34056.289": {
-"filed": "2026-12-25",
-"key": "if-you-treat-people-badly",
-"parts": {},
-"second_reader": true,
-"under": "34056.287",
-"verdict": "keep",
-"words": "If you treat people badly enough, they should go away, eventually."
 },
 "34056.292": {
 "filed": "2026-12-25",
@@ -7659,9 +7635,7 @@
 "filed": "2026-12-25",
 "key": "having-crucial-conversation-our-neighbors",
 "note": "",
-"parts": {
-"b1": "we-have-start-getting-some"
-},
+"parts": {},
 "second_reader": true,
 "verdict": "rewrite",
 "words": "We have to start getting some things right, and it is better to have a crucial conversation with our neighbors than to blindly drive our country off a cliff, without any fights."
@@ -8797,7 +8771,7 @@
 "parts": {},
 "second_reader": true,
 "under": "35929.39",
-"verdict": "keep",
+"verdict": "rewrite",
 "words": "Even if theoretically \"better\" is hard to define in some scenarios, because people want different things, the whole purpose of having a discussion is to identify which needs are more valid, and which arguments that these needs are more valid."
 },
 "35929.57": {
@@ -28020,9 +27994,7 @@
 "9006.325": {
 "filed": "2026-12-25",
 "key": "former-member-lds-bishopric-woodridge",
-"parts": {
-"b1": "former-lds-bishopric-member-who"
-},
+"parts": {},
 "second_reader": true,
 "under": "9006.324",
 "verdict": "rewrite",

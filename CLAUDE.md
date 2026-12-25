@@ -1032,8 +1032,11 @@ owner did not write. A reply's sentences are held to the same against the claim 
 owner's reply itself quoted. No reader's note about another person's claim is stored, because a note can quote it.
 
 `held.json` names claims of the owner's that are not brought in until a person has checked each against a source: seven
-in the debate on bishops' interviews that say a named private person was convicted of or charged with abuse. They and
+in the debate on bishops' interviews that say a named private person was convicted of or charged with abuse, and one joke
+from a running exchange that, alone on a page of its own, reads as a call to attack people. They and
 everything under them are handed to no editor and filed nowhere; taking a line out of the file lets its claim through.
+A debate's main claim is a belief under the debate's topic even when its words were filed first as a reason in another
+debate (`apply.to_beliefs`): the page keeps its address and stays listed where it was.
 **Never file a claim that ties a named private person to a crime on the strength of its having been written on Kialo.**
 `test_kialo.py` holds all of it with made-up sentences; never put a sentence from Kialo in a test.
 

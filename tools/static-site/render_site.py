@@ -7135,7 +7135,7 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}.vnote{color:var(--mute)}
+.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}
@@ -7489,7 +7489,7 @@ def user_lists(c, login):
     it goes under, the stem of its own files when it is too long for that page, its columns and its rows."""
     name, tabs = person_name(c, login), getattr(c, 'tabs', {})
     def to(k): return f'<a href="../p/{c.href(tabs[k])}">{esc(c.standalone(tabs[k]))}</a>'
-    began = [f'<tr><td class="t">{to(key) if key in tabs else esc(words)}</td><td class="u">{esc(when)}</td></tr>'
+    began = [f'<tr><td class="t">{to(key) if key in tabs else esc(words)}</td><td class="u day">{esc(when)}</td></tr>'
              for key, when, words in sorted(c.started.get(login, []), key=lambda r: (r[1], r[0]), reverse=True)]
     added = []
     for e, when in sorted(c.added.get(login, []), key=lambda r: r[1], reverse=True):
@@ -7498,7 +7498,7 @@ def user_lists(c, login):
         # the thing itself leads when it is a claim with a page or typed words; the page it went on goes under it
         what = to(claim) if claim in tabs else esc(e.get('text') or '')
         lead = f'{what}<div class="src">On: {page}</div>' if what else page
-        added.append(f'<tr><td class="t">{lead}</td><td class="u">{esc(added_as(e))}</td><td class="u">{esc(when)}</td></tr>')
+        added.append(f'<tr><td class="t">{lead}</td><td class="u">{esc(added_as(e))}</td><td class="u day">{esc(when)}</td></tr>')
     votes = []
     for v in sorted(c.voted.get(login, []), key=lambda v: v.get('date', ''), reverse=True):
         k, on = v.get('key'), v.get('on')
@@ -7507,7 +7507,7 @@ def user_lists(c, login):
                      if on in tabs else f'“{esc(on)}”')
             what = f'{"strong" if v.get("vote") == "agree" else "weak"} linkage to {whose}'
         else: what = esc(v.get('vote', ''))
-        votes.append(f'<tr><td class="t">{to(k) if k in tabs else esc(k or "")}</td><td class="u">{what}</td><td class="u">{esc(v.get("date", ""))}</td></tr>')
+        votes.append(f'<tr><td class="t">{to(k) if k in tabs else esc(k or "")}</td><td class="u">{what}</td><td class="u day">{esc(v.get("date", ""))}</td></tr>')
     slug = user_slug(login)      # no GitHub login holds two hyphens in a row, so these never meet another person's page
     return [{'head': 'Beliefs started', 'full': f'Every belief {name} started', 'stem': f'{slug}--started', 'cols': ('Belief', 'Proposed'), 'rows': began},
             {'head': f'What {name} added', 'full': f'Everything {name} added', 'stem': f'{slug}--added', 'cols': ('What was added', 'What it is', 'Added'), 'rows': added},

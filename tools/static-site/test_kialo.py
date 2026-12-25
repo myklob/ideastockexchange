@@ -8,6 +8,7 @@ import contextlib, hashlib, io, json, os, shutil, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'kialo'))
+import ise_tables as IT
 import intake as K
 import elsewhere as E
 import read as KR
@@ -640,6 +641,23 @@ class TestTheRepliesAreFiledUnderRestatements(Filing):
         self.assertIn('no restatement yet', said)
         words = {p['text'] for p in self.new_pages().values()}
         self.assertEqual(words, {MINE['900.1'], MINE['900.2'], MINE['900.9']})
+
+    def test_a_main_claim_already_filed_as_a_reason_becomes_a_belief_and_stays_listed(self):
+        """Five of the owner's debates open with a sentence he had also posted as a reason in another one."""
+        t = K.Tables(self.content)
+        host = next(p['key'] for p in t.pages if p.get('kind') == 'belief')
+        t.pages.append({'key': 'said-before', 'kind': 'claim', 'text': MINE['900.1'], 'parent': host})
+        t.edges.append({'page': host, 'section': 'argument', 'side': 'agree', 'claim': 'said-before'})
+        t.write()
+        self.own_chains()
+        self.assertIn('900 filed: 3 claims', self.run_apply())
+        page = self.pages()['said-before']
+        with open(A.TOPICS, encoding='utf-8') as fh: topic = json.load(fh)['900']
+        self.assertEqual((page['kind'], page['topic'], page.get('parent')), ('belief', topic, None))
+        self.assertEqual(self.sides(host, 'said-before'), ['agree'])
+        self.assertEqual(self.sides('said-before', self.by_words()[MINE['900.2']]), ['agree'])
+        self.assertIn('said-before', {r['key'] for r in IT.read_proposals(self.content)})
+        self.assertEqual(B.judged()['900.1']['key'], 'said-before')
 
     def test_each_restatement_and_reply_is_filed_under_the_claim_it_answered_on_the_side_it_took(self):
         self.own_chains(); self.run_apply()

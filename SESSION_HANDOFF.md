@@ -34,6 +34,14 @@ whether his replies to other people's arguments should come in too, said "Bring 
 - He had made many points in more than one debate, and near-identical sentences became separate pages. Before anything
   was published, a reader judged all 630 look-alike pairs and a second reader tried to break each match; 59 pairs are now
   one page listed in both places. The near-duplicate list was two pairs over the length its test allows, and that is why.
+- One reader each then read every one of the 4,403 new sentences as it will stand alone on a page, for a private person
+  accused, a crime stated as fact, contact details, a slur or threat, or words that say nothing, and a second reader
+  tried to break each flag. Four garbled sentences were repaired. One joke that read as a call to attack people is held
+  with the reply beneath it, a sentence about one person's family and mission years and one that named nothing were
+  taken out (each a half split from a reason that stays), and the claim that Trump used campaign money to silence Stormy
+  Daniels stands with the prosecutor's account of who was repaid from what, filed as a finding against it.
+- Five debates open with a sentence he had also posted as a reason in another debate, and it had stayed a reason. Those
+  five pages are beliefs now, under their own debate's topic, still listed where they were.
 - His debates hold thousands of short claims with nothing cited beneath them, and the home page's Short and strong reasons
   would have led with "We need liberals." A card that says strong now takes a truth score above 0.50, which no claim
   reaches on uncited reasons.
