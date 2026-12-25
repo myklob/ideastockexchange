@@ -613,7 +613,7 @@ place and the sponsor would never be shown. The owner will open `ads.csv` in a s
 (a mark before the first column's name, a space or a capital in a cell, Windows-1252 letters where the bytes are not
 UTF-8, semicolons or tabs between cells, empty cells past the last column); a kind typed with a space after it was once
 read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as,
-which covers the MS-DOS and Macintosh saves whose accented letters would come out as others.
+which covers many, not all, of the MS-DOS and Macintosh saves whose accented letters would come out as others.
 **Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no
 test outside `test_ads.py` does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
 "row" in it would have stopped a publish over a word no rule forbids an advertiser. A publisher id with no slot loads

@@ -1357,7 +1357,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         card = lambda h: self.cards_of(h).get(name, '')
         by_href = {c.href(p): p for p in c.specs}
         listed = lambda h: [by_href[x] for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*<a\b[^>]*href="p/([^"#]+)"', card(h)) if x in by_href]
-        works = RS.engaged(c, [p for p in c.specs if c.kind(p) == 'media'])
+        works = [p for p in RS.engaged(c, [p for p in c.specs if c.kind(p) == 'media']) if RS.stands_as_best(c, p)]
         on = listed(self.h)
         self.assertTrue(on, 'the works card lists nothing, so it is untested')
         for p in on: self.assertEqual(c.kind(p), 'media')
@@ -1371,7 +1371,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertIn('It never ranks by Most accurate', how)
         self.assertIn('The card leaves out a work that the arguments on its own page have moved below 0.50', how)
         self.assertIn('the full list keeps every work', how)
-        if key: self.assertIn(f'href="lists.html#works-{key}"', card(self.h))
+        if key and not RS.share_first(c, on, key): self.assertIn(f'href="lists.html#works-{key}"', card(self.h))
         for p in on: self.assertTrue(RS.stands_as_best(c, p), f'{c.standalone(p)!r} is under a title that says best and its own page argues it down')
         # which side of a belief a work is filed on, and how that belief reads, moves nothing on the card
         real_acc = RS.work_accuracy
@@ -1454,6 +1454,9 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         if key is None or RS.share_first(c, shown, key):
             self.assertEqual(heads, ['Work'], 'the card numbers works that nothing separates')
             self.assertIn('listed by title', card)
+            titles = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*(<a\b[^>]*>.*?</a>)', card, flags=re.S)]
+            self.assertEqual(len(titles), len(shown), 'the card does not name each work it lists')
+            self.assertEqual(titles, sorted(titles, key=str.lower), 'the card says its works are listed by title and they are not')
         else:
             self.assertGreater(len(heads), 1)
             top = max(real_val(c, m, key) for m in works)
@@ -1479,18 +1482,26 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             return h, heads, [by_href[x] for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*<a\b[^>]*href="p/([^"#]+)"', h) if x in by_href]
         # the odd one out stands first by title, so a card that ranked wrongly could not list the right three by luck
         for key, held, wname in (('cited', (1, 2, 2, 2), 'most cited here'), ('important', (0.5, 0.6, 0.6, 0.6), 'most influential'),
-                                 ('important', (0.5, 0.6103, 0.6102, 0.6101), 'most influential')):
+                                 ('important', (0.5, 0.6101, 0.6102, 0.6103), 'most influential')):
             h, heads, on = card(key, held)
             self.assertEqual(heads, ['Work'], f'{key} at {held}: the card numbers works that share first place')
             self.assertEqual(on, four[1:], f'{key} at {held}: the card does not list the works that share first place by title')
             self.assertIn(f'these works share first place under {wname}', h)
-            self.assertNotIn('stands above the rest', h)
+            self.assertNotIn('tells these works apart', h)
         # and one work above the others is still numbered
         for key, held in (('cited', (1, 2, 3, 2)), ('important', (0.5, 0.6, 0.7, 0.6))):
             h, heads, on = card(key, held)
             self.assertGreater(len(heads), 1, f'{key} at {held}: the card does not number works the yardstick separates')
             self.assertEqual(on[0], four[2])
             self.assertNotIn('share first place', h)
+        # the yardstick is chosen over the works the card lists: a work argued up for influence and down for quality is
+        # left off, so it may not choose a yardstick under which the works left all read the same
+        def held_off(c, mp, k): return {'important': 0.7, 'made': 0.4}.get(k, 1) if mp == four[0] else RS.WORK_START.get(k, 1)
+        RS.work_value = held_off; c.engaged.home = lambda p: p in four if c.kind(p) == 'media' else real_home(p)
+        try: got, shown, _ = RS.home_works(c, 3)
+        finally: RS.work_value = real_val; del c.engaged.home
+        self.assertIsNone(got, f'a work the card leaves out chose its yardstick: {got}')
+        self.assertEqual(shown, four[1:])
 
     def test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order(self):
         """The filter itself, and not the luck of an order. On the day the rule went in, the first three pages of every

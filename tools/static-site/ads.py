@@ -52,9 +52,9 @@ TEXT_MAX = 140
 BY_MAX = 80
 # What an accented letter in an MS-DOS or Macintosh save turns into when it is read as Windows-1252: a mark, or a capital
 # in the middle of a word, where no word has one ("Café" comes out "Caf\u201a" or "Caf\u017d"). A name in capitals
-# (CŒUR) and a dagger after a word are spelled as somebody meant them, so neither counts.
-MISREAD = re.compile('[a-z][\u201a\u201e\u02c6\u2030\u2039\u0160\u0152\u017d\u0178\u00a1\u00a2\u00a4]|[A-Z][\u201a\u201e\u02c6\u2030\u2039]'
-                     '|[A-Za-z][\u2020\u2021][A-Za-z]|[A-Z][\u0160\u0152\u017d\u0178][a-z]')
+# (CŒUR), a dagger after a word and a closing quote are written as somebody meant them, so none of those counts.
+MISREAD = re.compile('[a-z][\u201a\u201e\u02c6\u2030\u0160\u0152\u017d\u0178\u00a1\u00a2\u00a4]|[A-Z][\u201a\u201e\u02c6\u2030]'
+                     '|[A-Za-z][\u2020\u2021\u2039\u201c\u201d\u00a3\u2122][a-z]|[A-Z][\u0160\u0152\u017d\u0178][a-z]')
 # what a spreadsheet may put between two cells: a comma, or the semicolon or tab it writes where a comma is the decimal mark
 SEPS = (',', ';', '\t')
 # Google's own line for a publisher's ads.txt; the last field is Google's certification id, the same for everyone.
@@ -110,8 +110,8 @@ def text_of(path):
     not a reason to stop a publish. Bytes that are neither stop the build with what to do about it, and so does a
     "Unicode Text" save, which is two bytes to a letter and known by the empty byte in each plain one. An MS-DOS or
     Macintosh save is bytes Windows-1252 can read as other letters, so the text is looked over for the marks those
-    leave (MISREAD): a guess would put a sponsor's name on every page misspelled. It cannot tell every such save,
-    because a few of the letters land on marks a sentence does use."""
+    leave (MISREAD): a guess would put a sponsor's name on every page misspelled. It misses many such saves,
+    because many of the letters land on marks a sentence does use."""
     with open(path, 'rb') as fh: raw = fh.read()
     if b'\x00' in raw:
         raise ValueError('ads.csv was saved as Unicode text (UTF-16), which is not read: save it as "CSV UTF-8"')

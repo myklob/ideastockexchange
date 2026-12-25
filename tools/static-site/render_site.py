@@ -4590,7 +4590,7 @@ def render_index(c, title):
     if wkey and not tied:
         wname = MEASURE[wkey][1]
         which = ('how many beliefs cite each work, because none of these works has been argued above the rest on its own page yet' if wkey == 'cited' else
-                 f'{esc(wname.lower())}, the first yardstick argued on a work&rsquo;s own page under which one of these works stands above the rest')
+                 f'{esc(wname.lower())}, the first yardstick argued on a work&rsquo;s own page that tells these works apart')
         wblurb = f'{best_until}here, {which}. The full page ranks each kind under every yardstick.'
         wbody = works_table(c, shown_works, wkey, note=lambda p: work_note(c, p))
     else:
@@ -6970,12 +6970,13 @@ def best_works(c, limit, key):
 
 def home_works(c, n):
     """The home card: its yardstick, the works it lists and every work in its order. The card lists only works over
-    the engagement bar, so the yardstick is the first that puts one of those above the rest (home_measure). Chosen
+    the engagement bar that stand on their own pages, so the yardstick is the first that puts one of those above the
+    rest (home_measure). Chosen
     over every work cited, Most cited here told works apart and the card numbered three works that each showed one
     belief. With no such yardstick the works are listed by title and carry no number. The card says best, so a work
     argued down on its own page is left off whichever yardstick the card takes (stands_as_best); media.html keeps it."""
     works = [p for p in c.specs if c.kind(p) == 'media']
-    key = home_measure(c, engaged(c, works))
+    key = home_measure(c, [w for w in engaged(c, works) if stands_as_best(c, w)])
     order = best_works(c, len(works), key)
     return key, home_rows(c, order, n, stands_as_best), order
 

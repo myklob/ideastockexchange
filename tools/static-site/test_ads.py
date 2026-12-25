@@ -234,14 +234,15 @@ class TestTheFile(unittest.TestCase):
         line = 'kind,id,slot,text,link,by\nsponsor,,,{},https://example.org,{}\n'
         for text, by, enc in (('Café night', 'Example Library', 'cp850'), ('Café night', 'Example Library', 'cp437'), ('Café night', 'Example Library', 'mac_roman'),
                               ('Debate night', 'Bibliothèque', 'cp850'), ('Debate night', 'Müller', 'mac_roman'), ('Debate night', 'Los niños', 'cp850'),
-                              ('Soirée française', 'Example Library', 'cp850'), ('Debate night', 'François', 'cp437')):
+                              ('Soirée française', 'Example Library', 'cp850'), ('Debate night', 'François', 'cp437'),
+                              ('Debate night', 'Möller', 'cp850'), ('Debate night', 'Raúl', 'cp850'), ('Hôtel de ville', 'Example Library', 'mac_roman')):
             d = tempfile.mkdtemp()
             try:
                 path = os.path.join(d, 'ads.csv')
                 with open(path, 'wb') as fh: fh.write(line.format(text, by).encode(enc))
                 with self.assertRaisesRegex(ValueError, 'CSV UTF-8', msg=f'{text!r} by {by!r} in {enc}'): ADS.read(path)
             finally: shutil.rmtree(d)
-        words, by = 'Café night \u2013 Thursdays, it\u2019s \u201cfree\u201d, 50¢', 'Bibliothèque Müller, niños, LE CŒUR, Example Library\u2020'
+        words, by = 'Café night \u2013 Thursdays, it\u2019s \u201cfree\u201d, 50¢', 'Bibliothèque Müller, niños, LE CŒUR, \u00bbDie \u203aZeit\u2039\u00ab, Example Library\u2020'
         d = tempfile.mkdtemp()
         try:
             path = os.path.join(d, 'ads.csv')

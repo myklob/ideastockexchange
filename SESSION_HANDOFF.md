@@ -185,7 +185,7 @@ already made. What moved:
 | A contested question is argued better on one scored page | +1.08 | +0.51 | his concession that earlier pro and con sites did not last was missing and is now a reason to disagree (-0.46); the Nature count of errors in Wikipedia moved to the page of the objection it answers (-0.42) |
 | The strength of a conclusion follows the strength of the evidence | -0.38 | +1.04 | the replication study was filed on the wrong side (his page on data-driven policy lists it under supporting evidence, and also under opposing resources, which is the objection kept on its linkage page), which alone is 0.77; two reasons to agree and one reason to disagree were added; one reason to disagree that repeated another was merged into it, which raises this belief, one of the site's own, by 0.25; his answer to the objection that bad actors can flood the system (Wikipedia succeeds despite the same risk) moved from a linkage page to the objection it answers and gained the reason he gave for it, which raises it by another 0.16 |
 | The front page lists only arguments that are ahead | -0.25 | -0.75 | one reason to agree only answered an objection, so it moved under that objection, and a reason to disagree was added: the rule leaves every new argument off the front page until somebody files a reason for it |
-| A party ties each position to the evidence | -0.85 | -0.06 | the replication study again (0.77), the answer about bad actors again (0.16), and three of his five reasons to agree that had been left out; against it, one of his objections and his finding that measuring a failed policy does not get it corrected (-0.90) |
+| A party ties each position to the evidence | -0.85 | -0.06 | the replication study again (0.77), and three of his five reasons to agree that had been left out; one reason to disagree, that the Idea Stock Exchange has an interest of its own, was merged into the interest he files it as and is now listed under supporters' interests and as an obstacle, which raises this belief, one of the site's own, by 0.25; his objection that bad actors can flood the system was added, and with the Nature count and his Wikipedia answer filed under it, it now weighs 0.05 for the belief and not against it; against it, his finding that measuring a failed policy does not get it corrected (-0.90) |
 | A new party that promises to can win seats | -0.75 | -1.48 | the Forward Party's results are now on both sides, the Utah seat it lost in November 2026 among them (-0.96), and findings about presidents and about incumbents say on their linkage pages that they are about something else |
 | The site is paid for by advertising | -1.15 | -1.28 | two reasons moved under the reasons they support, and one was added on each side |
 
@@ -203,7 +203,10 @@ evidence that a new party can win seats, and the party had lost that seat in Nov
 against the belief, with two sources the session read (Deseret News, November 24, 2026, and the vote count on Wikipedia). The others: a 43-point loss
 in Colorado filed as support now says on its linkage page that it was a loss; a finding about failed programs named one
 source for three programs; the two predictions about the site's own truth scores read the score after the outcomes had
-already moved it, and now read it on January 1, 2027; a reworded reason kept the date its old words were checked. The
+already moved it, and now read it on January 1, 2027; a reworded reason kept the date its old words were checked. Two
+last readers went over those fixes and found one more false sentence, taken from a reader's own suggestion: the party
+had gained the seat when a sitting Republican senator joined it, not by appointment. **A reader's suggested wording is
+checked against its source like any other sentence.** The
 prediction that fewer than 100 accounts will have posted here stands on the reason that few people have time, with a
 reason filed against that link, because no belief about the site gaining contributors exists yet.
 
