@@ -11,7 +11,8 @@ site's own links beside its ads.
 What runs is `ads.csv` beside this module, one line per thing to run, and nothing is shown while it holds no line:
 
     kind      id                      slot         text, link, by
-    adsense   ca-pub-0000000000000000 (optional)   the owner's Google AdSense publisher id, and one ad unit's id
+    adsense   ca-pub-0000000000000000 (optional)   the owner's Google AdSense publisher id, and one ad unit's id; the
+                                                   id is taken as Google shows it too, pub- and the digits
     page      p/some-belief.html                   a page Google's advertising may run on: text the day a person read
                                                    it, by who read it
     sponsor                                        an advertiser's own words, where they lead, and who paid
@@ -24,11 +25,14 @@ it.** Google's rules, read 2026-12-25, are why:
   (support.google.com/publisherpolicies/answer/11112688). Most of this site's claims were drafted with AI tools, and
   the About page says so.
 - The pages that explain the use of data and cookies may not "host scripts that require user consent, including ad
-  tags" (support.google.com/adsense/answer/10961370), so privacy.html is refused in a `page` line, and so are the pages
-  that hold only links or a choice of replies (NEVER), where Google allows no ads.
+  tags" (support.google.com/adsense/answer/10961370), and Google allows no ads on a screen used to find the way about.
+  So a `page` line names the page of a belief, a claim or a group and nothing else (PAGE): privacy.html, the home page,
+  every list and every topic's directory are refused.
 - No advertisement may sit on a claim about an election, a disease or the climate that the record shows to be false, or
   on one that demeans a group (support.google.com/adsense/answer/10502938 and the policies beside it), and no exception
   is stated for a page that lists both sides. Whoever reads a page looks for that too, in the reasons listed on it.
+
+A reading is of the page as it stood that day. Entries filed since have not been read, and the privacy page says so.
 
 The unit sits beside the page where the screen has room for it without narrowing the page (1400 pixels and up, so the
 two sides of an argument still sit next to each other), and at the foot of the page below that. A sponsor line is an
@@ -50,7 +54,7 @@ nowhere else. `place` writes it beside the pages, and the pages are published in
 that is not one of them. So the publish workflow also runs `python3 ads.py top <the published folder>`, which writes
 ads.txt there and adds Google's owner tag to the head of the top page (`top`). While the site is itself a folder of
 somebody else's address neither copy is read; on an address of its own the top one is."""
-import csv, html, io, os, re, sys, zlib
+import csv, datetime, html, io, os, re, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'ads.csv')
@@ -61,15 +65,13 @@ LABEL = 'Advertisement'
 # ad placement, read 2026-12-23 at support.google.com/adsense/answer/1346295).
 GOOGLE_LABEL = 'Advertisements'
 PRIVACY = 'Privacy and advertising'
-CLIENT = re.compile(r'^ca-pub-\d{16}$')
+# AdSense shows the id as pub- and sixteen digits; its script wants ca- in front, which `read` adds
+CLIENT = re.compile(r'^(?:ca-)?pub-\d{16}$')
 SLOT = re.compile(r'^[0-9]{10}$')
-# a page as the site names its file: a claim, topic or group page, or a page at the top level
-PAGE = re.compile(r'^(?:[ptg]/)?[^/\\?#\s"<>]+\.html$')
-# the day a page was read, as typed (2026-12-26) or as a spreadsheet rewrites it on a save (12/26/2026)
-DAY = re.compile(r'^(?:20\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])|\d{1,2}/\d{1,2}/20\d\d)$')
-# Pages Google's advertising never runs on: the page that explains the use of data may load no script that needs a
-# reader's consent, and Google allows no ads on a page of links or one that only offers a choice of forms.
-NEVER = ('privacy.html', 'index.html', 'respond.html')
+# the pages Google's advertising may run on, as the site names their files: a belief's or claim's, and a group's
+PAGE = re.compile(r'^[pg]/[^/\\?#\s"<>]+\.html$')
+# the day a page was read, as typed (2026-12-26) or as a spreadsheet rewrites it on a save (12/26/2026, 12/26/26)
+DAYS = ('%Y-%m-%d', '%m/%d/%Y', '%m/%d/%y')
 TEXT_MAX = 140
 BY_MAX = 80
 # What an accented letter in an MS-DOS or Macintosh save turns into when it is read as Windows-1252: a mark, or a capital
@@ -109,20 +111,28 @@ CSS = (
 )
 
 
+def a_day(text):
+    """Whether this is a day the calendar has, in one of the ways a spreadsheet writes one (DAYS)."""
+    for shape in DAYS:
+        try: datetime.datetime.strptime(text, shape); return True
+        except ValueError: pass
+    return False
+
+
 def fault(row):
     """What is wrong with one line of the file, or '' when it can run."""
     kind = (row.get('kind') or '').strip()
     if kind not in KINDS: return f'kind {kind!r} is not one of {KINDS}'
     if kind == 'adsense':
-        if not CLIENT.match((row.get('id') or '').strip()): return 'an AdSense publisher id reads ca-pub- and sixteen digits'
+        if not CLIENT.match((row.get('id') or '').strip()): return 'an AdSense publisher id is pub- and sixteen digits, with or without ca- in front'
         slot = (row.get('slot') or '').strip()
         if slot and not SLOT.match(slot): return 'an ad unit id is ten digits; a spreadsheet drops a zero at the front, so if it has nine, put the zero back and set that cell to text'
         return ''
     if kind == 'page':
         page, day, who = ((row.get(k) or '').strip() for k in ('id', 'text', 'by'))
-        if not PAGE.match(page): return "a page line names a page by its file, as in p/some-belief.html"
-        if page in NEVER: return f"Google's advertising may not run on {page}"
-        if not DAY.match(day) or not who: return 'a page line needs the day a person read the page (year-month-day, under text) and who read it (under by)'
+        if not PAGE.match(page): return f"Google's advertising may not run on {page!r}: a page line names the page of a belief, a claim or a group by its file, as in p/some-belief.html"
+        if not a_day(day): return 'a page line needs the day a person read the page, under text, as in 2026-12-26; if a spreadsheet rewrites it on a save, set that cell to text'
+        if not who: return 'a page line needs who read the page, under by'
         return ''
     text, link, by = ((row.get(k) or '').strip() for k in ('text', 'link', 'by'))
     if not text or not by: return 'a sponsor line needs its words and who paid for it'
@@ -194,7 +204,7 @@ def read(path=None):
         if why: raise ValueError(f'ads.csv line {i}: {why}')
         if r['kind'] == 'adsense':
             if out['client']: raise ValueError(f'ads.csv line {i}: a second AdSense line; a site has one publisher id')
-            out['client'], out['slot'] = r['id'], r['slot']
+            out['client'], out['slot'] = 'ca-' + r['id'].removeprefix('ca-'), r['slot']
         elif r['kind'] == 'page':
             if r['id'] in out['pages']: raise ValueError(f'ads.csv line {i}: {r["id"]} is named a second time')
             out['pages'].append(r['id'])
@@ -210,7 +220,7 @@ def on(cfg):
 def google_on(cfg, name):
     """Whether Google's script, and its unit when one is filed, go on this page: a publisher id is filed and a person
     has read the page and named it."""
-    return bool(cfg['client'] and name in cfg['pages'] and name not in NEVER)
+    return bool(cfg['client'] and name in cfg['pages'] and PAGE.match(name))
 
 
 def head(cfg, name=''):

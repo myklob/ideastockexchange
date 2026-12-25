@@ -4447,7 +4447,7 @@ def ad_notes(cfg):
     page is named the notes promise only what the build holds, and say who decides the rest."""
     moves = 'No advertisement moves a score, the order of a list or what a page says'
     rule = '<a href="method.html#score">How a score is worked out</a>.'
-    own = 'beside the page on a screen wide enough to hold both without narrowing the page, and at the foot of the page on a smaller one'
+    own = 'beside the page where the screen is wide enough for both, and at its foot where it is not'
     space = ad_space(cfg)
     space = space[0].upper() + space[1:]
     if not google_pages(cfg):
@@ -4456,8 +4456,8 @@ def ad_notes(cfg):
                 ('Where it is shown', f'One advertisement to a page: {own}.')]
     drawn = f'This site places at most one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
     return [('What an advertiser gets', f'{space} and nothing else. {moves}. {rule}'),
-            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read. There, the settings of this site&rsquo;s '
-                                  'AdSense account decide whether Google places advertisements of its own, which can be inside the content.')]
+            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read, and an entry added since may not have been read yet. There, '
+                                  'this site&rsquo;s AdSense settings decide whether Google places advertisements of its own, which can be inside the content.')]
 
 def render_privacy(c, title):
     """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short
@@ -4473,21 +4473,25 @@ def render_privacy(c, title):
         runs.append('Google AdSense serves advertising on some pages. Third-party vendors, including Google, use cookies to serve ads based on '
                     'your earlier visits to this site and to other sites. Google&rsquo;s advertising cookies let it and its partners serve ads '
                     'to you based on those visits.')
-        # what Google's publisher policy asks a site to disclose, and the two links it accepts for how Google uses the data
+        # what Google's publisher policy asks a site to disclose, the two links it accepts for how Google uses the data,
+        # and the list of other companies it asks a site to link (support.google.com/adsense/answer/1348695)
         google = [('What advertising collects', 'On a page that carries Google&rsquo;s advertising, third parties may place and read cookies in your browser, or '
                    'use web beacons or your IP address to collect information. '
                    '<a href="https://www.google.com/policies/privacy/partners/" rel="nofollow">How Google uses information from sites that use its services</a> · '
-                   '<a href="https://business.safety.google/privacy/" rel="nofollow">Google&rsquo;s Business Data Responsibility site</a>.'),
+                   '<a href="https://business.safety.google/privacy/" rel="nofollow">Google&rsquo;s Business Data Responsibility site</a> · '
+                   '<a href="https://support.google.com/adsense/answer/9012903" rel="nofollow">The other companies that may serve or measure these advertisements</a>.'),
                   ('Your choices', 'You can turn personalized advertising off in '
                    '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
                    '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>. In the European Economic Area, the United Kingdom and '
-                   'Switzerland, Google asks for your consent on the first page that carries its advertising, and a link it adds to those pages lets you change your answer.')]
+                   'Switzerland, the settings of this site&rsquo;s AdSense account decide how Google asks for your consent.')]
     if cfg['sponsors']:
         runs.append(('Some advertising here' if google else 'Advertising here') + ' is sold directly to the advertiser named under each '
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
     o.append('<section>' + notes([
-        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.'),
+        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
+                                   'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
+                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),

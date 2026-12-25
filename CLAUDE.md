@@ -603,11 +603,16 @@ address (several sponsors rotate by page, the same one on a page at every build)
 publisher id would have put Google's script on every page, which Google's rules forbid three ways: no ads on
 "automatically generated content without manual review or curation" (most claims here were drafted with AI tools and the
 About page says so), no script that needs consent on the page that explains cookies, and no ads on pages of links. So
-`privacy.html`, `index.html` and `respond.html` are refused by name (`NEVER`). **Never file a `page` line for a page the
+a `page` line names the page of a belief, a claim or a group (`ads.PAGE`) and everything else is refused: `privacy.html`,
+the home page, every list, every topic. **Never file a `page` line for a page the
 owner has not said he read**, and never call a second reader's check, which is an AI's, a person's. Whoever reads a page
 also looks for a listed reason Google bars ads beside (a false claim about an election, a disease or the climate, a line
 that demeans a group), because Google states no exception for a page that lists both sides; the advertising belief and the
-pages beneath it stay off the list, because a reader's reason there could ask for clicks. Every page carries Google's owner
+pages beneath it stay off the list, because a reader's reason there could ask for clicks. A reading is of the page as it stood that day: a
+session that files drafted entries on a named page tells the owner, and takes the line out until he has read them. File no
+`page` line until the owner says Google's consent message for European visitors is published in his account. GitHub's terms
+neither approve nor forbid advertising like this on GitHub Pages ("We do not generally prohibit use of GitHub for
+advertising"; the primary focus of a Pages site "should not be advertising"), which has to be said to the owner as unsettled. Every page carries Google's owner
 tag, which loads nothing. Words that ask a reader to support the site through its ads are forbidden by Google
 ("support us", "help keep this site running"): never write one. The build adds the advertisement to each finished page after `</main>`
 (`ADS.place`, the last step before the link check), so no page's own writer knows about it: at 1400 pixels and wider it

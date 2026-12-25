@@ -3,6 +3,21 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
+
+The owner, asked which advertising to set up first, answered "Start with AdSense".
+
+- `ads.csv` takes a `page` line: Google's script and unit run only on a belief, claim or group page a person has read, with
+  the day and the reader. Before this, filing a publisher id would have put Google's script on every page, against its
+  rules on unreviewed drafted text and on the page that explains cookies. A unit and a sponsor can now both be filed.
+- `privacy.html` gains what Google asks a site to disclose, only once such a page is named. `about.html` says how to reach
+  the maintainer.
+- The steps for the address, AdSense and undoing the move are in the first line of `tasks.csv`, in an order in which neither
+  site goes dark. The first draft of that order would have taken both down for up to three days; a reviewer caught it.
+- Twelve belief pages were read against Google's advertising rules. None held a sentence Google bars ads beside. All twelve
+  held faults a visitor would notice, nearly all confirmed by a second reader. Fixing them is a line on the task list.
+- Waits on the owner: the address, the publisher id, and which pages have been read.
+
 ## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)
 
 The owner sent six addresses to list, then Visionary Vocabularies and two introductions (Alex Weissenfels, Bjorn Moren), and
