@@ -28,8 +28,8 @@ import datetime, json, os, subprocess, sys, time, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.realpath(os.path.join(HERE, '..', '..', '..'))
 DEBATES = os.path.join(HERE, 'debates')
-sys.path.insert(0, HERE)
-import read as KR
+sys.path.insert(0, os.path.dirname(HERE))
+from kialo import read as KR
 
 API = 'https://www.kialo.com/api/v1/'
 AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'

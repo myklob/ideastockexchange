@@ -75,6 +75,17 @@ class TestEveryKindOfDebateHasARule(unittest.TestCase):
         for rid, r in SR.SCORE_RULES.items():
             self.assertNotRegex(r['name'] + ' ' + r['says'] + ' ' + r['formula'], r'(?i)\brows?\b', rid)
 
+    def test_no_question_a_claim_page_asks_says_row(self):
+        """Every claim page lists the questions its kind of claim has to answer. The small site below holds only some
+        kinds, and one sentence said "a cell of the row" on every prediction's page, so each kind's are read here."""
+        asked = 0
+        for kid in CT.CLAIMS:
+            for q in CT.BY_ID[kid]['truth']:
+                shown = words(' '.join((q.ask, q.why, RS.KINDQ_WHERE.get(q.files) or CT.WHERE[q.files])))
+                self.assertNotRegex(shown, r'(?i)\brows?\b', f'{kid}: {q.ask}')
+                asked += 1
+        self.assertGreater(asked, 30)
+
     def test_no_scorer_reads_which_rule_leads_a_page(self):
         """The rule chooses only the number a page leads with; what a page passes up is its truth score either way."""
         for name in ('score_reference', 'evidence', 'confidence', 'tally', 'outcome', 'sensitivity', 'reasonrank', 'similarity',

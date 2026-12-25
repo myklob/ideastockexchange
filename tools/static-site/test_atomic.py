@@ -3,12 +3,11 @@ no truth score moves, and a rewrite that breaks the rules is held and the reason
 import copy, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'atomic'))
+sys.path.insert(0, HERE)
 import ise_tables as IT
 import intake as K
 import render_site as RS
-import batches as B
-import apply as A
+from atomic import batches as B, apply as A
 
 COMPOUND = ('Most residents in a 2023 city survey said they like shaded streets, so trees pass the main test of a public '
             'work, which is that people want it.')
