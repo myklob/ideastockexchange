@@ -1,7 +1,7 @@
 """Runs the test suite in parallel, so it costs about as long as its slowest piece rather than the sum.
 
-One process per test module, and one per test class for the two modules that take most of the time
-(test_similarity and test_render), started longest first across every core. Run serially the suite takes
+One process per test module, and one per test class for the three modules that take most of the time
+(test_similarity, test_render and test_kialo), started longest first across every core. Run serially the suite takes
 about 28 minutes here and 14 to 20 on CI; this is what lets a publish finish before the next merge lands.
 
 Every piece runs exactly as the old command ran the whole suite (`unittest discover` from the repository
@@ -16,8 +16,8 @@ import ast, concurrent.futures, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SPLIT = ('test_similarity', 'test_render')
-SLOWEST_FIRST = ('test_similarity', 'test_render', 'test_outline_file', 'test_gates', 'test_engines',
+SPLIT = ('test_similarity', 'test_render', 'test_kialo')
+SLOWEST_FIRST = ('test_similarity', 'test_render', 'test_kialo', 'test_outline_file', 'test_gates', 'test_engines',
                  'test_intake', 'test_scoring', 'test_contribute', 'test_integrity', 'test_invariants')
 RAN = re.compile(r'^Ran (\d+) tests? in', re.M)
 

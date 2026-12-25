@@ -538,7 +538,8 @@ arguments on the front of the page", and "The wording makes it sound like it is 
 many pages lean on a claim and left out whether the claim held up; its first entry had a Score of -0.25. So a claim whose
 Score is below zero is taken off every home page card (`argued_down()`, applied in `home_rows()`), whatever the card ranks
 by, and the two short cards are named for strength and held to it: a belief or reason is listed there only while its Score
-is above zero and its truth score is not below 0.50 (`ahead()`), and Short and strong reasons takes the top quarter of
+is above zero and its truth score is above 0.50 (`ahead()`; 0.50 is what a claim reads while nothing cited stands beneath it,
+and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short and strong reasons takes the top quarter of
 those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the
@@ -1035,23 +1036,50 @@ side that read nearly alike share the worth of one there), so each now says whic
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
 the published site has no market.
 
-**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`, absent until the first
-link). A row is a page, the other site, the claim's address there and how the two are related: `from`, where the person who
-wrote the claim there carried the words over to this site, and `same`, where the page there makes the claim this page makes.
-The page shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows
-the claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`). A row is a page,
+the other site, the claim's address there and how the two are related: `from`, where the person who wrote the claim
+there carried the words over to this site, and `same`, where the page there makes the claim this page makes. The page
+shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows the
+claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
 `builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
-`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's own
-hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has answered.
-No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports nothing of the
-site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports). Nothing writes a
-row yet but `kialo/apply.py`; a form for a reader to say a claim also stands elsewhere is a line on the task list.
+`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's
+own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
+answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
+nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
+Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
+task list.
 
-`kialo/` is work in progress, wired to nothing, and the task list says where it stands: the owner asked for all his Kialo
-arguments to be brought in ("Can you include all my Kialo arguments on our example page?"), 54 public debates were read
-through Kialo's public API, and the run that rewords each argument into a single claim that stands on its own was cut off
-by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
-which holds other people's.
+`kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
+example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read
+through Kialo's public API (`fetch.py`); `batches.py` cuts them for the editors, `kialo.js` and `restate.js` are the
+Workflow scripts (an editor or a restater, then a second reader told to break each decision), `check.py` is the checker
+both second readers run, and `apply.py` files each debate as one strict Reason Outline through the filer a contributor's
+outline goes through, under the topic `topics.json` names, linking every page to its Kialo claim in
+`content/elsewhere.csv`. `judged.json` records every claim filed with the words it was judged in, so a rerun hands out
+and files only what is left, and a claim added to a debate filed earlier is filed alone under the page its parent has.
+
+**Nothing another person wrote on Kialo is kept in this repository.** A claim somebody else wrote comes in only as a
+restatement written here in new words (`restated.json`): one sentence that stands on its own, at the strength its author
+gave it, filed as a reason for or against the claim it answered and linked `same`, never `from`. The owner's reply is
+filed under it, and a restatement is filed only together with a reply beneath it and keeps its words once filed. For
+another person's claim a debate file holds its place, side, address and a mark of its words, and nothing else; a debate
+somebody else started is kept without its title; a reply under a thesis somebody else wrote is counted and not brought
+in. What Kialo sent, the batches that show a restater or an editor the claim's own words, the second readers' decision
+files and the filer's report stay outside the repository, and `fetch.py`, `batches.py`, `apply.py` and both scripts
+refuse a folder inside it. `check.py` holds a restatement to new words: no six of the original's words in a row (fewer
+for a claim under seven words, the whole of it for one of four or fewer), not the original with a few words changed,
+in any script, a name being nobody's wording, and the same against every other sentence its writer was shown that the
+owner did not write. A reply's sentences are held to the same against the claim it answers, apart from words the
+owner's reply itself quoted. No reader's note about another person's claim is stored, because a note can quote it.
+
+`held.json` names claims of the owner's that are not brought in until a person has checked each against a source: seven
+in the debate on bishops' interviews that say a named private person was convicted of or charged with abuse, and one joke
+from a running exchange that, alone on a page of its own, reads as a call to attack people. They and
+everything under them are handed to no editor and filed nowhere; taking a line out of the file lets its claim through.
+A debate's main claim is a belief under the debate's topic even when its words were filed first as a reason in another
+debate (`apply.to_beliefs`): the page keeps its address and stays listed where it was.
+**Never file a claim that ties a named private person to a crime on the strength of its having been written on Kialo.**
+`test_kialo.py` holds all of it with made-up sentences; never put a sentence from Kialo in a test.
 
 ## Remaining development tasks
 

@@ -549,10 +549,20 @@
    "address": "https://www.kialo.com/act-sat-and-gpas-provide-more-objective-information-57539.133"
   }
  ],
+ "others": [
+  {
+   "id": "57539.131",
+   "parent": "57539.3",
+   "side": "con",
+   "address": "https://www.kialo.com/with-access-to-so-much-better-objective-data-57539.131",
+   "mark": "8d7f4f82549a60b6"
+  }
+ ],
  "left_out": {
   "archived": 11,
   "suggestions": 0,
   "others": 2,
+  "under_other_thesis": 0,
   "under_others": 1
  },
  "fetched": "2026-12-23"

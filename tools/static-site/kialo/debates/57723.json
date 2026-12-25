@@ -1333,10 +1333,48 @@
    "address": "https://www.kialo.com/communism-as-once-practiced-by-the-soviet-union-57723.49"
   }
  ],
+ "others": [
+  {
+   "id": "57723.274",
+   "parent": "57723.3",
+   "side": "pro",
+   "address": "https://www.kialo.com/is-russia-expressing-a-valid-interest-when-it-57723.274",
+   "mark": "c176c36dc5ec2616"
+  },
+  {
+   "id": "57723.278",
+   "parent": "57723.274",
+   "side": "con",
+   "address": "https://www.kialo.com/is-russia-expressing-a-valid-interest-when-it-57723.278",
+   "mark": "1061c8fd7390ccc8"
+  },
+  {
+   "id": "57723.280",
+   "parent": "57723.274",
+   "side": "con",
+   "address": "https://www.kialo.com/is-russia-expressing-a-valid-interest-when-it-57723.280",
+   "mark": "34c3165e97259674"
+  },
+  {
+   "id": "57723.29",
+   "parent": "57723.3",
+   "side": "con",
+   "address": "https://www.kialo.com/is-russia-expressing-a-valid-interest-when-it-57723.29",
+   "mark": "1d8ce99afab3d513"
+  },
+  {
+   "id": "57723.35",
+   "parent": "57723.3",
+   "side": "con",
+   "address": "https://www.kialo.com/is-russia-expressing-a-valid-interest-when-it-57723.35",
+   "mark": "e64d8d9d4e126fc8"
+  }
+ ],
  "left_out": {
   "archived": 51,
   "suggestions": 0,
   "others": 7,
+  "under_other_thesis": 0,
   "under_others": 32
  },
  "fetched": "2026-12-23"

@@ -92,15 +92,72 @@
    "side": "pro",
    "created": "2021-09-25",
    "address": "https://www.kialo.com/this-proposal-is-not-a-suggestion-to-have-34034.123"
-  }
- ],
- "also": [
+  },
   {
    "id": "34034.105",
+   "text": "It is a inherently wrong to make money.",
+   "addresses": [],
    "parent": "34034.3",
-   "side": "con"
+   "side": "con",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/it-is-a-inherently-wrong-to-make-money-34034.105"
+  },
+  {
+   "id": "34034.110",
+   "text": "Very few things are right or wrong, no matter how they are done.",
+   "addresses": [],
+   "parent": "34034.105",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/very-few-things-are-right-or-wrong-no-34034.110"
+  },
+  {
+   "id": "34034.112",
+   "text": "The devil is almost always \"in the details.\"",
+   "addresses": [],
+   "parent": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/the-devil-is-almost-always-in-the-details-34034.112"
+  },
+  {
+   "id": "34034.114",
+   "text": "Well regulated capitalism, is not the same as robber-baron-capitalism.",
+   "addresses": [],
+   "parent": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.114"
+  },
+  {
+   "id": "34034.116",
+   "text": "Well regulated capitalism is not the same as \"rent-seeking\" capitalism.",
+   "addresses": [],
+   "parent": "34034.110",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.116"
+  },
+  {
+   "id": "34034.120",
+   "text": "Money is a tool and can do good or bad.",
+   "addresses": [],
+   "parent": "34034.105",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/money-is-a-tool-and-can-do-good-34034.120"
+  },
+  {
+   "id": "34034.118",
+   "text": "NPR has to make money. They can pat themselves on the back for not being influenced by \"evil\" corporate interests, but their non-commercials are exactly the same thing as a commercial and they are just as controlled by the people who give them money as for profit media. Because they get money from the government, their workers will always have financial motivation to see large government (giving them jobs) as a solution not a problem.",
+   "addresses": [],
+   "parent": "34034.120",
+   "side": "pro",
+   "created": "2021-09-25",
+   "address": "https://www.kialo.com/npr-has-to-make-money-they-can-pat-34034.118"
   }
  ],
+ "also": [],
  "under_others": [
   {
    "id": "34034.70",
@@ -130,69 +187,6 @@
    "address": "https://www.kialo.com/i-m-not-sure-i-understand-the-relevance-34034.50"
   },
   {
-   "id": "34034.105",
-   "text": "It is a inherently wrong to make money.",
-   "addresses": [],
-   "answers": "34034.46",
-   "side": "con",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/it-is-a-inherently-wrong-to-make-money-34034.105"
-  },
-  {
-   "id": "34034.110",
-   "text": "Very few things are right or wrong, no matter how they are done.",
-   "addresses": [],
-   "answers": "34034.105",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/very-few-things-are-right-or-wrong-no-34034.110"
-  },
-  {
-   "id": "34034.112",
-   "text": "The devil is almost always \"in the details.\"",
-   "addresses": [],
-   "answers": "34034.110",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/the-devil-is-almost-always-in-the-details-34034.112"
-  },
-  {
-   "id": "34034.114",
-   "text": "Well regulated capitalism, is not the same as robber-baron-capitalism.",
-   "addresses": [],
-   "answers": "34034.110",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.114"
-  },
-  {
-   "id": "34034.116",
-   "text": "Well regulated capitalism is not the same as \"rent-seeking\" capitalism.",
-   "addresses": [],
-   "answers": "34034.110",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/well-regulated-capitalism-is-not-the-same-as-34034.116"
-  },
-  {
-   "id": "34034.120",
-   "text": "Money is a tool and can do good or bad.",
-   "addresses": [],
-   "answers": "34034.105",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/money-is-a-tool-and-can-do-good-34034.120"
-  },
-  {
-   "id": "34034.118",
-   "text": "NPR has to make money. They can pat themselves on the back for not being influenced by \"evil\" corporate interests, but their non-commercials are exactly the same thing as a commercial and they are just as controlled by the people who give them money as for profit media. Because they get money from the government, their workers will always have financial motivation to see large government (giving them jobs) as a solution not a problem.",
-   "addresses": [],
-   "answers": "34034.120",
-   "side": "pro",
-   "created": "2021-09-25",
-   "address": "https://www.kialo.com/npr-has-to-make-money-they-can-pat-34034.118"
-  },
-  {
    "id": "34034.108",
    "text": "Having pro and con media, ranked by the quality of the media, relevance to the issue, accuracy of the claims, number of sales, etc is very different from product placement.",
    "addresses": [],
@@ -202,11 +196,28 @@
    "address": "https://www.kialo.com/having-pro-and-con-media-ranked-by-the-34034.108"
   }
  ],
+ "others": [
+  {
+   "id": "34034.46",
+   "parent": "34034.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-help-users-post-media-that-can-34034.46",
+   "mark": "3f98a5f163228c9e"
+  },
+  {
+   "id": "34034.68",
+   "parent": "34034.46",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-kialo-help-users-post-media-that-can-34034.68",
+   "mark": "87f9e06cb261d863"
+  }
+ ],
  "left_out": {
   "archived": 7,
   "suggestions": 0,
   "others": 4,
-  "under_others": 11
+  "under_other_thesis": 0,
+  "under_others": 4
  },
  "fetched": "2026-12-23"
 }

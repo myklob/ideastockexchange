@@ -12,8 +12,8 @@ The cards, in the order `render_index()` adds them:
 
 | Card | What it shows | Full list |
 |---|---|---|
-| Short and strong beliefs | The shortest beliefs among the top quarter of the best-beliefs list, argued above zero and with a Score above zero | [short.html](https://myklob.github.io/ideastockexchange/beliefs/short.html) |
-| Short and strong reasons | The shortest reasons among the top quarter by Score of those with more filed for them than against them | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
+| Short and strong beliefs | The shortest beliefs among the top quarter of the best-beliefs list, argued above zero, with a Score above zero and a source somewhere beneath them | [short.html](https://myklob.github.io/ideastockexchange/beliefs/short.html) |
+| Short and strong reasons | The shortest reasons among the top quarter by Score of those with more filed for them than against them and a source somewhere beneath them | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
 | Search | See below | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) |
 | Topics | The shelf: every category with its topics and belief counts, and a "Most argued" line; inserted fourth once more than one topic has beliefs | [topics.html](https://myklob.github.io/ideastockexchange/beliefs/topics.html) |
 | Lists of every belief | Links to the five views, each with the question it answers | see "The five views" |

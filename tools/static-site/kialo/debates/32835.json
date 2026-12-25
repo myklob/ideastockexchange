@@ -174,10 +174,27 @@
    "address": "https://www.kialo.com/political-parties-should-act-to-improve-our-world-32835.32"
   }
  ],
+ "others": [
+  {
+   "id": "32835.28",
+   "parent": "32835.3",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-political-parties-stop-endorsing-specific-policies-or-32835.28",
+   "mark": "1adf420b1f96b30e"
+  },
+  {
+   "id": "32835.30",
+   "parent": "32835.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-political-parties-stop-endorsing-specific-policies-or-32835.30",
+   "mark": "803148dd7b09e539"
+  }
+ ],
  "left_out": {
   "archived": 4,
   "suggestions": 0,
   "others": 2,
+  "under_other_thesis": 0,
   "under_others": 2
  },
  "fetched": "2026-12-23"
