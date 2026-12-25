@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import type { BeliefWithRelations, BeliefScores, EvidenceItem } from '../types'
+import type { BeliefWithRelations, BeliefScores } from '../types'
 import {
   calculateTruthScoreBreakdown,
   calculateConfidenceStabilityScore,
@@ -8,10 +8,9 @@ import {
   aggregateMediaScores,
   calculateTopicOverlapScore,
 } from '@/core/scoring/all-scores'
-import { calculateEVS, getEvidenceTypeWeight } from '@/core/scoring/scoring-engine'
+import { evidenceWeight, weighEvidence } from '@/core/scoring/verification-score'
 import { applyStrengthPenalty } from '@/core/scoring/claim-strength'
 import { resolveContrastClass } from './contrast-classes'
-import { VERIFICATION_SCORES } from '@/core/reasonrank/types'
 
 /**
  * Standard ordering for score-ranked table rows: highest relationship score
@@ -336,39 +335,6 @@ export async function fetchBeliefCategories(): Promise<string[]> {
 }
 
 /** Compute all 12 ReasonRank scores for a belief */
-/**
- * Verification lifecycle weight, taken from the engine's own
- * VERIFICATION_SCORES: FALSIFIED evidence contributes nothing (the retraction
- * propagates to every score built on it), UNVERIFIED and DISPUTED count at
- * half weight, VERIFIED at full. Legacy rows (null status) predate the
- * lifecycle and keep full weight, so existing seeded scores are unchanged
- * until a row's status is actually set — which is exactly the exposure
- * reported by src/core/scoring/evidence-exposure.ts.
- */
-function verificationWeight(status: string | null | undefined): number {
-  if (status != null && status in VERIFICATION_SCORES) {
-    return VERIFICATION_SCORES[status as keyof typeof VERIFICATION_SCORES]
-  }
-  return 1
-}
-
-/**
- * The yardstick factor: evidence measured by a criterion whose quality is
- * sourced from a scored sub-debate carries that quality (0–1), so data from a
- * weak yardstick is filtered and data from a strong one carries. A criterion
- * with only hand-set dimension scores weighs nothing — a constant nobody
- * argued is not allowed to move a score.
- */
-function criterionWeight(criterion: EvidenceItem['criterion']): number {
-  if (!criterion || criterion.criterionBeliefId == null) return 1
-  return Math.max(0, Math.min(1, criterion.totalScore))
-}
-
-/** Combined standing × yardstick weight for one evidence row. */
-function evidenceWeight(e: EvidenceItem): number {
-  return verificationWeight(e.verificationStatus) * criterionWeight(e.criterion)
-}
-
 export function computeBeliefScores(belief: BeliefWithRelations): BeliefScores {
   const proArgs = belief.arguments.filter(a => a.side === 'agree')
   const conArgs = belief.arguments.filter(a => a.side === 'disagree')
@@ -391,21 +357,7 @@ export function computeBeliefScores(belief: BeliefWithRelations): BeliefScores {
   const overallScore = total > 0 ? ((totalPositive - totalNegative) / total) * 100 : 0
 
   // ── 1. Truth Score (Logical Validity + Verification) ───────────────────
-  // Compute EVS for each evidence item if not already stored
-  const evidenceWithEVS = belief.evidence.map(ev => {
-    const storedEVS = ev.evsScore
-    const computedEVS = storedEVS > 0 ? storedEVS : calculateEVS({
-      sourceIndependenceWeight: getEvidenceTypeWeight(ev.evidenceType),
-      replicationQuantity: ev.replicationQuantity,
-      conclusionRelevance: ev.conclusionRelevance,
-      replicationPercentage: ev.replicationPercentage,
-    })
-    return {
-      side: ev.side,
-      evsScore: computedEVS * evidenceWeight(ev),
-      linkageScore: ev.linkageScore,
-    }
-  })
+  const evidenceWithEVS = weighEvidence(belief.evidence)
 
   const truthBreakdown = calculateTruthScoreBreakdown(
     belief.arguments.map(a => ({
