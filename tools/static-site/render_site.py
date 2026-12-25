@@ -1496,15 +1496,18 @@ def render_belief(c, pid):
         del o[mark:]; todo.append('Legal Framework')
     mark = len(o)
     o.append(H.section('General to Specific Belief Mapping', None, GUIDE.link('general')))
-    def mapped(items):
-        # the linkage of one belief to another is shown where a linkage page argues it, and no Score reads it
-        argued = any(is_page(d.get('link')) for d in items)
+    def mapped(part):
+        # the linkage of one belief to another is shown at both ends where a linkage page argues it, and no Score reads it
+        def link(d):
+            pair = (pid, d.get('id')) if part.startswith('down') else (d.get('id'), pid)
+            return PERSONAL.connections(c).get(pair, (0, None))[1]
+        items = sp.get(part, [])
         return simple_rows(H, c, items, votes=True, extra_head='Linkage',
-                           extra=(lambda d: H.num(c.link_shown(d['link']), d['link']) if is_page(d.get('link')) else '') if argued else None)
+                           extra=(lambda d: H.num(c.link_shown(link(d)), link(d)) if link(d) else '') if any(map(link, items)) else None)
     if sp.get('up_for') or sp.get('up_against'):
-        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped(sp.get('up_for', [])), mapped(sp.get('up_against', []))))
+        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('up_for'), mapped('up_against')))
     if sp.get('down_for') or sp.get('down_against'):
-        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped(sp.get('down_for', [])), mapped(sp.get('down_against', []))))
+        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('down_for'), mapped('down_against')))
     o.append(forms_grid(H.up, key, ('upstream', 'downstream'), first=False) + '</section>')
     if not any(sp.get(k) for k in ('up_for', 'up_against', 'down_for', 'down_against')):
         del o[mark:]; todo.append('General to Specific Belief Mapping')
@@ -7244,8 +7247,8 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 @media screen and (hover:hover){@container side (max-width:659px){.fx .f{position:relative}.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
 .fx :is(.f:hover,.f:has(:focus-visible))>.k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
-.item{border-top:1px solid var(--line);padding:10px 2px;font-size:13.5px}.item .cl{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}.item .cl a,.val summary{border-bottom-color:transparent}.item .cl a:hover{border-bottom-color:currentColor}
-.mine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0}.mine .src{flex-basis:100%;margin:0}.mine input[type=range]{flex:1 1 140px;max-width:260px;min-width:0;min-height:24px;accent-color:var(--navy2)}.mine input.idle{opacity:.45}.mine output{min-width:6.5em}
+.item{border-top:1px solid var(--line);padding:10px 2px;font-size:13.5px}.item .cl{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}.item .cl a,.val summary{border-bottom-color:transparent}.item .cl a:hover{border-bottom-color:currentColor}#ask li>a,#differ li>a{border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
+.mine{font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0}.mine .src{flex-basis:100%;margin:0}.mine input[type=range]{flex:1 1 140px;max-width:260px;min-width:0;min-height:24px;accent-color:var(--navy2)}.mine input.idle{opacity:.45}.mine output{min-width:6.5em}
 .mine button,.rankby label,.acts button,.acts .file{font:600 12.5px/1.3 var(--sans)}.mine button,.acts button{padding:6px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--navy);cursor:pointer}
 .mine button:hover,.acts button:hover{border-color:var(--navy)}.mine button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.mine button:disabled{color:var(--mute);cursor:default}.mine .btns{display:inline-flex;gap:4px}
 .mine button:focus-visible,.acts button:focus-visible,.mine input:focus-visible,.mine select:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.mine select{font:inherit;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}

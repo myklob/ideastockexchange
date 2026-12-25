@@ -951,7 +951,8 @@ Score** on every belief, so a change to how a Score is counted (`tally.py`, `Cor
 priority weighs costs and benefits and never a reason; votes are shown and counted nowhere; no scorer imports the module;
 an answer equal to the site's Truth changes nothing. A formula change takes a new `RULE` in both files. A belief counts
 toward a conclusion by a `downstream` or `upstream` row, in proportion to the linkage page that row names, and no Score reads
-those rows; `human-activity-clearly-main` has four, each argued, as the worked example. The list of values and their label
+those rows; `human-activity-clearly-main` has four, each argued, as the worked example. The linkage page is named on the
+`upstream` row of the conclusion's page, which is the direction the site's naming of factor pages gives it, and shows at both ends. The list of values and their label
 words is `personal.VALUES`; a value always lists more than one meaning, because what a value means is argued and never assumed.
 
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)

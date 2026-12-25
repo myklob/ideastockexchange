@@ -219,6 +219,15 @@ class TestWhatThePageSaysAboutTheResult(unittest.TestCase):
         self.assertIn('freedom', by); self.assertNotIn('fairness', by, 'a value no outcome here serves is not a question')
         self.assertTrue(all(q['what'] in ('reason', 'finding', 'prediction', 'belief', 'benefit', 'cost', 'value') for q in qs))
 
+    def test_a_question_changes_the_verdict_when_the_words_of_the_verdict_change(self):
+        """Down from accept to a lean is a change the reader sees, so the page may not say that nothing would change it."""
+        d = belief(); d['outcomes'], d['from'] = [], []
+        now, qs = node('return [P.conclude(D, P.fresh(), V), P.questions(D, P.fresh(), V)];', D=d, V=VALS)
+        self.assertEqual(now['verdict'], 'accept')
+        f = next(q for q in qs if q['claim'] == 'f')
+        self.assertEqual(f['lowVerdict'], 'lean-accept'); self.assertTrue(f['flips'])
+        for q in qs: self.assertEqual(q['flips'], {q['lowVerdict'], q['highVerdict']} != {now['verdict']}, q['claim'])
+
     def test_answers_that_pull_apart_are_named(self):
         for answers, kind in (({'a': {'p': 1}, 'a1': {'p': 0}, 'a2': {'p': 1}}, 'beneath'), ({'a': {'p': 0}, 'a1': {'p': 1}}, 'beneath'),
                               ({'c': {'p': 0}, 'a': {'p': 1}}, 'conclusion'), ({'c': {'p': 0}, 'h': {'p': 1}}, 'leads')):
@@ -299,8 +308,8 @@ class TestThePage(unittest.TestCase):
         cls.src = corpus(); cls.out = tempfile.mkdtemp(prefix='mine-out-'); cls.site = os.path.join(cls.out, 's')
         # a belief that leads to another one, with the linkage argued on a page of its own
         pages, edges = IT.read_csv(cls.src)
-        pages.append(dict(key='l', kind='linkage', x='a', y='b', parent='a', type='Argument', direction='Weakens'))
-        edges += [dict(page='a', section='downstream', side='disagree', claim='b', link='l'),
+        pages.append(dict(key='l', kind='linkage', x='a', y='b', parent='b', type='Argument', direction='Weakens'))
+        edges += [dict(page='a', section='downstream', side='disagree', claim='b'), dict(page='b', section='upstream', side='disagree', claim='a', link='l'),
                   dict(page='l', section='argument', side='disagree', text='A city can plant trees and pave parks in the same year.')]
         IT.write_csv(pages, edges, cls.src, topics=IT.read_topics(cls.src))
         cls.c, cls.broken = RS.build(cls.src, cls.site); cls.RS = RS
@@ -329,8 +338,9 @@ class TestThePage(unittest.TestCase):
         self.assertAlmostEqual(a['leads'][0]['linkage'], .5, msg='one objection nobody answered halves a linkage')
         got = node('var d = P.conclude(D, P.fresh(), V); return d.reasons.net;', D=b, V=[v[0] for v in P.VALUES])
         self.assertAlmostEqual(got, b['score'], places=6)
-        shown = self.read('p', 'a.html'); at = shown.index('Downstream (More Specific)')
-        self.assertRegex(shown[at:at + 1500], r'Linkage'); self.assertRegex(shown[at:at + 1500], r'0\.50')
+        for page, part in (('a', 'Downstream (More Specific)'), ('b', 'Upstream (More General)')):
+            shown = self.read('p', page + '.html'); at = shown.index(part)
+            self.assertRegex(shown[at:at + 1500], r'Linkage', page); self.assertRegex(shown[at:at + 1500], r'0\.50', page)
 
     def test_the_two_halves_carry_one_version(self):
         r = node('return [P.VERSION, P.RULE];')

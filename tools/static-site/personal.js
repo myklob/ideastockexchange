@@ -187,7 +187,7 @@
     var now = conclude(data, doc, values), out = [];
     function judge(q, low, high) {
       q.low = low.total; q.high = high.total; q.swing = Math.abs(high.total - low.total);
-      q.flips = low.side !== now.side || high.side !== now.side;
+      q.flips = low.verdict !== now.verdict || high.verdict !== now.verdict;
       q.lowVerdict = low.verdict; q.highVerdict = high.verdict;
       q.worth = q.swing * q.open;
       if (q.swing > 1e-9) out.push(q);
@@ -523,7 +523,7 @@
       open.length ? el('p', {'class': 'src', text: 'Not answered, and close to even on the site:'}) : null, open.length ? listOf(open.map(function (q) { return row([link(q.claim, q.text), ' (Truth ' + two(q.truth) + ')']); }), '') : null]);
     var flips = qs.filter(function (q) { return q.flips; }).slice(0, 6);
     fill($('flips'), [listOf(flips.map(function (q) {
-      var low = q.lowVerdict !== now.verdict, t = q.value ? (low ? ' At nothing: ' + phrase(q.lowVerdict) + '.' : '') + (q.highVerdict !== now.verdict ? ' At the most: ' + phrase(q.highVerdict) + '.' : '')
+      var low = q.lowVerdict !== now.verdict, t = q.value ? '.' + (low ? ' At nothing: ' + phrase(q.lowVerdict) + '.' : '') + (q.highVerdict !== now.verdict ? ' At the most: ' + phrase(q.highVerdict) + '.' : '')
         : (low ? ' If it is false: ' + phrase(q.lowVerdict) + '.' : '') + (q.highVerdict !== now.verdict ? ' If it is true: ' + phrase(q.highVerdict) + '.' : '');
       return row([qLink(q), t]);
     }), 'No single answer would change the verdict.')]);

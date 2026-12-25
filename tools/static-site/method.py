@@ -470,7 +470,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
 
     # ---------------------------------------------------------------- a reader's own conclusions
     import personal as PER
-    o.append(sec('My conclusions', 'What the numbers on <a href="mine.html">My conclusions</a> are. They are worked out in the reader&rsquo;s own browser, and no score on the site reads one.', a='personal'))
+    o.append(sec('My conclusions', a='personal'))
+    o.append('<p class="blurb">What the numbers on <a href="mine.html">My conclusions</a> are. They are worked out in the reader&rsquo;s own browser, and no score on the site reads one.</p>')
     o.append('<table class="plain"><thead><tr><th>Number on the page</th><th>How it is worked out</th></tr></thead><tbody>')
     for name, how in [
         ('My answer', 'How far the reader agrees with a claim, from 0% (reject) to 100% (accept). Unsure counts at 50%. A claim with no answer keeps '
