@@ -1,9 +1,18 @@
 name: Check the Android app
 
 # The Android app went unbuilt for months and did not compile when it was first built; this builds it and runs
-# its unit tests whenever a pull request touches it, or touches the static-site files whose exports it reads.
+# its unit tests whenever a pull request touches it, or touches the static-site files whose exports it reads. It runs
+# on master too, because only a run there may save the libraries it downloaded: without one, every pull request
+# downloaded all of them again, until the server that holds them answered 429, too many requests.
 on:
   pull_request:
+    paths:
+      - 'android/**'
+      - 'tools/static-site/market.py'
+      - 'tools/static-site/render_site.py'
+      - '.github/workflows/android.yml'
+  push:
+    branches: [master]
     paths:
       - 'android/**'
       - 'tools/static-site/market.py'
@@ -23,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
+        shell: bash
         working-directory: android
     steps:
       - uses: actions/checkout@v4
@@ -38,8 +48,18 @@ jobs:
           gradle-version: '8.14.3'
       - name: Point Gradle at the SDK
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
-      - name: Build and test
-        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest
+      # A download the server refuses for now is tried again after a wait. A build that fails for any other reason stops
+      # at once, and the tests run once, in a step of their own.
+      - name: Build
+        run: |
+          for wait in 60 120 240 0; do
+            if gradle --no-daemon :app:assembleDebug :app:compileDebugUnitTestKotlin 2>&1 | tee "$RUNNER_TEMP/build.log"; then exit 0; fi
+            if [ "$wait" = 0 ] || ! grep -qE 'Received status code (429|5[0-9][0-9]) from server' "$RUNNER_TEMP/build.log"; then exit 1; fi
+            echo "A download was refused; trying again in $wait seconds."
+            sleep "$wait"
+          done
+      - name: Test
+        run: gradle --no-daemon :app:testDebugUnitTest
       - uses: actions/upload-artifact@v4
         if: always()
         with:

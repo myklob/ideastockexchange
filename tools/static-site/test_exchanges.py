@@ -273,13 +273,14 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
         self.assertEqual(html.unescape(box.group(1)), EX.as_text(self.cn, q, self.RS.PUBLIC))
         links = re.findall(r'<a\b([^>]*)>([^<]*)</a>', re.search(r'<p\b[^>]*class="fine"[^>]*>(.*?)</p>', h, re.S).group(1))
         self.assertEqual([w for _, w in links], ['How Kalshi takes a suggestion', 'Post it to @Polymarket on X', 'Link a market that asks this'])
-        for attrs, words in links:
+        for attrs, words in links[:2]:
             self.assertIn('rel="nofollow noopener"', attrs, words); self.assertIn('target="_blank"', attrs, words)
+        self.assertIn('rel="nofollow"', links[2][0], 'contribute.js gives a link to a form its new tab as it is used')
         hrefs = [html.unescape(re.search(r'href="([^"]*)"', a).group(1)) for a, _ in links]
         self.assertEqual(hrefs[0], EX.EXCHANGES['kalshi']['how'])
         self.assertTrue(hrefs[1].startswith(EX.POST + '?text=%40Polymarket'))
         q = parse_qs(urlparse(hrefs[2]).query)
-        self.assertEqual((q['template'], q['labels'], q['page']), (['market.yml'], ['market'], ['p1']))
+        self.assertEqual(q, {'template': ['market.yml'], 'page': ['p1']})
         # the heading opens a part of the guide that exists, and the caption is one line
         self.assertIn('href="../reading.html#market-question"', h)
         self.assertIn('id="market-question"', self.page(self.out_n, 'reading.html'))
@@ -372,8 +373,8 @@ class TestTheFormThatLinksAMarket(unittest.TestCase):
         self.assertIn('labels: [market]', yml)
         self.assertEqual({o.lower() for o in re.findall(r'^\s+- (\S+)$', yml, re.M)}, set(EX.EXCHANGES))
         c = RS.Corpus(self.content, 'form')
-        q = parse_qs(urlparse(RS.market_url(c, c.tabs['p1'])).query)
-        self.assertEqual((q['template'], q['labels'], q['page']), (['market.yml'], ['market'], ['p1']))
+        q = parse_qs(urlparse(re.search(r'href="([^"]*)"', RS.market_link(c, c.tabs['p1'])).group(1).replace('&amp;', '&')).query)
+        self.assertEqual(q, {'template': ['market.yml'], 'page': ['p1']})
         with open(os.path.join(HERE, '..', '..', '.github', 'workflows', 'intake.yml')) as fh: wf = fh.read()
         self.assertIn("'market'", wf); self.assertIn('### Market address', wf); self.assertIn('gh label create market', wf)
 

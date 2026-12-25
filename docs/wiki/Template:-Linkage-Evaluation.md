@@ -83,7 +83,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      lock)
 >   9. Where This Page Is Used (Page / Table / As / Truth: every page that
 >      reads this linkage)
->   10. Scoring Engine (built site; Quantity / Value / How, then what an author
+>   10. Scoring Engine (built site; Quantity / Value, the How column kept once
+>       on the site's guide page, then what an author
 >       typed and a citation naming the revision)
 >   11. Contribute
 >

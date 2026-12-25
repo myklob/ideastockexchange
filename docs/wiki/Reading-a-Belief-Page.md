@@ -151,7 +151,7 @@ Faults the shape of the argument shows without reading a word of it (`checks_sec
 
 ## Scoring Engine and Cite this page
 
-Every value on the page computed at build time, as Quantity / Value / How (`engine_table` in `render_site.py`): reasons, findings and predictions by the truth score's rule, the belief score, the positive and negative totals, the starting point and its weight, logical validity and verification with their weights, the argued and final truth score, the count-every-reason figures and the Score, ReasonRank, work value and completeness. It ends with the list of what an author typed on this kind of page, the citation, and a link to every number on the page as `p/<key>.json` ([[Data and Downloads]]).
+Every value on the page computed at build time, as Quantity / Value (`engine_table` in `render_site.py`), with how each is worked out shown when its name is pointed at and listed once on the site's guide page (`reading.ENGINE_LINES`): reasons, findings and predictions by the truth score's rule, the belief score, the positive and negative totals, the starting point and its weight, logical validity and verification with their weights, the argued and final truth score, the count-every-reason figures and the Score, ReasonRank, work value and completeness. It ends with the list of what an author typed on this kind of page, the citation, and a link to every number on the page as `p/<key>.json` ([[Data and Downloads]]).
 
 **Cite this page** names the claim, the page key, its truth and confidence, and the git revision and date the numbers came from (`cite` in `render_site.py`). The revision is what makes it quotable: rebuilding that revision reproduces the numbers exactly. A build with no revision says so instead.
 
