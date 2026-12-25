@@ -38,6 +38,7 @@ import exchanges as EXCH
 import wars as WARS, site_api as API
 import ads as ADS
 import builders as BUILDERS
+import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import elsewhere as ELSE
@@ -1151,6 +1152,7 @@ def render_belief(c, pid):
     dues = {prediction_deadline(c, u, pid) for u, sec, col in c.uses.get(pid, []) if (sec, col) == ('prediction', 'claim_id')} - {''}
     if len(dues) == 1: meta.append('By when, and how it is checked: ' + esc(dues.pop()))
     o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    o.append(support_scale(c, pid))
     if c.contextual(pid):
         # the page it is listed on is the trail's last link, just above
         o.append(f'<p class="wording"><span class="lab">As listed</span>: “{esc(strip_period(c.text(pid)))}”</p>')
@@ -1225,6 +1227,8 @@ def render_belief(c, pid):
             if not r0['argued']:
                 body += (' How far that prediction tells the two sides apart has not been argued on its linkage page, so it is '
                          'counted in full.')
+            elif not (oc['toward'] > 0 and oc['against'] > 0):
+                body += f' What is recorded weighs {f2(record_weight(r0, way))}, and the prediction’s Linkage to this belief is {f2(r0["link"])}.'
             read.append(('Truth score, counting what has happened first', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
     tp = VW.truth_parts(c, pid, K)
     if tp['argued'] or tp['verified'] or cap: read.append(('The two parts of the truth score',
@@ -2520,6 +2524,11 @@ def settled_outcome(s):
     oc = s.get('outcome')
     return oc if oc and oc['up'] + oc['down'] > 0 else None
 
+def record_weight(r, way):
+    """What is recorded on a settled prediction's own page weighs, toward the belief or against it, before the
+    prediction's Linkage to the belief is counted (r is one row of outcome.reading)."""
+    return r['happened'] if (r['side'] > 0) == (way == 'toward') else r['did_not']
+
 def outcome_step(H, c, pid):
     """The Score's working once something the belief predicted has been observed: how much of the question what is
     recorded settles, which way, and the net of the reasons for the rest. '' when nothing recorded settles anything."""
@@ -2528,12 +2537,15 @@ def outcome_step(H, c, pid):
     t = s['tally']
     way = 'toward' if oc['up'] > 0 else 'against'
     part = oc['up'] + oc['down']
+    by = ''
     if oc['toward'] > 0 and oc['against'] > 0:
         what = f'the records of what happened point both ways and leave {f2(part)} of the question settled'
     else:
         r0, _ = OUTCOME.lead(c, oc, way)
         what = f'what is recorded on {H.a(r0["page"], strip_period(c.standalone(r0["page"])))} settles {f2(part)} of the question'
-    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief. That part of '
+        # a link somebody has questioned: show the two numbers the settled part is the product of
+        if r0['argued']: by = f' ({f2(record_weight(r0, way))} on record × Linkage {f2(r0["link"])})'
+    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief{by}. That part of '
             f'everything filed, {f2(part)} × {f2(t["gross"])}, goes to the side it came out on, and the reasons keep the other '
             f'{f2(oc["rest"])}: {f2(oc["rest"])} × {sf(t["net"])} {"+" if way == "toward" else "−"} {f2(part)} × {f2(t["gross"])} = {sf(s["score"])}.')
 
@@ -2699,9 +2711,10 @@ def page_gaps(H, c, pid):
 REPO = 'https://github.com/myklob/ideastockexchange'
 NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
-VOTE_NOTE = 'Votes are shown as what people think, next to what the analysis says, and never move a score.'
-VOTE_HOW = 'Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub.'
-VOTE_SHORT = 'Votes never move a score.'
+VOTE_NOTE = 'A vote says what a person feels is true, not what is true. Votes are shown next to what the analysis says and never move a score.'
+VOTE_HOW = 'Thumbs up when a claim feels true to you, thumbs down when it feels false. One click is the whole vote, with no account.'
+# on the line under a page's heading; every page that carries it is one folder down
+VOTE_SHORT = 'Votes say <a href="../reading.html#votes">what feels true</a> and never move a score.'
 GIT_NOTE = 'If you would rather use git, everything here is stored in the <a href="%s">repository</a>' % REPO
 NEXT_NOTE = ('What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
              'as your vote for that claim or opens a pull request with your post for the maintainer to merge.')
@@ -2821,7 +2834,7 @@ def vote_title(key, vote, on=None, text=None, on_text=None):
     if on:
         return (f'{"👍 Strong linkage" if up else "👎 Weak linkage"}: "{clip(text or key, 70)}" '
                 f'{"bears" if up else "bears little"} on "{clip(on_text or on, 70)}"')
-    return f'{"👍 Agree" if up else "👎 Disagree"}: {clip(text or key, 120)}'
+    return f'{"👍 Feels true" if up else "👎 Feels false"}: {clip(text or key, 120)}'
 
 
 def vote_url(key, vote, on=None, text=None, on_text=None):
@@ -2838,22 +2851,22 @@ def votes_search(key):
     return f'{REPO}/issues?q=' + quote(f'label:vote "{key}"', safe='')
 
 
-VOTE_GO = 'Opens a filled-in vote on GitHub, which needs a free account.'
+VOTE_GO = 'A vote says what you feel, not what is true.'
 # what a page whose links leave for GitHub says once, at its foot, with the links it means in front
 GITHUB_FORM = '%s opens a filled-in form on GitHub, which needs a free account.'
 # on a link that files something on GitHub from a list: the form opens in a new tab, so the list being read is kept.
-# A thumb gets the same from contribute.js and not from its markup, because a page can carry hundreds of them.
+# A thumb is not one of these: contribute.js keeps the vote in the reader's browser and leaves the page where it is.
 LEAVES = ' target="_blank" rel="nofollow noopener"'
 
 
 def thumb(url, vote, word, tip, count):
     """One thumb: the icon, the count beside it, and the word a screen reader says in place of the icon."""
-    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} so far). {VOTE_GO}")}" '
+    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} counted so far). {VOTE_GO}")}" '
             f'href="{esc(url)}" rel="nofollow"><span class="sr">{esc(word)}</span><span class="vc">{count}</span></a>')
 
 
-def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
-               tips=('I agree: this claim is true', 'I disagree: this claim is not true')):
+def vote_links(c, pid, words=('Feels true', 'Feels false'), lead=None, detail=False,
+               tips=('This claim feels true to me', 'This claim feels false to me')):
     """A thumb up and a thumb down for a page, each with its count, zero included. On an argument row a second pair
     asks about the row's importance page, with `lead` saying what the question is. `detail` is for a heading line:
     it adds a link to who voted and, once MIN_VOTERS have, the share that agrees beside the truth score."""
@@ -2867,9 +2880,16 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
         # the share and its gap from the analysis wait for MIN_VOTERS, as the ranked list does: one vote is 100%
         if total >= MIN_VOTERS:
             share = n['agree'] / total
-            out.append(f'<span class="vn">· {pct(share)} of voters agree vs a truth score of {f2(c.truth(pid))}, gap {sf(share - c.truth(pid))}</span>')
+            out.append(f'<span class="vn">· {pct(share)} of voters say it feels true vs a truth score of {f2(c.truth(pid))}, gap {sf(share - c.truth(pid))}</span>')
     out.append('</span>')
     return ''.join(out)
+
+
+def support_scale(c, pid):
+    """Where a belief or claim page asks how much the reader supports it, from 1 to 10. A thumb under a reason says what
+    feels right or wrong; this is asked only on the page of the claim itself. contribute.js draws the ten buttons,
+    because they do nothing without it, and keeps the answer in the reader's browser. No score reads it."""
+    return f'<div class="rate" data-rate="{esc(c.key[pid])}" data-noun="{c.kind(pid)}"></div>'
 
 
 def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it'):
@@ -2898,7 +2918,7 @@ def row_votes(c, pid, d, on, here=None, noun='argument'):
     pair is labelled when the others follow it, so each pair says which question it answers. `noun` is what the row
     is, for the link that responds to it: an argument, a finding, a prediction or a work."""
     edge = edge_vote_links(c, d, on, on if here is None else here, noun)
-    return '<div class="acts">' + vote_links(c, pid, lead='Truth:' if edge else None) + edge + '</div>'
+    return '<div class="acts">' + vote_links(c, pid, lead='Feels true:' if edge else None) + edge + '</div>'
 
 
 def edge_vote_links(c, d, on=None, here=None, noun='argument'):
@@ -3111,8 +3131,8 @@ def vote_count_words(n):
     """The votes on a page in words: the share once MIN_VOTERS people have voted, the plain counts before that,
     because one vote is always 100% or 0% and a share of one says nothing about what people think."""
     total = n['agree'] + n['disagree']
-    if total >= MIN_VOTERS: return f'{pct(n["agree"] / total)} agree'
-    return f'{n["agree"]} agree, {n["disagree"]} disagree'
+    if total >= MIN_VOTERS: return f'{pct(n["agree"] / total)} feel it is true'
+    return f'feels true {n["agree"]}, feels false {n["disagree"]}'
 
 def disagreement(c):
     """Pages with votes from at least MIN_VOTERS people, ranked by how far the share of votes to agree sits from
@@ -4006,7 +4026,9 @@ EXPLAIN = [
      'method.html#confidence'),
     ('predictions', 'Predictions',
      'Every prediction a belief makes, sorted by when it falls due: overdue first, then the next ninety days, then the rest, with those already settled listed apart.',
-     'Each prediction states a deadline in words. The site reads the date out of it (a full date as written, a month or quarter to its last day, a year to 31 December) and compares it with the date of the revision the site was built from. Words in parentheses, and a date that only says when a window opens (after, since, from), are passed over when the deadline names another date. A prediction is settled once a finding about what happened is filed on its own page; it came true if that evidence has raised its truth score to 0.55 or more, and did not if it has lowered it to 0.45 or less.',
+     'Each prediction states a deadline in words. The site reads the date out of it (a full date as written, a month or quarter to its last day, a year to 31 December) and compares it with the date of the revision the site was built from. Words in parentheses, and a date that only says when a window opens (after, since, from), are passed over when the deadline names another date. A prediction is settled once a report of what happened is filed on its own page; it came true if what is recorded weighs '
+     f'{PRED.SETTLED_AT:.2f} or more toward it happened, and did not if it weighs {PRED.SETTLED_AT:.2f} or more toward it did not. '
+     'A forecast filed on the page before the event is not a report of what happened, and does not count as one.',
      'Because a claim that predicts something checkable can be caught out, and catching it out is the best test of whether the arguments behind it were any good. A record of predictions that came true and failed is the closest thing this site has to a track record.',
      ''),
     ('compare', 'Where counting every reason and the truth score disagree',
@@ -4105,13 +4127,13 @@ EXPLAIN = [
      'Because which yardstick should count is itself open to argument. A yardstick that cannot tell a great work from a poor one should lose to one that can, and the only way to find out is to let people propose them and read them.',
      None),
     ('votes', 'Votes vs the analysis',
-     'Claims people have voted on, ranked by how far the share of votes to agree sits from the truth score.',
-     'A vote is one GitHub account saying agree or disagree with a claim, and only that account\'s latest vote counts. The share of the votes that agree is compared with the claim\'s truth score, and the list is ordered by the size of the gap, widest first. A claim enters the list once three or more people have voted on it; fewer votes are shown on the claim\'s own page but rank nothing.',
+     'Claims people have voted on, ranked by how far the share of votes saying it feels true sits from the truth score.',
+     'A vote is one GitHub account saying a claim feels true or feels false, and only that account\'s latest vote counts. A thumb kept only in a reader\'s own browser is not counted. The share of the votes that say it feels true is compared with the claim\'s truth score, and the list is ordered by the size of the gap, widest first. A claim enters the list once three or more people have voted on it; fewer votes are shown on the claim\'s own page but rank nothing.',
      'Because a claim the analysis rates low that many people agree with, or the other way round, is where a reason is missing from the page. Either the people know something the tables do not, or the tables know something the people do not, and the next argument goes there. The votes themselves never move a score, because a claim nobody has argued is worth nothing however many people like it.',
      None),
     ('voted', 'Recently voted',
      'Every page anyone has voted on, the most recently voted first, with the count each way.',
-     'A vote is one GitHub account saying agree or disagree with a claim, and only that account\'s latest vote counts. The list orders pages by the date of the newest vote on each, and shows how many votes each way the page has so far. It appears as soon as one person has voted; the Votes vs the analysis list waits for three.',
+     'A vote is one GitHub account saying a claim feels true or feels false, and only that account\'s latest vote counts. The list orders pages by the date of the newest vote on each, and shows how many votes each way the page has so far. It appears as soon as one person has voted; the Votes vs the analysis list waits for three.',
      'So that a vote is visible the day it is cast, on the home page and not only on the page it was cast on. The votes never move a score; they show where people stand, next to what the analysis says, and a page many people vote on is a page worth arguing.',
      None),
     ('topics', 'Topics',
@@ -4298,14 +4320,17 @@ def faq(c):
         ('Is the money real?',
          'No. It is play money: nothing can be paid in or taken out, and no amount invested or bet moves a score. '
          '<a href="invest.html">Investing</a> · <a href="bets.html">Betting</a>.'),
-        ('How do I add a reason, a finding or a vote?',
+        ('How do I vote?',
+         VOTE_HOW + ' It stays in your browser until you choose to have it counted for everyone, which takes a free GitHub account. '
+         '<a href="reading.html#votes">What a vote says</a>.'),
+        ('How do I add a reason or a finding?',
          'Every page has a link under each of its tables that opens a form. Submitting opens a filled-in issue on GitHub, so it takes a free account '
          f'(<a href="{SIGNUP}" rel="nofollow">sign up</a>). <a href="vocab.html">What a post can be</a> · <a href="outline.html">Reason Outline</a>.'),
         ('What if what I post is already here?',
          'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy. '
          '<a href="grouping.html#duplicates">How the check works</a>.'),
         ('What happens to what I post?',
-         'A vote counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
+         'A vote sent to GitHub counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
          f'maintainer merges it, and nothing you leave out is deleted. <a href="{GUIDE.PAGE}#take-part">How to take part</a>.'),
         ('I build another tool for mapping arguments. Where do I start?',
          'One page answers the questions builders ask of every tool, lines their terms up with this site&rsquo;s and lists every file a '
@@ -4338,7 +4363,7 @@ def site_map(c):
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
         ('Taking part', [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
-                         ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
+                         ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
                           ('api.html', API_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
@@ -4365,7 +4390,12 @@ def read_tasks(path=None):
         if not (r['task'] or '').strip() or not (r['why'] or '').strip(): raise ValueError(f'tasks.csv line {i} has no task or no reason for it')
         if r['state'] not in TASK_STATES: raise ValueError(f'tasks.csv line {i}: state {r["state"]!r} is not one of {TASK_STATES}')
         if r['size'] not in TASK_SIZES: raise ValueError(f'tasks.csv line {i}: size {r["size"]!r} is not one of {TASK_SIZES}')
+        r['goals'] = GOALS.of(r['task'])
     return rows
+
+def goal_links(keys, page=''):
+    """Goals by name, each a link to its part of the goals page."""
+    return ' · '.join(f'<a href="{page}#{k}">{esc(GOALS.NAME[k])}</a>' for k in keys)
 
 def render_tasks(c, title):
     """The list of remaining development tasks, in the order planned: what is to be built, why a visitor would notice,
@@ -4375,17 +4405,18 @@ def render_tasks(c, title):
     rows = read_tasks()
     o.append('<section><table class="scored"><thead><tr><th class="rk">#</th><th>Task</th><th>Needs</th><th>Size</th><th>State</th></tr></thead><tbody>')
     for i, r in enumerate(rows, 1):
-        o.append(f'<tr><td class="rk">{i}</td><td class="t">{esc(r["task"])}<div class="src">{esc(r["why"])}</div></td>'
+        goal = f'<div class="src">Goal: {goal_links(r["goals"], GOALS.PAGE)}</div>' if r['goals'] else ''
+        o.append(f'<tr><td class="rk">{i}</td><td class="t">{esc(r["task"])}<div class="src">{esc(r["why"])}</div>{goal}</td>'
                  f'<td>{esc(r["needs"])}</td><td>{esc(r["size"])}</td><td>{esc(r["state"])}</td></tr>')
     o.append('</tbody></table>' + ('' if rows else '<p class="empty">Nothing is listed.</p>') + '</section>')
     o.append(about_foot([
-        ('Task', 'What is to be built, with what a visitor sees today on the line under it.'),
+        ('Task', 'What is to be built, with what a visitor sees today on the line under it, then the goal it serves where it serves one.'),
         ('Needs', 'What the task waits on. A reader run is several readers checking each other across many pages, which uses a large '
                   'share of a week&rsquo;s allowance. The owner&rsquo;s answer is a question only the owner can settle.'),
         ('Size', 'Small is an hour or two of one working session, medium is a whole session and large is several.'),
         ('How the list is kept', 'A session that finishes a task takes it off the list, and a session that finds new work adds it. '
                                  'The list is one file in the site&rsquo;s repository, so every change to it is on record.')],
-        [('about.html#map', 'Where everything is'),
+        [(GOALS.PAGE, GOALS.TITLE), ('about.html#map', 'Where everything is'),
          (f'{REPO}/blob/master/tools/static-site/tasks.csv', 'The list as a file, with where each task starts')]))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
@@ -4464,8 +4495,71 @@ def render_builders(c, title):
         ('The same claim on another site', 'A page whose claim also stands on another argument site names the address there among its numbers: '
                                            'Brought in from, where the person who wrote the claim there carried the words over, and Also argued on, '
                                            'where the page there makes the same claim. Nothing on the other site is fetched, shown or scored.', 'elsewhere')],
-        [('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
+        [(GOALS.PAGE, GOALS.TITLE), ('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
          ('similar.html', SIMILAR_TITLE), ('about.html#map', 'Where everything is')], heading='About this page'))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+def goals_href(c, h):
+    """An address goals.py names, as (address, the words that name it, or None to use goals.py's own). A topic or a belief
+    this build does not hold is None, so the link is left off instead of going nowhere."""
+    if h.startswith('{topic:'):
+        k = h[len('{topic:'):-1]
+        return (f't/{c.topic_href(k)}', c.topics[k]['name']) if k in c.topics else None
+    if h.startswith('p/'):
+        pid = c.tabs.get(h[2:])
+        return (f'p/{c.href(pid)}', c.standalone(pid)) if pid is not None and pid in c.specs else None
+    return (h, None)
+
+def render_goals(c, title):
+    """What the site is being built to do (goals.py): the goals in the owner's words with whether each is built, then
+    one part of the page for each goal, saying what is built, where it is on the site, what a program reads to use that
+    part alone, the code that holds its rule, where the case for it is argued, which other parts it depends on and what
+    is left to build (the lines of tasks.csv that goals.LEFT ties to it). A line with nothing in it is left off."""
+    G = GOALS
+    def links(pairs):
+        got = [(goals_href(c, h), t) for h, t in pairs]
+        return ' · '.join(f'<a href="{esc(at[0])}">{esc(at[1] or t)}</a>' for at, t in got if at)
+    def code(path):
+        kind = 'tree' if path.endswith('/') else 'blob'
+        return f'<a href="{REPO}/{kind}/master/{esc(path.rstrip("/"))}"{LEAVES}><code>{esc(path.rstrip("/").rpartition("/")[2])}</code></a>'
+    left = {}
+    for r in read_tasks():
+        for k in r['goals']: left.setdefault(k, []).append(r)
+    o = [root_head(G.TITLE, [('Home', 'index.html'), (G.TITLE, '')], main_class='index')]
+    o.append(f'<h1>{G.TITLE}</h1>' + deck('What the Idea Stock Exchange is being built to do, part by part, and how far along each part is.',
+                                          jump='About this page'))
+    o.append('<section id="goals"><table class="scored"><thead><tr><th class="rk">#</th><th>Goal</th><th>Built</th></tr></thead><tbody>')
+    for i, g in enumerate(G.GOALS, 1):
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="#{g["key"]}">{esc(g["name"])}</a><div class="src">{g["goal"]}</div></td>'
+                 f'<td>{esc(g["standing"])}</td></tr>')
+    o.append('</tbody></table></section>')
+    for g in G.GOALS:
+        lines = [
+            (f'Built: {g["standing"]}', g['built']),
+            ('On the site', links(g['where'])),
+            ('What a program reads', '<br>'.join(f'<code>{esc(a)}</code> {holds}' for a, holds in g['reads'])),
+            ('The code', ' · '.join(code(p) for p in g['code'])),
+            ('Where it is argued', links((h, '') for h in g['argued'])),
+            ('Depends on', goal_links(g['uses'])),
+            ('Left to build', '<br>'.join(esc(r['task']) for r in left.get(g['key'], [])))]
+        o.append(f'<section id="{g["key"]}"><h2><span>{esc(g["name"])}</span></h2><table class="scored"><tbody>'
+                 + ''.join(f'<tr><td class="t"><strong>{esc(label)}</strong><div class="src">{body}</div></td></tr>' for label, body in lines if body)
+                 + '</tbody></table></section>')
+    o.append(about_foot([
+        ('Whose goals these are', 'The maintainer set them in December 2026, and each is given in the maintainer&rsquo;s own words.'),
+        ('Built', 'Yes means the part works on the site today. In part means some of it does, and the line beside it says what does not. '
+                  'No means none of it is built. None of the three says whether the goal is a good one: that is argued as beliefs, on the '
+                  'pages under Where it is argued.'),
+        ('A part on its own', 'Each part hands its numbers on as plain files, open to any program on any site, so a builder can take one '
+                              'part and leave the rest. Depends on names the parts it takes its numbers from, or will once it is built. In an '
+                              'address, {key} is the last part of a page&rsquo;s address.'),
+        ('Working with other tools', f'The parts are meant to work, in time, with the tools other members of the {esc(G.COMMUNITY)} community '
+                                     f'build. <a href="{esc(G.CHANNEL)}"{LEAVES}>A channel on the community&rsquo;s Discord</a> opens for a '
+                                     f'member who is signed in, and <a href="{esc(G.INVITE)}"{LEAVES}>the invitation</a> is open to anyone.')],
+        [('tasks.html', TASKS_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('api.html', API_TITLE), ('similar.html', SIMILAR_TITLE),
+         ('about.html#map', 'Where everything is')], heading='About this page'))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -4620,13 +4714,14 @@ def render_privacy(c, title):
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
     o.append('<section>' + notes([
-        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
+        ('What this site records', ('Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
                                    'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
-                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.'),
+                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.')
+                                   + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you choose to have it counted on GitHub.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
-        ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
+        ('Taking part', 'Adding a reason or a bet, or having a vote counted for everyone, opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
         ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
     o.append(stamp(c) + FOOT)
@@ -4724,9 +4819,9 @@ def render_index(c, title):
     voted = disagreement(c)
     if voted:
         gap = {p: (share, g, n) for p, share, g, n in voted}
-        add([p for p, *_ in voted], lambda rows: card('Votes vs the analysis', 'The share of votes to agree against the truth score, widest gap first. ' + VOTE_NOTE,
+        add([p for p, *_ in voted], lambda rows: card('Votes vs the analysis', 'The share of votes saying a claim feels true against its truth score, widest gap first. ' + VOTE_NOTE,
                           mini(c, rows, 'Gap', lambda p: sf(gap[p][1]), 'votes', what='Belief or claim',
-                               note=lambda p: f'{pct(gap[p][0])} of {gap[p][2]} vote{"" if gap[p][2] == 1 else "s"} agree; truth {f2(c.truth(p))}'), '', 'votes'))
+                               note=lambda p: f'{pct(gap[p][0])} of {gap[p][2]} vote{"" if gap[p][2] == 1 else "s"} say it feels true; truth {f2(c.truth(p))}'), '', 'votes'))
     recent_votes = recently_voted(c)
     if recent_votes:
         by = {p: (n, date) for p, n, date, _ in recent_votes}
@@ -4784,7 +4879,8 @@ def render_index(c, title):
     o.append(f'<p class="lede" id="about">Each belief gets one page, with every reason for it and against it and the evidence under each '
              f'reason. Only a better argument or better evidence moves a score. {brief} <a href="about.html">More &rarr;</a></p>')
     o.append('<p class="facts">A page is listed above only when its <a href="lists.html#engagement">Engagement</a> score is in the top '
-             f'quarter of pages of its kind and at least {HOME_FLOOR}. {HOME_RULE} Every page is in the full lists. What is left to build is in '
+             f'quarter of pages of its kind and at least {HOME_FLOOR}. {HOME_RULE} Every page is in the full lists. What the site is being built '
+             f'to do is in <a href="{GOALS.PAGE}">{GOALS.TITLE}</a>, and what is left to build is in '
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
@@ -5733,7 +5829,8 @@ def render_api(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{API_TITLE}</h1>')
     o.append(deck('Every belief\'s Score and every war of ideas, as files a game or any other program reads.', 'About these files'))
     parts = [('addresses', 'Addresses'), ('strength', 'Player strength'), ('start', 'Starting a war'), ('war', 'A war of ideas'),
-             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game')]
+             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game'),
+             ('character', 'A character with several abilities')]
     o.append('<p class="facts">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t in parts) + '</p>')
     o.append('<section id="addresses"><h2><span>Addresses</span></h2>'
              + table([(at + a, b) for a, b in API.ADDRESSES] + [(PUBLIC + 'p/{key}.json', 'Everything worked out for one page, a claim as well as a belief. Its Score, at the two decimals its page shows, is at score.shown.')], 'Address')
@@ -5768,6 +5865,37 @@ def render_api(c, title):
              + '<h3 class="sub">In Python</h3>' + code(py)
              + '<p class="blurb">Put the war&rsquo;s number where WAR is. A war&rsquo;s number is on its page and in the reply to the form '
                'that started it.</p></section>')
+    # a character needs no war: the game keeps each ability's belief, side and starting Score, and the rule is the same one.
+    # test_wars.py runs the Python against the files of a build, so the sample cannot drift from the rule or the fields.
+    cjs = ("// kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "const abilities = {strength: ['KEY1', 'for', 0.00], speed: ['KEY2', 'against', 0.00], recovery: ['KEY3', 'for', 0.00]};\n"
+           f"const read = async f => (await fetch('{at}' + f)).json();\n"
+           "const rule = (await read('index.json')).strength_rule;\n"
+           "const scores = Object.fromEntries((await read('beliefs.json')).beliefs.map(b => [b.key, b.score]));\n"
+           "const character = {};\n"
+           "for (const [name, [key, side, start]] of Object.entries(abilities)) {\n"
+           "  if (!(key in scores)) { character[name] = null; continue; }   // the belief is gone\n"
+           "  const gained = Math.round(rule.per_point * (scores[key] - start));\n"
+           "  character[name] = Math.max(rule.floor, rule.base + (side === 'for' ? gained : -gained));\n"
+           "}")
+    cpy = ("import json, urllib.request\n"
+           "# kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "abilities = {'strength': ('KEY1', 'for', 0.00), 'speed': ('KEY2', 'against', 0.00), 'recovery': ('KEY3', 'for', 0.00)}\n"
+           f"read = lambda f: json.load(urllib.request.urlopen('{at}' + f))\n"
+           "rule = read('index.json')['strength_rule']\n"
+           "scores = {b['key']: b['score'] for b in read('beliefs.json')['beliefs']}\n"
+           "character = {}\n"
+           "for name, (key, side, start) in abilities.items():\n"
+           "    if key not in scores: character[name] = None; continue   # the belief is gone\n"
+           "    gained = round(rule['per_point'] * (scores[key] - start))\n"
+           "    character[name] = max(rule['floor'], rule['base'] + (gained if side == 'for' else -gained))")
+    o.append('<section id="character"><h2><span>A character with several abilities</span></h2>'
+             '<h3 class="sub">In a browser, or a game engine that runs JavaScript</h3>' + code(cjs)
+             + '<h3 class="sub">In Python</h3>' + code(cpy)
+             + f'<p class="blurb">Give each ability a belief of its own and a side. Every ability starts at {WARS.BASE:,} on the day the character '
+               'is made and moves by the rule for <a href="#strength">Player strength</a>, so a character grows stronger, faster or quicker to '
+               'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its Score that day where KEY1 and 0.00 '
+               'are. The game keeps that list, and nothing about a character is stored here.</p></section>')
     o.append(about_foot([
         ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
                               'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),
@@ -5875,8 +6003,8 @@ def render_bets(c, title):
              ('soon', 'soon', f'Coming due in the next {PRED.SOON} days', 'The bets closest to being settled.'),
              ('later', 'later', 'Later', 'Due after the next three months, soonest first.'),
              ('undated', 'undated', 'No date yet', 'A prediction with no date can be bet on, but nothing says when it settles.'),
-             ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when its '
-              f'truth score has risen to {PRED.CAME_TRUE:.2f} or more on that evidence, and did not when it has fallen to {1 - PRED.CAME_TRUE:.2f} or less; '
+             ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when what is '
+              f'recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, and did not when it weighs {PRED.SETTLED_AT:.2f} or more toward it did not; '
               'in between the pool stays open.'))
     on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score be higher on the day the pool settles than on the day it opened? Soonest first.'),
                  ('scored', 'On a Score, settled', 'The Score recorded for the day, beside the Score the pool opened at.'))
@@ -5926,7 +6054,7 @@ def render_bets(c, title):
             p = book.pool(c.key[r['page']])
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = r['deadline'] if settled else PRED.said_once(r['deadline'], r['due'])
-            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
+            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
                      f'{esc(words) if r["deadline"] else ""}</div>')
             if settled:
                 paid = ''
@@ -6105,7 +6233,7 @@ def render_predictions(c, title):
         for r in rows:
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = PRED.said_once(r['deadline'], r['due']) if 'Due' in cols else r['deadline']
-            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
+            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
                      f'{esc(words) if r["deadline"] else ""}</div>')
             st = OUTCOME.settled(c, r['page'])
             if st:
@@ -6127,8 +6255,8 @@ def render_predictions(c, title):
     parts = (
         ('overdue', 'Overdue', 'The date has passed and no outcome is recorded yet. These are the most useful forms on the site to fill in.', ('Due', 'Record it')),
         ('soon', f'Coming due in the next {PRED.SOON} days', 'Worth watching now.', ('Due', 'Record it')),
-        ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means its truth score has risen to '
-         f'{PRED.CAME_TRUE:.2f} or more on that evidence, did not means it has fallen to {1 - PRED.CAME_TRUE:.2f} or less.', ('Outcome', 'Truth')),
+        ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means what is recorded weighs '
+         f'{PRED.SETTLED_AT:.2f} or more toward it happened, did not means {PRED.SETTLED_AT:.2f} or more toward it did not.', ('Outcome', 'Truth')),
         ('later', 'Later', 'Due after the next three months, soonest first.', ('Due', 'Record it')),
         ('undated', 'No date yet', 'A prediction with no date cannot be held to one. Adding a date is a contribution in itself.', ('Record it',)),
     )
@@ -7303,10 +7431,10 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
-@media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}
+@media print{.add,.addlink,.rate,.votes,a.argue,.acts,.how{display:none}}
 .b-gen{background:#eef3f8;color:#1b2130}.b-sub{background:#f4f9ff;color:#1b2130}.e-1{background:#e8f5e9;color:#0f3a14}.e-2{background:#c8e6c9;color:#0f3a14}.e-3{background:#fff9c4;color:#3a3410}.e-4{background:#ffe082;color:#3a2a10}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}th{background:var(--head);color:var(--ink2);font-weight:600;text-align:left;padding:6px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}td.t{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}td.u{color:var(--ink2);font-size:13px}
@@ -9031,7 +9159,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))

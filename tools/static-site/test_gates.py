@@ -120,6 +120,26 @@ class TestEveryTestInThisDirectoryActuallyRuns(unittest.TestCase):
         self.assertEqual(bad, [], 'a main guard sits above test classes, which never run when the file is '
                                   'executed directly:\n  ' + '\n  '.join(bad))
 
+    def test_a_helper_in_a_folder_is_imported_by_the_folders_name(self):
+        """Four folders here hold an apply.py and three a batches.py. A bare `import apply` takes whichever folder a test
+        reached first, so running every test in one process gave test_kialo the helpers of test_atomic: 59 tests failed
+        there and passed in run_tests.py, which gives each file a process of its own."""
+        import ast, glob
+        folders = [os.path.dirname(p) for p in glob.glob(os.path.join(HERE, '*', '__init__.py'))]
+        inside = [p for d in folders for p in glob.glob(os.path.join(d, '*.py'))]
+        stem = lambda p: os.path.basename(p)[:-3]
+        helpers = {stem(p) for p in inside} - {stem(p) for p in glob.glob(os.path.join(HERE, '*.py'))} - {'__init__'}
+        self.assertIn('apply', helpers)
+        bad = []
+        for path in sorted(glob.glob(os.path.join(HERE, 'test_*.py')) + inside):
+            with open(path, encoding='utf-8') as fh: tree = ast.parse(fh.read())
+            for n in ast.walk(tree):
+                names = ([x.name for x in n.names] if isinstance(n, ast.Import) else
+                         [n.module or ''] if isinstance(n, ast.ImportFrom) and not n.level else [])
+                bad += [f'{os.path.relpath(path, HERE)}:{n.lineno} imports {x}' for x in names if x.split('.')[0] in helpers]
+        self.assertEqual(bad, [], 'write `from <folder> import <helper>`, because another folder can hold a helper of '
+                                  'the same name:\n  ' + '\n  '.join(bad))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

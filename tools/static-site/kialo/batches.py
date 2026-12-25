@@ -30,8 +30,8 @@ be read again beside its old decisions.
 import glob, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import read as KR
+sys.path.insert(0, os.path.dirname(HERE))
+from kialo import read as KR
 
 REPO = os.path.realpath(os.path.join(HERE, '..', '..', '..'))
 DEBATES = os.path.join(HERE, 'debates')

@@ -18,8 +18,10 @@ def tables(findings=(), second=None, link=None, tagged=True, flink=None, reverse
     """A belief with one forecast finding against it, a prediction that follows if it is true (p1) and one that
     follows if it is false (p2). findings: (prediction, side, etype) for each record of what happened, keyed o0, o1,
     in that order. second: a record key also filed as came-true under a third prediction (p3, follows if true).
-    link: argue p1's linkage to the belief down. flink: argue the first record's own linkage down. tagged False
-    files the findings as ordinary evidence, not as reports of the outcome. reverse stores the rows backwards."""
+    link: argue p1's linkage to the belief down. flink: argue the first record's own linkage down. Either may be True
+    (an objection with an audit behind it), 'bare' (an objection nobody has argued) or 'both' (a bare objection and a
+    bare reason for the link). tagged False files the findings as ordinary evidence, not as reports of the outcome.
+    reverse stores the rows backwards."""
     pages = [dict(key='b', kind='belief', text='The city will plant ten thousand trees this year.', topic='t'),
              dict(key='p1', kind='claim', text='The city will report ten thousand trees planted.', parent='b'),
              dict(key='p2', kind='claim', text='The forestry budget will be cut before the planting season.', parent='b'),
@@ -39,12 +41,16 @@ def tables(findings=(), second=None, link=None, tagged=True, flink=None, reverse
     for flag, key, on in ((link, 'l', 0), (flink, 'm', 3)):
         if not flag: continue
         pages += [dict(key=f'{key}1', kind='linkage', text='A report of ten thousand trees would show the city planted them.', parent='b'),
-                  dict(key=f'{key}2', kind='claim', text=f'The report counts trees ordered, not trees planted ({key}).', parent=f'{key}1'),
-                  dict(key=f'{key}3', kind='claim', text=f'An audit found the report tallies purchase orders ({key}).', parent=f'{key}2',
-                       etype='record', erq='3', erp='100')]
+                  dict(key=f'{key}2', kind='claim', text=f'The report counts trees ordered, not trees planted ({key}).', parent=f'{key}1')]
         edges[on]['link'] = f'{key}1'
-        edges += [dict(page=f'{key}1', section='argument', side='disagree', claim=f'{key}2'),
-                  dict(page=f'{key}2', section='evidence', side='agree', claim=f'{key}3', source='City audit, 2026')]
+        edges.append(dict(page=f'{key}1', section='argument', side='disagree', claim=f'{key}2'))
+        if flag is True:
+            pages.append(dict(key=f'{key}3', kind='claim', text=f'An audit found the report tallies purchase orders ({key}).', parent=f'{key}2',
+                              etype='record', erq='3', erp='100'))
+            edges.append(dict(page=f'{key}2', section='evidence', side='agree', claim=f'{key}3', source='City audit, 2026'))
+        if flag == 'both':
+            pages.append(dict(key=f'{key}4', kind='claim', text=f'The forestry office counts a tree only once it is in the ground ({key}).', parent=f'{key}1'))
+            edges.append(dict(page=f'{key}1', section='argument', side='agree', claim=f'{key}4'))
     return (pages, list(reversed(edges))) if reverse else (pages, edges)
 
 
@@ -151,16 +157,40 @@ class TestCountingWhatHasHappened(unittest.TestCase):
 
     def test_a_prediction_argued_not_to_bear_on_the_belief_settles_less_and_the_reading_says_whether_it_was_argued(self):
         plain, argued = corpus([('p1', 'agree', 'record')]), corpus([('p1', 'agree', 'record')], link=True)
-        l = argued.truth(argued.tabs['l1'])
+        l = argued.link_shown(argued.tabs['l1'])
         self.assertLess(l, 1.0)
         self.assertAlmostEqual(read(argued)['up'], read(plain)['up'] * l)
         self.assertEqual((read(plain)['rows'][0]['argued'], read(argued)['rows'][0]['argued']), (False, True))
 
+    def test_an_objection_nobody_has_answered_halves_what_a_result_settles(self):
+        """A result is weighed by the Linkage the belief's page shows on the prediction's line, which counts a reason
+        against the link from the day it is posted. The linkage page's truth score waits for that reason to be argued
+        and has not moved; while a result read it, no objection to a signpost could lower what the result settled."""
+        plain, bare = corpus([('p1', 'agree', 'record')]), corpus([('p1', 'agree', 'record')], link='bare')
+        l1, b = bare.tabs['l1'], bare.tabs['b']
+        self.assertAlmostEqual(bare.truth(l1), 1.0, places=2, msg='the objection is argued, so the test proves nothing')
+        self.assertAlmostEqual(bare.link_shown(l1), 0.5)
+        self.assertAlmostEqual(read(bare)['up'], read(plain)['up'] * 0.5)
+        self.assertEqual(read(bare)['rows'][0]['link'], bare.stats(b)['rows']['pt'][0]['link'],
+                         'the result is weighed by one Linkage and the prediction\'s line shows another')
+        self.assertTrue(read(bare)['rows'][0]['argued'])
+        t = bare.stats(b)['tally']; r = read(bare)
+        self.assertAlmostEqual(RS.score_value(bare, b), r['rest'] * t['net'] + r['up'] * t['gross'])
+
+    def test_a_reason_filed_for_the_link_gives_back_part_of_what_the_objection_took(self):
+        plain, bare, both = (corpus([('p1', 'agree', 'record')], link=k) for k in (None, 'bare', 'both'))
+        self.assertLess(read(bare)['up'], read(both)['up'])
+        self.assertLess(read(both)['up'], read(plain)['up'])
+        self.assertAlmostEqual(read(both)['up'], read(plain)['up'] * both.link_shown(both.tabs['l1']))
+
     def test_a_record_argued_not_to_bear_on_its_prediction_settles_less(self):
         plain, argued = corpus([('p1', 'agree', 'record')]), corpus([('p1', 'agree', 'record')], flink=True)
-        m = argued.truth(argued.tabs['m1'])
+        m = argued.link_shown(argued.tabs['m1'])
         self.assertLess(m, 1.0)
         self.assertAlmostEqual(read(argued)['up'], read(plain)['up'] * m)
+        bare = corpus([('p1', 'agree', 'record')], flink='bare')
+        self.assertAlmostEqual(read(bare)['up'], read(plain)['up'] * 0.5)
+        self.assertIn('What is recorded weighs 0.45 toward it happened', predictions_page(bare))
 
     def test_rows_with_no_page_are_passed_over(self):
         pages, edges = tables([('p1', 'agree', 'record')])
@@ -246,6 +276,18 @@ class TestTheReadingReachesThePages(unittest.TestCase):
         self.assertIn('has not been argued on its linkage page, so it is counted in full', block)
         self.assertIn('href="../method.html#outcome"', block)
         self.assertNotIn('counted in full', self.block(corpus([('p1', 'agree', 'record')], link=True)))
+
+    def test_a_link_somebody_has_questioned_shows_the_two_numbers_the_settled_part_comes_from(self):
+        c = corpus([('p1', 'agree', 'record')], link='bare'); block = self.block(c)
+        self.assertIn('settles 0.45 of the question toward this belief, and the truth score keeps the other 0.55', block)
+        self.assertIn('What is recorded weighs 0.90, and the prediction’s Linkage to this belief is 0.50.', block)
+        h = RS.render_belief(c, c.tabs['b'])
+        self.assertIn('settles 0.45 of the question for this belief (0.90 on record × Linkage 0.50). That part of everything filed, 0.45 × ', h)
+        d = RS.page_json(c, c.tabs['b'])['counting_what_happened']
+        self.assertEqual((d['up'], d['rest'], d['predictions'][0]['linkage'], d['predictions'][0]['linkage_argued']), (0.45, 0.55, 0.5, True))
+        failed = corpus([('p1', 'disagree', 'record')], link='bare')
+        self.assertIn('against this belief (0.90 on record × Linkage 0.50).', RS.render_belief(failed, failed.tabs['b']))
+        self.assertNotIn('on record × Linkage', RS.render_belief(self.c, self.b), 'a link nobody questioned is counted in full and says so')
 
     def test_the_score_counts_what_happened_first_and_its_working_says_so(self):
         """What happened takes the settled part of everything filed, to the side it came out on, and the reasons keep

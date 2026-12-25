@@ -266,7 +266,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                  'predicted has been observed, the observation is counted first, and evidence that only predicted the answer adds nothing '
                  'to the part it settles.',
                  a='outcome'))
-    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page</p>')
+    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page and its line on the prediction&rsquo;s page</p>')
     o.append('<p class="form"><span class="lab">Toward the belief</span> the strongest of Linkage × happened (a prediction that follows if it is true) and Linkage × did not (one that follows if it is false)</p>')
     o.append('<p class="form"><span class="lab">Against the belief</span> the same with the two cases swapped</p>')
     o.append('<p class="form"><span class="lab">Settled</span> toward − against, over all the page&rsquo;s predictions</p>')
@@ -283,8 +283,10 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="blurb">What this leaves out of the truth score&rsquo;s rule, for a record and for the prediction it settles, is '
              'confidence, importance and uniqueness. Two limits follow, and they are the reason it leads the Score '
              'and not the truth score a page passes up. A prediction&rsquo;s Linkage is the only guard against a familiar mistake: a prediction that follows from the '
-             'belief and came true is counted as if nothing else could have produced it, until its linkage page is argued down, and a row '
-             'nobody has argued reads the starting value in full. Each page says when that is the case. And one Linkage discounts both what '
+             'belief and came true is counted as if nothing else could have produced it, until somebody files a reason against the link on '
+             'its linkage page. The Linkage is the one the belief&rsquo;s page shows on the prediction&rsquo;s line '
+             '(<a href="#linkage-counted">counted</a> with every reason filed on the linkage page), so one objection nobody has answered '
+             'halves what the result settles, and a link nobody has questioned is counted in full. Each page says when that is the case. And one Linkage discounts both what '
              'a prediction&rsquo;s coming true shows and what its failing shows, because the linkage page is the only place either is argued. '
              f'No other number on the site reads it. Today {count_words(weighing)} belief{"" if weighing == 1 else "s"} '
              f'{"has" if weighing == 1 else "have"} a recorded outcome that weighs anything, and {"its" if weighing == 1 else "their"} '
@@ -404,8 +406,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'gain is in the score moving, and the only things that move a score are the rows on its page. A bet is on a dated prediction. All '
              'the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each '
              'person put in; if nobody backed that side, every stake is returned. A prediction is settled exactly as the predictions page reads '
-             f'it: a finding about what happened is filed, and came true means its truth score has reached {PRED.CAME_TRUE:.2f} or more, did not means '
-             f'{1 - PRED.CAME_TRUE:.2f} or less. The pool says is the share of the money saying it will happen, shown only once the pool holds something. '
+             f'it: a report of what happened is filed, and came true means what is recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, did not means '
+             f'{PRED.SETTLED_AT:.2f} or more toward it did not (<a href="#outcome">how a record is weighed</a>). The pool says is the share of the money saying it will happen, shown only once the pool holds something. '
              'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again. A stake form '
              'that is edited and sent again replaces the stake it made, and only on the day the stake was made; after that the stake '
              'stands, so nobody prices shares again at a later day&rsquo;s price or takes a bet back out of a pool. The ledger is '
@@ -573,7 +575,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                    if banded else f'None of the {len(priced)} priced costs and benefits states a range, so every net here is a band built out of points.')
     o.append(sec('What this cannot do', a='limits'))
     lim = [
-        ('Votes are counted and shown, and never scored.', 'Anyone with a GitHub account can vote agree or disagree on a claim, and only that account’s latest vote counts. The counts sit on the claim’s heading line next to the truth score, and a home card ranks the gap between the two once three or more people have voted on a claim. A reason, finding, prediction or work can also be voted on as an argument: yes or no to whether it is relevant to the page it is filed on, counted apart from the votes on whether it is true. No vote enters any number here: every score comes from the structure of the argument and from what pages cite, so the wiki’s behavioural half of confidence carries zero weight, and a score is not a measure of what anyone believes.'),
+        ('Votes are counted and shown, and never scored.', 'A vote says a claim feels true or feels false to the person voting. A thumb is kept in the reader’s own browser; one sent to GitHub is counted for everyone, and only an account’s latest vote counts. The counts sit on the claim’s heading line next to the truth score, and a home card ranks the gap between the two once three or more people have voted on a claim. A reason, finding, prediction or work can also be voted on as an argument: strong or weak on its linkage to the page it is filed on, counted apart from the votes on whether it is true. No vote enters any number here: every score comes from the structure of the argument and from what pages cite, so the wiki’s behavioural half of confidence carries zero weight, and a score is not a measure of what anyone believes.'),
         ('The evidence classifications are a judgement call.', 'Somebody decided that a newspaper’s tally of public filings is a published statistic rather than a news report, and that decision moves the claim from 0.65 to 0.95. The wiki says the category should itself be argued in pro and con form. Here it is typed, and a wrong call is not visible as a disagreement.'),
         ('One-at-a-time sensitivity misses correlated failure.', 'Named above, repeated here because it is the failure mode most likely to matter in a real decision.'),
         ('The duplicate detector reads words, not meaning.', 'It has no language model. It will miss a paraphrase that shares no vocabulary, which is the case that pads a score most effectively.'),

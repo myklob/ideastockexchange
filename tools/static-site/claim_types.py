@@ -216,7 +216,7 @@ KINDS = [
                'definitional', 'criterion', 'test.criterion',
                'A prediction that cannot fail cannot be scored, and one that two sides can read either way will be read both ways.'),
              Q('date', 'By when?', 'By [date]', '', 'deadline', '',
-               'Without a date it never comes due. The date is a cell of the row, not a sentence of the claim.'),
+               'Without a date it never comes due. The date goes beside the prediction, not in its sentence.'),
              Q('usual', 'How often does this happen anyway?', '[Event] happens in [share] of comparable periods', 'empirical',
                'disagree', 'challenge.base-rate', 'A prediction of the usual tells nobody anything.'),
              Q('likely', 'What cause or trend makes it likely?', '[Cause or trend] makes [event] likely by [date]', 'causal', 'agree',

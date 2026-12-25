@@ -195,7 +195,8 @@ result, and wanted a reader to know a linkage is to "this specific question" and
 the argument "might have another linkage score" elsewhere). That last part lives in the
 hover text, never in the label: "Linkage here" was tried and the owner turned it down
 ("It is the argument-to-conclusion linkage score. I would just use Linkage."), so the
-label is plain Linkage, and Importance beside it. The vote on linkage uses the
+label is plain Linkage, and Importance beside it. A vote on whether a claim is true is led by `Feels true:`
+(the owner, December 2026: a vote "is just saying what people feel"). The vote on linkage uses the
 same word, `Linkage: strong / weak`, never "not relevant". That is the rule for every label on the site
 (the owner, December 2026, after turning down "Linkage here": "Fix all these types of problems"): a column
 heading, a figure on a row's line and the word in front of a pair of thumbs is the score's own name, one
@@ -204,7 +205,7 @@ ends in Total score on every kind of page (an interest in Interest score, the in
 being its Validity score), a work's linkage is Linkage on the belief's page and on the work's own (it had
 been Bears on one and Centrality on the other), the average on a work's page is the Media truth score, the
 Similar Beliefs column is Equivalence, a column of truth scores is headed Truth (never "Its truth"), and the
-thumbs read `Truth:`, `Linkage:`, `Importance:`. The Reason Outline's headings follow: `Linkage:` and `Equivalence:`
+thumbs read `Feels true:`, `Linkage:`, `Importance:`. The Reason Outline's headings follow: `Linkage:` and `Equivalence:`
 are the names it prints, and `Relevance:`, `Sameness:` and the votes `bears on it` / `does not bear on it` are still read
 (`outline_names.HEAD_ALSO`, `VOTES`), because a stored format cannot drop a word people have already written.
 `docs/BELIEF_PAGE_RULES.md` lists the names. The line under the
@@ -242,8 +243,12 @@ its words either: 8 percent of listed reasons share no word stem with their clai
 nothing but the site's commonest words, one was about a different subject (the owner's own example) and 35 were sound
 reasons in other words (a vaccine belief, "children who cannot be vaccinated"). A word rule for an objection that answers a
 stronger claim than the one stated (a hedge in the claim, an absolute in the objection) fired 16 times and was right on
-none. Whether a reason is on its claim's subject takes a reader. `outcome.py` still reads the linkage page's truth for a
-prediction; no prediction with a recorded outcome has a linkage page with reasons, so nothing differs yet.
+none. Whether a reason is on its claim's subject takes a reader. A recorded outcome is weighed by the same
+number (`outcome.py` reads `Corpus.link_shown` for the prediction's linkage to its belief and for the record's to its
+prediction), so one unanswered objection halves what a result settles. It had read the linkage page's truth, under which a
+signpost prediction (a rate rise as a test of where rates will be a year later) settled as much as the belief's own outcome
+and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
+ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
@@ -319,7 +324,10 @@ forecast it): a belief's Score counts it first, the settled part and then the co
 (December 2026, after both beliefs it applied to had held their pre-election Score through the result), and the readout prints the
 truth score counted the same way; no other number reads it. An outcome is a finding on the prediction's page posted as
 `test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
-forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
+forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened. The words came true
+and did not on the predictions list are read from those reports alone (`predictions.SETTLED_AT`: what is recorded weighs 0.50 or
+more one way, so an official record settles it and a news report alone reads recorded, still unclear), never from the page's truth
+score, under which one sourced forecast hid a certified result; `evidence.py` sets where a page starts;
 `confidence.py` how much a page's score counts; `sensitivity.py` which single
 input would change the answer; `reasonrank.py` how much of the corpus depends on
 a page; `similarity.py` which claims say the same thing; `integrity.py` the
@@ -593,6 +601,27 @@ first filing restated claims the site already had pages for, because an outline 
 check a contributor's form meets. The rule the home page follows is itself one of them ("A forum that scores arguments
 should list on its front page only arguments with more filed for them than against them"), still a draft with no finding.
 
+### A thumb is one click and reports a feeling
+
+The owner, December 2026, of a thumb that opened a GitHub issue: "It shouldn't do that. I don't want to create a new issue. I
+just want to say that this argument 'feels true'", and "I'm not saying it is true". So a thumb never leaves the page:
+`contribute.js` (`wireVotes`) keeps the vote in the reader's browser and sends nothing. There is no server, so such a vote is
+not in anybody else's count, and the note beside the thumb says so and links the GitHub form for a reader who wants it counted;
+never raise the figure beside a thumb for a vote nobody else can see. Asked about a
+service that counts one-click votes for everyone, the owner said "You would associate a vote with a user" (December 2026): a
+counted vote belongs to a named user, so never build an anonymous count. One-click votes tied to a user need a sign-in,
+which the task list carries. **Who sees a vote is the voter's choice** (the owner, December 2026: "I don't think we need to
+keep upvotes or downvotes private. THe user should be able to decide"). He also wants a dating service in which a user can
+"prohibit connecting with other users who upvoted specific thing" and move others up a list by their votes or by rankings from
+1 to 10. It reads votes and is read by no scorer, and a vote its owner keeps private is never used to block, rank or explain a
+match, because a person who vanishes from a list has had the vote revealed. **Two questions, two places** (the owner, December 2026): a thumb
+under a reason says "what feels right or wrong to you", and a belief or claim's own page asks "how much you support the belief on
+a scale of 1 to 10" (`support_scale`, drawn by `wireRating`, kept in `ise-ratings`); which question is better is argued at
+`site-scores-arguments-ask-readers`. No scorer reads either. Every word about a vote says what feels true, never what
+is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
+filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
+that people sincerely give reasons that were not the real cause of what they did, in a few patients.
+
 ### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
 
 The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside
@@ -686,8 +715,8 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
-beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and one clause
+beside the thumbs, "Votes say what feels true and never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
@@ -806,7 +835,12 @@ and a form that links a market. Nothing in it is written for the page, and every
 market that already asks a page's question is a row of `content/markets.csv`, added by the `market` issue form through a
 pull request so somebody reads the market before the page shows it; it is shown among the page's numbers as On Kalshi or
 On Polymarket and under the prediction wherever it is listed (`on_exchanges()`, `market_line()`). An address is https on the
-exchange's own site or it is refused (`exchanges.fault`), by intake and by the build. No price, volume or outcome on an
+exchange's own site or it is refused (`exchanges.fault`), by intake and by the build. A market is linked only when its own
+rules, not its title, would settle the page's question: the same measure, the same line and the same day (the bar on the
+method page). A market that has closed is not linked;
+what happened is recorded from the primary source. `kalshi.com` answers a script with a bot checkpoint, so a Kalshi address
+is confirmed another way (a search index) and never by getting past it; `polymarket.com` answers 200 for any address, so the
+page's own title is checked. No price, volume or outcome on an
 exchange is fetched, shown or read by any score, and no scorer imports the module (`test_exchanges.py`). **A Score is not
 offered as an exchange question**, which is this site's judgment and is said so on the method page: anyone can move a Score
 by posting, the site's own pools can bar a poster from winning and an outside exchange could not, so real money on the
@@ -907,6 +941,15 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
+  It counts an assertion as run when its line is reached, so one written on the line of its own `if` or `for` counts
+  even when it is skipped: give an assertion a line of its own. An assertion in a branch only a few live rows reach
+  passes until those rows' numbers move, and then fails the nightly check on content alone: state the rule as a
+  function, hold every row to it with one assertion, and show each branch on numbers built to reach it
+  (`test_engines.narrowed`), or build a small site that reaches it (`test_builders`, `test_similar`).
+- A helper inside a folder (`atomic/`, `factcheck/`, `groups/`, `kialo/`) is imported by the folder's name,
+  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and the nightly check runs
+  every test in one process, where the second test file to ask gets the first one's helper. 59 tests failed there that
+  passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
@@ -919,6 +962,12 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
   in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
   demand. Locally, run it in the background with a long timeout.
+- Recording what happened (December 2026): a result is a finding on the prediction's own page tagged `test.came-true` or
+  `test.came-false`, read from the source its deadline names and never from an exchange. An official record or a published
+  figure settles 0.90 of the belief's question and a news report 0.30, and the belief's Score moves by about that share of
+  everything filed on it (eight to eleven points on two beliefs). File one objection on the prediction's linkage page, which
+  halves what the result settles, only where both sides would have expected the result (a later year, a vote share against a
+  value claim), and none where the result is the belief's own outcome. `tasks.csv` names the entries to copy.
 - Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
@@ -1101,6 +1150,27 @@ debate (`apply.to_beliefs`): the page keeps its address and stays listed where i
 **Never file a claim that ties a named private person to a crime on the strength of its having been written on Kialo.**
 `test_kialo.py` holds all of it with made-up sentences; never put a sentence from Kialo in a test.
 
+### The goals (`goals.py`, `goals.html`)
+
+The owner, December 2026, set out nine goals, "These efforts could be developed independently but eventually work together as
+parts of the larger Collaborative Reasoning Tech project", and gave a channel of that community's Discord to integrate with:
+automated conflict resolution, automated cost-benefit analysis, evidence-based voting (a party whose votes follow the two), a
+game whose character's abilities follow belief scores, betting on Scores through Kalshi and Polymarket, a PageRank-style score
+for arguments, grouping arguments that say the same thing, truth in two parts, and linkage. `goals.html` gives each in the
+owner's words with whether it is built (Yes, In part, No), what is and is not, the headings to open, the files a program reads
+to use that part alone, the code, where it is argued, which parts it depends on, and what is left: the lines of `tasks.csv`
+that `goals.LEFT` ties to it by their opening words. So a goal's work is planned in `tasks.csv` and nowhere else, and a session that builds a piece of
+a goal deletes its task and corrects that goal's `built` and `standing` in `goals.py`. A goal is described and never praised on
+that page; the case for one is argued as beliefs. The Discord channel opens only for a signed-in member, so nothing in it has
+been read, and no page may say what it holds.
+
+**No page shows how the party would vote yet, on purpose.** Measured before building (2026-12-24): of the 14 complete policy
+beliefs none prices a cost and a benefit in the same unit, and 2 have an ease of resolution, so a vote tied to both analyses
+would read "not settled" fourteen times, and a vote read from the Score alone is not the goal the owner set. The costs come
+first (`tasks.csv`). A game character with several abilities needs nothing stored here: `api.html#character` gives each
+ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
+that sample against a build's own files, so change the sample and the rule together.
+
 ## One belief first
 
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
@@ -1123,6 +1193,8 @@ is asked in plain words. A session that finishes a task deletes its line, one th
 and rewrites `start` so the next session can pick it up, and one that finds new work adds a line where it belongs in the
 order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `start` is for the session and
 is not shown on the page. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+The file has Windows line endings; keep them. A new task that serves one of the goals gets a line in `goals.LEFT`: the tie
+is kept there and not in a column, because a new column rewrites every line and several sessions add to this list at once.
 `test_tasks.py` holds the file and the page to this.
 
 ## Conventions
