@@ -1132,7 +1132,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         best = RS.best_beliefs(self.c)[:max(3, len(self.c.beliefs) // 4)]
         for b in bs:
-            self.assertIn(b, best); self.assertGreater(self.c.stats(b)['belief'], 0)
+            self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(self.c.stats(b)['belief']), 0)
         for p in rs:
             self.assertEqual(self.c.kind(p), 'claim')
             self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
@@ -1179,10 +1179,329 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         claims = [p for p in seen if self.c.kind(p) == 'claim']
         self.assertTrue(claims, 'no card lists a claim, so the rule is untested')
         for p in claims:
-            self.assertGreaterEqual(RS.score_value(self.c, p), 0, f'{self.c.standalone(p)!r} is on the home page with a Score below zero')
+            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is on the home page with a Score below zero')
         down = [p for p in self.c.specs if RS.argued_down(self.c, p) and self.c.engaged.home(p)]
         self.assertTrue(down, 'no claim with a Score below zero clears the engagement bar, so nothing was there to leave out')
-        self.assertIn('a claim only while its Score is not below zero', readable(self.h))
+
+    def test_the_foot_of_the_home_page_says_what_the_cards_leave_out_and_no_more(self):
+        """The line once read "a claim only while its Score is not below zero" above a card that listed a belief with a
+        Score of -0.75, and a belief's own page calls it a kind of claim. A belief that is behind is left off only the
+        cards that call their beliefs strong or highest; the words say which, and every card is held to them."""
+        import render_site as RS
+        c = self.c
+        facts = re.findall(r'<p\b[^>]*class="facts"[^>]*>(.*?)</p>', self.h, re.S)
+        self.assertEqual(len(facts), 1, 'what the home page leaves out is no longer one line at its foot')
+        line = readable(facts[0])
+        self.assertIn('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero.', line)
+        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest belief scores, and can be on the other cards.', line)
+        self.assertNotIn('a claim only while', line)
+        with open(os.path.join(self.parent.dir, 'lists.html')) as fh: lists = fh.read()
+        i = lists.find('<section id="engagement"'); entry = readable(lists[i:lists.find('</section>', i)])
+        self.assertGreater(i, 0)
+        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest belief scores.', entry)
+        self.assertIn('It can still be listed under Most argued over, Hardest to resolve and the cards that list votes', entry)
+        self.assertIn('is not shown there on any card while its Score is below zero', entry)
+        # and the cards do as the line says. The first belief each card lists is held to a Score of -0.75 and the home
+        # page built again: the two cards the line names drop it, and the others keep it
+        by_href = {c.href(p): p for p in c.specs}
+        on = lambda h, name: [by_href[x] for x in re.findall(r'href="p/([^"#]+)"', h[h.find(f'<span>{name}</span>'):h.find('</section>', h.find(f'<span>{name}</span>'))]) if x in by_href]
+        shown, real = RS.MARKET.shown, RS.score_value
+        def held_behind(victim):
+            RS.score_value = lambda c, p: -0.75 if p == victim else real(c, p)
+            try: return RS.render_index(c, 'Idea Stock Exchange')
+            finally: RS.score_value = real
+        for name in ('Short and strong beliefs', 'Highest belief scores'):
+            listed = on(self.h, name)
+            self.assertTrue(listed, f'{name} lists nothing, so the line is untested for it')
+            for b in listed:
+                self.assertEqual(c.kind(b), 'belief')
+                self.assertGreaterEqual(shown(real(c, b)), 0, f'{name} lists {c.standalone(b)!r}, whose Score is below zero')
+            self.assertNotIn(listed[0], on(held_behind(listed[0]), name), f'{name} kept a belief held to a Score of -0.75')
+        others = [n for n in ('Most argued over', 'Hardest to resolve') if on(self.h, n)]
+        self.assertTrue(others, 'neither card that may list a belief that is behind is on the page')
+        for name in others:
+            victim = on(self.h, name)[0]
+            self.assertEqual(c.kind(victim), 'belief')
+            self.assertIn(victim, on(held_behind(victim), name), f'{name} dropped a belief for being behind, which the line at the foot says it does not')
+        # the two cards that list votes can list a belief too, and neither heads it Claim: held on a site that always
+        # has both cards, in TestVotesAreShownAndNeverCounted, because the live home page has them only once people vote
+
+    def test_the_zero_line_is_held_at_the_two_decimals_a_page_shows(self):
+        """A Score of -0.004 shows as +0.00 and a belief score of +0.004 as +0.00. A reader can only check a bar against
+        what the page shows, so a claim at -0.004 is not below zero and a belief at +0.004 is not above it. No page
+        sits in either band on the live tables, so one is held there."""
+        import render_site as RS
+        c = self.c
+        up = [p for p in c.specs if c.kind(p) == 'claim' and c.engaged.home(p) and not RS.argued_down(c, p)]
+        self.assertGreaterEqual(len(up), 4, 'the live tables hold nothing to try the zero line on')
+        victim, real = up[0], RS.score_value
+        for value, stays in ((-0.004, True), (-0.006, False), (-0.0049, True), (-0.0051, False)):
+            RS.score_value = lambda c, p, real=real, value=value: value if p == victim else real(c, p)
+            try: rows, down, back = RS.home_rows(c, up[:4], 3), RS.argued_down(c, victim), RS.behind(c, victim)
+            finally: RS.score_value = real
+            self.assertEqual(victim in rows, stays, f'a claim whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} a card')
+            self.assertEqual((down, back), (not stays, not stays))
+        # the belief score a short and strong belief is argued to, with the order of the best-beliefs list held still
+        # so that only the bar is tried
+        bs = RS.short_beliefs(c)
+        self.assertTrue(bs)
+        victim, order, real_stats, real_best = bs[0], RS.best_beliefs(c), c.stats, RS.best_beliefs
+        for value, stays in ((0.004, False), (0.006, True)):
+            c.stats = lambda pid, value=value: dict(real_stats(pid), belief=value) if pid == victim else real_stats(pid)
+            RS.best_beliefs = lambda c, limit=None: order[:limit] if limit else order
+            try: now = RS.short_beliefs(c)
+            finally:
+                del c.stats
+                RS.best_beliefs = real_best
+            self.assertEqual(victim in now, stays, f'a belief argued to a belief score of {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
+        self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
+
+    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_below_half(self):
+        """Strong is both numbers a page shows: a Score above zero and a truth score of 0.50 or more. No page that
+        reaches either list today has a truth score under 0.50, so with the truth half of the bar taken out every test
+        that only read the lists still passed. One listed belief and one listed reason are held under it here."""
+        import render_site as RS
+        c = self.c
+        bs, rs = RS.short_beliefs(c), RS.short_reasons(c)
+        self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
+        held, real = {bs[0], rs[0]}, c.truth
+        for value, stays in ((0.494, False), (0.496, True)):
+            c.truth = lambda pid, value=value: value if pid in held else real(pid)
+            try: nb, nr = RS.short_beliefs(c), RS.short_reasons(c)
+            finally: del c.truth
+            # the pages, not the sizes: the reasons list works out its cut again when one leaves
+            self.assertEqual(bs[0] in nb, stays, f'a belief whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short and strong beliefs')
+            self.assertEqual(rs[0] in nr, stays, f'a reason whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short and strong reasons')
+        self.assertEqual((RS.short_beliefs(c), RS.short_reasons(c)), (bs, rs), 'the corpus every test shares was left changed')
+
+    def test_the_relied_on_entry_says_what_the_home_card_leaves_out(self):
+        """The entry a reader opens from the Most relied on card said a claim "does not drop off the list the moment it
+        is argued false", on the one surface where a claim with a Score below zero is left off. The full list keeps it;
+        the card does not, and the entry says which is which."""
+        with open(os.path.join(self.parent.dir, 'lists.html')) as fh: lists = fh.read()
+        i = lists.find('<section id="relied"'); entry = readable(lists[i:lists.find('</section>', i)])
+        self.assertGreater(i, 0)
+        self.assertIn('so the full list keeps a claim that is argued false', entry)
+        self.assertIn('The home page card of this name is narrower', entry)
+        self.assertIn('the bar described under Engagement on this page', entry)
+        # Score below zero, and not argued false: a page can show a Score above zero and a truth score under 0.50
+        self.assertIn('it leaves out a claim page whose Score is below zero', entry)
+        self.assertNotIn('does not drop off the list', entry)
+        self.assertIn('<section id="engagement"', lists, 'the entry it names is gone')
+        self.assertIn('href="lists.html#relied"', self.card('Most relied on'), 'the card no longer opens this entry')
+
+    def test_the_wiki_says_of_the_home_page_what_the_home_page_does(self):
+        """The wiki's account of the lists said a claim never leaves Most relied on, that no claim below zero is on
+        any card, and that the works card takes the first yardstick that tells works apart. Each was true of the full
+        list or of an earlier rule and not of the home page."""
+        wiki = os.path.join(HERE, '..', '..', 'docs', 'wiki')
+        if not os.path.isdir(wiki): self.skipTest('this checkout holds no wiki')
+        with open(os.path.join(wiki, 'Every-Ranked-List.md'), encoding='utf-8') as fh: every = fh.read()
+        with open(os.path.join(wiki, 'A-Tour-of-the-Site.md'), encoding='utf-8') as fh: tour = fh.read()
+        self.assertNotIn('does not vanish from the list the moment it is argued false', every)
+        self.assertIn('leaves out a claim page whose Score is below zero', every)
+        self.assertNotIn('no card lists a claim whose Score is below zero', every, 'the wiki says of every claim what holds of a claim page')
+        self.assertIn('A belief whose Score is below zero is left off the two cards that call their beliefs strong or highest', every)
+        for text in (every, tour):
+            self.assertNotRegex(text, r'first yardstick that tells (the cited works|them) apart', 'the wiki says the works card ranks by Most accurate')
+            self.assertIn('never Most accurate' if text is tour else 'It never ranks by Most accurate', text)
+
+    # the cards that list pages by an order and a bar. The others draw something else (a search box, links to lists,
+    # topics, groups, conflicts, who has a stake) or, for the works card, link a belief under each work it lists.
+    NOT_RANKED_PAGES = ('Search', 'Lists of every belief', 'Topics', 'Groups', 'Conflicts', 'Who has a stake', 'Best books, studies and reports')
+
+    def cards_of(self, h):
+        """{title: its html} for every card of a home page."""
+        out = {}
+        for m in re.finditer(r'<section\b[^>]*class="card"[^>]*>.*?</section>', h, re.S):
+            t = re.search(r'<h2\b[^>]*>.*?<span\b[^>]*>(.*?)</span>', m.group(0), re.S)
+            if t: out[t.group(1)] = m.group(0)
+        return out
+
+    def test_every_card_that_ranks_pages_leaves_out_what_the_rule_holds_to_be_losing(self):
+        """Every card, and not only the one a test happens to build again. With Most relied on and What to argue next
+        taking their pages past the rule, every test passed, because the first pages of those two orders are interest
+        pages today. So every page every such card lists is held to be losing at once, whatever its kind, and none may
+        be left on any of them. A card written tomorrow that skips the rule fails here the day it lists a page."""
+        import render_site as RS
+        c = self.c
+        by_href = {c.href(p): p for p in c.specs}
+        pages = lambda card: {by_href[x] for x in re.findall(r'href="p/([^"#]+)"', card) if x in by_href}
+        before = {t: pages(card) for t, card in self.cards_of(self.h).items() if t not in self.NOT_RANKED_PAGES}
+        before = {t: ps for t, ps in before.items() if ps}
+        for name in ('Short and strong reasons', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
+            self.assertIn(name, before, f'{name} is not on the home page or lists nothing, so it is untested')
+        held = set().union(*before.values())
+        real = RS.argued_down
+        RS.argued_down = lambda c, p: p in held or real(c, p)
+        try: h = RS.render_index(c, 'Idea Stock Exchange')
+        finally: RS.argued_down = real
+        after = self.cards_of(h)
+        for t, card in after.items():
+            if t in self.NOT_RANKED_PAGES: continue
+            kept = sorted(c.standalone(p) for p in pages(card) & held)
+            self.assertEqual(kept, [], f'{t} lists pages the rule holds to be losing')
+        # the rule took them, and not an empty page: the cards with more pages over the bar list the next ones
+        self.assertTrue(any(pages(after[t]) for t in before if t in after), 'no card lists anything once its first pages are held to be losing')
+        for t in self.NOT_RANKED_PAGES:
+            if t in self.cards_of(self.h): self.assertIn(t, after, f'{t} left the page with the pages of other cards')
+
+    def test_the_works_card_ranks_by_a_yardstick_of_the_work_and_lists_none_argued_down_on_its_own_page(self):
+        """The card's title says best. It once ranked by Most accurate, which reads the beliefs a work is filed under
+        and turns the number around for a work filed against one, and it listed a study at -0.35 that nothing on its
+        own page had been argued against. The side a work is filed on is no fault of the work, so the card ranks by a
+        yardstick of the work itself and leaves out only a work that yardstick shows argued down on its own page."""
+        import render_site as RS
+        c = self.c
+        name = 'Best books, studies and reports'
+        card = lambda h: self.cards_of(h).get(name, '')
+        by_href = {c.href(p): p for p in c.specs}
+        listed = lambda h: [by_href[x] for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*<a\b[^>]*href="p/([^"#]+)"', card(h)) if x in by_href]
+        works = [p for p in RS.engaged(c, [p for p in c.specs if c.kind(p) == 'media']) if RS.stands_as_best(c, p)]
+        on = listed(self.h)
+        self.assertTrue(on, 'the works card lists nothing, so it is untested')
+        for p in on: self.assertEqual(c.kind(p), 'media')
+        key = RS.home_measure(c, works)
+        self.assertEqual(key, RS.home_works(c, 3)[0], 'the card takes its yardstick from works it cannot list')
+        self.assertNotIn('accurate', RS.OF_THE_WORK)
+        self.assertIn(key, RS.OF_THE_WORK + (None,))
+        self.assertNotIn('lists.html#works-accurate', card(self.h), 'the card that says best shows the yardstick that reads which side a work is filed on')
+        # the entry the card's heading links says how the card ranks and what it leaves out
+        how = RS.EXPLAIN_BY['works'][2]
+        self.assertIn('It never ranks by Most accurate', how)
+        self.assertIn('The card leaves out a work that the arguments on its own page have moved below 0.50', how)
+        self.assertIn('the full list keeps every work', how)
+        if key and not RS.share_first(c, on, key): self.assertIn(f'href="lists.html#works-{key}"', card(self.h))
+        for p in on: self.assertTrue(RS.stands_as_best(c, p), f'{c.standalone(p)!r} is under a title that says best and its own page argues it down')
+        # which side of a belief a work is filed on, and how that belief reads, moves nothing on the card
+        real_acc = RS.work_accuracy
+        RS.work_accuracy = lambda c, mp: -0.9 if mp == on[0] else 0.9
+        try: h = RS.render_index(c, 'Idea Stock Exchange'); still = RS.home_measure(c, works)
+        finally: RS.work_accuracy = real_acc
+        self.assertEqual(still, key, 'the card took Most accurate for its yardstick once it told works apart')
+        self.assertEqual(listed(h), on, 'a work left the card, or moved on it, for the side of a belief it is filed on')
+        # the bar is every yardstick argued on the work's own page: below where every work starts under any of them, at
+        # the two decimals a page shows, and never for how few beliefs cite it
+        real_val = RS.work_value
+        for k in RS.OF_THE_WORK:
+            for value, stays in ((0.494, k not in RS.WORK_START), (0.496, True), (0.2, k not in RS.WORK_START)):
+                RS.work_value = lambda c, mp, kk, k=k, value=value: value if (mp == on[0] and kk == k) else real_val(c, mp, kk)
+                try: got = RS.stands_as_best(c, on[0])
+                finally: RS.work_value = real_val
+                self.assertEqual(got, stays, f'{k}: a work that reads {value} {"may not" if stays else "may"} stand on the card')
+        self.assertEqual(set(RS.WORK_START), {'important', 'made'}, 'a yardstick argued on a work\'s own page has no bar, or one that is not has')
+        # and on the page as built, whatever the card ranks by, a count and a list by title included: the line under
+        # its title says a work counts as best until an argument on its own page shows otherwise. The first work
+        # listed is held to be argued down
+        real_measure = RS.home_measure
+        for k, by in [(k, by) for k in RS.WORK_START for by in RS.OF_THE_WORK + (None,)]:
+            RS.home_measure = lambda c, works, by=by: by
+            try:
+                first = listed(RS.render_index(c, 'Idea Stock Exchange'))
+                self.assertTrue(first, f'no work is listed under {by}')
+                victim = first[0]
+                RS.work_value = lambda c, mp, kk, k=k, victim=victim: 0.494 if (mp == victim and kk == k) else real_val(c, mp, kk)
+                h = RS.render_index(c, 'Idea Stock Exchange')
+                # and with every other work held lower still, so that the order alone would put it first: a card that
+                # only took the first works of its order would drop the work above once more works were listed than it shows
+                RS.work_value = lambda c, mp, kk, k=k, victim=victim: (0.494 if mp == victim else 0.3) if kk == k else real_val(c, mp, kk)
+                lone = listed(RS.render_index(c, 'Idea Stock Exchange'))
+            finally:
+                RS.home_measure = real_measure
+                RS.work_value = real_val
+            self.assertNotIn(victim, listed(h), f'ranked by {by}, the card that says best kept a work its own page argues down under {k}')
+            for w in first[1:]: self.assertIn(w, listed(h), f'ranked by {by}, a work that stands left the card with the one that does not')
+            self.assertEqual(lone, [], f'ranked by {by}, the card that says best lists works their own pages argue down under {k}')
+            self.assertIn(c.href(victim), {c.href(w) for _, _, ps in RS.works_by_kind(c) for w in ps}, 'the full list lost the work')
+
+    def test_the_works_card_does_not_rank_by_a_yardstick_that_only_argues_works_down(self):
+        """Under Best made 356 of 361 works read 0.50 and five had been argued down to 0.49, so the yardstick told works
+        apart and the card listed three works tied first at 0.50. A yardstick argued on a work's own page ranks the
+        card only once some work stands above where every work starts, at the two decimals a page shows."""
+        import render_site as RS
+        c = self.c
+        every = [p for p in c.specs if c.kind(p) == 'media']
+        works = RS.engaged(c, every)
+        self.assertGreater(len(works), 1, 'fewer than two works clear the engagement bar, so the card is untested')
+        low, high = works[0], works[1]
+        real_val = RS.work_value
+        def chosen(held):
+            RS.work_value = lambda c, mp, kk: held.get((mp, kk), RS.WORK_START[kk]) if kk in RS.WORK_START else real_val(c, mp, kk)
+            try: return RS.home_measure(c, works)
+            finally: RS.work_value = real_val
+        counted = len({real_val(c, m, 'cited') for m in works}) > 1
+        for k in RS.WORK_START:
+            start = RS.WORK_START[k]
+            for held, why in (({(low, k): 0.3}, 'one work argued down and none argued up'),
+                              ({(low, k): 0.3, (high, k): start + 0.004}, 'a work above the start by less than a page shows')):
+                got = chosen(held)
+                self.assertNotEqual(got, k, f'{k} ranks the card with {why}')
+                self.assertEqual(got, 'cited' if counted else None, f'with {why} under {k}, the card took {got}')
+            self.assertEqual(chosen({(high, k): start + 0.1}), k, f'{k} does not rank the card though a work stands above the rest under it')
+        # the yardstick is chosen over the works the card can list. Over every work cited, Most cited here told works
+        # apart (one work is cited by three beliefs) and the card numbered three works that each showed one belief.
+        outside = next((m for m in every if m not in works), None)
+        if outside is not None:
+            RS.work_value = lambda c, mp, kk: (0.9 if mp == outside else RS.WORK_START[kk]) if kk in RS.WORK_START else (7 if mp == outside else 1)
+            try: got = RS.home_works(c, 3)[0]
+            finally: RS.work_value = real_val
+            self.assertIsNone(got, f'a work the card cannot list chose the card\'s yardstick: {got}')
+        # and the page as built: numbered only under a yardstick that separates the works listed, else by title with no number
+        card = self.cards_of(self.h).get('Best books, studies and reports', '')
+        key, shown, _ = RS.home_works(c, 3)
+        self.assertTrue(shown, 'the works card lists nothing, so it is untested')
+        heads = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, flags=re.S)]
+        if key is None or RS.share_first(c, shown, key):
+            self.assertEqual(heads, ['Work'], 'the card numbers works that nothing separates')
+            self.assertIn('listed by title', card)
+            titles = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*(<a\b[^>]*>.*?</a>)', card, flags=re.S)]
+            self.assertEqual(len(titles), len(shown), 'the card does not name each work it lists')
+            self.assertEqual(titles, sorted(titles, key=str.lower), 'the card says its works are listed by title and they are not')
+        else:
+            self.assertGreater(len(heads), 1)
+            top = max(real_val(c, m, key) for m in works)
+            self.assertLess(sum(1 for m in works if real_val(c, m, key) == top), len(works), f'under {key} every work the card can list shares first place')
+
+    def test_the_works_card_does_not_number_works_that_tie_above_a_work_it_does_not_show(self):
+        """The yardstick is chosen over every work the card can list, so a fourth work below three that tie chose one,
+        and the card numbered the three 1, 1, 1 under a line that said one of them stood above the rest. Works that
+        share first place are listed by title, with no number and a line that says they share it."""
+        import render_site as RS
+        c = self.c
+        four = sorted((p for p in c.specs if c.kind(p) == 'media'), key=lambda m: (c.standalone(m).lower(), m))[:4]
+        self.assertEqual(len(four), 4, 'fewer than four works are cited, so the tie is untested')
+        name = 'Best books, studies and reports'
+        by_href = {c.href(p): p for p in c.specs}
+        real_val, real_home, real_engaged = RS.work_value, c.engaged.home, RS.engaged
+        def card(key, held):
+            RS.work_value = lambda c, mp, k: (held[four.index(mp)] if k == key and mp in four else RS.WORK_START.get(k, 1))
+            c.engaged.home = lambda p: p in four if c.kind(p) == 'media' else real_home(p)
+            try: h = self.cards_of(RS.render_index(c, 'Idea Stock Exchange')).get(name, '')
+            finally: RS.work_value = real_val; del c.engaged.home
+            heads = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', h, flags=re.S)]
+            return h, heads, [by_href[x] for x in re.findall(r'<td\b[^>]*class="t"[^>]*>\s*<a\b[^>]*href="p/([^"#]+)"', h) if x in by_href]
+        # the odd one out stands first by title, so a card that ranked wrongly could not list the right three by luck
+        for key, held, wname in (('cited', (1, 2, 2, 2), 'most cited here'), ('important', (0.5, 0.6, 0.6, 0.6), 'most influential'),
+                                 ('important', (0.5, 0.6101, 0.6102, 0.6103), 'most influential')):
+            h, heads, on = card(key, held)
+            self.assertEqual(heads, ['Work'], f'{key} at {held}: the card numbers works that share first place')
+            self.assertEqual(on, four[1:], f'{key} at {held}: the card does not list the works that share first place by title')
+            self.assertIn(f'these works share first place under {wname}', h)
+            self.assertNotIn('tells these works apart', h)
+        # and one work above the others is still numbered
+        for key, held in (('cited', (1, 2, 3, 2)), ('important', (0.5, 0.6, 0.7, 0.6))):
+            h, heads, on = card(key, held)
+            self.assertGreater(len(heads), 1, f'{key} at {held}: the card does not number works the yardstick separates')
+            self.assertEqual(on[0], four[2])
+            self.assertNotIn('share first place', h)
+        # the yardstick is chosen over the works the card lists: a work argued up for influence and down for quality is
+        # left off, so it may not choose a yardstick under which the works left all read the same
+        def held_off(c, mp, k): return {'important': 0.7, 'made': 0.4}.get(k, 1) if mp == four[0] else RS.WORK_START.get(k, 1)
+        RS.work_value = held_off; c.engaged.home = lambda p: p in four if c.kind(p) == 'media' else real_home(p)
+        try: got, shown, _ = RS.home_works(c, 3)
+        finally: RS.work_value = real_val; del c.engaged.home
+        self.assertIsNone(got, f'a work the card leaves out chose its yardstick: {got}')
+        self.assertEqual(shown, four[1:])
 
     def test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order(self):
         """The filter itself, and not the luck of an order. On the day the rule went in, the first three pages of every
@@ -1505,6 +1824,12 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             card = h[i:h.find('</section>', i)]
             if '<table' not in card: continue
             self.assertRegex(card, r'<h2><span>[^<]+</span><a class="wiki" href="lists\.html#', 'a ranking card does not link to what it means')
+            # a card that ranks has a column of numbers, and its heading is the link. One list may carry no number: the
+            # best works while nothing separates them, which says that it is in the order of their titles
+            if len(re.findall(r'<th\b', card)) == 1:
+                self.assertIn('<span>Best books, studies and reports</span>', card, 'a ranking card shows no number')
+                self.assertIn('so they are listed by title', card, 'a list with no number does not say what order it is in')
+                continue
             self.assertRegex(card, r'<th[^>]*><a href="lists\.html#', 'a ranking card\'s number column does not link to what it means')
 
     def test_no_count_is_printed_twice_in_the_directory(self):
@@ -3784,6 +4109,9 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         i = with_.find('Votes vs the analysis'); card = with_[i:with_.find('</section>', i)]
         self.assertNotIn('href="p/r1.html"', card, 'a claim one person voted on is ranked against the analysis')
         self.assertIn('href="p/a.html"', card)
+        # the card ranks beliefs and claims, and the one it lists here is a belief: its column is not headed Claim
+        self.assertEqual(self.cv.kind(self.cv.tabs['a']), 'belief')
+        self.assertEqual([strip(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, re.S)], ['#', 'Belief or claim', 'Gap'])
         self.assertNotIn('href="p/b.html"', card, 'a draft is ranked on the home page')
         self.assertEqual(with_.count('<section'), with_.count('<section class="card"'))
 
@@ -3801,6 +4129,8 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertTrue(self.cv.engaged.home(a)); self.assertFalse(self.cv.engaged.home(r1), 'r1 clears the bar, so leaving it off is untested')
         self.assertIn('href="p/a.html"', card); self.assertNotIn('href="p/r1.html"', card, 'a page under the engagement bar is on the home page')
         self.assertNotIn('href="p/b.html"', card, 'an unpublished draft is listed')
+        # a vote can be on a page of any kind, and the one listed here is a belief: its column is not headed Claim
+        self.assertEqual([strip(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', card, re.S)], ['#', 'Page', 'Votes'])
         # the number column is the count of votes; the line under the claim says the share and the date once
         # MIN_VOTERS people have voted, and the plain counts before that, because one vote is always 0% or 100%
         self.assertIn('67% agree, last on 2026-09-03', card)

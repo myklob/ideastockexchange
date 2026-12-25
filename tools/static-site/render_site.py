@@ -3746,10 +3746,11 @@ def words(c, pid):
 
 def short_beliefs(c):
     """The shortest beliefs among the strong ones: the top quarter of the best-beliefs list, counting only those
-    argued to a belief score above zero, shortest wording first and the better argued first among equals. Short
-    is the order; strong is the bar, so a three-word belief nobody has argued for never makes the list."""
+    argued to a belief score that shows above zero, shortest wording first and the better argued first among equals.
+    Short is the order; strong is the bar, so a three-word belief nobody has argued for never makes the list, and
+    neither does one whose belief score of +0.004 a page shows as +0.00."""
     bs = best_beliefs(c)
-    strong = [b for b in bs[:max(3, len(bs) // 4)] if c.stats(b)['belief'] > 0 and ahead(c, b)]
+    strong = [b for b in bs[:max(3, len(bs) // 4)] if MARKET.shown(c.stats(b)['belief']) > 0 and ahead(c, b)]
     at = {b: i for i, b in enumerate(strong)}
     return sorted(strong, key=lambda b: (words(c, b), at[b]))
 
@@ -3774,7 +3775,11 @@ def behind(c, pid):
     return c.kind(pid) in ('belief', 'claim') and v is not None and MARKET.shown(v) < 0
 
 def argued_down(c, pid):
-    """A claim with more filed against it than for it: a Score below zero. The home page lists none, on any card."""
+    """A claim page with more filed against it than for it: a Score below zero. The home page lists none, on any card.
+    A belief is not a claim page: one that is behind is left off the cards that call their beliefs strong or highest
+    (ahead, behind) and stays on the cards that say how much is argued or what kind of dispute it is, because 28 of
+    the 65 beliefs over the engagement bar were behind when this was written and a contested belief is what those
+    cards are for. The words at the foot of the home page say so."""
     return c.kind(pid) == 'claim' and behind(c, pid)
 
 def is_reason(c, pid):
@@ -3854,12 +3859,12 @@ EXPLAIN = [
      'method.html#dispute'),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
-     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim with a Score below zero, which means more is filed against it than for it, is not shown there either, on any card. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
+     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest belief scores. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
      'Because the home page should show pages a visitor can get into, not a bare sentence. Engagement measures attention and never worth: a page with a hundred weak reasons beneath it has a high Engagement score and can have a low truth score, and no score reads it.',
      None),
     ('relied', 'Most relied on',
      'The claims the most of this site depends on: the reasons, findings and assumptions that the most beliefs rest on, directly or through other claims.',
-     'Picture a reader who starts at a belief, follows one of its reasons to that reason\'s page, then follows one of the reasons there, and so on. Each next step is picked in proportion to how relevant, important and distinct that reason is argued to be. Now and then (' + f'{round((1 - RR_DAMPING) * 100)}' + '% of the time) the reader jumps back to a belief picked at random and starts again. Relied on is the share of that reader\'s time spent on each claim; all the shares add up to 1. The home page shows each share as a multiple of the average page\'s share, so 3x means three times as much of the site rests on the claim as on a page picked at random; the full list shows the share itself. Whether a claim is true is deliberately left out, so a claim does not drop off the list the moment it is argued false.',
+     'Picture a reader who starts at a belief, follows one of its reasons to that reason\'s page, then follows one of the reasons there, and so on. Each next step is picked in proportion to how relevant, important and distinct that reason is argued to be. Now and then (' + f'{round((1 - RR_DAMPING) * 100)}' + '% of the time) the reader jumps back to a belief picked at random and starts again. Relied on is the share of that reader\'s time spent on each claim; all the shares add up to 1. The home page shows each share as a multiple of the average page\'s share, so 3x means three times as much of the site rests on the claim as on a page picked at random; the full list shows the share itself. Whether a claim is true is deliberately left out of the ranking, so the full list keeps a claim that is argued false. The home page card of this name is narrower: it takes the first claims of this order that clear the bar described under Engagement on this page, and it leaves out a claim page whose Score is below zero.',
      'Because a claim many beliefs rest on is where one piece of work moves the most: settle it and every belief above it moves. It is also the honest stand-in for "popular". Nobody\'s votes or views are counted here, so this says how much rests on a claim, not how many people like it.',
      'method.html#reasonrank'),
     ('next', 'What to argue next',
@@ -3934,7 +3939,7 @@ EXPLAIN = [
      None),
     ('works', 'Best books, studies and reports',
      'Every book, study, report, article and film cited on a belief page, by kind, each kind ranked under every yardstick for best that can be worked out, with each work\'s numbers in a table by title.',
-     'A work counts as one of the best on its question until somebody shows otherwise; it moves down only when an argument on its own page moves it, and it is never removed. Best by what is a separate question, so there is no single ranking: each kind of work (books, studies, reports, articles, films) gets a short list under each yardstick that tells its works apart. A yardstick that every work of that kind scores the same on is named and not ranked, because a numbered order among ties would be made up. A yardstick nobody can measure yet (most entertaining, so far) is named and left empty. Works that tie share a rank.',
+     'A work counts as one of the best on its question until somebody shows otherwise; it moves down only when an argument on its own page moves it, and it is never removed. Best by what is a separate question, so there is no single ranking: each kind of work (books, studies, reports, articles, films) gets a short list under each yardstick that tells its works apart. A yardstick that every work of that kind scores the same on is named and not ranked, because a numbered order among ties would be made up. A yardstick nobody can measure yet (most entertaining, so far) is named and left empty. Works that tie share a rank. The home page card lists works of every kind together, and only works over the Engagement bar. It numbers them under one yardstick: the first of Most influential and Best made under which one of those works has been argued above 0.50, where every work starts, or Most cited here when those works are cited by different numbers of beliefs. While nothing separates the works it lists, the card lists them by title with no number. It never ranks by Most accurate, which reads the beliefs a work is filed under and shows a sound study below zero when it is filed against a belief that reads as true. The card leaves out a work that the arguments on its own page have moved below 0.50, where every work starts, under Most influential or Best made; the full list keeps every work.',
      'Because a work reaches people in a way an argument never does: one film teaches its ethics to more people than every analysis of those ethics put together. The most accurate work on a question, the most influential one and the most entertaining one are often three different works. A reader looking for the best thing to read should be able to see which is which, and argue about which should count.',
      None),
     ('works-accurate', 'Most accurate (a yardstick for best works)',
@@ -4182,7 +4187,7 @@ def faq(c):
          'Yes. The tables behind every page are free to download, and every page names the revision it was built from. '
          '<a href="method.html#data">The tables behind every page</a>.'),
     ] + ([('Does advertising change a score?',
-           'No. An advertiser buys space beside a page and nothing else: no advertisement moves a score, the order of a list or what a '
+           f'No. An advertiser buys {ad_space(ads_of(c))} and nothing else: no advertisement moves a score, the order of a list or what a '
            f'page says. <a href="privacy.html">{PRIVACY_TITLE}</a>.')] if ADS.on(ads_of(c)) else [])
 
 def site_map(c):
@@ -4474,10 +4479,35 @@ def ads_of(c):
     if '_ads' not in c.__dict__: c._ads = ADS.read()
     return c._ads
 
+def ad_space(cfg):
+    """Where an advertiser's space is, in the site's own words: beside a page while every advertisement is one this
+    site places, and on a page once a publisher id is filed, because Google's script can then place its own."""
+    return 'space on a page' if cfg['client'] else 'space beside a page'
+
+def ad_notes(cfg):
+    """The two notes on the privacy page that say what an advertiser gets and where advertising is shown. What a
+    build can promise depends on who places the advertisement. This site places at most one to a page, after the
+    content. Google's script loads on every page once a publisher id is filed, with or without an ad unit, and with
+    Auto ads on in the AdSense account it places advertisements by that account's settings, inside the content
+    included. So with an id filed the notes promise only what the build holds, and say who decides the rest."""
+    moves = 'No advertisement moves a score, the order of a list or what a page says'
+    rule = '<a href="method.html#score">How a score is worked out</a>.'
+    own = 'beside the page on a screen wide enough to hold both without narrowing the page, and at the foot of the page on a smaller one'
+    space = ad_space(cfg)
+    space = space[0].upper() + space[1:]
+    if not cfg['client']:
+        return [('What an advertiser gets', f'{space}, under a label that says it is advertising, and nothing else. {moves}, and none sits '
+                                            f'inside a table or between two reasons. {rule}'),
+                ('Where it is shown', f'One advertisement to a page: {own}.')]
+    drawn = f'This site places one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
+    return [('What an advertiser gets', f'{space} and nothing else. {moves}. {rule}'),
+            ('Where it is shown', drawn + 'Google&rsquo;s script runs on every page, and the settings of this site&rsquo;s AdSense account '
+                                  'decide whether Google places advertisements of its own and where on the page, which can be inside its content.')]
+
 def render_privacy(c, title):
-    """What a visit to the site tells anyone, and how advertising is kept apart from the pages: the same short notes
-    whatever is running, with the advertising note saying what runs today. An ad network asks for this page before it
-    approves a site, and once anything runs every page links it from its foot (ads.foot)."""
+    """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short
+    notes, with the advertising notes saying what runs today and who places it (ad_notes). An ad network asks for
+    this page before it approves a site, and once anything runs every page links it from its foot (ads.foot)."""
     cfg = ads_of(c)
     o = [root_head(PRIVACY_TITLE, [('Home', 'index.html'), (PRIVACY_TITLE, '')], main_class='index')]
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{PRIVACY_TITLE}</h1>')
@@ -4500,12 +4530,7 @@ def render_privacy(c, title):
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
         ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
-        ('What runs today', runs, 'ads'),
-        ('What an advertiser gets', 'Space beside a page, under a label that says it is advertising, and nothing else. No advertisement moves a score, '
-                                    'the order of a list or what a page says, and none sits inside a table or between two reasons. '
-                                    '<a href="method.html#score">How a score is worked out</a>.'),
-        ('Where it is shown', 'One advertisement to a page: beside the page on a screen wide enough to hold both without narrowing the page, '
-                              'and at the foot of the page on a smaller one.')]) + '</section>')
+        ('What runs today', runs, 'ads')] + ad_notes(cfg)) + '</section>')
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -4514,6 +4539,12 @@ def render_reading(c, title):
     """How to read a belief page (reading.py): every explanation the belief page links to from its section headings."""
     return GUIDE.render(c, root_head, lambda c: stamp(c) + FOOT, MIN_VOTERS)
 
+
+# What the home page leaves out by Score, in the words its foot uses. A belief is named apart from a claim page: the
+# line once said only "a claim only while its Score is not below zero" above a card that listed a belief at -0.75,
+# and a belief's own page calls it a kind of claim.
+HOME_RULE = ('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero. '
+             'A belief with a Score below zero is left off Short and strong beliefs and Highest belief scores, and can be on the other cards.')
 
 def home_rows(c, rows, n, bar=None):
     """The pages of a list that a home page card shows: the first n, in the list's own order, that clear the
@@ -4596,13 +4627,13 @@ def render_index(c, title):
     if voted:
         gap = {p: (share, g, n) for p, share, g, n in voted}
         add([p for p, *_ in voted], lambda rows: card('Votes vs the analysis', 'The share of votes to agree against the truth score, widest gap first. ' + VOTE_NOTE,
-                          mini(c, rows, 'Gap', lambda p: sf(gap[p][1]), 'votes',
+                          mini(c, rows, 'Gap', lambda p: sf(gap[p][1]), 'votes', what='Belief or claim',
                                note=lambda p: f'{pct(gap[p][0])} of {gap[p][2]} vote{"" if gap[p][2] == 1 else "s"} agree; truth {f2(c.truth(p))}'), '', 'votes'))
     recent_votes = recently_voted(c)
     if recent_votes:
         by = {p: (n, date) for p, n, date, _ in recent_votes}
         add([p for p, *_ in recent_votes], lambda rows: card('Recently voted', 'Newest vote first. ' + VOTE_NOTE,
-                          mini(c, rows, 'Votes', lambda p: str(by[p][0]['agree'] + by[p][0]['disagree']), 'voted',
+                          mini(c, rows, 'Votes', lambda p: str(by[p][0]['agree'] + by[p][0]['disagree']), 'voted', what='Page',
                                note=lambda p: vote_count_words(by[p][0]) + (f', last on {esc(by[p][1])}' if by[p][1] else '')), '', 'voted'))
     relied_all =[r['page'] for r in c.rank.top(len(c.specs)) if c.kind(r['page']) != 'belief']
     add(relied_all, lambda rows: card('Most relied on', 'The claims the most of this site depends on. The nearest thing to "popular" that can be measured here: '
@@ -4624,17 +4655,19 @@ def render_index(c, title):
     named, generic = stake_groups(c)
     cards.append(card('Who has a stake', 'The people with something at stake, ranked by how many beliefs touch them; under each, their best argued interest.',
                       stake_table(c, named, TOP), see_all('interests.html', len(named), 'groups'), 'stake'))
-    works = best_works(c, len(c.specs))
-    wkey = home_measure(c, works)
-    shown_works = engaged(c, works)[:TOP]
-    if wkey:
+    wkey, shown_works, works = home_works(c, TOP)
+    best_until = 'Every work cited here counts as best until an argument on its own page shows otherwise. Best by what is a yardstick, and the yardstick is argued too; '
+    tied = bool(wkey) and share_first(c, shown_works, wkey)
+    if wkey and not tied:
         wname = MEASURE[wkey][1]
-        wblurb = (f'Every work cited here counts as best until shown otherwise. Best by what is a yardstick, and the yardstick is argued too; '
-                  f'here, {esc(wname.lower())}, the first one that tells these works apart. The full page ranks each kind under every yardstick.')
+        which = ('how many beliefs cite each work, because none of these works has been argued above the rest on its own page yet' if wkey == 'cited' else
+                 f'{esc(wname.lower())}, the first yardstick argued on a work&rsquo;s own page that tells these works apart')
+        wblurb = f'{best_until}here, {which}. The full page ranks each kind under every yardstick.'
         wbody = works_table(c, shown_works, wkey, note=lambda p: work_note(c, p))
     else:
-        wblurb = ('Every work cited here counts as best until shown otherwise. Best by what is a yardstick, and the yardstick is argued too; '
-                  'no yardstick tells these works apart yet, so they are listed by title.')
+        wblurb = best_until + (f'these works share first place under {esc(MEASURE[wkey][1].lower())}, so they are listed by title.' if tied else
+                               'none of these works has been argued above the rest on its own page yet, so they are listed by title.')
+        if tied: shown_works = sorted(shown_works, key=lambda m: (c.standalone(m).lower(), m))
         wbody = (f'<table class="scored mini"><thead><tr><th>Work</th></tr></thead><tbody>'
                  + ''.join(f'<tr><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a><div class="src">{work_note(c, p)}</div></td></tr>' for p in shown_works)
                  + '</tbody></table>')
@@ -4653,8 +4686,8 @@ def render_index(c, title):
     o.append(f'<p class="lede" id="about">Each belief gets one page, with every reason for it and against it and the evidence under each '
              f'reason. Only a better argument or better evidence moves a score. {brief} <a href="about.html">More &rarr;</a></p>')
     o.append('<p class="facts">A page is listed above only when its <a href="lists.html#engagement">Engagement</a> score is in the top '
-             f'quarter of pages of its kind and at least {HOME_FLOOR}, and a claim only while its Score is not below zero. Every page is in '
-             f'the full lists. What the site is being built to do is in <a href="{GOALS.PAGE}">{GOALS.TITLE}</a>, and what is left to build is in '
+             f'quarter of pages of its kind and at least {HOME_FLOOR}. {HOME_RULE} Every page is in the full lists. What the site is being built '
+             f'to do is in <a href="{GOALS.PAGE}">{GOALS.TITLE}</a>, and what is left to build is in '
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
@@ -6995,21 +7028,61 @@ def kind_files(c, title, pages, about):
 def _measure_key(name):
     return next(k for k, n, *_ in WORK_MEASURES if n == name)
 
+# The home card says best, so it ranks by a yardstick that reads the work: the arguments on its own page, or how many
+# beliefs cite it. Most accurate is not one. It reads the beliefs a work is filed under, turned around when the work
+# is filed against one, so about half the works cited show below zero for standing on the side a belief's page reads
+# against today. The card ranked by it and listed, under a title that says best, a study at -0.35 with nothing on its
+# own page argued against it. A bar on that number would hide sound work for the side it is filed on, so the card
+# leaves that yardstick to media.html, which ranks every kind under it and says what its sign means.
+OF_THE_WORK = ('important', 'made', 'cited')
+# where a work nobody has argued about starts under a yardstick argued on its own page
+WORK_START = {'important': 0.5, 'made': 0.5}
+
+def stands_as_best(c, mp):
+    """Whether the home card, whose title says best, may list a work: not while the arguments on the work's own page
+    have moved it below where every work starts, at the two decimals a page shows, under any yardstick argued there.
+    That holds whatever the card ranks by, a list by title included, because the line under the title says a work
+    counts as best until an argument on its own page shows otherwise. How few beliefs cite a work holds none back."""
+    return all(v is None or MARKET.shown(v) >= start for v, start in ((work_value(c, mp, k), s) for k, s in WORK_START.items()))
+
+def share_first(c, works, key):
+    """Whether the works a card would number all read the same under its yardstick, as printed. The yardstick is chosen
+    over every work the card can list, so it can put a fourth work below three that tie, and the card would then number
+    three works 1, 1, 1: an order of nothing."""
+    return len(works) > 1 and len({measure_cell(key, work_value(c, p, key)) for p in works}) == 1
+
 def home_measure(c, works):
-    """The first computed yardstick that tells the works apart, for the home card; None when none does yet."""
+    """The first yardstick of the work itself (OF_THE_WORK) that puts one of these works above the rest, for the home
+    card; None when none does yet. Under a yardstick argued on a work's own page that takes a work above where every
+    work starts, at the two decimals a page shows. With 356 of 361 works at 0.50 and five argued down to 0.49 the
+    yardstick told works apart and the card listed three works tied first at 0.50, an order of nothing: the works
+    argued down are left off by the card's bar already, so a yardstick that only argues works down ranks no card."""
     for key, name, col, how, *_ in WORK_MEASURES:
-        if how == 'typed': continue
-        got = {round(v, 4) for v in (work_value(c, mp, key) for mp in works) if v is not None}
-        if len(got) > 1: return key
+        if key not in OF_THE_WORK: continue
+        vals = [v for v in (work_value(c, mp, key) for mp in works) if v is not None]
+        if len({round(v, 4) for v in vals}) < 2: continue
+        if key in WORK_START and not any(MARKET.shown(v) > WORK_START[key] for v in vals): continue
+        return key
     return None
 
-def best_works(c, limit):
-    """The home card: the top works of any kind under the first yardstick that tells them apart, or every work by
-    title when none does yet."""
+def best_works(c, limit, key):
+    """Works of any kind in the home card's order: the highest first under the yardstick given, or by title when the
+    card has none."""
     works = [p for p in c.specs if c.kind(p) == 'media']
-    key = home_measure(c, works)
     if key is None: return sorted(works, key=lambda m: (c.standalone(m).lower(), m))[:limit]
     return sorted(works, key=lambda m: (-(work_value(c, m, key) if work_value(c, m, key) is not None else -9), c.standalone(m).lower(), m))[:limit]
+
+def home_works(c, n):
+    """The home card: its yardstick, the works it lists and every work in its order. The card lists only works over
+    the engagement bar that stand on their own pages, so the yardstick is the first that puts one of those above the
+    rest (home_measure). Chosen
+    over every work cited, Most cited here told works apart and the card numbered three works that each showed one
+    belief. With no such yardstick the works are listed by title and carry no number. The card says best, so a work
+    argued down on its own page is left off whichever yardstick the card takes (stands_as_best); media.html keeps it."""
+    works = [p for p in c.specs if c.kind(p) == 'media']
+    key = home_measure(c, [w for w in engaged(c, works) if stands_as_best(c, w)])
+    order = best_works(c, len(works), key)
+    return key, home_rows(c, order, n, stands_as_best), order
 
 def render_media_index(c, title):
     """Every work cited anywhere, by kind, each kind ranked under every yardstick for best that the tables can
@@ -8574,11 +8647,16 @@ def _stamp(c):
             + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 
 
-def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False):
+def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False, advertise=False):
     """Render the site: every belief in the tables, however far along, because an argument somebody started is
     never thrown away. A belief that meets publish.CORE_BAR is complete and comes first in every ranking; the
     rest are drafts, marked as such, each saying what it still needs, and listed in data/drafts.json. With
-    gate, only the complete beliefs and the pages beneath them are written (the --complete-only build)."""
+    gate, only the complete beliefs and the pages beneath them are written (the --complete-only build).
+
+    With advertise, the advertising the owner's file names is added to the finished pages. Only the build that
+    publishes asks for it (the command line, below). Every test but test_ads.py builds without it, so a sponsor's words are
+    on no page another test reads: the tests that hold the site's own wording would otherwise read an advertiser's sentence as
+    the site's and stop a publish over a word no rule forbids an advertiser."""
     source, drafts = (PUBLISH.staged(entry) if gate else (entry, None))
     if drafts is not None and not any(not m for m in drafts.values()):
         raise SystemExit('No belief meets the publish bar (publish.CORE_BAR), so there is nothing to publish. '
@@ -8725,7 +8803,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         if wrong: raise ValueError(f'aif/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
         _write(os.path.join(outdir, 'aif', c.key[pid] + '.json'), AIF.dumps(ns))
     # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
-    ADS.place(outdir, ads_of(c))
+    if advertise: ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
     # an id on that page. A link whose part is missing still opens the page, at its top, so nothing else shows it.
     files = set(os.listdir(os.path.join(outdir, 'p')))
@@ -8758,7 +8836,7 @@ if __name__ == '__main__':
     argv = [a for a in sys.argv[1:] if not a.startswith('--')]
     entry = argv[0] if len(argv) > 0 else os.path.join(HERE, 'ISE_Data_Entry.xlsx')
     out = argv[1] if len(argv) > 1 else os.path.join(HERE, 'site')
-    c, broken = build(entry, out, gate='--complete-only' in sys.argv)
+    c, broken = build(entry, out, gate='--complete-only' in sys.argv, advertise=True)
     n = len(c.specs); size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(out) for f in fs)
     print(f'{n} pages -> {out}  ({size / 1e6:.1f} MB)  broken internal links: {len(broken)} {broken[:5]}')
     for b in sorted(c.beliefs): print(' ', b, f2(c.truth(b)), c.short(b, 70))
