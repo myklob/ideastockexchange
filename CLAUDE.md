@@ -1035,6 +1035,18 @@ through Kialo's public API, and the run that rewords each argument into a single
 by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
 which holds other people's.
 
+## One belief first
+
+The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
+years (laws that agree, books, movies, songs, poems, shortest way of saying the same thing, oldest recorded person who said
+something...". The one is `barring-members-congress-president`. No other belief gets new content until the owner has read
+that page; every other page stays published. What was asked for in the owner's old pages and has no place yet is on the
+task list. A person row with `earliest: <date>` in its `extra` is shown under **Earliest Found**, oldest first. It says
+"found" and never "first": give the oldest record of the idea and the oldest that is about the same people and the same thing,
+each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
+stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
+dropped.
+
 ## Remaining development tasks
 
 `tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`
