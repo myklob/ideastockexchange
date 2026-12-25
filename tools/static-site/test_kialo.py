@@ -211,7 +211,8 @@ class TestWhatKialoSentStaysOutsideTheRepository(unittest.TestCase):
         self.assertIsNone(B.outside(os.path.join(HERE, '..', '..', 'anywhere')))
         self.assertIsNotNone(FETCH.outside(tempfile.gettempdir()))
         self.assertEqual(FETCH.REPO, B.REPO)
-        self.assertTrue(os.path.isdir(os.path.join(B.REPO, '.git')))
+        # a folder in a clone, a file in a second working copy (git worktree) of one
+        self.assertTrue(os.path.exists(os.path.join(B.REPO, '.git')))
 
     def test_fetching_keeps_the_whole_reply_only_in_a_folder_outside_the_repository(self):
         self.fake_kialo()

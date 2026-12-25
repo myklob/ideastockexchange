@@ -51,14 +51,14 @@ What each engine accepts today:
 |---|---|---|
 | Books | `Book` | `book` |
 | Movies | `Film` | `movie` (shown as "Film") |
-| Songs | Not a kind; would land under "Other works" | `song` |
+| Songs | `Song` | `song` |
 | Laws | **Not media.** Laws are filed in a separate **Legal Framework** section on each belief page (edges section `law`, sides read as `law_for` and `law_against`, code: [`ise_tables.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/ise_tables.py)), headed "Institutional agreement is a datum, not proof." | **Not media.** A separate `LegalEntry` model. |
-| Websites & links | Not a kind. The `where_found` column holds a link for any work. | Not a kind. The `url` field holds a link for any work. |
+| Websites & links | `Website`. The `where_found` column holds a link for any work. | Not a kind. The `url` field holds a link for any work. |
 | Videos | `Video` | No `video` type, though the genre table recognises the word (below) |
-| Images | Not a kind | `image` |
+| Images | `Image` | `image` |
 | Podcasts | `Podcast` | `podcast` |
 
-The site's full list is "Book, Study, Article, Report, Film, Podcast, Video" (code: `ise_tables.py`), shown on the best-works page as Best books, Best studies, Best reports, Best articles, Best films, Best podcasts, Best videos, plus **Other works** for anything else (code: `KINDS_OF_WORK` in `render_site.py`). The app's `mediaType` values are `book`, `article`, `podcast`, `movie`, `song`, `poem`, `image` and `scientific_paper` (code: [`prisma/schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)). So the app has songs, poems and images and the site does not; the site has studies, reports and videos as their own kinds and the app does not.
+The site's full list is "Book, Study, Article, Report, Film, Song, Poem, Scripture, Image, Website, Podcast, Video" (code: `ise_tables.py`), shown on the best-works page as Best books, Best studies, Best reports, Best articles, Best films, Best songs, Best poems, Best scriptures, Best images and cartoons, Best websites, Best podcasts, Best videos, plus **Other works** for anything else (code: `KINDS_OF_WORK` in `render_site.py`). The app's `mediaType` values are `book`, `article`, `podcast`, `movie`, `song`, `poem`, `image` and `scientific_paper` (code: [`prisma/schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)). The site has studies, reports, videos, scriptures and websites as their own kinds and the app does not.
 
 ## Examples
 
