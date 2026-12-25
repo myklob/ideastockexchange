@@ -1132,6 +1132,8 @@ def render_belief(c, pid):
             if not r0['argued']:
                 body += (' How far that prediction tells the two sides apart has not been argued on its linkage page, so it is '
                          'counted in full.')
+            elif not (oc['toward'] > 0 and oc['against'] > 0):
+                body += f' What is recorded weighs {f2(record_weight(r0, way))}, and the prediction’s Linkage to this belief is {f2(r0["link"])}.'
             read.append(('Truth score, counting what has happened first', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
     tp = VW.truth_parts(c, pid, K)
     if tp['argued'] or tp['verified'] or cap: read.append(('The two parts of the truth score',
@@ -2422,6 +2424,11 @@ def settled_outcome(s):
     oc = s.get('outcome')
     return oc if oc and oc['up'] + oc['down'] > 0 else None
 
+def record_weight(r, way):
+    """What is recorded on a settled prediction's own page weighs, toward the belief or against it, before the
+    prediction's Linkage to the belief is counted (r is one row of outcome.reading)."""
+    return r['happened'] if (r['side'] > 0) == (way == 'toward') else r['did_not']
+
 def outcome_step(H, c, pid):
     """The Score's working once something the belief predicted has been observed: how much of the question what is
     recorded settles, which way, and the net of the reasons for the rest. '' when nothing recorded settles anything."""
@@ -2430,12 +2437,15 @@ def outcome_step(H, c, pid):
     t = s['tally']
     way = 'toward' if oc['up'] > 0 else 'against'
     part = oc['up'] + oc['down']
+    by = ''
     if oc['toward'] > 0 and oc['against'] > 0:
         what = f'the records of what happened point both ways and leave {f2(part)} of the question settled'
     else:
         r0, _ = OUTCOME.lead(c, oc, way)
         what = f'what is recorded on {H.a(r0["page"], strip_period(c.standalone(r0["page"])))} settles {f2(part)} of the question'
-    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief. That part of '
+        # a link somebody has questioned: show the two numbers the settled part is the product of
+        if r0['argued']: by = f' ({f2(record_weight(r0, way))} on record × Linkage {f2(r0["link"])})'
+    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief{by}. That part of '
             f'everything filed, {f2(part)} × {f2(t["gross"])}, goes to the side it came out on, and the reasons keep the other '
             f'{f2(oc["rest"])}: {f2(oc["rest"])} × {sf(t["net"])} {"+" if way == "toward" else "−"} {f2(part)} × {f2(t["gross"])} = {sf(s["score"])}.')
 
@@ -3916,7 +3926,9 @@ EXPLAIN = [
      'method.html#confidence'),
     ('predictions', 'Predictions',
      'Every prediction a belief makes, sorted by when it falls due: overdue first, then the next ninety days, then the rest, with those already settled listed apart.',
-     'Each prediction states a deadline in words. The site reads the date out of it (a full date as written, a month or quarter to its last day, a year to 31 December) and compares it with the date of the revision the site was built from. Words in parentheses, and a date that only says when a window opens (after, since, from), are passed over when the deadline names another date. A prediction is settled once a finding about what happened is filed on its own page; it came true if that evidence has raised its truth score to 0.55 or more, and did not if it has lowered it to 0.45 or less.',
+     'Each prediction states a deadline in words. The site reads the date out of it (a full date as written, a month or quarter to its last day, a year to 31 December) and compares it with the date of the revision the site was built from. Words in parentheses, and a date that only says when a window opens (after, since, from), are passed over when the deadline names another date. A prediction is settled once a report of what happened is filed on its own page; it came true if what is recorded weighs '
+     f'{PRED.SETTLED_AT:.2f} or more toward it happened, and did not if it weighs {PRED.SETTLED_AT:.2f} or more toward it did not. '
+     'A forecast filed on the page before the event is not a report of what happened, and does not count as one.',
      'Because a claim that predicts something checkable can be caught out, and catching it out is the best test of whether the arguments behind it were any good. A record of predictions that came true and failed is the closest thing this site has to a track record.',
      ''),
     ('compare', 'Where counting every reason and the truth score disagree',
@@ -5792,8 +5804,8 @@ def render_bets(c, title):
              ('soon', 'soon', f'Coming due in the next {PRED.SOON} days', 'The bets closest to being settled.'),
              ('later', 'later', 'Later', 'Due after the next three months, soonest first.'),
              ('undated', 'undated', 'No date yet', 'A prediction with no date can be bet on, but nothing says when it settles.'),
-             ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when its '
-              f'truth score has risen to {PRED.CAME_TRUE:.2f} or more on that evidence, and did not when it has fallen to {1 - PRED.CAME_TRUE:.2f} or less; '
+             ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when what is '
+              f'recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, and did not when it weighs {PRED.SETTLED_AT:.2f} or more toward it did not; '
               'in between the pool stays open.'))
     on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score be higher on the day the pool settles than on the day it opened? Soonest first.'),
                  ('scored', 'On a Score, settled', 'The Score recorded for the day, beside the Score the pool opened at.'))
@@ -5843,7 +5855,7 @@ def render_bets(c, title):
             p = book.pool(c.key[r['page']])
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = r['deadline'] if settled else PRED.said_once(r['deadline'], r['due'])
-            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
+            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
                      f'{esc(words) if r["deadline"] else ""}</div>')
             if settled:
                 paid = ''
@@ -6022,7 +6034,7 @@ def render_predictions(c, title):
         for r in rows:
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = PRED.said_once(r['deadline'], r['due']) if 'Due' in cols else r['deadline']
-            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
+            under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
                      f'{esc(words) if r["deadline"] else ""}</div>')
             st = OUTCOME.settled(c, r['page'])
             if st:
@@ -6044,8 +6056,8 @@ def render_predictions(c, title):
     parts = (
         ('overdue', 'Overdue', 'The date has passed and no outcome is recorded yet. These are the most useful forms on the site to fill in.', ('Due', 'Record it')),
         ('soon', f'Coming due in the next {PRED.SOON} days', 'Worth watching now.', ('Due', 'Record it')),
-        ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means its truth score has risen to '
-         f'{PRED.CAME_TRUE:.2f} or more on that evidence, did not means it has fallen to {1 - PRED.CAME_TRUE:.2f} or less.', ('Outcome', 'Truth')),
+        ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means what is recorded weighs '
+         f'{PRED.SETTLED_AT:.2f} or more toward it happened, did not means {PRED.SETTLED_AT:.2f} or more toward it did not.', ('Outcome', 'Truth')),
         ('later', 'Later', 'Due after the next three months, soonest first.', ('Due', 'Record it')),
         ('undated', 'No date yet', 'A prediction with no date cannot be held to one. Adding a date is a contribution in itself.', ('Record it',)),
     )
@@ -7149,7 +7161,7 @@ td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a
 .crumb{text-align:right;margin:0 0 6px;font-size:13px;color:var(--ink2)}.crumb a{border:none}
 .kind{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}.kind a{color:inherit;border-bottom-color:transparent}.kind a:hover,.kind a:focus-visible{border-bottom-color:currentColor}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.22;margin:4px 0 8px;text-wrap:pretty}
-h1.q span{display:block}h1.q span+span{padding-left:1.2em}
+h1.q>span{display:block}h1.q>span+span{padding-left:1.2em}
 .hs{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .6em/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);background:var(--tile);border:1px solid var(--line);border-radius:4px;padding:.3em .45em;cursor:pointer}
 .hs b{font-weight:600;color:var(--ink);margin-left:.15em}.hs:hover{color:var(--navy);border-color:var(--navy)}.hs:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .how{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:14px 16px;margin:26px 0 0;font-size:13.5px}
