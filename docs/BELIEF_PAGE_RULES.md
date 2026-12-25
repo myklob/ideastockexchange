@@ -642,7 +642,8 @@ feed it. Renders nothing when no open contract exists.
 10. **General to Specific Belief Mapping** (the built site's heading too, which had been cut to
     "General to Specific"): the sub-headings **Upstream (More General)** and **Downstream (More
     Specific)**, the owner's words from his template of 2026-03-30, each `Support / Score /
-    Oppose / Score`
+    Oppose / Score`. A Linkage column is shown where a linkage page argues how strongly one
+    belief leads to the other; no score reads it
 11. **Similar Beliefs** (`More Extreme / Equivalence / More Moderate / Equivalence`, Equivalence the truth
     of an equivalence page). Rows rank by Equivalence, highest first, with unargued rows last.
     A row with no equivalence page prints no number: its Equivalence cell holds only the link

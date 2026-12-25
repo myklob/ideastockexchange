@@ -321,7 +321,8 @@ def sections(min_voters=3):
         ('general', 'General to Specific Belief Mapping', [
             'Upstream (More General): the broader principles this belief inherits from. Downstream (More Specific): the '
             'narrower beliefs that inherit from it. Each is split into Support and Oppose, by whether it supports or opposes '
-            'this belief, and none of them moves its score.',
+            'this belief, and none of them moves its score. Linkage is shown where a linkage page argues how strongly one belief '
+            'leads to the other; <a href="mine.html">My conclusions</a> reads it, and no score does.',
         ], None),
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
