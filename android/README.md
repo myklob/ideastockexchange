@@ -58,7 +58,7 @@ market arithmetic and the stake link against `market.py` and `render_site.stake_
 the page tables against a small fixture. Set `ISE_EXPORT_DIR` to a folder holding the
 site's `pages_index.json` and `ise.json` to also decode the live exports.
 
-`.github/workflows/android.yml` runs the same build and tests on any pull request that
+`.github/workflows/android.yml` runs the same build and tests on master and on any pull request that
 touches `android/`.
 
 ## Configuration
