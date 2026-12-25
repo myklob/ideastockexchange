@@ -82,7 +82,7 @@ jobs:
           grep -q 'broken internal links: 0' render.log
           cp index.html _site/index.html
           touch _site/.nojekyll
-      - name: Put ads.txt and Google's tags at the top of the site when a publisher id is filed
+      - name: Put ads.txt and Google's owner tag at the top of the site when a publisher id is filed
         # An ad network reads ads.txt at the top of a web address, and Google checks the page that stands there.
         # The build writes into beliefs/, one folder down, and the top page is copied in above. This writes nothing
         # while ads.csv names no publisher id.

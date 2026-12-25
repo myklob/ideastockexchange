@@ -3,6 +3,29 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
+
+The owner, asked which advertising to set up first, answered "Start with AdSense".
+
+- `ads.csv` takes a `page` line: Google's script and unit run only on a belief, claim or group page a person has read, with
+  the day and the reader. Before this, filing a publisher id would have put Google's script on every page, against its
+  rules on unreviewed drafted text and on the page that explains cookies. A unit and a sponsor can now both be filed.
+- `privacy.html` gains what Google asks a site to disclose, only once such a page is named. `about.html` says how to reach
+  the maintainer.
+- The steps for the address, AdSense and undoing the move are in the first line of `tasks.csv`, in an order in which neither
+  site goes dark. The first draft of that order would have taken both down for up to three days; a reviewer caught it.
+- Twelve belief pages were read against Google's advertising rules. None held a sentence Google bars ads beside. All twelve
+  held faults a visitor would notice, nearly all confirmed by a second reader. Four pages were fixed from the sources (Die
+  Hard, working from home, video games, tipping), and four entries that misstated a living
+  person were put right on the pages about LeBron James, AI novels and school phones. Five beliefs' Scores moved. The other 33 faults are in
+  `factcheck/page_faults.json`, with a line on the task list.
+- What this page needs right now said a reason "rests on argument alone" on 604 pages where a source was filed for it. It
+  now reads every source filed for the reason and beneath it, and 279 pages carried the line that day.
+- A second pair of readers went over those fixes before the merge and found faults in them, among them a restaurant owner
+  listed as against ending tips who has said the opposite, and one trial counted several times over for one belief. Read
+  a fix against its source the way a new entry is read.
+- Waits on the owner: the address, the publisher id, and which pages have been read.
+
 ## 2026-12-24: the owner's Kialo arguments, with his replies under restatements (branch `claude/awesome-feynman-krt9a9`)
 
 The owner asked for all his Kialo arguments ("Can you include all my Kialo arguments on our example page?") and, asked
@@ -65,6 +88,7 @@ whether his replies to other people's arguments should come in too, said "Bring 
   was read as a folder); a check of two run lengths against each other let a lifted sentence through whenever the
   owner's own words ran longer; an agent's test runs share the machine, so a long harness and a review at once take
   several times as long.
+
 
 ## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)
 
