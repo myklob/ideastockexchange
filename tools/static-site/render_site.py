@@ -39,6 +39,7 @@ import wars as WARS, site_api as API
 import ads as ADS
 import builders as BUILDERS
 import aif as AIF
+import ameliorate as AMEL
 import elsewhere as ELSE
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
@@ -662,6 +663,7 @@ def json_ld(c, pid):
     if tk: out['topic'] = PUBLIC + 't/' + c.topic_href(tk)
     out.update(ELSE.same_as(elsewhere_of(c, pid)))
     aif = (f'<link rel="alternate" type="application/json" title="Argument map (AIF)" href="../aif/{esc(c.key[pid])}.json">'
+           f'<link rel="alternate" type="application/json" title="Topic file for Ameliorate" href="../ameliorate/{esc(c.key[pid])}.json">'
            if c.kind(pid) == 'belief' else '')
     return ('<link rel="alternate" type="application/json" href="' + esc(c.key[pid]) + '.json">' + aif +
             '<script type="application/ld+json">' + json.dumps(out, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
@@ -4304,6 +4306,19 @@ def render_builders(c, title):
         o.append(f'<tr><td>{esc(theirs)}</td><td class="t"><a href="{esc(href)}">{here}</a><div class="src">{note}</div></td>'
                  f'<td>{esc(same)}</td></tr>')
     o.append('</tbody></table></section>')
+    listed = {r['name']: r['address'] for r in read_similar()}
+    o.append('<section id="words"><h2><span>Other tools&rsquo; words and this site&rsquo;s</span></h2><table class="scored" data-stack="off"><thead><tr>'
+             '<th>Their word</th><th>Here</th><th>Same meaning</th></tr></thead><tbody>')
+    for who, theirs, here, same, note, href in B.WORDS:
+        o.append(f'<tr><td>{esc(theirs)}<div class="src"><a href="{esc(listed[who])}"{LEAVES}>{esc(who)}</a></div></td>'
+                 f'<td class="t"><a href="{esc(href)}">{here}</a><div class="src">{note}</div></td><td>{esc(same)}</td></tr>')
+    o.append('</tbody></table></section>')
+    o.append('<section id="projects"><h2><span>Working together</span></h2><table class="scored" data-stack="off"><thead><tr>'
+             '<th>Project</th><th>What works today, and what is next</th></tr></thead><tbody>')
+    for who, today, left in B.PROJECTS:
+        o.append(f'<tr><td><a href="{esc(listed[who])}"{LEAVES}>{esc(who)}</a></td>'
+                 f'<td class="t">{today}<div class="src"><span class="lab">Next</span> {left}</div></td></tr>')
+    o.append('</tbody></table></section>')
     o.append('<section id="files"><h2><span>What a program can read</span></h2><table class="scored"><tbody>')
     for address, holds in B.FILES:
         o.append(f'<tr><td class="t"><code>{esc(address)}</code><div class="src">{holds}</div></td></tr>')
@@ -4321,6 +4336,8 @@ def render_builders(c, title):
                                           'Reasoning Tech community asks them of every tool it lists, the terms are the ones that community shares, '
                                           'and the interests are the ones its members mark their own against. '
                                           f'All three were read on {esc(B.READ)}.'),
+        ('Where the other words come from', 'Each word was read in the project&rsquo;s own pages, documents or published code on '
+                                            f'{esc(B.READ_WORDS)}, and each project may have changed it since.'),
         ('Bringing a debate in', 'A debate from another tool comes in as a Reason Outline: one line a claim, a plus or a minus for the side, '
                                  'pushed in under the claim it answers. Each line is checked against the claims already here.'),
         ('Taking a debate out', 'Every address under What a program can read is a plain file, open to any program on any site. In an address, {key} is '
@@ -4341,7 +4358,8 @@ def render_builders(c, title):
 SIMILAR_TITLE = 'Similar efforts and inspirations'
 SIMILAR_COLS = ('part', 'name', 'by', 'year', 'address', 'what')
 SIMILAR_PARTS = (('inspiration', 'Inspirations'), ('earlier', 'Earlier attempts at the Idea Stock Exchange'),
-                 ('talk', 'Talks and interviews'), ('effort', 'Similar efforts'), ('community', 'Communities'))
+                 ('talk', 'Talks and interviews'), ('effort', 'Similar efforts'), ('person', 'People'),
+                 ('community', 'Communities'))
 
 def read_similar(path=None):
     """similar.csv as rows, in the file's order. A line that could not be shown as it should be stops the build: a part
@@ -4387,8 +4405,8 @@ def render_similar(c, title):
                      + (f'<div class="src">{esc(under)}</div>' if under else '') + '</td></tr>')
         o.append('</tbody></table></section>')
     o.append(about_foot([
-        ('What is listed', 'A project, a book, a talk or a community that tries to map or score arguments, or that this site took an idea '
-                           'from. Being listed says nothing for or against it, and every link leaves this site.'),
+        ('What is listed', 'A project, a book, a talk, a person or a community that tries to map or score arguments, or that this site '
+                           'took an idea from. Being listed says nothing for or against it, and every link leaves this site.'),
         ('The line under a name', 'Who made it and the year, where a source gave them, then at most one sentence on what it is, in its '
                                   'makers&rsquo; own words where they are quoted.'),
         ('How the list is kept', 'The list is one file in the site&rsquo;s repository, a line for each listing, so every change to it '
@@ -7269,6 +7287,22 @@ def aif_map(c, pid):
                                   'holds': 'reasons and findings, and the reasons filed on each linkage page',
                                   'left_out': AIF.LEFT_OUT})
 
+AMEL_PARTS = (('benefits', 'benefit'), ('costs', 'detriment'), ('obst_sup', 'obstacle'), ('obst_opp', 'obstacle'), ('compromise', 'mitigation'))
+
+def ameliorate_topic(c, pid):
+    """A belief as a topic file Ameliorate opens (ameliorate.py): its costs, benefits, obstacles and compromises, and its
+    reasons and findings with theirs in turn. A listing that points at a page this build does not publish keeps its words."""
+    def held(d):
+        page = d['id'] if is_page(d.get('id')) and d['id'] in c.key else None
+        return page, c.standalone(page) if page is not None else c.rowtext(d)
+    def filed(p):
+        sp = c.specs.get(pid if p is None else p) or {}
+        return [held(d) + (sign,) for part, side, sign in AIF_PARTS for d in (sp.get(part) or {}).get(side, []) if str(held(d)[1] or '').strip()]
+    sp = c.specs[pid]; at = lambda p: PUBLIC + 'p/' + c.href(pid if p is None else p)
+    parts = [(kind,) + held(d) for k, kind in AMEL_PARTS for d in sp.get(k) or [] if str(held(d)[1] or '').strip()]
+    return AMEL.topic(c.key[pid], c.standalone(pid), claim_kind(c, pid)[0] == 'policy', filed, parts, url=at,
+                      about=f'From the Idea Stock Exchange: {at(None)}. Left out: {AMEL.LEFT_OUT}.')
+
 
 ENTRY_PARTS = (('agree', 'reasons', 'for'), ('disagree', 'reasons', 'against'), ('for', 'evidence', 'for'),
                ('against', 'evidence', 'against'), ('pt', 'predictions', 'for'), ('pf', 'predictions', 'against'))
@@ -8714,6 +8748,13 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         ns = aif_map(c, pid); wrong = AIF.faults(ns)
         if wrong: raise ValueError(f'aif/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
         _write(os.path.join(outdir, 'aif', c.key[pid] + '.json'), AIF.dumps(ns))
+    # and as a topic file for Ameliorate, held to that tool's own limits the same way
+    os.makedirs(os.path.join(outdir, 'ameliorate'))
+    for pid in sorted(c.beliefs):
+        if pid not in c.key: continue
+        t = ameliorate_topic(c, pid); wrong = AMEL.faults(t)
+        if wrong: raise ValueError(f'ameliorate/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
+        _write(os.path.join(outdir, 'ameliorate', c.key[pid] + '.json'), AMEL.dumps(t))
     # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
     if advertise: ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
