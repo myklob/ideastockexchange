@@ -58,13 +58,13 @@ The owner's critical question asks how much the argument "actually forces" the c
 
 | Type of row | The claim the linkage page argues |
 |---|---|
-| Argument or Evidence, Direction Supports | If it were true that: X, it would significantly strengthen the conclusion that: Y |
-| Argument or Evidence, Direction Weakens | If it were true that: X, it would significantly weaken the conclusion that: Y |
-| Prediction | If it were **observed** that: X, it would significantly strengthen (or weaken) the conclusion that: Y |
-| Interest (a "bearing" page) | If it were true that: X, it would matter to the interest: Y |
-| Media | The work: X supports (or weakens) the conclusion that: Y |
+| Argument or Evidence, Direction Supports | If this were true (X), it would necessarily strengthen the belief that: Y |
+| Argument or Evidence, Direction Weakens | If this were true (X), it would necessarily weaken the belief that: Y |
+| Prediction | If this **came true** (X), it would necessarily strengthen (or weaken) the belief that: Y |
+| Interest (a "bearing" page) | If this were true (X), it would matter to the interest: Y |
+| Media | If this **work were right** (X), it would necessarily strengthen (or weaken) the belief that: Y |
 
-The site says "significantly". The app's linkage page header, [[Template: Linkage Evaluation]] and `docs/ALGORITHMS.md` say "necessarily", and treat the score as the answer by degree: 1.0 means Y must move if X is true, 0 means X can be completely true and Y does not budge, and anything between means yes, but only if the hidden assumptions hold. Which word is canonical is open (see [Open questions](#open-questions-for-the-owner)).
+The owner settled the wording in December 2026: "If this were true (X) it would necessarily strengthen the belief that: Y". The site, the app's linkage page header, [[Template: Linkage Evaluation]] and `docs/ALGORITHMS.md` all say "necessarily" now, and treat the score as the answer by degree: 1.0 means Y must move if X is true, 0 means X can be completely true and Y does not budge, and anything between means yes, but only if the hidden assumptions hold.
 
 The Excel workbook's version of each linkage page prints this readout under its score (code: the `readout` formula at `build_subpages.py:39`). The workbook is built by `build_example.py` and is not published; the HTML linkage page on the site does not print the readout, though it shows the same score:
 
@@ -365,7 +365,7 @@ The October 2026 direction settles the principle in each case below. For the fir
 2. **Should the app's new arguments start at linkage 0.1?** The schema default contradicts the direction; the site's 1 and the app's own empty-debate 0.5 both fit it. Options: change `Argument.linkageScore @default(0.1)` to 1 or to 0.5; or set it from a stated starting guess (contributor record, topic relatedness, an AI estimate, labelled as a guess).
 3. **Does a weak linkage ever silence an argument?** The owner's page says below 0.2 it does; no engine does; the direction on volume says contributions count from the start. Options: drop the cutoff and say the defence is uniqueness and argued truth; or publish a cutoff rule beside the current one and compare them on real pages, as `tally.py` does for volume.
 4. **Is the canonical scale -1 to +1 or 0 to 1?** The owner's page and the protocol demo are signed; the site and the app's belief pages store 0 to 1 and carry direction by side and by `(2 x Truth - 1)`. Options: keep 0 to 1 stored and `2 x Link - 1` as the stated conversion, as the site's Definitions block and the workbook's readout already do; or make linkage signed everywhere, which changes `score_reference.py` and the conformance contract.
-5. **"Necessarily" or "significantly"?** The site's question says "significantly"; the template and the app say "necessarily". The word sets the bar every reason on a linkage page has to clear.
+5. **"Necessarily" or "significantly"?** Answered in December 2026: "necessarily", in the form "If this were true (X) it would necessarily strengthen the belief that: Y".
 
 Two smaller things are corrections rather than decisions: the app explainer's "100 weak connections (0.1) are outweighed by a single strong one (0.9)" is arithmetically false under every engine, and its "moderate range (40 to 60%)" for the missing-assumption prompt does not match the code's 0.1 to 0.4.
 

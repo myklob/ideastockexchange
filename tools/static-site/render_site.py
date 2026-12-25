@@ -205,15 +205,22 @@ class Corpus:
         return cut.rstrip(' ,;:') + '…'
 
     # the formula-built question of a specialized page, exactly as the workbook words it
+    def link_to(self, pid):
+        """What a listing is filed under, in the words of a linkage question: a belief or a claim is a belief somebody could
+        hold, and every other kind of page asks a question of its own."""
+        return 'the belief that' if not is_page(pid) or self.kind(pid) in ('belief', 'claim') else 'the case that'
+
     def question(self, pid, plain=False):
         sp = self.specs[pid]; k = self.kind(pid)
         def q(v): return '“' + strip_period(self.text(v)) + '”' if is_page(v) else '(no page yet)'
         x, y = sp.get('x'), sp.get('y') if k != 'uniqueness' else sp.get('z')
         typ, dr = sp.get('typ') or '', sp.get('direction') or ''
         if k == 'linkage':
-            if typ == 'Media': a, b = f'The work: {q(x)}', f'{"weakens" if dr == "Weakens" else "supports"} the conclusion that: {q(y)}'
-            elif typ == 'Interest': a, b = f'If it were true that: {q(x)},', f'it would matter to the interest: {q(y)}'
-            else: a, b = f'If it were {"observed" if typ == "Prediction" else "true"} that: {q(x)},', f'it would significantly {"weaken" if dr == "Weakens" else "strengthen"} the conclusion that: {q(y)}'
+            # the owner's own format (December 2026): "If this were true (...) it would necessarily strengthen the belief that: ..."
+            p = lambda v: strip_period(self.text(v)) if is_page(v) else 'no page yet'
+            a = f'{LINK_IF["work" if typ == "Media" else "prediction" if typ == "Prediction" else "argument"]} ({p(x)}),'
+            b = (f'it would matter to the interest: {p(y)}' if typ == 'Interest' else
+                 f'it would necessarily {"weaken" if dr == "Weakens" else "strengthen"} {self.link_to(y)}: {p(y)}')
         elif k == 'importance': a, b = f'This {sp.get("rowkind") or "row"}: {q(x)}', f'addresses the most important interest at stake in the belief: {q(y)}'
         elif k == 'uniqueness': a, b = f'The reason: {q(x)}', f'makes a different point from: {q(y)}'
         elif k == 'equivalence': a, b = f'The belief: {q(x)}', f'makes the same claim as: {q(y)}'
@@ -617,7 +624,7 @@ class Html:
         """A number that is a link to the page it came from, or a grey constant when no page argues it yet."""
         if is_page(pid):
             what = self.c.brief(pid)[0]
-            return (f'<a class="n" href="{self.p}{self.c.href(pid)}" '
+            return (f'<a class="n" href="{self.p}{self.c.href(pid)}{TRUTH_AT.get(self.c.kind(pid), "")}" '
                     f'aria-label="{fmt(v)}, argued on the page: {esc(strip_period(what))}">{fmt(v)}</a>')
         lab = const_label or 'Nobody has argued this factor, so it reads a labelled constant'
         return f'<span class="n c" title="{esc(lab)}" aria-label="{fmt(v)}. {esc(lab)}">{fmt(v)}</span>'
@@ -725,7 +732,7 @@ COUNT_FACTORS = (('T', 'Truth'), ('A', 'Argument score'), ('L', 'Linkage'), ('I'
 # The word itself is plain Linkage: it is the argument-to-conclusion linkage by definition, so the hover text says
 # which conclusion and the label does not (the owner, December 2026, on "Linkage here").
 COUNT_TIPS = {
-    'Truth': 'How true the argument has been shown to be, from 0 to 1: its truth score on its own page',
+    'Truth': 'How true the argument has been shown to be, from 0 to 1: its logical validity and its verification, both argued on its own page',
     'Argument score': 'The score of the argument itself: everything filed for it on its own page less everything filed against it',
     'Linkage': 'The argument-to-conclusion linkage: how strongly the argument bears on the belief at the top of this page, from 0 to 1. '
                'The same argument has a separate linkage to every other belief that lists it',
@@ -748,9 +755,28 @@ WORK_TOTAL_TIP = ('Quality x Linkage x Influence x Importance. A work is shown a
 WORK_LINK_TIP = ('The linkage of the work to the belief at the top of this page: how strongly it bears on it, from 0 to 1, '
                  'argued on its linkage page')
 INTEREST_TOTAL_TIP = 'Validity x Drives: how much this interest weighs on its side. It ranks this table and is no part of the Score'
-TRUTH_COL_TIP = 'The truth score of the claim on this row, on its own page'
+TRUTH_COL_TIP = 'The truth score of the claim listed here, on its own page'
 
-def fact(word, value, letter=None, tip=None):
+# Where a truth score is argued on the page it belongs to: a claim's in the two parts under Is it true?, a belief's from
+# its Argument Trees down.
+TRUTH_AT = {'claim': '#true', 'belief': '#reasons'}
+# The question a linkage page asks opens on what would have to be so, by what is listed.
+LINK_IF = {'argument': 'If this were true', 'finding': 'If this were true', 'prediction': 'If this came true', 'work': 'If this work were right'}
+# The page that argues one listing's linkage, importance or uniqueness before anybody has opened one of its own: one
+# file for every listing, filled in from its address, as respond.html is (render_listing).
+LISTING_PAGE = {'link': 'linkage.html', 'imp': 'importance.html', 'uniq': 'uniqueness.html'}
+
+def listing_href(H, c, what, d, home, side='agree', noun='argument'):
+    """Where a click on a row's Linkage, Importance or Uniqueness goes: the page that argues it, or the page that asks
+    the question of this one listing (`home` is the page the row is filed on). None for a row with no page of its own."""
+    if is_page(d.get(what)): return H.p + c.href(d[what])
+    if not (is_page(d.get('id')) and d['id'] in c.key and home in c.key): return None
+    # the listing's other questions that have a page of their own are named, so the page this opens can link them
+    has = ''.join(f'&amp;{w}={esc(c.key[d[w]])}' for w in LISTING_PAGE if is_page(d.get(w)))
+    return (f'{H.up}{LISTING_PAGE[what]}?page={esc(c.key[home])}&amp;row={esc(c.key[d["id"]])}'
+            + ('&amp;side=disagree' if side == 'disagree' else '') + (f'&amp;as={noun}' if noun != 'argument' else '') + has)
+
+def fact(word, value, letter=None, tip=None, href=None):
     """One labelled number on the line under a row's text. With a letter, the word gives way to it where two tables
     sit side by side on a screen that can hover, and comes back above the letter while the pointer or the keyboard
     is on the letter or its number. A screen reader is given the word either way.
@@ -762,9 +788,12 @@ def fact(word, value, letter=None, tip=None):
     name does not say; the guide page carries the full account."""
     k = f'<abbr class="k" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
     w = f'<abbr title="{esc(tip)}">{esc(word)}</abbr>' if tip else esc(word)
-    return f'<span class="f">{k}<span class="w">{w}</span> {value}</span>'
+    line = f'{k}<span class="w">{w}</span> {value}'
+    # the word and its number are one link, so a click on either opens what argues it
+    if href: line = f'<a class="fa" href="{href}"{" rel=" + chr(34) + "nofollow" + chr(34) if "?" in href else ""}>{line}</a>'
+    return f'<span class="f">{line}</span>'
 
-def factor_line(H, c, d, r, results, lead='', counting=False, strength='', question=False):
+def factor_line(H, c, d, r, results, lead='', counting=False, strength='', question=False, home=None, noun='argument'):
     """The numbers a row's score is made of, on one line under its text, and what they come to at the end of it.
     With `counting`, the numbers it weighs by in a Score that counts every reason (a finding's Strength last), so
     the weights printed under a page's reasons add up to the Score on its heading.
@@ -772,10 +801,12 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength='', quest
     They used to be six columns, which took 330 of the 540 pixels a side gets and left the claim 210: a reason of
     thirty words wrapped to eight lines, and every number cell beside it was one line of figures over seven of
     nothing. On the line, the claim has the width of its side and the row is as tall as what it says."""
-    truth = H.num(r['truth'], d.get('id'), const_label=f'Unargued: no page yet, reads {UNARG}' + ('' if counting else ', which contributes 0'))
-    rest = (H.num(r['link'], d.get('link'), const_label=f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
-            H.num(r['imp'], d.get('imp'), const_label=f'No importance page yet: the neutral start, reads {DEFIMP}'),
-            H.num(r['uniq'], d.get('uniq'), const_label=f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'))
+    # each number is linked whole, word and figure (hrefs, below), so a figure here is plain where a page argues it
+    fig = lambda v, i, why: f2(v) if is_page(i) else H.num(v, None, const_label=why)
+    truth = fig(r['truth'], d.get('id'), f'Unargued: no page yet, reads {UNARG}' + ('' if counting else ', which contributes 0'))
+    rest = (fig(r['link'], d.get('link'), f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
+            fig(r['imp'], d.get('imp'), f'No importance page yet: the neutral start, reads {DEFIMP}'),
+            fig(r['uniq'], d.get('uniq'), f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'))
     if counting and r.get('said', 1) > 1:
         n = r['said']
         rest = rest[:2] + (f'<span class="n" title="Says the same thing as {n - 1} other argument{"" if n == 2 else "s"} on this side, '
@@ -785,11 +816,17 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength='', quest
              '<span class="n c" title="No page of its own yet, so nothing is filed under it">+0.00</span>')
     names, vals = (COUNT_FACTORS, (truth, below) + rest) if counting else (FACTORS, (truth, conf_cell(H, c, d)) + rest)
     if strength: names, vals = names + (STRENGTH,), vals + (strength,)
+    side = 'disagree' if r.get('sign', 1) < 0 else 'agree'
+    hrefs = {w: listing_href(H, c, what, d, H.pid if home is None else home, side, noun)
+             for w, what in (('Linkage', 'link'), ('Importance', 'imp'), ('Uniqueness', 'uniq'))}
+    if is_page(d.get('id')):
+        hrefs['Truth'] = H.p + c.href(d['id']) + TRUTH_AT.get(c.kind(d['id']), '')
+        if c.kind(d['id']) in ('belief', 'claim'): hrefs['Argument score'] = H.p + c.href(d['id']) + TRUTH_AT[c.kind(d['id'])]
     # on a page that counts every reason the words are always spelled out, each with what it measures as hover text:
     # the initials alone left a reader guessing what S and L were
     tip = (lambda w: on_question(COUNT_TIPS[w]) if question and w in COUNT_TIPS else COUNT_TIPS.get(w))
-    facts = (''.join(fact(word, v, None, tip(word)) for (_, word), v in zip(names, vals)) if counting else
-             ''.join(fact(word, v, letter) for (letter, word), v in zip(names, vals)))
+    facts = (''.join(fact(word, v, None, tip(word), hrefs.get(word)) for (_, word), v in zip(names, vals)) if counting else
+             ''.join(fact(word, v, letter, href=hrefs.get(word)) for (letter, word), v in zip(names, vals)))
     return '<div class="fx">' + lead + facts + f'<span class="r">{results}</span></div>'
 
 def score_fact(v, word=TOTAL):
@@ -862,9 +899,10 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
         vl = row_votes(c, d['id'], d, home, H.pid, 'finding') if votes and is_page(d.get('id')) else ''
         evs = f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>'
         if counting:
-            line = factor_line(H, c, d, r, weighs_fact(r) + evs, lead=fact('Starts at', p0), counting=True, strength=strength_cell(sp))
+            line = factor_line(H, c, d, r, weighs_fact(r) + evs, lead=fact('Starts at', p0), counting=True, strength=strength_cell(sp),
+                               home=home, noun='finding')
         else:
-            line = factor_line(H, c, d, r, score_fact(r['score']) + evs, lead=fact('Starts at', p0))
+            line = factor_line(H, c, d, r, score_fact(r['score']) + evs, lead=fact('Starts at', p0), home=home, noun='finding')
         out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{rests}{on}{recount_note(r) if counting else repeat_note(r)}{line}{vl}</td></tr>')
     return ''.join(out) + '</tbody></table>'
 
@@ -988,7 +1026,7 @@ CT_SECTION = {'evidence': 'Evidence Ledger', 'criterion': 'Objective Criteria', 
 
 
 # where an answer goes, in a reader's words, for the places claim_types.py names by how the tables store them
-KINDQ_WHERE = {'linkage': 'the linkage page of each place this claim is listed', 'importance': 'the importance page of each place this claim is listed',
+KINDQ_WHERE = {'evidence': 'Is it verified? on this page', 'linkage': 'the linkage page of each place this claim is listed', 'importance': 'the importance page of each place this claim is listed',
                'uniqueness': 'the uniqueness page of each place this claim is listed', 'deadline': 'the deadline beside the prediction, stated once',
                'bearing': 'the page that argues how far the claim bears on the interest'}
 
@@ -1023,6 +1061,63 @@ def kind_questions(c, pid, ck):
             '<tbody>' + ''.join(rows) + '</tbody></table>'
             f'<p class="tot">A no to any of them is a reason to disagree, filed where the answer goes. '
             f'<a href="../types.html#{ck["id"]}">Every kind of claim and its questions</a>.</p>')
+
+
+# The two halves of Is it true? on a claim page (the owner, December 2026: a click on a reason's Truth "should" show the
+# arguments that it "is or isn't 1) logically valid and 2) verified"). They are the two parts a truth score averages:
+# the reasons, and the findings and predictions.
+VALID_ASKS, VERIFIED_ASKS = '1. Is it logically valid?', '2. Is it verified?'
+PREDICTED_TITLE = 'Testable Predictions'
+
+def half_head(title, anchor, wiki=None):
+    w = f'<a class="wiki" href="../{wiki[1]}">{esc(wiki[0])} →</a>' if wiki else ''
+    return f'<h3 class="sub" id="{anchor}"><span>{esc(title)}</span>{w}</h3>'
+
+def two_parts_line(c, pid, s):
+    """What the two halves come to, under them: each part's score with the weight that stands behind it, then the truth
+    score they average to, so a reader who came from a Truth of 0.51 sees where the 0.51 is from."""
+    tp = VW.truth_parts(c, pid, K)
+    if tp['validity'] is None or tp['verification'] is None: return ''
+    return (f'<p class="tot" id="two-parts">Logical validity {f2(tp["validity"])} (weight {f2(tp["w_validity"])}) · verification '
+            f'{f2(tp["verification"])} (weight {f2(tp["w_verification"])}) · truth {f2(s["truth"])}, their weighted average '
+            '(<a href="../method.html#parts">how</a>)</p>')
+
+def evidence_totals(c, pid, s, counting, shown):
+    """The lines under a page's findings. `shown` counts those filed under its reasons too, which weigh on the reason's page."""
+    sp = c.specs[pid]; weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
+    if counting:
+        under = shown - len(sp['evid']['for']) - len(sp['evid']['against'])
+        first = (f'<p class="tot">Findings filed on this {"belief" if c.kind(pid) == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
+                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
+    else:
+        first = f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>'
+    return first + (f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
+                    f'read by no score (<a href="../method.html#evs">how</a>). {s["evs_note"]}</p>')
+
+def prediction_table(H, c, specs_rows, side_rows, counting):
+    if not specs_rows: return ''
+    out = ['<table class="scored flat pred"><tbody>']
+    if counting:
+        order = weight_order(side_rows)
+    else:
+        order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
+    for d, r in ((specs_rows[i], side_rows[i]) for i in order):
+        dl = f'<div class="src">By when, and how it is checked: {esc(d["deadline"])}</div>' if d.get('deadline') else ''
+        if is_page(d.get('id')): dl += market_line(c, d['id'])   # a market on Kalshi or Polymarket that asks it
+        vl = row_votes(c, d['id'], d, H.pid, noun='prediction') if is_page(d.get('id')) else ''
+        if counting:
+            line = factor_line(H, c, d, r, weighs_fact(r), counting=True, noun='prediction')
+        else:
+            line = factor_line(H, c, d, r, score_fact(r['score'], 'Contribution') + fact('At stake', f2(r['stake'])), noun='prediction')
+        out.append(f'<tr><td class="t">{H.rowtext(d)}{dl}{recount_note(r) if counting else repeat_note(r)}{line}{vl}</td></tr>')
+    return ''.join(out) + '</tbody></table>'
+
+def prediction_totals(s, counting):
+    weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
+    diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
+    if counting:
+        return f'<p class="tot">Predictions for weigh {f2(weigh("pt"))} · predictions against weigh {f2(weigh("pf"))} · {diag}.</p>'
+    return f'<p class="tot">Prediction contribution {sf(s["pred"])} · points at stake {f2(s["stake"])} · {diag}.</p>'
 
 
 def render_belief(c, pid):
@@ -1213,7 +1308,16 @@ def render_belief(c, pid):
     # ---- arguments
     # the caption is the formula of the lines under the reasons, so it waits for a reason to be listed
     listed = bool(sp['args']['agree'] or sp['args']['disagree'])
-    if counting:
+    LF, LA, LRF, LRA, LBF, LBA = ledger_with_reasons(H, c, pid, s)
+    predicted = bool(sp.get('pred_true') or sp.get('pred_false'))
+    if claim:
+        # the owner, December 2026: a click on a reason's Truth should show the arguments that it is or is not logically
+        # valid and is or is not verified, the two parts its truth score averages, so they open the page together
+        o.append(H.section(trees, (f'Total score = {GUIDE.COUNT_RULE}, x Strength for a finding.' + (
+            ' Starts at is where a finding begins before anyone argues with it.' if LF or LA else '')) if listed or LF or LA or predicted else None,
+            GUIDE.link('reasons'), anchor='true'))
+        o.append(half_head(VALID_ASKS, 'reasons'))
+    elif counting:
         o.append(H.section(trees, f'Total score = {GUIDE.COUNT_RULE}. Linkage and importance are to this {noun} only.' if listed else None,
                            GUIDE.link('reasons'), anchor='reasons'))
     else:
@@ -1221,7 +1325,8 @@ def render_belief(c, pid):
     key = c.key[pid]
     o.append(two_sided(H, c, 'Reasons to agree', 'Reasons to disagree',
                        scored_table(H, c, s['rows']['agree'], sp['args']['agree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'agree', key),
-                       scored_table(H, c, s['rows']['disagree'], sp['args']['disagree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'disagree', key)))
+                       scored_table(H, c, s['rows']['disagree'], sp['args']['disagree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'disagree', key),
+                       level=4 if claim else 3))
     # with no reason on either side there is nothing to total, so no line says 0.00 of it
     if not (sp['args']['agree'] or sp['args']['disagree']): pass
     elif counting:
@@ -1232,6 +1337,22 @@ def render_belief(c, pid):
                  f'Uniqueness {wn(fw["uniqueness"])}.</p>')
     else:
         o.append(f'<p class="tot">Weight for {f2(s["pro"])} · weight against {f2(s["con"])} · net {sf(s["pro"] - s["con"])}</p>')
+    if claim:
+        # the findings and predictions follow the reasons at once: together they are the answer to Is it true?
+        o.append(half_head(VERIFIED_ASKS, 'evidence', GUIDE.link('evidence')))
+        o.append(two_sided(H, c, 'Supporting', 'Weakening',
+                           evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
+                           evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting), level=4))
+        if LF or LA: o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA)))
+        o.append(add_form(H.up, 'evidence', 'agree', key))
+        if predicted:
+            o.append(f'<h4 class="sub" id="predictions">{esc(PREDICTED_TITLE)}</h4>')
+            o.append(two_sided(H, c, 'Follows if the claim is true', 'Follows if the claim is false',
+                               prediction_table(H, c, sp.get('pred_true', []), s['rows']['pt'], counting),
+                               prediction_table(H, c, sp.get('pred_false', []), s['rows']['pf'], counting), level=5))
+            o.append(prediction_totals(s, counting))
+        o.append(add_form(H.up, 'prediction', 'agree', key))
+        o.append(two_parts_line(c, pid, s))
     o.append((kind_questions(c, pid, ck) if ck else '') + '</section>')
     dup = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
     if dup:
@@ -1244,8 +1365,8 @@ def render_belief(c, pid):
     if sens: o.append(sens)
     else: todo.append('What Would Change the Answer')
     # ---- evidence
-    LF, LA, LRF, LRA, LBF, LBA = ledger_with_reasons(H, c, pid, s)
-    if LF or LA:
+    if claim: pass
+    elif LF or LA:
       if counting:
         o.append(H.section('Evidence Ledger', f'Total score = {GUIDE.COUNT_RULE} x Strength. Starts at is where a finding begins before anyone argues with it.',
                            GUIDE.link('evidence'), anchor='evidence'))
@@ -1255,14 +1376,7 @@ def render_belief(c, pid):
       o.append(two_sided(H, c, 'Supporting', 'Weakening',
                          evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                          evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting)))
-      if counting:
-        under = len(LF) + len(LA) - len(sp['evid']['for']) - len(sp['evid']['against'])
-        o.append(f'<p class="tot">Findings filed on this {"belief" if k == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
-                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
-      else:
-        o.append(f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>')
-      o.append(f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
-               f'read by no score (<a href="../method.html#evs">how</a>). {s["evs_note"]}</p>'
+      o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA))
                + add_form(H.up, 'evidence', 'agree', key) + '</section>')
     else: todo.append('Evidence Ledger')
     # ---- objective criteria: the yardstick named before the reading
@@ -1281,44 +1395,22 @@ def render_belief(c, pid):
       o.append('</tbody></table>' + add_form(H.up, 'criterion', 'agree', key) + '</section>')
     else: todo.append('Objective Criteria')
     # ---- predictions
-    def pred_table(specs_rows, side_rows):
-        out = ['<table class="scored flat pred"><tbody>']
-        if counting:
-            order = weight_order(side_rows)
-        else:
-            order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
-        for d, r in ((specs_rows[i], side_rows[i]) for i in order):
-            dl = f'<div class="src">By when, and how it is checked: {esc(d["deadline"])}</div>' if d.get('deadline') else ''
-            if is_page(d.get('id')): dl += market_line(c, d['id'])   # a market on Kalshi or Polymarket that asks it
-            vl = row_votes(c, d['id'], d, H.pid, noun='prediction') if is_page(d.get('id')) else ''
-            if counting:
-                line = factor_line(H, c, d, r, weighs_fact(r), counting=True)
-            else:
-                line = factor_line(H, c, d, r, score_fact(r['score'], 'Contribution') + fact('At stake', f2(r['stake'])))
-            out.append(f'<tr><td class="t">{H.rowtext(d)}{dl}{recount_note(r) if counting else repeat_note(r)}{line}{vl}</td></tr>')
-        if not specs_rows: return ''
-        return ''.join(out) + '</tbody></table>'
     # ---- falsifiability: the evidence that would strengthen or weaken, as a bet, before any of it exists
     if sp.get('falsify_for') or sp.get('falsify_against'):
       o.append(H.section('Falsifiability Test', None, GUIDE.link('falsify')))
       o.append(two_sided(H, c, 'Evidence that would strengthen', 'Evidence that would weaken', simple_rows(H, c, sp.get('falsify_for', []), votes=True, head='Result'), simple_rows(H, c, sp.get('falsify_against', []), votes=True, head='Result')))
       o.append(add_form(H.up, 'falsify', 'agree', key) + '</section>')
     else: todo.append('Falsifiability Test')
-    if sp.get('pred_true') or sp.get('pred_false'):
-      diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
+    if claim: pass
+    elif predicted:
       if counting:
         o.append(H.section('Testable Predictions', f'Total score = {GUIDE.COUNT_RULE}. Truth is the prediction’s truth score.'
                            + (' A recorded outcome counts first in the Score.' if k == 'belief' else ''),
                            GUIDE.link('predictions'), anchor='predictions'))
       else:
         o.append(H.section('Testable Predictions', f'At stake = {GUIDE.STAKE_RULE}.', GUIDE.link('predictions'), anchor='predictions'))
-      o.append(two_sided(H, c, 'Follows if the belief is true', 'Follows if the belief is false', pred_table(sp.get('pred_true', []), s['rows']['pt']), pred_table(sp.get('pred_false', []), s['rows']['pf'])))
-      if counting:
-        o.append(f'<p class="tot">Predictions for weigh {f2(weigh("pt"))} · predictions against weigh {f2(weigh("pf"))} · {diag}.</p>'
-                 + add_form(H.up, 'prediction', 'agree', key) + '</section>')
-      else:
-        o.append(f'<p class="tot">Prediction contribution {sf(s["pred"])} · points at stake {f2(s["stake"])} · {diag}.</p>'
-                 + add_form(H.up, 'prediction', 'agree', key) + '</section>')
+      o.append(two_sided(H, c, 'Follows if the belief is true', 'Follows if the belief is false', prediction_table(H, c, sp.get('pred_true', []), s['rows']['pt'], counting), prediction_table(H, c, sp.get('pred_false', []), s['rows']['pf'], counting)))
+      o.append(prediction_totals(s, counting) + add_form(H.up, 'prediction', 'agree', key) + '</section>')
     else: todo.append('Testable Predictions')
     # ---- anatomy
     if [d for d in sp.get('components', []) if has(d)]:
@@ -1474,7 +1566,7 @@ def render_belief(c, pid):
     if not has_interests(sp):
         del o[mark:]; todo.append('Interests, Not Positions')
     # ---- media, law, up/down, similar, definitions, people
-    def media_table(items):
+    def media_table(items, side='agree'):
         rows_ = []
         for d in items:
             mp = d.get('id') if is_page(d.get('id')) and c.kind(d['id']) == 'media' else None
@@ -1482,9 +1574,10 @@ def render_belief(c, pid):
             bears = c.pg(d.get('link'), DEFLINK); q = c.truth(mp) if mp else UNARG; im = (c.stats(mp)['impact'] if mp else UNARG) or UNARG; imp = c.pg(d.get('imp'), DEFIMP)
             vl = row_votes(c, mp, d, H.pid, noun='work') if mp else ''
             sc = (q if counting else 2 * q - 1) * bears * im * imp
-            bears_f = fact('Linkage', H.num(bears, d.get('link')), tip=WORK_LINK_TIP)
+            at = lambda what: listing_href(H, c, what, d, pid, side, 'work')
+            bears_f = fact('Linkage', f2(bears) if is_page(d.get('link')) else H.num(bears, None), tip=WORK_LINK_TIP, href=at('link'))
             line = figure_line((fact('Type', esc(typ)) if typ else '') + bears_f + fact('Quality', H.num(q, mp))
-                               + fact('Influence', H.num(im, mp)) + fact('Importance', H.num(imp, d.get('imp'))),
+                               + fact('Influence', H.num(im, mp)) + fact('Importance', f2(imp) if is_page(d.get('imp')) else H.num(imp, None), href=at('imp')),
                                fact(TOTAL, f'<b class="sc">{f2(sc)}</b>', tip=WORK_TOTAL_TIP) if counting else score_fact(sc))
             rows_.append((sc, f'<tr><td class="t">{H.rowtext(d)}{line}{vl}</td></tr>'))
         if not rows_: return ''
@@ -1493,7 +1586,7 @@ def render_belief(c, pid):
     mark = len(o)
     o.append(H.section('Media Resources', ('Total score = Quality x Linkage x Influence x Importance.' if counting else 'Total score = (2 x Quality - 1) x Linkage x Influence x Importance.')
                        + ' These works are shown, not counted.', GUIDE.link('media')))
-    o.append(two_sided(H, c, 'Supporting', 'Weakening', media_table(sp.get('media_for', [])), media_table(sp.get('media_against', []))) + add_form(H.up, 'media', 'agree', key) + '</section>')
+    o.append(two_sided(H, c, 'Supporting', 'Weakening', media_table(sp.get('media_for', [])), media_table(sp.get('media_against', []), 'disagree')) + add_form(H.up, 'media', 'agree', key) + '</section>')
     if not (sp.get('media_for') or sp.get('media_against')):
         del o[mark:]; todo.append('Media Resources')
     mark = len(o)
@@ -1990,7 +2083,13 @@ def render_special(c, pid):
         lx, ly = sp.get('x'), sp.get('y')
         rel = k == 'linkage' and is_page(lx) and is_page(ly) and (sp.get('typ') or '') != 'Interest'
         vl = relevance_links(c, lx, ly, 'Linkage:', detail=True) if rel else vote_links(c, pid, detail=True)
-        a, b = c.question(pid); o.append(f'<h1 class="q"><span>{esc(a)} </span><span>{esc(b)} {score_button(c, pid)} {vl}</span></h1>')
+        a, b = c.question(pid)
+        qa, qb = esc(a), esc(b)
+        if k == 'linkage':
+            # the two ends are what the question is about, so each is the way to its own page
+            ends = lambda t, v: t.replace(esc(strip_period(c.text(v))), H.a(v, strip_period(c.text(v))), 1) if is_page(v) else t
+            qa, qb = ends(qa, sp.get('x')), ends(qb, sp.get('y'))
+        o.append(f'<h1 class="q"><span>{qa} </span><span>{qb} {score_button(c, pid)} {vl}</span></h1>')
     fields = []
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('Listed as', 'rowkind'), ('Value', 'value')):
         if (k, key) in (('importance', 'rowkind'), ('driver', 'direction')): continue
@@ -2110,6 +2209,7 @@ def render_special(c, pid):
         o.append('<div class="forms">' + add_form(H.up, 'assumption', 'agree', key, first=True, override={'sides': tuple(a_.lower() for a_ in KD['assume'])})
                  + add_form(H.up, 'bias', 'agree', key, first=True, override={'sides': tuple(b_.lower() for b_ in KD['bias'])}) + '</div></section>')
     if k == 'equivalence': o.append(network_overlap(H, c, x, y))
+    if k == 'uniqueness' and is_page(x): o.append(sayings_section(H, c, x))
     defs = LINKAGE_DEFS(KD['defs']) if counting else KD['defs']
     o.append(H.section('Definitions', None, GUIDE.exact_for(k)) + '<ul class="defs">' + ''.join(f'<li>{esc(d)}</li>' for d in defs) + '</ul></section>')
     o.append(wordings(H, c, pid))
@@ -7132,8 +7232,9 @@ td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a
 .crumb{text-align:right;margin:0 0 6px;font-size:13px;color:var(--ink2)}.crumb a{border:none}
 .kind{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}.kind a{color:inherit;border-bottom-color:transparent}.kind a:hover,.kind a:focus-visible{border-bottom-color:currentColor}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.22;margin:4px 0 8px;text-wrap:pretty}
-h1.q span{display:block}h1.q span+span{padding-left:1.2em}
+h1.q>span{display:block}h1.q>span+span{padding-left:1.2em}
 .hs{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .6em/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);background:var(--tile);border:1px solid var(--line);border-radius:4px;padding:.3em .45em;cursor:pointer}
+.hs.still{cursor:default}.hs.still:hover{color:var(--mute);border-color:var(--line)}main.index h1.q>.on{font-size:.7em;font-weight:400;color:var(--ink2);margin-top:6px}
 .hs b{font-weight:600;color:var(--ink);margin-left:.15em}.hs:hover{color:var(--navy);border-color:var(--navy)}.hs:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .how{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:14px 16px;margin:26px 0 0;font-size:13.5px}
 .how p{margin:0 0 8px}.how p:last-child{margin:0}.how .ht{font:600 16px/1.3 var(--sans);margin:0 30px 10px 0}.how .form{font-variant-numeric:tabular-nums;color:var(--ink2)}.how .more{text-align:left}.how .x{display:none}
@@ -7141,8 +7242,8 @@ h1.q span{display:block}h1.q span+span{padding-left:1.2em}
 section{margin:26px 0 0}section.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
 h2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;font:600 15px/1.3 var(--sans);padding:7px 12px;margin:0 0 8px;border-radius:3px}
 h2 .wiki{color:#fff;border-bottom-color:transparent;font-weight:400;font-size:12px;white-space:nowrap}h2 .wiki:hover{border-bottom-color:#fff}
-h3{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}h3.sub{margin-top:14px;background:var(--head);color:var(--ink2)}h4.sub{font:600 13px/1.3 var(--sans);margin:12px 0 6px;padding:0 10px;color:var(--ink2)}
-.side>h5{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}.side.agree>h3,.side.agree>h5{background:var(--agree);color:var(--agree-ink)}.side.disagree>h3,.side.disagree>h5{background:var(--dis);color:var(--dis-ink)}
+h3{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}h3.sub .wiki{float:right}h3.sub{margin-top:14px;background:var(--head);color:var(--ink2)}h4.sub{font:600 13px/1.3 var(--sans);margin:12px 0 6px;padding:0 10px;color:var(--ink2)}
+.side>:is(h4,h5){font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}.side.agree>:is(h3,h4,h5){background:var(--agree);color:var(--agree-ink)}.side.disagree>:is(h3,h4,h5){background:var(--dis);color:var(--dis-ink)}
 .blurb{margin:12px 0 0;color:var(--ink2);font-size:13px}
 .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:16px}.sides>*{min-width:0}.scored tbody td.empty:not(.t):not(.u):not(.pat):not(.dl),.plain td.empty{white-space:normal}@media (max-width:1000px){table.scored td.t{min-width:9em}table.scored td.u:not(.t):not(.rk),table.scored td.dl:not(.t):not(.rk),table.scored td.pat:not(.t):not(.rk){min-width:6em}table.scored th{white-space:normal}table.plain th,table.plain td,table.scored th,table.scored td{padding-inline:4px}table.plain th,table.scored th{font-size:11px}}@media (max-width:900px){.sides{grid-template-columns:1fr}}
 .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
@@ -7218,10 +7319,11 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 .fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;margin:4px 0 0;font:12px/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
 .fx .f{white-space:nowrap}.fx .f .n,.fx .f .u{white-space:normal}.fx .k{display:none;cursor:default;font-weight:600}
 .fx .n{color:var(--ink2)}.fx .n.c{color:var(--const)}.fx a.n{color:var(--navy);border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
+.fx a.fa{color:var(--navy);border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}.fx a.fa:hover{border-bottom-color:currentColor}
 .fx .r{display:flex;gap:0 14px;margin-left:auto}.fx .sc{font-size:13px;font-weight:600;color:var(--ink)}
 .sides>.side{container:side/inline-size}.sides+.sides{margin-top:18px}
 @media screen and (hover:hover){@container side (max-width:659px){.fx .f{position:relative}.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
-.fx :is(.f:hover,.f:has(:focus-visible))>.k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
+.fx :is(.f:hover,.f:has(:focus-visible)) .k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
@@ -7290,7 +7392,7 @@ table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-num
  .skip,.crumb,.wiki{display:none}
  .sides{grid-template-columns:1fr;gap:8pt}
  h2{background:none;color:#000;border-bottom:1.5pt solid #000;border-radius:0;padding:2pt 0}
- h3,.side>h5{background:none!important;color:#000;border-bottom:.5pt solid #666;padding:2pt 0}
+ h3,.side>:is(h4,h5){background:none!important;color:#000;border-bottom:.5pt solid #666;padding:2pt 0}
  section{break-inside:auto;margin-top:12pt}tr,.tile,.bcard{break-inside:avoid}
  h1,h2,h3{break-after:avoid}
  table{font-size:9pt}th{background:none;border-bottom:1pt solid #000}
@@ -7365,6 +7467,91 @@ def entries_json(c, pid):
     return out
 
 
+# The four groups of claims like a claim, most general first: the heading each has on a uniqueness page.
+SAYINGS = (('general', 'Upstream (More General)'), ('same', 'The Same Point in Other Words'),
+           ('specific', 'Downstream (More Specific)'), ('extreme', 'More Extreme'), ('moderate', 'More Moderate'),
+           ('near', 'Close in Wording'))
+SAYINGS_SHOWN = 8
+
+def filed_sayings(c):
+    """page -> [(group, the other page, how it was filed, the page that argues it or None)], from what people have filed:
+    a broader or narrower belief listed on either page, a similar wording listed on either, and an equivalence or
+    uniqueness page that names the two. A uniqueness page argues whether two make one point, and so does an equivalence
+    page still at its start, so neither puts them in a group (None) and what else is filed, or their wording, does. A
+    broader or narrower belief filed on the disagree side is a principle the claim runs against, not a way of saying it, so
+    the pair is kept off both pages ('apart'). Made once a build."""
+    if getattr(c, '_filed_sayings', None) is None:
+        by = {}
+        def put(a, group, b, how, argued=None):
+            if is_page(a) and is_page(b) and a != b and a in c.key and b in c.key: by.setdefault(a, []).append((group, b, how, argued))
+        for e in c.norm_edges:
+            a, b, sec = e.get('page_id'), e.get('claim_id'), e.get('section')
+            if sec in ('upstream', 'downstream') and e.get('side') == 'disagree': put(a, 'apart', b, 'listed'); put(b, 'apart', a, 'listed')
+            elif sec == 'upstream': put(a, 'general', b, 'listed'); put(b, 'specific', a, 'listed')
+            elif sec == 'downstream': put(a, 'specific', b, 'listed'); put(b, 'general', a, 'listed')
+            elif sec == 'similar' and e.get('side') == 'extreme': put(a, 'extreme', b, 'listed'); put(b, 'moderate', a, 'listed')
+            elif sec == 'similar' and e.get('side') == 'moderate': put(a, 'moderate', b, 'listed'); put(b, 'extreme', a, 'listed')
+            elif sec == 'similar': put(a, 'same', b, 'listed'); put(b, 'same', a, 'listed')
+        for a, others in c.equivalents.items():
+            for b, _, q in others: put(a, 'same' if c.truth(q) > 0.5 else None, b, 'equivalence', q)
+        for pid, sp in c.specs.items():
+            if c.kind(pid) == 'uniqueness':
+                x, z = sp.get('x'), sp.get('z') or sp.get('y')
+                put(x, None, z, 'uniqueness', pid); put(z, None, x, 'uniqueness', pid)
+        c._filed_sayings = by
+    return c._filed_sayings.get
+
+def sayings_of(c, pid):
+    """Every claim like this one, as {group: [(page, how alike the wordings read or None, how it was placed, the page that
+    argues it or None)]}: what people filed first, then what the wording alone shows (similarity.sayings). A claim is in
+    one group, the one somebody filed it in when anybody has. Two pages one of which lists the other share a subject, so
+    wording alone never shows one as close to the other, and never shows a conclusion as the broader version of what is
+    listed under it (a poll about a belief quotes the belief). What a claim restates and adds to stays: the finding under a
+    reason is often the reason with less said."""
+    out, seen = {g: [] for g, _ in SAYINGS}, {}
+    alike = lambda b: round(c.sim.between(pid, b), 6) if pid in c.sim.texts and b in c.sim.texts else None
+    # an argued pair says more than a listed one, so it is read first
+    filed = sorted(filed_sayings(c)(pid, ()), key=lambda r: r[3] is None)
+    worded = c.sim.sayings(pid)
+    reads = {b: g for g, rows in worded.items() for b, _ in rows}
+    apart = {b for g, b, _, _ in filed if g == 'apart'}
+    placed = {b: g for g, b, _, _ in filed if g}
+    for group, b, how, argued in filed:
+        if b not in seen and b not in apart:
+            seen[b] = group or placed.get(b) or reads.get(b, 'near'); out[seen[b]].append((b, alike(b), how, argued))
+    on = {u[0] for u in c.uses.get(pid, [])}; under = lambda b: any(u[0] == pid for u in c.uses.get(b, []))
+    for group, rows in worded.items():
+        for b, sc in rows:
+            if b in seen or b in apart or b not in c.key: continue
+            if (group in ('near', 'general') and b in on) or (group in ('near', 'specific') and under(b)): continue
+            seen[b] = group; out[group].append((b, round(sc, 6), 'wording', None))
+    return {g: rows[:SAYINGS_SHOWN] for g, rows in out.items()}
+
+def sayings_json(c, pid):
+    return {g: [{'page': c.key[b], 'text': c.standalone(b), 'truth': round(c.truth(b), 6), 'alike': alike, 'placed_by': how,
+                 'argued_on': c.key.get(argued) if argued else None} for b, alike, how, argued in rows]
+            for g, rows in sayings_of(c, pid).items() if rows}
+
+SAID_HOW = {'listed': 'Listed by a contributor', 'equivalence': 'Argued on an equivalence page', 'uniqueness': 'Argued on a uniqueness page',
+            'wording': 'Placed by its wording, not yet argued'}
+
+def sayings_section(H, c, pid):
+    """The claims like the reason a uniqueness page is about, on that page: the tables uniqueness.html draws from the
+    claim's own file for a listing nobody has argued yet."""
+    groups = [(name, sayings_of(c, pid)[g]) for g, name in SAYINGS]
+    if not any(rows for _, rows in groups): return ''
+    o = [H.section('Claims Like X', 'Alike compares the words of two claims, not their meaning, and moves no score.', GUIDE.link('uniqueness-page'))]
+    for name, rows in groups:
+        if not rows: continue
+        o.append(f'<h3 class="sub">{esc(name)}</h3><table class="plain"><thead><tr><th>Claim</th><th>Alike</th><th title="{TRUTH_COL_TIP}">Truth</th></tr></thead><tbody>')
+        for b, alike, how, argued in rows:
+            al = f2(alike) if alike is not None else ''
+            said = H.a(argued, SAID_HOW[how]) if argued and argued != H.pid else esc('Argued on this page' if argued else SAID_HOW[how])
+            o.append(f'<tr><td class="t">{H.a(b)}<div class="src">{said}</div></td><td>{al}</td><td class="n1">{H.num(c.truth(b), b)}</td></tr>')
+        o.append('</tbody></table>')
+    return ''.join(o) + '</section>'
+
+
 def page_json(c, pid):
     """Everything the site computed for one page, as data. The whole-corpus export is the two tables and no
     scores; this is the other half, so somebody with a script can read a conclusion and what it rests on without
@@ -7398,6 +7585,7 @@ def page_json(c, pid):
         ck, how, words = claim_kind(c, pid)
         out['claim_kind'] = {'kind': ck, 'read': how, 'from': words}
         out['entries'] = entries_json(c, pid)
+        out['sayings'] = sayings_json(c, pid)
     d = debate_of(c, pid)
     if d is not None:
         rule = rule_of(c, pid)
@@ -8204,6 +8392,136 @@ def render_respond(c, title):
     return ''.join(o)
 
 
+# The three questions about one listing of an argument, each with a page that serves every listing nobody has argued yet
+# (listing_href). `asks` is the question the page is headed by, in the form its own kind of page asks it; the script
+# fills in the two claims. `posts` is the group of kinds of post that answer it, with what each side of the table says.
+LISTINGS = {
+    'link': dict(name='Linkage', start=DEFLINK, posts='Does a listed argument bear on the claim?', heads=('It would', 'It would not, or not as filed'),
+                 title='Would it have to move the belief?',
+                 notes=[('Suppose it is true', 'The question takes the argument as true and asks only whether the belief would then have to move. '
+                         'Whether it is true is argued on the argument&apos;s own page.'),
+                        ('Where the number starts', 'Being listed counts as one reason, not yet argued, that the argument bears on the belief, so a '
+                         'linkage nobody has questioned reads 1.00. <span class="of">One unanswered objection halves it, and a reason filed for the link raises it again.</span>'
+                         '<span class="of-work" hidden>A reason about a work&apos;s linkage moves it once something stands behind the reason.</span>'),
+                        ('This listing only', 'The same argument has a separate linkage to every other belief that lists it.')]),
+    'imp': dict(name='Importance', start=DEFIMP, posts='Does a listed argument matter more or less than it looks?', heads=('More than it looks', 'Less than it looks'),
+                title='How much would it matter?',
+                notes=[('Suppose it is true and bears', 'The question takes the argument as true and to the point, and asks how much is at stake in it.'),
+                       ('Where the number starts', 'An argument reads 0.50 until somebody lists the interests it speaks to. Then its importance is the '
+                        'most valid interest at stake, times how far the argument speaks to it.'),
+                       ('This listing only', 'The same argument has a separate importance on every other belief that lists it.')]),
+    'uniq': dict(name='Uniqueness', start=DEFUNIQ, posts='Does a listed argument make a new point?', heads=('It makes a new point', 'It repeats another'),
+                 title='Is it a new point here?',
+                 notes=[('Upstream and downstream', 'A claim is upstream when it says less and so covers more, and downstream when it says the same '
+                         'and then something narrower. Claims somebody has filed or argued come first; the rest are placed by their wording.'),
+                        ('Alike', 'How much the words of two claims overlap, from 0 to 1. It compares words and not meaning, so it can miss a repeat in '
+                         'other words, and it is a list to check. Up to eight claims are shown in each group.'),
+                        ('What moves the number', 'Arguments on one side that read nearly alike (0.70 or more) share the worth of one until a uniqueness '
+                         'page says otherwise. Below that, an argument counts in full until somebody argues that it repeats another.')]),
+}
+
+
+def render_listing(c, what):
+    """linkage.html, importance.html and uniqueness.html, each opened as ?page=KEY&row=KEY[&side=disagree][&as=finding]
+    by the number on an argument's line: the question that number answers, about that one listing, with a post for each
+    answer. One file serves every listing, because a file for each would be some thirty thousand; a listing somebody has
+    argued has a page of its own and its number goes there instead. Without a script it asks the question in general."""
+    import vocab as V
+    L = LISTINGS[what]; name = L['name']
+    group = next(g for g in V.GROUPS if g[1] == L['posts'])
+    o = [root_head(f'{name}: {L["title"]}', [('Home', 'index.html'), (name, '')], main_class='index')]
+    o.append(f'<p class="kind"><a href="{GUIDE.PAGE}#{dict(link="linkage", imp="importance", uniq="uniqueness")[what]}-page">{name}</a></p>')
+    x = '<a class="lx">X</a>'; y = '<a class="ly">Y</a>'
+    num = f'<span class="hs still" id="figure">{name} <b>{f2(L["start"])}</b></span>'
+    if what == 'link':
+        head = (f'<span><span class="if">{LINK_IF["argument"]}</span> ({x}), </span>'
+                f'<span>it would necessarily <span class="way">strengthen</span> <span class="to">the belief that</span>: {y} {num}</span>')
+    elif what == 'imp':
+        head = f'<span><span class="if">{LINK_IF["argument"]}</span> ({x}), </span><span>how much would it matter to <span class="to">the belief that</span>: {y} {num}</span>'
+    else:
+        head = f'<span>Other ways of saying: {x} {num}</span><span class="on">as listed under <span class="to">the belief that</span>: {y}</span>'
+    o.append(f'<h1 class="q">{head}</h1>')
+    o.append(f'<p class="take" id="row">Open this page from the {name} figure under an argument, a finding or a prediction, and it names the two claims and '
+             'fills them into every form below.</p>')
+    o.append('<noscript><p class="take">With scripts off this page cannot name the two claims. The Truth figure beside the one you followed opens the '
+             'argument&rsquo;s own page, which works without them.</p></noscript>')
+    o.append('<p class="links" id="others" hidden></p>')
+    if what == 'uniq':
+        for g, gname in SAYINGS:
+            o.append(f'<section class="say" id="{g}" hidden><h2><span>{esc(gname)}</span></h2>'
+                     '<table class="plain"><thead><tr><th>Claim</th><th>Alike</th>'
+                     f'<th title="{TRUTH_COL_TIP}">Truth</th></tr></thead><tbody></tbody></table></section>')
+        # filed on the argument's own page, where they serve every listing of it
+        o.append('<section id="more-ways" hidden><h2><span>Add Another Way of Saying It</span></h2><div class="forms">'
+                 + ''.join(add_form('', s_, 'agree', 'KEY') for s_ in ('upstream', 'similar', 'downstream')) + '</div></section>')
+        o.append('<section class="say" id="beside" hidden><h2><span>Listed Beside It on the Same Side</span></h2><table class="plain"><thead><tr><th>Claim</th>'
+                 f'<th>Uniqueness</th><th title="{TRUTH_COL_TIP}">Truth</th></tr></thead><tbody></tbody></table></section>')
+    o.append(f'<section id="answer"><h2><span>{esc(L["title"])}</span></h2><table class="vocab grouped"><thead><tr><th>{esc(L["heads"][0])}</th><th>{esc(L["heads"][1])}</th></tr></thead><tbody>'
+             + vocab_rows([group], True, names=False, anchor=False, question=False, heads=L['heads']) + '</tbody></table></section>')
+    o.append(about_foot(L['notes'], [(f'{GUIDE.PAGE}#{dict(link="linkage", imp="importance", uniq="uniqueness")[what]}-page', 'The longer account'),
+                                     ('method.html#formula', 'What the number multiplies')], heading=f'About {name.lower()}'))
+    o.append('<script>' + LISTING_JS.replace('%WHAT%', json.dumps(what)).replace('%HOW%', json.dumps(SAID_HOW)).replace('%IF%', json.dumps(LINK_IF))
+             .replace('%FILES%', json.dumps(LISTING_PAGE)).replace('%AT%', json.dumps(TRUTH_AT)) + '</script>')
+    o.append(contribute_script(''))
+    o.append(stamp(c) + FOOT)
+    return ''.join(o)
+
+
+# Fills in the page for one listing. Everything it writes is text or an address built from a key, and a key is letters,
+# digits and hyphens or it is not used, so nothing in the address can put markup or a script on the page.
+LISTING_JS = r"""(function(){
+var WHAT=%WHAT%,HOW=%HOW%,IF=%IF%,FILES=%FILES%,AT=%AT%,q=new URLSearchParams(location.search),ok=/^[a-z0-9-]+$/,
+pg=q.get('page')||'',row=q.get('row')||'',against=q.get('side')==='disagree',as=q.get('as')||'argument';
+if(!ok.test(pg)||!ok.test(row))return;if(!Object.prototype.hasOwnProperty.call(IF,as))as='argument';
+function all(s,f){[].forEach.call(document.querySelectorAll(s),f)}
+function words(s,t){all(s,function(e){e.textContent=t})}
+function strip(t){t=(t||'').trim();return /[^.]\.$/.test(t)&&!/(^|[\s(])([A-Za-z][a-z]?\.){2,}$/.test(t)?t.slice(0,-1):t}
+function link(a,k,t,kind){a.href='p/'+k+'.html'+(AT[kind]||'');a.textContent=t}
+function two(v){return (Math.abs(v)<0.005?0:v).toFixed(2)}
+function get(k){return fetch('p/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()})}
+all('a.post',function(a){var u=new URL(a.href);u.searchParams.set('page',pg);
+if(a.getAttribute('data-target')!=='page')u.searchParams.set('row',row);a.href=u.toString()});
+all('a.addlink[data-add]',function(a){a.href=a.href.replace(/([?&]page=)[^&]*/,'$1'+row)});
+words('.if',IF[as]);words('.way',against?'weaken':'strengthen');
+all('a.lx',function(a){link(a,row,row)});all('a.ly',function(a){link(a,pg,pg)});
+var note=document.getElementById('row');note.hidden=true;
+if(document.getElementById('more-ways'))document.getElementById('more-ways').hidden=false;
+if(as==='work'){all('.of',function(e){e.hidden=true});all('.of-work',function(e){e.hidden=false})}
+function fail(t){note.textContent=t;note.hidden=false;['figure','others','more-ways','answer'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=true})}
+function cell(tr,v,cls){var td=document.createElement('td');if(cls)td.className=cls;if(typeof v==='string')td.textContent=v;else td.appendChild(v);tr.appendChild(td);return td}
+function claim(k,t){var a=document.createElement('a');a.href='p/'+k+'.html';a.textContent=t;return a}
+function src(td,n){var d=document.createElement('div');d.className='src';if(typeof n==='string')d.textContent=n;else d.appendChild(n);td.appendChild(d)}
+Promise.all([get(row),get(pg)]).then(function(m){var X=m[0],Y=m[1],mine,own={},put={},listed=(Y.entries||[]).filter(function(e){return e.page===row});
+mine=listed.filter(function(e){return (e.side==='against')===against})[0]||listed[0];
+Object.keys(FILES).forEach(function(w){var k=q.get(w)||'';if(ok.test(k))own[w]=k});
+if(as!=='work'&&Y.entries&&!mine){words('.if',IF.argument);fail('This claim is not listed on that page now. It may have been moved since the link was made.')}
+if(mine&&as!=='work'){against=mine.side==='against';words('.way',against?'weaken':'strengthen');
+own={link:mine.linkage_page,imp:mine.importance_page,uniq:mine.uniqueness_page};
+var v={link:mine.linkage,imp:mine.importance,uniq:mine.uniqueness}[WHAT];document.querySelector('#figure b').textContent=two(v)}
+if(own[WHAT]&&ok.test(own[WHAT])){location.replace('p/'+own[WHAT]+'.html');return}
+var plain=Y.kind==='belief'||Y.kind==='claim';words('.to',plain?'the belief that':'the case that');
+all('a.lx',function(a){link(a,row,strip(X.standalone||X.text),X.kind)});all('a.ly',function(a){link(a,pg,strip(Y.standalone||Y.text),Y.kind)});
+document.title=document.querySelector('.kind').textContent+': '+strip(X.standalone||X.text);
+var trail=document.querySelector('.crumb em');if(trail){var up=document.createElement('a');link(up,pg,strip(Y.standalone||Y.text),'');trail.appendChild(document.createTextNode(' › '));trail.appendChild(up)}
+var nav=document.getElementById('others'),names=[['Truth',null],['Linkage','link'],['Importance','imp'],['Uniqueness','uniq']];
+names.forEach(function(n){if(n[1]===WHAT||(as==='work'&&n[1]==='uniq'))return;var a=document.createElement('a'),o=n[1]&&own[n[1]];
+a.textContent=n[0];a.href=!n[1]?'p/'+row+'.html'+(AT[X.kind]||''):o&&ok.test(o)?'p/'+o+'.html':FILES[n[1]]+'?page='+pg+'&row='+row+(against?'&side=disagree':'')+(as!=='argument'?'&as='+as:'');
+if(nav.childNodes.length)nav.appendChild(document.createTextNode(' · '));nav.appendChild(a)});nav.hidden=false;
+if(!note.hidden){nav.hidden=true;return}if(WHAT!=='uniq')return;
+var beside={};(Y.entries||[]).forEach(function(e){if(mine&&e.page&&e.side===mine.side&&e.page!==row)beside[e.page]=e});
+Object.keys(X.sayings||{}).forEach(function(g){var s=document.getElementById(g),t=s&&s.querySelector('table'),b=t&&t.querySelector('tbody');if(!b)return;
+X.sayings[g].forEach(function(r){if(!ok.test(r.page))return;var tr=document.createElement('tr'),td=cell(tr,claim(r.page,r.text),'t');
+if(r.argued_on&&ok.test(r.argued_on))src(td,claim(r.argued_on,HOW[r.placed_by]));else src(td,HOW[r.placed_by]||'');
+if(beside[r.page])src(td,'Also listed on this side of the page');
+cell(tr,r.alike===null?'':two(r.alike)).setAttribute('data-l','Alike');cell(tr,two(r.truth)).setAttribute('data-l','Truth');b.appendChild(tr);put[r.page]=1});
+if(b.children.length)s.hidden=false});
+var s=document.getElementById('beside'),b=s.querySelector('tbody'),done={};
+(Y.entries||[]).forEach(function(e){if(!beside[e.page]||put[e.page]||done[e.page]||!ok.test(e.page))return;done[e.page]=1;
+var tr=document.createElement('tr');cell(tr,claim(e.page,e.text),'t');cell(tr,two(e.uniqueness)).setAttribute('data-l','Uniqueness');
+cell(tr,two(e.truth)).setAttribute('data-l','Truth');b.appendChild(tr)});
+if(b.children.length)s.hidden=false}).catch(function(){fail('The two claims could not be loaded. Reload the page, or go back to the argument and open the figure again.')})})()"""
+
+
 # The respond page's script: shows the questions for what the row is, names the row and the page it is listed on, and
 # adds both to every post link (the page alone to a post filed on the page itself).
 RESPOND_JS = ("<script>(function(){var q=new URLSearchParams(location.search),pg=q.get('page'),row=q.get('row'),as=q.get('as')||'argument';"
@@ -8727,6 +9045,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'grouping.html'), 'w') as fh: fh.write(blurbs_below(ths(render_grouping(c, title))))
     with open(os.path.join(outdir, 'vocab.html'), 'w') as fh: fh.write(blurbs_below(ths(render_vocab(c, title))))
     with open(os.path.join(outdir, 'respond.html'), 'w') as fh: fh.write(blurbs_below(ths(render_respond(c, title))))
+    for what in LISTING_PAGE: _write(os.path.join(outdir, LISTING_PAGE[what]), blurbs_below(ths(render_listing(c, what))))
     with open(os.path.join(outdir, 'types.html'), 'w') as fh: fh.write(blurbs_below(ths(render_types(c, title))))
     with open(os.path.join(outdir, 'outline.html'), 'w') as fh: fh.write(blurbs_below(ths(render_outline(c, title))))
     os.makedirs(os.path.join(outdir, 't'))

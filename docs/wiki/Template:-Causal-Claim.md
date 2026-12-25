@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE CAUSAL CLAIM TEMPLATE (2026-12-06, generated) =====
+> ===== ISE CAUSAL CLAIM TEMPLATE (2026-12-25, generated) =====
 > The template for a causal claim. What it says: One thing brings about another: in general, in one past case, or under a change someone could make.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -68,15 +68,15 @@ The questions include the critical questions of the argumentation schemes [cause
 
 ## 1. Is it true?
 
-These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
 | 1 | Is Y happening now, and how much of it?<br>A remedy for something that is not happening reduces nothing. For a change someone could make, this comes first. | [Y] happens now at [level] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Logical Anatomy, as a load-bearing component<br>[`meaning.component`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#meaning.component) |
 | 2 | What would show that Y changed, and measured how?<br>Without a yardstick agreed before the result is in, each side reads the outcome its own way. The measure is also what the displacement question below tests: a rule can look like a success on a measure that stopped watching. | [Y] is measured by [yardstick] | [Definitional](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-definitional-template.html) | Objective Criteria, on this page<br>[`test.criterion`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#test.criterion) |
 | 3 | By what steps would X change Y?<br>A cause with no route to its effect is a correlation waiting to be explained. Each step is a smaller causal claim with its own page, which is the first place the template recurses. | [X] changes [Y] by [step] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | Logical Anatomy, as a load-bearing component<br>[`meaning.component`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#meaning.component) |
-| 4 | Where X is present, is Y different, across enough cases?<br>With no difference there is nothing for a cause to explain. | Where [X], [Y] is [higher / lower] than where not | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.observational`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.observational) |
-| 5 | Would Y have changed anyway without X?<br>The heart of every causal claim is "compared with what?" A trial, a natural experiment, or a comparable place that did not get X answers it; a before-and-after alone does not. | [A comparable case without X] changed [Y] [as much / less] | [Comparative](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-comparative-template.html) | the Evidence Ledger, on this page<br>[`evidence.rct`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.rct) |
+| 4 | Where X is present, is Y different, across enough cases?<br>With no difference there is nothing for a cause to explain. | Where [X], [Y] is [higher / lower] than where not | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.observational`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.observational) |
+| 5 | Would Y have changed anyway without X?<br>The heart of every causal claim is "compared with what?" A trial, a natural experiment, or a comparable place that did not get X answers it; a before-and-after alone does not. | [A comparable case without X] changed [Y] [as much / less] | [Comparative](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-comparative-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.rct`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.rct) |
 | 6 | Could something else cause both X and the change in Y?<br>The places that adopt a rule are often already different from the places that do not. | [Z] explains the change in [Y] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | the row's linkage page<br>[`link.other-explanation`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#link.other-explanation) |
 | 7 | Could Y be causing X instead?<br>Two things that move together say nothing about which one pushes. | [Y] brings about [X] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | the row's linkage page<br>[`link.other-explanation`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#link.other-explanation) |
 | 8 | Does X remove Y, or move it somewhere the measure does not look?<br>People adapt. A rule that pushes the behaviour out of sight scores as a success on the old measure, so this question also needs a criterion that watches the new channel and a prediction that says what it will show. | Under [X], [Y] moves to [a channel the measure does not cover] | [Causal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html) | Reasons to disagree, on this page<br>[`truth.reason-against`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.reason-against) |
@@ -108,7 +108,7 @@ Every claim can be a row on other pages, and there it is asked three more things
 
 ## 4. Worked Example: Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain.
 
-A published page of this kind, [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), with each of its rows sorted under the question it answers. The sorting was typed by hand on 2026-12-06 to show how the template reads a real page; it moves nothing.
+A published page of this kind, [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), with each of its rows sorted under the question it answers. The sorting was typed by hand on 2026-12-25 to show how the template reads a real page; it moves nothing.
 
 | Question | Rows on the page that answer it |
 |---|---|
@@ -171,4 +171,4 @@ The questions above are answered by claims of these kinds: [Causal](https://gith
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Causal Claim template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Causal Claim template (2026-12-25), generated from claim_types.py · ~Myclob

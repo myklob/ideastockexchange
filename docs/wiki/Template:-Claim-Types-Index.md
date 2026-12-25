@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE CLAIM TYPES INDEX (2026-12-06, generated) =====
+> ===== ISE CLAIM TYPES INDEX (2026-12-25, generated) =====
 > Every kind of claim, the question it answers, what settles it, and the kinds of claim its own
 > questions are answered by. Read it as a map of the recursion: a causal claim's questions are
 > answered by empirical, causal, comparative and predictive claims; whether its effect is good by a
@@ -69,4 +69,4 @@ Take “Barring members of Congress and the president from owning or trading ind
 
 In this order: the Type typed on a component row that uses the page (Empirical, Causal, Definitional, Legal; Normative is narrowed by wording to policy, definitional or value); then how it is used (a prediction row is predictive, an evidence row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases, listed under [How a page's kind is read](https://myklob.github.io/ideastockexchange/beliefs/types.html#reading) on the published page with the words each one read. The kind moves no score.
 
-ISE Claim Types index (2026-12-06), generated from claim_types.py and published as [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob
+ISE Claim Types index (2026-12-25), generated from claim_types.py and published as [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob
