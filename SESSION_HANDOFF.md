@@ -200,7 +200,7 @@ by title until then. It leaves out a work its own page argues below 0.50 whateve
 **Three more readers then checked that work** (the code, the two party beliefs, the four about the site) and confirmed 17
 faults, all fixed in the same pull request. The one that mattered most: the Forward Party's Utah Senate seat stood as
 evidence that a new party can win seats, and the party had lost that seat in November 2026. The loss is now a finding
-against the belief, with its source (Deseret News, November 24, 2026, read by the session). The others: a 43-point loss
+against the belief, with two sources the session read (Deseret News, November 24, 2026, and the vote count on Wikipedia). The others: a 43-point loss
 in Colorado filed as support now says on its linkage page that it was a loss; a finding about failed programs named one
 source for three programs; the two predictions about the site's own truth scores read the score after the outcomes had
 already moved it, and now read it on January 1, 2027; a reworded reason kept the date its old words were checked. The
