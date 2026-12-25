@@ -1041,6 +1041,22 @@ Canonical Debate, Visionary Vocabularies, LokiTalk), is listed the same way, two
 github.com refuse a program's request from a session, which is not a dead address. Being listed says nothing for or against a project. The case for or against working the way another tool
 does is argued as beliefs under the foundations topic, never as sentences on this page.
 
+### My conclusions (`personal.py`, `personal.js`, `mine.html`)
+
+The owner, December 2026: let people "enter their own positions on arguments and prioritize their values" and work out "which
+conclusions follow from their beliefs and values, explain why, and identify disagreements or inconsistencies", while "a
+user's opinion should not automatically change an argument's objective score". `docs/PERSONAL_CONCLUSIONS.md` holds the
+audit, the data, every formula and the limits. `personal.py` writes `mine/<key>.json` for each belief from scores already
+worked out; `personal.js` does the arithmetic in the reader's browser; answers live in that browser and are sent nowhere.
+What must stay true, each held by `test_personal.py`: **with no answers, reasons and evidence come to exactly the page's
+Score** on every belief, so a change to how a Score is counted (`tally.py`, `Corpus.stats`) must be followed in both files; a
+priority weighs costs and benefits and never a reason; votes are shown and counted nowhere; no scorer imports the module;
+an answer equal to the site's Truth changes nothing. A formula change takes a new `RULE` in both files. A belief counts
+toward a conclusion by a `downstream` or `upstream` row, in proportion to the linkage page that row names, and no Score reads
+those rows; `human-activity-clearly-main` has four, each argued, as the worked example. The linkage page is named on the
+`upstream` row of the conclusion's page, which is the direction the site's naming of factor pages gives it, and shows at both ends. The list of values and their label
+words is `personal.VALUES`; a value always lists more than one meaning, because what a value means is argued and never assumed.
+
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
 
 The owner, December 2026, forwarding a note from Joel Keyser of the Collaborative Reasoning Tech community (it grew out of

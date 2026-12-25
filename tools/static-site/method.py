@@ -474,6 +474,42 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
              '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p></section>')
 
+    # ---------------------------------------------------------------- a reader's own conclusions
+    import personal as PER
+    o.append(sec('My conclusions', a='personal'))
+    o.append('<p class="blurb">What the numbers on <a href="mine.html">My conclusions</a> are. They are worked out in the reader&rsquo;s own browser, and no score on the site reads one.</p>')
+    o.append('<table class="plain"><thead><tr><th>Number on the page</th><th>How it is worked out</th></tr></thead><tbody>')
+    for name, how in [
+        ('My answer', 'How far the reader agrees with a claim, from 0% (reject) to 100% (accept). Unsure counts at 50%. A claim with no answer keeps '
+                      'the site&rsquo;s own reading, or counts for nothing when the reader asks for that.'),
+        ('What an answer is worth', 'The site gives a claim Truth + Argument score. An answer moves along a line through three points: 0% is worth nothing; an answer '
+                                    'equal to the site&rsquo;s Truth is worth what the site gives the claim, never less than 0; 100% is worth 1 plus the '
+                                    'claim&rsquo;s Argument score where that is above 0. The Argument score is worked out again from the answers beneath the claim.'),
+        ('My total score', 'What an answer is worth &times; Linkage &times; Importance &times; Uniqueness, and &times; (1 + Strength) for a finding. Those four are always the '
+                           'site&rsquo;s. Rejecting a reason takes it away; it does not become a reason against.'),
+        ('My priority', 'By weight, a value&rsquo;s weight (0 to 10, 5 until it is changed) over the average weight. By order, 2 &times; (n &minus; place) / (n + 1), with '
+                        'the first place counted as 0. The average is always 1.'),
+        ('A cost or benefit', 'How likely the reader thinks it is (or its Truth) &times; the Validity of the interest it serves &times; My priority for the value it counts '
+                              'toward. The value is read off the interest&rsquo;s own label by the list below, and a cost or benefit that names no value has a priority of 1. '
+                              'Its size is shown and not counted, because sizes in different units do not add.'),
+        ('A belief that leads here', 'What the reader&rsquo;s answer to it is worth &times; its Linkage to this conclusion &times; Importance (' + f'{CONST["DEFIMP"]:g}' + '). It comes from the General to '
+                                     'Specific Belief Mapping, counts only once the reader has answered it, and is part of no Score.'),
+        ('My score', 'Reasons and evidence, plus beliefs that lead here, plus costs and benefits, each everything for less everything against. With no answers given the first part '
+                     'is the belief&rsquo;s Score exactly, what a recorded outcome settled included.'),
+        ('How strongly it follows', 'My score over the weight of everything that counts, for and against. At 50% or more to one side the verdict is accept or reject; from 10% it is a '
+                                    'lean; under 10% it is too close to call.'),
+        ('What to look into next', 'How far My score moves between rejecting a claim and accepting it, &times; how open the claim is: 4 &times; p &times; (1 &minus; p), where p is the answer, '
+                                   'or the Truth where there is none, and 1 for a claim marked unsure. A value not yet weighed counts as open. What could change the verdict comes first.'),
+        ('Where answers pull apart', 'A claim accepted (75% or more) or rejected (25% or less) while the reader&rsquo;s own answers beneath it lean the other way by a third or more; a view of the '
+                                     'conclusion opposite to the verdict; and a belief accepted, with a Linkage of 0.50 or more, whose conclusion the reader&rsquo;s own view goes against.'),
+        ('Where two people differ', 'For each answer, priority or value they do not share: how far My score would move if the reader took the other&rsquo;s answer to that one thing alone.'),
+    ]:
+        o.append(f'<tr><td class="t"><strong>{name}</strong></td><td class="u">{how}</td></tr>')
+    o.append('</tbody></table>')
+    o.append(f'<p class="blurb">These rules are version <code>{PER.RULE}</code>, and a file of saved answers says which version it was saved under. <b>Which value a label is filed under.</b> '
+             'The first rule that matches an interest&rsquo;s own label decides, and a label none of them knows goes under Anything else. '
+             + ' '.join(f'<b>{esc(name)}:</b> {esc(", ".join(PER.rule_words(words)))}.' for _, name, words, _ in PER.VALUES) + '</p></section>')
+
     # ---------------------------------------------------------------- kind of dispute
     o.append(sec('Kind of dispute', 'Each belief page names what kind of disagreement it is, from four numbers read off its own tables. None of them changes a score.', a='dispute'))
     o.append('<table class="plain"><thead><tr><th>Number on the page</th><th>How it is worked out</th></tr></thead><tbody>')
