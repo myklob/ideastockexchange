@@ -12,7 +12,7 @@ why, with every existing score left as it is, and asked that the pull request wa
   files, `personal.js` does the arithmetic and draws `mine.html`, `test_personal.py` runs that script under node.
 - Four linkage pages run from the belief about the cause of warming to four conclusions, as the worked example.
 - No score moved on any of the 15,389 pages `master` held when it was merged.
-- No score moved on any of the 15,389 pages `master` held when it was merged.
+- Learned: a linkage page takes its key and direction from `intake.factor_page` (x the listed claim, y the page listing it);
   several sessions merge on one evening, so merge `master` in and run the whole suite again right before merging.
 - On the task list: arguing more connections between beliefs, and arguing what each value means.
 
