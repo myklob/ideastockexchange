@@ -28,10 +28,11 @@
     if (/(^| )n( |$)/.test(node.className)) node.setAttribute('aria-label', node.textContent + '. ' + text);
   }
 
-  /* a number that opens the page arguing it, read out with what it measures in front: the word before it on its line, or
-     its column's heading */
+  /* a number that opens the page arguing it, read out with what it measures in front: the word before it on its line or
+     in its cell, or its column's heading */
   function named(a) {
-    var line = a.closest('.f'), word = line && line.querySelector('.w'), cell = a.closest('td');
+    var line = a.closest('.f'), before = a.previousElementSibling, cell = a.closest('td');
+    var word = line ? line.querySelector('.w') : before && before.className === 'lab' ? before : null;
     word = word ? word.textContent : (cell && cell.getAttribute('data-l')) || '';
     if (word) a.setAttribute('aria-label', word + ' ' + (a.getAttribute('aria-label') || a.textContent));
   }
