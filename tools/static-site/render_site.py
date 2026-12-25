@@ -5659,6 +5659,9 @@ def render_api(c, title):
         ('What stays the same', 'An address or a field under api/v1/ is never removed or renamed and never changes what it means. A field '
                                 'may be added. A change that would break a program goes under api/v2/.'),
         ('Any origin', 'The files are plain JSON served to any site, so a game in a browser reads them directly, with no key and no account.'),
+        *([('The site is moving', f'These files are moving to {ADDRESS.ORG}{API.DIR}. A game that runs in a browser has to ask at the new address '
+                                  'once they have, so keep the part before api/v1/ in one setting. Any other program is sent on from the old one.')]
+          if ADDRESS.SITE != ADDRESS.ORG else []),
         ('One way only', 'Scores go out to a game. Nothing a game does comes back, and no score reads a war.'),
         ('Everything else', 'The tables every number is worked out from, in several shapes, are listed on the Method page.')],
         [('method.html#wars', 'The rules of a war of ideas')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else []) + [('method.html#data', 'The tables behind every page'),

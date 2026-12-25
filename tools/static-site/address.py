@@ -8,7 +8,8 @@ the address in them, and test_address.py fails while any of them names another o
 The site is moving to ideastockexchange.org, which is the owner's and showed his blog until the move. Every address
 in KNOWN is read as this site's wherever a person pastes one, before the move and after it. GitHub sends each old
 address to the new one from the moment the new one is saved there (seen on other projects, not in GitHub's documents),
-so links people already hold keep working.
+so links people already hold keep working. A program inside a web page of some other site does not: that redirect
+carries no permission for another site to read it, so the browser refuses, and the program needs the new address.
 
 TO FINISH THE MOVE, once ideastockexchange.org opens this site with no security warning: set SITE to ORG, then
 
@@ -21,8 +22,8 @@ The publish workflow runs one more command, on the folder it publishes:
     python3 tools/static-site/address.py top _site        the pages at the top of the address, above beliefs/
 
 It writes the site's own home page there, so a reader who types the bare address is on the site; a page for an address
-that holds nothing; and a small page at each of the blog's old addresses that sends its reader to the blog's new one,
-because once the name points at GitHub nothing else can. This file imports no module of the site's."""
+that holds nothing; and a small page at the old address of each of the blog's posts and pages that sends its reader to
+the blog's new one, because once the name points at GitHub nothing else can. This file imports no module of the site's."""
 import glob, html, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -127,7 +128,7 @@ def retell(text):
     """`text` with the site's address wherever another of its addresses stood. The name of the first address alone goes
     too once the site has left it; the name of the new one alone never does, because until then it is the blog's."""
     for k in KNOWN:
-        if k != SITE: text = text.replace(bare(k), bare(SITE))
+        if k != SITE: text = text.replace(bare(k), bare(SITE)).replace(bare(k).rstrip('/'), bare(SITE).rstrip('/'))
     return text if SITE == FIRST else text.replace(bare(FIRST).split('/')[0], bare(SITE).split('/')[0])
 
 

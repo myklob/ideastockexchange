@@ -84,15 +84,16 @@ class TestTheAddressIsSaidOnce(unittest.TestCase):
         for f in A.places():
             text = read(f); named += A.bare(A.SITE) in text
             self.assertEqual(A.retell(text), text, f'{os.path.relpath(f, A.ROOT)} names another address: run python3 tools/static-site/address.py retell')
+            self.assertNotIn('ideastockexchange.org/ideastockexchange', text, 'the folder was left behind when the name changed')
         self.assertGreater(named, 40)
         for p in A.PLACES: self.assertTrue(glob.glob(os.path.join(A.ROOT, p)), f'{p} is listed and names no file')
 
     def test_retelling_moves_every_form_of_the_old_address_and_nothing_else(self):
-        text = (f'See {A.FIRST}method.html, {A.bare(A.FIRST)}p/a.html and the site at myklob.github.io. The code is at '
+        text = (f'[myklob.github.io/ideastockexchange/beliefs]({A.FIRST}) See {A.FIRST}method.html, {A.bare(A.FIRST)}p/a.html and the site at myklob.github.io. The code is at '
                 'https://github.com/myklob/ideastockexchange, and https://blog.ideastockexchange.org/ is the blog.\r\n')
         was = A.SITE; self.addCleanup(setattr, A, 'SITE', was)
         A.SITE = A.ORG
-        self.assertEqual(A.retell(text), f'See {A.ORG}method.html, {A.bare(A.ORG)}p/a.html and the site at ideastockexchange.org. The code is at '
+        self.assertEqual(A.retell(text), f'[ideastockexchange.org/beliefs]({A.ORG}) See {A.ORG}method.html, {A.bare(A.ORG)}p/a.html and the site at ideastockexchange.org. The code is at '
                                          'https://github.com/myklob/ideastockexchange, and https://blog.ideastockexchange.org/ is the blog.\r\n')
         self.assertEqual(A.retell(A.retell(text)), A.retell(text))
         A.SITE = A.FIRST

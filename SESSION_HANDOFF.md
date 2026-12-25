@@ -8,12 +8,16 @@ keeps what past sessions did and learned.
 The owner, asked whether the debate site can take ideastockexchange.org with the blog moving to
 blog.ideastockexchange.org, answered "Use my .org address".
 
-- `address.py` says the site's address once. Seven modules had each spelled it out, one of them wrongly: the workbook
+- `address.py` says the site's address once. Eight modules had each spelled it out, one of them wrongly: the workbook
   builder's links to the method page left out the folder and opened nothing.
 - Both addresses are read wherever a person pastes one. The bare address opens the home page and not the old hand-written
-  front page, which showed invented scores and is now in `_archive/front-page/`. The blog's 17 old addresses forward.
+  front page, which showed invented scores and is now in `_archive/front-page/`. The blog's posts and pages forward from
+  their old addresses.
 - The finished move was tried on a copy of the repository: one line, three commands, and the tests that read addresses
   passed.
+- Two readers tried to break it before the merge. The steps as first written would have locked the owner's own browser out
+  of the blog (it keeps the redirect it was given before the switch), would have had the owner wait for a page that browser
+  cannot show, and could have taken the blog down with a catch-all DNS record. A session now makes those checks by lookup.
 - Waits on the owner: the steps on the first line of `tasks.csv`. Then the last part there is for a session.
 
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)

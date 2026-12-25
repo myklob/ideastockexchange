@@ -53,8 +53,8 @@ byte what it was. Only the build that publishes does it (render_site.build's
 wording never read a sponsor's words as the site's.
 
 `ads.txt`, the file an ad network reads to see who may sell a site's space, is read at the top of a web address and
-nowhere else. `place` writes it beside the pages, and the pages are published in a folder (beliefs/) under a top page
-that is not one of them. So the publish workflow also runs `python3 ads.py top <the published folder>`, which writes
+nowhere else. `place` writes it beside the pages, and the pages are published in a folder (beliefs/), with a copy of the
+home page above it (address.py). So the publish workflow also runs `python3 ads.py top <the published folder>`, which writes
 ads.txt there and adds Google's owner tag to the head of the top page (`top`). While the site is itself a folder of
 somebody else's address neither copy is read; on an address of its own the top one is."""
 import csv, datetime, html, io, os, re, sys, zlib
@@ -320,6 +320,6 @@ def top(folder, cfg):
 
 
 if __name__ == '__main__':
-    # the publish workflow runs this on the folder it publishes, after the top page has been copied into it
+    # the publish workflow runs this on the folder it publishes, after address.py has written the top page
     if len(sys.argv) != 3 or sys.argv[1] != 'top': sys.exit('usage: python3 ads.py top <the folder the site is published from>')
     print('advertising at the top of the site:', ', '.join(top(sys.argv[2], read())) or 'nothing to add, no publisher id is filed')

@@ -656,8 +656,8 @@ publisher id is public by design. The owner chose AdSense on 2026-12-25; its lin
 
 The site is moving from `myklob.github.io/ideastockexchange/beliefs/` to `ideastockexchange.org/beliefs/` (the owner,
 2026-12-25, asked whether the debate site can take that name with the WordPress.com blog moving to
-`blog.ideastockexchange.org`: "Use my .org address"). The first line of `tasks.csv` has the owner's steps in the one order
-in which neither site goes dark, and what a session does once the new address opens the site.
+`blog.ideastockexchange.org`: "Use my .org address"). The first line of `tasks.csv` has the steps, which of them the
+owner takes and which a session checks from outside, and what a session does once the new address opens the site.
 
 - **The address is written in `address.py` and nowhere else in the code** (`address.SITE`; `test_address.py` reads every
   module for it). The files that cannot import it, README, templates, wiki pages, issue forms, the Android app and one
@@ -668,8 +668,9 @@ in which neither site goes dark, and what a session does once the new address op
   before the move and after it. The vocabulary's term names keep the first address for good, because a name that moved
   would be a different name to a program that stored it.
 - **What stands above `beliefs/` is written by `address.py top`** in the publish: the home page itself, one folder up, so
-  the bare address opens the site; `404.html`; and a page at each address the blog had, which sends its reader to the
-  same page on the blog's new address, because once the name points at GitHub nothing else can. A page written by hand
+  the bare address opens the site; `404.html`; and a page at the address of each post and page the blog's own list
+  gave, which sends its reader to the same page on the blog's new address, because once the name points at GitHub nothing
+  else can (at any other old address, a tag or a category, `404.html` offers the same address on the blog). A page written by hand
   used to stand at the bare address, with invented scores and counts long out of date; it is in `_archive/front-page/`.
   Never put a second front page there: nothing would keep it true.
 
