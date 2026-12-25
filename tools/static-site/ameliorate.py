@@ -23,6 +23,10 @@ Ameliorate's text for a node holds 200 characters, so a longer sentence is cut a
 notes above the address of its page here. A justification there is a tree, so a claim listed under two pages is two
 nodes, and a claim met again beneath itself is not walked again. LEFT_OUT has no counterpart there.
 
+Ameliorate gives every node and edge a new id when it opens a file and keeps their notes, so the notes are what tells a
+line drawn there from one of these: a node's hold its page's address and an edge's hold HERE. bring.js reads both, on
+outline.html, and turns what was added there into a Reason Outline.
+
 No score is in the file. A score there is one reader's typed opinion from 1 to 9, and a number of this site's put in its
 place would read as a person's. Nothing here reads a score or is read by one: the builder hands this module plain lists
 and it imports nothing of the site's.
@@ -33,6 +37,7 @@ TOPIC, DIAGRAM, VIEWS = 1, 28, 3        # the versions of Ameliorate's three sto
 TEXT, NOTES, DEPTH = 200, 10000, 3      # its limit on a node's text and notes; how many steps down reasons are followed
 LEFT_OUT = 'scores, linkage, importance and uniqueness pages, predictions, interests, and reasons more than three steps down'
 COSTS, REASONS = 'Costs and benefits', 'Reasons for and against'     # the two views a file opens with
+HERE = 'Listed on the Idea Stock Exchange.'    # on every line drawn here, so that bring.js can tell a line added there from one of these
 SPACE = uuid.UUID('6f1c8a52-6f0b-5d0e-9c53-3f0f8d7a2b41')
 NODES = ('solution', 'custom', 'benefit', 'detriment', 'obstacle', 'mitigation', 'rootClaim', 'support', 'critique')
 EDGES = ('causes', 'impedes', 'relatesTo', 'supports', 'critiques')
@@ -66,7 +71,7 @@ def topic(key, words, action, listed, parts, url=None, about=''):
         return nodes[-1]['id']
 
     def edge(kind, a, b, argued=None):
-        data = {'customLabel': None, 'notes': ''}
+        data = {'customLabel': None, 'notes': HERE}
         if argued: data['arguedDiagramPartId'] = argued
         edges.append({'id': ident('e', kind, a, b), 'type': kind, 'sourceId': a, 'targetId': b, 'data': data})
 

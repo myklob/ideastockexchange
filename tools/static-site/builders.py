@@ -201,8 +201,9 @@ WORDS = [
 # get our APIs to do stuff together". What works today is held by a test where it is a file or an address of this site's.
 PROJECTS = [
     (AMELIORATE, 'Each belief is written as a topic file, <code>ameliorate/{key}.json</code>, which Ameliorate&rsquo;s playground opens under '
-                 'More, Upload, with no account. A page here can also name the same claim there.',
-     'A topic there can be read by a program with no account, and its text can be copied in here once Ameliorate says what license its '
+                 'More, Upload, with no account. A topic downloaded there comes in as <a href="outline.html#ameliorate">an outline to edit and '
+                 'post</a>, and from a belief that went out only what was added comes back. A page here can also name the same claim there.',
+     'The file is carried by hand each way. A topic somebody else wrote can be brought in once Ameliorate says what license its '
      'readers&rsquo; words carry.'),
     (MAP, 'A page here can name the same claim there. Its public maps can be read by any program with no account.',
      'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),

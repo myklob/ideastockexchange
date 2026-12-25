@@ -21,7 +21,9 @@ CHECKED = '2026-12-24'
 SITES = {
     'kialo': {'name': 'Kialo', 'hosts': ('www.kialo.com', 'kialo.com'), 'home': 'https://www.kialo.com/'},
     'ameliorate': {'name': 'Ameliorate', 'hosts': ('ameliorate.app',), 'home': 'https://ameliorate.app/'},
-    'debatemap': {'name': 'Debate Map', 'hosts': ('debatemap.app',), 'home': 'https://debatemap.app/'},
+    'debatemap': {'name': 'Debate Map', 'hosts': ('debatemap.app',), 'home': 'https://debatemap.app/',
+                  # the path from the map's top claim to this one: without it the address opens the whole map
+                  'claim': re.compile(r's=(?:[\w-]{3}/)*[\w-]{22}')},
     'howdju': {'name': 'Howdju', 'hosts': ('www.howdju.com', 'howdju.com'), 'home': 'https://www.howdju.com/'},
     'lokitalk': {'name': 'LokiTalk', 'hosts': ('lokitalk.com', 'www.lokitalk.com'), 'home': 'https://lokitalk.com/'},
     'wikidata': {'name': 'Wikidata', 'hosts': ('www.wikidata.org',), 'home': 'https://www.wikidata.org/'},
@@ -36,10 +38,13 @@ def path(content): return os.path.join(content, FILE)
 
 
 def clean(address):
-    """An address without what follows the path: a site's own view settings are not the claim."""
+    """An address without what follows the path: a site's own view settings are not the claim. On a site that names the
+    claim there (SITES' `claim`), that one part is kept and the rest goes."""
     try: u = urlsplit((address or '').strip())
     except ValueError: return (address or '').strip()
-    return urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path.rstrip('/') or '/', '', ''))
+    names = next((x['claim'] for x in SITES.values() if 'claim' in x and u.netloc.lower() in x['hosts']), None)
+    kept = next((q for q in u.query.split('&') if names and names.fullmatch(q)), '')
+    return urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path.rstrip('/') or '/', kept, ''))
 
 
 def fault(site, address):
@@ -53,6 +58,7 @@ def fault(site, address):
     if u.scheme != 'https': return 'the address does not start with https://'
     if u.username or u.password or port: return 'the address carries a login or a port'
     if (u.hostname or '') not in x['hosts']: return f'the address is not on {x["hosts"][0]}'
+    if 'claim' in x and not x['claim'].fullmatch(u.query): return f'the address opens a whole map on {x["hosts"][0]}, not a claim'
     if len(u.path.strip('/')) < 2: return f'the address is the front of {x["hosts"][0]}, not a claim'
     return None
 
@@ -105,6 +111,7 @@ def words(r):
     if r['site'] == 'kialo':
         m = re.search(r'(\d+)(\.\d+)?$', last)
         if m: return ('claim ' if m.group(2) else 'debate ') + m.group(0)
+    if r['site'] == 'debatemap': return 'claim ' + urlsplit(r['address']).query.rsplit('/', 1)[-1].rsplit('=', 1)[-1]
     return last[:40] or SITES[r['site']]['name']
 
 

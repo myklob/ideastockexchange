@@ -11,6 +11,7 @@ from test_views import corpus
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLAIM, THESIS = 'https://www.kialo.com/trees-cool-the-streets-15551.2', 'https://www.kialo.com/cities-should-plant-more-trees-15551'
+MAPPED = 'https://debatemap.app/debates/what-shape-is-the-earth-demo.1xSIqiEQR7u4Xn88Q9_t_g?s=0v-/iEX/57w/RQre92wNQ3mDdq3E7hUD7Q'
 SCORERS = ('score_reference', 'evidence', 'confidence', 'tally', 'sensitivity', 'reasonrank', 'similarity', 'integrity', 'conformance',
            'views', 'predictions', 'ise_tables', 'outcome', 'score_rules', 'engagement', 'market', 'marks', 'wars', 'exchanges', 'aif')
 
@@ -28,7 +29,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
 
     def test_a_claim_on_the_sites_own_hosts_is_taken(self):
         for site, address in (('kialo', CLAIM), ('kialo', 'https://kialo.com/a-debate-1234'), ('howdju', 'https://www.howdju.com/p/1234'),
-                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', 'https://debatemap.app/debates/a-map.abc'),
+                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', MAPPED),
                               ('lokitalk', 'https://lokitalk.com/p/123')):
             self.assertIsNone(EL.fault(site, address), address)
 
@@ -37,12 +38,19 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
                               ('kialo', 'https://evil.example/www.kialo.com/a-1'), ('kialo', 'https://user:pw@www.kialo.com/a-debate-1234'),
                               ('kialo', 'https://www.kialo.com:8443/a-debate-1234'), ('kialo', 'https://www.kialo.com/'), ('kialo', ''),
                               ('kialo', 'https://www.kialo.com/a"onmouseover="x'), ('kialo', 'javascript:alert(1)'),
-                              ('kialo', 'https://www.kialo.com/a debate'), ('howdju', CLAIM), ('nowhere', CLAIM)):
+                              ('kialo', 'https://www.kialo.com/a debate'), ('howdju', CLAIM), ('nowhere', CLAIM),
+                              ('debatemap', 'https://debatemap.app/debates/a-map.abc'), ('debatemap', 'https://debatemap.app/debates/a-map.abc?s=abc'),
+                              ('debatemap', MAPPED + '&extra=x')):
             self.assertIsNotNone(EL.fault(site, address), f'{site}: {address}')
 
     def test_what_follows_the_path_is_dropped(self):
         self.assertEqual(EL.clean(CLAIM + '?path=15551.0~15551.2&active=x#frag'), CLAIM)
         self.assertEqual(EL.clean('HTTPS://WWW.Kialo.com/a-debate-1234/'), 'https://www.kialo.com/a-debate-1234')
+
+    def test_the_part_that_names_the_claim_on_debate_map_is_kept_and_nothing_else_is(self):
+        self.assertEqual(EL.clean(MAPPED + '&timeline=x#frag'), MAPPED)
+        self.assertEqual(EL.clean(MAPPED.replace('?', '?analytics=1&')), MAPPED)
+        self.assertEqual(EL.clean(CLAIM + '?' + MAPPED.split('?')[1]), CLAIM, 'no other site names a claim that way')
 
     def test_every_site_listed_is_https_on_its_own_host(self):
         self.assertGreater(len(EL.SITES), 1)
@@ -55,6 +63,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
         row = lambda site, address: {'site': site, 'address': address}
         self.assertEqual(EL.words(row('kialo', CLAIM)), 'claim 15551.2')
         self.assertEqual(EL.words(row('kialo', THESIS)), 'debate 15551')
+        self.assertEqual(EL.words(row('debatemap', MAPPED)), 'claim RQre92wNQ3mDdq3E7hUD7Q')
         self.assertEqual(EL.words(row('wikidata', 'https://www.wikidata.org/wiki/Q42')), 'Q42')
         self.assertLessEqual(len(EL.words(row('howdju', 'https://www.howdju.com/p/' + 'x' * 90))), 40)
 

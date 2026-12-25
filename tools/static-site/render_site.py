@@ -1299,6 +1299,7 @@ def render_belief(c, pid):
             order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
         for d, r in ((specs_rows[i], side_rows[i]) for i in order):
             dl = f'<div class="src">By when, and how it is checked: {esc(d["deadline"])}</div>' if d.get('deadline') else ''
+            dl += stake_line(c, H.pid, d, '')
             if is_page(d.get('id')): dl += market_line(c, d['id'])   # a market on Kalshi or Polymarket that asks it
             vl = row_votes(c, d['id'], d, H.pid, noun='prediction') if is_page(d.get('id')) else ''
             if counting:
@@ -2983,7 +2984,7 @@ def take_part(up, page_kind='page', key=None):
     return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Each Add link opens a short form that becomes a GitHub '
             f'issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            + (outline_link(key, up) if key else ''))
+            + (outline_link(key, up, page_kind == 'belief') if key else ''))
 
 
 OUTLINE_LINK = 'This page as a Reason Outline'
@@ -2995,10 +2996,13 @@ def outline_form_url(key=None):
     return NEW_ISSUE + '?' + urlencode({'template': 'outline.yml', 'labels': 'outline', 'title': 'Reason Outline: ' + (key or '')})
 
 
-def outline_link(key, up):
-    """The page printed as a Reason Outline (p/<key>.txt or t/<key>.txt beside it), and how to send it back."""
+def outline_link(key, up, belief=False):
+    """The page printed as a Reason Outline (p/<key>.txt or t/<key>.txt beside it), and how to send it back. A belief's
+    names its topic file for Ameliorate too, whose way back is on the same guide page."""
     return (f'<p class="fine outline-link"><a href="{esc(key)}.txt">{OUTLINE_LINK}</a>: copy it, add your own lines and post it back with the '
-            f'{github_link([("template", "outline.yml")], "outline form")} (<a href="{up}outline.html">how to write one</a>).</p>')
+            f'{github_link([("template", "outline.yml")], "outline form")} (<a href="{up}outline.html">how to write one</a>).'
+            + (f' <a href="{up}ameliorate/{esc(key)}.json" download>This belief as a topic file for Ameliorate</a>'
+               f' (<a href="{up}outline.html#ameliorate">how to bring one back</a>).' if belief else '') + '</p>')
 
 
 def contribute_script(up, page=None, parts=()):
@@ -5536,6 +5540,30 @@ def market_line(c, pid):
     """The same, as one line under a prediction where it is listed."""
     return ''.join(f'<div class="src">On {esc(name)}: {links}</div>' for name, links in market_names(c, pid))
 
+HOLDS = {'agree': 'for supporters', 'disagree': 'for opponents'}
+
+def at_stake(c, belief, d):
+    """The interests a prediction bears on, as [(interest, side)]: those listed on the importance page of its row d. The
+    side is the side of this belief whose interests list it, None where both do or neither does. Two people who cannot
+    agree on whether a forecast will hold can still agree on what to protect in case it does not."""
+    imp = d.get('imp')
+    if not is_page(imp) or imp not in c.specs: return []
+    sp, out = c.specs.get(belief) or {}, []
+    mine = {s: {x.get('id') for x in sp.get(k, [])} for s, k in (('agree', 'int_sup'), ('disagree', 'int_opp'))}
+    for x in c.specs[imp].get('interests', []):
+        if not is_page(x.get('id')) or any(x['id'] == pid for pid, _ in out): continue
+        on = [s for s in HOLDS if x['id'] in mine[s]]
+        out.append((x['id'], on[0] if len(on) == 1 else None))
+    return sorted(out, key=lambda i: list(HOLDS).index(i[1]) if i[1] else len(HOLDS))
+
+def stake_line(c, belief, d, base):
+    """The same, as one line under a prediction where it is listed; nothing where its importance page names none."""
+    said, last = [], None
+    for pid, side in at_stake(c, belief, d):
+        a = f'<a href="{base}{c.href(pid)}">{esc(strip_period(c.standalone(pid)))}</a>'
+        said.append(a if side is None or side == last else f'{HOLDS[side]}, {a}'); last = side
+    return f'<div class="src">{"Interests" if len(said) > 1 else "Interest"} at stake: {"; ".join(said)}</div>' if said else ''
+
 def market_question(H, c, pid):
     """A dated prediction worded as Kalshi and Polymarket ask for a suggested market: the cells its own row holds, as
     text to copy, and the way each exchange takes a suggestion. An exchange that already has a market linked to the
@@ -5977,7 +6005,7 @@ def render_bets(c, title):
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = r['deadline'] if settled else PRED.said_once(r['deadline'], r['due'])
             under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
-                     f'{esc(words) if r["deadline"] else ""}</div>')
+                     f'{esc(words) if r["deadline"] else ""}</div>' + stake_line(c, r['belief'], r['row'], 'p/'))
             if settled:
                 paid = ''
                 if p['total']:
@@ -6156,7 +6184,7 @@ def render_predictions(c, title):
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             words = PRED.said_once(r['deadline'], r['due']) if 'Due' in cols else r['deadline']
             under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a>; {follows}. '
-                     f'{esc(words) if r["deadline"] else ""}</div>')
+                     f'{esc(words) if r["deadline"] else ""}</div>' + stake_line(c, r['belief'], r['row'], 'p/'))
             st = OUTCOME.settled(c, r['page'])
             if st:
                 how = ' (<a href="method.html#outcome">how a record is weighed</a>)'
@@ -7511,6 +7539,7 @@ def entries_json(c, pid):
             if section == 'evidence': e['strength'] = round(TALLY.finding_strength(c.specs.get(d.get('id'))), 6)
             e.update(total_score=round(float(r['weight']), 6) + 0.0, counted=bool(r['counted']),
                      linkage_page=key(d.get('link')), importance_page=key(d.get('imp')), uniqueness_page=key(d.get('uniq')))
+            if section == 'predictions': e['interests_at_stake'] = [{'page': key(i), 'side': {'agree': 'for', 'disagree': 'against'}.get(on)} for i, on in at_stake(c, pid, d)]
             out.append(e)
     return out
 
@@ -8590,7 +8619,8 @@ def render_outline(c, title):
     o.append('<p class="kind">Idea Stock Exchange</p><h1>Reason Outline</h1>')
     o.append(f'<p class="lede">{OUTLINE_PARAGRAPH.format(form=esc(outline_form_url()))}</p>')
     parts = (('example', 'An example'), ('marks', 'Marks and labels'), ('details', 'Details'), ('naming', 'Naming a claim already here'),
-             ('post', 'Posting one'), ('reply', 'The reply'), ('argdown', 'Argdown'), ('ai', 'Asking an AI to write one'), ('programs', 'For programs'))
+             ('post', 'Posting one'), ('reply', 'The reply'), ('argdown', 'Argdown'), ('ameliorate', 'Ameliorate'), ('ai', 'Asking an AI to write one'),
+             ('programs', 'For programs'))
     o.append('<p>' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for a, t in parts) + '</p>')
     there = f'<a href="p/{c.href(c.tabs[OUTLINE_EXAMPLE_PAGE])}">a page already on the site</a>' if OUTLINE_EXAMPLE_PAGE in c.tabs else 'a page already on the site'
     o.append(f'<section id="example"><h2><span>An example</span></h2><p>Three lines added to {there}: two under one of its reasons, '
@@ -8675,6 +8705,22 @@ def render_outline(c, title):
              'printed, because here it argues the row&apos;s linkage page, which a printout writes as a Linkage: list. Argdown&apos;s braces, '
              '#tags, block comments and argument names are only words here. And where Argdown merges every <code>[same title]</code> into one '
              'statement with several wordings, here a different wording under a key on the site is a correction request.</li></ul></section>')
+    o.append('<section id="ameliorate"><h2><span>Ameliorate</span></h2><p>A decision worked out in <a href="https://ameliorate.app/">Ameliorate</a> '
+             'can come in as an outline. There, open More and download the topic, then choose the file here. It is read in your browser and '
+             'sent nowhere; you word the lines and post them yourself.</p>'
+             '<noscript><p>Reading the file needs scripts turned on.</p></noscript>'
+             '<div id="bring" class="bring" hidden><p><label>The downloaded topic <input type="file" accept=".json,application/json"></label></p>'
+             '<p role="status"></p>'
+             '<div class="after" hidden><textarea class="share" rows="6" spellcheck="true" aria-label="The topic as a Reason Outline, to edit and copy"></textarea>'
+             f'<p><button type="button">Copy the outline</button> {github_link([("template", "outline.yml")], "Open the outline form")}</p></div></div>'
+             '<ul class="links"><li>A solution becomes a belief. A benefit it causes becomes a benefit and a detriment a cost; an obstacle '
+             'stays an obstacle and a mitigation becomes a compromise.</li>'
+             '<li>What supports or critiques a box becomes a reason to agree or disagree with that box&apos;s claim. What supports or critiques the '
+             'line to a box goes under Linkage:.</li>'
+             '<li>A fact there has no side, so it waits behind two slashes until you give it one. Anything a belief page has no place '
+             'for is named at the foot the same way, and is not filed.</li>'
+             '<li>Every belief here is also a topic file, linked at the foot of its page. Add to it in Ameliorate and bring it back: only what was '
+             'added comes in, each line on the page it was added to.</li></ul></section>')
     o.append('<section id="ai"><h2><span>Asking an AI to write one</span></h2><p>Any AI assistant can write an outline. Paste this '
              'to it with the address of the page you want it to add to, read what it returns, and paste the outline into the outline form. You '
              'are the one posting it, so check each line first.</p>')
@@ -8689,7 +8735,7 @@ def render_outline(c, title):
              'with a table&apos;s name from the two tables (<code>In evidence agree:</code>). Every page is printed as an outline at '
              '<code>p/&lt;key&gt;.txt</code>, and every topic at <code>t/&lt;key&gt;.txt</code>; a printout read back matches every one of '
              'its lines to the row it was printed from, so it adds nothing.</p></section>')
-    o.append(stamp(c) + FOOT)
+    o.append(stamp(c) + '<script src="bring.js" defer></script>' + FOOT)
     return ''.join(o)
 
 
@@ -8975,8 +9021,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         with open(os.path.join(outdir, rel), 'w', encoding='utf-8') as fh: json.dump(data, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, 'data', 'accounts.json'), 'w', encoding='utf-8') as fh:
         json.dump(MARKET.as_json(book_of(c), c.prov.get('rev'), c.prov.get('date')), fh, indent=1, ensure_ascii=False)
-    js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contribute.js')
-    if os.path.exists(js): shutil.copy(js, os.path.join(outdir, 'contribute.js'))
+    for js in ('contribute.js', 'bring.js'):
+        js = os.path.join(os.path.dirname(os.path.abspath(__file__)), js)
+        if os.path.exists(js): shutil.copy(js, outdir)
     # the two tables plus constants, in every export shape: JSON, XML, SQL schema and SQL data
     export_db(c.specs, CONST, os.path.join(outdir, 'data'), stem='ise', const_meanings=CONST_MEANING, beliefs=c.beliefs,
               topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows,
