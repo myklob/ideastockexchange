@@ -541,7 +541,7 @@
   }
 
   function drawLeads() {
-    var rows = leads(data, doc), box = $('leads');
+    var rows = leads(data, doc).sort(function (a, b) { return b.linkage - a.linkage; }), box = $('leads');
     $('leads-part').hidden = !rows.length;
     if (!rows.length) return;
     fill(box, rows.map(function (c) {
