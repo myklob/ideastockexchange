@@ -608,6 +608,30 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         for v in (f'{W.BASE:,}', str(W.PER_POINT), 'never below ' + str(W.FLOOR)): self.assertIn(v, h)
         self.assertIn('href="method.html#wars"', h); self.assertIn('href="wars.html"', h)
         self.assertNotIn('href="wars.html"', self.page(self.out_n, 'api.html'))
+
+    def test_the_sample_for_a_character_with_several_abilities_runs_on_the_files_the_build_wrote(self):
+        """The owner's goal is a character whose strength, speed and recovery each follow a belief of its own. The page's
+        Python is run as it stands, its addresses answered from the build, and has to give what wars.strength gives."""
+        import html as H, io, urllib.request
+        from unittest import mock
+        h = self.page(self.out_w, 'api.html')
+        sec = re.search(r'<section\b[^>]*id="character".*?</section>', h, re.S).group(0)
+        samples = [H.unescape(x) for x in re.findall(r'<pre class="brief"><code>(.*?)</code></pre>', sec, re.S)]
+        self.assertEqual(len(samples), 2)
+        listed = self.data(self.out_w, 'beliefs.json')['beliefs']
+        key, score = listed[0]['key'], listed[0]['score']
+        py = samples[1].replace("('KEY1', 'for', 0.00)", repr((key, 'for', round(score - 1.23, 2)))).replace("('KEY2', 'against', 0.00)", repr((key, 'against', round(score - 1.23, 2))))
+        self.assertEqual(py.count(f'({key!r}, '), 2, 'the sample no longer holds the places a key goes')
+        asked = []
+        def answer(url):
+            self.assertTrue(url.startswith(self.RS.PUBLIC), url); asked.append(url)
+            with open(os.path.join(self.out_w, url[len(self.RS.PUBLIC):]), 'rb') as fh: return io.BytesIO(fh.read())
+        got = {}
+        with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(py, 'the sample on api.html', 'exec'), got)
+        want = W.strength(round(score - 1.23, 2), score)
+        self.assertEqual(got['character'], {'strength': want['for'], 'speed': want['against'], 'recovery': None}, 'KEY3 is no belief, so recovery is None')
+        self.assertEqual((want['for'], want['against']), (W.BASE + 123, W.BASE - 123))
+        self.assertEqual(len(asked), 2)
         self.assertIn('href="api.html"', self.page(self.out_w, 'about.html')); self.assertIn('href="api.html"', self.page(self.out_w, 'method.html'))
         self.assertEqual(self.data(self.out_w, 'index.json')['strength_rule'], W.rule_json())
         self.assertEqual(self.data(self.out_w, 'wars.json')['strength_rule'], W.rule_json())
