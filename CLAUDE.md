@@ -641,11 +641,8 @@ included, so once a page is named `privacy.html` promises only what the build ho
 (`ad_notes()`) and carries what Google's publisher policy says a privacy page must disclose; the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
 an id is set, but an ad network reads that file at the top of a web address, and the pages are published one folder down,
 so the publish workflow also runs `python3 ads.py top _site`, which writes `ads.txt` at the top of the published folder
-and adds Google's owner tag to the page that stands there. This site is still a folder of `myklob.github.io`, and AdSense
-takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
-`myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
-disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+and adds Google's owner tag to the page that stands there. AdSense takes no address with a folder in it, which this site
+has until it moves to `ideastockexchange.org` (see The site's address). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -653,7 +650,28 @@ imports and calls, not by searching for one spelling of an import (a search for 
 and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
-publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
+publisher id is public by design. The owner chose AdSense on 2026-12-25; its line in `tasks.csv` says what is done and what waits on him.
+
+### The site's address (`address.py`)
+
+The site is moving from `myklob.github.io/ideastockexchange/beliefs/` to `ideastockexchange.org/beliefs/` (the owner,
+2026-12-25, asked whether the debate site can take that name with the WordPress.com blog moving to
+`blog.ideastockexchange.org`: "Use my .org address"). The first line of `tasks.csv` has the owner's steps in the one order
+in which neither site goes dark, and what a session does once the new address opens the site.
+
+- **The address is written in `address.py` and nowhere else in the code** (`address.SITE`; `test_address.py` reads every
+  module for it). The files that cannot import it, README, templates, wiki pages, issue forms, the Android app and one
+  TypeScript module, are `address.PLACES`, and a test fails while any of them names an address the site is not at. **Do not
+  change `SITE` before `ideastockexchange.org` opens this site**: until then it is the blog, and every link would be dead.
+  The change is one line and three commands, listed at the top of the file.
+- Both addresses are read as this site's wherever a person pastes one (`address.AT`, used by intake and the outline reader),
+  before the move and after it. The vocabulary's term names keep the first address for good, because a name that moved
+  would be a different name to a program that stored it.
+- **What stands above `beliefs/` is written by `address.py top`** in the publish: the home page itself, one folder up, so
+  the bare address opens the site; `404.html`; and a page at each address the blog had, which sends its reader to the
+  same page on the blog's new address, because once the name points at GitHub nothing else can. A page written by hand
+  used to stand at the bare address, with invented scores and counts long out of date; it is in `_archive/front-page/`.
+  Never put a second front page there: nothing would keep it true.
 
 ### The views (`views.py`, `market.py`)
 

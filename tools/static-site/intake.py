@@ -79,6 +79,7 @@ import argparse, csv, datetime, json, math, os, re, shutil, subprocess, sys, tem
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import address as ADDRESS
 import ise_tables as IT
 from integrity import cycles_in_tables
 from similarity import FLAG, MERGE, words, grams, idf, wjaccard, opposite, reverses, substitutes
@@ -89,7 +90,7 @@ CONTENT = os.path.join(HERE, 'content')
 WORKBOOK = os.path.join(HERE, 'ISE_Data_Entry.xlsx')
 # `on` is last so a votes.csv written before it existed is still the same table with one column fewer
 VOTE_COLS = ['key', 'login', 'vote', 'issue', 'date', 'on']
-SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
+SITE = ADDRESS.SITE
 REPO = 'https://github.com/myklob/ideastockexchange'
 DEFAULT_BRANCH = 'master'
 BOT = ('github-actions[bot]', '41898282+github-actions[bot]@users.noreply.github.com')
@@ -1253,10 +1254,10 @@ def process_market(sub, tables, git, content):
 
 
 def key_typed(v):
-    """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
-    part after #. Anything else is handed back as typed, and is then no page."""
+    """A page's key from what was typed for it: the key itself, or the page's address on the site (either
+    of the site's addresses, address.py), with or without a part after #. Anything else is handed back as typed, and is then no page."""
     v = (v or '').strip()
-    m = re.fullmatch(re.escape(SITE) + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
+    m = re.fullmatch(ADDRESS.AT + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
     return m.group(1) if m else v
 
 

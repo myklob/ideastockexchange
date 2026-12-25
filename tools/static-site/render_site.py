@@ -36,6 +36,7 @@ import views as VW
 import market as MARKET
 import exchanges as EXCH
 import wars as WARS, site_api as API
+import address as ADDRESS
 import ads as ADS
 import builders as BUILDERS
 import aif as AIF
@@ -1566,7 +1567,7 @@ def render_belief(c, pid):
     o.append(FOOT)
     return ''.join(o)
 
-PUBLIC = 'https://myklob.github.io/ideastockexchange/beliefs/'
+PUBLIC = ADDRESS.SITE
 
 def share_text(c, pid):
     """A belief page as plain text a reader can paste into a reply anywhere: the claim, its Score, the two strongest
@@ -7281,7 +7282,7 @@ table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-num
  .tiles{grid-template-columns:repeat(4,1fr)}
  details{display:block}details>summary{list-style:none}
  a{color:#000;border-bottom:none;text-decoration:underline}
- main::after{content:"Idea Stock Exchange \00b7  myklob.github.io/ideastockexchange/beliefs/";display:block;margin-top:14pt;padding-top:6pt;border-top:.5pt solid #999;font-size:8.5pt;color:#333}
+ main::after{content:"Idea Stock Exchange \00b7  @SITE@";display:block;margin-top:14pt;padding-top:6pt;border-top:.5pt solid #999;font-size:8.5pt;color:#333}
 }
 '''
 
@@ -8235,7 +8236,7 @@ OUTLINE_PARAGRAPH = (
     'is ever deleted.')
 OUTLINE_EXAMPLE_PAGE = 'barring-members-congress-president'
 OUTLINE_EXAMPLE = (
-    'Page: https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html\n'
+    f'Page: {PUBLIC}p/{OUTLINE_EXAMPLE_PAGE}.html\n'
     '  + [members-regularly-trade-industries]\n'
     '    - Matters less: Most trades are small next to members\' total wealth.\n'
     '    Does not follow: Holding a stock in an industry is not the same as voting to help it.\n'
@@ -8367,23 +8368,23 @@ OUTLINE_DETAILS = [
 ]
 OUTLINE_MAINTAINER = ('Evidence type', 'Replication count', 'Replication agreement', 'Strength', 'Positivity', 'Load-bearing')
 OUTLINE_BRIEF = (
-    'You are writing a Reason Outline for the Idea Stock Exchange (https://myklob.github.io/ideastockexchange/beliefs/). The site reads it '
+    'You are writing a Reason Outline for the Idea Stock Exchange (@SITE@). The site reads it '
     'into its two tables and replies with the post printed back. The language is explained at '
-    'https://myklob.github.io/ideastockexchange/beliefs/outline.html.\n'
+    '@SITE@outline.html.\n'
     'The page to add to: [paste its address here]. Read it as an outline at the same address with .txt in place of .html. Add up to five '
     'lines it does not already have, the strongest ones on whichever side is thinner, and argue each side as its best advocate would.\n'
     '1 Start with frontmatter: \'===\', \'reasons: 1\', \'mode: strict\', \'===\'. Strict mode never guesses, so any mistake comes back as a '
     'stop with its line number.\n'
     '2 Write one block per page. Start it at the left edge with \'Page: [key]: <the page\'s exact words>\' for a page on the site, or '
     '\'Belief: <one sentence>\' for a new belief. Every page\'s key and exact words are in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/pages_index.json, and every topic\'s key and name in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/ise.json. Never retype a claim the site has: name it by [key].\n'
+    '@SITE@data/pages_index.json, and every topic\'s key and name in '
+    '@SITE@data/ise.json. Never retype a claim the site has: name it by [key].\n'
     '3 Every claim is one complete, atomic sentence that could headline its own page. Never write a topic fragment (\'long-term cost\'). '
     'Never join two claims with \'and\'; post them as two lines.\n'
     '4 Indent two spaces per step. One physical line per entry. Never wrap a line, and never use tabs, dots or bullets.\n'
     '5 Start each reason with + or -. Add a label only when the line is not a plain reason, using the labels in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/outline-spec.json or the ids in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/vocab.json (\'- Small sample:\', \'+ Statistics:\', \'- link.does-not-follow:\'). '
+    '@SITE@data/outline-spec.json or the ids in '
+    '@SITE@data/vocab.json (\'- Small sample:\', \'+ Statistics:\', \'- link.does-not-follow:\'). '
     'A label only files the line; it never changes a score.\n'
     '6 To argue a row\'s factors, put a heading under the row: \'Linkage:\' (how strongly does it bear?), \'Importance:\' (how much does it matter? list '
     'the interests with \'At stake: [interest-key]\'), \'Uniqueness vs [other-row-key]:\' (is it a repeat?). Then add + and - lines under the '
@@ -8398,7 +8399,7 @@ OUTLINE_BRIEF = (
     'word and a colon, a bracket, a sign or a dot.\n'
     '11 Nothing you leave out is deleted, so send only what you add. To change words already on the site, write \'Correction:\' with the source.\n'
     '12 Return only the outline, in one block, so it can be pasted into the outline form as it is. When the site\'s reply is pasted back to '
-    'you, fix every stop it lists and write the whole outline again.')
+    'you, fix every stop it lists and write the whole outline again.').replace('@SITE@', PUBLIC)
 
 
 def outline_files_on(names):
@@ -8731,7 +8732,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     for tkey in c.topics: _write(os.path.join(outdir, 't', tkey + '.txt'), OP.print_page(tables, tkey, 1, 'words', now))
     with open(os.path.join(outdir, 'method.html'), 'w') as fh:
         fh.write(blurbs_below(ths(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, help_line()))))
-    _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS)
+    _write(os.path.join(outdir, 'ise.css'), CSS.replace('@SITE@', PUBLIC.split('://', 1)[1]) + ADS.CSS)
     _write(os.path.join(outdir, '.nojekyll'), '')
     # taking part: the duplicate check on the page reads every claim in the FULL tables, drafts included,
     # and the script that runs it is copied beside the pages

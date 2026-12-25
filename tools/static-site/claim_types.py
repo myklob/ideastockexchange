@@ -32,10 +32,10 @@ wording that reads as two kinds at once is usually two claims, which Rule 3 alre
 """
 import html, io, os, re, sys
 from collections import namedtuple
+from address import SITE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'templates')
-SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
 SOURCE = 'https://github.com/myklob/ideastockexchange/blob/master/templates/'
 # The date the templates' wording was last revised. Change it with the wording, never on a routine regeneration, so a
 # --check stays quiet until the text itself changes.

@@ -122,7 +122,7 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
             self.assertEqual(lines[:7], ['===', 'reasons: 1', f'from: {key}', 'printed: 2026-10-31T09:00Z', 'depth: 1', 'cells: all', '==='])
             self.assertTrue(lines[7].startswith(f'Page: [{key}]: '))
             topic = key in self.topics
-            self.assertEqual(lines[8], f'// https://myklob.github.io/ideastockexchange/beliefs/{"t" if topic else "p"}/{key}.html')
+            self.assertEqual(lines[8], f'// {OP.K.SITE}{"t" if topic else "p"}/{key}.html')
         factor = next(p['key'] for p in self.t.pages if p['kind'] == 'linkage')
         self.assertEqual(self.out[factor].split('\n')[7], f'Page: [{factor}]')
 
@@ -405,7 +405,7 @@ class TestCraftedRows(unittest.TestCase):
 
     def test_a_topic_prints_its_cells_and_its_cells_labels(self):
         t = self.topic
-        self.assertEqual(t[7:9], ['Page: [t]: City trees', '// https://myklob.github.io/ideastockexchange/beliefs/t/t.html'])
+        self.assertEqual(t[7:9], ['Page: [t]: City trees', f'// {OP.K.SITE}t/t.html'])
         self.assertEqual(t[9:12], ['  Parent: [cities]', '  What it covers: Where trees go in a city.', '  Positive means: favors more trees'])
         self.assertIn('  Position (+50): Plant more trees.', t)
         self.assertIn('    Main argument: Shade helps.', t)
@@ -425,7 +425,7 @@ class TestCraftedRows(unittest.TestCase):
             with self.subTest(kind):
                 t = SimpleNamespace(pages=[dict(key='f', kind=kind, x=x, y=y)], edges=[], topics=[], by_key={'f': dict(key='f', kind=kind, x=x, y=y)})
                 lines = OP.print_page(t, 'f', 1, 'words', 'now').split('\n')
-                self.assertEqual(lines[8:10], ['// https://myklob.github.io/ideastockexchange/beliefs/p/f.html', want])
+                self.assertEqual(lines[8:10], [f'// {OP.K.SITE}p/f.html', want])
         self.assertNotIn('// whether', '\n'.join(self.lines))
 
     def test_a_printout_with_no_time_to_stamp_has_no_printed_line(self):

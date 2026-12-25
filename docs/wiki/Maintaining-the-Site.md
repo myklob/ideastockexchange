@@ -75,7 +75,7 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 
 ## What CI runs before anything is published
 
-**`pages.yml`, "Publish site"** runs on every push to `master` that touches `tools/static-site/`, `templates/`, the two template tools, the root `index.html` or the workflow itself, and by hand (`pages.yml:3-13`). Its steps, in order:
+**`pages.yml`, "Publish site"** runs on every push to `master` that touches `tools/static-site/`, `templates/`, the three tools beside it or the workflow itself, and by hand (`pages.yml:3-13`). Its steps, in order:
 
 | Step | Command | Line |
 |---|---|---|
@@ -86,9 +86,11 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 | The page templates are current | `tools/check_templates.py` | `pages.yml:67-70` |
 | The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:71-72` |
 | The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:73-76` |
-| Render, refuse any broken internal link, copy the root `index.html` | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:77-82` |
-| Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:83-86` |
-| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:91-101` |
+| Render, refuse any broken internal link | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:77-82` |
+| Write the top of the address: the home page, the page for a missing address, the blog's old addresses | `address.py top _site` | `pages.yml:83-86` |
+| Put `ads.txt` and Google's owner tag there, once a publisher id is filed | `ads.py top _site` | `pages.yml:87-91` |
+| Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:92-95` |
+| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:100-110` |
 
 **`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check (`check.yml:35-50`).
 

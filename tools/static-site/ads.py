@@ -303,8 +303,8 @@ def ads_txt(cfg):
 
 def top(folder, cfg):
     """What the top of the site's address needs when the pages are published in a folder beneath it: ads.txt, which
-    a network reads only there, and Google's owner tag in the head of the page that stands there. That page is not one
-    of the built pages and carries its own styles, so it gains no script, no advertisement and no line at its foot. Nothing is
+    a network reads only there, and Google's owner tag in the head of the page that stands there. That page is the
+    built home page (address.py), which carries the tag already; a page without one gains the tag and nothing else. Nothing is
     written while no publisher id is filed. Returns the names of the files written."""
     txt = ads_txt(cfg)
     if not txt: return []

@@ -3,6 +3,19 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-25: ready to move to ideastockexchange.org (branch `claude/admiring-bardeen-o0syrg`)
+
+The owner, asked whether the debate site can take ideastockexchange.org with the blog moving to
+blog.ideastockexchange.org, answered "Use my .org address".
+
+- `address.py` says the site's address once. Seven modules had each spelled it out, one of them wrongly: the workbook
+  builder's links to the method page left out the folder and opened nothing.
+- Both addresses are read wherever a person pastes one. The bare address opens the home page and not the old hand-written
+  front page, which showed invented scores and is now in `_archive/front-page/`. The blog's 17 old addresses forward.
+- The finished move was tried on a copy of the repository: one line, three commands, and the tests that read addresses
+  passed.
+- Waits on the owner: the steps on the first line of `tasks.csv`. Then the last part there is for a session.
+
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
 
 The owner, asked which advertising to set up first, answered "Start with AdSense".
