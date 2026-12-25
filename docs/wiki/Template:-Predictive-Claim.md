@@ -4,7 +4,7 @@
 
 **Kind:** Page template  
 **Purpose:** Something will happen by a date. Fixed in advance: the test, the deadline (stated once, in the row's deadline cell), what usually happens, and what would tell the outcome apart from chance; afterwards the outcome settles it.  
-**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind on its meta line  
+**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind at its foot  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/public-trust-congress-five.html  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.

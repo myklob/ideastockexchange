@@ -744,12 +744,12 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         nobody, names anonymous, or names a page that is not a belief."""
         c, broken, out, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('b', 'anonymous', '2026-10-03', '32'), ('r1', 'mallory', '2026-10-03', '33')])
         self.assertEqual(broken, [], 'the proposer link on a belief page points at a page that was not written')
-        def meta(key):
+        def filed(key):
             with open(os.path.join(out, 'p', c.href(c.tabs[key])), encoding='utf-8') as fh: h = fh.read()
-            m = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
-            self.assertIsNotNone(m, f'{key} has no meta line'); return m.group(1)
-        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', meta('c'))
-        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', meta(key), f'{key} names no proposer the site credits')
+            m = re.search(r'<p class="filed"[^>]*>(.*?)</p>', h, re.S)
+            self.assertIsNotNone(m, f'{key} has no filing line'); return m.group(1)
+        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', filed('c'))
+        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', filed(key), f'{key} names no proposer the site credits')
 
     def test_a_row_added_by_nobody_named_is_credited_to_nobody(self):
         """A row recorded as added by anonymous came from an issue that named nobody. The maintainer did not enter

@@ -136,7 +136,7 @@ class TestOnTheSite(unittest.TestCase):
         for key in ('b', 'c', 'n', 'r'):
             h = RS.render_belief(self.c, self.c.tabs[key])
             m = re.search(r'Kind of claim: <a href="\.\./types\.html#(\w+)">[^<]+</a>, ([^·<]+)', h)
-            self.assertIsNotNone(m, f'{key}: no kind line under the heading')
+            self.assertIsNotNone(m, f'{key}: no kind line on the page')
             got[key] = (m.group(1), m.group(2).strip())
         self.assertEqual(got['b'][0], 'causal')
         self.assertEqual(got['c'], ('causal', 'typed where a belief lists it as a premise (Causal)'))

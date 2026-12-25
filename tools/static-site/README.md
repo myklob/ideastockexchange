@@ -196,7 +196,7 @@ discount and is meant to be.
                          with the questions its page answers and the kind of claim that answers each, so every chain ends
                          at something observed or an interest somebody holds; writes templates/claim-<kind>-template.html
                          and the importance and uniqueness templates (--write, --check), types.html and
-                         data/claim_types.json, and reads each claim page's kind for the line under its heading (a Type
+                         data/claim_types.json, and reads each claim page's kind for the line at its foot (a Type
                          typed on its component row, else how a row uses it, else its wording); nothing that scores reads it
     score_rules.py       which rule scores each kind of debate, for the one number every heading leads with (Score) and the
                          panel it opens: counting every reason for a belief or claim of any kind, counting a reason once it
