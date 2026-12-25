@@ -5915,6 +5915,15 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         self.assertIn('Other ways of saying: X', head('uniqueness.html'))
         for name in ('Upstream (More General)', 'Downstream (More Specific)'): self.assertIn(f'<span>{name}</span>', self._read('uniqueness.html'))
 
+    def test_another_way_of_saying_a_claim_is_posted_on_that_claims_page(self):
+        """The page for one listing is one file for every listing, so its Add links hold a stand-in for the claim's key and
+        the page's script puts the key in. The script runs where it stands, so the form it fills has to come before it."""
+        h = self._read('uniqueness.html')
+        self.assertEqual(len(add_links(h)), 3)
+        form, script = h.find('<form id="gh"'), h.find("all('#gh input[name=page],#gd input[name=page]'")
+        self.assertGreater(form, 0); self.assertGreater(script, form, 'the script runs before the form it fills is on the page')
+        self.assertRegex(h[form:script], r'<input type="hidden" name="page" value="KEY">')
+
     def test_the_sayings_of_a_claim_are_pages_and_run_both_ways(self):
         """A claim filed as broader than another lists that one as narrower, and a claim is in one group once."""
         import render_site as RS

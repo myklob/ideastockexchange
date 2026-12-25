@@ -8712,9 +8712,10 @@ def render_listing(c, what):
              + vocab_rows([group], True, names=False, anchor=False, question=False, heads=L['heads']) + '</tbody></table></section>')
     o.append(about_foot(L['notes'], [(f'{GUIDE.PAGE}#{dict(link="linkage", imp="importance", uniq="uniqueness")[what]}-page', 'The longer account'),
                                      ('method.html#formula', 'What the number multiplies')], heading=f'About {name.lower()}'))
+    # the forms the Add links are buttons of come first, because the script below puts the claim's key in them
+    o.append(contribute_script('', 'KEY', o))
     o.append('<script>' + LISTING_JS.replace('%WHAT%', json.dumps(what)).replace('%HOW%', json.dumps(SAID_HOW)).replace('%IF%', json.dumps(LINK_IF))
              .replace('%FILES%', json.dumps(LISTING_PAGE)).replace('%AT%', json.dumps(TRUTH_AT)) + '</script>')
-    o.append(contribute_script('', 'KEY', o))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
