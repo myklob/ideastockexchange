@@ -1353,7 +1353,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
                            f'This is a vote on the argument as an argument, not on whether its claim is true. {why} {NO_MOVE}')
         else:
             git.push_master([votes_path], f'Record a vote from #{n}: {login} {vote}s with {key}', apply)
-            git.comment(n, f'Counted: your vote to {vote} with {name(key)}. {why} {NO_MOVE}')
+            git.comment(n, f'Counted: your vote that {name(key)} feels {"true" if vote == "agree" else "false"} to you. {why} {NO_MOVE}')
 
     if sub['form'] == 'vote':
         key, vote, on = sub['fields']['page'], sub['fields']['vote'], sub['fields'].get('on', '')
