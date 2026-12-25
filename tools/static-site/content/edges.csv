@@ -2157,8 +2157,8 @@ public-policy-driven-data,argument,agree,voters-can-only-hold,,,,,,,,,,,,,,,,
 public-policy-driven-data,argument,disagree,label-evidence-based-regularly,,,,,,,,,,,,,,,,
 public-policy-driven-data,argument,disagree,most-major-policy-disagreements,,,,,,,,,,,,,,,,
 public-policy-driven-data,argument,disagree,data-driven-policy-systems,,,,,,,,,,,,,,,,
-public-policy-driven-data,argument,disagree,measurable-outcomes-create-own,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Goodhart%27s_law | checked: 2026-11-14
-public-policy-driven-data,argument,disagree,expert-consensus-has-been,,,,,,,,,,,,,,,,
+public-policy-driven-data,argument,disagree,measurable-outcomes-create-own,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Goodhart%27s_law
+public-policy-driven-data,argument,disagree,expert-consensus-has-been,,,argu-expert-consensus-has-public-policy,,,,,,,,,,,,,
 public-policy-driven-data,evidence,agree,uk-s-national-institute,,NICE,,,,,,,,,,,,,,
 public-policy-driven-data,evidence,agree,education-programs-rated-strong,,What Works Clearinghouse,,,,,,,,,,,,,,
 public-policy-driven-data,evidence,agree,police-departments-use-data,,RAND policing research,,,,,,,,,,,,,,
@@ -17259,53 +17259,47 @@ argu-audiences-understand-difference-jokes-mock,argument,disagree,treating-jokes
 contested-public-question-argued-better,interest,agree,readers-want-best-case-against,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,interest,disagree,people-who-argue-online-want,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,discussion-forums-built-threads-where,,,,,,,,,,,,,,,,
-contested-public-question-argued-better,argument,agree,same-bad-argument-remade-thousands,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,argument-kept-one-organized-place,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,insights-posted-comment-threads-vanish,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,thread-replies-keeps-no-record,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,reader-who-reads-only-one,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,weak-arguments-cannot-hide-when,,,,,,,,,,,,,,,,
-contested-public-question-argued-better,argument,agree,platforms-people-use-debate-ideas,,,,,,,,,,,,,,,,
+contested-public-question-argued-better,argument,agree,platforms-people-use-debate-ideas,,,argu-platforms-people-use-contested-public,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,agree,list-reasons-no-scores-archive,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,disagree,most-people-do-want-see,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,disagree,few-people-have-time-list,,,,,,,,,,,,,,,,
-contested-public-question-argued-better,argument,disagree,readers-avoid-pages-put-dissent,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,disagree,score-shown-two-decimal-places,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,disagree,page-holds-every-reason-against,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,argument,disagree,whoever-words-question-top-shared,,,,,,,,,,,,,,,,
 contested-public-question-argued-better,criterion,,share-readers-who-can-state,,,,,,,,,,,,,,,,"method: Ask readers before and after reading to write the strongest reason against their own position, and have people who hold the other position grade each answer. | validity: High | reliability: Medium | linkage: High | importance: High | strengthen: Readers of a scored page state the other side's best reason more often than readers of a thread on the same question. | weaken: Readers of a thread state the other side's best reason as often as readers of a scored page."
-contested-public-question-argued-better,criterion,,share-posts-debate-restate-point,,,,,,,,,,,,,,,,"method: Run the same duplicate check over a sample of a thread and over a scored page on the same question, and count the posts that restate an earlier point. | validity: Medium | reliability: High | linkage: Medium | importance: Medium | strengthen: A thread holds several times the share of restated points that a scored page on the same question holds. | weaken: Restated points are as common on a scored page as in a thread."
+contested-public-question-argued-better,criterion,,share-posts-debate-restate-point,,,,,,,,,,,,,,,,"method: Have readers who wrote none of the posts, and who are not told which format a post came from, mark the posts that restate an earlier point in a sample of the posts sent to a thread and to a scored page on the same question. | validity: Medium | reliability: High | linkage: Medium | importance: Medium | strengthen: A thread holds several times the share of restated points that a scored page on the same question holds. | weaken: Restated points are as common on a scored page as in a thread."
 contested-public-question-argued-better,prediction,agree,study-assigns-readers-random-scored,,,,,,,,,,,,,,,By 2029-12-31; a published randomized comparison of the two formats,
-contested-public-question-argued-better,prediction,disagree,fewer-than-100-accounts-have,,,,,,,,,,,,,,,By 2027-12-31; the Idea Stock Exchange's list of contributors,
 contested-public-question-argued-better,cba,agree,scored-page-reasons-reader-finds,,,,,,,,readers-want-best-case-against,,,minutes of reading saved per reader per question,,,,,
 contested-public-question-argued-better,cba,disagree,scored-page-reasons-person-who,,,,,,,,people-who-argue-online-want,,,replies lost per repeated post,,,,,
 strength-conclusion-scored-proportion-strength,interest,agree,citizens-want-know-how-well,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,interest,disagree,people-who-hold-conviction-faith,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,proportioning-belief-evidence-ideal-enlightenment,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,score-shows-which-arguments-what,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,score-built-reasons-measures-strength,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,repeating-claim-adds-nothing-evidence,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,ten-thousand-people-clicking-disagree,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,argument-judged-its-merit-who,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,citizen-who-can-see-how,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,beliefs-about-ethics-beauty-resist,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,beliefs-about-ethics-beauty-resist,,,argu-beliefs-about-ethics-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,bad-actors-can-manipulate-system,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,many-people-fear-central-system,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,some-traditions-put-wisdom-intuition,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,people-must-often-act-before,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,system-claims-reduce-disagreement-over,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,published-studies-score-rest-often,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,published-studies-score-rest-often,,,argu-published-studies-score-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,criterion,,how-closely-person-s-stated,,,,,,,,,,,,,,,,"method: Have people state a probability for each of a set of dated predictions, then compare each stated probability with the share of those predictions that came true. | validity: High | reliability: High | linkage: High | importance: High | strengthen: People who use scored pages of reasons state probabilities that match outcomes more closely than people who do not. | weaken: People who use scored pages of reasons are no better calibrated than people who do not."
-strength-conclusion-scored-proportion-strength,prediction,agree,predictions-made-pages-idea-stock,,,,,,,,,,,,,,,By 2029-12-31; the Idea Stock Exchange's record of settled predictions,
-strength-conclusion-scored-proportion-strength,prediction,disagree,predictions-made-pages-idea-stock-2,,,,,,,,,,,,,,,By 2029-12-31; the Idea Stock Exchange's record of settled predictions,
+strength-conclusion-scored-proportion-strength,prediction,agree,predictions-made-pages-idea-stock,,,,,,,,,,,,,,,"By 2029-12-31; the Idea Stock Exchange's record of settled predictions, and its tables as the public source history holds them for January 1, 2027",
+strength-conclusion-scored-proportion-strength,prediction,disagree,predictions-made-pages-idea-stock-2,,,,,,,,,,,,,,,"By 2029-12-31; the Idea Stock Exchange's record of settled predictions, and its tables as the public source history holds them for January 1, 2027",
 strength-conclusion-scored-proportion-strength,cba,agree,if-conclusions-were-scored-proportion,,,,,,,,citizens-want-know-how-well,,,years between a policy failing its measure and its repeal or repair,,,,,
-strength-conclusion-scored-proportion-strength,cba,disagree,if-conclusions-were-scored-proportion-2,,,,,,,,people-who-hold-conviction-faith,,,years a correct idea waits for evidence,,,,,
+strength-conclusion-scored-proportion-strength,cba,disagree,if-conclusions-were-scored-proportion-2,,,,,,,,people-new-idea-has-been,,,years a correct idea waits for evidence,,,,,
 forum-scores-arguments-list-its,interest,agree,first-time-visitors-forum-want,,,,,,,,,,,,,,,,
 forum-scores-arguments-list-its,interest,disagree,people-who-hold-view-low,,,,,,,,,,,,,,,,
 forum-scores-arguments-list-its,argument,agree,first-time-visitor-who-meets,,,,,,,,,,,,,,,,
-forum-scores-arguments-list-its,argument,agree,weak-argument-listed-under-heading,,,,,,,,,,,,,,,,
+forum-scores-arguments-list-its,argument,agree,weak-argument-listed-under-heading,,,argu-weak-argument-listed-forum-scores,,,,,,,,,,,,,
 forum-scores-arguments-list-its,argument,agree,forum-s-own-score-only,,,,,,,,,,,,,,,,
-forum-scores-arguments-list-its,argument,agree,argument-left-off-forum-s,,,,,,,,,,,,,,,,
 forum-scores-arguments-list-its,argument,agree,forum-needs-hundreds-contributors-loses,,,,,,,,,,,,,,,,
 forum-scores-arguments-list-its,argument,disagree,front-page-leaves-out-low,,,,,,,,,,,,,,,,
 forum-scores-arguments-list-its,argument,disagree,while-few-reasons-have-been,,,,,,,,,,,,,,,,
@@ -17322,19 +17316,17 @@ political-party-tie-strength-each,argument,agree,policies-measurable-outcomes-ca
 political-party-tie-strength-each,argument,agree,voters-can-only-hold,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,agree,official-who-changes-position-public,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,agree,what-works-better-guide-policy,,,,,,,,,,,,,,,,
-political-party-tie-strength-each,argument,agree,party-publishes-scored-reasons-each,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,label-evidence-based-regularly,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,most-major-policy-disagreements,,,,,,,,,,,,,,,,
-political-party-tie-strength-each,argument,disagree,expert-consensus-has-been,,,,,,,,,,,,,,,,
+political-party-tie-strength-each,argument,disagree,expert-consensus-has-been,,,argu-expert-consensus-has-political-party,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,measurable-outcomes-create-own,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,data-driven-policy-systems,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,evidence-based-frameworks-can-entrench,,,,,,,,,,,,,,,,
-political-party-tie-strength-each,argument,disagree,idea-stock-exchange-has-interest,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,argument,disagree,party-must-take-positions-new,,,,,,,,,,,,,,,,
 political-party-tie-strength-each,criterion,,share-party-s-platform-positions,,,,,,,,,,,,,,,,"method: Read each plank of the platform and count the planks that name a number, a source for the number and a date on which to check the number. | validity: Medium | reliability: High | linkage: High | importance: High | strengthen: Most planks of the party's platform name a measure, a source and a date. | weaken: Few planks of the party's platform name any measure."
-political-party-tie-strength-each,criterion,,how-often-party-changes-platform,,,,,,,,,,,,,,,,"method: Compare each platform with the one before, and for every position whose evidence score fell below even, record whether the position was changed. | validity: High | reliability: Medium | linkage: High | importance: High | strengthen: The party changes most positions whose evidence score fell below even. | weaken: The party keeps every position whatever happens to the evidence score."
-political-party-tie-strength-each,prediction,agree,state-party-adopts-scored-evidence,,,,,,,,,,,,,,,By 2030-12-31; the party's published platform history,
-political-party-tie-strength-each,prediction,disagree,party-publishes-scored-evidence-its,,,,,,,,,,,,,,,By 2030-12-31; the party's published platform history,
+political-party-tie-strength-each,criterion,,how-often-party-changes-platform,,,,,,,,,,,,,,,,"method: Compare each platform with the one before, and for every position whose Score fell below zero, record whether the position was changed. | validity: High | reliability: Medium | linkage: High | importance: High | strengthen: The party changes most positions whose Score fell below zero. | weaken: The party keeps every position whatever happens to the Score."
+political-party-tie-strength-each,prediction,agree,state-party-adopts-scored-evidence,,,,,,,,,,,,,,,By 2030-12-31; the party's published platform history beside the dated Score of each position,
+political-party-tie-strength-each,prediction,disagree,party-publishes-scored-evidence-its,,,,,,,,,,,,,,,By 2030-12-31; the party's published platform history beside the dated Score of each position,
 political-party-tie-strength-each,cba,agree,under-platform-tied-scored-evidence,,,,,,,,voters-want-policies-do-what,,,failed policies dropped per platform cycle,,,,,
 political-party-tie-strength-each,cba,disagree,under-platform-tied-scored-evidence-2,,,,,,,,party-activists-want-party-stays,,,members lost per changed position,,,,,
 new-political-party-promises-tie,interest,agree,voters-who-trust-neither-major,,,,,,,,,,,,,,,,
@@ -17353,51 +17345,110 @@ new-political-party-promises-tie,argument,disagree,state-ballot-access-laws-requ
 new-political-party-promises-tie,argument,disagree,new-party-s-candidate-draws,,,,,,,,,,,,,,,,
 new-political-party-promises-tie,argument,disagree,scoring-evidence-position-takes-longer,,,,,,,,,,,,,,,,
 new-political-party-promises-tie,criterion,,number-partisan-offices-held-members,,,,,,,,,,,,,,,,"method: Count the offices won under the party's own ballot line in official election results, leaving out nonpartisan offices. | validity: High | reliability: High | linkage: High | importance: High | strengthen: The party holds at least one seat in a state legislature or in Congress. | weaken: The party holds no partisan office after three election cycles."
-new-political-party-promises-tie,prediction,agree,candidate-who-ran-pledge-tie,,,,,,,,,,,,,,,By 2032-12-31; official state election results,
-new-political-party-promises-tie,prediction,disagree,no-candidate-who-ran-pledge,,,,,,,,,,,,,,,By 2032-12-31; official state and federal election results,
+new-political-party-promises-tie,prediction,agree,candidate-who-ran-pledge-tie,,,,,,,,,,,,,,,"By 2032-12-31; official state election results, and the party's published pledge to tie its positions to scored evidence",
+new-political-party-promises-tie,prediction,disagree,no-candidate-who-ran-pledge,,,,,,,,,,,,,,,"By 2032-12-31; official state and federal election results, and the party's published pledge to tie its positions to scored evidence",
 new-political-party-promises-tie,cba,agree,if-party-tied-scored-evidence,,,,,,,,voters-who-trust-neither-major,,,seats held by a party that publishes scored reasons,,,,,
 new-political-party-promises-tie,cba,disagree,if-new-party-tied-scored,,,,,,,,voters-want-vote-counts-toward,,,races decided by a margin smaller than the new party's vote,,,,,
 idea-stock-exchange-paid-advertising,interest,agree,people-who-build-idea-stock,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,interest,disagree,readers-want-read-argument-without,,,,,,,,,,,,,,,,
-idea-stock-exchange-paid-advertising,argument,agree,building-idea-stock-exchange-needs,,,,,,,,,,,,,,,,
-idea-stock-exchange-paid-advertising,argument,agree,advertising-beside-page-pays-site,,,,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,argument,agree,advertising-beside-page-pays-site,,,argu-advertising-beside-page-idea-stock,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,agree,advertisement-marked-one-kept-beside,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,agree,site-paid-many-advertisers-depends,,,,,,,,,,,,,,,,
-idea-stock-exchange-paid-advertising,argument,agree,advertising-income-grows-number-readers,,,,,,,,,,,,,,,,
-idea-stock-exchange-paid-advertising,argument,disagree,site-no-advertising-income-has,,,,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,argument,agree,advertising-income-grows-number-readers,,,argu-advertising-income-grows-idea-stock,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,argument,disagree,site-no-advertising-income-has,,,,,uniq-site-no-advertising-site-paid,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,disagree,site-paid-visit-earns-more,,,,,,,,,,,,,,,,
-idea-stock-exchange-paid-advertising,argument,disagree,maximizing-engagement-finding-truth-opposite,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,disagree,advertising-networks-track-readers-one,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,disagree,advertisement-political-cause-beside-page,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,argument,disagree,advertising-pays-site-few-readers,,,,,,,,,,,,,,,,
 idea-stock-exchange-paid-advertising,criterion,,share-idea-stock-exchange-s,,,,,,,,,,,,,,,,"method: Divide a year's advertising income by that year's hosting, domain and development costs. | validity: High | reliability: High | linkage: High | importance: High | strengthen: Advertising income covers a full year of running costs. | weaken: Advertising income covers a small part of a year's running costs."
-idea-stock-exchange-paid-advertising,criterion,,whether-any-score-ranking-idea,,,,,,,,,,,,,,,,"method: Search the published source code for any score or list that reads the advertising file, which the Idea Stock Exchange's own test does on every build. | validity: High | reliability: High | linkage: High | importance: High | strengthen: No score and no list reads the advertising file. | weaken: A score or a list reads the advertising file."
-idea-stock-exchange-paid-advertising,prediction,agree,advertising-income-covers-idea-stock,,,,,,,,,,,,,,,By 2028-12-31; the maintainer's published income and costs,
-idea-stock-exchange-paid-advertising,prediction,disagree,ranking-home-page-list-idea,,,,,,,,,,,,,,,By 2028-12-31; the public history of changes to the Idea Stock Exchange's source code,
+idea-stock-exchange-paid-advertising,criterion,,whether-any-score-ranking-idea,,,,,,,,,,,,,,,,method: Search the published source code for any score or list that reads the advertising file. | validity: Medium | reliability: High | linkage: High | importance: High | strengthen: No score and no list reads the advertising file. | weaken: A score or a list reads the advertising file.
+idea-stock-exchange-paid-advertising,prediction,agree,advertising-income-covers-idea-stock,,,,,,,,,,,,,,,"By 2028-12-31; a statement of a year's advertising income and of that year's hosting, domain and development costs, once the maintainer publishes one",
+idea-stock-exchange-paid-advertising,prediction,disagree,ranking-home-page-list-idea,,,,,,,,,,,,,,,"By 2028-12-31; the public history of changes to the Idea Stock Exchange's source code, which shows what each ranking and each home page list is ordered by",
 idea-stock-exchange-paid-advertising,cba,agree,advertising-beside-its-pages-idea,,,,,,,,people-who-build-idea-stock,,,dollars per thousand pages read,,,,,
 idea-stock-exchange-paid-advertising,cba,disagree,advertising-network-beside-its-pages,,,,,,,,readers-want-read-argument-without,,,outside services told of each visit,,,,,
 contested-public-question-argued-better,evidence,agree,first-year-class-about-135,,"Charles R. Twardy, ""Argument Maps Improve Critical Thinking,"" Teaching Philosophy 27(2), 2004",,,,,,,,,,,,,,url: https://www.reasoninglab.com/wp-content/uploads/2013/10/Twardy-Argument-Maps-Improve-CT1.pdf
-contested-public-question-argued-better,evidence,agree,blind-expert-review-run-journal,,"Jim Giles, ""Internet encyclopaedias go head to head,"" Nature 438, 2005; figures as restated in Nature's response to Encyclopaedia Britannica, March 2006",,,,,,,,,,,,,,url: https://www.nature.com/nature/britannica/eb_advert_response_final.pdf
 contested-public-question-argued-better,evidence,disagree,experiment-1-111-u-s,,"Dan M. Kahan, Ellen Peters, Erica Cantrell Dawson and Paul Slovic, ""Motivated numeracy and enlightened self-government,"" Behavioural Public Policy 1(1), 2017",,,,,,,,,,,,,,url: https://hdl.handle.net/1794/18962
 strength-conclusion-scored-proportion-strength,evidence,agree,across-52-issues-more-than,,"Thomas Wood and Ethan Porter, ""The Elusive Backfire Effect: Mass Attitudes' Steadfast Factual Adherence,"" Political Behavior 41, 2019",,,,,,,,,,,,,,url: https://link.springer.com/article/10.1007/s11109-018-9443-y
 strength-conclusion-scored-proportion-strength,evidence,disagree,experiment-1-111-u-s,,"Dan M. Kahan, Ellen Peters, Erica Cantrell Dawson and Paul Slovic, ""Motivated numeracy and enlightened self-government,"" Behavioural Public Policy 1(1), 2017",,,,,,,,,,,,,,url: https://hdl.handle.net/1794/18962
-strength-conclusion-scored-proportion-strength,evidence,disagree,replication-100-published-psychology-studies,,"Open Science Collaboration, ""Estimating the reproducibility of psychological science,"" Science 349(6251), 2015",evid-replication-100-published-strength-conclusion,,,,,,,,,,,,,url: https://pubmed.ncbi.nlm.nih.gov/26315443/
-political-party-tie-strength-each,evidence,disagree,replication-100-published-psychology-studies,,"Open Science Collaboration, ""Estimating the reproducibility of psychological science,"" Science 349(6251), 2015",evid-replication-100-published-political-party,,,,,,,,,,,,,url: https://pubmed.ncbi.nlm.nih.gov/26315443/
+strength-conclusion-scored-proportion-strength,evidence,agree,replication-100-published-psychology-studies,,"Open Science Collaboration, ""Estimating the reproducibility of psychological science,"" Science 349(6251), 2015",evid-replication-100-published-strength-conclusion,,,,,,,,,,,,,url: https://pubmed.ncbi.nlm.nih.gov/26315443/
+political-party-tie-strength-each,evidence,agree,replication-100-published-psychology-studies,,"Open Science Collaboration, ""Estimating the reproducibility of psychological science,"" Science 349(6251), 2015",evid-replication-100-published-political-party,,,,,,,,,,,,,url: https://pubmed.ncbi.nlm.nih.gov/26315443/
 political-party-tie-strength-each,law,agree,foundations-evidence-based-policymaking-act,,,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-115publ435/html/PLAW-115publ435.htm
 new-political-party-promises-tie,evidence,agree,gallup-s-combined-2025,,"Gallup, ""New High of 45% in U.S. Identify as Political Independents,"" by Jeffrey M. Jones, January 12, 2026",evid-gallup-s-combined-new-political,,,,,,,,,,,,,url: https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx | checked: 2026-10-24
 new-political-party-promises-tie,evidence,agree,gallup-telephone-survey-taken,,"Gallup, ""Americans See Need for Third Party, but Offer Soft Support,"" by Jeffrey M. Jones, October 20, 2025",evid-gallup-telephone-survey-new-political,,,,,,,,,,,,,url: https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx | checked: 2026-10-24
-new-political-party-promises-tie,evidence,disagree,no-candidate-outside-democratic-republican,,"U.S. National Archives, Electoral College results, 1968 and later elections",,,,,,,,,,,,,,url: https://www.archives.gov/electoral-college/1968
+new-political-party-promises-tie,evidence,disagree,no-candidate-outside-democratic-republican,,"U.S. National Archives, Electoral College results, 1968 and later elections",evid-no-candidate-outside-new-political,,,,,,,,,,,,,url: https://www.archives.gov/electoral-college/1968
 new-political-party-promises-tie,evidence,disagree,every-one-435-voting-seats,,"Office of the Historian, U.S. House of Representatives, Party Divisions of the House of Representatives, 1789 to Present",,,,,,,,,,,,,,url: https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
-new-political-party-promises-tie,evidence,disagree,all-presidential-candidates-other,,"Federal Election Commission, Official 2024 Presidential General Election Results",,,,,,,,,,,,,,url: https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf | checked: 2026-11-21
-idea-stock-exchange-paid-advertising,evidence,disagree,wikimedia-foundation-reported-total-support,,"Wikimedia Foundation, Audited Financial Statements, June 30, 2024 and 2023 (KPMG)",,,,,,,,,,,,,,url: https://upload.wikimedia.org/wikipedia/foundation/f/f6/Wikimedia_Foundation_2024_Audited_Financial_Statements.pdf
-evid-replication-100-published-strength-conclusion,argument,disagree,low-rate-replication-among-published,,,,,,,,,,,,,,,,tag: link.wrong-side
-evid-replication-100-published-political-party,argument,disagree,political-party-ties-each-platform,,,,,,,,,,,,,,,,tag: link.wrong-side
-new-political-party-promises-tie,evidence,agree,bernie-sanders-vermont-angus-king,,"Clerk of the U.S. House of Representatives, Statistics of the Presidential and Congressional Election of November 5, 2024",,,,,,,,,,,,,,url: https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf
-new-political-party-promises-tie,evidence,agree,abraham-lincoln-won-1860-presidential,,"U.S. National Archives, Electoral College results, 1856 and 1860; U.S. Capitol Visitor Center on John C. Fremont",,,,,,,,,,,,,,url: https://www.archives.gov/electoral-college/1860
+new-political-party-promises-tie,evidence,disagree,all-presidential-candidates-other,,"Federal Election Commission, Official 2024 Presidential General Election Results; Federal Election Commission, Official 2020 Presidential General Election Results, https://www.fec.gov/resources/cms-content/documents/2020presgeresults.pdf",evid-all-presidential-candidates-new-political,,,,,,,,,,,,,url: https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf | checked: 2026-11-21
+idea-stock-exchange-paid-advertising,evidence,disagree,wikimedia-foundation-reported-total-support,,"Wikimedia Foundation, Audited Financial Statements, June 30, 2024 and 2023 (KPMG)",evid-wikimedia-foundation-reported-idea-stock,,,,,,,,,,,,,url: https://upload.wikimedia.org/wikipedia/foundation/f/f6/Wikimedia_Foundation_2024_Audited_Financial_Statements.pdf
+new-political-party-promises-tie,evidence,agree,bernie-sanders-vermont-angus-king,,"Clerk of the U.S. House of Representatives, Statistics of the Presidential and Congressional Election of November 5, 2024",evid-bernie-sanders-vermont-new-political,,,,,,,,,,,,,url: https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf
+new-political-party-promises-tie,evidence,agree,abraham-lincoln-won-1860-presidential,,"U.S. National Archives, 1860 Electoral College Results; for the 1856 candidacy, U.S. Capitol Visitor Center, image details for ""Col. Frémont planting the American Standard on the Rocky Mountains,"" https://www.visitthecapitol.gov/node/657",evid-abraham-lincoln-won-new-political,,,,,,,,,,,,,url: https://www.archives.gov/electoral-college/1860
 new-political-party-promises-tie,evidence,agree,january-2026-eight-members-vermont,,"National Conference of State Legislatures, 2026 State and Legislative Partisan Composition, January 27, 2026",,,,,,,,,,,,,,url: https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2026_1.27.26_Adam%20Kuckuk.pdf
 new-political-party-promises-tie,evidence,disagree,january-2026-outside-nebraska-s,,"National Conference of State Legislatures, 2026 State and Legislative Partisan Composition, January 27, 2026",,,,,,,,,,,,,,url: https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2026_1.27.26_Adam%20Kuckuk.pdf
 evid-gallup-s-combined-new-political,argument,disagree,gallup-s-2025-polling-found,,"Gallup, ""New High of 45% in U.S. Identify as Political Independents""",,,,,,,,,,,,,,url: https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx | tag: link.does-not-follow
-evid-gallup-telephone-survey-new-political,argument,disagree,gallup-panel-survey-taken-september,,"Gallup, ""Americans See Need for Third Party, but Offer Soft Support""",,,,,,,,,,,,,,url: https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx | tag: link.does-not-follow
+evid-gallup-telephone-survey-new-political,argument,disagree,gallup-panel-web-survey,,"Gallup, ""Americans See Need for Third Party, but Offer Soft Support,"" by Jeffrey M. Jones, October 20, 2025",,,,,,,,,,,,,,url: https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx | checked: 2026-10-24 | tag: link.does-not-follow
+contested-public-question-argued-better,prediction,disagree,study-assigns-readers-random-scored-2,,,,,,,,,,,,,,,By 2029-12-31; a published randomized comparison of the two formats,
+contested-public-question-argued-better,argument,disagree,earlier-websites-put-reasons-against,,,,,,,,,,,,,,,,
+earlier-websites-put-reasons-against,evidence,agree,wikiindex-directory-wikis-lists-debatepedia,,"WikiIndex, ""Debatepedia,"" page last edited June 20, 2024",,,,,,,,,,,,,,url: https://wikiindex.org/index.php?title=Debatepedia
+contested-public-question-argued-better,argument,agree,thread-orders-posts-when-posts,,,,,,,,,,,,,,,,
+few-people-have-time-list,prediction,agree,fewer-than-100-accounts-have,,,pred-fewer-than-100-few-people,,,,,,,,,,,,By 2027-12-31; the Idea Stock Exchange's list of contributors,
+most-people-do-want-see,argument,agree,readers-avoid-pages-put-dissent,,,,,,,,,,,,,,,,
+argument-kept-one-organized-place,argument,agree,same-bad-argument-remade-thousands,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,label-evidence-based-regularly,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,when-reasoning-behind-policy,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,when-study-retracted-score-built,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,interest,disagree,people-new-idea-has-been,,,,,,,,,,,,,,,,
+argu-beliefs-about-ethics-strength-conclusion,argument,disagree,score-built-reasons-measures-strength,,,,,,,,,,,,,,,,tag: link.straw-man
+argu-published-studies-score-strength-conclusion,argument,disagree,low-rate-replication-among-published,,,,,,,,,,,,,,,,tag: link.wrong-side
+published-studies-score-rest-often,evidence,agree,replication-100-published-psychology-studies,,"Open Science Collaboration, ""Estimating the reproducibility of psychological science,"" Science 349(6251), 2015",,,,,,,,,,,,,,url: https://pubmed.ncbi.nlm.nih.gov/26315443/
+bad-actors-can-manipulate-system,evidence,disagree,blind-expert-review-run-journal,,"Jim Giles, ""Internet encyclopaedias go head to head,"" Nature 438, 2005; figures as restated in Nature's response to Encyclopaedia Britannica, March 2006",evid-blind-expert-review-bad-actors,,,,,,,,,,,,,url: https://www.nature.com/nature/britannica/eb_advert_response_final.pdf
+evid-blind-expert-review-bad-actors,argument,disagree,review-errors-encyclopedia-articles-does,,,,,,,,,,,,,,,,tag: link.different-subject
+forum-scores-arguments-list-its,argument,disagree,front-page-lists-only-arguments,,,,,,,,,,,,,,,,
+argu-weak-argument-listed-forum-scores,argument,disagree,forum-can-change-heading-calls,,,,,,,,,,,,,,,,tag: link.different-subject
+front-page-leaves-out-low,argument,disagree,argument-left-off-forum-s,,,,,,,,,,,,,,,,
+discussion-forums-built-threads-where,argument,agree,forum-built-threads-each-new,,,,,,,,,,,,,,,,
+political-party-tie-strength-each,interest,agree,organizations-like-idea-stock,,,,,,,,,,,,,,,,
+political-party-tie-strength-each,obstacle,agree,,The Idea Stock Exchange and similar platforms have a structural interest in promoting evidence-based norms.,,,,,,,,,,,,,,,
+argu-expert-consensus-has-political-party,argument,disagree,following-evidence-same-following-experts,,,,,,,,,,,,,,,,tag: link.different-subject
+political-party-tie-strength-each,argument,agree,track-record-ideology-driven,,,,,uniq-track-record-ideology-parties-ignore,,,,,,,,,,,
+uniq-track-record-ideology-parties-ignore,argument,disagree,claim-ideology-driven-policy-has,,,,,,,,,,,,,,,,tag: uniq.overlap
+political-party-tie-strength-each,argument,agree,good-policy-ideas-come,,,,,uniq-good-policy-ideas-what-works,,,,,,,,,,,
+uniq-good-policy-ideas-what-works,argument,disagree,claim-good-policy-ideas-come,,,,,,,,,,,,,,,,tag: uniq.overlap
+political-party-tie-strength-each,argument,agree,when-reasoning-behind-policy,,,argu-when-reasoning-behind-political-party,,,,,,,,,,,,,
+argu-when-reasoning-behind-political-party,argument,agree,party-publishes-scored-reasons-each,,,,,,,,,,,,,,,,
+political-party-tie-strength-each,argument,disagree,bad-actors-can-manipulate-system,,,,,,,,,,,,,,,,
+evid-replication-100-published-political-party,argument,disagree,conclusion-tied-published-studies-inherits,,,,,,,,,,,,,,,,tag: link.wrong-side
+political-party-tie-strength-each,evidence,disagree,measuring-policy-has-failed,,"Campbell Collaboration reviews of boot camps (Wilson, MacKenzie and Mitchell) and of Scared Straight (Petrosino and others, 2013), https://doi.org/10.4073/csr.2013.5; for D.A.R.E., West and O'Neal, ""Project D.A.R.E. Outcome Effectiveness Revisited,"" American Journal of Public Health, 2004, https://pmc.ncbi.nlm.nih.gov/articles/PMC1448384/",,,,,,,,,,,,,,url: https://www.ojp.gov/ncjrs/virtual-library/abstracts/effects-correctional-boot-camps-offending
+bad-actors-can-manipulate-system,argument,disagree,wikipedia-succeeds-despite-risk-manipulation,,,,,,,,,,,,,,,,
+evid-replication-100-published-strength-conclusion,argument,disagree,conclusion-tied-published-studies-inherits,,,,,,,,,,,,,,,,tag: link.wrong-side
+evid-bernie-sanders-vermont-new-political,argument,disagree,re-election-incumbent-senator-who,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-bernie-sanders-vermont-new-political,argument,agree,angus-king-won-re-election,,"Clerk of the U.S. House of Representatives, Statistics of the Presidential and Congressional Election of November 5, 2024",,,,,,,,,,,,,,url: https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf
+evid-abraham-lincoln-won-new-political,argument,disagree,presidential-election-result-does-show,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-no-candidate-outside-new-political,argument,disagree,presidential-election-result-does-show,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-all-presidential-candidates-new-political,argument,disagree,presidential-election-result-does-show,,,,,,,,,,,,,,,,tag: link.different-subject
+new-political-party-promises-tie,evidence,agree,2024-colorado-house-district,,"Wikipedia, 2024 Colorado House of Representatives election, citing Colorado Secretary of State results, 2024; the same page lists District 36 as an open seat",evid-2024-colorado-house-new-political,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/2024_Colorado_House_of_Representatives_election
+evid-2024-colorado-house-new-political,argument,disagree,forward-party-s-candidate-pledge-5,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-2024-colorado-house-new-political,argument,agree,forward-party-s-candidate-pledge-6,,"Forward Party, Forward Party Candidate Pledge",,,,,,,,,,,,,,url: https://www.forwardparty.com/pledge/
+new-political-party-promises-tie,evidence,agree,utah-senate-district-11,,"Ballotpedia, Emily Buss; KPCW, The Forward Party of Utah has a new senator. Can they hold on in 2026?, December 2025",evid-utah-senate-district-new-political,,,,,,,,,,,,,url: https://www.kpcw.org/state-regional/2025-12-19/the-forward-party-of-utah-has-a-new-senator-can-they-hold-on-in-2026 | checked: 2026-11-21
+evid-utah-senate-district-new-political,argument,disagree,forward-party-s-candidate-pledge-5,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-utah-senate-district-new-political,argument,agree,forward-party-s-candidate-pledge-6,,"Forward Party, Forward Party Candidate Pledge",,,,,,,,,,,,,,url: https://www.forwardparty.com/pledge/
+evid-utah-senate-district-new-political,argument,disagree,forward-party-holds-utah-senate,,"KPCW, The Forward Party of Utah has a new senator. Can they hold on in 2026?, December 2025; Deseret News, ""Utah board votes unanimously to certify the midterm election results,"" November 24, 2026",,,,,,,,,,,,,,url: https://www.deseret.com/utah/2026/11/24/utah-board-votes-unanimously-to-certify-the-midterm-election-results/ | tag: link.does-not-follow
+new-political-party-promises-tie,evidence,disagree,forward-party-nominees-virginia,,"Wikipedia, 2025 Virginia House of Delegates election; Virginia Public Access Project, 2025 House of Delegates District 72 Regular General, 2025",evid-forward-party-nominees-new-political,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/2025_Virginia_House_of_Delegates_election | checked: 2026-11-21
+evid-forward-party-nominees-new-political,argument,disagree,forward-party-s-candidate-pledge-5,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-forward-party-nominees-new-political,argument,agree,forward-party-s-candidate-pledge-6,,"Forward Party, Forward Party Candidate Pledge",,,,,,,,,,,,,,url: https://www.forwardparty.com/pledge/
+new-political-party-promises-tie,downstream,agree,forward-party-candidate-can,,,,,,,,,,,,,,,,
+uniq-site-no-advertising-site-paid,argument,disagree,objection-site-no-advertising-income,,,,,,,,,,,,,,,,tag: uniq.overlap
+argu-advertising-beside-page-idea-stock,argument,agree,building-idea-stock-exchange-needs,,,,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,argument,agree,site-whose-scoring-rule-published,,,,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,argument,disagree,idea-stock-exchange-has-ways,,,,,,,,,,,,,,,,
+idea-stock-exchange-paid-advertising,criterion,,whether-any-ranking-home-page,,,,,,,,,,,,,,,,"method: Read the published source code of each ranking and each home page list for what the list is ordered by. | validity: Medium | reliability: High | linkage: High | importance: High | strengthen: No ranking and no home page list is ordered by visits, clicks or time on page. | weaken: A ranking or a home page list is ordered by visits, clicks or time on page."
+evid-wikimedia-foundation-reported-idea-stock,argument,agree,wikimedia-foundation-says-does-use,,"Wikimedia Foundation, Donor frequently asked questions, ""Why are there no ads on Wikipedia?""",,,,,,,,,,,,,,url: https://wikimediafoundation.org/give/donor-frequently-asked-questions/
+site-paid-visit-earns-more,argument,agree,maximizing-engagement-finding-truth-opposite,,,,,,,,,,,,,,,,
+new-political-party-promises-tie,evidence,disagree,forward-party-senator-emily-buss,,"Deseret News, ""Utah board votes unanimously to certify the midterm election results,"" November 24, 2026; Wikipedia, 2026 Utah Senate election, which gives the count as 16,358 votes to 16,236",evid-forward-party-senator-new-political,,,,,,,,,,,,,url: https://www.deseret.com/utah/2026/11/24/utah-board-votes-unanimously-to-certify-the-midterm-election-results/
+evid-forward-party-senator-new-political,argument,disagree,forward-party-s-candidate-pledge-5,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-forward-party-senator-new-political,argument,agree,forward-party-s-candidate-pledge-6,,"Forward Party, Forward Party Candidate Pledge",,,,,,,,,,,,,,url: https://www.forwardparty.com/pledge/
+evid-2024-colorado-house-new-political,argument,disagree,forward-party-s-nominee-lost,,"Wikipedia, 2024 Colorado House of Representatives election, citing Colorado Secretary of State results, 2024",,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/2024_Colorado_House_of_Representatives_election | tag: link.wrong-side
+wikipedia-succeeds-despite-risk-manipulation,argument,agree,community-moderation-transparent-edit-histories,,,,,,,,,,,,,,,,
+pred-fewer-than-100-few-people,argument,disagree,number-accounts-have-posted-site,,,,,,,,,,,,,,,,tag: link.different-subject
+low-rate-replication-among-published,argument,agree,weighing-finding-how-often-finding,,,,,,,,,,,,,,,,
 federal-reserve-will-raise,evidence,agree,federal-open-market-committee-raised,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23 | tag: test.came-true
 federal-reserve-will-raise-2,evidence,agree,federal-open-market-committee-raised,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23 | tag: test.came-true
 federal-reserve-will-raise-2,evidence,agree,federal-open-market-committee-s,,"Federal Reserve Board, FOMC statement, December 9, 2026",,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | checked: 2026-12-23
