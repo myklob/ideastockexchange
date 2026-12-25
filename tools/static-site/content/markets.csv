@@ -1,3 +1,13 @@
 page,exchange,address,title,checked,added_by,issue
 house-will-elect-democrat,polymarket,https://polymarket.com/event/speaker-of-the-house-after-the-midterms,Speaker of the House after the midterms?,2026-12-22,,
 house-will-elect-republican,polymarket,https://polymarket.com/event/speaker-of-the-house-after-the-midterms,Speaker of the House after the midterms?,2026-12-22,,
+upper-bound-federal-funds,polymarket,https://polymarket.com/event/what-will-the-fed-rate-be-at-the-end-of-2027,Fed Funds Rate at the End of 2027?,2026-12-23,,
+federal-reserve-s-target,polymarket,https://polymarket.com/event/what-will-the-fed-rate-be-at-the-end-of-2027,Fed Funds Rate at the End of 2027?,2026-12-23,,
+if-no-general-ceasefire-2,polymarket,https://polymarket.com/event/russia-x-ukraine-ceasefire-by/russia-x-ukraine-ceasefire-by-december-31-2027,"Russia x Ukraine ceasefire by December 31, 2027?",2026-12-23,,
+russia-ukraine-will-have,polymarket,https://polymarket.com/event/russia-x-ukraine-ceasefire-by/russia-x-ukraine-ceasefire-by-december-31-2027,"Russia x Ukraine ceasefire by December 31, 2027?",2026-12-23,,
+nvidia-will-most-valuable,polymarket,https://polymarket.com/event/largest-company-end-of-december-2027/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-2027,Will NVIDIA be the largest company by market cap end of 2027?,2026-12-23,,
+upper-bound-federal-funds,kalshi,https://kalshi.com/markets/kxfedfundsyear/fed-funds-rate-at-year-end/kxfedfundsyear-28jan01,Fed funds rate at end of 2027,2026-12-23,,
+federal-reserve-s-target,kalshi,https://kalshi.com/markets/kxfedfundsyear/fed-funds-rate-at-year-end/kxfedfundsyear-28jan01,Fed funds rate at end of 2027,2026-12-23,,
+u-s-cpi-u-2,kalshi,https://kalshi.com/markets/kxcpiyoy/inflation/kxcpiyoy-27jan,CPI YoY in January,2026-12-23,,
+house-will-elect-democrat,kalshi,https://kalshi.com/markets/kxspeaker120/120th-congress-who-will-be-speaker-of-the-house/kxspeaker120-27,120th Congress: Who will be elected Speaker of the House?,2026-12-23,,
+house-will-elect-republican,kalshi,https://kalshi.com/markets/kxspeaker120/120th-congress-who-will-be-speaker-of-the-house/kxspeaker120-27,120th Congress: Who will be elected Speaker of the House?,2026-12-23,,
