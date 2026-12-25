@@ -476,7 +476,7 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         self.assertIn('Invested so far: 100 for and 50 against', t)
         self.assertGreater(t.find('Shares in this belief'), t.find('Reasons to agree'))
         self.assertIn('id="shares"', h)
-        self.assertIn('never read by it', t)
+        self.assertIn('Play money, which moves no score', t)
 
     def test_the_ledger_is_published_as_it_was_read(self):
         got = M.read(os.path.join(self.out_w, 'data'))
@@ -580,7 +580,7 @@ class TestABetOnAScoreIsOnThePages(unittest.TestCase):
             t = text(self.page(out, f'p/{key}.html'))
             i = t.find('Bets on this Score'); self.assertGreater(i, -1, f'{key} has no line for bets on its Score')
             line = t[i:t.find('The rules', i)]
-            self.assertIn('Bet that this Score will be higher · lower on the last day of the month after the bet than on the day that month', line)
+            self.assertIn('Bet that it will be higher · lower on the last day of the month after your bet than on the day the first bet of your month is recorded.', line)
             self.assertIn(f'A bet placed in {self.month} settles on {self.due}.', line)
             self.assertNotIn('In the pool', line); self.assertNotIn('Closed to new bets', line, 'a settled pool is still listed as open')
         # a page that is not a belief or a claim takes no bet on its Score

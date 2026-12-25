@@ -42,6 +42,7 @@ import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import elsewhere as ELSE
+import personal as PERSONAL
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -639,6 +640,13 @@ def times_avg(c, v):
 
 # EVS is the one figure on a row that is not a factor of its score, so it says what it stands for wherever it is shown.
 EVS_TITLE = 'Evidence Verification Score: how strong the evidence is, the wiki measure, read by nothing'
+# What a grey number on a row says of itself: what it reads until the page that argues it is opened.
+NO_FACTOR_PAGE = 'Nobody has argued this factor, so it reads a labelled constant'
+NO_PAGE = {'truth': f'Unargued: no page yet, reads {UNARG}',
+           'argument': 'No page of its own yet, so nothing is filed under it',
+           'linkage': f'No linkage page yet: presumed relevant, reads {DEFLINK}',
+           'importance': f'No importance page yet: the neutral start, reads {DEFIMP}',
+           'uniqueness': f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'}
 
 class Html:
     def __init__(self, c, prefix='', up=None):
@@ -650,11 +658,10 @@ class Html:
     def num(self, v, pid, fmt=f2, const_label=None):
         """A number that is a link to the page it came from, or a grey constant when no page argues it yet."""
         if is_page(pid):
-            what = self.c.brief(pid)[0]
-            return (f'<a class="n" href="{self.p}{self.c.href(pid)}" '
-                    f'aria-label="{fmt(v)}, argued on the page: {esc(strip_period(what))}">{fmt(v)}</a>')
-        lab = const_label or 'Nobody has argued this factor, so it reads a labelled constant'
-        return f'<span class="n c" title="{esc(lab)}" aria-label="{fmt(v)}. {esc(lab)}">{fmt(v)}</span>'
+            return f'<a class="n" href="{self.p}{self.c.href(pid)}" aria-label="{fmt(v)}, argued on its own page">{fmt(v)}</a>'
+        lab = const_label or NO_FACTOR_PAGE
+        said = tip_attr(lab)
+        return f'<span class="n c"{said}' + ('' if ' data-t=' in said else f' aria-label="{fmt(v)}. {esc(lab)}"') + f'>{fmt(v)}</span>'
     def rowtext(self, d):
         if is_page(d.get('id')): t = self.a(d['id'])
         else: t = f'<span class="typed">{esc(d.get("text") or d.get("advertised") or "")}</span>'
@@ -669,11 +676,13 @@ class Html:
         return f'<section{i}><h2><span>{esc(title)}</span>{w}</h2>{b}'
 
 # ------------------------------------------------------------------------------------------------ page renderers
-JS = "<script>document.querySelectorAll('table').forEach(function(t){var h=[].slice.call(t.querySelectorAll('thead th')).map(function(x){return x.textContent.trim()});if(!h.length)return;t.querySelectorAll('tbody tr').forEach(function(r){[].slice.call(r.children).forEach(function(c,i){if(h[i]&&!c.hasAttribute('data-l')&&!c.classList.contains('t')&&!c.classList.contains('rk')&&!c.classList.contains('empty'))c.setAttribute('data-l',h[i])})})})</script>"
+def page_script(up=''):
+    """What every page loads beside its styles: page.js, which holds what is the same on all of them."""
+    return f'<script src="{up}page.js" defer></script>'
 
 def json_ld(c, pid):
     """The page as structured data, in the schema.org words search engines and other programs already read, with
-    this site's own terms (vocab.CONTEXT) for what schema.org has no word for: each row's section, side, kind of
+    this site's own terms (LD_CONTEXT) for what schema.org has no word for: each row's section, side, kind of
     post and contribution, and the numbers the page publishes. The same numbers as the page, nothing more. Every '<'
     in it is written as its JSON escape, so no claim's words ('<!--<script>') can change how the browser reads where
     the script element ends and blank the page."""
@@ -691,7 +700,7 @@ def json_ld(c, pid):
             if d.get('tag'): row['tag'] = d['tag']
             rows.append(row)
     tk = c.topic_of(pid)
-    out = {'@context': V.CONTEXT, '@type': ['Claim', 'Belief'] if c.kind(pid) == 'belief' else 'Claim', '@id': url(pid),
+    out = {'@context': LD_CONTEXT, '@type': ['Claim', 'Belief'] if c.kind(pid) == 'belief' else 'Claim', '@id': url(pid),
            'text': c.standalone(pid), 'truthScore': round(s['truth'], 6), 'beliefScore': round(s['belief'], 6) + 0.0,
            'confidence': round(c.conf.of(pid), 6), 'rows': rows}
     if tk: out['topic'] = PUBLIC + 't/' + c.topic_href(tk)
@@ -722,9 +731,9 @@ def head(c, pid, title, ld=''):
     # the trail stops at the page above: the kind and the claim are the two lines right under it
     crumb = '<p class="crumb"><em>' + ' › '.join(parts) + '</em></p>'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="../ise.css">{ld}</head><body><a class="skip" href="#claim">Skip to the claim</a><main id="claim">{crumb}'''
+<title>{esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="../ise.css">{page_script('../')}{ld}</head><body><a class="skip" href="#claim">Skip to the claim</a><main id="claim">{crumb}'''
 
-FOOT = '</main>' + JS + '</body></html>'
+FOOT = '</main></body></html>'
 
 def side_order(side_rows):
     """Rule 8: strongest first on its own side. A row's score is signed for the page above it, so on the
@@ -795,7 +804,7 @@ def fact(word, value, letter=None, tip=None):
     where the word was promised. With a tip, the word carries what it measures as its hover text, for a word whose
     name does not say; the guide page carries the full account."""
     k = f'<abbr class="k" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
-    w = f'<abbr title="{esc(tip)}">{esc(word)}</abbr>' if tip else esc(word)
+    w = f'<abbr{tip_attr(tip)}>{esc(word)}</abbr>' if tip else esc(word)
     return f'<span class="f">{k}<span class="w">{w}</span> {value}</span>'
 
 def factor_line(H, c, d, r, results, lead='', counting=False, strength='', question=False):
@@ -806,17 +815,17 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength='', quest
     They used to be six columns, which took 330 of the 540 pixels a side gets and left the claim 210: a reason of
     thirty words wrapped to eight lines, and every number cell beside it was one line of figures over seven of
     nothing. On the line, the claim has the width of its side and the row is as tall as what it says."""
-    truth = H.num(r['truth'], d.get('id'), const_label=f'Unargued: no page yet, reads {UNARG}' + ('' if counting else ', which contributes 0'))
-    rest = (H.num(r['link'], d.get('link'), const_label=f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
-            H.num(r['imp'], d.get('imp'), const_label=f'No importance page yet: the neutral start, reads {DEFIMP}'),
-            H.num(r['uniq'], d.get('uniq'), const_label=f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'))
+    truth = H.num(r['truth'], d.get('id'), const_label=NO_PAGE['truth'] + ('' if counting else ', which contributes 0'))
+    rest = (H.num(r['link'], d.get('link'), const_label=NO_PAGE['linkage']),
+            H.num(r['imp'], d.get('imp'), const_label=NO_PAGE['importance']),
+            H.num(r['uniq'], d.get('uniq'), const_label=NO_PAGE['uniqueness']))
     if counting and r.get('said', 1) > 1:
         n = r['said']
         rest = rest[:2] + (f'<span class="n" title="Says the same thing as {n - 1} other argument{"" if n == 2 else "s"} on this side, '
                            f'so each counts 1/{n} until a uniqueness page argues otherwise">{f2(r["uniq"])}</span>',)
-    below = (f'<span class="n" title="Its own Score: everything filed for it on its own page less everything filed against it">{sf(r.get("below", 0.0))}</span>'
+    below = (f'<span class="n">{sf(r.get("below", 0.0))}</span>'
              if is_page(d.get('id')) and c.kind(d['id']) in ('belief', 'claim') else
-             '<span class="n c" title="No page of its own yet, so nothing is filed under it">+0.00</span>')
+             f'<span class="n c"{tip_attr(NO_PAGE["argument"])}>+0.00</span>')
     names, vals = (COUNT_FACTORS, (truth, below) + rest) if counting else (FACTORS, (truth, conf_cell(H, c, d)) + rest)
     if strength: names, vals = names + (STRENGTH,), vals + (strength,)
     # on a page that counts every reason the words are always spelled out, each with what it measures as hover text:
@@ -894,7 +903,7 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
         # Starts at figure; the same sentence under every row was the loudest thing in a draft's ledger
         rests = f'<div class="src">Rests on: {esc(EV.label(sp).split(", starts at")[0])}</div>' if b['grounded'] else ''
         vl = row_votes(c, d['id'], d, home, H.pid, 'finding') if votes and is_page(d.get('id')) else ''
-        evs = f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>'
+        evs = f'<span class="f"><abbr{tip_attr(EVS_TITLE)}>EVS</abbr> {f2(r["evs"])}</span>'
         if counting:
             line = factor_line(H, c, d, r, weighs_fact(r) + evs, lead=fact('Starts at', p0), counting=True, strength=strength_cell(sp))
         else:
@@ -928,13 +937,13 @@ def sensitivity_section(H, c, pid):
     out = [H.section('What Would Change the Answer', 'Each claim beneath this page held false, then true, one at a time; inputs that move together are not tested.',
                      GUIDE.link('change'))]
     out.append('<table class="scored"><thead><tr><th class="rk">#</th><th>Input</th>'
-               + ''.join(f'<th title="{esc(t)}">{esc(h)}</th>' for h, t in GUIDE.SWEEP_COLUMNS.items()) + '</tr></thead><tbody>')
+               + ''.join(f'<th{tip_attr(t)}>{esc(h)}</th>' for h, t in GUIDE.SWEEP_COLUMNS.items()) + '</tr></thead><tbody>')
     for rank, r in enumerate(a['rows'], 1):
         q = r['page']
         out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.a(q, c.brief(q)[0])} <span class="tk">{esc(KINDNAME[c.kind(q)])}</span></td>'
                    f'<td>{H.num(r["current"], q)}</td><td>{pct(r["conf"])}</td>'
                    f'<td>{f2(r["lo"])}</td><td>{f2(r["hi"])}</td><td class="sc">{f2(r["reach"])}</td>'
-                   f'<td>{f2(r["settled_reach"])}</td><td class="u" title="{esc(GUIDE.VERDICTS[r["verdict"]])}">{esc(r["verdict"])}</td></tr>')
+                   f'<td>{f2(r["settled_reach"])}</td><td class="u"{tip_attr(GUIDE.VERDICTS[r["verdict"]])}>{esc(r["verdict"])}</td></tr>')
     out.append('</tbody></table>')
     # What is left is the one thing a table cannot say about itself: that it is not the whole list. A count of
     # the rows not shown is a fact about the table; everything else that stood here was narration about it.
@@ -1035,29 +1044,27 @@ def kind_sections(ck):
 
 def kind_questions(c, pid, ck):
     """The questions a claim of its kind has to answer (claim_types.py), each with where its answer is filed and the post
-    that files it from this page: what the claim templates list under "1. Is it true?", on the live page. A question
+    that files it from this page: what the claim templates list under "1. Is it true?", on the live page. Why each is asked
+    is the same on every claim of the kind, so it is on types.html, which the line under the table opens. A question
     about one listing of the claim, answered on that listing's linkage, importance or uniqueness page, is posted from the
     Respond link beside the listing."""
     import vocab as V
-    from urllib.parse import quote
     key, rows = c.key[pid], []
-    for i, q in enumerate(ck['truth'], 1):
+    for q in ck['truth']:
         t = V.BY_ID.get(q.post) if q.post else None
         if t and t['target'] in ('page', 'claim') and t['section']:
-            post = (f'<a class="post" href="{esc(vocab_post_url(t) + "&page=" + quote(key))}" rel="nofollow" target="_blank">'
-                    f'{esc(t["label"])}</a>')
+            post = github_link([('template', 'contribute.yml'), ('page', key), ('section', t['section']),
+                                ('side', t['side'] if t['side'] in ('agree', 'disagree') else 'agree'), ('tag', t['id'])], t['label'])
         elif t:
             post = 'the Respond link beside each listing, under Where This Page Is Used'
         else:
             post = ''
-        rows.append(f'<tr><td class="rk">{i}</td><td class="t"><strong>{esc(q.ask)}</strong><div class="u">{q.why}</div></td>'
-                    f'<td class="u">{KINDQ_WHERE.get(q.files) or CT.WHERE[q.files]}</td><td class="u">{post}</td></tr>')
+        rows.append(f'<tr><td class="t">{esc(q.ask)}</td><td>{KINDQ_WHERE.get(q.files) or CT.WHERE[q.files]}</td><td>{post}</td></tr>')
     name = ck['name'].lower()
     return (f'<h3 class="sub">What {"an" if name[0] in "aeiou" else "a"} {esc(name)} claim has to show</h3>'
-            '<table class="plain kindq"><thead><tr><th class="rk">#</th><th>Question</th><th>Where the answer goes</th><th>Post one</th></tr></thead>'
+            '<table class="plain kindq"><thead><tr><th>Question</th><th>Where the answer goes</th><th>Post one</th></tr></thead>'
             '<tbody>' + ''.join(rows) + '</tbody></table>'
-            f'<p class="tot">A no to any of them is a reason to disagree, filed where the answer goes. '
-            f'<a href="../types.html#{ck["id"]}">Every kind of claim and its questions</a>.</p>')
+            f'<p class="tot">A no to any of them is a reason to disagree. <a href="../types.html#{ck["id"]}">Why each is asked</a>.</p>')
 
 
 def render_belief(c, pid):
@@ -1187,7 +1194,7 @@ def render_belief(c, pid):
         pairs = list(zip(sp['args'][side], s['rows'][side]))
         if pairs and counting:
             d, r = max(pairs, key=lambda x: counted_weight(x[1]))
-            read.append((lab, H.rowtext(d) + f' <span class="tn" title="{esc(TOTAL_TIP)}">{TOTAL} {f2(counted_weight(r))}</span>'))
+            read.append((lab, H.rowtext(d) + f' <span class="tn"{tip_attr(TOTAL_TIP)}>{TOTAL} {f2(counted_weight(r))}</span>'))
         elif pairs:
             # the one its side's table puts first (side_order), so a reason argued false, which counts for the other
             # side, is never named the strongest one for its own
@@ -1226,8 +1233,10 @@ def render_belief(c, pid):
                  f'<span id="shares">One share for costs {f2(px)} play dollars and one share against costs {f2(1 - px)}</span>. '
                  + (f'Invested so far: {play(held["agree"])} for and {play(held["disagree"])} against, worth '
                     f'{play(held["worth_agree"] + held["worth_disagree"])} at today&rsquo;s price. ' if held['people'] else '')
-                 + f'Buy shares: {stake_links(c, pid, "invest", ("for", "against"))}.{sell_links(c, pid, held)} {PLAY_NOTE} '
-                 '<a href="../invest.html">Investing</a> lists every belief by what a share costs.'))
+                 + f'Buy shares: {stake_links(c, pid, "invest", ("for", "against"), here=True)}.{sell_links(c, pid, held, here=True)} '
+                 'Play money, which moves no score. <a href="../invest.html">Investing</a>.'))
+    if k == 'belief':
+        read.append(('My conclusion', f'<a href="../{PERSONAL.PAGE}?page={esc(c.key[pid])}">Work out my own conclusion</a> from my answers and what I value.'))
     read.append(('Bets on this Score', score_bets(c, pid)))
     read.append(('War of ideas', wars_line(c, pid)))
     read.extend(on_exchanges(c, pid))
@@ -1541,10 +1550,18 @@ def render_belief(c, pid):
         del o[mark:]; todo.append('Legal Framework')
     mark = len(o)
     o.append(H.section('General to Specific Belief Mapping', None, GUIDE.link('general')))
+    def mapped(part):
+        # the linkage of one belief to another is shown at both ends where a linkage page argues it, and no Score reads it
+        def link(d):
+            pair = (pid, d.get('id')) if part.startswith('down') else (d.get('id'), pid)
+            return PERSONAL.connections(c).get(pair, (0, None))[1]
+        items = sp.get(part, [])
+        return simple_rows(H, c, items, votes=True, extra_head='Linkage',
+                           extra=(lambda d: H.num(c.link_shown(link(d)), link(d)) if link(d) else '') if any(map(link, items)) else None)
     if sp.get('up_for') or sp.get('up_against'):
-        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', simple_rows(H, c, sp.get('up_for', []), votes=True), simple_rows(H, c, sp.get('up_against', []), votes=True)))
+        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('up_for'), mapped('up_against')))
     if sp.get('down_for') or sp.get('down_against'):
-        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', simple_rows(H, c, sp.get('down_for', []), votes=True), simple_rows(H, c, sp.get('down_against', []), votes=True)))
+        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('down_for'), mapped('down_against')))
     o.append(forms_grid(H.up, key, ('upstream', 'downstream'), first=False) + '</section>')
     if not any(sp.get(k) for k in ('up_for', 'up_against', 'down_for', 'down_against')):
         del o[mark:]; todo.append('General to Specific Belief Mapping')
@@ -1616,11 +1633,14 @@ def render_belief(c, pid):
         o.append(add_form(H.up, 'belief', topic=tk) + '</section>')
     o.append(help_line(H.up) + credit(c, H.up))
     o.append(score_panel(H, c, pid))
-    o.append(contribute_script(H.up))
+    o.append(contribute_script(H.up, key, o))
     o.append(FOOT)
     return ''.join(o)
 
 PUBLIC = 'https://myklob.github.io/ideastockexchange/beliefs/'
+# What the names in a page's structured data mean: schema.org's own, then this site's (vocab.CONTEXT, written once to
+# data/ise-context.jsonld). A program follows the address, and one that knows only schema.org reads the first.
+LD_CONTEXT = [{'@vocab': 'https://schema.org/'}, PUBLIC + 'data/ise-context.jsonld']
 
 def share_text(c, pid):
     """A belief page as plain text a reader can paste into a reply anywhere: the claim, its Score, the two strongest
@@ -1805,7 +1825,7 @@ def prediction_deadline(c, page_id, pid):
 def used_on(H, c, pid):
     us = c.uses.get(pid, [])
     if not us: return ''
-    seen, rows, asks = set(), [], False
+    seen, rows = set(), []
     # one deadline is on the line under the heading already (render_belief); only several are told apart here
     dues = {prediction_deadline(c, u, pid) for u, sec, col in us if (sec, col) == ('prediction', 'claim_id')} - {''}
     for page_id, section, col in us:
@@ -1821,15 +1841,11 @@ def used_on(H, c, pid):
         dl = f'<div class="src">By when, and how it is checked: {esc(due)}</div>' if due else ''
         # listed as a row, it is asked three more things about that listing alone, on the respond page
         noun = ('helping argument' if helps else RESPOND_NOUN.get(section)) if col == 'claim_id' else None
-        asks |= bool(noun) and not helps
         act = respond_link(c, page_id, pid, noun) if noun and page_id in c.key else ''
         rows.append(f'<tr><td class="t">{H.a(page_id)}{dl}</td><td class="u">{esc(table)}</td><td class="u">{role}</td>'
                     f'<td>{f2(c.truth(page_id))}</td><td class="u">{act}</td></tr>')
     return (H.section('Where This Page Is Used', None, GUIDE.link('used')) + '<table class="plain"><thead><tr><th>Page</th><th>Table</th><th>As</th>'
-            '<th title="The truth score of the page in the first column">Truth</th><th>Respond</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
-            + ('<p class="tot">Where it is listed, it is asked three more things about that listing alone: does it bear on that page, how '
-               'much does it matter there, and is it a new point there. The answers live on the listing&apos;s own pages, so the same '
-               'claim can weigh a great deal on one page and nothing on another; each Respond link asks them.</p>' if asks else '') + '</section>')
+            '<th title="The truth score of the page in the first column">Truth</th><th>Respond</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>')
 
 # what a row is, by the table it sits in, for the link that responds to it
 RESPOND_NOUN = {'argument': 'argument', 'evidence': 'finding', 'prediction': 'prediction', 'media': 'work'}
@@ -1856,76 +1872,67 @@ def typed_inputs(k):
 def engine_table(H, c, pid):
     s = c.stats(pid); k = c.kind(pid); sp = c.specs[pid]
     rows = []
-    def r(label, val, how): rows.append(f'<tr><td class="t">{esc(label)}</td><td class="sc">{val}</td><td class="u">{esc(how)}</td></tr>')
+    # a line is its name and its value: how each is worked out is the same on every page, so it is written once, in the
+    # guide (GUIDE.ENGINE_LINES), and page.js puts it on the name as hover text
+    def r(label, val): rows.append(f'<tr><td class="t">{esc(label)}</td><td class="sc">{val}</td></tr>')
+    def starts():
+        b = EV.prior(sp, K)
+        # what a page that names no source rests on is a fact about the page, so it stays beside the number
+        r('Starting point', f2(b['p0']) + ('' if b['grounded'] else ', no source named')); r('Weight of the starting point', f2(b['weight']))
     if k in ('belief', 'claim'):
-        r('Reasons, by the truth score\'s rule', sf(s['pro'] - s['con']), 'reasons: weight for minus weight against')
-        r('Findings, by the truth score\'s rule', sf(s['supp'] - s['weak']), 'findings: weight for minus weight against')
-        r('Predictions, by the truth score\'s rule', sf(s['pred']), 'predictions, by the same signed formula as every reason')
-        r('Belief score', sf(s['belief']), 'the three lines above added together')
-        r('Positive total', f2(s['pos']), 'every reason, finding and prediction whose signed contribution came out positive, from either side')
-        r('Negative total', f2(s['neg']), 'every reason, finding and prediction whose signed contribution came out negative, as a magnitude')
-        b = s['basis']
-        r('Starting point', f2(b['p0']), 'where this claim starts before anything filed on it counts: ' + EV.label(sp, K))
-        r('Weight of the starting point', f2(b['weight']), f'k x a bounded reward for independent replication, k = {K}, capped at {EV.REP_CAP} x k')
-        src = b['grounded']
-        r('Logical validity', f2(s['validity']), ('reasons for / reasons for and against' if src else '(reasons for + weight x starting point) / (reasons for and against + weight)')
-          + ', and no higher than the weakest load-bearing component that has its own page and has been argued or sourced')
-        r('Weight of logical validity', f2(s['w_validity']), 'the weight of the reasons for and against' + ('' if src else ', plus the weight of the starting point, which sits in this part because the claim names no source')
-          + '; while a load-bearing component holds validity down, support is trimmed to what that component allows when it sits below verification, and doubt is added when it sits above, so more support never lowers the score')
-        r('Verification', f2(s['verification']), '(findings and predictions for + weight x starting point) / (findings and predictions for and against + weight)' if src else 'findings and predictions for / findings and predictions for and against')
-        r('Weight of verification', f2(s['w_verification']), 'the weight of the findings and predictions' + (', plus the weight of the starting point, which sits in this part because the claim names a source' if src else ''))
-        r('Truth score, argued', f2(s['raw']), '(positive + weight x starting point) / (positive + negative + weight), which is the average of the two parts by their weights before any component holds validity down')
-        r('Truth score', f2(s['truth']), 'the average of logical validity and verification by those two weights, so it lies between them')
+        # a total of what is filed waits for a first entry: with none, eleven lines of zeros say one thing
+        filed = s['nrows'] > 0
+        if filed:
+            r('Reasons, by the truth score\'s rule', sf(s['pro'] - s['con']))
+            r('Findings, by the truth score\'s rule', sf(s['supp'] - s['weak']))
+            r('Predictions, by the truth score\'s rule', sf(s['pred']))
+            r('Belief score', sf(s['belief']))
+            r('Positive total', f2(s['pos'])); r('Negative total', f2(s['neg']))
+        starts()
+        r('Logical validity', f2(s['validity'])); r('Weight of logical validity', f2(s['w_validity']))
+        r('Verification', f2(s['verification'])); r('Weight of verification', f2(s['w_verification']))
+        r('Truth score, argued', f2(s['raw'])); r('Truth score', f2(s['truth']))
         t = s['tally']
-        r('Independent reasons for', f2(t['reasons_for']), 'the sum of Uniqueness over the reasons to agree: two reasons a uniqueness page shows say the same thing count as one')
-        r('Independent reasons against', f2(t['reasons_against']), 'the same, over the reasons to disagree')
-        r('Weight for, counting every reason', f2(t['weight_for']), 'the second rule, not the truth score\'s: a reason or prediction weighs (Truth + Argument score) x Linkage x Importance x Uniqueness, Argument score being its own page\'s Score, with no (2 x Truth - 1) and no confidence gate, so it counts before it is argued; a finding weighs the same x (1 + ESIW x ERQ x ERP/100), with no ceiling')
-        r('Weight against, counting every reason', f2(t['weight_against']), 'the same, over everything against')
-        r('Score', sf(s['score']), 'weight for less weight against, signed and open ended' + ('; what happened takes the settled part of everything filed first' if settled_outcome(s) else '') + '; what this page brings, with its truth score, to any page that lists it as a reason')
-        r('Share for, counting every reason', pct(t['share']) if t['share'] is not None else 'none listed', 'the weights with nothing read from beneath them, as a share: (for + weight x starting point) / (for + against + weight); kept to compare with the truth score, and read by no other number')
+        if filed:
+            r('Independent reasons for', f2(t['reasons_for'])); r('Independent reasons against', f2(t['reasons_against']))
+            r('Weight for, counting every reason', f2(t['weight_for'])); r('Weight against, counting every reason', f2(t['weight_against']))
+        r('Score', sf(s['score']))
+        if t['share'] is not None: r('Share for, counting every reason', pct(t['share']))
     else:
         # an interest page's own number is its Validity; Interest score is Validity x Drives, on the belief that lists it
         lab = 'Quality' if k == 'media' else 'Validity' if k == 'interest' else KINDNAME[k]
+        filed = s['pro'] + s['con'] > 0 or s.get('nagree', 0) + s.get('ndis', 0) > 0
         if k == 'importance':
-            r('Interests listed', str(len(s.get('interests', []))), 'interest pages in the table above')
-            r('Importance score', f2(s['truth']), 'the largest Validity x Linkage above, or the neutral constant when none is listed')
+            r('Interests listed', str(len(s.get('interests', []))))
+            r('Importance score', f2(s['truth']))
+        elif c.link_counts(pid):
+            # one number has one name: the linkage score is the one on the heading, and the truth score's reading of the
+            # same page is named for what it is
+            t = s['counted']
+            if filed: r('Weight for', f2(t['weight_for'])); r('Weight against', f2(t['weight_against']))
+            r('Being listed', f2(t['listing']))
+            if t['helping']: r('Weakest necessary helping argument', f2(min(v for _, v in t['helping'])))
+            r('Linkage score', f2(t['value']))
+            if filed: r('Argued reasons to agree, total', f2(s['pro'])); r('Argued reasons to disagree, total', f2(s['con']))
+            starts(); r('Truth score\'s reading', f2(s['truth']))
         else:
-            b = EV.prior(sp, K)
-            argued = f'(agree + weight x starting point) / (agree + disagree + weight), starting point {f2(b["p0"])}, weight {f2(b["weight"])}'
-            if c.link_counts(pid):
-                # one number has one name: the linkage score is the one on the heading, and the truth score's reading of the
-                # same page is named for what it is
-                t = s['counted']
-                r('Weight for', f2(t['weight_for']), 'the Total scores of the reasons to agree, added'); r('Weight against', f2(t['weight_against']), 'the Total scores of the reasons to disagree, added')
-                r('Being listed', f2(t['listing']), 'what one reason nobody has argued yet weighs: listing X under Y counts as one')
-                if t['helping']: r('Weakest necessary helping argument', f2(min(v for _, v in t['helping'])), '1 - its own Linkage x (weight against) / (weight for + weight against + being listed), over everything filed on its own page')
-                r('Linkage score', f2(t['value']), ('the lower of the line above and ' if t['helping'] else '') + f'(weight for + being listed x start) / (weight for + weight against + being listed), start {f2(t["start"])}')
-                r('Argued reasons to agree, total', f2(s['pro']), 'sum of the agree side, counting a reason only once something stands behind it')
-                r('Argued reasons to disagree, total', f2(s['con']), 'sum of the disagree side, counted the same way')
-                r('Truth score\'s reading', f2(s['truth']), argued + ': what a truth score multiplies X by')
-            else:
-                r('Reasons to agree, total', f2(s['pro']), 'sum of the agree side'); r('Reasons to disagree, total', f2(s['con']), 'sum of the disagree side')
-                if b['grounded']: r('Starting point', f2(b['p0']), 'where this page starts before anything filed on it counts: ' + EV.label(sp, K))
-                r('Validity score' if k == 'interest' else f'{lab} score', f2(s['truth']), argued)
-            if k == 'media':
-                r('Influence score', f2(s['impact']), 'the same rule applied to the Influence Arguments table')
-                acc = work_accuracy(c, pid)
-                if acc is not None: r('Media truth score', sf(acc), 'how well what it backs holds up: carried truth x linkage, summed over the beliefs that cite it, divided by the sum of linkage')
-                r('Beliefs citing it', str(len(work_beliefs(c, pid))), 'belief pages that list it under Media Resources')
-    r('Relied on (ReasonRank)', f'{c.rank.of(pid):.4f}', f'how much of the site depends on this page: place {c.rank.place_of(pid)} of {len(c.specs)}. The share of a walk that starts at the {len(c.rank.seeds)} beliefs and steps to the pages they read, with a {c.rank.d} chance of stepping on each time')
-    r('Work value', f'{c.rank.of(pid) * (1 - c.conf.of(pid)):.4f}', 'ReasonRank x (1 - confidence): how much settling this page would be worth to everything above it')
-    if k == 'belief':
-        need = PUBLISH.missing(sp)
-        r('Complete', 'yes' if not need else 'no', 'meets the bar every complete belief meets: ' + ', '.join(n for n, _ in PUBLISH.CORE_BAR)
-          + ('' if not need else '; what it still needs is on the line under the heading'))
-    lab_both = {'importance': 'At least one interest', 'interest': 'Argued both ways, both readings filled'}.get(k, 'Reasons on both sides')
-    r(lab_both, 'yes' if s['complete'] else 'no', {'importance': 'at least one interest page listed',
-                                                    'interest': 'at least one reason on each side, and both readings filled'}.get(k, 'at least one reason on each side'))
-    consts = ' · '.join(f'{k_} = {v}' for k_, v in CONST.items() if k_ != 'K')
-    return H.section('Scoring Engine', 'Computed at build time, from the tables above and, for Relied on and Work value, from the whole site.', GUIDE.link('engine'), anchor='engine') + '<table class="plain engine"><thead><tr><th>Quantity</th><th>Value</th><th>How</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>' + f'<p class="tot">{esc(typed_inputs(k))}</p>' + cite(c, pid) + (f'<p class="consts">This page&rsquo;s totals as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
-            f'A factor with no page of its own reads its <a href="../method.html#constants">starting value</a> ({consts}), and a '
-            f'page&rsquo;s starting point counts with weight K = {CONST["K"]} times a bounded reward for the independent '
-            f'replications it records, so at most {EV.REP_CAP:g} x K.</p></section>')
+            if filed: r('Reasons to agree, total', f2(s['pro'])); r('Reasons to disagree, total', f2(s['con']))
+            starts(); r('Validity score' if k == 'interest' else f'{lab} score', f2(s['truth']))
+        if k == 'media':
+            r('Influence score', f2(s['impact']))
+            acc = work_accuracy(c, pid)
+            if acc is not None: r('Media truth score', sf(acc))
+            r('Beliefs citing it', str(len(work_beliefs(c, pid))))
+    r('Relied on (ReasonRank)', f'{c.rank.of(pid):.4f}, place {c.rank.place_of(pid):,} of {len(c.specs):,}')
+    r('Work value', f'{c.rank.of(pid) * (1 - c.conf.of(pid)):.4f}')
+    if k == 'belief': r('Complete', 'yes' if not PUBLISH.missing(sp) else 'no')
+    r({'importance': 'At least one interest', 'interest': 'Argued both ways, both readings filled'}.get(k, 'Reasons on both sides'), 'yes' if s['complete'] else 'no')
+    consts = ', '.join(f'{name} {CONST[k_]:g}' for name, k_ in (('Truth', 'UNARG'), ('Linkage', 'DEFLINK'), ('Importance', 'DEFIMP'), ('Uniqueness', 'DEFUNIQ')))
+    return (H.section('Scoring Engine', 'Computed at build time.', GUIDE.link('engine'), anchor='engine')
+            + '<table class="plain engine"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>' + ''.join(rows)
+            + f'</tbody></table><p class="tot">{esc(typed_inputs(k))}</p>' + cite(c, pid)
+            + f'<p class="consts">This page&rsquo;s totals as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
+              f'A factor nobody has argued reads its <a href="../method.html#constants">starting value</a>: {consts}.</p></section>')
 
 def work_beliefs(c, mp):
     """(belief page, side) for every belief page that cites a work, supports first."""
@@ -2206,7 +2213,7 @@ def render_special(c, pid):
              + f'<p class="cap">{GIT_NOTE}: this page is <code>{esc(key)}</code> in the pages table and what it lists is in the edges table.</p></section>')
     o.append(help_line(H.up) + credit(c, H.up))
     o.append(score_panel(H, c, pid))
-    o.append(contribute_script(H.up))
+    o.append(contribute_script(H.up, key, o))
     o.append(FOOT)
     return ''.join(o)
 
@@ -2254,7 +2261,7 @@ def media_head(c, pid, title):
              f'<a href="../media.html#{kind_anchor(typ)}">{esc(heading)}</a>']
     crumb = '<p class="crumb"><em>' + ' › '.join(parts) + '</em></p>'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title>{HEAD_CSS}<link rel="stylesheet" href="../ise.css"></head><body><a class="skip" href="#claim">Skip to the work</a><main id="claim">{crumb}')
+            f'<title>{esc(title)}</title>{HEAD_CSS}<link rel="stylesheet" href="../ise.css">{page_script("../")}</head><body><a class="skip" href="#claim">Skip to the work</a><main id="claim">{crumb}')
 
 
 def render_media(c, pid):
@@ -2424,7 +2431,7 @@ def render_media(c, pid):
              + '<p class="cap">The Add links take a reason either way, a finding, a yardstick, a prediction or who gains. '
              f'A belief this work bears on is added from that belief&apos;s page, under Media Resources. {GIT_NOTE}: this page is <code>{esc(key)}</code> in the pages table and what it lists is in the edges table.</p></section>')
     o.append(help_line(H.up) + credit(c, H.up))
-    o.append(contribute_script(H.up))
+    o.append(contribute_script(H.up, key, o))
     o.append(FOOT)
     return ''.join(o)
 
@@ -2440,7 +2447,7 @@ def root_head(title, crumbs, up='', skip='Skip to the content', main_class=''):
     trail = f'<p class="crumb"><em>{" › ".join(parts)}</em></p>' if parts else ''
     cls = f' class="{main_class}"' if main_class else ''
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title>{HEAD_CSS}<link rel="stylesheet" href="{up}ise.css"></head><body>'
+            f'<title>{esc(title)}</title>{HEAD_CSS}<link rel="stylesheet" href="{up}ise.css">{page_script(up)}</head><body>'
             f'<a class="skip" href="#main">{esc(skip)}</a><main id="main"{cls}>' + trail)
 
 def claim_kind(c, pid):
@@ -2600,20 +2607,18 @@ def score_panel(H, c, pid):
          f'<p class="ht" id="score-how-title">How this score is worked out</p>',
          f'<p><span class="lab">Kind of debate</span> {kind}. {esc(d["asks"])}</p>',
          f'<p><span class="lab">What settles it</span> {d["settles"]}</p>',
-         f'<p><span class="lab">Rule</span> <a href="{up}{rule["href"]}">{esc(rule["name"])}</a>. {esc(rule["says"])}</p>',
+         f'<p><span class="lab">Rule</span> <a href="{up}{rule["href"]}">{esc(rule["name"])}</a>. {esc(rule["short"])}</p>',
          f'<p class="form">{esc(rule["formula"])}</p>',
          f'<p><span class="lab">Score</span> {score_here(H, c, pid)}</p>']
     if rid == 'count':
         cap = (f' Its logical validity is held down by the weakest premise it needs, {rowref(H, c, s["weakest_comp"])}.'
                if s.get('held') else '')
-        o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to the truth score of any page that lists it as a '
-                 f'reason. It counts a reason only once something stands behind it, an argument on its page or a source its page '
-                 f'names, so a reason with neither adds nothing to it.{cap} '
+        o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to any page that lists it as a reason. '
+                 f'It counts a reason only once an argument or a source stands behind it.{cap} '
                  f'<a href="{up}method.html#compared">How the two compare</a>.</p>')
     if rid == 'linkage':
-        o.append(f'<p><span class="lab">Truth score&apos;s reading</span> {f2(s["truth"])}. What a truth score multiplies the reason by. It counts a '
-                 f'reason filed here only once something stands behind it, an argument on its page or a source its page names, so a '
-                 f'reason with neither moves it nowhere. <a href="{up}method.html#linkage-counted">How the two compare</a>.</p>')
+        o.append(f'<p><span class="lab">Truth score&apos;s reading</span> {f2(s["truth"])}. What a truth score multiplies the reason by. '
+                 f'It counts a reason filed here only once an argument or a source stands behind it. <a href="{up}method.html#linkage-counted">How the two compare</a>.</p>')
     if d['id'] == 'policy' and k in ('belief', 'claim'):
         if (s['cba']['ben'] or s['cba']['cos']) and not s['ev_range']['priced']:
             net = 'none of its costs and benefits is priced yet'
@@ -2819,6 +2824,13 @@ def clip(text, n):
     return text if len(text) <= n else text[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 
+def github_link(query, words, attrs=' rel="nofollow"'):
+    """A link on a belief, claim or other page to one of GitHub's filled-in forms: the fields intake reads and nothing
+    else. contribute.js adds the title (the claim in words) and the new tab as the link is used, so the claim is not
+    written out again inside every address; with scripts off the title is the form's own and every field is filled in."""
+    return f'<a href="{esc(NEW_ISSUE + "?" + _q(query))}"{attrs}>{esc(words)}</a>'
+
+
 def vote_title(key, vote, on=None, text=None, on_text=None):
     """The issue title a vote arrives under: the thumb the reader clicked and the claim in words, so the GitHub
     page says what is being voted on before anything else does. contribute.js writes the same title."""
@@ -2832,9 +2844,10 @@ def vote_title(key, vote, on=None, text=None, on_text=None):
 def vote_url(key, vote, on=None, text=None, on_text=None):
     """A prefilled vote issue. With `on`, the vote is on whether the claim `key` bears on the page `on`, which is a
     vote on the argument as an argument; without it, on whether the claim is true. `text` and `on_text` are the
-    two claims in words, for the title; intake reads only the fields."""
-    title = vote_title(key, vote, on, text, on_text)
-    return f'{NEW_ISSUE}?' + _q([('template', 'vote.yml'), ('labels', 'vote'), ('title', title), ('page', key), ('vote', vote), ('on', on)])
+    two claims in words, for the title. A thumb leaves them out where the page has the words beside it, and contribute.js
+    adds the same title as the thumb is used; intake reads only the fields."""
+    title = [('labels', 'vote'), ('title', vote_title(key, vote, on, text, on_text))] if text else []
+    return f'{NEW_ISSUE}?' + _q([('template', 'vote.yml'), *title, ('page', key), ('vote', vote), ('on', on)])
 
 
 def votes_search(key):
@@ -2844,6 +2857,8 @@ def votes_search(key):
 
 
 VOTE_GO = 'A vote says what you feel, not what is true.'
+# a weak linkage is about this one question: the same argument may bear strongly on another belief
+WEAK_TIP = 'This is about that one question; on another belief its linkage is separate.'
 # what a page whose links leave for GitHub says once, at its foot, with the links it means in front
 GITHUB_FORM = '%s opens a filled-in form on GitHub, which needs a free account.'
 # on a link that files something on GitHub from a list: the form opens in a new tab, so the list being read is kept.
@@ -2852,8 +2867,9 @@ LEAVES = ' target="_blank" rel="nofollow noopener"'
 
 
 def thumb(url, vote, word, tip, count):
-    """One thumb: the icon, the count beside it, and the word a screen reader says in place of the icon."""
-    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} counted so far). {VOTE_GO}")}" '
+    """One thumb: the icon, the count beside it, and the word a screen reader says in place of the icon. Its hover text
+    ends with VOTE_GO, and a weak linkage's with WEAK_TIP before it, which page.js adds because every thumb says the same."""
+    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} counted so far).")}" '
             f'href="{esc(url)}" rel="nofollow"><span class="sr">{esc(word)}</span><span class="vc">{count}</span></a>')
 
 
@@ -2863,9 +2879,12 @@ def vote_links(c, pid, words=('Feels true', 'Feels false'), lead=None, detail=Fa
     asks about the row's importance page, with `lead` saying what the question is. `detail` is for a heading line:
     it adds a link to who voted and, once MIN_VOTERS have, the share that agrees beside the truth score."""
     key = c.key[pid]; n = getattr(c, 'votes', {}).get(key) or {'agree': 0, 'disagree': 0}
+    # a claim's words are its page's heading and its line's link; a factor page's question is in two halves on its own
+    # heading and nowhere on a line, so a vote on one carries its words
+    said = None if c.kind(pid) in ('belief', 'claim', 'interest', 'media') else c.standalone(pid)
     out = ['<span class="votes">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
     for v, w, t in zip(('agree', 'disagree'), words, tips):
-        out.append(thumb(vote_url(key, v, text=c.standalone(pid)), v, w, t, n[v]) + ' ')
+        out.append(thumb(vote_url(key, v, text=said), v, w, t, n[v]) + ' ')
     total = n['agree'] + n['disagree']
     if detail and total:
         out.append(f'<a class="vn" href="{esc(votes_search(key))}" rel="nofollow">who voted</a> ')
@@ -2893,12 +2912,12 @@ def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it')
     the conclusion it names. `who` is what the hover calls `x`: a work's page passes "this work", because there
     the row's text is the belief and "it" would read as the belief."""
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
+    # the title's words are on the page when `y` is the page being read and its heading is the claim itself
+    said = () if y == here and c.kind(y) in ('belief', 'claim', 'interest', 'media') else (c.standalone(x), c.standalone(y))
     to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    # a weak linkage is about this one question: the same argument may bear strongly on another belief
-    for v, w, t in (('agree', 'strong', f'Strong: {who} bears on {to}'),
-                    ('disagree', 'weak', f'Weak: {who} bears little on {to}. This is about that one question; on another belief its linkage is separate')):
-        out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
+    for v, w, t in (('agree', 'strong', f'Strong: {who} bears on {to}'), ('disagree', 'weak', f'Weak: {who} bears little on {to}')):
+        out.append(thumb(vote_url(kx, v, ky, *said), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
     out.append('</span>')
@@ -2973,11 +2992,13 @@ def add_form(up, section, side='agree', page=None, topic=None, first=False, labe
     What the page carries is one line, the link that opens the form, and not the form: a form under every table
     was half of all the HTML on the site, every byte of it repeated on every page. The forms are written once, to
     data/forms.html (forms_fragment), and contribute.js builds a link's form from there the first time the link is
-    used: the link names the section and the side, its address the page, its words the form's heading, and data-o
-    any wording `override` changed. The link's id is the id the form had, so a link to #add-... still lands. Its
-    address is GitHub's own form for the same table with the page, section and side filled in, which is where it
-    goes with scripts off or before the forms have arrived; the issue form supplies its own label, and intake
-    rebuilds a title that is only the form's prefix, so the address carries neither.
+    used: the link names the section, its words the form's heading, and data-o any wording `override` changed. The
+    link's id is the id the form had, so a link to #add-... still lands.
+
+    It is a button of one of the two small forms at the foot of the page (github_forms), which hold what every link
+    on the page has in common: the address of GitHub's own form, the page and the side. So with scripts off, or before
+    the forms have arrived, it goes to GitHub's form for the same table with the page, section and side filled in, as
+    the address written out on every link did, at a third of the bytes: those addresses were 105 MB of the site.
 
     Three forms stay whole on the page, a popover behind a button that opens it with no script: the one that
     proposes a belief, which goes to another issue form; a list page's, which passes `choose`, the (key, label)
@@ -2989,12 +3010,10 @@ def add_form(up, section, side='agree', page=None, topic=None, first=False, labe
     words = all(k == 'label' or (k in SAID and bool(v) == bool(base[k])) for k, v in said.items())
     if section == 'belief' or choose or not labelled or not page or not words:
         return f'<button type="button" class="addlink" popovertarget="{fid}">{esc(label)}</button>' + form
-    from urllib.parse import quote
     o = {k: said[k] for k in SAID if k in said and said[k] != base[k]}
     # single quotes around the JSON, so its own double quotes cost a byte each and not six
     o = (" data-o='" + html.escape(json.dumps(o, separators=(',', ':'), ensure_ascii=False), quote=False).replace("'", '&#39;') + "'") if o else ''
-    return (f'<a class="addlink" id="{fid}" href="{NEW_ISSUE}?template=contribute.yml&amp;page={quote(page, safe="")}&amp;section={section}&amp;side={side}" '
-            f'data-add="{section}"{"" if side == "agree" else f" data-side={chr(34)}{side}{chr(34)}"}{o} target="_blank" rel="nofollow noopener">{esc(label)}</a>')
+    return f'<button class="addlink" form="{ADD_FORM[side]}" id="{fid}" name="section" value="{section}"{o}>{esc(label)}</button>'
 
 
 def _form(up, section, side='agree', page=None, topic=None, first=False, labelled=True, choose=None, choose_label=None, override=None):
@@ -3064,6 +3083,19 @@ def forms_fragment():
     return ''.join(_form('', s, side)[2] for s in FORMS if s != 'belief' for side in (('agree', 'disagree') if s == 'argument' else ('agree',)))
 
 
+# the form at the foot of a page that a link on each side is a button of
+ADD_FORM = {'agree': 'gh', 'disagree': 'gd'}
+
+
+def github_forms(page, markup=None):
+    """The one or two forms the Add links of a page are buttons of (add_form): a GET to GitHub's new-issue address
+    with the page and the side in it, and the button pressed adds the section. With the page's `markup`, only the
+    forms a button in it names."""
+    return ''.join(f'<form id="{fid}" action="{NEW_ISSUE}" target="_blank" rel="noopener">'
+                   + ''.join(f'<input type="hidden" name="{k}" value="{esc(v)}">' for k, v in (('template', 'contribute.yml'), ('page', page), ('side', side)))
+                   + '</form>' for side, fid in ADD_FORM.items() if markup is None or f' form="{fid}"' in markup)
+
+
 def forms_grid(up, page, sections, first=True):
     """Several first-row forms side by side, for the parts of a page nobody has filled in yet."""
     return '<div class="forms">' + ''.join(add_form(up, s, 'agree', page, first=first) for s in sections) + '</div>'
@@ -3074,11 +3106,9 @@ def take_part(up, page_kind='page', key=None):
     it explains, and every table already ends with its own Add link): what a form does and the account it needs, with
     a link to the guide page for what happens after the button and the ways in without a form or an account; then,
     for a page with a key, the page as a Reason Outline."""
-    return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Every table above that takes entries has an Add link that opens a '
-            f'short form; submitting it opens a prefilled GitHub issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
+    return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Each Add link opens a short form that becomes a GitHub '
+            f'issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            '<noscript><p class="fine">With scripts turned off, each Add link opens the form on GitHub with this page and its table filled in; '
-            'the check for a claim already on the site and the Copy as text button need scripts.</p></noscript>'
             + (outline_link(key, up) if key else ''))
 
 
@@ -3093,13 +3123,14 @@ def outline_form_url(key=None):
 
 def outline_link(key, up):
     """The page printed as a Reason Outline (p/<key>.txt or t/<key>.txt beside it), and how to send it back."""
-    return (f'<p class="fine outline-link"><a href="{esc(key)}.txt">{OUTLINE_LINK}</a>: copy it, add your own lines under the ones they are '
-            f'about, and post it back with the <a href="{esc(outline_form_url(key))}" rel="nofollow">outline form</a> '
-            f'(<a href="{up}outline.html">how to write one</a>).</p>')
+    return (f'<p class="fine outline-link"><a href="{esc(key)}.txt">{OUTLINE_LINK}</a>: copy it, add your own lines and post it back with the '
+            f'{github_link([("template", "outline.yml")], "outline form")} (<a href="{up}outline.html">how to write one</a>).</p>')
 
 
-def contribute_script(up):
-    return f'<script src="{up}contribute.js" defer></script>'
+def contribute_script(up, page=None, parts=()):
+    """The script behind a page's forms, thumbs and links to GitHub and, for a page with Add links (`page` its key,
+    `parts` its markup so far), the forms those links are buttons of."""
+    return (github_forms(page, ''.join(parts)) if page else '') + f'<script src="{up}contribute.js" defer></script>'
 
 
 def read_votes(content, detail=False):
@@ -3296,7 +3327,7 @@ def render_topic(c, tkey, title):
     held, mark, gone, spare = [], [None], [False], []
     def closes():
         if gone[0] and mark[0] is not None:
-            spare.extend(x for x in o[mark[0]:] if x.startswith(('<a class="addlink"', '<button type="button" class="addlink"')))
+            spare.extend(x for x in o[mark[0]:] if x.startswith(('<button class="addlink"', '<button type="button" class="addlink"')))
             del o[mark[0]:]; held.clear()
         o.extend(held); held.clear(); mark[0] = None; gone[0] = False
     def opens(h2): closes(); mark[0] = len(o); o.append(h2)
@@ -3394,7 +3425,7 @@ def render_topic(c, tkey, title):
         o.append(outline_link(tkey, H.up))
         o.append(add_form(H.up, 'belief', topic=tkey))
         o.append(f'<p class="cap">{GIT_NOTE}: a belief is a line in the pages table with the topic <code>{esc(tkey)}</code>.</p>')
-        o.append(stamp(c, H.up)); o.append(contribute_script(H.up)); o.append(FOOT)
+        o.append(stamp(c, H.up)); o.append(contribute_script(H.up, tkey, o)); o.append(FOOT)
         return ''.join(o)
     # ---- topic metrics: the ones that can be computed, each counted from the same rows the tables below show.
     ef, ea = [], []
@@ -3674,7 +3705,7 @@ def render_topic(c, tkey, title):
     o.append(add_form(H.up, 'belief', topic=tkey))
     o.append(f'<p class="cap">{GIT_NOTE}. A belief is a line in the pages table with the topic <code>{esc(tkey)}</code>. A cell on this page is a line in the edges table with page <code>{esc(tkey)}</code> and one of the topic sections.</p>')
     o.append(stamp(c, H.up))
-    o.append(contribute_script(H.up))
+    o.append(contribute_script(H.up, tkey, o))
     o.append(FOOT)
     return ''.join(o)
 
@@ -4332,6 +4363,9 @@ def faq(c):
          'list, and a draft says what it still needs. Nothing is deleted for being unfinished.'),
         ('Do votes change a score?',
          'No. ' + VOTE_NOTE + ' A wide gap between the two shows where a reason is missing from the page.'),
+        ('Can I work out what follows from my own beliefs?',
+         'Yes. Answer the arguments under a belief, say what you value, and see what they add up to and why. Your answers stay in your own '
+         f'browser and change nothing on the site. <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a>.'),
         ('Is the money real?',
          'No. It is play money: nothing can be paid in or taken out, and no amount invested or bet moves a score. '
          '<a href="invest.html">Investing</a> · <a href="bets.html">Betting</a>.'),
@@ -4377,7 +4411,7 @@ def site_map(c):
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
-        ('Taking part', [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
+        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), ('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
@@ -4733,6 +4767,8 @@ def render_privacy(c, title):
                                    'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
                                    'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.')
                                    + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you choose to have it counted on GitHub.'),
+        ('My answers', f'What you answer on <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> is kept by your own browser, on your own device. It is sent '
+                       'nowhere and no score reads it. Clear every answer on that page removes it.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
@@ -4899,12 +4935,12 @@ def render_index(c, title):
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
-    o.append(f'<p class="under">{meta}<a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
+    o.append(f'<p class="under">{meta}<a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> · <a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
              f'<a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
     o.append(stamp(c))
     o.append(contribute_script(''))
-    o.append('</main>' + JS + '</body></html>')
+    o.append(FOOT)
     return ''.join(o)
 
 # ------------------------------------------------------------------------------------------------ paging
@@ -5254,7 +5290,7 @@ def render_scores(c, title, pages=None):
         o.extend(scores_row(c, p, idx) for p in pg['rows'])
         o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
         o.append(about)
-        o.append(stamp(c) + '</main>' + JS + find_script() + '</body></html>')
+        o.append(stamp(c) + '</main>' + find_script() + '</body></html>')
         out[pg['file']] = ''.join(o)
     return out
 
@@ -5553,35 +5589,40 @@ def render_resolve(c, title):
     return list_files(c, pages, 'Conflict resolution', 'Conflict resolution', deck(VIEW_ASKS['resolve.html']), section, about, view=True)
 
 # ------------------------------------------------------------------------------------------------ play money
-PLAY_NOTE = ('Play money, shown beside the analysis and never read by it: no amount invested or bet moves a score.')
 
-def stake_url(key, kind, side, text=None):
-    """A prefilled stake issue: play money for or against a page, as an investment or as a bet. `text` is the claim
-    in words, for the title, so the GitHub page says what the money is going on; intake reads only the fields."""
+def stake_query(key, kind, side, text=None):
+    """The fields of a prefilled stake issue: play money for or against a page, as an investment or as a bet. `text` is
+    the claim in words, for the title, so the GitHub page says what the money is going on; a link on the claim's own
+    page leaves it out and contribute.js adds the same title as the link is used. Intake reads only the fields."""
     if kind == MARKET.ON_SCORE:
         what, said = 'Bet the Score ends ' + ('higher' if side == 'agree' else 'lower'), 'higher' if side == 'agree' else 'lower'
     else:
         what = {'invest': 'Invest', 'sell': 'Sell shares', 'bet': 'Bet'}[kind] + (' for' if side == 'agree' else ' against')
         said = 'for' if side == 'agree' else 'against'
-    return f'{NEW_ISSUE}?' + _q([('template', 'stake.yml'), ('labels', 'stake'), ('title', f'{what}: {clip(text or key, 110)}'), ('page', key), ('kind', kind),
-                                 ('side', said)])
+    title = [('labels', 'stake'), ('title', f'{what}: {clip(text, 110)}')] if text else []
+    return [('template', 'stake.yml'), *title, ('page', key), ('kind', kind), ('side', said)]
 
-def stake_links(c, pid, kind, words):
-    key = c.key[pid]
-    return ' · '.join(f'<a href="{esc(stake_url(key, kind, s, c.standalone(pid)))}"{LEAVES}>{esc(w)}</a>' for s, w in zip(('agree', 'disagree'), words))
+def stake_url(key, kind, side, text=None):
+    return f'{NEW_ISSUE}?' + _q(stake_query(key, kind, side, text or key))
 
-def sell_links(c, pid, held):
+def stake_link(c, pid, kind, side, words, here=False):
+    """One link that puts play money on a page. On the page itself (`here`) it is short; on a list it carries its title."""
+    if here: return github_link(stake_query(c.key[pid], kind, side), words)
+    return f'<a href="{esc(stake_url(c.key[pid], kind, side, c.standalone(pid)))}"{LEAVES}>{esc(words)}</a>'
+
+def stake_links(c, pid, kind, words, here=False):
+    return ' · '.join(stake_link(c, pid, kind, s, w, here) for s, w in zip(('agree', 'disagree'), words))
+
+def sell_links(c, pid, held, here=False):
     """The way back out of a holding, offered only for a side somebody holds."""
-    key = c.key[pid]
     sides = [(s, w) for s, w in (('agree', 'for'), ('disagree', 'against')) if held[s] > 0]
     if not sides: return ''
-    return ' Sell shares back: ' + ' · '.join(f'<a href="{esc(stake_url(key, "sell", s, c.standalone(pid)))}"{LEAVES}>{w}</a>' for s, w in sides) + '.'
+    return ' Sell shares back: ' + ' · '.join(stake_link(c, pid, 'sell', s, w, here) for s, w in sides) + '.'
 
-def market_url(c, pid):
+def market_link(c, pid):
     """A prefilled issue that links a market on Kalshi or Polymarket to a page; intake checks the address and opens a
     pull request (exchanges.py)."""
-    return f'{NEW_ISSUE}?' + _q([('template', 'market.yml'), ('labels', 'market'), ('title', f'Link a market: {clip(c.standalone(pid), 110)}'),
-                                 ('page', c.key[pid])])
+    return github_link([('template', 'market.yml'), ('page', c.key[pid])], 'Link a market that asks this')
 
 def questions_of(c):
     """pid -> the prediction as a market question (exchanges.py), made once a build."""
@@ -5637,7 +5678,7 @@ def market_question(H, c, pid):
     if 'kalshi' not in on: ways.append(f'<a href="{esc(EXCH.EXCHANGES["kalshi"]["how"])}"{LEAVES}>How Kalshi takes a suggestion</a>')
     if 'polymarket' not in on: ways.append(f'<a href="{esc(EXCH.post_url(c, q, PUBLIC))}"{LEAVES}>Post it to @Polymarket on X</a>')
     if not ways: return ''
-    ways.append(f'<a href="{esc(market_url(c, pid))}"{LEAVES}>Link a market that asks this</a>')
+    ways.append(market_link(c, pid))
     text = EXCH.as_text(c, q, PUBLIC)
     return (H.section('Market Question', 'What Kalshi and Polymarket ask of a suggested market. Neither lets a site open one, and each decides what it lists.',
                       GUIDE.link('market-question'), anchor='market-question')
@@ -5648,10 +5689,8 @@ def pool_money(p):
     """What a pool on a Score holds, each way."""
     return f'{play(p["agree"])} on higher and {play(p["disagree"])} on lower'
 
-def score_bet_links(c, pid):
-    key = c.key[pid]
-    return ' · '.join(f'<a href="{esc(stake_url(key, MARKET.ON_SCORE, s, c.standalone(pid)))}"{LEAVES}>{w}</a>'
-                      for s, w in (('agree', 'higher'), ('disagree', 'lower')))
+def score_bet_links(c, pid, here=False):
+    return stake_links(c, pid, MARKET.ON_SCORE, ('higher', 'lower'), here)
 
 def bet_month(c):
     """The month the build was made in, by name, and the day its bets on a Score settle. A page is read long after it is
@@ -5665,12 +5704,12 @@ def score_bets(c, pid):
     built in, with its line once somebody has opened it, then any earlier pool that has yet to settle. A pool nobody
     has opened shows no money, only the two links."""
     book = book_of(c); key = c.key[pid]; month, due = bet_month(c)
-    now, links = book.line(key, due), score_bet_links(c, pid)
+    now, links = book.line(key, due), score_bet_links(c, pid, here=True)
     if now:
         out = (f'Bets placed in {month}: will this Score be higher than {sf(now["line"])} on {due}? In the pool: {pool_money(now)}. '
                f'Bet that it will be: {links}.')
     else:
-        out = (f'Bet that this Score will be {links} on the last day of the month after the bet than on the day that month&rsquo;s first bet is '
+        out = (f'Bet that it will be {links} on the last day of the month after your bet than on the day the first bet of your month is '
                f'recorded. A bet placed in {month} settles on {due}.')
     for p in book.lines_on(key):
         if p['settled'] is None and p['due'] != due:
@@ -5702,6 +5741,83 @@ def posted_since(c, key, opened_at, opened):
 # from scratch with today's belief score (about god or anything else) and if the score goes up their game's player's
 # strength score would go up." wars.py is the rule and site_api.py the files a game reads; these are the pages. A war's
 # page is one template, so nothing on it is written for one war, and no scorer reads a war (test_wars.py).
+# A reader's own conclusions (the owner, December 2026: "allows users to enter their own positions on arguments and
+# prioritize their values", to work out "which conclusions follow from their beliefs and values"). One page serves every
+# belief: personal.js fills it in from mine/<key>.json and from answers that never leave the reader's browser.
+MINE_START = 10
+
+def meaning_links(c):
+    """What each value can mean, each a claim people argue: linked to its page where the site has one, and to the form
+    that proposes it where it does not. The site takes no side between them, and no number reads them."""
+    at = {strip_period(c.standalone(p)).lower(): p for p in c.specs if c.kind(p) in ('belief', 'claim')}
+    out = []
+    for key, name, _, meanings in PERSONAL.VALUES:
+        said = []
+        for m in meanings:
+            pid = at.get(strip_period(m).lower())
+            go = (f'<a href="p/{c.href(pid)}">{esc(m)}</a> (Score {score_text(c, pid)})' if pid is not None else
+                  f'{esc(m)} <a href="{NEW_ISSUE}?{esc(_q([("template", "belief.yml"), ("labels", "belief"), ("title", "Belief: " + clip(m, 110)), ("text", m)]))}"{LEAVES}>Propose it as a belief to argue</a>')
+            said.append(f'<li>{go}</li>')
+        out.append(f'<details data-value="{key}"><summary>What it can mean</summary><ul class="gaps">{"".join(said)}</ul></details>')
+    return ''.join(out)
+
+def render_mine(c, title):
+    """My conclusions. The parts are here for every belief alike and are shown once one is chosen; a reader without
+    scripts is told what the page needs and where the same arguments can be read."""
+    T = PERSONAL.TITLE
+    def part(ident, name, body, wants=True, cap=''):
+        return (f'<section id="{ident}"{" data-needs=" + chr(34) + "conclusion" + chr(34) + " hidden" if wants else ""}><h2><span>{name}</span></h2>{body}'
+                + (f'<p class="blurb">{cap}</p>' if cap else '') + '</section>')
+    ready = [b for b in c.beliefs if c.complete(b) and (c.stats(b)['cba']['ben'] or c.stats(b)['cba']['cos'])] or sorted(c.beliefs)
+    start = sorted(ready, key=lambda b: (-c.engaged.of(b), c.key[b]))[:MINE_START]
+    o = [root_head(T, [('Home', 'index.html'), (T, '')], main_class='index')]
+    o.append(f'<h1>{T}</h1>' + deck('Answer the arguments, say what you value, and see what follows.', jump='About this page'))
+    o.append('<noscript><p class="take">Working out a conclusion here needs scripts turned on. Every argument can be read without them, from '
+             '<a href="all.html">Scores</a>.</p></noscript>')
+    o.append('<div id="mine-app" hidden>')
+    o.append('<p class="take" id="kept" role="status" hidden></p>')
+    o.append('<div class="filter"><label for="find">Find a belief</label><input id="find" type="search" autocomplete="off"></div><div id="found" role="status"></div>')
+    o.append(part('result', 'What follows', '<p class="bl" id="conclusion"></p><p class="verdict"><span class="lab">On my answers</span> <strong id="verdict"></strong></p>'
+                  '<div class="bar" id="bar" role="img"></div><dl class="readout" id="parts"></dl><p class="src" id="basis"></p>'
+                  '<h3 class="sub">My own view of it</h3><div id="own"></div>'
+                  '<p class="src"><label><input type="checkbox" id="unanswered"> Count only what I have answered</label></p>',
+                  cap='My own view is compared with the result and is never part of it. <a href="method.html#personal">How each number is worked out</a>.'))
+    o.append(part('arguments', 'Reasons and evidence', '<div id="tree"></div>'))
+    o.append(part('held-part', 'Beliefs that lead here', '<div id="held"></div>', cap='A belief counts here only once I answer it, in proportion to its Linkage to this conclusion.'))
+    o.append(part('outcomes-part', 'Costs and benefits', '<div id="outcomes"></div>',
+                  cap='Estimates are in units that do not convert into each other, so they are shown and not added. If an outcome does not serve what I mean by a value, I can change what it counts toward.'))
+    o.append('<section id="values"><h2><span>What I value</span></h2>'
+             '<div class="rankby" role="group" aria-label="How I say it"><label><input type="radio" name="how" value="weights"> Weigh each one</label> '
+             '<label><input type="radio" name="how" value="order"> Put them in order</label></div><div id="value-list"></div>'
+             '<p class="blurb">My priority is 1 when every value is weighed alike. It weighs costs and benefits and never changes what is true.</p>'
+             f'<div id="meanings" hidden>{meaning_links(c)}</div></section>')
+    o.append(part('why', 'Why', '<h3 class="sub">What counts most</h3><div id="influences"></div><h3 class="sub">What my values add</h3><div id="by-value"></div>'
+                  '<h3 class="sub">What I am unsure of</h3><div id="unsure"></div><h3 class="sub">What would change the verdict</h3><div id="flips"></div>'
+                  '<h3 class="sub">Where my answers pull apart</h3><div id="apart"></div>'))
+    o.append(part('look', 'What to look into next', '<div id="ask"></div>', cap='First what could change the verdict, then what moves My score most and is least settled.'))
+    o.append(part('leads-part', 'Where this belief leads', '<div id="leads"></div>', cap='My own view of this belief adds to each conclusion in proportion to its Linkage there, so one belief can count for a lot in one place and little in another.'))
+    o.append(part('compare', 'Where we differ', '<p class="src" id="with"></p><div id="differ"></div><p class="acts"><label class="file">Compare with another person&rsquo;s file '
+                  '<input type="file" id="compare-file" accept="application/json,.json"></label><button type="button" id="site-again" hidden>Compare with the site again</button></p>'))
+    o.append('<section id="reach-part" hidden><h2><span>Conclusions my answers reach</span></h2><div id="reach"></div></section>')
+    o.append('<section id="keep"><h2><span>Keep or share my answers</span></h2><p class="acts"><button type="button" id="save">Save to a file</button> '
+             '<label class="file">Open a saved file <input type="file" id="open" accept="application/json,.json"></label> <button type="button" id="forget">Clear every answer</button></p></section>')
+    o.append('</div>')
+    o.append('<section id="start"><h2><span>Beliefs to start with</span></h2><ol class="sibs">' + ''.join(
+        f'<li><a href="{PERSONAL.PAGE}?page={esc(c.key[b])}">{esc(c.standalone(b))}</a></li>' for b in start) + '</ol></section>')
+    o.append(about_foot([
+        ('My score', 'It adds up as the Score on a belief&rsquo;s page does, with my answers in place of the site&rsquo;s. With no answers, its '
+                     'reasons and evidence come to exactly the site&rsquo;s Score.'),
+        ('Kept apart', 'My answers never change a score on the site, my values never change what counts as true, and how many people agree '
+                       'with something is never counted as a reason for it.'),
+        ('Where they are kept', 'In this browser, on this device, and nowhere else. Save them to a file to keep them longer, move them, or let '
+                                'somebody compare theirs.'),
+        ('A verdict is not an order', 'It says what my answers add up to under a stated rule. If it looks wrong, one of the answers, a weight or a missing '
+                                      'argument is worth another look.')],
+        [('method.html#personal', 'The rule, with every number'), ('privacy.html', PRIVACY_TITLE), ('reading.html', 'How to read a belief page')], heading='About this page'))
+    o.append(stamp(c) + '<script src="personal.js" defer></script>' + FOOT)
+    return ''.join(o)
+
+
 WARS_TITLE = 'Wars of ideas'
 API_TITLE = 'API'
 WAR_SHOWN = 3     # the wars a belief or claim page names among its numbers before it sends the reader to the list
@@ -5744,11 +5860,10 @@ def wars_line(c, pid):
     """What a belief or claim page says of wars of ideas among its numbers: the wars over it, each with both sides'
     Player strength, and the link that starts one. A page with many names the first few and the list."""
     key = c.key[pid]; mine = [w for w in wars_of(c) if w['page'] == key]
-    start = f'<a href="{esc(war_url(key, c.standalone(pid)))}"{LEAVES}>Start {"another" if mine else "a war of ideas"}</a>'
+    start = github_link([('template', 'war.yml'), ('page', key)], 'Start another' if mine else 'Start a war of ideas')
     rules = '<a href="../method.html#wars">The rules</a>.'
     if not mine:
-        return (f'{start} over this Score. Both sides start with a Player strength of {WARS.BASE:,}; the side for it gains as the Score '
-                f'rises, and the side against it as it falls. {rules}')
+        return f'{start} over this Score. {rules}'
     def when(w): return f'started {w["started"]}' + (f', {"ended" if w["state"] == WARS.ENDED else "ends"} {w["ends"]}' if w['ends'] else '')
     said = [f'<a href="../w/{esc(w["war"])}.html">War {esc(w["war"])}</a>, {when(w)}'
             + (f': Player strength {strength_words(w)}' if w['strength'] else '') for w in mine[:WAR_SHOWN]]
@@ -7370,8 +7485,8 @@ CSS = r'''
 main{max-width:1180px;margin:0 auto;padding-block:20px 56px;padding-inline:20px}
 a{color:var(--navy);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--navy) 35%,transparent)}a:hover{border-bottom-color:var(--navy)}a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 abbr[title]{text-decoration:none;cursor:inherit}
-td.t>a:first-child,h1 a,h2 a,h3 a,.views a,.goes a,.links a,.toc a,.sibs a,.dir a,.facts a,.help a,a.argue,a.post{border-bottom-color:transparent}
-td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a:hover,.links a:hover,.toc a:hover,.sibs a:hover,.dir a:hover,.facts a:hover,.help a:hover,a.argue:hover,a.post:hover{border-bottom-color:currentColor}
+td.t>a:first-child,h1 a,h2 a,h3 a,.views a,.goes a,.links a,.toc a,.sibs a,.dir a,.facts a,.help a,a.argue,a.post,.kindq a{border-bottom-color:transparent}
+td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a:hover,.links a:hover,.toc a:hover,.sibs a:hover,.dir a:hover,.facts a:hover,.help a:hover,a.argue:hover,a.post:hover,.kindq a:hover{border-bottom-color:currentColor}
 .crumb{text-align:right;margin:0 0 6px;font-size:13px;color:var(--ink2)}.crumb a{border:none}
 .kind{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}.kind a{color:inherit;border-bottom-color:transparent}.kind a:hover,.kind a:focus-visible{border-bottom-color:currentColor}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.22;margin:4px 0 8px;text-wrap:pretty}
@@ -7415,11 +7530,11 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .add .lean{margin:6px 0 0;font-size:13px;color:var(--dis-ink)}.add .lean:empty{display:none}.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
 .add .fine{margin:8px 0 0}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
 .forms{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}.forms .add{flex:1 1 100%;margin:0}.forms.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;margin-top:12px}
-.addlink{display:block;width:fit-content;max-width:100%;margin:6px 0 0;padding:5px 0;border:0;background:none;color:var(--navy);font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
+table.engine{width:auto;min-width:min(100%,460px)}.addlink{display:block;width:fit-content;max-width:100%;margin:6px 0 0;padding:5px 0;border:0;background:none;color:var(--navy);font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
 .addlink::before{content:"+ "}.addlink:hover{text-decoration:underline}.addlink:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.forms .addlink{margin:0}
-button.addlink,.add .x{display:none}
+button.addlink[popovertarget],.add .x{display:none}
 @supports selector(:popover-open){
-button.addlink{display:block}.forms.wide{display:flex;gap:0 22px;margin-top:6px}
+button.addlink[popovertarget]{display:block}.forms.wide{display:flex;gap:0 22px;margin-top:6px}
 .add[popover]:not(:popover-open):not(:target),.add[data-wired]:not(:popover-open){display:none}
 .add[popover]:popover-open{position:fixed;inset:max(12px,10vh) 0 auto;margin:0 auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - max(12px,10vh) - 12px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:16px 18px;box-shadow:0 14px 44px rgba(0,0,0,.3)}
 .add[popover]:popover-open::backdrop{background:rgba(12,18,32,.5)}
@@ -7466,6 +7581,15 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 @media screen and (hover:hover){@container side (max-width:659px){.fx .f{position:relative}.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
 .fx :is(.f:hover,.f:has(:focus-visible))>.k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
+.item{border-top:1px solid var(--line);padding:10px 2px;font-size:13.5px}.item .cl{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}.item .cl a,.val summary{border-bottom-color:transparent}.item .cl a:hover{border-bottom-color:currentColor}#ask li>a,#differ li>a{border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
+.ans{font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0}.ans .src{flex-basis:100%;margin:0}.ans input[type=range]{flex:1 1 140px;max-width:260px;min-width:0;min-height:24px;accent-color:var(--navy2)}.ans input.idle{opacity:.45}.ans output{min-width:6.5em}
+.ans button,.rankby label,#mine-app .acts button,#mine-app .acts .file{font:600 12.5px/1.3 var(--sans)}.ans button,#mine-app .acts button{padding:6px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--navy);cursor:pointer}
+.ans button:hover,#mine-app .acts button:hover{border-color:var(--navy)}.ans button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.ans button:disabled{color:var(--mute);cursor:default}.ans .btns{display:inline-flex;gap:4px}
+.ans button:focus-visible,#mine-app .acts button:focus-visible,.ans input:focus-visible,.ans select:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.ans select{font:inherit;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.nest{border-left:2px solid var(--line);margin:8px 0 0 4px;padding-left:12px}.item details>summary,.val summary{cursor:pointer;color:var(--navy);font-size:12.5px;font-weight:600;margin-top:8px}
+.verdict{font-size:20px;margin:8px 0}.verdict .lab{display:block;margin:0 0 2px}.bar{height:12px;border-radius:6px;margin:0 0 12px;border:1px solid var(--line);background:linear-gradient(90deg,var(--agree-ink) var(--for,50%),var(--dis-ink) var(--for,50%))}
+.val{display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,2fr) 9em;align-items:center;gap:2px 14px;border-top:1px solid var(--line);padding:6px 2px;font-size:13.5px}.val .ans{margin:0}.val details{grid-column:1/-1}@media (max-width:640px){.val{grid-template-columns:1fr}}
+#mine-app .acts .file input{font:inherit;font-weight:400;max-width:100%}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
 .tile{background:var(--tile);border-radius:5px;padding:10px 12px}.tile .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}.tile .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0}.tile .sub{font-size:12px;color:var(--ink2)}
@@ -8920,6 +9044,46 @@ def _stamp(c):
             + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 
 
+# ------------------------------------------------------------------------------------------------ what every page shares
+def tips():
+    """Every hover text that is word for word the same wherever it appears, by the short code a page names it with. The
+    texts were 22 MB of the site, one copy for every number on every row; page.js holds each once."""
+    global _TIPS
+    if _TIPS is None:
+        out = {w[0]: t for w, t in COUNT_TIPS.items()}
+        out['R'] = TOTAL_TIP
+        # a linkage page asks a question, and its hover texts say so; one that reads the same there keeps its code
+        out.update({k + 'q': on_question(t) for k, t in list(out.items()) if on_question(t) != t})
+        out.update({'0T': NO_PAGE['truth'], '0Tr': NO_PAGE['truth'] + ', which contributes 0', '0A': NO_PAGE['argument'], '0L': NO_PAGE['linkage'],
+                    '0I': NO_PAGE['importance'], '0U': NO_PAGE['uniqueness'], '0F': NO_FACTOR_PAGE, '0C': 'Unargued: no page yet',
+                    'E': EVS_TITLE, 'Rr': ROW_TOTAL_TIP, 'Rw': WORK_TOTAL_TIP, 'Lw': WORK_LINK_TIP, 'Ri': INTEREST_TOTAL_TIP,
+                    'Rg': GROUP_TOTAL_TIP, 'Vg': VALIDITY_TIP, 'Dg': DRIVES_GROUP_TIP, 'Ds': DRIVES_SHARED_TIP})
+        out.update({f'i{i}': t for i, t in enumerate(GUIDE.INTEREST_COLUMNS.values())})
+        out.update({f's{i}': t for i, t in enumerate(GUIDE.SWEEP_COLUMNS.values())})
+        out.update({f'v{i}': t for i, t in enumerate(GUIDE.VERDICTS.values())})
+        _TIPS = out
+    return _TIPS
+_TIPS = None
+
+def tip_attr(text):
+    """A hover text on an element: its code when every page shares it (page.js puts the words back), and the words
+    themselves when it says something of this one place."""
+    global _TIP_CODES
+    if _TIP_CODES is None: _TIP_CODES = {t: k for k, t in reversed(list(tips().items()))}
+    code = _TIP_CODES.get(text)
+    return f' data-t="{code}"' if code else f' title="{esc(text)}"'
+_TIP_CODES = None
+
+def page_js():
+    """page.js with the shared hover texts filled in, from the constants the pages and the guide are written from."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'page.js'), encoding='utf-8') as fh: js = fh.read()
+    shared = dict(tips(), weak=WEAK_TIP, vote=VOTE_GO, engine=GUIDE.ENGINE_LINES)
+    hole = '{/*TIPS*/}'
+    if js.count(hole) != 1: raise ValueError('page.js has no one place for the shared hover texts')
+    # '<' as its escape, so the file can be written inside a page (make_artifact.py) whatever a text holds
+    return js.replace(hole, json.dumps(shared, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
+
+
 def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False, advertise=False):
     """Render the site: every belief in the tables, however far along, because an argument somebody started is
     never thrown away. A belief that meets publish.CORE_BAR is complete and comes first in every ranking; the
@@ -9007,8 +9171,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     for pid in c.specs: _write(os.path.join(outdir, 'p', c.key[pid] + '.txt'), OP.print_page(tables, c.key[pid], 1, 'words', now))
     for tkey in c.topics: _write(os.path.join(outdir, 't', tkey + '.txt'), OP.print_page(tables, tkey, 1, 'words', now))
     with open(os.path.join(outdir, 'method.html'), 'w') as fh:
-        fh.write(blurbs_below(ths(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, help_line()))))
+        fh.write(blurbs_below(ths(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, page_script(), help_line()))))
     _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS)
+    _write(os.path.join(outdir, 'page.js'), page_js())
     _write(os.path.join(outdir, '.nojekyll'), '')
     # taking part: the duplicate check on the page reads every claim in the FULL tables, drafts included,
     # and the script that runs it is copied beside the pages
@@ -9033,6 +9198,14 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
         json.dump([dict(page=r['page'], **x) for r in c.elsewhere if r['page'] in c.tabs for x in ELSE.as_json([r])],
                   fh, indent=1, ensure_ascii=False)
+    # what a reader's own conclusions are worked out from (personal.py), one file a belief; the arithmetic is personal.js,
+    # in the reader's browser, and nothing a reader answers comes back
+    os.makedirs(os.path.join(outdir, PERSONAL.DIR))
+    for name, data in [('index', PERSONAL.index(c, c.prov.get('rev')))] + [(c.key[b], PERSONAL.belief_file(c, b, c.prov.get('rev'))) for b in sorted(c.beliefs)]:
+        with open(os.path.join(outdir, PERSONAL.DIR, name + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+    _write(os.path.join(outdir, PERSONAL.PAGE), blurbs_below(ths(render_mine(c, title))))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'personal.js'), os.path.join(outdir, 'personal.js'))
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
@@ -9120,12 +9293,29 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
             elif part and target.endswith('.html') and html.unescape(part) not in ids_on(target): broken.append((fn, href))
     return c, broken
 
+# GitHub Pages publishes a site of at most 1 GB, and says so only in its documentation. Stopping a tenth short leaves
+# room to shorten what the pages repeat before the host stops taking them; no entry anyone wrote is ever the thing to cut.
+SIZE_LIMIT = 900e6
+
+
+def site_size(out):
+    return sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(out) for f in fs)
+
+
+def size_fault(size):
+    """What stops a publish when the built site is close to the most its host takes, or ''."""
+    if size <= SIZE_LIMIT: return ''
+    return (f'The site is {size / 1e6:.0f} MB and GitHub Pages publishes at most 1,000. Find what the pages repeat and write it once '
+            f'(page.js, reading.py) until it is under {SIZE_LIMIT / 1e6:.0f}. Never remove an entry to make room.')
+
+
 if __name__ == '__main__':
     HERE = os.path.dirname(os.path.abspath(__file__))
     argv = [a for a in sys.argv[1:] if not a.startswith('--')]
     entry = argv[0] if len(argv) > 0 else os.path.join(HERE, 'ISE_Data_Entry.xlsx')
     out = argv[1] if len(argv) > 1 else os.path.join(HERE, 'site')
     c, broken = build(entry, out, gate='--complete-only' in sys.argv, advertise=True)
-    n = len(c.specs); size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(out) for f in fs)
+    n = len(c.specs); size = site_size(out)
     print(f'{n} pages -> {out}  ({size / 1e6:.1f} MB)  broken internal links: {len(broken)} {broken[:5]}')
     for b in sorted(c.beliefs): print(' ', b, f2(c.truth(b)), c.short(b, 70))
+    if size_fault(size): sys.exit(size_fault(size))

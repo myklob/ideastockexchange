@@ -255,9 +255,10 @@ anything, a row's position always traces to its score.
   page `reading.html` (`tools/static-site/reading.py`), one part per section in the order
   the page prints them after a part on how every table is ranked, and each section's
   heading links to its part ("How to read this"). A column heading or figure whose name does
-  not say what it measures (the What Would Change the Answer columns, and Validity, Drives
+  not say what it measures (the What Would Change the Answer columns, the lines of the Scoring Engine, and Validity, Drives
   and Interest score under each interest) and the phrases in What Would Change the Answer's last
-  column carry their meaning as hover text. A grey number on a list page does not: its key
+  column carry their meaning as hover text, each text written once for the whole site
+  (`page.js`). A grey number on a list page does not: its key
   is printed once where grey numbers appear, because a list page carries thousands of them. The guide never
   calls an entry a row, as no page a reader meets does. Each part of the guide that has a
   rule on `method.html` (or, for equivalence, `grouping.html`) links to it. The explanations
@@ -654,7 +655,8 @@ feed it. Renders nothing when no open contract exists.
 10. **General to Specific Belief Mapping** (the built site's heading too, which had been cut to
     "General to Specific"): the sub-headings **Upstream (More General)** and **Downstream (More
     Specific)**, the owner's words from his template of 2026-03-30, each `Support / Score /
-    Oppose / Score`
+    Oppose / Score`. A Linkage column is shown where a linkage page argues how strongly one
+    belief leads to the other; no score reads it
 11. **Similar Beliefs** (`More Extreme / Equivalence / More Moderate / Equivalence`, Equivalence the truth
     of an equivalence page). Rows rank by Equivalence, highest first, with unargued rows last.
     A row with no equivalence page prints no number: its Equivalence cell holds only the link
@@ -758,8 +760,11 @@ feed it. Renders nothing when no open contract exists.
     list, and, when a claim that reads the same as this one has a fallacy accusation filed
     against it, a line saying so with a link to it. Each is a question with forms to argue
     that it is, or is not, the fallacy. None of it moves a score.
-14d. **Scoring Engine and Cite This Page** *(built site)*: `Quantity / Value / How`, every
-    value computed at build time, followed by the list of what an author typed on this
+14d. **Scoring Engine and Cite This Page** *(built site)*: `Quantity / Value`, every
+    value computed at build time, with how each is worked out as hover text on its name and
+    in one table in the guide's part on this section, because the working is the same on every
+    page; the totals of what is filed are left
+    out while nothing is. It is followed by the list of what an author typed on this
     kind of page and a citation naming the revision the numbers came from.
 15. **Contribute / footer**: the three moves, stated and usable: a
     suggest-evidence form (queue-only; a suggestion becomes evidence only on

@@ -195,6 +195,7 @@ LEFT = [
     ("Run Reason Tracker's published scoring", 'rank'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
+    ('Argue which conclusions each belief', 'linkage'),
     ('Price a cost and a', 'costs party'),
     ('Give each cost and benefit', 'costs party'),
     ('Show how a political party', 'party'),

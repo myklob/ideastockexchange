@@ -12,7 +12,8 @@ and each part here that has a rule there links to it."""
 
 from score_reference import CONSTS
 from sensitivity import INERT, FLIP
-from evidence import REP_CAP
+from evidence import FACTOR_START, REP_CAP
+from publish import CORE_BAR
 import html, re
 import wars as WARS
 
@@ -71,6 +72,82 @@ INTEREST_COLUMNS = {
 }
 
 
+# Every line a Scoring Engine table can hold, with how it is worked out. A page shows the line and its value; the working
+# is the same on every page, so it is printed once, in this guide's part on the table, and page.js gives a pointer the
+# same words on the line's name. render_site.engine_table names the lines and test_render.py holds the two to each other.
+K_ = dict(CONSTS)['K']
+ENGINE_LINES = {
+    'Reasons, by the truth score\'s rule': 'Reasons: weight for minus weight against',
+    'Findings, by the truth score\'s rule': 'Findings: weight for minus weight against',
+    'Predictions, by the truth score\'s rule': 'Predictions, by the same signed formula as every reason',
+    'Belief score': 'The three lines above added together',
+    'Positive total': 'Every reason, finding and prediction whose signed contribution came out positive, from either side',
+    'Negative total': 'Every reason, finding and prediction whose signed contribution came out negative, as a magnitude',
+    'Starting point': f'Where the page starts before anything filed on it counts. With no source named that is {n(CONSTS["UNARG"])}, or '
+                      f'{n(FACTOR_START["linkage"])} on a linkage or uniqueness page. A source moves it to 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1), '
+                      'ESIW being the weight of its kind of source and ERP the share of replications that agree',
+    'Weight of the starting point': f'K x a bounded reward for independent replication, K = {n(K_)}, capped at {n(REP_CAP)} x K',
+    'Logical validity': 'Reasons for / reasons for and against. Where the page names no source, the starting point sits in this part: '
+                        '(reasons for + weight x starting point) / (reasons for and against + weight). Never higher than the weakest '
+                        'load-bearing component that has its own page and has been argued or sourced',
+    'Weight of logical validity': 'The weight of the reasons for and against, plus the weight of the starting point where the page names no '
+                                  'source. While a load-bearing component holds validity down, support is trimmed to what that component '
+                                  'allows when it sits below verification, and doubt is added when it sits above, so more support never '
+                                  'lowers the score',
+    'Verification': 'Findings and predictions for / findings and predictions for and against. Where the page names a source, the starting '
+                    'point sits in this part: (findings and predictions for + weight x starting point) / (findings and predictions for and '
+                    'against + weight)',
+    'Weight of verification': 'The weight of the findings and predictions, plus the weight of the starting point where the page names a source',
+    'Truth score, argued': '(positive + weight x starting point) / (positive + negative + weight), which is the average of the two parts by '
+                           'their weights before any component holds validity down',
+    'Truth score': 'The average of logical validity and verification by those two weights, so it lies between them',
+    'Independent reasons for': 'The sum of Uniqueness over the reasons to agree: two reasons a uniqueness page shows say the same thing '
+                               'count as one',
+    'Independent reasons against': 'The same, over the reasons to disagree',
+    'Weight for, counting every reason': 'The second rule, not the truth score\'s: a reason or prediction weighs (Truth + Argument score) x '
+                                         'Linkage x Importance x Uniqueness, Argument score being its own page\'s Score, with no '
+                                         '(2 x Truth - 1) and no confidence gate, so it counts before it is argued; a finding weighs the '
+                                         'same x (1 + ESIW x ERQ x ERP/100), with no ceiling',
+    'Weight against, counting every reason': 'The same, over everything against',
+    'Score': 'Weight for less weight against, signed and open ended. Where an outcome is recorded, what happened takes the settled part of '
+             'everything filed first. It is what the page brings, with its truth score, to any page that lists it as a reason',
+    'Share for, counting every reason': 'The weights with nothing read from beneath them, as a share: (for + weight x starting point) / '
+                                        '(for + against + weight). Kept to compare with the truth score, and read by no other number',
+    'Interests listed': 'Interest pages in the table above',
+    'Importance score': 'The largest Validity x Linkage above, or the neutral constant when no interest is listed',
+    'Weight for': 'The Total scores of the reasons to agree, added',
+    'Weight against': 'The Total scores of the reasons to disagree, added',
+    'Being listed': 'What one reason nobody has argued yet weighs: listing X under Y counts as one',
+    'Weakest necessary helping argument': 'The lowest hold among the necessary helping arguments listed: 1 - the helping argument\'s own Linkage x '
+                                          'weight against / (weight for + weight against + being listed), over everything filed on its '
+                                          'own page',
+    'Linkage score': '(weight for + being listed x starting point) / (weight for + weight against + being listed), and no higher than the '
+                     'weakest necessary helping argument where the page lists any. Where a table has no '
+                     'Being listed line, as on a work\'s linkage to a belief: (reasons to agree + weight x starting point) / (reasons to '
+                     'agree and disagree + weight)',
+    'Argued reasons to agree, total': 'The agree side added up, counting a reason only once something stands behind it',
+    'Argued reasons to disagree, total': 'The disagree side added up, counted the same way',
+    'Truth score\'s reading': '(argued reasons to agree + weight x starting point) / (argued reasons to agree and disagree + weight): what a '
+                              'truth score multiplies X by',
+    'Reasons to agree, total': 'The agree side added up',
+    'Reasons to disagree, total': 'The disagree side added up',
+    **{f'{name} score': '(reasons to agree + weight x starting point) / (reasons to agree and disagree + weight)'
+       for name in ('Uniqueness', 'Equivalence', 'Driver', 'Validity', 'Quality')},
+    'Influence score': 'The same rule applied to the Influence Arguments table',
+    'Media truth score': 'How well what the work backs holds up: carried truth x linkage, added over the beliefs that cite it, divided by '
+                         'the sum of linkage',
+    'Beliefs citing it': 'Belief pages that list the work under Media Resources',
+    'Relied on (ReasonRank)': 'How much of the site depends on the page: its share of a walk that starts at the beliefs and steps to the '
+                              'pages they read, and its place among all pages by that share',
+    'Work value': 'ReasonRank x (1 - confidence): how much settling the page would be worth to everything above it',
+    'Complete': 'Whether the belief has all of these: ' + ', '.join(name for name, _ in CORE_BAR) + '. A draft\'s line under the heading '
+                'says what it still needs',
+    'Reasons on both sides': 'At least one reason on each side',
+    'At least one interest': 'At least one interest page listed',
+    'Argued both ways, both readings filled': 'At least one reason on each side, and both readings filled',
+}
+
+
 WORDS = ('no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten')
 
 
@@ -83,6 +160,9 @@ def sections(min_voters=3):
     verdicts = ('<table class="plain"><thead><tr><th>What it does here</th><th>What it means</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td class="t">{k}</td><td class="u">{v}</td></tr>' for k, v in VERDICTS.items())
                 + '</tbody></table>')
+    engine_table = ('<table class="plain"><thead><tr><th>Quantity</th><th>How it is worked out</th></tr></thead><tbody>'
+                    + ''.join(f'<tr><td class="t">{k}</td><td class="u">{v}</td></tr>' for k, v in ENGINE_LINES.items())
+                    + '</tbody></table>')
     return [
         ('ranked', 'How every table is ranked', [
             'Where a table is ranked, a number places what it holds, not a hand. Reasons, findings and predictions put the '
@@ -93,7 +173,7 @@ def sections(min_voters=3):
             'them, list what they hold in the order it was added, even where they show a Score or a truth beside each '
             'entry.',
             'A table of more than five shows its top five and folds the rest under a Show all box, except '
-            'the Scoring Engine, which always shows everything. A factor with no page of its own reads, in grey, '
+            'the Scoring Engine, which is never folded. A factor with no page of its own reads, in grey, '
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
             'it is worked out from the kind of source the finding names, and reads in black once it names one); one '
             'whose page exists but has nothing argued on it reads where '
@@ -339,7 +419,8 @@ def sections(min_voters=3):
         ('general', 'General to Specific Belief Mapping', [
             'Upstream (More General): the broader principles this belief inherits from. Downstream (More Specific): the '
             'narrower beliefs that inherit from it. Each is split into Support and Oppose, by whether it supports or opposes '
-            'this belief, and none of them moves its score.',
+            'this belief, and none of them moves its score. Linkage is shown where a linkage page argues how strongly one belief '
+            'leads to the other; <a href="mine.html">My conclusions</a> reads it, and no score does.',
         ], None),
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
@@ -472,12 +553,11 @@ def sections(min_voters=3):
             'a form on the flagged claim&rsquo;s own page to argue that it is, or is not, the fallacy.',
         ], ('structural checks', 'method.html#checks')),
         ('engine', 'Scoring Engine and Cite this page', [
-            'Every value in the Scoring Engine table is computed at build time, with how it is worked out beside it: from '
-            'the tables above, the argument, evidence and prediction scores, the positive and negative totals, the starting '
-            'point and its weight, logical validity, verification, the weight of each, the truth score they average to and the count-every-reason '
-            'weights; from the whole site, how much of it relies on the page and what settling the page would be worth. '
-            'What it reads but does not '
-            'compute, because an author typed it, is listed with the table.',
+            'Every value in the Scoring Engine table is computed at build time: the scores, totals, weights and parts from the '
+            'tables above it, and how much of the site relies on the page, with what settling it would be worth, from the whole '
+            'site. A page shows the lines its kind has, and leaves out the totals of what is filed while nothing is. What it '
+            'reads but does not compute, because an author typed it, is listed with the table.',
+            engine_table,
             'Cite this page names the revision the numbers came from. The revision is what makes them quotable: the numbers '
             'move as the argument is worked on, and rebuilding that revision reproduces them exactly. The page&rsquo;s own '
             'totals (its Score, truth score, confidence, starting point, what everything for and against weighs by each '
@@ -504,8 +584,8 @@ def sections(min_voters=3):
             'If you would rather use git, everything here is stored in the '
             '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
             'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '
-            'off, each Add link opens the form on GitHub with the page and its table filled in; the check for a claim already on the '
-            'site and the Copy as text button need scripts.',
+            'off, each Add link opens the form on GitHub with the page and its table filled in, and a thumb opens a filled-in vote there; the check for a claim already on the '
+            'site, the Copy as text button, the question from 1 to 10 and the words a number or a factor shows when pointed at need scripts; this guide says what each one means.',
             'Every page can also be copied as a Reason Outline, plain text that holds everything listed on it: copy it, add your own lines '
             'under the ones they are about, and post it back with the outline form '
             '(<a href="outline.html">how to write one</a>).',

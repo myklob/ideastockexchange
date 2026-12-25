@@ -19,6 +19,7 @@ listed on it (tally.weight), so nothing in this file moves any other number, and
 """
 import claim_types as CT
 
+# `short` is the one line a page's own Score panel says; `says` is the whole account, once, on the method page.
 SCORE_RULES = {
     'count': dict(name='Counting every reason', href='method.html#tally',
                   says='Every reason, finding and prediction filed for or against it counts from the moment it is posted. Each '
@@ -29,11 +30,14 @@ SCORE_RULES = {
                        'when more weighs for than against, below 0 when more weighs against. Once something a belief predicted has '
                        'been observed and recorded, what happened takes the settled part of everything filed, and the reasons count '
                        'for the part of the question it leaves open.',
+                  short='Every reason, finding and prediction filed for or against it counts from the moment it is posted, and is argued down '
+                        'from there. Reasons that say the same thing share the worth of one.',
                   formula='Score = weight for − weight against, each the sum of (Truth + Argument score) × Linkage × Importance × Uniqueness'),
     'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
                    says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '
                         'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '
                         'somebody argues it up or down.',
+                   short='A reason nobody has argued adds nothing, so the Score sits where it starts until somebody argues it up or down.',
                    formula='Score = (reasons to agree + w × start) ÷ (reasons to agree + reasons to disagree + w)'),
     'linkage': dict(name='Counting every reason on a linkage', href='method.html#linkage-counted',
                     says='Listing a reason under a claim counts as one reason, not yet argued, that it bears on the claim. Every reason '
@@ -41,12 +45,14 @@ SCORE_RULES = {
                          'reason weighs in any Score. So a linkage nobody has questioned reads 100%, one objection nobody has answered '
                          'halves it, and a reason filed for the link raises it again. A reason loses weight only when somebody argues it down. '
                          'Where the reason needs a helping argument to bear on the claim, the linkage reads no higher than the weakest one holds up.',
+                    short='Being listed counts as one reason for the link, every reason filed here counts beside it from the moment it is posted, and the linkage is no more than its weakest necessary helping argument allows.',
                     formula='Score = (weight for + listing × start) ÷ (weight for + weight against + listing), and no more than the weakest '
                             'necessary helping argument'),
     'importance': dict(name='The most valid interest at stake', href='method.html#importance-page',
                        says='Each interest the reason speaks to scores how valid the interest is, argued on its own page, times how far the '
                             'reason bears on it. The Score is the largest of those, not their sum: one interest that matters makes a reason '
                             'important, and five it barely touches do not.',
+                       short='The Score is the Validity × Linkage of the one interest that comes out highest, not the sum over all of them.',
                        formula='Score = the largest Validity × Linkage among the interests listed'),
 }
 
