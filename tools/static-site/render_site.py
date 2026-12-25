@@ -2975,31 +2975,19 @@ def votes_note(up):
     """What the thumbs on a page measure and what they leave alone, said with the rest of how to take part (the owner,
     December 2026, of the line that stood under every heading: "It is weird to say this, and not have it be near the
     discussion of the vote")."""
-    return ('<p class="fine" id="votes-note"><strong>Votes.</strong> The thumbs say what feels true to people; the arguments and evidence show '
-            'what is strong. What is popular and what is strong are tracked apart, so a vote never moves a score. '
-            f'<a href="{up}{GUIDE.PAGE}#votes">What a vote says</a> · <a href="{up}lists.html#votes">{EXPLAIN_BY["votes"][0]}</a>.</p>')
+    return ('<p class="fine" id="votes-note"><strong>Votes</strong> show what is popular, not what is strong, so they never move a score. '
+            f'<a href="{up}{GUIDE.PAGE}#votes">What a vote says</a>.</p>')
 
 
 def take_part(up, page_kind='page', key=None):
     """The one note on a page about taking part, in its Contribute section at the foot (an explanation goes under what
     it explains, and every table already ends with its own Add link): what a form does and the account it needs, with
-<<<<<<< HEAD
-    a link to the guide page for what happens after the button and the ways in without a form or an account; then what
-    a vote measures; then, for a page with a key, the page as a Reason Outline."""
-    return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Every table above that takes entries has an Add link that opens a '
-            f'short form; submitting it opens a prefilled GitHub issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
-            f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            '<noscript><p class="fine">With scripts turned off, each Add link opens the form on GitHub with this page and its table filled in; '
-            'the check for a claim already on the site and the Copy as text button need scripts.</p></noscript>'
-            + votes_note(up) + (outline_link(key, up) if key else ''))
-=======
-    a link to the guide page for what happens after the button and the ways in without a form or an account; then,
-    for a page with a key, the page as a Reason Outline."""
+    a link to the guide page for what happens after the button and the ways in without a form or an account; then what a
+    vote measures; then, for a page with a key, the page as a Reason Outline."""
     return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Each Add link opens a short form that becomes a GitHub '
             f'issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            + (outline_link(key, up) if key else ''))
->>>>>>> origin/master
+            + votes_note(up) + (outline_link(key, up) if key else ''))
 
 
 OUTLINE_LINK = 'This page as a Reason Outline'

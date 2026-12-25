@@ -744,7 +744,7 @@ Contribute heading at the foot for the same reason, and the line under the headi
 no explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
 explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
 of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
-What a vote says and Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.

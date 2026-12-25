@@ -218,7 +218,8 @@ def sections(min_voters=3):
             'then counted for everyone. The figure beside a thumb is the votes counted that way. Once '
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share saying the claim feels true beside the truth score, with the gap between them: a wide gap says where people need '
-            'more time with the argument.',
+            'more time with the argument. What is popular and what is strong are tracked apart, and '
+            '<a href="lists.html#votes">Votes vs the analysis</a> ranks the claims where the two are furthest from each other.',
         ], None),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
