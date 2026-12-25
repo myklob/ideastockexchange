@@ -33,6 +33,10 @@ out.interestSections = C.INTEREST_SECTIONS;
 out.urls = job.urls.map(function (u) { return C.issueUrl(REPO, u.section, u.side, u.page, u.fields); });
 out.vote = C.voteUrl(REPO, 'some-key', 'disagree');
 out.voteOn = C.voteUrl(REPO, 'some-key', 'agree', 'some-page');
+out.parsed = [C.parseVote(out.vote), C.parseVote(out.voteOn), C.parseVote('https://example.org/issues/new?page=a')];
+var up = {id: 'a', vote: 'agree'}, down = {id: 'a', vote: 'disagree'}, one = C.castVote({b: 'agree'}, up);
+out.cast = [one, C.castVote(one, down), C.castVote(one, up)];
+out.rated = [C.castVote({}, {id: 'a', vote: 7}), C.castVote({a: 7}, {id: 'a', vote: 9}), C.castVote({a: 9}, {id: 'a', vote: 9})];
 out.titles = job.titles.map(function (t) { return C.voteTitle(t[0], t[1], t[2], t[3], t[4]); });
 process.stdout.write(JSON.stringify(out));
 """.replace('REPO', json.dumps(REPO))
@@ -187,10 +191,24 @@ class TestTheScoringPort(unittest.TestCase):
         self.assertTrue(parse_qs(long.query)['text'][0].startswith('xxx'))
         v = urlsplit(self.out['vote'])
         self.assertEqual(parse_qs(v.query), {'template': ['vote.yml'], 'labels': ['vote'], 'page': ['some-key'],
-                                             'vote': ['disagree'], 'title': ['👎 Disagree: some-key']})
+                                             'vote': ['disagree'], 'title': ['👎 Feels false: some-key']})
         v = urlsplit(self.out['voteOn'])
         self.assertEqual(parse_qs(v.query)['on'], ['some-page'], 'a vote on whether a row bears on its page lost the page')
         self.assertEqual(parse_qs(v.query)['title'], ['👍 Strong linkage: "some-key" bears on "some-page"'])
+
+    def test_a_thumb_is_one_click_that_is_kept_changed_or_taken_back(self):
+        """The owner, December 2026, of a thumb that opened a GitHub issue: "It shouldn't do that. I don't want to create
+        a new issue. I just want to say that this argument feels true"."""
+        self.assertEqual(self.out['parsed'], [{'id': 'some-key', 'vote': 'disagree'}, {'id': 'some-key some-page', 'vote': 'agree'}, None],
+                         'whether a claim feels true and whether it bears on a page are two votes')
+        self.assertEqual(self.out['cast'], [{'b': 'agree', 'a': 'agree'}, {'b': 'agree', 'a': 'disagree'}, {'b': 'agree'}],
+                         'the other thumb changes a vote, the same thumb takes it back, and no other vote is touched')
+        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        use = src[src.index('function wireVotes'):src.index('function showMatches')]
+        self.assertIn('ev.preventDefault()', use, 'a click on a thumb leaves the page')
+
+    def test_a_number_from_1_to_10_is_kept_changed_or_taken_back(self):
+        self.assertEqual(self.out['rated'], [{'a': 7}, {'a': 9}, {}])
 
     def test_a_vote_arrives_under_the_same_title_from_the_script_and_from_the_page(self):
         """The issue title is the first thing the GitHub page shows, so it names the thumb clicked and the claim in
@@ -200,7 +218,7 @@ class TestTheScoringPort(unittest.TestCase):
         for t, js in zip(self.titles, self.out['titles']):
             self.assertEqual(js, RS.vote_title(*t), f'the script and the page title {t} differently')
         self.assertTrue(self.out['titles'][1].endswith('…'), 'a long claim was not cut')
-        self.assertLessEqual(len(self.out['titles'][1]), 130)
+        self.assertLessEqual(len(self.out['titles'][1]), 135)
 
     def test_every_field_the_script_sends_is_one_the_issue_form_has_and_intake_reads(self):
         """A query parameter GitHub has no field for is dropped without a word, and a heading intake does not
@@ -293,6 +311,7 @@ P.getAttribute = function (k) { return this.attrs.hasOwnProperty(k) ? this.attrs
 P.hasAttribute = function (k) { return this.attrs.hasOwnProperty(k); };
 P.setAttribute = function (k, v) { if (!this.attrs.hasOwnProperty(k)) this.order.push(k); this.attrs[k] = String(v); };
 P.appendChild = function (n) { return this.insertBefore(n, null); };
+P.removeChild = function (n) { this.childNodes.splice(this.childNodes.indexOf(n), 1); n.parentNode = null; return n; };
 P.insertBefore = function (n, ref) {
   if (n.parentNode) n.parentNode.childNodes.splice(n.parentNode.childNodes.indexOf(n), 1);
   n.parentNode = this;
@@ -618,7 +637,10 @@ body.querySelectorAll('a[href^="https://github.com"]').forEach(function (a) {
   a.fire('pointerdown'); a.fire('click');
   out.push({words: a.textContent, before: before, after: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel')});
 });
-process.stdout.write(JSON.stringify(out));
+/* the page opened again: the link beside a vote this browser kept has the thumb's plain address until it is used */
+body.innerHTML = job.markup; C.wire();
+var notes = body.querySelectorAll('.mine').map(function (note) { var a = note.querySelector('a'), before = a.getAttribute('href'); a.fire('pointerdown'); return {before: before, after: a.getAttribute('href')}; });
+process.stdout.write(JSON.stringify({links: out, notes: notes}));
 """
 
 
@@ -634,10 +656,10 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
         cls.RS = RS
         cls.here, cls.row = 'Cities should plant more “street” trees & hedges.', 'Trees cool the streets beneath them.'
         link = lambda url, words: f'<a href="{html.escape(url)}" rel="nofollow">{html.escape(words)}</a>'
-        thumbs = lambda key, on=None: ''.join(RS.thumb(RS.vote_url(key, v, on), v, v, 'tip', 0) for v in ('agree', 'disagree'))
+        thumbs = lambda key, on=None: '<span class="votes">' + ''.join(RS.thumb(RS.vote_url(key, v, on), v, v, 'tip', 0) for v in ('agree', 'disagree')) + '</span>'
         stakes = ''.join(link(RS.NEW_ISSUE + '?' + RS._q(RS.stake_query('home', k, s)), f'{k} {s}')
                          for k in ('invest', 'sell', 'bet', 'score') for s in ('agree', 'disagree'))
-        cls.markup = (f'<h1>{html.escape(cls.here)} <button>Score <b>+1.00</b></button> <span class="votes">{thumbs("home")}</span></h1>'
+        cls.markup = (f'<h1>{html.escape(cls.here)} <button>Score <b>+1.00</b></button> {thumbs("home")}</h1>'
                       f'<table><tbody><tr><td class="t"><a href="reason.html">{html.escape(cls.row)}</a><a class="n" href="reason.html">0.50</a>'
                       f'<div class="acts">{thumbs("reason")}{thumbs("reason", "home")}{thumbs("elsewhere")}</div></td></tr></tbody></table><p>{stakes}'
                       + RS.github_link([('template', 'war.yml'), ('page', 'home')], 'Start a war of ideas')
@@ -645,7 +667,8 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
                       + RS.github_link([('template', 'outline.yml')], 'outline form')
                       + RS.github_link([('template', 'contribute.yml'), ('page', 'home'), ('section', 'argument'), ('side', 'disagree')], 'The finding is out of date')
                       + link(RS.vote_url('home', 'agree', text='A title of its own'), 'titled') + '</p>')
-        cls.out = run_node({'script': '../contribute.js', 'markup': cls.markup, 'key': 'home'}, TITLER)
+        got = run_node({'script': '../contribute.js', 'markup': cls.markup, 'key': 'home'}, TITLER)
+        cls.out, cls.notes = got['links'], got['notes']
 
     def test_each_link_gets_the_title_the_build_would_write(self):
         RS, here, row = self.RS, self.here, self.row
@@ -658,6 +681,13 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
                  RS.vote_title('home', 'agree', None, 'A title of its own')]
         got = [parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.out]
         self.assertEqual(got, want)
+
+    def test_the_link_that_has_a_kept_vote_counted_gets_its_title_too(self):
+        RS, here, row = self.RS, self.here, self.row
+        want = [RS.vote_title('home', 'disagree', None, here), RS.vote_title('reason', 'disagree', None, row),
+                RS.vote_title('reason', 'disagree', 'home', row, here), RS.vote_title('elsewhere', 'disagree', None, None)]
+        self.assertEqual([parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.notes], want)
+        for x in self.notes: self.assertNotIn('title=', x['before'])
 
     def test_nothing_else_about_the_link_changes_and_it_opens_in_a_new_tab(self):
         self.assertGreater(len(self.out), 20)
@@ -673,7 +703,7 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 600)
+        self.assertLessEqual(src.count('\n'), 720)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')
