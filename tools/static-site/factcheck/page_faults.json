@@ -71,16 +71,6 @@
  },
  {
   "page": "lebron-james-has-had",
-  "words": "Nick Wright of Fox Sports has argued on First Things First and in his 2020 column The Case Against Michael Jordan that LeBron James has the best career in NBA history and that the debate is over.",
-  "wrong": "Credits a real person with a column he did not write. The site's own check, filed on this entry's page, says Fox Sports wrote up his broadcast segment without a byline, and that he said the debate was over on The Dan Patrick Show on October 3, 2024, not in 2020. Media Resources repeats the error by listing \"The Case Against Michael Jordan, Nick Wright, 2020\" as his article.",
-  "fix": "\"Nick Wright of Fox Sports laid out the case against Michael Jordan on First Things First in October 2020, and said on The Dan Patrick Show in October 2024 that the debate is over and LeBron James won.\" Credit the article in Media Resources to Fox Sports.",
-  "second_reader": {
-   "real": true,
-   "why": "I opened the linked Fox Sports page. It carries no byline, was updated October 13, 2020, and does not say the debate is over, so it does not support the statement credited to Wright. The site's own filed correction says the same. Media Resources also credits \"The Case Against Michael Jordan\" to him. Yardbarker reports him calling the debate over on The Dan Patrick Show, which would be the source to cite once checked."
-  }
- },
- {
-  "page": "lebron-james-has-had",
   "words": "LeBron James has 43,440 regular season points, 12,095 rebounds and 12,016 assists against Michael Jordan's 32,292 points, 6,672 rebounds and 5,633 assists.",
   "wrong": "The same six numbers appear three times near the top of the page: as reason 1, as finding 1 and again as finding 3, all visible. The Weakening list does it too: the 6-0 Finals record is in findings 1 and 4, and the nine All-Defensive selections and Defensive Player of the Year award are in findings 3 and 7.",
   "fix": "Keep the fuller finding of each pair on this page and leave the shorter one on the reason's own page. Minor; it would not hold the page back by itself.",
@@ -141,26 +131,6 @@
  },
  {
   "page": "ai-written-novels-will",
-  "words": "Sam Altman, chief executive of OpenAI, posted in March 2025 that a short story written by an unreleased OpenAI model was the first time he had been really struck by something written by AI.",
-  "wrong": "Listed under \"On record agreeing\" with the forecast that AI-written novels will outsell human-written ones. The sentence shows only that he liked one short story and says nothing about novels or sales. The page puts a named living person on record for a prediction it does not show him making.",
-  "fix": "Take it out from under \"On record agreeing\", or replace it with a sourced quotation from someone who actually forecasts AI novels outselling human ones.",
-  "second_reader": {
-   "real": true,
-   "why": "He is listed under \"On record agreeing\", but the sentence reports only that a machine-written short story struck him. It says nothing about novels, sales or overtaking human writers, so it does not show him agreeing with this belief."
-  }
- },
- {
-  "page": "ai-written-novels-will",
-  "words": "Stephen Marche, a Canadian novelist and journalist, produced the 2023 crime novella Death of an Author largely from AI-generated text and published it through Pushkin Industries under the pen name Aidan Marchine.",
-  "wrong": "Also listed under \"On record agreeing\", but making a book with AI is not predicting that such books will outsell human ones. In an interview he describes the future as \"Human/AI collaboration\", which is a different view. With Altman, both of the people listed as agreeing are misfiled.",
-  "fix": "Refile it as a finding or a work (an early AI-made novella from a known publisher), not as a person agreeing.",
-  "second_reader": {
-   "real": true,
-   "why": "Making a novella with AI is not a forecast that AI novels will outsell human ones. I read his May 2023 interview on The Creative Penn: he says AI will replace \"rote linguistic tasks\" and that human intention is \"not going anywhere\", and makes no prediction about sales. If anything it leans against listing him as agreeing."
-  }
- },
- {
-  "page": "ai-written-novels-will",
   "words": "Most readers cannot reliably tell whether a novel was written by a person or by an AI.",
   "wrong": "The source linked for this finding is the Scientific Reports study of poems, which the page itself describes two findings earlier as readers judging poems by ChatGPT 3.5. No study on the page tested novels, and a reason to disagree says short blind tests do not measure long novels. The same overreach opens reason to agree 3.",
   "fix": "State what was tested: \"Most readers in blind tests could not reliably tell AI-written poems and short passages from human ones.\" Leave whether that carries over to novels to be argued.",
@@ -197,16 +167,6 @@
   "second_reader": {
    "real": true,
    "why": "I opened the authors' own Education Next article. The suspension rate jumped 25 percent against the same month a year earlier once the ban was enforced, after a grace period, and stayed high all year. The 30 percent rise in in-school suspensions of Black students is for \"the first year\", not the first month. The finding also leaves out that rates returned to pre-ban levels in year two. The site has a correction on file, but this page does not show it."
-  }
- },
- {
-  "page": "schools-ban-phones-during",
-  "words": "Victoria Goodyear of the University of Birmingham, lead author of the 2025 SMART Schools study, reported that its results do not provide evidence to support restrictive school phone policies as a way to improve teenagers' mental wellbeing or cut their overall phone use.",
-  "wrong": "Listed under \"On record disagreeing\" with banning phones at school. She told the BBC the findings were not \"against\" smartphone bans in schools, but that \"those bans in isolation are not enough to tackle the negative impacts\". The page puts a named living researcher on the side she publicly said she was not on. Her study is already listed as a finding and as a work, where it belongs.",
-  "fix": "Take her out from under \"On record disagreeing\" and list someone who opposes a school-day ban, or add her own statement that her findings are not against bans.",
-  "second_reader": {
-   "real": true,
-   "why": "She is listed as disagreeing with a ban, but RTE, opened, quotes her: \"What we're suggesting is that those bans in isolation are not enough to tackle the negative impacts\" and \"We need to do more than just ban phones in schools.\" That is a call for more than a ban and not opposition to one, so the listing misrepresents a living person's position."
   }
  },
  {

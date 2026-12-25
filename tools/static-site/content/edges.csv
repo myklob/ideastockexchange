@@ -8392,7 +8392,7 @@ schools-ban-phones-during,assumption,disagree,parents-need-direct-instant,,,,,,,
 schools-ban-phones-during,assumption,disagree,teaching-students-manage-phones,,,,,,,,,,,,,,,,
 schools-ban-phones-during,assumption,disagree,school-rule-adds-discipline,,,,,,,,,,,,,,,,
 schools-ban-phones-during,person,disagree,new-york-city-mayor,,,,,,,,,,,,,,,,url: https://www.edweek.org/education/new-york-city-to-lift-long-standing-ban-on-cellphones-in-schools/2015/01 | checked: 2026-11-14
-schools-ban-phones-during,person,disagree,victoria-goodyear-university-birmingham,,,,,,,,,,,,,,,,url: https://research.birmingham.ac.uk/en/publications/school-phone-policies-and-their-association-with-mental-wellbeing/ | checked: 2026-11-14
+school-phone-policies-association,argument,disagree,victoria-goodyear-university-birmingham,,"University of Birmingham, ""School bans alone not enough to tackle negative impacts of phone and social media use,"" 2025",,,,,,,,,,,,,,url: https://www.birmingham.ac.uk/news/2025/school-bans-alone-not-enough-to-tackle-negative-impacts-of-phone-and-social-media-use | checked: 2026-12-25 | tag: link.weaker-only
 schools-ban-phones-during,media,disagree,effects-school-phone-bans,,,,,,,,,,,,,,,,url: https://www.nber.org/papers/w35132 | checked: 2026-11-14
 schools-ban-phones-during,media,disagree,school-phone-policies-association,,,,,,,,,,,,,,,,url: https://research.birmingham.ac.uk/en/publications/school-phone-policies-and-their-association-with-mental-wellbeing/ | checked: 2026-11-14
 schools-ban-phones-during,media,disagree,impact-banning-mobile-phones,,,,,,,,,,,,,,,,url: https://api.crossref.org/works/10.1016/j.econedurev.2020.102009 | checked: 2026-11-14
@@ -8581,8 +8581,8 @@ ai-written-novels-will,falsify,agree,large-representative-survey-finds,,,,,,,,,,
 ai-written-novels-will,assumption,agree,most-novel-buyers-choose,,,,,,,,,,,,,,,,
 ai-written-novels-will,assumption,agree,ai-language-models-will,,,,,,,,,,,,,,,,
 ai-written-novels-will,assumption,agree,sales-ai-written-novels,,,,,,,,,,,,,,,,
-ai-written-novels-will,person,agree,sam-altman-chief-executive,,,,,,,,,,,,,,,,url: https://techcrunch.com/2025/03/11/openai-says-it-has-trained-an-ai-thats-really-good-at-creative-writing/ | checked: 2026-11-08
-ai-written-novels-will,person,agree,stephen-marche-canadian-novelist,,,,,,,,,,,,,,,,url: https://www.pushkin.fm/audiobooks/death-of-an-author | checked: 2026-11-08
+ai-writing-has-improved,evidence,agree,sam-altman-chief-executive,,"TechCrunch, March 11, 2025",evid-sam-altman-chief-executive-ai-writing,,,,,,,,,,,,,url: https://techcrunch.com/2025/03/11/openai-says-it-has-trained-an-ai-thats-really-good-at-creative-writing/ | checked: 2026-11-08
+ai-writing-has-improved,evidence,agree,stephen-marche-canadian-novelist,,"Pushkin Industries, Death of an Author, audiobook page",,,,,,,,,,,,,,url: https://www.pushkin.fm/audiobooks/death-of-an-author | checked: 2026-11-08
 ai-written-novels-will,media,agree,ai-generated-poetry-indistinguishable,,,,,,,,,,,,,,,,url: https://www.nature.com/articles/s41598-024-76900-1 | checked: 2026-11-08
 ai-written-novels-will,media,agree,readers-prefer-outputs-ai,,,,,,,,,,,,,,,,url: https://arxiv.org/abs/2510.13939 | checked: 2026-11-08
 ai-written-novels-will,argument,disagree,readers-buy-novels-largely,,,,,,,,,,,,,,,,
@@ -12993,7 +12993,7 @@ foreign-trained-physicians-must,argument,disagree,most-states-still-require-fore
 research-finds-firms-use,argument,disagree,finding-older-incumbent-stem-workers,,nber.org,,,,,,,,,,,,,,url: https://www.nber.org/papers/w19658 | checked: 2026-11-14 | tag: challenge.misquoted
 donor-nations-have-committed,argument,disagree,kiel-institute-counts-eur-267,,kielinstitut.de,,,,,,,,,,,,,,url: https://www.kielinstitut.de/fileadmin/Dateiverwaltung/Subject_Dossiers_Topics/Ukraine/Ukraine_Support_Tracker/3rd_Aniv_Report.pdf | checked: 2026-11-14 | tag: challenge.misquoted
 united-states-women-s,argument,disagree,2024-south-carolina-iowa-national,,nielsen.com,,,,,,,,,,,,,,url: https://www.nielsen.com/news-center/2024/womens-college-basketball-championship-draws-record-breaking-18-9-million-viewers/ | checked: 2026-11-14 | tag: truth.premise-false
-nick-wright-fox-sports,argument,disagree,nick-wright-laid-out-case,,foxsports.com,,,,,,,,,,,,,,url: https://www.foxsports.com/stories/nba/case-against-michael-jordan-lebron-james-goat-debate | checked: 2026-11-14 | tag: challenge.misquoted
+nick-wright-fox-sports,argument,agree,nick-wright-laid-out-case,,foxsports.com,,,,,,,,,,,,,,url: https://www.foxsports.com/stories/nba/case-against-michael-jordan-lebron-james-goat-debate | checked: 2026-11-14
 lionel-messi-won-2022,argument,disagree,lionel-messi-won-2022-world,,fifa.com,,,,,,,,,,,,,,url: https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/cristiano-ronaldo-farewell | checked: 2026-11-14 | tag: truth.premise-false
 cristiano-ronaldo-succeeded-top,argument,disagree,cristiano-ronaldo-won-league-titles,,rsssf.org,,,,,,,,,,,,,,url: https://www.rsssf.org/tablesp/port03.html | checked: 2026-11-14 | tag: truth.premise-false
 cristiano-ronaldo-scores-headers,argument,disagree,messivsronaldo-app-s-match-match,,messivsronaldo.app,,,,,,,,,,,,,,url: https://www.messivsronaldo.app/ | checked: 2026-11-14 | tag: truth.premise-false
@@ -17462,3 +17462,4 @@ tipping-american-restaurants-replaced,evidence,disagree,online-ratings-joe-s-cra
 evid-massachusetts-voters-rejected-question-tipping-american,argument,disagree,massachusetts-question-5-have-let,,,,,,,,,,,,,,,,tag: link.different-subject
 evid-among-waitstaff-bartenders-18-tipping-american,argument,disagree,restaurant-customers-go-tipping-states,,,,,,,,,,,,,,,,tag: link.different-subject
 pred-food-service-employment-chicago-tipping-american,argument,disagree,restaurant-customers-chicago-go-tipping,,,,,,,,,,,,,,,,tag: link.different-subject
+evid-sam-altman-chief-executive-ai-writing,argument,disagree,openai-company-sam-altman-runs,,,,,,,,,,,,,,,,url: https://techcrunch.com/2025/03/11/openai-says-it-has-trained-an-ai-thats-really-good-at-creative-writing/ | checked: 2026-12-25

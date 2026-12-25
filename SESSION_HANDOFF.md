@@ -16,7 +16,8 @@ The owner, asked which advertising to set up first, answered "Start with AdSense
   site goes dark. The first draft of that order would have taken both down for up to three days; a reviewer caught it.
 - Twelve belief pages were read against Google's advertising rules. None held a sentence Google bars ads beside. All twelve
   held faults a visitor would notice, nearly all confirmed by a second reader. Four pages were fixed from the sources (Die
-  Hard, working from home, video games, tipping); their Scores moved and no other belief's did. The other 37 faults are in
+  Hard, working from home, video games, tipping), and four entries that misstated a living
+  person were put right on the pages about LeBron James, AI novels and school phones. Five beliefs' Scores moved. The other 33 faults are in
   `factcheck/page_faults.json`, with a line on the task list.
 - What this page needs right now said a reason "rests on argument alone" on 604 pages where a source was filed for it. It
   now reads the source filed with the reason and the strength its page declares.
