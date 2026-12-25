@@ -4182,6 +4182,10 @@ def faq(c):
          '<a href="method.html">Method</a>.'),
         ('Who wrote the pages?',
          'Most were drafted with AI tools under the maintainer&rsquo;s direction and checked against the sources they cite.'),
+    ] + ([('How do I reach the person who runs this site?',
+           f'<a href="u/{user_slug(c.maintainer)}.html">{esc(c.users[c.maintainer].get("name") or c.maintainer)}</a> built the site and maintains it. '
+           f'The link opens a page of public accounts to write to. You can also <a href="{NEW_ISSUE}" rel="nofollow">ask on GitHub</a>, where everyone can read the answer.')]
+         if getattr(c, 'maintainer', None) else []) + [
         ('Can I check the numbers myself?',
          'Yes. The tables behind every page are free to download, and every page names the revision it was built from. '
          '<a href="method.html#data">The tables behind every page</a>.'),
@@ -4408,30 +4412,34 @@ def ads_of(c):
     if '_ads' not in c.__dict__: c._ads = ADS.read()
     return c._ads
 
+def google_pages(cfg):
+    """Whether any page carries Google's advertising: a publisher id is filed and at least one page is named."""
+    return bool(cfg['client'] and cfg['pages'])
+
 def ad_space(cfg):
     """Where an advertiser's space is, in the site's own words: beside a page while every advertisement is one this
-    site places, and on a page once a publisher id is filed, because Google's script can then place its own."""
-    return 'space on a page' if cfg['client'] else 'space beside a page'
+    site places, and on a page once Google's script runs anywhere, because it can then place its own."""
+    return 'space on a page' if google_pages(cfg) else 'space beside a page'
 
 def ad_notes(cfg):
     """The two notes on the privacy page that say what an advertiser gets and where advertising is shown. What a
     build can promise depends on who places the advertisement. This site places at most one to a page, after the
-    content. Google's script loads on every page once a publisher id is filed, with or without an ad unit, and with
-    Auto ads on in the AdSense account it places advertisements by that account's settings, inside the content
-    included. So with an id filed the notes promise only what the build holds, and say who decides the rest."""
+    content. Google's script runs only on the pages the file names (ads.google_on), and on those, with Auto ads on in
+    the AdSense account, it places advertisements by that account's settings, inside the content included. So once a
+    page is named the notes promise only what the build holds, and say who decides the rest."""
     moves = 'No advertisement moves a score, the order of a list or what a page says'
     rule = '<a href="method.html#score">How a score is worked out</a>.'
     own = 'beside the page on a screen wide enough to hold both without narrowing the page, and at the foot of the page on a smaller one'
     space = ad_space(cfg)
     space = space[0].upper() + space[1:]
-    if not cfg['client']:
+    if not google_pages(cfg):
         return [('What an advertiser gets', f'{space}, under a label that says it is advertising, and nothing else. {moves}, and none sits '
                                             f'inside a table or between two reasons. {rule}'),
                 ('Where it is shown', f'One advertisement to a page: {own}.')]
-    drawn = f'This site places one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
+    drawn = f'This site places at most one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
     return [('What an advertiser gets', f'{space} and nothing else. {moves}. {rule}'),
-            ('Where it is shown', drawn + 'Google&rsquo;s script runs on every page, and the settings of this site&rsquo;s AdSense account '
-                                  'decide whether Google places advertisements of its own and where on the page, which can be inside its content.')]
+            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read. On those, the settings of this site&rsquo;s '
+                                  'AdSense account decide whether Google places advertisements of its own and where, which can be inside the content.')]
 
 def render_privacy(c, title):
     """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short
@@ -4442,14 +4450,22 @@ def render_privacy(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{PRIVACY_TITLE}</h1>')
     o.append(deck('What a visit to this site tells anyone, and what an advertiser gets.', ''))
     runs = []
-    if cfg['client']:
-        runs.append('Advertising here is served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on '
+    google = []
+    if google_pages(cfg):
+        runs.append('Google AdSense serves advertising on some pages. Third-party vendors, including Google, use cookies to serve ads based on '
                     'your earlier visits to this site and to other sites. Google&rsquo;s advertising cookies let it and its partners serve ads '
-                    'to you based on those visits. You can turn personalized advertising off in '
-                    '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
-                    '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.')
+                    'to you based on those visits.')
+        # what Google's publisher policy asks a site to disclose, and the two links it accepts for how Google uses the data
+        google = [('What advertising collects', 'On a page that carries Google&rsquo;s advertising, third parties may place and read cookies in your browser, or '
+                   'use web beacons or your IP address to collect information. '
+                   '<a href="https://www.google.com/policies/privacy/partners/" rel="nofollow">How Google uses information from sites that use its services</a> · '
+                   '<a href="https://business.safety.google/privacy/" rel="nofollow">Google&rsquo;s Business Data Responsibility site</a>.'),
+                  ('Your choices', 'You can turn personalized advertising off in '
+                   '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
+                   '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>. In the European Economic Area, the United Kingdom and '
+                   'Switzerland, Google asks for your consent on the first page that carries its advertising, and a link it adds to those pages lets you change your answer.')]
     if cfg['sponsors']:
-        runs.append(('Some advertising here' if cfg['client'] else 'Advertising here') + ' is sold directly to the advertiser named under each '
+        runs.append(('Some advertising here' if google else 'Advertising here') + ' is sold directly to the advertiser named under each '
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
     o.append('<section>' + notes([
@@ -4459,7 +4475,7 @@ def render_privacy(c, title):
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
         ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
-        ('What runs today', runs, 'ads')] + ad_notes(cfg)) + '</section>')
+        ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 

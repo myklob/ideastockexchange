@@ -7,14 +7,14 @@ sys.path.insert(0, HERE)
 import ads as ADS
 
 CLIENT = 'ca-pub-1234567890123456'
-ADSENSE = {'client': CLIENT, 'slot': '1234567890', 'sponsors': []}
-VERIFY = {'client': CLIENT, 'slot': '', 'sponsors': []}
+ADSENSE = {'client': CLIENT, 'slot': '1234567890', 'sponsors': [], 'pages': ['p/a.html']}
+VERIFY = {'client': CLIENT, 'slot': '', 'sponsors': [], 'pages': []}
 # the second sponsor's three cells each hold what a page must never take as its own markup
 SPONSOR = {'client': '', 'slot': '', 'sponsors': [{'text': 'Debate night at the library, Thursdays', 'link': 'https://example.org/debate', 'by': 'Example Library'},
                                                  {'text': 'A second sponsor <b>&</b> co', 'link': 'https://example.org/two?a=1&b=2',
-                                                  'by': 'Two & Co <img src=x onerror=alert(1)>'}]}
-BOTH = {'client': CLIENT, 'slot': '', 'sponsors': SPONSOR['sponsors'][:1]}
-OFF = {'client': '', 'slot': '', 'sponsors': []}
+                                                  'by': 'Two & Co <img src=x onerror=alert(1)>'}], 'pages': []}
+BOTH = {'client': CLIENT, 'slot': '1234567890', 'sponsors': SPONSOR['sponsors'][:1], 'pages': ['p/a.html']}
+OFF = {'client': '', 'slot': '', 'sponsors': [], 'pages': []}
 HEADING = ','.join(ADS.COLS)
 PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T</title></head><body><a class="skip" href="#main">Skip</a>'
         '<main id="main"><h1>T</h1><table class="scored"><tbody><tr><td>a reason</td></tr></tbody></table></main><script>1</script></body></html>')
@@ -96,7 +96,7 @@ class TestTheFile(unittest.TestCase):
         heading is not read here a second time. A second reading, as plain UTF-8, once failed this test on a file the
         build accepted: the owner's first save from a spreadsheet, which puts a mark in front of the first name."""
         cfg = ADS.read(path)
-        self.assertEqual(set(cfg), {'client', 'slot', 'sponsors'})
+        self.assertEqual(set(cfg), {'client', 'slot', 'sponsors', 'pages'})
         return cfg
 
     def test_the_file_checked_in_can_be_read(self):
@@ -113,13 +113,13 @@ class TestTheFile(unittest.TestCase):
         try:
             for p in (path, os.path.join(d, 'absent.csv')):
                 cfg = ADS.read(p)
-                self.assertFalse(ADS.on(cfg)); self.assertFalse(ADS.shows(cfg))
+                self.assertFalse(ADS.on(cfg)); self.assertEqual(cfg['pages'], [])
                 self.assertEqual(ADS.head(cfg), ''); self.assertEqual(ADS.unit(cfg, 'index.html'), ''); self.assertEqual(ADS.ads_txt(cfg), '')
         finally: shutil.rmtree(d)
 
     def test_a_line_is_read_as_typed(self):
         d, path = write_file([['adsense', CLIENT, '1234567890', '', '', '']])
-        try: self.assertEqual(ADS.read(path), {'client': CLIENT, 'slot': '1234567890', 'sponsors': []})
+        try: self.assertEqual(ADS.read(path), {'client': CLIENT, 'slot': '1234567890', 'sponsors': [], 'pages': []})
         finally: shutil.rmtree(d)
         d, path = write_file([['sponsor', '', '', 'Debate night', 'https://example.org/x', 'Example Library'],
                               ['sponsor', '', '', 'A second line', 'https://example.org/y', 'Somebody Else']])
@@ -132,7 +132,7 @@ class TestTheFile(unittest.TestCase):
         """The owner does not program, so the file will be opened in a spreadsheet: it comes back with a mark in front
         of the first column's name, and a cell can gain a space or a capital. A kind typed with a space after it was
         once read as a sponsor with no words, and every page drew an empty box that linked nowhere."""
-        want = {'client': CLIENT, 'slot': '1234567890', 'sponsors': []}
+        want = {'client': CLIENT, 'slot': '1234567890', 'sponsors': [], 'pages': []}
         for row in (['adsense ', CLIENT, '1234567890', '', '', ''], [' AdSense', ' ' + CLIENT + ' ', ' 1234567890 ', '', '', '']):
             for enc in ('utf-8', 'utf-8-sig'):
                 d, path = write_file([row, ['', '', '', '', '', '']], encoding=enc)
@@ -171,13 +171,13 @@ class TestTheFile(unittest.TestCase):
     def test_empty_cells_past_the_last_column_are_dropped_and_no_others(self):
         """A spreadsheet writes an empty seventh cell on every line once anything right of the last column has been
         touched. Those are dropped. A line's own empty cells are not: an AdSense line ends in three of them."""
-        want = {'client': CLIENT, 'slot': '1234567890', 'sponsors': []}
+        want = {'client': CLIENT, 'slot': '1234567890', 'sponsors': [], 'pages': []}
         for more in (',', ',,,'):
             d, path = write_raw(f'{HEADING}{more}\nadsense,{CLIENT},1234567890,,,{more}\n{more},,,,,\n'.encode())
             try: self.assertEqual(ADS.read(path), want, more)
             finally: shutil.rmtree(d)
         d, path = write_raw(f'{HEADING}\nadsense,{CLIENT},,,,\n'.encode())
-        try: self.assertEqual(ADS.read(path), {'client': CLIENT, 'slot': '', 'sponsors': []})
+        try: self.assertEqual(ADS.read(path), {'client': CLIENT, 'slot': '', 'sponsors': [], 'pages': []})
         finally: shutil.rmtree(d)
         for bad in (f'{HEADING},\nadsense,{CLIENT},\n',                                       # cut short, under a heading with a spare cell
                     f'{HEADING},\nsponsor,,,Words,https://example.org,Someone,extra\n',      # words in a seventh cell
@@ -212,20 +212,45 @@ class TestTheFile(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=(head, rows)): ADS.read(path)
             finally: shutil.rmtree(d)
 
-    def test_an_ad_unit_and_a_sponsor_cannot_both_be_filed(self):
-        """A page shows one advertisement and the ad unit takes it, so a sponsor filed beside one would have paid for
-        space no page ever gave. The publisher id alone, which draws nothing, can stand beside a sponsor."""
-        sponsor = ['sponsor', '', '', 'Debate night', 'https://example.org/x', 'Example Library']
-        d, path = write_file([['adsense', CLIENT, '1234567890', '', '', ''], sponsor])
-        try:
-            with self.assertRaises(ValueError): ADS.read(path)
+    def test_a_page_is_named_with_who_read_it_and_when(self):
+        """Google allows its ads on drafted text only where a person has checked it, so a page is named with the day it
+        was read and who read it, and a name alone stops the build."""
+        good = [['adsense', CLIENT, '1234567890', '', '', ''], ['page', 'p/some-belief.html', '', '2026-12-26', '', 'myklob'],
+                ['Page', 't/taxes.html', '', '2026-12-27', '', 'myklob'], ['page', 'method.html', '', '12/27/2026', '', 'myklob']]   # a day as a spreadsheet rewrites it
+        d, path = write_file(good)
+        try: self.assertEqual(ADS.read(path)['pages'], ['p/some-belief.html', 't/taxes.html', 'method.html'])
         finally: shutil.rmtree(d)
-        d, path = write_file([['adsense', CLIENT, '', '', '', ''], sponsor])
+        for bad in (['page', 'p/a.html', '', '', '', 'myklob'], ['page', 'p/a.html', '', '2026-12-26', '', ''], ['page', 'p/a.html', '', 'last week', '', 'myklob'],
+                    ['page', 'p/a.html', '', '2026-13-26', '', 'myklob'], ['page', 'p/a', '', '2026-12-26', '', 'myklob'], ['page', '', '', '2026-12-26', '', 'myklob'],
+                    ['page', '../p/a.html', '', '2026-12-26', '', 'myklob'], ['page', 'https://example.org/p/a.html', '', '2026-12-26', '', 'myklob']):
+            d, path = write_file([bad])
+            try:
+                with self.assertRaises(ValueError, msg=bad): ADS.read(path)
+            finally: shutil.rmtree(d)
+        d, path = write_file([good[1], good[1]])
         try:
-            cfg = ADS.read(path)
-            self.assertEqual((cfg['client'], cfg['slot'], len(cfg['sponsors'])), (CLIENT, '', 1))
-            self.assertIn('class="sp"', ADS.unit(cfg, 'index.html')); self.assertIn(ADS.SCRIPT, ADS.head(cfg))
+            with self.assertRaisesRegex(ValueError, 'second time'): ADS.read(path)
         finally: shutil.rmtree(d)
+        # the page on what data is collected may load no script that needs consent, and pages of links may hold no ad
+        for name in ('privacy.html', 'index.html', 'respond.html'):
+            self.assertIn(name, ADS.NEVER)
+            d, path = write_file([['page', name, '', '2026-12-26', '', 'myklob']])
+            try:
+                with self.assertRaisesRegex(ValueError, 'may not run', msg=name): ADS.read(path)
+            finally: shutil.rmtree(d)
+            forced = dict(ADSENSE, pages=[name])
+            self.assertNotIn(ADS.SCRIPT, ADS.dress(PAGE, forced, name), f'{name} loads the script when a list made some other way names it')
+
+    def test_an_ad_unit_and_a_sponsor_can_both_be_filed(self):
+        """The unit takes the pages the file names and the sponsor every other, one advertisement to each. While the
+        unit was on every page the two could not stand together, because the sponsor would never have been shown."""
+        d, path = write_file([['adsense', CLIENT, '1234567890', '', '', ''], ['page', 'p/a.html', '', '2026-12-26', '', 'myklob'],
+                              ['sponsor', '', '', 'Debate night', 'https://example.org/x', 'Example Library']])
+        try: cfg = ADS.read(path)
+        finally: shutil.rmtree(d)
+        named, other = ADS.unit(cfg, 'p/a.html'), ADS.unit(cfg, 'p/b.html')
+        self.assertIn('data-ad-slot', named); self.assertNotIn('class="sp"', named)
+        self.assertIn('class="sp"', other); self.assertNotIn('data-ad-slot', other)
 
     def test_a_name_saved_in_an_older_letter_set_is_not_published_misspelled(self):
         """An MS-DOS or Macintosh save is bytes that read as other letters, and "Café" would have stood on every page as
@@ -286,16 +311,29 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
     def test_nothing_to_run_leaves_a_page_as_it_was(self):
         self.assertEqual(ADS.dress(PAGE, OFF, 'index.html'), PAGE)
 
-    def test_the_publisher_id_alone_loads_the_script_and_draws_nothing(self):
-        out = ADS.dress(PAGE, VERIFY, 'index.html')
-        self.assertIn(f'<meta name="google-adsense-account" content="{CLIENT}">', out)
-        self.assertIn(f'{ADS.SCRIPT}?client={CLIENT}', out)
-        self.assertLess(out.index(ADS.SCRIPT), out.index('</head>'))
-        self.assertNotIn('<aside', out); self.assertNotIn('class="ads"', out)
+    def test_googles_script_is_only_on_a_page_the_file_names(self):
+        """Once a publisher id was filed the script was to load on every page: the privacy page, where Google forbids
+        it, and thousands of pages of drafted text nobody had read. Every page still carries the tag that says whose
+        site it is, which loads nothing."""
+        tag = f'<meta name="google-adsense-account" content="{CLIENT}">'
+        for cfg, name, runs in ((ADSENSE, 'p/a.html', True), (ADSENSE, 'p/b.html', False), (ADSENSE, 'privacy.html', False), (ADSENSE, 'index.html', False),
+                                (ADSENSE, 'a.html', False), (VERIFY, 'p/a.html', False), (dict(ADSENSE, slot=''), 'p/a.html', True), (BOTH, 'p/b.html', False)):
+            out = ADS.dress(PAGE, cfg, name, '../')
+            self.assertIn(tag, out); self.assertLess(out.index(tag), out.index('</head>'))
+            self.assertEqual(out.count(f'{ADS.SCRIPT}?client={CLIENT}'), int(runs), (name, cfg['pages']))
+            self.assertEqual('adsbygoogle' in out, runs, name)
+            if runs: self.assertLess(out.index(ADS.SCRIPT), out.index('</head>'))
+            self.assertEqual('<ins ' in out, runs and bool(cfg['slot']), name)
+        # nothing is drawn, and nothing narrows the page, where there is neither a unit nor a sponsor
+        for cfg, name in ((VERIFY, 'p/a.html'), (dict(ADSENSE, slot=''), 'p/a.html'), (ADSENSE, 'p/b.html')):
+            out = ADS.dress(PAGE, cfg, name)
+            self.assertNotIn('<aside', out); self.assertNotIn('class="ads"', out)
+        # a page named before any publisher id is filed runs nothing
+        self.assertEqual(ADS.dress(PAGE, dict(OFF, pages=['p/a.html']), 'p/a.html'), PAGE)
 
     def test_one_advertisement_after_the_content_under_its_label(self):
         for cfg in (ADSENSE, SPONSOR):
-            out = ADS.dress(PAGE, cfg, 'p/some-claim.html', '../')
+            out = ADS.dress(PAGE, cfg, 'p/a.html', '../')
             self.assertEqual(out.count('<aside class="ad"'), 1)
             self.assertGreater(out.index('<aside class="ad"'), out.index('</main>'), 'the advertisement is inside the content')
             inside = out[out.index('<main'):out.index('</main>')]
@@ -303,19 +341,19 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
             aside = out[out.index('<aside'):out.index('</aside>')]
             self.assertIn('<body class="ads">', out)
             self.assertEqual(out[out.index('<main'):out.index('</main>')], PAGE[PAGE.index('<main'):PAGE.index('</main>')], 'the content was touched')
-            self.assertEqual(out.replace(aside + '</aside>', '').replace(ADS.foot('../'), '').replace(ADS.head(cfg), '').replace('<body class="ads">', '<body>'), PAGE,
+            self.assertEqual(out.replace(aside + '</aside>', '').replace(ADS.foot('../'), '').replace(ADS.head(cfg, 'p/a.html'), '').replace('<body class="ads">', '<body>'), PAGE,
                              'dressing a page changed something besides adding the advertising')
 
     def test_the_label_is_plain_words_and_googles_own_where_the_unit_is_googles(self):
         """Google's rule for its ads: "Publishers may only label Google ads with either 'Advertisements' or 'Sponsored
         Links'", and its guidance warns against a site's own links beside one. The label once read Advertisement with a
         link to the privacy page next to it."""
-        for cfg, label in ((ADSENSE, 'Advertisements'), (SPONSOR, 'Advertisement'), (BOTH, 'Advertisement')):
-            aside = ADS.unit(cfg, 'p/some-claim.html', '../')
+        for cfg, label in ((ADSENSE, 'Advertisements'), (SPONSOR, 'Advertisement'), (BOTH, 'Advertisements')):
+            aside = ADS.unit(cfg, 'p/a.html', '../')
             self.assertEqual(re.findall(r'<p class="adl">(.*?)</p>', aside), [label])
             # what a screen reader says over the advertisement is the label a sighted reader sees over it
             self.assertEqual(re.findall(r'<aside\b[^>]*\baria-label="([^"]*)"', aside), [label])
-        self.assertNotIn('<a ', ADS.unit(ADSENSE, 'index.html'), 'a link of the site\'s own sits inside the advertisement beside Google\'s unit')
+        self.assertNotIn('<a ', ADS.unit(ADSENSE, 'p/a.html'), 'a link of the site\'s own sits inside the advertisement beside Google\'s unit')
         self.assertEqual(len(re.findall(r'<a ', ADS.unit(SPONSOR, 'index.html'))), 1, 'a sponsor\'s line holds a link besides the sponsor\'s own')
 
     def test_every_page_gains_the_way_to_the_privacy_page_at_its_foot_and_outside_the_advertisement(self):
@@ -329,7 +367,7 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
         self.assertEqual(RS.PRIVACY_TITLE, ADS.PRIVACY, 'the link at the foot does not say the heading of the page it opens')
 
     def test_the_adsense_unit_names_the_publisher_and_the_unit(self):
-        out = ADS.dress(PAGE, ADSENSE, 'index.html')
+        out = ADS.dress(PAGE, ADSENSE, 'p/a.html')
         self.assertIn(f'data-ad-client="{CLIENT}"', out); self.assertIn('data-ad-slot="1234567890"', out)
         self.assertEqual(out.count('adsbygoogle.js'), 1)
 
@@ -375,8 +413,9 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
 
     def test_a_page_is_dressed_once_and_a_fragment_never(self):
         for cfg in (ADSENSE, SPONSOR, VERIFY):
-            once = ADS.dress(PAGE, cfg, 'index.html')
-            self.assertEqual(ADS.dress(once, cfg, 'index.html'), once)
+            for name in ('p/a.html', 'p/b.html'):
+                once = ADS.dress(PAGE, cfg, name)
+                self.assertNotEqual(once, PAGE); self.assertEqual(ADS.dress(once, cfg, name), once)
         frag = '<form id="f"><input name="x"></form>'
         self.assertEqual(ADS.dress(frag, ADSENSE, 'data/forms.html', '../'), frag)
 
@@ -403,6 +442,11 @@ class TestAPageCarriesOneAdvertisementAfterItsContent(unittest.TestCase):
             with open(os.path.join(d, 'ads.txt'), encoding='utf-8') as fh:
                 self.assertEqual(fh.read(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n')
             self.assertEqual(ADS.place(d, ADSENSE), 0, 'a second pass dressed a page again')
+            with open(os.path.join(d, 'p', 'b.html'), encoding='utf-8') as fh: self.assertNotIn(ADS.SCRIPT, fh.read())
+            self.assertIn(ADS.SCRIPT, page)
+            # a page named by a name the build did not write, whatever else is filed
+            for cfg in (dict(ADSENSE, pages=['p/a.html', 'p/mistyped.html']), dict(OFF, pages=['p/mistyped.html'])):
+                with self.assertRaisesRegex(ValueError, 'p/mistyped.html'): ADS.place(d, cfg)
         finally: shutil.rmtree(d)
 
 
@@ -412,9 +456,9 @@ TOP_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>I
 
 class TestTheTopOfTheSitesAddress(unittest.TestCase):
     """An ad network reads ads.txt at the top of a web address and nowhere else, and Google checks the page that
-    stands there for its tags. The pages are published in a folder (beliefs/) under a top page the build does not
-    write, so on an address of the site's own the file would have sat one folder too deep and the top page would have
-    carried neither tag. `ads.py top` is run on the published folder, after that page has been copied into it."""
+    stands there for its owner tag. The pages are published in a folder (beliefs/) under a top page the build does not
+    write, so on an address of the site's own the file would have sat one folder too deep and the top page would not
+    have carried the tag. `ads.py top` is run on the published folder, after that page has been copied into it."""
 
     def site(self):
         d = tempfile.mkdtemp(prefix='ise-ads-top-'); self.addCleanup(shutil.rmtree, d, True)
@@ -426,7 +470,7 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
     def read(self, d, rel):
         with open(os.path.join(d, rel), encoding='utf-8') as fh: return fh.read()
 
-    def test_a_publisher_id_puts_ads_txt_and_googles_tags_there_and_no_advertisement(self):
+    def test_a_publisher_id_puts_ads_txt_and_googles_owner_tag_there_and_no_advertisement(self):
         for cfg in (VERIFY, ADSENSE, BOTH):
             d = self.site()
             self.assertEqual(ADS.top(d, cfg), ['ads.txt', 'index.html'])
@@ -434,13 +478,13 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
             self.assertEqual(self.read(d, 'ads.txt'), ADS.ads_txt(cfg))
             page = self.read(d, 'index.html')
             self.assertIn(f'<meta name="google-adsense-account" content="{CLIENT}">', page)
-            self.assertEqual(page.count(f'{ADS.SCRIPT}?client={CLIENT}'), 1)
-            self.assertLess(page.index(ADS.SCRIPT), page.index('</head>'), 'the tags are not in the head, where Google reads them')
+            self.assertLess(page.index(ADS.OWNER_TAG), page.index('</head>'), 'the tag is not in the head, where Google reads it')
+            self.assertNotIn(ADS.SCRIPT, page, 'the script is on a page no line names')
             # the top page has its own styles and none of the site's, so an advertisement there would be unstyled
             for part in ('<aside', 'class="ads"', 'class="adf"', 'adsbygoogle"', 'class="sp"'): self.assertNotIn(part, page)
             self.assertEqual(page.replace(ADS.head(cfg), ''), TOP_PAGE, 'the top page changed in more than its head')
             self.assertEqual(self.read(d, 'beliefs/index.html'), PAGE, 'a page of the built site was touched')
-            self.assertEqual(ADS.top(d, cfg), ['ads.txt'], 'a second run added the tags again')
+            self.assertEqual(ADS.top(d, cfg), ['ads.txt'], 'a second run added the tag again')
             self.assertEqual(self.read(d, 'index.html'), page)
 
     def test_with_no_publisher_id_nothing_is_written(self):
@@ -471,7 +515,7 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
         r = run('top', d)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.read(d, 'ads.txt'), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n')
-        self.assertIn(f'{ADS.SCRIPT}?client={CLIENT}', self.read(d, 'index.html'))
+        self.assertIn(f'<meta name="google-adsense-account" content="{CLIENT}">', self.read(d, 'index.html'))
         for args in ((), ('top',), ('place', d), ('top', d, d)):
             self.assertNotEqual(run(*args).returncode, 0, f'{args}: a command that is not the one command was taken')
         with open(os.path.join(tool, 'ads.csv'), 'w', encoding='utf-8') as fh: fh.write(f'{HEADING}\nadsense,ca-pub-12,,,,\n')
@@ -525,7 +569,7 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
         return pages, os.path.exists(os.path.join(site, 'ads.txt'))
 
     def sponsor(self):
-        return {'client': '', 'slot': '', 'sponsors': [{'text': self.WORDS, 'link': 'https://example.org/debate', 'by': 'Example Library'}]}
+        return {'client': '', 'slot': '', 'sponsors': [{'text': self.WORDS, 'link': 'https://example.org/debate', 'by': 'Example Library'}], 'pages': []}
 
     def test_a_build_carries_no_advertisement_unless_it_is_asked_to(self):
         for cfg in (self.sponsor(), ADSENSE):
@@ -545,7 +589,9 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
             self.assertIn('Front row seats at debate night \u2014 Thursdays<small>Paid for by Example Library</small>', h, name)
         pages, txt = self.built(ADSENSE, advertise=True)
         self.assertTrue(txt)
-        self.assertIn(f'data-ad-client="{CLIENT}"', pages['index.html'])
+        self.assertEqual([n for n, h in pages.items() if 'adsbygoogle' in h], ['p/a.html'], 'Google\'s advertising is not on the one page named, or is on another')
+        self.assertIn(f'data-ad-client="{CLIENT}"', pages['p/a.html'])
+        self.assertTrue(all(ADS.OWNER_TAG in h for h in pages.values() if '</main>' in h))
 
     def test_only_the_command_that_publishes_asks(self):
         RS = self.RS
@@ -565,26 +611,26 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
             self.assertEqual(asked, [], f'{os.path.basename(f)} builds a site with advertising on, or with settings this cannot read')
 
     def test_the_privacy_page_promises_only_what_the_build_holds(self):
-        """With a publisher id filed, Google's script is on every page, and with Auto ads on in the account Google
-        places advertisements by the account's settings, inside a page's content included. The page once promised one
+        """Where Google's script runs, and with Auto ads on in the account, Google places advertisements by the
+        account's settings, inside a page's content included. The page once promised one
         advertisement to a page and none inside a table whatever was filed, which no build can hold for Google."""
         RS = self.RS
         plain = lambda text: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text.replace('&rsquo;', "'")))
-        for cfg in (OFF, SPONSOR):
+        for cfg in (OFF, SPONSOR, VERIFY):
             notes = dict(RS.ad_notes(cfg)); both = ' '.join(notes.values())
             self.assertTrue(notes['Where it is shown'].startswith('One advertisement to a page: beside the page'))
             self.assertIn('Space beside a page, under a label that says it is advertising', notes['What an advertiser gets'])
             self.assertIn('none sits inside a table or between two reasons', notes['What an advertiser gets'])
             self.assertNotIn('Google', both)
-        for cfg, places in ((VERIFY, False), (ADSENSE, True), (BOTH, True)):
+        for cfg, places in ((dict(ADSENSE, slot=''), False), (ADSENSE, True), (BOTH, True)):
             notes = dict(RS.ad_notes(cfg)); both = plain(' '.join(notes.values()))
             self.assertNotIn('none sits inside', both, 'a promise about where Google places its advertisements')
             self.assertNotIn('beside a page', notes['What an advertiser gets'])
             self.assertNotIn('under a label', both, 'a promise about how Google labels what it places')
-            self.assertIn("Google's script runs on every page", both)
-            self.assertIn("the settings of this site's AdSense account decide whether Google places advertisements of its own and where on the page", both)
-            self.assertIn('inside its content', both)
-            self.assertEqual(notes['Where it is shown'].startswith('This site places one advertisement to a page: beside the page'), places)
+            self.assertIn("Google's script runs only on pages a person has read", both)
+            self.assertIn("the settings of this site's AdSense account decide whether Google places advertisements of its own and where", both)
+            self.assertIn('inside the content', both)
+            self.assertEqual(notes['Where it is shown'].startswith('This site places at most one advertisement to a page: beside the page'), places)
             self.assertEqual('One advertisement' in both or 'one advertisement' in both, places, 'the id alone draws nothing of the site\'s own')
         for cfg in (OFF, SPONSOR, VERIFY, ADSENSE, BOTH):
             notes = RS.ad_notes(cfg)
@@ -598,9 +644,22 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
             pages, _ = self.built(cfg)
             for head, text in self.RS.ad_notes(cfg):
                 self.assertIn(f'<h3>{head}</h3><p>{text}</p>', pages['privacy.html'])
-            gets = 'An advertiser buys space on a page and nothing else' if cfg['client'] else 'An advertiser buys space beside a page and nothing else'
+            gets = 'An advertiser buys space on a page and nothing else' if cfg['pages'] else 'An advertiser buys space beside a page and nothing else'
             self.assertEqual(gets in pages['about.html'], ADS.on(cfg), 'the answer about advertising is not the one for what is filed')
             self.assertEqual('Does advertising change a score?' in pages['about.html'], ADS.on(cfg))
+
+    def test_the_privacy_page_says_what_google_asks_once_its_advertising_runs(self):
+        """Google's publisher policy: a privacy policy must disclose "that third parties may be placing and reading
+        cookies on your users' browsers, or using web beacons or IP addresses to collect information as a result of ad
+        serving" (support.google.com/publisherpolicies/answer/10437794), with the way out of personalized advertising.
+        None of it is said while no page carries Google's advertising, because it would not be true."""
+        asked = ('Third-party vendors, including Google, use cookies to serve ads based on', 'third parties may place and read cookies in your browser',
+                 'web beacons or your IP address', 'https://www.google.com/policies/privacy/partners/', 'https://business.safety.google/privacy/',
+                 'https://www.google.com/settings/ads', 'https://www.aboutads.info/choices/', 'European Economic Area')
+        for cfg, runs in ((OFF, False), (self.sponsor(), False), (VERIFY, False), (ADSENSE, True)):
+            h = self.built(cfg)[0]['privacy.html']
+            for part in asked: self.assertEqual(part in h, runs, (part, cfg['client'], cfg['pages']))
+            self.assertEqual('No advertising runs on this site today.' in h, not runs and not cfg['sponsors'])
 
 
 class TestTheRailNeverNarrowsThePage(unittest.TestCase):
@@ -756,8 +815,8 @@ def hook(event, args):
 sys.addaudithook(hook)
 before = set(sys.modules)
 import ads
-unit = {'client': 'ca-pub-1234567890123456', 'slot': '1234567890', 'sponsors': []}
-sponsor = {'client': '', 'slot': '', 'sponsors': [{'text': 'w', 'link': 'https://example.org', 'by': 'b'}]}
+unit = {'client': 'ca-pub-1234567890123456', 'slot': '1234567890', 'sponsors': [], 'pages': ['p/a.html']}
+sponsor = {'client': '', 'slot': '', 'sponsors': [{'text': 'w', 'link': 'https://example.org', 'by': 'b'}], 'pages': []}
 page = '<html><head></head><body><main></main></body></html>'
 d = tempfile.mkdtemp(prefix='ise-ads-run-')
 try:
@@ -766,7 +825,7 @@ try:
         with open(os.path.join(d, rel), 'w') as fh: fh.write(page)
     ads.read(); ads.fault({'kind': 'sponsor'})
     for cfg in (unit, sponsor):
-        ads.on(cfg); ads.shows(cfg); ads.head(cfg); ads.unit(cfg, 'index.html'); ads.foot(); ads.ads_txt(cfg); ads.dress(page, cfg, 'index.html')
+        ads.on(cfg); ads.google_on(cfg, 'p/a.html'); ads.head(cfg, 'p/a.html'); ads.unit(cfg, 'index.html'); ads.foot(); ads.ads_txt(cfg); ads.dress(page, cfg, 'index.html')
         ads.place(d, cfg); ads.top(d, cfg)
 finally:
     watching[0] = False

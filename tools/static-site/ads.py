@@ -12,13 +12,28 @@ What runs is `ads.csv` beside this module, one line per thing to run, and nothin
 
     kind      id                      slot         text, link, by
     adsense   ca-pub-0000000000000000 (optional)   the owner's Google AdSense publisher id, and one ad unit's id
+    page      p/some-belief.html                   a page Google's advertising may run on: text the day a person read
+                                                   it, by who read it
     sponsor                                        an advertiser's own words, where they lead, and who paid
 
-With the publisher id alone every page loads Google's script, which is what Google checks before it approves a site.
-With a unit's id as well, every page carries that one unit: beside the page where the screen has room for it without
-narrowing the page (1400 pixels and up, so the two sides of an argument still sit next to each other), and at the foot
-of the page below that. A sponsor line is an advertiser dealt with directly, for a site no network has approved yet:
-plain words and one link, marked as paid for. Sponsors take turns by page, so one build is the same every time.
+With the publisher id every page carries Google's owner tag, which shows Google whose site it is and places nothing.
+**Google's script and its ad unit go only on the pages a `page` line names, and a page is named once a person has read
+it.** Google's rules, read 2026-12-25, are why:
+
+- "Don't place ads on automatically generated content without manual review or curation"
+  (support.google.com/publisherpolicies/answer/11112688). Most of this site's claims were drafted with AI tools, and
+  the About page says so.
+- The pages that explain the use of data and cookies may not "host scripts that require user consent, including ad
+  tags" (support.google.com/adsense/answer/10961370), so privacy.html is refused in a `page` line, and so are the pages
+  that hold only links or a choice of replies (NEVER), where Google allows no ads.
+- No advertisement may sit on a claim about an election, a disease or the climate that the record shows to be false, or
+  on one that demeans a group (support.google.com/adsense/answer/10502938 and the policies beside it), and no exception
+  is stated for a page that lists both sides. Whoever reads a page looks for that too, in the reasons listed on it.
+
+The unit sits beside the page where the screen has room for it without narrowing the page (1400 pixels and up, so the
+two sides of an argument still sit next to each other), and at the foot of the page below that. A sponsor line is an
+advertiser dealt with directly, for a site no network has approved yet: plain words and one link, marked as paid for,
+on every page. Sponsors take turns by page, so one build is the same every time.
 
 Google's script is also its Auto ads code, with or without a unit's id. With Auto ads turned on in the AdSense
 account, Google places advertisements where the account's settings allow, inside a page's content included, and no
@@ -33,14 +48,14 @@ wording never read a sponsor's words as the site's.
 `ads.txt`, the file an ad network reads to see who may sell a site's space, is read at the top of a web address and
 nowhere else. `place` writes it beside the pages, and the pages are published in a folder (beliefs/) under a top page
 that is not one of them. So the publish workflow also runs `python3 ads.py top <the published folder>`, which writes
-ads.txt there and adds Google's two tags to the head of the top page (`top`). While the site is itself a folder of
+ads.txt there and adds Google's owner tag to the head of the top page (`top`). While the site is itself a folder of
 somebody else's address neither copy is read; on an address of its own the top one is."""
 import csv, html, io, os, re, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'ads.csv')
 COLS = ('kind', 'id', 'slot', 'text', 'link', 'by')
-KINDS = ('adsense', 'sponsor')
+KINDS = ('adsense', 'page', 'sponsor')
 LABEL = 'Advertisement'
 # "Publishers may only label Google ads with either 'Advertisements' or 'Sponsored Links'" (AdSense Program policies,
 # ad placement, read 2026-12-23 at support.google.com/adsense/answer/1346295).
@@ -48,6 +63,13 @@ GOOGLE_LABEL = 'Advertisements'
 PRIVACY = 'Privacy and advertising'
 CLIENT = re.compile(r'^ca-pub-\d{16}$')
 SLOT = re.compile(r'^[0-9]{10}$')
+# a page as the site names its file: a claim, topic or group page, or a page at the top level
+PAGE = re.compile(r'^(?:[ptg]/)?[^/\\?#\s"<>]+\.html$')
+# the day a page was read, as typed (2026-12-26) or as a spreadsheet rewrites it on a save (12/26/2026)
+DAY = re.compile(r'^(?:20\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])|\d{1,2}/\d{1,2}/20\d\d)$')
+# Pages Google's advertising never runs on: the page that explains the use of data may load no script that needs a
+# reader's consent, and Google allows no ads on a page of links or one that only offers a choice of forms.
+NEVER = ('privacy.html', 'index.html', 'respond.html')
 TEXT_MAX = 140
 BY_MAX = 80
 # What an accented letter in an MS-DOS or Macintosh save turns into when it is read as Windows-1252: a mark, or a capital
@@ -60,6 +82,7 @@ SEPS = (',', ';', '\t')
 # Google's own line for a publisher's ads.txt; the last field is Google's certification id, the same for everyone.
 GOOGLE_TXT = 'google.com, {pub}, DIRECT, f08c47fec0942fa0'
 SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+OWNER_TAG = 'google-adsense-account'
 # The rail needs this much screen: the page's own 1180 pixels, the rail and the space between them.
 RAIL_AT, RAIL, WIDE_AT, WIDE = 1400, 160, 1560, 300
 
@@ -94,6 +117,12 @@ def fault(row):
         if not CLIENT.match((row.get('id') or '').strip()): return 'an AdSense publisher id reads ca-pub- and sixteen digits'
         slot = (row.get('slot') or '').strip()
         if slot and not SLOT.match(slot): return 'an ad unit id is ten digits; a spreadsheet drops a zero at the front, so if it has nine, put the zero back and set that cell to text'
+        return ''
+    if kind == 'page':
+        page, day, who = ((row.get(k) or '').strip() for k in ('id', 'text', 'by'))
+        if not PAGE.match(page): return "a page line names a page by its file, as in p/some-belief.html"
+        if page in NEVER: return f"Google's advertising may not run on {page}"
+        if not DAY.match(day) or not who: return 'a page line needs the day a person read the page (year-month-day, under text) and who read it (under by)'
         return ''
     text, link, by = ((row.get(k) or '').strip() for k in ('text', 'link', 'by'))
     if not text or not by: return 'a sponsor line needs its words and who paid for it'
@@ -141,7 +170,7 @@ def cells_of(text):
 
 
 def read(path=None):
-    """The advertising to run: {'client', 'slot', 'sponsors'}, each empty when the file has no line for it. A line that
+    """The advertising to run: {'client', 'slot', 'sponsors', 'pages'}, each empty when the file has no line for it. A line that
     cannot run stops the build, because a wrong publisher id pays somebody else or nobody.
 
     The owner edits the file in a spreadsheet, so it is read as one saves it. Accepted: UTF-8, with or without the
@@ -152,7 +181,7 @@ def read(path=None):
     column names or another order, a line with fewer than six cells or with words in a seventh, a file saved as
     Unicode text (UTF-16), bytes that are no letter in either reading, and a line fault() finds a fault in."""
     path = path or FILE
-    out = {'client': '', 'slot': '', 'sponsors': []}
+    out = {'client': '', 'slot': '', 'sponsors': [], 'pages': []}
     if not os.path.exists(path): return out
     lines = cells_of(text_of(path))
     if not lines: return out
@@ -166,11 +195,11 @@ def read(path=None):
         if r['kind'] == 'adsense':
             if out['client']: raise ValueError(f'ads.csv line {i}: a second AdSense line; a site has one publisher id')
             out['client'], out['slot'] = r['id'], r['slot']
+        elif r['kind'] == 'page':
+            if r['id'] in out['pages']: raise ValueError(f'ads.csv line {i}: {r["id"]} is named a second time')
+            out['pages'].append(r['id'])
         else:
             out['sponsors'].append({k: r[k] for k in ('text', 'link', 'by')})
-    if out['slot'] and out['sponsors']:
-        raise ValueError('ads.csv holds an AdSense ad unit and a sponsor line. A page shows one advertisement and the ad unit '
-                         'takes it, so the sponsor would never be shown: take out the slot number or the sponsor line')
     return out
 
 
@@ -178,32 +207,35 @@ def on(cfg):
     return bool(cfg['client'] or cfg['sponsors'])
 
 
-def shows(cfg):
-    """Whether a page carries an advertisement of its own (a publisher id alone loads the script and draws nothing)."""
-    return bool((cfg['client'] and cfg['slot']) or cfg['sponsors'])
+def google_on(cfg, name):
+    """Whether Google's script, and its unit when one is filed, go on this page: a publisher id is filed and a person
+    has read the page and named it."""
+    return bool(cfg['client'] and name in cfg['pages'] and name not in NEVER)
 
 
-def head(cfg):
-    """What a page's head gains: Google's script and the tag Google reads to check who owns the site."""
+def head(cfg, name=''):
+    """What a page's head gains: the tag Google reads to check who owns the site, on every page, and Google's script
+    on the pages its advertising may run on."""
     if not cfg['client']: return ''
-    return (f'<meta name="google-adsense-account" content="{cfg["client"]}">'
-            f'<script async src="{SCRIPT}?client={cfg["client"]}" crossorigin="anonymous"></script>')
+    return (f'<meta name="{OWNER_TAG}" content="{cfg["client"]}">'
+            + (f'<script async src="{SCRIPT}?client={cfg["client"]}" crossorigin="anonymous"></script>' if google_on(cfg, name) else ''))
 
 
 def unit(cfg, name, up=''):
-    """The one advertisement a page carries, under its label: the AdSense unit when there is one, else the sponsor
-    whose turn it is on this page. '' when nothing is to be drawn. The label a screen reader speaks is the one shown."""
-    if not shows(cfg): return ''
-    if cfg['client'] and cfg['slot']:
+    """The one advertisement a page carries, under its label: the AdSense unit where Google's advertising may run and
+    one is filed, else the sponsor whose turn it is on this page. '' when nothing is to be drawn. The label a screen
+    reader speaks is the one shown."""
+    if cfg['slot'] and google_on(cfg, name):
         says = GOOGLE_LABEL
         body = (f'<ins class="adsbygoogle" style="display:block" data-ad-client="{cfg["client"]}" data-ad-slot="{cfg["slot"]}" '
                 'data-ad-format="auto" data-full-width-responsive="true"></ins>'
                 '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>')
-    else:
+    elif cfg['sponsors']:
         says = LABEL
         s = cfg['sponsors'][zlib.crc32(name.encode('utf-8')) % len(cfg['sponsors'])]
         body = (f'<a class="sp" href="{html.escape(s["link"], quote=True)}" rel="sponsored nofollow noopener">{html.escape(s["text"])}'
                 f'<small>Paid for by {html.escape(s["by"])}</small></a>')
+    else: return ''
     return f'<aside class="ad" aria-label="{says}"><p class="adl">{says}</p>{body}</aside>'
 
 
@@ -213,11 +245,12 @@ def foot(up=''):
 
 
 def dress(page, cfg, name, up=''):
-    """One finished page with the advertising added: the script in its head, its one advertisement after its content
-    and the line at its foot. Nothing between the page's opening and closing main is touched. A page that is not a
-    whole page (no closing main) and a page already dressed come back as they are."""
-    if not on(cfg) or '</main>' not in page or '<aside class="ad"' in page or '<footer class="adf"' in page or SCRIPT in page: return page
-    h = head(cfg)
+    """One finished page with the advertising added: Google's tag in its head, the script beside it where Google's
+    advertising may run, its one advertisement after its content and the line at its foot. Nothing between the page's
+    opening and closing main is touched. A page that is not a whole page (no closing main) and a page already dressed
+    come back as they are."""
+    if not on(cfg) or '</main>' not in page or '<aside class="ad"' in page or '<footer class="adf"' in page or OWNER_TAG in page: return page
+    h = head(cfg, name)
     if h: page = page.replace('</head>', h + '</head>', 1)
     u = unit(cfg, name, up)
     if u: page = page.replace('<body>', '<body class="ads">', 1)
@@ -226,7 +259,10 @@ def dress(page, cfg, name, up=''):
 
 
 def place(outdir, cfg):
-    """Dress every page of a built site, and write its ads.txt. Returns the number of pages changed."""
+    """Dress every page of a built site, and write its ads.txt. Returns the number of pages changed. A page the file
+    names that the build did not write stops the build: a page keeps its address here, so its name was mistyped."""
+    for name in cfg['pages']:
+        if not os.path.exists(os.path.join(outdir, *name.split('/'))): raise ValueError(f'ads.csv names {name}, which is no page of the site')
     if not on(cfg): return 0
     n = 0
     for folder, _, files in os.walk(outdir):
@@ -253,8 +289,8 @@ def ads_txt(cfg):
 
 def top(folder, cfg):
     """What the top of the site's address needs when the pages are published in a folder beneath it: ads.txt, which
-    a network reads only there, and Google's two tags in the head of the page that stands there. That page is not one
-    of the built pages and carries its own styles, so it gains no advertisement and no line at its foot. Nothing is
+    a network reads only there, and Google's owner tag in the head of the page that stands there. That page is not one
+    of the built pages and carries its own styles, so it gains no script, no advertisement and no line at its foot. Nothing is
     written while no publisher id is filed. Returns the names of the files written."""
     txt = ads_txt(cfg)
     if not txt: return []
@@ -263,7 +299,7 @@ def top(folder, cfg):
     path = os.path.join(folder, 'index.html')
     if os.path.exists(path):
         with open(path, encoding='utf-8') as fh: page = fh.read()
-        if SCRIPT not in page and '</head>' in page:
+        if OWNER_TAG not in page and '</head>' in page:
             with open(path, 'w', encoding='utf-8') as fh: fh.write(page.replace('</head>', head(cfg) + '</head>', 1))
             done.append('index.html')
     return done

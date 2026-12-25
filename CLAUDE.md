@@ -596,8 +596,20 @@ should list on its front page only arguments with more filed for them than again
 
 The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside
 every page, and **none is shown until `ads.csv` holds a line**; the file ships with its heading only. A line is an AdSense
-publisher id with an ad unit's slot number, or a sponsor's sentence and https address (several sponsors rotate by page,
-the same one on a page at every build). The build adds the advertisement to each finished page after `</main>`
+publisher id with an ad unit's slot number, a page Google's advertising may run on, or a sponsor's sentence and https
+address (several sponsors rotate by page, the same one on a page at every build).
+**Google's script and its unit go only on a page a `page` line names, and a page is named once a person has read it**
+(`ads.google_on`; the line holds the file, `p/<key>.html`, the day it was read and who read it). Until 2026-12-25 a filed
+publisher id would have put Google's script on every page, which Google's rules forbid three ways: no ads on
+"automatically generated content without manual review or curation" (most claims here were drafted with AI tools and the
+About page says so), no script that needs consent on the page that explains cookies, and no ads on pages of links. So
+`privacy.html`, `index.html` and `respond.html` are refused by name (`NEVER`). **Never file a `page` line for a page the
+owner has not said he read**, and never call a second reader's check, which is an AI's, a person's. Whoever reads a page
+also looks for a listed reason Google bars ads beside (a false claim about an election, a disease or the climate, a line
+that demeans a group), because Google states no exception for a page that lists both sides; the advertising belief and the
+pages beneath it stay off the list, because a reader's reason there could ask for clicks. Every page carries Google's owner
+tag, which loads nothing. Words that ask a reader to support the site through its ads are forbidden by Google
+("support us", "help keep this site running"): never write one. The build adds the advertisement to each finished page after `</main>`
 (`ADS.place`, the last step before the link check), so no page's own writer knows about it: at 1400 pixels and wider it
 sits in the margin to the right of the 1180-pixel column (160 wide, 300 from 1560), and on anything narrower it sits at
 the foot, because a two-sided table needs the whole column. **The label is plain words with no link in it:**
@@ -608,8 +620,8 @@ label shows only once Google marks the unit filled (`data-ad-status`), and a uni
 page; never hide the unit itself while it waits, because Google makes no ad request for a unit set to `display:none`. The way to `privacy.html` is a
 line at the foot of every page (`ads.foot`), added with the advertising and outside `<main>`, so nothing between a page's
 opening and closing `<main>` changes when advertising is turned on. The advertisement is not printed and does not follow
-the reader down the page. An ad unit and a sponsor line cannot both be filed, because the unit would take the page's one
-place and the sponsor would never be shown. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
+the reader down the page. An ad unit and a sponsor can both be filed: the unit takes the pages named for it and the
+sponsor every other. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
 (a mark before the first column's name, a space or a capital in a cell, Windows-1252 letters where the bytes are not
 UTF-8, semicolons or tabs between cells, empty cells past the last column); a kind typed with a space after it was once
 read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as,
@@ -617,14 +629,17 @@ which covers many, not all, of the MS-DOS and Macintosh saves whose accented let
 **Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no
 test outside `test_ads.py` does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
 "row" in it would have stopped a publish over a word no rule forbids an advertiser. A publisher id with no slot loads
-Google's script and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
+Google's script on the named pages and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
 or without a unit, and with Auto ads on in the account Google places advertisements of its own, inside a page's content
-included, so once an id is filed `privacy.html` promises only what the build holds and says who decides the rest
-(`ad_notes()`); the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
+included, so once a page is named `privacy.html` promises only what the build holds, says who decides the rest
+(`ad_notes()`) and carries what Google's publisher policy says a privacy page must disclose; the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
 an id is set, but an ad network reads that file at the top of a web address, and the pages are published one folder down,
 so the publish workflow also runs `python3 ads.py top _site`, which writes `ads.txt` at the top of the published folder
-and adds Google's two tags to the page that stands there. This site is still a folder of `myklob.github.io`, so
-advertising by a network needs the site on an address of its own first. `privacy.html` says what
+and adds Google's owner tag to the page that stands there. This site is still a folder of `myklob.github.io`, and AdSense
+takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
+`myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
+disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
+WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -632,7 +647,7 @@ imports and calls, not by searching for one spelling of an import (a search for 
 and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
-publisher id is public by design. Turning advertising on is the first line of `tasks.csv` and waits on the owner.
+publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
 
 ### The views (`views.py`, `market.py`)
 
@@ -1079,8 +1094,8 @@ Or set `CLAUDE_DEBUG_FILE` before launching. File logging cannot be enabled mid-
 
 - `android/` is a Compose app over the **published static site**, not the Next.js API: it reads `data/pages_index.json`,
   `data/ise.json`, `p/<key>.json` and `data/accounts.json` from `myklob.github.io/ideastockexchange/beliefs/`, and prints
-  only numbers the site computed. `ideastockexchange.com` is an unrelated content site now (its `/api/*` paths redirect
-  to blog posts), and no public deployment of the Next.js app is named anywhere in this repo, so the static site is
+  only numbers the site computed. `ideastockexchange.com` is somebody else's site now, with articles that promote online
+  casinos (read 2026-12-25), so never link it or send a reader there (its `/api/*` paths redirect to blog posts), and no public deployment of the Next.js app is named anywhere in this repo, so the static site is
   the one live source.
 - Its market is the site's (`market.py`): price = truth score, stakes go through the stake issue form under the
   player's GitHub login, and Portfolio and Top 10 read `data/accounts.json` (`market.as_json`). It keeps no ledger.
