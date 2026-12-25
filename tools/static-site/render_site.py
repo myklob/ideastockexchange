@@ -1058,6 +1058,7 @@ def render_belief(c, pid):
     dues = {prediction_deadline(c, u, pid) for u, sec, col in c.uses.get(pid, []) if (sec, col) == ('prediction', 'claim_id')} - {''}
     o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
     if len(dues) == 1: o.append('<p class="due">By when, and how it is checked: ' + esc(dues.pop()) + '</p>')
+    o.append(support_scale(c, pid))
     if c.contextual(pid):
         # the page it is listed on is the trail's last link, just above
         o.append(f'<p class="wording"><span class="lab">As listed</span>: “{esc(strip_period(c.text(pid)))}”</p>')
@@ -2601,9 +2602,10 @@ def page_gaps(H, c, pid):
 REPO = 'https://github.com/myklob/ideastockexchange'
 NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
-VOTE_NOTE = 'Votes are shown as what people think, next to what the analysis says, and never move a score.'
-VOTE_HOW = 'Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub.'
-VOTE_SHORT = 'Votes never move a score.'
+VOTE_NOTE = 'A vote says what a person feels is true, not what is true. Votes are shown next to what the analysis says and never move a score.'
+VOTE_HOW = 'Thumbs up when a claim feels true to you, thumbs down when it feels false. One click is the whole vote, with no account.'
+# on the line under a page's heading; every page that carries it is one folder down
+VOTE_SHORT = 'Votes say <a href="../reading.html#votes">what feels true</a> and never move a score.'
 GIT_NOTE = 'If you would rather use git, everything here is stored in the <a href="%s">repository</a>' % REPO
 NEXT_NOTE = ('What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
              'as your vote for that claim or opens a pull request with your post for the maintainer to merge.')
@@ -2723,7 +2725,7 @@ def vote_title(key, vote, on=None, text=None, on_text=None):
     if on:
         return (f'{"👍 Strong linkage" if up else "👎 Weak linkage"}: "{clip(text or key, 70)}" '
                 f'{"bears" if up else "bears little"} on "{clip(on_text or on, 70)}"')
-    return f'{"👍 Agree" if up else "👎 Disagree"}: {clip(text or key, 120)}'
+    return f'{"👍 Feels true" if up else "👎 Feels false"}: {clip(text or key, 120)}'
 
 
 def vote_url(key, vote, on=None, text=None, on_text=None):
@@ -2740,22 +2742,22 @@ def votes_search(key):
     return f'{REPO}/issues?q=' + quote(f'label:vote "{key}"', safe='')
 
 
-VOTE_GO = 'Opens a filled-in vote on GitHub, which needs a free account.'
+VOTE_GO = 'A vote says what you feel, not what is true.'
 # what a page whose links leave for GitHub says once, at its foot, with the links it means in front
 GITHUB_FORM = '%s opens a filled-in form on GitHub, which needs a free account.'
 # on a link that files something on GitHub from a list: the form opens in a new tab, so the list being read is kept.
-# A thumb gets the same from contribute.js and not from its markup, because a page can carry hundreds of them.
+# A thumb is not one of these: contribute.js keeps the vote in the reader's browser and leaves the page where it is.
 LEAVES = ' target="_blank" rel="nofollow noopener"'
 
 
 def thumb(url, vote, word, tip, count):
     """One thumb: the icon, the count beside it, and the word a screen reader says in place of the icon."""
-    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} so far). {VOTE_GO}")}" '
+    return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} counted so far). {VOTE_GO}")}" '
             f'href="{esc(url)}" rel="nofollow"><span class="sr">{esc(word)}</span><span class="vc">{count}</span></a>')
 
 
-def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
-               tips=('I agree: this claim is true', 'I disagree: this claim is not true')):
+def vote_links(c, pid, words=('Feels true', 'Feels false'), lead=None, detail=False,
+               tips=('This claim feels true to me', 'This claim feels false to me')):
     """A thumb up and a thumb down for a page, each with its count, zero included. On an argument row a second pair
     asks about the row's importance page, with `lead` saying what the question is. `detail` is for a heading line:
     it adds a link to who voted and, once MIN_VOTERS have, the share that agrees beside the truth score."""
@@ -2769,9 +2771,16 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
         # the share and its gap from the analysis wait for MIN_VOTERS, as the ranked list does: one vote is 100%
         if total >= MIN_VOTERS:
             share = n['agree'] / total
-            out.append(f'<span class="vn">· {pct(share)} of voters agree vs a truth score of {f2(c.truth(pid))}, gap {sf(share - c.truth(pid))}</span>')
+            out.append(f'<span class="vn">· {pct(share)} of voters say it feels true vs a truth score of {f2(c.truth(pid))}, gap {sf(share - c.truth(pid))}</span>')
     out.append('</span>')
     return ''.join(out)
+
+
+def support_scale(c, pid):
+    """Where a belief or claim page asks how much the reader supports it, from 1 to 10. A thumb under a reason says what
+    feels right or wrong; this is asked only on the page of the claim itself. contribute.js draws the ten buttons,
+    because they do nothing without it, and keeps the answer in the reader's browser. No score reads it."""
+    return f'<div class="rate" data-rate="{esc(c.key[pid])}" data-noun="{c.kind(pid)}"></div>'
 
 
 def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it'):
@@ -2800,7 +2809,7 @@ def row_votes(c, pid, d, on, here=None, noun='argument'):
     pair is labelled when the others follow it, so each pair says which question it answers. `noun` is what the row
     is, for the link that responds to it: an argument, a finding, a prediction or a work."""
     edge = edge_vote_links(c, d, on, on if here is None else here, noun)
-    return '<div class="acts">' + vote_links(c, pid, lead='Truth:' if edge else None) + edge + '</div>'
+    return '<div class="acts">' + vote_links(c, pid, lead='Feels true:' if edge else None) + edge + '</div>'
 
 
 def edge_vote_links(c, d, on=None, here=None, noun='argument'):
@@ -3013,8 +3022,8 @@ def vote_count_words(n):
     """The votes on a page in words: the share once MIN_VOTERS people have voted, the plain counts before that,
     because one vote is always 100% or 0% and a share of one says nothing about what people think."""
     total = n['agree'] + n['disagree']
-    if total >= MIN_VOTERS: return f'{pct(n["agree"] / total)} agree'
-    return f'{n["agree"]} agree, {n["disagree"]} disagree'
+    if total >= MIN_VOTERS: return f'{pct(n["agree"] / total)} feel it is true'
+    return f'feels true {n["agree"]}, feels false {n["disagree"]}'
 
 def disagreement(c):
     """Pages with votes from at least MIN_VOTERS people, ranked by how far the share of votes to agree sits from
@@ -4014,13 +4023,13 @@ EXPLAIN = [
      'Because which yardstick should count is itself open to argument. A yardstick that cannot tell a great work from a poor one should lose to one that can, and the only way to find out is to let people propose them and read them.',
      None),
     ('votes', 'Votes vs the analysis',
-     'Claims people have voted on, ranked by how far the share of votes to agree sits from the truth score.',
-     'A vote is one GitHub account saying agree or disagree with a claim, and only that account\'s latest vote counts. The share of the votes that agree is compared with the claim\'s truth score, and the list is ordered by the size of the gap, widest first. A claim enters the list once three or more people have voted on it; fewer votes are shown on the claim\'s own page but rank nothing.',
+     'Claims people have voted on, ranked by how far the share of votes saying it feels true sits from the truth score.',
+     'A vote is one GitHub account saying a claim feels true or feels false, and only that account\'s latest vote counts. A thumb kept only in a reader\'s own browser is not counted. The share of the votes that say it feels true is compared with the claim\'s truth score, and the list is ordered by the size of the gap, widest first. A claim enters the list once three or more people have voted on it; fewer votes are shown on the claim\'s own page but rank nothing.',
      'Because a claim the analysis rates low that many people agree with, or the other way round, is where a reason is missing from the page. Either the people know something the tables do not, or the tables know something the people do not, and the next argument goes there. The votes themselves never move a score, because a claim nobody has argued is worth nothing however many people like it.',
      None),
     ('voted', 'Recently voted',
      'Every page anyone has voted on, the most recently voted first, with the count each way.',
-     'A vote is one GitHub account saying agree or disagree with a claim, and only that account\'s latest vote counts. The list orders pages by the date of the newest vote on each, and shows how many votes each way the page has so far. It appears as soon as one person has voted; the Votes vs the analysis list waits for three.',
+     'A vote is one GitHub account saying a claim feels true or feels false, and only that account\'s latest vote counts. The list orders pages by the date of the newest vote on each, and shows how many votes each way the page has so far. It appears as soon as one person has voted; the Votes vs the analysis list waits for three.',
      'So that a vote is visible the day it is cast, on the home page and not only on the page it was cast on. The votes never move a score; they show where people stand, next to what the analysis says, and a page many people vote on is a page worth arguing.',
      None),
     ('topics', 'Topics',
@@ -4207,14 +4216,17 @@ def faq(c):
         ('Is the money real?',
          'No. It is play money: nothing can be paid in or taken out, and no amount invested or bet moves a score. '
          '<a href="invest.html">Investing</a> · <a href="bets.html">Betting</a>.'),
-        ('How do I add a reason, a finding or a vote?',
+        ('How do I vote?',
+         VOTE_HOW + ' It stays in your browser until you choose to have it counted for everyone, which takes a free GitHub account. '
+         '<a href="reading.html#votes">What a vote says</a>.'),
+        ('How do I add a reason or a finding?',
          'Every page has a link under each of its tables that opens a form. Submitting opens a filled-in issue on GitHub, so it takes a free account '
          f'(<a href="{SIGNUP}" rel="nofollow">sign up</a>). <a href="vocab.html">What a post can be</a> · <a href="outline.html">Reason Outline</a>.'),
         ('What if what I post is already here?',
          'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy. '
          '<a href="grouping.html#duplicates">How the check works</a>.'),
         ('What happens to what I post?',
-         'A vote counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
+         'A vote sent to GitHub counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
          f'maintainer merges it, and nothing you leave out is deleted. <a href="{GUIDE.PAGE}#take-part">How to take part</a>.'),
         ('I build another tool for mapping arguments. Where do I start?',
          'One page answers the questions builders ask of every tool, lines their terms up with this site&rsquo;s and lists every file a '
@@ -4529,13 +4541,14 @@ def render_privacy(c, title):
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
     o.append('<section>' + notes([
-        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
+        ('What this site records', ('Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
                                    'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
-                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.'),
+                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.')
+                                   + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you choose to have it counted on GitHub.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
-        ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
+        ('Taking part', 'Adding a reason or a bet, or having a vote counted for everyone, opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
         ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
     o.append(stamp(c) + FOOT)
@@ -4633,9 +4646,9 @@ def render_index(c, title):
     voted = disagreement(c)
     if voted:
         gap = {p: (share, g, n) for p, share, g, n in voted}
-        add([p for p, *_ in voted], lambda rows: card('Votes vs the analysis', 'The share of votes to agree against the truth score, widest gap first. ' + VOTE_NOTE,
+        add([p for p, *_ in voted], lambda rows: card('Votes vs the analysis', 'The share of votes saying a claim feels true against its truth score, widest gap first. ' + VOTE_NOTE,
                           mini(c, rows, 'Gap', lambda p: sf(gap[p][1]), 'votes', what='Belief or claim',
-                               note=lambda p: f'{pct(gap[p][0])} of {gap[p][2]} vote{"" if gap[p][2] == 1 else "s"} agree; truth {f2(c.truth(p))}'), '', 'votes'))
+                               note=lambda p: f'{pct(gap[p][0])} of {gap[p][2]} vote{"" if gap[p][2] == 1 else "s"} say it feels true; truth {f2(c.truth(p))}'), '', 'votes'))
     recent_votes = recently_voted(c)
     if recent_votes:
         by = {p: (n, date) for p, n, date, _ in recent_votes}
@@ -7214,10 +7227,10 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
-@media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}
+@media print{.add,.addlink,.rate,.votes,a.argue,.acts,.how{display:none}}
 .b-gen{background:#eef3f8;color:#1b2130}.b-sub{background:#f4f9ff;color:#1b2130}.e-1{background:#e8f5e9;color:#0f3a14}.e-2{background:#c8e6c9;color:#0f3a14}.e-3{background:#fff9c4;color:#3a3410}.e-4{background:#ffe082;color:#3a2a10}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}th{background:var(--head);color:var(--ink2);font-weight:600;text-align:left;padding:6px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}td.t{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}td.u{color:var(--ink2);font-size:13px}
