@@ -2522,6 +2522,17 @@ def rowref(H, c, d):
     if is_page(d.get('id')): return H.a(d['id'], strip_period(c.text(d['id'])))
     return esc(strip_period(d.get('text') or d.get('advertised') or ''))
 
+def sourced(c, d, above=()):
+    """Whether anything filed for a reason names a source, on its own line or anywhere beneath it: a source or address
+    filed with it, a strength its page declares, a finding on its page, or the same of a reason listed there, for it or
+    against it. A sourced correction counts, because what the reason needs next is an answer to it and not a study."""
+    if d.get('source') or d.get('url'): return True
+    i = d.get('id')
+    if not is_page(i) or i in above: return False
+    sp = c.specs[i]
+    return bool(sp.get('etype') or sp['evid']['for'] or sp['evid']['against']) or any(
+        sourced(c, r, (*above, i)) for side in ('agree', 'disagree') for r in sp['args'][side])
+
 def page_gaps(H, c, pid):
     """What this page needs right now, read off its own tables: the counterargument its strongest reason has not met,
     the reason resting on argument alone, the yardstick nobody has read. Each is (gap, where, who, the id of the form on
@@ -2541,7 +2552,9 @@ def page_gaps(H, c, pid):
         top = max(pairs, key=lambda x: abs(x[1]['score']))[0] if pairs else None
         who = f'someone who holds the {noun}' if weak == 'agree' else f'someone who rejects the {noun}'
         if top: out.append((f'A reason to {weak} that answers: “{rowref(H, c, top)}”', f'{REASONS_TITLE[noun == "claim"]}, {side}', who, f'add-argument-{weak}'))
-    unsourced = [d for d in A + D if is_page(d.get('id')) and not (c.specs[d['id']]['evid']['for'] or c.specs[d['id']]['evid']['against'])]
+    # the line once read only the findings on the reason's own page, and told the reader of 604 pages that a sourced
+    # reason rested on argument alone
+    unsourced = [d for d in A + D if is_page(d.get('id')) and not sourced(c, d)]
     if unsourced:
         d = max(unsourced, key=lambda d: c.rank.of(d['id']))
         out.append((f'A study, record or dataset for “{rowref(H, c, d)}”, which rests on argument alone', 'Evidence Ledger', 'anyone with the source', 'add-evidence'))
@@ -3765,11 +3778,13 @@ def short_beliefs(c):
 # Each bar is held at the two decimals a page shows, so a reader can check it against the page: a truth score that
 # reads 0.50 is at 0.50, and one belief with a Score of +2.25 was once left off a list because its truth score was
 # 0.497 behind the 0.50 its page showed.
+# Strong takes a source. A truth score that shows 0.50 is what every claim reads until something cited stands beneath it,
+# however many bare reasons are listed, and while 0.50 was enough, 3 bare reasons put "We need liberals." first.
 def ahead(c, pid):
     """More is filed for a belief or claim than against it, by both numbers its page shows: a Score above zero and a
-    truth score of 0.50 or more."""
+    truth score above 0.50, which nothing reaches on uncited reasons alone."""
     v = score_value(c, pid)
-    return v is not None and MARKET.shown(v) > 0 and MARKET.shown(c.truth(pid)) >= 0.5
+    return v is not None and MARKET.shown(v) > 0 and MARKET.shown(c.truth(pid)) > 0.5
 
 def behind(c, pid):
     """More is filed against a belief or claim than for it: the Score its page leads with is below zero."""
@@ -3826,7 +3841,7 @@ def render_short(c, title):
         (EXPLAIN_BY['short'][0], esc(EXPLAIN_BY['short'][1]) + ' <a href="lists.html#short">How they are picked</a>.'),
         (EXPLAIN_BY['shortreasons'][0], esc(EXPLAIN_BY['shortreasons'][1]) + ' <a href="lists.html#shortreasons">How they are picked</a>.'),
         ('The order, and the bar', 'Each list is ordered by how few words the claim takes. Only a claim with more filed for it than against it, '
-                                   'and in the top quarter for strength, is on it at all.'),
+                                   'with a source somewhere beneath it and in the top quarter for strength, is on it at all.'),
         ('Score', 'Everything filed for a claim less everything filed against it, as its own page counts it. One more good reason '
                   'against a claim lowers its Score, and a claim at zero or below leaves these lists. <a href="method.html#score">The rule</a>.')],
         heading='About these lists'))
@@ -3841,12 +3856,12 @@ EXPLAIN = [
      'method.html#formula'),
     ('short', 'Short and strong beliefs',
      'Beliefs you can read in one breath that are also among the best argued on the site.',
-     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score of 0.50 or more. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
+     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score above 0.50, which takes a source somewhere beneath it. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
      'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that hold up. It is also the quickest way in for a reader with five minutes.',
      None),
     ('shortreasons', 'Short and strong reasons',
      'Reasons you can read in one breath that hold up on their own pages.',
-     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score of 0.50 or more. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
+     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score above 0.50. A claim whose reasons cite nothing reads 0.50, so being here takes a source somewhere beneath it. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
      'Because a short reason that holds up is the one worth repeating, and a reason that is losing on its own page should never be offered as a strong one. Nobody decides by hand which reasons are weak. A reason is here only while its own page says it is ahead, so the way to take a bad reason off this list is to post a good reason against it.',
      'method.html#score'),
     ('argued', 'Most argued over',
@@ -4185,6 +4200,10 @@ def faq(c):
          '<a href="method.html">Method</a>.'),
         ('Who wrote the pages?',
          'Most were drafted with AI tools under the maintainer&rsquo;s direction and checked against the sources they cite.'),
+    ] + ([('How do I reach the person who runs this site?',
+           f'<a href="u/{user_slug(c.maintainer)}.html">{esc(c.users[c.maintainer].get("name") or c.maintainer)}</a> built the site and maintains it. '
+           f'The link opens a page of public accounts to write to. You can also <a href="{NEW_ISSUE}" rel="nofollow">ask on GitHub</a>, where everyone can read the answer.')]
+         if getattr(c, 'maintainer', None) else []) + [
         ('Can I check the numbers myself?',
          'Yes. The tables behind every page are free to download, and every page names the revision it was built from. '
          '<a href="method.html#data">The tables behind every page</a>.'),
@@ -4497,30 +4516,34 @@ def ads_of(c):
     if '_ads' not in c.__dict__: c._ads = ADS.read()
     return c._ads
 
+def google_pages(cfg):
+    """Whether any page carries Google's advertising: a publisher id is filed and at least one page is named."""
+    return bool(cfg['client'] and cfg['pages'])
+
 def ad_space(cfg):
     """Where an advertiser's space is, in the site's own words: beside a page while every advertisement is one this
-    site places, and on a page once a publisher id is filed, because Google's script can then place its own."""
-    return 'space on a page' if cfg['client'] else 'space beside a page'
+    site places, and on a page once Google's script runs anywhere, because it can then place its own."""
+    return 'space on a page' if google_pages(cfg) else 'space beside a page'
 
 def ad_notes(cfg):
     """The two notes on the privacy page that say what an advertiser gets and where advertising is shown. What a
     build can promise depends on who places the advertisement. This site places at most one to a page, after the
-    content. Google's script loads on every page once a publisher id is filed, with or without an ad unit, and with
-    Auto ads on in the AdSense account it places advertisements by that account's settings, inside the content
-    included. So with an id filed the notes promise only what the build holds, and say who decides the rest."""
+    content. Google's script runs only on the pages the file names (ads.google_on), and on those, with Auto ads on in
+    the AdSense account, it places advertisements by that account's settings, inside the content included. So once a
+    page is named the notes promise only what the build holds, and say who decides the rest."""
     moves = 'No advertisement moves a score, the order of a list or what a page says'
     rule = '<a href="method.html#score">How a score is worked out</a>.'
-    own = 'beside the page on a screen wide enough to hold both without narrowing the page, and at the foot of the page on a smaller one'
+    own = 'beside the page where the screen is wide enough for both, and at its foot where it is not'
     space = ad_space(cfg)
     space = space[0].upper() + space[1:]
-    if not cfg['client']:
+    if not google_pages(cfg):
         return [('What an advertiser gets', f'{space}, under a label that says it is advertising, and nothing else. {moves}, and none sits '
                                             f'inside a table or between two reasons. {rule}'),
                 ('Where it is shown', f'One advertisement to a page: {own}.')]
-    drawn = f'This site places one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
+    drawn = f'This site places at most one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
     return [('What an advertiser gets', f'{space} and nothing else. {moves}. {rule}'),
-            ('Where it is shown', drawn + 'Google&rsquo;s script runs on every page, and the settings of this site&rsquo;s AdSense account '
-                                  'decide whether Google places advertisements of its own and where on the page, which can be inside its content.')]
+            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read, and an entry added since may not have been read yet. There, '
+                                  'this site&rsquo;s AdSense settings decide whether Google places advertisements of its own, which can be inside the content.')]
 
 def render_privacy(c, title):
     """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short
@@ -4531,24 +4554,36 @@ def render_privacy(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{PRIVACY_TITLE}</h1>')
     o.append(deck('What a visit to this site tells anyone, and what an advertiser gets.', ''))
     runs = []
-    if cfg['client']:
-        runs.append('Advertising here is served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on '
+    google = []
+    if google_pages(cfg):
+        runs.append('Google AdSense serves advertising on some pages. Third-party vendors, including Google, use cookies to serve ads based on '
                     'your earlier visits to this site and to other sites. Google&rsquo;s advertising cookies let it and its partners serve ads '
-                    'to you based on those visits. You can turn personalized advertising off in '
-                    '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
-                    '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.')
+                    'to you based on those visits.')
+        # what Google's publisher policy asks a site to disclose, the two links it accepts for how Google uses the data,
+        # and the list of other companies it asks a site to link (support.google.com/adsense/answer/1348695)
+        google = [('What advertising collects', 'On a page that carries Google&rsquo;s advertising, third parties may place and read cookies in your browser, or '
+                   'use web beacons or your IP address to collect information. '
+                   '<a href="https://www.google.com/policies/privacy/partners/" rel="nofollow">How Google uses information from sites that use its services</a> · '
+                   '<a href="https://business.safety.google/privacy/" rel="nofollow">Google&rsquo;s Business Data Responsibility site</a> · '
+                   '<a href="https://support.google.com/adsense/answer/9012903" rel="nofollow">The other companies that may serve or measure these advertisements</a>.'),
+                  ('Your choices', 'You can turn personalized advertising off in '
+                   '<a href="https://www.google.com/settings/ads" rel="nofollow">Google&rsquo;s Ads Settings</a>, and for other vendors at '
+                   '<a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>. In the European Economic Area, the United Kingdom and '
+                   'Switzerland, the settings of this site&rsquo;s AdSense account decide how Google asks for your consent.')]
     if cfg['sponsors']:
-        runs.append(('Some advertising here' if cfg['client'] else 'Advertising here') + ' is sold directly to the advertiser named under each '
+        runs.append(('Some advertising here' if google else 'Advertising here') + ' is sold directly to the advertiser named under each '
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
     o.append('<section>' + notes([
-        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.'),
+        ('What this site records', 'Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
+                                   'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
+                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
         ('Taking part', 'Adding a reason, a vote or a bet opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
-        ('What runs today', runs, 'ads')] + ad_notes(cfg)) + '</section>')
+        ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -4594,12 +4629,12 @@ def render_index(c, title):
 
     shorts = short_beliefs(c)
     add(shorts, lambda rows: card('Short and strong beliefs', 'Readable in one breath and among the best argued here. Fewest words first; only beliefs from '
-                  'the top quarter of the best-beliefs list, with more filed for them than against them, qualify.',
+                  'the top quarter of the best-beliefs list, with more filed for them than against them and a source beneath them, qualify.',
                   mini(c, rows, 'Words', lambda p: str(words(c, p)), 'short', what='Belief',
                        note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
                   see_all('short.html', len(shorts), 'short and strong beliefs'), 'short'))
     shortr = short_reasons(c)
-    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it. Fewest words first; only '
+    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it and a source beneath it. Fewest words first; only '
                       'reasons from the top quarter by Score qualify.',
                       mini(c, rows, 'Words', lambda p: str(words(c, p)), 'shortreasons', what='Reason',
                            note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
@@ -7255,7 +7290,7 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}.vnote{color:var(--mute)}
+.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}
@@ -7620,9 +7655,67 @@ def added_counts(c, login):
     return out
 
 
+def user_lists(c, login):
+    """What a contributor started, added and voted on, newest first, as the lists on their page: each with the heading
+    it goes under, the stem of its own files when it is too long for that page, its columns and its rows."""
+    name, tabs = person_name(c, login), getattr(c, 'tabs', {})
+    def to(k): return f'<a href="../p/{c.href(tabs[k])}">{esc(c.standalone(tabs[k]))}</a>'
+    began = [f'<tr><td class="t">{to(key) if key in tabs else esc(words)}</td><td class="u day">{esc(when)}</td></tr>'
+             for key, when, words in sorted(c.started.get(login, []), key=lambda r: (r[1], r[0]), reverse=True)]
+    added = []
+    for e, when in sorted(c.added.get(login, []), key=lambda r: r[1], reverse=True):
+        pg, claim = e.get('page'), e.get('claim')
+        page = to(pg) if pg in tabs else (f'<a href="../t/{c.topic_href(pg)}">{esc(c.topics[pg]["name"])}</a>' if pg in c.topics else esc(pg or ''))
+        # the thing itself leads when it is a claim with a page or typed words; the page it went on goes under it
+        what = to(claim) if claim in tabs else esc(e.get('text') or '')
+        lead = f'{what}<div class="src">On: {page}</div>' if what else page
+        added.append(f'<tr><td class="t">{lead}</td><td class="u">{esc(added_as(e))}</td><td class="u day">{esc(when)}</td></tr>')
+    votes = []
+    for v in sorted(c.voted.get(login, []), key=lambda v: v.get('date', ''), reverse=True):
+        k, on = v.get('key'), v.get('on')
+        if on:
+            whose = (f'<a href="../p/{c.href(tabs[on])}">“{esc(clip(strip_period(c.standalone(tabs[on])), 70))}”</a>'
+                     if on in tabs else f'“{esc(on)}”')
+            what = f'{"strong" if v.get("vote") == "agree" else "weak"} linkage to {whose}'
+        else: what = esc(v.get('vote', ''))
+        votes.append(f'<tr><td class="t">{to(k) if k in tabs else esc(k or "")}</td><td class="u">{what}</td><td class="u day">{esc(v.get("date", ""))}</td></tr>')
+    slug = user_slug(login)      # no GitHub login holds two hyphens in a row, so these never meet another person's page
+    return [{'head': 'Beliefs started', 'full': f'Every belief {name} started', 'stem': f'{slug}--started', 'cols': ('Belief', 'Proposed'), 'rows': began},
+            {'head': f'What {name} added', 'full': f'Everything {name} added', 'stem': f'{slug}--added', 'cols': ('What was added', 'What it is', 'Added'), 'rows': added},
+            {'head': 'Votes cast', 'full': f'Every vote {name} cast', 'stem': f'{slug}--votes', 'cols': ('Claim', 'Vote', 'Date'), 'rows': votes}]
+
+
+USER_SHOWN = 25     # how many of a long list a contributor's page shows before the link to all of it
+
+
+def user_table(l, rows):
+    return ('<table class="plain"><thead><tr>' + ''.join(f'<th>{esc(h)}</th>' for h in l['cols']) + '</tr></thead><tbody>'
+            + ''.join(rows) + '</tbody></table>')
+
+
+def render_user_lists(c, login):
+    """{file: page} for each list too long for a contributor's own page (user_lists), a hundred to a file."""
+    name, out = person_name(c, login), {}
+    for l in user_lists(c, login):
+        if len(l['rows']) <= LIST_PER // 3: continue
+        pages = one_list(l['stem'], {'started': 'Beliefs', 'added': 'Additions', 'votes': 'Votes'}[l['stem'].rsplit('--', 1)[1]], 'newest first', l['rows'])
+        for i, pg in enumerate(pages):
+            named = l['full'] + (f', page {pg["n"]}' if pg['n'] > 1 else '')
+            trail = [('Home', '../index.html'), ('Contributors', '../contributors.html'), (name, f'{user_slug(login)}.html')]
+            if i: trail.append((l['full'], pages[0]['file']))
+            out[pg['file']] = ''.join([
+                root_head(named, trail + [(named, '')], up='../', main_class='index'),
+                f'<p class="kind">{"Maintainer" if login == c.maintainer else "Contributor"}</p><h1>{esc(named)}</h1>',
+                '<section>', pager(pages, i), user_table(l, pg['rows']), pager(pages, i, 'Pages of this list, at its foot'), '</section>',
+                '<p class="tot">Who added something never changes its score, and a vote never moves one: the site checks both on every build.</p>',
+                stamp(c, '../') + FOOT])
+    return out
+
+
 def render_user(c, login, title):
     """A contributor's page: who they are and where to reach them when they have said, then everything they have
-    added and every vote they have cast, read off the tables. Every login that appears anywhere gets one."""
+    added and every vote they have cast, read off the tables. Every login that appears anywhere gets one. A list too
+    long for the page shows its newest and links the whole of it (render_user_lists)."""
     u = c.users.get(login, {}); name = person_name(c, login)
     o = [root_head(name, [('Home', '../index.html'), ('Contributors', '../contributors.html'), (name, '')], up='../', main_class='index')]
     o.append(f'<p class="kind">{"Maintainer" if login == c.maintainer else "Contributor"}</p><h1>{esc(name)}</h1>')
@@ -7655,49 +7748,22 @@ def render_user(c, login, title):
             link = f'<a href="{esc(url)}" rel="me noopener">{esc(l.get("label") or url)}</a>' if re.match(r'^https?://', url) else esc(l.get('label', ''))
             o.append(f'<tr><td class="t"><strong>{esc(l.get("platform", ""))}</strong></td><td class="u">{esc(l.get("best_for", ""))}</td><td>{link}</td></tr>')
         o.append('</tbody></table></section>')
-    began = c.started.get(login, [])
-    if began:
-        o.append('<section><h2><span>Beliefs started</span></h2><table class="plain"><thead><tr><th>Belief</th><th>Proposed</th></tr></thead><tbody>')
-        for key, when, words in sorted(began, key=lambda r: (r[1], r[0]), reverse=True):
-            belief = (f'<a href="../p/{c.href(c.tabs[key])}">{esc(c.standalone(c.tabs[key]))}</a>' if key in getattr(c, 'tabs', {}) else esc(words))
-            o.append(f'<tr><td class="t">{belief}</td><td class="u">{esc(when)}</td></tr>')
-        o.append('</tbody></table>')
-        if login == c.maintainer and c.unclaimed:
+    lists = user_lists(c, login)
+    for l in lists:
+        if not l['rows']: continue
+        said = ''
+        if l['stem'].endswith('--added') and login != c.maintainer:
+            n = added_counts(c, login)
+            parts = [f'{n[k]} {w if n[k] != 1 else w1}' for k, w, w1 in (('Reasons', 'reasons', 'reason'), ('Evidence', 'findings', 'finding'), ('Other', 'other additions', 'other addition')) if n[k]]
+            said = f'<p class="blurb">{", ".join(parts)}, across {n["Added to"]} belief{"s" if n["Added to"] != 1 else ""}. Newest first.</p>'
+        long = len(l['rows']) > LIST_PER // 3
+        o.append(f'<section><h2><span>{esc(l["head"])}</span></h2>{said}{user_table(l, l["rows"][:USER_SHOWN] if long else l["rows"])}')
+        if long: o.append(f'<p class="more"><a href="{l["stem"]}.html">{esc(l["full"])} &rarr;</a></p>')
+        if l['stem'].endswith('--started') and login == c.maintainer and c.unclaimed:
             o.append(f'<p class="tot">These are the beliefs proposed through a form. The {c.unclaimed:,} that name no proposer were '
                      f'entered by the maintainer as well.</p>')
         o.append('</section>')
-    rows = c.added.get(login, [])
-    if rows:
-        n = added_counts(c, login) if login != c.maintainer else None
-        said = ''
-        if n:
-            parts = [f'{n[k]} {w if n[k] != 1 else w1}' for k, w, w1 in (('Reasons', 'reasons', 'reason'), ('Evidence', 'findings', 'finding'), ('Other', 'other additions', 'other addition')) if n[k]]
-            said = (f'<p class="blurb">{", ".join(parts)}, across {n["Added to"]} belief{"s" if n["Added to"] != 1 else ""}. Newest first.</p>')
-        o.append(f'<section><h2><span>What {esc(name)} added</span></h2>{said}<table class="plain"><thead><tr><th>What was added</th><th>What it is</th><th>Added</th></tr></thead><tbody>')
-        for e, when in sorted(rows, key=lambda r: r[1], reverse=True):
-            pg = e.get('page'); claim = e.get('claim')
-            page = (f'<a href="../p/{c.href(c.tabs[pg])}">{esc(c.standalone(c.tabs[pg]))}</a>' if pg in getattr(c, 'tabs', {})
-                    else (f'<a href="../t/{c.topic_href(pg)}">{esc(c.topics[pg]["name"])}</a>' if pg in c.topics else esc(pg or '')))
-            # the thing itself leads when it is a claim with a page or typed words; the page it went on goes under it
-            what = (f'<a href="../p/{c.href(c.tabs[claim])}">{esc(c.standalone(c.tabs[claim]))}</a>' if claim in getattr(c, 'tabs', {})
-                    else esc(e.get('text') or ''))
-            lead = f'{what}<div class="src">On: {page}</div>' if what else page
-            o.append(f'<tr><td class="t">{lead}</td><td class="u">{esc(added_as(e))}</td><td class="u">{esc(when)}</td></tr>')
-        o.append('</tbody></table></section>')
-    votes = c.voted.get(login, [])
-    if votes:
-        o.append(f'<section><h2><span>Votes cast</span></h2><table class="plain"><thead><tr><th>Claim</th><th>Vote</th><th>Date</th></tr></thead><tbody>')
-        for v in sorted(votes, key=lambda v: v.get('date', ''), reverse=True):
-            k = v.get('key'); claim = f'<a href="../p/{c.href(c.tabs[k])}">{esc(c.standalone(c.tabs[k]))}</a>' if k in getattr(c, 'tabs', {}) else esc(k or '')
-            on = v.get('on')
-            if on:
-                to = (f'<a href="../p/{c.href(c.tabs[on])}">“{esc(clip(strip_period(c.standalone(c.tabs[on])), 70))}”</a>'
-                      if on in getattr(c, 'tabs', {}) else f'“{esc(on)}”')
-                what = f'{"strong" if v.get("vote") == "agree" else "weak"} linkage to {to}'
-            else: what = esc(v.get('vote', ''))
-            o.append(f'<tr><td class="t">{claim}</td><td class="u">{what}</td><td class="u">{esc(v.get("date", ""))}</td></tr>')
-        o.append('</tbody></table></section>')
-    if not (began or rows or votes or login == c.maintainer):
+    if not (any(l['rows'] for l in lists) or login == c.maintainer):
         o.append('<p class="empty">Nothing added or voted on yet.</p>')
     o.append('<p class="tot">Who added something never changes its score, and a vote never moves one: the site checks both on every build.</p>')
     if u.get('closing'): o.append(f'<p class="consts">{esc(u["closing"])}</p>')
@@ -8742,6 +8808,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     os.makedirs(os.path.join(outdir, 'u'))
     for login in getattr(c, 'people', []):
         with open(os.path.join(outdir, 'u', user_slug(login) + '.html'), 'w') as fh: fh.write(blurbs_below(ths(render_user(c, login, title))))
+        for fname, page in render_user_lists(c, login).items():
+            with open(os.path.join(outdir, 'u', fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
     for fname, page in render_contributors(c, title).items():
         with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
     with open(os.path.join(outdir, 'grouping.html'), 'w') as fh: fh.write(blurbs_below(ths(render_grouping(c, title))))
@@ -8843,8 +8911,15 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         t = ameliorate_topic(c, pid); wrong = AMEL.faults(t)
         if wrong: raise ValueError(f'ameliorate/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
         _write(os.path.join(outdir, 'ameliorate', c.key[pid] + '.json'), AMEL.dumps(t))
-    # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
-    if advertise: ADS.place(outdir, ads_of(c))
+    # advertising is added to the finished pages, and only when ads.csv names something to run. Google's goes on the
+    # pages the file names, which are beliefs, claims and groups: a linkage, interest or work page has an address under
+    # p/ as well, and only the tables can tell it from a claim's
+    if advertise:
+        kinds = {f'p/{c.key[p]}.html': c.kind(p) for p in c.specs if p in c.key}
+        for name in ads_of(c)['pages']:
+            if kinds.get(name, 'claim') not in ('belief', 'claim'):
+                raise ValueError(f"ads.csv names {name}, whose page is of the kind {kinds[name]}: Google's advertising goes only on the page of a belief, a claim or a group")
+        ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
     # an id on that page. A link whose part is missing still opens the page, at its top, so nothing else shows it.
     files = set(os.listdir(os.path.join(outdir, 'p')))

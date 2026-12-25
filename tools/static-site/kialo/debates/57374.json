@@ -585,10 +585,97 @@
    "address": "https://www.kialo.com/independent-courts-are-required-for-a-democracy-57374.287"
   }
  ],
+ "others": [
+  {
+   "id": "57374.325",
+   "parent": "57374.167",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.325",
+   "mark": "8281d28a1825d501"
+  },
+  {
+   "id": "57374.259",
+   "parent": "57374.3",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.259",
+   "mark": "210486e027b68cbf"
+  },
+  {
+   "id": "57374.19",
+   "parent": "57374.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.19",
+   "mark": "597878f710866c5c"
+  },
+  {
+   "id": "57374.27",
+   "parent": "57374.19",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.27",
+   "mark": "bce5d8c273249ff1"
+  },
+  {
+   "id": "57374.37",
+   "parent": "57374.35",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.37",
+   "mark": "fd6b8257d401ee05"
+  },
+  {
+   "id": "57374.347",
+   "parent": "57374.19",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.347",
+   "mark": "6ff8301dfbff86a3"
+  },
+  {
+   "id": "57374.56",
+   "parent": "57374.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.56",
+   "mark": "61b7764be6bfe70a"
+  },
+  {
+   "id": "57374.60",
+   "parent": "57374.56",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.60",
+   "mark": "e0af4a47e7ea4d34"
+  },
+  {
+   "id": "57374.273",
+   "parent": "57374.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.273",
+   "mark": "2888cdcb15fe1bd1"
+  },
+  {
+   "id": "57374.304",
+   "parent": "57374.273",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.304",
+   "mark": "6699ed566112973a"
+  },
+  {
+   "id": "57374.308",
+   "parent": "57374.273",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.308",
+   "mark": "49653fe72ed4a211"
+  },
+  {
+   "id": "57374.315",
+   "parent": "57374.273",
+   "side": "con",
+   "address": "https://www.kialo.com/should-democracies-accept-ukrainian-refugees-and-russians-seeking-57374.315",
+   "mark": "65618d694c778366"
+  }
+ ],
  "left_out": {
   "archived": 78,
   "suggestions": 0,
   "others": 29,
+  "under_other_thesis": 0,
   "under_others": 25
  },
  "fetched": "2026-12-23"

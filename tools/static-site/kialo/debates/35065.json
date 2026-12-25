@@ -339,10 +339,34 @@
    "address": "https://www.kialo.com/it-is-a-lie-to-pretend-to-know-35065.85"
   }
  ],
+ "others": [
+  {
+   "id": "35065.70",
+   "parent": "35065.3",
+   "side": "con",
+   "address": "https://www.kialo.com/could-a-website-that-promotes-the-best-pro-35065.70",
+   "mark": "6877e3fa70524c76"
+  },
+  {
+   "id": "35065.75",
+   "parent": "35065.70",
+   "side": "pro",
+   "address": "https://www.kialo.com/could-a-website-that-promotes-the-best-pro-35065.75",
+   "mark": "377b1422a5476dc7"
+  },
+  {
+   "id": "35065.77",
+   "parent": "35065.75",
+   "side": "pro",
+   "address": "https://www.kialo.com/could-a-website-that-promotes-the-best-pro-35065.77",
+   "mark": "6a2445b3e4b1ce63"
+  }
+ ],
  "left_out": {
   "archived": 5,
   "suggestions": 0,
   "others": 3,
+  "under_other_thesis": 0,
   "under_others": 4
  },
  "fetched": "2026-12-23"

@@ -282,10 +282,41 @@
    "address": "https://www.kialo.com/their-is-no-reason-to-leave-anything-to-34013.31"
   }
  ],
+ "others": [
+  {
+   "id": "34013.17",
+   "parent": "34013.3",
+   "side": "con",
+   "address": "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-34013.17",
+   "mark": "def7d165122245e9"
+  },
+  {
+   "id": "34013.19",
+   "parent": "34013.3",
+   "side": "con",
+   "address": "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-34013.19",
+   "mark": "1119c33db79c36c3"
+  },
+  {
+   "id": "34013.21",
+   "parent": "34013.3",
+   "side": "con",
+   "address": "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-34013.21",
+   "mark": "554db39e49d03f57"
+  },
+  {
+   "id": "34013.27",
+   "parent": "34013.3",
+   "side": "con",
+   "address": "https://www.kialo.com/a-relatively-well-managed-crowd-sourced-cost-benefit-34013.27",
+   "mark": "b7d89c09d08dbafb"
+  }
+ ],
  "left_out": {
   "archived": 12,
   "suggestions": 0,
   "others": 7,
+  "under_other_thesis": 0,
   "under_others": 10
  },
  "fetched": "2026-12-23"

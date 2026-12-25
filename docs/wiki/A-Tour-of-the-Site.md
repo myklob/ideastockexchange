@@ -12,8 +12,8 @@ The cards, in the order `render_index()` adds them:
 
 | Card | What it shows | Full list |
 |---|---|---|
-| Short and strong beliefs | The shortest beliefs among the top quarter of the best-beliefs list, argued above zero and with a Score above zero | [short.html](https://myklob.github.io/ideastockexchange/beliefs/short.html) |
-| Short and strong reasons | The shortest reasons among the top quarter by Score of those with more filed for them than against them | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
+| Short and strong beliefs | The shortest beliefs among the top quarter of the best-beliefs list, argued above zero, with a Score above zero and a source somewhere beneath them | [short.html](https://myklob.github.io/ideastockexchange/beliefs/short.html) |
+| Short and strong reasons | The shortest reasons among the top quarter by Score of those with more filed for them than against them and a source somewhere beneath them | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
 | Search | See below | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) |
 | Topics | The shelf: every category with its topics and belief counts, and a "Most argued" line; inserted fourth once more than one topic has beliefs | [topics.html](https://myklob.github.io/ideastockexchange/beliefs/topics.html) |
 | Lists of every belief | Links to the five views, each with the question it answers | see "The five views" |
@@ -77,7 +77,7 @@ The market is play money behind a firewall: scores go to it and nothing comes ba
 | [outline.html](https://myklob.github.io/ideastockexchange/beliefs/outline.html) | The Reason Outline: a plain-text post of any number of rows, `+` and `-` lines nested by two spaces | `render_outline()` |
 | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) | Every page in one table, beliefs first; also the no-script search | `render_all()` |
 | [contributors.html](https://myklob.github.io/ideastockexchange/beliefs/contributors.html) and `u/<login>.html` | See below | `render_contributors()`; `render_user()` |
-| [privacy.html](https://myklob.github.io/ideastockexchange/beliefs/privacy.html) | What the site records about a visitor (nothing of its own), who serves the files, and what advertising runs, read from `ads.csv`; once a publisher id is filed it says that Google's script runs on every page and that the AdSense account's settings decide where Google places advertisements of its own (`ad_notes()`); a line at the foot of every page links here once advertising runs | `render_privacy()`; `ads.py` |
+| [privacy.html](https://myklob.github.io/ideastockexchange/beliefs/privacy.html) | What the site records about a visitor (nothing of its own), who serves the files, and what advertising runs, read from `ads.csv`; once a page is named for Google's advertising it says that Google's script runs only on pages a person has read, what that advertising collects and how to turn it off, and that the AdSense account's settings decide where Google places advertisements of its own (`ad_notes()`); a line at the foot of every page links here once advertising runs | `render_privacy()`; `ads.py` |
 
 ## Contributors
 

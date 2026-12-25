@@ -3,7 +3,7 @@
 The thing under test is a redundancy detector, and a redundancy detector has exactly two ways to fail: it
 misses the duplicate, or it cries wolf until nobody reads it. Both are tested here.
 """
-import os, sys, unittest
+import os, random, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import similarity as S
 
@@ -51,6 +51,37 @@ class TestTheMeasure(unittest.TestCase):
         self.assertEqual(w['president'], 0.0, 'a word on every page must carry no weight at all')
 
 
+def full_sweep(s, sample=3):
+    """Every pair of claims that reaches the flag, with no pair and no word passed over: what similarity.pairs() must
+    find, worked out without any of its shortcuts. Asking s.between() about each pair by turns took seventeen minutes at
+    11,000 claims, so each claim's score against every later one is added up a shared word and a shared 4-gram at a
+    time, which visits only what two claims have in common and gives the same numbers: a pair that shares neither
+    scores 0. Returns the pairs, and for each claim a few of its scores beside what s.between() says of them."""
+    ids = sorted(s.texts); n = len(ids); pick = random.Random(7)
+    words, grams, found, checks = {}, {}, set(), []
+    vocab = [set(s._w[p]) for p in ids]
+    mass = [sum(s.widf.get(w, 0.0) for w in ws) for ws in vocab]
+    for i in range(n - 1, -1, -1):      # from the last claim back, so what is listed under a word is always a later claim
+        a = ids[i]; dot, shared = [0.0] * n, [0.0] * n
+        for g, x in s._gv[a].items():
+            at = grams.get(g)
+            if at is None: grams[g] = ([i], [x]); continue
+            for j, y in zip(*at): dot[j] += x * y
+            at[0].append(i); at[1].append(x)
+        for w in vocab[i]:
+            at, wt = words.setdefault(w, []), s.widf.get(w, 0.0)
+            for j in at: shared[j] += wt
+            at.append(i)
+        def score(j):
+            union = mass[i] + mass[j] - shared[j]
+            return 0.5 * (shared[j] / union if union > 0 else 0.0) + 0.5 * dot[j]
+        # a pair within rounding of the flag is decided by the measure itself
+        found.update((a, ids[j]) for j in range(i + 1, n)
+                     if dot[j] + shared[j] > 0 and score(j) >= s.flag - 1e-9 and s.between(a, ids[j]) >= s.flag)
+        if i + 1 < n: checks += [(a, ids[j], score(j)) for j in {pick.randrange(i + 1, n) for _ in range(sample)}]
+    return found, [(a, b, v, s.between(a, b)) for a, b, v in checks]
+
+
 class TestOnTheCorpus(unittest.TestCase):
 
     @classmethod
@@ -80,11 +111,12 @@ class TestOnTheCorpus(unittest.TestCase):
     def test_the_index_finds_what_a_full_sweep_would_find(self):
         """The inverted index is an optimisation. If it ever drops a pair the full comparison would have
         flagged, the detector is silently blind."""
-        ids = sorted(self.s.texts)
-        full = set()
-        for i, a in enumerate(ids):
-            for b in ids[i + 1:]:
-                if self.s.between(a, b) >= self.s.flag and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b): full.add((a, b))
+        reach, checks = full_sweep(self.s)
+        self.assertGreater(len(checks), len(self.s.texts))
+        for a, b, swept, asked in checks: self.assertAlmostEqual(swept, asked, places=9, msg=f'the sweep misreads {a} against {b}')
+        self.assertGreater(sum(1 for c in checks if c[3] > 0), len(checks) // 4, 'the sampled pairs share nothing, so they check nothing')
+        full = {(a, b) for a, b in reach if not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)}
+        self.assertTrue(full, 'no pair reaches the flag, so nothing is compared')
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
@@ -105,6 +137,21 @@ class TestOnTheCorpus(unittest.TestCase):
             half = self.s.blend(q, w_ces=0.5)
             if half['ces'] is not None:
                 self.assertAlmostEqual(half['es'], 0.5 * half['ces'] + 0.5 * half['ues'], places=12)
+
+class TestTheFullSweepIsTheMeasure(unittest.TestCase):
+
+    def test_it_finds_what_asking_about_every_pair_finds(self):
+        """On a few hundred claims both can be run, so the sweep is held to the plain double loop it stands in for."""
+        c = TestItStaysReadableAtScale._corpus(260)
+        for i in range(1, 121): c.specs[i]['belief'] = f'Officials holding office must divest every security they own, as point {i % 40} says of seat {i}.'
+        for i in range(121, 160): c.specs[i]['belief'] = ['Zebra', 'Quartz', 'Lantern'][i % 3] + f' {i}'
+        sim = S.Similarity(c); ids = sorted(sim.texts)
+        plain = {(a, b) for i, a in enumerate(ids) for b in ids[i + 1:] if sim.between(a, b) >= sim.flag}
+        found, checks = full_sweep(sim)
+        self.assertEqual(found, plain)
+        self.assertTrue(0 < len(plain) < len(ids) * (len(ids) - 1) // 2, 'every pair or none is alike, so nothing is told apart')
+        for a, b, swept, asked in checks: self.assertAlmostEqual(swept, asked, places=9)
+
 
 class TestItStaysReadableAtScale(unittest.TestCase):
     """A detector that flags seventeen thousand pairs is a detector nobody opens, and truncating the list

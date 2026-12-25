@@ -466,6 +466,15 @@
    "address": "https://www.kialo.com/we-could-use-lighter-less-bold-lighter-shades-34056.374"
   },
   {
+   "id": "34056.465",
+   "text": "It is abundantly clear when you see the large bold font, that it is more important. It is also abundantly clear when you see the small, non-bold font, in gray, with strikethrough that is less important, or less valid, in our case.",
+   "addresses": [],
+   "parent": "34056.374",
+   "side": "pro",
+   "created": "2020-04-21",
+   "address": "https://www.kialo.com/it-is-abundantly-clear-when-you-see-the-34056.465"
+  },
+  {
    "id": "34056.20",
    "text": "If arguments are ranked by their score, and scores are linked to pro/con sub-arguments, having bad arguments won't be a problem because they will be out of the way at the bottom of the lists. We can also modify their font or show their score, to further identify and demote arguments that would otherwise be deleting.",
    "addresses": [],
@@ -805,11 +814,6 @@
   {
    "id": "34056.179",
    "parent": "34056.350",
-   "side": "pro"
-  },
-  {
-   "id": "34056.465",
-   "parent": "34056.374",
    "side": "pro"
   },
   {
@@ -1238,15 +1242,6 @@
    "address": "https://www.kialo.com/strikethrough-is-used-by-more-than-just-editors-34056.463"
   },
   {
-   "id": "34056.465",
-   "text": "It is abundantly clear when you see the large bold font, that it is more important. It is also abundantly clear when you see the small, non-bold font, in gray, with strikethrough that is less important, or less valid, in our case.",
-   "addresses": [],
-   "answers": "34056.454",
-   "side": "con",
-   "created": "2020-04-21",
-   "address": "https://www.kialo.com/it-is-abundantly-clear-when-you-see-the-34056.465"
-  },
-  {
    "id": "34056.567",
    "text": "It is not difficult to change font characteristics or to tie font characteristics to a number. Each argument's font would change, based on the performance of sub-arguments. We would totalize the relative performance of pro/con sub-arguments. We would use my algorithm that takes into account validity scores (AKA veracity or truthfulness), relevance scores (or linkage scores), unique scores, and importance scores (from a cost/benefit analysis), for each sub-argument.",
    "addresses": [],
@@ -1508,11 +1503,224 @@
    "address": "https://www.kialo.com/if-you-treat-people-badly-enough-they-should-34056.289"
   }
  ],
+ "others": [
+  {
+   "id": "34056.186",
+   "parent": "34056.179",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.186",
+   "mark": "712839391bf1d542"
+  },
+  {
+   "id": "34056.254",
+   "parent": "34056.214",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.254",
+   "mark": "431bd99f6b1d15cd"
+  },
+  {
+   "id": "34056.200",
+   "parent": "34056.9",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.200",
+   "mark": "fe0759482004029d"
+  },
+  {
+   "id": "34056.170",
+   "parent": "34056.405",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.170",
+   "mark": "90c75589d2a80b45"
+  },
+  {
+   "id": "34056.188",
+   "parent": "34056.177",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.188",
+   "mark": "a8b71360d7a3213b"
+  },
+  {
+   "id": "34056.190",
+   "parent": "34056.188",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.190",
+   "mark": "652c6a9fc4ae46c5"
+  },
+  {
+   "id": "34056.192",
+   "parent": "34056.188",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.192",
+   "mark": "0aec66b00490bd5d"
+  },
+  {
+   "id": "34056.194",
+   "parent": "34056.188",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.194",
+   "mark": "a74719a3185345f1"
+  },
+  {
+   "id": "34056.196",
+   "parent": "34056.188",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.196",
+   "mark": "ffadf441f43be548"
+  },
+  {
+   "id": "34056.252",
+   "parent": "34056.218",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.252",
+   "mark": "ca320628f79da852"
+  },
+  {
+   "id": "34056.415",
+   "parent": "34056.340",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.415",
+   "mark": "f74bfa17fe9e578d"
+  },
+  {
+   "id": "34056.413",
+   "parent": "34056.342",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.413",
+   "mark": "007bed337c3b07b3"
+  },
+  {
+   "id": "34056.250",
+   "parent": "34056.216",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.250",
+   "mark": "47e360b3aa0a0972"
+  },
+  {
+   "id": "34056.89",
+   "parent": "34056.81",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.89",
+   "mark": "66b3909f745ddf01"
+  },
+  {
+   "id": "34056.198",
+   "parent": "34056.172",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.198",
+   "mark": "a9b969f3a51cb245"
+  },
+  {
+   "id": "34056.454",
+   "parent": "34056.371",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.454",
+   "mark": "239a453c310e08b3"
+  },
+  {
+   "id": "34056.452",
+   "parent": "34056.367",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.452",
+   "mark": "13c9f7b04da9d920"
+  },
+  {
+   "id": "34056.152",
+   "parent": "34056.20",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.152",
+   "mark": "f9012428f6d22a9b"
+  },
+  {
+   "id": "34056.34",
+   "parent": "34056.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.34",
+   "mark": "767ea8cd49e4d91a"
+  },
+  {
+   "id": "34056.425",
+   "parent": "34056.34",
+   "side": "pro",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.425",
+   "mark": "c4a2d7eca05e1e8d"
+  },
+  {
+   "id": "34056.124",
+   "parent": "34056.42",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.124",
+   "mark": "f6d98a44fa378a96"
+  },
+  {
+   "id": "34056.160",
+   "parent": "34056.42",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.160",
+   "mark": "3a3a6275c8209db5"
+  },
+  {
+   "id": "34056.36",
+   "parent": "34056.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.36",
+   "mark": "556be6c60f55f6b0"
+  },
+  {
+   "id": "34056.114",
+   "parent": "34056.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.114",
+   "mark": "7c38be31ce520331"
+  },
+  {
+   "id": "34056.144",
+   "parent": "34056.114",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.144",
+   "mark": "be3dabf4335e46aa"
+  },
+  {
+   "id": "34056.156",
+   "parent": "34056.144",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.156",
+   "mark": "f18de9ddc89a2ee5"
+  },
+  {
+   "id": "34056.322",
+   "parent": "34056.305",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.322",
+   "mark": "1e883540c38d026b"
+  },
+  {
+   "id": "34056.326",
+   "parent": "34056.324",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.326",
+   "mark": "4e315d5c817cd103"
+  },
+  {
+   "id": "34056.256",
+   "parent": "34056.212",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.256",
+   "mark": "329ff8129ab1bbd2"
+  },
+  {
+   "id": "34056.260",
+   "parent": "34056.212",
+   "side": "con",
+   "address": "https://www.kialo.com/should-moderators-on-kialo-almost-always-defeat-sub-34056.260",
+   "mark": "5aa3075ed4146a79"
+  }
+ ],
  "left_out": {
   "archived": 70,
   "suggestions": 0,
-  "others": 150,
-  "under_others": 72
+  "others": 89,
+  "under_other_thesis": 0,
+  "under_others": 71
  },
  "fetched": "2026-12-23"
 }

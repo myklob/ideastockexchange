@@ -288,10 +288,41 @@
    "address": "https://www.kialo.com/people-can-become-addicted-to-health-food-34058.37"
   }
  ],
+ "others": [
+  {
+   "id": "34058.95",
+   "parent": "34058.65",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-help-users-invest-fake-money-in-34058.95",
+   "mark": "2bbfdf3385e8a9d4"
+  },
+  {
+   "id": "34058.25",
+   "parent": "34058.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-help-users-invest-fake-money-in-34058.25",
+   "mark": "d6ac410b86b59a0a"
+  },
+  {
+   "id": "34058.27",
+   "parent": "34058.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-help-users-invest-fake-money-in-34058.27",
+   "mark": "f93043aed4d6cc40"
+  },
+  {
+   "id": "34058.29",
+   "parent": "34058.3",
+   "side": "con",
+   "address": "https://www.kialo.com/should-kialo-help-users-invest-fake-money-in-34058.29",
+   "mark": "a518ba883f6cff22"
+  }
+ ],
  "left_out": {
   "archived": 4,
   "suggestions": 0,
   "others": 20,
+  "under_other_thesis": 0,
   "under_others": 9
  },
  "fetched": "2026-12-23"
