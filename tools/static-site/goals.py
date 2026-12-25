@@ -195,7 +195,7 @@ LEFT = [
     ('Price a cost and a', 'costs party'),
     ('Give each cost and benefit', 'costs party'),
     ('Show how a political party', 'party'),
-    ('Search Kalshi and Polymarket for', 'markets'),
+    ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
     ('Keep a daily record of', 'game markets'),
