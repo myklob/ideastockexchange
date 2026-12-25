@@ -199,7 +199,7 @@ class TestTheRenderedSite(unittest.TestCase):
             totals = ('Belief score', 'Positive total', 'Negative total') if self.c.stats(pid)['nrows'] else ()
             for row in (*totals, 'Truth score', 'Score', 'Starting point'):
                 self.assertIn(row, eng, f'{self.c.key[pid]} lost the {row} row from its derivation')
-                self.assertIsNotNone(self._num(eng[row]), f'{self.c.key[pid]} engine {row} is not a number: {eng[row]!r}')
+                self.assertIsNotNone(self._num(eng[row].split(', ')[0]), f'{self.c.key[pid]} engine {row} is not a number: {eng[row]!r}')
 
     def test_a_scored_table_never_shows_a_score_with_no_row(self):
         for pid, h in self.html.items():

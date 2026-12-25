@@ -868,7 +868,7 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
         # Starts at figure; the same sentence under every row was the loudest thing in a draft's ledger
         rests = f'<div class="src">Rests on: {esc(EV.label(sp).split(", starts at")[0])}</div>' if b['grounded'] else ''
         vl = row_votes(c, d['id'], d, home, H.pid, 'finding') if votes and is_page(d.get('id')) else ''
-        evs = fact('EVS', f2(r["evs"]), tip=EVS_TITLE)
+        evs = f'<span class="f"><abbr{tip_attr(EVS_TITLE)}>EVS</abbr> {f2(r["evs"])}</span>'
         if counting:
             line = factor_line(H, c, d, r, weighs_fact(r) + evs, lead=fact('Starts at', p0), counting=True, strength=strength_cell(sp))
         else:
@@ -2977,7 +2977,7 @@ def outline_form_url(key=None):
 
 def outline_link(key, up):
     """The page printed as a Reason Outline (p/<key>.txt or t/<key>.txt beside it), and how to send it back."""
-    return (f'<p class="fine outline-link"><a href="{esc(key)}.txt">{OUTLINE_LINK}</a>: add your own lines and post it back with the '
+    return (f'<p class="fine outline-link"><a href="{esc(key)}.txt">{OUTLINE_LINK}</a>: copy it, add your own lines and post it back with the '
             f'{github_link([("template", "outline.yml")], "outline form")} (<a href="{up}outline.html">how to write one</a>).</p>')
 
 
