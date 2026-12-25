@@ -248,7 +248,7 @@ anything, a row's position always traces to its score.
   direction, December 2026, for the published static site). A section's caption says only
   what the layout cannot say for itself: a formula (what a reason weighs, Expected Value),
   a colour key (a grey number is a starting point), that a column is typed by an author, or
-  a disclosure such as votes never moving a score. Beside it a section keeps its totals
+  a disclosure about what the section shows. Beside it a section keeps its totals
   lines and the disclosures Rule 6 requires (the list of typed inputs and the starting
   values under the Scoring Engine); those are not captions and stay. Anything longer, what
   a section is for, how to read each column, why a rule is what it is, goes on the guide
@@ -366,9 +366,9 @@ and in the readout, never as a second number on the heading line (the owner's di
 December 2026) → metadata line
 (Dewey N, the topic's Dewey Decimal class, only when the topic's
 `dewey` column is typed and never a placeholder / Kind of claim, which sets the questions the page
-has to answer (built site: linked to `types.html` with how it was read; never scored) / Position on
+has to answer (built site: linked to `types.html`; how it was read is in the panel the Score opens; never scored) / Position on
 the topic axis (typed, not scored); on the built site also the draft mark with what a draft still
-needs, who proposed the belief, and the clause that votes never move a score (14b); the topic and the
+needs and who proposed the belief, and no explanation (what a vote measures is said at the foot, 14b); the topic and the
 page this belief is a row on are the breadcrumb's and are not repeated here; the Net Belief Score
 lives in What the numbers are made of, not here) → on a claim page whose wording differs where it is
 listed, one line, `As listed: "..."`, with no link, because the breadcrumb's last link already names
@@ -730,8 +730,8 @@ feed it. Renders nothing when no open contract exists.
     same thing are shown, and a near-identical one turns the submit button into
     a vote for the claim already here. A vote is shown as what people think,
     next to what the analysis says, and never moves a score. On the built site the
-    page says so in one clause on the meta line under the heading ("Votes never move a
-    score."), and the note that opens the Contribute section at the foot (where this item
+    page says so once, in the note on votes under how to take part (what is popular and
+    what is strong are tracked apart), never under the heading, and the note that opens the Contribute section at the foot (where this item
     sits in the order above, after the numbers; every table already ends with its own Add link)
     says what a form does and the account it needs and links the guide page for what
     happens after the button and the ways in without a form or an account.
