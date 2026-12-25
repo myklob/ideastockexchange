@@ -14,6 +14,7 @@ const baseInput = (): BeliefUnitInput => ({
   positivity: 0,
   stabilityScore: 0,
   claimStrength: 0,
+  verificationScore: 0.5,
   argumentCount: 0,
   agreeArgumentCount: 0,
   disagreeArgumentCount: 0,

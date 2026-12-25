@@ -12,6 +12,7 @@ import {
   summarizeEdgeVotes,
   summarizePlayerVotes,
   DAY_MS,
+  POWER_STATS,
   type BeliefUnitInput,
   type PlayerCharacterInput,
 } from '../../../src/lib/battlefield'
@@ -20,6 +21,7 @@ const baseUnit = (): BeliefUnitInput => ({
   positivity: 0,
   stabilityScore: 0.5,
   claimStrength: 0.5,
+  verificationScore: 0.5,
   argumentCount: 0,
   agreeArgumentCount: 0,
   disagreeArgumentCount: 0,
@@ -61,6 +63,7 @@ describe('computeBeliefUnitStats', () => {
       ...baseUnit(),
       stabilityScore: 1,
       claimStrength: 1,
+      verificationScore: 1,
       argumentCount: 500,
       agreeArgumentCount: 400,
       disagreeArgumentCount: 100,
@@ -143,6 +146,82 @@ describe('computeBeliefUnitStats', () => {
     expect(strong.overall).toBeGreaterThan(weak.overall)
   })
 
+  it('attack follows the verification score', () => {
+    const refuted = computeBeliefUnitStats({ ...baseUnit(), verificationScore: 0 })
+    const untested = computeBeliefUnitStats(baseUnit())
+    const verified = computeBeliefUnitStats({ ...baseUnit(), verificationScore: 1 })
+    expect(refuted.attack).toBe(10)
+    expect(untested.attack).toBe(35)
+    expect(verified.attack).toBe(60)
+    expect(verified.overall).toBeGreaterThan(untested.overall)
+    expect(untested.overall).toBeGreaterThan(refuted.overall)
+  })
+
+  it('how boldly a belief is worded moves no stat', () => {
+    const modest = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 6, evidenceCount: 3, claimStrength: 0 })
+    const extreme = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 6, evidenceCount: 3, claimStrength: 1 })
+    expect(extreme).toEqual(modest)
+  })
+
+  it('overall power is the mean of five stats, and speed is not one of them', () => {
+    expect([...POWER_STATS]).toEqual(['hp', 'strength', 'attack', 'defense', 'aoe'])
+    const stats = computeBeliefUnitStats({
+      ...baseUnit(),
+      positivity: 40,
+      stabilityScore: 0.8,
+      verificationScore: 0.9,
+      argumentCount: 7,
+      agreeArgumentCount: 5,
+      evidenceCount: 4,
+      downstreamCount: 3,
+      contributorCount: 12,
+      dailyContributorCount: 4,
+    })
+    const mean = (stats.hp + stats.strength + stats.attack + stats.defense + stats.aoe) / 5
+    expect(stats.overall).toBeCloseTo(mean, 1)
+    expect(stats.speed).toBeGreaterThan(0)
+  })
+
+  it('no vote of any kind moves a stat that decides a round', () => {
+    const quiet = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4, agreeArgumentCount: 2 })
+    for (const votes of [
+      { contributorCount: 10_000 },
+      { dailyContributorCount: 5_000 },
+      { supportChangerCount: 5_000 },
+      { contributorCount: 10_000, dailyContributorCount: 5_000, supportChangerCount: 5_000 },
+    ]) {
+      const crowded = computeBeliefUnitStats({
+        ...baseUnit(),
+        argumentCount: 4,
+        agreeArgumentCount: 2,
+        ...votes,
+      })
+      for (const key of POWER_STATS) expect(crowded[key]).toBe(quiet[key])
+      expect(crowded.overall).toBe(quiet.overall)
+    }
+  })
+
+  it('a bolder, more popular belief loses the round to a better-evidenced one, all else equal', () => {
+    const shared = { ...baseUnit(), positivity: 20, argumentCount: 8, agreeArgumentCount: 4, evidenceCount: 5 }
+    const loud = computeBeliefUnitStats({
+      ...shared,
+      claimStrength: 1,
+      contributorCount: 10_000,
+      dailyContributorCount: 5_000,
+      supportChangerCount: 5_000,
+      verificationScore: 0.3,
+    })
+    const evidenced = computeBeliefUnitStats({
+      ...shared,
+      claimStrength: 0.2,
+      contributorCount: 0,
+      dailyContributorCount: 0,
+      verificationScore: 0.9,
+    })
+    expect(loud.speed).toBeGreaterThan(evidenced.speed)
+    expect(evidenced.overall).toBeGreaterThan(loud.overall)
+  })
+
   it('speed rises with contributors, and faster with contributors active today', () => {
     const none = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4 })
     const allTime = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4, contributorCount: 8 })
@@ -154,18 +233,6 @@ describe('computeBeliefUnitStats', () => {
     })
     expect(allTime.speed).toBeGreaterThan(none.speed)
     expect(today.speed).toBeGreaterThan(allTime.speed)
-  })
-
-  it('defense rises with the number of people who changed their level of support', () => {
-    const base = { ...baseUnit(), argumentCount: 3, agreeArgumentCount: 3 }
-    const steady = computeBeliefUnitStats(base)
-    const reconsidered = computeBeliefUnitStats({ ...base, supportChangerCount: 4 })
-    expect(reconsidered.defense).toBeGreaterThan(steady.defense)
-  })
-
-  it('a belief whose only activity is people changing their support has left Recruit', () => {
-    const stats = computeBeliefUnitStats({ ...baseUnit(), supportChangerCount: 4 })
-    expect(stats.unitClass).not.toBe('Recruit')
   })
 })
 
