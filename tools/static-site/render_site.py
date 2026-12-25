@@ -4438,8 +4438,8 @@ def ad_notes(cfg):
                 ('Where it is shown', f'One advertisement to a page: {own}.')]
     drawn = f'This site places at most one advertisement to a page: {own}. ' if cfg['slot'] or cfg['sponsors'] else ''
     return [('What an advertiser gets', f'{space} and nothing else. {moves}. {rule}'),
-            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read. On those, the settings of this site&rsquo;s '
-                                  'AdSense account decide whether Google places advertisements of its own and where, which can be inside the content.')]
+            ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read. There, the settings of this site&rsquo;s '
+                                  'AdSense account decide whether Google places advertisements of its own, which can be inside the content.')]
 
 def render_privacy(c, title):
     """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short

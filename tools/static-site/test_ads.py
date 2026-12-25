@@ -628,7 +628,7 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
             self.assertNotIn('beside a page', notes['What an advertiser gets'])
             self.assertNotIn('under a label', both, 'a promise about how Google labels what it places')
             self.assertIn("Google's script runs only on pages a person has read", both)
-            self.assertIn("the settings of this site's AdSense account decide whether Google places advertisements of its own and where", both)
+            self.assertIn("the settings of this site's AdSense account decide whether Google places advertisements of its own", both)
             self.assertIn('inside the content', both)
             self.assertEqual(notes['Where it is shown'].startswith('This site places at most one advertisement to a page: beside the page'), places)
             self.assertEqual('One advertisement' in both or 'one advertisement' in both, places, 'the id alone draws nothing of the site\'s own')
