@@ -1150,6 +1150,27 @@ debate (`apply.to_beliefs`): the page keeps its address and stays listed where i
 **Never file a claim that ties a named private person to a crime on the strength of its having been written on Kialo.**
 `test_kialo.py` holds all of it with made-up sentences; never put a sentence from Kialo in a test.
 
+### The goals (`goals.py`, `goals.html`)
+
+The owner, December 2026, set out nine goals, "These efforts could be developed independently but eventually work together as
+parts of the larger Collaborative Reasoning Tech project", and gave a channel of that community's Discord to integrate with:
+automated conflict resolution, automated cost-benefit analysis, evidence-based voting (a party whose votes follow the two), a
+game whose character's abilities follow belief scores, betting on Scores through Kalshi and Polymarket, a PageRank-style score
+for arguments, grouping arguments that say the same thing, truth in two parts, and linkage. `goals.html` gives each in the
+owner's words with whether it is built (Yes, In part, No), what is and is not, the headings to open, the files a program reads
+to use that part alone, the code, where it is argued, which parts it depends on, and what is left: the lines of `tasks.csv`
+that `goals.LEFT` ties to it by their opening words. So a goal's work is planned in `tasks.csv` and nowhere else, and a session that builds a piece of
+a goal deletes its task and corrects that goal's `built` and `standing` in `goals.py`. A goal is described and never praised on
+that page; the case for one is argued as beliefs. The Discord channel opens only for a signed-in member, so nothing in it has
+been read, and no page may say what it holds.
+
+**No page shows how the party would vote yet, on purpose.** Measured before building (2026-12-24): of the 14 complete policy
+beliefs none prices a cost and a benefit in the same unit, and 2 have an ease of resolution, so a vote tied to both analyses
+would read "not settled" fourteen times, and a vote read from the Score alone is not the goal the owner set. The costs come
+first (`tasks.csv`). A game character with several abilities needs nothing stored here: `api.html#character` gives each
+ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
+that sample against a build's own files, so change the sample and the rule together.
+
 ## One belief first
 
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
@@ -1172,6 +1193,8 @@ is asked in plain words. A session that finishes a task deletes its line, one th
 and rewrites `start` so the next session can pick it up, and one that finds new work adds a line where it belongs in the
 order. `task`, `why` and `needs` are what a visitor reads, so they name no file and no code; `start` is for the session and
 is not shown on the page. `SESSION_HANDOFF.md` keeps the history of past sessions and is not the list.
+The file has Windows line endings; keep them. A new task that serves one of the goals gets a line in `goals.LEFT`: the tie
+is kept there and not in a column, because a new column rewrites every line and several sessions add to this list at once.
 `test_tasks.py` holds the file and the page to this.
 
 ## Conventions
