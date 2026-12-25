@@ -1930,7 +1930,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertIn(f'<span>{heading}</span>', page, f'{heading} is not a section of the works page')
             for mp in ps: self.assertIn(f'href="p/{self.corpus.href(mp)}"', every)
         h = self.c['index.html']; i = h.find('<span>Best books, studies and reports</span>'); card = h[i:h.find('</section>', i)]
-        self.assertRegex(card, r'<div class="src">(Book|Study|Report|Article|Film|Podcast|Video|Work)', 'a work on the card does not say what kind it is')
+        self.assertRegex(card, r'<div class="src">(Book|Study|Report|Article|Film|Song|Poem|Scripture|Image|Website|Podcast|Video|Work)', 'a work on the card does not say what kind it is')
         self.assertIn('yardstick', card, 'the card does not say that best is a yardstick anyone can argue')
         mp = groups[0][2][0]
         with open(os.path.join(self.parent.dir, 'p', self.corpus.href(mp))) as fh: w = fh.read()
@@ -2837,6 +2837,12 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             start, for_head, against_head = self.PAIRS[sec]
             if sec == 'argument': start = re.escape(f'<span>{RS.REASONS_TITLE[self.c.kind(pid) == "claim"]}</span>')
+            if sec == 'person':
+                # the section holds two pairs once a dated earliest record is filed, each found by its own heading
+                rows = self.c.specs[pid]['people_for' if side == 'agree' else 'people_against']
+                if next(d for d in rows if d.get('id') == e['claim_id']).get('earliest'):
+                    for_head, against_head = 'Earliest found agreeing', 'Earliest found disagreeing'
+                start = re.escape(f'<div class="sides"><div class="side agree"><h3>{for_head}</h3>')
             where = f'{self.c.key[pid]} ({sec})'
             pair = self._pair(self.html[pid], start)
             self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
@@ -3286,6 +3292,9 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
                  dict(page='a', section='motive', side='agree', extra='advertised: Cooler streets | actual: Higher house prices | evidence: Realtor ads that list tree cover'),
                  dict(page='a', section='motive', side='disagree', extra='advertised: Lower taxes | actual: Less street work'),
                  dict(page='a', section='definition', extra='term: Street tree | definition: A tree in the public strip between curb and walk.'),
+                 dict(page='a', section='person', side='agree', text='Ada Moss backed the street tree tax in council.'),
+                 dict(page='a', section='person', side='agree', text='Pliny praised shade trees on public streets.', extra='earliest: 77'),
+                 dict(page='a', section='person', side='agree', text='A Greek orator called for trees along the walls.', extra='earliest: about 350 BC'),
                  dict(page='b', section='argument', side='agree', claim='s1'), dict(page='b', section='argument', side='disagree', claim='s2'),
                  dict(page='s1', section='evidence', side='agree', claim='e3'), dict(page='s2', section='evidence', side='agree', claim='e4'),
                  dict(page='b', section='evidence', side='agree', claim='e5'),
@@ -3311,6 +3320,18 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
 
     def test_no_link_is_broken(self):
         self.assertEqual(self.broken, [])
+
+    def test_the_earliest_record_found_comes_first_with_its_date(self):
+        """The owner asked for the oldest recorded person who said something. Dated records sit in a part of their own
+        above the rest, oldest first, and a page with none has no such part."""
+        sec = self._section(self.a, 'People on the Record')
+        first, rest = sec.split('On record agreeing', 1)
+        self.assertIn('Earliest Found', first)
+        self.assertLess(first.index('Greek orator'), first.index('Pliny'))
+        self.assertIn('about 350 BC', first)
+        self.assertNotIn('Ada Moss', first); self.assertIn('Ada Moss', rest)
+        self.assertNotIn('Pliny', rest)
+        self.assertNotIn('Earliest Found', self.b)
 
     def test_the_sections_run_in_the_rules_doc_order(self):
         """Rules doc items 2 to 6, then 14 to 16: the yardstick before the tests, the anatomy before the costs,

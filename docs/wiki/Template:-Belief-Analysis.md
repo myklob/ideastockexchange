@@ -488,13 +488,13 @@ The kind marked leading here is computed from the tables above. A definitional d
 
 | Work (Author, Year) | Type | Linkage | Quality | Influence | Importance | Total score |
 |---|---|---|---|---|---|---|
-|   | [Book / Study / Report / Article / Film / Podcast / Video] |   |   |   |   |   |
+|   | [Book / Study / Report / Article / Film / Song / Poem / Scripture / Image / Website / Podcast / Video] |   |   |   |   |   |
 
 **Weakening**
 
 | Work (Author, Year) | Type | Linkage | Quality | Influence | Importance | Total score |
 |---|---|---|---|---|---|---|
-|   | [Book / Study / Report / Article / Film / Podcast / Video] |   |   |   |   |   |
+|   | [Book / Study / Report / Article / Film / Song / Poem / Scripture / Image / Website / Podcast / Video] |   |   |   |   |   |
 
 Each work has its own page where its quality and its influence are argued separately; its Linkage to this belief is argued on a linkage page. Total score = Quality × Linkage × Influence × Importance. These rows are shown, not counted: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.
 
@@ -552,6 +552,14 @@ Key terms used in this analysis, defined operationally (how would you measure it
 # 🗣 People on the Record
 
 Recorded public positions, preserved for tracing the debate. In the ISE, who holds a belief never changes its score: author identity is orthogonal to the final score, so these names carry history, not weight. Each listing is itself a debatable claim that the person actually holds the position; annotate entries whose accuracy is contested. The Source column says where the position was stated (the bill, the floor statement, the column, the interview), with its date; a name with no source is a rumour, not a record. Omit this section when no notable positions are on record.
+
+## Earliest Found
+
+The oldest record found so far of somebody saying this, for the claim and against it. An older one goes above it. Omit this part when no dated record has been found.
+
+| Earliest found agreeing | When, and source | Earliest found disagreeing | When, and source |
+|---|---|---|---|
+| [Person, and what they said] | [Date], [Work, letter, speech or law, linked where it exists] | [Person, and what they said] | [Date], [Work, letter, speech or law, linked where it exists] |
 
 | On record agreeing | Source | On record disagreeing | Source |
 |---|---|---|---|

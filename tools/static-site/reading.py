@@ -424,6 +424,8 @@ def sections(min_voters=3):
         ('people', 'People on the Record', [
             'Who holds a belief never changes its score. These names carry history, not weight. Each listing is itself a '
             'claim, that the person holds the position, with its source.',
+            'Earliest Found holds the oldest record of somebody saying it that has been found so far, with its date, for the '
+            'claim and against it. It is never proof that nobody said it sooner: an older record goes above it.',
         ], None),
         ('todo', 'Add to this page', [
             'A part of the page nothing is filed in is not shown, and the page does not list it as missing. Each such part '
