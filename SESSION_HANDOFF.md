@@ -24,6 +24,17 @@ whether his replies to other people's arguments should come in too, said "Bring 
 - A new sub-topic, How a debate site should work, holds the thirteen debates about features of a debate site.
 - A page for another person's claim opens with a Score below zero, because the only things filed under it are the
   owner's replies. That is what the tables hold, not a fault.
+- Where the import stands is in `tools/static-site/tasks.csv` (the Kialo line's `start`), rewritten after each wave of
+  editors. The editors' batches and decisions live outside the repository and a session that finds them gone cuts the
+  batches again from `kialo/debates/` and the kept copies (`batches.py`), which hands out only what `judged.json` does
+  not already hold.
+- A usage limit stopped the editors three times in one day; each time the second readers in flight were lost and the
+  first editors' work was kept by the run's journal, so the run was resumed and only the second readers ran again.
+- A second reader made a scratch folder with the same name as the session's own and deleted it when it finished. The
+  scripts now tell each reader to keep its files in a folder named for its batch and to delete nothing else, and the
+  session keeps a second copy of the decisions.
+- The scan for other people's wording compares a page only with claims of the debate it came from: across 54 debates
+  six common words in a row ("the same amount of money whether") meet by chance.
 - Learned: a helper that puts a flag before the positional arguments made one test unable to fail (the debate number
   was read as a folder); a check of two run lengths against each other let a lifted sentence through whenever the
   owner's own words ran longer; an agent's test runs share the machine, so a long harness and a review at once take
