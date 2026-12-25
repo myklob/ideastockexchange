@@ -238,6 +238,8 @@ FILES = [
     ('data/claim_types.json', 'The kinds of claim and the questions each has to answer.'),
     ('data/elsewhere.json', 'Every link from a page here to the same claim on another argument site: the page, the site, the '
                            'address there, and whether the words were brought in from there.'),
+    ('mine/{key}.json', 'What a reader&rsquo;s own conclusion about a belief is worked out from: every claim beneath it with the figures on its '
+                       'line, its costs and benefits with the value each counts toward, and the conclusions it leads to with the linkage of each.'),
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
 ]
 
