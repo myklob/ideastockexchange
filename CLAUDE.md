@@ -699,7 +699,8 @@ and adds Google's owner tag to the page that stands there. This site is still a 
 takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
 `myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
 disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+WordPress.com blog, and it stays there (the owner, December 2026: "Keep both"), so this site needs a name beside it (`tasks.csv`, the
+advertising line, has the choices). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
