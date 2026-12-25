@@ -490,13 +490,22 @@ def write_csv(pages, edges, outdir, topics=None, groups=None):
     return outdir
 
 
+def _joined(fh):
+    """The file's lines, refused when a merge of two versions of the table was left half done: the marks git writes
+    between the versions read as rows, so the tables would load, and be written out again, wrong."""
+    for n, line in enumerate(fh, 1):
+        if line.startswith(('<<<<<<< ', '>>>>>>> ')):
+            raise ValueError(f'{fh.name}, line {n}: a merge was left half done here. Join the two versions of the table first.')
+        yield line
+
+
 def read_csv(indir):
     import csv, os
     out = []
     for name in ('pages', 'edges'):
         with open(os.path.join(indir, name + '.csv'), newline='', encoding='utf-8') as fh:
             rows = []
-            for d in csv.DictReader(fh):
+            for d in csv.DictReader(_joined(fh)):
                 row = {}
                 for k, v in d.items():
                     if not k or v in (None, ''): continue
@@ -518,7 +527,7 @@ def _read_table(path, name):
         fn = os.path.join(path, name + '.csv')
         if not os.path.exists(fn): return []
         with open(fn, newline='', encoding='utf-8') as fh:
-            return _live(name, [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(fh) if any(d.values())])
+            return _live(name, [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(_joined(fh)) if any(d.values())])
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True)
     if name not in wb.sheetnames: return []

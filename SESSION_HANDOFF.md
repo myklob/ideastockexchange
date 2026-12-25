@@ -3,6 +3,69 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-24: the owner's Kialo arguments, with his replies under restatements (branch `claude/awesome-feynman-krt9a9`)
+
+The owner asked for all his Kialo arguments ("Can you include all my Kialo arguments on our example page?") and, asked
+whether his replies to other people's arguments should come in too, said "Bring replies in".
+
+- A reply needs the claim it answers, and that claim is somebody else's sentence. It comes in as a restatement written
+  here in new words (`kialo/restated.json`, 157 of them, each read by a second reader), filed as a reason for or against
+  the claim it answered and linked `same` to that person's claim on Kialo. Nothing another person wrote is stored: not in
+  the debate files, the tables, the records or the tests. `CLAUDE.md` has the rules.
+- An independent review of the first version found the checks too weak: a copy with one word changed passed, a short
+  claim could be repeated whole inside a longer sentence, only Latin letters were compared, a reply could carry the
+  other person's sentence beside a long run of the owner's own, and a reader's note that quoted a claim was stored. All
+  fixed, and `test_kialo.py` was rewritten around those cases. Each rule was then broken on purpose in a copy to see a
+  test fail.
+- The reader walks a debate twice, so a claim Kialo shows in two places is kept where every claim above it is the
+  owner's. Eight claims moved from replies to the owner's own chains.
+- Seven claims in the debate on bishops' interviews say a named private person was convicted of or charged with abuse.
+  They are held (`kialo/held.json`) until each is checked against a source, with the two replies beneath one of them.
+- A new sub-topic, How a debate site should work, holds the thirteen debates about features of a debate site.
+- A page for another person's claim opens with a Score below zero, because the only things filed under it are the
+  owner's replies. That is what the tables hold, not a fault.
+- All 54 debates are filed. What is left is on the task list: the seven held claims, and the books, podcasts and videos
+  the owner posted as bare titles, which claim nothing. The editors' batches and decisions were kept outside the
+  repository; a debate that gains claims is cut again with `batches.py`, which hands out only what `judged.json` does not
+  already hold.
+- Twice the owner had made one point in two places and it was split two ways (A because B, then B because A), which is a
+  circular argument. The filer now leaves out the second listing of a reason it split off, says so, and files the rest;
+  a claim of its own that closes a circle still stops the filing.
+- He had made many points in more than one debate, and near-identical sentences became separate pages. Before anything
+  was published, a reader judged all 630 look-alike pairs and a second reader tried to break each match; 59 pairs are now
+  one page listed in both places. The near-duplicate list was two pairs over the length its test allows, and that is why.
+- One reader each then read every one of the 4,403 new sentences as it will stand alone on a page, for a private person
+  accused, a crime stated as fact, contact details, a slur or threat, or words that say nothing, and a second reader
+  tried to break each flag. Four garbled sentences were repaired. One joke that read as a call to attack people is held
+  with the reply beneath it, a sentence about one person's family and mission years and one that named nothing were
+  taken out (each a half split from a reason that stays), and the claim that Trump used campaign money to silence Stormy
+  Daniels stands with the prosecutor's account of who was repaid from what, filed as a finding against it.
+- Five debates open with a sentence he had also posted as a reason in another debate, and it had stayed a reason. Those
+  five pages are beliefs now, under their own debate's topic, still listed where they were.
+- His debates hold thousands of short claims with nothing cited beneath them, and the home page's Short and strong reasons
+  would have led with "We need liberals." A card that says strong now takes a truth score above 0.50, which no claim
+  reaches on uncited reasons.
+- What the import made slow or long, fixed for every page of that kind: a contributor's page is cut into lists like any
+  other list (the owner's had reached 1,108 lines), and the test that compares every pair of claims works from what two
+  claims share instead of asking about each pair by turns (100 seconds instead of 17 minutes, held to the plain loop on a
+  small set and to the measure itself on a sample).
+- The checks of the site's own wording (no engine words, no retired rule) pass over a contributor's sentence where it is
+  shown, whole or cut short, and nothing around it: the owner's own claims say "semantic" and "number of reasons".
+- Merging `master` when its last rows were edited and ours only added: take its tables whole and append our rows.
+  `sync_content.py --to-workbook` run on tables that still hold conflict markers writes a wrong workbook without a word,
+  so join the tables first.
+- A usage limit stopped the editors three times in one day; each time the second readers in flight were lost and the
+  first editors' work was kept by the run's journal, so the run was resumed and only the second readers ran again.
+- A second reader made a scratch folder with the same name as the session's own and deleted it when it finished. The
+  scripts now tell each reader to keep its files in a folder named for its batch and to delete nothing else, and the
+  session keeps a second copy of the decisions.
+- The scan for other people's wording compares a page only with claims of the debate it came from: across 54 debates
+  six common words in a row ("the same amount of money whether") meet by chance.
+- Learned: a helper that puts a flag before the positional arguments made one test unable to fail (the debate number
+  was read as a folder); a check of two run lengths against each other let a lifted sentence through whenever the
+  owner's own words ran longer; an agent's test runs share the machine, so a long harness and a review at once take
+  several times as long.
+
 ## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)
 
 The owner sent six addresses to list, then Visionary Vocabularies and two introductions (Alex Weissenfels, Bjorn Moren), and

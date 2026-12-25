@@ -430,10 +430,34 @@
    "address": "https://www.kialo.com/unbridled-jealousy-and-hatred-results-in-murder-the-34003.91"
   }
  ],
+ "others": [
+  {
+   "id": "34003.48",
+   "parent": "34003.3",
+   "side": "con",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-post-laws-with-34003.48",
+   "mark": "1d75959a48795480"
+  },
+  {
+   "id": "34003.50",
+   "parent": "34003.48",
+   "side": "pro",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-post-laws-with-34003.50",
+   "mark": "79d9fe8eb7193132"
+  },
+  {
+   "id": "34003.68",
+   "parent": "34003.56",
+   "side": "con",
+   "address": "https://www.kialo.com/kialo-should-allow-users-to-post-laws-with-34003.68",
+   "mark": "27e813d1ef6c25da"
+  }
+ ],
  "left_out": {
   "archived": 18,
   "suggestions": 0,
   "others": 9,
+  "under_other_thesis": 0,
   "under_others": 12
  },
  "fetched": "2026-12-23"

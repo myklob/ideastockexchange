@@ -1,8 +1,8 @@
 """Runs the test suite in parallel, so it costs about as long as its slowest piece rather than the sum.
 
-One process per test module, and one per test class for the two modules that take most of the time
-(test_similarity and test_render), started longest first across every core. The classes of test_render read one
-build of the site between them (SHARED).
+One process per test module, and one per test class for the three modules that take most of the time
+(test_similarity, test_render and test_kialo), started longest first across every core. The classes of test_render
+read one build of the site between them (SHARED).
 
 Every piece runs exactly as the old command ran the whole suite (`unittest discover` from the repository
 root), so nothing a test assumes about its working directory changes. A split module is checked twice over:
@@ -16,12 +16,12 @@ import ast, concurrent.futures, json, os, re, subprocess, sys, tempfile, threadi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SPLIT = ('test_similarity', 'test_render')
+SPLIT = ('test_similarity', 'test_render', 'test_kialo')
 # The class of a split module whose build of the whole site the module's other classes borrow. It is built once and
 # each class then runs in a copy (a fork) of the process that built it; each class building its own cost about thirty
 # builds of the site a run.
 SHARED = {'test_render': 'TestTheRenderedSite'}
-SLOWEST_FIRST = ('test_similarity', 'test_render', 'test_outline_file', 'test_gates', 'test_engines',
+SLOWEST_FIRST = ('test_similarity', 'test_render', 'test_kialo', 'test_outline_file', 'test_gates', 'test_engines',
                  'test_intake', 'test_scoring', 'test_contribute', 'test_integrity', 'test_invariants')
 RAN = re.compile(r'^Ran (\d+) tests? in', re.M)
 
