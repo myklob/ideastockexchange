@@ -18,6 +18,7 @@ import integrity as IG
 import fallacy as FALLACY
 import standalone as SA
 import views as VW
+from reason_tracker import RULE as TRACKER_RULE
 import market as MARKET
 import predictions as PRED
 import score_rules as SR
@@ -191,6 +192,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'It feeds no truth score: what a page passes up to the truth score of '
              'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
+    n, alike, apart = c.tracker_agrees()
+    if n:
+        o.append('<p class="blurb" id="reason-tracker"><b>Another site&rsquo;s rule, run over the same entries.</b> '
+                 f'<a href="{TRACKER_RULE}">Reason Tracker</a> averages the reasons where a Score adds them up, so three weak reasons do not beat '
+                 'one strong one there, and a claim nobody has questioned scores 1. '
+                 f'Over the {n} beliefs with anything listed it comes out on the same side as the Score on {alike} and on the opposite side on '
+                 f'{apart}; on the rest, one of the two reads zero. <a href="compare.html">The list of beliefs</a> shows it beside the other two. '
+                 'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
     fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)

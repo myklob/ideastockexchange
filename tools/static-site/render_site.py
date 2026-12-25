@@ -42,6 +42,7 @@ import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import argdown as ARGDOWN
+import reason_tracker as TRACKER
 import elsewhere as ELSE
 import personal as PERSONAL
 from export_db import export as export_db
@@ -169,6 +170,25 @@ class Corpus:
         """A belief with every part of the publish bar filled in. Complete pages come first in every ranking;
         a draft is still published, marked, and says what it still needs."""
         return self.kind(pid) != 'belief' or not PUBLISH.missing(self.specs[pid])
+    def tracker(self, pid):
+        """What Reason Tracker's published rule (reason_tracker.py) makes of a page, from what each page lists as reasons,
+        findings and predictions and what is filed on each listing's linkage page. Shown on compare.html beside this site's
+        own numbers and read by none of them."""
+        if getattr(self, '_tracker', None) is None:
+            page = lambda i: i if is_page(i) and i in self.specs else None
+            def listed(p):
+                sp = self.specs.get(p) or {}
+                rows = [(d, sign) for part, side, sign in AIF_PARTS for d in (sp.get(part) or {}).get(side, [])]
+                rows += [(d, sign) for k, sign in (('pred_true', 1), ('pred_false', -1)) for d in sp.get(k, [])]
+                return [(page(d.get('id')), sign, page(d.get('link'))) for d, sign in rows]
+            self._tracker = TRACKER.scores(listed, lambda l: [(q, sign) for q, sign, _ in listed(l)])
+        return self._tracker(pid)
+    def tracker_agrees(self):
+        """How often that rule and the Score come out on the same side, over the beliefs with anything listed: (beliefs, the
+        same side, opposite sides). A number a page would show as 0.00 is on neither side."""
+        way = lambda v: 0 if abs(v) < 0.005 else 1 if v > 0 else -1
+        both = [(way(self.tracker(b)), way(self.score(b))) for b in self.beliefs if self.stats(b)['tally']['share'] is not None]
+        return len(both), sum(1 for a, b in both if a == b), sum(1 for a, b in both if a * b < 0)
     def topic_children(self, tkey):
         return sorted((k for k, t in self.topics.items() if (t.get('parent') or '') == tkey), key=lambda k: self.topics[k]['name'])
     def topic_descendants(self, tkey):
@@ -1570,10 +1590,9 @@ def render_belief(c, pid):
     # A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that
     # read "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet.").
     # What stays is the Add link for its first entry, so anything can still be started.
-    if forms:
-        o.append(H.section(ADD_PARTS, None, GUIDE.link('todo')))
-        o.append(forms_grid(H.up, key, forms))
-        o.append('</section>')
+    o.append(H.section(ADD_PARTS, None, GUIDE.link('todo')))
+    if forms: o.append(forms_grid(H.up, key, forms))
+    o.append(f'<p class="fine">{elsewhere_link(c, pid)}</p></section>')
     gaps = page_gaps(H, c, pid)
     if gaps:
         o.append(H.section('What this page needs right now', None, GUIDE.link('needs')))
@@ -3966,7 +3985,7 @@ EXPLAIN = [
      ''),
     ('compare', 'Where counting every reason and the truth score disagree',
      'Every belief with a reason listed, ordered by how far apart its two strength numbers are: the truth score and the share for when every reason is counted until it is argued down.',
-     'The truth score counts a reason as two times its truth minus one, times its confidence, linkage, importance and uniqueness, so a reason nobody has argued counts zero. The second rule counts a reason as its truth times its linkage, importance and uniqueness, and a finding as that times one plus its uncapped evidence strength, then takes the share for from the same starting point the truth score uses (an even split, unless the page declares what it rests on). The gap is the second number minus the first.',
+     'The truth score counts a reason as two times its truth minus one, times its confidence, linkage, importance and uniqueness, so a reason nobody has argued counts zero. The second rule counts a reason as its truth times its linkage, importance and uniqueness, and a finding as that times one plus its uncapped evidence strength, then takes the share for from the same starting point the truth score uses (an even split, unless the page declares what it rests on). The gap is the second number minus the first. The last column is what the rule Reason Tracker publishes makes of the same entries: an average of the reasons, from -1.00 to +1.00.',
      'The second rule leads every belief page as its Score, and the truth score is what a page passes up. The owner asked for that choice to be judged on real cases rather than in the abstract, and the beliefs where the rules disagree most are the cases that test it.',
      'method.html#tally'),
     ('scores', 'Scores',
@@ -4430,7 +4449,9 @@ def render_builders(c, title):
                                 'the last part of a page&rsquo;s address.'),
         ('The same claim on another site', 'A page whose claim also stands on another argument site names the address there among its numbers: '
                                            'Brought in from, where the person who wrote the claim there carried the words over, and Also argued on, '
-                                           'where the page there makes the same claim. Nothing on the other site is fetched, shown or scored.', 'elsewhere')],
+                                           'where the page there makes the same claim. Link the same claim on another site, under Add to this page on any belief or claim, '
+                                           'opens the form that says so, and somebody reads the claim there before the page names it. Nothing on the other site is '
+                                           'fetched, shown or scored.', 'elsewhere')],
         [(GOALS.PAGE, GOALS.TITLE), ('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
          ('similar.html', SIMILAR_TITLE), ('about.html#map', 'Where everything is')], heading='About this page'))
     o.append(stamp(c, help=False) + FOOT)
@@ -5535,6 +5556,11 @@ def on_exchanges(c, pid):
     not shown here; no score reads anything about it."""
     return [(f'On {name}', links + '. <a href="../method.html#exchanges">The rules</a>.') for name, links in market_names(c, pid)]
 
+def elsewhere_link(c, pid):
+    """A prefilled issue saying that another argument site has a page for the same claim; intake checks the address and
+    opens a pull request (elsewhere.py)."""
+    return github_link([('template', 'elsewhere.yml'), ('page', c.key[pid])], 'Link the same claim on another site')
+
 def elsewhere_of(c, pid):
     """Where a page's claim also stands on another argument site, or where its words were brought in from."""
     if getattr(c, '_elsewhere', None) is None: c._elsewhere = ELSE.linked(getattr(c, 'elsewhere', []))
@@ -6160,7 +6186,7 @@ def rule_gaps(c):
 
 def render_compare(c, title):
     """The two rules side by side on every belief, so which one should lead can be judged on real pages; a hundred
-    beliefs to a file, widest gap first."""
+    beliefs to a file, widest gap first. Reason Tracker's rule stands beside them, as a third way of counting."""
     rows = rule_gaps(c)
     pages = one_list('compare', 'Beliefs', 'widest gap first', rows)
     about = about_list('compare', [
@@ -6170,19 +6196,22 @@ def render_compare(c, title):
                         'reason with neither is worth nothing to it. It is what a page passes up to the pages that list it as a reason, and it '
                         'is shown in the panel the Score opens.'),
         ('Why list the gaps', 'So the choice of which number leads can be checked on real cases. Where the share looks right, the volume of honest reasons '
-                              'is telling us something. Where it looks wrong, it is being padded.')],
-        [('method.html#compared', 'How the two compare across the site')])
+                              'is telling us something. Where it looks wrong, it is being padded.'),
+        ('Reason Tracker', f'What <a href="{TRACKER.RULE}"{LEAVES}>the rule another argument site publishes</a> makes of the same entries, from -1.00, all '
+                           'against, to +1.00, all for. It averages the reasons where a Score adds them up, so three weak ones do not beat one strong '
+                           'one, and a claim nobody has questioned scores 1. It has no measure of a source, so a finding counts as a reason does.')],
+        [('method.html#compared', 'How they compare across the site')])
     def section(pg, i):
         o = ['<section><h2><span>Ranked by the gap between the two</span>'
              + '</h2>' + pager(pages, i) + '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Truth score</th><th title="Every reason counted from the moment it is posted, as a share of everything filed">Share for</th>'
-             '<th>Gap</th></tr></thead><tbody>']
+             '<th>Gap</th><th title="The average of the same entries by the rule Reason Tracker publishes, from -1.00, all against, to +1.00, all for">Reason Tracker</th></tr></thead><tbody>']
         for n, (b, tr, sh, gap) in enumerate(pg['rows'], pg['first']):
             t = c.stats(b)['tally']
             nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
             under = (f'<div class="src">{nn(t["reasons_for"])} independent reasons for, {nn(t["reasons_against"])} against; findings weigh '
                      f'{f2(t["findings_for"])} for and {f2(t["findings_against"])} against</div>')
             o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
-                     f'<td>{f2(tr)}</td><td>{pct(sh)}</td><td class="sc">{sf(gap)}</td></tr>')
+                     f'<td>{f2(tr)}</td><td>{pct(sh)}</td><td class="sc">{sf(gap)}</td><td>{sf(c.tracker(b))}</td></tr>')
         o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
         return ''.join(o)
     return list_files(c, pages, 'Where counting every reason and the truth score disagree', 'Where counting every reason and the truth score disagree',
@@ -8372,7 +8401,7 @@ def render_vocab(c, title):
              'structured data in the page itself, in the schema.org vocabulary search engines read, with the terms schema.org has no word '
              'for defined in <a href="data/ise-context.jsonld">data/ise-context.jsonld</a>; the full numbers for a page are beside it at '
              '<code>p/&lt;key&gt;.json</code>, and the two tables behind everything are on the <a href="method.html#data">method page</a>. '
-             f'Each belief with everything beneath it is also an argument map in the Argument Interchange Format, at <code>aif/&lt;key&gt;.json</code>; '
+             f'Each belief with everything beneath it is also an argument map in the Argument Interchange Format, at <code>aif/&lt;key&gt;.json</code>, and in Argdown, at <code>argdown/&lt;key&gt;.argdown</code>; '
              f'every file a program can read is listed on <a href="{BUILDERS.PAGE}#files">{BUILDERS.TITLE}</a>.</p>')
     o.append('<p>The outside names in small type under each kind line this site up with the published standards for exchanging arguments: '
              'the Argument Interchange Format (Chesñevar, Rahwan, Reed and others, 2006), whose I-node is a claim, RA-node a reason for, '
@@ -8789,7 +8818,9 @@ def render_outline(c, title):
              'same but it does not know what they say. Argdown&apos;s <code>_</code>, which attacks a step of reasoning, is read here and never '
              'printed, because here it argues the row&apos;s linkage page, which a printout writes as a Linkage: list. Argdown&apos;s braces, '
              '#tags, block comments and argument names are only words here. And where Argdown merges every <code>[same title]</code> into one '
-             'statement with several wordings, here a different wording under a key on the site is a correction request.</li></ul></section>')
+             'statement with several wordings, here a different wording under a key on the site is a correction request.</li>'
+             '<li>Each belief is also written in Argdown and nothing else, at <code>argdown/&lt;key&gt;.argdown</code>, with its reasons and '
+             'findings and none of an outline&apos;s own labels. Argdown&apos;s tools open that file as it stands.</li></ul></section>')
     o.append('<section id="ai"><h2><span>Asking an AI to write one</span></h2><p>Any AI assistant can write an outline. Paste this '
              'to it with the address of the page you want it to add to, read what it returns, and paste the outline into the outline form. You '
              'are the one posting it, so check each line first.</p>')

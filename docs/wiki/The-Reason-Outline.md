@@ -86,7 +86,7 @@ python3 outline_print.py <key> [--depth N] [--cells words|all] [--content DIR]
 
 ## Built on Argdown
 
-The language is built on [Argdown](https://argdown.org/), a plain-text format for argument maps. `+` and `-` with indentation, `[name]: words` and `[name]`, `===` frontmatter, whole-line `//` notes and a backslash escape all mean what they mean there, so an outline that uses only those is an Argdown document. What does not carry over: Argdown reads a label, a detail or a heading as part of a statement's words, and where Argdown merges every `[same title]` into one statement with several wordings, here a different wording under a key on the site is a correction request ([outline.html#argdown](https://myklob.github.io/ideastockexchange/beliefs/outline.html#argdown)).
+The language is built on [Argdown](https://argdown.org/), a plain-text format for argument maps. `+` and `-` with indentation, `[name]: words` and `[name]`, `===` frontmatter, whole-line `//` notes and a backslash escape all mean what they mean there, so an outline that uses only those is an Argdown document. What does not carry over: Argdown reads a label, a detail or a heading as part of a statement's words, and where Argdown merges every `[same title]` into one statement with several wordings, here a different wording under a key on the site is a correction request ([outline.html#argdown](https://myklob.github.io/ideastockexchange/beliefs/outline.html#argdown)). Each belief is also written in Argdown and nothing else, at `argdown/<key>.argdown` (`argdown.py`): its reasons and findings, none of an outline's own labels, and Argdown's tools open it as it stands.
 
 ## Asking an AI to write one
 

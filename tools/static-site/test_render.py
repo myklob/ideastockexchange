@@ -3862,7 +3862,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         """Each Add link goes to GitHub's form for its table by itself, and every other link to one of those forms holds
         each field intake reads. Only the title is left to the script, and what needs scripts is on the guide."""
         from urllib.parse import parse_qs, urlsplit
-        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'outline.yml': set(),
+        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'elsewhere.yml': {'page'}, 'outline.yml': set(),
                 'contribute.yml': {'page', 'section', 'side'}}
         seen, titled = Counter(), 0
         for pid in self.claims:
@@ -3872,7 +3872,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertLessEqual(need[form], set(q), f'{key}: a link to {form} leaves a field empty: {href}')
                 if 'title' not in q: self.assertLessEqual(len(href) - sum(len(q[k][0]) for k in ('page', 'on') if k in q), 230, f'{key}: {href} has grown')
                 seen[form] += 1; titled += 'title' in q
-        for form in ('vote.yml', 'stake.yml', 'war.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
+        for form in ('vote.yml', 'stake.yml', 'war.yml', 'elsewhere.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
         # a link whose claim the page does not have beside it keeps the title in its address, and there are few of those
         self.assertGreater(titled, 0); self.assertLess(titled / seen['vote.yml'], 0.1, 'the claim is written out again inside the votes')
         with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()

@@ -125,6 +125,7 @@ FIELDS = {
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
     'market': {'Page': 'page', 'Exchange': 'exchange', 'Market address': 'address', 'Market title': 'title'},
     'war': {'Page': 'page', 'Ends on': 'ends'},
+    'elsewhere': {'Page': 'page', 'Other site': 'site', 'Claim address': 'address'},
 }
 FORMS = tuple(FIELDS)
 # a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
@@ -141,7 +142,7 @@ OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the pa
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
 SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount',
-             'market': 'Market address', 'war': 'Ends on'}
+             'market': 'Market address', 'war': 'Ends on', 'elsewhere': 'Claim address'}
 TITLE_ROOM = 200    # the longest title of an outside market a page will show
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
@@ -1252,6 +1253,52 @@ def process_market(sub, tables, git, content):
     return {'did': 'pr', 'kind': 'market', 'key': key, 'exchange': exchange, 'address': address, 'title': title, 'url': url}
 
 
+def process_elsewhere(sub, tables, git, content):
+    """The same claim on another argument site linked to a page: one row of content/elsewhere.csv with how = same, through
+    a pull request, so somebody reads the claim there before the page names it (elsewhere.py). The address has to be on
+    that site's own hosts, and what follows its path is dropped; nothing a scorer reads is touched. What cannot be
+    linked is answered in a comment and the issue closed, because it is the sender's to correct."""
+    import elsewhere as EL
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key = f['page']
+    site = next((k for k, x in EL.SITES.items() if x['name'].lower() == f['site'].strip().lower()), None)
+
+    def refuse(why, code):
+        git.comment(n, f'{why} Nothing was linked. Correct the form and submit it again.')
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    if not tables.has(key):
+        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+    if tables.by_key[key].get('kind') not in ('belief', 'claim'):
+        return refuse('The same claim on another site is linked to a belief or a claim, and that page is neither.', 'not a claim')
+    if not site:
+        return refuse(f'The other site has to be one of {", ".join(sorted(x["name"] for x in EL.SITES.values()))}.', 'unknown site')
+    name, address = EL.SITES[site]['name'], EL.clean(f['address'])
+    why = EL.fault(site, address)
+    if why:
+        return refuse(f'That address cannot be linked: {why}. Paste the address of the claim\'s own page on {EL.SITES[site]["hosts"][0]}.', 'bad address')
+    rows, page = EL.read(content), tables.by_key[key].get('text') or key
+    if any(r['page'] == key and r['address'] == address for r in rows):
+        git.comment(n, f'[{page}]({page_link(key)}) already names that page on {name}, so there is nothing to add.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already linked'}
+    git.identity()
+    git.branch(n)
+    EL.write(content, EL.record(rows, key, site, address, 'same', sub['date'], login))
+    head = inert(f'Link the same claim on {name}: {page[:60]}')
+    git.commit([EL.path(content)], f'{head}\n\nFrom #{n} by @{login}.')
+    body = [f'From #{n}, submitted by @{login}.', '', f'Says that a page on {name} makes the same claim as `{key}` ({page_link(key)}):', '',
+            f'- The claim here: {inert(page)}', f'- Address there: {address}', '',
+            'Before merging, open the address and check that somebody who agrees with one of the two sentences would have to agree with '
+            'the other. A claim on the same subject that says more, or less, is a different claim. No score reads this table.', '', f'Closes #{n}']
+    url, existed = git.open_pr(n, head, '\n'.join(body))
+    git.comment(n, (f'Updated: the pull request now carries the link as you edited it: {url}.' if existed else
+                    f'Thank you. A pull request now links that page on {name} to [{page}]({page_link(key)}): {url}. Once somebody has read '
+                    f'the claim there and merged it, the page says it is also argued on {name}. Nothing on {name} is copied or scored.'))
+    return {'did': 'pr', 'kind': 'elsewhere', 'key': key, 'site': site, 'address': address, 'url': url}
+
+
 def key_typed(v):
     """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
     part after #. Anything else is handed back as typed, and is then no page."""
@@ -1384,6 +1431,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
     if sub['form'] == 'market': return process_market(sub, tables, git, content)
     if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
+    if sub['form'] == 'elsewhere': return process_elsewhere(sub, tables, git, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):

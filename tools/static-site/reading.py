@@ -447,6 +447,7 @@ def sections(min_voters=3):
             'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
             'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
+            'The last line opens a form for saying that the same claim is argued on another site.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
@@ -509,7 +510,8 @@ def sections(min_voters=3):
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
             '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
             'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
-            'also argued on, where the page there makes the same claim. Nothing on the other site is fetched or scored '
+            'also argued on, where the page there makes the same claim. A link at the end of Add to this page opens the form that says so. Nothing on '
+            'the other site is fetched or scored '
             '(<a href="builders.html#elsewhere">what the link is</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),

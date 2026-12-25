@@ -1122,7 +1122,25 @@ score goes in it**, because a score there is one reader's typed opinion. A made-
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
 
-The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
+**`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
+(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, which Argdown reads as part of a
+claim's words, so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
+`render_site.py` feeds both). Argdown has a mark for an attack on a step of reasoning (`_`) and none for support of one, so a
+listing whose linkage page has reasons is written as an argument named by that page, with the listed reason and the reasons for
+the link under it as support and the objections as undercuts. Every sentence on the site was put through Argdown's own parser,
+versions 1.7.5 and 2.0.3, on 2026-12-25 and came back word for word, and every relation matched the tables; that parser is not in
+the repository, so after changing `argdown.words` run the site's sentences through `@argdown/core` again. It reads `.name.` and
+`:name:` as one piece and draws some names as symbols (`N.A.S.A.` holds `.A.`), which is what `CODES` is for. No score is in it and
+no scorer imports it (`test_argdown.py`).
+
+**Reason Tracker's published rule is run over the same tables and shown on `compare.html`** (`reason_tracker.py`,
+`Corpus.tracker`; December 2026, on the owner's direction to publish a rule beside the current one before choosing). It averages
+the reasons where a Score adds them up, from -1 to +1, and a claim with nothing filed scores 1. It was written from the
+description on that site and no code was copied, because no license is stated. Over 325 beliefs it came out on the same side as
+the Score on 220 and on the opposite side on 26; `method.html#reason-tracker` recounts that on every build. It is a readout: no
+number of a page's own reads it, no scorer imports it (`test_reason_tracker.py`), and it is not a sixth engine.
+
+The session that made the builders page corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
@@ -1138,8 +1156,12 @@ claim by (nothing is fetched, so its wording there is not known), and the link b
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
 answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
-Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
-task list.
+`kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
+with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
+page (`elsewhere_link`, `elsewhere.yml`, `intake.process_elsewhere`): one row with `how` = `same`, through a pull request, so
+somebody reads the claim there first. Merge one only when somebody who agrees with one sentence would have to agree with the
+other. The form lists the sites in `SITES` by name and a test holds the two to each other. A row that says a page's words came
+`from` an address is never written over by a form that says `same`.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read

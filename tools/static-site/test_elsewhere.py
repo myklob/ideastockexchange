@@ -5,9 +5,12 @@ one way: the table is a link and nothing else, so no score reads it and nothing 
 """
 import ast, json, os, re, shutil, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from urllib.parse import parse_qs, urlsplit
 import builders as B
 import elsewhere as EL
+import intake as K
 from test_views import corpus
+from test_intake import Runner, event, small_corpus
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLAIM, THESIS = 'https://www.kialo.com/trees-cool-the-streets-15551.2', 'https://www.kialo.com/cities-should-plant-more-trees-15551'
@@ -107,6 +110,90 @@ class NoScoreReadsIt(unittest.TestCase):
         self.assertEqual(imports('elsewhere') & mine, set(), 'elsewhere.py is handed rows; it reads no table but its own')
         with open(os.path.join(HERE, 'elsewhere.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertNotRegex(src, r'urlopen|requests\.|http\.client|socket', 'nothing on another site is fetched')
+
+
+class TestTheFormThatLinksAClaim(unittest.TestCase):
+    """The builder of another tool says that a page of theirs makes the claim a page here makes. It goes through a pull
+    request, so somebody reads the claim there first, and what cannot be linked is answered and nothing is written."""
+
+    MAP = 'https://debatemap.app/debates/street-trees.abc123'
+
+    def setUp(self):
+        self.content = small_corpus()
+        self.root = tempfile.mkdtemp(prefix='elsewhere-root-')
+
+    def tearDown(self):
+        for d in (self.content, self.root): shutil.rmtree(d, ignore_errors=True)
+
+    def sent(self, page='p1', site='Debate Map', address=MAP, **kw):
+        kw.setdefault('title', f'Also argued elsewhere: {page}')
+        return event(f'### Page\n\n{page}\n\n### Other site\n\n{site}\n\n### Claim address\n\n{address}\n', 'elsewhere', **kw)
+
+    def run_(self, ev):
+        r = Runner(say={('gh', 'pr', 'create'): 'https://github.com/x/y/pull/9\n'})
+        return K.process(ev, content=self.content, run=r, root=self.root), r
+
+    def comment(self, r): return next(a[a.index('--body') + 1] for a in r.ran('gh', 'issue', 'comment'))
+
+    def test_the_form_parses_by_its_label_and_by_its_heading(self):
+        ev = self.sent()
+        sub = K.submission(ev['issue'])
+        self.assertEqual((sub['form'], sub['fields']), ('elsewhere', {'page': 'p1', 'site': 'Debate Map', 'address': self.MAP}))
+        ev['issue']['labels'] = []
+        self.assertEqual(K.submission(ev['issue'])['form'], 'elsewhere')
+
+    def test_the_issue_form_declares_the_fields_the_page_sends_and_every_site_the_table_knows(self):
+        import render_site as RS
+        at = os.path.join(HERE, '..', '..', '.github')
+        with open(os.path.join(at, 'ISSUE_TEMPLATE', 'elsewhere.yml')) as fh: yml = fh.read()
+        self.assertEqual(set(re.findall(r'^\s+label: (.+)$', yml, re.M)), set(K.FIELDS['elsewhere']))
+        self.assertEqual(set(re.findall(r'^\s+id: (.+)$', yml, re.M)), set(K.FIELDS['elsewhere'].values()))
+        self.assertIn('labels: [elsewhere]', yml)
+        self.assertEqual(re.findall(r'^ {8}- (.+)$', yml, re.M), sorted(x['name'] for x in EL.SITES.values()))
+        c = RS.Corpus(self.content, 'form')
+        q = parse_qs(urlsplit(re.search(r'href="([^"]*)"', RS.elsewhere_link(c, c.tabs['p1'])).group(1).replace('&amp;', '&')).query)
+        self.assertEqual(q, {'template': ['elsewhere.yml'], 'page': ['p1']})
+        with open(os.path.join(at, 'workflows', 'intake.yml')) as fh: wf = fh.read()
+        for want in ("'elsewhere'", '### Claim address', 'gh label create elsewhere'): self.assertIn(want, wf)
+
+    def test_a_link_goes_through_a_pull_request_with_one_row_and_nothing_else(self):
+        done, r = self.run_(self.sent(address=self.MAP + '/?s=1#x', number=31, login='ann'))
+        self.assertEqual((done['did'], done['kind'], done['key'], done['site'], done['address']), ('pr', 'elsewhere', 'p1', 'debatemap', self.MAP))
+        self.assertEqual(EL.read(self.content), [{'page': 'p1', 'site': 'debatemap', 'address': self.MAP, 'how': 'same', 'date': '2026-09-29', 'added_by': 'ann'}])
+        self.assertEqual([a for add in r.ran('git', 'add') for a in add[3:]], [EL.path(self.content)], 'the commit holds the table of links and nothing a score reads')
+        self.assertEqual(len(r.ran('git', 'commit')), 1); self.assertTrue(r.ran('gh', 'pr', 'create'))
+        self.assertFalse([a for a in r.ran('git', 'push') if 'master' in ' '.join(a) and 'contrib/issue-31' not in ' '.join(a)], 'a link is never pushed straight to the main line')
+        body = r.ran('gh', 'pr', 'create')[0]; body = body[body.index('--body') + 1]
+        for want in (self.MAP, 'Closes #31', 'would have to agree with the other'): self.assertIn(want, body)
+        self.assertIn('https://github.com/x/y/pull/9', self.comment(r))
+        self.assertFalse(r.ran('gh', 'issue', 'close'), 'the pull request closes the issue when it is merged')
+
+    def test_what_cannot_be_linked_is_answered_and_nothing_is_written(self):
+        for ev, code, says in ((self.sent(page='nope'), 'unknown page', 'no page with the key'),
+                               (self.sent(page='i1'), 'not a claim', 'a belief or a claim'),
+                               (self.sent(site='Another Site'), 'unknown site', 'one of Ameliorate, Debate Map'),
+                               (self.sent(address='https://example.org/debates/x.y'), 'bad address', 'not on debatemap.app'),
+                               (self.sent(address=CLAIM), 'bad address', 'not on debatemap.app'),
+                               (self.sent(address='http://debatemap.app/debates/x.y'), 'bad address', 'https://'),
+                               (self.sent(address='https://debatemap.app/'), 'bad address', 'the front of debatemap.app')):
+            done, r = self.run_(ev)
+            self.assertEqual((done['did'], done['why']), ('nothing', code))
+            self.assertIn(says, self.comment(r)); self.assertIn('Nothing was linked', self.comment(r))
+            self.assertTrue(r.ran('gh', 'issue', 'close')); self.assertFalse(r.ran('git', 'commit')); self.assertFalse(r.ran('gh', 'pr', 'create'))
+            self.assertFalse(os.path.exists(EL.path(self.content)))
+
+    def test_a_page_already_linked_keeps_its_row_even_when_its_words_came_from_there(self):
+        rows = EL.record([], 'p1', 'debatemap', self.MAP, 'from', '2026-09-01', 'bob')
+        EL.write(self.content, rows)
+        done, r = self.run_(self.sent())
+        self.assertEqual((done['did'], done['why']), ('nothing', 'already linked'))
+        self.assertEqual(EL.read(self.content), rows, 'where the words were brought in from was written over'); self.assertFalse(r.ran('git', 'commit'))
+
+    def test_an_edited_form_brings_its_own_pull_request_up_to_date(self):
+        ev = self.sent(site='Howdju', address='https://www.howdju.com/propositions/12/x', number=31)
+        done, r = self.run_(ev)
+        self.assertEqual((done['did'], done['site']), ('pr', 'howdju'))
+        self.assertTrue(r.ran('git', 'checkout', '-B', 'contrib/issue-31'))
 
 
 class WhatAPageShows(unittest.TestCase):

@@ -208,7 +208,7 @@ PROJECTS = [
      'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),
     (LOKI, 'Every argument there has an address of its own and stands on its own words, so a page here can name the same claim there.',
      'LokiTalk has no published way for a program to read or post, so anything more takes an agreement with its maker.'),
-    (TRACKER, 'It publishes its whole scoring rule, and the tables here are free to run it over.',
+    (TRACKER, 'It publishes its scoring rule, which is <a href="compare.html">run over every belief here</a> beside this site&rsquo;s own.',
      'It gives a claim no address and states no license for its code or its maps, so nothing of it can be linked claim by claim or copied yet.'),
     (PAPER, 'The paper asks for one page for each claim, reused wherever it is needed, with a reason&rsquo;s relevance argued apart from its truth, '
             'and this site works that way.',
@@ -223,10 +223,12 @@ FILES = [
     ('p/{key}.json', 'Everything worked out for one page: its Score, its truth score and what each is made of. On a belief or a '
                      'claim it lists each reason, finding and prediction by its own address, with the figures on its line, so a '
                      'program can walk a belief&rsquo;s tree from file to file.'),
-    ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown.'),
+    ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown and adds labels of its own.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
                        'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
                        'linkage page.'),
+    ('argdown/{key}.argdown', 'The same argument as plain text in <a href="https://argdown.org/">Argdown</a>, which Argdown&rsquo;s own '
+                              'editor and tools open and draw as a map. A claim&rsquo;s title there is the last part of its page&rsquo;s address.'),
     ('ameliorate/{key}.json', 'A belief with its costs, its benefits and its reasons as a topic file that Ameliorate opens in its playground. '
                               'It holds no score, because a score there is one reader&rsquo;s opinion.'),
     ('data/ise.json', 'Every page and every entry, with no score stored. The same tables are data/ise.xml, data/ise.sqlite, and '

@@ -106,9 +106,7 @@ def read(doc):
     out = []
     for line in lines:
         if not line: continue
-        m = _LINE.match(line)
-        if not m: raise ValueError(f'unreadable line {line!r}')
-        gap, mark, title, said, step, about, bare = m.groups()
+        gap, mark, title, said, step, about, bare = _LINE.match(line).groups()
         out.append((len(gap) // 2, mark or '', 'step' if step else 'claim', title or step, said or about or bare))
     return out
 
@@ -116,8 +114,7 @@ def read(doc):
 def faults(doc):
     """What is wrong with a file by Argdown's rules, as sentences; nothing when it is sound. The build refuses to write
     one an Argdown tool would read as a different argument."""
-    try: rows = read(doc)
-    except ValueError as e: return [str(e)]
+    rows = read(doc)
     if not rows: return ['no claim: an empty file draws nothing']
     out, last, told, path = [], -1, {'claim': set(), 'step': set()}, []
     for depth, mark, kind, title, said in rows:
