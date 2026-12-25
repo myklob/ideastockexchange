@@ -5,6 +5,7 @@
 - [[Topic Pages]]
 - [[Every Ranked List]]
 - [[Predictions]]
+- [[Games and Gamification]]
 - [[Votes Are Shown, Never Scored]]
 - [[Taking Part]]
 - [[The Reason Outline]]
