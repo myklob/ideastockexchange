@@ -599,7 +599,9 @@ The owner, December 2026, of a thumb that opened a GitHub issue: "It shouldn't d
 just want to say that this argument 'feels true'", and "I'm not saying it is true". So a thumb never leaves the page:
 `contribute.js` (`wireVotes`) keeps the vote in the reader's browser and sends nothing. There is no server, so such a vote is
 not in anybody else's count, and the note beside the thumb says so and links the GitHub form for a reader who wants it counted;
-never raise the figure beside a thumb for a vote nobody else can see. Every word about a vote says what feels true, never what
+never raise the figure beside a thumb for a vote nobody else can see. Asked whether to add
+a service that counts one-click votes for everyone, the owner chose "Keep votes private" (December 2026): do not build or
+propose one. Every word about a vote says what feels true, never what
 is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
 filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
 that people sincerely give reasons that were not the real cause of what they did, in a few patients.
