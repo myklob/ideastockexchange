@@ -144,6 +144,54 @@
       ['title', voteTitle(key, vote, on, text, onText)], ['page', key], ['vote', vote], ['on', on]]);
   }
 
+  /* ---------------------------------------------------------------- the title of a link to GitHub */
+  /* A thumb, a share, a bet, a war, a market or a question's link on a page holds the form it opens and the fields
+     intake reads, and nothing else. The issue's title, which says in words what is being posted before anything else
+     on GitHub's page does, is added from the page's own words as the link is used, so the claim is not written out
+     again inside every address. With scripts off the title is the form's own and every field is still filled in. */
+  function field(href, name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(href);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  /* the words of a heading or a cell itself, without the buttons and thumbs that stand in it */
+  function ownWords(node) {
+    var out = '';
+    for (var i = 0; node && i < node.childNodes.length; i++) if (node.childNodes[i].nodeType === 3) out += node.childNodes[i].nodeValue;
+    return out.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  }
+  function fileOf(address) { return String(address || '').replace(/[?#].*$/, '').replace(/^.*\//, ''); }
+  /* a claim in words: the heading for the page being read, else the words that link to its page beside the link used */
+  function wordsFor(key, link) {
+    var file = key + '.html', row, links, i;
+    if (fileOf(document.location && document.location.pathname) === file) return ownWords(document.querySelector('h1'));
+    row = link.closest('tr') || link.closest('dd, p');
+    links = row ? row.querySelectorAll('a[href]') : [];
+    for (i = 0; i < links.length; i++) if (fileOf(links[i].getAttribute('href')) === file && links[i].className !== 'n') return links[i].textContent;
+    return '';
+  }
+  var STAKES = {invest: {'for': 'Invest for', against: 'Invest against'}, sell: {'for': 'Sell shares for', against: 'Sell shares against'},
+    bet: {'for': 'Bet for', against: 'Bet against'}, score: {higher: 'Bet the Score ends higher', lower: 'Bet the Score ends lower'}};
+  function titleFor(link) {
+    var href = link.getAttribute('href') || '', form = field(href, 'template'), key = field(href, 'page'), on = field(href, 'on');
+    var words = key ? wordsFor(key, link) || key : '', what;
+    if (form === 'vote.yml') return voteTitle(key, field(href, 'vote'), on, words, on && wordsFor(on, link));
+    if (form === 'stake.yml') what = (STAKES[field(href, 'kind')] || {})[field(href, 'side')];
+    if (form === 'war.yml') what = 'Start a war of ideas';
+    if (form === 'market.yml') what = 'Link a market';
+    if (what) return what + ': ' + clip(words, 110);
+    if (form === 'outline.yml') return 'Reason Outline: ' + fileOf(document.location && document.location.pathname).replace(/\.html$/, '');
+    if (form === 'contribute.yml') return link.textContent.replace(/\s+/g, ' ') + ': ';
+    return '';
+  }
+  /* gives a link to one of GitHub's forms its title, and a new tab, so the page being read is kept */
+  function finish(link) {
+    var href = link.getAttribute('href'), title;
+    if (!link.getAttribute('target')) { link.setAttribute('target', '_blank'); link.setAttribute('rel', 'nofollow noopener'); }
+    if (/[?&]title=/.test(href)) return;
+    title = titleFor(link);
+    if (title) link.setAttribute('href', href + '&title=' + encodeURIComponent(title));
+  }
+
   /* fields: {text, source, why, topic, agree, disagree}. The free text is cut until the query fits GitHub's
      limit; the form has the rest typed by the person anyway. The one-line inputs are capped up front so the
      fixed part can never be over the limit on its own. */
@@ -402,15 +450,23 @@
     xhr.send();
   }
 
+  /* An Add link is a button of the small form at the page's foot that goes to GitHub (render_site.github_forms):
+     the button is the table, and the form it names holds the page and the side. */
+  var ADD = 'button.addlink[name="section"]';
+  function said(link, name) {
+    var form = document.getElementById(link.getAttribute('form')), input = form && form.querySelector('input[name=' + name + ']');
+    return input ? input.getAttribute('value') : '';
+  }
+
   /* The form a link opens, built on first use and kept, so what was typed is still there the next time. The link
-     says everything the form does not: the table and the side (data-add, data-side), the page (in its address),
-     the heading (its own words) and any wording that differs on this page (data-o). Null until the forms are in. */
+     says everything the form does not: the table and the side, the page, the heading (its own words) and any wording
+     that differs on this page (data-o). Null until the forms are in. */
   function formFor(link) {
-    var form = link.nextElementSibling, section = link.getAttribute('data-add'), side = link.getAttribute('data-side') || 'agree';
+    var form = link.nextElementSibling, section = link.getAttribute('value'), side = said(link, 'side') || 'agree';
     if (form && form.id === link.id + '-form') return form;
     var src = lazy.forms && (lazy.forms[section + ' ' + side] || lazy.forms[section + ' agree']);
     if (!src) return null;
-    var page = decodeURIComponent((/[?&]page=([^&#]*)/.exec(link.getAttribute('href')) || ['', ''])[1]);
+    var page = said(link, 'page');
     var o = JSON.parse(link.getAttribute('data-o') || '{}');
     function set(sel, fn) { var node = form.querySelector(sel); if (node) fn(node); }
     form = src.cloneNode(true);
@@ -448,7 +504,7 @@
     var node = id && document.getElementById(id), form;
     lazy.pending = null;
     if (!node) return false;
-    if (node.hasAttribute('data-add')) {
+    if (node.getAttribute('name') === 'section') {
       if (node.scrollIntoView) node.scrollIntoView({block: 'center'});
       form = formFor(node);
       if (!form) { if (!lazy.forms) { lazy.pending = id; loadForms(); } return false; }
@@ -466,28 +522,30 @@
     var forms = (scope || document).querySelectorAll('form.add');
     for (var i = 0; i < forms.length; i++) wireForm(forms[i]);
     if (scope) return;
-    if (document.querySelector('a.addlink[data-add]')) {
+    if (document.querySelector(ADD)) {
       /* the forms are for later: they are fetched once the page has loaded and the browser has nothing else to do */
       var later = function () { if (root.requestIdleCallback) root.requestIdleCallback(loadForms, {timeout: 3000}); else root.setTimeout(loadForms, 200); };
       if (document.readyState === 'complete') later(); else root.addEventListener('load', later);
     }
     openForm(root.location.hash.slice(1));
     root.addEventListener('hashchange', function () { openForm(root.location.hash.slice(1)); });
+    /* A link to one of GitHub's forms gets its title and its new tab as it is used (finish), by a press, by the keyboard
+       or by the menu that copies its address, and not in the page's markup, which can hold hundreds of them. */
+    var used = function (ev) {
+      var link = ev.target && ev.target.closest ? ev.target.closest('a[href*="/issues/new?template="]') : null;
+      if (link) finish(link);
+    };
+    document.addEventListener('pointerdown', used, true);
+    document.addEventListener('click', used, true);
     /* A link whose form is open closes it, as a button that opens a popover does. The browser has already closed
        the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
-    /* A thumb opens its filled-in vote on GitHub in a new tab, as a form does, so the page being read is kept. It
-       is set as the thumb is used and not written on every thumb, which a page can carry hundreds of. */
-    document.addEventListener('click', function (ev) {
-      var thumb = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null;
-      if (thumb && !thumb.getAttribute('target')) { thumb.setAttribute('target', '_blank'); thumb.setAttribute('rel', 'nofollow noopener'); }
-    }, true);
     var closing = null;
     document.addEventListener('pointerdown', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest('a.addlink[data-add]') : null;
+      var a = ev.target && ev.target.closest ? ev.target.closest(ADD) : null;
       closing = a && isOpen(a.nextElementSibling) ? a : null;
     });
     document.addEventListener('click', function (ev) {
-      var at = ev.target && ev.target.closest ? ev.target : null, a = at && at.closest('a.addlink[data-add]'), form;
+      var at = ev.target && ev.target.closest ? ev.target : null, a = at && at.closest(ADD), form;
       if (a) {
         /* with a key held the reader asked for a new tab or window, and GitHub's form opens in it */
         form = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey ? null : formFor(a);
@@ -500,10 +558,20 @@
       a = at && at.closest('a[href^="#add-"]');
       if (a && openForm(a.getAttribute('href').slice(1))) ev.preventDefault();
     });
+    /* A middle press, and Enter with Ctrl or Cmd held, open a link in a new tab and do nothing to a button. An Add link
+       reads as a link, so both open GitHub's form for its table, as they do on every other link of the page. */
+    var elsewhere = function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest(ADD) : null, form = a && document.getElementById(a.getAttribute('form'));
+      if (!form || !form.requestSubmit || !(ev.type === 'auxclick' ? ev.button === 1 : ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey))) return;
+      ev.preventDefault();
+      form.requestSubmit(a);
+    };
+    document.addEventListener('auxclick', elsewhere);
+    document.addEventListener('keydown', elsewhere);
   }
 
   var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, titleFor: titleFor, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
     pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {

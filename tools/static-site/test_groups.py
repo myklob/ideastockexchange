@@ -177,7 +177,7 @@ class ThePages(unittest.TestCase):
         cells = re.findall(r'<td class="t">(.*?)</td>', first)
         self.assertEqual(len(cells), 2)
         for cell in cells:
-            self.assertEqual(re.findall(r'<span class="w">(?:<abbr title="[^"]*">)?([^<]+)', cell), ['Validity', 'Drives', 'Interest score'])
+            self.assertEqual(re.findall(r'<span class="w">(?:<abbr\b[^>]*>)?([^<]+)', cell), ['Validity', 'Drives', 'Interest score'])
         self.assertIn('Share of the group (typed): 61% (City of Denver poll, 2023)', text(cells[0]))
         self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults, on “Which worry about city streets comes first?” (City of Denver, 2023)', text(cells[0]))
         self.assertIn('Tied to this group by:', text(cells[0]))
@@ -757,7 +757,7 @@ class TheFiler(unittest.TestCase):
         self.assertIn('Why the interest would follow: Denver bike commuters already ride in winter.', text(h))
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="shared"'):]
-        self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
+        self.assertIn(RS.tip_attr(RS.DRIVES_SHARED_TIP), common, 'Drives in Common Ground says the need moves the group more than others')
         shop = next(n for n in needs.values() if RS.strip_period(c.text(n['pid'])) == 'Denver bike commuters need bike shops close to home')
         self.assertIsNone(shop['drives']); self.assertIsNone(shop['score'])
         now = h[h.index('id="interests"'):h.index('id="likely"')]

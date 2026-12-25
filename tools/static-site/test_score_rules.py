@@ -8,6 +8,7 @@ import ise_tables as IT
 import render_site as RS
 import claim_types as CT
 import score_rules as SR
+import reading as GUIDE
 
 TOPIC = [dict(key='t', name='Cities', parent='', definition='', scope='', axis='cities should plant trees')]
 PAGES = [dict(key='b', kind='belief', text='Cities should plant more street trees.', topic='t'),
@@ -233,6 +234,10 @@ class TestTheScore(unittest.TestCase):
         self.assertGreater(seen, 20)
 
     def test_a_reader_never_meets_the_word_row(self):
+        # the hover texts every page shares are in page.js, once, and not in the pages
+        shared = [*RS.tips().values(), RS.WEAK_TIP, RS.VOTE_GO, *GUIDE.ENGINE_LINES, *GUIDE.ENGINE_LINES.values()]
+        self.assertGreater(len(shared), 50)
+        for text_ in shared: self.assertNotRegex(str(text_), r'(?i)\brows?\b')
         for key in self.html:
             found = re.findall(r'[^.]{0,60}\brows?\b[^.]{0,60}', words(self.html[key]), re.I)
             self.assertEqual(found, [], key)

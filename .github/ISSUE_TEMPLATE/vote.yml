@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **You are casting one vote.** The title above says which way (👍 agree or 👎 disagree) and on which claim. Everything below is already filled in, so press the green button at the bottom and you are done.
+        **You are casting one vote.** The boxes below say which claim, by its page, and which way (agree or disagree). They are already filled in, so press the green button at the bottom and you are done.
 
         Your vote is counted under your GitHub login, and a later vote of yours on the same claim replaces this one. The page shows votes as what people think, next to what the analysis says. A vote never changes a score: to change a score, add a reason or evidence on the claim's page.
   - type: input

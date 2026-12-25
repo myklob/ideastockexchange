@@ -78,6 +78,7 @@ jobs:
         run: python3 tools/static-site/conformance.py --print --check
       - name: Render the belief pages from the two tables
         run: |
+          set -o pipefail
           python3 tools/static-site/render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs | tee render.log
           grep -q 'broken internal links: 0' render.log
           cp index.html _site/index.html
