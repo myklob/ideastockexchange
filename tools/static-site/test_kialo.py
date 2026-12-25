@@ -680,6 +680,29 @@ class TestTheRepliesAreFiledUnderRestatements(Filing):
         for i in ('900.6', '900.7'): self.assertFalse({'dropped', 'note'} & set(ledger[i]), i)
         self.assertEqual(ledger['900.7']['verdict'], 'drop')
 
+    def test_a_reason_split_off_a_reply_that_would_argue_in_a_circle_is_left_out_and_the_rest_is_filed(self):
+        """The person made one point twice and it was split two ways: the first claim rests on the third in one place,
+        and the third on the first in the other."""
+        self.own_chains(); self.run_apply(); self.restate(*ALL_FOUR)
+        self.replies(r6=decision('900.6', 'rewrite', MINE['900.9'], [MINE['900.1'], self.BECAUSE]))
+        said = self.run_apply()
+        self.assertIn('replies filed', said)
+        self.assertIn(f'900.6 b1 left out where it would argue in a circle: {MINE["900.1"]}', said)
+        by = self.by_words()
+        self.assertEqual(self.sides(by[RESTATED['900.5']], by[MINE['900.9']]), ['disagree'])
+        self.assertEqual(self.sides(by[MINE['900.9']], by[self.BECAUSE]), ['agree'])
+        self.assertEqual(self.sides(by[MINE['900.9']], by[MINE['900.1']]), [])
+        self.assertEqual(B.judged()['900.6']['parts'], {'b2': by[self.BECAUSE]})
+
+    def test_a_reply_that_is_itself_the_circle_stops_the_filing(self):
+        self.own_chains(); self.run_apply(); self.restate(*ALL_FOUR)
+        before = self.kept_files()
+        self.replies(r6=decision('900.6', 'rewrite', MINE['900.2'], [self.BECAUSE]))
+        said = self.run_apply()
+        self.assertIn('replies STOPPED', said); self.assertIn('circular argument', said)
+        changed = [f for f, sha in self.kept_files().items() if before.get(f) != sha]
+        self.assertEqual([os.path.basename(f) for f in changed], ['judged.json'], 'only the reply that argues nothing is recorded')
+
     def test_a_restatement_the_checker_refuses_is_not_taken(self):
         self.own_chains(); self.run_apply()
         said = self.restate(*ALL_FOUR, words={'900.3': THEIRS['900.3']})

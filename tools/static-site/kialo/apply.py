@@ -161,14 +161,34 @@ def outline_of(debate, got, topic, filed=None):
     return '\n'.join(lines) + '\n', names, seen, waits
 
 
+def file_outline(text, names, tables, login, date):
+    """File an outline. Returns (the filer's answer, [the listings left out and why]).
+
+    A person who made a point twice in a debate may have split it two ways: A because B in one place, B because A in the
+    other. Both pages stand, and the reason that would close the circle is left out where it is listed the second time.
+    Only a reason split off another claim is left out so; a claim of its own that closes a circle still stops the filing."""
+    lines, left = text.split('\n'), []
+    while True:
+        filed = F.file(R.read('\n'.join(lines)), tables, matcher=K.Matcher(tables.content), login=login, date=date)
+        # every line of a circle is stopped, so the split-off reasons among them go one at a time, the last first
+        for n in sorted({m.line for m in filed.stops if m.code == 'E-LOOP'}, reverse=True):
+            m = re.match(r'\s*[+-] \[([^\]]+)\]: (.*)', lines[n - 1])
+            if not m or not names[m.group(1)][1]: continue
+            ident, part = names.pop(m.group(1))
+            left.append(f'{ident} {part} left out where it would argue in a circle: {m.group(2)}')
+            del lines[n - 1]
+            break
+        else: return filed, left
+
+
 def file_debate(debate, got, topic, tables, login, date, earlier=None):
     """File one debate, or what is not filed yet of one filed earlier (`earlier`, as outline_of takes it). Returns
     (filed or None, names, the ids written or dropped, what waits, the filer's answer): None when the filer stopped
     and nothing was added, or when there was nothing to write."""
     text, names, seen, waits = outline_of(debate, got, topic, earlier)
     if not seen: return None, names, seen, waits, None
-    filed = F.file(R.read(text), tables, matcher=K.Matcher(tables.content), login=login, date=date)
-    return (filed if filed.filed else None), names, seen, waits, filed
+    filed, left = file_outline(text, names, tables, login, date)
+    return (filed if filed.filed else None), names, seen, waits + left, filed
 
 
 def restatements(decision_dir, batch_dir, done, date):
@@ -335,7 +355,9 @@ def file_replies(debate, got, done, ledger, tables, links, login, date):
     rest = ''.join(f'\n  {x}' for x in (dropped if drops else '', waiting) if x)
     if not text: return (f'no replies ready{rest}' if rest else ''), links, bool(drops)
     before = {p['key'] for p in tables.pages}
-    filed = F.file(R.read(text), tables, matcher=K.Matcher(tables.content), login=login, date=date)
+    filed, left = file_outline(text, names, tables, login, date)
+    rest += ''.join(f'\n  {x}' for x in left)
+    waiting = '\n  '.join([x for x in [waiting] + left if x])
     if not filed.filed:
         return f'replies STOPPED ({len(filed.stops)})' + ''.join(f'\n    {m.text}' for m in filed.stops[:40]) + rest, links, bool(drops)
     made = same = restated = met = 0

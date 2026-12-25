@@ -24,10 +24,22 @@ whether his replies to other people's arguments should come in too, said "Bring 
 - A new sub-topic, How a debate site should work, holds the thirteen debates about features of a debate site.
 - A page for another person's claim opens with a Score below zero, because the only things filed under it are the
   owner's replies. That is what the tables hold, not a fault.
-- Where the import stands is in `tools/static-site/tasks.csv` (the Kialo line's `start`), rewritten after each wave of
-  editors. The editors' batches and decisions live outside the repository and a session that finds them gone cuts the
-  batches again from `kialo/debates/` and the kept copies (`batches.py`), which hands out only what `judged.json` does
-  not already hold.
+- All 54 debates are filed. What is left is on the task list: the seven held claims, and the books, podcasts and videos
+  the owner posted as bare titles, which claim nothing. The editors' batches and decisions were kept outside the
+  repository; a debate that gains claims is cut again with `batches.py`, which hands out only what `judged.json` does not
+  already hold.
+- Twice the owner had made one point in two places and it was split two ways (A because B, then B because A), which is a
+  circular argument. The filer now leaves out the second listing of a reason it split off, says so, and files the rest;
+  a claim of its own that closes a circle still stops the filing.
+- What the import made slow or long, fixed for every page of that kind: a contributor's page is cut into lists like any
+  other list (the owner's had reached 1,108 lines), and the test that compares every pair of claims works from what two
+  claims share instead of asking about each pair by turns (100 seconds instead of 17 minutes, held to the plain loop on a
+  small set and to the measure itself on a sample).
+- The checks of the site's own wording (no engine words, no retired rule) pass over a contributor's sentence where it is
+  shown, whole or cut short, and nothing around it: the owner's own claims say "semantic" and "number of reasons".
+- Merging `master` when its last rows were edited and ours only added: take its tables whole and append our rows.
+  `sync_content.py --to-workbook` run on tables that still hold conflict markers writes a wrong workbook without a word,
+  so join the tables first.
 - A usage limit stopped the editors three times in one day; each time the second readers in flight were lost and the
   first editors' work was kept by the run's journal, so the run was resumed and only the second readers ran again.
 - A second reader made a scratch folder with the same name as the session's own and deleted it when it finished. The
@@ -165,7 +177,8 @@ Scores when filed: one scored page +1.08; strength in proportion to evidence -0.
 should tie positions to evidence -0.85; a new party can win seats -0.75; paid for by advertising -1.15. Five are below
 zero. Nearly every reason on them is unargued, so each counts a quarter of a point and the side with more reasons leads
 by count; the new-party belief has five sourced findings for it and four against, which weigh 3.61 each, and it trails
-because eight reasons are listed against it and five for it. Nobody but this session has read any of it.
+because eight reasons are listed against it and five for it. These are the numbers on the day of filing; the second
+review below moved all six.
 
 Nine of the entries first filed restated a claim the site already had a page for (six reasons from "Public policy should
 be driven by data", two Gallup findings and the 2024 presidential vote share), because the outlines were filed directly
@@ -195,10 +208,8 @@ figures, the Nature comparison, and "won re-election" for the two independent se
 were read off the NCSL table by the reader and again by this session). That is one pass, not the three-stage run in
 `factcheck/`, so none of them is in `factcheck/judged.json`. The rows carry their source's address and no `checked` date,
 because `factcheck/batches.py` skips a row that has one: the next fact-check wave hands them out like any row nobody has
-judged. The three findings that reuse a page already fact-checked carry that page's date. The
-replication finding is filed against two beliefs with one objection on each linkage page (it is a reason to weigh a
-finding by its replications, which is what both beliefs ask for), so it counts half there. The reasons are unargued and nobody but this
-session has read them: that is the last line of `tasks.csv`.
+judged. The three findings that reuse a page already fact-checked carry that page's date. Nearly all the reasons are
+still unargued: that is the last line of `tasks.csv`.
 
 **The review that did not report.** After the pull request opened, ten reviewers were started (four on the code and the
 written record, six second readers on the new pages, each followed by a checker told to refute it). All ten were stopped
@@ -208,9 +219,52 @@ box (a space after `adsense`, a file saved by a spreadsheet, a short line); a sp
 1400-pixel screen; Google's label rule; the ties at the cut, the 0.497, and a home page that was identical with its new
 filter taken out; the nine restated entries; and the two wrong file names above. All of that is fixed, each with a test
 that fails when the fix is undone (40 of 40 deliberate breakages of `ads.py` are now caught). What the six second readers
-concluded about the pages is lost, so the last line of `tasks.csv` stands as written.
+concluded about the pages was lost, and the review was run again.
 
-**Learned.** The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
+**The second review, and what it changed (2026-12-24, a pull request of its own).** Ten readers, all finished: 60 faults
+confirmed, 17 in the code and 43 in the six beliefs. The first pull request had been merged and published by then, so
+entries that were live for a day were reworded, merged or taken off the list they stood on. They were this session's own
+drafts, nothing anybody else argued was removed, and every row older than the first pull request is unchanged but two
+compound reasons split by `atomic/apply.py` (each keeps its page and key). Every finding taken off one of the six is
+listed on the page it bears on. Four pages are gone, each a draft with nothing argued on it whose point another page
+already made. What moved:
+
+| Belief | Filed | Now | Why |
+|---|---|---|---|
+| A contested question is argued better on one scored page | +1.08 | +0.51 | his concession that earlier pro and con sites did not last was missing and is now a reason to disagree (-0.46); the Nature count of errors in Wikipedia moved to the page of the objection it answers (-0.42) |
+| The strength of a conclusion follows the strength of the evidence | -0.38 | +1.04 | the replication study was filed on the wrong side (his page on data-driven policy lists it under supporting evidence, and also under opposing resources, which is the objection kept on its linkage page), which alone is 0.77; two reasons to agree and one reason to disagree were added; one reason to disagree that repeated another was merged into it, which raises this belief, one of the site's own, by 0.25; his answer to the objection that bad actors can flood the system (Wikipedia succeeds despite the same risk) moved from a linkage page to the objection it answers and gained the reason he gave for it, which raises it by another 0.16 |
+| The front page lists only arguments that are ahead | -0.25 | -0.75 | one reason to agree only answered an objection, so it moved under that objection, and a reason to disagree was added: the rule leaves every new argument off the front page until somebody files a reason for it |
+| A party ties each position to the evidence | -0.85 | -0.06 | the replication study again (0.77), and three of his five reasons to agree that had been left out; one reason to disagree, that the Idea Stock Exchange has an interest of its own, was merged into the interest he files it as and is now listed under supporters' interests and as an obstacle, which raises this belief, one of the site's own, by 0.25; his objection that bad actors can flood the system was added, and with the Nature count and his Wikipedia answer filed under it, it now weighs 0.05 for the belief and not against it; against it, his finding that measuring a failed policy does not get it corrected (-0.90) |
+| A new party that promises to can win seats | -0.75 | -1.48 | the Forward Party's results are now on both sides, the Utah seat it lost in November 2026 among them (-0.96), and findings about presidents and about incumbents say on their linkage pages that they are about something else |
+| The site is paid for by advertising | -1.15 | -1.28 | two reasons moved under the reasons they support, and one was added on each side |
+
+In the code: the build that publishes is the only one that carries advertising, so a sponsor's words cannot fail the
+site's own wording tests; `ads.txt` and Google's tags go to the top of the published folder; the privacy page promises
+only what the build can hold once Google's script runs; a file saved by Excel in its other formats is read. On the home
+page: the line at the foot says which rule covers claims and which covers beliefs, and Best books, studies and reports
+no longer ranks by the side of a belief a work is filed on (it listed a sound study at -0.35). Its next yardstick
+numbered three works 1, 1, 1, so the card now numbers works only when something separates the ones it lists and lists them
+by title until then. It leaves out a work its own page argues below 0.50 whatever it ranks by.
+
+**Three more readers then checked that work** (the code, the two party beliefs, the four about the site) and confirmed 17
+faults, all fixed in the same pull request. The one that mattered most: the Forward Party's Utah Senate seat stood as
+evidence that a new party can win seats, and the party had lost that seat in November 2026. The loss is now a finding
+against the belief, with two sources the session read (Deseret News, November 24, 2026, and the vote count on Wikipedia). The others: a 43-point loss
+in Colorado filed as support now says on its linkage page that it was a loss; a finding about failed programs named one
+source for three programs; the two predictions about the site's own truth scores read the score after the outcomes had
+already moved it, and now read it on January 1, 2027; a reworded reason kept the date its old words were checked. Two
+last readers went over those fixes and found one more false sentence, taken from a reader's own suggestion: the party
+had gained the seat when a sitting Republican senator joined it, not by appointment. **A reader's suggested wording is
+checked against its source like any other sentence.** The
+prediction that fewer than 100 accounts will have posted here stands on the reason that few people have time, with a
+reason filed against that link, because no belief about the site gaining contributors exists yet.
+
+Two fixers were each cut off twice by a usage limit after most of their edits, so the end of that work was finished and
+read through by hand.
+
+**Learned.** `run_tests.py` ends with one line that says passed or names what failed, and that line is the result: run
+behind a pipe or a redirect with another command after it, the shell reports the other command's 0, and a session told
+the owner a run had passed that had failed one test. The outline filer makes a key from a line's words and ignores a `[name]` typed for a new page, so look the
 keys up after filing. It stamps `added_by: anonymous`; a session's own rows carry no author, so strip the stamp.
 `Evidence type:` in an outline is a request to the maintainer and sets nothing; set `etype` in `pages.csv` afterwards.
 `tasks.csv` has Windows line endings; write it back with them or every line shows as changed.

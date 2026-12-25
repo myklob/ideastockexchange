@@ -65,6 +65,18 @@ class TestSplittingAReason(unittest.TestCase):
         t.write()
         return f, K.Tables(self.d)
 
+    def test_a_reason_brought_in_from_kialo_is_not_handed_out_again(self):
+        """It was split into single claims and read a second time on its way in, and so was every part split off it."""
+        kept = os.path.join(self.d, 'kialo.json')
+        with open(kept, 'w', encoding='utf-8') as fh:
+            json.dump({'9.1': {'words': 'x', 'key': 'r1', 'parts': {'b1': 'r2'}}, '9.2': {'verdict': 'drop', 'key': ''}}, fh)
+        single = B.brought_in(kept)
+        self.assertEqual(single, {'r1', 'r2'})
+        def ids(**more): return [r['id'] for g in B.groups(self.before, single=single, **more) for r in g['rows']]
+        self.assertEqual(ids(), ['r3', 'r4', 'row:4'])
+        self.assertEqual(ids(everything=True), ['r1', 'r2', 'r3', 'r4', 'row:4'])
+        self.assertEqual(B.brought_in(os.path.join(self.d, 'none.json')), set())
+
     def test_the_batch_holds_every_reason_with_what_its_page_already_has(self):
         rows = self.batch['pages'][0]['rows']
         self.assertEqual([r['id'] for r in rows], ['r1', 'r2', 'r3', 'r4', 'row:4'])

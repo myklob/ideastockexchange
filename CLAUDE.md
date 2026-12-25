@@ -543,7 +543,19 @@ those by Score (`short_reasons()`), shortest first. Every bar is compared at the
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the
 older belief score, so it also leaves out a belief whose own page leads with a Score below zero (`behind()`), until the
-lists rank by Score. Each entry on both short cards shows its Score. The full lists stay whole,
+lists rank by Score. **A belief below zero stays on the cards that say how much is argued, what kind of dispute it is or
+how people voted** (Most argued over, Hardest to resolve, the vote cards): 28 of the 65 beliefs over the engagement bar
+were behind when that was decided, and a contested belief is what those cards are for. The line at the foot of the home
+page says which rule is which in one place (`HOME_RULE`); it once read "a claim only while its Score is not below zero"
+under a card that listed a belief at -0.75, and a belief's own page calls it a kind of claim. The Best books, studies and
+reports card ranks by a yardstick of the work itself that puts one of the works it can list above the rest
+(`home_works()`, `OF_THE_WORK`: influence or quality once one is argued above 0.50 on its own page, else how many beliefs
+cite it, else by title with no number, which is where it stands today: three works clear the engagement bar and nothing
+separates them, and both yardsticks tried first numbered them 1, 1, 1; works that tie above a fourth it does not show are
+listed by title too, `share_first()`) and never by Most accurate, which is turned round for a work filed against a belief: under a title that says best it
+had listed a sound study at -0.35 for the side it was filed on. The card leaves out a work its own page
+argues below 0.50 for influence or quality, whatever it ranks by (`stands_as_best()`); `media.html` keeps every work. Each entry on both short cards shows its
+Score. The full lists stay whole,
 nothing is deleted, and a claim comes back the day the reasons for it outweigh the reasons against it. The front page
 follows Scores and nobody's taste: the way to take a weak argument off it is a reason against it on its own page.
 `test_render.py::test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it` holds it. A rule
@@ -598,11 +610,21 @@ line at the foot of every page (`ads.foot`), added with the advertising and outs
 opening and closing `<main>` changes when advertising is turned on. The advertisement is not printed and does not follow
 the reader down the page. An ad unit and a sponsor line cannot both be filed, because the unit would take the page's one
 place and the sponsor would never be shown. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
-(a mark before the first column's name, a space or a capital in a cell); a kind typed with a space after it was once read
-as a sponsor with no words. A publisher id with no slot loads
-Google's script and draws no unit, which is what AdSense's own Auto ads need. `ads.txt` is written beside the pages when
-an id is set, but an ad network reads that file at the top of a web address, and this site is a folder of
-`myklob.github.io`, so advertising by a network needs the site on an address of its own first. `privacy.html` says what
+(a mark before the first column's name, a space or a capital in a cell, Windows-1252 letters where the bytes are not
+UTF-8, semicolons or tabs between cells, empty cells past the last column); a kind typed with a space after it was once
+read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as,
+which covers many, not all, of the MS-DOS and Macintosh saves whose accented letters would come out as others.
+**Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no
+test outside `test_ads.py` does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
+"row" in it would have stopped a publish over a word no rule forbids an advertiser. A publisher id with no slot loads
+Google's script and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
+or without a unit, and with Auto ads on in the account Google places advertisements of its own, inside a page's content
+included, so once an id is filed `privacy.html` promises only what the build holds and says who decides the rest
+(`ad_notes()`); the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
+an id is set, but an ad network reads that file at the top of a web address, and the pages are published one folder down,
+so the publish workflow also runs `python3 ads.py top _site`, which writes `ads.txt` at the top of the published folder
+and adds Google's two tags to the page that stands there. This site is still a folder of `myklob.github.io`, so
+advertising by a network needs the site on an address of its own first. `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -860,7 +882,10 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
   a usage limit kills every agent in flight, so keep waves small and rebuild results from the run journals
-  (`factcheck/verdicts.py`).
+  (`factcheck/verdicts.py`). An agent that edits files leaves its work on disk when it is cut off: twice in December
+  2026 a fixer was stopped after most of its edits and before it wrote its log, and relaunching it spent the next
+  allowance re-reading the same files. Read what is on disk (`git diff`, the agent's working folder) and finish by hand,
+  and have an agent that edits write its log as it goes.
 - Fact-checking runs on Opus or Fable, never Sonnet, with `agentType: 'fact-checker'` (five tools, a 16,600-token start
   instead of 80,000). On the calibration set (`factcheck/calibration/`, scored by `factcheck/calibrate.py`) Sonnet caught
   14 of 28 known corrections; with the small agent, Fable caught 24 of 26 and flagged none of 155 settled rows, Opus 18 of
