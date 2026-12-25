@@ -38,6 +38,7 @@ import exchanges as EXCH
 import wars as WARS, site_api as API
 import ads as ADS
 import builders as BUILDERS
+import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import elsewhere as ELSE
@@ -4262,7 +4263,7 @@ def site_map(c):
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
         ('Taking part', [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
-                         ('types.html', 'What each kind of claim has to show'), ('tasks.html', TASKS_TITLE)]),
+                         ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
                           ('api.html', API_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
@@ -4289,7 +4290,12 @@ def read_tasks(path=None):
         if not (r['task'] or '').strip() or not (r['why'] or '').strip(): raise ValueError(f'tasks.csv line {i} has no task or no reason for it')
         if r['state'] not in TASK_STATES: raise ValueError(f'tasks.csv line {i}: state {r["state"]!r} is not one of {TASK_STATES}')
         if r['size'] not in TASK_SIZES: raise ValueError(f'tasks.csv line {i}: size {r["size"]!r} is not one of {TASK_SIZES}')
+        r['goals'] = GOALS.of(r['task'])
     return rows
+
+def goal_links(keys, page=''):
+    """Goals by name, each a link to its part of the goals page."""
+    return ' · '.join(f'<a href="{page}#{k}">{esc(GOALS.NAME[k])}</a>' for k in keys)
 
 def render_tasks(c, title):
     """The list of remaining development tasks, in the order planned: what is to be built, why a visitor would notice,
@@ -4299,17 +4305,18 @@ def render_tasks(c, title):
     rows = read_tasks()
     o.append('<section><table class="scored"><thead><tr><th class="rk">#</th><th>Task</th><th>Needs</th><th>Size</th><th>State</th></tr></thead><tbody>')
     for i, r in enumerate(rows, 1):
-        o.append(f'<tr><td class="rk">{i}</td><td class="t">{esc(r["task"])}<div class="src">{esc(r["why"])}</div></td>'
+        goal = f'<div class="src">Goal: {goal_links(r["goals"], GOALS.PAGE)}</div>' if r['goals'] else ''
+        o.append(f'<tr><td class="rk">{i}</td><td class="t">{esc(r["task"])}<div class="src">{esc(r["why"])}</div>{goal}</td>'
                  f'<td>{esc(r["needs"])}</td><td>{esc(r["size"])}</td><td>{esc(r["state"])}</td></tr>')
     o.append('</tbody></table>' + ('' if rows else '<p class="empty">Nothing is listed.</p>') + '</section>')
     o.append(about_foot([
-        ('Task', 'What is to be built, with what a visitor sees today on the line under it.'),
+        ('Task', 'What is to be built, with what a visitor sees today on the line under it, then the goal it serves where it serves one.'),
         ('Needs', 'What the task waits on. A reader run is several readers checking each other across many pages, which uses a large '
                   'share of a week&rsquo;s allowance. The owner&rsquo;s answer is a question only the owner can settle.'),
         ('Size', 'Small is an hour or two of one working session, medium is a whole session and large is several.'),
         ('How the list is kept', 'A session that finishes a task takes it off the list, and a session that finds new work adds it. '
                                  'The list is one file in the site&rsquo;s repository, so every change to it is on record.')],
-        [('about.html#map', 'Where everything is'),
+        [(GOALS.PAGE, GOALS.TITLE), ('about.html#map', 'Where everything is'),
          (f'{REPO}/blob/master/tools/static-site/tasks.csv', 'The list as a file, with where each task starts')]))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
@@ -4388,8 +4395,71 @@ def render_builders(c, title):
         ('The same claim on another site', 'A page whose claim also stands on another argument site names the address there among its numbers: '
                                            'Brought in from, where the person who wrote the claim there carried the words over, and Also argued on, '
                                            'where the page there makes the same claim. Nothing on the other site is fetched, shown or scored.', 'elsewhere')],
-        [('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
+        [(GOALS.PAGE, GOALS.TITLE), ('outline.html', 'Reason Outline'), ('vocab.html', 'What a post can be'), ('api.html', API_TITLE),
          ('similar.html', SIMILAR_TITLE), ('about.html#map', 'Where everything is')], heading='About this page'))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+def goals_href(c, h):
+    """An address goals.py names, as (address, the words that name it, or None to use goals.py's own). A topic or a belief
+    this build does not hold is None, so the link is left off instead of going nowhere."""
+    if h.startswith('{topic:'):
+        k = h[len('{topic:'):-1]
+        return (f't/{c.topic_href(k)}', c.topics[k]['name']) if k in c.topics else None
+    if h.startswith('p/'):
+        pid = c.tabs.get(h[2:])
+        return (f'p/{c.href(pid)}', c.standalone(pid)) if pid is not None and pid in c.specs else None
+    return (h, None)
+
+def render_goals(c, title):
+    """What the site is being built to do (goals.py): the goals in the owner's words with whether each is built, then
+    one part of the page for each goal, saying what is built, where it is on the site, what a program reads to use that
+    part alone, the code that holds its rule, where the case for it is argued, which other parts it depends on and what
+    is left to build (the lines of tasks.csv that goals.LEFT ties to it). A line with nothing in it is left off."""
+    G = GOALS
+    def links(pairs):
+        got = [(goals_href(c, h), t) for h, t in pairs]
+        return ' · '.join(f'<a href="{esc(at[0])}">{esc(at[1] or t)}</a>' for at, t in got if at)
+    def code(path):
+        kind = 'tree' if path.endswith('/') else 'blob'
+        return f'<a href="{REPO}/{kind}/master/{esc(path.rstrip("/"))}"{LEAVES}><code>{esc(path.rstrip("/").rpartition("/")[2])}</code></a>'
+    left = {}
+    for r in read_tasks():
+        for k in r['goals']: left.setdefault(k, []).append(r)
+    o = [root_head(G.TITLE, [('Home', 'index.html'), (G.TITLE, '')], main_class='index')]
+    o.append(f'<h1>{G.TITLE}</h1>' + deck('What the Idea Stock Exchange is being built to do, part by part, and how far along each part is.',
+                                          jump='About this page'))
+    o.append('<section id="goals"><table class="scored"><thead><tr><th class="rk">#</th><th>Goal</th><th>Built</th></tr></thead><tbody>')
+    for i, g in enumerate(G.GOALS, 1):
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="#{g["key"]}">{esc(g["name"])}</a><div class="src">{g["goal"]}</div></td>'
+                 f'<td>{esc(g["standing"])}</td></tr>')
+    o.append('</tbody></table></section>')
+    for g in G.GOALS:
+        lines = [
+            (f'Built: {g["standing"]}', g['built']),
+            ('On the site', links(g['where'])),
+            ('What a program reads', '<br>'.join(f'<code>{esc(a)}</code> {holds}' for a, holds in g['reads'])),
+            ('The code', ' · '.join(code(p) for p in g['code'])),
+            ('Where it is argued', links((h, '') for h in g['argued'])),
+            ('Depends on', goal_links(g['uses'])),
+            ('Left to build', '<br>'.join(esc(r['task']) for r in left.get(g['key'], [])))]
+        o.append(f'<section id="{g["key"]}"><h2><span>{esc(g["name"])}</span></h2><table class="scored"><tbody>'
+                 + ''.join(f'<tr><td class="t"><strong>{esc(label)}</strong><div class="src">{body}</div></td></tr>' for label, body in lines if body)
+                 + '</tbody></table></section>')
+    o.append(about_foot([
+        ('Whose goals these are', 'The maintainer set them in December 2026, and each is given in the maintainer&rsquo;s own words.'),
+        ('Built', 'Yes means the part works on the site today. In part means some of it does, and the line beside it says what does not. '
+                  'No means none of it is built. None of the three says whether the goal is a good one: that is argued as beliefs, on the '
+                  'pages under Where it is argued.'),
+        ('A part on its own', 'Each part hands its numbers on as plain files, open to any program on any site, so a builder can take one '
+                              'part and leave the rest. Depends on names the parts it takes its numbers from, or will once it is built. In an '
+                              'address, {key} is the last part of a page&rsquo;s address.'),
+        ('Working with other tools', f'The parts are meant to work, in time, with the tools other members of the {esc(G.COMMUNITY)} community '
+                                     f'build. <a href="{esc(G.CHANNEL)}"{LEAVES}>A channel on the community&rsquo;s Discord</a> opens for a '
+                                     f'member who is signed in, and <a href="{esc(G.INVITE)}"{LEAVES}>the invitation</a> is open to anyone.')],
+        [('tasks.html', TASKS_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('api.html', API_TITLE), ('similar.html', SIMILAR_TITLE),
+         ('about.html#map', 'Where everything is')], heading='About this page'))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -4709,7 +4779,8 @@ def render_index(c, title):
     o.append(f'<p class="lede" id="about">Each belief gets one page, with every reason for it and against it and the evidence under each '
              f'reason. Only a better argument or better evidence moves a score. {brief} <a href="about.html">More &rarr;</a></p>')
     o.append('<p class="facts">A page is listed above only when its <a href="lists.html#engagement">Engagement</a> score is in the top '
-             f'quarter of pages of its kind and at least {HOME_FLOOR}. {HOME_RULE} Every page is in the full lists. What is left to build is in '
+             f'quarter of pages of its kind and at least {HOME_FLOOR}. {HOME_RULE} Every page is in the full lists. What the site is being built '
+             f'to do is in <a href="{GOALS.PAGE}">{GOALS.TITLE}</a>, and what is left to build is in '
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
@@ -5658,7 +5729,8 @@ def render_api(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{API_TITLE}</h1>')
     o.append(deck('Every belief\'s Score and every war of ideas, as files a game or any other program reads.', 'About these files'))
     parts = [('addresses', 'Addresses'), ('strength', 'Player strength'), ('start', 'Starting a war'), ('war', 'A war of ideas'),
-             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game')]
+             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game'),
+             ('character', 'A character with several abilities')]
     o.append('<p class="facts">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t in parts) + '</p>')
     o.append('<section id="addresses"><h2><span>Addresses</span></h2>'
              + table([(at + a, b) for a, b in API.ADDRESSES] + [(PUBLIC + 'p/{key}.json', 'Everything worked out for one page, a claim as well as a belief. Its Score, at the two decimals its page shows, is at score.shown.')], 'Address')
@@ -5693,6 +5765,37 @@ def render_api(c, title):
              + '<h3 class="sub">In Python</h3>' + code(py)
              + '<p class="blurb">Put the war&rsquo;s number where WAR is. A war&rsquo;s number is on its page and in the reply to the form '
                'that started it.</p></section>')
+    # a character needs no war: the game keeps each ability's belief, side and starting Score, and the rule is the same one.
+    # test_wars.py runs the Python against the files of a build, so the sample cannot drift from the rule or the fields.
+    cjs = ("// kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "const abilities = {strength: ['KEY1', 'for', 0.00], speed: ['KEY2', 'against', 0.00], recovery: ['KEY3', 'for', 0.00]};\n"
+           f"const read = async f => (await fetch('{at}' + f)).json();\n"
+           "const rule = (await read('index.json')).strength_rule;\n"
+           "const scores = Object.fromEntries((await read('beliefs.json')).beliefs.map(b => [b.key, b.score]));\n"
+           "const character = {};\n"
+           "for (const [name, [key, side, start]] of Object.entries(abilities)) {\n"
+           "  if (!(key in scores)) { character[name] = null; continue; }   // the belief is gone\n"
+           "  const gained = Math.round(rule.per_point * (scores[key] - start));\n"
+           "  character[name] = Math.max(rule.floor, rule.base + (side === 'for' ? gained : -gained));\n"
+           "}")
+    cpy = ("import json, urllib.request\n"
+           "# kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "abilities = {'strength': ('KEY1', 'for', 0.00), 'speed': ('KEY2', 'against', 0.00), 'recovery': ('KEY3', 'for', 0.00)}\n"
+           f"read = lambda f: json.load(urllib.request.urlopen('{at}' + f))\n"
+           "rule = read('index.json')['strength_rule']\n"
+           "scores = {b['key']: b['score'] for b in read('beliefs.json')['beliefs']}\n"
+           "character = {}\n"
+           "for name, (key, side, start) in abilities.items():\n"
+           "    if key not in scores: character[name] = None; continue   # the belief is gone\n"
+           "    gained = round(rule['per_point'] * (scores[key] - start))\n"
+           "    character[name] = max(rule['floor'], rule['base'] + (gained if side == 'for' else -gained))")
+    o.append('<section id="character"><h2><span>A character with several abilities</span></h2>'
+             '<h3 class="sub">In a browser, or a game engine that runs JavaScript</h3>' + code(cjs)
+             + '<h3 class="sub">In Python</h3>' + code(cpy)
+             + f'<p class="blurb">Give each ability a belief of its own and a side. Every ability starts at {WARS.BASE:,} on the day the character '
+               'is made and moves by the rule for <a href="#strength">Player strength</a>, so a character grows stronger, faster or quicker to '
+               'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its Score that day where KEY1 and 0.00 '
+               'are. The game keeps that list, and nothing about a character is stored here.</p></section>')
     o.append(about_foot([
         ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
                               'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),
@@ -8738,7 +8841,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
