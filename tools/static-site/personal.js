@@ -397,7 +397,7 @@
       if (a && a.text && a.text !== text) t += ' The words have changed since I answered. I answered: \u201c' + a.text + '\u201d';
       said.textContent = t; said.hidden = !t;
     });
-    return el('div', {'class': 'mine', role: 'group', 'aria-label': (label || 'My answer') + ': ' + text}, [el('span', {'class': 'btns'}, [yes, no, un]), slide, out, clear, said]);
+    return el('div', {'class': 'ans', role: 'group', 'aria-label': (label || 'My answer') + ': ' + text}, [el('span', {'class': 'btns'}, [yes, no, un]), slide, out, clear, said]);
   }
 
   function fact(word, v) { return el('span', {'class': 'f'}, [el('span', {'class': 'w', text: word + ' '}), el('span', {'class': 'n', text: v})]); }
@@ -412,7 +412,7 @@
     if (r.strength) line.push(fact('Strength', two(r.strength)));
     line.push(el('span', {'class': 'r'}, [el('span', {'class': 'f'}, [el('span', {'class': 'w', text: 'My total score '}), adds])]));
     var kids = [el('div', {'class': 'cl'}, [el('span', {'class': 'tk', text: WHAT[r.what]}), ' ', link(r.claim, text)]), el('div', {'class': 'fx'}, line)];
-    if (n && n.votes && n.votes[0] + n.votes[1]) kids.push(el('div', {'class': 'src', text: 'Other readers\u2019 votes: ' + n.votes[0] + ' agree, ' + n.votes[1] + ' disagree. A vote is an opinion and is counted nowhere here.'}));
+    if (n && n.votes && n.votes[0] + n.votes[1]) kids.push(el('div', {'class': 'src', text: 'Other readers\u2019 votes: ' + 'feels true ' + n.votes[0] + ', feels false ' + n.votes[1] + '. A vote says what feels true and is counted nowhere here.'}));
     kids.push(controls(r.claim, text, r.truth));
     if (n && n.rows.length && depth < 12) {
       var inner = el('div', {'class': 'nest'}), d = el('details', {}, [el('summary', {text: 'What is argued beneath it'}), inner]), built = false;
@@ -458,7 +458,7 @@
     if (o.size) kids.push(el('div', {'class': 'src', text: 'Estimate: ' + o.size}));
     kids.push(el('div', {'class': 'fx'}, [fact('Truth', two(o.truth)), fact('Validity', two(o.validity)), el('span', {'class': 'f'}, [el('span', {'class': 'w', text: 'My priority '}), pr]),
       el('span', {'class': 'r'}, [el('span', {'class': 'f'}, [el('span', {'class': 'w', text: 'My total score '}), adds])])]));
-    kids.push(el('div', {'class': 'mine'}, [el('label', {}, ['Counts toward ', pick])]), controls(o.claim, o.text, o.truth, 'How likely I think it is'));
+    kids.push(el('div', {'class': 'ans'}, [el('label', {}, ['Counts toward ', pick])]), controls(o.claim, o.text, o.truth, 'How likely I think it is'));
     return el('div', {'class': 'item'}, kids);
   }
 
@@ -479,7 +479,7 @@
         ctl = [s, w];
       }
       valueLive.push(function (now) { pr.textContent = 'My priority ' + two(now.priorities[v]); });
-      return el('div', {'class': 'val'}, [el('strong', {text: (rank ? (i + 1) + '. ' : '') + names[v]}), el('span', {'class': 'mine'}, ctl), pr, meanings[v] ? meanings[v].cloneNode(true) : null]);
+      return el('div', {'class': 'val'}, [el('strong', {text: (rank ? (i + 1) + '. ' : '') + names[v]}), el('span', {'class': 'ans'}, ctl), pr, meanings[v] ? meanings[v].cloneNode(true) : null]);
     });
     valueLive = valueLive.slice(-order.length);
     fill(box, out);

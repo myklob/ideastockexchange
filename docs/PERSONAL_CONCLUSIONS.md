@@ -163,7 +163,8 @@ values. The effects are measured one at a time and need not add up to the whole 
   also checks that no scoring module imports this one.
 - **Values stay out of facts.** A priority multiplies costs and benefits only. A test changes every priority and
   checks that reasons and evidence do not move.
-- **Popularity is not evidence.** A test gives every claim ninety thousand votes and checks that nothing moves.
+- **Popularity is not evidence.** A test gives every claim ninety thousand votes and checks that nothing moves. A thumb a reader
+  clicked, and the 1 to 10 a claim's page asks for, are kept apart from the answers here and read by nothing on this page.
 - **Nothing existing moved.** Built before and after, every existing page's scores were compared and none differed.
 
 ## 6. Limits
