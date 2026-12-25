@@ -4,7 +4,8 @@ The owner, December 2026: "Can you create a public page of all the similar effor
 David's Sling", then six addresses of videos and one event, some of them his own earlier attempts ("These are all
 sort of cringe but need to be listed"), and: "Can you make sure you link to all of those?" A podcast episode on Spotify
 followed ("Also make sure you link to this page"), listed without the tracking part of its address, and one more
-video ("aLSO MAKE SURE you link to this video"). The file is the list; the
+video ("aLSO MAKE SURE you link to this video"), then six more addresses ("Make sure to add a link to similar efforts
+such as"), two of them people's own pages, and two more from introductions he pasted. The file is the list; the
 page shows every line of it under the part it belongs to, and every name is a link that leaves the site.
 """
 import csv, html, os, re, shutil, sys, tempfile, unittest
@@ -23,6 +24,14 @@ ASKED_FOR = (
     'https://www.linkedin.com/events/6976043663038541824/',
     'https://open.spotify.com/episode/1NnHpWEV0J3YSc5Dj56bOO',
     'https://www.youtube.com/watch?v=2kerHdPSZ88',
+    'https://reasontracker.com/',
+    'https://bentleydavis.com/',
+    'https://github.com/debate-map/app',
+    'https://ameliorate.app/',
+    'https://stjohns.academia.edu/StephenLlano',
+    'https://github.com/canonical-debate-lab/paper/blob/master/README.mediawiki',
+    'https://www.visionaryvocabularies.com/',
+    'https://lokitalk.com/',
 )
 
 
@@ -82,15 +91,24 @@ class ThePage(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.src); shutil.rmtree(cls.out)
 
+    def test_a_part_with_no_line_is_not_shown(self):
+        rows, read = RS.read_similar(), RS.read_similar
+        gone = RS.SIMILAR_PARTS[-1][0]; kept = [r for r in rows if r['part'] != gone]
+        self.assertLess(len(kept), len(rows), 'the part to leave out has no line, so nothing is tested')
+        RS.read_similar = lambda *a: kept
+        try: page = RS.render_similar(self.c, RS.SIMILAR_TITLE)
+        finally: RS.read_similar = read
+        shown = re.findall(r'<section\b[^>]*id="([a-z]+)"', page)
+        self.assertNotIn(gone, shown)
+        for part in {r['part'] for r in kept}: self.assertIn(part, shown)
+
     def test_every_line_is_on_the_page_under_its_part_as_a_link_that_leaves_the_site(self):
         rows = RS.read_similar()
         found = 0
         for part, head in RS.SIMILAR_PARTS:
             mine = [r for r in rows if r['part'] == part]
             m = re.search(rf'<section\b[^>]*id="{part}"[^>]*>(.*?)</section>', self.page, re.S)
-            if not mine:
-                self.assertIsNone(m, f'{head} is shown with nothing in it')
-                continue
+            if not mine: continue
             self.assertIsNotNone(m, head)
             self.assertIn(html.escape(head), m.group(1))
             links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*target="_blank"[^>]*>(.*?)</a>', m.group(1), re.S)
