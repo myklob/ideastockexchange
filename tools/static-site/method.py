@@ -29,10 +29,11 @@ def count_words(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else f'{n:,}'
 
 
-def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
-    """Return the whole page. `H` is a render_site.Html bound to this corpus; `foot` is the line every page ends with."""
+def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
+    """Return the whole page. `H` is a render_site.Html bound to this corpus; `script` is what every page loads
+    beside its styles, and `foot` the line every page ends with."""
     o = [f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Method</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="ise.css"></head><body><a class="skip" href="#method">Skip to the method</a><main id="method">''']
+<title>Method</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="ise.css">{script}</head><body><a class="skip" href="#method">Skip to the method</a><main id="method">''']
     o.append('<p class="crumb"><em><a href="index.html">Home</a></em></p>')
     o.append('<p class="kind">Idea Stock Exchange</p><h1>Method</h1>')
     o.append('<p class="meta">How every number on this site is computed. The page is generated from the same modules the pages run, so it '
@@ -50,6 +51,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
         d, r = SR.debate(kid), SR.rule_for(kid)
         name = f'<a href="{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
         o.append(f'<tr><td class="t">{name}</td><td class="u">{esc(d["asks"])}</td><td class="u"><a href="{r["href"]}">{esc(r["name"])}</a></td></tr>')
+    o.append('</tbody></table><table class="plain" id="score-rules"><thead><tr><th>Rule</th><th>What it counts</th></tr></thead><tbody>')
+    for r in SR.SCORE_RULES.values():
+        o.append(f'<tr><td class="t"><a href="{r["href"]}">{esc(r["name"])}</a></td><td class="u">{esc(r["says"])}<br>{esc(r["formula"])}.</td></tr>')
     o.append('</tbody></table>')
     o.append('<p class="blurb">A rule chooses only which number a page leads with. What a page passes up to the pages that list it as a '
              'reason is its truth score, whatever its Score, so a claim with nothing argued or sourced on its page still adds '
@@ -646,5 +650,5 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
         # content it describes has to say that, because everything above it is only checkable against one.
         o.append('<p class="consts">Built from an unidentified revision: this copy is not a git checkout, so '
                  'nothing here can be tied to a state of the content or reproduced from one.</p>')
-    o.append('</main>' + JS + '</body></html>')
+    o.append('</main></body></html>')
     return ''.join(o)

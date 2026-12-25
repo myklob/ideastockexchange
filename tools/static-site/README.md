@@ -4,7 +4,7 @@
 every table on every page). Nothing typed in it is a score. Everything else here is generated from those two tables.
 Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every script on 3.11 so that floor holds.
 
-    python3 render_site.py ISE_Data_Entry.xlsx site/   the website (index, one page per claim, ise.css, and data/)
+    python3 render_site.py ISE_Data_Entry.xlsx site/   the website (index, one page per claim, ise.css, page.js, and data/)
     python3 render_site.py content/ site/              the same site, built from the reviewable CSVs instead
     python3 sync_content.py [--check]                  rewrite content/*.csv from the workbook, or verify
     python3 export_db.py  ISE_Data_Entry.xlsx db/      schema.sql, data.sql, a loaded ise.sqlite, JSON and XML
@@ -244,7 +244,7 @@ discount and is meant to be.
                          widths it is shown at against the page's own, ads.txt, and that no scorer reads any of it
     test_outline_*.py    the outline's names, reader, printer and filer, and the round trip: every page printed and read
                          back adds nothing
-    make_artifact.py     variant of the built site with the stylesheet inlined (for hosted previews)
+    make_artifact.py     variant of the built site with the stylesheet and scripts inlined (for hosted previews)
     requirements.txt     openpyxl
 
 ## Where each thing belongs
@@ -542,11 +542,12 @@ A page carries no form until someone wants one: what shows under a table is a li
 the forms are written once, to `data/forms.html` (`forms_fragment()`). `contribute.js` fetches that file when the
 page has loaded and is idle, and builds a link's form from it the first time the link is used, as a popover over the
 page, or in place under the link in a browser that does not know popovers. A form under every table had been half of
-all the HTML on the site. The link names the table and the side (`data-add`, `data-side`), its address the page, its
-words the form's heading, and `data-o` any wording that differs on that page. It keeps the id the form had
+all the HTML on the site. The link is a button of one of two small forms at the foot of the page (`github_forms()`:
+`gh` for the agree side and `gd` for the disagree side), which hold GitHub's address, the page and the side once; the
+button is the table (`name="section"`), its words the form's heading, and `data-o` any wording that differs on that page. It keeps the id the form had
 (`add-argument-agree`), so a link to that id (the gaps table, the invitation, the comment intake leaves on a vote)
-still lands, and `contribute.js` opens the form. The link's own address is GitHub's issue form with the page, section
-and side filled in, which is where it goes with scripts off or before the forms have arrived. Three forms stay whole
+still lands, and `contribute.js` opens the form. With scripts off, or before the forms have arrived, the button sends
+its small form, which is GitHub's issue form with the page, section and side filled in. Three forms stay whole
 on the page, each a popover behind a button that opens it with no script: the one that proposes a belief, and the two
 on `media.html` that pick their page from a list; a browser that does not know popovers shows those in place, because
 the styles that hide a closed one sit behind an `@supports` check.
@@ -573,6 +574,17 @@ table as `proposal`, as they carry `vote`. The table sits beside `votes.csv` and
 purpose: a column of either that named a person is a column a scorer could read, and
 `test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does not
 check it, and a Reason Outline printout does not print it.
+
+**What every page shares is written once** (the owner, December 2026: "Make pages lighter"; the site had reached 770 of
+the 1,000 MB GitHub Pages publishes). `page.js`, which every page loads beside `ise.css`, holds the column labels a phone
+shows, every hover text that reads the same on every row (`render_site.tips()`; a page names one with a short code,
+`data-t`, through `tip_attr()`) and the working of each line of the Scoring Engine (`reading.ENGINE_LINES`, printed in
+the guide too). A thumb, a share, a bet, a war, a market or a question's link on a page holds the form it opens and the
+fields intake reads; `contribute.js` adds the issue's title and the new tab as the link is used (`finish()`), from the
+heading and the row it stands in, so the claim is not written again inside each address. A list page's links keep their
+title in the address, because there is one of each. The names in a page's structured data are explained by address
+(`LD_CONTEXT`). All of it works with scripts off except the hover texts and the titles. A publish stops at 900 MB
+(`SIZE_LIMIT`), and the answer is always to write a repeated part once, never to remove an entry.
 
 Under its Contribute heading, at the foot, a page says once what a form does and the free account it needs, and links
 `reading.html#take-part` for what happens next, the git path and the ways in without an account. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as

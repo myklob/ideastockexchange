@@ -12,9 +12,24 @@ why, with every existing score left as it is, and asked that the pull request wa
   files, `personal.js` does the arithmetic and draws `mine.html`, `test_personal.py` runs that script under node.
 - Four linkage pages run from the belief about the cause of warming to four conclusions, as the worked example.
 - No score moved on any of the 15,389 pages `master` held when it was merged.
-- Learned: a linkage page takes its key and direction from `intake.factor_page` (x the listed claim, y the page listing it);
-  the full suite takes about 23 minutes here, nearly all of it one test in `test_similarity.py`.
+- No score moved on any of the 15,389 pages `master` held when it was merged.
+  several sessions merge on one evening, so merge `master` in and run the whole suite again right before merging.
 - On the task list: arguing more connections between beliefs, and arguing what each value means.
+
+## 2026-12-25: every page is lighter (branch `claude/awesome-feynman-krt9a9`)
+
+The owner, told the site was near the size its host allows, answered "Make pages lighter".
+
+- The site went from 770 MB to 527 MB and a claim or belief page from 39 KB to 23 KB. A script compared all 15,303 pages
+  before and after: no claim, figure, id or internal link was lost and no number moved. `CLAUDE.md`, "What every page shares
+  is written once", has the rules.
+- What took the room: the addresses in the Add and vote links (each held the page's key and the claim in words, several
+  times over), the How column of the Scoring Engine, and the hover text repeated on every row.
+- What works only with scripts on: hover text and the title of a new GitHub issue. Intake reads the fields and not the
+  title.
+- Counting everything written for a page (its data file and its printout too), the site now reaches the limit near 29,000
+  pages, not 20,000. The next largest parts of a bare claim page are
+  its structured data and What the numbers are made of.
 
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
 

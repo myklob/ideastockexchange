@@ -195,7 +195,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       built site, vote links on the heading line; a vote never moves a score)
 >   14c. Structural Checks (built site; Finding / How serious / What it means;
 >       faults the shape of the argument shows, none of which moves a score)
->   14d. Scoring Engine and Cite This Page (built site; Quantity / Value / How,
+>   14d. Scoring Engine and Cite This Page (built site; Quantity / Value, with
+>       how each is worked out on the guide page and not on every page, then
 >       a list of what an author typed, then a citation naming the revision)
 >   15. Contribute / footer
 >   16. Related Topics (the category cluster; current page as plain text; the
@@ -613,7 +614,8 @@ Fallacy detection by pattern-matching the prose is not done: a score moved by a 
 
 > **Builder notes**
 >
-> SCORING ENGINE and CITE THIS PAGE: built site. Every value computed at build time,
+> SCORING ENGINE and CITE THIS PAGE: built site. Every value computed at build time. The
+>     built page shows Quantity and Value and keeps the How column once, on its guide page;
 >     followed by the list of what an author typed and a citation naming the revision.
 
 ## Scoring Engine
