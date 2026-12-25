@@ -166,6 +166,9 @@ discount and is meant to be.
                          publisher id and slot, or sponsors' lines), added to each finished page by the build and
                          shown in the margin only on a screen wide enough for the page and the advertisement both;
                          the file ships empty, so nothing runs, and nothing that scores reads it
+    personal.py          the file each belief's own-conclusions page is worked out from, written from scores already
+                         worked out; personal.js does the arithmetic in the reader's browser, and no answer comes
+                         back (docs/PERSONAL_CONCLUSIONS.md)
     wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
                          side's Player strength, which follows how far the Score has moved since; the table is
                          content/wars.csv, and nothing that scores reads it
