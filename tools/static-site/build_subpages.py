@@ -21,7 +21,7 @@ X, Y = STRIP('$D$4'), STRIP('$D$5')
 QX, QY = f'CHAR(34)&{X}&CHAR(34)', f'CHAR(34)&{Y}&CHAR(34)'   # the claim in quotes, trailing period dropped
 NL = 'CHAR(10)'
 GUARD = '=IF(OR($D$4="",$D$5=""),"(type the tab numbers of the two pages this page connects in A4 and A5; the question writes itself)",'
-TYPES_MEDIA = 'Book,Study,Article,Report,Film,Podcast,Video,Other'
+TYPES_MEDIA = 'Book,Study,Article,Report,Film,Song,Poem,Scripture,Image,Website,Podcast,Video,Other'
 VALUES = 'Fairness,Accountability,Rule of law,Liberty,Security,Opportunity,Free enterprise,Community,Stability,Privacy,Health,Sustainability,Status'
 
 # What an equivalence score says to do with the two pages, highest band first. These are the owner's bands from the

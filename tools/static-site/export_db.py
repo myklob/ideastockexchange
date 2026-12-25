@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS page (
   parent_id    INTEGER REFERENCES page(id),   -- "Used on": the page this one is a row of (first use; the edge table has every use)
   x_id         INTEGER REFERENCES page(id),   -- linkage / importance / uniqueness / equivalence / driver: the row (X)
   y_id         INTEGER REFERENCES page(id),   -- the conclusion, belief, interest or other reason (Y or Z)
-  type         VARCHAR(12),           -- linkage: Argument | Evidence | Prediction | Interest | Media;  media: Book | Study | Article | Report | Film | Podcast | Video | Other
+  type         VARCHAR(12),           -- linkage: Argument | Evidence | Prediction | Interest | Media;  media: Book | Study | Article | Report | Film | Song | Poem | Scripture | Image | Website | Podcast | Video | Other
   direction    VARCHAR(12),           -- linkage: Supports | Weakens;  driver: Support | Opposition
   rowkind      VARCHAR(40),           -- importance: reason to agree | reason to disagree | supporting finding | weakening finding | prediction if the belief is true | prediction if the belief is false | work
   value        VARCHAR(40),           -- interest: the value it appeals to (Opportunity, Security, ...)

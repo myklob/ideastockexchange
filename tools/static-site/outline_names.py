@@ -169,7 +169,7 @@ MAIN_WORDS = {'definition': (('extra', 'term'), ('extra', 'definition')), 'value
 # where a line's own words go when its row has no page; a stack cell has no words of its own
 WORDS_CELL = {'definition': ('extra', 'definition'), 'value': ('extra', 'value'), 'dispute': ('extra', 'what'),
               'topic_values': ('extra', 'advertised'), 'stack': None}
-WORK_TYPES = ('Book', 'Study', 'Article', 'Report', 'Film', 'Podcast', 'Video')
+WORK_TYPES = ('Book', 'Study', 'Article', 'Report', 'Film', 'Song', 'Poem', 'Scripture', 'Image', 'Website', 'Podcast', 'Video')
 FRONTMATTER = ('reasons', 'mode', 'from', 'printed', 'depth', 'cells')
 MODES = ('loose', 'strict')
 CELLS = ('words', 'all')
@@ -419,6 +419,7 @@ def _field_list():
     f('Term', 'extra', 'term', ('definition',))
     f('Dispute kind', 'edge', 'text', ('dispute',))
     f('Would move it', 'extra', 'move', ('dispute',))
+    f('Earliest found', 'extra', 'earliest', ('person',))
     f('Method', 'extra', 'method', ('criterion',))
     for n, col in (('Validity', 'validity'), ('Reliability', 'reliability'), ('Linkage rating', 'linkage'), ('Importance rating', 'importance')):
         f(n, 'extra', col, ('criterion', 'criteria'))
