@@ -495,10 +495,62 @@
    "address": "https://www.kialo.com/trump-didn-t-get-mexico-to-pay-for-35932.2429"
   }
  ],
+ "others": [
+  {
+   "id": "35932.2270",
+   "parent": "35932.2523",
+   "side": "pro",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.2270",
+   "mark": "f4cefc827406de17"
+  },
+  {
+   "id": "35932.736",
+   "parent": "35932.2270",
+   "side": "pro",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.736",
+   "mark": "046920b3ae193aa3"
+  },
+  {
+   "id": "35932.2473",
+   "parent": "35932.2537",
+   "side": "pro",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.2473",
+   "mark": "745b5cac3eb36ffd"
+  },
+  {
+   "id": "35932.2119",
+   "parent": "35932.2406",
+   "side": "pro",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.2119",
+   "mark": "0facc988bc255a1c"
+  },
+  {
+   "id": "35932.1964",
+   "parent": "35932.3",
+   "side": "con",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.1964",
+   "mark": "4e647db970654df0"
+  },
+  {
+   "id": "35932.2383",
+   "parent": "35932.3",
+   "side": "con",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.2383",
+   "mark": "74fa8c3c68d941dd"
+  },
+  {
+   "id": "35932.1771",
+   "parent": "35932.3",
+   "side": "con",
+   "address": "https://www.kialo.com/trump-s-maga-movement-has-hurt-our-position-35932.1771",
+   "mark": "ae7a8ffa206e43b0"
+  }
+ ],
  "left_out": {
   "archived": 224,
   "suggestions": 0,
-  "others": 1004,
+  "others": 937,
+  "under_other_thesis": 0,
   "under_others": 7
  },
  "fetched": "2026-12-23"

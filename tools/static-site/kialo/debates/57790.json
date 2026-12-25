@@ -251,10 +251,27 @@
    "address": "https://www.kialo.com/some-people-like-to-live-in-vegas-some-57790.39"
   }
  ],
+ "others": [
+  {
+   "id": "57790.33",
+   "parent": "57790.41",
+   "side": "con",
+   "address": "https://www.kialo.com/can-we-take-in-more-immigrants-refugees-with-57790.33",
+   "mark": "2516fbbaa760ec93"
+  },
+  {
+   "id": "57790.35",
+   "parent": "57790.33",
+   "side": "pro",
+   "address": "https://www.kialo.com/can-we-take-in-more-immigrants-refugees-with-57790.35",
+   "mark": "7c59e8260d343c03"
+  }
+ ],
  "left_out": {
   "archived": 6,
   "suggestions": 0,
   "others": 6,
+  "under_other_thesis": 0,
   "under_others": 1
  },
  "fetched": "2026-12-23"

@@ -96,6 +96,32 @@ def sec_at(h, sec):
     return i
 
 
+def _letters(t): return re.sub(r'[^a-z0-9]+', '', htmlmod.unescape(t).lower())
+
+
+def filed_with(c, pattern):
+    """The sentences filed on the site that hold a match of the pattern, each with where the match starts and ends."""
+    out = []
+    for p in c.specs:
+        for t in {c.text(p) or '', c.standalone(p) or ''}:
+            out += [(t[:m.start()], t[m.end():]) for m in re.finditer(pattern, t, re.I)]
+    return out
+
+
+def in_filed_words(t, start, end, filed):
+    """Whether what stands at t[start:end] is there because a filed sentence is shown at that place. A contributor may
+    write any word they like; the checks below are of the words the site says for itself. The words before the match
+    must be the sentence's own, back to its start or for thirty letters, and the words after it too, unless the page
+    cut the sentence short."""
+    before, after = _letters(t[max(0, start - 200):start]), htmlmod.unescape(t[end:end + 200])
+    cut = '\u2026' in after[:120]
+    got = _letters(after.split('\u2026')[0] if cut else after)[:12]
+    for b, a in filed:
+        b, a = _letters(b)[-30:], _letters(a)[:12]
+        if (b or a) and before.endswith(b) and (got.startswith(a) or (cut and a.startswith(got))): return True
+    return False
+
+
 class TestTheRenderedSite(unittest.TestCase):
 
     @classmethod
@@ -177,11 +203,12 @@ class TestTheRenderedSite(unittest.TestCase):
             (r'Truth x Link x Imp x Uniq', 'the unsigned row formula'),
             (r'# of reasons|number of reasons to agree', 'counts were removed from the top of a page'),
         ]
+        filed = {pat: filed_with(self.c, pat) for pat, _ in gone}
         for key, h in self.html.items():
             for pat, why in gone:
-                m = re.search(pat, h)
                 name = key if isinstance(key, str) else self.c.key[key]
-                self.assertIsNone(m, f'{name} still says "{m.group(0) if m else ""}": {why}')
+                for m in re.finditer(pat, h):
+                    self.assertTrue(in_filed_words(h, m.start(), m.end(), filed[pat]), f'{name} still says "{m.group(0)}": {why}')
 
     def test_no_placeholder_leaks_into_the_prose(self):
         for key, h in self.html.items():
@@ -1142,10 +1169,14 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         shown = RS.MARKET.shown
         for p in bs + rs:
             self.assertGreater(shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
-            self.assertGreaterEqual(shown(self.c.truth(p)), 0.5)
+            self.assertGreater(shown(self.c.truth(p)), 0.5, f'{self.c.standalone(p)!r} is called strong with nothing cited beneath it')
+        bare = cited = 0
         for p in self.c.specs:
-            if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0 and f2(self.c.truth(p)) == '0.50':
-                self.assertTrue(RS.ahead(self.c, p), f'{self.c.standalone(p)!r} shows a Score above zero and a truth score of 0.50 and is held to be behind')
+            if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0:
+                t = float(f2(self.c.truth(p)))
+                self.assertEqual(RS.ahead(self.c, p), t > 0.5, f'{self.c.standalone(p)!r} shows a Score above zero and a truth score of {t:.2f}')
+                bare += t == 0.5; cited += t > 0.5
+        self.assertTrue(bare and cited, 'no claim sits on one side of the bar, so it is untested')
         # the top quarter by Score, and the bar is that Score and not a count: a reason tied with the last one in is in
         ahead = sorted((shown(RS.score_value(self.c, p)) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)), reverse=True)
         bar = ahead[min(len(ahead), max(3, len(ahead) // 4)) - 1]
@@ -1256,16 +1287,16 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             self.assertEqual(victim in now, stays, f'a belief argued to a belief score of {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
         self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
 
-    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_below_half(self):
-        """Strong is both numbers a page shows: a Score above zero and a truth score of 0.50 or more. No page that
-        reaches either list today has a truth score under 0.50, so with the truth half of the bar taken out every test
-        that only read the lists still passed. One listed belief and one listed reason are held under it here."""
+    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
+        """Strong is both numbers a page shows: a Score above zero and a truth score above 0.50, the number a claim
+        reads while nothing cited stands beneath it. A test that only read the lists could pass with the truth half of
+        the bar taken out, so one listed belief and one listed reason are held at it here."""
         import render_site as RS
         c = self.c
         bs, rs = RS.short_beliefs(c), RS.short_reasons(c)
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         held, real = {bs[0], rs[0]}, c.truth
-        for value, stays in ((0.494, False), (0.496, True)):
+        for value, stays in ((0.494, False), (0.5, False), (0.504, False), (0.506, True)):
             c.truth = lambda pid, value=value: value if pid in held else real(pid)
             try: nb, nr = RS.short_beliefs(c), RS.short_reasons(c)
             finally: del c.truth
@@ -2465,6 +2496,25 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
                 self.assertIn(f'href="{self.corpus.topic_href(parent)}"', crumb, f'topic {k}: the parent topic is not linked')
 
 
+class TestAContributorsWordsAreTheirOwn(unittest.TestCase):
+    def test_only_a_filed_sentence_shown_whole_or_cut_short_may_hold_such_a_word(self):
+        """The checks of the words the site says for itself pass over a contributor's sentence and nothing around
+        it, so the site saying the same word beside that sentence is still caught."""
+        class C:
+            specs = {1: {}}
+            def text(self, p): return 'A semantic web of parks would help cities.'
+            standalone = text
+        filed = filed_with(C(), 'semantic')
+        def held(t):
+            m = [m for m in re.finditer('semantic', t)][-1]
+            return in_filed_words(t, m.start(), m.end(), filed)
+        self.assertTrue(held('home a semantic web of parks would help cities. +0.25'))
+        self.assertTrue(held('home a semantic web of\u2026 claim'))
+        for said in ('the semantic score', 'a semantic web of parks would help cities. semantic distance', 'a semantic score of parks',
+                     'a semantic readout'):
+            self.assertFalse(held(said), said)
+
+
 class TestThePagesSpeakPlainly(unittest.TestCase):
     """The site is for people deciding things, not for the people who built the engine. A heading like
     "What the corpus rests on" tells a reader the page was not written for them. The method page is the
@@ -2478,7 +2528,7 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         cls.parent = TestTheRenderedSite
         if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
         cls.corpus = cls.parent.c
-        cls.pages = dict(cls.parent.html)
+        cls.pages, cls.keys = dict(cls.parent.html), set(cls.corpus.key.values())
         del cls.pages['method.html']
         for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors', 'reading'):
@@ -2494,20 +2544,27 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
 
     @staticmethod
     def _visible(h):
-        h = re.sub(r'<script>.*?</script>', ' ', h, flags=re.S)
+        h = re.sub(r'<script\b[^>]*>.*?</script>', ' ', h, flags=re.S)
         h = re.sub(r'(title|aria-label)="[^"]*"', ' ', h)
         return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
+
+    def _in_a_key(self, t, start, end):
+        """A page's key is made from its claim's words, and its address and its line under How to cite show it."""
+        while start and re.match('[a-z0-9-]', t[start - 1]): start -= 1
+        return re.match('[a-z0-9-]*', t[start:]).group().strip('-') in self.keys
 
     def test_no_page_but_the_method_page_uses_engine_words(self):
         bad = []
         # A work's title is its author's words, not the site's, and keeps its name wherever it is cited, even
         # cut short in a list. Each exemption is a phrase from a real title, so a new one is a deliberate act.
         exempt = ('a semantic, syntactic',)
+        filed = {w: filed_with(self.corpus, w) for w in self.BANNED}
         for key, h in self.pages.items():
             t = self._visible(h).lower()
             for phrase in exempt: t = t.replace(phrase, ' ')
             for w in self.BANNED:
-                i = t.find(w)
+                i = next((m.start() for m in re.finditer(w, t) if not in_filed_words(t, m.start(), m.end(), filed[w])
+                          and not self._in_a_key(t, m.start(), m.end())), -1)
                 if i >= 0:
                     name = key if isinstance(key, str) else self.corpus.key[key]
                     bad.append(f'{name}: {w!r} in "{t[max(0, i - 40):i + 40]}"')
@@ -4231,6 +4288,33 @@ class TestEveryContributorHasAPage(unittest.TestCase):
         self.assertRegex(people, r'href="u/u4\.html">[^<]*</a></td><td class="u">[^<]*</td>(?:<td>[\d,]+</td>)+<td>0</td><td>1</td></tr>')
         self.assertRegex(people, r'href="u/u2\.html">[^<]*</a></td><td class="u">[^<]*</td>(?:<td>[\d,]+</td>)+<td>1</td><td>1</td></tr>')
 
+    def test_a_list_too_long_for_a_persons_page_is_cut_like_any_other_list(self):
+        """Bringing one person's debates in made their page 1,108 lines. A long list shows its newest there and links
+        a list of its own, a hundred to a file, where every line of it is found once."""
+        import render_site as RS
+        c, out = self.site.c, self.site.dir
+        cut = whole = 0
+        for login in c.people:
+            page = self.read(out, f'u/{RS.user_slug(login)}.html')
+            for l in RS.user_lists(c, login):
+                first = os.path.join(out, 'u', l['stem'] + '.html')
+                if len(l['rows']) <= RS.LIST_PER // 3:
+                    whole += bool(l['rows'])
+                    self.assertFalse(os.path.exists(first), f'{first} repeats a list the page already shows whole')
+                    continue
+                cut += 1
+                self.assertIn(f'href="{l["stem"]}.html"', page, f'{login}: no way from the page to the rest of "{l["head"]}"')
+                rows, name, seen = 0, l['stem'] + '.html', set()
+                while name:
+                    self.assertNotIn(name, seen); seen.add(name)
+                    h = self.read(out, 'u/' + name)
+                    n = sum(b.count('<tr') for b in re.findall(r'<tbody>(.*?)</tbody>', h, re.S))
+                    self.assertLessEqual(n, RS.LIST_PER); rows += n
+                    self.assertIn(f'<h1>{RS.esc(l["full"])}', h)
+                    nxt = re.search(r'<a rel="next" href="([^"]+)"', h); name = nxt and nxt.group(1)
+                self.assertEqual(rows, len(l['rows']), f'{login}: "{l["full"]}" lost or repeated lines')
+        self.assertGreater(cut, 0, 'nobody has a list long enough to be cut, so nothing here is tested')
+
     def test_added_by_links_to_the_contributors_page_on_this_site(self):
         h = self.read(self.v.out_v, 'p/' + self.v.cv.href(self.v.cv.tabs['a']))
         self.assertIn('added by <a href="../u/ann.html">@ann</a>', h)
@@ -5475,7 +5559,8 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
             self.assertRegex(line, r'^ ?Logical validity [\d.]+ ?, the argument-based score · verification [\d.]+ ?, the test-based score',
                              f'{self.c.key[pid]}: the readout words the two parts some other way')
             self.assertNotIn('alone', line, f'{self.c.key[pid]}: the readout defines a part as the score on half the page alone')
-        self.assertGreater(seen, len(self.claims) // 2, 'hardly any page gave the two parts, so the wording was barely checked')
+        # a page with nothing filed on it has no two parts to give, so this is a floor and not a share of every page
+        self.assertGreater(seen, 2000, 'hardly any page gave the two parts, so the wording was barely checked')
 
 
 class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):

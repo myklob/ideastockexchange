@@ -3,7 +3,7 @@
 The workbook is where content is typed and the CSVs are where it is reviewed. They are the same two tables, and
 the only thing keeping them the same is this file plus the CI step that runs sync_content.py --check.
 """
-import os, sys, tempfile, unittest
+import os, shutil, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ise_tables as IT
 
@@ -89,6 +89,21 @@ class TestTheReadSurvivesWhatSomebodyTyped(unittest.TestCase):
         the whole read."""
         for t in ('inf', '-inf', 'nan', '1e400', 'Infinity'):
             self.assertEqual(IT._csvnum(t), t, f'{t!r} was not left alone')
+
+    def test_a_table_left_half_merged_is_refused(self):
+        """The marks git writes between two versions read as rows, and the workbook was once rebuilt from such a file
+        without a word. The refusal names the file and the line, for the tables read either way."""
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        topics = [dict(key='t', name='Cities', parent='', definition='', scope='', axis='')]
+        IT.write_csv([{'key': 'a', 'kind': 'belief', 'text': 'Ours.'}, {'key': 'b', 'kind': 'claim', 'text': 'Theirs.'}], [], d, topics=topics)
+        for name, read in (('pages', lambda: IT.read_csv(d)), ('topics', lambda: IT.read_topics(d))):
+            path = os.path.join(d, name + '.csv')
+            with open(path, encoding='utf-8') as fh: whole = fh.read()
+            read()
+            head, rest = whole.split('\n', 1)
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(f'{head}\n<<<<<<< HEAD\n{rest}=======\n{rest}>>>>>>> origin/master\n')
+            with self.assertRaisesRegex(ValueError, name + r'\.csv, line 2: a merge was left half done'): read()
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(whole)
 
     def test_ordinary_numbers_still_come_back_as_numbers(self):
         for t, want in (('7', 7), ('  7  ', 7), ('3.0', 3), ('2.5', 2.5), ('-4', -4), ('', None)):
