@@ -196,10 +196,34 @@
    "address": "https://www.kialo.com/there-is-nothing-to-say-after-saying-better-35929.57"
   }
  ],
+ "others": [
+  {
+   "id": "35929.30",
+   "parent": "35929.16",
+   "side": "con",
+   "address": "https://www.kialo.com/can-we-find-convincing-arguments-for-republicans-that-35929.30",
+   "mark": "113003997d2982af"
+  },
+  {
+   "id": "35929.24",
+   "parent": "35929.3",
+   "side": "con",
+   "address": "https://www.kialo.com/can-we-find-convincing-arguments-for-republicans-that-35929.24",
+   "mark": "bc1c1f13c87a0f83"
+  },
+  {
+   "id": "35929.39",
+   "parent": "35929.36",
+   "side": "con",
+   "address": "https://www.kialo.com/can-we-find-convincing-arguments-for-republicans-that-35929.39",
+   "mark": "ac1b320c8b04ab81"
+  }
+ ],
  "left_out": {
   "archived": 3,
   "suggestions": 0,
   "others": 11,
+  "under_other_thesis": 0,
   "under_others": 6
  },
  "fetched": "2026-12-23"

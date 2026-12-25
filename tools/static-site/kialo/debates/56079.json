@@ -423,10 +423,111 @@
    "address": "https://www.kialo.com/bitcoin-s-energy-consumption-will-cause-its-own-56079.7090"
   }
  ],
+ "others": [
+  {
+   "id": "56079.83",
+   "parent": "56079.16",
+   "side": "pro",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.83",
+   "mark": "684ee0db83a83e01"
+  },
+  {
+   "id": "56079.80",
+   "parent": "56079.83",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.80",
+   "mark": "8cbe955a0a7df376"
+  },
+  {
+   "id": "56079.100",
+   "parent": "56079.16",
+   "side": "pro",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.100",
+   "mark": "370f354d1dfe79a4"
+  },
+  {
+   "id": "56079.132",
+   "parent": "56079.13",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.132",
+   "mark": "a14b7ca9ff035320"
+  },
+  {
+   "id": "56079.142",
+   "parent": "56079.172",
+   "side": "pro",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.142",
+   "mark": "4f72e98b87a16beb"
+  },
+  {
+   "id": "56079.148",
+   "parent": "56079.142",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.148",
+   "mark": "b15581be53e4b635"
+  },
+  {
+   "id": "56079.24",
+   "parent": "56079.3",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.24",
+   "mark": "ecdd871b22c73f29"
+  },
+  {
+   "id": "56079.26",
+   "parent": "56079.24",
+   "side": "pro",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.26",
+   "mark": "53b5f86b344d00db"
+  },
+  {
+   "id": "56079.209",
+   "parent": "56079.3",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.209",
+   "mark": "a670c00c615e1328"
+  },
+  {
+   "id": "56079.211",
+   "parent": "56079.3",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.211",
+   "mark": "fb5b526b1e32f2bb"
+  },
+  {
+   "id": "56079.219",
+   "parent": "56079.211",
+   "side": "pro",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.219",
+   "mark": "fa5efb719169add9"
+  },
+  {
+   "id": "56079.241",
+   "parent": "56079.211",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.241",
+   "mark": "c4e37e374d8c9db9"
+  },
+  {
+   "id": "56079.243",
+   "parent": "56079.3",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.243",
+   "mark": "df62ed0fc6dccd55"
+  },
+  {
+   "id": "56079.7112",
+   "parent": "56079.243",
+   "side": "con",
+   "address": "https://www.kialo.com/does-the-forward-party-have-the-best-platform-56079.7112",
+   "mark": "f2b71eede20b1b60"
+  }
+ ],
  "left_out": {
   "archived": 1485,
   "suggestions": 0,
-  "others": 296,
+  "others": 263,
+  "under_other_thesis": 0,
   "under_others": 29
  },
  "fetched": "2026-12-23"

@@ -215,10 +215,20 @@
    "address": "https://www.kialo.com/broadcast-news-will-make-more-money-by-appealing-33463.50"
   }
  ],
+ "others": [
+  {
+   "id": "33463.21",
+   "parent": "33463.3",
+   "side": "con",
+   "address": "https://www.kialo.com/is-broadcast-news-harmful-to-the-political-process-33463.21",
+   "mark": "2dbe9b0cd0bdb429"
+  }
+ ],
  "left_out": {
   "archived": 1,
   "suggestions": 0,
   "others": 2,
+  "under_other_thesis": 0,
   "under_others": 13
  },
  "fetched": "2026-12-23"

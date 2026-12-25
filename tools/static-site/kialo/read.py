@@ -14,9 +14,15 @@ Two sources are read:
         what Kialo's own page loads for a public debate: the debate's details, its claims and where each sits, and
         who took part. `account` is a Kialo account id; only that account's claims are kept, and only those whose
         every claim above them, up to the thesis, is that account's too, because a reply cannot be shown without the
-        claim it answers and that claim is somebody else's writing. The rest of the account's claims are listed
-        under 'under_others' with their words and the id of the claim they answer, and nothing of anybody else's
-        is kept.
+        claim it answers and that claim is somebody else's writing. A claim Kialo shows in two places is kept
+        wherever one of them has only the account's claims above it. The rest of the account's claims are listed
+        under 'under_others' with their words and the id of the claim they answer, and every claim of somebody
+        else's that stands between one of those and a kept claim is listed under 'others' by where it sits: its
+        id, the claim it answers, its side, its address and a mark of its words (mark()). Nothing anybody else
+        wrote is kept, so a reply is brought in under a restatement of the claim it answers, written afterwards
+        (restate.js) and kept in restated.json. That holds for a debate's title too: a debate somebody else
+        started is kept with no title, and every address in it is made from ids alone. A claim of the account's
+        under a thesis somebody else wrote is not brought in, and is counted under left_out.
 
     from_export(text)
         the text file Kialo's Export button writes ("1. thesis", "1.1. Pro: ...", "1.1.1. Con: ..."). Whoever exports
@@ -24,7 +30,8 @@ Two sources are read:
 
 Both give a debate as a dict:
 
-    id, title, address, created (YYYY-MM-DD or ''), tags, source ('graph' or 'export')
+    id, title ('' for a debate somebody else started), address, created (YYYY-MM-DD or ''), tags,
+    source ('graph' or 'export')
     claims      [{id, text, addresses, parent, side, created, address}] in the order Kialo shows them, each parent
                 before its children. side is 'thesis', 'pro' or 'con'; parent is None for a thesis. text has Kialo's
                 markup taken out; addresses are the web addresses the claim linked, in order.
@@ -32,11 +39,14 @@ Both give a debate as a dict:
                 in `claims` once, and this says where else it is listed
     under_others, left_out   (from_graph only) the account's claims that answer somebody else's, and counts of
                 what was not kept and why
+    others      (from_graph only) [{id, parent, side, address, mark}] for each claim of somebody else's that one
+                of under_others hangs from, each parent before its children; parent is a kept claim, one of
+                under_others or another of these
 
     python3 kialo/read.py export FILE.txt            prints the debate as a Reason Outline, word for word
     python3 kialo/read.py graph RAW.json ACCOUNT     prints the debate as JSON
 """
-import datetime, json, re, sys
+import datetime, hashlib, json, re, sys
 
 SITE = 'https://www.kialo.com/'
 PRO, CON, THESIS = 'pro', 'con', 'thesis'
@@ -86,6 +96,12 @@ def address(ident, text=''):
     return f'{SITE}{slug(text)}-{ident}'
 
 
+def mark(words):
+    """What stands in for a claim's words where the words themselves may not be kept: the same for the same words,
+    different once they change, and nothing a reader can turn back into them."""
+    return hashlib.sha256(re.sub(r'\s+', ' ', str(words or '')).strip().encode('utf-8')).hexdigest()[:16]
+
+
 def _day(ms):
     if not ms: return ''
     return datetime.datetime.fromtimestamp(int(ms) / 1000, datetime.timezone.utc).strftime('%Y-%m-%d')
@@ -97,7 +113,7 @@ def from_graph(discussion, graph, participants=None, account=None):
     people = list((participants or {}).get('participants', [])) + list(discussion.get('discussionIdentityInfos', []))
     mine = {p['id'] for p in people if account and p.get('accountId') == account}
     claims = {c['id']: c for c in graph.get('claims', [])}
-    live, counts = [], {'archived': 0, 'suggestions': 0, 'others': 0}
+    live, counts = [], {'archived': 0, 'suggestions': 0, 'others': 0, 'under_other_thesis': 0}
     for l in graph.get('locations', []):
         if l.get('isSuggestion'): counts['suggestions'] += 1
         elif l.get('isNonSuggestionArchived') or l.get('isArchived'): counts['archived'] += 1
@@ -107,41 +123,81 @@ def from_graph(discussion, graph, participants=None, account=None):
 
     def by(cid): return account is None or claims.get(cid, {}).get('authorIdentityId') in mine
 
-    out, also, under, placed = [], [], [], set()
+    # the title of a debate somebody else started is that person's writing, so nothing is made from it
+    own_title = account is None or info.get('authorIdentityId') in mine
+    title = clean(info.get('title'))[0] if own_title else ''
 
-    def walk(parent, kept_parent, chain_ok):
+    def shown(parent):
         # Kialo lists the claims for a claim before the claims against it, each in the order it was added
         for l in sorted(kids.get(parent, []), key=lambda l: (-(l.get('relation') or 0), l.get('created') or 0)):
             cid = l['targetId']; c = claims.get(cid) or {}
             side = _SIDE.get(l.get('relation'))
-            if not c.get('text') or side is None:        # the empty root above the theses
-                walk(cid, None, True)
+            yield cid, c, (side if c.get('text') else None)     # no side: the empty root above the theses
+
+    out, also, under, placed, walked, met = [], [], [], set(), set(), set()
+    theirs = {}             # somebody else's claim, by id, where it was first met
+
+    def keep(parent, kept_parent):
+        """The account's claims with only its own claims above them. This goes first, so that a claim shown in two
+        places is kept where it can be, whichever place Kialo lists first."""
+        for cid, c, side in shown(parent):
+            if side is None:
+                keep(cid, None)
                 continue
-            if not by(cid):
-                counts['others'] += 1
-                walk(cid, None, False)
-                continue
-            words, links = clean(c['text'])
-            if not chain_ok:
-                if cid not in placed:
-                    placed.add(cid)
-                    under.append({'id': cid, 'text': words, 'addresses': links, 'answers': parent, 'side': side,
-                                  'created': _day(c.get('created')), 'address': address(cid, words)})
-                walk(cid, None, False)
-                continue
+            if not by(cid): continue
             if cid in placed:
                 also.append({'id': cid, 'parent': kept_parent, 'side': side})
                 continue
             placed.add(cid)
+            words, links = clean(c['text'])
             out.append({'id': cid, 'text': words, 'addresses': links, 'parent': kept_parent, 'side': side,
                         'created': _day(c.get('created')), 'address': address(cid, words)})
-            walk(cid, cid, True)
+            keep(cid, cid)
 
-    walk(None, None, True)
-    counts['under_others'] = len(under)
-    return {'id': did, 'title': clean(info.get('title'))[0], 'address': address(did, info.get('title')),
+    def rest(parent, chain_ok, lost):
+        """Everything else: other people's claims by where they sit, and the account's claims beneath them."""
+        for cid, c, side in shown(parent):
+            if side is None:
+                rest(cid, True, False)
+                continue
+            if not by(cid):
+                met.add(cid)
+                if side == THESIS or lost:      # a thesis somebody else wrote is not brought in, nor what is under it
+                    rest(cid, False, True)
+                    continue
+                # the address is made from a title the account wrote or from the id alone, never from words somebody else wrote
+                theirs.setdefault(cid, {'id': cid, 'parent': parent, 'side': side,
+                                        'address': address(cid, title), 'mark': mark(clean(c['text'])[0])})
+                rest(cid, False, False)
+                continue
+            if chain_ok:
+                if cid not in walked:           # a kept claim shown in a second place is walked once
+                    walked.add(cid)
+                    rest(cid, True, False)
+                continue
+            if cid in placed: continue          # kept above, or already listed where it was first met
+            placed.add(cid)
+            if lost:
+                counts['under_other_thesis'] += 1
+            else:
+                words, links = clean(c['text'])
+                under.append({'id': cid, 'text': words, 'addresses': links, 'answers': parent, 'side': side,
+                              'created': _day(c.get('created')), 'address': address(cid, words)})
+            rest(cid, False, lost)
+
+    keep(None, None)
+    rest(None, True, False)
+    counts['others'], counts['under_others'] = len(met), len(under)
+    needed = set()
+    for u in under:
+        at = u['answers']
+        while at in theirs and at not in needed:
+            needed.add(at)
+            at = theirs[at]['parent']
+    return {'id': did, 'title': title, 'address': address(did, title if own_title else 'debate'),
             'created': _day(info.get('created')), 'tags': list(info.get('tags') or []), 'source': 'graph',
-            'claims': out, 'also': also, 'under_others': under, 'left_out': counts}
+            'claims': out, 'also': also, 'under_others': under, 'others': [o for i, o in theirs.items() if i in needed],
+            'left_out': counts}
 
 
 # Kialo's text export: a numbered line for every claim, "1." the thesis (or, with several theses, the debate's

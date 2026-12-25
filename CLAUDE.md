@@ -545,7 +545,8 @@ arguments on the front of the page", and "The wording makes it sound like it is 
 many pages lean on a claim and left out whether the claim held up; its first entry had a Score of -0.25. So a claim whose
 Score is below zero is taken off every home page card (`argued_down()`, applied in `home_rows()`), whatever the card ranks
 by, and the two short cards are named for strength and held to it: a belief or reason is listed there only while its Score
-is above zero and its truth score is not below 0.50 (`ahead()`), and Short and strong reasons takes the top quarter of
+is above zero and its truth score is above 0.50 (`ahead()`; 0.50 is what a claim reads while nothing cited stands beneath it,
+and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short and strong reasons takes the top quarter of
 those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the
@@ -603,8 +604,25 @@ should list on its front page only arguments with more filed for them than again
 
 The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside
 every page, and **none is shown until `ads.csv` holds a line**; the file ships with its heading only. A line is an AdSense
-publisher id with an ad unit's slot number, or a sponsor's sentence and https address (several sponsors rotate by page,
-the same one on a page at every build). The build adds the advertisement to each finished page after `</main>`
+publisher id with an ad unit's slot number, a page Google's advertising may run on, or a sponsor's sentence and https
+address (several sponsors rotate by page, the same one on a page at every build).
+**Google's script and its unit go only on a page a `page` line names, and a page is named once a person has read it**
+(`ads.google_on`; the line holds the file, `p/<key>.html`, the day it was read and who read it). Until 2026-12-25 a filed
+publisher id would have put Google's script on every page, which Google's rules forbid three ways: no ads on
+"automatically generated content without manual review or curation" (most claims here were drafted with AI tools and the
+About page says so), no script that needs consent on the page that explains cookies, and no ads on pages of links. So
+a `page` line names the page of a belief, a claim or a group (`ads.PAGE`) and everything else is refused: `privacy.html`,
+the home page, every list, every topic. **Never file a `page` line for a page the
+owner has not said he read**, and never call a second reader's check, which is an AI's, a person's. Whoever reads a page
+also looks for a listed reason Google bars ads beside (a false claim about an election, a disease or the climate, a line
+that demeans a group), because Google states no exception for a page that lists both sides; the advertising belief and the
+pages beneath it stay off the list, because a reader's reason there could ask for clicks. A reading is of the page as it stood that day: a
+session that files drafted entries on a named page tells the owner, and takes the line out until he has read them. File no
+`page` line until the owner says Google's consent message for European visitors is published in his account. GitHub's terms
+neither approve nor forbid advertising like this on GitHub Pages ("We do not generally prohibit use of GitHub for
+advertising"; the primary focus of a Pages site "should not be advertising"), which has to be said to the owner as unsettled. Every page carries Google's owner
+tag, which loads nothing. Words that ask a reader to support the site through its ads are forbidden by Google
+("support us", "help keep this site running"): never write one. The build adds the advertisement to each finished page after `</main>`
 (`ADS.place`, the last step before the link check), so no page's own writer knows about it: at 1400 pixels and wider it
 sits in the margin to the right of the 1180-pixel column (160 wide, 300 from 1560), and on anything narrower it sits at
 the foot, because a two-sided table needs the whole column. **The label is plain words with no link in it:**
@@ -615,8 +633,8 @@ label shows only once Google marks the unit filled (`data-ad-status`), and a uni
 page; never hide the unit itself while it waits, because Google makes no ad request for a unit set to `display:none`. The way to `privacy.html` is a
 line at the foot of every page (`ads.foot`), added with the advertising and outside `<main>`, so nothing between a page's
 opening and closing `<main>` changes when advertising is turned on. The advertisement is not printed and does not follow
-the reader down the page. An ad unit and a sponsor line cannot both be filed, because the unit would take the page's one
-place and the sponsor would never be shown. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
+the reader down the page. An ad unit and a sponsor can both be filed: the unit takes the pages named for it and the
+sponsor every other. The owner will open `ads.csv` in a spreadsheet, so it is read as one saves it
 (a mark before the first column's name, a space or a capital in a cell, Windows-1252 letters where the bytes are not
 UTF-8, semicolons or tabs between cells, empty cells past the last column); a kind typed with a space after it was once
 read as a sponsor with no words, and a file saved a way that cannot be read stops the build with what to save it as,
@@ -624,14 +642,17 @@ which covers many, not all, of the MS-DOS and Macintosh saves whose accented let
 **Only the build that publishes carries advertising** (`build(advertise=True)`, which the command line passes and no
 test outside `test_ads.py` does): the tests that hold the site's own wording read every built page, and a sponsor's sentence with a dash or the word
 "row" in it would have stopped a publish over a word no rule forbids an advertiser. A publisher id with no slot loads
-Google's script and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
+Google's script on the named pages and draws no unit, which is what AdSense's own Auto ads need. That script is Google's Auto ads code with
 or without a unit, and with Auto ads on in the account Google places advertisements of its own, inside a page's content
-included, so once an id is filed `privacy.html` promises only what the build holds and says who decides the rest
-(`ad_notes()`); the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
+included, so once a page is named `privacy.html` promises only what the build holds, says who decides the rest
+(`ad_notes()`) and carries what Google's publisher policy says a privacy page must disclose; the owner leaves only the side rail format on in the account. `ads.txt` is written beside the pages when
 an id is set, but an ad network reads that file at the top of a web address, and the pages are published one folder down,
 so the publish workflow also runs `python3 ads.py top _site`, which writes `ads.txt` at the top of the published folder
-and adds Google's two tags to the page that stands there. This site is still a folder of `myklob.github.io`, so
-advertising by a network needs the site on an address of its own first. `privacy.html` says what
+and adds Google's owner tag to the page that stands there. This site is still a folder of `myklob.github.io`, and AdSense
+takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
+`myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
+disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
+WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -639,7 +660,7 @@ imports and calls, not by searching for one spelling of an import (a search for 
 and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
-publisher id is public by design. Turning advertising on is the first line of `tasks.csv` and waits on the owner.
+publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
 
 ### The views (`views.py`, `market.py`)
 
@@ -947,7 +968,7 @@ The owner, December 2026: "a public page of all the similar efforts and inspirat
 then six addresses (five videos and playlists, one LinkedIn event), some of them his own earlier attempts: "These are all
 sort of cringe but need to be listed", and "Can you make sure you link to all of those?", then a podcast episode on Spotify
 and one more video the same way. `similar.csv`, beside the builder, is the list: `part` (inspiration, earlier, talk,
-effort, community), `name`, `by`, `year`, `address`, `what`. `render_similar`
+effort, person, community), `name`, `by`, `year`, `address`, `what`. `render_similar`
 shows each part that has a line, in the file's order, the name as a link that leaves the site and, on the line under it,
 who made it, the year and at most one sentence. `read_similar` stops the build on a line that cannot be shown (an address
 that is not https, two sentences, a part the page does not have). The page is linked from the line under the home page's
@@ -959,7 +980,9 @@ for a signed-in member); Clarify, from the same introductions, answered with an 
 task list until it answers.
 The years of the owner's three videos and his playlist come from his "N years ago" and not from YouTube, which turned the
 page reads away, so each may be a year off; the last video he sent has no year for the same reason; the LinkedIn event
-has no title because LinkedIn shows it only to a reader who is signed in. Being listed says nothing for or against a project. The case for or against working the way another tool
+has no title because LinkedIn shows it only to a reader who is signed in. A second batch from the owner, the same month (Reason Tracker, Bentley Davis, Debate Map's code, Ameliorate, Stephen Llano, the
+Canonical Debate, Visionary Vocabularies, LokiTalk), is listed the same way, two of them under People; academia.edu and
+github.com refuse a program's request from a session, which is not a dead address. Being listed says nothing for or against a project. The case for or against working the way another tool
 does is argued as beliefs under the foundations topic, never as sentences on this page.
 
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
@@ -1011,29 +1034,75 @@ Two things were added so the page could tell the truth about what a program can 
   sentences, never with the site's. No score is in the graph, `aif.py` imports nothing of the site's, and no scorer imports
   it (`test_aif.py`, by each file's parsed imports).
 
+**Six other projects each have their words beside this site's, and a line on working together** (the owner, December 2026, of
+Reason Tracker, Debate Map, Ameliorate, the Canonical Debate, Visionary Vocabularies and LokiTalk: "search these projects for
+ways we could integrate our efforts, merge, share resources, share code, get our APIs to do stuff together" and "Track what
+words I should be using instead"). `builders.WORDS` is a word a project uses, this site's name for it, Same, Close or Differs,
+and one sentence of difference, rows for one thing here standing together so a word several projects share shows as one;
+`builders.PROJECTS` is what works with each today and what is next. Both take the project's name from `similar.csv`, whose
+address the name opens, and the six are the same in both (`test_builders.py`). Each word was read in the project's own pages
+or code. **No label here was renamed**: three of the six say Relevance where this site says Linkage, theirs folding Importance
+in, and the owner chose Linkage, so the change is his and sits on the task list.
+
+**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Upload, with no
+account (`ameliorate.py`, modelled on `aif.py`: it is handed plain lists, imports nothing of the site's, and no scorer imports
+it). A policy belief is a solution there and any other a custom node named Belief; costs, benefits, obstacles and compromises
+join it; reasons and findings hang from a root claim, three steps down. `ameliorate.faults` holds a file to that tool's own
+limits (200 characters a node, UUIDs, its versions of three stores) and the build refuses to write one that breaks them. **No
+score goes in it**, because a score there is one reader's typed opinion. A made-up file was opened there on 2026-12-24, both
+its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
+are the versions to raise after reading its source again.
+
 The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
 the published site has no market.
 
-**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`, absent until the first
-link). A row is a page, the other site, the claim's address there and how the two are related: `from`, where the person who
-wrote the claim there carried the words over to this site, and `same`, where the page there makes the claim this page makes.
-The page shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows
-the claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+**A page can name the same claim on another argument site** (`elsewhere.py`, `content/elsewhere.csv`). A row is a page,
+the other site, the claim's address there and how the two are related: `from`, where the person who wrote the claim
+there carried the words over to this site, and `same`, where the page there makes the claim this page makes. The page
+shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows the
+claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
 `builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
-`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's own
-hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has answered.
-No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports nothing of the
-site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports). Nothing writes a
-row yet but `kialo/apply.py`; a form for a reader to say a claim also stands elsewhere is a line on the task list.
+`sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's
+own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
+answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
+nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
+Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
+task list.
 
-`kialo/` is work in progress, wired to nothing, and the task list says where it stands: the owner asked for all his Kialo
-arguments to be brought in ("Can you include all my Kialo arguments on our example page?"), 54 public debates were read
-through Kialo's public API, and the run that rewords each argument into a single claim that stands on its own was cut off
-by a usage limit before anything was filed. `kialo/debates/` holds only the owner's own words. Never commit a raw fetch,
-which holds other people's.
+`kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
+example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read
+through Kialo's public API (`fetch.py`); `batches.py` cuts them for the editors, `kialo.js` and `restate.js` are the
+Workflow scripts (an editor or a restater, then a second reader told to break each decision), `check.py` is the checker
+both second readers run, and `apply.py` files each debate as one strict Reason Outline through the filer a contributor's
+outline goes through, under the topic `topics.json` names, linking every page to its Kialo claim in
+`content/elsewhere.csv`. `judged.json` records every claim filed with the words it was judged in, so a rerun hands out
+and files only what is left, and a claim added to a debate filed earlier is filed alone under the page its parent has.
+
+**Nothing another person wrote on Kialo is kept in this repository.** A claim somebody else wrote comes in only as a
+restatement written here in new words (`restated.json`): one sentence that stands on its own, at the strength its author
+gave it, filed as a reason for or against the claim it answered and linked `same`, never `from`. The owner's reply is
+filed under it, and a restatement is filed only together with a reply beneath it and keeps its words once filed. For
+another person's claim a debate file holds its place, side, address and a mark of its words, and nothing else; a debate
+somebody else started is kept without its title; a reply under a thesis somebody else wrote is counted and not brought
+in. What Kialo sent, the batches that show a restater or an editor the claim's own words, the second readers' decision
+files and the filer's report stay outside the repository, and `fetch.py`, `batches.py`, `apply.py` and both scripts
+refuse a folder inside it. `check.py` holds a restatement to new words: no six of the original's words in a row (fewer
+for a claim under seven words, the whole of it for one of four or fewer), not the original with a few words changed,
+in any script, a name being nobody's wording, and the same against every other sentence its writer was shown that the
+owner did not write. A reply's sentences are held to the same against the claim it answers, apart from words the
+owner's reply itself quoted. No reader's note about another person's claim is stored, because a note can quote it.
+
+`held.json` names claims of the owner's that are not brought in until a person has checked each against a source: seven
+in the debate on bishops' interviews that say a named private person was convicted of or charged with abuse, and one joke
+from a running exchange that, alone on a page of its own, reads as a call to attack people. They and
+everything under them are handed to no editor and filed nowhere; taking a line out of the file lets its claim through.
+A debate's main claim is a belief under the debate's topic even when its words were filed first as a reason in another
+debate (`apply.to_beliefs`): the page keeps its address and stays listed where it was.
+**Never file a claim that ties a named private person to a crime on the strength of its having been written on Kialo.**
+`test_kialo.py` holds all of it with made-up sentences; never put a sentence from Kialo in a test.
 
 ## Remaining development tasks
 
@@ -1102,8 +1171,8 @@ Or set `CLAUDE_DEBUG_FILE` before launching. File logging cannot be enabled mid-
 
 - `android/` is a Compose app over the **published static site**, not the Next.js API: it reads `data/pages_index.json`,
   `data/ise.json`, `p/<key>.json` and `data/accounts.json` from `myklob.github.io/ideastockexchange/beliefs/`, and prints
-  only numbers the site computed. `ideastockexchange.com` is an unrelated content site now (its `/api/*` paths redirect
-  to blog posts), and no public deployment of the Next.js app is named anywhere in this repo, so the static site is
+  only numbers the site computed. `ideastockexchange.com` is somebody else's site now, with articles that promote online
+  casinos (read 2026-12-25), so never link it or send a reader there (its `/api/*` paths redirect to blog posts), and no public deployment of the Next.js app is named anywhere in this repo, so the static site is
   the one live source.
 - Its market is the site's (`market.py`): price = truth score, stakes go through the stake issue form under the
   player's GitHub login, and Portfolio and Top 10 read `data/accounts.json` (`market.as_json`). It keeps no ledger.
