@@ -5878,8 +5878,12 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         turned, n, apart = {'general': 'specific', 'specific': 'general', 'same': 'same', 'extreme': 'moderate', 'moderate': 'extreme'}, 0, 0
         for pid in list(self.c.specs):
             for group, b, how, argued in RS.filed_sayings(self.c)(pid, ()):
-                if group == 'apart': self.assertNotIn(b, [r[0] for rows in RS.sayings_of(self.c, pid).values() for r in rows]); apart += 1
-                elif group: self.assertIn((turned[group], pid, how, argued), RS.filed_sayings(self.c)(b, ())); n += 1
+                if group == 'apart':
+                    self.assertNotIn(b, [r[0] for rows in RS.sayings_of(self.c, pid).values() for r in rows])
+                    apart += 1
+                elif group:
+                    self.assertIn((turned[group], pid, how, argued), RS.filed_sayings(self.c)(b, ()))
+                    n += 1
         self.assertGreater(n, 10); self.assertGreater(apart, 0, 'no principle filed against a belief was read')
 
     def test_no_scorer_reads_the_sayings(self):

@@ -7362,7 +7362,7 @@ td.t>a:first-child:hover,h1 a:hover,h2 a:hover,h3 a:hover,.views a:hover,.goes a
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.22;margin:4px 0 8px;text-wrap:pretty}
 h1.q>span{display:block}h1.q>span+span{padding-left:1.2em}
 .hs{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .6em/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);background:var(--tile);border:1px solid var(--line);border-radius:4px;padding:.3em .45em;cursor:pointer}
-.hs.still{cursor:default}.hs.still:hover{color:var(--mute);border-color:var(--line)}main.index h1.q>.on{font-size:.7em;font-weight:400;color:var(--ink2);margin-top:6px}
+.hs.still{cursor:default}.hs.still:hover{color:var(--mute);border-color:var(--line)}main.index h1 .on{font-size:.7em;font-weight:400;color:var(--ink2);margin-top:6px}
 .hs b{font-weight:600;color:var(--ink);margin-left:.15em}.hs:hover{color:var(--navy);border-color:var(--navy)}.hs:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .how{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:14px 16px;margin:26px 0 0;font-size:13.5px}
 .how p{margin:0 0 8px}.how p:last-child{margin:0}.how .ht{font:600 16px/1.3 var(--sans);margin:0 30px 10px 0}.how .form{font-variant-numeric:tabular-nums;color:var(--ink2)}.how .more{text-align:left}.how .x{display:none}
