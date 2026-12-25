@@ -3,6 +3,19 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
+
+The owner asked for a page where a person answers the arguments, ranks what they value and sees which conclusions follow and
+why, with every existing score left as it is, and asked that the pull request wait for approval.
+
+- `docs/PERSONAL_CONCLUSIONS.md` holds the audit, the plan, the data, every formula and the limits. `personal.py` writes the
+  files, `personal.js` does the arithmetic and draws `mine.html`, `test_personal.py` runs that script under node.
+- Four linkage pages run from the belief about the cause of warming to four conclusions, as the worked example.
+- No score moved on any of the 10,883 pages that were there before.
+- Learned: a linkage page takes its key and direction from `intake.factor_page` (x the listed claim, y the page listing it);
+  the full suite takes about 23 minutes here, nearly all of it one test in `test_similarity.py`.
+- On the task list: arguing more connections between beliefs, and arguing what each value means.
+
 ## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)
 
 The owner sent six addresses to list, then Visionary Vocabularies and two introductions (Alex Weissenfels, Bjorn Moren), and
