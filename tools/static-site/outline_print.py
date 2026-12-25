@@ -88,7 +88,7 @@ _NO_TERM = {'Definition of': 'Definition', 'Two senses of': 'Two senses'}
 _LEAD = ('\\', '[', ']', '@', '+', '-', '_', '<', '>', '*', '\u2022', '\u00b7', '/', '.', '=', '#',
          '\u2013', '\u2212', '\ufe63', '\uff0d', '\u2010', '\u2011', '\uff0b', '\ufe62', '\u2795', '\u2796', '\u2014', '\u2015')
 _BULLET = re.compile(r'\d+[.)] ')
-_ADDRESS = re.compile(r'(https?://|www\.|myklob\.github\.io)', re.I)
+_ADDRESS = re.compile(r'(https?://|www\.|myklob\.github\.io|debate\.ideastockexchange\.org)', re.I)
 _BREAK = re.compile(r'[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]+')
 
 

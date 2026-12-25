@@ -2,9 +2,9 @@
 
 > Generated from [`templates/product-review-template.html`](https://github.com/myklob/ideastockexchange/blob/master/templates/product-review-template.html) by `tools/wiki_templates.py`. The HTML file is the template; edit it, not this page. CI regenerates this page and refuses a copy that has drifted.
 
-**Kind:** Special analysis  
-**Purpose:** A belief page specialised to "[Product] is the best [type] for [use]": a scorecard, then the ordinary two-sided tables.  
-**Rendered by:** src/app/product-reviews/[slug]  
+**Kind:** Page template  
+**Purpose:** "[Product] is the best [Product Type] for [Use]": one product judged on the criteria its category page sets, with its reasons, readings, costs, alternatives and what it ties a buyer to.  
+**Rendered by:** not built yet on the published site; the unpublished app's src/app/product-reviews/[slug] renders the July 2026 form  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
@@ -13,191 +13,220 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE PRODUCT REVIEW MASTER TEMPLATE (July 2026) =====
-> The consumer-market sibling of the Belief Analysis template: the page is a
-> belief page for one product claim. Mirrored by the React implementation in
-> src/app/product-reviews/[slug]/page.tsx and the section components in
-> src/features/product-reviews/components/*. If you change this template,
-> update that page. The two must stay in sync.
+> ===== ISE PRODUCT TEMPLATE (December 2026) =====
+> "[Product] is the best [Product Type] for [Use]": one product judged on the criteria its category page sets.
 >
-> HARD RULES (every generation must follow):
->   1. THE TITLE MUST CARRY A SCOPE: bare "best" fails the costability test
->      (compared to what, measured in what, for whom). The claim is always
->      "[Product] is the best [Product Type] for [use case or user profile]".
->   2. CRITERIA BEFORE BRANDS: fill the Category Criteria table before
->      touching performance or arguments. The criteria apply to every product
->      in the category and are the yardstick the rest of the page measures
->      against.
->   3. Every table row is a scored relationship and ranks by its score column,
->      never by editorial placement; the software shows each table's top five
->      rows and collapses the rest.
->   4. All scores stay [bracketed] until the ReasonRank engine computes them;
->      never fill a score cell for an empty row; never present a placeholder
->      as computed output. Scorecard cells are auto-derived from the tables
->      below, never hand-picked.
->   5. Hidden-interest attributions (affiliate money, ecosystem lock-in) are
->      scored claims requiring evidence, applied with equal suspicion to
->      recommenders of this product and recommenders of alternatives.
->   6. The Divergence Score on the trade-offs table is the score of the
->      sub-debate that the advertised optimization differs from the actual one.
->   7. Costs and benefits keep their units and never collapse across
->      categories unless the conversion is stated.
->   8. Worked examples (Ford trucks, Apple phones) live on hub pages and
->      instance lists, never inside this template.
->   9. Emoji section headers are this template's established convention;
->      table header rows use #f0f3f6; spell words out, no abbreviations,
->      no symbols in place of words.
+> The belief page is the parent of all three product templates: the claim in the title is a belief, its reasons are
+> claims with pages of their own, and its Score is counted by the rule every belief's Score is counted by
+> (docs/BELIEF_PAGE_RULES.md). Product pages add no scoring rule. Square-bracketed text is a placeholder.
 >
-> SECTION ORDER:
->   Header (breadcrumb / scoped-claim H1 / net score, category, price segment /
->   method line) → Scorecard → Category Criteria → Argument Trees →
->   Performance Against the Criteria → Design Trade-offs → Interests Behind
->   the Recommendations → Assumptions Required → Alternatives → Cost-Benefit
->   (total cost of ownership + total value delivered) → Who Should Buy This
->   (+ Decision rules) → Decision Obstacles → Biases in the Reviews → Media →
->   Recognition → Ecosystem and Lock-in → Contribute
+> RULES EVERY PRODUCT PAGE FOLLOWS (the category, comparison and product templates carry the same list)
+>
+> What the page may say
+>   1. The title names a use. "Best" on its own cannot be argued: best at what, for whom, at what price.
+>   2. Criteria come before products. Say what the use demands, how each demand is measured and what reading is good
+>      enough before any product is entered. The criteria are the same for every product compared for that use.
+>   3. No sentence is written for one page: no verdict, bottom line, summary or commentary. What rises to the top does so
+>      on its score. A cell marked (from the tables) is filled by the software and never by hand.
+>   4. Everything for the claim is on the left and everything against it on the right.
+>   5. A score cell is blank until the entries behind it exist. A part with nothing filed is left off the built page.
+>   6. A reading names its unit, its source and the day it was read. A maker's own figure is marked as the maker's. A
+>      missing reading is left blank and counted as missing, never estimated.
+>   7. Say who tested it. This site tests nothing, so no sentence may read as if it had, and no review is invented or
+>      signed by someone who did not use the product (16 CFR 465.2 bars a review that misrepresents the reviewer's
+>      experience with the product).
+>
+> Money
+>   8. No score, ranking, card or order reads whether a product pays. A product that pays nothing is listed, ranked and
+>      linked on the same terms, and each seller row says whether its link pays.
+>   9. The paid-link line sits above the first link that pays, in plain sight, and the words (paid link) stand right
+>      beside every link that pays. The Federal Trade Commission's staff guidance says "Paid link" right next to a link
+>      should be adequate, that "affiliate link" may not be understood, and that a "buy now" button would not be adequate
+>      (ftc.gov, Endorsement Guides: What People Are Asking; 16 CFR 255.5 is the rule). Leave the line off a page with no
+>      paid link.
+>  10. The site never calls itself independent of the sellers while it earns from them (compare 16 CFR 465.6).
+>  11. Amazon's program, read 2026-12-25: the site states "As an Amazon Associate I earn from qualifying purchases."; its
+>      customer reviews and star ratings may not be shown without its own data service; its prices may be shown only when
+>      Amazon serves them; and an account cannot offer price tracking. So a price typed here comes from the maker or a
+>      seller that allows it, with the day it was read, and never from Amazon. Read each program's terms again before
+>      joining it.
+>  12. No link is added until the owner has joined the program it belongs to.
+>
+> SECTION ORDER
+>   Title and paid-link line, Reasons, Readings Against the Criteria, Who Should Buy It, Alternatives, Cost Over the
+>   Years You Own It, What It Gives Up, What It Ties You To, What Would Change the Answer, Interests Behind the
+>   Recommendations, Assumptions, Recalls and Safety, Who Tested It, Media Resources, Where to Buy, What This Page Needs,
+>   Contribute
+>
+> A product recommended for two uses has two pages, because it is judged on two sets of criteria.
+> The unpublished app's page (src/app/product-reviews/[slug]/page.tsx) still renders the July 2026 form of this template,
+> with a typed bottom line and a scorecard this form has dropped. Bring it to this form before it is ever published.
 
-Home (`/`) › Topics (`/topics`) › [Product Category]
+Home (`/`) › [Product Category] › The best [Product Type] for [Use]
 
-AUTHORING RULES (hidden; readers never see this). This is the consumer-market sibling of the Belief Analysis template; the page is a belief page for one product claim. THE TITLE MUST CARRY A SCOPE: bare "best" fails the costability test (compared to what, measured in what, for whom), so the claim is always "[Product] is the best [Product Type] for [use case or user profile]". CRITERIA BEFORE BRANDS is this template's law: fill the Category Criteria table before touching performance or arguments; the criteria apply to every product in the category and are the yardstick the rest of the page measures against. Every table row is a scored relationship and ranks by its score column, never by editorial placement; the software shows each table's top five rows and collapses the rest. All scores stay [bracketed] until the ReasonRank engine computes them; never fill a score cell for an empty row; never present a placeholder as computed output. Scorecard cells are auto-derived from the tables below, never hand-picked. Argument cells follow the standalone-claim rule and the opening-words naming convention. Hidden-interest attributions (affiliate money, ecosystem lock-in) are scored claims requiring evidence, applied with equal suspicion to recommenders of this product and recommenders of alternatives. The Divergence Score on the trade-offs table is the score of the sub-debate that the advertised optimization differs from the actual one. Costs and benefits keep their units and never collapse across categories unless the conversion is stated. Worked examples (Ford trucks, Apple phones) live on hub pages and instance lists, never inside this template. This page maps to the /product-reviews/[slug] route in the repo; keep new sections backward-compatible with it. Emoji section headers are this template's established convention; table header rows use #f0f3f6; spell words out, no abbreviations, no symbols in place of words.
+# [Product] is the best [Product Type] for [Use] Score [Score]
 
-# [Product] is the best [Product Type] for [use case or user profile]
+Maker: [Maker] · Model: [Model number and year] · Sold since [Date] · Readings last checked [Date]
 
-Net Belief Score: [Computed from argument scores] \| Category (`/topics`): [Product Type] > [Subcategory] > [Specific Brand / Model] \| Price segment: [Budget / Mid-range / Premium]
+We earn a commission when you buy through a link marked (paid link). No score reads which links pay. [The exact sentence each program requires]
 
-Method: ReasonRank (`/algorithms/reason-rank`) · Evidence Tiers (`/algorithms/evidence-scores`) · Linkage Scores (`/algorithms/linkage-scores`) · Cost-Benefit Analysis (`/cba`). All [bracketed] scores are placeholders until the engine computes them.
+## Reasons
 
-# 📊 Scorecard
+### Reasons to Agree
 
-| Bottom line | [One-sentence verdict scoped to the use case in the title] |
+| Reason | Truth | Argument score | Linkage | Importance | Uniqueness | Total score |
+|---|---|---|---|---|---|---|
+| [Product] reads [figure] on [criterion], where the use needs [figure] |   |   |   |   |   |   |
+| [[Product] costs less over [N] years than [named rival], with both figures] |   |   |   |   |   |   |
+
+### Reasons to Disagree
+
+| Reason | Truth | Argument score | Linkage | Importance | Uniqueness | Total score |
+|---|---|---|---|---|---|---|
+| [Product] reads [figure] on [criterion], where [named rival] reads [figure] |   |   |   |   |   |   |
+| [[Product] needs repair within [N] years in [share] of cases] |   |   |   |   |   |   |
+
+Each reason is a claim with its own page. Total score = (Truth + Argument score) × Linkage × Importance × Uniqueness; the page's Score is the left total less the right.
+
+## Readings Against the Criteria
+
+| Criterion | Good enough at | [Product] | Best rival | Meets it | Importance |
+|---|---|---|---|---|---|
+| [Criterion from the category page] | [Reading] | [Reading, unit] [source] | [Rival: reading, unit] [source] | [Yes / No] |   |
+| [Criterion] | [Reading] |   | [Rival: reading, unit] [source] | [blank until filed] |   |
+
+Most important first. The criteria are set on the page for this use and are the same for every product on it.
+
+## Who Should Buy It
+
+### Good for
+
+| Need, and the reading that decides it | Truth |
 |---|---|
-| Strongest reason to agree | [Argument] · Impact [XX] (auto-derived: top pro row in Argument Trees) |
-| Strongest reason to disagree | [Argument] · Impact [XX] (auto-derived: top con row in Argument Trees) |
-| Best for | [User profile] (auto-derived: top row of Who Should Buy This) |
-| Not for | [User profile] (auto-derived: top "not ideal" row of Who Should Buy This) |
-| What would change this verdict | [The measurement or price change that would flip the net score] |
+| [A need it meets] |   |
 
-# 🧪 Category Criteria: What Makes a Good [Product Type]?
+### Not good for
 
-| Criterion (applies to every product in the category) | How to measure it | Importance | Score |
-|---|---|---|---|
-| [Performance standard] | [Test, rating, or unit] | [XX] |   |
-| [Reliability / durability metric] | [Failure-rate data, warranty claims, long-term tests] | [XX] |   |
-| [Cost-effectiveness measure] | [Total cost of ownership per year or per unit of output] | [XX] |   |
-| [Safety / quality standard] | [Certification, crash test, compliance rating] | [XX] |   |
-
-# 🔍 Argument Trees (`/algorithms/reason-rank`)
-
-| ✅ Reasons to Agree | Score | Linkage | Importance | Impact | ❌ Reasons to Disagree | Score | Linkage | Importance | Impact |
-|---|---|---|---|---|---|---|---|---|---|
-| [Complete claim, e.g. superior measured performance on [criterion], linked to its own belief page] |   |   |   |   | [Complete claim, e.g. inferior performance on [criterion], linked to its own belief page] |   |   |   |   |
-| [Better total cost of ownership than [named rival], with units] |   |   |   |   | [Worse total cost of ownership than [named rival], with units] |   |   |   |   |
-| [Higher reliability shown by [data source]] |   |   |   |   | [Lower reliability shown by [data source]] |   |   |   |   |
-
-Net Belief Score = (sum of pro Impacts − sum of con Impacts), Impact = Score × Linkage × Importance, computed by the engine (`/algorithms/reason-rank`).
-
-# 📂 Performance Against the Criteria
-
-| Criterion (from the table above) | This product's measured performance | Category average / best rival | Evidence (source + tier) | Impact |
-|---|---|---|---|---|
-| [Criterion] | [Specific data, with units] | [Specific data, with units] | [Source] Tier 1 |   |
-| [Criterion] | [Specific data, with units] | [Specific data, with units] | [Source] Tier 2 |   |
-
-Tier key: Tier 1 independent lab tests and certified ratings · Tier 2 professional reviewer consensus, third-party-verified manufacturer data · Tier 3 aggregated user reviews, investigative journalism · Tier 4 individual testimonials, unverified manufacturer claims. See Evidence (`/algorithms/evidence-scores`).
-
-# ⚖️ Design Trade-offs
-
-|   | Optimizes for | Sacrifices | Score |
-|---|---|---|---|
-| Advertised (what the manufacturer says) | [Emphasized capability] | [Acknowledged trade-off, e.g. higher price] |   |
-| Actual (what the design choices and evidence show) | [What the engineering actually prioritizes] | [The compromise the design actually requires] |   |
-| Divergence Score | [How far the advertised optimization differs from the actual one; scored by its own sub-debate] |   |   |
-
-# 💡 Interests Behind the Recommendations
-
-| Those who recommend this product | Score | Those who recommend alternatives | Score |
-|---|---|---|---|
-| [Who they are, what they gain, what they optimize for] |   | [Who they are, what they gain, what they optimize for] |   |
-| [Candidate hidden interest, e.g. affiliate revenue or ecosystem lock-in, with the evidence that supports the attribution] |   | [Candidate hidden interest, with the evidence that supports the attribution] |   |
-
-# 📜 Assumptions (`/algorithms/assumptions`) Required
-
-| Required to believe this is the best [Product Type] for [use case] | Score | Required to believe an alternative is better | Score |
-|---|---|---|---|
-| [The priority or weighting you must hold] |   | [The priority or weighting you must hold] |   |
-| [The trade-off you must accept] |   | [The trade-off you must accept] |   |
-
-# 🔄 Alternatives
-
-| Alternative | Relationship | Key difference from this product | Score |
-|---|---|---|---|
-| [Product, linked to its own review page] | [Premium / Budget / Lateral] | [What it does better or differently, with units where possible] |   |
-| [Product, linked to its own review page] | [Premium / Budget / Lateral] | [What it does better or differently] |   |
-
-# 💰 Cost-Benefit Analysis (`/cba`)
-
-### Total cost of ownership
-
-| Cost item | Estimate (with units) | Type | Evidence (source + tier) | Score |
-|---|---|---|---|---|
-| [Purchase price] | [$X] | [Initial] | [Source] Tier 1 |   |
-| [Maintenance, consumables, energy] | [$X per year] | [Ongoing] | [Source] Tier 2 |   |
-| [Learning curve, switching costs, lock-in] | [Hours or $X] | [Hidden] | [Source] |   |
-| [What the same money buys elsewhere] | [$X] | [Opportunity] | [Source] |   |
-
-### Total value delivered
-
-| Value item | Measure (with units) | Timeframe | Evidence (source + tier) | Score |
-|---|---|---|---|---|
-| [Performance on the key criteria] | [Measured result] | [Short-term (0-2 years)] | [Source] Tier 1 |   |
-| [Durability, retained resale value] | [Expected lifespan, resale percentage] | [Long-term (3+ years)] | [Source] Tier 3 |   |
-| [User satisfaction] | [Rating data] | [Short-term / Long-term] | [Source] |   |
-
-# 👥 Who Should Buy This
-
-| Ideal for | Score | Not ideal for | Score |
-|---|---|---|---|
-| [User type, need, budget profile] |   | [User type whose priorities point elsewhere] |   |
-
-### Decision rules
-
-| If you prioritize [criterion], buy [this product / named alternative], because [evidence] | Score |
+| Need, and the reading that decides it | Truth |
 |---|---|
-| If you prioritize [criterion A]: buy [option] because [evidence] |   |
-| If you prioritize [criterion B]: buy [option] because [evidence] |   |
-| If you need both [A] and [B]: consider [compromise option] because [how it balances the trade-off] |   |
-| If budget is the primary concern: [budget option] sacrifices [X] but delivers [Y] |   |
+| [A need it does not meet, and what to buy instead] |   |
 
-# 🚧 Decision Obstacles
+## Alternatives
 
-| Why buyers overpay in this category | Score | Why buyers underinvest in this category | Score |
+| Alternative | Price against this one | What it does better | What it does worse | Score |
+|---|---|---|---|---|
+| [Product, linked to the page comparing the two] | [$X more or less] | [Criterion, both readings] | [Criterion, both readings] |   |
+| [Repairing, renting, borrowing or buying used] | [$X less] | [What it saves] | [What it lacks] |   |
+
+## Cost Over the Years You Own It
+
+| Cost | Amount | When | Source |
 |---|---|---|---|
-| [Category-specific pattern, e.g. brand loyalty outweighing measured value] |   | [Category-specific pattern, e.g. shopping on sticker price while ignoring total cost of ownership] |   |
+| Price | [$X, Date] | At the start | [Source] |
+| Supplies and energy | [$X per year] | Every year | [Source] |
+| Repairs | [$X] | [Year] | [Source] |
+| Resale value | [$X] | At the end | [Source] |
+| Total over [N] years | [from the rows] |   |   |
 
-# 🧠 Biases in the Reviews
+The total is blank until every cell above it is filled.
 
-| Distorting the positive reviews | Score | Distorting the negative reviews | Score |
+## What It Gives Up
+
+|   | Built to do | Gives up | Truth |
 |---|---|---|---|
-| [e.g. post-purchase rationalization, affiliate incentives, brand halo] |   | [e.g. negativity bias, unrealistic expectations, user error blamed on the product] |   |
+| What the maker says | [The strength it advertises] | [The drawback it admits] |   |
+| What the readings show | [The criterion it leads on] | [The criterion it trails on] |   |
 
-# 📚 Media (`/media`)
+## What It Ties You To
 
-| Reviews supporting the verdict | Score | Reviews challenging the verdict | Score |
+| Item | Needed | Cost to buy | Cost to leave |
 |---|---|---|---|
-| [Resource (author / channel, year), type: video, written, head-to-head comparison, long-term user report] |   | [Resource (author / channel, year), type] |   |
+| [Subscription, battery system, cartridge, app or account] | [Before / after / to keep it working] | [$X] | [$X or what stops working] |
 
-# 🏆 Recognition
+## What Would Change the Answer
 
-| Independent recognition (award, certifier, criteria) | Score | Manufacturer claims (marketing awards, self-selected statistics) | Score |
+| Input | Now | The Score would change sides at |
+|---|---|---|
+| [Criterion] | [Reading] | [Reading] |
+| [Price] | [$X] | [$Y] |
+
+Filled by the software from the tables above.
+
+## Interests Behind the Recommendations
+
+### Those who recommend it
+
+| Who, and what they gain | Truth |
+|---|---|
+| [Reviewer, seller or owner group, and what they earn or optimize for, with a source] |   |
+
+### Those who recommend something else
+
+| Who, and what they gain | Truth |
+|---|---|
+| [Reviewer, seller or owner group, and what they earn or optimize for, with a source] |   |
+
+This site is listed here whenever the page carries a paid link.
+
+## Assumptions
+
+### Required to Accept This Belief
+
+| Assumption | Truth |
+|---|---|
+| [What a buyer has to care about most] |   |
+
+### Required to Reject This Belief
+
+| Assumption | Truth |
+|---|---|
+| [What a buyer has to care about most] |   |
+
+## Recalls and Safety
+
+| Recall, warning or certification | Issued by | Date | What it requires |
 |---|---|---|---|
-| [Third-party award with the criteria it used] |   | [Claim, and what it cherry-picks] |   |
+| [Recall number, warning or certification mark, linked] | [Agency or certifier] | [Date] | [Stop use, repair, refund; or the standard met] |
 
-# 🧭 Ecosystem and Lock-in
+## Who Tested It
 
-| Item | Type | Cost or commitment | Score |
+| Tester | What was tested | How | Who paid for the product and the test | Truth |
+|---|---|---|---|---|
+| [Laboratory, publication or owner survey, linked] | [Criteria covered] | [Method, sample size, length of use] | [Bought at retail / supplied by the maker / not stated] |   |
+| [Maker] | [Criteria covered] | [Method, or not stated] | [The maker] |   |
+
+## Media Resources
+
+### Supporting
+
+| Review (author, year), and what kind | Media truth score |
+|---|---|
+| [Video, article or long-term report, linked] |   |
+
+### Weakening
+
+| Review (author, year), and what kind | Media truth score |
+|---|---|
+| [Video, article or long-term report, linked] |   |
+
+## Where to Buy
+
+| Seller | Price | Day read | Does the link pay this site? |
 |---|---|---|---|
-| [Prerequisite or compatible system] | [Upstream: needed first] | [$X or commitment] |   |
-| [Accessory or upgrade] | [Downstream: wanted after] | [$X] |   |
-| [Future purchase this commits you to, difficulty of switching later] | [Lock-in] | [Switching cost] |   |
+| [Seller, linked] (paid link) | [$X] | [Date] | Yes |
+| [Seller, linked] | [$X] | [Date] | No |
 
-Contribute reviews, evidence, criteria, or alternatives: Contact me (`/contact`) · [GitHub](https://github.com/myklob/ideastockexchange)
+Lowest price first. Sellers that pay nothing are listed too.
+
+## What This Page Needs
+
+| Missing | Where it goes |
+|---|---|
+| [The most important criterion with a blank reading] | [Section, linked to its form] |
+| [A reason nobody has argued the other side of] | [Section, linked to its form] |
+
+Filled by the software from the tables above.
+
+## Contribute
+
+Add a product, a reading, a reason or a cost, or argue with one that is here. [GitHub](https://github.com/myklob/ideastockexchange)
