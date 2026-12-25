@@ -82,13 +82,15 @@ GOALS = [
          built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
                'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score and every war is a file a game reads, '
                'as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
-               'own. The site keeps no characters, and no game is built.',
+               'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
+               'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
+               'many people vote on it. No game built here reads the site&rsquo;s files yet.',
          where=[('api.html', 'API'), ('api.html#character', 'A character with several abilities'), ('reading.html#war-page', 'A page for a war of ideas'),
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),
                 ('api/v1/wars.json', 'Every war of ideas with each side&rsquo;s Player strength.')],
-         code=['tools/static-site/wars.py', 'tools/static-site/site_api.py'],
+         code=['tools/static-site/wars.py', 'tools/static-site/site_api.py', 'src/lib/battlefield.ts'],
          argued=[],
          uses=['rank']),
     dict(key='markets', name='Betting on belief scores',
