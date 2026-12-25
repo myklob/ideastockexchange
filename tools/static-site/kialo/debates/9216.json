@@ -2799,10 +2799,97 @@
    "address": "https://www.kialo.com/the-fact-that-quality-is-easier-to-recognize-9216.602"
   }
  ],
+ "others": [
+  {
+   "id": "9216.45",
+   "parent": "9216.42",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.45",
+   "mark": "7289832049bf4894"
+  },
+  {
+   "id": "9216.1016",
+   "parent": "9216.694",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1016",
+   "mark": "e93f2c8b4e4f8281"
+  },
+  {
+   "id": "9216.1044",
+   "parent": "9216.1016",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1044",
+   "mark": "5ba912a7d4544d68"
+  },
+  {
+   "id": "9216.1025",
+   "parent": "9216.1016",
+   "side": "con",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1025",
+   "mark": "38c6ae2c805be868"
+  },
+  {
+   "id": "9216.1065",
+   "parent": "9216.694",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1065",
+   "mark": "e93f2c8b4e4f8281"
+  },
+  {
+   "id": "9216.1093",
+   "parent": "9216.1065",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1093",
+   "mark": "5ba912a7d4544d68"
+  },
+  {
+   "id": "9216.1074",
+   "parent": "9216.1065",
+   "side": "con",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1074",
+   "mark": "38c6ae2c805be868"
+  },
+  {
+   "id": "9216.1136",
+   "parent": "9216.694",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.1136",
+   "mark": "4af8f5488e55baa2"
+  },
+  {
+   "id": "9216.582",
+   "parent": "9216.694",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.582",
+   "mark": "4af8f5488e55baa2"
+  },
+  {
+   "id": "9216.590",
+   "parent": "9216.582",
+   "side": "con",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.590",
+   "mark": "d4cee390f17a8bb0"
+  },
+  {
+   "id": "9216.597",
+   "parent": "9216.694",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.597",
+   "mark": "797cc3343a5d00dc"
+  },
+  {
+   "id": "9216.601",
+   "parent": "9216.597",
+   "side": "pro",
+   "address": "https://www.kialo.com/a-new-political-party-would-be-successful-if-9216.601",
+   "mark": "c57bcf1ac2ab258e"
+  }
+ ],
  "left_out": {
   "archived": 115,
   "suggestions": 0,
-  "others": 132,
+  "others": 122,
+  "under_other_thesis": 0,
   "under_others": 18
  },
  "fetched": "2026-12-23"

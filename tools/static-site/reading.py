@@ -371,8 +371,8 @@ def sections(min_voters=3):
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
-            'at something the page already holds: the strongest reason nobody has answered, a reason with no finding under '
-            'it, a criterion nobody has read. A part with nothing filed in it is not listed here; its Add link is under Add '
+            'at something the page already holds: the strongest reason nobody has answered, a reason with no source '
+            'filed for it or beneath it, a criterion nobody has read. A part with nothing filed in it is not listed here; its Add link is under Add '
             'to this page. None of them requires agreeing with the page, and each one links to the form it goes in, or to '
             'Contribute when no form takes it (a criterion&rsquo;s first reading).',
         ], None),

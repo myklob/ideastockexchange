@@ -8,7 +8,8 @@ findings in its Evidence Ledger, and for each reason the rows on its own page an
 
 usage: python3 batches.py OUTDIR [--content DIR] [--all] [--pages key,key,...] [--size 40]
   by default only reasons not yet judged: judged.json records each one with the words it was judged in, and a reason
-  whose words have changed since is handed out again; --all takes every reason
+  whose words have changed since is handed out again; --all takes every reason. A reason brought in from Kialo was
+  split into single claims and read a second time on its way in (kialo/judged.json), so it counts as judged
 """
 import json, os, sys
 
@@ -29,6 +30,13 @@ QUESTION = {'linkage': 'Linkage question: does "{x}" bear on "{y}"?',
 def judged(path=JUDGED):
     if not os.path.exists(path): return {}
     with open(path, encoding='utf-8') as fh: return json.load(fh)
+
+
+def brought_in(path=os.path.join(os.path.dirname(HERE), 'kialo', 'judged.json')):
+    """The keys of the pages the Kialo import made or met, each one already a single claim a second reader passed."""
+    if not os.path.exists(path): return set()
+    with open(path, encoding='utf-8') as fh: rows = json.load(fh).values()
+    return {k for r in rows for k in [r.get('key'), *(r.get('parts') or {}).values()] if k}
 
 
 def ledger_key(page, rid): return f'{page}|{rid}'
@@ -53,7 +61,7 @@ def grounded(page):
     return any(str((page or {}).get(f) or '').strip() for f in E.FIELDS)
 
 
-def groups(tables, pages=None, everything=False, ledger=None):
+def groups(tables, pages=None, everything=False, ledger=None, single=()):
     by, edges, ledger = tables.by_key, tables.edges, ledger or {}
     topics = {t['key']: t for t in tables.topics}
     def text(k): return (by.get(k) or {}).get('text') or k
@@ -73,7 +81,7 @@ def groups(tables, pages=None, everything=False, ledger=None):
         k = e.get('claim')
         if k and (by.get(k) or {}).get('kind') != 'claim': continue
         rid, words = (k, text(k)) if k else (f'row:{i}', e.get('text') or '')
-        if not words.strip() or correction(e) or grounded(by.get(k)) or (not everything and settled(ledger, pk, rid, words)): continue
+        if not words.strip() or correction(e) or grounded(by.get(k)) or (not everything and (k in single or settled(ledger, pk, rid, words))): continue
         row = {'id': rid, 'edge': i, 'side': e.get('side', ''), 'text': words, 'has_page': bool(k)}
         if k:
             row['own_page_rows'] = [{'section': x['section'], 'side': x.get('side', ''), 'text': text(x['claim']) if x.get('claim') else x.get('text', '')}
@@ -106,7 +114,7 @@ def main():
     content = a[a.index('--content') + 1] if '--content' in a else os.path.join(os.path.dirname(HERE), 'content')
     size = int(a[a.index('--size') + 1]) if '--size' in a else 40
     pages = set(a[a.index('--pages') + 1].split(',')) if '--pages' in a else None
-    gs = groups(K.Tables(content), pages, everything='--all' in a, ledger=judged())
+    gs = groups(K.Tables(content), pages, everything='--all' in a, ledger=judged(), single=brought_in())
     batches = cut(gs, size)
     os.makedirs(out, exist_ok=True)
     for n, b in enumerate(batches):

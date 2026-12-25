@@ -3817,10 +3817,34 @@
    "address": "https://www.kialo.com/allowing-immigrants-won-t-compete-with-other-important-57465.404"
   }
  ],
+ "others": [
+  {
+   "id": "57465.211",
+   "parent": "57465.107",
+   "side": "con",
+   "address": "https://www.kialo.com/democracies-should-adopt-smart-grown-to-ensure-they-57465.211",
+   "mark": "18a891f32d1fdd7c"
+  },
+  {
+   "id": "57465.207",
+   "parent": "57465.3",
+   "side": "con",
+   "address": "https://www.kialo.com/democracies-should-adopt-smart-grown-to-ensure-they-57465.207",
+   "mark": "c2cd9eb32a5f7de2"
+  },
+  {
+   "id": "57465.209",
+   "parent": "57465.3",
+   "side": "con",
+   "address": "https://www.kialo.com/democracies-should-adopt-smart-grown-to-ensure-they-57465.209",
+   "mark": "e26c152b5aa4cb97"
+  }
+ ],
  "left_out": {
   "archived": 135,
   "suggestions": 0,
   "others": 3,
+  "under_other_thesis": 0,
   "under_others": 11
  },
  "fetched": "2026-12-23"

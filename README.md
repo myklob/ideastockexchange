@@ -69,7 +69,7 @@ the same modules the pages use, so it cannot describe a rule the site is not run
 
 ## See It Applied
 
-The methodology is being applied to real debates on Kialo:
+The arguments the maintainer wrote in 54 public debates on Kialo, and his replies to other people there, are on the site as beliefs and reasons, each page naming the Kialo claim it came from: [every topic](https://myklob.github.io/ideastockexchange/beliefs/topics.html). Three of those debates:
 
 - [Should Kialo let users post media that supports or weakens each belief?](https://www.kialo.com/should-kialo-let-users-post-media-that-supports-or-weakens-each-belief-65470): proposal for a media-list feature with affiliate-revenue sustainability
 - [Should arguments be debated in separate pro/con sections for Truth, Relevance, and Importance?](https://www.kialo.com/should-arguments-be-debated-in-separate-procon-sections-for-logical-validity-verification-importance-and-relevance-65463): adoption of the three-dimension scoring on Kialo
