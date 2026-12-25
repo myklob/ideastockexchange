@@ -28,7 +28,8 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
 
     def test_a_claim_on_the_sites_own_hosts_is_taken(self):
         for site, address in (('kialo', CLAIM), ('kialo', 'https://kialo.com/a-debate-1234'), ('howdju', 'https://www.howdju.com/p/1234'),
-                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', 'https://debatemap.app/debates/a-map.abc')):
+                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', 'https://debatemap.app/debates/a-map.abc'),
+                              ('lokitalk', 'https://lokitalk.com/p/123')):
             self.assertIsNone(EL.fault(site, address), address)
 
     def test_an_address_anywhere_else_is_refused_however_it_is_dressed(self):
