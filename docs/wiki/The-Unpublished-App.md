@@ -84,7 +84,7 @@ What the app carries now is the belief-score market layer ([`docs/MARKET_LAYER_S
 
 ## Other features
 
-- **Battlefield and arena.** Games over belief scores: a belief's hit points are its stability score x 100 (`src/lib/battlefield.ts:116`, `:136`).
+- **Battlefield and arena.** Games over belief scores, in `src/lib/battlefield.ts` and `src/lib/arena-tank.ts`. Every rule is on [[Games and Gamification]].
 - **wikiLaw.** `/law/[id]` diagnoses a law (its operating assumptions, purpose gap, evidence audit, stakeholder ledger) from static example data in `src/features/legal-framework/data/example-laws.ts`; there is no database behind it (`src/app/law/[id]/page.tsx:3`).
 - **Product reviews.** A product's score is 0.70 x its belief's truth score + 0.15 x average evidence tier + 0.15 x performance comparison (`src/core/scoring/product-review-scoring.ts:27-30`, `:88-90`). See [[Template: Product Review]].
 - **Candidate evaluation.** `/candidate-evaluation` renders the template with criteria defined for the office before any candidate is compared ([[Template: Candidate Evaluation]]).
@@ -94,7 +94,7 @@ What the app carries now is the belief-score market layer ([`docs/MARKET_LAYER_S
 
 ## How it is kept honest
 
-**Five firewall tests** scan the scoring code for things that must never reach a score: engagement (`tests/unit/core/engagement-firewall.test.ts`), escalation (`escalation-firewall.test.ts`), the market (`tests/unit/lib/markets/market-firewall.test.ts`), the agent forum (`tests/unit/lib/agent-ingest/forum-firewall.test.ts`) and imported conversations (`tests/unit/lib/conversations/conversation-firewall.test.ts`).
+**Six firewall tests** scan the scoring code for things that must never reach a score: engagement (`tests/unit/core/engagement-firewall.test.ts`), escalation (`escalation-firewall.test.ts`), the market (`tests/unit/lib/markets/market-firewall.test.ts`), the agent forum (`tests/unit/lib/agent-ingest/forum-firewall.test.ts`), imported conversations (`tests/unit/lib/conversations/conversation-firewall.test.ts`) and the games (`tests/unit/lib/games-firewall.test.ts`).
 
 **CI.** Since `app-check.yml` landed, every pull request that touches `src/`, `tests/`, `prisma/`, `scripts/`, `examples/ise-zoning/` or the app's configuration runs `prisma generate`, then `tsc --noEmit`, `npm run lint`, `npm test` (every Vitest file, the integration tests included) and the page/edge contract check (`.github/workflows/app-check.yml:11-27`, `:50-67`). It deploys nothing. Earlier wiki drafts and the November audit say no CI runs the app's tests; that was true until this workflow.
 

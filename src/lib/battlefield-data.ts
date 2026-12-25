@@ -5,6 +5,7 @@
  */
 import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
+import { calculateVerificationScore } from '@/core/scoring/verification-score'
 import {
   EMPTY_BELIEF_VOTE_SUMMARY,
   summarizeEdgeVotes,
@@ -23,7 +24,19 @@ const UNIT_SELECT = {
   stabilityScore: true,
   claimStrength: true,
   arguments: { select: { side: true } },
-  evidence: { select: { id: true } },
+  evidence: {
+    select: {
+      side: true,
+      evidenceType: true,
+      replicationQuantity: true,
+      conclusionRelevance: true,
+      replicationPercentage: true,
+      evsScore: true,
+      linkageScore: true,
+      verificationStatus: true,
+      criterion: { select: { totalScore: true, criterionBeliefId: true } },
+    },
+  },
   legalEntries: { select: { side: true } },
   mediaResources: { select: { id: true } },
   objectiveCriteria: { select: { id: true } },
@@ -82,6 +95,7 @@ export async function fetchBeliefUnitRecords(
       positivity: b.positivity,
       stabilityScore: b.stabilityScore,
       claimStrength: b.claimStrength,
+      verificationScore: calculateVerificationScore(b.evidence),
       argumentCount: b.arguments.length,
       agreeArgumentCount: b.arguments.filter(a => a.side === 'agree').length,
       disagreeArgumentCount: b.arguments.filter(a => a.side === 'disagree').length,
