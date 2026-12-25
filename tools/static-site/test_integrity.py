@@ -281,6 +281,21 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
                  {'page': 'c', 'section': 'argument', 'side': 'agree', 'claim': 'd'}]
         self.assertEqual(self.ig.cycles_in_tables(pages, edges), [])
 
+    def test_it_finds_a_loop_through_a_linkage_page_and_a_helping_argument(self):
+        """A Score reads a reason's linkage page, and that page reads the helping arguments filed on it."""
+        pages = [{'key': 'a', 'kind': 'belief', 'text': 'A'}, {'key': 'b', 'kind': 'claim', 'text': 'B'},
+                 {'key': 'l', 'kind': 'linkage', 'text': ''}]
+        listed = {'page': 'a', 'section': 'argument', 'side': 'agree', 'claim': 'b', 'link': 'l'}
+        needs = {'page': 'l', 'section': 'assumption', 'side': 'agree', 'claim': 'a'}
+        self.assertTrue(self.ig.cycles_in_tables(pages, [listed, needs]))
+        self.assertEqual(self.ig.cycles_in_tables(pages, [listed]), [])
+        self.assertEqual(self.ig.cycles_in_tables(pages, [listed, dict(needs, side='disagree')]), [], 'no Score reads that side')
+        # and the helping argument's own linkage page, which says whether the step needs it
+        on = pages + [{'key': 'c', 'kind': 'claim', 'text': 'C'}, {'key': 'n', 'kind': 'linkage', 'text': ''}]
+        back = {'page': 'n', 'section': 'argument', 'side': 'disagree', 'claim': 'a'}
+        self.assertTrue(self.ig.cycles_in_tables(on, [listed, dict(needs, claim='c', link='n'), back]))
+        self.assertEqual(self.ig.cycles_in_tables(on, [listed, dict(needs, claim='c'), back]), [])
+
     def test_a_row_pointing_at_a_page_that_does_not_exist_is_not_a_loop(self):
         pages = [{'key': 'a', 'kind': 'claim', 'text': 'a'}]
         edges = [{'page': 'a', 'section': 'argument', 'side': 'agree', 'claim': 'nowhere'}]

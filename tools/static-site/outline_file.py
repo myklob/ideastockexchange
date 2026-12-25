@@ -213,6 +213,7 @@ import outline_print as OP
 import standalone as ST
 import outline_read as R
 import vocab as V
+from integrity import helping_argument
 from similarity import FLAG, MERGE, STOP as _STOP, NEGATION, opposite, reverses as _reverses, substitutes as _substitutes, words as _words, grams as _grams, wjaccard
 
 Message = R.Message
@@ -1576,13 +1577,13 @@ class _Filer:
             self.notice(n, 'N-SECTION', f'Line {no}: {K.NOTES[section]}')
 
     # ----------------------------------------------------------------------------------------- loops and the end
-    @staticmethod
-    def reads(e):
-        """The pages a row's page rests on through it: its claim in the sections integrity.cycles_in_tables reads, and the
-        factor pages the scorer reads for it (READS)."""
+    def reads(self, e):
+        """The pages a row's page rests on through it: its claim in the sections integrity.cycles_in_tables reads (a
+        linkage page's necessary helping arguments among them), and the factor pages the scorer reads for it (READS)."""
         section = e.get('section')
-        out = [e['claim']] if section in LOOP_SECTIONS and e.get('claim') else []
-        return out + [e[c] for c in READS.get(section, ()) if c != 'claim' and e.get(c)]
+        helps = helping_argument((self.t.by_key.get(e.get('page')) or {}).get('kind'), e)
+        out = [e['claim']] if (section in LOOP_SECTIONS or helps) and e.get('claim') else []
+        return out + [e[c] for c in (('link',) if helps else READS.get(section, ())) if c != 'claim' and e.get(c)]
 
     def loops(self):
         """THE PAGE ITSELF: a new row whose claim, or a factor page it reads, already leads back row by row to the page it

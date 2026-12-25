@@ -75,6 +75,7 @@ WHERE = {
     'interest': 'the interest&apos;s own page',
     'bearing': 'the page that argues how far the row bears on the interest',
     'finding': 'the cited finding&apos;s own page',
+    'helping': 'Necessary Helping Arguments, on this page',
     'own': 'its own page',
 }
 
@@ -376,6 +377,10 @@ KINDS = [
                'A reply to "jokes that poke at a stereotype" does not reach a claim about jokes that mock people.'),
              Q('follows', 'Does the claim follow, or is a step missing?', '[Row] does not show [claim] without [missing step]',
                'causal', 'disagree', 'link.does-not-follow', 'The gap between a true reason and its conclusion is where most bad arguments live.'),
+             Q('needs', 'What else has to be true for the row to move the claim?', '[Row] moves [the claim] only if [helping argument]',
+               'causal', 'helping', 'link.needs',
+               'A step that rests on a claim nobody has said out loud is a step nobody can check. Listed, the claim gets a page of its '
+               'own, and the linkage can be no higher than it holds up.'),
              Q('scope', 'Does the row cover the cases the claim is about?', '[Row] holds only for [cases]', 'definitional', 'disagree',
                'link.only-in-some-cases', 'A finding about large hospitals does not settle a claim about all hospitals.'),
              Q('strength', 'Does it support the claim as stated, or only a weaker one?', '[Row] shows [weaker claim], not [claim]',

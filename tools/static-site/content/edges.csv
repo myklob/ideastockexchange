@@ -2618,7 +2618,7 @@ barring-president-members-congress,media,agree,nepotism-conflicts-interest-jared
 barring-president-members-congress,media,agree,kushner-inc-greed-ambition,,,,,,,,,,,,,,,,url: https://www.kirkusreviews.com/book-reviews/vicky-ward/kushner-inc/ | checked: 2026-11-14
 barring-president-members-congress,media,disagree,praise-nepotism-natural-history,,,,,,,,,,,,,,,,url: https://www.kirkusreviews.com/book-reviews/adam-bellow/in-praise-of-nepotism/ | checked: 2026-11-14
 barring-president-members-congress,media,disagree,application-anti-nepotism-statute,,,,,,,,,,,,,,,,url: https://www.justice.gov/opinion/file/930116/download | checked: 2026-11-14
-barring-members-congress-president,argument,disagree,qualified-blind-trust-already-removes,,,,,,,,,,,,,,,,
+barring-members-congress-president,argument,disagree,qualified-blind-trust-already-removes,,,argu-qualified-blind-trust-barring-members,,,,,,,,,,,,,
 caitlin-clark-main-reason,argument,agree,nationally-televised-wnba-games,,,,,,,,,,,,,,,,url: https://frontofficesports.com/wnba-viewership-up-across-all-networks-compared-to-2024/ | checked: 2026-11-08
 caitlin-clark-main-reason,argument,agree,league-wide-wnba-television,,,,,,,,,,,,,,,,url: https://www.pbs.org/newshour/show/christine-brennans-new-book-on-her-game-chronicles-rise-of-caitlin-clark | checked: 2026-11-08
 caitlin-clark-main-reason,argument,agree,caitlin-clark-brought-ready,,,,,,,,,,,,,,,,url: https://www.pbs.org/newshour/show/christine-brennans-new-book-on-her-game-chronicles-rise-of-caitlin-clark | checked: 2026-11-08
@@ -7321,11 +7321,11 @@ hollywood-s-reliance-sequels,dispute,,,Empirical,,,,,,,,,,,,,,,"what: The two si
 hollywood-s-reliance-sequels,dispute,,,Definitional,,,,,,,,,,,,,,,"what: The two sides disagree about whether ""movies"" means the films in wide theatrical release or every film made, including streaming and independent releases. | move: Agree in advance which set of films the belief covers, then score the belief separately for theatrical films and for all films."
 hollywood-s-reliance-sequels,dispute,,,Causal,,,,,,,,,,,,,,,"what: The two sides disagree about whether franchise reliance caused any decline or whether streaming, home viewing and the pandemic drove both the franchise shift and the change in what plays in theaters. | move: Check whether studios or years with a lower share of sequels and remakes produced films that were rated higher, holding the streaming era constant."
 hollywood-s-reliance-sequels,value,,,,,,,,,,,,,,,,,,"value: Originality | srank: 1 | orank: 3 | why: Supporters judge movies above all by whether they tell new stories, while opponents see originality as one good among several."
-die-hard-christmas-movie,argument,agree,die-hard-takes-place,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-11-14
-die-hard-christmas-movie,argument,agree,die-hard-s-emotional,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-11-14
-die-hard-christmas-movie,argument,agree,die-hard-builds-its,,,,,,,,,,,,,,,,url: https://en.wikiquote.org/wiki/Die_Hard_(film) | checked: 2026-11-14
+die-hard-christmas-movie,argument,agree,die-hard-takes-place,,,argu-die-hard-takes-die-hard,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-11-14
+die-hard-christmas-movie,argument,agree,die-hard-s-emotional,,,argu-die-hard-s-die-hard,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-11-14
+die-hard-christmas-movie,argument,agree,die-hard-builds-its,,,argu-die-hard-builds-die-hard,,,,,,,,,,,,,url: https://en.wikiquote.org/wiki/Die_Hard_(film) | checked: 2026-11-14
 die-hard-christmas-movie,argument,agree,summer-release-date-does,,,,,,,,,,,,,,,,url: https://catalog.afi.com/Catalog/moviedetails/25270 | checked: 2026-11-14
-die-hard-christmas-movie,argument,agree,studio-owns-die-hard,,,,,,,,,,,,,,,,url: https://www.wsoctv.com/news/trending/merry-christmas-die-hard-returns-theaters-holidays/MMSRVAMLTJHWVL3IUN5QLGIWN4/ | checked: 2026-11-14
+die-hard-christmas-movie,argument,agree,studio-owns-die-hard,,,argu-studio-owns-die-die-hard,,,,,,,,,,,,,url: https://www.wsoctv.com/news/trending/merry-christmas-die-hard-returns-theaters-holidays/MMSRVAMLTJHWVL3IUN5QLGIWN4/ | checked: 2026-11-14
 die-hard-christmas-movie,evidence,agree,yougov-s-december-2025,,"YouGov, Holiday Movies survey, December 5 to 11, 2025 (2,230 US adult citizens); YouGov, 'Die Hard is NOT a Christmas movie, say Americans,' December 2020 (1,500 US adults)",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53732-which-christmas-movies-have-been-most-widely-seen-and-loved | checked: 2026-11-14
 die-hard-christmas-movie,evidence,agree,share-britons-calling-die,,"YouGov UK, 'Die Hard is not a Christmas movie,' December 7, 2017; YouGov UK, 'Britons don't think Die Hard is a Christmas film, but the results are close,' December 21, 2022",,,,,,,,,,,,,,url: https://yougov.com/en-gb/articles/44821-brits-dont-think-die-hard-christmas-film-results-a | checked: 2026-11-14
 die-hard-christmas-movie,evidence,agree,word-christmas-appears-18,,"Stephen Follows, 'Using data to determine if Die Hard is a Christmas movie,' stephenfollows.com, December 5, 2021",,,,,,,,,,,,,,url: https://stephenfollows.com/using-data-to-determine-if-die-hard-is-a-christmas-movie/ | checked: 2026-11-14
@@ -7338,10 +7338,10 @@ die-hard-christmas-movie,assumption,agree,film-s-genre-can,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,assumption,agree,film-set-christmas-eve,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,assumption,agree,christmas-movie-does-have,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,media,agree,yes-die-hard-christmas,,,,,,,,,,,,,,,,"url: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1080/14775700.2023.2277073?fields=title,authors,year,venue,abstract,tldr | checked: 2026-11-14"
-die-hard-christmas-movie,argument,disagree,die-hard-s-plot,,,,,,,,,,,,,,,,
+die-hard-christmas-movie,argument,disagree,die-hard-s-plot,,,argu-die-hard-s-die-hard-2,,,,,,,,,,,,,
 die-hard-christmas-movie,argument,disagree,christmas-movie-one-evokes,,,argu-christmas-movie-one-die-hard,,,,,,,,,,,,,url: https://www.rottentomatoes.com/m/die_hard | checked: 2026-11-14
-die-hard-christmas-movie,argument,disagree,calling-every-film-set,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eyes_Wide_Shut | checked: 2026-11-14
-die-hard-christmas-movie,argument,disagree,studio-s-christmas-marketing,,,,,,,,,,,,,,,,
+die-hard-christmas-movie,argument,disagree,calling-every-film-set,,,argu-calling-every-film-die-hard,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eyes_Wide_Shut | checked: 2026-11-14
+die-hard-christmas-movie,argument,disagree,studio-s-christmas-marketing,,,argu-studio-s-christmas-die-hard,,,,,,,,,,,,,
 die-hard-christmas-movie,evidence,disagree,yougov-s-november-2023,,"YouGov, 'Do you think Die Hard is a Christmas movie? That might depend on how old you are,' November 15 to 19, 2023 (1,000 US adult citizens)",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/48187-die-hard-christmas-movie-might-depend-age | checked: 2026-11-14
 die-hard-christmas-movie,evidence,disagree,yougov-s-december-2017,,"YouGov UK, 'Die Hard is not a Christmas movie,' December 7, 2017",,,,,,,,,,,,,,url: https://yougov.com/en-gb/articles/19848-die-hard-not-christmas-movie | checked: 2026-11-14
 die-hard-christmas-movie,prediction,disagree,yougov-s-next-us,,,,,,,,,,,,,,,"By December 31, 2027; checked against YouGov's published US holiday movie poll results.",
@@ -13848,7 +13848,7 @@ worldwide-box-office-still,evidence,agree,gower-street-analytics-put-2026,,gower
 worldwide-theatrical-market-recovered,evidence,agree,worldwide-theatrical-market-produced-spider,,boxofficemojo.com,,,,,,,,,,,,,,url: https://www.boxofficemojo.com/year/world/2026/ | checked: 2026-11-21
 yearly-gain-us-median,evidence,agree,yearly-gain-us-median-existing,,nar.realtor,,,,,,,,,,,,,,url: https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report | checked: 2026-11-21
 yellowstone-ecological-benefits-used,evidence,agree,later-research-found-willow-aspen,,api.crossref.org,,,,,,,,,,,,,,url: https://api.crossref.org/works/10.1002/ecm.1598 | checked: 2026-11-21
-die-hard-christmas-movie,argument,agree,die-hard-s-plot-set,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard
+die-hard-christmas-movie,argument,agree,die-hard-s-plot-set,,,argu-die-hard-s-die-hard-3,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard
 die-hard-s-plot,argument,agree,die-hard-s-plot-work,,,,,,,,,,,,,,,,
 calling-every-film-set,argument,agree,calling-every-film-set-christmas,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eyes_Wide_Shut
 sopranos-best-television-drama,argument,agree,most-acclaimed-television-dramas-made,,,,,,,,,,,,,,,,
@@ -22014,7 +22014,7 @@ human-beings-do-necessarily-become,argument,disagree,people-don-t-respond-life,,
 people-don-t-respond-life,argument,agree,pragmatism-dealing-things-sensibly-realistically,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 trump-used-campaign-money-silence,evidence,disagree,lawyer-who-wired-130-000,,"Manhattan District Attorney's Office, announcement of April 4, 2023",,,,,,,,,,,,,,url: https://manhattanda.org/district-attorney-bragg-announces-34-count-felony-indictment-of-former-president-donald-j-trump/ | checked: 2026-12-25
 die-hard-christmas-movie,evidence,disagree,yougov-s-december-2022-poll,,"YouGov UK, 'Britons don't think Die Hard is a Christmas film, but the results are close,' December 21, 2022",,,,,,,,,,,,,,url: https://yougov.com/en-gb/articles/44821-brits-dont-think-die-hard-christmas-film-results-a | checked: 2026-12-25
-die-hard-christmas-movie,argument,disagree,die-hard-opened-theaters-july,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-12-25
+die-hard-christmas-movie,argument,disagree,die-hard-opened-theaters-july,,,argu-die-hard-opened-die-hard,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-12-25
 office-workers-who-work-2,evidence,disagree,randomized-trial-1-612,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
 working-home-better-most,argument,agree,women-non-managers-office-jobs,,,,,uniq-women-non-managers-randomized-trial,,,,,,,,,,,
 office-workers-long-commutes,evidence,agree,randomized-trial-trip-com-quit,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
@@ -22116,3 +22116,120 @@ avengers-doomsday-will-open,evidence,disagree,avengers-doomsday-grossed-365-3,,"
 pred-bob-chew-will-bob-chew,argument,disagree,candidate-s-share-vote-does,,,,,,,,,,,,,,,,tag: link.not-diagnostic
 pred-bob-chew-will-bob-chew-2,argument,disagree,candidate-s-share-vote-does,,,,,,,,,,,,,,,,tag: link.not-diagnostic
 pred-if-indiana-fever-caitlin-clark,argument,disagree,how-many-people-watched-2026,,,,,,,,,,,,,,,,tag: link.not-diagnostic
+argu-die-hard-takes-die-hard,assumption,agree,being-set-christmas-counts-toward,,,,,,,,,,,,,,,,
+being-set-christmas-counts-toward,argument,agree,school-movies-prison-movies-commonly,,,,,,,,,,,,,,,,
+being-set-christmas-counts-toward,argument,agree,viewers-who-want-film-christmas,,,,,,,,,,,,,,,,
+being-set-christmas-counts-toward,argument,disagree,film-can-set-christmas-without,,,,,,,,,,,,,,,,
+being-set-christmas-counts-toward,argument,disagree,films-usually-sorted-kind-story,,,,,,,,,,,,,,,,
+argu-die-hard-s-die-hard,assumption,agree,telling-story-about-family-coming,,,,,,,,,,,,,,,,
+telling-story-about-family-coming,argument,agree,coming-home-family-one-main,,,,,,,,,,,,,,,,
+telling-story-about-family-coming,argument,disagree,films-set-every-time-year,,,,,,,,,,,,,,,,
+argu-die-hard-s-die-hard,assumption,agree,film-s-emotional-story-can,,,,,,,,,,,,,,,,
+film-s-emotional-story-can,argument,agree,feeling-film-leaves-viewers-often,,,,,,,,,,,,,,,,
+film-s-emotional-story-can,argument,agree,film-can-belong-more-than,,,,,,,,,,,,,,,,
+film-s-emotional-story-can,argument,disagree,what-most-film-s-scenes,,,,,,,,,,,,,,,,
+film-s-emotional-story-can,argument,disagree,many-action-films-give-hero,,,,,,,,,,,,,,,,
+argu-die-hard-builds-die-hard,assumption,agree,christmas-songs-props-jokes-placed,,,,,,,,,,,,,,,,
+christmas-songs-props-jokes-placed,argument,agree,many-viewers-recognize-christmas-movie,,,,,,,,,,,,,,,,
+christmas-songs-props-jokes-placed,argument,agree,filmmakers-who-choose-christmas-songs,,,,,,,,,,,,,,,,
+christmas-songs-props-jokes-placed,argument,disagree,christmas-songs-props-could-taken,,,,,,,,,,,,,,,,
+christmas-songs-props-jokes-placed,argument,disagree,film-can-use-christmas-songs,,,,,,,,,,,,,,,,
+argu-studio-owns-die-die-hard,assumption,agree,way-studio-markets-film-years,,,,,,,,,,,,,,,,
+way-studio-markets-film-years,argument,agree,studio-has-business-reason-market,,,,,,,,,,,,,,,,
+way-studio-markets-film-years,argument,agree,marketing-film-holiday-encourages-people,,,,,,,,,,,,,,,,
+way-studio-markets-film-years,argument,disagree,studio-can-profit-tying-film,,,,,,,,,,,,,,,,
+way-studio-markets-film-years,argument,disagree,story-scenes-film-stay-same,,,,,,,,,,,,,,,,
+argu-die-hard-s-die-hard-2,assumption,agree,film-only-set-christmas-has,,,,,,,,,,,,,,,,
+film-only-set-christmas-has,argument,agree,war-movie-usually-expected-about,,,,,,,,,,,,,,,,
+film-only-set-christmas-has,argument,agree,film-about-christmas-lose-its,,,,,,,,,,,,,,,,
+film-only-set-christmas-has,argument,disagree,home-alone-widely-accepted-christmas,,,,,,,,,,,,,,,,
+film-only-set-christmas-has,argument,disagree,many-families-choose-christmas-movies,,,,,,,,,,,,,,,,
+argu-christmas-movie-one-die-hard,assumption,agree,christmas-movie-has-share-some,,,,,,,,,,,,,,,,
+christmas-movie-has-share-some,argument,agree,christmas-began-celebration-birth-christ,,,argu-christmas-began-celebration-christmas-movie,,,,,,,,,,,,,
+christmas-movie-has-share-some,argument,agree,film-shows-decorations-christmas-none,,,,,,,,,,,,,,,,
+christmas-movie-has-share-some,argument,disagree,many-people-keep-christmas-secular,,,,,,,,,,,,,,,,
+christmas-movie-has-share-some,argument,disagree,film-can-become-part-christmas,,,,,,,,,,,,,,,,
+argu-christmas-movie-one-die-hard,assumption,agree,film-built-around-killing-out,,,,,,,,,,,,,,,,
+film-built-around-killing-out,argument,agree,story-invites-its-audience-cheer,,,,,,,,,,,,,,,,
+film-built-around-killing-out,argument,disagree,story-about-man-who-risks,,,,,,,,,,,,,,,,
+film-built-around-killing-out,argument,disagree,story-can-show-violence-order,,,,,,,,,,,,,,,,
+argu-calling-every-film-die-hard,assumption,agree,case-die-hard-rests-setting,,,,,,,,,,,,,,,,
+case-die-hard-rests-setting,argument,agree,robbery-siege-die-hard-could,,,,,,,,,,,,,,,,
+argu-calling-every-film-die-hard,assumption,agree,what-counts-christmas-movie-depend,,,,,,,,,,,,,,,,
+what-counts-christmas-movie-depend,argument,agree,film-categories-exist-mainly-tell,,,,,,,,,,,,,,,,
+what-counts-christmas-movie-depend,argument,disagree,whether-film-belongs-category-depends,,,,,,,,,,,,,,,,
+what-counts-christmas-movie-depend,argument,disagree,broad-category-can-accurate-even,,,,,,,,,,,,,,,,
+argu-studio-s-christmas-die-hard,assumption,agree,case-calling-die-hard-christmas,,,,,,,,,,,,,,,,
+case-calling-die-hard-christmas,argument,agree,how-studio-sells-its-own,,,,,,,,,,,,,,,,
+case-calling-die-hard-christmas,argument,disagree,setting-story-music-die-hard,,,,,,,,,,,,,,,,
+case-calling-die-hard-christmas,argument,disagree,fans-were-calling-die-hard,,,,,,,,,,,,,,,,
+argu-die-hard-s-die-hard-3,assumption,agree,film-closer-being-christmas-movie,,,,,,,,,,,,,,,,
+film-closer-being-christmas-movie,argument,agree,holiday-causes-events-story-part,,,,,,,,,,,,,,,,
+film-closer-being-christmas-movie,argument,agree,many-accepted-christmas-movies-use,,,,,,,,,,,,,,,,
+film-closer-being-christmas-movie,argument,disagree,holiday-only-brings-characters-together,,,,,,,,,,,,,,,,
+film-closer-being-christmas-movie,argument,disagree,film-usually-classed-what-fills,,,,,,,,,,,,,,,,
+argu-die-hard-opened-die-hard,assumption,agree,time-year-film-opens-theaters,,,,,,,,,,,,,,,,
+time-year-film-opens-theaters,argument,agree,studios-usually-open-films-made,,,,,,,,,,,,,,,,
+time-year-film-opens-theaters,argument,agree,season-studio-picks-film-shows,,,,,,,,,,,,,,,,
+time-year-film-opens-theaters,argument,disagree,miracle-34th-street-christmas-classic,,,,,,,,,,,,,,,,
+time-year-film-opens-theaters,argument,disagree,studios-choose-opening-dates-suit,,,,,,,,,,,,,,,,
+argu-members-regularly-trade-barring-members,assumption,agree,owning-trading-individual-stocks-sometimes,,,,,,,,,,,,,,,,
+owning-trading-individual-stocks-sometimes,argument,agree,federal-officials-can-learn-decisions,,,,,,,,,,,,,,,,
+owning-trading-individual-stocks-sometimes,argument,agree,people-money-riding-decision-tend,,,,,,,,,,,,,,,,
+owning-trading-individual-stocks-sometimes,argument,disagree,fear-losing-election-reputation-outweighs,,,,,,,,,,,,,,,,
+owning-trading-individual-stocks-sometimes,argument,disagree,single-member-congress-rarely-controls,,,,,,,,,,,,,,,,
+argu-disclosure-has-failed-barring-members,assumption,agree,ban-individual-stocks-stop-some,,,,,,,,,,,,,,,,
+argu-disclosure-has-failed-barring-members,assumption,agree,owning-trading-individual-stocks-sometimes,,,,,,,,,,,,,,,,
+ban-individual-stocks-stop-some,argument,agree,disclosure-rules-permit-members-congress,,,,,,,,,,,,,,,,
+ban-individual-stocks-stop-some,argument,agree,breaking-ownership-ban-harder-member,,,,,,,,,,,,,,,,
+ban-individual-stocks-stop-some,argument,disagree,members-congress-write-terms-own,,,,,,,,,,,,,,,,
+argu-holdings-ban-removes-barring-members,assumption,agree,owning-trading-individual-stocks-sometimes,,,,,,,,,,,,,,,,
+argu-holdings-ban-removes-barring-members,assumption,agree,federal-officials-barred-individual-stocks,,,,,,,,,,,,,,,,
+federal-officials-barred-individual-stocks,argument,agree,trading-stock-quicker-than-most,,,,,,,,,,,,,,,,
+federal-officials-barred-individual-stocks,argument,agree,federal-officials-who-want-other,,,,,,,,,,,,,,,,
+federal-officials-barred-individual-stocks,argument,disagree,federal-officials-who-want-profit,,,,,,,,,,,,,,,,
+federal-officials-barred-individual-stocks,argument,disagree,official-willing-misuse-public-office,,,,,,,,,,,,,,,,
+argu-federal-reserve-barred-barring-members,assumption,agree,being-elected-rather-than-appointed,,,,,,,,,,,,,,,,
+being-elected-rather-than-appointed,argument,agree,moving-savings-individual-stocks-into,,,,,,,,,,,,,,,,
+being-elected-rather-than-appointed,argument,agree,members-congress-president-like-federal,,,,,,,,,,,,,,,,
+being-elected-rather-than-appointed,argument,disagree,members-congress-answer-voters-employer,,,,,,,,,,,,,,,,
+being-elected-rather-than-appointed,argument,disagree,voters-can-elect-person-who,,,,,,,,,,,,,,,,
+argu-trading-closed-briefing-barring-members,assumption,agree,some-members-congress-presidents-trade,,,,,,,,,,,,,,,,
+some-members-congress-presidents-trade,argument,agree,members-congress-receive-market-moving,,,,,,,,,,,,,,,,
+some-members-congress-presidents-trade,argument,agree,among-hundreds-members-congress-over,,,,,,,,,,,,,,,,
+some-members-congress-presidents-trade,argument,disagree,much-what-members-congress-hear,,,,,,,,,,,,,,,,
+some-members-congress-presidents-trade,argument,disagree,many-members-congress-leave-stock,,,,,,,,,,,,,,,,
+argu-best-identified-studies-barring-members,assumption,agree,trading-inside-information-one-main,,,,,,,,,,,,,,,,
+trading-inside-information-one-main,argument,agree,member-congress-who-knows-decision,,,,,,,,,,,,,,,,
+trading-inside-information-one-main,argument,agree,member-congress-can-make-stock,,,,,,,,,,,,,,,,
+trading-inside-information-one-main,argument,disagree,member-congress-who-protects-value,,,,,,,,,,,,,,,,
+trading-inside-information-one-main,argument,disagree,members-congress-vote-matters-affecting,,,,,,,,,,,,,,,,
+argu-ban-official-leaves-barring-members,assumption,agree,much-private-gain-blocked-ban,,,,,,,,,,,,,,,,
+much-private-gain-blocked-ban,argument,agree,official-willing-profit-public-office,,,,,,,,,,,,,,,,
+much-private-gain-blocked-ban,argument,agree,decisions-made-congress-can-raise,,,,,,,,,,,,,,,,
+much-private-gain-blocked-ban,argument,disagree,private-partnerships-real-estate-slower,,,,,,,,,,,,,,,,
+much-private-gain-blocked-ban,argument,disagree,many-officials-hold-individual-stocks,,,,,,,,,,,,,,,,
+argu-forced-divestiture-imposes-barring-members,assumption,agree,people-whom-forced-stock-sales,,,,,,,,,,,,,,,,
+people-whom-forced-stock-sales,argument,agree,officials-wealthy-enough-absorb-forced,,,,,,,,,,,,,,,,
+people-whom-forced-stock-sales,argument,agree,smaller-field-candidates-gives-voters,,,,,,,,,,,,,,,,
+people-whom-forced-stock-sales,argument,disagree,person-who-declines-office-order,,,,,,,,,,,,,,,,
+people-whom-forced-stock-sales,argument,disagree,officials-ordinary-means-can-feel,,,,,,,,,,,,,,,,
+argu-members-keep-property-barring-members,assumption,agree,there-real-chance-courts-strike,,,,,,,,,,,,,,,,
+there-real-chance-courts-strike,argument,agree,forcing-owners-sell-property-acquired,,,,,,,,,,,,,,,,
+there-real-chance-courts-strike,argument,agree,law-requiring-officials-step-aside,,,,,,,,,,,,,,,,
+there-real-chance-courts-strike,argument,disagree,official-who-sells-stock-market,,,,,,,,,,,,,,,,
+there-real-chance-courts-strike,argument,disagree,preventing-conflicts-interest-among-lawmakers,,,,,,,,,,,,,,,,
+argu-congress-will-enforce-barring-members,assumption,agree,many-members-congress-keep-trade,,,,,,,,,,,,,,,,
+many-members-congress-keep-trade,argument,agree,rule-no-expected-penalty-gives,,,,,,,,,,,,,,,,
+many-members-congress-keep-trade,argument,agree,members-who-see-colleagues-break,,,,,,,,,,,,,,,,
+many-members-congress-keep-trade,argument,disagree,openly-breaking-law-against-owning,,,,,,,,,,,,,,,,
+many-members-congress-keep-trade,argument,disagree,many-people-follow-clear-legal,,,,,,,,,,,,,,,,
+argu-qualified-blind-trust-barring-members,assumption,agree,even-without-ban-ownership-most,,,,,,,,,,,,,,,,
+even-without-ban-ownership-most,argument,agree,law-could-require-officials-place,,,,,,,,,,,,,,,,
+even-without-ban-ownership-most,argument,agree,blind-trust-lets-official-answer,,,,,,,,,,,,,,,,
+even-without-ban-ownership-most,argument,disagree,official-who-wants-trade-information,,,,,,,,,,,,,,,,
+even-without-ban-ownership-most,argument,disagree,qualified-blind-trust-costs-money,,,,,,,,,,,,,,,,
+film-built-around-killing-out,argument,agree,christ-taught-his-followers-turn,,,,,,,,,,,,,,,,
+argu-christmas-began-celebration-christmas-movie,assumption,agree,what-holiday-first-celebrated-still,,,,,,,,,,,,,,,,
+what-holiday-first-celebrated-still,argument,agree,keeping-what-tradition-was-founded,,,,,,,,,,,,,,,,
+what-holiday-first-celebrated-still,argument,disagree,holidays-change-over-centuries-what,,,,,,,,,,,,,,,,

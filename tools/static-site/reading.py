@@ -171,6 +171,10 @@ def sections(min_voters=3):
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
             'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
+            '<strong>Necessary helping arguments</strong>, where a reason has them, are the claims that have to be true before the reason '
+            'bears on this page: that a film is built around killing counts against its being a Christmas movie only if a Christmas '
+            'movie has to share the values Christmas celebrates. Each links to a page of its own, where it is argued and can need '
+            'helping arguments in turn, and the Linkage reads no higher than the weakest of them holds up. The Respond link adds one. '
             'Under each reason that has a page of its own, the Feels true thumbs ask whether its claim feels true to you and the Linkage thumbs whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
             'it matters much or little to that claim. The last two pairs are named for the score each is a vote about. The Linkage thumbs say this page when the reason is filed '
@@ -533,7 +537,15 @@ OTHER_MORE = {
                 'line ends in what it weighs, and the line under the two tables adds them up. The Score on the heading opens '
                 'the working, with the linkage a truth score reads beside it: that one counts a reason only once something stands '
                 'behind it. A work&rsquo;s linkage to a belief and a reason&rsquo;s linkage to an interest are multiplied into no '
-                'Score, so those two kinds of linkage page count a reason once it is argued.'],
+                'Score, so those two kinds of linkage page count a reason once it is argued.',
+                '<h3 class="sub" id="helping">Necessary Helping Arguments</h3>',
+                'Many reasons bear on a claim only if something else is true that nobody has said. Each such claim is listed here with a '
+                'page of its own and is shown under the reason wherever the reason is listed on that page. If it is false, the reason can be true '
+                'and the conclusion does not move, so the linkage reads no higher than the weakest of them. How far one holds up is '
+                'counted from everything filed on its own page, from the moment it is posted: in full until somebody questions '
+                'it, half with one objection nobody has answered. A helping argument belongs here only if the reason fails without it; '
+                'one that merely adds support is a reason to agree. The Respond link under it takes a reason that it is not needed, which loosens its hold. A helping argument can rest on reasons that need helping '
+                'arguments of their own, each on the linkage page where that step is argued.'],
     'equivalence': ['<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
                     'Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same '
                     'findings behave as one claim. Shown, not counted: none of it moves a score.'],
