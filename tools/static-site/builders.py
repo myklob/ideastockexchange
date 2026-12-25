@@ -171,6 +171,8 @@ WORDS = [
      'It is one reader&rsquo;s number from 1 to 9 for how much a node matters or how far a link holds.', 'lists.html#votes'),
     (PAPER, 'Strength', 'Total score', CLOSE,
      'It is truth and relevance together. Strength here names how strong a finding&rsquo;s evidence is.', 'method.html#tally'),
+    (MAP, 'Impact', 'Total score', CLOSE,
+     'It is worked out from the ratings readers give an argument&rsquo;s truth and its relevance.', 'method.html#tally'),
     (AMELIORATE, 'Fact and source', 'A finding, with its source', SAME,
      'A fact is usually a statistic, and its source is a node beside it.', 'reading.html#evidence'),
     (AMELIORATE, 'Detriment', 'A cost', CLOSE,

@@ -4384,8 +4384,8 @@ def render_similar(c, title):
                      + (f'<div class="src">{esc(under)}</div>' if under else '') + '</td></tr>')
         o.append('</tbody></table></section>')
     o.append(about_foot([
-        ('What is listed', 'A project, a book, a talk, a person or a community that tries to map or score arguments, or that this site took an idea '
-                           'from. Being listed says nothing for or against it, and every link leaves this site.'),
+        ('What is listed', 'A project, a book, a talk, a person or a community that tries to map or score arguments, or that this site '
+                           'took an idea from. Being listed says nothing for or against it, and every link leaves this site.'),
         ('The line under a name', 'Who made it and the year, where a source gave them, then at most one sentence on what it is, in its '
                                   'makers&rsquo; own words where they are quoted.'),
         ('How the list is kept', 'The list is one file in the site&rsquo;s repository, a line for each listing, so every change to it '
