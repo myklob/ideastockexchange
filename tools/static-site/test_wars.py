@@ -478,8 +478,8 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertIsNotNone(line, f'{key} has no line for a war of ideas')
             m = re.search(r'<a href="([^"]+)"[^>]*>Start a war of ideas</a>', line)
             q = parse_qs(urlparse(m.group(1).replace('&amp;', '&')).query)
-            self.assertEqual((q['template'], q['labels'], q['page']), (['war.yml'], ['war'], [key]))
-            self.assertIn(f'{W.BASE:,}', line); self.assertIn('href="../method.html#wars"', line)
+            self.assertEqual(q, {'template': ['war.yml'], 'page': [key]})
+            self.assertIn('href="../method.html#wars"', line)
             self.assertNotIn('../w/', line, 'a page with no war over it names none')
             seen += 1
         self.assertGreater(seen, 10)

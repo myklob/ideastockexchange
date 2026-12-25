@@ -486,8 +486,9 @@ propose-a-belief form (also on topic pages), and each is one line on the page (s
 empty fields). **A page carries the link and not the form** (December 2026): a hidden form under every table was half
 of all the HTML on the site, 219 MB of 667. The forms are written once, to `data/forms.html` (`forms_fragment()`), and
 `contribute.js` builds a link's form from that file the first time the link is used, as a popover filled in for the
-page, the table and the side. The link keeps the id the form had (`add-argument-agree`), and its own address is
-GitHub's issue form with the page, section and side filled in, which is where it goes with scripts off. Only the
+page, the table and the side. The link keeps the id the form had (`add-argument-agree`). It is a button of one of the
+two small forms at the foot of the page (`github_forms()`), which hold GitHub's address, the page and the side once, so with
+scripts off it still opens GitHub's issue form with the page, section and side filled in. Only the
 propose-a-belief form and the two forms on `media.html` that pick their page from a list stay whole on the page. Never
 put a form back on every page; a new kind of form goes in `FORMS` and is built on demand like the rest. Each form is a
 plain GET to a prefilled GitHub issue form, and
@@ -527,6 +528,30 @@ them. What a page may say in sentences is its template's: one caption line a sec
 linking the guide. A structured field a template names (a topic's definition and scope, a linkage page's one-sentence
 bridge, an interest's measure and readings) is a cell of the form, not an essay, and stays one sentence.
 `test_render.py::TestNoPageCarriesAParagraphWrittenForIt` and `test_groups.py` hold it.
+
+### What every page shares is written once (`page.js`)
+
+GitHub Pages publishes a site of up to 1 GB, and by December 2026 this one was 770 MB, about 39 KB a claim or belief page
+and a claim nobody has argued no lighter than the rest. The owner: "Make pages lighter". A page is now about 23 KB and the
+site 527 MB, and nothing anybody wrote was removed: what went was the same words written out on every page. So **a text that
+reads the same on every page is never written into a page**. It goes in `page.js` or in the guide, and a page names it:
+
+- **Hover text** that reads the same everywhere (what a factor measures, a column of What Would Change the Answer, a vote)
+  is a line of `render_site.tips()`, and a page writes `data-t="<code>"` through `tip_attr()`, which falls back to a plain
+  `title` for a text no line holds. `page.js` puts the words on when the page opens. With scripts off a page has no hover
+  text and nothing else is lost; the guide says what each figure means.
+- **The Scoring Engine** shows Quantity and Value. How each is worked out is one table in the guide
+  (`reading.ENGINE_LINES`) and the hover text of the line's name; a new line needs a line there
+  (`test_render.py` holds the two to each other).
+- **A link to a GitHub form** on a page holds the form and the fields intake reads, and not the claim in words where the
+  page has them beside the link: `contribute.js` writes the issue's title and the new tab as the link is used (`finish()`, `titleFor()`), from the heading
+  and the row it stands in. A vote on a factor page, or on a pair of claims the page does not lead with, keeps its title in
+  its address, as every link on a list page does. Intake reads the
+  fields and never the title, so an issue opened with scripts off files the same way.
+- **The names in a page's structured data** are explained by address (`LD_CONTEXT`, `data/ise-context.jsonld`).
+
+`test_render.py::TestPeopleCanTakePart` holds the size of a bare claim page, and the publish fails above 900 MB
+(`SIZE_LIMIT`). The answer to that failure is to write a repeated part once, never to remove an entry.
 
 ### Engagement, and what the home page may show (`engagement.py`)
 
