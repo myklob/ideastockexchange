@@ -3039,7 +3039,7 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
 
     def test_what_this_page_needs_names_where_each_gap_goes(self):
         """The table lists only gaps that point at something the page already holds (its strongest unanswered reason, a
-        reason with no finding under it, a criterion nobody has read). A part with nothing filed is not a line of it
+        reason with no source filed for it or beneath it, a criterion nobody has read). A part with nothing filed is not a line of it
         (the owner, December 2026: hide what has nothing), so a belief with no such gap has no such table."""
         import render_site as RS
         read = 0
@@ -3064,6 +3064,38 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
                 if anchor == 'contribute': self.assertEqual(where, 'Contribute', f'{self.c.key[b]}: a gap links Contribute in other words')
                 self.assertIn(f'id="{anchor}"', h, f'{self.c.key[b]}: the gap points at #{anchor}, which is not on the page')
         self.assertGreater(read, len(self.beliefs) // 2, 'too few beliefs name a gap for this to have read the table')
+
+
+    def test_a_reason_rests_on_argument_alone_only_when_nothing_beneath_it_names_a_source(self):
+        """Seven in ten of the pages with this line named a reason that had a source: the list looked only for findings
+        on the reason's own page. The first repair looked at the reason and its own page and no further, so 36 pages
+        still asked for a study of a claim with a sourced answer filed under it. This reads the tables' own rows, all the
+        way down, and not the rule it holds: a page carries the line when one of its reasons has nothing sourced
+        beneath it, names one of those, and carries it for no other."""
+        import csv, render_site as RS
+        with open(os.path.join(HERE, 'content', 'pages.csv'), encoding='utf-8', newline='') as fh: page = {p['key']: p for p in csv.DictReader(fh)}
+        rows = {}
+        with open(os.path.join(HERE, 'content', 'edges.csv'), encoding='utf-8', newline='') as fh:
+            for e in csv.DictReader(fh):
+                if e['section'] in ('argument', 'evidence'): rows.setdefault(e['page'], []).append(e)
+        def named(e, above=()):
+            if e['section'] == 'evidence' or e['source'].strip() or re.search(r'(?:^|\|)\s*url:\s*\S', e['extra']): return True
+            k = e['claim']
+            if k not in page or k in above: return False
+            return bool(page[k]['etype'].strip()) or any(named(r, (*above, k)) for r in rows.get(k, ()))
+        with_line = without = 0
+        for p in self.c.specs:
+            if self.c.kind(p) not in ('belief', 'claim'): continue
+            H = RS.Html(self.c); H.pid = p
+            said = [g for g, *_ in RS.page_gaps(H, self.c, p) if 'rests on argument alone' in g]
+            key = self.c.key[p]
+            bare = [e['claim'] for e in rows.get(key, ()) if e['section'] == 'argument' and e['claim'] in page and not named(e)]
+            self.assertEqual(len(said), 1 if bare else 0, f'{key}: {said} against the reasons with nothing sourced beneath them, {bare}')
+            if not bare: without += 1; continue
+            with_line += 1
+            self.assertTrue(any(f'href="{k}.html"' in said[0] for k in bare), f'{key}: {said[0]} names none of {bare}')
+        self.assertGreater(with_line, 50, 'too few pages carry the line for this to have read it')
+        self.assertGreater(without, 50, 'every page carries the line, so this has not seen one left off')
 
 
 class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
