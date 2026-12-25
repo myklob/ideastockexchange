@@ -66,6 +66,28 @@ whether his replies to other people's arguments should come in too, said "Bring 
   owner's own words ran longer; an agent's test runs share the machine, so a long harness and a review at once take
   several times as long.
 
+## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)
+
+The owner sent six addresses to list, then Visionary Vocabularies and two introductions (Alex Weissenfels, Bjorn Moren), and
+asked: "search these projects for ways we could integrate our efforts, merge, share resources, share code, get our APIs to do
+stuff together" and "Track what words I should be using instead".
+
+- `similar.csv` lists them all, with a part for people. `builders.html` gains Other tools' words and this site's
+  (`builders.WORDS`) and Working together (`builders.PROJECTS`).
+- `ameliorate/<key>.json` (`ameliorate.py`, `test_ameliorate.py`): each belief as a topic file. Made-up files of 10 and 94
+  boxes were opened in Ameliorate's playground on 2026-12-24 and 2026-12-25.
+- `elsewhere.SITES` takes LokiTalk addresses.
+- What was read of each: Reason Tracker's repository and pages (no license stated; first commit April 2026, front page
+  says Coming Soon), Debate Map's source and its public data address (maps readable with no account, loading a file is for
+  its administrators), the Canonical Debate paper, Ameliorate's source and docs, Visionary Vocabularies and its author's
+  older articles, LokiTalk's help page and app code, and Stephen Llano's university page and newsletter. Not read:
+  his academia.edu page (it turns programs away) and anything behind a login or in a chat channel.
+- Not done, and on the task list: bringing an Ameliorate topic in, comparing Debate Map's claims with those here, what each
+  side stands to lose if a prediction is wrong (from Weissenfels), Reason Tracker's rule on the comparison page. Two lines
+  wait on the owner: whether Linkage becomes Relevance, and writing to the makers about copying claims.
+- Two checks in `test_similar.py` and `test_builders.py` that never ran now run; they had failed the assertions workflow.
+- A limit stopped the full test run once. A scheduled check-in was set so the session restarts by itself.
+
 ## 2026-12-23: a page for builders of other argument tools, and two files they can read (branch `claude/awesome-feynman-krt9a9`)
 
 The owner forwarded a note from Joel Keyser of the Collaborative Reasoning Tech community and asked for the site to explain
