@@ -26,6 +26,20 @@ class TheContent(unittest.TestCase):
             self.assertIn(same, (B.SAME, B.CLOSE, B.DIFFERS))
         for address, holds in B.FILES:
             self.assertTrue(address.strip() and holds.strip(), address)
+        listed = {r['name'] for r in RS.read_similar()}
+        for who, theirs, here, same, note, href in B.WORDS:
+            for cell in (who, theirs, here, note, href): self.assertTrue(cell.strip(), theirs)
+            self.assertIn(same, (B.SAME, B.CLOSE, B.DIFFERS), theirs)
+            self.assertTrue(note.endswith('.'), theirs)
+            self.assertIn(who, listed, f'{theirs}: {who} is not a name on the list of similar efforts')
+        self.assertEqual(len({(w[0], w[1]) for w in B.WORDS}), len(B.WORDS), 'a word is listed twice for one tool')
+        self.assertGreater(len({w[0] for w in B.WORDS}), 2, 'the words of fewer than three tools')
+        self.assertGreater(len({w[3] for w in B.WORDS}), 2, 'every word has the same standing: nobody looked')
+        for who, today, left in B.PROJECTS:
+            self.assertIn(who, listed, f'{who} is not a name on the list of similar efforts')
+            for cell in (today, left): self.assertTrue(cell.strip().endswith('.'), who)
+        self.assertEqual({p[0] for p in B.PROJECTS}, {w[0] for w in B.WORDS}, 'a project has words and no way to work with it, or the reverse')
+        self.assertEqual(len({p[0] for p in B.PROJECTS}), len(B.PROJECTS), 'a project is listed twice')
         self.assertEqual(len({q[1] for q in B.QUESTIONS}), len(B.QUESTIONS), 'a question is answered twice')
         self.assertEqual(len({t[0] for t in B.TERMS}), len(B.TERMS), 'a term is listed twice')
         for group, theirs, standing, note, href in B.INTERESTS:
@@ -37,7 +51,8 @@ class TheContent(unittest.TestCase):
         self.assertGreater(len({i[2] for i in B.INTERESTS}), 2, 'every interest has the same standing: nobody looked')
 
     def test_it_states_facts_and_never_ranks_this_site_above_another(self):
-        said = ' '.join([q[2] for q in B.QUESTIONS] + [t[3] for t in B.TERMS] + [f[1] for f in B.FILES] + [i[3] for i in B.INTERESTS])
+        said = ' '.join([q[2] for q in B.QUESTIONS] + [t[3] for t in B.TERMS] + [w[4] for w in B.WORDS] + [' '.join(p[1:]) for p in B.PROJECTS] + [f[1] for f in B.FILES]
+                        + [i[3] for i in B.INTERESTS])
         said = html.unescape(TEXT.sub(' ', said))
         self.assertNotRegex(said, r'[\u2013\u2014]', 'a dash')
         better = re.findall(r'[^.]*\bbetter\b[^.]*\.', said)
@@ -88,6 +103,39 @@ class ThePage(unittest.TestCase):
             for cell in (theirs, here, same, note): self.assertIn(html.unescape(cell), text)
             self.assertRegex(row, rf'<a\b[^>]*href="{re.escape(html.escape(href))}"')
 
+    def test_every_other_tools_word_is_beside_this_sites_name_for_it_under_the_tool_that_uses_it(self):
+        """The owner, December 2026, of six other projects: "Track what words I should be using instead". Each word is
+        one a named tool uses, the tool's name is a link to it that leaves the site, and the word sits beside this
+        site's name for the same thing with whether the two mean the same."""
+        body = self._section('words')
+        rows = re.findall(r'<tr\b[^>]*>(.*?)</tr>', body[body.index('<tbody'):], re.S)
+        self.assertEqual(len(rows), len(B.WORDS)); self.assertGreater(len(rows), 0)
+        listed = {r['name']: r['address'] for r in RS.read_similar()}
+        for row, (who, theirs, here, same, note, href) in zip(rows, B.WORDS):
+            text = html.unescape(TEXT.sub(' ', row))
+            for cell in (who, theirs, here, same, note): self.assertIn(html.unescape(TEXT.sub(' ', cell)), text, theirs)
+            self.assertRegex(row, rf'<a\b[^>]*href="{re.escape(html.escape(href))}"', theirs)
+            out = re.search(r'<a\b[^>]*href="([^"]+)"[^>]*target="_blank"[^>]*>(.*?)</a>', row, re.S)
+            self.assertIsNotNone(out, theirs)
+            self.assertEqual((html.unescape(out.group(1)), html.unescape(out.group(2))), (listed[who], who))
+
+    def test_each_project_says_what_works_today_and_every_file_it_names_was_written(self):
+        """The owner, the same day: "search these projects for ways we could integrate our efforts, merge, share resources".
+        A project's name leaves the site for its own address, and a file the table says a project can open is there."""
+        body = self._section('projects')
+        rows = re.findall(r'<tr\b[^>]*>(.*?)</tr>', body[body.index('<tbody'):], re.S)
+        self.assertEqual(len(rows), len(B.PROJECTS)); self.assertGreater(len(rows), 0)
+        listed = {r['name']: r['address'] for r in RS.read_similar()}
+        key = next(self.c.key[b] for b in sorted(self.c.beliefs) if os.path.exists(os.path.join(self.site, 'p', self.c.key[b] + '.html')))
+        named = 0
+        for row, (who, today, left) in zip(rows, B.PROJECTS):
+            self.assertIn(f'href="{html.escape(listed[who])}"', row, who)
+            for cell in (today, left): self.assertIn(cell, row, who)
+            for path in re.findall(r'<code>(.*?)</code>', row, re.S):
+                self.assertTrue(os.path.exists(os.path.join(self.site, path.replace('{key}', key))), f'{who}: {path} was not written')
+                named += 1
+        self.assertGreater(named, 0)
+
     def test_every_interest_is_on_the_page_with_where_the_site_stands_and_a_link_that_says_what_it_opens(self):
         """The community's own list, option by option, each with whether it is built here (Yes, In part or No), one sentence and a link.
         The link's words are the heading of the page it opens, so NAMES cannot drift from the pages."""
@@ -113,7 +161,7 @@ class ThePage(unittest.TestCase):
 
     def test_what_a_program_can_read_comes_before_the_long_table_of_interests(self):
         """A builder comes for the files. The interests table is the longest on the page, so it goes last."""
-        at = [self.page.index(f'id="{i}"') for i in ('questions', 'terms', 'files', 'interests')]
+        at = [self.page.index(f'id="{i}"') for i in ('questions', 'terms', 'words', 'projects', 'files', 'interests')]
         self.assertEqual(at, sorted(at))
 
     def test_who_marked_which_interest_is_not_on_the_page(self):
@@ -145,8 +193,7 @@ class ThePage(unittest.TestCase):
             if not os.path.exists(path): continue
             with open(path, encoding='utf-8') as fh: page = json.load(fh)
             for up in page['listed_on']: self.assertTrue(os.path.exists(os.path.join(self.site, 'p', up + '.json')), (key, up))
-            if self.c.kind(pid) not in ('belief', 'claim'):
-                self.assertNotIn('entries', page, key); continue
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
             walked += 1
             for e in page['entries']:
                 entries += 1
@@ -164,6 +211,24 @@ class ThePage(unittest.TestCase):
                 got = sum(e['total_score'] for e in page['entries'] if e['side'] == side and e['counted'])
                 self.assertAlmostEqual(got, total, places=4, msg=f'{key}: the entries {side} add up to {got}, the page says {total}')
         self.assertGreater(walked, 3); self.assertGreater(entries, 3)
+
+    def test_only_a_belief_or_claims_file_holds_entries(self):
+        """A linkage page's reasons are not counted the way a belief's are, so its file does not say they are."""
+        import json
+        from test_score_rules import PAGES, EDGES, TOPIC
+        src, out = tempfile.mkdtemp(prefix='builders-src-'), tempfile.mkdtemp(prefix='builders-out-')
+        try:
+            IT.write_csv(PAGES, EDGES, src, topics=TOPIC)
+            c, _ = RS.build(src, os.path.join(out, 's'))
+            seen = set()
+            for pid, key in c.key.items():
+                path = os.path.join(out, 's', 'p', key + '.json')
+                if not os.path.exists(path): continue
+                with open(path, encoding='utf-8') as fh: page = json.load(fh)
+                counted = c.kind(pid) in ('belief', 'claim'); seen.add(counted)
+                self.assertEqual('entries' in page, counted, key)
+            self.assertEqual(seen, {True, False}, 'the tables hold no page of the other kind, so nothing was compared')
+        finally: shutil.rmtree(src); shutil.rmtree(out)
 
     def test_it_is_headed_as_every_link_to_it_reads_and_no_link_on_it_is_dead(self):
         t = B.TITLE
