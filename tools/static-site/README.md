@@ -93,9 +93,14 @@ finding, and that needs a reason, not a fix to the test.
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
     A recorded outcome moves a belief's Score and      test_outcome  test_it_moves_the_score_of_a_belief_and_no_other_number_on_any_page
       no other number
-    An advertisement moves nothing                     test_ads      test_nothing_but_the_page_builder_imports_the_advertising, test_the_module_imports_nothing_of_the_sites_and_opens_no_table
-    The home page lists no claim with more filed       test_render   test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it
-      against it than for it
+    An advertisement moves nothing                     test_ads      test_nothing_but_the_page_builder_imports_the_advertising, test_the_module_imports_nothing_of_the_sites_and_opens_no_table,
+                                                                     test_at_run_time_no_scorer_loads_the_advertising, test_the_page_builder_hands_the_advertising_no_score
+    Only the build that publishes carries advertising  test_ads      test_a_build_carries_no_advertisement_unless_it_is_asked_to, test_only_the_command_that_publishes_asks
+    The home page lists no claim with more filed       test_render   test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it,
+      against it than for it, on any card                            test_every_card_that_ranks_pages_leaves_out_what_the_rule_holds_to_be_losing,
+                                                                     test_the_zero_line_is_held_at_the_two_decimals_a_page_shows
+    A card that says strong or best checks it          test_render   test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_below_half,
+                                                                     test_the_works_card_ranks_by_a_yardstick_of_the_work_and_lists_none_argued_down_on_its_own_page
     Every port gives the same numbers                  conformance.py, run in CI
 
 Two things the list does not promise, on purpose. Two different claims that say nearly the same thing still count

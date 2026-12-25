@@ -15,8 +15,17 @@ export interface BeliefUnitInput {
   positivity: number;
   /** 0..1; how settled the score is under scrutiny */
   stabilityScore: number;
-  /** 0..1; how strong a claim is being made (Weak..Extreme) */
+  /**
+   * 0..1; how strong a claim is being made (Weak..Extreme). The Arena's tank
+   * reads it; no Battlefield stat does, so a bolder wording wins no round.
+   */
   claimStrength: number;
+  /**
+   * 0..1; the belief's Verification score, the evidence half of its truth
+   * score as the belief page shows it: the share of weighed evidence on the
+   * supporting side. 0.5 when no evidence is filed.
+   */
+  verificationScore: number;
   /** Total arguments attached to this belief (both sides) */
   argumentCount: number;
   /** Arguments asserting the belief (side === "agree") */
@@ -39,7 +48,10 @@ export interface BeliefUnitInput {
   contributorCount: number;
   /** Distinct users who voted or revised a vote on its edges in the last 24 hours */
   dailyContributorCount: number;
-  /** Distinct users who revised a vote on its edges: people who changed their level of support */
+  /**
+   * Distinct users who revised a vote on its edges: people who changed their
+   * level of support. Reported with the unit; no stat reads it.
+   */
   supportChangerCount: number;
 }
 
@@ -51,6 +63,7 @@ export interface BeliefUnitStats {
   defense: number;
   speed: number;
   aoe: number;
+  /** Overall power, the mean of POWER_STATS. The higher one wins a round. */
   overall: number;
   level: number;
   /** A short label for the unit class based on dominant stat. */
@@ -110,34 +123,44 @@ export type PlayerCharacterClass =
   | 'Initiate';  // not enough activity yet
 
 /**
+ * The stats averaged into overall power, which decides a round. Speed is left
+ * out: it counts the people voting on a belief's reasons, and attention is not
+ * a reason a belief should win. It is still shown, and still names the Scout.
+ * No stat listed here may read a vote, or a crowd can outweigh the evidence.
+ */
+export const POWER_STATS = ['hp', 'strength', 'attack', 'defense', 'aoe'] as const;
+
+/**
  * Compute battlefield-unit stats for a single belief.
  *
  * Mapping rationale:
  *   HP       ← stabilityScore (how much damage the belief can absorb).
  *   Strength ← the belief's overall score (positivity, -100..+100 → 0..100).
- *   Attack   ← claimStrength × log of argument count (bold, well-argued
- *              beliefs deal heavy damage).
+ *   Attack   ← the Verification score, plus the log of the argument count and
+ *              the evidence count (a belief whose facts check out hits hard).
+ *              Claim strength is not read: how boldly a belief is worded says
+ *              nothing about whether it is right.
  *   Defense  ← supporting structure (laws, agreeing arguments, upstream
- *              support) plus the people who changed their level of support:
- *              a belief that survives reconsideration is battle-tested. A
- *              multiplier applies if it stays positive despite many opposing
- *              arguments ("withstood attacks").
+ *              support). A multiplier applies if the belief stays positive
+ *              despite many opposing arguments ("withstood attacks"): it is
+ *              tested by reasons filed against it, not by votes re-cast.
  *   Speed    ← contributors, all-time and in the last 24 hours, with content
  *              volume as the floor. Page views are not counted: with no user
- *              accounts a view counter is free to inflate.
+ *              accounts a view counter is free to inflate. Not part of overall
+ *              power (POWER_STATS).
  *   AoE      ← downstream dependency count (how many beliefs lean on this).
  *
  * These are game stats. Nothing in the scoring engine reads them.
  */
 export function computeBeliefUnitStats(input: BeliefUnitInput): BeliefUnitStats {
   const stability = clamp01(input.stabilityScore);
-  const claim = clamp01(input.claimStrength);
+  const verification = clamp01(input.verificationScore);
 
   const hp = round(stability * 100);
   const strength = round(clamp((input.positivity + 100) / 2, 0, 100));
 
   const argLog = Math.log2(input.argumentCount + 1);
-  const attackRaw = 10 + claim * 50 + argLog * 8 + input.evidenceCount * 0.5;
+  const attackRaw = 10 + verification * 50 + argLog * 8 + input.evidenceCount * 0.5;
   const attack = round(clamp(attackRaw, 0, 100));
 
   const withstoodAttacks =
@@ -147,8 +170,7 @@ export function computeBeliefUnitStats(input: BeliefUnitInput): BeliefUnitStats 
     (10 +
       input.supportingLawsCount * 6 +
       input.agreeArgumentCount * 2 +
-      input.upstreamSupportCount * 3 +
-      input.supportChangerCount * 5) *
+      input.upstreamSupportCount * 3) *
     defenseMultiplier;
   const defense = round(clamp(defenseRaw, 0, 100));
 
@@ -163,7 +185,10 @@ export function computeBeliefUnitStats(input: BeliefUnitInput): BeliefUnitStats 
 
   const aoe = round(clamp(input.downstreamCount * 12, 0, 100));
 
-  const overall = round((hp + strength + attack + defense + speed + aoe) / 6);
+  const scored = { hp, strength, attack, defense, aoe };
+  const overall = round(
+    POWER_STATS.reduce((sum, key) => sum + scored[key], 0) / POWER_STATS.length,
+  );
   const level = Math.max(1, Math.floor(1 + Math.sqrt(contentVolume / 5)));
 
   return {

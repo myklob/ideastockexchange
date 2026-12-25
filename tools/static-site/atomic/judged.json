@@ -1087,6 +1087,24 @@
   "verdict": "keep",
   "was": "Congressional staff are paid far less than members and rely on savings a stock ban would restrict."
  },
+ "contested-public-question-argued-better|discussion-forums-built-threads-where": {
+  "because": [
+   "In a forum built as threads, each new post can change the subject."
+  ],
+  "core": "Discussion forums built as threads never reach a conclusion.",
+  "problem": "The sentence carried its own reason in a second clause.",
+  "second_reader": false,
+  "verdict": "rewrite",
+  "was": "Discussion forums built as threads, where each new post can change the subject, never reach a conclusion."
+ },
+ "contested-public-question-argued-better|platforms-people-use-debate-ideas": {
+  "bridge": "Maximizing engagement is a different goal from finding the truth.",
+  "core": "The platforms people use to debate ideas were built to maximize engagement.",
+  "problem": "The sentence carried the inference to the belief in a second clause.",
+  "second_reader": false,
+  "verdict": "rewrite",
+  "was": "The platforms people use to debate ideas were built to maximize engagement, which is a different goal from finding the truth."
+ },
  "country-needs-capable-people|row:655": {
   "second_reader": false,
   "verdict": "keep",
@@ -3464,6 +3482,21 @@
   ],
   "verdict": "rewrite",
   "was": "Value ranges are the whole objection to the financial disclosure form, and the top range is open-ended above $50 million."
+ },
+ "public-policy-driven-data|expert-consensus-has-been": {
+  "bridge": "Policy frameworks that defer excessively to expert consensus build in a systematic lag before correcting errors that independent political pressure might have caught sooner.",
+  "core": "Expert consensus has been wrong on important questions, sometimes systematically.",
+  "problem": "The sentence carried the inference to the belief in a second clause.",
+  "second_reader": false,
+  "verdict": "rewrite",
+  "was": "Expert consensus has been wrong on important questions, sometimes systematically, so policy frameworks that defer excessively to it build in a systematic lag before correcting errors that independent political pressure might have caught sooner."
+ },
+ "public-policy-driven-data|measurable-outcomes-create-own": {
+  "core": "Measurable outcomes create their own distortions through Goodhart's Law.",
+  "problem": "The sentence carried its own reason in a second clause, which is already the finding filed beneath it.",
+  "second_reader": false,
+  "verdict": "rewrite",
+  "was": "Measurable outcomes create their own distortions, because when a measure becomes a target it ceases to be a good measure (Goodhart's Law)."
  },
  "public-trust-congress-five|row:325": {
   "second_reader": false,
