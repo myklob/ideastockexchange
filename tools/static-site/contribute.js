@@ -134,7 +134,7 @@
     var up = vote === 'agree';
     if (on) return (up ? '\uD83D\uDC4D Strong linkage' : '\uD83D\uDC4E Weak linkage') + ': "' + clip(text || key, 70) + '" ' +
       (up ? 'bears' : 'bears little') + ' on "' + clip(onText || on, 70) + '"';
-    return (up ? '\uD83D\uDC4D Agree' : '\uD83D\uDC4E Disagree') + ': ' + clip(text || key, 120);
+    return (up ? '\uD83D\uDC4D Feels true' : '\uD83D\uDC4E Feels false') + ': ' + clip(text || key, 120);
   }
 
   /* on: the page the claim is a row on, for a vote on whether it bears there rather than on whether it is true;
@@ -305,6 +305,65 @@
       'A claim is read on its own page, so say what it is: "a ban on officials owning individual stocks", not "these rules".' : '';
   }
 
+  /* A thumb says what a reader feels, in one click and with no account: it is kept in this browser and sent nowhere,
+     because the site has no server to send it to. A second click takes it back and the other thumb changes it. The
+     figure beside a thumb stays the count everyone sees, so the note says where this vote is and links the filled-in
+     GitHub form, the thumb's own address, for a reader who wants it counted there. With scripts off, or with a key
+     held, the thumb is that link. */
+  var VOTES = 'ise-votes';
+  var held = {};                       /* the votes of this visit, for a browser that will not store them */
+  function parseVote(href) {
+    var q = {}, parts = String(href || '').replace(/^[^?]*\??/, '').split('&');
+    for (var i = 0; i < parts.length; i++) { var at = parts[i].indexOf('='); if (at > 0) q[parts[i].slice(0, at)] = decodeURIComponent(parts[i].slice(at + 1)); }
+    if (!q.page || (q.vote !== 'agree' && q.vote !== 'disagree')) return null;
+    return {id: q.page + (q.on ? ' ' + q.on : ''), vote: q.vote};
+  }
+  function castVote(votes, v) {
+    var out = {}, k;
+    for (k in votes) if (Object.prototype.hasOwnProperty.call(votes, k)) out[k] = votes[k];
+    if (out[v.id] === v.vote) delete out[v.id]; else out[v.id] = v.vote;
+    return out;
+  }
+  function readVotes() {
+    try { var got = JSON.parse(root.localStorage.getItem(VOTES) || '{}'); return got && typeof got === 'object' ? got : {}; }
+    catch (e) { return held; }
+  }
+  function saveVotes(votes) {
+    held = votes;
+    try { root.localStorage.setItem(VOTES, JSON.stringify(votes)); return true; } catch (e) { return false; }
+  }
+  /* every thumb in a part of the page drawn as this reader left it; kept is false when the browser would not store the vote */
+  function showVotes(scope, kept) {
+    var votes = readVotes(), thumbs = scope.querySelectorAll('a.vote');
+    for (var i = 0; i < thumbs.length; i++) {
+      var a = thumbs[i], v = parseVote(a.getAttribute('href')), on = !!v && votes[v.id] === v.vote, box = a.parentNode;
+      if (!v) continue;
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var old = box.querySelector('.mine[data-vote="' + v.vote + '"]');
+      if (old) box.removeChild(old);
+      if (!on) continue;
+      var sr = a.querySelector('.sr'), word = (sr || a).textContent.replace(/^feels /i, '');
+      var note = el('span', 'Feels ' + word + ' to you. ' + (kept === false ? 'This browser will not save it. ' : 'Saved in this browser only. '),
+        {'class': 'vn mine', 'data-vote': v.vote, role: 'status'});
+      note.appendChild(el('a', 'Count it for everyone (GitHub account)', {href: a.getAttribute('href'), target: '_blank', rel: 'nofollow noopener'}));
+      box.appendChild(note);
+    }
+  }
+  function wireVotes() {
+    var use = function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null, v = a && parseVote(a.getAttribute('href'));
+      if (!v || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (ev.type === 'keydown' && ev.key !== ' ') return;
+      ev.preventDefault();
+      showVotes(document, saveVotes(castVote(readVotes(), v)));
+    };
+    document.addEventListener('click', use);
+    document.addEventListener('keydown', use);     /* a button answers to the space bar; a link does not */
+    root.addEventListener('storage', function (ev) { if (ev.key === VOTES) showVotes(document); });
+    showVotes(document);
+  }
+
   function showMatches(form, matches) {
     var dup = form.querySelector('.dup'), button = form.querySelector('button[type=submit]');
     var repo = form.getAttribute('data-repo'), site = (form.getAttribute('data-index') || '').replace(/data\/[^\/]*$/, '');
@@ -329,12 +388,13 @@
       var c = matches[i].claim, li = el('li');
       li.appendChild(c.page ? el('a', c.text, {href: site + c.page}) : el('span', c.text + (c.draft ? ' (a draft)' : '')));
       li.appendChild(document.createTextNode(' It is this one: '));
-      li.appendChild(el('a', 'agree', {href: voteUrl(repo, c.key, 'agree', null, c.text), rel: 'nofollow', target: '_blank'}));
+      li.appendChild(el('a', 'feels true', {'class': 'vote', href: voteUrl(repo, c.key, 'agree', null, c.text), rel: 'nofollow'}));
       li.appendChild(document.createTextNode(' / '));
-      li.appendChild(el('a', 'disagree', {href: voteUrl(repo, c.key, 'disagree', null, c.text), rel: 'nofollow', target: '_blank'}));
+      li.appendChild(el('a', 'feels false', {'class': 'vote', href: voteUrl(repo, c.key, 'disagree', null, c.text), rel: 'nofollow'}));
       list.appendChild(li);
     }
     dup.appendChild(list);
+    showVotes(dup);
   }
 
   function wireForm(form) {
@@ -475,12 +535,7 @@
     root.addEventListener('hashchange', function () { openForm(root.location.hash.slice(1)); });
     /* A link whose form is open closes it, as a button that opens a popover does. The browser has already closed
        the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
-    /* A thumb opens its filled-in vote on GitHub in a new tab, as a form does, so the page being read is kept. It
-       is set as the thumb is used and not written on every thumb, which a page can carry hundreds of. */
-    document.addEventListener('click', function (ev) {
-      var thumb = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null;
-      if (thumb && !thumb.getAttribute('target')) { thumb.setAttribute('target', '_blank'); thumb.setAttribute('rel', 'nofollow noopener'); }
-    }, true);
+    wireVotes();
     var closing = null;
     document.addEventListener('pointerdown', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a.addlink[data-add]') : null;
@@ -503,7 +558,7 @@
   }
 
   var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
     pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {

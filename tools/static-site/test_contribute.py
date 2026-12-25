@@ -33,6 +33,9 @@ out.interestSections = C.INTEREST_SECTIONS;
 out.urls = job.urls.map(function (u) { return C.issueUrl(REPO, u.section, u.side, u.page, u.fields); });
 out.vote = C.voteUrl(REPO, 'some-key', 'disagree');
 out.voteOn = C.voteUrl(REPO, 'some-key', 'agree', 'some-page');
+out.parsed = [C.parseVote(out.vote), C.parseVote(out.voteOn), C.parseVote('https://example.org/issues/new?page=a')];
+var up = {id: 'a', vote: 'agree'}, down = {id: 'a', vote: 'disagree'}, one = C.castVote({b: 'agree'}, up);
+out.cast = [one, C.castVote(one, down), C.castVote(one, up)];
 out.titles = job.titles.map(function (t) { return C.voteTitle(t[0], t[1], t[2], t[3], t[4]); });
 process.stdout.write(JSON.stringify(out));
 """.replace('REPO', json.dumps(REPO))
@@ -187,10 +190,21 @@ class TestTheScoringPort(unittest.TestCase):
         self.assertTrue(parse_qs(long.query)['text'][0].startswith('xxx'))
         v = urlsplit(self.out['vote'])
         self.assertEqual(parse_qs(v.query), {'template': ['vote.yml'], 'labels': ['vote'], 'page': ['some-key'],
-                                             'vote': ['disagree'], 'title': ['👎 Disagree: some-key']})
+                                             'vote': ['disagree'], 'title': ['👎 Feels false: some-key']})
         v = urlsplit(self.out['voteOn'])
         self.assertEqual(parse_qs(v.query)['on'], ['some-page'], 'a vote on whether a row bears on its page lost the page')
         self.assertEqual(parse_qs(v.query)['title'], ['👍 Strong linkage: "some-key" bears on "some-page"'])
+
+    def test_a_thumb_is_one_click_that_is_kept_changed_or_taken_back(self):
+        """The owner, December 2026, of a thumb that opened a GitHub issue: "It shouldn't do that. I don't want to create
+        a new issue. I just want to say that this argument feels true"."""
+        self.assertEqual(self.out['parsed'], [{'id': 'some-key', 'vote': 'disagree'}, {'id': 'some-key some-page', 'vote': 'agree'}, None],
+                         'whether a claim feels true and whether it bears on a page are two votes')
+        self.assertEqual(self.out['cast'], [{'b': 'agree', 'a': 'agree'}, {'b': 'agree', 'a': 'disagree'}, {'b': 'agree'}],
+                         'the other thumb changes a vote, the same thumb takes it back, and no other vote is touched')
+        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        use = src[src.index('function wireVotes'):src.index('function showMatches')]
+        self.assertIn('ev.preventDefault()', use, 'a click on a thumb leaves the page')
 
     def test_a_vote_arrives_under_the_same_title_from_the_script_and_from_the_page(self):
         """The issue title is the first thing the GitHub page shows, so it names the thumb clicked and the claim in
@@ -200,7 +214,7 @@ class TestTheScoringPort(unittest.TestCase):
         for t, js in zip(self.titles, self.out['titles']):
             self.assertEqual(js, RS.vote_title(*t), f'the script and the page title {t} differently')
         self.assertTrue(self.out['titles'][1].endswith('…'), 'a long claim was not cut')
-        self.assertLessEqual(len(self.out['titles'][1]), 130)
+        self.assertLessEqual(len(self.out['titles'][1]), 135)
 
     def test_every_field_the_script_sends_is_one_the_issue_form_has_and_intake_reads(self):
         """A query parameter GitHub has no field for is dropped without a word, and a heading intake does not
@@ -611,7 +625,7 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 520)
+        self.assertLessEqual(src.count('\n'), 600)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')

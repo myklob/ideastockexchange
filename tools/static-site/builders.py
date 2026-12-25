@@ -33,7 +33,7 @@ QUESTIONS = [
      'what is filed on it.',
      [('about.html', 'What this site is')]),
     ('Currently Usable', 'Whether it can be used today',
-     'Yes. Every page can be read with no account. Adding a reason, a finding or a vote takes a free GitHub account: a vote counts '
+     'Yes. Every page can be read with no account. A thumb takes one click and stays in the reader&rsquo;s browser. Adding a reason or a finding, or having a vote counted for everyone, takes a free GitHub account: a vote counts '
      'at once, and anything else waits in a pull request until the maintainer merges it.',
      [('reading.html#take-part', 'How to take part'), ('outline.html', 'Reason Outline')]),
     ('Paper / Git / Info URL', 'Where the code and the rule are',
