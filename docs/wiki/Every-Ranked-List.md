@@ -57,7 +57,7 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 ### Predictions
 
 - **Lives at:** [predictions.html](https://myklob.github.io/ideastockexchange/beliefs/predictions.html); home card; [lists.html#predictions](https://myklob.github.io/ideastockexchange/beliefs/lists.html#predictions).
-- **Rule:** each prediction's deadline is read out of its words (a full date as written, a month or quarter to its last day, a year to 31 December) and compared with the date of the revision the site was built from, not the clock. Overdue first, then the next 90 days (`SOON = 90` in `predictions.py`), then later, with settled predictions listed apart. A prediction is settled once a finding about what happened is filed on its own page; it came true if that evidence lifts its truth to 0.55 or more, and did not if it drops it to 0.45 or less (`CAME_TRUE = 0.55` in `predictions.py`). Nobody types a verdict.
+- **Rule:** each prediction's deadline is read out of its words (a full date as written, a month or quarter to its last day, a year to 31 December) and compared with the date of the revision the site was built from, not the clock. Overdue first, then the next 90 days (`SOON = 90` in `predictions.py`), then later, with settled predictions listed apart. A prediction is settled once a report of what happened is filed on its own page; it came true if what is recorded weighs 0.50 or more toward it happened, and did not if it weighs 0.50 or more toward it did not (`SETTLED_AT = 0.50` in `predictions.py`). Nobody types a verdict.
 - **Today:** 372 predictions listed.
 
 ### Where counting every reason and the truth score disagree

@@ -213,6 +213,16 @@ class TestBothListsAreCutAndNothingIsDropped(Built):
                 rest = re.sub(r'<p class="(?:deck|views|facts)"[^>]*>.*?</p>', '', top, flags=re.S)
                 self.assertEqual(text(rest).strip(), '', f'{name} has more than a line and its counts above the list')
 
+    def test_the_belief_named_under_a_prediction_ends_without_its_full_stop(self):
+        """The sentence goes on after it ("On <belief>; follows if the belief is true"), so its full stop is dropped."""
+        named = 0
+        for first in ('bets.html', 'predictions.html'):
+            for name, h in self.files(first):
+                for shown in re.findall(r'On <a href="p/[^"]+">([^<]*)</a>; follows if', h):
+                    named += 1
+                    self.assertFalse(shown.endswith('.'), f'{name}: {shown}')
+        self.assertGreater(named, 0, 'no belief was named under a prediction')
+
     def test_the_words_stay_plain(self):
         for first in ('bets.html', 'predictions.html'):
             for name, h in self.files(first):

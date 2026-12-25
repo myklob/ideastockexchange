@@ -70,6 +70,14 @@ class ThePage(unittest.TestCase):
     def setUpClass(cls):
         cls.src = tempfile.mkdtemp(prefix='builders-src-')
         pages, edges = tables()
+        # A linkage page with one objection on it, so some entry on the site names one: without it, the check below that
+        # every page an entry names was written had nothing to run on.
+        pages += [dict(key='l', kind='linkage', parent='b',
+                       text='Fewer cyclists killed on Denver streets is a reason to build protected bike lanes on every arterial street.'),
+                  dict(key='lo', kind='claim', parent='l',
+                       text='Most cyclists killed in Denver are killed on streets that are not arterial streets.')]
+        edges[0]['link'] = 'l'
+        edges.append(dict(page='l', section='argument', side='disagree', claim='lo'))
         IT.write_csv(pages, edges, cls.src, topics=[])
         cls.out = tempfile.mkdtemp(prefix='builders-out-')
         cls.site = os.path.join(cls.out, 's')
@@ -187,7 +195,7 @@ class ThePage(unittest.TestCase):
         """What the page tells a program to do: walk a belief's tree from file to file. Each entry names a file that was
         written, and the entries counted on a side add up to what the same file says that side weighs."""
         import json
-        walked = entries = 0
+        walked = entries = named = 0
         for pid, key in self.c.key.items():
             path = os.path.join(self.site, 'p', key + '.json')
             if not os.path.exists(path): continue
@@ -205,12 +213,15 @@ class ThePage(unittest.TestCase):
                     with open(os.path.join(self.site, 'p', e['page'] + '.json'), encoding='utf-8') as fh: below = json.load(fh)
                     self.assertIn(key, below['listed_on'], f'{e["page"]} does not say {key} lists it')
                 for name in ('linkage_page', 'importance_page', 'uniqueness_page'):
-                    if e[name] is not None: self.assertTrue(os.path.exists(os.path.join(self.site, 'p', e[name] + '.json')), (key, e[name]))
+                    if e[name] is None: continue
+                    named += 1
+                    self.assertTrue(os.path.exists(os.path.join(self.site, 'p', e[name] + '.json')), (key, e[name]))
             says = page['counting_every_reason']
             for side, total in (('for', says['weight_for']), ('against', says['weight_against'])):
                 got = sum(e['total_score'] for e in page['entries'] if e['side'] == side and e['counted'])
                 self.assertAlmostEqual(got, total, places=4, msg=f'{key}: the entries {side} add up to {got}, the page says {total}')
         self.assertGreater(walked, 3); self.assertGreater(entries, 3)
+        self.assertGreater(named, 0, 'no entry named a linkage, importance or uniqueness page')
 
     def test_only_a_belief_or_claims_file_holds_entries(self):
         """A linkage page's reasons are not counted the way a belief's are, so its file does not say they are."""

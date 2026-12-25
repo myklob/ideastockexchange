@@ -7,9 +7,16 @@ every prediction into overdue, coming due, resolved and later, and gives each on
 Recording an outcome uses the machinery the site already has. A prediction is a claim with its own page; what
 happened is a finding posted on that page as a report that it came true or did not (outcome.records), with its source,
 and the finding moves the prediction's truth score by the ordinary rules. Any other finding there is evidence about
-whether it will happen, and does not make the prediction settled. So "came true" means the prediction's own page has an outcome recorded and its truth has risen above
-the line, and "did not" means it has fallen below. Nothing here is typed in as a verdict, and a resolved prediction
-reaches the belief above it through the same row it always sat on.
+whether it will happen, and does not make the prediction settled. "Came true" means what is recorded weighs SETTLED_AT
+or more toward it happened (outcome.settled: the strongest record that it happened less the strongest that it did
+not), and "did not" means it weighs that much toward it did not. Nothing here is typed in as a verdict, and a
+resolved prediction reaches the belief above it through the same row it always sat on.
+
+Until December 2026 the two words were read from the page's truth score (0.55 or more, 0.45 or less), which also
+counts every forecast filed before the event. A prediction with one sourced forecast for it and a certified result
+against it then read "recorded, still unclear" at a truth of 0.50, under a line saying the record weighed 0.90 toward
+it did not, and a page whose forecasts had lifted it past 0.55 would have read "came true" on a report that it did
+not. What happened is read from the reports of what happened.
 
 "Today" is the date of the revision the site was built from, not the clock, so a build can be reproduced exactly.
 """
@@ -21,7 +28,7 @@ import outcome as OUTCOME
 MONTHS = {m: i for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
                                       'october', 'november', 'december'), 1)}
 SOON = 90          # days ahead that count as coming due
-CAME_TRUE = 0.55   # a recorded outcome above this truth reads as came true; below 1 - this, as did not
+SETTLED_AT = 0.50  # what is recorded weighs this much or more toward it happened: came true; toward it did not: did not
 _FULL = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.?\s+(\d{1,2}),?\s+(20\d\d)\b', re.I)
 _DAY_FIRST = re.compile(r'\b(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(20\d\d)\b', re.I)
 _ISO = re.compile(r'\b(20\d\d)-(\d\d)-(\d\d)\b')
@@ -145,11 +152,13 @@ def tracker(c, today=None):
             for d in sp.get(key, []):
                 pid = d.get('id')
                 if pid not in c.specs: continue
-                recorded = OUTCOME.settled(c, pid) is not None   # a report of what happened, not any finding on the page
+                st = OUTCOME.settled(c, pid)   # the reports of what happened, not any finding on the page
+                recorded = st is not None
                 t = c.truth(pid)
                 outcome = None
                 if recorded:
-                    outcome = 'came true' if t >= CAME_TRUE else ('did not' if t <= 1 - CAME_TRUE else 'recorded, still unclear')
+                    net = round(st['net'], 9)
+                    outcome = 'came true' if net >= SETTLED_AT else ('did not' if net <= -SETTLED_AT else 'recorded, still unclear')
                 due = due_date(d.get('deadline'))
                 if due == NOW: due = today
                 row = dict(page=pid, belief=b, side=side, deadline=d.get('deadline') or '', due=due, recorded=recorded, outcome=outcome, truth=t)
