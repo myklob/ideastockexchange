@@ -2521,6 +2521,17 @@ def rowref(H, c, d):
     if is_page(d.get('id')): return H.a(d['id'], strip_period(c.text(d['id'])))
     return esc(strip_period(d.get('text') or d.get('advertised') or ''))
 
+def sourced(c, d, above=()):
+    """Whether anything filed for a reason names a source, on its own line or anywhere beneath it: a source or address
+    filed with it, a strength its page declares, a finding on its page, or the same of a reason listed there, for it or
+    against it. A sourced correction counts, because what the reason needs next is an answer to it and not a study."""
+    if d.get('source') or d.get('url'): return True
+    i = d.get('id')
+    if not is_page(i) or i in above: return False
+    sp = c.specs[i]
+    return bool(sp.get('etype') or sp['evid']['for'] or sp['evid']['against']) or any(
+        sourced(c, r, (*above, i)) for side in ('agree', 'disagree') for r in sp['args'][side])
+
 def page_gaps(H, c, pid):
     """What this page needs right now, read off its own tables: the counterargument its strongest reason has not met,
     the reason resting on argument alone, the yardstick nobody has read. Each is (gap, where, who, the id of the form on
@@ -2540,10 +2551,9 @@ def page_gaps(H, c, pid):
         top = max(pairs, key=lambda x: abs(x[1]['score']))[0] if pairs else None
         who = f'someone who holds the {noun}' if weak == 'agree' else f'someone who rejects the {noun}'
         if top: out.append((f'A reason to {weak} that answers: “{rowref(H, c, top)}”', f'{REASONS_TITLE[noun == "claim"]}, {side}', who, f'add-argument-{weak}'))
-    # a source filed with the reason, or a strength its page declares, is a source: the line once read only the findings
-    # on the reason's own page, and told the reader of 604 pages that a sourced reason rested on argument alone
-    unsourced = [d for d in A + D if is_page(d.get('id')) and not (d.get('source') or d.get('url') or c.specs[d['id']].get('etype')
-                 or c.specs[d['id']]['evid']['for'] or c.specs[d['id']]['evid']['against'])]
+    # the line once read only the findings on the reason's own page, and told the reader of 604 pages that a sourced
+    # reason rested on argument alone
+    unsourced = [d for d in A + D if is_page(d.get('id')) and not sourced(c, d)]
     if unsourced:
         d = max(unsourced, key=lambda d: c.rank.of(d['id']))
         out.append((f'A study, record or dataset for “{rowref(H, c, d)}”, which rests on argument alone', 'Evidence Ledger', 'anyone with the source', 'add-evidence'))
@@ -8762,8 +8772,15 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         t = ameliorate_topic(c, pid); wrong = AMEL.faults(t)
         if wrong: raise ValueError(f'ameliorate/{c.key[pid]}.json: ' + '; '.join(wrong[:3]))
         _write(os.path.join(outdir, 'ameliorate', c.key[pid] + '.json'), AMEL.dumps(t))
-    # advertising is added to the finished pages, every one alike, and only when ads.csv names something to run
-    if advertise: ADS.place(outdir, ads_of(c))
+    # advertising is added to the finished pages, and only when ads.csv names something to run. Google's goes on the
+    # pages the file names, which are beliefs, claims and groups: a linkage, interest or work page has an address under
+    # p/ as well, and only the tables can tell it from a claim's
+    if advertise:
+        kinds = {f'p/{c.key[p]}.html': c.kind(p) for p in c.specs if p in c.key}
+        for name in ads_of(c)['pages']:
+            if kinds.get(name, 'claim') not in ('belief', 'claim'):
+                raise ValueError(f"ads.csv names {name}, whose page is of the kind {kinds[name]}: Google's advertising goes only on the page of a belief, a claim or a group")
+        ADS.place(outdir, ads_of(c))
     # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
     # an id on that page. A link whose part is missing still opens the page, at its top, so nothing else shows it.
     files = set(os.listdir(os.path.join(outdir, 'p')))

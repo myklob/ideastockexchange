@@ -20,7 +20,10 @@ The owner, asked which advertising to set up first, answered "Start with AdSense
   person were put right on the pages about LeBron James, AI novels and school phones. Five beliefs' Scores moved. The other 33 faults are in
   `factcheck/page_faults.json`, with a line on the task list.
 - What this page needs right now said a reason "rests on argument alone" on 604 pages where a source was filed for it. It
-  now reads the source filed with the reason and the strength its page declares.
+  now reads every source filed for the reason and beneath it, and 279 pages carry the line.
+- A second pair of readers went over those fixes before the merge and found faults in them, among them a restaurant owner
+  listed as against ending tips who has said the opposite, and one trial counted several times over for one belief. Read
+  a fix against its source the way a new entry is read.
 - Waits on the owner: the address, the publisher id, and which pages have been read.
 
 ## 2026-12-25: six similar projects, their words, and a file Ameliorate opens (branch `claude/cool-curie-ia75ub`)

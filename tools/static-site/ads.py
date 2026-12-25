@@ -26,8 +26,9 @@ it.** Google's rules, read 2026-12-25, are why:
   the About page says so.
 - The pages that explain the use of data and cookies may not "host scripts that require user consent, including ad
   tags" (support.google.com/adsense/answer/10961370), and Google allows no ads on a screen used to find the way about.
-  So a `page` line names the page of a belief, a claim or a group and nothing else (PAGE): privacy.html, the home page,
-  every list and every topic's directory are refused.
+  So a `page` line names the page of a belief, a claim or a group and nothing else: privacy.html, the home page, every
+  list and every topic's directory are refused here (PAGE), and the page of a linkage, an interest, a work or any
+  other kind of entry is refused by the build, which knows what kind a page is (render_site.build).
 - No advertisement may sit on a claim about an election, a disease or the climate that the record shows to be false, or
   on one that demeans a group (support.google.com/adsense/answer/10502938 and the policies beside it), and no exception
   is stated for a page that lists both sides. Whoever reads a page looks for that too, in the reasons listed on it.
@@ -42,10 +43,12 @@ on every page. Sponsors take turns by page, so one build is the same every time.
 Google's script is also its Auto ads code, with or without a unit's id. With Auto ads turned on in the AdSense
 account, Google places advertisements where the account's settings allow, inside a page's content included, and no
 build can hold that to one advertisement beside the page. So the owner leaves only the side rail format on there, and
-the privacy page says who places what for as long as a publisher id is filed (render_site.ad_notes).
+the privacy page says who places what for as long as a publisher id is filed and a page is named
+(render_site.ad_notes).
 
-The build writes every page first and `place` adds the advertising afterwards, to every page alike, so with no line
-in the file the site is byte for byte what it was. Only the build that publishes does it (render_site.build's
+The build writes every page first and `place` adds the advertising afterwards: the owner tag, the line at the foot and
+a sponsor on every page, Google's script and unit on the named ones. With no line in the file the site is byte for
+byte what it was. Only the build that publishes does it (render_site.build's
 `advertise`): a build made by any test but test_ads.py carries no advertisement, so the tests that hold the site's own
 wording never read a sponsor's words as the site's.
 
@@ -270,9 +273,10 @@ def dress(page, cfg, name, up=''):
 
 def place(outdir, cfg):
     """Dress every page of a built site, and write its ads.txt. Returns the number of pages changed. A page the file
-    names that the build did not write stops the build: a page keeps its address here, so its name was mistyped."""
+    names that the build did not write stops the build: its name was mistyped, or the page has been taken away since."""
     for name in cfg['pages']:
-        if not os.path.exists(os.path.join(outdir, *name.split('/'))): raise ValueError(f'ads.csv names {name}, which is no page of the site')
+        if not os.path.exists(os.path.join(outdir, *name.split('/'))):
+            raise ValueError(f'ads.csv names {name}, which is no page of the site: the name is mistyped, or the page is gone and the line has to come out')
     if not on(cfg): return 0
     n = 0
     for folder, _, files in os.walk(outdir):

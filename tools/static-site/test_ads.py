@@ -580,6 +580,26 @@ class TestOnlyTheBuildThatPublishesCarriesAdvertising(unittest.TestCase):
     def sponsor(self):
         return {'client': '', 'slot': '', 'sponsors': [{'text': self.WORDS, 'link': 'https://example.org/debate', 'by': 'Example Library'}], 'pages': []}
 
+    def test_a_page_that_is_no_belief_claim_or_group_is_refused(self):
+        """Every kind of entry has its page under p/, so the shape of a name cannot tell a claim's page from the page
+        that argues how much the claim matters. The build knows, and stops before Google's script goes on one."""
+        import ise_tables as IT
+        src = tempfile.mkdtemp(prefix='ise-ads-src-'); self.addCleanup(shutil.rmtree, src, True)
+        pages = [dict(key='a', kind='belief', text='Cities should plant more street trees.', topic='t'),
+                 dict(key='r1', kind='claim', text='Trees cool the streets beneath them.', parent='a'),
+                 dict(key='imp-r1-a', kind='importance', parent='a', x='r1', y='a', rowkind='reason')]
+        IT.write_csv(pages, [dict(page='a', section='argument', side='agree', claim='r1', imp='imp-r1-a')], src,
+                     topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+        was, self.src = self.src, src
+        try:
+            for name in ('p/a.html', 'p/r1.html'):
+                pages, _ = self.built({**ADSENSE, 'pages': [name]}, advertise=True)
+                self.assertEqual([f for f, h in sorted(pages.items()) if ADS.SCRIPT in h], [name])
+            self.assertEqual(ADS.fault({'kind': 'page', 'id': 'p/imp-r1-a.html', 'text': '2026-12-26', 'by': 'A Reader'}), '', 'the name alone gives it away, so this shows nothing')
+            with self.assertRaisesRegex(ValueError, 'p/imp-r1-a.html, whose page is of the kind importance'):
+                self.built({**ADSENSE, 'pages': ['p/a.html', 'p/imp-r1-a.html']}, advertise=True)
+        finally: self.src = was
+
     def test_a_build_carries_no_advertisement_unless_it_is_asked_to(self):
         for cfg in (self.sponsor(), ADSENSE):
             pages, txt = self.built(cfg)

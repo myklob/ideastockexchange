@@ -3005,7 +3005,7 @@ lebron-james-has-had,assumption,agree,basketball-career-judged-everything,,,,,,,
 lebron-james-has-had,assumption,agree,reaching-finals-beating-three,,,,,,,,,,,,,,,,
 lebron-james-has-had,assumption,agree,building-contender-through-free,,,,,,,,,,,,,,,,
 lebron-james-has-had,person,agree,scottie-pippen-who-played,,,,,,,,,,,,,,,,
-lebron-james-has-had,person,agree,nick-wright-fox-sports,,,,,,,,,,,,,,,,
+lebron-james-has-had,person,agree,nick-wright-fox-sports,,foxsports.com,,,,,,,,,,,,,,url: https://www.foxsports.com/stories/nba/case-against-michael-jordan-lebron-james-goat-debate | checked: 2026-11-14
 lebron-james-has-had,media,agree,lebron-jeff-benedict-2023,,,,,,,,,,,,,,,,url: https://www.kirkusreviews.com/book-reviews/jeff-benedict/lebron/ | checked: 2026-11-08
 lebron-james-has-had,media,agree,return-king-lebron-james,,,,,,,,,,,,,,,,url: https://www.hachettebookgroup.com/titles/brian-windhorst/return-of-the-king/9781478971689/ | checked: 2026-11-08
 lebron-james-has-had,media,agree,case-against-michael-jordan,,,,,,,,,,,,,,,,url: https://www.foxsports.com/stories/nba/case-against-michael-jordan-lebron-james-goat-debate | checked: 2026-11-08
@@ -8156,7 +8156,7 @@ tipping-american-restaurants-replaced,assumption,disagree,customers-better-place
 tipping-american-restaurants-replaced,assumption,disagree,best-paid-servers-busy,,,,,,,,,,,,,,,,
 tipping-american-restaurants-replaced,person,disagree,danny-meyer-chief-executive,,,,,,,,,,,,,,,,url: https://www.restaurantdive.com/news/danny-meyers-restaurant-group-eliminates-no-tipping-policy/581964/ | checked: 2026-11-14
 tipping-american-restaurants-replaced,person,disagree,joshua-chaisson-maine-server,,,,,,,,,,,,,,,,url: https://www.restaurantbusinessonline.com/workforce/restaurants-find-ally-their-fight-keep-tip-credit-servers | checked: 2026-11-14
-tipping-american-restaurants-replaced,person,disagree,tom-colicchio-chef-owner,,"Bravo, The Daily Dish, reporting the New York Post of April 12, 2017",,,,,,,,,,,,,,url: https://www.bravotv.com/blogs/no-tipping-restaurant-movement-failing-tom-colicchio-danny-meyer | checked: 2026-12-25
+tipping-american-restaurants-replaced,person,agree,tom-colicchio-chef-owner,,"Just the News, November 4, 2021",,,,,,,,,,,,,,url: https://justthenews.com/government/congress/restaurateur-colicchio-wanted-eliminate-tips-and-pay-servers-higher-wage-they | checked: 2026-12-25
 tipping-american-restaurants-replaced,media,disagree,tipping-culture-america-public,,,,,,,,,,,,,,,,url: https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/ | checked: 2026-11-14
 tipping-american-restaurants-replaced,media,disagree,danny-meyer-s-restaurant,,,,,,,,,,,,,,,,url: https://www.restaurantdive.com/news/danny-meyers-restaurant-group-eliminates-no-tipping-policy/581964/ | checked: 2026-11-14
 tipping-american-restaurants-replaced,interest,agree,waitstaff-bartenders-slow-low,,,,,,,,,,,,,,,,
@@ -8201,7 +8201,7 @@ tipping-american-restaurants-replaced,value,,,,,,,,,,,,,,,,,,"value: Fairness | 
 working-home-better-most,argument,agree,office-workers-who-work,,,,,,,,,,,,,,,,url: https://www.aeaweb.org/articles?id=10.1257/pandp.20231013 | checked: 2026-11-08
 working-home-better-most,argument,agree,office-workers-who-allowed,,,,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-11-08
 working-home-better-most,argument,agree,working-home-lets-office,,,,,,,,,,,,,,,,
-working-home-better-most,argument,agree,office-workers-long-commutes,,,,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-11-08
+working-home-better-most,argument,agree,office-workers-long-commutes,,,,,uniq-office-workers-long-randomized-trial,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-11-08
 working-home-better-most,argument,agree,most-office-workers-who,,,,,,,,,,,,,,,,url: https://www.nber.org/system/files/working_papers/w28731/revisions/w28731.rev0.pdf | checked: 2026-11-13
 working-home-better-most,argument,agree,quiet-home-office-can,,,,,,,,,,,,,,,,url: https://www.nber.org/papers/w18871 | checked: 2026-11-08
 working-home-better-most,evidence,agree,randomized-trial-1-612,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-11-08
@@ -8582,7 +8582,7 @@ ai-written-novels-will,assumption,agree,most-novel-buyers-choose,,,,,,,,,,,,,,,,
 ai-written-novels-will,assumption,agree,ai-language-models-will,,,,,,,,,,,,,,,,
 ai-written-novels-will,assumption,agree,sales-ai-written-novels,,,,,,,,,,,,,,,,
 ai-writing-has-improved,evidence,agree,sam-altman-chief-executive,,"TechCrunch, March 11, 2025",evid-sam-altman-chief-ai-writing,,,,,,,,,,,,,url: https://techcrunch.com/2025/03/11/openai-says-it-has-trained-an-ai-thats-really-good-at-creative-writing/ | checked: 2026-11-08
-ai-writing-has-improved,evidence,agree,stephen-marche-canadian-novelist,,"Pushkin Industries, Death of an Author, audiobook page",,,,,,,,,,,,,,url: https://www.pushkin.fm/audiobooks/death-of-an-author | checked: 2026-11-08
+ai-writing-has-improved,evidence,agree,stephen-marche-canadian-novelist,,"Pushkin Industries, announcement of Death of an Author, 2023",evid-stephen-marche-canadian-ai-writing,,,,,,,,,,,,,url: https://www.pushkin.fm/news/pushkin-industries-and-stephen-marche-team-up-for-groundbreaking-ai-crafted-meta-mystery | checked: 2026-12-25
 ai-written-novels-will,media,agree,ai-generated-poetry-indistinguishable,,,,,,,,,,,,,,,,url: https://www.nature.com/articles/s41598-024-76900-1 | checked: 2026-11-08
 ai-written-novels-will,media,agree,readers-prefer-outputs-ai,,,,,,,,,,,,,,,,url: https://arxiv.org/abs/2510.13939 | checked: 2026-11-08
 ai-written-novels-will,argument,disagree,readers-buy-novels-largely,,,,,,,,,,,,,,,,
@@ -12993,7 +12993,7 @@ foreign-trained-physicians-must,argument,disagree,most-states-still-require-fore
 research-finds-firms-use,argument,disagree,finding-older-incumbent-stem-workers,,nber.org,,,,,,,,,,,,,,url: https://www.nber.org/papers/w19658 | checked: 2026-11-14 | tag: challenge.misquoted
 donor-nations-have-committed,argument,disagree,kiel-institute-counts-eur-267,,kielinstitut.de,,,,,,,,,,,,,,url: https://www.kielinstitut.de/fileadmin/Dateiverwaltung/Subject_Dossiers_Topics/Ukraine/Ukraine_Support_Tracker/3rd_Aniv_Report.pdf | checked: 2026-11-14 | tag: challenge.misquoted
 united-states-women-s,argument,disagree,2024-south-carolina-iowa-national,,nielsen.com,,,,,,,,,,,,,,url: https://www.nielsen.com/news-center/2024/womens-college-basketball-championship-draws-record-breaking-18-9-million-viewers/ | checked: 2026-11-14 | tag: truth.premise-false
-nick-wright-fox-sports,argument,agree,nick-wright-laid-out-case,,foxsports.com,,,,,,,,,,,,,,url: https://www.foxsports.com/stories/nba/case-against-michael-jordan-lebron-james-goat-debate | checked: 2026-11-14
+nick-wright-fox-sports,evidence,agree,nick-wright-laid-out-case,,"Athlon Sports on Yardbarker, November 26, 2024",,,,,,,,,,,,,,url: https://www.yardbarker.com/nba/articles/nick_wright_says_the_lebron_jordan_debate_is_over/s1_17615_41306478 | checked: 2026-12-25
 lionel-messi-won-2022,argument,disagree,lionel-messi-won-2022-world,,fifa.com,,,,,,,,,,,,,,url: https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/cristiano-ronaldo-farewell | checked: 2026-11-14 | tag: truth.premise-false
 cristiano-ronaldo-succeeded-top,argument,disagree,cristiano-ronaldo-won-league-titles,,rsssf.org,,,,,,,,,,,,,,url: https://www.rsssf.org/tablesp/port03.html | checked: 2026-11-14 | tag: truth.premise-false
 cristiano-ronaldo-scores-headers,argument,disagree,messivsronaldo-app-s-match-match,,messivsronaldo.app,,,,,,,,,,,,,,url: https://www.messivsronaldo.app/ | checked: 2026-11-14 | tag: truth.premise-false
@@ -13745,7 +13745,7 @@ students-arrive-wildly-different,evidence,agree,students-arrive-wildly-different
 students-who-spend-most,evidence,agree,students-who-spend-most-school,,edpolicyinca.org,,,,,,,,,,,,,,url: https://edpolicyinca.org/sites/default/files/2024-10/umansky-reardon-2014-reclassification-patterns-among-latino-english-learner-students-in-bilingual-dual-immersion-and.pdf | checked: 2026-11-13
 studies-well-being-across,evidence,agree,studies-well-being-across-168,,ora.ox.ac.uk,,,,,,,,,,,,,,url: https://ora.ox.ac.uk/objects/uuid:f89a1517-7585-4404-9da3-43f96ff846b6/files/r76537263k | checked: 2026-11-14
 studios-budget-schedule-around,evidence,agree,avatar-fire-ash-finished-about,,boxofficemojo.com,,,,,,,,,,,,,,url: https://www.boxofficemojo.com/title/tt1757678/ | checked: 2026-11-21
-summer-release-date-does,evidence,agree,20th-century-fox-opened-miracle,,catalog.afi.com,,,,,,,,,,,,,,url: https://catalog.afi.com/Catalog/moviedetails/25270 | checked: 2026-11-14
+summer-release-date-does,evidence,agree,20th-century-fox-opened-miracle,,catalog.afi.com,,,,,,,,,,,,,,url: https://catalog.afi.com/Catalog/moviedetails/25270 | checked: 2026-12-25
 summit-meetings-between-donald,evidence,agree,donald-trump-xi-jinping-held,,english.www.gov.cn,,,,,,,,,,,,,,url: https://english.www.gov.cn/news/202609/23/content_WS6ab396dcc6d00ca5f9a0d652.html | checked: 2026-11-21
 sun-belt-states-such,evidence,agree,sun-belt-states-such-texas,,capitol.texas.gov,,,,,,,,,,,,,,url: https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02807F.htm | checked: 2026-11-21
 supreme-court-justices-who,evidence,agree,first-two-years-trump-s,,digitalcommons.lib.uconn.edu,,,,,,,,,,,,,,url: https://digitalcommons.lib.uconn.edu/srhonors_theses/529 | checked: 2026-11-21
@@ -17452,10 +17452,9 @@ low-rate-replication-among-published,argument,agree,weighing-finding-how-often-f
 die-hard-christmas-movie,evidence,disagree,yougov-s-december-2022-poll,,"YouGov UK, 'Britons don't think Die Hard is a Christmas film, but the results are close,' December 21, 2022",,,,,,,,,,,,,,url: https://yougov.com/en-gb/articles/44821-brits-dont-think-die-hard-christmas-film-results-a | checked: 2026-12-25
 die-hard-christmas-movie,argument,disagree,die-hard-opened-theaters-july,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-12-25
 office-workers-who-work-2,evidence,disagree,randomized-trial-1-612,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
-working-home-better-most,argument,agree,women-non-managers-office-jobs,,,,,,,,,,,,,,,,
-office-workers-long-commutes,evidence,agree,randomized-trial-trip-com-working,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
+working-home-better-most,argument,agree,women-non-managers-office-jobs,,,,,uniq-women-non-managers-randomized-trial,,,,,,,,,,,
+office-workers-long-commutes,evidence,agree,randomized-trial-trip-com-quit,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
 women-non-managers-office-jobs,evidence,agree,randomized-trial-trip-com-working,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25
-video-games-art-form,evidence,agree,smithsonian-american-art-museum-added,,"Smithsonian American Art Museum, announcement of December 17, 2013",,,,,,,,,,,,,,url: https://americanart.si.edu/node/562 | checked: 2026-12-25
 museums-collect-video-games,evidence,disagree,smithsonian-american-art-museum-added,,"Smithsonian American Art Museum, announcement of December 17, 2013",,,,,,,,,,,,,,url: https://americanart.si.edu/node/562 | checked: 2026-12-25
 pred-least-one-major-video-games,argument,disagree,art-museum-placing-video-game,,,,,,,,,,,,,,,,tag: link.not-diagnostic
 tipping-american-restaurants-replaced,evidence,disagree,online-ratings-joe-s-crab,,"Michael Lynn, ""The Effects of Tipping on Consumers' Satisfaction with Restaurants,"" Journal of Consumer Affairs, 2018",,,,,,,,,,,,,,url: https://doi.org/10.1111/joca.12171 | checked: 2026-12-25
@@ -17463,3 +17462,7 @@ evid-massachusetts-voters-rejected-tipping-american,argument,disagree,massachuse
 evid-among-waitstaff-bartenders-tipping-american,argument,disagree,restaurant-customers-go-tipping-states,,,,,,,,,,,,,,,,tag: link.different-subject
 pred-food-service-employment-tipping-american,argument,disagree,restaurant-customers-chicago-go-tipping,,,,,,,,,,,,,,,,tag: link.different-subject
 evid-sam-altman-chief-ai-writing,argument,disagree,openai-company-sam-altman-runs,,,,,,,,,,,,,,,,url: https://techcrunch.com/2025/03/11/openai-says-it-has-trained-an-ai-thats-really-good-at-creative-writing/ | checked: 2026-12-25
+tipping-american-restaurants-replaced,evidence,disagree,craft-new-york-restaurant-dropped,,"Bravo, The Daily Dish, reporting the New York Post of April 12, 2017",,,,,,,,,,,,,,url: https://www.bravotv.com/blogs/no-tipping-restaurant-movement-failing-tom-colicchio-danny-meyer | checked: 2026-12-25
+uniq-women-non-managers-randomized-trial,argument,disagree,women-non-managers-trip-com,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25 | tag: uniq.overlap
+uniq-office-workers-long-randomized-trial,argument,disagree,long-commuters-trip-com-trial,,"Nicholas Bloom, Ruobing Han and James Liang, ""Hybrid working from home improves retention without damaging performance,"" Nature, 2024",,,,,,,,,,,,,,url: https://www.nature.com/articles/s41586-024-07500-2 | checked: 2026-12-25 | tag: uniq.overlap
+evid-stephen-marche-canadian-ai-writing,argument,disagree,one-novella-ai-tools-2023,,,,,,,,,,,,,,,,tag: link.different-subject
