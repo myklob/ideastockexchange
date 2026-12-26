@@ -90,15 +90,18 @@ Two features of that formula do most of the work:
 
 ### From rows to a page's truth
 
-The rows on a page are split by the sign they land on, into POS (weight for) and NEG (weight against), and the page's truth is (code: `_share`, lines 152 to 155, and the cap at lines 269 to 270):
+The rows on a page are split by the sign they land on, into POS (weight for) and NEG (weight against), and the page's truth is (code: `_share`, `truth_parts` and `Model._evaluate`):
 
 ```
 page truth (argued) = (POS + w x p0) / (POS + NEG + w)
-page truth          = min(argued, weakest load-bearing component that has its own page)
+logical validity    = the same share over the reasons alone, held at the weakest load-bearing
+                      component that has its own page and something behind it
+verification        = the same share over the findings and predictions alone
+page truth          = the average of the two, each weighted by what stands behind it
 belief score        = POS - NEG   (open-ended)
 ```
 
-`p0` and `w` are the page's **starting point** and how heavily it counts, set by the evidence the page itself declares (next section). A page that cites nothing starts at `p0 = 0.5` with `w = K = 1`, which works exactly like one neutral vote already in the box. The second line is the **load-bearing cap**: a conclusion cannot be more settled than a premise it needs. If a belief has three components flagged load-bearing and one of them reads 0.50, the belief reads at most 0.50, however strong everything else is (code: lines 269 to 270).
+`p0` and `w` are the page's **starting point** and how heavily it counts, set by the evidence the page itself declares (next section). A page that cites nothing starts at `p0 = 0.5` with `w = K = 1`, which works exactly like one neutral vote already in the box. The second line holds the **load-bearing cap**: an argument is no sounder than a premise it needs. If a belief has three components flagged load-bearing and one of them has been argued down to 0.30, the part of the belief's truth that comes from reasons reads at most 0.30, however many reasons are piled on. The part that comes from findings and predictions is not held. A component nobody has argued, with no source, holds nothing down (code: `Model.caps`).
 
 The owner's 2026 draft wrote the formula as **Belief Score = Base + Σ(Pro Scores) - Σ(Con Scores)**, with each argument scored **Argument Score = V x L x I x U**, on a scale of 0 to 100. The code is recognisably that idea, with three differences: the "Base" became the evidence prior `w x p0`, inside a ratio rather than added on; the truth score runs 0 to 1 rather than 0 to 100 (the open-ended `POS - NEG` is printed separately as the belief score); and a fifth factor, Confidence, gates every row.
 
@@ -588,10 +591,10 @@ The draft's table framed ReasonRank as PageRank with importance swapped for trut
 
 ## What is still unsettled
 
-These are recorded as open in the project's `CLAUDE.md`, and the owner's direction says to settle them by publishing rules side by side and comparing them on real pages rather than by replacing one unseen:
+Of the three questions this page once listed, the first two are settled and the third is settled on the published site. The owner's direction was to publish rules side by side and compare them on real pages rather than replace one unseen, and that is how they were settled:
 
 1. **Does volume count?** Settled for the site in December 2026: the Score a belief page leads with counts it (the owner's count-every-reason rule, `tally.py`), and the truth score a page passes up does not, so the pinned test stands. The Next.js engine counts every listed reason.
-2. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** Conservative and correct as probability, and with the unargued-row rule it is what holds most beliefs at 0.50. Changing it is a rule change with a conformance diff to review ([`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) holds the cross-implementation contract).
+2. **Does an unargued premise cap?** Settled in November 2026: no. A premise nobody has argued, with no source, holds nothing down. Since December 2026 a premise that does hold, holds the argument-based part of a truth score and not the total ([`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py), rules 5 and 6 and pages 29 and 30, holds every implementation to it).
 3. **Which mechanism carries the name.** Settled on the published site: its methodology uses "ReasonRank" for the walk (reliance) and "truth score" for the rule (strength), and this wiki follows it. The unpublished app still calls its strength blend ReasonRank; renaming it there is a code change nobody has made.
 
 ---

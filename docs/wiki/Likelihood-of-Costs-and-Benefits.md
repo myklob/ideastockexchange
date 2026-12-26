@@ -110,7 +110,9 @@ A cost's likelihood is its page's truth, computed by the same rule as every othe
 
 > row contribution = sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq
 > page truth (argued) = (POS + w × p0) / (POS + NEG + w)
-> page truth = min(argued, weakest load-bearing component that has its own page)
+> logical validity = the same share over the reasons alone, held at the weakest load-bearing component that has its own page and something behind it
+> verification = the same share over the findings and predictions alone
+> page truth = the average of the two, each weighted by what stands behind it
 
 POS and NEG are the positive and negative contributions as magnitudes. p0 and w come from the evidence prior above; a page that cites nothing starts at p0 = 0.5 with w = k = 1. When a factor has no page of its own the engine reads a labelled constant: UNARG = 0.5 for truth, DEFLINK = 1 for linkage, DEFIMP = 0.5 for importance, DEFUNIQ = 1 for uniqueness ([method.html#constants](https://myklob.github.io/ideastockexchange/beliefs/method.html#constants)). Confidence comes from [confidence.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py) and measures how much work stands behind the row's own page.
 
@@ -329,7 +331,7 @@ Nothing here is deleted for being unbuilt. Each is labelled with where it stands
 | Competing likelihood estimates, the winning one chosen by its argument tree, with a status and an interval, on the published site | This page; ALGORITHMS.md section 11 | Built in the app (`/cba`); proposed for the published site, where it would also separate "how well argued" from "what probability" (section 6) |
 | A linkage treatment for non-linear scaling ("twice the size = twice the cost" has low linkage if data shows non-linear scaling) | This page's example; the original ended with an offer to draft a Linkage Score page that "specifically defines how we score non-linear scaling in these models" | Proposed. No such page or rule exists; see [[Linkage Scores]] and [[Template: Linkage Evaluation]] |
 | Nets recomputed under different assumptions about which interests are valid | The owner's direction, October 2026 | Proposed |
-| Low and high ends for every estimate | The belief template and the structural check; CLAUDE.md open decision 3 ("Filling them is the owner's estimate to make, not a session's") | The columns exist and all 93 priced rows leave them empty |
+| Low and high ends for every estimate | The belief template and the structural check; filled only where a row's own sentence states a range | The columns exist and two of the 162 rows with an estimate fill them (25 December 2026); the rest are single figures, and the pages say so |
 | A sweep that finds which likelihood would flip a net's sign | The Next.js compromise candidates; the topic page caption | Built in the app; not built on the published site |
 | Scenario labels that move benefits and costs in opposite directions | Section 5 of this page | Proposed fix to `generateScenarios` |
 | Re-framing the bridge construction cost so the winning probability answers the question the multiplication asks | Section 5 of this page | Proposed fix to the sample data |
@@ -345,7 +347,7 @@ Nothing here is deleted for being unbuilt. Each is labelled with where it stands
 - [[Evidence Verification Score (EVS)]]: how a cited base rate sets where a page starts.
 - [[Confidence Stability Scores]]: how much work stands behind a likelihood page.
 - [[Likely Interests of Those Who Agree and Disagree]]: who gains and who pays.
-- [[Assumptions]]: the "falsifiable assumptions" arguments, and the load-bearing cap on truth.
+- [[Assumptions]]: the "falsifiable assumptions" arguments, and the load-bearing cap on logical validity.
 - [[The Redundancy Problem]]: why a point made three ways should not count three times.
 - [[Evidence‐based policy]] and [[Automated Conflict Resolution Platform]]: where cost-benefit results are meant to be used.
 - [[Template: Belief Analysis]]: the Cost-Benefit Analysis section, with the columns Category (Units), Magnitude, Range, Likelihood and Expected Value.
