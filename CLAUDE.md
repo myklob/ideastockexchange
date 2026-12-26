@@ -358,8 +358,8 @@ need at stake); it chooses the heading's number and nothing else, and no scorer 
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
 effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
-`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
-heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
+`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line at its
+foot: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
 No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with one exception that moves nothing yet: a Score's factor weights are looked up by it (`tally.BY_KIND`, empty today).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
@@ -477,7 +477,7 @@ and the what-to-argue-next queue each have a page of their own. **Every belief i
 analysis is ever deleted.** That is the owner's standing rule (quality is ranked, not gated): a belief that meets
 `publish.CORE_BAR` (reasons both ways, evidence, objective criteria, predictions or a falsifiability test, costs and
 benefits, interests) is complete and comes first in every ranking (`Corpus.complete`, `best_beliefs`); every other
-belief is a draft, published with a `draft` mark in lists and on its own meta line, saying what it still needs, and
+belief is a draft, published with a `draft` mark in lists and under its own title, what it still needs on the filing line at its foot, and
 listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking it lower, never by removing it or its
 rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
 keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
@@ -702,7 +702,8 @@ and adds Google's owner tag to the page that stands there. This site is still a 
 takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
 `myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
 disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+WordPress.com blog, and it stays there (the owner, December 2026: "Keep both"), so this site needs a name beside it (`tasks.csv`, the
+advertising line, has the choices). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -711,6 +712,23 @@ and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
 publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
+
+### Product pages (templates only so far)
+
+The owner, December 2026: "I think we will make more money on the product analysis portion of the website. Can you do more to
+develop that? At least the templates?" Three templates share one form: `product-category-template.html` (the best product for
+a use, the page a shopper looks for first), `product-comparison-template.html` (product A or product B, where agreeing is
+choosing A) and `product-review-template.html` (one product). Each title is an ordinary belief, so a product's Score is
+counted by the rule every Score is and there is **no product scoring rule**: the 70/15/15 blend in the unpublished app is not
+to be carried over. Criteria are fixed for the use before any product is entered. **No score, ranking or order reads whether
+a product pays**, a product that pays nothing is listed and linked on the same terms, each seller row says whether its link
+pays, `(paid link)` stands beside every link that does, and no sentence reads as if this site tested anything. The templates'
+notes hold those rules with their sources; `tasks.csv` has the steps. No product type is filled until the owner names one.
+
+**The address is on hold** (the owner, the same day, after choosing the free debate.ideastockexchange.org: "I want to work
+out some more kinks before I pay for an address"). `address.py` holds the site's address: the publish workflow passes the one
+GitHub serves, everything else uses the first one, and a pasted address of either kind is read as the site's own. Never write
+the address out in the builder; use `address.SITE`. The vocabulary's `ise:` prefix stays at the first address on purpose.
 
 ### The views (`views.py`, `market.py`)
 
@@ -743,11 +761,16 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and
-no explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
+Contribute heading at the foot for the same reason, and the line under the heading holds a draft's mark and no
+explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
 explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
 of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
-What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens.
+**How a page is filed is a quiet, right-aligned line at its foot** (`filed_line()`, `.filed`; the owner, December 2026, of a line
+that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"): Dewey, the kind
+of claim, the position on the topic axis, what a draft still needs and who proposed it. Whatever is left under a title is short,
+grey and right-aligned, and so are captions and totals under the tables, by one CSS rule. A prediction's deadline stays under its title
+on a line of its own (`.due`), because the claim cannot be judged without it. Under a belief's heading sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
@@ -940,9 +963,27 @@ listed on and asks what can be asked of it: is it true, does it bear on this pag
 repeat another reason here, is its reasoning flawed, each answer a post for or against (`RESPOND`, `render_respond()`).
 Intake's field is `Argument listed on the page`, and the two older labels still parse (`intake.RENAMED`).
 
+**Every number on an argument's line opens what argues it** (the owner, December 2026: "When you click on truth ... you
+should see the sub-arguments that the argument is or isn't 1) logically valid and 2) verified", "When you click on linkage
+... If this were true (X) it would necessarily strengthen the belief that: Y", and "When you click on 'Uniqueness 1.00' it
+would take you to a page with all the similar ways of saying the same thing and see upstream and downstream"). So a claim
+page's one section Is it true? has two halves, `VALID_ASKS` (reasons) and `VERIFIED_ASKS` (findings and predictions), always
+both shown, and Truth links to `#true` (`TRUTH_AT`). Linkage, Importance and Uniqueness open the argument's own page of that
+kind, and where it has none (nearly all of 11,000 listings) one shared file for each question, `linkage.html`,
+`importance.html` and `uniqueness.html` with the page and the argument in the address (`render_listing`, `LISTING_JS`), filled
+in from `p/<key>.json`; never write a file per listing, which would be some 30,000. Importance was not asked for by name and
+was made to work the same way, because one dead number beside three that open reads as a fault. The linkage wording is the
+owner's and is settled: "necessarily", never "significantly". Upstream and downstream come from what a person filed first
+(`filed_sayings`), then from wording (`Similarity.sayings`: a claim that holds most of the other's words and adds its own is
+the narrower one), each line saying which. A Similar Beliefs row is a more extreme or more moderate version and never "the
+same point"; a broader or narrower belief filed on the disagree side is a principle against the claim and is kept off both
+pages; and wording never shows a conclusion as the broader version of what is listed under it (a poll about a belief quotes
+the belief). A shared page opened for a listing that is gone, or that cannot load, says so and offers no post. It is display only, in `sayings` in `p/<key>.json`, and no scorer reads it.
+Only an argued uniqueness page or the wording bar that was there before moves a Uniqueness.
+
 **A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
-agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
-(`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
+agree/disagree template"). Its section is headed `Is it true?` where a belief page says Argument Trees
+(`REASONS_TITLE`), holds the two halves above, and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
 its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
 "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions

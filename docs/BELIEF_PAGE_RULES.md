@@ -55,7 +55,7 @@ under Add to this page.
 - No prose intro before the Argument Trees section.
 - No callout boxes with historical context or framing.
 - No "Sections:" jump list on a PBworks page: Rule 5 rules out the anchor links it needs there (decided 2026-12-05). The built site, where anchors work, puts one line of plain links under the metadata, to the parts of the page in the owner's own words from his template of 2026-03-30 (Arguments · Evidence · Criteria · Assumptions · Cost-Benefit · Interests · Values · Resolution · Definitions), in page order and only for the parts the page has, with no label in front (the owner's direction, December 2026: "people don't care about the ways, just have boring simple links"). It once named the five lists of every belief (Scores, Costs and benefits, Investing, Betting, Conflict resolution), under a label, beside a second line of the same five words.
-- Nothing is said twice at the top. The breadcrumb runs to the page above and stops: the belief is the heading right under it, so the trail does not end in "Belief: [statement]". The metadata line does not repeat the topic or the page the belief is listed on, which are the breadcrumb's last links (the owner, December 2026: "You are duplicating the same thing twice"). On a claim page whose wording differs where it is listed, one line, `As listed: "..."`, quotes that wording with no link, because the breadcrumb already names the page.
+- Nothing is said twice at the top. The breadcrumb runs to the page above and stops: the belief is the heading right under it, so the trail does not end in "Belief: [statement]". How the page is filed is not at the top either: the Dewey class, the kind of claim, the position on the topic axis, what a draft still needs and who proposed the belief are one quiet, right-aligned line at the foot of the page (the owner, December 2026, of a line that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"). On the built site a draft carries its mark under the heading and a finished page has no metadata line. A metadata line does not repeat the topic or the page the belief is listed on, which are the breadcrumb's last links (the owner, December 2026: "You are duplicating the same thing twice"). On a claim page whose wording differs where it is listed, one line, `As listed: "..."`, quotes that wording with no link, because the breadcrumb already names the page.
 - Breadcrumb → belief statement (its single Score on the heading line) → metadata → on the built site, the line of links → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
 - If the user explicitly asks for a summary, ask them to clarify why. The answer is almost always "move straight to the arguments."
 
@@ -314,8 +314,9 @@ Every argument is a belief with a page of its own (Rule 3), and what that page h
 **How to apply:**
 
 - Truth, goodness and importance stay on separate pages. A question that moves the truth of a claim about the world (empirical, causal, predictive, comparative) is answered by claims about the world, never by a value, a policy, an interest or an importance page. `tools/static-site/test_claim_types.py` pins this.
-- On the built site every belief and claim page's meta line names its kind, links that kind's questions on `types.html`, and says how the kind was read: from the Type typed on the component row that uses the page, from how a row uses it (a finding, a prediction, a law), or from its wording by the published rule list on `types.html#reading`. Wording is matched, not understood, so a misread kind is corrected by typing the component's Type or by rewording the claim. The kind is a reading aid: no score reads it. The React page does not show it yet.
-- On the built site a claim page asks one thing first, whether its claim is true: its reasons section is headed "Is it true?" where a belief page says Argument Trees, and it ends with the questions a claim of its kind has to answer, each with where the answer is filed and a link that posts one. Not filled in yet lists only the parts that kind of claim is asked for, and evidence. What is listed under a claim is an argument, and the link under each one reads "Respond to this argument".
+- On the built site the filing line at the foot of every belief and claim page names its kind, links that kind's questions on `types.html`, and says how the kind was read: from the Type typed on the component row that uses the page, from how a row uses it (a finding, a prediction, a law), or from its wording by the published rule list on `types.html#reading`. Wording is matched, not understood, so a misread kind is corrected by typing the component's Type or by rewording the claim. The kind is a reading aid: no score reads it. The React page does not show it yet.
+- On the built site a claim page asks one thing first, whether its claim is true: where a belief page has Argument Trees and an Evidence Ledger, a claim page has one section headed "Is it true?" in two halves, "1. Is it logically valid?" (reasons to agree and disagree) and "2. Is it verified?" (findings and predictions, supporting and weakening). Both halves are always shown, because their Add links are where the first entry goes. A line under them gives what each half comes to and weighs, the average of which is the claim's truth, and the section ends with the questions a claim of its kind has to answer, each with where the answer is filed and a link that posts one. Add to this page lists only the parts that kind of claim is asked for. What is listed under a claim is an argument, and the link under each one reads "Respond to this argument".
+- Every number on an argument's line opens what argues it. Truth opens the argument's own page at the two halves above. Linkage opens "If this were true ([the argument]), it would necessarily strengthen (or weaken) the belief that: [the belief]", both ends linked. Importance opens how much it would matter to the belief. Uniqueness opens the other ways of saying the same thing: broader versions upstream, narrower ones downstream. A listing nobody has argued yet opens a page that asks the question with both claims filled in, with a link that posts each kind of answer. Claims are placed upstream or downstream by what somebody filed, and otherwise by wording, which the page says beside each; wording moves no truth score and is never read as linkage.
 - A row filed under a question it does not answer is a linkage problem, not a deletion. Argue it down on its linkage page and file it on the page whose question it answers.
 
 ### Agent provenance traces (Rule 6 corollary)
@@ -365,14 +366,11 @@ is posted; a linkage, uniqueness or interest page counts a reason once it is arg
 importance page takes the most valid need at stake. The
 truth score, what the page passes up to the pages that use it, is printed in that panel
 and in the readout, never as a second number on the heading line (the owner's direction,
-December 2026) → metadata line
-(Dewey N, the topic's Dewey Decimal class, only when the topic's
-`dewey` column is typed and never a placeholder / Kind of claim, which sets the questions the page
-has to answer (built site: linked to `types.html`; how it was read is in the panel the Score opens; never scored) / Position on
-the topic axis (typed, not scored); on the built site also the draft mark with what a draft still
-needs and who proposed the belief, and no explanation (what a vote measures is said at the foot, 14b); the topic and the
+December 2026) → on the built site, the draft mark on a draft, small, grey and right-aligned, and no
+metadata line on a finished page (what a vote measures is said at the foot, 14b; the topic and the
 page this belief is a row on are the breadcrumb's and are not repeated here; the Net Belief Score
-lives in What the numbers are made of, not here) → on a claim page whose wording differs where it is
+lives in What the numbers are made of, not here) → on a prediction's own page, by when and how it is
+checked, on a line of its own, because the claim cannot be judged without it → on a claim page whose wording differs where it is
 listed, one line, `As listed: "..."`, with no link, because the breadcrumb's last link already names
 that page → on the built site, the line of links to the page's parts (Rule 2) → Argument Trees.
 No summary or background (Rule 2).
@@ -380,6 +378,13 @@ When an open prediction-market contract exists on this belief's score, a one-lin
 **market pointer** follows the header (an affordance, not a summary): it links the
 contract on `/markets` and restates the firewall: prices predict the engine, never
 feed it. Renders nothing when no open contract exists.
+
+**The filing line** closes the page, after Related Beliefs, small, grey and right-aligned: Dewey N, the
+topic's Dewey Decimal class, only when the topic's `dewey` column is typed and never a placeholder /
+Kind of claim, which sets the questions the page has to answer (built site: linked to `types.html`
+with how it was read; never scored) / on the built site, what a draft still needs and who proposed
+the belief / Position on the topic axis (typed, not scored). The captions and totals under each table
+are small, grey and right-aligned too, so the claims and their scores are what a reader sees first.
 
 0a. No invitation block. The hook, question and ask once boxed under the H1 are gone, with every other
    sentence written for one page (Rule 2).
@@ -787,7 +792,7 @@ topic. The rules above apply to it as written; these are the places where it nee
   beliefs filed under the topic, each read as the validity of the most valid interest the belief lists (the
   importance-page rule). It is grey while nothing behind it is argued and blank, never a constant, when no belief
   there lists an interest. No other number reads it.
-- **Dewey** prints on the Definition and Scope line only when the topic's `dewey` column is typed.
+- **Dewey** is shown on the filing line at the foot of the page, never under the title, and only when the topic's `dewey` column is typed.
 - **What this page does** comes after the analysis (Rule 1), after Best Media and before Related Topics.
 - **The Abstraction Ladder** (Continuum 3, general to specific) comes before the Assumption Stack.
 - **Best Media** ranks by each work's score, how much it moved the pages that cite it (Rule 8), not by positivity.
@@ -803,7 +808,7 @@ Before outputting any ISE belief page, verify:
 - [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single Score is the only number above them
 - [ ] Breadcrumb reads Home › Topics › Category › Subcategory (then the page the belief is listed on, when it is a row on another page) and stops there; the belief is the heading under it
 - [ ] No sentence written for this one page appears on it: no hook, question, ask, bottom line, summary or commentary (Rule 2)
-- [ ] Under the heading, the metadata line (Dewey N only when typed / Kind of claim / Position on the topic axis, typed), naming no topic or page the breadcrumb already links; the Net Belief Score appears in What the numbers are made of, not the metadata line
+- [ ] Under the heading, no filing data: Dewey N (only when typed), Kind of claim and Position on the topic axis (typed) are the right-aligned line at the foot of the page. A metadata line there is short and right-aligned, naming no topic or page the breadcrumb already links; the Net Belief Score appears in What the numbers are made of, not the metadata line
 - [ ] No "Sections:" jump list on a PBworks page (Rule 5); on the built site, only the one unlabelled line of links to the page's parts, in the owner's words, under the metadata line, and no other table of contents above Argument Trees
 - [ ] The claim's kind is known, its template's truth questions are answered by claims of the kinds that template names, and whether the claim is good or important is argued on separate pages, never among its truth questions
 - [ ] Belief is stated in positive form so the page headlines the supported claim
