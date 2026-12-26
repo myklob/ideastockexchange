@@ -380,8 +380,8 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
-            'table as pretextual or low validity, and kept; a side with none has no such line.',
+            'and the same suspicion applies to both sides. An interest whose Validity is argued down to 0.20 or lower is named '
+            'under its side&rsquo;s table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',

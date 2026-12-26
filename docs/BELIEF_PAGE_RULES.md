@@ -587,9 +587,10 @@ feed it. Renders nothing when no open contract exists.
    - 7b. Interests and Motivations, the Supporters side (the owner's heading over both sides; the
      template's two headings were "Likely Interests of Supporters" and "Likely Interests of
      Opponents" until December 2026) (`Interest / Validity / Drives / Score / Value`,
-     and under the table a "Pretextual or low validity" line naming the interests argued below
-     0.50, only when the side has one; a side with none has no such line, where the built
-     site once printed "none yet"). Each interest is a need with a subject ("renters
+     and under the table a "Pretextual or low validity" line naming the interests argued down to
+     0.20 or lower, the owner's band for an invalid interest, only when the side has one; a side
+     with none has no such line. Until December 2026 the bar was 0.50, so one weak objection
+     printed a plain public interest under the word pretextual at 0.49). Each interest is a need with a subject ("renters
      need housing they can afford"), with what it is measured by and its Prevalence under
      it. Validity is argued on the interest's own page by the mirror test; Drives is the
      driver page, whether this need is really why the side holds its position (Linkage
