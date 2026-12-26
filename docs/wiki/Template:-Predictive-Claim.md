@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE PREDICTIVE CLAIM TEMPLATE (2026-12-06, generated) =====
+> ===== ISE PREDICTIVE CLAIM TEMPLATE (2026-12-25, generated) =====
 > The template for a predictive claim. What it says: Something observable will happen by a stated date, as a stated source will report it.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -64,7 +64,7 @@ The questions include the critical questions of the argumentation schemes [evide
 
 ## 1. Is it true?
 
-These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
@@ -103,4 +103,4 @@ The questions above are answered by claims of these kinds: [Causal](https://gith
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Predictive Claim template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Predictive Claim template (2026-12-25), generated from claim_types.py · ~Myclob
