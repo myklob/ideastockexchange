@@ -114,11 +114,15 @@ Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a 
 
 ## Continuum 1: Direction (Oppose ↔ Support)
 
-Which way the belief runs, from total opposition (-100%) to total support (+100%). The Belief Score column is a separate thing: how well the belief holds up once its arguments are scored, not which way it points. A claim can sit at +100% and still score badly.
+Which way the belief runs, from total opposition (-100%) to total support (+100%). The Score column is a separate thing: everything filed for the belief less everything filed against it, not which way it points. A claim can sit at +100% and still score badly.
 
 Positive means: [What a positive position on this topic is for, and what a negative one is for.]
 
-| Position | Core Belief / Claim | Top Underlying Argument | Media | Belief Score |
+> **Builder notes**
+>
+> One row for each belief, the highest Score first within a position. A position with three beliefs takes three rows, so each belief stands beside its own argument, media and Score. The Score is the number the belief's own page leads with.
+
+| Position | Core Belief / Claim | Top Underlying Argument | Media | Score |
 |---|---|---|---|---|
 | -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
 | -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
@@ -200,7 +204,7 @@ What both sides want, where they differ on values that no evidence settles, and 
 
 ## The Evidence Ledger
 
-A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.
+A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by Total score (what the finding adds to its belief’s Score), highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.
 
 | Supporting Evidence (Pro) | Truth | Weakening Evidence (Con) | Truth |
 |---|---|---|---|
