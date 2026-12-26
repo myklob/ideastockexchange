@@ -720,7 +720,8 @@ and adds Google's owner tag to the page that stands there. This site is still a 
 takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
 `myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
 disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+WordPress.com blog, and it stays there (the owner, December 2026: "Keep both"), so this site needs a name beside it (`tasks.csv`, the
+advertising line, has the choices). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -729,6 +730,23 @@ and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
 publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
+
+### Product pages (templates only so far)
+
+The owner, December 2026: "I think we will make more money on the product analysis portion of the website. Can you do more to
+develop that? At least the templates?" Three templates share one form: `product-category-template.html` (the best product for
+a use, the page a shopper looks for first), `product-comparison-template.html` (product A or product B, where agreeing is
+choosing A) and `product-review-template.html` (one product). Each title is an ordinary belief, so a product's Score is
+counted by the rule every Score is and there is **no product scoring rule**: the 70/15/15 blend in the unpublished app is not
+to be carried over. Criteria are fixed for the use before any product is entered. **No score, ranking or order reads whether
+a product pays**, a product that pays nothing is listed and linked on the same terms, each seller row says whether its link
+pays, `(paid link)` stands beside every link that does, and no sentence reads as if this site tested anything. The templates'
+notes hold those rules with their sources; `tasks.csv` has the steps. No product type is filled until the owner names one.
+
+**The address is on hold** (the owner, the same day, after choosing the free debate.ideastockexchange.org: "I want to work
+out some more kinks before I pay for an address"). `address.py` holds the site's address: the publish workflow passes the one
+GitHub serves, everything else uses the first one, and a pasted address of either kind is read as the site's own. Never write
+the address out in the builder; use `address.SITE`. The vocabulary's `ise:` prefix stays at the first address on purpose.
 
 ### The views (`views.py`, `market.py`)
 
@@ -940,9 +958,27 @@ listed on and asks what can be asked of it: is it true, does it bear on this pag
 repeat another reason here, is its reasoning flawed, each answer a post for or against (`RESPOND`, `render_respond()`).
 Intake's field is `Argument listed on the page`, and the two older labels still parse (`intake.RENAMED`).
 
+**Every number on an argument's line opens what argues it** (the owner, December 2026: "When you click on truth ... you
+should see the sub-arguments that the argument is or isn't 1) logically valid and 2) verified", "When you click on linkage
+... If this were true (X) it would necessarily strengthen the belief that: Y", and "When you click on 'Uniqueness 1.00' it
+would take you to a page with all the similar ways of saying the same thing and see upstream and downstream"). So a claim
+page's one section Is it true? has two halves, `VALID_ASKS` (reasons) and `VERIFIED_ASKS` (findings and predictions), always
+both shown, and Truth links to `#true` (`TRUTH_AT`). Linkage, Importance and Uniqueness open the argument's own page of that
+kind, and where it has none (nearly all of 11,000 listings) one shared file for each question, `linkage.html`,
+`importance.html` and `uniqueness.html` with the page and the argument in the address (`render_listing`, `LISTING_JS`), filled
+in from `p/<key>.json`; never write a file per listing, which would be some 30,000. Importance was not asked for by name and
+was made to work the same way, because one dead number beside three that open reads as a fault. The linkage wording is the
+owner's and is settled: "necessarily", never "significantly". Upstream and downstream come from what a person filed first
+(`filed_sayings`), then from wording (`Similarity.sayings`: a claim that holds most of the other's words and adds its own is
+the narrower one), each line saying which. A Similar Beliefs row is a more extreme or more moderate version and never "the
+same point"; a broader or narrower belief filed on the disagree side is a principle against the claim and is kept off both
+pages; and wording never shows a conclusion as the broader version of what is listed under it (a poll about a belief quotes
+the belief). A shared page opened for a listing that is gone, or that cannot load, says so and offers no post. It is display only, in `sayings` in `p/<key>.json`, and no scorer reads it.
+Only an argued uniqueness page or the wording bar that was there before moves a Uniqueness.
+
 **A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
-agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
-(`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
+agree/disagree template"). Its section is headed `Is it true?` where a belief page says Argument Trees
+(`REASONS_TITLE`), holds the two halves above, and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
 its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
 "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions

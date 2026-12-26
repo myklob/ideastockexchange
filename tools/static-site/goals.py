@@ -140,13 +140,14 @@ GOALS = [
          standing=PART,
          built='A post is compared with every claim already on the site as it is typed, and a repeat becomes a vote for the claim '
                'already there. In a Score, reasons on one side whose wording is nearly the same share the worth of one. Whether two '
-               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. The '
-               'comparison reads wording and not meaning, so the same point in different words is missed until a person says so.',
+               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. A click on '
+               'Uniqueness under a reason lists the other ways of saying it, broader ones apart from narrower ones. The comparison reads '
+               'wording and not meaning, so the same point in different words is missed until a person says so.',
          where=[('grouping.html', 'How claims are grouped and placed'), ('reading.html#uniqueness-page', 'A uniqueness page'),
                 ('reading.html#equivalence-page', 'An equivalence page'),
                 ('method.html#equivalency', 'Computed equivalency, and what it gets wrong')],
          reads=[('data/claims_index.json', 'Every claim&rsquo;s words, which is what a new post is compared with.'),
-                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, and the address of its uniqueness page.')],
+                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, the address of its uniqueness page, and the claims that say much the same thing (sayings).')],
          code=['tools/static-site/similarity.py'],
          argued=['p/repeating-claim-adds-nothing-evidence', 'p/same-bad-argument-remade-thousands'],
          uses=['truth']),

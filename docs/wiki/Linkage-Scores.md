@@ -58,13 +58,13 @@ The owner's critical question asks how much the argument "actually forces" the c
 
 | Type of row | The claim the linkage page argues |
 |---|---|
-| Argument or Evidence, Direction Supports | If it were true that: X, it would significantly strengthen the conclusion that: Y |
-| Argument or Evidence, Direction Weakens | If it were true that: X, it would significantly weaken the conclusion that: Y |
-| Prediction | If it were **observed** that: X, it would significantly strengthen (or weaken) the conclusion that: Y |
-| Interest (a "bearing" page) | If it were true that: X, it would matter to the interest: Y |
-| Media | The work: X supports (or weakens) the conclusion that: Y |
+| Argument or Evidence, Direction Supports | If this were true (X), it would necessarily strengthen the belief that: Y |
+| Argument or Evidence, Direction Weakens | If this were true (X), it would necessarily weaken the belief that: Y |
+| Prediction | If this **came true** (X), it would necessarily strengthen (or weaken) the belief that: Y |
+| Interest (a "bearing" page) | If this were true (X), it would matter to the interest: Y |
+| Media | If this **work were right** (X), it would necessarily strengthen (or weaken) the belief that: Y |
 
-The site says "significantly". The app's linkage page header, [[Template: Linkage Evaluation]] and `docs/ALGORITHMS.md` say "necessarily", and treat the score as the answer by degree: 1.0 means Y must move if X is true, 0 means X can be completely true and Y does not budge, and anything between means yes, but only if the hidden assumptions hold. Which word is canonical is open (see [Open questions](#open-questions-for-the-owner)).
+The owner settled the wording in December 2026: "If this were true (X) it would necessarily strengthen the belief that: Y". The site, the app's linkage page header, [[Template: Linkage Evaluation]] and `docs/ALGORITHMS.md` all say "necessarily" now, and treat the score as the answer by degree: 1.0 means Y must move if X is true, 0 means X can be completely true and Y does not budge, and anything between means yes, but only if the hidden assumptions hold.
 
 The Excel workbook's version of each linkage page prints this readout under its score (code: the `readout` formula at `build_subpages.py:39`). The workbook is built by `build_example.py` and is not published; the HTML linkage page on the site does not print the readout, though it shows the same score:
 
@@ -110,7 +110,7 @@ This is the most useful thing a linkage score does, and the least obvious. A low
 
 **Status.**
 
-- **On the site** (runs), there are three places for the missing step. The linkage page has a **Hidden Assumptions** table, split into "Required for the linkage to hold" and "Required for the linkage to fail" (code: `assume` in `build_subpages.py`). The assumption can be written as a reason to agree on the linkage page (pattern **Mechanism**: "X leads to Y through a named pathway with few steps"). Or it can be filed on the belief page as a load-bearing component, in which case the belief's published truth cannot exceed the assumption's: `Truth, published = min(Truth argued, the smallest truth among load-bearing components that have a page of their own)` (code: `evaluate` in `score_reference.py`; [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts)). "When you add that assumption, the linkage strengthens" is true on the site only once the assumption is argued: an assumption written down and argued by nobody sits at 0.50 and adds exactly nothing (calculation from `_contrib`).
+- **On the site** (runs), there are three places for the missing step. The linkage page has a **Hidden Assumptions** table, split into "Required for the linkage to hold" and "Required for the linkage to fail" (code: `assume` in `build_subpages.py`). The assumption can be written as a reason to agree on the linkage page (pattern **Mechanism**: "X leads to Y through a named pathway with few steps"). Or it can be filed on the belief page as a load-bearing component, in which case the belief's logical validity, the part of its truth score that comes from reasons, cannot exceed the assumption's truth once somebody has argued or sourced the assumption (code: `Model._evaluate` in `score_reference.py`; [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#premises)). "When you add that assumption, the linkage strengthens" is true on the site only once the assumption is argued: an assumption written down and argued by nobody sits at 0.50 and adds exactly nothing (calculation from `_contrib`).
 - **In the protocol demo** (runs only there), `shouldPromptForAssumption` fires when `|linkage|` is above 0.1 and at most 0.4, "suggesting that an intermediate belief could repair the chain" (code: `scoring-engine.ts`). The owner's 40% example sits exactly on the top edge of that band and would fire. The app's explainer says the prompt fires in "the moderate range (40 to 60%)", which does not match the function; the code is what runs, and the explainer is the thing to fix.
 
 ## How we calculate linkage
@@ -365,7 +365,7 @@ The October 2026 direction settles the principle in each case below. For the fir
 2. **Should the app's new arguments start at linkage 0.1?** The schema default contradicts the direction; the site's 1 and the app's own empty-debate 0.5 both fit it. Options: change `Argument.linkageScore @default(0.1)` to 1 or to 0.5; or set it from a stated starting guess (contributor record, topic relatedness, an AI estimate, labelled as a guess).
 3. **Does a weak linkage ever silence an argument?** The owner's page says below 0.2 it does; no engine does; the direction on volume says contributions count from the start. Options: drop the cutoff and say the defence is uniqueness and argued truth; or publish a cutoff rule beside the current one and compare them on real pages, as `tally.py` does for volume.
 4. **Is the canonical scale -1 to +1 or 0 to 1?** The owner's page and the protocol demo are signed; the site and the app's belief pages store 0 to 1 and carry direction by side and by `(2 x Truth - 1)`. Options: keep 0 to 1 stored and `2 x Link - 1` as the stated conversion, as the site's Definitions block and the workbook's readout already do; or make linkage signed everywhere, which changes `score_reference.py` and the conformance contract.
-5. **"Necessarily" or "significantly"?** The site's question says "significantly"; the template and the app say "necessarily". The word sets the bar every reason on a linkage page has to clear.
+5. **"Necessarily" or "significantly"?** Answered in December 2026: "necessarily", in the form "If this were true (X) it would necessarily strengthen the belief that: Y".
 
 Two smaller things are corrections rather than decisions: the app explainer's "100 weak connections (0.1) are outweighed by a single strong one (0.9)" is arithmetically false under every engine, and its "moderate range (40 to 60%)" for the missing-assumption prompt does not match the code's 0.1 to 0.4.
 

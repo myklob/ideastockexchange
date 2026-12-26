@@ -61,9 +61,14 @@ THE CONTRACT, in full, for anyone writing a port.
      so that (a x validity + v x verification) / (a + v) is the argued truth, which is printed as raw.
   6. Truth lies between its two parts. Let m be the smallest truth among component rows whose attrs.lb is "Y",
      which name a page, and which something stands behind. When m is below the validity of rule 5, validity
-     becomes m, its weight becomes max(a, K) if m is also below verification, and
-     Truth = (a x validity + v x verification) / (a + v). Otherwise Truth is the argued truth. The hold is a
-     minimum and not a replacement, so a premise better established than the argument leaves the conclusion
+     becomes m and its weight a becomes
+       (CON + u x (1 - q)) / (1 - m)   when m is at or below verification, and
+       (PRO + u x q) / m               when m is above it,
+     where u and q are the starting weight and starting point rule 5 put in validity: w and p0, or 0 and 0.5
+     on a grounded page. Then Truth = (a x validity + v x verification) / (a + v). Otherwise Truth is the
+     argued truth. The first weight does not depend on PRO and the second does not depend on CON, so more
+     support for a reason never lowers a held page and more opposition never raises it. The hold is a minimum
+     and not a replacement, so a premise better established than the argument leaves the conclusion
      where its rows put it (page 23), and a premise stated in words with no page yet holds nothing down
      (page 24). A premise stands behind nothing when its truth is exactly 0.5, its source type names no tier,
      and its rows contribute nothing either way (POS + NEG = 0): it is at the coin flip for want of anything

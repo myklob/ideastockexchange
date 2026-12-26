@@ -576,6 +576,8 @@ def as_json(version):
 
 # JSON-LD terms. Each maps to schema.org where schema.org has the idea, and to a term of this site's own where it
 # does not, so a page's data block can be read by tools that know schema.org and nothing else.
+# The ise prefix is a name and not a link: it stays at the site's first address, so data written before a move and after it
+# means the same thing.
 CONTEXT = {
     '@vocab': 'https://schema.org/',
     'ise': 'https://myklob.github.io/ideastockexchange/beliefs/vocab.html#',
