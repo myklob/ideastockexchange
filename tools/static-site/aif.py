@@ -19,6 +19,7 @@ How the site's tables become a map (the format's own rules, from its 2011 specif
   a reason on a listing's linkage page,
     against the link                         objection (I) -> CA -> that listing's RA or CA   (an undercut)
     for the link                             reason (I) -> RA -> that listing's RA or CA
+  a necessary helping argument of a listing  helper (I) -> RA -> that listing's RA or CA
 
 Each listing gets a scheme node of its own, because an RA has exactly one conclusion, so a claim listed under three
 pages has three, all leaving the same I node. An edge never joins two I nodes. Importance and uniqueness pages have no

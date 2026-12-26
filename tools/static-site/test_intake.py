@@ -213,6 +213,32 @@ class TestTheFlow(unittest.TestCase):
         self.assertEqual(pages[new[0]['claim']]['parent'], lp['key'])
         self.assertTrue(any('Opened the linkage page' in n for n in done['notes']))
 
+    def test_a_helping_argument_is_filed_on_the_linkage_page_as_what_the_link_needs(self):
+        import render_site as RS
+        done = self.tagged('link.needs', text='A cooler street is a good reason to plant a tree.')
+        self.assertEqual(done['did'], 'pr')
+        pages, edges = self.tables()
+        lp = next(e for e in edges if e['page'] == 'a' and e['claim'] == 'r1')['link']
+        self.assertEqual(pages[lp]['kind'], 'linkage')
+        new = [e for e in edges if e['page'] == lp]
+        self.assertEqual([(e['section'], e['side']) for e in new], [('assumption', 'agree')])
+        c = RS.Corpus(self.d, 'x')
+        self.assertEqual([c.key[d['id']] for d in c.helping(c.tabs[lp])], [new[0]['claim']])
+
+    def test_a_reason_that_a_helping_argument_is_not_needed_opens_that_listings_own_linkage_page(self):
+        import render_site as RS
+        self.tagged('link.needs', text='A cooler street is a good reason to plant a tree.')
+        pages, edges = self.tables()
+        lp = next(e for e in edges if e['page'] == 'a' and e['claim'] == 'r1')['link']
+        helper = next(e for e in edges if e['page'] == lp)['claim']
+        body = contribute(side='disagree', text='Trees pay for themselves in clean air alone.', page=lp)
+        body['issue']['body'] += f'\n\n### Kind of post\n\nlink.irrelevant\n\n### Argument listed on the page\n\n{helper}'
+        self.assertEqual(self.go(body)['did'], 'pr')
+        c = RS.Corpus(self.d, 'x')
+        d = c.helping(c.tabs[lp])[0]
+        self.assertTrue(d.get('link'), 'the helping argument has no linkage page of its own')
+        self.assertAlmostEqual(c.link_shown(d['link']), 0.5)
+
     def test_a_report_that_a_prediction_came_true_files_on_the_predictions_own_page_as_a_record_of_what_happened(self):
         """The two forms on the predictions page post this kind, about the prediction's row on its belief."""
         import outcome as O, render_site as RS

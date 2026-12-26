@@ -6130,6 +6130,32 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         self.assertIn('Other ways of saying: X', head('uniqueness.html'))
         for name in ('Upstream (More General)', 'Downstream (More Specific)'): self.assertIn(f'<span>{name}</span>', self._read('uniqueness.html'))
 
+    def test_a_linkage_nobody_has_questioned_can_be_given_a_helping_argument(self):
+        h = self._read('linkage.html'); part = h[h.find('<section id="needs">'):]; part = part[:part.find('</section>')]
+        self.assertIn('What does it need in order to bear on the belief?', part)
+        posts = [htmlmod.unescape(u) for u in re.findall(r'<a class="post"[^>]*href="([^"]+)"', part)]
+        self.assertEqual([re.findall(r'[?&]tag=([a-z.\-]+)', u) for u in posts], [['link.needs']])
+        for other in ('importance.html', 'uniqueness.html'): self.assertNotIn('id="needs"', self._read(other))
+
+    def test_a_beliefs_map_files_hold_the_helping_arguments_of_what_it_lists(self):
+        import argdown
+        from ise_tables import is_page
+        seen = 0
+        for pid in self.c.beliefs:
+            sp = self.c.specs[pid]
+            for d in sp['args']['agree'] + sp['args']['disagree']:
+                for h in self.c.helping(d.get('link')) if is_page(d.get('link')) else []:
+                    if not is_page(h.get('id')): continue
+                    key, link = self.c.key[h['id']], self.c.key[d['link']]
+                    rows = argdown.read(self._read(f'argdown/{self.c.key[pid]}.argdown'))
+                    at = next(i for i, r in enumerate(rows) if r[2] == 'step' and r[3].split(' ')[0] == link)
+                    under = [r for r in rows[at + 1:next((i for i in range(at + 1, len(rows)) if rows[i][0] <= rows[at][0]), len(rows))]
+                             if r[0] == rows[at][0] + 1]
+                    self.assertIn(('+', key), [(r[1], r[3]) for r in under], f'{link} does not hold {key}')
+                    self.assertIn(self.c.standalone(h['id']), [n['text'] for n in json.loads(self._read(f'aif/{self.c.key[pid]}.json'))['nodes']])
+                    seen += 1
+        self.assertGreater(seen, 10)
+
     def test_another_way_of_saying_a_claim_is_posted_on_that_claims_page(self):
         """The page for one listing is one file for every listing, so its Add links hold a stand-in for the claim's key and
         the page's script puts the key in. The script runs where it stands, so the form it fills has to come before it."""
