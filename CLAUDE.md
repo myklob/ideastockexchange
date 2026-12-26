@@ -1209,6 +1209,14 @@ each read at its source. A work that bears only partly is filed with the objecti
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
 
+**Read the finished page the way a visitor does before calling it done** (December 2026): every entry had passed a second
+reader, and three fresh readers given the page's text and pictures still found an entry on the wrong side (Kennedy asking
+for a conflict-of-interest law, listed as disagreeing), a reason its own first finding contradicted, three trade lookup
+sites listed as works against the ban, and a vote cited without saying what else the bill did. A fault in the layout is
+fixed for every page. From that reading: Move in What Would Change the Answer is the distance between If false and If true
+(it had shown the distance from 0.50, against the rules doc); a column blank on every row, or a side with nothing on it,
+is not drawn; and a pair that is not for and against has grey headings (`two_sided(opposed=False)`).
+
 ## Remaining development tasks
 
 `tools/static-site/tasks.csv` is the one list of what is left to build, in the order planned, published as `tasks.html`

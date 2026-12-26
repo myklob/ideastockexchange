@@ -347,10 +347,8 @@ def sections(min_voters=3):
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
             'Score is not computed. The line under the table gives the weakest of the load-bearing components that can '
             'hold it down (those with a page of their own that has been argued or sourced), logical validity as the reasons '
-            'argue it and as counted, and the truth score that results. '
-            'A load-bearing component nobody '
-            'has argued or sourced is left out of both, so the product can differ from multiplying the Truth of every '
-            'component marked Yes.',
+            'argue it and as counted, and the truth score that results. A load-bearing component nobody has argued or '
+            'sourced holds nothing down.',
             'Foundational Assumptions lists, under Required to Accept This Belief and Required to Reject This Belief, the '
             'assumptions each side needs, each with its truth beside it.',
         ], ('the conclusion cannot outrun its premises', 'method.html#premises')),

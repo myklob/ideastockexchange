@@ -545,8 +545,9 @@ feed it. Renders nothing when no open contract exists.
    `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
    value` at its end. On the built site **Totals for each category** (`Category /
    Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
-   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each
-   unit something is priced in) and **Who gains, who pays (by interest)** (`Interest / Benefits,
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit something is priced in;
+   left off where each unit belongs to one interest the page lists, because Who gains, who pays
+   then shows the same figures) and **Who gains, who pays (by interest)** (`Interest / Benefits,
    expected value / Costs, expected value / Net`, shown only when it has rows: an interest the
    page lists that gains or pays something priced) follow, all computed. The readout, What the
    numbers are made of, carries a Net expected value line only when something is priced. Then
@@ -680,7 +681,8 @@ feed it. Renders nothing when no open contract exists.
     construction). Also served by `GET /api/beliefs/[id]/history`.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
     you measure it?), not philosophically), last analysis section (Rule 1). The published
-    static site heads the last column Truth, the definition page's truth score, for the same reason
+    static site heads the last column Truth, the definition page's truth score, and leaves it
+    off while no definition on the page has a page of its own, for the same reason
 12b. **People on the Record** *(renders only when notable positions are on
     record)*: recorded public positions, preserved for tracing the debate
     (`On record agreeing / Source / On record disagreeing / Source`). The **Source**

@@ -1782,7 +1782,7 @@ def one_sided(H, c, inc):
     factor = {k: [p for p in inc if c.kind(p) == k] for k in ('linkage', 'importance', 'uniqueness', 'driver', 'equivalence')}
     rest = [p for p in inc if c.kind(p) not in factor]
     behind = [f'{len(ps)} {KINDNAME[k].lower()} page{"s" if len(ps) != 1 else ""}' for k, ps in factor.items() if ps]
-    said = f' {"The other" if rest else "They are"} {", ".join(behind)}{" are not listed" if rest else ""}.' if behind else ''
+    said = (f' Not listed: {" and ".join(behind)} among them.' if rest else f' They are {" and ".join(behind)}.') if behind else ''
     if not rest: return said
     items = ''.join(f'<li>{H.a(p, strip_period(c.brief(p)[0]))}</li>' for p in rest)
     return f'{said}<details class="rest"><summary>Show {"the " + str(len(rest)) if len(rest) > 1 else "it"}</summary><ol class="sibs">{items}</ol></details>'
@@ -1805,7 +1805,10 @@ def wordings(H, c, pid):
         if q is None: score, verdict = '<span class="c">this page</span>', 'the wording argued on this page'
         else:
             score = H.num(t, q)
-            verdict = 'Not argued yet' if not (c.stats(q)['pro'] or c.stats(q)['con']) else equiv_verdict(t) + ('; its wording may stand in for this page' if t >= EQUIV_MERGE else '')
+            # what is filed, not what it weighs: a reason nobody has argued weighs nothing and is still a reason
+            st = c.stats(q)
+            argued = st['nagree'] or st['ndis'] or EV.prior(c.specs[q])['classified']
+            verdict = 'Not argued yet' if not argued else equiv_verdict(t) + ('; its wording may stand in for this page' if t >= EQUIV_MERGE else '')
         mark = ' <span class="lab">most succinct</span>' if (o == best and o != pid) else ''
         out.append(f'<tr><td class="t">{H.a(o, text)}{mark}</td><td>{len(text)}</td><td>{score}</td><td class="u">{verdict}</td></tr>')
     note = ('No equivalent scores ' + f2(EQUIV_MERGE) + ' yet, so this page\'s own wording is used where space is short. The shortest wording that reaches it takes over.'

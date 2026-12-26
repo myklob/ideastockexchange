@@ -514,14 +514,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append(sec('Kind of dispute', 'Each belief page names what kind of disagreement it is, from four numbers read off its own tables. None of them changes a score.', a='dispute'))
     o.append('<table class="plain"><thead><tr><th>Number on the page</th><th>How it is worked out</th></tr></thead><tbody>')
     for name, how in [
-        ('Evidence two-sidedness', 'The smaller of the evidence weight for and the evidence weight against, divided by the larger; 0 when no finding carries weight. Near 1 means both sides have real evidence, which marks a factual dispute.'),
-        ('Linkage leaning against relevance', 'The share of the reasons, on both sides, whose linkage reads below 0.50: reasons argued to be beside the point.'),
+        ('Evidence on both sides', 'The smaller of the evidence weight for and the evidence weight against, divided by the larger; 0 when no finding carries weight. Near 1 means both sides have real evidence, which marks a factual dispute.'),
+        ('Linkages argued down', 'The share of the reasons, on both sides, whose linkage reads below 0.50: reasons argued to be beside the point.'),
         ('Value-ranking gap', 'The average, over the values both sides rank, of the difference between the supporters&rsquo; rank and the opponents&rsquo; rank. For the comparison below it is divided by 3 and capped at 1. The two rank columns are typed by the author; they are the only typed input to this classification.'),
         ('Ease of resolution', 'The truth of the best-argued compromise × (1 − the average truth of the obstacles listed, or 0.50 when none is). Shown beside the kind of dispute, not used to decide it.'),
     ]:
         o.append(f'<tr><td class="t"><strong>{name}</strong></td><td class="u">{how}</td></tr>')
     o.append('</tbody></table>')
-    o.append('<p class="form"><span class="lab">The kind</span> whichever of two-sidedness, linkage share and the scaled value gap leads both others by at least 0.1: Factual dispute, Linkage dispute or Values conflict; otherwise Mixed dispute</p>')
+    o.append('<p class="form"><span class="lab">The kind</span> whichever of evidence on both sides, linkages argued down and the scaled value gap leads both others by at least 0.1: Factual dispute, Linkage dispute or Values conflict; otherwise Mixed dispute</p>')
     o.append('<p class="blurb">A page where no row carries any weight is not classified. The names are the ones the <a href="lists.html#hardest">Hardest to resolve</a> list uses; the order of that list (values, mixed, linkage, factual) is a judgement about which kind is hardest to settle, not a computed number. A belief page&rsquo;s Dispute types table, where an author has written what exactly is disputed, marks the row that matches the computed kind.</p></section>')
 
     # ---------------------------------------------------------------- structural checks
