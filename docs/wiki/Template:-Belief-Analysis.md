@@ -223,7 +223,7 @@ Each argument is a belief with its own page, and its Score is that page’s trut
 
 | Argument | Score | Confidence | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Uniqueness (`/algorithms/unique-scores`) | Impact | Argument | Score | Confidence | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Uniqueness (`/algorithms/unique-scores`) | Impact |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Claim]. *"[most famous quote]"* ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] | [Claim]. ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] |
+| [Claim]. *"[most famous quote]"* ~Name<br>Necessary helping arguments: [What has to be true before this argument bears on the belief, linked to its own page; leave the line out when it needs none] | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] | [Claim]. ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] |
 | Pro Total: |   |   |   |   |   | [Pro_Total] | Con Total: |   |   |   |   |   | [Con_Total] |
 
 Net Belief Score = Pro Total + Con Total = [Net_Score]. [Net_Score_Interpretation]
