@@ -128,7 +128,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          a subject, with Measured By and Prevalence under it / Validity /
 >          Drives / Score / Value; Score = Validity x Drives; under the side, a
 >          Pretextual or low validity line naming each interest whose validity
->          reads below 0.50, only when the side has one)
+>          reads 0.20 or lower, only when the side has one)
 >       c. Interests and Motivations, the Opponents side (symmetric)
 >       d. Shared and Conflicting Interests (Shared Interests with Score + the
 >          computed Primary Conflict Pair line: the highest Validity x Drives
@@ -421,7 +421,7 @@ Each interest is a need with a subject (who needs what), argued two ways that ne
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 **Opponents**
 
@@ -429,7 +429,7 @@ Pretextual or low validity: [each interest on this side whose validity reads bel
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 ## 🔗 Shared and Conflicting Interests
 

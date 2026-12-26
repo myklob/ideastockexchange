@@ -3,20 +3,22 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
-## 2026-12-26: the bare address opens the home page (branch `claude/admiring-bardeen-o0syrg`)
+## 2026-12-26: the stock-ban page read through before the owner reads it (branch `claude/upbeat-knuth-4wifzo`)
 
-- What stood at the bare address was a page written by hand, with invented scores. It is the home page now (`front.py`),
-  with a page for an address that holds nothing. The workbook builder's links to the method page had left out a folder and
-  opened nothing; they are right now. The check that every assertion runs prints which test failed and why.
-- This branch first held a move of the site to ideastockexchange.org, with the blog going to blog.ideastockexchange.org,
-  on the owner's "Use my .org address". Later the same day, in another session, the owner said "Keep both", "Use the free
-  address" and "I want to work out some more kinks before I pay for an address", so the move was taken out before the merge.
-  If it is ever wanted, commit 4a3b434 has it, tried on a copy: the address said once, forwarding pages for the blog's
-  old addresses, and the owner's steps.
-- Learned: several sessions talk to the owner at once. Before merging anything that rests on an answer of the owner's,
-  read the other open pull requests for a later one.
-- The owner's DNS has a catch-all record: any name under ideastockexchange.org answers as the blog until it has a record
-  of its own, so a name that opens there proves nothing.
+Read as a visitor would, top to bottom, the page `CLAUDE.md` puts first had five faults. All are fixed.
+
+- "Pretextual or low validity" named every interest reading under 0.50, so "Citizens want government decisions made on the
+  merits" was called pretextual at 0.49, on this page and four others. The bar is now `render_site.LOW_VALIDITY`, 0.20, the
+  owner's own band ("Invalid, 0-20"). No interest on the live tables is that low, so a test builds a small site that has one.
+- Two motives carried a sentence that began "Evidence:" and cited nothing. Each is now a reason on that motive's own page.
+- The narrower belief that staff should face the same ban was filed on the Oppose side. It is under Support.
+- The definition of use of public office for private gain said it was defined on another page. It now says what it means.
+- The study of trades placed before legislative events covers senators only, by its own abstract. Filed as a sourced
+  objection on that finding's page. The paper's full text would not open to a program that day, so its "about 3 to 5
+  percent" stands on the November check.
+- The page's Score went from +2.16 to +1.98 and no truth score moved anywhere.
+- Not settled: two findings on opposite sides each say "2 independent replications, 50% consistent", and no line names the
+  studies meant, while a reason under one of them says it has not been replicated.
 
 ## 2026-12-26: every list of beliefs ranks by the Score its pages lead with (branch `claude/upbeat-knuth-4wifzo`)
 
@@ -62,6 +64,21 @@ The owner, told the site was near the size its host allows, answered "Make pages
 - Counting everything written for a page (its data file and its printout too), the site now reaches the limit near 29,000
   pages, not 20,000. The next largest parts of a bare claim page are
   its structured data and What the numbers are made of.
+
+## 2026-12-26: the bare address opens the home page (branch `claude/admiring-bardeen-o0syrg`)
+
+- What stood at the bare address was a page written by hand, with invented scores. It is the home page now (`front.py`),
+  with a page for an address that holds nothing. The workbook builder's links to the method page had left out a folder and
+  opened nothing; they are right now. The check that every assertion runs prints which test failed and why.
+- This branch first held a move of the site to ideastockexchange.org, with the blog going to blog.ideastockexchange.org,
+  on the owner's "Use my .org address". Later the same day, in another session, the owner said "Keep both", "Use the free
+  address" and "I want to work out some more kinks before I pay for an address", so the move was taken out before the merge.
+  If it is ever wanted, commit 4a3b434 has it, tried on a copy: the address said once, forwarding pages for the blog's
+  old addresses, and the owner's steps.
+- Learned: several sessions talk to the owner at once. Before merging anything that rests on an answer of the owner's,
+  read the other open pull requests for a later one.
+- The owner's DNS has a catch-all record: any name under ideastockexchange.org answers as the blog until it has a record
+  of its own, so a name that opens there proves nothing.
 
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
 
