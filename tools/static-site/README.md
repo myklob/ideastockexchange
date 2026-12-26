@@ -170,6 +170,9 @@ discount and is meant to be.
                          has read and a `page` line names, a sponsor on every other;
                          shown in the margin only on a screen wide enough for the page and the advertisement both;
                          the file ships empty, so nothing runs, and nothing that scores reads it
+    personal.py          the file each belief's own-conclusions page is worked out from, written from scores already
+                         worked out; personal.js does the arithmetic in the reader's browser, and no answer comes
+                         back (docs/PERSONAL_CONCLUSIONS.md)
     wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
                          side's Player strength, which follows how far the Score has moved since; the table is
                          content/wars.csv, and nothing that scores reads it
@@ -385,8 +388,8 @@ instead. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` holds every li
 lists a claim or gives a total, in `reading.py` as in the other two modules that write pages. On a belief, claim or
 work page the same rule puts the note on how to take part first under the Contribute heading at the foot
 (`take_part()`): every table already ends with its own Add link. The note is under 60 words and links
-`reading.html#take-part` for the rest. The line under a heading holds facts about the page and, beside the thumbs,
-one clause: "Votes say what feels true and never move a score." On a topic page each section's caption follows its table, with the link
+`reading.html#take-part` for the rest. The line under a heading holds facts about the page only: what a vote measures
+is said with how to take part (`votes_note()`), and how a claim's kind was read is in the panel its Score opens. On a topic page each section's caption follows its table, with the link
 to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
 cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
 topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),

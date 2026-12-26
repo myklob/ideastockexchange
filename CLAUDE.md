@@ -740,8 +740,11 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and one clause
-beside the thumbs, "Votes say what feels true and never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and
+no explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
+explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
+of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
@@ -1037,6 +1040,22 @@ has no title because LinkedIn shows it only to a reader who is signed in. A seco
 Canonical Debate, Visionary Vocabularies, LokiTalk), is listed the same way, two of them under People; academia.edu and
 github.com refuse a program's request from a session, which is not a dead address. Being listed says nothing for or against a project. The case for or against working the way another tool
 does is argued as beliefs under the foundations topic, never as sentences on this page.
+
+### My conclusions (`personal.py`, `personal.js`, `mine.html`)
+
+The owner, December 2026: let people "enter their own positions on arguments and prioritize their values" and work out "which
+conclusions follow from their beliefs and values, explain why, and identify disagreements or inconsistencies", while "a
+user's opinion should not automatically change an argument's objective score". `docs/PERSONAL_CONCLUSIONS.md` holds the
+audit, the data, every formula and the limits. `personal.py` writes `mine/<key>.json` for each belief from scores already
+worked out; `personal.js` does the arithmetic in the reader's browser; answers live in that browser and are sent nowhere.
+What must stay true, each held by `test_personal.py`: **with no answers, reasons and evidence come to exactly the page's
+Score** on every belief, so a change to how a Score is counted (`tally.py`, `Corpus.stats`) must be followed in both files; a
+priority weighs costs and benefits and never a reason; votes are shown and counted nowhere; no scorer imports the module;
+an answer equal to the site's Truth changes nothing. A formula change takes a new `RULE` in both files. A belief counts
+toward a conclusion by a `downstream` or `upstream` row, in proportion to the linkage page that row names, and no Score reads
+those rows; `human-activity-clearly-main` has four, each argued, as the worked example. The linkage page is named on the
+`upstream` row of the conclusion's page, which is the direction the site's naming of factor pages gives it, and shows at both ends. The list of values and their label
+words is `personal.VALUES`; a value always lists more than one meaning, because what a value means is argued and never assumed.
 
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
 
