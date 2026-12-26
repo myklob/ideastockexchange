@@ -277,10 +277,10 @@ class TestTheListPages(Site):
         doors = re.search(r'<ul\b[^>]*class="doors"[^>]*>.*?</ul>', h, re.S)
         self.assertIsNotNone(doors, 'the home page has lost the card that leads to the five views')
         for name in ('all', 'costs', 'invest', 'bets', 'resolve'): self.assertIn(f'href="{name}.html"', doors.group(0))
-        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Lists of every belief', 'Highest belief scores')]
+        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Lists of every belief', 'Highest scoring beliefs')]
         self.assertTrue(all(i > 0 for i in at), 'a card is missing from the home page')
         self.assertEqual(at, sorted(at), 'the five views sit after Search and before the best-argued beliefs')
-        self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest belief scores')
+        self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest scoring beliefs')
         for name in ('short', 'about') + self.VIEWS:
             self.assertTrue(os.path.exists(os.path.join(self.out, name + '.html')), f'{name}.html was not written')
 
