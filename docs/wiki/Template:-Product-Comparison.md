@@ -17,9 +17,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > "[Product A] is a better choice than [Product B] for [Use]": two products, one use. Agreeing is choosing A and
 > disagreeing is choosing B, so one page holds the case for both.
 >
-> The belief page is the parent of all three product templates: the claim in the title is a belief, its reasons are
-> claims with pages of their own, and its Score is counted by the rule every belief's Score is counted by
-> (docs/BELIEF_PAGE_RULES.md). Product pages add no scoring rule. Square-bracketed text is a placeholder.
+> The belief page is the parent of this template: the claim in the title is a belief, its reasons are claims with pages
+> of their own, and its Score is counted by the rule every belief's Score is counted by (docs/BELIEF_PAGE_RULES.md). Product pages add no scoring rule. Square-bracketed text is a placeholder.
 >
 > RULES EVERY PRODUCT PAGE FOLLOWS (the category, comparison and product templates carry the same list)
 >
@@ -28,9 +27,10 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   2. Criteria come before products. Say what the use demands, how each demand is measured and what reading is good
 >      enough before any product is entered. The criteria are the same for every product compared for that use.
 >   3. No sentence is written for one page: no verdict, bottom line, summary or commentary. What rises to the top does so
->      on its score. A cell marked (from the tables) is filled by the software and never by hand.
+>      on its score. A cell marked (from the tables), and every table whose caption says the software
+>      fills it, is never filled by hand.
 >   4. Everything for the claim is on the left and everything against it on the right.
->   5. A score cell is blank until the entries behind it exist. A part with nothing filed is left off the built page.
+>   5. A score, a cell or a [ ] on the line under an entry, is blank until the entries behind it exist. A part with nothing filed is left off the built page.
 >   6. A reading names its unit, its source and the day it was read. A maker's own figure is marked as the maker's. A
 >      missing reading is left blank and counted as missing, never estimated.
 >   7. Say who tested it. This site tests nothing, so no sentence may read as if it had, and no review is invented or
@@ -43,19 +43,21 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   9. The paid-link line sits above the first link that pays, in plain sight, and the words (paid link) stand right
 >      beside every link that pays. The Federal Trade Commission's staff guidance says "Paid link" right next to a link
 >      should be adequate, that "affiliate link" may not be understood, and that a "buy now" button would not be adequate
->      (ftc.gov, Endorsement Guides: What People Are Asking; 16 CFR 255.5 is the rule). Leave the line off a page with no
+>      (ftc.gov, Endorsement Guides: What People Are Asking; 16 CFR 255.5, Example 11, is
+>      the guide on commission links, and it interprets section 5 of the FTC Act). Leave the line off a page with no
 >      paid link.
 >  10. The site never calls itself independent of the sellers while it earns from them (compare 16 CFR 465.6).
 >  11. Amazon's program, read 2026-12-25: the site states "As an Amazon Associate I earn from qualifying purchases."; its
 >      customer reviews and star ratings may not be shown without its own data service; its prices may be shown only when
->      Amazon serves them; and an account cannot offer price tracking. So a price typed here comes from the maker or a
+>      Amazon serves them, and beside other sellers' prices must include its lowest new price and, if Amazon gives it, its
+>      lowest used price; and an account cannot offer price tracking. So a price typed here comes from the maker or a
 >      seller that allows it, with the day it was read, and never from Amazon. Read each program's terms again before
 >      joining it.
->  12. No link is added until the owner has joined the program it belongs to.
+>  12. No paid link is added until the owner has joined the program it belongs to. A link that pays nothing needs none.
 >
 > SECTION ORDER
->   Title and paid-link line, Reasons, Side by Side, Who Should Buy Each, What the Price Difference Buys,
->   Cost Over the Years You Own It, What Would Change the Answer, Recalls and Safety, Who Tested It, Where to Buy,
+>   Title and paid-link line, Argument Trees, Evidence Ledger, Side by Side, Who Should Buy Each, What the Price Difference Buys,
+>   Cost Over the Years You Own It, Warranty, What Would Change the Answer, Recalls and Safety, Who Tested It, Where to Buy,
 >   Other Comparisons, What This Page Needs, Contribute
 >
 > One pair has one page. "B is better than A" is this page's Reasons to Disagree and never a second page. Which product is
@@ -65,36 +67,52 @@ Home (`/`) › [Product Category] › The best [Product Type] for [Use]
 
 # [Product A] is a better choice than [Product B] for [Use] Score [Score]
 
-A Score above zero favors [Product A] and below zero favors [Product B] · Readings last checked [Date]
+[Product A, linked to its page]: [Maker, model number and year] · [Product B, linked to its page]: [Maker, model number and year] · A Score above zero favors [Product A] and below zero favors [Product B] · Readings last checked [Date]
 
 We earn a commission when you buy through a link marked (paid link). No score reads which links pay. [The exact sentence each program requires]
 
-## Reasons
+## Argument Trees
 
 ### Reasons to Agree
 
-| Reason | Truth | Argument score | Linkage | Importance | Uniqueness | Total score |
-|---|---|---|---|---|---|---|
-| [[Product A] does [criterion] better than [Product B], with both readings] |   |   |   |   |   |   |
-| [[Product A] costs less over [N] years than [Product B], with both figures] |   |   |   |   |   |   |
+| Reason |
+|---|
+| [[Product A] does [criterion] better than [Product B], with both readings]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Total score [ ] |
+| [[Product A] costs less over [N] years than [Product B], with both figures]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Total score [ ] |
 
 ### Reasons to Disagree
 
-| Reason | Truth | Argument score | Linkage | Importance | Uniqueness | Total score |
-|---|---|---|---|---|---|---|
-| [[Product B] does [criterion] better than [Product A], with both readings] |   |   |   |   |   |   |
-| [[Product B] fails less often than [Product A], with both rates] |   |   |   |   |   |   |
+| Reason |
+|---|
+| [[Product B] does [criterion] better than [Product A], with both readings]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Total score [ ] |
+| [[Product B] fails less often than [Product A], with both rates]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Total score [ ] |
 
-Each reason is a claim with its own page. Total score = (Truth + Argument score) × Linkage × Importance × Uniqueness; the page's Score is the left total less the right.
+Each reason is a claim with its own page. Total score = (Truth + Argument score) × Linkage × Importance × Uniqueness.
+
+## Evidence Ledger
+
+### Supporting
+
+| Finding |
+|---|
+| [What was measured, by whom, with the figure and the day]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Strength [ ] · Total score [ ] |
+
+### Weakening
+
+| Finding |
+|---|
+| [What was measured, by whom, with the figure and the day]<br>Truth [ ] · Argument score [ ] · Linkage [ ] · Importance [ ] · Uniqueness [ ] · Strength [ ] · Total score [ ] |
+
+A finding is counted as a reason is, then multiplied by 1 + Strength. The page's Score is everything on the left less everything on the right, findings and predictions included.
 
 ## Side by Side
 
-| Criterion | Good enough at | [Product A] | [Product B] | Better on this | Importance |
-|---|---|---|---|---|---|
-| [Criterion from the category page] | [Reading] | [Reading, unit] [source] | [Reading, unit] [source] | [A / B / same] |   |
-| [Criterion] | [Reading] | [Reading, unit] [source] |   | [blank until both are filed] |   |
+| Criterion | Required or preferred | Good enough at | [Product A] | [Product B] | Better on this | Importance |
+|---|---|---|---|---|---|---|
+| [Criterion from the category page] | Required | [Reading] | [Reading, unit] [source, day read] | [Reading, unit] (not good enough) [source, day read] | [A / B / same] (from the tables) |   |
+| [Criterion] | Preferred | [Reading] | [Reading, unit] [source, day read] |   |   |   |
 
-Most important first. The criteria are the ones on the page for this use, so neither product gets a yardstick of its own.
+Required criteria first, then by importance. The criteria are the ones on the page for this use, so neither product gets a yardstick of its own.
 
 ## Who Should Buy Each
 
@@ -116,7 +134,7 @@ Most important first. The criteria are the ones on the page for this use, so nei
 |---|---|---|---|
 | [Feature or performance] | [A: reading; B: reading] | [The use that needs it] |   |
 
-Price difference: [$X] on [Date].
+Price difference: [$X] on [Date] (from the tables).
 
 ## Cost Over the Years You Own It
 
@@ -124,20 +142,26 @@ Price difference: [$X] on [Date].
 |---|---|---|---|
 | Price | [$X, Date] | [$X, Date] | [Source] |
 | Supplies and energy | [$X per year] | [$X per year] | [Source] |
+| Subscriptions and required extras | [$X per year] | [$X per year] | [Source] |
 | Repairs | [$X] | [$X] | [Source] |
-| Resale value | [$X] | [$X] | [Source] |
-| Total over [N] years | [from the column] | [from the column] |   |
+| Resale value (subtracted) | [$X] | [$X] | [Source] |
+| Total over [N] years | [$X] (from the tables) | [$X] (from the tables) |   |
 
-A total is blank until every cell above it is filled.
+Total = price + [N] × yearly costs + repairs − resale value. Years of ownership ([N]) and use ([hours, miles or loads per year]) are the ones on the page for this use. Blank until every cell above it is filled.
+
+## Warranty
+
+| Product | Covers | For how long | Does not cover |
+|---|---|---|---|
+| [Product] | [Parts, labor, battery, linked to the maker's terms] | [Years] | [What it leaves out] |
 
 ## What Would Change the Answer
 
-| Input | Now | The Score would change sides at |
-|---|---|---|
-| [Criterion] | [Reading] | [Reading] |
-| [Price] | [$X] | [$Y] |
+| Input | Truth | Confidence | If false | If true | Move | If settled | What it does here |
+|---|---|---|---|---|---|---|---|
+| [A claim beneath this page, linked] |   |   |   |   |   |   |   |
 
-Filled by the software from the tables above.
+Largest move first. Filled by the software from the claims beneath this page.
 
 ## Recalls and Safety
 
@@ -147,19 +171,19 @@ Filled by the software from the tables above.
 
 ## Who Tested It
 
-| Tester | What was tested | How | Who paid for the product and the test | Truth |
+| Tester | What was tested | How | Who paid for the product and the test | Media truth score |
 |---|---|---|---|---|
-| [Laboratory, publication or owner survey, linked] | [Both products, or which one] | [Method, sample size, length of use] | [Bought at retail / supplied by the maker / not stated] |   |
+| [Laboratory, publication or owner survey, its report linked] | [Both products, or which one] | [Method, sample size, length of use] | [Bought at retail / supplied by the maker / not stated] |   |
 | [Maker] | [Both products, or which one] | [Method, or not stated] | [The maker] |   |
 
 ## Where to Buy
 
-| Product | Seller | Price | Day read | Does the link pay this site? |
-|---|---|---|---|---|
-| [Product] | [Seller, linked] (paid link) | [$X] | [Date] | Yes |
-| [Product] | [Seller, linked] | [$X] | [Date] | No |
+| Product | Seller | Price, new, with shipping | Day read | Returns | Does the link pay this site? |
+|---|---|---|---|---|---|
+| [Product] | [Seller, linked] (paid link) | [$X] | [Date] | [Days, and who pays to send it back] | Yes |
+| [Product] | [Seller, linked] | [$X] | [Date] | [Days, and who pays to send it back] | No |
 
-Lowest price first. Sellers that pay nothing are listed too.
+Grouped by product, lowest price first; a seller whose price is not shown comes last, by name. A used or refurbished one says so. Sellers that pay nothing are listed too.
 
 ## Other Comparisons
 
@@ -179,4 +203,4 @@ Filled by the software from the tables above.
 
 ## Contribute
 
-Add a product, a reading, a reason or a cost, or argue with one that is here. [GitHub](https://github.com/myklob/ideastockexchange)
+Add a reading, a reason or a cost, or argue with one that is here. A product is added on the page for this use. [GitHub](https://github.com/myklob/ideastockexchange)

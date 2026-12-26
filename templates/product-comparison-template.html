@@ -5,9 +5,8 @@
   "[Product A] is a better choice than [Product B] for [Use]": two products, one use. Agreeing is choosing A and
   disagreeing is choosing B, so one page holds the case for both.
 
-  The belief page is the parent of all three product templates: the claim in the title is a belief, its reasons are
-  claims with pages of their own, and its Score is counted by the rule every belief's Score is counted by
-  (docs/BELIEF_PAGE_RULES.md). Product pages add no scoring rule. Square-bracketed text is a placeholder.
+  The belief page is the parent of this template: the claim in the title is a belief, its reasons are claims with pages
+  of their own, and its Score is counted by the rule every belief's Score is counted by (docs/BELIEF_PAGE_RULES.md). Product pages add no scoring rule. Square-bracketed text is a placeholder.
 
   RULES EVERY PRODUCT PAGE FOLLOWS (the category, comparison and product templates carry the same list)
 
@@ -16,9 +15,10 @@
     2. Criteria come before products. Say what the use demands, how each demand is measured and what reading is good
        enough before any product is entered. The criteria are the same for every product compared for that use.
     3. No sentence is written for one page: no verdict, bottom line, summary or commentary. What rises to the top does so
-       on its score. A cell marked (from the tables) is filled by the software and never by hand.
+       on its score. A cell marked (from the tables), and every table whose caption says the software
+       fills it, is never filled by hand.
     4. Everything for the claim is on the left and everything against it on the right.
-    5. A score cell is blank until the entries behind it exist. A part with nothing filed is left off the built page.
+    5. A score, a cell or a [ ] on the line under an entry, is blank until the entries behind it exist. A part with nothing filed is left off the built page.
     6. A reading names its unit, its source and the day it was read. A maker's own figure is marked as the maker's. A
        missing reading is left blank and counted as missing, never estimated.
     7. Say who tested it. This site tests nothing, so no sentence may read as if it had, and no review is invented or
@@ -31,19 +31,21 @@
     9. The paid-link line sits above the first link that pays, in plain sight, and the words (paid link) stand right
        beside every link that pays. The Federal Trade Commission's staff guidance says "Paid link" right next to a link
        should be adequate, that "affiliate link" may not be understood, and that a "buy now" button would not be adequate
-       (ftc.gov, Endorsement Guides: What People Are Asking; 16 CFR 255.5 is the rule). Leave the line off a page with no
+       (ftc.gov, Endorsement Guides: What People Are Asking; 16 CFR 255.5, Example 11, is
+       the guide on commission links, and it interprets section 5 of the FTC Act). Leave the line off a page with no
        paid link.
    10. The site never calls itself independent of the sellers while it earns from them (compare 16 CFR 465.6).
    11. Amazon's program, read 2026-12-25: the site states "As an Amazon Associate I earn from qualifying purchases."; its
        customer reviews and star ratings may not be shown without its own data service; its prices may be shown only when
-       Amazon serves them; and an account cannot offer price tracking. So a price typed here comes from the maker or a
+       Amazon serves them, and beside other sellers' prices must include its lowest new price and, if Amazon gives it, its
+       lowest used price; and an account cannot offer price tracking. So a price typed here comes from the maker or a
        seller that allows it, with the day it was read, and never from Amazon. Read each program's terms again before
        joining it.
-   12. No link is added until the owner has joined the program it belongs to.
+   12. No paid link is added until the owner has joined the program it belongs to. A link that pays nothing needs none.
 
   SECTION ORDER
-    Title and paid-link line, Reasons, Side by Side, Who Should Buy Each, What the Price Difference Buys,
-    Cost Over the Years You Own It, What Would Change the Answer, Recalls and Safety, Who Tested It, Where to Buy,
+    Title and paid-link line, Argument Trees, Evidence Ledger, Side by Side, Who Should Buy Each, What the Price Difference Buys,
+    Cost Over the Years You Own It, Warranty, What Would Change the Answer, Recalls and Safety, Who Tested It, Where to Buy,
     Other Comparisons, What This Page Needs, Contribute
 
   One pair has one page. "B is better than A" is this page's Reasons to Disagree and never a second page. Which product is
@@ -52,42 +54,24 @@
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 1180px;">
 <p style="font-size: 12px;"><a href="/">Home</a> &rsaquo; [Product Category] &rsaquo; The best [Product Type] for [Use]</p>
 <h1>[Product A] is a better choice than [Product B] for [Use] <span style="font-size: 14px; font-weight: normal; color: #555;">Score [Score]</span></h1>
-<p style="font-size: 13px; color: #555;">A Score above zero favors [Product A] and below zero favors [Product B] &middot; Readings last checked [Date]</p>
+<p style="font-size: 13px; color: #555;">[Product A, linked to its page]: [Maker, model number and year] &middot; [Product B, linked to its page]: [Maker, model number and year] &middot; A Score above zero favors [Product A] and below zero favors [Product B] &middot; Readings last checked [Date]</p>
 <p id="paid" style="font-size: 13px; padding: 8px; border: 1px solid #ccc; background-color: #f0f3f6;"><strong>We earn a commission when you buy through a link marked (paid link).</strong> No score reads which links pay. [The exact sentence each program requires]</p>
-<h2 id="reasons">Reasons</h2>
+<h2 id="reasons">Argument Trees</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px;">
 <div style="flex: 1 1 540px; min-width: 0;">
 <h3 style="background-color: #e6ffe6; padding: 6px 8px; margin: 0;">Reasons to Agree</h3>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6; font-size: 13px;">
-<th scope="col" style="width: 34%;">Reason</th>
-<th scope="col" style="width: 11%;">Truth</th>
-<th scope="col" style="width: 11%;">Argument score</th>
-<th scope="col" style="width: 11%;">Linkage</th>
-<th scope="col" style="width: 11%;">Importance</th>
-<th scope="col" style="width: 11%;">Uniqueness</th>
-<th scope="col" style="width: 11%;">Total score</th>
+<th scope="col">Reason</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>[[Product A] does [criterion] better than [Product B], with both readings]</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td>[[Product A] does [criterion] better than [Product B], with both readings]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Total score [ ]</span></td>
 </tr>
 <tr>
-<td>[[Product A] costs less over [N] years than [Product B], with both figures]</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td>[[Product A] costs less over [N] years than [Product B], with both figures]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Total score [ ]</span></td>
 </tr>
 </tbody>
 </table>
@@ -97,44 +81,61 @@
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6; font-size: 13px;">
-<th scope="col" style="width: 34%;">Reason</th>
-<th scope="col" style="width: 11%;">Truth</th>
-<th scope="col" style="width: 11%;">Argument score</th>
-<th scope="col" style="width: 11%;">Linkage</th>
-<th scope="col" style="width: 11%;">Importance</th>
-<th scope="col" style="width: 11%;">Uniqueness</th>
-<th scope="col" style="width: 11%;">Total score</th>
+<th scope="col">Reason</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>[[Product B] does [criterion] better than [Product A], with both readings]</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td>[[Product B] does [criterion] better than [Product A], with both readings]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Total score [ ]</span></td>
 </tr>
 <tr>
-<td>[[Product B] fails less often than [Product A], with both rates]</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td>[[Product B] fails less often than [Product A], with both rates]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Total score [ ]</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p style="font-size: 13px; color: #555;">Each reason is a claim with its own page. Total score = (Truth + Argument score) &times; Linkage &times; Importance &times; Uniqueness; the page's Score is the left total less the right.</p>
+<p style="font-size: 13px; color: #555;">Each reason is a claim with its own page. Total score = (Truth + Argument score) &times; Linkage &times; Importance &times; Uniqueness.</p>
+<h2 id="evidence">Evidence Ledger</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 540px; min-width: 0;">
+<h3 style="background-color: #e6ffe6; padding: 6px 8px; margin: 0;">Supporting</h3>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
+<thead>
+<tr style="background-color: #f0f3f6; font-size: 13px;">
+<th scope="col">Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[What was measured, by whom, with the figure and the day]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Strength [ ] &middot; Total score [ ]</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="flex: 1 1 540px; min-width: 0;">
+<h3 style="background-color: #ffe6e6; padding: 6px 8px; margin: 0;">Weakening</h3>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
+<thead>
+<tr style="background-color: #f0f3f6; font-size: 13px;">
+<th scope="col">Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[What was measured, by whom, with the figure and the day]<br><span style="font-size: 12px; color: #555;">Truth [ ] &middot; Argument score [ ] &middot; Linkage [ ] &middot; Importance [ ] &middot; Uniqueness [ ] &middot; Strength [ ] &middot; Total score [ ]</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="font-size: 13px; color: #555;">A finding is counted as a reason is, then multiplied by 1 + Strength. The page's Score is everything on the left less everything on the right, findings and predictions included.</p>
 <h2 id="side-by-side">Side by Side</h2>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6; font-size: 13px;">
 <th scope="col">Criterion</th>
+<th scope="col">Required or preferred</th>
 <th scope="col">Good enough at</th>
 <th scope="col">[Product A]</th>
 <th scope="col">[Product B]</th>
@@ -145,23 +146,25 @@
 <tbody>
 <tr>
 <td>[Criterion from the category page]</td>
+<td>Required</td>
 <td>[Reading]</td>
-<td>[Reading, unit] [source]</td>
-<td>[Reading, unit] [source]</td>
-<td>[A / B / same]</td>
+<td>[Reading, unit] [source, day read]</td>
+<td>[Reading, unit] (not good enough) [source, day read]</td>
+<td>[A / B / same] (from the tables)</td>
 <td>&nbsp;</td>
 </tr>
 <tr>
 <td>[Criterion]</td>
+<td>Preferred</td>
 <td>[Reading]</td>
-<td>[Reading, unit] [source]</td>
+<td>[Reading, unit] [source, day read]</td>
 <td>&nbsp;</td>
-<td>[blank until both are filed]</td>
+<td>&nbsp;</td>
 <td>&nbsp;</td>
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; color: #555;">Most important first. The criteria are the ones on the page for this use, so neither product gets a yardstick of its own.</p>
+<p style="font-size: 13px; color: #555;">Required criteria first, then by importance. The criteria are the ones on the page for this use, so neither product gets a yardstick of its own.</p>
 <h2 id="who">Who Should Buy Each</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px;">
 <div style="flex: 1 1 540px; min-width: 0;">
@@ -218,7 +221,7 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; color: #555;">Price difference: [$X] on [Date].</p>
+<p style="font-size: 13px; color: #555;">Price difference: [$X] on [Date] (from the tables).</p>
 <h2 id="cost">Cost Over the Years You Own It</h2>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
@@ -243,49 +246,79 @@
 <td>[Source]</td>
 </tr>
 <tr>
+<td>Subscriptions and required extras</td>
+<td>[$X per year]</td>
+<td>[$X per year]</td>
+<td>[Source]</td>
+</tr>
+<tr>
 <td>Repairs</td>
 <td>[$X]</td>
 <td>[$X]</td>
 <td>[Source]</td>
 </tr>
 <tr>
-<td>Resale value</td>
+<td>Resale value (subtracted)</td>
 <td>[$X]</td>
 <td>[$X]</td>
 <td>[Source]</td>
 </tr>
 <tr>
 <td><strong>Total over [N] years</strong></td>
-<td>[from the column]</td>
-<td>[from the column]</td>
+<td>[$X] (from the tables)</td>
+<td>[$X] (from the tables)</td>
 <td>&nbsp;</td>
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; color: #555;">A total is blank until every cell above it is filled.</p>
+<p style="font-size: 13px; color: #555;">Total = price + [N] &times; yearly costs + repairs &minus; resale value. Years of ownership ([N]) and use ([hours, miles or loads per year]) are the ones on the page for this use. Blank until every cell above it is filled.</p>
+<h2 id="warranty">Warranty</h2>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
+<thead>
+<tr style="background-color: #f0f3f6; font-size: 13px;">
+<th scope="col">Product</th>
+<th scope="col">Covers</th>
+<th scope="col">For how long</th>
+<th scope="col">Does not cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[Product]</td>
+<td>[Parts, labor, battery, linked to the maker's terms]</td>
+<td>[Years]</td>
+<td>[What it leaves out]</td>
+</tr>
+</tbody>
+</table>
 <h2 id="change">What Would Change the Answer</h2>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6; font-size: 13px;">
 <th scope="col">Input</th>
-<th scope="col">Now</th>
-<th scope="col">The Score would change sides at</th>
+<th scope="col">Truth</th>
+<th scope="col">Confidence</th>
+<th scope="col">If false</th>
+<th scope="col">If true</th>
+<th scope="col">Move</th>
+<th scope="col">If settled</th>
+<th scope="col">What it does here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>[Criterion]</td>
-<td>[Reading]</td>
-<td>[Reading]</td>
-</tr>
-<tr>
-<td>[Price]</td>
-<td>[$X]</td>
-<td>[$Y]</td>
+<td>[A claim beneath this page, linked]</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; color: #555;">Filled by the software from the tables above.</p>
+<p style="font-size: 13px; color: #555;">Largest move first. Filled by the software from the claims beneath this page.</p>
 <h2 id="safety">Recalls and Safety</h2>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
@@ -315,12 +348,12 @@
 <th scope="col">What was tested</th>
 <th scope="col">How</th>
 <th scope="col">Who paid for the product and the test</th>
-<th scope="col">Truth</th>
+<th scope="col">Media truth score</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>[Laboratory, publication or owner survey, linked]</td>
+<td>[Laboratory, publication or owner survey, its report linked]</td>
 <td>[Both products, or which one]</td>
 <td>[Method, sample size, length of use]</td>
 <td>[Bought at retail / supplied by the maker / not stated]</td>
@@ -341,8 +374,9 @@
 <tr style="background-color: #f0f3f6; font-size: 13px;">
 <th scope="col">Product</th>
 <th scope="col">Seller</th>
-<th scope="col">Price</th>
+<th scope="col">Price, new, with shipping</th>
 <th scope="col">Day read</th>
+<th scope="col">Returns</th>
 <th scope="col">Does the link pay this site?</th>
 </tr>
 </thead>
@@ -352,6 +386,7 @@
 <td>[Seller, linked] (paid link)</td>
 <td>[$X]</td>
 <td>[Date]</td>
+<td>[Days, and who pays to send it back]</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -359,11 +394,12 @@
 <td>[Seller, linked]</td>
 <td>[$X]</td>
 <td>[Date]</td>
+<td>[Days, and who pays to send it back]</td>
 <td>No</td>
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; color: #555;">Lowest price first. Sellers that pay nothing are listed too.</p>
+<p style="font-size: 13px; color: #555;">Grouped by product, lowest price first; a seller whose price is not shown comes last, by name. A used or refurbished one says so. Sellers that pay nothing are listed too.</p>
 <h2 id="others">Other Comparisons</h2>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 8px;" border="1" cellpadding="8">
 <thead>
@@ -404,5 +440,5 @@
 </table>
 <p style="font-size: 13px; color: #555;">Filled by the software from the tables above.</p>
 <h2 id="contribute">Contribute</h2>
-<p style="font-size: 13px;">Add a product, a reading, a reason or a cost, or argue with one that is here. <a href="https://github.com/myklob/ideastockexchange">GitHub</a></p>
+<p style="font-size: 13px;">Add a reading, a reason or a cost, or argue with one that is here. A product is added on the page for this use. <a href="https://github.com/myklob/ideastockexchange">GitHub</a></p>
 </div>

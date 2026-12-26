@@ -1,8 +1,9 @@
 """The web address the site is published at.
 
 The publish workflow passes the address GitHub Pages serves the site from (`ISE_ADDRESS`), so the first publish after the
-owner saves a new address there carries that address on every page, with no change here. Everything else, the tests
-included, uses FIRST. GitHub sends every address under FIRST on to the new one, so an address written before the move
+owner saves a new address there carries that address on every page. If the new address is not OWN, set OWN to it first:
+intake is not told what GitHub serves, and knows a pasted address as the site's own only when it is FIRST or OWN.
+Everything else, the tests included, uses FIRST. GitHub sends every address under FIRST on to the new one, so an address written before the move
 still opens, and both are read as the site's own wherever one is pasted (`PAGE`)."""
 import os, re
 
@@ -23,6 +24,8 @@ def of(served):
 
 SITE = of(os.environ.get('ISE_ADDRESS'))
 SHORT = SITE.split('://', 1)[1]
+
+HOSTS = sorted({a.split('/')[2] for a in (FIRST, OWN, SITE)})
 
 # the site's own address as a person may paste it, with or without https:// or www.
 PAGE = r'(?:https?://)?(?:www\.)?(?:' + '|'.join(sorted({re.escape(a.split('://', 1)[1]) for a in (FIRST, OWN, SITE)})) + ')'
