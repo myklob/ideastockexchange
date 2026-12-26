@@ -1564,7 +1564,7 @@ def render_belief(c, pid):
         # Rule 8: strongest first, so the rows folded past the fifth are the weakest; a tie keeps the order typed
         out = ['<table class="scored flat"><tbody>'] + [r_ for _, r_ in sorted(rows, key=lambda x: -x[0])]
         if not rows: return '', best
-        low = [d for d in items if is_page(d.get('id')) and c.truth(d['id']) < 0.5]
+        low = low_validity(c, items)
         out.append('</tbody></table>')
         if low: out.append('<p class="tot"><strong>Pretextual or low validity</strong>: ' + ', '.join(H.a(d['id'], strip_period(c.text(d['id']))) for d in low) + '.</p>')
         return ''.join(out), best
@@ -2549,6 +2549,15 @@ def root_head(title, crumbs, up='', skip='Skip to the content', main_class=''):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title>{HEAD_CSS}<link rel="stylesheet" href="{up}ise.css">{page_script(up)}</head><body>'
             f'<a class="skip" href="#main">{esc(skip)}</a><main id="main"{cls}>' + trail)
+
+# The owner's own band for an interest that is not legitimate (docs/wiki, Likely Interests: "Invalid, 0-20: domination,
+# tribal winning, pretextual claims"). Any reading under 0.50 once earned the label, so one weak objection was enough to
+# print "Citizens want government decisions made on the merits" under the word pretextual at 0.49.
+LOW_VALIDITY = 0.20
+
+def low_validity(c, items):
+    """The interests on one side whose Validity, at the two decimals the page shows, is in the band called invalid."""
+    return [d for d in items if is_page(d.get('id')) and round(c.truth(d['id']), 2) <= LOW_VALIDITY]
 
 def claim_kind(c, pid):
     """What kind of claim a page makes (claim_types.py), as (kind, how, words): the Type typed on a component row that
