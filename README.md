@@ -81,6 +81,8 @@ If you build another tool for mapping arguments, start at [For builders of argum
 
 What the project is being built to do is on one page, a part at a time: [Goals](https://myklob.github.io/ideastockexchange/beliefs/goals.html) says for each goal whether it is built, where it is on the site, the files a program reads to use that part alone, the code that holds its rule and what is left to build.
 
+Every algorithm and process that moves a better idea up or a worse one down is on one list, with whether each is used today: [Algorithms that promote good ideas and demote bad ones](https://myklob.github.io/ideastockexchange/beliefs/algorithms.html).
+
 ## The Code
 
 The published site is built by `tools/static-site/` (Python, no server); see its README. The rest of this repository is a [Next.js](https://nextjs.org) application, not published:

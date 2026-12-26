@@ -1197,6 +1197,24 @@ first (`tasks.csv`). A game character with several abilities needs nothing store
 ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
 that sample against a build's own files, so change the sample and the rule together.
 
+### The one list of algorithms (`algorithms.csv`, `algorithms.html`)
+
+The owner, December 2026: "I would like one complete list somewhere of all the the algorithms or processes we use to promote
+good ideas and punish bad ideas. The laws that agree / disagree, argument stability score, popularity, time on the page, # of
+contributions, other ways of measuring effort." `algorithms.csv`, beside the builder, is that list, one line for each
+algorithm or process: the part of the page, its name (the site's own name for the number), other names, what it looks at,
+what raises an idea, what lowers one, whether it is used (`scores` it changes a number an idea is scored by, and `moves` names
+the number; `site` it decides what is shown, ordered, let in or corrected; `app` only in the unpublished app; `design`,
+`replaced`, `refused`), a note, the address that explains it and the files that hold the rule. `render_algorithms` shows it
+and `test_algorithms.py` holds it. **It lists what is not used as well**, because a list of only what runs would leave out half
+of what he named; nothing he named is ever taken off it. A session that adds, changes, replaces or drops a rule, a check or a
+ranking changes its line in the same pull request, and one that builds a measure marked `design` changes `used`. One line for
+an algorithm, never one for each factor inside it: the first sweep of the code and his old pages came back as 2,182 notes,
+which nobody could have read, and the note of a line names its parts. The page says what each does and never that it is good.
+
+The nine goals on `goals.html` are some of his goals and not all of them ("those were just some of my goals. I have a bunch
+more"), and the page says so. Add each one he sends to `goals.GOALS` in his words.
+
 ## One belief first
 
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
