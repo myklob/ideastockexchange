@@ -119,7 +119,7 @@ This page, [[Home]], is the map. Read the pages below roughly in this order: fir
 45. **[[Template: Belief Equivalence Scorecard]].** Two wordings of what may be one claim, argued. Its truth score is what decides whether two pages merge.
 46. **[[Template: Conflict Analysis]].** One conflict between named stakeholders: ranked interest profiles, the evidence testing linkage accuracy, the compromise engine and the duplicate reduction log.
 47. **[[Template: Candidate Evaluation]].** A belief page specialised to "[Candidate] is the most qualified candidate for [office]", with objective criteria defined for the office before any candidate is compared.
-48. **[[Template: Product Review]].** A belief page specialised to "[Product] is the best [type] for [use]": a scorecard, then the ordinary two-sided tables.
+48. **[[Template: Product Review]].** One product judged on the criteria set for a use, beside [[Template: Best Product for a Use]] and [[Template: Product Comparison]].
 
 ### Stage 7: For developers and maintainers
 
