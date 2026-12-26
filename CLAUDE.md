@@ -839,10 +839,11 @@ allowing people to bet on if a score is going to go up or down"). Every belief a
 lower (`score_bets()`). A bet is ledger kind `score`, and every bet placed on one page in one month is one pool, which
 settles on the last day of the month after (`market.due_of`). The pool's first bet fixes the question: the Score that day,
 compared at the two decimals a page shows (`market.shown`), and the number of entries the tables held, both carried on
-every row of the pool (`line`, `rows`). A build cannot say later what a Score was on a past day, so `marks.py` writes it to
-`content/marks.csv` once that day is over and never rewrites it (`.github/workflows/marks.yml`, daily; it installs nothing
-on a day with no pool waiting), and a page that is gone that day is recorded as gone. The Score opened at and the Score
-written down are both `render_site.score_value`, the number the page leads with. The money on the side that was wrong is shared
+every row of the pool (`line`, `rows`). Once that day is over `marks.py` writes its Score to `content/marks.csv`, worked out from
+the tables as they stood when the day ended (`history.py`), because the nightly job starts up to six hours after midnight, and
+never rewrites it (`.github/workflows/marks.yml`; it installs nothing on a night with nothing waiting); a page that was gone
+that day is recorded as gone. It is kept apart from the Score History, which is counted again when the rule changes, because a
+bet is paid once. The Score opened at and the Score written down are both what the page showed, at two decimals. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
@@ -854,6 +855,24 @@ kind is corrected only on the day it is made:** an edited stake form replaces it
 once the Score had moved. A page is read long after it is built, so the bet line names the
 month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
 Scores (`test_market.py` scans for both).
+
+**A page shows how its Score has moved** (Score History, `history.py`; December 2026, from the owner's war of ideas, which "start[s]
+from scratch with today's belief score", and section 11c of his page rules). Each day a belief or claim page's Score changed has a
+line, latest first: the Score when the day ended (UTC), the change, and what moved it, with a drawing above the table
+(`history_section`, `history.chart`, the readout under the pointer in `page.js`). A page whose Score has never moved has no such
+part. The record is `content/history.csv` (only the days a Score changed) and `content/history_days.csv` (which version of the
+tables each day was read from). **The nightly job writes both and nobody else does**, so no pull request touches them. Nothing is
+measured on the day: the repository holds every version of the tables, so a day is worked out afterwards from the last version the
+default branch held before it ended, and a night the job misses is filled in by the next. **Every day is counted by the rule in
+force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
+worked out again (20 seconds for the first 20 versions). So a line is always something filed and never a change in how Scores are counted, a
+session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
+the guide says. A Score is a sum, so a change splits exactly into the entries that were filed, taken off, or came to weigh more or
+less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
+kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
+refuses (`test_history.py`). At most three entries are named, the ones that moved the Score the way it went first, and the rest are
+one sum. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
+start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
@@ -884,7 +903,7 @@ or anything else) and if the score goes up their game's player's strength score 
 in an early note of his, "Battle Field of Ideas": a player goes "looking for the idea that he thought was the best", and
 "maybe once a day, your game would download the strengths for your character from our database". The site has no server, so
 the API is files written at every build under `api/v1/` and served to any origin: `index.json`, `beliefs.json` (every belief
-with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. A war is one row of
+with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it changed), `wars.json` and `wars/<number>.json`. A war is one row of
 `content/wars.csv`: a belief or claim, the day it started, the Score the page had that day and a last day when it has one. The
 war form (`war.yml`, the link among the numbers on every belief and claim page) starts one, and intake writes the row straight
 to the default branch as it does a stake, because nothing typed reaches a page (`process_war`); a war is known by its number,

@@ -158,9 +158,12 @@ discount and is meant to be.
     market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
                          pool on whether a page's Score will be higher or lower on a set day; the ledger is
                          content/stakes.csv, and nothing that scores reads it
-    marks.py             the daily job behind a bet on a Score and a war of ideas with a last day: the day after
-                         that day it writes the page's Score to content/marks.csv, once, and the pool is paid, and
-                         the war fixed, from that record
+    history.py           each belief and claim page's Score at the end of each day it changed, and what moved it, worked
+                         out from the versions of the tables the repository holds; a nightly job keeps
+                         content/history.csv, every page's Score History shows it, and nothing that scores reads it
+    marks.py             the nightly job behind a bet on a Score and a war of ideas with a last day: once that day is
+                         over it writes the Score the page had when it ended to content/marks.csv, once, and the pool
+                         is paid, and the war fixed, from that record
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either
@@ -418,13 +421,25 @@ ledger in the SQL, SQLite and XML exports (it is published as `data/stakes.csv`)
 **A bet on a Score.** A belief or claim page also takes bets on whether its Score will be higher or lower on a set day
 than it was when the betting opened (ledger kind `score`). Every bet placed on one page in one month is one pool, which
 settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
-shows, and every row of the pool carries it. A build cannot say later what a Score was on a past day, so `marks.py`
-writes it to `content/marks.csv` the day after (`.github/workflows/marks.yml` runs it daily) and never rewrites it. The
+shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
+`content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
+the tables (`history.at_end_of`), so what was filed in the hours before the job ran is not in the number. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
 the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
 that has already posted.
+
+**Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
+from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
+`content/history_days.csv` names the version of the tables each day was read from. `history.py` works a day out afterwards
+from the last version the default branch held before the day ended (UTC), so it needs a copy of the repository with its whole
+history, and refuses a shallow one. Every day is counted by the rule in force now: a run first works out the last recorded
+day again, and where any Score differs it works out every day again, so a line is always something filed. `moved` splits
+the change into entries (`+0.42 argument_score for <page> 0.25 1.65; -0.25 added against <page>; +0.02 others 9`), whose
+amounts add up to it to the hundredth. The page shows it as Score History, `p/<key>.json` as `score_history`, and
+`api/v1/history.json` gives every belief's Scores by day. `python3 history.py --write` brings the two files up to date by
+hand; `--waiting` says whether there is anything to do without loading the tables.
 
 **Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
 (their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
@@ -455,13 +470,13 @@ page shows. A war with a last day is fixed at the Score `marks.py` writes down f
 a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
 down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
-belief with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
+belief with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it
+changed), `wars.json` and `wars/<number>.json`. `api.html`
 documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
 under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
 the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
-(`test_wars.py` scans the scoring modules), and a war moves no number on any page. Not built: a daily record of every
-belief's Score, a war page's account of what was added since it began, joining a side under an account, and a
-tournament over several beliefs.
+(`test_wars.py` scans the scoring modules), and a war moves no number on any page. Not built: a war page's account of
+what was added since it began, joining a side under an account, and a tournament over several beliefs.
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

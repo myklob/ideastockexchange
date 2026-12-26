@@ -58,6 +58,7 @@ The site has no server, so its API is a set of files rewritten at every build, w
 |---|---|
 | [`index.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/index.json) | Every address, the strength rule with its numbers, and the form that starts a war |
 | [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score, for a game that keeps its own starting line |
+| [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, for a game that starts a character on a past day |
 | [`wars.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/wars.json) | Every war with its numbers, running wars first |
 | `wars/<number>.json` | One war |
 
