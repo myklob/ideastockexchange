@@ -218,7 +218,7 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
                      '        Own page: no',
                      '    Importance: [imp-members-regularly-trade-barring-members]',
                      '      At stake: [citizens-need-government-decisions]: Citizens want government decisions made on the merits rather than on what enriches the decider.',
-                     '    + \\The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200.'):
+                     '    + [stock-act-precedent-congress-passed]: The STOCK Act is the precedent for Congress not enforcing a stock-trading rule on itself.'):
             self.assertIn(want, lines)
         self.assertFalse(any(x.strip().startswith(('Tab:', 'Page kind:', 'Parent:', 'Positivity:', 'Strength:')) for x in lines))
         self.assertTrue(any(x.startswith('  Logical form: ') for x in lines), 'a cell of the form that a person types is left out')
