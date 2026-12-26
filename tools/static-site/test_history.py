@@ -724,7 +724,10 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
                 if not name.endswith('.json'): continue
                 with open(os.path.join(out, 'p', name), encoding='utf-8') as fh: a = json.load(fh)
                 b = json.loads(self.read('p', name))
-                for d in (a, b): d.pop('score_history', None); d.pop('cite', None)
+                for d in (a, b):
+                    d.pop('score_history', None); d.pop('cite', None)
+                    # how long the Score has been steady is a test of consensus, read from the record and by no score
+                    if 'consensus' in d: del d['consensus']['tests']['settled'], d['consensus']['passed'], d['consensus']['reached']
                 self.assertEqual(a, b, name); seen += 1
             self.assertGreater(seen, 6)
             with open(os.path.join(out, 'p', 'b.html'), encoding='utf-8') as fh: self.assertNotIn('id="history"', fh.read())

@@ -586,6 +586,26 @@ reads the same on every page is never written into a page**. It goes in `page.js
 `test_render.py::TestPeopleCanTakePart` holds the size of a bare claim page, and the publish fails above 900 MB
 (`SIZE_LIMIT`). The answer to that failure is to write a repeated part once, never to remove an entry.
 
+### Consensus (`consensus.py`)
+
+The owner's definition (December 2026): "Consensus is achieved when belief scores stabilize with a sufficient number and
+diversity of people verifying the validity of data and the soundness of arguments supporting the likelihood of
+cause-and-effect relationships. Consensus is improved with linkage scores and the quality and quantity of independent, blind
+scientific studies." A belief page's Consensus section is that sentence as five tests, all needed: the Score within a tenth of
+everything filed for 90 days, five people filing reasons, findings or predictions on the page or beneath, none of them filing more than half, nine in ten
+findings with the day their source was checked, three in four reasons with something filed on their own page. Linkages argued and
+independent studies (how many were blind) stand beside them with no bar. The bars are this site's judgment, on
+`method.html#consensus`. It never says people agree, counts no vote, and no scorer reads it (`test_consensus.py`). No belief
+passes the two tests about people while one account files everything: never lower a bar to make one pass.
+
+How long a Score has been steady is read from the Score History (`history.py`), the one record of past Scores: a second one was
+written the same week and taken out before it was published. A finding that is a study can carry `blind` (double, single, open, not
+reported), filed only from the study's own words or its registration.
+
+His second line, "We will use every available algorithm to quantify the validity of each argument, including allowing users to
+continually provide and evaluate evidence that an argument is a logical fallacy", is `method.html#every-check`: every check an
+argument goes through and which of them change a Score. A new check gets a line there.
+
 ### Engagement, and what the home page may show (`engagement.py`)
 
 A page's **Engagement** score is the number of entries filed on it and on every page beneath it, each counted once, plus the

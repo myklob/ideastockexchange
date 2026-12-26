@@ -808,7 +808,7 @@ class TestTheMethodPageDescribesThisBuild(unittest.TestCase):
         structural checks were printed on pages and defined nowhere."""
         for phrase in ('ESIW × Linkage × ERQ × ERP/100', 'read by no score', 'Evidence two-sidedness', 'Linkage leaning against relevance',
                        'Value-ranking gap', 'Ease of resolution', 'at least 0.1', 'the typed estimate × Likelihood',
-                       'every benefit at its low end', 'competing', 'Fallacy detection is not done'):
+                       'every benefit at its low end', 'competing', 'A phrase match never lowers a score.'):
             self.assertIn(phrase, self.text, f'the method page does not define {phrase!r}')
 
     def test_the_structural_checks_listed_are_the_ones_the_pages_run(self):

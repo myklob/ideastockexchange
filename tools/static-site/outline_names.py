@@ -390,6 +390,7 @@ def _field_list():
     f('Source', 'edge', 'source', _ROWS)
     f(('Address', 'URL', 'Web address'), 'extra', 'url', _ROWS)
     f('Checked', 'extra', 'checked', _ROWS)
+    f('Blind', 'extra', 'blind', ('evidence',))
     f(('Settled by', 'Deadline'), 'edge', 'deadline', ('prediction',))
     f('Estimate', 'edge', 'magnitude', ('cba',))
     f('Low end', 'edge', 'mag_low', ('cba',))
