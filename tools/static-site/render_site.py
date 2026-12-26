@@ -42,6 +42,7 @@ import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import elsewhere as ELSE
+import address as ADDRESS
 import personal as PERSONAL
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
@@ -1604,7 +1605,7 @@ def render_belief(c, pid):
     o.append(FOOT)
     return ''.join(o)
 
-PUBLIC = 'https://myklob.github.io/ideastockexchange/beliefs/'
+PUBLIC = ADDRESS.SITE
 # What the names in a page's structured data mean: schema.org's own, then this site's (vocab.CONTEXT, written once to
 # data/ise-context.jsonld). A program follows the address, and one that knows only schema.org reads the first.
 LD_CONTEXT = [{'@vocab': 'https://schema.org/'}, PUBLIC + 'data/ise-context.jsonld']
@@ -7577,9 +7578,9 @@ table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-num
  .tiles{grid-template-columns:repeat(4,1fr)}
  details{display:block}details>summary{list-style:none}
  a{color:#000;border-bottom:none;text-decoration:underline}
- main::after{content:"Idea Stock Exchange \00b7  myklob.github.io/ideastockexchange/beliefs/";display:block;margin-top:14pt;padding-top:6pt;border-top:.5pt solid #999;font-size:8.5pt;color:#333}
+ main::after{content:"Idea Stock Exchange \00b7  SITE_ADDRESS";display:block;margin-top:14pt;padding-top:6pt;border-top:.5pt solid #999;font-size:8.5pt;color:#333}
 }
-'''
+'''.replace('SITE_ADDRESS', ADDRESS.SHORT)
 
 # ------------------------------------------------------------------------------------------------ main
 AIF_PARTS = (('args', 'agree', 1), ('args', 'disagree', -1), ('evid', 'for', 1), ('evid', 'against', -1))
@@ -8531,7 +8532,7 @@ OUTLINE_PARAGRAPH = (
     'is ever deleted.')
 OUTLINE_EXAMPLE_PAGE = 'barring-members-congress-president'
 OUTLINE_EXAMPLE = (
-    'Page: https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html\n'
+    'Page: ' + PUBLIC + 'p/barring-members-congress-president.html\n'
     '  + [members-regularly-trade-industries]\n'
     '    - Matters less: Most trades are small next to members\' total wealth.\n'
     '    Does not follow: Holding a stock in an industry is not the same as voting to help it.\n'
@@ -8663,23 +8664,23 @@ OUTLINE_DETAILS = [
 ]
 OUTLINE_MAINTAINER = ('Evidence type', 'Replication count', 'Replication agreement', 'Strength', 'Positivity', 'Load-bearing')
 OUTLINE_BRIEF = (
-    'You are writing a Reason Outline for the Idea Stock Exchange (https://myklob.github.io/ideastockexchange/beliefs/). The site reads it '
+    'You are writing a Reason Outline for the Idea Stock Exchange (' + PUBLIC + '). The site reads it '
     'into its two tables and replies with the post printed back. The language is explained at '
-    'https://myklob.github.io/ideastockexchange/beliefs/outline.html.\n'
+    '' + PUBLIC + 'outline.html.\n'
     'The page to add to: [paste its address here]. Read it as an outline at the same address with .txt in place of .html. Add up to five '
     'lines it does not already have, the strongest ones on whichever side is thinner, and argue each side as its best advocate would.\n'
     '1 Start with frontmatter: \'===\', \'reasons: 1\', \'mode: strict\', \'===\'. Strict mode never guesses, so any mistake comes back as a '
     'stop with its line number.\n'
     '2 Write one block per page. Start it at the left edge with \'Page: [key]: <the page\'s exact words>\' for a page on the site, or '
     '\'Belief: <one sentence>\' for a new belief. Every page\'s key and exact words are in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/pages_index.json, and every topic\'s key and name in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/ise.json. Never retype a claim the site has: name it by [key].\n'
+    '' + PUBLIC + 'data/pages_index.json, and every topic\'s key and name in '
+    '' + PUBLIC + 'data/ise.json. Never retype a claim the site has: name it by [key].\n'
     '3 Every claim is one complete, atomic sentence that could headline its own page. Never write a topic fragment (\'long-term cost\'). '
     'Never join two claims with \'and\'; post them as two lines.\n'
     '4 Indent two spaces per step. One physical line per entry. Never wrap a line, and never use tabs, dots or bullets.\n'
     '5 Start each reason with + or -. Add a label only when the line is not a plain reason, using the labels in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/outline-spec.json or the ids in '
-    'https://myklob.github.io/ideastockexchange/beliefs/data/vocab.json (\'- Small sample:\', \'+ Statistics:\', \'- link.does-not-follow:\'). '
+    '' + PUBLIC + 'data/outline-spec.json or the ids in '
+    '' + PUBLIC + 'data/vocab.json (\'- Small sample:\', \'+ Statistics:\', \'- link.does-not-follow:\'). '
     'A label only files the line; it never changes a score.\n'
     '6 To argue a row\'s factors, put a heading under the row: \'Linkage:\' (how strongly does it bear?), \'Importance:\' (how much does it matter? list '
     'the interests with \'At stake: [interest-key]\'), \'Uniqueness vs [other-row-key]:\' (is it a repeat?). Then add + and - lines under the '
