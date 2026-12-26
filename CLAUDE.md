@@ -1260,6 +1260,14 @@ is kept there and not in a column, because a new column rewrites every line and 
   session wrote to allow its own merges; it let the merge through once the owner asked for it in that session (December
   2026). If a merge is refused, do not work around the refusal: leave the pull request open with its checks passing, and
   ask the owner in one plain sentence to say "merge it".
+- **A session restarts itself after a usage limit** (the owner, December 2026: "You should auto start when tokens are back",
+  and, after a session took its restart down too early, "You should have auto started when tokens were back"). Before starting
+  work for the owner that will take more than a few minutes, set one hourly scheduled task into the same session. Its message
+  says to pick up what the owner asked for where it stopped, to start nothing new, to leave other sessions' branches alone, and
+  to delete itself when nothing is unfinished or the work only waits for the owner's answer. Keep it until the work is merged,
+  published, checked on the live page and reported to the owner: one session deleted its restart when its pull request opened,
+  the limit then stopped it between the merge and the report, and a finished page went four hours unreported. One restart a
+  session, and none in a session whose schedule already wakes it to finish its work.
 - **JSX entities:** the lint rule `react/no-unescaped-entities` will flag bare apostrophes/quotes inside JSX text. Use `&apos;`, `&ldquo;`, `&rdquo;`.
 - **Public write routes:** the site has no user accounts, so every keyless `POST`/`PUT`/`PATCH`/`DELETE` under `src/app/api` must start with a guard from `src/lib/public-guard.ts` — `guardPublicWrite` (per-client limiter + `PUBLIC_WRITES_DISABLED`), `requireOperatorSecret` (`CRON_SECRET` bearer; fails closed in production) for recompute/destructive/cron routes, or `guardMarketWrite` for play-money markets. Agent routes under `/api/v1` use `authenticateAgentKey` instead. Never return raw `error.message` to the client.
 - **Scores are never seeded.** Seed scripts write structure only (statements, labels, evidence, relationships); `prisma/seed-propagate.ts` runs last and computes every score. `npm run db:bootstrap` = `prisma db push` + the full seed chain, idempotent.
