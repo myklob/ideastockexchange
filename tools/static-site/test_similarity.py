@@ -369,8 +369,8 @@ class TestAClaimAndTheFindingUnderItAreNotAPair(unittest.TestCase):
         import shutil, tempfile, ise_tables as IT, render_site as RS
         belief = 'Cities should plant more trees along every street.'
         claim = 'Street trees make summer afternoons safer for older residents.'
-        shares = 'Street trees make summer afternoons cooler in the hottest neighborhoods.'
-        again = 'Street trees make summer afternoons much safer for older residents.'
+        shares = 'Street trees make summer afternoons cooler for older residents who walk to the shops.'
+        again = 'Street trees make summer afternoons safer for the older residents.'
         found = {}
         for name, words, on in (('shares', shares, 'x'), ('again', again, 'x'), ('beside', shares, 'b')):
             pages = [dict(key='b', kind='belief', text=belief, topic='t'), dict(key='x', kind='claim', text=claim, parent='b'),
