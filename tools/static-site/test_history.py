@@ -519,6 +519,20 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         self.assertEqual((log.count('git push origin'), log.count('git commit -m')), (2, 2))
         self.assertEqual(len(H.read_days(self.r.content)), 6, 'what was pushed the second time holds no record')
 
+    def test_a_sundays_round_that_loses_its_race_is_still_a_sundays(self):
+        a_season(self.r); self.update('2026-10-03', self.r.content); path = os.path.join(self.r.content, H.FILE); log = []
+        text = H.open_text(path); wrong = text.replace('2026-09-01,b,0.00', '2026-09-01,b,0.07'); self.assertNotEqual(wrong, text)
+        def hold_the_wrong_line():
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(wrong)
+        def run(args, cwd=None):
+            log.append(' '.join(args[:3]))
+            if args[:2] == ['git', 'push']: return (1 if log.count('git push origin') == 1 else 0), ''
+            if args[:3] == ['git', 'pull', '--rebase']: return 1, 'conflict'
+            if args[:3] == ['git', 'reset', '--hard']: hold_the_wrong_line()
+            return 0, ''
+        hold_the_wrong_line(); H.record(self.r.content, self.r.repo(), '2026-10-04', run=run, root=self.r.root)
+        self.assertIn('git reset --hard', log); self.assertEqual(H.open_text(path), text)
+
 
 class TestALineSaysWhatDidMost(unittest.TestCase):
 
@@ -718,6 +732,13 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
             self.assertEqual((g['first_day'], g['last_day'], g['beliefs'][0]['scores']), (None, None, []))
         finally:
             for d in (bare, out): shutil.rmtree(d, ignore_errors=True)
+
+    def test_the_dot_stands_on_the_end_of_the_line(self):
+        """The rule that a size holds its border, right for everything else on the site, once put the dot two pixels off."""
+        rule = re.search(r'\.hp i\{([^}]*)\}', RS.CSS).group(1)
+        def px(what): return int(re.search(rf'(?:^|;){what}:(-?\d+)px', rule).group(1))
+        self.assertIn('box-sizing:content-box', rule, 'the ring is not outside the dot, so the dot is smaller than its place allows for')
+        self.assertEqual(-2 * px('margin'), px('width') + 2 * px('border')); self.assertEqual(px('width'), px('height'))
 
 
 class TestTheDrawingAnswersAPointer(unittest.TestCase):
