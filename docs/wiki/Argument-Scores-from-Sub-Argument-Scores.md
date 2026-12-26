@@ -12,7 +12,7 @@ Before the math, a warning that saves confusion later. The repository holds seve
 
 | Rule | Where it lives | How a sub-argument reaches its parent | Status |
 |---|---|---|---|
-| The signed row rule | [tools/static-site/score_reference.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py) lines 160-273 | Each row adds `sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq`; a claim repeated on one side counts once; the page's truth is `(POS + w × p0) / (POS + NEG + w)`, capped by the weakest load-bearing premise | **Built and published.** It sets the truth score on every page of [the live site](https://myklob.github.io/ideastockexchange/beliefs/index.html) |
+| The signed row rule | [tools/static-site/score_reference.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py) | Each row adds `sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq`; a claim repeated on one side counts once; the page's truth is `(POS + w × p0) / (POS + NEG + w)`, the weighted average of logical validity (the reasons) and verification (the findings and predictions), with logical validity held at the weakest load-bearing premise | **Built and published.** It sets the truth score on every page of [the live site](https://myklob.github.io/ideastockexchange/beliefs/index.html) |
 | Counting every reason until it is argued down | [tools/static-site/tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) lines 30-66 | Each reason weighs `(Truth + Argument score) × Linkage × Importance × Uniqueness`, each finding the same times `(1 + ESIW × ERQ × ERP/100)`, uncapped; the Score is the weight for less the weight against | **Built and published: the Score every belief and claim page leads with** since December 2026, read by no other number ([method](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)) |
 | Stored impact propagation, read by the app's belief page | [src/lib/propagate-belief-scores.ts](https://github.com/myklob/ideastockexchange/blob/master/src/lib/propagate-belief-scores.ts) with `computeArgumentImpactScore` (scoring-engine.ts lines 774-785) | `sign × childTruth × \|Link\| × Imp × Uniq × 100`, written to the database and pushed up to every parent; the page's headline is then `Σ pro \|impact\| / (Σ pro + Σ con)` | **Built; Next.js app, not published.** Runs when a belief changes |
 | The damped ReasonRank blend | `scoreArgument` in [src/core/scoring/scoring-engine.ts](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts) lines 430-512 | `0.15 × baseTruth + 0.85 × (0.5 + 0.5 × net / count)` | **Built; Next.js app, not published**, and only on its `/protocol` demo, not on its belief page |
@@ -143,13 +143,16 @@ And the three the original did not have:
 
 ## From sub-arguments to a page's score
 
-This is the heart of the page. Here is exactly what the published site does with a page's rows once each has a contribution (the code, `Model._evaluate` in score_reference.py lines 237-275):
+This is the heart of the page. Here is exactly what the published site does with a page's rows once each has a contribution (the code, `truth_parts`, `held_weight` and `Model._evaluate` in score_reference.py):
 
 ```
 POS          = the sum of the positive contributions
 NEG          = the sum of the negative contributions, as a magnitude
 argued truth = (POS + w × p0) / (POS + NEG + w)
-page truth   = min(argued truth, weakest load-bearing premise that has its own page)
+logical validity = the same share over the reasons alone, held at the weakest load-bearing
+                   premise that has its own page and something behind it
+verification     = the same share over the findings and predictions alone
+page truth       = the average of the two, each weighted by what stands behind it
 belief score = POS − NEG          (open-ended, printed beside the truth score)
 ```
 
@@ -170,7 +173,7 @@ w  = k × replication(ERQ),   replication(n) = 2 × n / (n + 1),   k = 1
 
 ESIW is the source type's weight from sixteen tiers plus one addition (statistics 0.90, primary official record 0.90, randomized trial 0.85, meta-analysis 0.80, observational study 0.75, historical trend 0.70, expert testimony with data 0.65, expert or social media claim 0.60, anecdote 0.55, common sense or logic 0.50, analogy 0.45, cultural norm 0.40, intuition 0.35, news report 0.30, survey 0.25, eyewitness 0.20, visual evidence 0.15, historical artifact 0.10; no source named, 0.0). ERQ is the number of independent replications and ERP the share that agreed. So a published statistic every replication confirms starts at 0.95, the same statistic every replication contradicts starts at 0.05, and a page that names no source starts at 0.50 with weight 1 however many times it is cited. Replication is rewarded and capped: `REP_CAP = 2.0`, so 1 replication weighs 1.00, 2 weigh 1.33, 3 weigh 1.50, 10 weigh 1.82, and no pile of studies ever puts a claim beyond the reach of one good argument. See [[Evidence Verification Score (EVS)]].
 
-**A conclusion cannot be more settled than a premise it needs.** A premise marked load-bearing (`lb = Y` on a `component` row) caps the page (score_reference.py lines 269-270). A premise with no page of its own caps nothing. If the belief needs three things to be true and one of them reads 0.50, the belief reads at most 0.50, however strong the case on its own rows. As probability that is conservative and correct. It is also, combined with the unargued-row rule, much of what holds the corpus where it is (an open decision, listed at the end).
+**An argument is no sounder than a premise it needs.** A premise marked load-bearing (`lb = Y` on a `component` row) holds the page's logical validity, the part that comes from its reasons, down to the premise's own truth. It does not hold the total: findings and predictions are checked against the world and still count, so the page's truth sits between its two parts. With nothing held, the average of the two parts is exactly the argued truth above. While a premise holds, the weight of the held part is worked out so that more support for a reason never lowers the page and a hold never raises it (`held_weight`). A premise with no page holds nothing down, and since November 2026 neither does one that nobody has argued and that names no source: it reads 0.50 because nothing is known about it, not because anyone showed it to be a coin flip. One argued to 0.50, or whose source says the studies split, still holds.
 
 ### Confidence: why a sub-argument has to earn its say
 
@@ -194,9 +197,9 @@ Put the pieces together and something startling falls out. A page with no rows r
 
 That is not a bug and it is pinned by a test: `test_argument_alone_can_never_leave_the_neutral_point` in [test_engines.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py) (line 43), for unsourced chains of 2, 5 and 40 pages. If it ever fails, something has been added that lets a score move without evidence, and that needs a reason, not a fix to the test.
 
-What it does to the published numbers today (a calculation, run on `content/` on 27 November 2026): of 7,123 pages, 6,190 read exactly 0.50. Of the 245 beliefs, 183 read exactly 0.50, 12 read above it and 50 below. Fifty-two beliefs argue to above 0.50 on their own rows and are held at or below 0.50 by a load-bearing premise nobody has argued up. A worked case follows below.
+What it does to the published numbers (a calculation, run on `content/` at revision `1d88409`, 25 December 2026): of 15,393 pages, 9,835 read exactly 0.50. Of the 332 beliefs, 138 read exactly 0.50, 108 read above it and 86 below. On 27 November 2026, when a premise nobody had argued could still hold a whole page down, 183 of 245 beliefs read exactly 0.50 and 52 of them argued higher than they read. Today three beliefs are held below what their rows argue. A worked case follows below.
 
-That is why the owner's starting rule is on every belief page, and since December 2026 leads it as the Score. Read as a share, which is how it led the page until then, 87 of the 245 beliefs read above 0.50, 43 below and 114 at 0.50, and 1 lists nothing it could count (same calculation). The beliefs where the two rules differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
+That is why the owner's starting rule is on every belief page, and since December 2026 leads it as the Score. By it 180 of the 332 beliefs have a Score above zero, 100 below and 52 at zero (same calculation). The beliefs where the two rules differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
 
 ## Recursion: The Key to Scaling Reason
 
@@ -266,21 +269,25 @@ Two more things the published site would do with this debate that no table above
 
 ## A real page, row by row
 
-To see the rule on real data rather than a toy, here is the first belief on the published site, [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), filed under [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html) (a calculation from `content/` on 27 November 2026, with `Corpus.stats` from render_site.py; the live page will move as people argue it). It has 5 reasons to agree, 6 to disagree, 5 findings for, 2 against and 6 predictions. The rows that carry any weight:
+To see the rule on real data rather than a toy, here is the first belief on the published site, [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), filed under [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html) (a calculation from `content/` at revision `1d88409`, 25 December 2026, with `Corpus.stats` from render_site.py; the live page will move as people argue it). It has 5 reasons to agree, 6 to disagree, 5 findings for, 2 against and 6 predictions. The rows that carry any weight:
 
 | Row | Truth | Confidence | Link | Imp | Uniq | Contribution |
 |---|---|---|---|---|---|---|
-| Evidence for: [78 members of the 117th Congress violated the STOCK Act's disclosure deadlines](https://myklob.github.io/ideastockexchange/beliefs/p/78-members-117th-congress.html) | 0.95 | 0.56 | 1 | 0.5 | 1 | +0.254 |
-| Evidence for: [131 federal judges heard 685 cases involving companies in which they or their families held stock](https://myklob.github.io/ideastockexchange/beliefs/p/131-federal-judges-heard.html) | 0.95 | 0.58 | 0.99 | 0.49 | 1 | +0.253 |
+| Evidence for: [78 members of the 117th Congress violated the STOCK Act's disclosure deadlines](https://myklob.github.io/ideastockexchange/beliefs/p/78-members-117th-congress.html) | 0.95 | 0.58 | 1 | 0.5 | 1 | +0.260 |
+| Evidence for: [131 federal judges heard 685 cases involving companies in which they or their families held stock](https://myklob.github.io/ideastockexchange/beliefs/p/131-federal-judges-heard.html) | 0.95 | 0.59 | 0.99 | 0.49 | 1 | +0.258 |
 | Evidence for: [Federal Reserve officials have been barred from holding individual stocks](https://myklob.github.io/ideastockexchange/beliefs/p/federal-reserve-officials-have.html) | 0.95 | 0.56 | 0.99 | 0.5 | 1 | +0.251 |
 | Evidence for: [Senators' stock purchases beat the market by about 85 basis points a month](https://myklob.github.io/ideastockexchange/beliefs/p/senators-stock-purchases-beat.html) | 0.875 | 0.53 | 1 | 0.5 | 1 | +0.198 |
-| Evidence against: [Congressional portfolios underperformed market benchmarks by roughly 2 to 3 percent a year](https://myklob.github.io/ideastockexchange/beliefs/p/congressional-portfolios-underperformed-market.html) | 0.875 | 0.51 | 1 | 0.5 | 1 | -0.193 |
+| Evidence against: [Congressional portfolios underperformed market benchmarks by roughly 2 to 3 percent a year](https://myklob.github.io/ideastockexchange/beliefs/p/congressional-portfolios-underperformed-market.html) | 0.875 | 0.53 | 1 | 0.5 | 1 | -0.198 |
+| Reason to agree: [The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning](https://myklob.github.io/ideastockexchange/beliefs/p/federal-reserve-barred-its.html) | 0.56 | 0.44 | 0.99 | 0.5 | 1 | +0.026 |
+| Reason to disagree: [The best-identified studies of actual returns find congressional portfolios underperform the market](https://myklob.github.io/ideastockexchange/beliefs/p/best-identified-studies-actual.html) | 0.54 | 0.41 | 1 | 0.5 | 1 | -0.017 |
 | Reason to disagree: [A qualified blind trust already removes an official's knowledge of and control over individual holdings](https://myklob.github.io/ideastockexchange/beliefs/p/qualified-blind-trust-already-removes.html) | 0.44 | 0.22 | 1 | 0.5 | 1 | +0.013 |
-| Reason to agree: [Members regularly trade in the industries their own committees oversee](https://myklob.github.io/ideastockexchange/beliefs/p/members-regularly-trade-industries.html) (and every other reason to agree) | 0.50 | 0.28 | 1 | 0.5 | 1 | 0.000 |
+| Reason to agree: [Members regularly trade in the industries their own committees oversee](https://myklob.github.io/ideastockexchange/beliefs/p/members-regularly-trade-industries.html) | 0.51 | 0.36 | 1 | 0.5 | 1 | +0.003 |
 
-Take the 78-members row: `+1 × (2 × 0.95 − 1) × 0.564 × 1 × 0.5 × 1 = 0.254`. The blind-trust row is the sign rule on a real page: it was filed as a reason to disagree, its own page has been argued down to 0.44, so `−1 × (2 × 0.44 − 1)` comes out positive and it now counts, slightly, *for* the belief. Every other reason and objection is within a hundredth of 0.50 and contributes nearly nothing. All of the movement comes from the findings: POS = 0.971, NEG = 0.195, so the argued truth is `(0.971 + 0.5) / (1.166 + 1) = 0.679`. Then the load-bearing cap applies. The belief lists three premises it needs, and two of them, "Officials' financial holdings currently influence how they vote and what they say" and "Removing the holding removes the influence rather than relocating it to a spouse, a partnership or a post-office job", read 0.50 because nobody has argued them. So the page reads **0.50**, with a belief score of **+0.78** and, beside it, "Counting every reason until it is argued down" at **62%** for: 5 independent reasons for and 6 against, findings weighing 3.88 for and 1.20 against.
+Take the 78-members row: `+1 × (2 × 0.95 − 1) × 0.578 × 1 × 0.5 × 1 = 0.260`. The blind-trust row is the sign rule on a real page: it was filed as a reason to disagree, its own page has been argued down to 0.44, so `−1 × (2 × 0.44 − 1)` comes out positive and it now counts, slightly, *for* the belief. Every reason and objection not listed is within a hundredth of 0.50 and contributes nearly nothing. Nearly all of the movement comes from the findings: POS = 1.010, NEG = 0.218, so the argued truth is `(1.010 + 0.5) / (1.228 + 1) = 0.678`.
 
-That is the engine working exactly as designed and also the clearest picture of the open question: the evidence leans for, the argument has not been done, and the published number says so by not moving.
+Now split it into its parts. The reasons alone, with the page's starting point, give a logical validity of `(0.044 + 0.5) / (0.063 + 1) = 0.51` at a weight of 1.06. The findings alone give a verification of `0.967 / 1.165 = 0.83` at a weight of 1.16. The belief lists three premises it needs. One, "Removing the holding removes the influence rather than relocating it to a spouse, a partnership or a post-office job", has never been argued and names no source, so it holds nothing down. One, "Officials' financial holdings currently influence how they vote and what they say", has been argued to 0.54, above the argument it carries. The third, "A ban on holding individual stocks can be enacted and enforced against sitting members of Congress", has been argued to 0.502, a hair below 0.51, so logical validity is held there. The page reads `(1.044 × 0.502 + 1.165 × 0.830) / 2.208 = ` **0.68**, with a belief score of **+0.79**. The Score it leads with is **+2.16**: 4.00 for, 1.84 against, from 5 independent reasons for and 6 against, the findings weighing 1.91 for and 0.82 against. (A Score counts every reason filed on a linkage page from the day it is posted, so the linkages behind it read lower than the Link column here.)
+
+That is the two parts doing separate jobs. The evidence leans for the belief, at 0.83. The argument has hardly been done, at 0.50. The truth score sits between them and says which is carrying the page. Until November 2026 this same page read a flat 0.50, because a premise nobody had argued could hold the whole page down, findings and all.
 
 ## How the Next.js app combines sub-argument scores (not published)
 
@@ -405,7 +412,7 @@ Users can flag weak linkage scores, identify missing counterarguments, and chall
 
 Specialists assess [[evidence quality|Evidence Verification Score (EVS)]], evaluate logical consistency, and review the [[assumptions|Assumptions]] underlying major claims. This prevents sophisticated manipulation while keeping the system open to new contributors.
 
-**Status: proposed, not built as a role.** No part of the code knows who is an expert, and nothing weighs a contributor's credentials, which is consistent with the original's own line that the system "doesn't care about your credentials". What exists in its place: evidence quality is set by source type, replication and agreement, so an expert's work enters as a classified finding (expert testimony with supporting data is a tier at 0.65; an expert or social media claim, 0.60); logical consistency has the structural checks in [integrity.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py) (circular support, a conclusion listed among its own premises, a page padded with the same row twice, among others), which name faults and move no score; and assumptions are rows with a typed load-bearing flag that caps the page, rather than a separately argued necessity score. A specialist reviewing a page does it the same way anyone else does: by adding rows that argue.
+**Status: proposed, not built as a role.** No part of the code knows who is an expert, and nothing weighs a contributor's credentials, which is consistent with the original's own line that the system "doesn't care about your credentials". What exists in its place: evidence quality is set by source type, replication and agreement, so an expert's work enters as a classified finding (expert testimony with supporting data is a tier at 0.65; an expert or social media claim, 0.60); logical consistency has the structural checks in [integrity.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py) (circular support, a conclusion listed among its own premises, a page padded with the same row twice, among others), which name faults and move no score; and assumptions are rows with a typed load-bearing flag that holds down the page's logical validity, rather than a separately argued necessity score. A specialist reviewing a page does it the same way anyone else does: by adding rows that argue.
 
 ## The Bigger Picture
 
@@ -468,7 +475,7 @@ ReasonRank is our answer. Not perfect. But measurable. Transparent. Self-correct
 
 **Show us your math. Let's build something better together.**
 
-The quickest way to do that today is the form on any belief page, or the propose-a-belief form on the [home page](https://myklob.github.io/ideastockexchange/beliefs/index.html). The most useful edge case right now is any belief held at 0.50 by an unargued load-bearing premise: argue the premise, or file the finding under it, and watch the number move. The "What to argue next" ranking on the [lists page](https://myklob.github.io/ideastockexchange/beliefs/lists.html) ranks claims by `rank × (1 − confidence)`, so the ones everything rests on and nobody has worked on come first.
+The quickest way to do that today is the form on any belief page, or the propose-a-belief form on the [home page](https://myklob.github.io/ideastockexchange/beliefs/index.html). The most useful edge case right now is a load-bearing premise nobody has argued: 91 of the 92 beliefs with a logical anatomy have at least one (25 December 2026). It holds nothing down today. Argue it down and the logical validity of everything that needs it can go no higher. The "What to argue next" ranking on the [lists page](https://myklob.github.io/ideastockexchange/beliefs/lists.html) ranks claims by `rank × (1 − confidence)`, so the ones everything rests on and nobody has worked on come first.
 
 ## Related Scores Needed to be Calculated
 
@@ -485,14 +492,14 @@ The quickest way to do that today is the form on any belief page, or the propose
 | Objective criteria scores | [[Template: Belief Analysis]] | **Partly built.** The `criterion` section feeds a belief page's Objective Criteria table; the app has `calculateObjectiveCriteriaScore` in all-scores.ts |
 | [[Media Genre and Style Scores:\|Media]] | [[Media]] | **Built in the app only**: `calculateMediaScores` by genre in all-scores.ts |
 
-## Open decisions for the owner
+## Decisions settled
 
-These are recorded in the repository's CLAUDE.md as calls for the owner, not for a session, and each bears directly on how sub-argument scores become argument scores:
+No repository-wide decision is open. These four bore on this page and were settled in November and December 2026:
 
-1. **The two engines disagree about volume.** The published site's signed rule against the app's `A / (A + D)`. Which leads is to be settled by comparing them on real pages, which the count-every-reason line now makes possible.
-2. **Evidence is filed above the premise it bears on.** Beliefs cite findings on the belief page while their load-bearing premises cite nothing, so they argue above 0.50 and read 0.50. Re-filing a finding under the premise it supports changes what the argument says, so it is an editorial act.
-3. **Argument-level de-duplication in the cost-benefit engine** was settled on 28 November 2026: `applyArgumentDeduplication` in cba-scoring.ts now runs on every estimate's arguments, so a point made three ways in one cost-benefit argument tree no longer counts three times.
-4. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** Conservative and correct as probability, and with the unargued-row rule it is what holds most beliefs at 0.50. Changing it is a rule change with a conformance diff, and waits on the comparison above.
+1. **Volume.** The two rules were compared on every belief. The count-every-reason rule now leads each page as the Score; the truth score is shown beside it and is what a page passes up. The unpublished app still shows `A / (A + D)`.
+2. **Evidence filed above the premise it bears on.** The findings on the two beliefs this was about now also sit on the premises they bear on, with the originals kept. The structural check that names the fault speaks on no page today (25 December 2026).
+3. **Argument-level de-duplication in the cost-benefit engine**: `applyArgumentDeduplication` in cba-scoring.ts runs on every estimate's arguments, so a point made three ways in one cost-benefit argument tree no longer counts three times.
+4. **The load-bearing hold.** A premise nobody has argued and that names no source holds nothing down. A premise with something behind it holds logical validity and not the total.
 
 ## See also
 

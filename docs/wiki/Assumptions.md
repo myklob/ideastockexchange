@@ -51,12 +51,12 @@ Status of each:
 
 | Readout | Formula | What reads it |
 |---|---|---|
-| Weakest load-bearing component | the lowest truth among components marked load-bearing that have a page | The cap on logical validity, the argument-based part of the truth score |
+| Weakest load-bearing component | the lowest truth among components marked load-bearing that have a page and something behind them (a source, or rows that count either way) | The cap on logical validity, the argument-based part of the truth score |
 | Product of load-bearing truths | the product of those same truths | Nothing. Printed with "read by nothing" beside it |
-| Argued truth | what the rows argue before the cap | Shown beside the truth score so the gap is visible |
-| Truth score | `min(argued, weakest)` | Every parent page |
+| Argued truth | what the rows argue before any hold | Shown beside the truth score so the gap is visible |
+| Truth score | the average of logical validity (held at the weakest component) and verification, each weighted by what stands behind it | Every parent page |
 
-(code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), the Logical Anatomy section; [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py) lines 208 and 209.) The product is the probability that every load-bearing part holds if they are independent; the cap uses the weakest part instead because it does not assume independence (code: the `CONJ` note in [`build_pages.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/build_pages.py)). A count of "how many assumptions verified, how many debunked" is still a proposal.
+(code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), the Logical Anatomy section; [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), `Model._evaluate`.) The product is the probability that every load-bearing part holds if they are independent; the cap uses the weakest part instead because it does not assume independence (code: the `CONJ` note in [`build_pages.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/build_pages.py)). A count of "how many assumptions verified, how many debunked" is still a proposal.
 
 ## A comparison: traditional vs. structured debate
 
@@ -78,9 +78,7 @@ We live in an era of misinformation and deep polarization. Most of this is fuele
 
 The Idea Stock Exchange moves us from "I disagree with your conclusion" to "I disagree with Assumption #42, and here is why that makes your conclusion mathematically impossible." It changes the nature of human disagreement from a fight into an audit.
 
-Here is what "mathematically impossible" looks like when the site actually does it. The cross-implementation contract in [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) carries a belief whose reasons, findings and predictions argue it to **0.559**. One of its components is marked load-bearing: "A load-bearing component the record argues against," a page citing a public record with two replications, neither of which agreed. That premise starts at 0.05 (calculation: `p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1)` with ERP = 0 and the record tier's weight of 0.9, from [`evidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py)). So the belief publishes at **0.05**, not 0.559. Every reason for it is still on the page, still argued, still counted in the 0.559. They just cannot lift a conclusion above a premise it needs. That is the audit the owner described: nobody shouted, and one beam took the house down.
-
-(A small coincidence for the record: 42 is also the number of beliefs on the live site whose anatomy has been filled in.)
+Here is what "mathematically impossible" looks like when the site actually does it. The cross-implementation contract in [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) carries a belief whose reasons, findings and predictions argue it to **0.591**. One of its components is marked load-bearing: "A load-bearing component the record argues against," a page citing a public record with two replications, neither of which agreed. That premise starts at 0.05 (calculation: `p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1)` with ERP = 0 and the record tier's weight of 0.9, from [`evidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py)). So the argument-based part of the belief is held at 0.05, and the belief publishes at **0.07**, not 0.591. The two hundredths of difference are its tests, which the hold does not touch: a finding and a prediction that count for a little and read 0.26 between them. Every reason for it is still on the page, still argued, still counted in the 0.591. They just cannot make the argument sounder than a premise it needs. That is the audit the owner described: nobody shouted, and one beam took the house down.
 
 ### How to explain this to the team
 
@@ -94,27 +92,34 @@ The PBworks original ended with an offer, from the AI assistant that helped draf
 
 This is the one mechanism in the repository that turns an assumption into arithmetic, so it gets the full treatment.
 
-**What the published site does (code: [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), lines 207 to 209):**
+**What the published site does (code: [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), `Model._evaluate`, shortened):**
 
 ```python
-raw = self._share(pos, neg, pid)
 lb = [self.truth(e['claim_id'], _seen) for e in self.rows(pid, 'component')
-      if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y']
-truth = min(raw, min(lb)) if lb else raw
+      if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y'
+      and self.caps(e['claim_id'], _seen)]
+held = bool(lb) and min(lb) < argued          # argued: logical validity over the reasons alone
+validity = min(lb) if held else argued
+if held: wa = held_weight(validity, verification, pro, con, p0a, wa0)
+truth = combine(validity, wa, verification, wv) if held else raw
 ```
 
 In words:
 
 - **Truth, argued** = `(POS + w x p0) / (POS + NEG + w)`, where POS and NEG are the positive and negative row contributions, and `p0` and `w` are where the page starts and how heavily (from [`evidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py); a page that cites nothing starts at `p0 = 0.5` with `w = k = 1`).
-- **Truth, published** = `min(Truth argued, the smallest truth among load-bearing components that have a page of their own)`. This is the number every parent page reads. (Explained on the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts), under "And then the conclusion cannot outrun its premises.")
+- **Its two parts.** Logical validity is the same share over the reasons alone, and verification the same share over the findings and predictions alone. The one starting point sits in verification when the page names a source and in logical validity otherwise, so the average of the parts, each weighted by what stands behind it, is exactly the argued truth.
+- **The hold.** Logical validity is held at the smallest truth among the load-bearing components that have a page of their own and something behind it. Verification is not held: what was checked against the world still counts.
+- **Truth, published** = the average of the two parts after the hold. This is the number every parent page reads, and it always lies between its parts. While a premise holds, the weight of logical validity is worked out so that more support for a reason never lowers the belief and a hold never raises it. (Explained on the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#premises), under "The conclusion cannot outrun its premises.")
 
-Three details decide how it behaves, and each one is pinned by a page in the conformance contract so that a port to another language cannot get it wrong:
+Five cases decide how it behaves, and each one is pinned by a page in the conformance contract so that a port to another language cannot get it wrong:
 
 | Case | What happens | Contract page | Expected numbers |
 |---|---|---|---|
-| A load-bearing premise is weaker than the argument | The premise caps the belief | Page 1, capped by page 6 | argued 0.559, published 0.05 |
+| A load-bearing premise is weaker than the argument | It holds logical validity down | Page 1, held by page 6 | argued 0.591, published 0.070 (logical validity held at 0.05, verification 0.265) |
 | A load-bearing premise is *stronger* than the argument | Nothing. It is a minimum, not a replacement | Page 23 | premise 0.95, argued 0.4405, published 0.4405 |
-| A load-bearing premise is stated in words but has no page yet | Caps nothing. A missing page is not truth 0 | Page 24 | published 0.50 |
+| A load-bearing premise is stated in words but has no page yet | Holds nothing down. A missing page is not truth 0 | Page 24 | published 0.50 |
+| A load-bearing premise has a page, and nobody has argued it or named a source | Holds nothing down. It is at 0.50 for want of anything known | Page 29 | argued 0.559, published 0.559 |
+| A load-bearing premise reads 0.50 because its source says the studies split | It holds | Page 30 | argued 0.559, published 0.50 |
 
 (code: [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py), rule 6, and [`conformance/expected.json`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance/expected.json).) The contract says why page 23 exists: "A port that treats the cap as a replacement rather than a minimum reads 0.95." And page 24: "A port that reads a missing claim as truth 0 caps this page at 0."
 
@@ -132,9 +137,9 @@ The live belief [A hot dog is a sandwich](https://myklob.github.io/ideastockexch
 | Whether a food is a sandwich is settled by its structure rather than by what people customarily call it. | Normative | No | Yes | Consistency of a definition matters more than matching everyday speech when the two conflict. |
 | Belonging to its own named food category does not stop a hot dog from also belonging to the sandwich category. | Normative | No | Yes | Food categories can nest, the way a cheesesteak is both a cheesesteak and a sandwich. |
 
-Its reasons argue it to **0.531**. Each of the three components has a page, and nobody has argued any of them yet, so each sits at 0.50. The weakest is 0.50, so the belief publishes at **0.50**. The product of the three is 0.125, printed and read by nothing (calculation: the scorer run over `content/`, October 2026 build). In plain words: the hot dog people have made a slightly better case than the anti-hot-dog people, and none of it counts yet, because the whole fight secretly turns on whether structure beats usage, and nobody has argued that.
+Its rows argue it to **0.54**: a logical validity of 0.50 over three reasons for and five against, and a verification of 0.71 on two light findings. Each of the three components has a page, and nobody has argued any of them yet, so each sits at 0.50 with nothing behind it and holds nothing down. The belief publishes at **0.54** (calculation: the scorer run over `content/` at revision `1d88409`, 25 December 2026). In plain words: a court's broad definition of a sandwich has given the hot dog people a slight edge, the arguing has come out even, and the premise the whole fight secretly turns on, whether structure beats usage, has not been touched by anybody. The day somebody argues that premise down to 0.30, no pile of reasons about buns will lift the argument-based part above 0.30.
 
-That is exactly the owner's "arguing about conclusions rather than assumptions," caught in the act by the arithmetic.
+Until November 2026 the same page read 0.50, because an unargued premise held the page down by itself. The gap it pointed at is the same one: the owner's "arguing about conclusions rather than assumptions."
 
 ### Worked example: the stock-trading ban
 
@@ -147,11 +152,13 @@ That is exactly the owner's "arguing about conclusions rather than assumptions,"
 | A holdings ban can be enacted and enforced against sitting members. | Empirical | No | Yes | A Congress will bind itself and a future Congress will not quietly unwind it |
 | Reducing conflicts is worth a narrower candidate pool and a real compliance burden. | Normative | No | No | Trust in the institution outranks the convenience of the people in it |
 
-Note the fourth row. The author judged that the belief survives that part being false (the ban could reduce private gain even if it is not worth the cost), so it is not load-bearing and caps nothing. That is the owner's Necessity test, applied by hand.
+Note the fourth row. The author judged that the belief survives that part being false (the ban could reduce private gain even if it is not worth the cost), so it is not load-bearing and holds nothing down. That is the owner's Necessity test, applied by hand.
 
-The belief cites findings and argues to **0.607**. Its three load-bearing premises cite nothing and sit at 0.50. It publishes at **0.50**. The structural checks panel flags this as "Evidence filed above the premise it bears on": the findings are real, but they are filed on the conclusion when they are findings about a premise, and evidence placed on a conclusion cannot lift a cap set beneath it (code: [`integrity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py)). Moving a finding down to the premise it supports changes what the argument says, so it is an editorial act and open decision 2 in `CLAUDE.md`, not a refactor.
+The belief argues to **0.68** (calculation: the scorer over `content/` at revision `1d88409`, 25 December 2026). Its findings read 0.83 by themselves and its reasons 0.51. Of its three load-bearing premises, the one about relocating influence has nothing behind it and holds nothing down. The one about current influence has been argued to 0.54, above the argument it carries. The one about enacting and enforcing a ban has been argued to 0.502, and logical validity is held there, a hundredth below where the reasons put it. The belief publishes at **0.68**. In October 2026 it argued to 0.607 and published at 0.50, because three premises nobody had argued held the whole page down.
 
-**Across the whole site:** 21 of the 42 beliefs with an anatomy argue higher than they read, and all 21 read exactly 0.50, each held by an unargued load-bearing premise (calculation: the scorer over `content/`, October 2026 build; the method page counts this afresh on every build, because "a sentence that names a number goes stale the day a row is added"). The other 21 argue at or below 0.50, where the cap does not bind.
+Part of what changed is where the findings sit. The structural checks panel used to flag this page as "Evidence filed above the premise it bears on": the findings were real, but they were filed on the conclusion when they were findings about a premise (code: [`integrity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py)). In November 2026 the findings on this belief and one other were also filed on the premises they bear on, the originals kept, and the check now speaks on no page.
+
+**Across the whole site:** 92 beliefs have an anatomy, with 220 load-bearing premises between them, and three of those beliefs are held below what their rows argue (same calculation; the method page counts this afresh on every build, because "a sentence that names a number goes stale the day a row is added"). The clearest is [letting Congress overturn a presidential pardon](https://myklob.github.io/ideastockexchange/beliefs/p/letting-congress-overturn-presidential.html). Its rows argue to 0.56. It needs a mechanism for overriding pardons to be something that can be enacted, and that premise has been argued down to 0.34. So its logical validity is held at 0.34, its findings still read 0.62, and it publishes at 0.51. At the other end, 91 of the 92 have at least one load-bearing premise nobody has argued or sourced, which holds nothing down until somebody does.
 
 ## What the site stores, table by table
 
@@ -306,7 +313,7 @@ Develop the interface where users "bet" on or rank the necessity of assumptions.
 
 ## Mechanisms the owner's page never mentioned
 
-- **The cap itself** and its three conformance cases, above. The owner's page describes the collapse; the code supplies the arithmetic, and the contract makes any port reproduce it.
+- **The cap itself** and its five conformance cases, above. The owner's page describes the collapse; the code supplies the arithmetic, and the contract makes any port reproduce it.
 - **The product of load-bearing truths**, computed and deliberately read by nothing, as the independence-assuming alternative to the minimum. Like the minimum, it takes only the components with something behind them.
 - **The "Evidence filed above the premise it bears on" check**, which tells an author that their evidence is real but in the wrong place.
 - **The circular-support refusal**, which stops a premise that rests on its own conclusion from ever being published.
@@ -320,11 +327,11 @@ Develop the interface where users "bet" on or rank the necessity of assumptions.
 
 The owner set the direction on scoring in October 2026: a score should promote good ideas and demote bad ones in the real world, and a rule should be published beside the current one and compared on real pages rather than swapped in unseen. Applied to assumptions:
 
-- **Volume.** The direction says contributions count from the moment they are posted and are argued down from there. The cap does the opposite for premises: an unargued load-bearing premise reads 0.50 and caps at 0.50, which is why all 21 capped beliefs read exactly 0.50 however much has been argued above them. This is open decision 6 in `CLAUDE.md`. The owner's count-every-reason rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py), printed on every belief page as "Counting every reason until it is argued down", see the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)) does not apply the cap at all, so the two numbers on a capped page show the difference side by side. Changing the argued rule waits on that comparison.
+- **Volume.** The direction says contributions count from the moment they are posted and are argued down from there. Until November 2026 the cap did the opposite for premises: one nobody had argued read 0.50 and held everything above it at 0.50, which is why every capped belief then read exactly 0.50. It no longer does. A premise holds only once something stands behind it, and it holds the argument-based part and not the tests. The count-every-reason rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py), see the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)), which has led each belief page as the Score since December 2026, does not apply the hold at all, so on a held page the Score and the truth score show the difference side by side.
 - **Votes.** Votes may decide what gets attention, never what is valid. A vote-built Necessity Score that caps a belief is therefore refused; a vote that raises a premise's priority for checking is allowed.
 - **Fallacies.** Software may flag, nothing is final, and a flag moves no score. "Assumes its own conclusion" follows that rule in its equivalence form (a flag on the page); in its literal form it is a loop the scorer refuses, because a loop has no number to publish.
 - **Linkage.** Start trusting, fall when argued down, rise when argued well. Necessity is the same kind of question as linkage ("does the conclusion need this?" against "does this bear on the conclusion?"), so by the owner's judgment applied by analogy, an argued necessity would start from a sensible guess and move both ways. Today it is a typed Y or N that cannot move at all.
-- **Evidence.** The direction prefers evidence weight with no ceiling, and `tally.py` uses `ESIW x ERQ x ERP/100` uncapped. The argued rule's starting-point weight is capped at twice k (`w = k x 2 x ERQ / (ERQ + 1)`). For assumptions, the practical point is the stock-ban example: evidence only lifts a capped belief once it is filed on the premise it is about.
+- **Evidence.** The direction prefers evidence weight with no ceiling, and `tally.py` uses `ESIW x ERQ x ERP/100` uncapped. The argued rule's starting-point weight is capped at twice k (`w = k x 2 x ERQ / (ERQ + 1)`). For assumptions, the practical point is the pardon example: evidence filed on the belief moves its verification, and only evidence filed on the premise lifts the hold on its logical validity.
 
 ## Open decisions for the owner
 
@@ -332,7 +339,7 @@ These come from the wiki audit ([`docs/WIKI_AUDIT.md`](https://github.com/myklob
 
 1. **Should assumptions carry a score (the Necessity Score) or stay a typed load-bearing flag plus unscored lists?** (audit question 90) Options: (a) keep the typed flag and say so on the page (the current state); (b) add a necessity page per component, argued like a linkage page, whose truth decides whether and how far the component caps; (c) score the assumption lists as ordinary claims so "challenge an assumption" has a scored target on the belief.
 2. **Can readers mark load-bearing premises through the forms, or is that author-only?** (audit question 92) Options: (a) author-only, and the page says a submitted component is marked by the maintainer before it can cap; (b) add `lb` to the contribution form and intake; (c) make it argued, which is option (b) of the first question.
-3. **Should an unargued load-bearing premise cap at 0.50?** (`CLAUDE.md` open decision 6) It is conservative and correct as probability, and it is what holds every capped belief at 0.50. The owner's direction on volume points toward counting contributions from the start; changing it is a rule change with a conformance diff, and waits on comparing `tally.py` against the argued rule on real pages.
+3. **Should an unargued load-bearing premise cap at 0.50?** Settled in November 2026: no. A premise with no source and nothing counting either way beneath it holds nothing down. One argued to 0.50, or whose source says the studies split, still does.
 4. **Should the 233 "Required to accept / Required to reject" rows move anything?** Today they are read by no formula on the belief that lists them.
 5. **Should the app adopt the cap?** The app stores `survivesWithout` and ignores it, so the same belief scores differently in the two engines whenever a premise is weak. This is one face of the larger question of which engine the app ends up running (`CLAUDE.md`, "Scoring: which engine is which").
 

@@ -222,11 +222,14 @@ Every multiplier with no page of its own reads a labelled constant, printed on t
 | `DEFIMP` | 0.5 | importance with no importance page: the neutral start (the app starts at 1.0) |
 | `DEFUNIQ` | 1 | uniqueness with no uniqueness page: presumed distinct |
 
-A page's truth is then the share of argued weight on the agree side, starting from its prior, and capped by the weakest load-bearing component that has a page of its own (code: `evaluate` in `score_reference.py`):
+A page's truth is then the share of argued weight on the agree side, starting from its prior. That share is the average of two parts, one for the reasons and one for the findings and predictions, and the reasons part is held at the weakest load-bearing component that has a page of its own and something behind it (code: `Model._evaluate` in `score_reference.py`):
 
 ```
 truth (argued)   = (POS + w x p0) / (POS + NEG + w)
-truth (published) = min(argued, weakest load-bearing component with its own page)
+logical validity  = the same share over the reasons alone, held at the weakest load-bearing
+                    component that has its own page and something behind it
+verification      = the same share over the findings and predictions alone
+truth (published) = the average of the two, each weighted by what stands behind it
 ```
 
 **One worked example, three engines** (a calculation from the code). A belief has exactly one reason, filed to agree, with Linkage 0.9, Importance 0.5, Uniqueness 1, and Confidence 1 where the rule uses it. Nothing is filed against.
@@ -363,10 +366,10 @@ Every element feeds back into the two-column display, making the best arguments 
 | 2. Two columns of reasons | Runs, side by side from a window of about 1,136 pixels, stacked below that (see above) | Runs, side by side from 1,200 pixels, stacked below that |
 | 3. Evidence | Runs as a prior on the finding's own page; findings also listed in a two-sided Evidence Ledger | Runs as EVS × linkage × 10 |
 | 4. Linkage | Runs: a linkage page per edge, default 1 | Runs: (A − D) / (A + D), default 0 |
-| 5. Truth | Runs: `(POS + w x p0) / (POS + NEG + w)`, capped by the weakest load-bearing component | Runs: `(logical validity + verification) / 2`, each a pro share bounded to [0.01, 0.99] |
+| 5. Truth | Runs: `(POS + w x p0) / (POS + NEG + w)`, which is the average of logical validity and verification weighted by what stands behind each, with logical validity held at the weakest load-bearing component | Runs: `(logical validity + verification) / 2`, each a pro share bounded to [0.01, 0.99] |
 | 6. Cost-benefit | Runs: benefits and costs, each a claim, with net expected value and a low-high band where rows state one ([method](https://myklob.github.io/ideastockexchange/beliefs/method.html#cba)) | Runs: `cba-scoring.ts`, a different rule (three factors, depth attenuation `0.5^(d-1)`) |
 | 7. Stakeholders | Runs: Interests and Motivations (Supporters / Opponents), Validity × Drives, primary conflict pair | Runs: interests section with shared and conflicting interests |
-| 8. Assumptions | Runs: Logical Anatomy (load-bearing components cap the truth score) plus assumptions required to accept and to reject | Runs: `AssumptionsSection` |
+| 8. Assumptions | Runs: Logical Anatomy (load-bearing components hold down logical validity) plus assumptions required to accept and to reject | Runs: `AssumptionsSection` |
 
 "Every element feeds back into the two-column display" is literal on the site in one way the owner may not have expected: the argument table is not the end of the page but the top of a stack. A reason's linkage, importance and uniqueness are themselves pages with two columns of their own, so the two-column display recurses all the way down. See [[Argument Scores from Sub-Argument Scores]] and [[Belief Web Navigation]].
 

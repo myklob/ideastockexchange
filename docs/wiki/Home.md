@@ -144,7 +144,9 @@ The old Home made seven promises and a vision. Each is kept below in its origina
 ```
 row contribution = sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq
 page truth (argued) = (POS + w × p0) / (POS + NEG + w)
-page truth = min(argued, weakest load-bearing component that has its own page and something behind it)
+logical validity = the same share over the reasons alone, held at the weakest load-bearing component that has its own page and something behind it
+verification = the same share over the findings and predictions alone
+page truth = the average of the two, each weighted by what stands behind it
 belief score = POS − NEG   (open-ended)
 ```
 
@@ -199,7 +201,7 @@ truth = (POS + w × p0) / (POS + NEG + w)
 
 Because the strongest source weighs 0.90, `p0` stays in [0.05, 0.95], and replication can at most double a page's weight (1 replication 1.00, 2 gives 1.33, 3 gives 1.50, 10 gives 1.82). ESIW is the wiki's 16-row table in its order with its weights, with two transcription notes: the wiki's rank-2 band "0.85-0.80" is split RCT 0.85, meta-analysis 0.80 in listing order, and an unranked `record` tier (statute, judicial holding, agency rule, sworn filing) is added at 0.90. A page with no source type reads `NOSOURCE = 0.0`, which leaves it at the coin flip. ECRS is the row's linkage page, not a fourth thing to argue. The Next.js app uses `ESIW × log2(ERQ + 1) × ECRS × ERP` over five tiers (T0 retracted 0.05, T1 1.0, T2 0.75, T3 0.5, T4 0.25, default 0.5). See the method page on [where a page starts](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts) and [EVS](https://myklob.github.io/ideastockexchange/beliefs/method.html#evs).
 
-**"Combined."** The Next.js app's `calculateTruthScoreBreakdown` ([`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts)) averages a logical-validity half (the pro share of argued weight) and a verification half when both exist. It used to average every argument regardless of side, so one strong objection could lift a belief from 0.600 to 0.775; it now takes the pro share. The published site does no two-part combination: evidence sets the start, argument moves it. Since November 2026 it prints the two parts apart, on [the list of every page](https://myklob.github.io/ideastockexchange/beliefs/all.html) and at the foot of each belief page: logical validity is the truth rule run on a page's reasons alone, verification is the same rule run on its source, findings and predictions alone ([`views.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/views.py)). The truth score is that one rule over all of those rows together, so it holds both and averages nothing.
+**"Combined."** The Next.js app's `calculateTruthScoreBreakdown` ([`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts)) averages a logical-validity half (the pro share of argued weight) and a verification half when both exist. It used to average every argument regardless of side, so one strong objection could lift a belief from 0.600 to 0.775; it now takes the pro share. The published site averages the same two parts, each weighted by what stands behind it rather than equally: logical validity is the pro share of a page's reasons alone, verification the share over its findings and predictions alone, and the page's one starting point sits in verification when the page names a source and in logical validity otherwise ([`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), `truth_parts`; [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#parts)). So the truth score always lies between its two parts, and both are shown with it in every page's Scores list.
 
 ### Linkage scores: connecting evidence to conclusions
 
