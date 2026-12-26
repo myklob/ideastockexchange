@@ -186,7 +186,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       close date Kalshi and Polymarket ask of a suggested market, as text to
 >       copy, with the way each takes a suggestion; no score reads an exchange)
 >   14b. Add to This Page (the participation block: one form per table on the
->       built site, vote links on the heading line; a vote never moves a score)
+>       built site, vote links on the heading line; a vote never moves a score; its
+>       last line opens the form that links the same claim on another argument site)
 >   14c. Structural Checks (built site; Finding / How serious / What it means;
 >       faults the shape of the argument shows, none of which moves a score)
 >   14d. Scoring Engine and Cite This Page (built site; Quantity / Value, with
@@ -594,7 +595,7 @@ How to read this page: nothing here is placed by editorial choice. The heading l
 
 Every table above takes rows from readers. On the built site each of those tables carries a form like the one below: type one complete sentence, and as you type the page shows the claims already on the site that say the same thing, so a duplicate becomes a vote for the claim already here instead of a second page. Submitting opens a prefilled GitHub issue; a free GitHub account is the cost. A check on GitHub then either records your vote or opens a pull request that adds your rows for the maintainer to merge.
 
-The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
+The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The last line of the block opens a form that links the same claim on another argument site. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
 
 > **Builder notes**
 >
