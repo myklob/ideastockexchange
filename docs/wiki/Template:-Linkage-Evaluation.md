@@ -59,8 +59,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   question-as-title H1 / answer-key box / score-type-direction line / X and
 >   Y links / contribution / scope note / when-a-page-is-warranted note)
 >   (built site: the Score sits on the heading line, the line under it reads
->   "Type: [kind of row] · Direction: [Supports / Weakens] · Votes never move
->   a score.", and X and Y are a card under it, each label linked to its page
+>   "Type: [kind of row] · Direction: [Supports / Weakens]",
+>   and X and Y are a card under it, each label linked to its page
 >   with its truth beside it. Each section keeps one caption line, and its
 >   heading links its part of reading.html: linkage-page for the Linkage
 >   Arguments, the Check Table and the hidden assumptions and bias risks.)
