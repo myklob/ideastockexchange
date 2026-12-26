@@ -4038,7 +4038,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         """Each Add link goes to GitHub's form for its table by itself, and every other link to one of those forms holds
         each field intake reads. Only the title is left to the script, and what needs scripts is on the guide."""
         from urllib.parse import parse_qs, urlsplit
-        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'outline.yml': set(),
+        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'elsewhere.yml': {'page'}, 'outline.yml': set(),
                 'contribute.yml': {'page', 'section', 'side'}}
         seen, titled = Counter(), 0
         for pid in self.claims:
@@ -4048,7 +4048,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertLessEqual(need[form], set(q), f'{key}: a link to {form} leaves a field empty: {href}')
                 if 'title' not in q: self.assertLessEqual(len(href) - sum(len(q[k][0]) for k in ('page', 'on') if k in q), 230, f'{key}: {href} has grown')
                 seen[form] += 1; titled += 'title' in q
-        for form in ('vote.yml', 'stake.yml', 'war.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
+        for form in ('vote.yml', 'stake.yml', 'war.yml', 'elsewhere.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
         # a link whose claim the page does not have beside it keeps the title in its address, and there are few of those
         self.assertGreater(titled, 0); self.assertLess(titled / seen['vote.yml'], 0.1, 'the claim is written out again inside the votes')
         with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
@@ -5932,18 +5932,22 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
             kinds.add(ck['id'])
         self.assertGreaterEqual(len(kinds), 4, 'too few kinds of claim were read for this check to mean much')
 
-    def test_a_claim_page_lists_no_part_as_missing_and_keeps_a_form_for_each(self):
-        """A claim page names no empty part as missing, and every empty part still has its form."""
+    def test_a_claim_page_lists_no_part_as_missing_and_keeps_a_link_for_each(self):
+        """No belief or claim page names an empty part as missing. Add to this page is on every one of them: the links for
+        its empty parts, when it has any (every part's link is held by test_every_belief_and_claim_page_carries_every_form_with_the_issue_form_fields), and last the
+        form that links the same claim on another site."""
         checked = 0
         for pid, h in self.html.items():
-            if isinstance(pid, str) or self.c.kind(pid) != 'claim': continue
-            self.assertNotIn('Not filled in yet', h, self.c.key[pid]); self.assertNotIn('class="plain todo"', h, self.c.key[pid])
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            key = self.c.key[pid]
+            self.assertNotIn('Not filled in yet', h, key); self.assertNotIn('class="plain todo"', h, key)
             i = h.find('<span>Add to this page</span>')
-            if i < 0: continue
+            self.assertGreater(i, -1, f'{key} has no Add to this page')
             block = h[i:h.find('</section>', i)]
-            self.assertIn('<div class="forms">', block, f'{self.c.key[pid]} has empty parts and gives no form for them')
-            checked += 1
-        self.assertGreater(checked, 100, 'hardly any claim page had an empty part, so the forms were barely checked')
+            self.assertTrue(block.endswith(f'?template=elsewhere.yml&amp;page={key}" rel="nofollow">Link the same claim on another site</a></p>'),
+                            f'{key}: Add to this page does not end in the link to the same claim on another site')
+            checked += '<div class="forms">' in block
+        self.assertGreater(checked, 100, 'hardly any page had an empty part, so the links for them were barely checked')
 
     def test_every_listed_argument_has_a_respond_link_that_names_it(self):
         """Under each reason, finding, prediction and work with a page: Respond to this <what it is>, to the respond

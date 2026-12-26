@@ -50,6 +50,17 @@ why, with every existing score left as it is, and asked that the pull request wa
   several sessions merge on one evening, so merge `master` in and run the whole suite again right before merging.
 - On the task list: arguing more connections between beliefs, and arguing what each value means.
 
+## 2026-12-25: three ways to work with other argument tools (branch `claude/awesome-feynman-krt9a9`)
+
+The owner asked whether anything else could be done toward his first request here, to make the site work better with other
+collaborative reasoning tools. Three lines of the task list were done; `CLAUDE.md`, "For builders of other argument tools", has
+the rules.
+
+- `argdown/<key>.argdown` (`argdown.py`, `test_argdown.py`): each belief in Argdown and nothing else. Checked with Argdown's own
+  parser, versions 1.7.5 and 2.0.3: 332 files, 12,130 relations and 16,164 sentences, no error and no word changed.
+- Reason Tracker's rule on `compare.html` and `method.html#reason-tracker` (`reason_tracker.py`, `test_reason_tracker.py`).
+- A form for saying that a claim here is also argued on another site (`elsewhere.yml`, `intake.process_elsewhere`).
+
 ## 2026-12-25: every page is lighter (branch `claude/awesome-feynman-krt9a9`)
 
 The owner, told the site was near the size its host allows, answered "Make pages lighter".
