@@ -3336,11 +3336,12 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         self.assertGreater(lines, 50, 'hardly any belief carries the line of links, so where it lands was barely checked')
 
     def test_the_low_validity_line_sits_only_under_a_side_that_has_one(self):
-        """Interests argued below 0.50 are named under their side's table, the same way on both sides; a side with none
-        has no such line, because a line that says nothing printed under both sides of a hundred pages is the
-        boilerplate the owner asked to have taken out."""
+        """Interests argued down to 0.20 or lower are named under their side's table, the same way on both sides; a side
+        with none has no such line, because a line that says nothing printed under both sides of a hundred pages is the
+        boilerplate the owner asked to have taken out. TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow builds a
+        site that has the line."""
         import render_site as RS
-        sides = named = 0
+        sides = 0
         for pid in self.c.specs:
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             h = self.html[pid]
@@ -3350,12 +3351,11 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
             self.assertIsNotNone(pair, f'{self.c.key[pid]}: the interests are not a pair')
             sp = self.c.specs[pid]
             for typed, side in zip((sp.get('int_sup', []), sp.get('int_opp', [])), pair):
-                low = [d for d in typed if RS.is_page(d.get('id')) and self.c.truth(d['id']) < 0.5]
+                low = RS.low_validity(self.c, typed)
                 self.assertEqual('Pretextual or low validity</strong>' in side, bool(low),
-                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued below 0.50 on that side')
-                sides += 1; named += bool(low)
+                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued to 0.20 or lower on that side')
+                sides += 1
         self.assertGreater(sides, 50, 'hardly any side of interests was read')
-        self.assertGreater(named, 0, 'no side has an interest argued below 0.50, so the line itself was not checked')
 
     def test_the_line_under_a_heading_repeats_no_link_of_the_trail(self):
         checked = 0
@@ -3402,6 +3402,47 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         h = self.html['index.html']
         self.assertIn('<h1>Idea Stock Exchange</h1>', h)
         self.assertNotIn('<p class="kind">Idea Stock Exchange</p>', h, 'the home page names the site twice at the top')
+
+
+class TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow(unittest.TestCase):
+    """The owner's wiki keeps the word for an invalid interest, "0-20: domination, tribal winning, pretextual claims". The
+    page printed it for any reading under 0.50, so a single weak objection had it calling "Citizens want government
+    decisions made on the merits" pretextual at 0.49."""
+
+    def test_the_bar_is_read_at_the_two_decimals_a_page_shows(self):
+        import render_site as RS
+        truths = {1: 0.49, 2: 0.21, 3: 0.2049, 4: 0.2, 5: 0.05, 6: 0.2051}
+        class Truths:
+            truth = staticmethod(truths.get)
+        got = [d['id'] for d in RS.low_validity(Truths, [{'id': k} for k in truths] + [{'id': None}, {}])]
+        self.assertEqual(got, [3, 4, 5])
+
+    def test_the_page_names_it_and_leaves_a_weak_one_alone(self):
+        import tempfile
+        import ise_tables as IT, render_site as RS
+        n = 40
+        pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 dict(key='low', kind='interest', text='Rivals want the other side humiliated.', parent='a'),
+                 dict(key='weak', kind='interest', text='Residents want cool streets.', parent='a')]
+        pages += [dict(key=f'f{i}', kind='claim', text=f'Survey {i} found that humiliating rivals harmed district {i}.', parent='low', etype='meta') for i in range(n)]
+        pages += [dict(key='g', kind='claim', text='Some residents like the heat.', parent='weak', etype='news')]
+        edges = [dict(page='a', section='interest', side='agree', claim='low'), dict(page='a', section='interest', side='disagree', claim='weak')]
+        edges += [dict(page='low', section='argument', side='disagree', claim=f'f{i}') for i in range(n)]
+        edges += [dict(page='weak', section='argument', side='disagree', claim='g')]
+        src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+        try:
+            IT.write_csv(pages, edges, src, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+            c, _ = RS.build(src, out)
+            with open(os.path.join(out, 'p', 'a.html'), encoding='utf-8') as fh: h = fh.read()
+        finally:
+            for d in (src, out): shutil.rmtree(d, ignore_errors=True)
+        at = {k: p for p, k in c.key.items()}
+        self.assertLessEqual(round(c.truth(at['low']), 2), 0.20, 'the interest meant to be argued down is not')
+        self.assertLess(c.truth(at['weak']), 0.5, 'the interest meant to be a little weak is not')
+        lines = re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h)
+        self.assertEqual(len(lines), 1)
+        self.assertIn('humiliated', lines[0])
+        self.assertNotIn('cool streets', lines[0])
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -3664,7 +3705,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertIn('What would shift these rankings?</strong> Health: A costed heat illness study', block)
         self.assertIn('Prevalence (typed): 62% (City survey, 2024)', block)
         self.assertNotIn('40%', block, 'a prevalence with no source is printed')
-        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued below 0.50 still carries the pretextual line')
+        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued to 0.20 or lower still carries the pretextual line')
         self.assertIn('Evidence for divergence: Realtor ads that list tree cover', block)
         self.assertEqual(block.count('Evidence for divergence:'), 1, 'a motive with no evidence typed still carries the line')
         self.assertNotIn('none cited yet', block)
@@ -4799,7 +4840,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     def test_a_list_of_claims_ends_each_claim_once(self):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
-        "...what enriches the decider., Voters..." among the interests argued below 0.50. Each claim is named
+        "...what enriches the decider., Voters..." among the interests named as low validity. Each claim is named
         without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
         names = 0
         for pid, h in self.html.items():

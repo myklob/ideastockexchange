@@ -3,6 +3,23 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-26: the stock-ban page read through before the owner reads it (branch `claude/upbeat-knuth-4wifzo`)
+
+Read as a visitor would, top to bottom, the page `CLAUDE.md` puts first had five faults. All are fixed.
+
+- "Pretextual or low validity" named every interest reading under 0.50, so "Citizens want government decisions made on the
+  merits" was called pretextual at 0.49, on this page and four others. The bar is now `render_site.LOW_VALIDITY`, 0.20, the
+  owner's own band ("Invalid, 0-20"). No interest on the live tables is that low, so a test builds a small site that has one.
+- Two motives carried a sentence that began "Evidence:" and cited nothing. Each is now a reason on that motive's own page.
+- The narrower belief that staff should face the same ban was filed on the Oppose side. It is under Support.
+- The definition of use of public office for private gain said it was defined on another page. It now says what it means.
+- The study of trades placed before legislative events covers senators only, by its own abstract. Filed as a sourced
+  objection on that finding's page. The paper's full text would not open to a program that day, so its "about 3 to 5
+  percent" stands on the November check.
+- The page's Score went from +2.16 to +1.98 and no truth score moved anywhere.
+- Not settled: two findings on opposite sides each say "2 independent replications, 50% consistent", and no line names the
+  studies meant, while a reason under one of them says it has not been replicated.
+
 ## 2026-12-26: every list of beliefs ranks by the Score its pages lead with (branch `claude/upbeat-knuth-4wifzo`)
 
 The owner asked for everything that would improve the site. This closes two lines of `tasks.csv`.
@@ -19,6 +36,7 @@ The owner asked for everything that would improve the site. This closes two line
   It leaves the topic to be typed.
 - Seen and left alone: tipping leads every list at +31.60, of which one review of 74 studies is +27.09, because the owner
   wants evidence strength with no ceiling. Told to the owner.
+
 ## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
 
 The owner asked for a page where a person answers the arguments, ranks what they value and sees which conclusions follow and
