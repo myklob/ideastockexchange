@@ -128,7 +128,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          a subject, with Measured By and Prevalence under it / Validity /
 >          Drives / Score / Value; Score = Validity x Drives; under the side, a
 >          Pretextual or low validity line naming each interest whose validity
->          reads below 0.50, only when the side has one)
+>          reads 0.20 or lower, only when the side has one)
 >       c. Interests and Motivations, the Opponents side (symmetric)
 >       d. Shared and Conflicting Interests (Shared Interests with Score + the
 >          computed Primary Conflict Pair line: the highest Validity x Drives
@@ -186,7 +186,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       close date Kalshi and Polymarket ask of a suggested market, as text to
 >       copy, with the way each takes a suggestion; no score reads an exchange)
 >   14b. Add to This Page (the participation block: one form per table on the
->       built site, vote links on the heading line; a vote never moves a score)
+>       built site, vote links on the heading line; a vote never moves a score; its
+>       last line opens the form that links the same claim on another argument site)
 >   14c. Structural Checks (built site; Finding / How serious / What it means;
 >       faults the shape of the argument shows, none of which moves a score)
 >   14d. Scoring Engine and Cite This Page (built site; Quantity / Value, with
@@ -421,7 +422,7 @@ Each interest is a need with a subject (who needs what), argued two ways that ne
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 **Opponents**
 
@@ -429,7 +430,7 @@ Pretextual or low validity: [each interest on this side whose validity reads bel
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 ## 🔗 Shared and Conflicting Interests
 
@@ -612,7 +613,7 @@ How to read this page: nothing here is placed by editorial choice. The heading l
 
 Every table above takes rows from readers. On the built site each of those tables carries a form like the one below: type one complete sentence, and as you type the page shows the claims already on the site that say the same thing, so a duplicate becomes a vote for the claim already here instead of a second page. Submitting opens a prefilled GitHub issue; a free GitHub account is the cost. A check on GitHub then either records your vote or opens a pull request that adds your rows for the maintainer to merge.
 
-The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
+The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The last line of the block opens a form that links the same claim on another argument site. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
 
 > **Builder notes**
 >

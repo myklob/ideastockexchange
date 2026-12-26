@@ -315,7 +315,8 @@ Every argument is a belief with a page of its own (Rule 3), and what that page h
 
 - Truth, goodness and importance stay on separate pages. A question that moves the truth of a claim about the world (empirical, causal, predictive, comparative) is answered by claims about the world, never by a value, a policy, an interest or an importance page. `tools/static-site/test_claim_types.py` pins this.
 - On the built site the filing line at the foot of every belief and claim page names its kind, links that kind's questions on `types.html`, and says how the kind was read: from the Type typed on the component row that uses the page, from how a row uses it (a finding, a prediction, a law), or from its wording by the published rule list on `types.html#reading`. Wording is matched, not understood, so a misread kind is corrected by typing the component's Type or by rewording the claim. The kind is a reading aid: no score reads it. The React page does not show it yet.
-- On the built site a claim page asks one thing first, whether its claim is true: its reasons section is headed "Is it true?" where a belief page says Argument Trees, and it ends with the questions a claim of its kind has to answer, each with where the answer is filed and a link that posts one. Not filled in yet lists only the parts that kind of claim is asked for, and evidence. What is listed under a claim is an argument, and the link under each one reads "Respond to this argument".
+- On the built site a claim page asks one thing first, whether its claim is true: where a belief page has Argument Trees and an Evidence Ledger, a claim page has one section headed "Is it true?" in two halves, "1. Is it logically valid?" (reasons to agree and disagree) and "2. Is it verified?" (findings and predictions, supporting and weakening). Both halves are always shown, because their Add links are where the first entry goes. A line under them gives what each half comes to and weighs, the average of which is the claim's truth, and the section ends with the questions a claim of its kind has to answer, each with where the answer is filed and a link that posts one. Add to this page lists only the parts that kind of claim is asked for. What is listed under a claim is an argument, and the link under each one reads "Respond to this argument".
+- Every number on an argument's line opens what argues it. Truth opens the argument's own page at the two halves above. Linkage opens "If this were true ([the argument]), it would necessarily strengthen (or weaken) the belief that: [the belief]", both ends linked. Importance opens how much it would matter to the belief. Uniqueness opens the other ways of saying the same thing: broader versions upstream, narrower ones downstream. A listing nobody has argued yet opens a page that asks the question with both claims filled in, with a link that posts each kind of answer. Claims are placed upstream or downstream by what somebody filed, and otherwise by wording, which the page says beside each; wording moves no truth score and is never read as linkage.
 - A row filed under a question it does not answer is a linkage problem, not a deletion. Argue it down on its linkage page and file it on the page whose question it answers.
 
 ### Agent provenance traces (Rule 6 corollary)
@@ -591,9 +592,10 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    - 7b. Interests and Motivations, the Supporters side (the owner's heading over both sides; the
      template's two headings were "Likely Interests of Supporters" and "Likely Interests of
      Opponents" until December 2026) (`Interest / Validity / Drives / Score / Value`,
-     and under the table a "Pretextual or low validity" line naming the interests argued below
-     0.50, only when the side has one; a side with none has no such line, where the built
-     site once printed "none yet"). Each interest is a need with a subject ("renters
+     and under the table a "Pretextual or low validity" line naming the interests argued down to
+     0.20 or lower, the owner's band for an invalid interest, only when the side has one; a side
+     with none has no such line. Until December 2026 the bar was 0.50, so one weak objection
+     printed a plain public interest under the word pretextual at 0.49). Each interest is a need with a subject ("renters
      need housing they can afford"), with what it is measured by and its Prevalence under
      it. Validity is argued on the interest's own page by the mirror test; Drives is the
      driver page, whether this need is really why the side holds its position (Linkage
@@ -739,7 +741,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
-    Related Beliefs section carries a propose-a-belief form; the heading line
+    Related Beliefs section carries a propose-a-belief form; the block's last line,
+    on every belief and claim page, opens the form that links the same claim on
+    another argument site; the heading line
     carries Feels true and Feels false thumbs after the score badge, with their counts,
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into

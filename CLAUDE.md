@@ -723,7 +723,8 @@ and adds Google's owner tag to the page that stands there. This site is still a 
 takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
 `myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
 disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+WordPress.com blog, and it stays there (the owner, December 2026: "Keep both"), so this site needs a name beside it (`tasks.csv`, the
+advertising line, has the choices). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -732,6 +733,23 @@ and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
 publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
+
+### Product pages (templates only so far)
+
+The owner, December 2026: "I think we will make more money on the product analysis portion of the website. Can you do more to
+develop that? At least the templates?" Three templates share one form: `product-category-template.html` (the best product for
+a use, the page a shopper looks for first), `product-comparison-template.html` (product A or product B, where agreeing is
+choosing A) and `product-review-template.html` (one product). Each title is an ordinary belief, so a product's Score is
+counted by the rule every Score is and there is **no product scoring rule**: the 70/15/15 blend in the unpublished app is not
+to be carried over. Criteria are fixed for the use before any product is entered. **No score, ranking or order reads whether
+a product pays**, a product that pays nothing is listed and linked on the same terms, each seller row says whether its link
+pays, `(paid link)` stands beside every link that does, and no sentence reads as if this site tested anything. The templates'
+notes hold those rules with their sources; `tasks.csv` has the steps. No product type is filled until the owner names one.
+
+**The address is on hold** (the owner, the same day, after choosing the free debate.ideastockexchange.org: "I want to work
+out some more kinks before I pay for an address"). `address.py` holds the site's address: the publish workflow passes the one
+GitHub serves, everything else uses the first one, and a pasted address of either kind is read as the site's own. Never write
+the address out in the builder; use `address.SITE`. The vocabulary's `ise:` prefix stays at the first address on purpose.
 
 ### The views (`views.py`, `market.py`)
 
@@ -943,9 +961,27 @@ listed on and asks what can be asked of it: is it true, does it bear on this pag
 repeat another reason here, is its reasoning flawed, each answer a post for or against (`RESPOND`, `render_respond()`).
 Intake's field is `Argument listed on the page`, and the two older labels still parse (`intake.RENAMED`).
 
+**Every number on an argument's line opens what argues it** (the owner, December 2026: "When you click on truth ... you
+should see the sub-arguments that the argument is or isn't 1) logically valid and 2) verified", "When you click on linkage
+... If this were true (X) it would necessarily strengthen the belief that: Y", and "When you click on 'Uniqueness 1.00' it
+would take you to a page with all the similar ways of saying the same thing and see upstream and downstream"). So a claim
+page's one section Is it true? has two halves, `VALID_ASKS` (reasons) and `VERIFIED_ASKS` (findings and predictions), always
+both shown, and Truth links to `#true` (`TRUTH_AT`). Linkage, Importance and Uniqueness open the argument's own page of that
+kind, and where it has none (nearly all of 11,000 listings) one shared file for each question, `linkage.html`,
+`importance.html` and `uniqueness.html` with the page and the argument in the address (`render_listing`, `LISTING_JS`), filled
+in from `p/<key>.json`; never write a file per listing, which would be some 30,000. Importance was not asked for by name and
+was made to work the same way, because one dead number beside three that open reads as a fault. The linkage wording is the
+owner's and is settled: "necessarily", never "significantly". Upstream and downstream come from what a person filed first
+(`filed_sayings`), then from wording (`Similarity.sayings`: a claim that holds most of the other's words and adds its own is
+the narrower one), each line saying which. A Similar Beliefs row is a more extreme or more moderate version and never "the
+same point"; a broader or narrower belief filed on the disagree side is a principle against the claim and is kept off both
+pages; and wording never shows a conclusion as the broader version of what is listed under it (a poll about a belief quotes
+the belief). A shared page opened for a listing that is gone, or that cannot load, says so and offers no post. It is display only, in `sayings` in `p/<key>.json`, and no scorer reads it.
+Only an argued uniqueness page or the wording bar that was there before moves a Uniqueness.
+
 **A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
-agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
-(`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
+agree/disagree template"). Its section is headed `Is it true?` where a belief page says Argument Trees
+(`REASONS_TITLE`), holds the two halves above, and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
 its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
 "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
@@ -1154,7 +1190,27 @@ score goes in it**, because a score there is one reader's typed opinion. A made-
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
 
-The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
+**`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
+(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
+first one that stands in front of a `[key]` (the `Page:` line), so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
+`render_site.py` feeds both). Argdown has a mark for an attack on a step of reasoning (`_`) and none for support of one, so a
+listing whose linkage page has reasons is written as an argument named by that page, with the listed reason and the reasons for
+the link under it as support and the objections as undercuts. Every sentence on the site was put through Argdown's own parser,
+versions 1.7.5 and 2.0.3, on 2026-12-25 and came back word for word, and every relation matched the tables; that parser is not in
+the repository, so after changing `argdown.words` run the site's sentences through `@argdown/core` again. It reads `.name.` and
+`:name:` as one piece and draws some names as symbols (`N.A.S.A.` holds `.A.`), which is what `CODES` is for. No score is in it and
+no scorer imports it (`test_argdown.py`).
+
+**Reason Tracker's published rule is run over the same tables and shown on `compare.html`** (`reason_tracker.py`,
+`Corpus.tracker`; December 2026, on the owner's direction to publish a rule beside the current one before choosing). It averages
+the reasons where a Score adds them up, from -1 to +1, and a claim with nothing filed scores 1. It was written from the
+description on that site and no code was copied, because no license is stated. It is the form that site calls simplified, in
+which a reason argued below 0 counts for the other side; its full rule holds most claims at 0 instead, and every page that shows
+the column says so. Over 325 beliefs it came out on the same side as the Score on 175 and on the opposite side on 26, one or both
+reading zero on the rest; `method.html#reason-tracker` recounts that on every build. It is a readout: no
+number of a page's own reads it, no scorer imports it (`test_reason_tracker.py`), and it is not a sixth engine.
+
+The session that made the builders page corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
@@ -1170,8 +1226,14 @@ claim by (nothing is fetched, so its wording there is not known), and the link b
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
 answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
-Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
-task list.
+`kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
+with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
+page (`elsewhere_link`, `elsewhere.yml`, `intake.process_elsewhere`): one row with `how` = `same`, through a pull request, so
+somebody reads the claim there first. Merge one only when somebody who agrees with one sentence would have to agree with the
+other. The form lists the sites in `SITES` by name and a test holds the two to each other. A row that says a page's words came
+`from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
+whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
+that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read

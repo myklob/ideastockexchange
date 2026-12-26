@@ -231,8 +231,8 @@ def sections(min_voters=3):
             'Importance and Uniqueness, shortened to T, L, I and U where two tables share the screen (point at a letter, or '
             'its number, to see its word). Truth is the reason&rsquo;s own truth score. Linkage is whether the reason, if '
             'true, would bear on this claim. Importance is how much the most valid interest it speaks to matters. '
-            'Uniqueness is whether it makes a point no other reason here already makes. A number that links goes to the '
-            'page that argues it; a grey number has no such page yet and reads its starting value (Truth '
+            'Uniqueness is whether it makes a point no other reason here already makes. A grey number has not been argued yet and '
+            'reads its starting value (Truth '
             f'{n(C["UNARG"])}, Linkage {n(C["DEFLINK"])}, Importance {n(C["DEFIMP"])}, Uniqueness {n(C["DEFUNIQ"])}). '
             'A linked number can be a starting value too: until something is argued on its page, it reads where that page '
             'starts.',
@@ -244,6 +244,11 @@ def sections(min_voters=3):
             'twice on one side is counted once, where it weighs most, and the other listing says so. The truth score, which '
             'is what this page passes up, counts a reason only once something stands behind it, an argument on its page '
             'or a source its page names; a click on the Score shows both.',
+            'Every one of those numbers opens the page that argues it. <strong>Truth</strong> opens the reason&rsquo;s own page at the '
+            'arguments that it is or is not logically valid and is or is not verified. <strong>Linkage</strong> opens the question of '
+            'this one listing: if this were true, would it necessarily strengthen (or, for a reason to disagree, weaken) the belief? '
+            '<strong>Importance</strong> asks how much it would matter to the belief. <strong>Uniqueness</strong> opens the other '
+            'ways of saying the same thing, with the broader and the narrower versions.',
             'Linkage is the argument-to-conclusion linkage, how far the reason bears on this belief, and Importance is how '
             'much it matters to it. Both belong to this page alone: the same reason has separate ones on every other belief that lists it, so a low linkage '
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
@@ -257,7 +262,10 @@ def sections(min_voters=3):
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
             'flag for somebody to argue on a uniqueness page, and it moves nothing until they do.',
             '<strong>On a claim page</strong> this section is headed Is it true?, because that is the one thing a claim '
-            'page asks, and what is listed in it are arguments for and against the claim. Under the two sides it lists '
+            'page asks, and it has two halves. <strong>Is it logically valid?</strong> holds the reasons to agree and to disagree. '
+            '<strong>Is it verified?</strong> holds the findings, supporting and weakening, and the predictions. The line under '
+            'them gives what each half comes to and what it weighs, and the claim&rsquo;s truth is the average of the two, '
+            'weighted that way. Below that it lists '
             'the questions a claim of its kind has to answer (an empirical claim: who observed it, and does what was '
             'counted match the words; a causal claim: did the cause come first, and what else could explain it), each '
             'with where its answer is filed and a link that posts one. A no to any of them is a reason to disagree. '
@@ -287,6 +295,7 @@ def sections(min_voters=3):
             verdicts,
         ], ('what would change the answer', 'method.html#sensitivity')),
         ('evidence', 'Evidence Ledger', [
+            'On a claim page this table is the second half of Is it true?, under Is it verified?.',
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
@@ -328,6 +337,7 @@ def sections(min_voters=3):
             'this table does not show.',
         ], None),
         ('predictions', 'Testable Predictions', [
+            'On a claim page the predictions are under Is it verified?, after the findings.',
             'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? '
             'Under each prediction is by when, and how it is checked. Truth is the prediction&rsquo;s own truth score, not '
             'the Score beside it, which is the one its page leads with: 0.50 until somebody argues whether it will happen, and moving as they do. A '
@@ -381,8 +391,8 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
-            'table as pretextual or low validity, and kept; a side with none has no such line.',
+            'and the same suspicion applies to both sides. An interest whose Validity is argued down to 0.20 or lower is named '
+            'under its side&rsquo;s table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',
@@ -449,6 +459,7 @@ def sections(min_voters=3):
             'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
             'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
+            'On a belief or claim page the last line opens a form for saying that the same claim is argued on another site.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
@@ -524,7 +535,8 @@ def sections(min_voters=3):
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
             '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
             'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
-            'also argued on, where the page there makes the same claim. Nothing on the other site is fetched or scored '
+            'also argued on, where the page there makes the same claim. A link at the end of Add to this page opens the form that says so. Nothing on '
+            'the other site is fetched or scored '
             '(<a href="builders.html#elsewhere">what the link is</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
@@ -569,8 +581,8 @@ def sections(min_voters=3):
             'move as the argument is worked on, and rebuilding that revision reproduces them exactly. The page&rsquo;s own '
             'totals (its Score, truth score, confidence, starting point, what everything for and against weighs by each '
             'rule, how much of the site relies on it, and the top eight inputs of What Would Change the Answer) are also '
-            'published as data, in a file beside it; the figures shown under each reason, finding, prediction, cost and '
-            'interest are not.',
+            'published as data, in a file beside it, with the figures under each reason, finding and prediction and the claims '
+            'that say much the same thing; the figures under a cost or an interest are not.',
             f'A factor with no page of its own reads its starting value ({starts}), and a page&rsquo;s starting point '
             f'counts with weight K = {n(C["K"])} times a bounded reward for the independent replications it records, so '
             f'at most {n(REP_CAP)} x K.',
@@ -625,7 +637,23 @@ OTHER_MORE = {
                 'line ends in what it weighs, and the line under the two tables adds them up. The Score on the heading opens '
                 'the working, with the linkage a truth score reads beside it: that one counts a reason only once something stands '
                 'behind it. A work&rsquo;s linkage to a belief and a reason&rsquo;s linkage to an interest are multiplied into no '
-                'Score, so those two kinds of linkage page count a reason once it is argued.'],
+                'Score, so those two kinds of linkage page count a reason once it is argued.',
+                'A click on Linkage under a reason opens its linkage page. Where nobody has argued one yet, it opens the same '
+                'question with both claims filled in, and each kind of answer there is a link that posts it.'],
+    'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
+                   'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.'],
+    'uniqueness': ['<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
+                   'A click on Uniqueness under a reason opens the claims that say much the same thing, sorted by how much they '
+                   'cover. <strong>Upstream</strong> claims are more general: they say less, so they are true in more cases. '
+                   '<strong>Downstream</strong> claims are more specific: they say the same and then something narrower. Between '
+                   'them are the claims that say the same thing, and those with much of the wording in common that are neither. '
+                   'A group with nothing in it is not shown.',
+                   'A claim somebody has filed as broader, narrower or the same comes first, and the line under it says so and opens the page '
+                   'that argues the pair where there is one. <strong>More extreme</strong> and <strong>more moderate</strong> versions, as '
+                   'filed under Similar Beliefs, have groups of their own. The rest are placed by their wording alone, and the line under each says so. Alike is how much the '
+                   'words of the two overlap, from 0 to 1. It compares words and not meaning, so it is a list to check: it can miss '
+                   'the same point in other words, and it moves no truth score. The other arguments on the same side of the page '
+                   'follow, because those are the ones it could be repeating.'],
     'equivalence': ['<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
                     'Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same '
                     'findings behave as one claim. Shown, not counted: none of it moves a score.'],

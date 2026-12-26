@@ -110,7 +110,7 @@ The app uses a different table with different labels for its different number; b
 
 ### Where a reader sees it
 
-Every belief and claim page prints its Confidence with its two weakest components on the heading readout, in the form "Confidence 69%. Weakest parts: grounding 38% · depth 50%" (code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), line 781; that example is the belief worked through below, read off the 28 November 2026 build). Every row in the Argument Trees and the Evidence Ledger carries a Confidence figure on the line under its text; the [[Template: Belief Analysis]] lays it out as a column. A part of the template nothing is filed in is left off the page, and the link that posts its first entry sits under **Add to this page**; each is a reason the confidence is not higher, and a complete page has no such section. The [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#confidence) prints the seven weights and the range of Confidence across the whole corpus on every build.
+Every belief and claim page prints its Confidence with its two weakest components on the heading readout, in the form "Confidence 69%. Weakest parts: grounding 38% · depth 50%" (code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), line 781; that example is the belief worked through below, read off the 28 November 2026 build). Every row in the Argument Trees and the Evidence Ledger carries a Confidence figure on the line under its text; the [[Template: Belief Analysis]] lays it out as a column. A part of the template nothing is filed in is left off the page, and the link that posts its first entry sits under **Add to this page**; each is a reason the confidence is not higher, and a complete page has no such links there. The [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#confidence) prints the seven weights and the range of Confidence across the whole corpus on every build.
 
 ## A worked example: one finding, one belief
 
@@ -164,7 +164,7 @@ The belief has 5 reasons to agree, 6 to disagree, 5 findings for, 2 against, and
 
 Confidence 0.690: **developing**, and as it happens the highest Confidence of any page in the corpus. Its two weakest parts are grounding (0.38) and depth (0.50). The grounding is low because most of the eleven reasons beneath it are argued pages with three unsourced rows and no argued multipliers, which works out at `(0.20 x 1.0 + 0.15 x 0.333) / 0.90 = 0.278` apiece; the seven findings, each grounded by its own source tier, pull the mean up to 0.38.
 
-Meanwhile its truth score reads 0.50. It argues to 0.68, and is held at 0.50 by two load-bearing components tied at that level, neither of which cites anything yet. That is the clearest picture of the two numbers doing different jobs: **the work behind this page is the most complete in the corpus, and the work has not yet settled the question.** A page can be well-built and undecided. That is not a contradiction; it is a finding.
+Meanwhile its truth score reads 0.68, and its two parts disagree about why (25 December 2026). Verification, from the findings, reads 0.83. Logical validity, from the reasons, reads 0.50, because hardly anybody has argued them. That is the clearest picture of the numbers doing different jobs: **the work behind this page is the most complete in the corpus, and the argument on it has not yet settled the question.** A page can be well-built and its argument undecided. That is not a contradiction; it is a finding. (In the build this example was taken from, the page read 0.50 outright, because a load-bearing premise nobody had argued could then hold the whole page down.)
 
 ### The corpus as a whole
 
@@ -249,7 +249,7 @@ The nine evaluation questions, each with its status:
 | 2025 question | Status | Where it went |
 |---|---|---|
 | Is it **true** (factually correct)? | Replaced by an argued page | The claim's own truth score: its own page, argued with its own reasons and evidence. See [[Truth Score]]. |
-| Is it **logically sound** (premises support conclusion)? | Partly replaced | The Logical Anatomy section caps a page's truth at its weakest load-bearing component; the pre-publish cycle check refuses circular support. |
+| Is it **logically sound** (premises support conclusion)? | Partly replaced | The Logical Anatomy section holds a page's logical validity at its weakest load-bearing component that has something behind it; the pre-publish cycle check refuses circular support. |
 | Is it **clear and concise**? | Not built | No counterpart. The site does print the shortest equivalent wording of a claim (`Corpus.brief`), which is a related idea, not a rating. |
 | Is it **relevant**? | Replaced by an argued page | The row's linkage page. See [[Linkage Scores]] and [[Evidence to Conclusion Relevance Score]]. |
 | Is it **coherent** with related arguments? | Not built | No counterpart. |
