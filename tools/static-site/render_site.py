@@ -8817,6 +8817,8 @@ LISTINGS = {
                         ('Where the number starts', 'Being listed counts as one reason, not yet argued, that the argument bears on the belief, so a '
                          'linkage nobody has questioned reads 1.00. <span class="of">One unanswered objection halves it, and a reason filed for the link raises it again.</span>'
                          '<span class="of-work" hidden>A reason about a work&apos;s linkage moves it once something stands behind the reason.</span>'),
+                        ('Necessary helping arguments', 'A claim that has to be true before the argument bears on the belief is listed under the '
+                         'argument with a page of its own. The linkage reads no higher than the weakest of them holds up.'),
                         ('This listing only', 'The same argument has a separate linkage to every other belief that lists it.')]),
     'imp': dict(name='Importance', start=DEFIMP, posts='Does a listed argument matter more or less than it looks?', heads=('More than it looks', 'Less than it looks'),
                 title='How much would it matter?',
@@ -8872,6 +8874,10 @@ def render_listing(c, what):
                  f'<th>Uniqueness</th><th title="{TRUTH_COL_TIP}">Truth</th></tr></thead><tbody></tbody></table></section>')
     o.append(f'<section id="answer"><h2><span>{esc(L["title"])}</span></h2><table class="vocab grouped"><thead><tr><th>{esc(L["heads"][0])}</th><th>{esc(L["heads"][1])}</th></tr></thead><tbody>'
              + vocab_rows([group], True, names=False, anchor=False, question=False, heads=L['heads']) + '</tbody></table></section>')
+    if what == 'link':
+        needs = next(g for g in V.GROUPS if g[1] == 'What does a listed argument need in order to bear on the claim?')
+        o.append('<section id="needs"><h2><span>What does it need in order to bear on the belief?</span></h2><table class="vocab grouped"><tbody>'
+                 + vocab_rows([needs], False, names=False, anchor=False, question=False) + '</tbody></table></section>')
     o.append(about_foot(L['notes'], [(f'{GUIDE.PAGE}#{dict(link="linkage", imp="importance", uniq="uniqueness")[what]}-page', 'The longer account'),
                                      ('method.html#formula', 'What the number multiplies')], heading=f'About {name.lower()}'))
     # the forms the Add links are buttons of come first, because the script below puts the claim's key in them
@@ -8901,8 +8907,9 @@ words('.if',IF[as]);words('.way',against?'weaken':'strengthen');
 all('a.lx',function(a){link(a,row,row)});all('a.ly',function(a){link(a,pg,pg)});
 var note=document.getElementById('row');note.hidden=true;
 if(document.getElementById('more-ways'))document.getElementById('more-ways').hidden=false;
+var needs=document.getElementById('needs');if(needs&&(as==='work'||as==='prediction'))needs.hidden=true;
 if(as==='work'){all('.of',function(e){e.hidden=true});all('.of-work',function(e){e.hidden=false})}
-function fail(t){note.textContent=t;note.hidden=false;['figure','others','more-ways','answer'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=true})}
+function fail(t){note.textContent=t;note.hidden=false;['figure','others','more-ways','answer','needs'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=true})}
 function cell(tr,v,cls){var td=document.createElement('td');if(cls)td.className=cls;if(typeof v==='string')td.textContent=v;else td.appendChild(v);tr.appendChild(td);return td}
 function claim(k,t){var a=document.createElement('a');a.href='p/'+k+'.html';a.textContent=t;return a}
 function src(td,n){var d=document.createElement('div');d.className='src';if(typeof n==='string')d.textContent=n;else d.appendChild(n);td.appendChild(d)}

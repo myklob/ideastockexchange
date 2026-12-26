@@ -6047,6 +6047,13 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         self.assertIn('Other ways of saying: X', head('uniqueness.html'))
         for name in ('Upstream (More General)', 'Downstream (More Specific)'): self.assertIn(f'<span>{name}</span>', self._read('uniqueness.html'))
 
+    def test_a_linkage_nobody_has_questioned_can_be_given_a_helping_argument(self):
+        h = self._read('linkage.html'); part = h[h.find('<section id="needs">'):]; part = part[:part.find('</section>')]
+        self.assertIn('What does it need in order to bear on the belief?', part)
+        posts = [htmlmod.unescape(u) for u in re.findall(r'<a class="post"[^>]*href="([^"]+)"', part)]
+        self.assertEqual([re.findall(r'[?&]tag=([a-z.\-]+)', u) for u in posts], [['link.needs']])
+        for other in ('importance.html', 'uniqueness.html'): self.assertNotIn('id="needs"', self._read(other))
+
     def test_another_way_of_saying_a_claim_is_posted_on_that_claims_page(self):
         """The page for one listing is one file for every listing, so its Add links hold a stand-in for the claim's key and
         the page's script puts the key in. The script runs where it stands, so the form it fills has to come before it."""
