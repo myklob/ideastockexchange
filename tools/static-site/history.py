@@ -13,14 +13,15 @@ version of the tables each day was worked out from, with how many entries they h
                     them, so that is the version the day is worked out from
     the rule        is the one in force now, for every day. The rule changes, and a line that moved because the
                     counting changed would read as somebody arguing the page down. So each run first works out the
-                    last recorded day again, and where any Score differs every day is worked out again
+                    last recorded day again, and where any Score differs every day is worked out again. A change that
+                    shows only on an older day waits for Sunday, when every day is worked out again whatever the last says
     a line          is the Score at the two decimals a page shows, and it holds until the page's next line. A belief
                     gets its first line on the first day it is in the tables, a claim on the first day its Score is
                     not +0.00, and a page that is gone gets a line with no Score
     what moved it   a Score is a sum over the entries listed on the page, so a change splits exactly into the
-                    entries that were added, removed, or came to weigh more or less. The three that did most are
-                    named, each with every figure on its line that changed, and the rest are one sum, so the
-                    amounts add up to the change. A recorded result is one part of its own: what it did to
+                    entries that were added, removed, or came to weigh more or less. Up to four are named, each
+                    with every figure on its line that changed; where more than four did it, three are named and the
+                    rest are one sum, so the amounts add up to the change. A recorded result is one part of its own: what it did to
                     everything filed on the page
 
     python3 history.py --waiting           is there anything to do, read from the repository alone (no tables loaded)
@@ -30,7 +31,7 @@ version of the tables each day was worked out from, with how many entries they h
 
 The record sits behind the same wall as marks.csv and wars.csv: Scores are read to write it, and no scorer reads it
 (test_history.py). It is not what a bet or a war is held to: those keep the number written down for them."""
-import argparse, collections, csv, datetime, io, math, os, subprocess, sys, tarfile, tempfile, urllib.parse
+import argparse, collections, csv, datetime, io, math, os, subprocess, sys, tarfile, tempfile, time, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -332,10 +333,14 @@ class Repo:
                                'from it. Fetch the whole history first (git fetch --unshallow --filter=blob:none).')
         def changed(*paths): return set(self.git('log', '--first-parent', '--format=%H', self.ref, '--', *paths).split())
         tables, book, filed, day, days = changed(*TABLES), changed(WORKBOOK), False, '', {}
-        for line in reversed(self.git('log', '--first-parent', '--format=%H %ct', self.ref).split('\n')):
+        now = after = time.time(); put = {}
+        for line in self.git('log', '--first-parent', '--format=%H %ct', self.ref).split('\n'):      # the last first
             commit, at = line.split()
+            # nothing was put there in the future: a version dated so came from a wrong clock, and counts from the one after it
+            put[commit] = after = int(at) if int(at) <= now else after
+        for commit in reversed(put):
             # a version dated before the one it follows was put there after it, so it counts from that one's day
-            day = max(day, datetime.datetime.fromtimestamp(int(at), datetime.timezone.utc).date().isoformat())
+            day = max(day, datetime.datetime.fromtimestamp(put[commit], datetime.timezone.utc).date().isoformat())
             filed = filed or commit in tables
             if commit in (tables if filed else book): days.setdefault(day, []).insert(0, commit)
         return [(d, commits) for d, commits in days.items() if d < before]
@@ -348,9 +353,9 @@ class Repo:
         return os.path.join(into, *(AT + 'content' if folder else WORKBOOK).split('/'))
 
     def code_changed(self):
-        """Whether any of the site's code has changed since the record was last written, so the rule may have."""
+        """Whether any of the site's code but its tests has changed since the record was last written, so the rule may have."""
         at = self.git('log', '-1', '--format=%H', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS)))
-        return not at or bool(self.git('diff', '--name-only', at, self.ref, '--', AT + '*.py'))
+        return not at or bool(self.git('diff', '--name-only', at, self.ref, '--', AT + '*.py', f':(exclude){AT}test_*.py'))
 
 
 class Unreadable(Exception):
@@ -428,9 +433,15 @@ def off_the_branch(held, versions):
     return any(commit not in has.get(day, ()) for day, commit, _ in held)
 
 
+def every_day_again(today):
+    """Whether tonight's run works every day out again whatever the last day says, as it does on a Sunday: a change in the
+    rule that moves no Score on the last day recorded can still move one on a day before it."""
+    return datetime.date.fromisoformat(today).weekday() == 6
+
+
 def update(content, repo, today, every=False):
     """Bring the two files up to date with every day before `today`. Returns what was done, as the days added and whether
-    the days already there were worked out again, or None when the files stay as they are.
+    what was already there was written out again, or None when the files stay as they are.
 
     A day none of whose versions can be read by the code in force now is said and left out: its changes fall on the next
     day that can be read. It is tried again whenever every day is."""
@@ -451,10 +462,11 @@ def update(content, repo, today, every=False):
         if commit != commits[0]: print(f'::warning::The last tables of {day} cannot be read by the code in force now, so that day is worked out from the ones before them ({commit})')
         lines += lines_of(day, a, b.pages, last); a = b.pages; days.append((day, commit, b.entries))
     if not days: raise RuntimeError('No day could be worked out, so the record is left as it is.')
-    before = [open_text(os.path.join(content, f)) for f in (FILE, DAYS)]
-    write(content, lines, days)
-    if before == [open_text(os.path.join(content, f)) for f in (FILE, DAYS)]: return None
-    return dict(days=[d[0] for d in days if d not in held], again=again and bool(held))
+    texts = lambda: [open_text(os.path.join(content, f)) or '' for f in (FILE, DAYS)]
+    before = texts(); write(content, lines, days); after = texts()
+    if before == after: return None
+    # a day added goes under the ones already there, so whatever else has changed was written out again
+    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)))
 
 
 def open_text(path):
@@ -467,19 +479,20 @@ def record(content=CONTENT, repo=None, today=None, run=None, root=None):
     import intake as IN
     root = root or IN.ROOT
     repo, today = repo or Repo(root), today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    done = update(content, repo, today)
+    every = every_day_again(today)
+    done = update(content, repo, today, every)
     if done is None: return None
     git = IN.Git(run or IN.subprocess_runner, root)
     git.identity()
-    said = ('Work out every day of the Score history again' if done['again'] else 'Add ' + ', '.join(done['days'][:3])
-            + (f' and {len(done["days"]) - 3} more days' if len(done['days']) > 3 else '') + ' to the Score history')
-    git.push_master([os.path.join(content, f) for f in (FILE, DAYS)], said, lambda: update(content, repo, today))
+    added = ', '.join(done['days'][:3]) + (f' and {len(done["days"]) - 3} more days' if len(done['days']) > 3 else '')
+    said = 'Write every day of the Score history out again' if done['again'] else f'Add {added} to the Score history'
+    git.push_master([os.path.join(content, f) for f in (FILE, DAYS)], said, lambda: update(content, repo, today, every))
     return done
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--waiting', action='store_true', help='print how many days are to be added, one more when the code has changed since, and stop')
+    ap.add_argument('--waiting', action='store_true', help='print how many days are to be added, one more when the code has changed since or it is Sunday, and stop')
     ap.add_argument('--record', action='store_true', help='bring the record up to date, commit and push')
     ap.add_argument('--write', action='store_true', help='bring the two files up to date and stop')
     ap.add_argument('--all', action='store_true', help='with --write: work every day out again')
@@ -495,9 +508,9 @@ def main(argv=None):
         days, versions = read_days(a.content), repo.versions(today)
         # a day left out is not tried every night, and one that gained a version after it was recorded is
         new = [v for v in versions if not days or v[0] >= days[-1][0] and (v[0], v[1][0]) != days[-1][:2]]
-        print(len(new) + off_the_branch(days, versions) + repo.code_changed())
+        print(len(new) + off_the_branch(days, versions) + (every_day_again(today) or repo.code_changed()))
         return 0
-    print('nothing to add' if done is None else ('worked out again; ' if done['again'] else '') + f'added {", ".join(done["days"]) or "no day"}')
+    print('nothing to add' if done is None else ('written out again; ' if done['again'] else '') + f'added {", ".join(done["days"]) or "no day"}')
     return 0
 
 

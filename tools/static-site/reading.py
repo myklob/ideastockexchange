@@ -391,8 +391,8 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
-            'table as pretextual or low validity, and kept; a side with none has no such line.',
+            'and the same suspicion applies to both sides. An interest whose Validity is argued down to 0.20 or lower is named '
+            'under its side&rsquo;s table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',
@@ -452,8 +452,8 @@ def sections(min_voters=3):
             'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
             'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
             'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
-            'changed is given with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. At most '
-            'three entries are named and the rest are one sum, so the amounts always add up to the change.',
+            'changed is given with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. Where '
+            'more than four entries moved it, three are named and the rest are one sum, so the amounts always add up to the change.',
             'When what happened to a prediction is recorded, the whole page is weighed again by the result '
             '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name, with how much of the question the '
             'result settles.',
@@ -476,6 +476,7 @@ def sections(min_voters=3):
             'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
             'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
+            'On a belief or claim page the last line opens a form for saying that the same claim is argued on another site.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
@@ -538,7 +539,8 @@ def sections(min_voters=3):
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
             '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
             'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
-            'also argued on, where the page there makes the same claim. Nothing on the other site is fetched or scored '
+            'also argued on, where the page there makes the same claim. A link at the end of Add to this page opens the form that says so. Nothing on '
+            'the other site is fetched or scored '
             '(<a href="builders.html#elsewhere">what the link is</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
@@ -766,10 +768,14 @@ WAR_PAGE = [
     f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
     'argued gives no head start: only what has changed since the war began counts.',
     '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
-    'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for, so a '
-    'reason to disagree with a reason to agree is against the belief. What was filed on the belief itself comes first, because its Score is the '
-    'sum of what is listed there, then what was filed a step beneath it and so on, the heaviest first at each step. The belief&rsquo;s own Score '
-    'History says what moved its Score, day by day.',
+    'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for: a '
+    'reason to disagree with a reason to agree is against the belief, and an entry on a page that reasons on both sides rest on, such as an '
+    'interest they all serve, is on both. What was filed on the belief itself comes first, because that is what its Score adds up, then '
+    'what was filed a step beneath it and so on, the heaviest first at each step.',
+    'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
+    'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
+    'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
+    'moved its Score, day by day.',
     'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
     'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',

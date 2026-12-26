@@ -46,8 +46,8 @@ barring-members-congress-president,interest,disagree,country-needs-capable-peopl
 barring-members-congress-president,interest,disagree,some-officeholders-want-keep,,,,,,drives-some-officeholders-want-barring-members,,,,,,,,,,
 barring-members-congress-president,shared_interest,,both-sides-want-officials,,,,,,,,,,,,,,,,"direction: Ban individual holdings, keep diversified funds legal, and let officials defer the tax on forced sales."
 barring-members-congress-president,compromise,,bar-individual-stocks-sector,,,,,,,,,,,,,,,,"premise: Both sides accept that the current $200 fee is not a penalty. | difficult: Every element is drafted, and the Senate has not scheduled a vote."
-barring-members-congress-president,motive,agree,advertised-reason-what-actually,,,,,,,,,,,,,,,,"advertised: Stop officials from trading on what they learn in office. | actual: For some sponsors, a popular vote that substitutes for harder ethics reform. Evidence: bills advance in election years and stall afterward."
-barring-members-congress-president,motive,disagree,advertised-reason-what-actually-2,,,,,,,,,,,,,,,,advertised: Protect ordinary property rights. | actual: Protecting a specific income stream. Evidence: the loudest objections came from members with the largest active portfolios.
+barring-members-congress-president,motive,agree,advertised-reason-what-actually,,,,,,,,,,,,,,,,"advertised: Stop officials from trading on what they learn in office. | actual: For some sponsors, a popular vote that substitutes for harder ethics reform."
+barring-members-congress-president,motive,disagree,advertised-reason-what-actually-2,,,,,,,,,,,,,,,,advertised: Protect ordinary property rights. | actual: Protecting a specific income stream.
 barring-members-congress-president,obstacle,agree,people-who-bound-people,,,,,,,,,,,,,,,,
 barring-members-congress-president,obstacle,disagree,opponents-cannot-point-benefit,,,,,,,,,,,,,,,,
 barring-members-congress-president,media,agree,ziobrowski-cheng-boyd-ziobrowski,,,medi-ziobrowski-cheng-boyd-barring-members,imp-ziobrowski-cheng-boyd-barring-members,,,,,,,,,,,,url: https://ideas.repec.org/a/cup/jfinqa/v39y2004i04p661-676_00.html | checked: 2026-11-08
@@ -59,7 +59,7 @@ barring-members-congress-president,law,disagree,criminal-conflict-interest-statu
 barring-members-congress-president,upstream,agree,public-office-usable-private,,,,,,,,,,,,,,,,
 barring-members-congress-president,upstream,disagree,citizens-keep-ordinary-rights,,,,,,,,,,,,,,,,
 barring-members-congress-president,downstream,agree,senior-executive-branch-officials,,,,,,,,,,,,,,,,
-barring-members-congress-president,downstream,disagree,congressional-staff-access-nonpublic,,,,,,,,,,,,,,,,
+barring-members-congress-president,downstream,agree,congressional-staff-access-nonpublic,,,,,,,,,,,,,,,,
 barring-members-congress-president,similar,extreme,members-congress-barred-owning,,,,,,,equiv-barring-members-congress-members-congress,,,,,,,,,
 barring-members-congress-president,similar,moderate,members-congress-required-place,,,,,,,equiv-barring-members-congress-members-congress-2,,,,,,,,,
 barring-members-congress-president,person,agree,senators-jeff-merkley-josh,,,,,,,,,,,,,,,,url: https://www.merkley.senate.gov/bipartisan-senate-group-pushes-ban-on-lawmaker-stock-trading | checked: 2026-11-08
@@ -70,7 +70,7 @@ barring-members-congress-president,value,,,,,,,,,,,,,,,,,,value: Property rights
 barring-members-congress-president,value,,,,,,,,,,,,,,,,,,"value: Open service to people of ordinary means | srank: 2 | orank: 3 | why: Both sides claim it: supporters say conflicts favor the wealthy, opponents say divestiture costs do."
 barring-members-congress-president,definition,,,,,,,,,,,,,,,,,,"term: Individual stock | definition: A holding in a single company, as opposed to a diversified fund holding many. Every serious proposal permits diversified funds and Treasuries."
 barring-members-congress-president,definition,,,,,,,,,,,,,,,,,,term: Conflict of interest | definition: A financial stake in the outcome of a decision the official participates in. It exists on ownership and does not require proof that the decision was changed.
-barring-members-congress-president,definition,,,,,,,,,,,,,,,,,,term: Use of public office for private gain | definition: Defined on the principle page this one sits under and used here without restatement.
+barring-members-congress-president,definition,,,,,,,,,,,,,,,,,,"term: Use of public office for private gain | definition: Any exercise of the powers, information or access an office gives that brings the official, the official's family or a business they hold an interest in a benefit they would not have had without the office."
 barring-members-congress-president,dispute,,,Empirical,,,,,,,,,,,,,,,"what: Whether holdings actually change votes, and whether any trading advantage survived the STOCK Act. | move: A matched study of holdings against roll-call votes, which does not yet exist."
 barring-members-congress-president,dispute,,,Definitional,,,,,,,,,,,,,,,"what: Whether ""conflict of interest"" means a proven influence or an unresolvable appearance. | move: Score the two readings separately; they have different evidence."
 barring-members-congress-president,dispute,,,Values,,,,,,,,,,,,,,,"what: Whether the property rights of officeholders outrank public confidence in the institution. | move: A values ranking, not more data."
@@ -22135,3 +22135,6 @@ united-states-put-price,upstream,agree,human-activity-clearly-main,,,argu-human-
 america-invest-energy-research,upstream,agree,human-activity-clearly-main,,,argu-human-activity-clearly-america-invest,,,,,,,,,,,,,
 governments-put-protecting-environment,upstream,agree,human-activity-clearly-main,,,argu-human-activity-clearly-governments-put,,,,,,,,,,,,,
 most-people-probably-need,upstream,disagree,human-activity-clearly-main,,,argu-human-activity-clearly-most-people,,,,,,,,,,,,,
+advertised-reason-what-actually,argument,agree,,Bills to ban congressional stock trading advance in election years and stall afterward.,,,,,,,,,,,,,,,
+advertised-reason-what-actually-2,argument,agree,,The loudest objections to a ban on congressional stock trading came from members of Congress with the largest active portfolios.,,,,,,,,,,,,,,,
+trades-placed-before-legislative,argument,disagree,,"The 2014 to 2021 study of trades placed before legislative events covers trades by senators only, not by members of the House of Representatives.",,,,,,,,,,,,,,,url: https://doi.org/10.1007/s10551-025-06108-4 | checked: 2026-12-26

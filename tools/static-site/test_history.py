@@ -262,6 +262,15 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         subprocess.run(['git', '-C', self.r.root, 'commit', '-q', '-m', 'written on the 1st'], check=True, env=env)
         self.assertEqual([day for day, _ in self.r.repo().versions('2026-10-01')], ['2026-09-03'])
 
+    def test_a_version_dated_in_the_future_counts_from_the_one_after_it(self):
+        """A machine with a wrong clock put it there. Counted from its own date it would hold back every version after it until that
+        day came, and a bet or a war would settle for good on the tables from before it."""
+        first = self.r.commit('2026-09-01 08:00', [FOR]); wrong = self.r.commit('2099-06-01 08:00', [FOR, AGAINST])
+        self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first])], 'nothing has followed it, so it counts from today')
+        right = self.r.commit('2026-09-10 08:00', [FOR, AGAINST, FOUND], e1='rct')
+        self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first]), ('2026-09-10', [right, wrong])])
+        self.assertEqual(H.at_end_of(self.r.repo(), '2026-09-30')['b'].score, H.measure(self.r.content).pages['b'].score)
+
     def test_a_day_on_which_only_entries_changed_is_a_day(self):
         self.r.commit('2026-09-01 08:00', [FOR, BENEATH]); pages = H.open_text(os.path.join(self.r.content, 'pages.csv'))
         self.r.commit('2026-09-02 08:00', [FOR, BENEATH, ('b', 'argument', 'agree', 'x1')])
@@ -430,7 +439,7 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         path = os.path.join(self.out, H.FILE); text = H.open_text(path)
         with open(path, 'w', encoding='utf-8') as fh: fh.write(text.replace('2026-09-01,b,0.25', '2026-09-01,b,0.75'))
         self.assertNotEqual(H.open_text(path), text); self.assertEqual(run('--write', '--ref', 'side'), 'nothing to add')
-        self.assertEqual(run('--write', '--all', '--ref', 'side'), 'worked out again; added no day'); self.assertEqual(H.open_text(path), text)
+        self.assertEqual(run('--write', '--all', '--ref', 'side'), 'written out again; added no day'); self.assertEqual(H.open_text(path), text)
 
     def test_a_day_the_code_cannot_read_is_said_and_left_out(self):
         self.r.commit('2026-09-01 08:00', [FOR]); self.r.broken('2026-09-02 08:00')
@@ -460,10 +469,13 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
             return int(out.getvalue())
         self.assertGreater(waiting('2026-10-03'), 0)
         self.update('2026-10-03', self.r.content); self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'record', at='2026-10-03 06:00 +0000')
-        self.assertEqual(waiting('2026-10-04'), 0, 'a night with nothing new installs and loads the tables')
-        # the site's code changed, so the rule may have: one day is worked out to see
-        with open(os.path.join(self.r.root, 'tools', 'static-site', 'tally.py'), 'w', encoding='utf-8') as fh: fh.write('WEIGHT = 2\n')
-        self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'rule', at='2026-10-03 07:00 +0000')
+        self.assertEqual(waiting('2026-10-05'), 0, 'a night with nothing new installs and loads the tables')
+        self.assertEqual(waiting('2026-10-04'), 1, 'a Sunday works every day out again')
+        # the site's code changed, so the rule may have: one day is worked out to see. A test is no rule
+        for name, found in (('test_tally.py', 0), ('tally.py', 1)):
+            with open(os.path.join(self.r.root, 'tools', 'static-site', name), 'w', encoding='utf-8') as fh: fh.write('WEIGHT = 2\n')
+            self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'rule', at='2026-10-03 07:00 +0000')
+            self.assertEqual(waiting('2026-10-05'), found, name)
         self.assertEqual(waiting('2026-10-04'), 1)
         with open(os.path.join(HERE, 'history.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertNotRegex(src, r'(?m)^(?:import|from)\s+(?:render_site|intake|openpyxl|ise_tables)\b', 'history.py loads the tables before it knows anything is waiting')
@@ -480,6 +492,20 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         self.assertIsNone(H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root))
         self.assertEqual(len(log), again, 'with nothing to add the job still ran a command')
 
+    def test_a_sunday_finds_what_the_last_day_does_not_show(self):
+        """A change in the rule that moves no Score on the last day recorded can still move one on a day before it."""
+        a_season(self.r); log = []; path = os.path.join(self.r.content, H.FILE)
+        def record(today): return H.record(self.r.content, self.r.repo(), today, run=lambda args, cwd=None: (log.append(list(args)), (0, ''))[1], root=self.r.root)
+        def save_as(text):
+            with open(path, 'w', encoding='utf-8', newline='') as fh: fh.write(text)
+        record('2026-10-03'); text = H.open_text(path); wrong = text.replace('2026-09-01,b,0.00', '2026-09-01,b,0.07'); self.assertNotEqual(wrong, text)
+        save_as(wrong); self.assertIsNone(record('2026-10-05')); self.assertEqual(H.open_text(path), wrong)
+        self.assertEqual(record('2026-10-04'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        self.assertIsNone(record('2026-10-04'), 'a Sunday that finds nothing wrong writes nothing')
+        # and a file a program saved its own way is put back on any night
+        save_as(text.replace('\n', '\r\n')); self.assertEqual(record('2026-10-05'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        self.assertEqual([a[3] for a in log if a[:2] == ['git', 'commit']][1:], ['Write every day of the Score history out again'] * 2)
+
     def test_a_push_that_loses_its_race_is_worked_out_again_on_top_of_what_got_there_first(self):
         a_season(self.r); log = []
         def run(args, cwd=None):
@@ -492,6 +518,20 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root)
         self.assertEqual((log.count('git push origin'), log.count('git commit -m')), (2, 2))
         self.assertEqual(len(H.read_days(self.r.content)), 6, 'what was pushed the second time holds no record')
+
+    def test_a_sundays_round_that_loses_its_race_is_still_a_sundays(self):
+        a_season(self.r); self.update('2026-10-03', self.r.content); path = os.path.join(self.r.content, H.FILE); log = []
+        text = H.open_text(path); wrong = text.replace('2026-09-01,b,0.00', '2026-09-01,b,0.07'); self.assertNotEqual(wrong, text)
+        def hold_the_wrong_line():
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(wrong)
+        def run(args, cwd=None):
+            log.append(' '.join(args[:3]))
+            if args[:2] == ['git', 'push']: return (1 if log.count('git push origin') == 1 else 0), ''
+            if args[:3] == ['git', 'pull', '--rebase']: return 1, 'conflict'
+            if args[:3] == ['git', 'reset', '--hard']: hold_the_wrong_line()
+            return 0, ''
+        hold_the_wrong_line(); H.record(self.r.content, self.r.repo(), '2026-10-04', run=run, root=self.r.root)
+        self.assertIn('git reset --hard', log); self.assertEqual(H.open_text(path), text)
 
 
 class TestALineSaysWhatDidMost(unittest.TestCase):
@@ -692,6 +732,13 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
             self.assertEqual((g['first_day'], g['last_day'], g['beliefs'][0]['scores']), (None, None, []))
         finally:
             for d in (bare, out): shutil.rmtree(d, ignore_errors=True)
+
+    def test_the_dot_stands_on_the_end_of_the_line(self):
+        """The rule that a size holds its border, right for everything else on the site, once put the dot two pixels off."""
+        rule = re.search(r'\.hp i\{([^}]*)\}', RS.CSS).group(1)
+        def px(what): return int(re.search(rf'(?:^|;){what}:(-?\d+)px', rule).group(1))
+        self.assertIn('box-sizing:content-box', rule, 'the ring is not outside the dot, so the dot is smaller than its place allows for')
+        self.assertEqual(-2 * px('margin'), px('width') + 2 * px('border')); self.assertEqual(px('width'), px('height'))
 
 
 class TestTheDrawingAnswersAPointer(unittest.TestCase):

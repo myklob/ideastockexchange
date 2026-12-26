@@ -84,7 +84,7 @@ GOALS = [
               'performance scores of different beliefs in an argument analysis system.',
          standing=PART,
          built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
-               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, every war, and every Score a belief has had '
+               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
                'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
@@ -125,7 +125,8 @@ GOALS = [
                'the way PageRank does and says how much of the site rests on each claim.',
          where=[('all.html', 'Scores'), ('relied.html', 'Most relied on'),
                 ('method.html#tally', 'Counting every reason until it is argued down'),
-                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim')],
+                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim'),
+                ('compare.html', 'Where counting every reason and the truth score disagree')],
          reads=[('p/{key}.json', 'A page&rsquo;s Score and truth score, and each reason listed on it with the figures on its line, by the '
                                  'reason&rsquo;s own address.'),
                 ('data/ise.json', 'Every page and every entry, with no score stored, for a program that runs its own rule.'),
@@ -178,8 +179,9 @@ GOALS = [
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
-                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.')],
-         code=['tools/static-site/tally.py', 'tools/static-site/aif.py'],
+                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
+                ('argdown/{key}.argdown', 'The same map as plain text, for Argdown&rsquo;s tools.')],
+         code=['tools/static-site/tally.py', 'tools/static-site/aif.py', 'tools/static-site/argdown.py'],
          argued=[],
          uses=['rank']),
 ]
@@ -191,7 +193,6 @@ LEFT = [
     ('Bring an Ameliorate topic in', 'costs'),
     ('Compare the claims in Debate', 'grouping'),
     ('Show on each prediction what', 'conflict'),
-    ("Run Reason Tracker's published scoring", 'rank'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
     ('Argue which conclusions each belief', 'linkage'),

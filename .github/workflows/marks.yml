@@ -10,7 +10,9 @@ name: Record Scores
 # a set day, and a war with an end day stops there, in content/marks.csv, written once and never rewritten.
 #
 # On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
-# with the standard library and loads no tables.
+# with the standard library and loads no tables. Two kinds of night go on all the same: one after the site's code has
+# changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; and a
+# Sunday, when every day is worked out again, for a change in the rule that the last day does not show.
 on:
   schedule:
     - cron: '17 0 * * *'
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
-    # one more day takes a minute. When the rule for a Score changes, every day is worked out again, a few seconds each.
+    # one more day takes a minute. When the rule for a Score changes, and on Sundays, every day is, a few seconds each.
     timeout-minutes: 90
     steps:
       # every version, and only the files a step asks for: a past day's tables are fetched when they are read. Always the

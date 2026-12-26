@@ -889,18 +889,19 @@ measured on the day: the repository holds every version of the tables, so a day 
 default branch held before it ended that can be read, and a night the job misses is filled in by the next. A version that cannot be
 fetched stops the run; it is never taken for one that cannot be read, or a failed download would drop a day for good. **Every day is counted by the rule in
 force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
-worked out again (20 seconds for the first 20 versions). So a line is always something filed and never a change in how Scores are counted, a
+worked out again (under a minute for the first 20), as it is every Sunday, for a change in the rule that the last day does not show. So a line is always something filed and never a change in how Scores are counted, a
 session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
 the guide says. A Score is a sum, so a change splits exactly into the entries that were filed, taken off, or came to weigh more or
 less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
 kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
-refuses (`test_history.py`). At most three entries are named, the ones that moved the Score the way it went first, and the rest are
-one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
+refuses (`test_history.py`). The ones that moved the Score the way it went are named first; where more than four entries moved it,
+three are named and the rest are one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
 its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
-start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. Scores that moved most (`moved.html`,
-with a home page card) ranks the beliefs by how far their Score went over the 30 days to the last day recorded, the furthest first
-whichever way it went. Both Scores on a line come from the record and are headed by their days, never the Score of the build: until
-the nightly job has worked the past out again, a changed rule would show there as every belief moving. No scorer reads any of it.
+start there always compares two Scores counted by one rule, though a change in the rule can change how far apart they are; `p/<key>.json`
+carries each page's own. Scores that moved most (`moved.html`, with a home page card) ranks the beliefs by how far their Score went
+over the 30 days to the last day recorded, the furthest first whichever way it went. Both Scores on a line come from the record and
+are headed by their days, never the Score of the build: until the nightly job has worked the past out again, a changed rule would
+show there as every belief moving. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
@@ -948,8 +949,10 @@ is the first one. Each war has a page (`w/<number>.html`, `render_war`: one temp
 strengths and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
 and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
 both directions. What was added (`added_since`) is every entry a Score reads that was filed on the page or beneath it while the
-war ran, on the side of the war it was filed for, which a test holds to the way taking the entry off moves the Score; it rests
-on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+war ran, on the side of the war it was filed for, and on both where reasons on each side rest on the page it was filed on. The
+pages looked under are the scorer's own (`rests_on`, which a test holds to `Model._reads` on every belief), and the sides are held to
+the way taking an entry off moves the Score, which is the same thing until a result is recorded or a reason counts below 0: both cases
+are said in the guide. It rests on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
 field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
@@ -1195,7 +1198,27 @@ score goes in it**, because a score there is one reader's typed opinion. A made-
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
 
-The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
+**`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
+(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
+first one that stands in front of a `[key]` (the `Page:` line), so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
+`render_site.py` feeds both). Argdown has a mark for an attack on a step of reasoning (`_`) and none for support of one, so a
+listing whose linkage page has reasons is written as an argument named by that page, with the listed reason and the reasons for
+the link under it as support and the objections as undercuts. Every sentence on the site was put through Argdown's own parser,
+versions 1.7.5 and 2.0.3, on 2026-12-25 and came back word for word, and every relation matched the tables; that parser is not in
+the repository, so after changing `argdown.words` run the site's sentences through `@argdown/core` again. It reads `.name.` and
+`:name:` as one piece and draws some names as symbols (`N.A.S.A.` holds `.A.`), which is what `CODES` is for. No score is in it and
+no scorer imports it (`test_argdown.py`).
+
+**Reason Tracker's published rule is run over the same tables and shown on `compare.html`** (`reason_tracker.py`,
+`Corpus.tracker`; December 2026, on the owner's direction to publish a rule beside the current one before choosing). It averages
+the reasons where a Score adds them up, from -1 to +1, and a claim with nothing filed scores 1. It was written from the
+description on that site and no code was copied, because no license is stated. It is the form that site calls simplified, in
+which a reason argued below 0 counts for the other side; its full rule holds most claims at 0 instead, and every page that shows
+the column says so. Over 325 beliefs it came out on the same side as the Score on 175 and on the opposite side on 26, one or both
+reading zero on the rest; `method.html#reason-tracker` recounts that on every build. It is a readout: no
+number of a page's own reads it, no scorer imports it (`test_reason_tracker.py`), and it is not a sixth engine.
+
+The session that made the builders page corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
@@ -1211,8 +1234,14 @@ claim by (nothing is fetched, so its wording there is not known), and the link b
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
 answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
-Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
-task list.
+`kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
+with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
+page (`elsewhere_link`, `elsewhere.yml`, `intake.process_elsewhere`): one row with `how` = `same`, through a pull request, so
+somebody reads the claim there first. Merge one only when somebody who agrees with one sentence would have to agree with the
+other. The form lists the sites in `SITES` by name and a test holds the two to each other. A row that says a page's words came
+`from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
+whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
+that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read
@@ -1310,7 +1339,7 @@ is kept there and not in a column, because a new column rewrites every line and 
   Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. In `edges.csv` keep
   every entry of `master`'s where it stands and put the branch's own after them: a bet on a Score and a war of ideas read an
   entry's place as when it arrived, three merges of December 2026 moved up to 12,734 of them, and `check.yml` now refuses a pull
-  request that moves one (`integrity.py content before.csv`). Later pushes to
+  request that moves or loses one (`integrity.py content before.csv`). Later pushes to
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.

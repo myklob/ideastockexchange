@@ -18,6 +18,7 @@ import integrity as IG
 import fallacy as FALLACY
 import standalone as SA
 import views as VW
+from reason_tracker import RULE as TRACKER_RULE
 import market as MARKET
 import history as HISTORY
 import predictions as PRED
@@ -192,6 +193,17 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'It feeds no truth score: what a page passes up to the truth score of '
              'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
+    n, alike, apart = c.tracker_agrees()
+    if n:
+        o.append('<p class="blurb" id="reason-tracker"><b>Another site&rsquo;s rule, run over the same entries.</b> '
+                 f'<a href="{TRACKER_RULE}">Reason Tracker</a> averages the reasons where a Score adds them up, so six unquestioned reasons with '
+                 'none against come to what one does there, and a claim with nothing filed on it scores 1. What is run here is the simplified form '
+                 'that site publishes, in which a reason argued below 0 counts for the other side; in its full rule such a reason counts for '
+                 'nothing, unless it is marked as one that can flip. '
+                 f'Over the {n} beliefs with anything listed it comes out on the same side as the Score on {alike} and on the opposite side on '
+                 f'{apart}; on the rest, one or both read zero. Its number for each belief is beside the truth score and the share for, in '
+                 '<a href="compare.html">Where counting every reason and the truth score disagree</a>. '
+                 'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
     fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)
@@ -470,7 +482,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. The '
              'only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it; each counts '
              'from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
-             'other side can answer it. The war&rsquo;s page lists what each side has added since it began, and who added it. <b>Limits.</b> An account can start '
+             'other side can answer it. Where a result has been recorded, the part of the question it settles counts everything filed, on either side, for '
+             'the side it came out on (<a href="#outcome">how</a>), so once more than half is settled a reason filed for the other side lowers that '
+             'side&rsquo;s strength. The war&rsquo;s page lists what has been added for each side since it began, and who added it. <b>Limits.</b> An account can start '
              f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. A '
              'change to the rule a Score is counted by moves a war&rsquo;s numbers as it moves the Score. <b>For a game.</b> Every war is a '
              'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
