@@ -415,11 +415,20 @@ atomic claims, Rule 3 (the owner, December 2026, of a Die Hard reason that also 
 and kids inclusion doesn't seem to support the argument"): `batches.py` cuts the reasons not yet judged, `atomic.js` is the
 Workflow script (one editor a batch, then a second reader told to break each rewrite), and `apply.py` files the decisions.
 The reason keeps its page and key and takes the core claim as its words; a "because" half becomes a reason on the reason's
-own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing), a second claim a new
-reason beside it, and a poll or figure a finding on its own page. Nothing argued is deleted, new rows are appended because
-`factcheck/judged.json` names rows by position, and a rewrite that fails `standalone.py` or carries a number the reason did
-not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
-hands out only what is left (1,827 reasons on 358 pages when the first run stopped). A reason one reader kept as it was, which no second reader saw,
+own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing, and shown as hover text on
+the row's Linkage figure), a second claim a new
+reason beside it, and a poll or figure a finding on its own page. **The core is the half that shows which side the reason
+is on**: a reader given every new sentence without its side could not place 73 of 1,613, nearly all of them a fact kept as
+the core ("Every gasoline car sold today will be on the road for many years.") with its point moved to the linkage page.
+Nothing argued is deleted, and a rewrite that fails `standalone.py` or carries a number the reason did
+not have is held and listed. **One claim, one page:** where the core comes out word for word what a finding on the reason's
+own page says, `apply.py` gives the reason that finding's source and strength and folds the finding's page into it
+(`content/moved.csv` holds the old address, which forwards); where a part says what a page already says, that page is
+listed. A folded row's place is filled by the last row, because `atomic/judged.json` names a words-only reason by its place.
+Run new sentences past the pages already there (`similarity`) before filing: the word-for-word check misses a rewording.
+`atomic/judged.json` records every reason judged with the words it was judged in, and every part split off (`part`), so a rerun
+hands out only what is new. Every reason has been judged (December 2026). Of the reasons the first reader of all kept, about 200 looked
+compound and were read again; a reason one reader kept as it was, which no second reader saw,
 is marked `second_reader: false`, and `batches.py --all` hands every reason out again. A correction a fact-check filed is never handed out: its words were checked as they stand.
 Nor is a reason whose page says what it rests on (an `etype`): a fact-check gives a reason that states only facts its source's
 strength for the sentence as it reads, and reworded, two of them had left a dictionary's and a court's strength on the inference

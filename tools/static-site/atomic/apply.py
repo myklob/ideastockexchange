@@ -126,7 +126,7 @@ class Filer:
         self.by_text = {}
         for p in tables.pages:
             if p.get('kind') in ('claim', 'belief') and p.get('text'): self.by_text.setdefault(norm(p['text']), p['key'])
-        self.count = dict(kept=0, rewritten=0, because=0, siblings=0, findings=0, bridges=0, folded=0, held=0, already=0)
+        self.count = dict(kept=0, rewritten=0, because=0, siblings=0, findings=0, bridges=0, folded=0, opened=0, held=0, already=0)
         self.held, self.dropped, self.moved, self.free = [], [], {}, []
 
     def part(self, page, rid, text, second):
@@ -150,7 +150,7 @@ class Filer:
         if section == 'argument': self.part(page, key, text, second)
         return key
 
-    def bridge(self, e, sentence):
+    def bridge(self, e, sentence, second=False):
         t = self.t
         lk = e.get('link')
         if not lk:
@@ -161,6 +161,15 @@ class Filer:
             t.by_key[lk]['bridge'] = sentence
         elif not any(x.get('page') == lk and norm(x.get('text')) == norm(sentence) for x in t.edges):
             t.add([], [{'page': lk, 'section': 'argument', 'side': 'agree', 'text': sentence}])
+            self.part(lk, f'row:{len(t.edges) - 1}', sentence, second)
+
+    def open(self, e, page):
+        """A reason that was words only gets a page of its own, so that what supports it has somewhere to be filed."""
+        t = self.t; f = {'page': page, 'section': 'argument', 'side': e.get('side', ''), 'text': e.pop('text'), 'source': ''}
+        k = t.new_key(f['text'])
+        t.add([K.new_page(f, t, k)], [])
+        e['claim'] = k; self.count['opened'] += 1
+        return k
 
     def spare(self, f, k):
         """Where in edges.csv page f is listed, when it can be folded into reason k: a finding for k, listed nowhere
@@ -209,7 +218,8 @@ class Filer:
     def file(self, group, row, d, second):
         t, page, rid = self.t, group['parent'], row['id']
         key = B.ledger_key(page, rid)
-        if key in self.ledger and self.ledger[key].get('was') == row['text']:
+        old = self.ledger.get(key) or {}
+        if old.get('was') == row['text'] and (old.get('second_reader') or not second):
             self.count['already'] += 1; return
         e = t.edges[row['edge']] if row['edge'] < len(t.edges) else {}
         k = e.get('claim') or ''
@@ -221,8 +231,8 @@ class Filer:
             self.ledger[key] = {'verdict': 'keep', 'was': row['text'], 'second_reader': second}
             self.count['kept'] += 1; return
         wrong = faults(d, row['text'], group.get('parent_text', ''), self.by_text)
-        if not k and (d['because'] or d['bridge'] or d['findings']):
-            wrong.append('it is words only, with no page to hold a because, a bridge or a finding')
+        if d['bridge'] and (t.by_key.get(page) or {}).get('kind') in B.QUESTION:
+            wrong.append('it is listed on a page that argues a number, whose reasons have no linkage page')
         if k and t.by_key[k].get('kind') != 'claim': wrong.append('its page is not a claim page')
         if B.correction(e):
             wrong.append('it is a correction a fact-check filed, in words that were checked against its source')
@@ -230,11 +240,14 @@ class Filer:
             wrong.append('its page says what it rests on, a strength given to the sentence as it reads')
         if page not in t.by_key and (d['bridge'] or d['siblings']):
             wrong.append('it is listed on a topic page, which takes no linkage page and no reason of its own')
-        twin = self.by_text.get(norm(d['core'])) if k else None
-        at = self.spare(twin, k) if twin and twin != k else None
+        needs = not k and (d['because'] or d['bridge'] or d['findings'])
+        twin = self.by_text.get(norm(d['core'])) if k or needs else None
+        at = self.spare(twin, k) if k and twin and twin != k else None
         if twin and twin != k and at is None: wrong.append(f'another page already says exactly that ({twin})')
         if wrong: return self.hold(page, rid, '; '.join(wrong))
         src = {n: v for n, v in IT.parse_extra(e.get('extra')).items() if n in SOURCE}
+        if needs:
+            k = self.open(e, page); self.ledger.pop(key, None); key = B.ledger_key(page, k)
         if k:
             if self.by_text.get(norm(row['text'])) == k: del self.by_text[norm(row['text'])]
             t.by_key[k]['text'] = d['core']
@@ -244,7 +257,7 @@ class Filer:
             for s in d['because']: self.count['because'] += bool(self.add(k, 'argument', 'agree', s, src, second))
             for s in d['findings']: self.count['findings'] += bool(self.add(k, 'evidence', 'agree', s, src))
             for s in d['siblings']: self.count['siblings'] += bool(self.add(page, 'argument', e.get('side') or 'agree', s, src, second))
-            if d['bridge']: self.bridge(e, d['bridge']); self.count['bridges'] += 1
+            if d['bridge']: self.bridge(e, d['bridge'], second); self.count['bridges'] += 1
         else:
             alone, e['text'] = '', d['core']
             for s in d['siblings']:

@@ -150,7 +150,7 @@ class TestSplittingAReason(unittest.TestCase):
             decision('r1', core='They like shaded streets.'),                                              # names nothing
             decision('r2', core='Trees cool the streets beneath them by 4 degrees.'),                      # a number from nowhere
             decision('r3', core='Street trees raise nearby home prices.', because=['Street trees raise nearby home prices.']),
-            decision('row:4', core='Tree roots lift pavements.', because=['Roots grow toward water.']),    # no page to hold it
+            decision('row:4', core='Tree roots lift 7 pavements.', because=['Roots grow toward water.']),  # and again, on a reason with no page
         ]
         ledger = {}
         f, t = self.file(bad, ledger)
@@ -261,6 +261,24 @@ class TestSplittingAReason(unittest.TestCase):
         self.assertTrue(new)
         self.assertEqual({B.ledger_key(e['page'], e['claim']) for e in new} - set(ledger), set())
         self.assertEqual([r['text'] for g in B.groups(t, ledger=ledger) for r in g['rows'] if r['id'] in {e['claim'] for e in new}], [])
+
+    def test_a_reason_that_was_words_only_gets_a_page_when_something_supports_it(self):
+        """Filed beside the reason, a half that only backs it up would count the same point twice in a sum of reasons."""
+        ledger = {}
+        f, t = self.file([decision('row:4', core='Tree roots lift pavements.', because=['Tree roots grow toward water.'])], ledger)
+        self.assertEqual((f.count['held'], f.count['opened'], f.count['siblings']), (0, 1, 0), f.held)
+        k = t.edges[4]['claim']
+        self.assertEqual((t.by_key[k]['text'], t.edges[4].get('text') or '', t.edges[4]['page']), ('Tree roots lift pavements.', '', 'a'))
+        under = [e for e in t.edges if e['page'] == k]
+        self.assertEqual([(e['section'], e['side'], t.by_key[e['claim']]['text']) for e in under], [('argument', 'agree', 'Tree roots grow toward water.')])
+        self.assertEqual({n: d['verdict'] for n, d in ledger.items()}, {f'a|{k}': 'rewrite', f'{k}|{under[0]["claim"]}': 'part'})
+
+    def test_a_second_reader_may_split_what_a_first_reader_kept(self):
+        for second, verdict in ((False, 'rewrite'), (True, 'keep')):
+            row = [r for g in self.batch['pages'] for r in g['rows'] if r['id'] == 'r1'][0]
+            ledger = {'a|r1': {'verdict': 'keep', 'was': row['text'], 'second_reader': second}}
+            f, t = self.file([copy.deepcopy(GOOD[0])], ledger)
+            self.assertEqual(ledger['a|r1']['verdict'], verdict)
 
     def test_a_part_the_site_already_has_a_page_for_lists_that_page(self):
         """A second page is not written, and the words are not held for a number this reason did not have."""
