@@ -1062,6 +1062,14 @@ uniqueness) or a labelled constant when no such page exists yet.
   linkage as a ratio of counts). All three share the zoning argument tree as
   their example set; they must produce identical numbers on it.
 
+### The front page (`front.py`)
+
+The pages are published in the folder `beliefs/`, and `front.py` writes what stands above it in the publish: the site's
+own home page again, so the bare address opens the site, and `404.html`. A page written by hand used to stand at the
+bare address, with invented scores and counts long out of date; it is in `_archive/front-page/`. Never put a second front
+page there: nothing would keep it true. `front.py` reads the site's address from the build (`api/v1/index.json`), so it
+follows the address wherever the site is served.
+
 ### Similar efforts and inspirations (`similar.csv`, `similar.html`)
 
 The owner, December 2026: "a public page of all the similar efforts and inspirations including the book David's Sling",

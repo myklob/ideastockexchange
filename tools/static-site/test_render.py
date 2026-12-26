@@ -327,56 +327,25 @@ class TestTheRenderedSite(unittest.TestCase):
             for rel in (r['page'], r['json']):
                 self.assertTrue(os.path.exists(os.path.join(self.dir, rel)), f'{rel} is listed and missing')
 
-    def test_the_repository_front_page_links_at_things_that_exist(self):
-        """The root index.html is the site's front door and is not generated, so nothing else notices when a
-        link into the generated part goes stale."""
-        root = os.path.dirname(os.path.dirname(HERE))
-        front = os.path.join(root, 'index.html')
-        if not os.path.exists(front): self.skipTest('no front page in this checkout')
-        with open(front) as fh: h = fh.read()
-        targets = sorted(set(re.findall(r'href="(beliefs/[^"#]*)"', h)))
-        self.assertTrue(targets, 'the front page links at nothing in the generated site')
-        for t in targets:
-            rel = t[len('beliefs/'):] or 'index.html'
-            if rel.endswith('/'): rel += 'index.html'
-            self.assertTrue(os.path.exists(os.path.join(self.dir, rel)),
-                            f'the front page links at beliefs/{rel}, which the build does not produce')
-
-    def test_the_front_page_states_the_rule_the_engine_runs(self):
-        """The front page is hand-written and is the first thing anyone reads, so a formula that has rotted
-        there is the most expensive rotted sentence on the site. It carried two: the correct signed rule in
-        one section and `contribution = Truth x Relevance x Importance` in another, three sections down under
-        the heading "The ReasonRank formula". The second was the rule before the signed one replaced it, and
-        it omits the two factors that stop a score being padded."""
-        root = os.path.dirname(os.path.dirname(HERE))
-        front = os.path.join(root, 'index.html')
-        if not os.path.exists(front): self.skipTest('no front page in this checkout')
-        with open(front) as fh: h = fh.read()
-        for gone in ('Truth &times; Relevance &times; Importance', 'three independent dimensions'):
-            self.assertNotIn(gone, h, 'the front page carries the formula the engine stopped running')
-        for factor in ('Truth', 'Confidence', 'Linkage', 'Importance', 'Uniqueness'):
-            self.assertIn(factor, h, f'the front page does not name {factor}, which is in the rule')
-        self.assertIn('2 &times; Truth &minus; 1', h, 'the front page does not show the signed form')
-
-    def test_the_front_page_counts_the_limits_the_method_page_actually_lists(self):
-        """It points the reader at "N things the tool cannot do". Somebody adds a limit, nobody edits the
-        front page, and the site under-reports what it cannot do, which is the one direction that matters."""
-        root = os.path.dirname(os.path.dirname(HERE))
-        front = os.path.join(root, 'index.html')
-        if not os.path.exists(front): self.skipTest('no front page in this checkout')
-        with open(front) as fh: h = fh.read()
-        m = re.search(r'([a-z-]+) things the tool cannot do', h)
-        self.assertTrue(m, 'the front page no longer points at the limits section')
-        words = {'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
-                 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15}
-        said = words.get(m.group(1))
-        self.assertIsNotNone(said, f'unrecognised count word {m.group(1)!r} on the front page')
-        method = self.html['method.html']
-        i = method.index('cannot do')
-        sec = method[i:i + method[i:].index('</section>')]
-        listed = len(re.findall(r'<strong>', sec))
-        self.assertEqual(said, listed,
-                         f'the front page says {said} limits and the method page lists {listed}')
+    def test_the_front_page_is_the_home_page_and_every_link_on_it_reaches_the_site(self):
+        """The bare address of the site opened a page written by hand, with invented scores and counts years out of
+        date, because nothing built it and no test could keep it true. It is the site's own home page now, one folder
+        up, so the same links are read from another place."""
+        import front, render_site, shutil, tempfile
+        sys.path.insert(0, os.path.dirname(HERE))
+        import check_front_page as FRONT
+        d = tempfile.mkdtemp(prefix='ise-render-top-'); self.addCleanup(shutil.rmtree, d, True)
+        os.symlink(self.dir, os.path.join(d, 'beliefs'))
+        front.top(d)
+        self.assertEqual(FRONT.broken(d), [])
+        links = FRONT.parse(os.path.join(d, 'index.html')).links
+        self.assertGreater(len(links), 60)
+        self.assertEqual(len(links) - 1, len(FRONT.parse(os.path.join(self.dir, 'index.html')).links), 'every link and the canonical one')
+        with open(os.path.join(d, '404.html'), encoding='utf-8') as fh: whole = re.findall(r'href="([^"]+)"', fh.read())
+        self.assertEqual(len(whole), 3)
+        for link in whole:
+            self.assertTrue(link.startswith(render_site.PUBLIC), link)
+            self.assertTrue(os.path.exists(os.path.join(self.dir, link[len(render_site.PUBLIC):] or 'index.html')), link)
 
     def test_finding_a_page_is_an_enhancement_and_not_a_requirement(self):
         """Thousands of pages with no way to look one up is a filing cabinet with no drawer labels. The search box is

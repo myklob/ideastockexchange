@@ -76,6 +76,21 @@ The owner, told the site was near the size its host allows, answered "Make pages
   pages, not 20,000. The next largest parts of a bare claim page are
   its structured data and What the numbers are made of.
 
+## 2026-12-26: the bare address opens the home page (branch `claude/admiring-bardeen-o0syrg`)
+
+- What stood at the bare address was a page written by hand, with invented scores. It is the home page now (`front.py`),
+  with a page for an address that holds nothing. The workbook builder's links to the method page had left out a folder and
+  opened nothing; they are right now. The check that every assertion runs prints which test failed and why.
+- This branch first held a move of the site to ideastockexchange.org, with the blog going to blog.ideastockexchange.org,
+  on the owner's "Use my .org address". Later the same day, in another session, the owner said "Keep both", "Use the free
+  address" and "I want to work out some more kinks before I pay for an address", so the move was taken out before the merge.
+  If it is ever wanted, commit 4a3b434 has it, tried on a copy: the address said once, forwarding pages for the blog's
+  old addresses, and the owner's steps.
+- Learned: several sessions talk to the owner at once. Before merging anything that rests on an answer of the owner's,
+  read the other open pull requests for a later one.
+- The owner's DNS has a catch-all record: any name under ideastockexchange.org answers as the blog until it has a record
+  of its own, so a name that opens there proves nothing.
+
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
 
 The owner, asked which advertising to set up first, answered "Start with AdSense".

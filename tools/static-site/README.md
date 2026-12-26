@@ -518,8 +518,8 @@ falsifiability test, costs and benefits, interests) is complete and comes first 
 only the complete beliefs and the pages beneath them, for a build that has to be finished work only.
 
 `.github/workflows/pages.yml` runs the test suite and then `render_site.py` on every push to `master` that touches
-this folder or the root `index.html`, then deploys: the root `index.html` becomes the site front page and the
-generated pages sit under `beliefs/`. The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
+this folder, then deploys: the generated pages sit under `beliefs/`, and `front.py` writes what stands above them (the
+home page again, and a page for an address that holds nothing). The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
 Build and deployment).
 
 To change the content, edit `ISE_Data_Entry.xlsx` (the how-to-use sheet inside it explains the columns), run

@@ -465,9 +465,9 @@ TOP_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>I
 
 class TestTheTopOfTheSitesAddress(unittest.TestCase):
     """An ad network reads ads.txt at the top of a web address and nowhere else, and Google checks the page that
-    stands there for its owner tag. The pages are published in a folder (beliefs/) under a top page the build does not
-    write, so on an address of the site's own the file would have sat one folder too deep and the top page would not
-    have carried the tag. `ads.py top` is run on the published folder, after that page has been copied into it."""
+    stands there for its owner tag. The pages are published in a folder (beliefs/), so on an address of the site's own
+    the file would have sat one folder too deep. `ads.py top` is run on the published folder, after front.py has
+    written the page that stands at the top of it."""
 
     def site(self):
         d = tempfile.mkdtemp(prefix='ise-ads-top-'); self.addCleanup(shutil.rmtree, d, True)
@@ -489,7 +489,7 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
             self.assertIn(f'<meta name="google-adsense-account" content="{CLIENT}">', page)
             self.assertLess(page.index(ADS.OWNER_TAG), page.index('</head>'), 'the tag is not in the head, where Google reads it')
             self.assertNotIn(ADS.SCRIPT, page, 'the script is on a page no line names')
-            # the top page has its own styles and none of the site's, so an advertisement there would be unstyled
+            # `top` adds the tag and nothing else: an advertisement is on the page already when the built one carries it
             for part in ('<aside', 'class="ads"', 'class="adf"', 'adsbygoogle"', 'class="sp"'): self.assertNotIn(part, page)
             self.assertEqual(page.replace(ADS.head(cfg), ''), TOP_PAGE, 'the top page changed in more than its head')
             self.assertEqual(self.read(d, 'beliefs/index.html'), PAGE, 'a page of the built site was touched')
@@ -534,9 +534,9 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
         path = os.path.join(HERE, '..', '..', '.github', 'workflows', 'pages.yml')
         if not os.path.exists(path): self.skipTest('this checkout holds no publish workflow')
         with open(path, encoding='utf-8') as fh: flow = fh.read()
-        steps = [flow.find(part) for part in ('render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs', 'cp index.html _site/index.html',
+        steps = [flow.find(part) for part in ('render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs', 'python3 tools/static-site/front.py _site\n',
                                               'python3 tools/static-site/ads.py top _site\n', 'upload-pages-artifact')]
-        self.assertNotIn(-1, steps, 'the publish no longer builds into _site/beliefs, copies the top page in, runs ads.py top on _site and uploads it')
+        self.assertNotIn(-1, steps, 'the publish no longer builds into _site/beliefs, writes the top page, runs ads.py top on _site and uploads it')
         self.assertEqual(steps, sorted(steps), 'ads.py top runs before the top page is in the folder, or after the folder is uploaded')
 
 

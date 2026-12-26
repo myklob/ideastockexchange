@@ -10,6 +10,7 @@ on:
       - 'templates/**'
       - 'tools/check_templates.py'
       - 'tools/wiki_templates.py'
+      - 'tools/check_front_page.py'
       - 'docs/wiki/**'
       - '.github/workflows/check.yml'
 
@@ -57,3 +58,7 @@ jobs:
         run: |
           python3 tools/static-site/render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs | tee render.log
           grep -q 'broken internal links: 0' render.log
+      - name: Write the top of the site and check every link on its front page
+        run: |
+          python3 tools/static-site/front.py _site
+          python3 tools/check_front_page.py _site

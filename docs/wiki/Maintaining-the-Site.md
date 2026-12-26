@@ -75,20 +75,22 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 
 ## What CI runs before anything is published
 
-**`pages.yml`, "Publish site"** runs on every push to `master` that touches `tools/static-site/`, `templates/`, the two template tools, the root `index.html` or the workflow itself, and by hand (`pages.yml:3-13`). Its steps, in order:
+**`pages.yml`, "Publish site"** runs on every push to `master` that touches `tools/static-site/`, `templates/`, the three tools beside it or the workflow itself, and by hand (`pages.yml:3-13`). Its steps, in order:
 
 | Step | Command | Line |
 |---|---|---|
 | Fail if Pages still deploys from a branch | `gh api repos/.../pages` | `pages.yml:43-53` |
-| The workbook and the CSVs agree | `sync_content.py --check` | `pages.yml:55-58` |
-| No circular argument | `integrity.py tools/static-site/content` | `pages.yml:59-62` |
-| The whole test suite, every module at once | `run_tests.py` | `pages.yml:63-66` |
-| The page templates are current | `tools/check_templates.py` | `pages.yml:67-70` |
-| The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:71-72` |
-| The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:73-76` |
-| Render, refuse any broken internal link, copy the root `index.html` | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:77-82` |
-| Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:83-86` |
-| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:91-101` |
+| The workbook and the CSVs agree | `sync_content.py --check` | `pages.yml:57-60` |
+| No circular argument | `integrity.py tools/static-site/content` | `pages.yml:61-64` |
+| The whole test suite, every module at once | `run_tests.py` | `pages.yml:65-68` |
+| The page templates are current | `tools/check_templates.py` | `pages.yml:69-72` |
+| The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:73-74` |
+| The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:75-78` |
+| Render, refuse any broken internal link | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:79-88` |
+| Write what stands above `beliefs/`: the home page, and a page for an address that holds nothing | `front.py _site` | `pages.yml:89-91` |
+| Put `ads.txt` and Google's owner tag there, once a publisher id is filed | `ads.py top _site` | `pages.yml:92-96` |
+| Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:97-100` |
+| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:105-115` |
 
 **`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check (`check.yml:35-50`).
 
