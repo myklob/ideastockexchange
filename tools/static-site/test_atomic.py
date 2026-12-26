@@ -229,6 +229,7 @@ class TestSplittingAReason(unittest.TestCase):
         self.assertEqual((r['text'], r['etype']), ('Street trees raise nearby home prices.', 'observational'))
         self.assertNotIn('fact', t.by_key)
         self.assertFalse([e for e in t.edges if 'fact' in e.values()], 'a row still points at the page that was folded away')
+        self.assertEqual([e.get('source') for e in t.edges if e.get('claim') == 'r3'], ['example.org'], 'the name of the source did not come with it')
         row = next(e for e in t.edges if e.get('claim') == 'r3')
         self.assertEqual(IT.parse_extra(row['extra']), {'url': 'https://example.org/homes', 'checked': '2026-11-08'})
         # the place it left goes to the last row, which is words only: its record is named by where it sits, so it moves too

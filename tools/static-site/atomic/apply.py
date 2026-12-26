@@ -15,7 +15,8 @@ that argued something is filed where that kind of thing is argued; nothing argue
 A part split off a sentence that cited a source keeps that source, and not the date a fact-check stamped on the
 sentence: the part's own words were never checked, and a row that says it was is not handed out to be. New rows
 are appended, never inserted, because other records name a row by where it sits in edges.csv. A reason that is words
-only has no page to hold a because, a bridge or a finding, so it takes a core and siblings or is left as it is.
+only is given a page when something needs one to sit on: filed beside the reason instead, a half that only backs it up
+would count one point twice in a sum of reasons.
 
 A core that says word for word what a finding on the reason's own page says is one claim on two pages: a fact-check had
 filed the bare fact a compound reason rests on under it, and the reason now states only that fact. The reason takes the
@@ -25,14 +26,15 @@ fact, and its place in edges.csv goes to the last row, because a reason that is 
 
 A decision is held, and its reason left exactly as it was, when any sentence in it fails the stand-alone rule
 (standalone.py), carries a number the reason and its page did not, or repeats another part; when the reason's words
-have changed since its batch was cut; when it is words only and the decision needs a page; when it is a correction
+have changed since its batch was cut; when it is listed on a page that argues a number and the decision has a bridge,
+because such a reason has no linkage page; when it is a correction
 a fact-check filed, whose words were checked against its source as they stand; or when its page says what it rests
 on (an evidence type), because that strength was given to the sentence as it reads and a rewrite could leave it on
 an inference the source never stated; or when its core is word for word another page that cannot be folded into it. Held decisions are listed in the report
 and not recorded.
 
 judged.json records every reason judged, with the words it was judged in. It is read first and written after, so
-filing the same decisions twice adds nothing. A heading somebody typed for a reason's page because its words did not
+filing the same decisions twice adds nothing; a second reader's decision replaces one a first reader made alone. A heading somebody typed for a reason's page because its words did not
 stand alone (`standalone`) repeats the compound sentence, and the core stands alone or is held, so the heading is
 taken off and its words are kept there.
 
@@ -195,6 +197,7 @@ class Filer:
             if page.get(c): t.by_key[k][c] = page[c]
         x, found = IT.parse_extra(e.get('extra')), IT.parse_extra(t.edges[at].get('extra'))
         if not (x.get('url') and x.get('checked')): e['extra'] = IT.fmt_extra(dict(x, **{c: found[c] for c in ('url', 'checked') if found.get(c)}))
+        if t.edges[at].get('source') and not e.get('source'): e['source'] = t.edges[at]['source']
         t.pages.remove(page); del t.by_key[f]
         t.edges[at] = {}
         self.free.append(at); self.moved[f] = k; self.count['folded'] += 1

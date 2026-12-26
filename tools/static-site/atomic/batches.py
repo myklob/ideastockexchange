@@ -2,10 +2,11 @@
 
 A row is one reason (section argument) on any page, except a correction a fact-check filed and a reason whose page
 says what it rests on, which keep the words that were checked. A reason with a page of its own is named by its key; one that is
-words only is named row:<its index in edges.csv>, which never changes because rows are only ever appended. A batch
-keeps a page's reasons together, so an editor reads one argument at a time, with what that page already holds: the
-findings in its Evidence Ledger, the reasons listed there that are not handed out (other_rows, so a part split off does
-not repeat one), and for each reason the rows on its own page and the other places it is listed.
+words only is named row:<its index in edges.csv>; when a folded finding's row is taken out, the last row fills its place
+and its record is renamed with it (apply.py). A batch keeps a page's reasons together, so an editor reads one argument
+at a time, with what that page already holds: the findings in its Evidence Ledger, the reasons listed there that are not
+handed out (other_rows, so a part split off does not repeat one), and for each reason the rows on its own page and the
+other places it is listed.
 
 usage: python3 batches.py OUTDIR [--content DIR] [--all] [--pages key,key,...] [--size 40]
   by default only reasons not yet judged: judged.json records each one with the words it was judged in, and a reason

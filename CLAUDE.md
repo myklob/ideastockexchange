@@ -420,6 +420,10 @@ the row's Linkage figure), a second claim a new
 reason beside it, and a poll or figure a finding on its own page. **The core is the half that shows which side the reason
 is on**: a reader given every new sentence without its side could not place 73 of 1,613, nearly all of them a fact kept as
 the core ("Every gasoline car sold today will be on the road for many years.") with its point moved to the linkage page.
+**A half that only backs up the core goes under it, never beside it**, because a Score adds up what is filed side by side
+and would count one point twice: of 128 pairs split from reasons that were words only, 79 were one claim and its support,
+filed side by side because such a reason had no page. `apply.py` now opens the page. A premise the core needs and does not
+follow from ("An unusable check deters nobody") is the step on the linkage page, not a support.
 Nothing argued is deleted, and a rewrite that fails `standalone.py` or carries a number the reason did
 not have is held and listed. **One claim, one page:** where the core comes out word for word what a finding on the reason's
 own page says, `apply.py` gives the reason that finding's source and strength and folds the finding's page into it
@@ -437,13 +441,12 @@ because its own words were never checked and a row that says it was is not hande
 sentences another way (`factcheck/split.json`: the fact a confirmed reason rests on, filed as a sourced finding under it), so
 where a reason was reworded to exactly that fact the reason holds the tier itself (`whole` in `split.json`) and no second page
 says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
-Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
-beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
-more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). The one exception is a reason
-reworded to exactly a fact the fact-check had already checked: 16 of them hold their source's strength themselves, and seven
-beliefs' truth moved by 0.005 or more through those alone (fish feeling pain 0.51 to 0.60, Texas connecting its grid across
-0.50 to 0.55), because a reason that states only a checked fact counts at its source's strength. An argument already on a reason's
-own page may answer a half that became a separate reason; refile it under the claim it answers, by hand. There is no verdict module any more: a
+Splitting barely moves a truth score, because nothing split off is argued yet: the last 1,225 rewrites moved the truth of 31
+of 332 beliefs by 0.005 or more, the most by 0.064, nearly all where a reason now states only a fact the fact-check had
+checked and so counts at its source's strength. A Score moves by what each new reason weighs (180 beliefs, 1.08 at most, and
+a belief near zero can cross it). **An entry already on a reason's own page may answer a half that became a separate claim:
+refile it under the claim it answers.** Two readers of 369 such entries moved 64, among them corrections of a half the
+reason no longer states ("Most of the bills do reach spouses and dependent children"). There is no verdict module any more: a
 page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
 page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
