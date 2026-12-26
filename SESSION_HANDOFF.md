@@ -3,6 +3,27 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-26: a topic comes back from Ameliorate, Debate Map compared, what is at stake in a prediction (branch `claude/cool-curie-ia75ub`)
+
+The owner asked whether there was anything else to do for the request to work with other projects. This closes three lines of
+`tasks.csv`.
+
+- **Ameliorate.** `outline.html#ameliorate` reads a topic file downloaded there, in the reader's browser, and writes it as a
+  Reason Outline to word and post (`bring.js`). Every belief sent out and brought back adds nothing.
+- Four readers and four refuters were set on the first version and proved about 30 faults in it, two of which filed a
+  person's words on the wrong side or replaced them with another claim. A fifth reader proved eight more in the rewrite, most
+  of them from judging a box by its type or by where its words stood, so each box sent out now carries a mark of its sentence.
+  All are fixed, each with a test. The last 3,800 random made-up topics all filed with no line refused, no typed word missing
+  and nothing on the wrong side: do that again after any change. A made-up topic opened in its playground
+  and downloaded again kept every word, type and note and gave every box a new id. The menu there is More, Topic, Download.
+- **Debate Map.** All 431 public maps were asked for and 429 answered. They hold 745,000 claims, of which about 23,500 look
+  typed by a person; most of the rest start with a phrase in brackets that a program wrote. Two similarity models cut the
+  pairs, and three readers, one of whom never saw the models' list, found the same single match
+  (`earth-flat-but-spherical`), which is linked. An address there needs the claim's own part or it opens a map and no claim,
+  and `elsewhere.fault` now refuses one without it. No words were copied.
+- **Predictions.** The line under a prediction names the interests its importance page lists, with the side that holds each
+  (`at_stake`, `stake_line`). File an interest on a prediction's importance page and the line appears. Six show one today.
+
 ## 2026-12-26: the stock-ban page read through before the owner reads it (branch `claude/upbeat-knuth-4wifzo`)
 
 Read as a visitor would, top to bottom, the page `CLAUDE.md` puts first had five faults. All are fixed.
