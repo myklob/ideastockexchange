@@ -295,7 +295,7 @@ The 2025 page defined stability as consistency over time. Here is everything the
 | 4. Calculate **Confidence Stability Score**, using the **standard deviation** of argument scores over time. | Name kept, formula replaced | The app's `stabilityScore = clamp01(min(1, args/10) x (0.4 + 0.6 x dominanceRatio))`. No standard deviation over time exists anywhere. |
 | 4. Adjust for **effort** invested (evaluations, edits, reads, etc.). | Replaced | Effort is measured structurally, as work visible in the tables (both sides argued, multipliers argued on their own pages, breadth, depth, sources cited and classified, dated predictions whose linkage pages have been argued), never behaviourally. |
 | 4. Weigh higher BSS/ESS more heavily. | Not built | There is no BSS, no ESS and no blend of the two. |
-| 5. **Percentile rank** arguments compared to all others. | Partly built, ordinally | No percentile is computed. The site ranks pages by ReasonRank ("rank N of M", `place_of`) and by share of the walk (which sums to 1), and orders beliefs complete-first, then by belief score, rows and Confidence (`best_beliefs`). |
+| 5. **Percentile rank** arguments compared to all others. | Partly built, ordinally | No percentile is computed. The site ranks pages by ReasonRank ("rank N of M", `place_of`) and by share of the walk (which sums to 1), and orders beliefs complete-first, then by Score and that same share (`by_score`). |
 
 ## Path Forward, each with its status
 
@@ -323,7 +323,7 @@ The 2025 page promised to keep improving the ESS and related measures by:
 
 | Promise | Status | What serves it |
 |---|---|---|
-| Highlight well-established beliefs | Built | The site labels Confidence of 0.75 or more "established" and lists Highest belief scores with complete beliefs (meeting `publish.CORE_BAR`) first and drafts marked; the app labels a stabilityScore of 0.75 or more "robust". |
+| Highlight well-established beliefs | Built | The site labels Confidence of 0.75 or more "established" and lists Highest scoring beliefs with complete beliefs (meeting `publish.CORE_BAR`) first and drafts marked; the app labels a stabilityScore of 0.75 or more "robust". |
 | Focus attention on unresolved issues | Built, three ways | (1) The site's What to argue next queue (each ranking is explained on the [lists page](https://myklob.github.io/ideastockexchange/beliefs/lists.html)) ranks pages by `work = ReasonRank x (1 - Confidence)`, beliefs left out because "work on the conclusion is not a work plan". (2) The sensitivity sweep reports what each input could do now and what it could do once settled. (3) The app's Decision Leverage and its [`/leverage`](https://github.com/myklob/ideastockexchange/blob/master/src/app/leverage/page.tsx) work queue. All three are described below. |
 | Promote reasoned debate by showing where consensus exists and where more scrutiny is needed | Built | Every site page prints a sensitivity headline naming what its conclusion rests on, its Confidence with the two weakest parts, and What this page needs right now. The app's page names each edge's widest gap ("Needs evidence", "Linkage undebated", "Sub-debate unscored", "No opposition yet") and the Evidence Ledger's retraction exposure. |
 

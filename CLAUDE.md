@@ -482,7 +482,7 @@ listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking 
 rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
 keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
 through GitHub, because there is no server: every belief page carries an Add link under each table that takes rows plus a
-propose-a-belief form (also on topic pages), and each is one line on the page (so no table is followed by a box of
+propose-a-belief form (also on topic pages, on the topics list and in the home page's Search card, where a search that finds nothing leads to it), and each is one line on the page (so no table is followed by a box of
 empty fields). **A page carries the link and not the form** (December 2026): a hidden form under every table was half
 of all the HTML on the site, 219 MB of 667. The forms are written once, to `data/forms.html` (`forms_fragment()`), and
 `contribute.js` builds a link's form from that file the first time the link is used, as a popover filled in for the
@@ -575,9 +575,12 @@ is above zero and its truth score is above 0.50 (`ahead()`; 0.50 is what a claim
 and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short and strong reasons takes the top quarter of
 those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
-last one in is in (eight once tied there and the alphabet chose three). The Highest belief scores card ranks by the
-older belief score, so it also leaves out a belief whose own page leads with a Score below zero (`behind()`), until the
-lists rank by Score. **A belief below zero stays on the cards that say how much is argued, what kind of dispute it is or
+last one in is in (eight once tied there and the alphabet chose three). **Every list of beliefs shows and ranks by the
+Score the belief's own page leads with** (`by_score()`: the Highest scoring beliefs card and list, Short and strong beliefs,
+the Scores list, every position on a topic page; a complete belief before a draft, a tie to the page more of the site rests
+on). They once ranked by the belief score, the net of argued weight a page shows under Scoring Engine, which had the
+opposite sign on 41 of 332 beliefs. Never rank or label a list of beliefs by it again. The Highest scoring beliefs card
+also leaves out a belief that is behind (`behind()`), because it is filled from the few beliefs over the engagement bar. **A belief below zero stays on the cards that say how much is argued, what kind of dispute it is or
 how people voted** (Most argued over, Hardest to resolve, the vote cards): 28 of the 65 beliefs over the engagement bar
 were behind when that was decided, and a contested belief is what those cards are for. The line at the foot of the home
 page says which rule is which in one place (`HOME_RULE`); it once read "a claim only while its Score is not below zero"
@@ -1252,6 +1255,14 @@ is kept there and not in a column, because a new column rewrites every line and 
   session wrote to allow its own merges; it let the merge through once the owner asked for it in that session (December
   2026). If a merge is refused, do not work around the refusal: leave the pull request open with its checks passing, and
   ask the owner in one plain sentence to say "merge it".
+- **A session restarts itself after a usage limit** (the owner, December 2026: "You should auto start when tokens are back",
+  and, after a session took its restart down too early, "You should have auto started when tokens were back"). Before starting
+  work for the owner that will take more than a few minutes, set one hourly scheduled task into the same session. Its message
+  says to pick up what the owner asked for where it stopped, to start nothing new, to leave other sessions' branches alone, and
+  to delete itself when nothing is unfinished or the work only waits for the owner's answer. Keep it until the work is merged,
+  published, checked on the live page and reported to the owner: one session deleted its restart when its pull request opened,
+  the limit then stopped it between the merge and the report, and a finished page went four hours unreported. One restart a
+  session, and none in a session whose schedule already wakes it to finish its work.
 - **JSX entities:** the lint rule `react/no-unescaped-entities` will flag bare apostrophes/quotes inside JSX text. Use `&apos;`, `&ldquo;`, `&rdquo;`.
 - **Public write routes:** the site has no user accounts, so every keyless `POST`/`PUT`/`PATCH`/`DELETE` under `src/app/api` must start with a guard from `src/lib/public-guard.ts` — `guardPublicWrite` (per-client limiter + `PUBLIC_WRITES_DISABLED`), `requireOperatorSecret` (`CRON_SECRET` bearer; fails closed in production) for recompute/destructive/cron routes, or `guardMarketWrite` for play-money markets. Agent routes under `/api/v1` use `authenticateAgentKey` instead. Never return raw `error.message` to the client.
 - **Scores are never seeded.** Seed scripts write structure only (statements, labels, evidence, relationships); `prisma/seed-propagate.ts` runs last and computes every score. `npm run db:bootstrap` = `prisma db push` + the full seed chain, idempotent.
