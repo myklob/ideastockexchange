@@ -233,7 +233,7 @@ Status of each step:
 | 3. Assumption Identification | Built, by the author | The Stated? column on Logical Anatomy rows (36 stated, 89 implied) and the two assumption tables. "Standardized templates" are [[Template: Belief Analysis]] and [[Template: Topic]]. |
 | 4. The Necessity argument | **Typed, not argued** | The If-false question is the load-bearing column, word for word in the app ("If this part is false, does the belief survive?") and in the template. But the answer is a Y or N the author types. Nobody argues it, and no score comes from it. |
 
-Step 4 is the gap that matters. The owner called it "the core engine." Today it is a checkbox with consequences: tick it, and that premise can hold the whole belief at 0.50. The method page's list of rules the wiki states that the site does not run includes "A necessity score argued for each assumption", and gives what runs instead as "A typed load-bearing flag" ([method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun)).
+Step 4 is the gap that matters. The owner called it "the core engine." Today it is a checkbox with consequences: tick it, and once that premise has been argued or sourced it can hold down the belief's logical validity, the part of its truth score that comes from the reasons. The method page's list of rules the wiki states that the site does not run includes "A necessity score argued for each assumption", and gives what runs instead as "A typed load-bearing flag" ([method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun)).
 
 ## 2. Technical Requirement Specification (TRS)
 
