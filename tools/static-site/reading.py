@@ -189,13 +189,13 @@ def sections(min_voters=3):
             'neither adds nothing to it.',
             'The thumbs are votes, and a vote says what a person feels: <a href="#votes">What a vote says</a>.',
             'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
-            'there: the page itself is the heading. The one line under the heading marks a draft and says what a vote does.',
+            'there: the page itself is the heading. A mark at the right under the heading says when a belief is a draft.',
             'A quiet line at the foot of the page says how it is filed: the topic&rsquo;s Dewey '
             'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
             'the page has to answer and the '
             'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '
-            'component of another, where there is one, and otherwise read from how the claim is used and worded; it is '
-            'never scored. A position on the topic axis is typed by the author to place the claim on the topic '
+            'component of another, where there is one, and otherwise read from how the claim is used and worded; the panel the Score opens says which. '
+            'The kind is never scored. A position on the topic axis is typed by the author to place the claim on the topic '
             'page&rsquo;s scale of -100 to +100; it is a label that places the claim on the topic page, and no score reads '
             'it. Every page that lists this claim is under Where This Page Is Used.',
             'On a belief page, the line of links under the heading jumps to the parts of the page (Arguments, Evidence, Criteria, '
@@ -219,7 +219,8 @@ def sections(min_voters=3):
             'then counted for everyone. The figure beside a thumb is the votes counted that way. Once '
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share saying the claim feels true beside the truth score, with the gap between them: a wide gap says where people need '
-            'more time with the argument.',
+            'more time with the argument. What is popular and what is strong are tracked apart, and '
+            '<a href="lists.html#votes">Votes vs the analysis</a> ranks the claims where the two are furthest from each other.',
         ], None),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '

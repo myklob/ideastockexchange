@@ -55,7 +55,7 @@ under Add to this page.
 - No prose intro before the Argument Trees section.
 - No callout boxes with historical context or framing.
 - No "Sections:" jump list on a PBworks page: Rule 5 rules out the anchor links it needs there (decided 2026-12-05). The built site, where anchors work, puts one line of plain links under the metadata, to the parts of the page in the owner's own words from his template of 2026-03-30 (Arguments · Evidence · Criteria · Assumptions · Cost-Benefit · Interests · Values · Resolution · Definitions), in page order and only for the parts the page has, with no label in front (the owner's direction, December 2026: "people don't care about the ways, just have boring simple links"). It once named the five lists of every belief (Scores, Costs and benefits, Investing, Betting, Conflict resolution), under a label, beside a second line of the same five words.
-- Nothing is said twice at the top. The breadcrumb runs to the page above and stops: the belief is the heading right under it, so the trail does not end in "Belief: [statement]". How the page is filed is not at the top either: the Dewey class, the kind of claim and how it was read, the position on the topic axis, what a draft still needs and who proposed the belief are one quiet, right-aligned line at the foot of the page (the owner, December 2026, of a line that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"). The metadata line does not repeat the topic or the page the belief is listed on, which are the breadcrumb's last links (the owner, December 2026: "You are duplicating the same thing twice"). On a claim page whose wording differs where it is listed, one line, `As listed: "..."`, quotes that wording with no link, because the breadcrumb already names the page.
+- Nothing is said twice at the top. The breadcrumb runs to the page above and stops: the belief is the heading right under it, so the trail does not end in "Belief: [statement]". How the page is filed is not at the top either: the Dewey class, the kind of claim, the position on the topic axis, what a draft still needs and who proposed the belief are one quiet, right-aligned line at the foot of the page (the owner, December 2026, of a line that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"). On the built site a draft carries its mark under the heading and a finished page has no metadata line. A metadata line does not repeat the topic or the page the belief is listed on, which are the breadcrumb's last links (the owner, December 2026: "You are duplicating the same thing twice"). On a claim page whose wording differs where it is listed, one line, `As listed: "..."`, quotes that wording with no link, because the breadcrumb already names the page.
 - Breadcrumb → belief statement (its single Score on the heading line) → metadata → on the built site, the line of links → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
 - If the user explicitly asks for a summary, ask them to clarify why. The answer is almost always "move straight to the arguments."
 
@@ -248,7 +248,7 @@ anything, a row's position always traces to its score.
   direction, December 2026, for the published static site). A section's caption says only
   what the layout cannot say for itself: a formula (what a reason weighs, Expected Value),
   a colour key (a grey number is a starting point), that a column is typed by an author, or
-  a disclosure such as votes never moving a score. Beside it a section keeps its totals
+  a disclosure about what the section shows. Beside it a section keeps its totals
   lines and the disclosures Rule 6 requires (the list of typed inputs and the starting
   values under the Scoring Engine); those are not captions and stay. Anything longer, what
   a section is for, how to read each column, why a rule is what it is, goes on the guide
@@ -365,8 +365,8 @@ is posted; a linkage, uniqueness or interest page counts a reason once it is arg
 importance page takes the most valid need at stake. The
 truth score, what the page passes up to the pages that use it, is printed in that panel
 and in the readout, never as a second number on the heading line (the owner's direction,
-December 2026) → on the built site, the metadata line, one short line, small, grey and right-aligned
-(the draft mark on a draft, and the clause that votes say what feels true and never move a score, 14b; the topic and the
+December 2026) → on the built site, the draft mark on a draft, small, grey and right-aligned, and no
+metadata line on a finished page (what a vote measures is said at the foot, 14b; the topic and the
 page this belief is a row on are the breadcrumb's and are not repeated here; the Net Belief Score
 lives in What the numbers are made of, not here) → on a prediction's own page, by when and how it is
 checked, on a line of its own, because the claim cannot be judged without it → on a claim page whose wording differs where it is
@@ -739,8 +739,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     reader's own browser, with a link that has it counted for everyone on GitHub. Under the
     heading's meta line the page asks how much the reader supports the belief, 1 to 10, kept the same way. A vote is shown as what a person feels,
     next to what the analysis says, and never moves a score. On the built site the
-    page says so in one clause on the meta line under the heading ("Votes say what feels true
-    and never move a score."), and the note that opens the Contribute section at the foot (where this item
+    page says so once, in the note on votes under how to take part (what is popular and
+    what is strong are tracked apart), never under the heading, and the note that opens the Contribute section at the foot (where this item
     sits in the order above, after the numbers; every table already ends with its own Add link)
     says what a form does and the account it needs and links the guide page for what
     happens after the button and the ways in without a form or an account.

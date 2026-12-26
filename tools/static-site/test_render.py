@@ -1127,7 +1127,9 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
         line = lambda k, cls: re.search(rf'<p class="{cls}"[^>]*>.*?</p>', self.f[k], re.S).group(0)
         self.assertIn('<a href="#filed"><span class="dm">draft</span></a>', line('b', 'meta'))
         self.assertIn('Still needs: reasons to disagree, evidence, objective criteria', line('b', 'filed'))
-        self.assertNotIn('class="dm"', line('a', 'meta')); self.assertNotIn('Still needs', line('a', 'filed'))
+        top = self.f['a'][self.f['a'].find('</h1>'):self.f['a'].find('<section')]
+        self.assertGreater(len(top), 0); self.assertNotIn('class="dm"', top, 'the finished belief is marked as a draft on its own page')
+        self.assertNotIn('Still needs', line('a', 'filed'))
 
     def test_the_home_page_says_the_finished_ones_come_first_without_counting_them(self):
         lede = self.f['index.html'][self.f['index.html'].find('<p class="lede"'):]; lede = lede[:lede.find('</p>')]
@@ -3025,7 +3027,7 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         are gone with the box that held them."""
         for b in self.beliefs:
             self.assertNotIn('class="invite"', self.html[b], f'{self.c.key[b]} has a box under its heading')
-            self.assertRegex(self.html[b], r'</h1>\s*<p class="meta">', f'{self.c.key[b]}: something sits between the heading and the line under it')
+            self.assertRegex(self.html[b], r'</h1>\s*<(?:p class="(?:meta|due|wording)"|div class="rate"|nav\b|p class="views")', f'{self.c.key[b]}: something sits between the heading and the line under it')
         for b in self.beliefs:
             self.assertNotIn('column for you', self.html[b], f'{self.c.key[b]} still prints the line every page carried')
             self.assertNotIn('class="promise"', self.html[b], f'{self.c.key[b]} still prints the promise every page carried')
@@ -4037,8 +4039,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             if k == 'media': self.assertIn('add-impact', links, f'{key} has no link to add a reason about its reach')
             self.assertIn('<span>Contribute</span>', h, f'{key} ({k}) has no Contribute section')
             self.assertIn('href="https://github.com/myklob/ideastockexchange"', h, f'{key} does not link the repository')
-            self.assertIn(RS.VOTE_SHORT, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0),
-                          f'{key} ({k}) does not say beside the thumbs that a vote is not a score')
+            self._votes_are_explained_at_the_foot(h, key)
             self.assertNotIn(RS.VOTE_NOTE, h, f'{key} ({k}): the longer account of a vote is back on the page')
             i = h.find('id="take-part"')
             self.assertRegex(h[h.rfind('<section', 0, i):i], r'^<section\b[^>]*><h2\b[^>]*><span>Contribute</span>(?:<a\b[^>]*>[^<]*</a>)?</h2><p\b[^>]*$',
@@ -4098,6 +4099,16 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 seen[a['side']] += 1
         self.assertGreater(seen['agree'], 0); self.assertGreater(seen['disagree'], 0)
 
+    def _votes_are_explained_at_the_foot(self, h, key):
+        """The owner, December 2026, of "Votes never move a score." under every heading: "It is weird to say this, and
+        not have it be near the discussion of the vote." It is said once, with how to take part."""
+        i = h.find('id="votes-note"')
+        self.assertGreater(i, h.find('id="take-part"'), f'{key} does not say with how to take part what a vote measures')
+        self.assertEqual(h[h.rfind('<section', 0, i):i].count('<span>Contribute</span>'), 1, f'{key}: the note on votes is outside Contribute')
+        self.assertEqual(h.count('id="votes-note"'), 1)
+        self.assertNotRegex(h[:h.find('<section')], r'(?i)votes? (?:never|does not|do not|cannot) move', f'{key} explains votes at the top of the page')
+        self.assertNotIn('<p class="meta"></p>', h, f'{key} has an empty line under its heading')
+
     def test_the_heading_line_carries_the_two_vote_links_and_the_page_says_they_are_not_a_score(self):
         import render_site as RS
         for pid in self.claims:
@@ -4109,9 +4120,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertIn(f'href="{url}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', h1,
                               f'{key} has no {v} vote link on its heading line')
                 self.assertIn(f'class="vote {"up" if v == "agree" else "down"}"', h1, f'{key}: the {v} link is not a thumb')
-            # a few words beside the thumbs, on the line under the heading; the full account of a vote is the guide's
-            self.assertIn(RS.VOTE_SHORT, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0),
-                          f'{key} does not say beside the thumbs that a vote is not a score')
+            self._votes_are_explained_at_the_foot(h, key)
             self.assertNotIn(RS.VOTE_NOTE, h, f'{key}: the longer account of a vote is back on the page')
             n = self.c.votes.get(key)
             self.assertEqual(thumbs(h1)[0], (n['agree'], n['disagree']) if n else (0, 0), f'{key}: the thumbs show the wrong counts')

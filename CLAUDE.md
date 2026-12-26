@@ -740,12 +740,16 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds a draft's mark and one clause
-beside the thumbs, "Votes say what feels true and never move a score." (`VOTE_SHORT`). **The line under a title is short, grey and right-aligned, and how a page is filed is a quiet line at its foot**
-(`filed_line()`, `.filed`; the owner, December 2026, of a line that opened "Dewey 791.4": "it needs to be more in the background,
-right justified or at the bottom of the page"): Dewey, the kind of claim, the position on the topic axis, what a draft still needs
-and who proposed it. Captions and totals under the tables are grey and right-aligned by one CSS rule. A prediction's deadline stays under its title
-on a line of its own (`.due`), because the claim cannot be judged without it. Under a belief's meta line sits one line of links with no
+Contribute heading at the foot for the same reason, and the line under the heading holds a draft's mark and no
+explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
+explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
+of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens.
+**How a page is filed is a quiet, right-aligned line at its foot** (`filed_line()`, `.filed`; the owner, December 2026, of a line
+that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"): Dewey, the kind
+of claim, the position on the topic axis, what a draft still needs and who proposed it. Whatever is left under a title is short,
+grey and right-aligned, and so are captions and totals under the tables, by one CSS rule. A prediction's deadline stays under its title
+on a line of its own (`.due`), because the claim cannot be judged without it. Under a belief's heading sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
