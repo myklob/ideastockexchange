@@ -217,5 +217,19 @@ class TheFilesOnTheSite(unittest.TestCase):
             with open(path, encoding='utf-8') as fh: found = link.findall(fh.read())
             self.assertEqual(found, [key] if self.c.kind(pid) == 'belief' else [], key)
 
+    def test_a_helping_argument_supports_the_listing_that_needs_it(self):
+        src = tempfile.mkdtemp(prefix='aif-help-')
+        l = next(e['link'] for e in EDGES if e['page'] == 'b' and e.get('link'))
+        words = 'A thing seen in plain daylight is usually as it looks.'
+        IT.write_csv(PAGES + [dict(key='needed', kind='claim', text=words, parent=l)],
+                     EDGES + [dict(page=l, section='assumption', side='agree', claim='needed')], src, topics=TOPIC)
+        c = RS.Corpus(src, 'x'); shutil.rmtree(src)
+        ns = RS.aif_map(c, c.tabs['b']); by, edges = graph(ns)
+        self.assertEqual(aif.faults(ns), [])
+        node = next(k for k, n in by.items() if n['text'] == words)
+        step = next(b for a, b in edges if a == node)
+        listing = next(b for a, b in edges if a == step)
+        self.assertEqual(by[step]['type'], 'RA')
+        self.assertIn((listing, '1'), edges)
 
 if __name__ == '__main__': unittest.main()

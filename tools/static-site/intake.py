@@ -478,6 +478,9 @@ def aim(sub, tables):
     for x in on:
         if x.get('section') == e.get('section'): x[col] = key
     f['page'] = key
+    if tag == 'link.needs':
+        return [f'Opened the {kind} page `{key}` for the row `{row}` on `{page}`, to list what the row needs. If the claim filed there has '
+                f'reasons against it already, the linkage reads lower from the day this is merged.']
     return [f'Opened the {kind} page `{key}` for the row `{row}` on `{page}`. It reads {"1.00" if kind in ("linkage", "uniqueness") else "its starting point"} '
             f'until {"a reason is filed" if kind == "linkage" else "something is argued"} on it, the same as before it existed.']
 

@@ -104,8 +104,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   4.  Falsifiability Test (Evidence That Would Strengthen+Score / Weaken+Score,
 >       plus the "if nothing could falsify this" note row)
 >       + Testable Predictions (two tables, Follows If the Belief Is True and
->       Follows If the Belief Is False, each Prediction (timeframe and how it is
->       checked under it) / Result So Far / Confidence / Linkage / Importance /
+>       Follows If the Belief Is False, each Prediction (timeframe, how it is
+>       checked and the interests at stake under it) / Result So Far / Confidence / Linkage / Importance /
 >       Contribution / At Stake)
 >   5.  Logical Anatomy (logical form, Component Claims table with Load Bearing
 >       (typed)), then Foundational Assumptions (Required to Accept This Belief /
@@ -221,7 +221,7 @@ Each argument is a belief with its own page, and its Score is that page’s trut
 
 | Argument | Score | Confidence | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Uniqueness (`/algorithms/unique-scores`) | Impact | Argument | Score | Confidence | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Uniqueness (`/algorithms/unique-scores`) | Impact |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Claim]. *"[most famous quote]"* ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] | [Claim]. ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] |
+| [Claim]. *"[most famous quote]"* ~Name<br>Necessary helping arguments: [What has to be true before this argument bears on the belief, linked to its own page; leave the line out when it needs none] | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] | [Claim]. ~Name | [Score] | [Confidence] | [Linkage] | [Importance] | [Uniqueness] | [Impact] |
 | Pro Total: |   |   |   |   |   | [Pro_Total] | Con Total: |   |   |   |   |   | [Con_Total] |
 
 Net Belief Score = Pro Total + Con Total = [Net_Score]. [Net_Score_Interpretation]
@@ -315,13 +315,13 @@ If this belief is true, what should the world show us that it would not show us 
 
 | Prediction | Result So Far | Confidence | Linkage | Importance | Contribution | At Stake |
 |---|---|---|---|---|---|---|
-| [If this belief is true, we should observe…]<br>By when, and how it is checked: [timeframe and verification method] |   |   |   |   |   |   |
+| [If this belief is true, we should observe…]<br>By when, and how it is checked: [timeframe and verification method]<br>Interests at stake: for supporters, [who wants what]; for opponents, [who wants what] |   |   |   |   |   |   |
 
 **Follows If the Belief Is False**
 
 | Prediction | Result So Far | Confidence | Linkage | Importance | Contribution | At Stake |
 |---|---|---|---|---|---|---|
-| [If this belief is false, we should observe…]<br>By when, and how it is checked: [timeframe and verification method] |   |   |   |   |   |   |
+| [If this belief is false, we should observe…]<br>By when, and how it is checked: [timeframe and verification method]<br>Interests at stake: for supporters, [who wants what]; for opponents, [who wants what] |   |   |   |   |   |   |
 
 Prediction contribution [Prediction_Contribution] · points at stake [At_Stake] · [Share]% of predictions are dated and have a linkage reading of 0.50 or more. A pending prediction sits at 0.50 and contributes nothing yet; At Stake for a row = Confidence × Linkage × Importance × Uniqueness × (1 − \|2 × Truth − 1\|), what it would add once settled.
 

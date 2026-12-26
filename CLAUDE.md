@@ -250,6 +250,24 @@ signpost prediction (a rate rise as a test of where rates will be a year later) 
 and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
 ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
+**An argument lists the helping arguments it needs** (the owner, December 2026: "Arguments with lower linkage scores that
+need connecting arguments should list necessary assumptions", of "Die Hard is an R-rated film built around killing" filed
+against its being a Christmas movie, which "needs helper arguments to have a strong 'linkage score'"). A necessary helping
+argument is what has to be true before the argument, if true, bears on the page: a claim with a page of its own, filed as an
+`assumption` row with side `agree` on the argument's linkage page (`Corpus.helping`), shown under the argument in the owner's
+words and place, `Necessary helping arguments:` between the thumbs and the Respond link (`helping_line`), posted as
+`link.needs` from the respond page, and written `Helping argument:` under `Linkage:` in a Reason Outline. A linkage reads no
+higher than the weakest of them holds up (`tally.held`; `standing`, every reason on the helper's own page counted from a start
+of 1), so listing one moves nothing and one unanswered objection to it halves the linkage. Whether it is needed at all is argued on
+the helping row's own linkage page, from the Respond link beside it, and what is shown there loosens the hold (`tally.limit`:
+1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. No truth score reads any of it.
+The test for necessary is to suppose the argument true and the helping argument false: if the argument would still move the
+page, it is a reason to agree and not a helping argument. Write it as weak as the step allows, or it is a straw man of the
+argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
+its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
+a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
+reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
 need to be between them", shown after them as a Total "so you can see that the result
@@ -1224,7 +1242,7 @@ address the name opens, and the six are the same in both (`test_builders.py`). E
 or code. **No label here was renamed**: three of the six say Relevance where this site says Linkage, theirs folding Importance
 in, and the owner chose Linkage, so the change is his and sits on the task list.
 
-**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Upload, with no
+**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Topic, Upload, with no
 account (`ameliorate.py`, modelled on `aif.py`: it is handed plain lists, imports nothing of the site's, and no scorer imports
 it). A policy belief is a solution there and any other a custom node named Belief; costs, benefits, obstacles and compromises
 join it; reasons and findings hang from a root claim, three steps down. `ameliorate.faults` holds a file to that tool's own
@@ -1232,6 +1250,28 @@ limits (200 characters a node, UUIDs, its versions of three stores) and the buil
 score goes in it**, because a score there is one reader's typed opinion. A made-up file was opened there on 2026-12-24, both
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
+
+**A topic comes back the same way, by hand** (`bring.js`, on `outline.html#ameliorate`). It reads a downloaded topic file in
+the reader's browser, sends nothing, and writes a Reason Outline into a box for the reader to word and post, so intake, the
+duplicate check and `standalone.py` all apply. Ameliorate gives every box and line a new id when it opens a file and keeps
+their notes, so the notes are what says a box or a line came from here: a box's hold its sentence and then a line that starts
+with `ameliorate.FROM`, its page's address and a mark of the sentence (`ameliorate.mark`), and a line's hold `ameliorate.HERE`
+and what it was listed as, the same words in both files (`test_bring.py`). **A box or line is known by these and never by its
+type, its label or where its words stand**, all of which a person changes there: the mark tells whether a box still has its
+words and finds the sentence among whatever was typed around it. A line drawn again there loses its notes, so its box is held
+for the reader to place. Every belief sent out and brought back adds nothing, and what was added there comes back filed where
+it was drawn. New words on one of this site's claims come back as a Correction on its page, and a changed side, type or note as
+a line behind two slashes. A fact there has no side, so it waits the same way until the reader gives it one, and a sweep at the
+end lists every box, note, name and label nothing else has written: nothing is dropped without a word. The filer refuses a
+whole post for one bad line, so `bring.js` holds back what it would refuse (a circle of reasons, a claim the page lists
+already); after a change to either, bring in a few thousand made-up topics at random and file them, which found faults no
+written test had.
+
+**A prediction shows what is at stake in it** (`at_stake()`, `stake_line()`; from Alex Weissenfels's suggestion that people who
+disagree about a forecast can still plan together for its failing). The line under a prediction names the interests its
+importance page lists, each on the side of this belief that lists it, and `p/<key>.json` carries them as
+`interests_at_stake`. No new cell holds it: file an interest on the prediction's importance page and the line appears. No
+scorer reads it.
 
 **`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
 (`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
@@ -1263,11 +1303,12 @@ the published site has no market.
 the other site, the claim's address there and how the two are related: `from`, where the person who wrote the claim
 there carried the words over to this site, and `same`, where the page there makes the claim this page makes. The page
 shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows the
-claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+claim by, or on Debate Map the map it is in (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
 `builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
 `sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
-answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
+answered. A Debate Map address has to carry the claim's own part (`?s=`, the first three characters of each step down the
+map and the claim's whole id), because without it the link opens a map and no claim. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
 `kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
 with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
@@ -1277,6 +1318,11 @@ other. The form lists the sites in `SITES` by name and a test holds the two to e
 `from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
 whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
 that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
+
+Debate Map was compared once, on 2026-12-26: 429 public maps, about 23,500 claims that look typed by a person (the
+rest were written by a program), read against every belief and claim here by two similarity models and then by three readers.
+**One claim there is the claim a page here makes** (`earth-flat-but-spherical`). Its long maps are on governing AI and brain
+technology, so comparing again is worth it only once either site has grown into the other's subjects.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read

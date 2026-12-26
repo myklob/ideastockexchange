@@ -2,7 +2,7 @@
 
 The owner, December 2026, of six other projects: "search these projects for ways we could integrate our efforts, merge,
 share resources, share code, get our APIs to do stuff together". The file is what Ameliorate's playground opens under
-More, Upload. These hold it to that tool's own limits, to the tables it is made from, and away from every score.
+More, Topic, Upload. These hold it to that tool's own limits, to the tables it is made from, and away from every score.
 """
 import ast, copy, json, os, re, shutil, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,7 +61,7 @@ class TheFile(unittest.TestCase):
         n = next(n for n in sample()['diagram']['state']['nodes'] if n['type'] == 'mitigation')['data']
         self.assertLessEqual(len(n['text']), A.TEXT); self.assertTrue(n['text'].endswith('...'))
         self.assertTrue(LONG.startswith(n['text'][:-3])); self.assertIn(LONG[len(n['text']) - 3], ' ,', 'cut inside a word')
-        self.assertEqual(n['notes'], LONG + '\n\nhttps://example.org/m')
+        self.assertEqual(n['notes'], LONG + '\n\n' + A.signed(LONG, 'https://example.org/m')); self.assertIn(': https://example.org/m (keep this line: ', n['notes'])
 
     def test_a_circle_of_pages_ends_and_reasons_stop_three_steps_down(self):
         circle = {None: [('a', 'One.', 1)], 'a': [('b', 'Two.', 1)], 'b': [('a', 'One.', 1)]}

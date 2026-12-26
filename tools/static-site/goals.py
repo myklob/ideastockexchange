@@ -43,7 +43,8 @@ GOALS = [
          standing=PART,
          built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed and '
                'the obstacles to them. From those the site works out the kind of dispute, the primary interest on each side and '
-               'how easy a settlement looks. It works out no compromise itself: each one is written in, as a claim to argue.',
+               'how easy a settlement looks. A prediction can show which interest each side has at stake in how it comes out. The site '
+               'works out no compromise itself: each one is written in, as a claim to argue.',
          where=[('resolve.html', 'Conflict resolution'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'),
                 ('hardest.html', 'Hardest to resolve'), ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                 ('method.html#dispute', 'Kind of dispute')],
@@ -57,13 +58,14 @@ GOALS = [
          built='Every cost and benefit is a claim with a page of its own. Its likelihood is that page&rsquo;s truth score, and its '
                'predicted value is the typed estimate times that likelihood. Predicted values add only inside one unit, so dollars are '
                'never added to lives. Most beliefs price their costs in one unit and their benefits in another, so the site can seldom say '
-               'which outweighs the other, and nearly every estimate is one figure with no range.',
-         where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'),
+               'which outweighs the other, and nearly every estimate is one figure with no range. A decision worked out in Ameliorate comes in '
+               'with its costs and benefits, as an outline to edit and post.',
+         where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'), ('outline.html#ameliorate', 'Ameliorate'),
                 ('method.html#categories', 'Categories of cost and benefit')],
          reads=[('data/ise.json', 'Every cost and benefit with its typed estimate and unit, as an entry of the belief it is listed on.'),
                 ('p/{key}.json', 'The truth score of a cost or a benefit, which is its likelihood.'),
                 ('ameliorate/{key}.json', 'A belief&rsquo;s costs and benefits as a topic file that Ameliorate opens, with no estimates in it.')],
-         code=['tools/static-site/views.py', 'tools/static-site/ameliorate.py'],
+         code=['tools/static-site/views.py', 'tools/static-site/ameliorate.py', 'tools/static-site/bring.js'],
          argued=[],
          uses=['truth']),
     dict(key='party', name='Evidence-based voting',
@@ -175,8 +177,11 @@ GOALS = [
          built='Each time a reason is listed under a claim, that listing has a Linkage: whether the reason, if true, would strengthen '
                'or weaken this claim. It starts at 1 and has a page of its own, where reasons for and against the link are filed and '
                'two more questions are asked: is the reason about the same subject, and does it answer the claim as stated. One '
-               'unanswered objection halves it. Most links have not been questioned yet.',
+               'unanswered objection halves it. A reason can also list the necessary helping arguments it cannot bear on the claim '
+               'without, and its Linkage reads no higher than the weakest of them holds up. Most links have not been questioned yet, '
+               'and most reasons do not list what they need yet.',
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
+                ('reading.html#helping', 'Necessary Helping Arguments'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
                 ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
@@ -190,9 +195,6 @@ KEYS = [g['key'] for g in GOALS]
 NAME = {g['key']: g['name'] for g in GOALS}
 
 LEFT = [
-    ('Bring an Ameliorate topic in', 'costs'),
-    ('Compare the claims in Debate', 'grouping'),
-    ('Show on each prediction what', 'conflict'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
     ('Argue which conclusions each belief', 'linkage'),
@@ -211,6 +213,7 @@ LEFT = [
     ('Give every other kind of', 'grouping linkage'),
     ('Argue how valid each group', 'conflict'),
     ('Propose compromises from the interests', 'conflict'),
+    ('List the necessary helping arguments', 'linkage'),
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),

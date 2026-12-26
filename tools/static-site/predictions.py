@@ -143,7 +143,7 @@ def today_of(c):
 def tracker(c, today=None):
     """Every dated or undated prediction on a belief, sorted. Returns a dict of lists of rows, each row a dict with
     the prediction page, the belief, the side ('true' follows if the belief is true, 'false' if it is false), the
-    deadline text, its due date, whether an outcome is recorded, and the outcome."""
+    deadline text, its due date, whether an outcome is recorded, the outcome, and the prediction's own row on the belief."""
     today = today or today_of(c)
     out = {'overdue': [], 'soon': [], 'resolved': [], 'later': [], 'undated': []}
     for b in c.beliefs:
@@ -161,7 +161,7 @@ def tracker(c, today=None):
                     outcome = 'came true' if net >= SETTLED_AT else ('did not' if net <= -SETTLED_AT else 'recorded, still unclear')
                 due = due_date(d.get('deadline'))
                 if due == NOW: due = today
-                row = dict(page=pid, belief=b, side=side, deadline=d.get('deadline') or '', due=due, recorded=recorded, outcome=outcome, truth=t)
+                row = dict(page=pid, belief=b, side=side, deadline=d.get('deadline') or '', due=due, recorded=recorded, outcome=outcome, truth=t, row=d)
                 if recorded: out['resolved'].append(row)
                 elif due is None: out['undated'].append(row)
                 elif due < today: out['overdue'].append(row)

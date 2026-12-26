@@ -77,8 +77,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      examples live on the Linkage Scores hub)
 >   5. Where Else X and Y Are Used (software only; other Ys for this X; other
 >      Xs for this Y)
->   6. Hidden Assumptions Required and 7. Bias Risks Specific to This Linkage
->      (built when either has rows; hold / fail and inflate / deflate, scored)
+>   6. Necessary Helping Arguments (built when it has rows, right after the
+>      Check Table: Helping argument / Holds up / Truth. What has to be true
+>      for X, if true, to bear on Y. Each is a claim with its own page, is
+>      shown under X wherever X is listed under Y, and the linkage score reads
+>      no higher than the weakest of them holds up)
+>   7. Bias Risks Specific to This Linkage (built when it has rows; inflate /
+>      deflate, scored; claims required for the linkage to fail sit beside it)
 >   8. Definitions and Scoring Concepts (the linkage question, the score, audit
 >      lock)
 >   9. Where This Page Is Used (Page / Table / As / Truth: every page that
@@ -211,9 +216,9 @@ A linkage is a single connection, but the graph it lives in matters. The tables 
 | [Other X] |   |   |
 | [Other X] |   |   |
 
-# 📜 Hidden Assumptions Required
+# 📜 Necessary Helping Arguments
 
-If the Linkage Score is below 1.0, something must be true in addition to X for Y to follow. Naming those assumptions is half the work of evaluating any linkage: they are the exact distance between this linkage and "necessarily." Each assumption is itself a claim, scored by its own sub-debate. See the Assumptions page (`/algorithms/assumptions`).
+What has to be true for X, if true, to bear on Y. Each helping argument is a claim with its own page, and the linkage score reads no higher than the weakest of them holds up there. List only what the step cannot do without: suppose X true and the helping argument false, and if X would still move Y, it is a reason to agree and not a helping argument. See the Assumptions page (`/algorithms/assumptions`).
 
 | Required for the linkage to hold | Score | Required for the linkage to fail | Score |
 |---|---|---|---|

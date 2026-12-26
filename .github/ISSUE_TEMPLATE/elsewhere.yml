@@ -35,7 +35,7 @@ body:
     id: address
     attributes:
       label: Claim address
-      description: The claim's own page on that site, starting with https. An address anywhere else is refused.
+      description: The claim's own page on that site, starting with https. An address anywhere else is refused. On Debate Map, click the claim on the map before you copy the address, or it opens the map and no claim.
       placeholder: https://debatemap.app/debates/
     validations:
       required: true

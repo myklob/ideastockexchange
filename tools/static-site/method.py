@@ -221,6 +221,12 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              f'{f2(listing)}, what one reason nobody has argued weighs, and the start at {f2(CONST["DEFLINK"])}. '
              'A linkage nobody has questioned reads where it starts; one objection nobody has answered halves it; a reason filed for the link '
              'raises it again. '
+             '<span id="helping-arguments">A linkage page can also list the necessary helping arguments of its reason, the claims that have to be '
+             'true before the reason bears on the conclusion. Each is counted the same way over everything filed on its own page, '
+             'with a start of 1, and the linkage is the lower of its own count and the weakest of those: '
+             '<span class="form">Linkage = min(count above, weakest helping argument)</span>. One nobody has questioned holds nothing down. '
+             'Whether the reason needs a helping argument at all is argued on that listing&rsquo;s own linkage page, and the hold loosens as people show it does not: '
+             '<span class="form">hold = 1 - its Linkage x (1 - its own count)</span>.</span> '
              + (f'Of the {len(counted)} linkage pages with a reason filed on them, the rule that waits for an argument leaves {still} exactly where '
                 f'they started; counted this way, {fell} read lower, from {f2(low)} to {f2(high)}. ' if counted else '')
              + 'A truth score keeps the linkage page&rsquo;s own truth, which the linkage page shows beside its Score. A work&rsquo;s linkage to a '
