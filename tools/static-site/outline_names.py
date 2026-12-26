@@ -238,6 +238,7 @@ def _listed():
            ('Different subject', 'link.different-subject'), ('Changed claim', 'link.straw-man'),
            ('Weaker claim only', 'link.weaker-only'), ('Wrong side', 'link.wrong-side'), ('Does not follow', 'link.does-not-follow'),
            ('Other explanation', 'link.other-explanation'), ('Only some cases', 'link.only-in-some-cases'),
+           ('Helping argument', 'link.needs'),
            ('Not a real test', 'link.not-diagnostic'), ('Not really at stake', 'link.interest-does-not-bear'),
            ('At stake', AT_STAKE, dict(side='')),
            ('Matters more', 'imp.more'), ('Many people', 'imp.many-people'), ('Lasting', 'imp.lasting'),
@@ -761,6 +762,7 @@ def default_kind(page_kind, section, side='', linkage_type=None, work_type=None,
         kid = f'source.{t.lower()}' if t in WORK_TYPES else None
         if kid is None: return None, PLACE_LABEL[('media', False)]
     elif (section, False) in PLACE_LABEL: return None, PLACE_LABEL[(section, False)]
+    elif section == 'assumption' and side == 'agree' and page_kind == 'linkage': kid = 'link.needs'
     else:
         kid = _DEFAULT.get(section)
         if isinstance(kid, tuple): kid = kid[side == 'disagree'] if side in ('agree', 'disagree') else None

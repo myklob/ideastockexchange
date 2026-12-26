@@ -4,7 +4,8 @@ The owner, December 2026, forwarding a note from a builder in the Collaborative 
 the weak portions of the site and code to better explain and ensure work with collaborative reasoning". The Reason
 Outline is built on Argdown and adds headings and labels of its own, and Argdown's parser stops at one that stands in
 front of a [key], as the first line of every printout does, so an Argdown tool could not open a printout as a map. This file is Argdown and nothing else, and holds what the
-argument map in aif.py holds: reasons and findings, theirs in turn, and the reasons filed on each listing's linkage page.
+argument map in aif.py holds: reasons and findings, theirs in turn, and the reasons and necessary
+helping arguments filed on each listing's linkage page.
 
 How the site's tables become the file (argdown.org/syntax, and the parser @argdown/core, both read on 2026-12-25):
 
@@ -15,6 +16,7 @@ How the site's tables become the file (argdown.org/syntax, and the parser @argdo
                                              with + [reason] under it
     a reason filed against the link          _ [objection] under that argument (Argdown's undercut)
     a reason filed for the link              + [reason] under that argument
+    a necessary helping argument             + [helper] under that argument, being what it takes for granted
 
 Argdown has a mark for an attack on a step of reasoning and none for support of one, which is why a linkage somebody has
 argued gets an argument of its own: a reason under an argument supports something that argument takes for granted, and

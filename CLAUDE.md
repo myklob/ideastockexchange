@@ -250,6 +250,24 @@ signpost prediction (a rate rise as a test of where rates will be a year later) 
 and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
 ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
+**An argument lists the helping arguments it needs** (the owner, December 2026: "Arguments with lower linkage scores that
+need connecting arguments should list necessary assumptions", of "Die Hard is an R-rated film built around killing" filed
+against its being a Christmas movie, which "needs helper arguments to have a strong 'linkage score'"). A necessary helping
+argument is what has to be true before the argument, if true, bears on the page: a claim with a page of its own, filed as an
+`assumption` row with side `agree` on the argument's linkage page (`Corpus.helping`), shown under the argument in the owner's
+words and place, `Necessary helping arguments:` between the thumbs and the Respond link (`helping_line`), posted as
+`link.needs` from the respond page, and written `Helping argument:` under `Linkage:` in a Reason Outline. A linkage reads no
+higher than the weakest of them holds up (`tally.held`; `standing`, every reason on the helper's own page counted from a start
+of 1), so listing one moves nothing and one unanswered objection to it halves the linkage. Whether it is needed at all is argued on
+the helping row's own linkage page, from the Respond link beside it, and what is shown there loosens the hold (`tally.limit`:
+1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. No truth score reads any of it.
+The test for necessary is to suppose the argument true and the helping argument false: if the argument would still move the
+page, it is a reason to agree and not a helping argument. Write it as weak as the step allows, or it is a straw man of the
+argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
+its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
+a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
+reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
 need to be between them", shown after them as a Total "so you can see that the result

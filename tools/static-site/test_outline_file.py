@@ -62,13 +62,20 @@ def fresh():
 PROPERTY = 'argu-members-keep-property-barring-members'
 # opened empty, with one sentence, when the reason it belongs to was split into atomic claims; BARE's last heading asks for it
 VOICE = 'argu-workers-bear-costs-large-companies'
+# opened when the reason it belongs to was given the helping arguments it needs
+NARROWS = 'argu-forced-divestiture-individual-barring-members'
 
 
 def without(t, key):
-    """t with the factor page key taken away, as before it was opened: the page, its rows, and every cell naming it.
-    For a page whose rows have no pages of their own, as PROPERTY's do not."""
-    t.pages = [p for p in t.pages if p['key'] != key]
-    t.edges = [e for e in t.edges if e.get('page') != key]
+    """t with the factor page key taken away, as before it was opened: the page, its rows, every cell naming it, and
+    every page written for it that nothing else lists."""
+    gone, more = {key}, True
+    while more:
+        listed = {e.get(c) for e in t.edges if e.get('page') not in gone for c in ('claim',) + FACTOR_CELLS}
+        more = {p['key'] for p in t.pages if p.get('parent') in gone and p['key'] not in listed} - gone
+        gone |= more
+    t.pages = [p for p in t.pages if p['key'] not in gone]
+    t.edges = [e for e in t.edges if e.get('page') not in gone]
     for e in t.edges:
         for cell in FACTOR_CELLS:
             if e.get(cell) == key: e[cell] = ''
@@ -349,6 +356,12 @@ class TestPrintouts(unittest.TestCase):
                    parent='argu-members-keep-property-barring-members', topic=TOPIC)],
              [dict(page='argu-members-keep-property-barring-members', section='argument', side='disagree', claim='office-voluntary-so-no-right',
                    extra=STAMP)], [{'link': 'argu-members-keep-property-barring-members'}]),
+            ('a helping argument', add('Linkage: [argu-members-regularly-trade-barring-members]',
+                                       ['      Helping argument: Trading on early knowledge of a rule is unfair to other investors.']),
+             [dict(key='trading-early-knowledge-rule-unfair', kind='claim', text='Trading on early knowledge of a rule is unfair to other investors.',
+                   parent='argu-members-regularly-trade-barring-members')],
+             [dict(page='argu-members-regularly-trade-barring-members', section='assumption', side='agree', claim='trading-early-knowledge-rule-unfair',
+                   extra=STAMP)], []),
         ]
         for name, text, pages, edges, changed in cases:
             with self.subTest(name):
@@ -462,7 +475,7 @@ class TestOpeningAFactorPage(unittest.TestCase):
         d = tempfile.mkdtemp(prefix='outline-file-')
         try:
             for name in ('pages.csv', 'edges.csv', 'topics.csv'): shutil.copy(os.path.join(K.CONTENT, name), d)
-            without(without(K.Tables(d), PROPERTY), VOICE).write()
+            without(without(without(K.Tables(d), PROPERTY), VOICE), NARROWS).write()
             def numbers():
                 c = render_site.Corpus(d, 'outline-file')
                 return {k: (c.model.evaluate(t)['truth'], c.model.evaluate(t)['belief'], c.conf.of(t), c.rank.of(t), c.sens.of(t)['n'])
@@ -484,12 +497,25 @@ class TestOpeningAFactorPage(unittest.TestCase):
             out.append(line)
             if line.rstrip().endswith(':') and line.startswith('    ') and 'Own page' not in line:
                 out.append(f'      + A reason under the heading, number {i} zq.')
-        _, f, _ = file('\n'.join(out), without(without(fresh(), PROPERTY), VOICE), mode='strict')
+        _, f, _ = file('\n'.join(out), without(without(without(fresh(), PROPERTY), VOICE), NARROWS), mode='strict')
         self.assertEqual(f.stops, [])
         kinds = sorted(p['kind'] for p in f.pages if p['kind'] not in ('claim', 'belief'))
         self.assertEqual(kinds, ['driver', 'equivalence', 'importance', 'importance', 'linkage', 'linkage', 'linkage', 'linkage', 'linkage',
                                  'linkage', 'uniqueness'])
         self.assertEqual([m.code for m in f.notices if m.code == 'N-EMPTY'], [])
+
+    def test_a_reason_a_helping_argument_is_not_needed_is_filed_and_printed_and_sent_back(self):
+        """Whether the step needs it is argued on the helping argument's own linkage page, and the printout says so."""
+        on = 'argu-christmas-movie-one-die-hard'
+        text = f'Page: [{on}]\n  Helping argument: [christmas-movie-has-share-some]\n    Linkage:\n      - Families can judge a film by its mood without asking what Christ taught zq.\n'
+        _, f, t = file(text)
+        self.assertEqual(f.stops, [])
+        self.assertEqual([p['kind'] for p in f.pages], ['linkage', 'claim'])
+        self.assertEqual([[k for k in a if a.get(k) != b.get(k)] for b, a in f.changed], [['link']])
+        shown = printout(on, depth=3, tables=t)
+        self.assertIn('zq.', shown)
+        _, again, _ = file(shown, t)
+        self.assertEqual((again.stops, again.pages, again.edges, again.changed), ([], [], [], []))
 
     def test_a_factor_page_is_opened_as_the_stored_ones_were(self):
         """Every factor page in the tables, opened again for its row with that page taken away, gets the same key, the
@@ -521,22 +547,25 @@ class TestStops(unittest.TestCase):
     the page they sit under; here each has its Page: line, so its line numbers are one more than the spec's. One key
     differs from the spec's: [ziobrowski-cheng-boyd-ziobrowski] is now a row on the page (a work), so the line that
     Repeats a page that is not a row names [nine-events-which-who] instead. And the row E-ATTACH needs, one with no
-    relevance page of its own, is [forced-divestiture-individual-stocks-narrows]: the spec's [members-keep-property-rights]
-    has had one since December 2026."""
+    relevance page of its own, is [forced-divestiture-individual-stocks-narrows] before its own was
+    opened (NARROWS): the spec's [members-keep-property-rights] has had one since December 2026."""
 
-    def stop(self, text, code, message, mode=None):
-        post, f, t = file(text, mode=mode)
+    def stop(self, text, code, message, mode=None, tables=None):
+        was = tables or base()
+        rows, count = [dict(e) for e in was.edges], (len(was.pages), len(was.edges))
+        post, f, t = file(text, tables, mode=mode)
         mine = [m for m in f.stops if m not in post.stops]
         self.assertEqual([(m.code, m.text) for m in f.stops if m.code == code], [(code, message)], [m.text for m in f.stops])
         self.assertFalse(f.filed)
-        self.assertEqual((len(t.pages), len(t.edges)), (len(base().pages), len(base().edges)))
-        self.assertEqual(t.edges, base().edges)
+        self.assertEqual((len(t.pages), len(t.edges)), count)
+        self.assertEqual(t.edges, rows)
         return mine
 
     def test_the_spec_errors_that_need_the_tables(self):
         self.assertTrue(any(e['claim'] == 'ziobrowski-cheng-boyd-ziobrowski' for e in base().edges if e['page'] == BARRING))
         self.assertFalse(any(e.get('claim') == 'nine-events-which-who' for e in base().edges if e['page'] == BARRING))
-        self.assertFalse(any(e.get('link') for e in base().edges if e['page'] == BARRING and e.get('claim') == 'forced-divestiture-individual-stocks-narrows'))
+        bare = without(fresh(), NARROWS)
+        self.assertFalse(any(e.get('link') for e in bare.edges if e['page'] == BARRING and e.get('claim') == 'forced-divestiture-individual-stocks-narrows'))
         cases = [
             (HEAD + '  + [members-regularly-trade-industry]', 'E-UNKNOWN-KEY',
              'Line 2: there is no page [members-regularly-trade-industry]. Nearest: [members-regularly-trade-industries]. To make a new page with this '
@@ -564,7 +593,7 @@ class TestStops(unittest.TestCase):
             (HEAD + f'  + [{BARRING}]', 'E-SELF', 'Line 2 lists the page as a reason for itself.'),
         ]
         for text, code, message in cases:
-            with self.subTest(code): self.stop(text, code, message)
+            with self.subTest(code): self.stop(text, code, message, tables=without(fresh(), NARROWS) if code == 'E-ATTACH' else None)
 
     def test_the_other_stops_that_need_the_tables(self):
         own = base().by_key[BARRING]['text']
@@ -1225,7 +1254,7 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
                 self.assertNotEqual(f.edges[0]['claim'], 'members-regularly-trade-industries')
 
     def test_a_request_or_a_moved_fallacy_under_a_heading_opens_nothing_there(self):
-        _, f, _ = file(HEAD + '  - [forced-divestiture-individual-stocks-narrows]\n    Importance:\n      Straw man: The row answers a weaker version of the claim.\n')
+        _, f, _ = file(HEAD + '  - [forced-divestiture-individual-stocks-narrows]\n    Importance:\n      Straw man: The row answers a weaker version of the claim.\n', without(fresh(), NARROWS))
         self.assertEqual(f.stops, [])
         self.assertEqual([p['kind'] for p in f.pages], ['linkage', 'claim'])
         self.assertEqual([{k for k in a if a.get(k) != b.get(k)} for b, a in f.changed], [{'link'}])
@@ -1233,7 +1262,7 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
         for head in ('Linkage:', 'Importance:'):
             for req in ('Needs a source: Which statute says so?', 'Correction: The trust rule dates from 1978.'):
                 with self.subTest(head=head, req=req):
-                    _, f, _ = file(HEAD + f'  - [forced-divestiture-individual-stocks-narrows]\n    {head}\n      {req}\n')
+                    _, f, _ = file(HEAD + f'  - [forced-divestiture-individual-stocks-narrows]\n    {head}\n      {req}\n', without(fresh(), NARROWS))
                     self.assertEqual((f.stops, f.pages, f.edges, f.changed), ([], [], [], []))
                     self.assertEqual(len(f.requests), 1)
                     self.assertIn(f'about the {head[:-1].lower()} of a reason to disagree [forced-divestiture-individual-stocks-narrows] on [{BARRING}]',

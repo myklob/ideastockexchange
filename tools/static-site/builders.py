@@ -230,8 +230,8 @@ FILES = [
                      'claims that say much the same thing, broader and narrower ones apart (sayings). A prediction also names the interests at stake in it.'),
     ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown and adds labels of its own.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
-                       'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
-                       'linkage page.'),
+                       'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons and necessary '
+                       'helping arguments filed on each linkage page.'),
     ('argdown/{key}.argdown', 'The same argument as plain text in <a href="https://argdown.org/">Argdown</a>, which Argdown&rsquo;s own '
                               'editor and tools open and draw as a map. A claim&rsquo;s title there is the last part of its page&rsquo;s address.'),
     ('ameliorate/{key}.json', 'A belief with its costs, its benefits and its reasons as a topic file that Ameliorate opens in its playground. '

@@ -177,8 +177,11 @@ GOALS = [
          built='Each time a reason is listed under a claim, that listing has a Linkage: whether the reason, if true, would strengthen '
                'or weaken this claim. It starts at 1 and has a page of its own, where reasons for and against the link are filed and '
                'two more questions are asked: is the reason about the same subject, and does it answer the claim as stated. One '
-               'unanswered objection halves it. Most links have not been questioned yet.',
+               'unanswered objection halves it. A reason can also list the necessary helping arguments it cannot bear on the claim '
+               'without, and its Linkage reads no higher than the weakest of them holds up. Most links have not been questioned yet, '
+               'and most reasons do not list what they need yet.',
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
+                ('reading.html#helping', 'Necessary Helping Arguments'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
                 ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
@@ -210,6 +213,7 @@ LEFT = [
     ('Give every other kind of', 'grouping linkage'),
     ('Argue how valid each group', 'conflict'),
     ('Propose compromises from the interests', 'conflict'),
+    ('List the necessary helping arguments', 'linkage'),
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
