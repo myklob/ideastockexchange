@@ -388,8 +388,8 @@ instead. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` holds every li
 lists a claim or gives a total, in `reading.py` as in the other two modules that write pages. On a belief, claim or
 work page the same rule puts the note on how to take part first under the Contribute heading at the foot
 (`take_part()`): every table already ends with its own Add link. The note is under 60 words and links
-`reading.html#take-part` for the rest. The line under a heading holds facts about the page and, beside the thumbs,
-one clause: "Votes say what feels true and never move a score." On a topic page each section's caption follows its table, with the link
+`reading.html#take-part` for the rest. The line under a heading holds facts about the page only: what a vote measures
+is said with how to take part (`votes_note()`), and how a claim's kind was read is in the panel its Score opens. On a topic page each section's caption follows its table, with the link
 to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
 cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
 topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),

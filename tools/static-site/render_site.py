@@ -1148,7 +1148,6 @@ def render_belief(c, pid):
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
     if who and k == 'belief':
         meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
-    meta.append(f'<span class="vnote">{VOTE_SHORT}</span>')
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
         axis = f'<a href="../t/{c.topic_href(tk)}#direction">the topic axis</a>' if tk else 'the topic axis'
@@ -2105,8 +2104,7 @@ def render_special(c, pid):
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('Listed as', 'rowkind'), ('Value', 'value')):
         if (k, key) in (('importance', 'rowkind'), ('driver', 'direction')): continue
         if sp.get(key): fields.append(f'{lab}: {esc(sp[key])}')
-    fields.append(f'<span class="vnote">{VOTE_SHORT}</span>')
-    o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
+    if fields: o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
     key = c.key[pid]
     # connected pages
     x, y = sp.get('x'), (sp.get('y') if k != 'uniqueness' else sp.get('z'))
@@ -2294,8 +2292,7 @@ def render_media(c, pid):
     o.append(f'{kind_label(c, "media", typ)}<h1>{esc(c.standalone(pid))} {vote_links(c, pid, detail=True)}</h1>')
     meta = []
     if sp.get('where'): meta.append('Where to find it: ' + esc(sp['where']))
-    meta.append(f'<span class="vnote">{VOTE_SHORT}</span>')
-    o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    if meta: o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
     # ---- beliefs this work carries
     cites = work_cites(c, pid)
     spare = []
@@ -2485,10 +2482,10 @@ def claim_kind(c, pid):
     return memo[pid]
 
 def kind_line(c, pid, up='../'):
-    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer and saying how it was read."""
-    kind, how, words = claim_kind(c, pid)
-    return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>, '
-            f'{esc(CT.describe(kind, how, words))}')
+    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer. How the kind was read is
+    in the Score panel, beside the kind of debate it sets."""
+    kind = claim_kind(c, pid)[0]
+    return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>')
 
 # ------------------------------------------------------------------------------------------------ the Score
 # One number on every heading, opening the rule for the page's kind of debate (score_rules.py says which).
@@ -2617,10 +2614,11 @@ def score_panel(H, c, pid):
     if d is None: return ''
     up = H.up; rule = rule_of(c, pid); rid = rule['id']; s = c.stats(pid); k = c.kind(pid)
     kind = f'<a href="{up}{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
+    read = f' How the kind was read: {esc(CT.describe(*claim_kind(c, pid)))}.' if k in ('belief', 'claim') else ''
     o = ['<div class="how" id="score-how" popover aria-labelledby="score-how-title">',
          '<button type="button" class="x" popovertarget="score-how" popovertargetaction="hide" aria-label="Close">×</button>',
          f'<p class="ht" id="score-how-title">How this score is worked out</p>',
-         f'<p><span class="lab">Kind of debate</span> {kind}. {esc(d["asks"])}</p>',
+         f'<p><span class="lab">Kind of debate</span> {kind}. {esc(d["asks"])}{read}</p>',
          f'<p><span class="lab">What settles it</span> {d["settles"]}</p>',
          f'<p><span class="lab">Rule</span> <a href="{up}{rule["href"]}">{esc(rule["name"])}</a>. {esc(rule["short"])}</p>',
          f'<p class="form">{esc(rule["formula"])}</p>',
@@ -2718,8 +2716,6 @@ NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
 VOTE_NOTE = 'A vote says what a person feels is true, not what is true. Votes are shown next to what the analysis says and never move a score.'
 VOTE_HOW = 'Thumbs up when a claim feels true to you, thumbs down when it feels false. One click is the whole vote, with no account.'
-# on the line under a page's heading; every page that carries it is one folder down
-VOTE_SHORT = 'Votes say <a href="../reading.html#votes">what feels true</a> and never move a score.'
 GIT_NOTE = 'If you would rather use git, everything here is stored in the <a href="%s">repository</a>' % REPO
 NEXT_NOTE = ('What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
              'as your vote for that claim or opens a pull request with your post for the maintainer to merge.')
@@ -3086,15 +3082,23 @@ def forms_grid(up, page, sections, first=True):
     return '<div class="forms">' + ''.join(add_form(up, s, 'agree', page, first=first) for s in sections) + '</div>'
 
 
+def votes_note(up):
+    """What the thumbs on a page measure and what they leave alone, said with the rest of how to take part (the owner,
+    December 2026, of the line that stood under every heading: "It is weird to say this, and not have it be near the
+    discussion of the vote")."""
+    return ('<p class="fine" id="votes-note"><strong>Votes</strong> show what is popular, not what is strong, so they never move a score. '
+            f'<a href="{up}{GUIDE.PAGE}#votes">What a vote says</a>.</p>')
+
+
 def take_part(up, page_kind='page', key=None):
     """The one note on a page about taking part, in its Contribute section at the foot (an explanation goes under what
     it explains, and every table already ends with its own Add link): what a form does and the account it needs, with
-    a link to the guide page for what happens after the button and the ways in without a form or an account; then,
-    for a page with a key, the page as a Reason Outline."""
+    a link to the guide page for what happens after the button and the ways in without a form or an account; then what a
+    vote measures; then, for a page with a key, the page as a Reason Outline."""
     return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Each Add link opens a short form that becomes a GitHub '
             f'issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            + (outline_link(key, up) if key else ''))
+            + votes_note(up) + (outline_link(key, up) if key else ''))
 
 
 OUTLINE_LINK = 'This page as a Reason Outline'
@@ -7546,7 +7550,7 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.rate,.votes,a.argue,.acts,.how{display:none}}
