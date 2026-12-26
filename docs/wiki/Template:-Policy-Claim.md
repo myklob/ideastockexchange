@@ -4,7 +4,7 @@
 
 **Kind:** Page template  
 **Purpose:** Someone should do something. The stock issues of policy debate: a real problem, a cause the rules already in place will not fix, a remedy that works, a way to adopt it, costs worth paying, no better way to the same end, no right or law it crosses, and the power to do it.  
-**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind on its meta line  
+**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind at its foot  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/senior-executive-branch-officials.html  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
