@@ -14,7 +14,8 @@ The owner asked whether there was anything else to do for the request to work wi
   person's words on the wrong side or replaced them with another claim. A fifth reader proved eight more in the rewrite, most
   of them from judging a box by its type or by where its words stood, so each box sent out now carries a mark of its sentence.
   All are fixed, each with a test. The last 3,800 random made-up topics all filed with no line refused, no typed word missing
-  and nothing on the wrong side: do that again after any change.
+  and nothing on the wrong side: do that again after any change. A made-up topic opened in its playground
+  and downloaded again kept every word, type and note and gave every box a new id. The menu there is More, Topic, Download.
 - **Debate Map.** All 431 public maps were asked for and 429 answered. They hold 745,000 claims, of which about 23,500 look
   typed by a person; most of the rest start with a phrase in brackets that a program wrote. Two similarity models cut the
   pairs, and three readers, one of whom never saw the models' list, found the same single match
