@@ -135,9 +135,12 @@ class TestOnTheSite(unittest.TestCase):
         got = {}
         for key in ('b', 'c', 'n', 'r'):
             h = RS.render_belief(self.c, self.c.tabs[key])
-            m = re.search(r'Kind of claim: <a href="\.\./types\.html#(\w+)">[^<]+</a>, ([^·<]+)', h)
+            m = re.search(r'Kind of claim: <a href="\.\./types\.html#(\w+)">[^<]+</a>(?= ·|</p>)', h)
             self.assertIsNotNone(m, f'{key}: no kind line under the heading')
-            got[key] = (m.group(1), m.group(2).strip())
+            panel = h[h.find('id="score-how"'):]
+            read = re.search(r'How the kind was read: ([^<]+)\.</p>', panel)
+            self.assertIsNotNone(read, f'{key}: the Score panel does not say how the kind was read')
+            got[key] = (m.group(1), read.group(1).strip())
         self.assertEqual(got['b'][0], 'causal')
         self.assertEqual(got['c'], ('causal', 'typed where a belief lists it as a premise (Causal)'))
         self.assertEqual(got['n'][0], 'policy')
