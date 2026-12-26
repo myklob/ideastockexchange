@@ -254,6 +254,24 @@ class TestSplittingAReason(unittest.TestCase):
         self.assertEqual((t.by_key['r3']['text'], t.by_key['r3'].get('standalone') or ''), ('Street trees raise nearby home prices.', ''))
         self.assertEqual(ledger['a|r3']['standalone'], 'Street trees raise the price of a home because buyers pay for shade.')
 
+    def test_a_part_split_off_is_not_handed_out_to_be_read_again(self):
+        ledger = {}
+        f, t = self.file(copy.deepcopy(GOOD), ledger)
+        new = [e for e in t.edges if e.get('section') == 'argument' and (e.get('claim') or '') not in ('', 'r1', 'r2', 'r3', 'r4')]
+        self.assertTrue(new)
+        self.assertEqual({B.ledger_key(e['page'], e['claim']) for e in new} - set(ledger), set())
+        self.assertEqual([r['text'] for g in B.groups(t, ledger=ledger) for r in g['rows'] if r['id'] in {e['claim'] for e in new}], [])
+
+    def test_a_part_the_site_already_has_a_page_for_lists_that_page(self):
+        """A second page is not written, and the words are not held for a number this reason did not have."""
+        t = K.Tables(self.d); t.by_key['r4']['text'] = 'Watering a young street tree took 20 gallons a week in 2019.'; t.write()
+        d = copy.deepcopy(GOOD[0]); d['because'] = ['Watering a young street tree took 20 gallons a week in 2019.']
+        f, t = self.file([d])
+        self.assertEqual(f.count['held'], 0, f.held)
+        self.assertEqual([e['claim'] for e in t.edges if e['page'] == 'r1' and e['section'] == 'argument'], ['r4'])
+        d['because'] = ['Watering a young street tree took 21 gallons a week in 2019.']
+        self.assertIn('a number the reason did not', ' '.join(A.faults(A.tidy(d), 'Shade.', '', f.by_text)))
+
     def test_how_a_split_reason_bears_on_the_page_shows_on_its_linkage_figure(self):
         """The "so" half of a split reason is on its linkage page, so the figure that opens that page says it on hover."""
         self.file([copy.deepcopy(GOOD[0])])
@@ -291,7 +309,7 @@ class TestSplittingAReason(unittest.TestCase):
         seen = 0
         for key, d in ledger.items():
             page, rid = key.split('|', 1)
-            self.assertIn(d['verdict'], ('keep', 'rewrite'), key)
+            self.assertIn(d['verdict'], ('keep', 'rewrite', 'part'), key)
             if rid.startswith('row:'):
                 e = t.edges[int(rid[4:])]
                 self.assertEqual(e.get('page'), page, key)

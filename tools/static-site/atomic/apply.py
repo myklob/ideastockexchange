@@ -77,13 +77,15 @@ def tidy(d):
     return out
 
 
-def faults(d, was, around):
-    """Why a rewrite cannot be filed as written, as a list of plain sentences; empty when it can."""
+def faults(d, was, around, known=()):
+    """Why a rewrite cannot be filed as written, as a list of plain sentences; empty when it can. A part that says word
+    for word what a page (`known`) already says lists that page and writes nothing, so its words are not checked again."""
     out = []
     if not d['core']: return ['it has no core claim']
     said = [('core', d['core'])] + [(n, t) for n in LISTS for t in d[n]] + ([('bridge', d['bridge'])] if d['bridge'] else [])
     allowed = numbers(was) | numbers(around)
     for name, t in said:
+        if name in LISTS and norm(t) in known: continue
         found = STANDALONE.pointers(t)
         if found: out.append(f'{name} points at something it does not name ({", ".join(found)}): {t}')
         extra = numbers(t) - allowed
@@ -127,7 +129,11 @@ class Filer:
         self.count = dict(kept=0, rewritten=0, because=0, siblings=0, findings=0, bridges=0, folded=0, held=0, already=0)
         self.held, self.dropped, self.moved, self.free = [], [], {}, []
 
-    def add(self, page, section, side, text, src):
+    def part(self, page, rid, text, second):
+        """A reason split off is one claim the same reader or readers already judged, so it is not handed out to be read again."""
+        self.ledger[B.ledger_key(page, rid)] = {'verdict': 'part', 'was': text, 'second_reader': second}
+
+    def add(self, page, section, side, text, src, second=False):
         """One new row on `page` saying `text`: on the page that already says exactly that if there is one."""
         t = self.t
         same = self.by_text.get(norm(text))
@@ -141,6 +147,7 @@ class Filer:
         e = K.page_row(f, t, claim=key)
         if src: e['extra'] = IT.fmt_extra(src)
         t.add(pages, [e])
+        if section == 'argument': self.part(page, key, text, second)
         return key
 
     def bridge(self, e, sentence):
@@ -213,7 +220,7 @@ class Filer:
         if d['verdict'] != 'rewrite' or d['core'] == row['text']:
             self.ledger[key] = {'verdict': 'keep', 'was': row['text'], 'second_reader': second}
             self.count['kept'] += 1; return
-        wrong = faults(d, row['text'], group.get('parent_text', ''))
+        wrong = faults(d, row['text'], group.get('parent_text', ''), self.by_text)
         if not k and (d['because'] or d['bridge'] or d['findings']):
             wrong.append('it is words only, with no page to hold a because, a bridge or a finding')
         if k and t.by_key[k].get('kind') != 'claim': wrong.append('its page is not a claim page')
@@ -234,14 +241,15 @@ class Filer:
             alone = t.by_key[k].pop('standalone', '')
             if at is not None: self.fold(twin, k, e, at)
             self.by_text[norm(d['core'])] = k
-            for s in d['because']: self.count['because'] += bool(self.add(k, 'argument', 'agree', s, src))
+            for s in d['because']: self.count['because'] += bool(self.add(k, 'argument', 'agree', s, src, second))
             for s in d['findings']: self.count['findings'] += bool(self.add(k, 'evidence', 'agree', s, src))
-            for s in d['siblings']: self.count['siblings'] += bool(self.add(page, 'argument', e.get('side') or 'agree', s, src))
+            for s in d['siblings']: self.count['siblings'] += bool(self.add(page, 'argument', e.get('side') or 'agree', s, src, second))
             if d['bridge']: self.bridge(e, d['bridge']); self.count['bridges'] += 1
         else:
             alone, e['text'] = '', d['core']
             for s in d['siblings']:
                 t.add([], [{'page': page, 'section': 'argument', 'side': e.get('side', ''), 'text': s}])
+                self.part(page, f'row:{len(t.edges) - 1}', s, second)
                 self.count['siblings'] += 1
         if d['dropped']: self.dropped.append((page, rid, d['dropped']))
         self.ledger[key] = dict({'verdict': 'rewrite', 'was': row['text'], 'second_reader': second},
