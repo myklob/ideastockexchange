@@ -213,6 +213,15 @@ class TestABetOnAScoreIsAPool(unittest.TestCase):
         p = M.Book([late, first], lambda k: 0.5).line('a', self.DUE)
         self.assertEqual((p['line'], p['opened_at'], p['opened']), (2.16, 100, '2026-12-05'))
 
+    def test_a_change_in_how_scores_are_counted_moves_the_number_to_beat(self):
+        """The rule put the Score up by a quarter of a point while the pool was open. Held to 2.16 a Score of 2.40 would pay the
+        side that said higher for something nobody filed."""
+        book = lambda mark: M.Book(self.ROWS, lambda k: 0.5, None, lambda key, due: mark, None, lambda key, due: 0.25 if (key, due) == ('a', self.DUE) else 9.0)
+        for mark, settled in ((2.40, 'disagree'), (2.41, 'returned'), (2.42, 'agree')):
+            p = book(mark).line('a', self.DUE)
+            self.assertEqual((p['line'], p['line_now'], p['left_out'], p['settled']), (2.16, 2.41, 0.25, settled), mark)
+        self.assertEqual(self.book(2.40).line('a', self.DUE)['line_now'], 2.16)
+
     def test_two_months_on_one_page_are_two_pools(self):
         rows = self.ROWS + [srow('a', 'u1', 'disagree', 20, 4, due='2027-02-28', line=2.40, date='2027-01-03')]
         b = M.Book(rows, lambda k: 0.5, None, lambda key, due: {self.DUE: 2.41}.get(due))
@@ -270,6 +279,13 @@ class TestTheLedgerIsOneTable(unittest.TestCase):
                      'a,u4,score,agree,25,,10,2026-12-05,2027-01-31,,100\n'
                      'a,u5,score,agree,25,,11,2026-12-05,2027-01-31,2.16,\n')
         self.assertEqual(sorted(r['login'] for r in M.read(self.d)), ['u1', 'u2'])
+
+    def test_a_bet_on_a_score_keeps_the_version_its_line_was_counted_from(self):
+        rows = []
+        for n, (kind, commit) in enumerate(((M.ON_SCORE, 'c' * 40), (M.ON_SCORE, None), (M.ON_SCORE, 'master'), ('invest', 'c' * 40)), 1):
+            rows = M.record(rows, 'a', f'u{n}', kind, 'agree', 5, 0.5, n, '2026-12-05', '2027-01-31', 2.16, 100, commit)
+        M.write(self.d, rows)
+        self.assertEqual({r['login']: r['commit'] for r in M.read(self.d)}, {'u1': 'c' * 40, 'u2': None, 'u3': None, 'u4': None}, 'what stands there is handed to git, so nothing but the name of a version may')
 
     def test_a_ledger_written_before_bets_on_a_score_still_reads(self):
         with open(M.path_of(self.d), 'w', encoding='utf-8') as fh:

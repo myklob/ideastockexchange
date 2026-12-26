@@ -76,6 +76,10 @@ class TestBothSidesStartLevelAndFollowTheScore(unittest.TestCase):
         for a, b in ((2.164, 2.416), (-0.37, 0.38), (10.005, 9.995), (0.125, 0.135)):
             self.assertEqual(W.strength(a, b)['change'], round(MK.shown(b) - MK.shown(a), 2), (a, b))
 
+    def test_what_a_change_in_how_scores_are_counted_did_is_left_out(self):
+        self.assertEqual(W.strength(1.0, 3.5, 2.0), W.strength(1.0, 1.5)); self.assertEqual(W.strength(1.0, 3.5, 2.5), {'change': 0.0, 'for': W.BASE, 'against': W.BASE})
+        self.assertEqual(W.strength(0.0, 0.0, -0.30000000000000004)['change'], 0.3, 'nothing is left over from adding hundredths up')
+
     def test_a_war_with_a_score_missing_has_no_strength(self):
         self.assertIsNone(W.strength(1.0, None)); self.assertIsNone(W.strength(None, 1.0))
 
@@ -411,7 +415,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        import render_site as RS
+        import history as HISTORY, render_site as RS
         cls.RS = RS
         cls.with_, cls.without = corpus(), corpus()
         c0 = RS.Corpus(cls.with_, 'wars')
@@ -429,6 +433,10 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         W.write(cls.with_, rows)
         MK.write_marks(cls.with_, {('b', '2020-06-30'): 1.47, ('a', '2020-07-07'): MK.GONE},
                        {('b', '2020-06-30'): '2020-07-01', ('a', '2020-07-07'): '2020-07-08'})
+        # a character reads the record of a belief's Score, which holds belief a here, and belief a has met a change in the rule
+        for d in (cls.with_, cls.without):
+            HISTORY.write(d, [('2020-01-01', 'a', 2.5, [])], [('2020-01-01', '0' * 40, n)])
+            RC.write(d, {(RC.BELIEF, 'a', ''): [RC.Recount('2020-01-01', '0' * 40, 1.0, 1.75, '2020-01-02')]})
         cls.out_w, cls.out_n, cls.out_2 = (tempfile.mkdtemp(prefix=p) for p in ('wars-w-', 'wars-n-', 'wars-2-'))
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
         cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
@@ -630,18 +638,22 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         sec = re.search(r'<section\b[^>]*id="character".*?</section>', h, re.S).group(0)
         samples = [H.unescape(x) for x in re.findall(r'<pre class="brief"><code>(.*?)</code></pre>', sec, re.S)]
         self.assertEqual(len(samples), 2)
-        listed = self.data(self.out_w, 'beliefs.json')['beliefs']
-        key, score = listed[0]['key'], listed[0]['score']
+        listed = {b['key']: b['steady_score'] for b in self.data(self.out_w, 'history.json')['beliefs']}
+        key, score = 'a', listed['a']
+        self.assertEqual((score, listed['b']), (1.75, None), 'the last Score recorded for a, less the 0.75 a change in the rule put it up by, and b, which nothing is recorded for')
         py = samples[1].replace("('KEY1', 'for', 0.00)", repr((key, 'for', round(score - 1.23, 2)))).replace("('KEY2', 'against', 0.00)", repr((key, 'against', round(score - 1.23, 2))))
         self.assertEqual(py.count(f'({key!r}, '), 2, 'the sample no longer holds the places a key goes')
         asked = []
+        def run(sample):
+            got = {}; asked.clear()
+            with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(sample, 'the sample on api.html', 'exec'), got)
+            return got['character']
         def answer(url):
             self.assertTrue(url.startswith(self.RS.PUBLIC), url); asked.append(url)
             with open(os.path.join(self.out_w, url[len(self.RS.PUBLIC):]), 'rb') as fh: return io.BytesIO(fh.read())
-        got = {}
-        with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(py, 'the sample on api.html', 'exec'), got)
         want = W.strength(round(score - 1.23, 2), score)
-        self.assertEqual(got['character'], {'strength': want['for'], 'speed': want['against'], 'recovery': None}, 'KEY3 is no belief, so recovery is None')
+        self.assertEqual(run(py), {'strength': want['for'], 'speed': want['against'], 'recovery': None}, 'KEY3 is no belief, so recovery is None')
+        self.assertEqual(run(py.replace('KEY3', 'b')), run(py), 'an ability whose belief has nothing recorded yet has a number')
         self.assertEqual((want['for'], want['against']), (W.BASE + 123, W.BASE - 123))
         self.assertEqual(len(asked), 2)
         self.assertIn('href="api.html"', self.page(self.out_w, 'about.html')); self.assertIn('href="api.html"', self.page(self.out_w, 'method.html'))

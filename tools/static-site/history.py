@@ -354,8 +354,8 @@ class Repo:
         return subprocess.run(['git', '-C', self.root, 'cat-file', '-e', f'{commit}^{{commit}}'], capture_output=True).returncode == 0
 
     def written(self):
-        """The version that last wrote the record, or '' when none has."""
-        return self.git('log', '-1', '--format=%H', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS)))
+        """The version that last wrote the record, or what a change in the rule did, or '' when none has."""
+        return self.git('log', '-1', '--format=%H', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS, RECOUNT.FILE)))
 
     def beside(self, commit, names, into):
         """Those of `names` that stood in the content folder at `commit`, written under `into`."""
