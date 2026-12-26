@@ -39,7 +39,8 @@ WITH_A_WAR = [('strength_rule', 'The rule for Player strength, as index.json giv
 ITS_OWN_FILE = [
     ('added', 'What was filed on the belief, or on a page beneath it, while the war ran: what was filed on the belief itself first, then a step '
               'beneath it and so on, the heaviest first at each step. Each has key (its own page, or null), '
-              'statement, kind (reason, finding, prediction or interest), side (for or against: the side of the war it was filed for), '
+              'statement, kind (reason, finding, prediction or interest), side (the side of the war it was filed for: for, against, or both when '
+              'reasons on each side rest on the page it was filed on), '
               'listed_on (the key of the page it was filed on), total_score (what it counts for on that page, or null), and added_by and '
               'added (the GitHub account that filed it and the day, each null where the tables hold none). In the war&rsquo;s own file only.'),
 ]

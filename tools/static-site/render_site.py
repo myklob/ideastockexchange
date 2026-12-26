@@ -5943,24 +5943,48 @@ READ_BY_A_SCORE = {('argument', 'agree'): ('agree', 'reason', 1), ('argument', '
                    ('evidence', 'agree'): ('for', 'finding', 1), ('evidence', 'disagree'): ('against', 'finding', -1),
                    ('prediction', 'agree'): ('pt', 'prediction', 1), ('prediction', 'disagree'): ('pf', 'prediction', -1),
                    ('interest_listing', ''): ('interests', 'interest', 1)}
+# the pages an entry names that its weight is worked out from: the claim itself, and the pages that argue what it is multiplied by
+WEIGHED_BY = ('claim', 'link', 'imp', 'uniq', 'bearing')
 
 def read_by_a_score(c):
     """{page: [(an entry's place in the tables, the entry, its line in Corpus.stats and its place there, what it is called, which way
-    it pushes the page)]}, for every entry a Score reads. Made once."""
+    it pushes the page)]}, for every entry a Score reads. A premise the page cannot stand without is on no line of a Score, but it can
+    hold the page's truth down, so it is here with None for its line. Made once."""
     if getattr(c, '_read', None) is None:
         c._read, n = {}, collections.Counter()
         for i, e in enumerate(c.rows[1]):
             part = READ_BY_A_SCORE.get((e.get('section'), e.get('side') or ''))
-            if part is None: continue
-            line, kind, way = part
-            c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
+            if part:
+                line, kind, way = part
+                c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
+            elif e.get('section') == 'component' and IT.parse_extra(e.get('extra')).get('lb', '').upper() == 'Y':
+                c._read.setdefault(e['page'], []).append((i, e, None, 'premise', 1))
     return c._read
 
+def rests_on(c, key):
+    """{page: (the fewest steps to it from `key`, the ways it pushes that page's Score, 1 for and -1 against)}: every page the Score of
+    `key` is worked out from, `key` itself first. A page read by entries on both sides, such as an interest they all serve, pushes both."""
+    out, level, steps = {key: (0, {1})}, [(key, 1)], 0
+    while level:
+        steps, beneath = steps + 1, []
+        for page, way in level:
+            for _, e, line, _, part_way in read_by_a_score(c).get(page, ()):
+                if line is None and page == key: continue      # a premise holds down a page's own truth, which its own Score does not read
+                for k in (e.get(col) for col in WEIGHED_BY):
+                    if k not in c.tabs: continue
+                    ways = out.setdefault(k, (steps, set()))[1]
+                    if part_way * way not in ways: ways.add(part_way * way); beneath.append((k, part_way * way))
+        level = beneath
+    return out
+
 def added_since(c, w):
-    """Every entry filed on a war's page, or on a page beneath it, while the war ran: what the entry is, the page it is listed on, its
-    Total score as that page shows it, and the side of the war it was filed for. A reason against a reason to agree is against
-    the belief, and a page read from both sides counts where it is read nearest the top. What was filed on the war's own page,
-    which is what its Score adds up, comes first, then what was filed a step beneath it and so on, the heaviest first at each step.
+    """Every entry filed on a war's page, or on a page its Score rests on, while the war ran: what the entry is, the page it is listed
+    on, its Total score as that page shows it, and the side of the war it was filed for. A reason against a reason to agree is
+    against the belief, and an entry on a page that both sides rest on is on both. What was filed on the war's own page, which is
+    what its Score adds up, comes first, then what was filed a step beneath it and so on, the heaviest first at each step.
+
+    The side an entry was filed for is not always the way it moved the Score: a recorded result turns most of what either side
+    files to the side it came out on, and an objection to a reason that already counts below 0 helps the side that reason is on.
 
     An entry is the war's when it is past the count the tables held as the war began, because entries are only ever appended. A
     war that is over stops at the count they held when its last day ended (history.entries_at); until the record has reached
@@ -5968,27 +5992,21 @@ def added_since(c, w):
     if w.get('entries') is None: return []
     over = w['state'] == WARS.ENDED
     end = HISTORY.entries_at(c.history_days, w['ends']) if over else None
-    side, level, steps, out = {w['page']: 1}, [w['page']], 0, []
-    while level:
-        beneath = []
-        for key in level:
-            pid = c.tabs[key]
-            for i, e, (line, n), kind, part_way in read_by_a_score(c).get(key, ()):
-                way = part_way * side[key]
-                if i >= w['entries'] and (end is None or i < end):
-                    d = dict(id=c.tabs.get(e.get('claim')), text=e.get('text'), source=e.get('source'), **IT.parse_extra(e.get('extra')))
-                    if not (over and end is None and (d.get('added') or '') > w['ends']):
-                        r = c.stats(pid)['rows'][line][n] if line in c.stats(pid)['rows'] else None
-                        counting = r is not None and 'weight' in r
-                        # a page that counts every reason shows a weight, which its side signs; any other shows it signed already
-                        total = counted_weight(r) if counting else r['score'] if r is not None else None
-                        out.append(dict(d=d, on=pid, steps=steps, kind=kind, own='for' if part_way > 0 else 'against', side='for' if way > 0 else 'against',
-                                        total=total, shown=f2(total) if counting else sf(total),
-                                        pull=0.0 if total is None else total if counting else total * part_way))
-                for col in ('claim', 'link', 'imp', 'uniq'):
-                    k = e.get(col)
-                    if k in c.tabs and k not in side: side[k] = way; beneath.append(k)
-        level, steps = beneath, steps + 1
+    out = []
+    for key, (steps, ways) in rests_on(c, w['page']).items():
+        pid = c.tabs[key]
+        for i, e, line, kind, part_way in read_by_a_score(c).get(key, ()):
+            if line is None or i < w['entries'] or (end is not None and i >= end): continue
+            d = dict(id=c.tabs.get(e.get('claim')), text=e.get('text'), source=e.get('source'), **IT.parse_extra(e.get('extra')))
+            if over and end is None and (d.get('added') or '') > w['ends']: continue
+            rows = c.stats(pid)['rows'].get(line[0]); r = rows[line[1]] if rows else None
+            counting = r is not None and 'weight' in r
+            # a page that counts every reason shows a weight, which its side signs; any other shows it signed already
+            total = counted_weight(r) if counting else r['score'] if r is not None else None
+            out.append(dict(d=d, on=pid, steps=steps, kind=kind, own='for' if part_way > 0 else 'against',
+                            side='both' if len(ways) > 1 else 'for' if part_way in ways else 'against',
+                            total=total, shown=f2(total) if counting else sf(total),
+                            pull=0.0 if total is None else total if counting else total * part_way))
     return sorted(out, key=lambda x: (x['steps'], x['total'] is None, -x['pull'], c.rowtext(x['d'])))
 
 def render_war(c, w, title):
@@ -6014,7 +6032,7 @@ def render_war(c, w, title):
     added = added_since(c, w)
     if added:
         H = Html(c, '../p/', '../')
-        sides = {s: [x for x in added if x['side'] == s] for s in ('for', 'against')}
+        sides = {s: [x for x in added if x['side'] in (s, 'both')] for s in ('for', 'against')}
         def filed(rows):
             if not rows: return ''
             h = ['<table class="scored"' + (f' data-of="{len(rows)}"' if len(rows) > WAR_ADDED else '')
@@ -6024,11 +6042,11 @@ def render_war(c, w, title):
                 on = '' if x['on'] == pid else f'<div class="src">{x["kind"].capitalize()} {x["own"]}: {H.a(x["on"], strip_period(c.standalone(x["on"])))}</div>'
                 h.append(f'<tr><td class="rk">{i}</td><td class="t">{H.rowtext(x["d"])}{on}</td><td class="sc">{x["shown"]}</td></tr>')
             return ''.join(h) + '</tbody></table>'
-        cut = (f' The first {WAR_ADDED} on a side are listed here, and all of them in <a href="{esc(data)}">this war as data</a>.'
+        cut = (f'<p class="more"><a href="{esc(data)}">All of them in this war as data &rarr;</a></p>'
                if any(len(x) > WAR_ADDED for x in sides.values()) else '')
         o.append(H.section('Added Since the War Began', f'Filed on the {noun}, or on a page beneath it, while the war ran. Total score is what each counts for on the page '
-                           f'it was filed on.{cut}', GUIDE.link('war-page'), anchor='added', raw=True)
-                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed(sides['for']), filed(sides['against'])) + '</section>')
+                           'it was filed on.', GUIDE.link('war-page'), anchor='added', raw=True)
+                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed(sides['for']), filed(sides['against'])) + cut + '</section>')
     o.append(stamp(c, up='../') + FOOT)
     return ''.join(o)
 
@@ -6130,7 +6148,8 @@ def render_api(c, title):
              + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}history.json</code>. The file also carries '
              + ' and '.join(f'<code>{a}</code>' for a, _ in API.WITH_THE_HISTORY) + ', the first and the last day recorded. Every day is counted by the rule the Score '
                'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so a game that keeps the day a character was made, and reads that '
-               'day&rsquo;s Score here, is not moved when the rule changes. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
+               'day&rsquo;s Score here, always compares two Scores counted by one rule. When the rule changes both are worked out again, and how far apart they '
+               'are can change with it. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
     o.append('<section id="index"><h2><span>Where everything is</span></h2>' + table(API.INDEX_FIELDS) + '</section>')
     js = (f"const war = await (await fetch('{at}wars/WAR.json')).json();\n"
           "const mine = war.player_strength ? war.player_strength.for : null;   // or .against\n"
@@ -7768,7 +7787,7 @@ main.index h1{font-size:clamp(24px,3vw,36px)}.lede{font-size:15px;color:var(--in
 .hc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;margin:18px 0 14px;font:500 12px/1.2 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
 .hy{position:relative;width:3.4em}.hy span{position:absolute;right:0;transform:translateY(-50%)}.hy:nth-of-type(3) span{right:auto;left:0;font-weight:700;color:var(--ink)}
 .hp{position:relative;height:120px;touch-action:pan-y}.hp svg{display:block;width:100%;height:100%;overflow:visible}.hp path{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hp path.z{stroke:var(--line);stroke-width:1}
-.hp i{position:absolute;left:100%;width:8px;height:8px;margin:-6px 0 0 -6px;border:2px solid var(--ground);border-radius:50%;background:var(--navy)}.hc>p{grid-column:2;display:flex;justify-content:space-between;margin:0;color:var(--mute)}
+.hp i{position:absolute;left:100%;box-sizing:content-box;width:8px;height:8px;margin:-6px 0 0 -6px;border:2px solid var(--ground);border-radius:50%;background:var(--navy)}.hc>p{grid-column:2;display:flex;justify-content:space-between;margin:0;color:var(--mute)}
 .hp u{position:absolute;top:0;bottom:0;width:1px;background:var(--mute);pointer-events:none}.hp u b{position:absolute;bottom:100%;left:0;padding:2px 6px;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:500;white-space:nowrap}.hp u.end b{left:auto;right:0}
 .mv{display:flex;gap:10px}.mv+.mv{margin-top:6px}.mv>b{flex:0 0 3.4em;text-align:right;font:600 13px/1.5 var(--sans);font-variant-numeric:tabular-nums}.hist td{white-space:nowrap}.hist td.u{white-space:normal;width:100%}
 .goes{margin:12px 0 0;font-size:13px}.goes a{font-weight:600}h2 .n{font-weight:400;font-size:12px;white-space:nowrap}

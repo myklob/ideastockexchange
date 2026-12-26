@@ -889,15 +889,15 @@ measured on the day: the repository holds every version of the tables, so a day 
 default branch held before it ended that can be read, and a night the job misses is filled in by the next. A version that cannot be
 fetched stops the run; it is never taken for one that cannot be read, or a failed download would drop a day for good. **Every day is counted by the rule in
 force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
-worked out again (20 seconds for the first 20 versions). So a line is always something filed and never a change in how Scores are counted, a
+worked out again (under a minute for the first 20), as it is every Sunday, for a change in the rule that the last day does not show. So a line is always something filed and never a change in how Scores are counted, a
 session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
 the guide says. A Score is a sum, so a change splits exactly into the entries that were filed, taken off, or came to weigh more or
 less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
 kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
-refuses (`test_history.py`). At most three entries are named, the ones that moved the Score the way it went first, and the rest are
-one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
+refuses (`test_history.py`). The ones that moved the Score the way it went are named first; where more than four entries moved it,
+three are named and the rest are one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
 its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
-start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. No scorer reads any of it.
+start there always compares two Scores counted by one rule, though a change in the rule can change how far apart they are; `p/<key>.json` carries each page's own. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
@@ -945,8 +945,10 @@ is the first one. Each war has a page (`w/<number>.html`, `render_war`: one temp
 strengths and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
 and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
 both directions. What was added (`added_since`) is every entry a Score reads that was filed on the page or beneath it while the
-war ran, on the side of the war it was filed for, which a test holds to the way taking the entry off moves the Score; it rests
-on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+war ran, on the side of the war it was filed for, and on both where reasons on each side rest on the page it was filed on. The
+pages looked under are the scorer's own (`rests_on`, which a test holds to `Model._reads` on every belief), and the sides are held to
+the way taking an entry off moves the Score, which is the same thing until a result is recorded or a reason counts below 0: both cases
+are said in the guide. It rests on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
 field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
@@ -1307,7 +1309,7 @@ is kept there and not in a column, because a new column rewrites every line and 
   Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. In `edges.csv` keep
   every entry of `master`'s where it stands and put the branch's own after them: a bet on a Score and a war of ideas read an
   entry's place as when it arrived, three merges of December 2026 moved up to 12,734 of them, and `check.yml` now refuses a pull
-  request that moves one (`integrity.py content before.csv`). Later pushes to
+  request that moves or loses one (`integrity.py content before.csv`). Later pushes to
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.

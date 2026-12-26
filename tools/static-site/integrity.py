@@ -349,6 +349,14 @@ def displaced(was, now):
     return out
 
 
+def replaced(was, now):
+    """The places, counted from 1, at which an entry of the table `was` is gone from `now`: the table ends before them, or an
+    entry of another page with other words stands there. An entry reworded where it stands, or put under another page with
+    its words kept, is still that entry."""
+    of = lambda e: (e.get('page') or '', e.get('claim') or e.get('text') or '')
+    return [i + 1 for i, e in enumerate(was) if i >= len(now) or all(a != b for a, b in zip(of(e), of(now[i])))]
+
+
 if __name__ == '__main__':
     import csv
     import ise_tables as _IT
@@ -363,11 +371,21 @@ if __name__ == '__main__':
         sys.exit(1)
     print(f'no circular arguments in {where} ({len(pages)} pages, {len(edges)} rows)')
     if len(sys.argv) > 2:
-        with open(sys.argv[2], newline='', encoding='utf-8') as _fh: before = list(csv.DictReader(_fh))
-        moved = displaced(before, edges)
+        def _read(path):      # an empty line a spreadsheet left behind takes up no place, as in ise_tables.read_csv
+            with open(path, newline='', encoding='utf-8') as _fh:
+                rows = [{k: v for k, v in r.items() if k and v not in (None, '')} for r in csv.DictReader(_IT._joined(_fh))]
+            return [r for r in rows if r]
+        before, now = _read(sys.argv[2]), _read(os.path.join(where, 'edges.csv'))
+        moved, lost = displaced(before, now), replaced(before, now)
         if moved:
             print(f'{len(moved)} entries the edges table already held have changed their place: entry {moved[0][0]} is entry '
                   f'{moved[0][1]} here. An entry\'s place says when it arrived, so keep every entry of the main branch where it '
                   f'stands and put the ones this branch adds after them.')
             sys.exit(1)
-        print(f'every one of the {len(before)} entries the edges table already held is where it was')
+        if lost:
+            print(f'entry {lost[0]} of those the edges table already held is gone' + (f', and {len(lost) - 1} more' if len(lost) > 1 else '')
+                  + '. Nothing filed is ever deleted: put back what stood there, and the entries this branch adds after them.')
+            sys.exit(1)
+        edited = sum(a != b for a, b in zip(before, now))
+        print(f'every one of the {len(before)} entries the edges table already held is where it was'
+              + (f', and {edited} of them read differently' if edited else ''))

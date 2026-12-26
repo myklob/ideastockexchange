@@ -328,6 +328,37 @@ class TestTheEntriesKeepTheirPlaces(unittest.TestCase):
         other_side = [dict(self.table('a')[0], side='disagree')]
         self.assertEqual(self.moved(self.table('a') + other_side, other_side + self.table('a')), [(1, 2), (2, 1)])
 
+    def test_an_entry_that_is_gone_is_found_wherever_it_stood(self):
+        import integrity
+        gone = lambda was, now: integrity.replaced(was, now)
+        self.assertEqual(gone(self.table('a', 'b', 'c'), self.table('a')), [2, 3], 'entries cut off the end leave the others where they were')
+        other = dict(self.table('z')[0], page='another')
+        self.assertEqual(gone(self.table('a', 'b', 'c'), self.table('a') + [other] + self.table('c', 'd')), [2])
+        self.assertEqual(gone(self.table('a', 'b'), self.table('a', 'z', 'c')), [], 'an entry reworded where it stands is still there')
+        self.assertEqual(gone(self.table('a', 'b'), self.table('a') + [dict(self.table('b')[0], page='another', side='disagree')]), [],
+                         'an entry put under another page with its words kept is still there')
+
+    def test_the_check_on_a_pull_request_says_what_it_found(self):
+        """The command .github/workflows/check.yml runs, on two versions of a small table. It once said that every entry was where
+        it had been over a table fifty entries shorter."""
+        import csv, subprocess, tempfile
+        def run(was, now):
+            with tempfile.TemporaryDirectory(prefix='places-') as d:
+                for name, rows in (('before.csv', was), ('edges.csv', now)):
+                    with open(os.path.join(d, name), 'w', newline='', encoding='utf-8') as fh:
+                        w = csv.DictWriter(fh, ['page', 'section', 'side', 'claim', 'text', 'magnitude']); w.writeheader(); w.writerows(rows)
+                with open(os.path.join(d, 'pages.csv'), 'w', encoding='utf-8') as fh: fh.write('key,kind\nb,belief\nanother,belief\n')
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'integrity.py'), d, os.path.join(d, 'before.csv')], capture_output=True, text=True)
+                return r.returncode, r.stdout.strip().split('\n')[-1]
+        was, blank = [dict(x, magnitude='45.0') for x in self.table('a', 'c', 'd')], {}
+        self.assertEqual(run(was, was + self.table('e')), (0, 'every one of the 3 entries the edges table already held is where it was'))
+        self.assertEqual(run(was, self.table('a', 'z') + was[2:]), (0, 'every one of the 3 entries the edges table already held is where it was, and 2 of them read differently'))
+        self.assertEqual(run(was[:1] + [blank] + was[1:], was), (0, 'every one of the 3 entries the edges table already held is where it was'), 'an empty line takes up no place')
+        self.assertEqual(run(was, was[:1] + [blank] + was[1:])[0], 0)
+        code, said = run(was, was[:1]); self.assertEqual(code, 1); self.assertIn('entry 2 of those the edges table already held is gone, and 1 more.', said)
+        code, said = run(was, was[:2] + [dict(was[0], page='another', claim='z')]); self.assertEqual(code, 1); self.assertIn('entry 3 of those the edges table already held is gone.', said)
+        code, said = run(was, was[1:]); self.assertEqual(code, 1); self.assertIn('entry 2 is entry 1 here', said)
+
 
 class TestThePrePublishCheck(unittest.TestCase):
     """`python3 integrity.py content/` has to answer the same question the panel does, without the scorer."""

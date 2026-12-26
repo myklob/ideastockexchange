@@ -125,7 +125,7 @@ discount and is meant to be.
                          alike but say opposite things (a denial, a comparison turned round, one word swapped: 'expand' for
                          'reduce'), which no path ever merges into a vote for the other
     integrity.py         faults the shape of the graph shows: circularity, question-begging, a page listed twice; and, given the
-                         edges table a branch is merged into, any entry the merge would move from its place
+                         edges table a branch is merged into, any entry the merge would move or lose
     standalone.py        words that point outside the claim they are in ("these rules", an opening "It", "the belief"): a
                          claim is read on its own page and can be a row on several, so it names what it is about. A short
                          published word list, like fallacy.py; the build fails on a claim that trips it, the forms show the
@@ -440,7 +440,8 @@ from the last version the default branch held before the day ended (UTC), so it 
 history, and refuses a shallow one. A day whose last version cannot be read is worked out from the last one of that day that
 can, and says so; a version that cannot be fetched stops the run with nothing written, so a failed download never costs a day.
 Every day is counted by the rule in force now: a run first works out the last recorded
-day again, and where any Score differs it works out every day again, so a line is always something filed. `moved` splits
+day again, and where any Score differs it works out every day again, as it does every Sunday whatever that day says, so a
+line is always something filed. `moved` splits
 the change into entries (`+0.42 changed for <page> truth 0.50 0.56 argument_score 0.25 1.65; -0.25 added against <page>;
 -6.67 result against <page> settled 0.00 0.45; +0.02 others 9`), whose amounts add up to it to the hundredth: every figure on
 an entry's line that changed, with its two values, and for a recorded result how much of the question it settles. An entry
@@ -486,7 +487,7 @@ the files to any origin, so a game in a browser reads them directly. It is one w
 (`test_wars.py` scans the scoring modules), and a war moves no number on any page. A war's page lists what was filed on
 its belief, or on a page beneath it, while the war ran, with who filed it and what it counts for on the page it was filed
 on, each on the side of the war it was filed for (`render_site.added_since`; a reason against a reason to agree is against
-the belief). `wars.csv` keeps how many entries the tables held when a war began, and entries are only ever appended, so
+the belief, and an entry on an interest that reasons on both sides serve is on both). `wars.csv` keeps how many entries the tables held when a war began, and entries are only ever appended, so
 those past that count are the war's; a war that is over stops at the count `history_days.csv` gives for its last day. The
 war's own file carries the same list as `added`. Not built: joining a side under an account, and a tournament over several
 beliefs.
