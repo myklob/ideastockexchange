@@ -1124,9 +1124,12 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
         self.assertIn('objective criteria', row)
         i = self.f['best.html'].find('href="p/a.html"'); row = self.f['best.html'][i:self.f['best.html'].find('</tr>', i)]
         self.assertNotIn('class="dm"', row, 'the finished belief is marked as a draft')
-        meta = self.f['b'][self.f['b'].find('<p class="meta">'):]; meta = meta[:meta.find('</p>')]
-        self.assertIn('>draft</span> Still needs: reasons to disagree, evidence, objective criteria', meta)
-        self.assertNotIn('Still needs', self.f['a'][self.f['a'].find('<p class="meta">'):self.f['a'].find('</p>', self.f['a'].find('<p class="meta">'))])
+        line = lambda k, cls: re.search(rf'<p class="{cls}"[^>]*>.*?</p>', self.f[k], re.S).group(0)
+        self.assertIn('<a href="#filed"><span class="dm">draft</span></a>', line('b', 'meta'))
+        self.assertIn('Still needs: reasons to disagree, evidence, objective criteria', line('b', 'filed'))
+        top = self.f['a'][self.f['a'].find('</h1>'):self.f['a'].find('<section')]
+        self.assertGreater(len(top), 0); self.assertNotIn('class="dm"', top, 'the finished belief is marked as a draft on its own page')
+        self.assertNotIn('Still needs', line('a', 'filed'))
 
     def test_the_home_page_says_the_finished_ones_come_first_without_counting_them(self):
         lede = self.f['index.html'][self.f['index.html'].find('<p class="lede"'):]; lede = lede[:lede.find('</p>')]
@@ -3115,7 +3118,7 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         are gone with the box that held them."""
         for b in self.beliefs:
             self.assertNotIn('class="invite"', self.html[b], f'{self.c.key[b]} has a box under its heading')
-            self.assertRegex(self.html[b], r'</h1>\s*<p class="meta">', f'{self.c.key[b]}: something sits between the heading and the line under it')
+            self.assertRegex(self.html[b], r'</h1>\s*<(?:p class="(?:meta|due|wording)"|div class="rate"|nav\b|p class="views")', f'{self.c.key[b]}: something sits between the heading and the line under it')
         for b in self.beliefs:
             self.assertNotIn('column for you', self.html[b], f'{self.c.key[b]} still prints the line every page carried')
             self.assertNotIn('class="promise"', self.html[b], f'{self.c.key[b]} still prints the promise every page carried')
@@ -3347,6 +3350,25 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
                 items = [text.strip() for text in re.sub(r'<[^>]+>', '', meta.group(1)).split('·')]
                 self.assertNotIn(kind.group(1), items, f'{self.c.key[pid]}: the line under the heading names its kind again')
         self.assertGreater(checked, 1000)
+
+    def test_how_a_page_is_filed_is_at_the_foot_of_the_page_and_never_under_its_title(self):
+        """The owner, December 2026, of a line under the title that opened "Dewey 791.4": "it needs to be more in the
+        background, right justified or at the bottom of the page"."""
+        checked = numbered = 0
+        for pid in self.c.specs:
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
+            h, key = self.html[pid], self.c.key[pid]
+            body = h[h.index('</h1>'):]; top = body[:body.index('<section')]
+            for words in ('Dewey', 'Kind of claim:', 'Position on', 'Still needs', 'Proposed by'):
+                self.assertNotIn(words, re.sub(r'<p class="(?:wording|due)">.*?</p>', '', top, flags=re.S), f'{key}: how the page is filed is under its title')
+            self.assertEqual(h.count('id="filed"'), 1, key)
+            foot = h[h.index('id="filed"'):]
+            self.assertIn('Kind of claim:', foot[:foot.index('</p>')], key)
+            self.assertNotIn('<section', foot, f'{key}: a section follows the line that closes the page')
+            checked += 1; numbered += 'Dewey' in foot[:foot.index('</p>')]
+        self.assertGreater(checked, 1000); self.assertGreater(numbered, 0, 'no page has a Dewey number to look at')
+        css = self.root('ise.css')
+        for cls in ('meta', 'filed'): self.assertRegex(css, rf'(?m)^\.{cls}\{{[^}}]*text-align:right', f'.{cls} is not at the right')
 
     def test_a_list_is_headed_by_the_words_every_link_to_it_uses(self):
         for href, words in list(self.RS.VIEWS) + [x for x in self.RS.RESOLVE_PARTS if x[0] != 'resolve.html']:
@@ -4905,7 +4927,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         self.assertGreater(sides, checked, 'the working was found but no weight was read off the pages\' rows')
 
     def test_a_page_carries_one_meaning_of_complete(self):
-        """A draft says what it still needs on its meta line; the Scoring Engine must not say yes to a second,
+        """A draft says what it still needs on its filing line; the Scoring Engine must not say yes to a second,
         looser test under the same word."""
         import publish as PUBLISH
         for b in self.beliefs:
@@ -5340,18 +5362,19 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_a_second_parent_and_the_dewey_line(self):
         block = self._between('Related Topics', 'Contribute')
         self.assertIn('Farming', block); self.assertIn('Climate', block)
-        self.assertIn('Dewey: 551.6', self.t)
+        self.assertIn('<p class="filed" id="filed">Dewey 551.6</p>', self.h)
+        self.assertGreater(self.h.find('class="filed"'), self.h.rfind('</h2>'), 'the Dewey number is not at the foot of the topic page')
         self.assertNotIn('Dewey', _plain(self.dir))
 
     def test_the_facts_under_a_topics_name_take_a_line_each_and_leave_no_gap(self):
-        """Definition, Scope and Dewey are each typed or left empty. With Scope empty, as on most topics, the page had
-        a blank line where it would have been, and a topic with none of the three had an empty paragraph."""
+        """Definition and Scope are each typed or left empty. With Scope empty, as on most topics, the page had
+        a blank line where it would have been, and a topic with neither had an empty paragraph."""
         import render_site as RS
         t = self.c.topics['t']; kept = dict(t)
-        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.', dewey='551.6')
+        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.')
         seen = 0
         try:
-            for mask in range(8):
+            for mask in range(4):
                 want = [k for i, k in enumerate(typed) if mask >> i & 1]
                 t.update({k: typed[k] if k in want else '' for k in typed})
                 h = RS.render_topic(self.c, 't', 'x')
@@ -5367,7 +5390,7 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
                 seen += 1
         finally:
             t.clear(); t.update(kept)
-        self.assertEqual(seen, 7)
+        self.assertEqual(seen, 3)
 
     def test_only_ranked_tables_fold(self):
         folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
@@ -5454,11 +5477,11 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
 
     def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
         import render_site as RS
-        meta = lambda: re.search(r'<p class="meta">.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
-        self.assertIn('Dewey 551.6', meta())
+        filed = lambda: re.search(r'<p class="filed"[^>]*>.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
+        self.assertIn('Dewey 551.6', filed())
         was = self.c.topics['t']['dewey']
         self.c.topics['t']['dewey'] = ''
-        try: self.assertNotIn('Dewey', meta())
+        try: self.assertNotIn('Dewey', filed())
         finally: self.c.topics['t']['dewey'] = was
 
     def test_importance_is_left_off_when_no_belief_beneath_lists_an_interest(self):

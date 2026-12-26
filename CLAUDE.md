@@ -358,8 +358,8 @@ need at stake); it chooses the heading's number and nothing else, and no scorer 
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
 effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
-`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
-heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
+`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line at its
+foot: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
 No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with one exception that moves nothing yet: a Score's factor weights are looked up by it (`tally.BY_KIND`, empty today).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
@@ -477,7 +477,7 @@ and the what-to-argue-next queue each have a page of their own. **Every belief i
 analysis is ever deleted.** That is the owner's standing rule (quality is ranked, not gated): a belief that meets
 `publish.CORE_BAR` (reasons both ways, evidence, objective criteria, predictions or a falsifiability test, costs and
 benefits, interests) is complete and comes first in every ranking (`Corpus.complete`, `best_beliefs`); every other
-belief is a draft, published with a `draft` mark in lists and on its own meta line, saying what it still needs, and
+belief is a draft, published with a `draft` mark in lists and under its own title, what it still needs on the filing line at its foot, and
 listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking it lower, never by removing it or its
 rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
 keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
@@ -761,11 +761,16 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and
-no explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
+Contribute heading at the foot for the same reason, and the line under the heading holds a draft's mark and no
+explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
 explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
 of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
-What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens.
+**How a page is filed is a quiet, right-aligned line at its foot** (`filed_line()`, `.filed`; the owner, December 2026, of a line
+that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"): Dewey, the kind
+of claim, the position on the topic axis, what a draft still needs and who proposed it. Whatever is left under a title is short,
+grey and right-aligned, and so are captions and totals under the tables, by one CSS rule. A prediction's deadline stays under its title
+on a line of its own (`.due`), because the claim cannot be judged without it. Under a belief's heading sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
