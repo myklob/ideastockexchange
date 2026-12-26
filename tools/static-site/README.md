@@ -610,7 +610,17 @@ reason, finding, prediction and work row carries a "Respond to this argument" li
 `respond.html?page=...&row=...&as=...`, which names the row and the page it is listed on, asks the questions a reader can
 ask of it (is it true, does it bear on the page, how much does it matter here, does it repeat another, is its reasoning
 flawed) with a post for and against each, and fills both keys into every post link. `vocab.html` lists every kind of post,
-grouped by the question it answers (`vocab.GROUPS`), for on the left and against on the right. `vocab.html` also says that the repository is MIT-licensed for anyone who wants
+grouped by the question it answers (`vocab.GROUPS`), for on the left and against on the right.
+
+Every number on an argument's line opens what argues it (`listing_href`, `TRUTH_AT`). Truth opens the argument's own page at
+Is it true?, whose halves are Is it logically valid? (its reasons) and Is it verified? (its findings and predictions).
+Linkage, Importance and Uniqueness open the argument's own page of that kind where it has one, and otherwise
+`linkage.html`, `importance.html` or `uniqueness.html` with `?page=...&row=...&side=...&as=...` (and the listing's other pages of that kind, `link`, `imp` and `uniq`, so it can link them), one file for every listing
+(`render_listing`), filled in from `p/<key>.json`. The uniqueness page lists the other ways of saying the argument, broader
+ones upstream and narrower ones downstream (`sayings_of`, `similarity.Similarity.sayings`, `sayings` in `p/<key>.json`): the
+ones a person filed first, then the ones placed by their wording, marked as such. No scorer reads them.
+
+`vocab.html` also says that the repository is MIT-licensed for anyone who wants
 to run a copy with a rule of their own over the same tables, and points an AI assistant at the brief on `outline.html`.
 
 A vote never moves a score. `render_site.py` reads `votes.csv` when it is present (it is not in the workbook and

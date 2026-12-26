@@ -51,6 +51,10 @@ IDF_FLOOR = 0.05   # a word this common carries no weight in the score, so pairi
 JMIN = 0.05        # weighted word overlap below which the character half cannot carry a pair on its own
 PAIRCAP = 60_000_000  # candidate pairs counted before the pass stops (the corpus had 6.8 million), with what it did not reach reported
 MERGE = 0.70     # near-identical wording: the two pages are probably one page
+NEAR = 0.30      # worth showing beside a claim as a similar wording (sayings); a list to read, below the flag
+HELD = 0.70      # the share of one claim's words the other must hold before it can be a broader or narrower wording
+MOST = 0.60      # the share of its words each of two claims must hold of the other to be listed as one point in two wordings
+WIDER = 0.15     # how much more of the shorter claim is held than of the longer before one is called broader
 NGRAM = 4
 STOP = {'the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'that', 'is', 'are', 'be', 'been', 'being',
         'would', 'should', 'could', 'for', 'from', 'it', 'its', 'they', 'their', 'them', 'not', 'no', 'by',
@@ -96,6 +100,7 @@ _ANTONYMS = {frozenset(p) for p in (
     ('positive', 'negative'), ('always', 'never'), ('cheaper', 'costlier'), ('earned', 'failed'), ('worth', 'worthless'),
     ('many', 'few'), ('more', 'same'), ('less', 'same'), ('mistake', 'right'), ('wrong', 'right'), ('most', 'least'))}
 _TOKEN = re.compile(r"[a-z0-9']+")
+_FIGURES = re.compile(r'\d[\d,.]*\d|\d')
 _ANCHORS = ('than', 'not', 'instead', 'rather')
 
 
@@ -275,6 +280,7 @@ class Similarity:
             norm = math.sqrt(sum(x * x for x in v.values()))
             self._gv[p] = {k: x / norm for k, x in v.items() if x} if norm else {}
         self._pairs = None
+        self._near = None
         self._group_of = None
         self._held = 0
         self._uniq = None
@@ -328,6 +334,7 @@ class Similarity:
                 if self.widf.get(w, 0.0) > IDF_FLOOR: index.setdefault(w, []).append(p)
         ids = sorted(self._w)
         out, unreached, cands, full = [], set(), 0, 0
+        near = {}
         for n, a in enumerate(ids):
             shared = {}
             for w in set(self._w[a]):
@@ -341,9 +348,14 @@ class Similarity:
             for b, sh in shared.items():
                 union = mass[a] + mass[b] - sh
                 wj = (sh / union) if union > 0 else 0.0
-                if wj < JMIN or self.finding_on(a, b): continue
-                full += 1
+                if wj < JMIN: continue
+                filed = self.finding_on(a, b)
                 sc = 0.5 * wj + 0.5 * self._gcos(a, b)
+                if sc >= NEAR and not self.one_groups_cells(a, b):
+                    near.setdefault(a, []).append((b, sc, sh / mass[a], sh / mass[b]))
+                    near.setdefault(b, []).append((a, sc, sh / mass[b], sh / mass[a]))
+                if filed: continue
+                full += 1
                 if sc < self.flag: continue
                 if self.one_groups_cells(a, b): self._held += 1; continue
                 out.append({'a': a, 'b': b, 'ces': sc,
@@ -354,8 +366,32 @@ class Similarity:
                                         else 'probably one page' if sc >= MERGE else 'worth arguing the overlap')})
         out.sort(key=lambda r: (-r['ces'], r['a'], r['b']))
         self._pairs = out
+        self._near = near
         self._unreached = unreached
         self._candidates, self._scored = cands, full
+        return out
+
+    def sayings(self, pid):
+        """The claims worded most like this one, sorted by what the words can show: 'general' (upstream) for a claim whose
+        words this one nearly all holds while saying more, 'specific' (downstream) for one that nearly holds all of this
+        claim's words and says more, 'same' for two that hold most of each other's words, and 'near' for the
+        rest, which share a subject and may share no point. Each is (page, how alike), most alike first.
+
+        A pair the words show to be different claims is left out: a claim and its denial, a comparison turned round, one
+        word put in another's place, and two sentences whose figures have nothing in common (two lines of one poll read
+        nearly alike). It reads words and not meaning, so it is a list for a reader to check, and no score reads it."""
+        self.pairs()
+        out = {'general': [], 'same': [], 'specific': [], 'near': []}
+        mine = self.texts.get(pid, '')
+        for b, sc, held, holds in sorted(self._near.get(pid, ()), key=lambda r: (-r[1], r[0])):
+            other = self.texts[b]
+            if opposite(mine, other) or reverses(mine, other) or substitutes(mine, other): continue
+            na, nb = set(_FIGURES.findall(mine)), set(_FIGURES.findall(other))
+            if na and nb and not na & nb: continue
+            if holds >= HELD and holds - held >= WIDER: out['general'].append((b, sc))
+            elif held >= HELD and held - holds >= WIDER: out['specific'].append((b, sc))
+            elif sc >= self.flag and min(held, holds) >= MOST: out['same'].append((b, sc))
+            else: out['near'].append((b, sc))
         return out
 
     def finding_on(self, a, b):

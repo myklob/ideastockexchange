@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE EMPIRICAL CLAIM TEMPLATE (2026-12-06, generated) =====
+> ===== ISE EMPIRICAL CLAIM TEMPLATE (2026-12-25, generated) =====
 > The template for an empirical claim. What it says: Something is, or was, the case: an event happened, a quantity has a size, a trend ran one way, a person said certain words.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -66,14 +66,14 @@ The questions include the critical questions of the argumentation schemes [posit
 
 ## 1. Is it true?
 
-These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
-| 1 | Who observed or recorded it, and where?<br>A claim no source stands behind starts at 0.50 and stays there, however often it is repeated. | [Producer] reported [finding] in [work, year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.statistics`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.statistics) |
+| 1 | Who observed or recorded it, and where?<br>A claim no source stands behind starts at 0.50 and stays there, however often it is repeated. | [Producer] reported [finding] in [work, year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.statistics`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.statistics) |
 | 2 | Does what was counted match the words of the claim?<br>The commonest way a true number ends up supporting a false sentence. | [The measure] counts [something other than the claim names] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`challenge.proxy`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.proxy) |
 | 3 | Do the cases counted stand for all the cases the claim covers?<br>A claim about everyone needs more than the cases that were easy to count. | [The study] counted only [subset] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`challenge.unrepresentative`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.unrepresentative) |
-| 4 | Has anyone else found the same?<br>Replication is what lifts a finding above the start its kind of source gives it, and a failure to replicate is what lowers it. | [Second producer] found [the same / a different] result in [year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.replication`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.replication) |
+| 4 | Has anyone else found the same?<br>Replication is what lifts a finding above the start its kind of source gives it, and a failure to replicate is what lowers it. | [Second producer] found [the same / a different] result in [year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.replication`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.replication) |
 | 5 | Is the figure what the source says?<br>Numbers drift as they are retold. | [Source] gives [figure], not [figure claimed] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`challenge.misquoted`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.misquoted) |
 | 6 | Is it still so?<br>A true figure from before the rules changed can be false of today. | [Finding] predates [the change that matters] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`challenge.outdated`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.outdated) |
 | 7 | Does the source gain from the answer?<br>A stake does not make a finding false. It is a reason to want a second source. | [Producer] [is paid by / gains from] [interested party] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`challenge.funding`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.funding) |
@@ -107,4 +107,4 @@ The questions above are answered by claims of these kinds: [Definitional](https:
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Empirical Claim template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Empirical Claim template (2026-12-25), generated from claim_types.py · ~Myclob

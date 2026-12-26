@@ -277,6 +277,39 @@ class TestADenialIsNotTheClaimItDenies(unittest.TestCase):
         self.assertGreater(S.ces('A hot dog is a sandwich.', 'A hot dog is not a sandwich.'), 0.7, 'the measure alone cannot tell them apart')
 
 
+class TestTheOtherWaysOfSayingAClaim(unittest.TestCase):
+    """What the page behind a Uniqueness figure lists: broader versions upstream, narrower ones downstream (the owner,
+    December 2026: "see upstream and downstream (less specific and more specific sub-categories of saying similar things)")."""
+
+    @classmethod
+    def setUpClass(cls):
+        c = TestItStaysReadableAtScale._corpus(60)
+        cls.said = {1: 'Officials should divest every individual stock.',
+                    2: 'Officials should divest every individual stock within ninety days of taking an elected office.',
+                    3: 'Officials should never divest every individual stock.',
+                    4: 'Every individual stock should be divested by officials.',
+                    5: 'Railways moved 44 tons of copper ore across the northern plateau.',
+                    6: 'Railways moved 97 tons of copper ore across the northern plateau.'}
+        for i, t in cls.said.items(): c.specs[i]['belief'] = t
+        cls.sim = S.Similarity(c)
+
+    def test_a_claim_that_says_less_is_upstream_and_the_other_way_round(self):
+        self.assertIn(1, [b for b, _ in self.sim.sayings(2)['general']])
+        self.assertIn(2, [b for b, _ in self.sim.sayings(1)['specific']])
+
+    def test_a_denial_and_another_reading_are_not_ways_of_saying_it(self):
+        for a, b in ((1, 3), (5, 6)):
+            self.assertGreater(self.sim.between(a, b), S.NEAR, 'the pair must be close enough to have been listed')
+            for x, y in ((a, b), (b, a)): self.assertNotIn(y, [p for rows in self.sim.sayings(x).values() for p, _ in rows], f'{self.said[x]} lists {self.said[y]}')
+
+    def test_every_claim_listed_lists_this_one_back(self):
+        turned, n = {'general': 'specific', 'specific': 'general', 'same': 'same', 'near': 'near'}, 0
+        for a in self.sim.texts:
+            for g, rows in self.sim.sayings(a).items():
+                for b, _ in rows: self.assertIn(a, [p for p, _ in self.sim.sayings(b)[turned[g]]]); n += 1
+        self.assertGreater(n, 3)
+
+
 class TestOnlyRowsThatCarryWeightCanPad(unittest.TestCase):
     """The flag "rows that may be the same point twice" says each row carries its full weight. That is only true of
     a reason, finding or prediction on the same side; two outcomes of a falsifiability test, or a prediction if true
