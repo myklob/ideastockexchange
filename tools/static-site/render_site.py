@@ -4822,7 +4822,7 @@ def render_algorithms(c, title):
     lowers one, the number it moves, and whether it is used on this site today."""
     rows = read_algorithms()
     o = [root_head(RANKING_TITLE, [('Home', 'index.html'), (RANKING_TITLE, '')], main_class='index')]
-    o.append(f'<h1>{RANKING_TITLE}</h1>' + deck('What each one looks at, what raises an idea, what lowers one, and whether it is used on this site today.',
+    o.append(f'<h1>{RANKING_TITLE}</h1>' + deck('What each one looks at, and whether it is used on this site today. Open a line for what raises an idea and what lowers one.',
                                                jump='About this list'))
     listed = [(k, t, [r for r in rows if r['part'] == k]) for k, t in RANKING_PARTS]
     o.append('<ul class="toc">' + ''.join(f'<li><a href="#{k}">{esc(t)}</a></li>' for k, t, rs in listed if rs) + '</ul>')
@@ -4831,16 +4831,16 @@ def render_algorithms(c, title):
         o.append(f'<section id="{k}"><h2><span>{esc(t)}</span></h2><table class="scored" data-stack="off"><thead><tr><th>Algorithm</th><th>Used</th></tr></thead><tbody>')
         for r in rs:
             name = f'<a href="{esc(r["address"])}">{esc(r["name"])}</a>' if r['address'] else esc(r['name'])
-            way = ' '.join(f'<span class="lab">{lab}</span> {esc(r[f])}' for f, lab in (('raises', 'Raises an idea'), ('lowers', 'Lowers an idea')) if r[f])
-            tail = ' '.join(x for x in (esc(r['note']), f'Also called {esc(r["also"])}.' if r['also'] else '') if x)
-            moves = f'<div class="src">{esc(r["moves"])}</div>' if r['moves'] else ''
-            o.append(f'<tr><td class="t"><strong>{name}</strong><div class="src">{esc(r["looks"])}</div><div class="src">{way}</div>'
-                     + (f'<div class="src">{tail}</div>' if tail else '') + f'</td><td>{RANKING_USED[r["used"]]}{moves}</td></tr>')
+            more = [f'<div><span class="lab">{lab}</span> {esc(r[f])}</div>' for f, lab in
+                    (('raises', 'Raises an idea'), ('lowers', 'Lowers an idea'), ('moves', 'Changes'), ('also', 'Also called')) if r[f]]
+            if r['note']: more.append(f'<div>{esc(r["note"])}</div>')
+            o.append(f'<tr><td class="t"><strong>{name}</strong>'
+                     f'<details class="how"><summary>{esc(r["looks"])}</summary>{"".join(more)}</details></td><td>{RANKING_USED[r["used"]]}</td></tr>')
         o.append('</tbody></table></section>')
     o.append(about_foot([
-        ('Used', 'Yes, in scores means it changes a number an idea is scored by, and the number is named beneath. Yes, not in scores means it '
+        ('Used', 'Yes, in scores means it changes a number an idea is scored by, and opening the line names the number. Yes, not in scores means it '
                  'decides what is shown, in what order, what is let in or what is corrected, and changes no score. In the app only means it runs '
-                 'in an app that is not published. Not built means it has only been described.'),
+                 'in an app that is not published. Not built means it has only been described. No, by choice means it was turned down.'),
         ('Votes, visits and money', 'A vote says what feels true, and neither a vote nor money moves a score here. Visits and time on a page are not '
                                     'counted at all, because this site is plain files with nothing behind them that records a visitor.'),
         ('Whether a rule is a good one', 'That is not said here. The reasons for and against the way this site scores ideas are argued as beliefs, like any other claim.'),
@@ -7996,6 +7996,7 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 .views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
 .g{color:var(--const)}
 details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointer;font-weight:600;color:var(--navy)}details.rest .sibs{margin-top:6px}
+details.how{font-size:13px;margin:1px 0 0;padding:0;border:0;background:none}details.how>summary{cursor:pointer;color:var(--ink2);line-height:1.4}details.how>div{margin:4px 0 0 14px}
 .find label{font-weight:600}
 .find input{font:inherit;padding:6px 10px;max-width:100%;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .find input:focus-visible,.filter input:focus-visible,.filter select:focus-visible{outline:2px solid var(--navy2);outline-offset:1px}

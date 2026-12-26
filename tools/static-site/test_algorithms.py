@@ -53,7 +53,9 @@ class TheList(unittest.TestCase):
 
     def test_it_is_written_in_plain_words(self):
         for r in self.rows:
-            said = ' '.join(r[k] for k in ('name', 'also', 'looks', 'raises', 'lowers', 'moves', 'note'))
+            # the other names are names people used for it elsewhere ("Decision Leverage"), so only their dashes are held
+            self.assertNotRegex(r['also'], r'[\u2013\u2014]', r['name'])
+            said = ' '.join(r[k] for k in ('name', 'looks', 'raises', 'lowers', 'moves', 'note'))
             self.assertNotRegex(said, r'[\u2013\u2014]', r['name'])
             self.assertNotRegex(said, r'\w+\.(py|ts|tsx|csv|md)\b|\b\w+_\w+\b|[<>{}]', r['name'])
             self.assertNotRegex(said.lower(), r'\b(rows?|corpus|readout|provenance|epistemic|heuristic|semantic|unlike any|leverage[sd]?|utili[sz]e|algorithmic firewall)\b', r['name'])
