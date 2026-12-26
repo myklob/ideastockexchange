@@ -3123,13 +3123,15 @@ def claims_index(c, entry):
     return {'built_from': (getattr(c, 'prov', None) or {}).get('rev'), 'count': len(out), 'claims': out}
 
 def strongest_reason(H, c, pid):
-    """The argument row beneath a belief that carries the most weight either way, or the first one listed
-    when none carries any yet."""
+    """The argument beneath a belief with the largest Total score either way (the first listed of equals), and that
+    Total score as the belief's Score takes it: below zero when the argument is filed against the belief."""
     sp, st = c.specs[pid], c.stats(pid)
-    pairs = list(zip(sp['args']['agree'], st['rows']['agree'])) + list(zip(sp['args']['disagree'], st['rows']['disagree']))
+    pairs = [(d, r, sign) for side, sign in (('agree', 1), ('disagree', -1)) for d, r in zip(sp['args'][side], st['rows'][side])]
     if not pairs: return ''
-    d, r = max(pairs, key=lambda x: abs(x[1]['score']))
-    return H.rowtext(d) + (f' <span class="tn" title="Contribution to the belief">{sf(r["score"])}</span>' if abs(r['score']) > 1e-12 else '')
+    d, r, sign = max(pairs, key=lambda x: abs(counted_weight(x[1])))
+    adds = sign * counted_weight(r)
+    return H.rowtext(d) + (f' <span class="tn" title="{TOTAL}: what this argument adds to the belief&rsquo;s Score, below zero when it is filed against the belief">{sf(adds)}</span>'
+                           if MARKET.shown(adds) else '')
 
 def sign_pct(v):
     return '' if v is None else f'{v:+d}%'
@@ -3303,11 +3305,11 @@ def render_topic(c, tkey, title):
             opens('<h2 class="th">Beliefs filed beneath this topic</h2>')
             under = any(c.topic_of(b) != tkey for b in deep)
             o.append('<table class="tpl ranked"><thead><tr>' + ('<th style="width:12%">Under</th>' if under else '')
-                     + f'<th style="width:{70 if under else 82}%">Belief</th><th style="width:9%">Truth</th><th style="width:9%">Belief score</th></tr></thead><tbody>')
-            for b in sorted(deep, key=lambda x: -c.stats(x)['belief']):
-                tk = c.topic_of(b); st = c.stats(b)
+                     + f'<th style="width:{70 if under else 82}%">Belief</th><th style="width:9%">Truth</th><th style="width:9%">Score</th></tr></thead><tbody>')
+            for b in by_score(c, deep):
+                tk = c.topic_of(b)
                 o.append('<tr>' + (f'<td class="u"><a href="{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a></td>' if under else '')
-                         + f'<td>{H.a(b, c.standalone(b))}</td><td class="num">{f2(st["truth"])}</td><td class="num">{sf(st["belief"])}</td></tr>')
+                         + f'<td>{H.a(b, c.standalone(b))}</td><td class="num">{f2(c.truth(b))}</td><td class="num">{score_text(c, b)}</td></tr>')
             o.append('</tbody></table>')
         else:
             o.append('<p class="cap">No belief is filed here yet' + (', or under anything beneath it' if kids else '') + '.</p>')
@@ -3349,15 +3351,15 @@ def render_topic(c, tkey, title):
 
     # ---- continuum 1: direction
     opens('<h2 id="direction" class="th">Continuum 1: Direction (Oppose &harr; Support)</h2>')
-    explains('Which way the belief runs, from total opposition (-100%) to total support (+100%). The <strong>Belief Score</strong> '
-             'column is a separate thing: how well the belief holds up once its arguments are scored, not which way it points. A claim can '
+    explains('Which way the belief runs, from total opposition (-100%) to total support (+100%). The <strong>Score</strong> '
+             'column is a separate thing: everything filed for the belief less everything filed against it, not which way it points. A claim can '
              'sit at +100% and still score badly.')
     if (t.get('axis') or '').strip():
         o.append(f'<p class="cap"><strong>Positive means:</strong> {esc(t["axis"].strip())}</p>')
-    o.append('<table class="tpl"><thead><tr><th style="width:12%">Position</th><th style="width:45%">Core Belief / Claim</th><th style="width:23%">Top Underlying Argument</th><th style="width:12%">Media</th><th style="width:8%">Belief Score</th></tr></thead><tbody>')
-    def top_media(pids):
-        """The work cited for or against these pages that moved them most, linked; nothing when none is cited."""
-        works = {d['id'] for b in pids for key in ('media_for', 'media_against') for d in c.specs[b].get(key, [])
+    o.append('<table class="tpl"><thead><tr><th style="width:12%">Position</th><th style="width:45%">Core Belief / Claim</th><th style="width:23%">Top Underlying Argument</th><th style="width:12%">Media</th><th style="width:8%">Score</th></tr></thead><tbody>')
+    def top_media(pid):
+        """The work cited for or against a page that moved it most, linked; nothing when none is cited."""
+        works = {d['id'] for key in ('media_for', 'media_against') for d in c.specs[pid].get(key, [])
                  if is_page(d.get('id')) and c.kind(d['id']) == 'media'}
         if not works: return ''
         best = max(works, key=lambda m: abs(c.stats(m).get('impact') or 0))
@@ -3368,31 +3370,27 @@ def render_topic(c, tkey, title):
     def leans(b):
         p = c.specs[b].get('positivity')
         return None if p is None else ('pro' if p >= 0 else 'anti')
+    # One line of the table for each belief, with its own argument, work and Score beside it. A position's beliefs once
+    # shared one cell, their arguments another and their Scores a third, so the first claim to wrap onto a second line
+    # moved every Score under it beside the wrong belief.
+    def placed(position, pid, claim, argument=''):
+        return (f'<tr>{position}<td>{claim}</td><td class="u">{strongest_reason(H, c, pid) if pid else argument}</td>'
+                f'<td class="u">{top_media(pid) if pid else ""}</td><td class="num">{score_text(c, pid) if pid else ""}</td></tr>')
     for band, label in DIRECTION_BANDS:
-        typed = section_rows('direction', band)
-        auto = sorted((b for b in beliefs if c.specs[b].get('positivity') is not None and band_of(c.specs[b]['positivity']) == band), key=lambda b: -c.stats(b)['belief'])
-        claims, args, scores, here = [], [], [], []
-        for d in typed:
-            claims.append(cell(d, score=False))
-            if is_page_key(c, d.get('claim')):
-                pid = c.tabs[d['claim']]; args.append(strongest_reason(H, c, pid)); scores.append(sf(c.stats(pid)['belief'])); here.append(pid)
-            else:
-                # typed words have no page to read a score from; a blank in its place keeps the beliefs below on their own lines
-                args.append(esc(_extra(d).get('argument', ''))); scores.append('')
-        for b in auto:
-            claims.append(belief_cell(b)); args.append(strongest_reason(H, c, b)); scores.append(sf(c.stats(b)['belief'])); here.append(b)
-        o.append(f'<tr><td class="band {BAND_COLOURS[band]}"><strong>{band}%</strong><br>({label})</td>'
-                 f'<td>{"<br>".join(claims) if claims else EMPTY}</td><td class="u">{"<br>".join(a for a in args if a) or ""}</td>'
-                 f'<td class="u">{top_media(here)}</td>'
-                 f'<td class="num">{"<br>".join(scores) if any("empty" not in x for x in scores) else ""}</td></tr>')
-    if unlabelled:
-        # A belief nobody has placed on the axis is not neutral; it is unplaced, and it says so rather than
-        # borrowing the 0% row.
-        o.append('<tr><td class="band"><strong>Not labelled yet</strong><br>(no position typed)</td>'
-                 f'<td>{"<br>".join(belief_cell(b) for b in sorted(unlabelled, key=lambda b: -c.stats(b)["belief"]))}</td>'
-                 f'<td class="u">{"<br>".join(strongest_reason(H, c, b) for b in unlabelled)}</td>'
-                 f'<td class="u">{top_media(unlabelled)}</td>'
-                 f'<td class="num">{"<br>".join(sf(c.stats(b)["belief"]) for b in unlabelled)}</td></tr>')
+        position = f'<td class="band {BAND_COLOURS[band]}"><strong>{band}%</strong><br>({label})</td>'
+        paged, words_only = {}, []
+        for d in section_rows('direction', band):
+            if is_page_key(c, d.get('claim')): paged[c.tabs[d['claim']]] = cell(d, score=False)
+            else: words_only.append(placed(position, None, cell(d, score=False), esc(_extra(d).get('argument', ''))))
+        for b in beliefs:
+            if c.specs[b].get('positivity') is not None and band_of(c.specs[b]['positivity']) == band: paged[b] = belief_cell(b)
+        # words with no page have no Score to rank by, so they come after the beliefs that do
+        lines = [placed(position, b, paged[b]) for b in by_score(c, paged)] + words_only
+        o.append(''.join(lines) or f'<tr>{position}<td>{EMPTY}</td><td></td><td></td><td></td></tr>')
+    # A belief nobody has placed on the axis is not neutral; it is unplaced, and it says so rather than
+    # borrowing the 0% row.
+    for b in by_score(c, unlabelled):
+        o.append(placed('<td class="band"><strong>Not labelled yet</strong><br>(no position typed)</td>', b, belief_cell(b)))
     o.append('</tbody></table>' + add_form(H.up, 'direction', 'agree', tkey)); see('direction')
 
     # ---- continuum 2: claim strength
@@ -3539,14 +3537,15 @@ def render_topic(c, tkey, title):
 
     # ---- the evidence ledger, across the topic
     opens('<h2 class="th">The Evidence Ledger</h2>')
-    explains('A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest '
-             'first. Evidence formally attaches to specific beliefs and is scored on its own page; this is the cross-topic view.')
-    ef.sort(key=lambda x: -x[1]['score']); ea.sort(key=lambda x: x[1]['score'])
+    explains('A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by Total score '
+             '(what the finding adds to its belief\'s Score), highest first. Evidence formally attaches to specific beliefs and is '
+             'scored on its own page; this is the cross-topic view.')
+    for side in (ef, ea): side.sort(key=lambda x: -counted_weight(x[1]))
     def ev_cell(pair):
         if not pair: return '<td></td><td></td>'
         d, r = pair; sp = c.specs.get(d.get('id')) or {}
         kind = EV.label(sp).split(':')[0].split(',')[0] if EV.prior(sp)['grounded'] else 'No source type recorded'
-        return f'<td>{H.rowtext(d)}</td><td class="num"><strong>{f2(r["truth"])}</strong><br><span class="sub">({esc(kind)})</span></td>'
+        return f'<td>{H.rowtext(d)}</td><td class="num"><strong>{f2(r["truth"])}</strong><br><span class="sub">({esc(kind)})<br>{TOTAL} {f2(counted_weight(r))}</span></td>'
     if ef or ea:
         o.append('<table class="tpl ranked"><thead><tr><th style="width:40%">Supporting Evidence (Pro)</th><th style="width:10%">Truth</th><th style="width:40%">Weakening Evidence (Con)</th><th style="width:10%">Truth</th></tr></thead><tbody>')
         for i in range(max(len(ef), len(ea))):
@@ -3617,11 +3616,12 @@ def render_topics_index(c, title):
     o.append('<p class="kind">Idea Stock Exchange</p><h1>Topics</h1>')
     o.append(deck('Beliefs filed by subject, like a library shelf.'))
     o.append(directory(c))
+    o.append(add_form('', 'belief'))
     o.append(about_list('topics', [
         ('How beliefs are filed', 'Every belief is filed under one topic, and every topic sits in one of these categories.'),
         ('A topic with beliefs', 'Its page shows where each belief sits, what it assumes, what its two sides value, and the evidence beneath all of it.'),
         ('A topic with no belief', 'It is listed so a reader can see where a belief would go.')]))
-    o.append(stamp(c) + FOOT)
+    o.append(stamp(c) + contribute_script('') + FOOT)
     return ''.join(o)
 
 def directory(c, prefix='t/'):
@@ -3760,7 +3760,7 @@ def render_contested(c, title):
     rows, n = contested(c)
     pages = one_list('contested', 'Beliefs', 'the most reasons first', rows)
     about = about_list('argued', [
-        ('How much, not how well', 'This counts how much has been argued. The best argued beliefs are on the <a href="best.html">Highest belief scores</a> list.'),
+        ('How much, not how well', 'This counts how much has been argued. The best argued beliefs are on the <a href="best.html">Highest scoring beliefs</a> list.'),
         ('Reasons', 'Every reason under the belief, then every reason under each of those, and so on down, each counted once.')])
     def section(pg, i):
         return ranked(c, 'Ranked by reasons for and against', None, pg['rows'], 'Reasons', lambda p: str(n[p]),
@@ -3792,11 +3792,26 @@ def H_section_plain(title, blurb=None, anchor=None):
     i = f' id="{esc(anchor)}"' if anchor else ''
     return f'<section{i}><h2><span>{esc(title)}</span></h2>' + (f'<p class="blurb">{blurb}</p>' if blurb else '')
 
+def by_score(c, pids):
+    """Pages in the order of the number each leads with, the highest Score first: the one order for a list of beliefs,
+    so a belief stands in the same place among others wherever they are listed. Scores are compared as the page shows
+    them, so two that read the same are a tie, and a tie goes to the page more of the site rests on. A complete belief
+    comes before a draft, as in every ranking.
+
+    The lists of beliefs once ranked by the net of argued weight, a second number a page shows further down. Where the
+    two were compared (December 2026) they pointed opposite ways on 41 of 332 beliefs, and one with a Score of -3.61
+    was seventh among the highest."""
+    def shown(p):
+        d = debate_of(c, p)
+        if d is None: return 0.0
+        v = score_value(c, p)
+        return round(v, 2) if rule_of(c, p)['id'] == 'count' else float(round(v * 100))
+    return sorted(pids, key=lambda p: (not c.complete(p), -shown(p), -c.rank.of(p), p))
+
 def best_beliefs(c, limit=None):
-    """Beliefs ranked by belief score, then by how much scored work stands under them. Only beliefs: a court
-    record at 0.95 is a finding, not a developed position, and a list of the highest truth scores on the site
-    was a list of findings."""
-    bs = sorted(c.beliefs, key=lambda b: (not c.complete(b), -c.stats(b)['belief'], -c.stats(b)['nrows'], -c.conf.of(b)))
+    """Every belief, the highest Score first. Only beliefs: a court record at 0.95 is a finding, not a developed
+    position, and a list of the highest truth scores on the site was a list of findings."""
+    bs = by_score(c, c.beliefs)
     return bs[:limit] if limit else bs
 
 def at_interests(c, pid):
@@ -3811,41 +3826,41 @@ def draft_mark(c, pid):
     return f' <span class="dm" title="Still needs: {esc("; ".join(need))}">draft</span>'
 
 def best_table(c, bs, prefix='p/', start=1):
-    o = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Belief score</th><th>Reasons scored</th><th>Truth</th><th>Confidence</th><th>Topic</th></tr></thead><tbody>']
+    o = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Score</th><th>Reasons counted</th><th>Truth</th><th>Confidence</th><th>Topic</th></tr></thead><tbody>']
     for i, b in enumerate(bs, start):
         st = c.stats(b); tk = c.topic_of(b)
         topic = f'<a href="t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>' if tk else ''
         o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{prefix}{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}</td>'
-                 f'<td class="sc">{sf(st["belief"])}</td><td>{st["nrows"]}</td><td>{f2(st["truth"])}</td><td>{pct(c.conf.of(b))}</td><td class="u">{topic}</td></tr>')
+                 f'<td class="sc">{score_text(c, b)}</td><td>{st["nrows"]}</td><td>{f2(st["truth"])}</td><td>{pct(c.conf.of(b))}</td><td class="u">{topic}</td></tr>')
     if not bs: o.append('<tr><td colspan="7" class="empty">No belief has a page yet.</td></tr>')
     o.append('</tbody></table>')
     return ''.join(o)
 
 def render_best(c, title):
-    """Every belief, the best argued first, a hundred to a file."""
+    """Every belief, the highest Score first, a hundred to a file."""
     bs = best_beliefs(c)
-    pages = one_list('best', 'Beliefs', 'complete beliefs before drafts, highest belief score first', bs)
+    pages = one_list('best', 'Beliefs', 'complete beliefs before drafts, highest Score first', bs)
     about = about_list('best', [
-        ('Belief score', 'The weight for a belief minus the weight against it, from the reasons, findings and predictions beneath it. Zero means balanced, or not argued yet.'),
-        ('Reasons scored', 'How many reasons, findings and predictions the belief score is made of.'),
+        ('Score', 'Everything filed for a belief less everything filed against it, the number its own page leads with. Zero means the two sides balance, or nothing is filed yet. <a href="method.html#score">The rule</a>.'),
+        ('Reasons counted', 'How many reasons, findings and predictions are filed on the belief.'),
         ('Truth', 'From 0 to 1. It lies between logical validity and verification, and logical validity reads no higher than the weakest premise the belief depends on.'),
         ('Confidence', 'How much work stands behind the score.'),
         ('Draft', 'A belief still missing part of a complete page. Complete beliefs come first, and the word says what a draft still needs when the pointer is on it.')])
     def section(pg, i):
-        return (H_section_plain('Ranked by belief score') + pager(pages, i)
+        return (H_section_plain('Ranked by Score') + pager(pages, i)
                 + best_table(c, pg['rows'], start=pg['first']) + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
-    return list_files(c, pages, 'Highest belief scores', 'Highest belief scores', deck('Every belief on the site, the best argued first.'), section, about)
+    return list_files(c, pages, 'Highest scoring beliefs', 'Highest scoring beliefs', deck('Every belief on the site, the highest Score first.'), section, about)
 
 def words(c, pid):
     return len(c.standalone(pid).split())
 
 def short_beliefs(c):
-    """The shortest beliefs among the strong ones: the top quarter of the best-beliefs list, counting only those
-    argued to a belief score that shows above zero, shortest wording first and the better argued first among equals.
-    Short is the order; strong is the bar, so a three-word belief nobody has argued for never makes the list, and
-    neither does one whose belief score of +0.004 a page shows as +0.00."""
+    """The shortest beliefs among the strong ones: the top quarter of the best-beliefs list, counting only those that
+    are ahead on their own pages (ahead), shortest wording first and the higher Score first among equals. Short is the
+    order; strong is the bar, so a three-word belief nobody has argued for never makes the list, and neither does one
+    whose Score of +0.004 its page shows as +0.00."""
     bs = best_beliefs(c)
-    strong = [b for b in bs[:max(3, len(bs) // 4)] if MARKET.shown(c.stats(b)['belief']) > 0 and ahead(c, b)]
+    strong = [b for b in bs[:max(3, len(bs) // 4)] if ahead(c, b)]
     at = {b: i for i, b in enumerate(strong)}
     return sorted(strong, key=lambda b: (words(c, b), at[b]))
 
@@ -3914,7 +3929,7 @@ def render_short(c, title):
     o.append(deck('Beliefs and reasons you can read in one breath that hold up on their own pages.', 'About these lists'))
     bs, rs = short_beliefs(c), short_reasons(c)
     o.append(H_section_plain(EXPLAIN_BY['short'][0], anchor='beliefs')
-             + short_table(c, bs[:SHORT_SHOWN], 'Belief score', lambda p: sf(c.stats(p)['belief'])) + '</section>')
+             + short_table(c, bs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p)) + '</section>')
     o.append(H_section_plain(EXPLAIN_BY['shortreasons'][0], anchor='reasons')
              + short_table(c, rs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p)) + '</section>')
     o.append(about_foot([
@@ -3929,14 +3944,14 @@ def render_short(c, title):
     return ''.join(o)
 
 EXPLAIN = [
-    ('best', 'Highest belief scores',
-     'Beliefs ranked by belief score: the weight of everything for a belief minus the weight of everything against it.',
-     'Every reason, finding and prediction under a belief gets a signed score. The score starts from its direction and how far its own page has been argued from 50-50 (two times its truth score minus one). That is multiplied by how much work stands behind the page (confidence), how relevant it is (linkage), how much it matters (importance) and how little it repeats another reason (uniqueness). Each of those numbers is argued on a page of its own. A reason argued true adds weight to its side; one argued false counts against it; one nobody has argued sits at 50-50 and adds nothing. Ties go to the belief with more scored reasons beneath it.',
-     'So the best supported positions come first, and so that volume cannot buy a place: listing twenty reasons nobody has argued moves a belief exactly as far as listing none.',
-     'method.html#formula'),
+    ('best', 'Highest scoring beliefs',
+     'Beliefs ranked by Score, the number each one\'s own page leads with: everything filed for the belief less everything filed against it.',
+     'Every reason, finding and prediction filed on a belief counts from the day it is posted. What it adds is its own truth score plus the Score of its own page, multiplied by its linkage (how strongly it bears on the belief), its importance and its uniqueness. A finding is then multiplied by the strength of its source, with no ceiling, so one review of many studies can outweigh every bare reason on the page. What is filed for the belief is added up, and what is filed against it is taken away. Each of those numbers is argued on a page of its own. Complete beliefs come before drafts. Where two Scores read the same, the belief more of the site rests on comes first.',
+     'So the beliefs with the most standing behind them come first, and so that the order here is one a reader can check: the number in the list is the number on the page. A reason that does not hold up lowers this number once somebody argues against it on its own page.',
+     'method.html#score'),
     ('short', 'Short and strong beliefs',
      'Beliefs you can read in one breath that are also among the best argued on the site.',
-     'Take the top quarter of the best-beliefs list and keep the beliefs argued to a belief score above zero whose own page also shows a Score above zero and a truth score above 0.50, which takes a source somewhere beneath it. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the better argued comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
+     'Take the top quarter of the best-beliefs list and keep the beliefs whose own page shows a Score above zero and a truth score above 0.50, which takes a source somewhere beneath it. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the higher Score comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
      'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that hold up. It is also the quickest way in for a reader with five minutes.',
      None),
     ('shortreasons', 'Short and strong reasons',
@@ -3947,7 +3962,7 @@ EXPLAIN = [
     ('argued', 'Most argued over',
      'Beliefs with the most reasons for and against, counted at every level beneath them.',
      'Every reason under the belief is counted, then every reason under each of those, and so on down, each once. A reason that appears in two places beneath the same belief is counted once.',
-     'To show where the debate has actually been worked through in depth, and where it has barely started. It measures how much has been argued, not how well, which is what the Highest belief scores list is for. Hours spent arguing are not recorded anywhere, so they are not counted; the count of reasons is the part that can be checked.',
+     'To show where the debate has actually been worked through in depth, and where it has barely started. It measures how much has been argued, not how well, which is what the Highest scoring beliefs list is for. Hours spent arguing are not recorded anywhere, so they are not counted; the count of reasons is the part that can be checked.',
      None),
     ('hardest', 'Hardest to resolve',
      'Beliefs ordered by the kind of disagreement they are, from the kind no measurement can settle to the kind one measurement could.',
@@ -3956,7 +3971,7 @@ EXPLAIN = [
      'method.html#dispute'),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
-     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest belief scores. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
+     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
      'Because the home page should show pages a visitor can get into, not a bare sentence. Engagement measures attention and never worth: a page with a hundred weak reasons beneath it has a high Engagement score and can have a low truth score, and no score reads it.',
      None),
     ('relied', 'Most relied on',
@@ -4199,7 +4214,7 @@ SEARCH = ("<form class=\"find\" role=\"search\" onsubmit=\"return false\"><label
           "function show(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean);out.innerHTML='';n.textContent='';if(!w.length||!rows)return;"
           "var hit=rows.filter(function(r){var t=(r.standalone||r.text||'').toLowerCase();return w.every(function(x){return t.indexOf(x)>=0})});"
           "hit.sort(function(a,b){return (a.kind!=='belief')-(b.kind!=='belief')});"
-          "n.textContent=hit.length?(hit.length>8?hit.length+' pages match; the first 8, beliefs first.':''):'No page matches all of those words.';"
+          "n.textContent=hit.length?(hit.length>8?hit.length+' pages match; the first 8, beliefs first.':''):'No page matches all of those words. If no belief here says it, you can propose one below.';"
           "hit.slice(0,8).forEach(function(r){var li=document.createElement('li'),a=document.createElement('a'),k=document.createElement('span');a.href=r.page;"
           "a.textContent=r.standalone||r.text;k.className='tk';k.textContent=' '+(KIND[r.kind]||r.kind)+(r.draft?', draft':'');"
           "li.appendChild(a);li.appendChild(k);out.appendChild(li)})}"
@@ -4274,6 +4289,9 @@ def faq(c):
         ('How do I add a reason or a finding?',
          'Every page has a link under each of its tables that opens a form. Submitting opens a filled-in issue on GitHub, so it takes a free account '
          f'(<a href="{SIGNUP}" rel="nofollow">sign up</a>). <a href="vocab.html">What a post can be</a> · <a href="outline.html">Reason Outline</a>.'),
+        ('How do I propose a belief that is not here?',
+         'With <a href="index.html#add-belief">Propose a belief</a>, on the home page, the <a href="topics.html">topics</a> list and every topic '
+         'page. Write one sentence somebody could agree or disagree with. It opens a filled-in issue on GitHub, as a reason does.'),
         ('What if what I post is already here?',
          'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy. '
          '<a href="grouping.html#duplicates">How the check works</a>.'),
@@ -4302,7 +4320,7 @@ def faq(c):
 def site_map(c):
     """Where everything is: every page at the top level of the site, in the groups a reader would look under."""
     groups = [
-        ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest belief scores'),
+        ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
         ('More lists', [('contested.html', 'Most argued over'), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
@@ -4687,7 +4705,7 @@ def render_reading(c, title):
 # line once said only "a claim only while its Score is not below zero" above a card that listed a belief at -0.75,
 # and a belief's own page calls it a kind of claim.
 HOME_RULE = ('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero. '
-             'A belief with a Score below zero is left off Short and strong beliefs and Highest belief scores, and can be on the other cards.')
+             'A belief with a Score below zero is left off Short and strong beliefs and Highest scoring beliefs, and can be on the other cards.')
 
 def home_rows(c, rows, n, bar=None):
     """The pages of a list that a home page card shows: the first n, in the list's own order, that clear the
@@ -4730,7 +4748,8 @@ def render_index(c, title):
                            note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
                       see_all('short.html#reasons', len(shortr), 'short and strong reasons'), 'shortreasons'))
     search_at = len(cards)
-    cards.append(card('Search', '', SEARCH))
+    # a visitor who searched for a belief and did not find it is the one most likely to propose it, so the form is here
+    cards.append(card('Search', '', SEARCH + add_form('', 'belief')))
     # one belief is several questions, and each has a list built for it: the same beliefs every time, different columns.
     # The question beside each link says what the list is, so the card needs no line of its own under its title.
     cards.append(card('Lists of every belief', '',
@@ -4746,14 +4765,12 @@ def render_index(c, title):
                               'sides share can be read together. The conflicts that touch the most groups first.',
                               at_stake, see_all('conflicts.html', None, 'conflicts'), 'conflicts'))
     ranked = best_beliefs(c)
-    add(ranked, lambda rows: card('Highest belief scores', 'The best argued first, and fully worked pages before drafts. The number is the belief score: the argued weight '
-                      'for the belief minus the weight against it, open ended, where 0 means balanced or not yet argued. The truth score under each '
-                      'belief is the one its own page shows, 0 to 1, where 0.50 means the evidence so far has not moved it either way.',
-                      mini(c, rows, 'Belief score', lambda p: sf(c.stats(p)['belief']), 'best', what='Belief',
+    add(ranked, lambda rows: card('Highest scoring beliefs', 'The highest Score first, and fully worked pages before drafts. The Score is everything filed '
+                      'for the belief less everything filed against it, open ended, where 0 means balanced or not yet argued. The truth score under each '
+                      'belief is 0 to 1, where 0.50 means the evidence so far has not moved it either way.',
+                      mini(c, rows, 'Score', lambda p: score_text(c, p), 'best', what='Belief',
                            note=lambda p: f'truth score {f2(c.truth(p))}'), see_all('best.html', None, 'beliefs, ranked'), 'best'),
-        # the card says highest, and a belief's page leads with its Score, which counts every reason from the day it is
-        # posted where the belief score waits for an argument: twelve beliefs in the top quarter of this list had a
-        # Score below zero, and one of those on the card would read as the best argued belief losing its own argument
+        # the card says highest, so a belief that is behind is off it even where too few others clear the engagement bar
         bar=lambda c, p: not behind(c, p))
     con, n = contested(c)
     volume = ''
@@ -5024,7 +5041,7 @@ if(my!==seq)return;
 var out=[];take.forEach(function(x){var r=lists[need.indexOf(idx.pages[x][0])][at[x]],a=r&&r.cells[1]&&r.cells[1].querySelector('a');
 if(a&&tidy(a.textContent)===tidy(idx.pages[x][1]))out.push(document.importNode(r,true))});
 put(out);navs.forEach(function(x){x.hidden=true});more.hidden=hits.length<=shown;
-n.textContent=!hits.length?'No page matches all of those words.':hits.length>out.length?num(hits.length)+' pages match. The first '+num(out.length)+' are shown.':hits.length===1?'1 page matches.':num(hits.length)+' pages match.';
+if(!hits.length)n.innerHTML='No page matches all of those words. <a href="index.html#add-belief">Propose a belief</a>';else n.textContent=hits.length>out.length?num(hits.length)+' pages match. The first '+num(out.length)+' are shown.':hits.length===1?'1 page matches.':num(hits.length)+' pages match.';
 keep(tidy(typed),kind)})}).catch(fail(my))}
 q.addEventListener('input',function(){shown=PER;clearTimeout(timer);timer=setTimeout(run,160)});
 k.addEventListener('change',function(){shown=PER;run()});
@@ -5101,15 +5118,10 @@ def scores_order(c):
     """The Scores list's order: each kind of page in a list of its own, the highest Score first. Scores are compared
     as the page shows them, so two that read the same are a tie, and a tie goes to the page more of the site rests on
     (most of the claims read +0.00, nothing being argued under them yet, and that puts the ones worth arguing first
-    among them). A complete belief comes before a draft, as in every ranking."""
-    def shown(p):
-        d = debate_of(c, p)
-        if d is None: return 0.0
-        v = score_value(c, p)
-        return round(v, 2) if rule_of(c, p)['id'] == 'count' else float(round(v * 100))
+    among them). A complete belief comes before a draft, as in every ranking (by_score)."""
     by = {}
     for p in c.specs: by.setdefault(c.kind(p), []).append(p)
-    return [(k, sorted(by[k], key=lambda p: (not c.complete(p), -shown(p), -c.rank.of(p), p))) for k in KINDNAME if k in by]
+    return [(k, by_score(c, by[k])) for k in KINDNAME if k in by]
 
 def scores_pages(c):
     """The Scores list cut into the files it is written to (chain), a kind of page never sharing a file with another.

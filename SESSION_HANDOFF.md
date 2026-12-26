@@ -3,6 +3,22 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-26: every list of beliefs ranks by the Score its pages lead with (branch `claude/upbeat-knuth-4wifzo`)
+
+The owner asked for everything that would improve the site. This closes two lines of `tasks.csv`.
+
+- The Highest scoring beliefs list and card (once "Highest belief scores"), Short and strong beliefs and every topic page
+  ranked by the belief score, the net of argued weight, while a belief's own page leads with its Score. On 332 beliefs the
+  two had opposite signs on 41, 117 read +0.00 on the list and something else on the page, and one at -3.61 was seventh.
+  `by_score()` is now the one order, shared with the Scores list. The belief score stays under Scoring Engine and in the
+  exports.
+- A topic page put a position's beliefs in one cell and their Scores in another, so a claim that wrapped moved every Score
+  under it beside the wrong belief, and the unlabelled row listed the two in different orders (live on Taxes). Each belief
+  now has a row, with its own argument, work and Score.
+- Propose a belief is on the home page (in the Search card) and the topics list, and a search that finds nothing leads to it.
+  It leaves the topic to be typed.
+- Seen and left alone: tipping leads every list at +31.60, of which one review of 74 studies is +27.09, because the owner
+  wants evidence strength with no ceiling. Told to the owner.
 ## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
 
 The owner asked for a page where a person answers the arguments, ranks what they value and sees which conclusions follow and
