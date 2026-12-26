@@ -897,7 +897,10 @@ kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries 
 refuses (`test_history.py`). At most three entries are named, the ones that moved the Score the way it went first, and the rest are
 one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
 its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
-start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. No scorer reads any of it.
+start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. Scores that moved most (`moved.html`,
+with a home page card) ranks the beliefs by how far their Score went over the 30 days to the last day recorded, the furthest first
+whichever way it went. Both Scores on a line come from the record and are headed by their days, never the Score of the build: until
+the nightly job has worked the past out again, a changed rule would show there as every belief moving. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what

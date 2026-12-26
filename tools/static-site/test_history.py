@@ -739,6 +739,105 @@ process.stdout.write(JSON.stringify(job.events.map(function (e) {
         self.assertEqual([t and t[0] for t in tap], ['+0.75 on 2026-09-29', '+0.75 on 2026-09-29', '-0.25 on 2026-09-19'])
 
 
+class TestTheListOfScoresThatMovedMost(unittest.TestCase):
+    """moved.html: the beliefs by how far their Score went over the 30 days to the last day recorded, from a made-up record.
+    Nothing is filed on these beliefs, so every Score the list shows can only have come from the record."""
+
+    WORDS = {'a': 'Cities should plant more trees.', 'b': 'Cities should pave their parks.', 'c': 'Cities should run their own buses.',
+             'd': 'Cities should light every path.', 'e': 'Cities should bury their power lines.', 'f': 'Cities should ban leaf blowers.',
+             'g': 'Cities should keep their libraries open on Sundays.'}
+    # the last day recorded is 2026-02-28, so the earlier day is 2026-01-29
+    RECORD = {'a': [('2026-01-01', 1.0), ('2026-02-20', 0.5)], 'b': [('2026-01-01', 1.0), ('2026-02-20', 4.0), ('2026-02-21', 1.0)],
+              'c': [('2026-02-15', 2.0), ('2026-02-20', 5.25)], 'd': [('2026-01-01', 0.0), ('2026-01-29', 1.0), ('2026-02-28', -7.0)],
+              'e': [('2026-02-25', 1.0)], 'f': [('2026-01-30', 0.25), ('2026-02-01', 0.75)], 'g': [('2026-01-01', 1.0), ('2026-01-29', 3.0)]}
+    DAYS = [('2026-01-01', 'x', 0), ('2026-02-28', 'y', 0)]
+
+    @classmethod
+    def site(cls, record=True, per=None):
+        content, out = tempfile.mkdtemp(prefix='moved-'), tempfile.mkdtemp(prefix='moved-site-')
+        cls.made += [content, out]
+        IT.write_csv([dict(key=k, kind='belief', text=t, topic='t') for k, t in cls.WORDS.items()], [], content, topics=TOPICS)
+        if record:
+            lines = []
+            for k, held in cls.RECORD.items():
+                for (day, score), before in zip(held, [None] + [s for _, s in held]):
+                    lines.append((day, k, score, () if before is None else (H.Part(round(score - before, 2), 'others', others=1),)))
+            H.write(content, lines, cls.DAYS)
+        real = RS.LIST_PER
+        RS.LIST_PER = per or real
+        try:
+            with contextlib.redirect_stdout(io.StringIO()): cls.c, broken = RS.build(content, out)
+        finally: RS.LIST_PER = real
+        if broken: raise AssertionError(broken)
+        return out
+
+    @classmethod
+    def setUpClass(cls): cls.made = []; cls.out = cls.site()
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in cls.made: shutil.rmtree(d, ignore_errors=True)
+
+    def read(self, name, out=None):
+        with open(os.path.join(out or self.out, name), encoding='utf-8') as fh: return fh.read()
+
+    def rows(self, h):
+        """Each line as (its place, the belief's key, what stands under its words, its three figures, what the change opens)."""
+        return [(int(n), key, re.sub(r'<[^>]+>', '', under), (then, now, change), at) for n, key, under, then, now, at, change in re.findall(
+            r'<tr><td class="rk">(\d+)</td><td class="t"><a href="p/(\w)\.html">[^<]*</a>(?: <span class="dm"[^>]*>draft</span>)?(.*?)</td><td>([^<]*)</td>'
+            r'<td>([^<]*)</td><td class="sc"><a href="([^"]*)">([^<]*)</a></td></tr>', h)]
+
+    def test_the_furthest_comes_first_whichever_way_it_went(self):
+        """b came back to where it was and g last moved on the earlier day itself, so neither is listed; e has not moved since
+        it was first recorded. A tie, a and f, is settled by how much rests on each and then by key."""
+        got = self.rows(self.read('moved.html'))
+        self.assertEqual([(n, k) for n, k, *_ in got], [(1, 'd'), (2, 'c'), (3, 'a'), (4, 'f')])
+        self.assertEqual([figures for *_, figures, _ in got],
+                         [('+1.00', '-7.00', '-8.00'), ('', '+5.25', '+3.25'), ('+1.00', '+0.50', '-0.50'), ('', '+0.75', '+0.50')])
+        self.assertEqual([under for _, _, under, *_ in got], ['', 'First recorded 2026-02-15, at +2.00', '', 'First recorded 2026-01-30, at +0.25'])
+        self.assertEqual(re.findall(r'<th\b[^>]*>([^<]*)</th>', self.read('moved.html')),
+                         ['#', 'Belief', 'Score, 2026-01-29', 'Score, 2026-02-28', 'Change'])
+
+    def test_a_change_opens_the_history_that_explains_it(self):
+        for _, key, _, _, at in self.rows(self.read('moved.html')):
+            self.assertEqual(at, f'p/{key}.html#history')
+            self.assertIn('id="history"', self.read(at.split('#')[0]))
+
+    def test_a_belief_with_no_history_to_open_shows_its_change_and_links_nothing(self):
+        """One that was off the site and came back reads differently with no change on record."""
+        real = RS.score_history
+        RS.score_history = lambda c, pid: []
+        try: self.assertEqual(RS.moved_change(self.c, next(iter(self.c.beliefs)), -0.5), '-0.50')
+        finally: RS.score_history = real
+
+    def test_a_long_list_is_cut_and_its_places_run_on(self):
+        out = self.site(per=3)
+        self.assertEqual([(n, k) for n, k, *_ in self.rows(self.read('moved.html', out))], [(1, 'd'), (2, 'c'), (3, 'a')])
+        self.assertEqual([(n, k) for n, k, *_ in self.rows(self.read('moved-2.html', out))], [(4, 'f')])
+        self.assertIn('<a rel="next" href="moved-2.html">', self.read('moved.html', out))
+
+    def test_with_no_record_the_page_says_so_and_the_home_page_has_no_card(self):
+        out = self.site(record=False)
+        self.assertIn('No Score has moved yet.', self.read('moved.html', out))
+        self.assertEqual(self.rows(self.read('moved.html', out)), [])
+        self.assertNotIn(RS.MOVED_TITLE, self.read('index.html', out))
+
+    def test_the_days_a_score_is_compared_between(self):
+        self.assertEqual(H.window(self.DAYS, 30), ('2026-01-29', '2026-02-28'))
+        self.assertEqual(H.window([('2026-12-01', 'x', 0), ('2027-01-15', 'y', 0)], 30), ('2026-12-16', '2027-01-15'))
+        L = lambda day, score, change=None: H.Line(day, score, change, ())
+        held = [L('2026-01-01', 1.0), L('2026-01-29', 2.0, 1.0), L('2026-02-28', 5.0, 3.0), L('2026-03-01', 9.0, 4.0)]
+        self.assertEqual(H.between(held, '2026-01-29', '2026-02-28'), ('2026-01-29', 2.0, 5.0), 'a Score counts from the end of its day')
+        self.assertEqual(H.between(held, '2026-01-28', '2026-02-27'), ('2026-01-28', 1.0, 2.0))
+        self.assertEqual(H.between(held, '2025-12-01', '2026-02-28'), ('2026-01-01', 1.0, 5.0), 'measured from its first Score')
+        self.assertIsNone(H.between(held, '2025-12-01', '2025-12-31'), 'it was not on the site on either day')
+        gone = [L('2026-01-01', 1.0), L('2026-02-01', None), L('2026-02-10', 4.0)]
+        self.assertIsNone(H.between(gone, '2026-01-15', '2026-02-05'), 'it was off the site on the later day')
+        self.assertEqual(H.between(gone, '2026-02-05', '2026-02-28'), ('2026-02-10', 4.0, 4.0), 'it was off the site on the earlier day')
+        # a claim gets its first line on the day its Score leaves zero, which is where it had stood until then
+        self.assertEqual(H.between([L('2026-02-10', 0.25, 0.25)], '2026-01-15', '2026-02-28'), ('2026-01-15', 0.0, 0.25))
+
+
 class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
     """marks.py reads the tables as they stood at the end of the day, so a job that runs hours late writes the same number."""
 

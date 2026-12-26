@@ -252,6 +252,25 @@ def on(lines, day):
     return held[-1].score if held else None
 
 
+def window(days, length):
+    """The last day recorded and the day `length` days before it, the earlier first."""
+    end = datetime.date.fromisoformat(days[-1][0])
+    return (end - datetime.timedelta(days=length)).isoformat(), end.isoformat()
+
+
+def between(lines, start, end):
+    """How far a page's Score moved from the end of one day to the end of another: (the day it is measured from, its Score
+    then, its Score on the later day), or None when it has no Score on the later day. A page first recorded after `start`
+    is measured from the first Score recorded for it; a claim has no line until its Score leaves zero, so where its first
+    line is a change it held +0.00 until then."""
+    now = on(lines, end)
+    if now is None: return None
+    then = on(lines, start)
+    if then is not None: return start, then, now
+    first = next(l for l in lines if l.day > start and l.score is not None)
+    return (start, 0.0, now) if first is lines[0] and first.change is not None else (first.day, first.score, now)
+
+
 def as_json(lines):
     """A page's record as data, the oldest day first. `change` is null on the day a page was first recorded, and `score` on
     a day the page was gone."""

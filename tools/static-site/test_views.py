@@ -506,7 +506,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
     explains itself at the foot, in short notes that link to the longer account. A paragraph of explanation above a
     table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
 
-    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'relied', 'short',
+    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'moved', 'relied', 'short',
              'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
     REFERENCE = ('lists', 'vocab', 'types')
 

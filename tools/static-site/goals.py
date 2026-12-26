@@ -106,7 +106,7 @@ GOALS = [
                'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
          where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
-                ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
+                ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
@@ -201,7 +201,6 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
-    ('List the beliefs whose Scores', 'game markets'),
     ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),

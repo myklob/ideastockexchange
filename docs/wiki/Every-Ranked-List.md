@@ -34,6 +34,12 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 - **Rule:** every reason beneath a belief, at every level, counted once (`reasons_beneath()` and `contested()` in `render_site.py`). It measures how much has been argued, not how well. The home card adds one sentence of contrast when the most-argued belief is not the best: today the land-value-tax belief has the most reasons (44) and sits at number 229 of 245 on the best list, with a draft mark (`render_index()` in `render_site.py`).
 - **Today:** 244 of 245 beliefs have at least one reason.
 
+### Scores that moved most
+
+- **Lives at:** [moved.html](https://myklob.github.io/ideastockexchange/beliefs/moved.html); home card; [lists.html#moved](https://myklob.github.io/ideastockexchange/beliefs/lists.html#moved).
+- **Rule:** a belief's Score at the end of the last day recorded less its Score at the end of the day 30 days before it, the furthest first whichever way it went (`moved_most()` in `render_site.py`, `between()` in `history.py`). Both Scores come from the record behind each page's Score History, which counts every day by the rule in force now, so a change in how Scores are counted moves nothing on the list. A belief first recorded inside the 30 days is measured from the first Score recorded for it and says so. One whose Score reads the same on both days is not listed.
+- **Each change opens** the Score History on the belief's own page, which names what moved it.
+
 ### Hardest to resolve
 
 - **Lives at:** [hardest.html](https://myklob.github.io/ideastockexchange/beliefs/hardest.html); home card; [lists.html#hardest](https://myklob.github.io/ideastockexchange/beliefs/lists.html#hardest).

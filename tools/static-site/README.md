@@ -446,7 +446,9 @@ the change into entries (`+0.42 changed for <page> truth 0.50 0.56 argument_scor
 an entry's line that changed, with its two values, and for a recorded result how much of the question it settles. An entry
 is followed by the page it lists, and one with no page of its own by its place in its table, so an entry that is reworded or
 given a page is not told as one taken off and another filed. The page shows it as Score History, `p/<key>.json` as `score_history`, and
-`api/v1/history.json` gives every belief's Scores by day. `python3 history.py --write` brings the two files up to date by
+`api/v1/history.json` gives every belief's Scores by day. `moved.html` and its home page card rank the beliefs by how far
+their Score went over the 30 days to the last day recorded (`render_site.moved_most`), both Scores read from the record.
+`python3 history.py --write` brings the two files up to date by
 hand; `--waiting` says whether there is anything to do without loading the tables.
 
 **Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list

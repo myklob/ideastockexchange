@@ -457,6 +457,7 @@ def sections(min_voters=3):
             'When what happened to a prediction is recorded, the whole page is weighed again by the result '
             '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name, with how much of the question the '
             'result settles.',
+            'The beliefs whose Scores went furthest over 30 days are on <a href="moved.html">Scores that moved most</a>.',
             'No score reads the record. It is published as <a href="data/history.csv">data/history.csv</a>, with every belief&rsquo;s Scores in '
             '<a href="api.html#history">a file a game reads</a>.',
         ], None),

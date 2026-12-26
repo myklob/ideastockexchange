@@ -3921,6 +3921,54 @@ def render_contested(c, title):
     return list_files(c, pages, 'Most argued over', 'Most argued over',
                       deck('The beliefs with the most reasons for and against, counted at every level beneath them.'), section, about)
 
+# The Scores that moved are the Score History (history.py) read across beliefs instead of down one. Both Scores on a line
+# come from that record and neither from the build: the record counts every day by one rule, so a change in how Scores are
+# counted moves nothing here, while a Score of today set beside a recorded one would move with the rule until the nightly
+# job had worked the past out again. Each column is headed by its day, because the page a line opens can have moved since.
+MOVED_TITLE = 'Scores that moved most'
+MOVED_DAYS = 30
+
+def moved_most(c):
+    """[(belief, the day it is measured from, its Score then, its Score on the last day recorded, the change)], for every
+    belief whose Score reads differently on the two days, the furthest first whichever way it went. A tie goes to the
+    belief more of the site rests on. Made once."""
+    if getattr(c, '_moved', None) is None:
+        c._moved = []
+        if c.history_days:
+            start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+            for b in c.beliefs:
+                m = HISTORY.between(c.history.get(c.key[b]) or [], start, end)
+                change = round(m[2] - m[1], 2) if m else 0
+                if change: c._moved.append((b, *m, change))
+            c._moved.sort(key=lambda x: (-abs(x[4]), -c.rank.of(x[0]), x[0]))
+    return c._moved
+
+def moved_change(c, b, change):
+    """A belief's change, which opens what moved it: the Score History on the belief's own page. A belief that was off the site
+    and is back can read differently with no day to show for it, and then its page has no such part to open."""
+    return f'<a href="p/{c.href(b)}#history">{sf(change)}</a>' if score_history(c, b) else sf(change)
+
+def render_moved(c, title):
+    """Every belief whose Score has moved over MOVED_DAYS days, the furthest first, a hundred to a file."""
+    pages = one_list('moved', 'Beliefs', 'the Score that moved furthest first', moved_most(c))
+    about = about_list('moved', [
+        ('Change', 'The Score on the later day less the Score on the earlier one. It opens the belief&rsquo;s Score History, which names what moved it.'),
+        ('The two days', 'Each Score is the one the belief had as that day ended, in UTC, by the rule the Score uses now. The belief&rsquo;s page can have moved since.'),
+        ('First recorded', 'A belief that was not on the site on the earlier day is measured from the first Score recorded for it.'),
+        ('Not listed', 'A belief whose Score reads the same on both days.')], [(f'{GUIDE.PAGE}#history', 'Score History')])
+    def section(pg, i):
+        if not pg['rows']: return '<section><p class="empty">No Score has moved yet.</p></section>'
+        start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+        o = [H_section_plain('Ranked by how far the Score moved'), pager(pages, i),
+             f'<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Score, {start}</th><th>Score, {end}</th><th>Change</th></tr></thead><tbody>']
+        for n, (b, day, then, now, change) in enumerate(pg['rows'], pg['first']):
+            new = f'<div class="src">First recorded {day}, at {sf(then)}</div>' if day != start else ''
+            o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{new}</td>'
+                     f'<td>{"" if new else sf(then)}</td><td>{sf(now)}</td><td class="sc">{moved_change(c, b, change)}</td></tr>')
+        return ''.join(o) + '</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>'
+    return list_files(c, pages, MOVED_TITLE, MOVED_TITLE,
+                      deck(f'Beliefs by how far their Score rose or fell over {MOVED_DAYS} days, the furthest first.'), section, about)
+
 RELIED_SHOWN = 100
 
 def render_relied(c, title):
@@ -4116,6 +4164,11 @@ EXPLAIN = [
      'Every reason under the belief is counted, then every reason under each of those, and so on down, each once. A reason that appears in two places beneath the same belief is counted once.',
      'To show where the debate has actually been worked through in depth, and where it has barely started. It measures how much has been argued, not how well, which is what the Highest scoring beliefs list is for. Hours spent arguing are not recorded anywhere, so they are not counted; the count of reasons is the part that can be checked.',
      None),
+    ('moved', 'Scores that moved most',
+     'Beliefs by how far their Score rose or fell over 30 days, the furthest first whichever way it went.',
+     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Every day is counted by the rule the Score uses now, so a change in how Scores are counted moves nothing here. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
+     'Because a Score on the move is an argument somebody is working on, or a prediction that has just been tested. The Score says how a belief stands; this says which way it is going, and the Score History on the belief\'s own page names what did it.',
+     None),
     ('hardest', 'Hardest to resolve',
      'Beliefs ordered by the kind of disagreement they are, from the kind no measurement can settle to the kind one measurement could.',
      'Each belief is classified from its own tables. A factual dispute: both sides have real weight in the evidence, so the fight is over what is true. A linkage dispute: most of the reasons are argued to be beside the point, so the fight is over whether the facts bear on the belief at all. A values conflict: supporters and opponents rank the same values in a different order (the gap in their rankings is the largest signal). A mixed dispute: no one of those three leads the others by at least 0.1. The two value-rank columns are typed by the author; they are the only typed input to this classification. The order on the list (values, mixed, linkage, factual) is a judgment about which is hardest to settle, not a computed number.',
@@ -4302,7 +4355,7 @@ def deck(text, jump='About this list'):
     return f'<p class="deck">{esc(text)}{j}</p>'
 
 # where each explained list is, so its explanation can lead back to it; a ranking shown only on the home page has no entry
-LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html',
+LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html',
              'hardest': 'hardest.html', 'relied': 'relied.html', 'next': 'next.html', 'predictions': 'predictions.html',
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
@@ -4475,7 +4528,7 @@ def site_map(c):
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
-        ('More lists', [('contested.html', 'Most argued over'), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
+        ('More lists', [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
@@ -4924,6 +4977,12 @@ def render_index(c, title):
                            note=lambda p: f'truth score {f2(c.truth(p))}'), see_all('best.html', None, 'beliefs, ranked'), 'best'),
         # the card says highest, so a belief that is behind is off it even where too few others clear the engagement bar
         bar=lambda c, p: not behind(c, p))
+    went = {b: (then, now, change) for b, _, then, now, change in moved_most(c)}
+    if went:
+        start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+        add(list(went), lambda rows: card(MOVED_TITLE, f'How far each belief&rsquo;s Score rose or fell between {start} and {end}, the furthest first.',
+                          mini(c, rows, 'Change', lambda p: moved_change(c, p, went[p][2]), 'moved', what='Belief',
+                               note=lambda p: f'Score from {sf(went[p][0])} to {sf(went[p][1])}'), see_all('moved.html', None, 'Scores that moved'), 'moved'))
     con, n = contested(c)
     volume = ''
     if con and ranked.index(con[0]) > 0:
@@ -6367,7 +6426,7 @@ def render_bets(c, title):
         ('Kalshi and Polymarket', 'A dated prediction&rsquo;s own page words it as a market question, with the close date and settlement source both '
                                   'exchanges ask for, ready to suggest. A market that already asks it is linked under the prediction. '
                                   '<a href="method.html#exchanges">The rules</a>.')],
-        [('predictions.html', 'Record what happened')])
+        [('predictions.html', 'Record what happened'), ('moved.html', MOVED_TITLE)])
     heads = {key: (head, blurb) for key, _, head, blurb in parts}
     heads.update({key: (head, blurb) for key, head, blurb in on_scores})
     out = {}
@@ -9500,7 +9559,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
