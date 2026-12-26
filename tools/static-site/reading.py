@@ -189,7 +189,8 @@ def sections(min_voters=3):
             'neither adds nothing to it.',
             'The thumbs are votes, and a vote says what a person feels: <a href="#votes">What a vote says</a>.',
             'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
-            'there: the page itself is the heading. The line under the heading files the page: the topic&rsquo;s Dewey '
+            'there: the page itself is the heading. A mark at the right under the heading says when a belief is a draft.',
+            'A quiet line at the foot of the page says how it is filed: the topic&rsquo;s Dewey '
             'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
             'the page has to answer and the '
             'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '
@@ -197,7 +198,7 @@ def sections(min_voters=3):
             'The kind is never scored. A position on the topic axis is typed by the author to place the claim on the topic '
             'page&rsquo;s scale of -100 to +100; it is a label that places the claim on the topic page, and no score reads '
             'it. Every page that lists this claim is under Where This Page Is Used.',
-            'On a belief page, the line of links under that jumps to the parts of the page (Arguments, Evidence, Criteria, '
+            'On a belief page, the line of links under the heading jumps to the parts of the page (Arguments, Evidence, Criteria, '
             'Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), and only to the parts it has.',
         ], ('counting every reason', 'method.html#tally')),
         ('votes', 'What a vote says', [
@@ -588,7 +589,8 @@ def sections(min_voters=3):
             'then names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
             'full code and its documentation are on GitHub, for anyone who wants to check how a number is worked out, help '
             'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
-            'filed under the same topic, each with its Score, and this page listed unlinked.',
+            'filed under the same topic, each with its Score, and this page listed unlinked. The line after it says how the page '
+            'is filed (<a href="#heading">The heading</a> explains each part), what a draft still needs, and who proposed the belief.',
         ], None),
     ] + other_pages()
 

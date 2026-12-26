@@ -34,6 +34,7 @@ The owner asked for everything that would improve the site. This closes two line
   It leaves the topic to be typed.
 - Seen and left alone: tipping leads every list at +31.60, of which one review of 74 studies is +27.09, because the owner
   wants evidence strength with no ceiling. Told to the owner.
+
 ## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
 
 The owner asked for a page where a person answers the arguments, ranks what they value and sees which conclusions follow and
