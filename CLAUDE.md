@@ -423,7 +423,10 @@ the core ("Every gasoline car sold today will be on the road for many years.") w
 **A half that only backs up the core goes under it, never beside it**, because a Score adds up what is filed side by side
 and would count one point twice: of 128 pairs split from reasons that were words only, 79 were one claim and its support,
 filed side by side because such a reason had no page. `apply.py` now opens the page. A premise the core needs and does not
-follow from ("An unusable check deters nobody") is the step on the linkage page, not a support.
+follow from ("An unusable check deters nobody") is the step on the linkage page, not a support. Before a step is added to a
+linkage page that already has its sentence, read what that page says: three of the last run's repeated a reason there. And word
+the halves of a pair apart: reasons on one side that read nearly alike (`similarity.MERGE`) share the worth of one, and four pairs
+had been halved only because both halves opened with the same words.
 Nothing argued is deleted, and a rewrite that fails `standalone.py` or carries a number the reason did
 not have is held and listed. **One claim, one page:** where the core comes out word for word what a finding on the reason's
 own page says, `apply.py` gives the reason that finding's source and strength and folds the finding's page into it
@@ -443,7 +446,7 @@ where a reason was reworded to exactly that fact the reason holds the tier itsel
 says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
 Splitting barely moves a truth score, because nothing split off is argued yet: the last 1,225 rewrites moved the truth of 31
 of 332 beliefs by 0.005 or more, the most by 0.064, nearly all where a reason now states only a fact the fact-check had
-checked and so counts at its source's strength. A Score moves by what each new reason weighs (180 beliefs, 1.08 at most, and
+checked and so counts at its source's strength. A Score moves by what each new reason weighs (180 beliefs, 1.06 at most, and
 a belief near zero can cross it). **An entry already on a reason's own page may answer a half that became a separate claim:
 refile it under the claim it answers.** Two readers of 369 such entries moved 64, among them corrections of a half the
 reason no longer states ("Most of the bills do reach spouses and dependent children"). There is no verdict module any more: a

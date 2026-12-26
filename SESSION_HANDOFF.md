@@ -632,7 +632,7 @@ Written 2026-12-14 at the end of the "do everything you can to improve the site"
 
 A usage limit stopped every background run twice. What survived is in the repository, so none of it has to be redone.
 
-- **Splitting compound reasons (Rule 3) is finished** (December 26, 2026). Every listed reason has been read, all but 289 by
+- **Splitting compound reasons (Rule 3) is finished** (December 26, 2026). Every listed reason has been read, all but 292 by
   two readers (`second_reader` in `atomic/judged.json`); `atomic/batches.py` hands out only what is added from now on. The section on `atomic/` in
   `CLAUDE.md` says what was learned.
 - **Finishing drafts.** The method that worked: one writer per belief produces a Reason Outline of only the missing
