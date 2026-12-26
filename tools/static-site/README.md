@@ -227,9 +227,11 @@ discount and is meant to be.
     content/proposals.csv  who proposed a belief and when, one row per belief (key, login, date, issue); written by
                          intake, counted on contributors.html as Beliefs started, named on the belief's page,
                          exported as the proposal table; never scored
-    content/stakes.csv   the play-money ledger, one row per stake (page key, login, invest or bet, side, amount, the
-                         price paid, issue, date); written by intake from the stake form, absent until the first
-                         stake, published as data/stakes.csv; shown on invest.html and bets.html, never scored
+    content/stakes.csv   the play-money ledger, one row per stake (page key, login, kind, side, amount, the price paid,
+                         issue, date, and for a bet on a Score the day its pool settles, the Score it opened at, how many
+                         rows and which version the tables then had, and the day it opened); written by intake from the
+                         stake form, absent until the first stake, published as data/stakes.csv; shown on invest.html
+                         and bets.html, never scored
     content/users.csv    who takes part: one row per GitHub login (name, role, a few sentences, maintainer Y), with
     content/user_links.csv  where to reach each one, grouped as on their own contact page; every login that proposes
                          a belief, adds a row or votes gets a page at u/<login>.html, listed on contributors.html;
@@ -506,12 +508,17 @@ beliefs.
 **A change in how Scores are counted.** One change in the rule can move every Score with nobody having filed anything, and it
 must not decide a war or a bet. `history.py` works the last recorded day out again whenever the site's code has changed, so when a
 page's Score on those tables comes out different, the change did it. `history.recounted` writes the two Scores to
-`content/recounts.csv` (`of,key,due,day,commit,was,now,found`) for every belief, every running war and every open pool, and from then
-on the difference is left out: of a war's Change and Player strength, and of the distance between a pool's line and the Score it is
-held to. A share index leaves out a change in its members the same way. A war or a pool that has begun since that day is counted on
-the tables it began from (`commit` in `wars.csv` and `stakes.csv`). `marks.yml` runs when the site's code changes on the default
-branch as well as at night, with the history first, and `marks.py` writes no Score down while the last recorded day does not read
-as the record has it. A game that keeps a number of its own reads `steady_score` in `api/v1/history.json`, a belief's Score with
+`content/recounts.csv` (`of,key,due,began,day,commit,was,now,found`) for every belief, every running war and every open pool, and from
+then on the difference is left out: of a war's Change and Player strength, and of the distance between a pool's line and the Score it
+is held to. A share index leaves out a change in its members the same way. Where the new code cannot read that day's tables, or a
+page was gone on it, the newest recorded day that both rules can count stands in (`history.BothWays`); where there is none the job
+stops and nothing is settled. A war or a pool that had not begun by that day, or that the last run did not have in hand, is counted on
+the tables it began from (`commit` in `wars.csv` and `stakes.csv`). A pool is named by the version it opened from (`began`), because a
+bet corrected on its own day opens its pool again, and every bet in it carries the day it opened (`opened` in `stakes.csv`), because an
+older form can join it on a later day. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
+change in the rule, a war or a bet that reaches the branch while it works is met by the next run. `marks.yml` runs when the site's code
+changes on the default branch as well as at night (`--pushed`, which leaves working every day out again on a Sunday to the night), with
+the history first, and `marks.py` writes no Score down while the last recorded day does not read as the record has it. A game that keeps a number of its own reads `steady_score` in `api/v1/history.json`, a belief's Score with
 every such difference left out. The table is published as `data/recounts.csv`, with the version of the tables each pair of Scores
 was counted from.
 

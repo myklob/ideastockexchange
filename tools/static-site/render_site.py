@@ -6663,7 +6663,8 @@ def render_bets(c, title):
                      'that was right, split in proportion to what each person put in.'),
         ('When nobody was right', 'If nobody backed the right side, every stake is returned.'),
         ('A bet on a Score', 'Every belief and claim page has two links to bet that its Score will be higher, or lower, on the last day of the month '
-                             'after the bet than on the day that month&rsquo;s first bet was recorded. The whole pool goes to the side that was right.'),
+                             'after the bet than on the day that month&rsquo;s first bet was recorded. The whole pool goes to the side that was right. '
+                             'A <a href="method.html#recounts">change in how Scores are counted</a> moves the number to beat as far as it moved the Score.'),
         ('Nobody wins by posting', 'An account that adds anything to the page, or to a page beneath it, after the pool opens gets its stake back '
                                    'when it was right, and no winnings.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),

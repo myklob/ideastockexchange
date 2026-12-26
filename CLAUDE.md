@@ -1000,7 +1000,10 @@ sides' Player strength, and is added to the number a pool has to beat. The run t
 (`history.recounted`) is the one place with the same tables counted by both rules, so it writes the table: a line for every belief
 the change moved, and for the page of each war still running and each pool still open. A war or a pool that run is the first to see,
 or that has begun since the last recorded day, is counted on the tables it began from, which is why `wars.csv` and `stakes.csv` keep
-their version (`commit`). A belief's lines are for a game with a number of its own: `steady_score` in `api/v1/history.json` is its
+their version (`commit`). Where the new code cannot read that day, or a page was gone on it, the newest recorded day both rules can
+count stands in, and where there is none the job stops and settles nothing. A pool is named by the version it opened from (`began`),
+because a bet corrected on its own day opens its pool again. A run names the version it began with in its commit (`Counted-from:`),
+so whatever lands while it works is met by the next one: never drop that line from the message. A belief's lines are for a game with a number of its own: `steady_score` in `api/v1/history.json` is its
 Score with every one of them left out, and the sample character on `api.html` keeps that. **A session that changes the rule has
 nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It brings the history up to date
 first, and `marks.py` writes nothing down while the last recorded day does not read as the record has it (`history.up_to_date`),
