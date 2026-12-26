@@ -1077,26 +1077,28 @@ def render_belief(c, pid):
     o = [head(c, pid, c.short(pid, 80, full=True), json_ld(c, pid))]
     o.append(f'{kind_label(c, k)}<h1>{esc(c.standalone(pid))} {score_button(c, pid)} {vote_links(c, pid, detail=True)}</h1>')
     tk = c.topic_of(pid)
-    # the topic, and the page this one is used on, are the last links of the trail just above, so this line does
-    # not name them again
-    meta = []
-    if tk and dewey(c.topics[tk]): meta.append(f'Dewey {esc(dewey(c.topics[tk]))}')
-    meta.append(kind_line(c, pid))
+    # The line under the title is one quiet word at the right on a draft, and nothing on a finished page. How the
+    # page is filed is for whoever goes looking, so it closes the page (`filed`): the owner, December 2026, of a line
+    # that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page".
+    meta, filed = [], []
+    if tk and dewey(c.topics[tk]): filed.append(f'Dewey {esc(dewey(c.topics[tk]))}')
+    filed.append(kind_line(c, pid))
     if k == 'belief' and not c.complete(pid):
-        meta.append('<span class="dm">draft</span> Still needs: ' + esc(', '.join(PUBLISH.missing(sp))) + ' (listed at the end of the page)')
+        meta.append('<a href="#filed"><span class="dm">draft</span></a>')
+        filed.append('Draft. Still needs: ' + esc(', '.join(PUBLISH.missing(sp))))
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
     if who and k == 'belief':
-        meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
+        filed.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
         axis = f'<a href="../t/{c.topic_href(tk)}#direction">the topic axis</a>' if tk else 'the topic axis'
-        meta.append('<span title="Typed by the author to place this claim on the topic page&apos;s axis. It is a label, not a '
+        filed.append('<span title="Typed by the author to place this claim on the topic page&apos;s axis. It is a label, not a '
                     f'score: it places the claim on the topic page, and no score reads it.">Position on {axis} (typed, not scored): {sp["positivity"]:+d} on a '
                     '-100 to +100 scale</span>')
     # a prediction read on its own page still has to say by when; the row that makes it holds that line
     dues = {prediction_deadline(c, u, pid) for u, sec, col in c.uses.get(pid, []) if (sec, col) == ('prediction', 'claim_id')} - {''}
-    if len(dues) == 1: meta.append('By when, and how it is checked: ' + esc(dues.pop()))
-    o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    if meta: o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    if len(dues) == 1: o.append('<p class="due">By when, and how it is checked: ' + esc(dues.pop()) + '</p>')
     o.append(support_scale(c, pid))
     if c.contextual(pid):
         # the page it is listed on is the trail's last link, just above
@@ -1282,7 +1284,7 @@ def render_belief(c, pid):
     dup = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
     if dup:
         more = f' and {len(dup) - 4} further pair{"s" if len(dup) - 4 != 1 else ""} on this page' if len(dup) > 4 else ''
-        o.append('<p class="tot"><span class="lab">Wording overlap, unargued</span>'
+        o.append('<p class="pair"><span class="lab">Wording overlap, unargued</span>'
                  + '; '.join(f'{H.a(r["a"], strip_period(c.brief(r["a"])[0]))} against {H.a(r["b"], strip_period(c.brief(r["b"])[0]))} ({f2(r["ces"])} alike)' for r in dup[:4])
                  + more + '</p>')
     # ---- what would change the answer
@@ -1630,7 +1632,7 @@ def render_belief(c, pid):
         o.append(H.section('Related Beliefs', f'Filed under <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>.', GUIDE.link('related'), raw=True))
         o.append('<ol class="sibs">' + ''.join(f'<li>{H.a(b, c.standalone(b))} <span class="tn" title="Score">{score_text(c, b)}</span></li>' for b in sibs) + f'<li class="u">{esc(c.standalone(pid))} (this page)</li></ol>')
         o.append(add_form(H.up, 'belief', topic=tk) + '</section>')
-    o.append(help_line(H.up) + credit(c, H.up))
+    o.append(filed_line(filed) + help_line(H.up) + credit(c, H.up))
     o.append(score_panel(H, c, pid))
     o.append(contribute_script(H.up, key, o))
     o.append(FOOT)
@@ -1669,7 +1671,7 @@ def contribute_footer(H, c, how=''):
     who = (f'<a href="{H.up}u/{user_slug(m)}.html">{esc(c.users[m].get("name") or "@" + m)}</a>, the maintainer, '
            if m else 'the maintainer ')
     return (H.section('Contribute', None, GUIDE.link('related'), anchor='contribute') + how
-            + f'<p>Contact {who}or <a href="{NEW_ISSUE}" rel="nofollow">open an issue</a> on GitHub for anything an Add link '
+            + f'<p class="cap">Contact {who}or <a href="{NEW_ISSUE}" rel="nofollow">open an issue</a> on GitHub for anything an Add link '
             f'does not take. <a href="{REPO}">The code and its documentation are on GitHub</a>.</p></section>')
 
 
@@ -1825,7 +1827,7 @@ def used_on(H, c, pid):
     us = c.uses.get(pid, [])
     if not us: return ''
     seen, rows = set(), []
-    # one deadline is on the line under the heading already (render_belief); only several are told apart here
+    # one deadline is on a line under the heading already (render_belief); only several are told apart here
     dues = {prediction_deadline(c, u, pid) for u, sec, col in us if (sec, col) == ('prediction', 'claim_id')} - {''}
     for page_id, section, col in us:
         if (page_id, section, col) in seen: continue
@@ -2464,7 +2466,7 @@ def claim_kind(c, pid):
     return memo[pid]
 
 def kind_line(c, pid, up='../'):
-    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer. How the kind was read is
+    """The item on the filing line naming a page's kind of claim, linked to what that kind has to answer. How the kind was read is
     in the Score panel, beside the kind of debate it sets."""
     kind = claim_kind(c, pid)[0]
     return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>')
@@ -3277,6 +3279,10 @@ def _extra(d):
     from ise_tables import parse_extra
     return parse_extra(d.get('extra')) if d.get('extra') else {}
 
+def filed_line(items):
+    """How a page is filed, as one quiet line at the foot of the page, where a book prints its catalog entry."""
+    return '<p class="filed" id="filed">' + ' · '.join(items) + '</p>'
+
 def dewey(t):
     """A topic's Dewey class as typed, or '' when the column is empty. A whole number read back from the workbook as a
     float prints without its trailing .0."""
@@ -3284,6 +3290,9 @@ def dewey(t):
     if v in (None, ''): return ''
     if isinstance(v, float) and v.is_integer(): v = int(v)
     return str(v).strip()
+
+
+def topic_filed(t): return filed_line([f'Dewey {esc(dewey(t))}']) if dewey(t) else ''
 
 
 def topic_importance(c, beliefs):
@@ -3323,7 +3332,7 @@ def render_topic(c, tkey, title):
     o = [root_head('Topic: ' + t['name'], crumbs + [(t['name'], '')], up='../', main_class='topic')]
     o.append(f'<h1>Topic: {esc(t["name"])}</h1>')
     facts = [f'<strong>{label}:</strong> {esc(typed)}'
-             for label, typed in (('Definition', t.get('definition')), ('Scope', t.get('scope')), ('Dewey', dewey(t))) if typed]
+             for label, typed in (('Definition', t.get('definition')), ('Scope', t.get('scope'))) if typed]
     if facts: o.append('<p class="meta">' + '<br>'.join(facts) + '</p>')
     kids = c.topic_children(tkey)
     # A section here is a heading and what follows it, not a <section> element, so blurbs_below cannot move its
@@ -3422,16 +3431,16 @@ def render_topic(c, tkey, title):
             media_section(deep, if_any=True)
             # why the page has no scale, after what it lists, where the full layout says what the page does
             closes()
-            o.append(f'<div class="callout">{esc(t["name"])} is a subject, not a position: nobody is simply for or against it, so this page '
+            o.append(f'<p class="cap below">{esc(t["name"])} is a subject, not a position: nobody is simply for or against it, so this page '
                      'lists what is filed here rather than placing it on a scale from oppose to support. Each belief listed here takes '
-                     'its own side, and so does any sub-topic that has two.</div>')
+                     'its own side, and so does any sub-topic that has two.</p>')
         related_section(False)
         add_parts()
         opens('<h2 class="th">Contribute</h2>')
         o.append(outline_link(tkey, H.up))
         o.append(add_form(H.up, 'belief', topic=tkey))
         o.append(f'<p class="cap">{GIT_NOTE}: a belief is a line in the pages table with the topic <code>{esc(tkey)}</code>.</p>')
-        o.append(stamp(c, H.up)); o.append(contribute_script(H.up, tkey, o)); o.append(FOOT)
+        o.append(topic_filed(t) + stamp(c, H.up)); o.append(contribute_script(H.up, tkey, o)); o.append(FOOT)
         return ''.join(o)
     # ---- topic metrics: the ones that can be computed, each counted from the same rows the tables below show.
     ef, ea = [], []
@@ -3707,7 +3716,7 @@ def render_topic(c, tkey, title):
     o.append(outline_link(tkey, H.up))
     o.append(add_form(H.up, 'belief', topic=tkey))
     o.append(f'<p class="cap">{GIT_NOTE}. A belief is a line in the pages table with the topic <code>{esc(tkey)}</code>. A cell on this page is a line in the edges table with page <code>{esc(tkey)}</code> and one of the topic sections.</p>')
-    o.append(stamp(c, H.up))
+    o.append(topic_filed(t) + stamp(c, H.up))
     o.append(contribute_script(H.up, tkey, o))
     o.append(FOOT)
     return ''.join(o)
@@ -7494,9 +7503,9 @@ def render_media_index(c, title):
     return out
 
 CSS = r'''
-:root{--ink:#1b2130;--ink2:#4a5468;--mute:#656f81;--ground:#f5f7f9;--paper:#ffffff;--line:#d9dee7;--navy:#1f3864;--navy2:#2f4f86;--head:#f0f3f6;--agree:#e9f7ea;--agree-ink:#2e6f40;--dis:#fbeaea;--dis-ink:#a23b3b;--const:#666f7e;--tile:#eef2f7;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e9f0;--ink2:#b6bdcb;--mute:#8792a6;--ground:#12161f;--paper:#1a2030;--line:#2c3446;--navy:#8fb0d9;--navy2:#a9c2e6;--head:#202a3d;--agree:#17301f;--agree-ink:#8fd19b;--dis:#3a2021;--dis-ink:#f0a2a2;--const:#8892a4;--tile:#222b3d}}
-:root[data-theme="dark"]{--ink:#e6e9f0;--ink2:#b6bdcb;--mute:#8792a6;--ground:#12161f;--paper:#1a2030;--line:#2c3446;--navy:#8fb0d9;--navy2:#a9c2e6;--head:#202a3d;--agree:#17301f;--agree-ink:#8fd19b;--dis:#3a2021;--dis-ink:#f0a2a2;--const:#8892a4;--tile:#222b3d}
+:root{--ink:#1b2130;--ink2:#4a5468;--mute:#656f81;--ground:#f5f7f9;--paper:#ffffff;--line:#d9dee7;--navy:#1f3864;--navy2:#2f4f86;--head:#f0f3f6;--agree:#e9f7ea;--agree-ink:#2e6f40;--dis:#fbeaea;--dis-ink:#a23b3b;--const:#666f7e;--tile:#eef2f7;--bar:#1f3864;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e9f0;--ink2:#b6bdcb;--mute:#8792a6;--ground:#12161f;--paper:#1a2030;--line:#2c3446;--navy:#8fb0d9;--navy2:#a9c2e6;--head:#202a3d;--agree:#17301f;--agree-ink:#8fd19b;--dis:#3a2021;--dis-ink:#f0a2a2;--const:#8892a4;--tile:#222b3d;--bar:#2f4f86}}
+:root[data-theme="dark"]{--ink:#e6e9f0;--ink2:#b6bdcb;--mute:#8792a6;--ground:#12161f;--paper:#1a2030;--line:#2c3446;--navy:#8fb0d9;--navy2:#a9c2e6;--head:#202a3d;--agree:#17301f;--agree-ink:#8fd19b;--dis:#3a2021;--dis-ink:#f0a2a2;--const:#8892a4;--tile:#222b3d;--bar:#2f4f86}
 *{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 var(--sans)}
 main{max-width:1180px;margin:0 auto;padding-block:20px 56px;padding-inline:20px}
 a{color:var(--navy);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--navy) 35%,transparent)}a:hover{border-bottom-color:var(--navy)}a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
@@ -7511,9 +7520,12 @@ h1.q>span{display:block}h1.q>span+span{padding-left:1.2em}
 .hs b{font-weight:600;color:var(--ink);margin-left:.15em}.hs:hover{color:var(--navy);border-color:var(--navy)}.hs:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .how{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:14px 16px;margin:26px 0 0;font-size:13.5px}
 .how p{margin:0 0 8px}.how p:last-child{margin:0}.how .ht{font:600 16px/1.3 var(--sans);margin:0 30px 10px 0}.how .form{font-variant-numeric:tabular-nums;color:var(--ink2)}.how .more{text-align:left}.how .x{display:none}
-.meta{margin:0 0 18px;color:var(--ink2);font-size:13px}
+.meta{margin:0 0 14px;color:var(--mute);font-size:12px;text-align:right}main.topic .meta{color:var(--ink2);font-size:13px;text-align:left}.due{margin:0 0 14px;color:var(--ink2);font-size:13px}
+.filed{text-wrap:balance;margin:26px 0 0;color:var(--mute);font-size:12px;text-align:right}
+main:is(#claim,.topic,.group) :is(.blurb,.tot,.cap.below,.consts,.help){color:var(--mute);font-size:12px;text-align:right;text-wrap:balance;max-width:860px;margin-left:auto}
+.meta a:has(.dm){border-bottom:0}.meta .dm{margin-left:0}
 section{margin:26px 0 0}section.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-h2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;font:600 15px/1.3 var(--sans);padding:7px 12px;margin:0 0 8px;border-radius:3px}
+h2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bar);color:#fff;font:600 15px/1.3 var(--sans);padding:7px 12px;margin:0 0 8px;border-radius:3px}
 h2 .wiki{color:#fff;border-bottom-color:transparent;font-weight:400;font-size:12px;white-space:nowrap}h2 .wiki:hover{border-bottom-color:#fff}
 h3{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}h3.sub{margin-top:14px;background:var(--head);color:var(--ink2)}h4.sub{font:600 13px/1.3 var(--sans);margin:12px 0 6px;padding:0 10px;color:var(--ink2)}
 .side>h5{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}.side.agree>h3,.side.agree>h5{background:var(--agree);color:var(--agree-ink)}.side.disagree>h3,.side.disagree>h5{background:var(--dis);color:var(--dis-ink)}
@@ -7563,7 +7575,7 @@ button.addlink[popovertarget]{display:block}.forms.wide{display:flex;gap:0 22px;
 .how[popover]:popover-open .x{display:block;position:absolute;top:8px;right:8px;padding:2px 8px;border:0;background:none;color:var(--mute);font:400 22px/1 var(--sans);cursor:pointer}
 .how[popover]:popover-open .x:hover{color:var(--ink)}
 }
-.yards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 12px}.yard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}.yard h3{background:var(--head);margin:0 0 4px}.yard h3 a{border:none}.yard .cap{margin:0 0 6px}.cap.below{margin:8px 0 0}.cap.below+.see{text-align:left;margin:2px 0 0}
+.yards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 12px}.yard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}.yard h3{background:var(--head);margin:0 0 4px}.yard h3 a{border:none}.yard .cap{margin:0 0 6px}.cap.below{margin:8px 0 0}.cap.below+.see{margin:2px 0 0}
 .take{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--navy);padding:6px 10px;margin:10px 0}
 dl.who{display:grid;grid-template-columns:minmax(9em,max-content) 1fr;gap:6px 16px;margin:8px 0 4px;font-size:14px}dl.who dt{font-weight:600;color:var(--ink2)}dl.who dd{margin:0}
 @media (max-width:640px){dl.who{grid-template-columns:1fr;gap:2px}dl.who dd{margin-bottom:8px}}
@@ -7613,7 +7625,7 @@ dl.readout{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 1
 .typed-note{color:var(--mute);font-size:12px;font-family:var(--sans)}@media (max-width:600px){dl.readout{grid-template-columns:1fr}}
 .lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-right:6px}
 .form,.pair,.ro,.bl{margin:8px 0;font-size:13.5px}p.bl{font-family:var(--serif);font-size:15px}.ro{color:var(--ink2)}
-p.wording{margin:8px 0 0;font-size:13.5px;color:var(--ink2);font-family:var(--serif)}
+p.wording{margin:0 0 14px;font-size:13px;color:var(--mute);font-family:var(--serif);text-align:right;text-wrap:balance}
 .conn td.lab{width:11em;vertical-align:middle}.check td.lab{width:26em;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink2);font-weight:600}
 tr.lb td{background:color-mix(in srgb,var(--head) 60%,transparent)}
 .defs{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}.defs li{margin:4px 0}
@@ -8367,7 +8379,7 @@ def render_types(c, title):
             o.append('<p class="fine">Rows added to the page since the sorting was typed, not yet sorted: ' + '; '.join(link(q) for q in later) + '.</p>')
         o.append('</section>')
     o.append('<section id="reading"><h2><span>How a page&apos;s kind is read</span></h2><p>Each claim page names its kind on '
-             'the line under its heading and says how it was read, so a reader can check it.</p>')
+             'the line at its foot and says how it was read, so a reader can check it.</p>')
     named = ', '.join(t.capitalize() for t, kk in CT.TYPED.items() if kk)
     used = '; '.join(f'{esc(w)} ({esc(CT.BY_ID[kk]["name"].lower())})' for _, kk, w in CT.USED_AS)
     o.append(f'<p><strong>1. The Type typed on a component row that uses the page.</strong> {esc(named)} is the page&apos;s kind as typed; '
