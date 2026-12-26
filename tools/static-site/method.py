@@ -429,7 +429,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append(f'<p class="blurb">Every account starts with {MARKET.START:,.0f} play dollars, and the smallest stake is {MARKET.MIN_STAKE:,.0f}. '
              'An investment buys shares in a claim at that day&rsquo;s price, which is written in the ledger beside the amount. Money never moves '
              'the price: a share for and a share against always cost one play dollar together and are always worth one together, so the only '
-             'gain is in the score moving, and the only things that move a score are the rows on its page. A bet is on a dated prediction. All '
+             'gain is in the truth score moving. What is filed on the page or beneath it moves it, and so can a change in how truth scores are '
+             'counted, which is left out of a bet on a Score and not of a share. A bet is on a dated prediction. All '
              'the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each '
              'person put in; if nobody backed that side, every stake is returned. A prediction is settled exactly as the predictions page reads '
              f'it: a report of what happened is filed, and came true means what is recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, did not means '
@@ -490,19 +491,19 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'added to a belief moves its Score by about 0.25 to 0.33 on these tables and one finding by about 0.8, so a reason is worth '
              f'about 30 of a side&rsquo;s {WARS.BASE:,} and a finding about 80. <b>A last day.</b> A war may be given one. Once that day is over, the daily '
              'job that records Scores for bets writes down the Score the page had on it, and the war reads that number from then on. '
-             '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. The '
-             'only thing that moves a strength is a reason, a finding or a prediction added to the page or to a page beneath it; each counts '
-             'from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
+             '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. A '
+             'strength moves only with what is filed on the page or on a page beneath it, such as a reason, a finding or a prediction added, a source '
+             'named for one already there, or one taken off. Each counts from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
              'other side can answer it. Where a result has been recorded, the part of the question it settles counts everything filed, on either side, for '
              'the side it came out on (<a href="#outcome">how</a>), so once more than half is settled a reason filed for the other side lowers that '
              'side&rsquo;s strength. The war&rsquo;s page lists what has been added for each side since it began, and who added it. <b>Limits.</b> An account can start '
              f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. <b>For a game.</b> Every war is a '
-             'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
+             'file a game or any other program can read, and once a day is enough: <a href="api.html">API</a> lists the addresses and fields. '
              '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p>')
     import recount as RECOUNT
     o.append('<p class="blurb" id="recounts"><b>A change in how Scores are counted.</b> The rule for a Score is improved now and then, and one change can '
-             'move every Score with nobody having filed anything. That must not decide a bet or a war of ideas, so it is left out of both, the way '
-             'a share index leaves out a change in its members. The job that keeps the <a href="reading.html#history">Score History</a> counts the '
+             'move every Score with nobody having filed anything. That must not decide a war of ideas or a bet on a Score, so it is left out of both, the way '
+             'a stock market index such as the S&amp;P 500 is worked out so that it reads the same just before and just after one company in it is replaced by another. The job that keeps the <a href="reading.html#history">Score History</a> counts the '
              'tables of the last day it recorded again whenever the site&rsquo;s code has changed. Where a page&rsquo;s Score comes out different, '
              'the change did it, because the tables are the same. That difference is taken off a war&rsquo;s Change, shown on its page as Rule '
              'change, and added to the number a pool has to beat. Where the new rule cannot read that day&rsquo;s tables, or a page was gone on it, the '
@@ -510,7 +511,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'counted again on the tables it began from. A game that keeps a belief&rsquo;s number of its own reads one with every such difference left out: <code>steady_score</code> '
              'in <a href="api.html#history">the file of every belief&rsquo;s Scores</a>. Each difference is a line of '
              f'<a href="data/{RECOUNT.FILE}">data/{RECOUNT.FILE}</a>, with both Scores and the version of the tables they were counted from, so '
-             'anybody can count them again.</p></section>')
+             'anybody can count them again. It is not left out of the rest of the play money: a share is priced at the truth score, and a bet on a dated '
+             'prediction is paid by how its recorded result reads. Both are worked out by the rule in force, so a change in how truth scores are counted can move either.</p></section>')
 
     # ---------------------------------------------------------------- a reader's own conclusions
     import personal as PER

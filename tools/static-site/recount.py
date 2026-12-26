@@ -4,9 +4,9 @@ A war (wars.py) and a pool (market.py) hold a page's Score against the one it ha
 gives a character a belief of its own (site_api.py). How a Score is counted is changed now and then, and one change can
 move every Score, so a side would gain or lose with nobody having filed anything. Counting both ends again by the new
 rule does not mend it, because how far apart they are changes too: one belief went down by 12.89 over 33 days as counted
-before a change of December 2026 and by 5.97 as counted after it. A share index meets the same trouble when its members
-change. It prices the old members and the new on the same day and moves its base by the difference, so it reads the same
-just before the change as just after it. The same is done here: the same tables are counted both ways, and the difference
+before a change of December 2026 and by 5.97 as counted after it. A stock market index such as the S&P 500 meets the same trouble
+when one company in it is replaced by another. It prices the old list and the new on the same day and moves its base by the
+difference, so it reads the same just before the change as just after it. The same is done here: the same tables are counted both ways, and the difference
 is left out.
 
     found        by the job that keeps the record of past Scores (history.py). It works the last recorded day out again

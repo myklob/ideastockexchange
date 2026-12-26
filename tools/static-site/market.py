@@ -19,7 +19,8 @@ INVESTING is buying shares in a claim, with no end date.
 
     The price is set by the argument and by nothing else. Money does not move it, so nobody can buy a higher
     price with volume, and the only way to make a holding worth more is for the claim's score to move: by a
-    better reason, a finding, or a refutation of something already listed. A share for and a share against
+    better reason, a finding, or a refutation of something already listed. (A change in how truth scores are counted
+    can move it too, and nothing leaves that out of a share as it is left out of a bet on a Score.) A share for and a share against
     always cost one play dollar together and are always worth one play dollar together, so holding both gains
     nothing; the gain is in being right about which way the argument will go before it goes there.
 

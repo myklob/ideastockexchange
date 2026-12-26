@@ -468,17 +468,24 @@ def up_to_date(content, repo):
 def running(content, repo):
     """The wars still running and the pools still open, each as recount.Running, in the two ways a change in the rule is left out
     of them (recount.py): those that had begun by the last recorded day and that the run which last wrote the record had in hand,
-    which go on from what is recorded; and each other one that is older than the site's code, by the tables it began from."""
+    which go on from what is recorded; and each other one that is older than the site's code, by the tables it began from. One
+    that run had in hand and whose day is not recorded yet has met all there is until the code changes again."""
     import market as MK, wars as WARS
-    held, at, begun, since, older = read_days(content), repo.counted_from(), [], [], {}
+    held, at, changed, begun, since, older = read_days(content), repo.counted_from(), repo.code_changed(), [], [], {}
     with tempfile.TemporaryDirectory(prefix='history-') as d:
         if at: repo.beside(at, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
         in_hand = {t.which for t in RECOUNT.running(WARS.read(d), MK.read(d), {})}
     for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content)):
         if held and t.began <= held[-1][0] and (t.which in in_hand or not t.commit): begun.append(t); continue
+        if t.which in in_hand and not changed: continue
         if t.commit and t.commit not in older: older[t.commit] = not repo.holds(t.commit) or repo.code_changed(t.commit)
         if older.get(t.commit): since.append(t)
     return begun, since
+
+
+class Stopped(RuntimeError):
+    """The job cannot tell a change in the rule from something filed, or cannot read a day. Nothing is written, so the next run
+    meets the same tables, and nothing is settled until somebody has put it right."""
 
 
 class BothWays:
@@ -511,7 +518,8 @@ def recounted(content, repo, both, today):
     """recounts.csv as this run leaves it (recount.py): how far the change in the rule that this run met moved each belief, and
     the page of each war still running and each pool still open. `both` is BothWays.at, empty when the last day recorded reads
     as the record has it. A war or a pool goes on from the record when it had begun by the day its page was counted both ways
-    on, and otherwise is counted on the tables it began from. Also the ones no tables tell it for, in words, so somebody looks."""
+    on, and otherwise is counted on the tables it began from. One that no tables tell it for stops the job (Stopped): written
+    down as if it had met nothing, it would be settled with the change still in it."""
     table, (begun, since), own, lost = RECOUNT.read(content), running(content, repo), {}, []
     by_the_record = lambda which, page: RECOUNT.met(table, which, *both[page][:4], today)
     for page, (*_, kind) in both.items():
@@ -531,7 +539,8 @@ def recounted(content, repo, both, today):
                 print(f'::warning::The tables {name} began from cannot be counted again, so what a change in the rule did to it is read from the record ({commit}: {pages})')
                 by_the_record(t.which, t.page)
             else: lost.append(f'{name} ({commit}: {pages})')
-    return table, lost
+    if lost: raise Stopped('What a change in the rule did cannot be told for ' + ', '.join(lost) + ', because the tables it began from cannot be counted by the code in force now and no recorded day has its page. The record is left as it is, and nothing is settled until it can be told.')
+    return table
 
 
 def every_day_again(today, pushed=False):
@@ -543,8 +552,8 @@ def every_day_again(today, pushed=False):
 
 def update(content, repo, today, every=False):
     """Bring the record up to date with every day before `today`, and write down what a change in the rule did (recount.py).
-    Returns what was done, as the days added, whether what was already there was written out again, whether a change was written
-    down and what one could not be told for, or None when there was nothing to do.
+    Returns what was done, as the days added, whether what was already there was written out again and whether a change was written
+    down, or None when there was nothing to do.
 
     A day none of whose versions can be read by the code in force now is said and left out: its changes fall on the next
     day that can be read. It is tried again whenever every day is."""
@@ -565,20 +574,20 @@ def update(content, repo, today, every=False):
         if commit != commits[0]: print(f'::warning::The last tables of {day} cannot be read by the code in force now, so that day is worked out from the ones before them ({commit})')
         if again: both.take(day, commit, b.pages)
         lines += lines_of(day, a, b.pages, last); a = b.pages; days.append((day, commit, b.entries))
-    if not days: raise RuntimeError('No day could be worked out, so the record is left as it is.')
+    if not days: raise Stopped('No day could be worked out, so the record is left as it is.')
     if again and held and held[-1][:2] not in both.taken:       # its day was worked out from another version, or not at all
         got = counted_again(repo, held[-1][1])
         if not isinstance(got, str): both.take(*held[-1][:2], got)
         elif not both.at and any(repo.holds(commit) for _, commit, _ in held):
-            raise RuntimeError(f'None of the days recorded can be counted by the code in force now ({got}), so what it changed cannot be told from what was filed. The record is left as it is.')
+            raise Stopped(f'None of the days recorded can be counted by the code in force now ({got}), so what it changed cannot be told from what was filed. The record is left as it is.')
         else: print(f'::warning::The last day recorded cannot be counted again, so what a change in the rule did is read from the newest day before it that can be ({got})')
-    table, lost = recounted(content, repo, both.at, today)
+    table = recounted(content, repo, both.at, today)
     texts = lambda: [open_text(os.path.join(content, f)) or '' for f in (FILE, DAYS)]
     before, met = texts(), RECOUNT.read(content); write(content, lines, days); RECOUNT.write(content, table); after = texts()
     recounts = RECOUNT.read(content) != met
-    if before == after and not recounts and not lost: return None
+    if before == after and not recounts: return None
     # a day added goes under the ones already there, so whatever else has changed was written out again
-    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts, **({'lost': lost} if lost else {}))
+    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts)
 
 
 def open_text(path):
@@ -594,7 +603,7 @@ def record(content=CONTENT, repo=None, today=None, run=None, root=None, pushed=F
     repo, today = repo or Repo(root), today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     every = every_day_again(today, pushed)
     done = update(content, repo, today, every)
-    if done is None or not (done['days'] or done['again'] or done['recounts']): return done
+    if done is None: return None
     git = IN.Git(run or IN.subprocess_runner, root); at = git.version()
     git.identity()
     added = ', '.join(done['days'][:3]) + (f' and {len(done["days"]) - 3} more days' if len(done['days']) > 3 else '')
@@ -617,19 +626,17 @@ def main(argv=None):
     ap.add_argument('--today', help='the day to stop before, YYYY-MM-DD (default: today, UTC)')
     a = ap.parse_args(argv)
     repo, today = Repo(a.repo, a.ref), a.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    if a.record: done = record(a.content, repo, today, pushed=a.pushed)
-    elif a.write: done = update(a.content, repo, today, a.all)
-    else:
+    if not (a.record or a.write):
         days, versions = read_days(a.content), repo.versions(today)
         # a day left out is not tried every night, and one that gained a version after it was recorded is
         new = [v for v in versions if not days or v[0] >= days[-1][0] and (v[0], v[1][0]) != days[-1][:2]]
         print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today, a.pushed) or repo.code_changed() or running(a.content, repo)[1]))
         return 0
+    try: done = record(a.content, repo, today, pushed=a.pushed) if a.record else update(a.content, repo, today, a.all)
+    except Stopped as why: print(f'::error::{why}'); return 1
     print('nothing to add' if done is None else ('written out again; ' if done['again'] else '') + f'added {", ".join(done["days"]) or "no day"}'
           + ('; wrote down what a change in the rule did' if done['recounts'] else ''))
-    lost = (done or {}).get('lost', ())
-    if lost: print('::error::What a change in the rule did cannot be told, and so is not left out, for ' + ', '.join(lost))
-    return 1 if lost else 0
+    return 0
 
 
 if __name__ == '__main__':

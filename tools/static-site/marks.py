@@ -4,8 +4,8 @@ A bet on a Score (market.py) asks whether a page's Score will be higher on a set
 opened, and a war of ideas with an end day (wars.py) stops at the Score its page had on that day. A build cannot
 answer either afterwards: a Score moves whenever a reason is posted, so the Score "on the day" is gone by the next
 build unless something wrote it down. This is the one job that does. Once a day it finds every pool and every war
-whose day is over and has no Score recorded, counts each page's Score from the tables as they stood at the end of that
-day, and adds a row to content/marks.csv. The repository keeps every version of the tables (history.py), so the
+whose day is over and has no Score recorded, counts each page's Score, by the rule in force now, from the tables as they
+stood at the end of that day, and adds a row to content/marks.csv. The repository keeps every version of the tables (history.py), so the
 number is the day's own however late the job runs: GitHub starts it up to six hours after midnight, and a Score taken
 from the tables as they stood by then would hold what was filed in those hours. A page that was gone that day is recorded
 with no Score, which returns every stake and leaves a war with no numbers. A day whose tables cannot be read holds up
@@ -47,7 +47,7 @@ def waiting(content, today, marks=None):
 
 
 def take(content, today, score_of):
-    """Write down the Score for every pool and war that is waiting, at the two decimals its page showed.
+    """Write down the Score for every pool and war that is waiting, to the two decimals a page shows.
     score_of(key, day) is the page's Score at the end of that day, None when the page was not there or was not a belief
     or claim, or LATER when the day cannot be worked out, which leaves the pool waiting. Returns what was written, as
     [(key, the day, the Score or GONE)]."""

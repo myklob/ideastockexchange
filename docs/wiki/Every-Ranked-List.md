@@ -37,7 +37,7 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 ### Scores that moved most
 
 - **Lives at:** [moved.html](https://myklob.github.io/ideastockexchange/beliefs/moved.html); home card; [lists.html#moved](https://myklob.github.io/ideastockexchange/beliefs/lists.html#moved).
-- **Rule:** a belief's Score at the end of the last day recorded less its Score at the end of the day 30 days before it, the furthest first whichever way it went (`moved_most()` in `render_site.py`, `between()` in `history.py`). Both Scores come from the record behind each page's Score History, which counts every day by the rule in force now, so a change in how Scores are counted moves nothing on the list. A belief first recorded inside the 30 days is measured from the first Score recorded for it and says so. One whose Score reads the same on both days is not listed.
+- **Rule:** a belief's Score at the end of the last day recorded less its Score at the end of the day 30 days before it, the furthest first whichever way it went (`moved_most()` in `render_site.py`, `between()` in `history.py`). Both Scores come from the record behind each page's Score History, which counts every day by the rule in force now, so a belief is on the list only because something was filed on it or beneath it. When the rule changes both Scores are worked out again, so how far each belief has moved, and the order, can change. A belief first recorded inside the 30 days is measured from the first Score recorded for it and says so. One whose Score reads the same on both days is not listed.
 - **Each change opens** the Score History on the belief's own page, which names what moved it.
 
 ### Hardest to resolve

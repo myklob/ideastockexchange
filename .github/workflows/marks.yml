@@ -10,15 +10,17 @@ name: Record Scores
 # a set day, and a war with an end day stops there, in content/marks.csv, written once and never rewritten.
 #
 # On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
-# with the standard library and loads no tables. Two kinds of night go on all the same: one after the site's code has
-# changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; and a
-# Sunday, when every day is worked out again, for a change in the rule that the last day does not show. A run that a push
-# started (--pushed) leaves the second to the night.
+# with the standard library and loads no tables. Three kinds of night go on all the same: one after the site's code has
+# changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; one with a
+# war or a bet that reached the branch after the job last ran, from a Score read before the code changed; and a Sunday, when
+# every day is worked out again, for a change in the rule that the last day does not show. A run that a push started
+# (--pushed) leaves the last to the night.
 #
 # What a change in the rule did to a belief, a war or a pool (tools/static-site/recount.py, content/recounts.csv) is found by
 # the same look at the last day, so it also runs when the site's code changes: a war that is running should not show the
 # jump for a day. The history comes first and the Scores bets and wars are held to are written down only after it has
-# worked, because they are written once and a change in the rule has to be left out of them.
+# worked, because they are written once and a change in the rule has to be left out of them. Where it cannot tell a change from
+# something filed, for every page or for one war or bet, it ends with an error and nothing is written until somebody has put it right.
 on:
   push:
     branches: [master]

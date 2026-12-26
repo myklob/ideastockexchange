@@ -660,6 +660,45 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         self.assertEqual(self.data(self.out_w, 'index.json')['strength_rule'], W.rule_json())
         self.assertEqual(self.data(self.out_w, 'wars.json')['strength_rule'], W.rule_json())
 
+    def test_the_samples_in_javascript_and_the_ones_that_read_a_war_run_as_they_stand_too(self):
+        """Somebody copies these into a game. Each is run with its web addresses answered from the files the build wrote."""
+        import html as H, io, shutil, subprocess, urllib.request
+        from unittest import mock
+        h = self.page(self.out_w, 'api.html')
+        def samples(part):
+            sec = re.search(rf'<section\b[^>]*id="{part}".*?</section>', h, re.S).group(0)
+            return [H.unescape(x) for x in re.findall(r'<pre class="brief"><code>(.*?)</code></pre>', sec, re.S)]
+        (war_js, war_py), (character_js, character_py) = samples('reading'), samples('character')
+        def in_python(sample, name):
+            got = {}
+            def answer(url):
+                with open(os.path.join(self.out_w, url[len(self.RS.PUBLIC):]), 'rb') as fh: return io.BytesIO(fh.read())
+            with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(sample, 'a sample on api.html', 'exec'), got)
+            return got[name]
+        def in_javascript(sample, name):
+            with tempfile.TemporaryDirectory(prefix='sample-') as d:
+                run = os.path.join(d, 'sample.mjs')
+                with open(run, 'w', encoding='utf-8') as fh:
+                    fh.write("import {readFileSync} from 'node:fs';\n"
+                             f"globalThis.fetch = async url => ({{json: async () => JSON.parse(readFileSync({json.dumps(self.out_w + os.sep)} + url.slice({len(self.RS.PUBLIC)}), 'utf8'))}});\n"
+                             f"{sample}\nconsole.log(JSON.stringify({name}));\n")
+                r = subprocess.run(['node', run], capture_output=True, text=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr); return json.loads(r.stdout)
+        def filled(sample, was, now):
+            self.assertIn(was, sample, 'the sample no longer holds the place something goes'); return sample.replace(was, now)
+        strengths = {w: (self.data(self.out_w, f'wars/{w}.json')['player_strength'] or {}).get('for') for w in self.shown}
+        self.assertIn(None, strengths.values(), 'no war here is without numbers'); self.assertGreater(len(set(strengths.values())), 2)
+        self.assertEqual({w: in_python(filled(war_py, 'WAR.json', f'{w}.json'), 'mine') for w in self.shown}, strengths)
+        if not shutil.which('node'): self.skipTest('node is not on PATH')
+        self.assertEqual({w: in_javascript(filled(war_js, 'WAR.json', f'{w}.json'), 'mine') for w in self.shown}, strengths)
+        # 'b' is a belief the record holds nothing for yet, and KEY3 is no belief at all
+        for score, second in ((0.52, 'b'), (3.0, 'a'), (-20.0, 'a')):
+            put = lambda s, one, two: filled(filled(s, one[0], one[1]), two[0], two[1])
+            js = put(character_js, ("['KEY1', 'for', 0.00]", f"['a', 'for', {score}]"), ("['KEY2', 'against', 0.00]", f"['{second}', 'against', {score}]"))
+            py = put(character_py, ("('KEY1', 'for', 0.00)", f"('a', 'for', {score})"), ("('KEY2', 'against', 0.00)", f"('{second}', 'against', {score})"))
+            got = in_javascript(js, 'character'); self.assertEqual(got, in_python(py, 'character'))
+            self.assertEqual((got['strength'], got['recovery']), (W.strength(score, 1.75)['for'], None))
+
     def test_a_wars_numbers_are_the_same_in_its_file_as_on_its_page(self):
         sf = self.RS.sf
         for war in self.shown:

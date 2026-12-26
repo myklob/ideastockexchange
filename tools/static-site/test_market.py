@@ -633,7 +633,7 @@ class TestABetOnAScoreIsOnThePages(unittest.TestCase):
         self.assertEqual(len(row_), 1)
         self.assertRegex(row_[0], r'<td>2026-11-30</td><td>\+0\.25</td><td>\+0\.75</td><td>40</td><td>70</td><td class="sc">higher</td>')
         self.assertIn('Paid out: 100 to the side that said higher.', text(row_[0]))
-        self.assertIn('Stake returned with no winnings, having added to the page after the pool opened: u3.', text(row_[0]))
+        self.assertIn('Stake returned with no winnings, having added to the page or to a page beneath it after the pool opened: u3.', text(row_[0]))
         self.assertNotIn('kind=score', row_[0], 'a settled pool still takes a bet')
         # the parts are linked from the line over the list, and are absent where nobody has bet on a Score
         self.assertRegex(h, r'<a href="[^"]*#scores">On a Score</a>')
@@ -835,7 +835,7 @@ class TestTheStakeForm(unittest.TestCase):
         said = self.comment(r)
         self.assertIn('25.00 play dollars that the Score of', said); self.assertIn(f'will be higher than {score:+.2f} on 2026-10-31', said)
         self.assertIn('written down once that day is over', said)
-        self.assertIn(f'If the Score reads {score:+.2f} that day, every stake is returned', said)
+        self.assertIn(f'If the Score reads exactly the number to beat, every stake is returned. That number is {score:+.2f}, and a change in how Scores are counted moves it', said)
         self.assertIn('9,975.00 play dollars left', said); self.assertIn('no score reads it', said)
         self.assertTrue(r.ran('git', 'push')); self.assertTrue(r.ran('gh', 'issue', 'close'))
         self.assertTrue(all('stakes.csv' in ' '.join(a) for a in r.ran('git', 'add')), 'a bet on a Score touched something other than the ledger')

@@ -54,7 +54,7 @@ The 1,000 and the 100 are a judgment about what makes a good game. `wars.py` giv
 
 ### Building a game on it
 
-The site has no server, so its API is a set of files rewritten at every build, which a game on any website can read. A game can fetch a war once a day and set its player's strength from it.
+The site has no server, so its API is a set of files rewritten at every build, which a game on any website can read. A game can fetch a war once a day, which is enough, and set its player's strength from it.
 
 | File under `api/v1/` | What it holds |
 |---|---|
@@ -79,7 +79,7 @@ On most exchanges a rich fool can push a price up. Here the price is the truth s
 - A holding is worth its shares times today's price, and any part of it can be sold back at that price.
 - One of each always costs one play dollar and is always worth one, so holding both gains nothing.
 
-The only way to gain is for the truth score to move your way, and a truth score waits for evidence. That makes a share the one game here that pays you for arguing well about something you have money on.
+The only way to gain is for the truth score to move your way, and a truth score waits for evidence. (A change in how truth scores are counted can move it too. That is left out of a bet on a Score, and not of a share.) That makes a share the one game here that pays you for arguing well about something you have money on.
 
 ### Bets on a prediction
 

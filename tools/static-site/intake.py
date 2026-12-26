@@ -1196,20 +1196,21 @@ def process_stake(sub, tables, git, matcher, content):
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. The Score is '
                        f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
-                       f'in proportion to what each person put in. If the Score reads {asks:+.2f} that day, every stake is returned. If this account adds anything '
+                       f'in proportion to what each person put in. If the Score reads exactly the number to beat, every stake is returned. That number is '
+                       f'{asks:+.2f}, and a change in how Scores are counted moves it as far as it moves the Score. If this account adds anything '
                        f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
                        f'{left:,.2f} play dollars left. It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
-                       f'They are worth more when the truth score moves your way, and the only thing that moves it is a better reason or a '
-                       f'finding on the page: {page_link(key)}#take-part. You have {left:,.2f} play dollars left. {PLAY}')
+                       f'They are worth more when the truth score moves your way. A better reason or a finding, on the page or beneath it, is what you can '
+                       f'do about that: {page_link(key)}#take-part. A change in how truth scores are counted can move it too. You have {left:,.2f} play dollars left. {PLAY}')
     else:
         outcome = 'happens' if side == 'agree' else 'does not happen'
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
-        git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles when what happened is recorded on the '
-                       f'prediction\'s page, and the whole pool then goes to the side that was right, in proportion to what each person put '
-                       f'in. You have {left:,.2f} play dollars left. {PLAY}')
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles once what is recorded on the '
+                       f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way: an official record does that, and a news report alone does not. '
+                       f'The whole pool then goes to the side that was right, in proportion to what each person put in. You have {left:,.2f} play dollars left. {PLAY}')
     git.close(n)
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
 
@@ -1395,8 +1396,8 @@ def process_war(sub, tables, git, matcher, content):
     git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {RS.sf(start)}, and that is the starting line. Both sides start '
                    f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
                    f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. A change in how Scores '
-                   f'are counted is left out. {until} The '
-                   f'only thing that moves a strength is a reason, a finding or a prediction added to the page or to a page beneath it: '
+                   f'are counted is left out. {until} A '
+                   f'strength moves only with what is filed on the page or on a page beneath it, such as a reason, a finding or a prediction added: '
                    f'{page_link(key)}#take-part. {links(n)} Both appear once the site has been rebuilt, usually within the hour. No '
                    f'score reads a war.')
     git.close(n)

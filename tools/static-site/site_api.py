@@ -6,7 +6,7 @@ strength score would go up." And from an early note of his: "maybe once a day, y
 for your character from our database."
 
 The site has no server, so the API is files, written again at every build under api/v1/ and served to any origin.
-A game reads a war's file, or the list of every war, as often as once a day, and takes each side's Player strength
+A game reads a war's file, or the list of every war (once a day is enough), and takes each side's Player strength
 from it (wars.py is the rule). A game that would rather keep its own starting line for each player reads
 history.json and keeps the belief's steady_score on the day a player started. Its Change is steady_score now less that
 one: every change in how Scores are counted is already left out of both (recount.py), as a war leaves them out.
@@ -77,8 +77,8 @@ HISTORY_FIELDS = [
     ('scores', 'Each day its Score came out different from the day before, oldest first, as day and score: the Score at the end of that day, in UTC, '
                'to two decimals. It holds until the next day listed. score is null from a day the page was gone, and the list is empty until '
                'the day after a belief was filed.'),
-    ('steady_score', 'The Score at the end of last_day with every change in how Scores are counted since December 2026 left out, so it moves only when '
-                     'something is filed. It is for a game that keeps a belief&rsquo;s number from the day a character was made and reads it again later: '
+    ('steady_score', 'The Score at the end of last_day with every change in how Scores are counted since December 2026 left out, so it moves only with '
+                     'what is filed on the belief or beneath it. It is for a game that keeps a belief&rsquo;s number from the day a character was made and reads it again later: '
                      'compare it only with itself. null until the day after a belief was filed, and once it is gone.'),
 ]
 WAR_FIELDS = [
@@ -89,7 +89,8 @@ WAR_FIELDS = [
     ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data.'),
     ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
     ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day.'),
-    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it.'),
+    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it. What was filed before such a change '
+               'stays counted as it was then, so this can differ from the distance between two days of history.json. null when score is.'),
     ('rule_changes', 'What changes in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: found (the day), counted_on (the day whose '
                      'tables were counted both ways), and from and to (the Score on those tables before and after), so to less from is how far it moved. '
                      'Changes met on the same tables are one entry, found on the day of the latest. Empty until one has moved the Score.'),

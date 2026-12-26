@@ -303,22 +303,30 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
             self.assertIn(part, self.said)
         self.assertEqual(self.said.count('::warning::'), 2)
 
-    def test_one_that_no_tables_tell_it_for_is_said_out_loud_and_the_others_are_counted(self):
-        """A war over a claim filed the same day, begun from tables the new code cannot read: no day in the record has the claim."""
-        self.r.commit('2026-09-02 08:00', [FOR, BENEATH, MORE, ('n', 'argument', 'agree', 'r4')], kinds=('n',)); self.begin(1, '2026-09-02 08:10', page='r3')()
-        self.r.commit('2026-09-02 09:00', [FOR, BENEATH, MORE, ('r3', 'argument', 'agree', 'x1')]); self.begin(2, '2026-09-02 09:10', page='r3')(); self.begin(3, '2026-09-02 09:20')()
-        self.rule('2026-09-02 11:00', 1.7, refused='n')
-        with contextlib.redirect_stdout(io.StringIO()) as said: code = H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-02'])
-        self.assertEqual(code, 1, 'the job ends as if nothing were wrong'); self.assertEqual(said.getvalue().count('::error::'), 1); self.assertRegex(said.getvalue(), r'not left out, for war 1 \([0-9a-f]{40}: KeyError')
-        self.assertEqual({k for k in self.table() if k[0] == RC.WAR}, {RC.war(2), RC.war(3)}); self.assertEqual((self.change(2), self.change(3)), (0.0, 0.0))
+    def test_one_that_no_tables_tell_it_for_stops_the_job_until_somebody_has_put_it_right(self):
+        """A war over a claim filed the same day, begun from tables the new code cannot read: no day in the record has the claim.
+        Passed over, it would be settled with the change in it once the day it began on had been recorded."""
+        self.r.commit('2026-09-02 08:00', [FOR, BENEATH, MORE, ('n', 'argument', 'agree', 'r4')], kinds=('n',)); self.begin(1, '2026-09-02 08:10', '2026-09-03', page='r3')()
+        self.r.commit('2026-09-02 09:00', [FOR, BENEATH, MORE, ('r3', 'argument', 'agree', 'x1')]); self.begin('pool', '2026-09-02 09:10', '2026-09-03', page='r3')(); self.begin(3, '2026-09-02 09:20')()
+        self.rule('2026-09-02 11:00', 1.7, refused='n'); files = lambda: [H.open_text(os.path.join(self.content, f)) for f in (H.FILE, H.DAYS, RC.FILE)]; before = files()
+        for today in ('2026-09-02', '2026-09-03', '2026-09-04', '2026-09-05'):
+            with contextlib.redirect_stdout(io.StringIO()) as said: code = H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', today])
+            self.assertEqual((code, files()), (1, before), f'on {today} the job ends as if nothing were wrong, or has written something')
+            self.assertRegex(said.getvalue(), r'^::error::What a change in the rule did cannot be told for war 1 \([0-9a-f]{40}: KeyError'); self.assertNotIn('pool', said.getvalue())
+            self.assertGreater(self.waiting(today), 0, f'on {today} the next run finds nothing to do')
+            with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(MARKS.take(self.content, datetime.date.fromisoformat(today), MARKS.scores(self.r.root)), [], 'a side was paid')
+        # the code is put right, and every one of them is what was filed while it ran
+        self.rule('2026-09-05 09:00', 1.7); self.night('2026-09-05', '09:05'); self.assertEqual(set(MK.read_marks(self.content)), {('r3', '2026-09-03')})
+        self.assertEqual((self.change(1), self.pool('2026-09-03', 'r3')['settled'], self.change(3)), (MK.shown(self.score('r3') - self.score('r3', self.pool('2026-09-03', 'r3')['commit'])) or self.change(1), 'returned', 0.0))
 
-    def test_one_that_is_all_a_night_has_to_say_is_said_every_night(self):
-        """A version typed by hand that is in no history, on a night with no day to add and no change to write down."""
-        W.write(self.content, W.record(W.read(self.content), 1, 'b', '2026-09-02', None, 0.5, 3, 'ann', 1, '0' * 40)); self.r.put('2026-09-02 09:00', 'begun')
+    def test_a_version_typed_by_hand_that_is_in_no_history_stops_it_too_and_an_empty_one_lets_it_go_on(self):
+        with_version = lambda version: W.write(self.content, W.record([], 1, 'r4', '2026-09-02', None, 0.5, 3, 'ann', 1, version))
+        with_version('0' * 40); self.r.put('2026-09-02 09:00', 'begun')
         for night in ('the first', 'the second'):
             with contextlib.redirect_stdout(io.StringIO()) as said: code = H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-02'])
-            self.assertEqual((code, said.getvalue().count('::error::')), (1, 1), night)
+            self.assertEqual((code, said.getvalue().count('::error::')), (1, 1), night); self.assertIn('the repository has no version of that name', said.getvalue())
         self.assertEqual(self.waiting('2026-09-02'), 1)
+        with_version(''); self.r.put('2026-09-02 10:00', 'put right'); self.assertEqual(self.waiting('2026-09-02'), 0); self.assertIsNone(self.night('2026-09-02', '10:05'))
 
 
 class TestAPoolIsTheOneItsFirstBetOpened(TheJob):
@@ -518,9 +526,10 @@ class TestSomethingLandsWhileTheJobIsAtWork(TheJob):
         self.assertIn(['git', 'rebase', '--abort'], self.log); self.assertEqual(H.read_days(self.content)[-1][:2], ('2026-09-02', read)); self.assertEqual(self.r.repo().counted_from(), read)
         self.assertGreater(self.waiting('2026-09-03'), 0); self.job('2026-09-03', '06:20'); self.assertEqual(self.change(1), before)
 
-    def test_a_night_with_only_something_to_say_pushes_nothing_and_starts_no_publish(self):
-        W.write(self.content, W.record([], 1, 'b', '2026-09-02', None, 0.5, 3, 'ann', 1, '0' * 40)); self.r.put('2026-09-02 09:00', 'begun')
-        done = self.job('2026-09-02', '06:12'); self.assertEqual([name[:5] for name in done['lost']], ['war 1']); self.assertEqual(self.log, [])
+    def test_a_job_that_has_to_stop_pushes_nothing_and_starts_no_publish(self):
+        W.write(self.content, W.record([], 1, 'r4', '2026-09-02', None, 0.5, 3, 'ann', 1, '0' * 40)); self.r.put('2026-09-02 09:00', 'begun')
+        with self.assertRaises(H.Stopped): self.job('2026-09-02', '06:12')
+        self.assertEqual(self.log, [])
 
     def test_a_name_the_repository_does_not_hold_is_not_gone_by(self):
         at = f'{H.COUNTED_FROM}: '
@@ -659,16 +668,16 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         done = re.search(r'<section id="scored">.*?</section>', self.page('bets.html'), re.S).group(0)
         rows = {re.search(r'href="p/([a-z0-9]+)\.html"', r).group(1): r for r in re.findall(r'<tr><td class="t">.*?</tr>', done, re.S)}
         self.assertEqual(set(rows), {'b', 'r1'})
-        self.assertIn('A rule change moved the number to beat to +1.75. Paid out: 100 to the side that said lower.', text(rows['b']))
+        self.assertIn('A change in how Scores are counted moved the number to beat to +1.75. Paid out: 100 to the side that said lower.', text(rows['b']))
         self.assertRegex(rows['b'], r'<td>\+0\.25</td><td>\+1\.47</td>')
-        self.assertIn('A rule change moved the number to beat to +0.75. The Score was exactly that, so every stake was returned.', text(rows['r1']))
-        self.assertNotIn('A rule change moved', text(self.page('bets.html', self.out_n)), 'a pool that has met no change says it has')
+        self.assertIn('A change in how Scores are counted moved the number to beat to +0.75. The Score was exactly that, so every stake was returned.', text(rows['r1']))
+        self.assertNotIn('counted moved the number', text(self.page('bets.html', self.out_n)), 'a pool that has met no change says it has')
 
     def test_an_open_pool_names_the_number_it_has_to_beat_now_and_the_one_it_opened_at(self):
-        self.assertIn('higher than +1.40 (+2.00 before a rule change) on 2099-12-31', text(self.page('p/a.html')))
+        self.assertIn('higher than +1.40 (+2.00 before a change in how Scores are counted) on 2099-12-31', text(self.page('p/a.html')))
         self.assertIn('higher than +2.00 on 2099-12-31', text(self.page('p/a.html', self.out_n)))
         open_ = re.search(r'<section id="scores">.*?</section>', self.page('bets.html'), re.S).group(0)
-        self.assertIn('A rule change moved the number to beat to +1.40.', text(open_)); self.assertRegex(open_, r'<td>2099-12-31</td><td>\+2\.00</td>')
+        self.assertIn('A change in how Scores are counted moved the number to beat to +1.40.', text(open_)); self.assertRegex(open_, r'<td>2099-12-31</td><td>\+2\.00</td>')
 
     def test_a_game_reads_a_score_no_change_has_moved(self):
         got = {b['key']: b for b in self.data('history.json')['beliefs']}
@@ -733,7 +742,7 @@ class TestABetPlacedAfterAChange(unittest.TestCase):
         RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('2026-09-29', 'c' * 40, line, line + 1.5, '2026-09-30')]})
         done, said, message = self.bet(32, 'bob', 'lower', 'd' * 40)
         self.assertEqual(done['did'], 'stake')
-        self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'If the Score reads {line + 1.5:+.2f} that day', said)
+        self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'That number is {line + 1.5:+.2f}, and a change in how Scores are counted moves it', said)
         self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-10-31', message)
         self.assertEqual({b['line'] for b in MK.read(self.content)}, {line}, 'the ledger keeps the line the pool opened at, and what moved it stands in its own table')
 

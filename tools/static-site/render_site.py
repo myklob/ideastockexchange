@@ -4083,8 +4083,8 @@ def render_contested(c, title):
                       deck('The beliefs with the most reasons for and against, counted at every level beneath them.'), section, about)
 
 # The Scores that moved are the Score History (history.py) read across beliefs instead of down one. Both Scores on a line
-# come from that record and neither from the build: the record counts every day by one rule, so a change in how Scores are
-# counted moves nothing here, while a Score of today set beside a recorded one would move with the rule until the nightly
+# come from that record and neither from the build: the record counts every day by one rule, so a belief is here only
+# because something was filed, while a Score of today set beside a recorded one would move with the rule until the nightly
 # job had worked the past out again. Each column is headed by its day, because the page a line opens can have moved since.
 MOVED_TITLE = 'Scores that moved most'
 MOVED_DAYS = 30
@@ -4327,7 +4327,7 @@ EXPLAIN = [
      None),
     ('moved', 'Scores that moved most',
      'Beliefs by how far their Score rose or fell over 30 days, the furthest first whichever way it went.',
-     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Every day is counted by the rule the Score uses now, so a change in how Scores are counted moves nothing here. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
+     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Both Scores are counted by the rule in use now, so a belief moves here only when something is filed on it or beneath it. When the rule changes both are worked out again, so how far each belief has moved, and the order, can change. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
      'Because a Score on the move is an argument somebody is working on, or a prediction that has just been tested. The Score says how a belief stands; this says which way it is going, and the Score History on the belief\'s own page names what did it.',
      None),
     ('hardest', 'Hardest to resolve',
@@ -4379,7 +4379,7 @@ EXPLAIN = [
      'method.html#market'),
     ('bets', 'Betting',
      'Every prediction a belief makes, the play money on each side of it, and what the analysis says beside what the money says. Bets on whether a page\'s Score will rise or fall are listed after the predictions.',
-     'All the money bet on a prediction is one pool. When an outcome is recorded on the prediction\'s page, the whole pool goes to the side that was right, split in proportion to what each person put in; if nobody backed the right side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something. Truth is the prediction\'s truth score, which is what the analysis says. A prediction counts as settled the same way it does on the predictions page: a finding about what happened is filed, and it moves the score past the line either way. A bet on a Score is a pool too: every bet placed on one belief or claim in one month asks whether its Score will be higher on the last day of the month after than on the day of the first bet, with any change in how Scores are counted left out, and the money on the side that was wrong is shared among the accounts that were right. An account that adds anything to the page after the pool opened gets a winning stake back and no winnings.',
+     'All the money bet on a prediction is one pool. When an outcome is recorded on the prediction\'s page, the whole pool goes to the side that was right, split in proportion to what each person put in; if nobody backed the right side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something. Truth is the prediction\'s truth score, which is what the analysis says. A prediction counts as settled the same way it does on the predictions page: a report of what happened is filed, and what is recorded weighs ' + f'{PRED.SETTLED_AT:.2f}' + ' or more one way. An official record does that, and a news report alone does not. A bet on a Score is a pool too: every bet placed on one belief or claim in one month asks whether its Score will be higher on the last day of the month after than on the day of the first bet, with any change in how Scores are counted left out, and the money on the side that was wrong is shared among the accounts that were right. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back and no winnings.',
      'An investment is a position on an argument and never ends; a bet is a position on the world and does. Keeping them apart keeps what people expect apart from what has been established, and the gap between the two is worth seeing, the way the gap between votes and the analysis is. A bet on a Score says where people expect the argument on a page to go next.',
      'method.html#market'),
     ('resolve', 'Conflict resolution',
@@ -4470,7 +4470,7 @@ EXPLAIN = [
     ('wars', 'Wars of ideas',
      'Every war of ideas: one belief or claim, the Score it had on the day the war started, the Score it is compared with, and each side\'s Player strength.',
      f'A war starts at the Score its page has that day, and both sides start with a Player strength of {WARS.BASE:,}. Change is how far the Score has risen or fallen since, less what any change in how Scores are counted did to it, which is shown as Rule change. The side for the belief gains {WARS.PER_POINT} for every point of a rise and loses {WARS.PER_POINT} for every point of a fall. The side against it gets the opposite. Neither goes below {WARS.FLOOR}. Scores are compared at the two decimals a page shows, so a strength is a whole number. A war with a last day is fixed at the Score the page had on that day. Running wars come first, then ended ones, and within each the war with the largest Change, up or down, comes first.',
-     'So that arguing a belief well can be played as a game. The only thing that moves a strength is a reason, a finding or a prediction on the page or beneath it, so a side that wants its strength to rise has to make its case where everyone can answer it. A game or a program reads each war as a file.',
+     'So that arguing a belief well can be played as a game. A strength moves only with what is filed on the page or beneath it, so a side that wants its strength to rise has to make its case where everyone can answer it. A game or a program reads each war as a file.',
      'method.html#wars'),
 ]
 EXPLAIN_BY = {k: (t, w, h, y, m) for k, t, w, h, y, m in EXPLAIN}
@@ -6016,7 +6016,7 @@ def bet_month(c):
 
 def pool_line(p):
     """The Score a pool asks about, and what it was before a change in how Scores are counted moved it (recount.py)."""
-    return sf(p['line_now']) + (f' ({sf(p["line"])} before a rule change)' if p['left_out'] else '')
+    return sf(p['line_now']) + (f' ({sf(p["line"])} before a change in how Scores are counted)' if p['left_out'] else '')
 
 def score_bets(c, pid):
     """The line a belief or claim page carries for bets on its Score (market.py): the pool of the month the page was
@@ -6320,12 +6320,12 @@ def render_war(c, w, title):
     return ''.join(o)
 
 def render_wars(c, title):
-    """Every war of ideas, as {file: page}: the running wars first and then the ended ones, within each the war whose
-    Score has moved furthest first, a hundred to a file (flow_parts). No file is written while no war has been started."""
+    """Every war of ideas, as {file: page}: the running wars first and then the ended ones, within each the war with
+    the largest Change first, up or down, a hundred to a file (flow_parts). No file is written while no war has been started."""
     ws = wars_of(c)
     if not ws: return {}
     listed = [('running', [w for w in ws if w['state'] == WARS.RUNNING]), ('ended', [w for w in ws if w['state'] == WARS.ENDED])]
-    pages, where = flow_parts('wars', 'Wars', 'running first, and the Score that has moved furthest first', listed)
+    pages, where = flow_parts('wars', 'Wars', 'running first, and the largest Change first', listed)
     heads = {'running': 'Running', 'ended': 'Ended'}
     def table(rows, first, ended):
         h = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Belief or claim</th><th>Score at the start</th>'
@@ -6342,11 +6342,11 @@ def render_wars(c, title):
         ('Player strength', WAR_RULE + ' A Score is compared at the two decimals a page shows, so a strength is a whole number.'),
         ('Rule change', 'What a change in how Scores are counted did to the Score with nobody having filed anything. Change leaves it out '
                         '(<a href="method.html#recounts">how that is found</a>).'),
-        ('How a war is fought', 'The only thing that moves a strength is a reason, a finding or a prediction added to the page or to a page '
-                                'beneath it. Each counts from the day it is posted and is argued down like any other.'),
+        ('How a war is fought', 'A strength moves only with what is filed on the page or on a page beneath it, such as a reason, a finding or a '
+                                'prediction added. Each counts from the day it is posted and is argued down like any other.'),
         ('A war with a last day', 'Once that day is over the war is fixed at the Score the page had on it, written down by a job that runs daily.'),
         ('Starting one', GITHUB_FORM % 'The link among the numbers on every belief and claim page'),
-        ('For a game', f'Every war is a file a game or a program reads, as often as once a day. <a href="api.html">{API_TITLE}</a> lists the addresses.')],
+        ('For a game', f'Every war is a file a game or any other program can read, and once a day is enough. <a href="api.html">{API_TITLE}</a> lists the addresses.')],
         [('api.html', API_TITLE)])
     out, place = {}, {}
     for i, pg in enumerate(pages):
@@ -6367,7 +6367,7 @@ def render_wars(c, title):
 
 def steady_score(c, b):
     """The Score a belief's record ends at, less what every change in how Scores are counted has done to it since the record
-    began (recount.py), so it moves only when something is filed. None until the belief is recorded, and once it is gone."""
+    began (recount.py), so it moves only with what is filed. None until the belief is recorded, and once it is gone."""
     lines = c.history.get(c.key[b]) or []
     if not lines or lines[-1].score is None: return None
     return MARKET.shown(lines[-1].score - RECOUNT.left_out(c.recounts.get(RECOUNT.belief(c.key[b]), ())))
@@ -6429,9 +6429,9 @@ def render_api(c, title):
     o.append('<section id="history"><h2><span>Score History</span></h2>' + table(API.HISTORY_FIELDS)
              + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}history.json</code>. The file also carries '
              + ' and '.join(f'<code>{a}</code>' for a, _ in API.WITH_THE_HISTORY) + ', the first and the last day recorded. Every day is counted by the rule the Score '
-               'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so two days read from here are always counted by one rule. When the '
+               'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so two days read from one copy of the file are counted by one rule. When the '
                'rule changes both are worked out again, and how far apart they are can change with it, so a game keeps <code>steady_score</code>, as '
-               'in <a href="#character">the sample below</a>. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
+               'in <a href="#character">the sample below</a>. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file, with no <code>steady_score</code>, so a game over a claim starts a war and reads that.</p></section>')
     o.append('<section id="index"><h2><span>Where everything is</span></h2>' + table(API.INDEX_FIELDS) + '</section>')
     js = (f"const war = await (await fetch('{at}wars/WAR.json')).json();\n"
           "const mine = war.player_strength ? war.player_strength.for : null;   // or .against\n"
@@ -6476,11 +6476,12 @@ def render_api(c, title):
              + f'<p class="blurb">Give each ability a belief of its own and a side. Every ability starts at {WARS.BASE:,} on the day the character '
                'is made and moves by the rule for <a href="#strength">Player strength</a>, so a character grows stronger, faster or quicker to '
                'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its <code>steady_score</code> that day '
-               'where KEY1 and 0.00 are. It is the Score at the end of the last day recorded, so an ability moves once a day, and a belief has '
-               'none until the day after it was filed. The game keeps that list, and nothing about a character is stored here.</p></section>')
+               'where KEY1 and 0.00 are. That is its Score at the end of the last day recorded, with what every change in how Scores are counted has '
+               'done to it left out, so it can differ from the Score its page shows. It moves once a day at most, and a belief has none until the day after it was filed. The game keeps that list, and nothing about a character is stored here.</p></section>')
     o.append(about_foot([
         ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
-                              'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),
+                              'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful. For about 20 minutes after a change in how Scores '
+                              'are counted is published, a war&rsquo;s numbers can still hold what the change did. The next build leaves it out.'),
         ('What stays the same', 'An address or a field under api/v1/ is never removed or renamed and never changes what it means. A field '
                                 'may be added. A change that would break a program goes under api/v2/.'),
         ('Any origin', 'The files are plain JSON served to any site, so a game in a browser reads them directly, with no key and no account.'),
@@ -6566,7 +6567,8 @@ def render_invest(c, title):
     about = about_list('invest', [
         ('The price of a share', 'On a stock exchange a share costs what the crowd will pay. Here it costs what the argument is worth: one share <em>for</em> a belief '
                                  'costs its truth score in play dollars, and one share <em>against</em> costs the rest of the dollar.'),
-        ('What moves a price', 'Only the truth score moving. Money never moves a price. A truth score moves on a better reason, a finding, or showing that something already listed is false.'),
+        ('What moves a price', 'Only the truth score moving. Money never moves a price. A truth score moves on a better reason, a finding, or showing that something already listed is false. '
+                               'A change in how truth scores are counted can move it too.'),
         ('How to profit', 'Spot an argument the page has not caught up with, add it, and sell when the truth score has moved.'
                           + ('' if tot['invested'] else ' The beliefs still at 0.50 are waiting for an argument that settles something, which is where the first investor has the most to gain.')),
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. Nothing can be paid in or taken out, and no amount invested or bet moves a score.'),
@@ -6589,7 +6591,7 @@ def render_bets(c, title):
              ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when what is '
               f'recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, and did not when it weighs {PRED.SETTLED_AT:.2f} or more toward it did not; '
               'in between the pool stays open.'))
-    on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score be higher on the day the pool settles than the number to beat? That is the Score when it opened, unless a rule change has moved it. Soonest first.'),
+    on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score be higher on the day the pool settles than the number to beat? That is the Score when it opened, unless a change in how Scores are counted has moved it. Soonest first.'),
                  ('scored', 'On a Score, settled', 'The Score recorded for the day, beside the Score the pool opened at.'))
     pools = book.lines_on()
     listed = ([(key, one_per_prediction(tr[src])) for key, src, _, _ in parts]
@@ -6607,7 +6609,7 @@ def render_bets(c, title):
         for p in rows:
             pid = c.tabs.get(p['key'])
             name = f'<a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>' if pid is not None else esc(p['key'])
-            ruled = f'A rule change moved the number to beat to {sf(p["line_now"])}. ' if p['left_out'] else ''
+            ruled = f'A change in how Scores are counted moved the number to beat to {sf(p["line_now"])}. ' if p['left_out'] else ''
             if settled:
                 at = '' if p['mark'] == MARKET.GONE else sf(p['mark'])
                 if p['settled'] == 'returned':
@@ -6619,7 +6621,7 @@ def render_bets(c, title):
                     last = 'higher' if p['settled'] == 'agree' else 'lower'
                     under = f'Paid out: {play(p["total"] - sum(v for k, v in p["paid_out"].items() if MARKET._who(k) in p["barred"]))} to the side that said {last}.'
                     if p['barred']:
-                        under += (' Stake returned with no winnings, having added to the page after the pool opened: '
+                        under += (' Stake returned with no winnings, having added to the page or to a page beneath it after the pool opened: '
                                   + ', '.join(esc(x) for x in p['barred']) + '.')
             else:
                 at = sf(score_value(c, pid)) if pid is not None else ''

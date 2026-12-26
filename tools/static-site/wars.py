@@ -21,8 +21,9 @@ When the way a Score is counted changes, a war goes on from where it stood: how 
 left out of what the war reads (recount.py), so a side gains and loses only by what is filed.
 
 A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
-posting to the page. A war is fought by posting: the only thing that moves a side's strength is a reason, a finding or
-a prediction added to the page or beneath it, and each is argued down like any other.
+posting to the page. A war is fought by posting: a side's strength moves only with what is filed on the page or
+beneath it (a reason, a finding or a prediction added, a source named for one already there, one taken off), and each is
+argued down like any other.
 
 Nothing here is read by any scorer. Scores come in and nothing goes back (test_wars.py scans the scoring modules),
 and this module imports none of them: it is handed a page's Score by whoever calls it."""
@@ -168,7 +169,7 @@ def reading(row, today, score_of, mark_of, recounts_of=lambda war: ()):
 
 def ranked(readings):
     """The wars in the order a list shows them: the running ones first, then the ended ones, and within each the wars
-    whose Score has moved furthest first, the later started ahead among equals."""
+    with the largest Change first, up or down, the later started ahead among equals."""
     def key(w):
         moved = abs(hundredths(w['change'])) if w['change'] is not None else -1
         return (w['state'] != RUNNING, -moved, tuple(-x for x in _day(w['started']).timetuple()[:3]), w['war'])

@@ -87,7 +87,7 @@ GOALS = [
          standing=PART,
          built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
                'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
-               'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+               'are files a game can read, and once a day is enough. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. A change in how Scores are counted is left out of a war and of such an ability, so a player gains and loses only by what is filed. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
@@ -204,6 +204,7 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
+    ('Fix the outcome of a', 'markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),
