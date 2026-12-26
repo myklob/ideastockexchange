@@ -174,7 +174,7 @@ Confidence multiplies what a page passes to the page above it. At 0 a claim move
 | sourcing | 0.05 | Half for citing a source at all, half for saying what kind |
 | testability | 0.05 | Predictions that are dated and have a linkage page |
 
-The wiki also lists seven behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time). A published corpus has one snapshot and no users, so all seven carry weight 0 and are reported as "no data" rather than scored as 0 (`BEHAVIOURAL`, `confidence.py:39-40`). Bands: `established 0.75`, `developing 0.45`, `early 0.15` (`confidence.py:48`).
+The wiki also lists seven behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time). None of them is read into a score, so all seven carry weight 0 and are reported as "no data" rather than scored as 0 (`BEHAVIOURAL`, `confidence.py:39-40`). Bands: `established 0.75`, `developing 0.45`, `early 0.15` (`confidence.py:48`).
 
 ### Votes are shown and never scored
 

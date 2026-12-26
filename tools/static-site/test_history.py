@@ -16,7 +16,8 @@ WORDS = dict(b='Cities should plant more trees.', n='Cities should pave their pa
              e1='Shaded streets measured four degrees cooler than bare ones in 2020.', p1='Planted blocks will read cooler by 2031.',
              x1='Leaves return water to the air, which takes heat out of it.', x2='A dark leaf warms in the sun like any dark surface.',
              lk='Cooling a street is a reason to plant more trees in a city.', o1='A cooler street can be had without a single tree.',
-             w1='The 2031 survey found planted blocks three degrees cooler.')
+             w1='The 2031 survey found planted blocks three degrees cooler.', p2='Paved blocks will read hotter by 2031.',
+             w2='A local paper reported paved blocks two degrees hotter in 2031.', g1='Trees raise the price of the houses near them.')
 
 
 class Repository:
@@ -43,8 +44,20 @@ class Repository:
                       **(dict(etype=sources[k]) if k in sources else {})) for k in keys]
         edges = [dict(page=r[0], section=r[1], side=r[2], **({'claim': r[3]} if r[3] else {}), **(r[4] if len(r) > 4 else {})) for r in rows]
         IT.write_csv(pages, edges, self.content, topics=TOPICS)
-        self.git('add', '-A'); self.git('commit', '-q', '--allow-empty', '-m', 'tables', at=at + ' +0000')
+        return self.put(at)
+
+    def put(self, at, message='tables'):
+        self.git('add', '-A'); self.git('commit', '-q', '--allow-empty', '-m', message, at=at + ' +0000')
         return self.git('rev-parse', 'HEAD')
+
+    def broken(self, at):
+        """A version whose tables nobody can read, with the tables on disk put back afterwards."""
+        path = os.path.join(self.content, 'pages.csv')
+        with open(path, encoding='utf-8') as fh: good = fh.read()
+        with open(path, 'w', encoding='utf-8') as fh: fh.write(f'nothing,a,table\nhas,these,columns\n{at},,\n')
+        made = self.put(at, 'broken')
+        with open(path, 'w', encoding='utf-8') as fh: fh.write(good)
+        return made
 
     def repo(self): return H.Repo(self.root)
     def close(self): shutil.rmtree(self.root, ignore_errors=True)
@@ -83,7 +96,7 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
     def shown_on(self, day):
         """The Scores the pages of a day show, straight from its tables."""
         with tempfile.TemporaryDirectory() as d:
-            c = RS.Corpus(self.r.repo().tables([v for v in self.r.repo().versions('2027-01-01') if v[0] <= day][-1][1], d), 'x')
+            c = RS.Corpus(self.r.repo().tables([v for v in self.r.repo().versions('2027-01-01') if v[0] <= day][-1][1][0], d), 'x')
             return {c.key[p]: RS.sf(RS.score_value(c, p)) for p in c.specs if c.kind(p) in ('belief', 'claim')}
 
     def test_every_day_holds_the_score_its_pages_showed_and_the_parts_add_up(self):
@@ -112,15 +125,15 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         filed = b['2026-09-03'].moved
         self.assertEqual([(m.what, m.entry, m.side) for m in filed], [('added', 'e1', 'for')])
         argued = b['2026-09-05'].moved
-        self.assertEqual([(m.what, m.entry, m.side, m.was) for m in argued], [('argument_score', 'r1', 'for', 0.0)], 'a reason filed beneath r1 raises r1')
-        self.assertGreater(argued[0].now, 0)
+        self.assertEqual([(m.what, m.entry, m.side, m.figures) for m in argued], [('changed', 'r1', 'for', (('argument_score', 0.0, 0.25),))], 'a reason filed beneath r1 raises r1')
         linked = b['2026-09-06'].moved
-        self.assertEqual([(m.what, m.entry, m.was, m.now) for m in linked], [('linkage', 'r1', 1.0, 0.5)], 'one unanswered objection halves a linkage')
+        self.assertEqual([(m.what, m.entry, m.figures) for m in linked], [('changed', 'r1', (('linkage', 1.0, 0.5),))], 'one unanswered objection halves a linkage')
         self.assertLess(linked[0].amount, 0)
         gone = {m.what: m for m in b['2026-09-08'].moved}
         self.assertEqual((gone['removed'].entry, gone['removed'].side), ('r2', 'against')); self.assertGreater(gone['removed'].amount, 0, 'a reason against it taken off raises the Score')
         self.assertEqual((gone['added'].entry, gone['added'].side), ('p1', 'for'))
-        self.assertEqual([(m.what, m.entry, m.side) for m in b['2026-10-02'].moved], [('result', 'p1', None)], 'a recorded result is one part, the prediction\'s own line with it')
+        self.assertEqual([(m.what, m.entry, m.side, m.figures) for m in b['2026-10-02'].moved], [('result', 'p1', 'for', (('settled', 0.0, 0.9),))],
+                         'a recorded result is one part, the prediction\'s own line with it')
 
     def test_a_result_that_settles_less_than_it_did_is_said_so(self):
         r = self.r
@@ -130,9 +143,74 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         r.commit('2026-10-03 08:00', [FOR, FOUND, with_link, HAPPENED, OBJECTION], e1='rct', w1='record')
         self.update('2026-10-04')
         b = {l.day: l for l in H.read(self.out)['b']}
-        self.assertEqual([m.what for m in b['2026-10-02'].moved], ['result']); self.assertGreater(b['2026-10-02'].change, 0)
-        self.assertEqual([(m.what, m.entry) for m in b['2026-10-03'].moved], [('result_changed', 'p1')])
+        self.assertEqual([(m.what, m.figures) for m in b['2026-10-02'].moved], [('result', (('settled', 0.0, 0.9),))]); self.assertGreater(b['2026-10-02'].change, 0)
+        self.assertEqual([(m.what, m.entry, m.figures) for m in b['2026-10-03'].moved], [('result', 'p1', (('settled', 0.9, 0.45),))])
         self.assertLess(b['2026-10-03'].change, 0, 'an objection to the prediction\'s bearing takes back part of what its result settled')
+
+    def test_the_result_named_is_the_one_the_scores_own_working_names(self):
+        """Two predictions of one belief came true, one by an official record and one by a news report. The page's Score names
+        the one that settles most, and so does its history."""
+        second = ('b', 'prediction', 'agree', 'p2', dict(deadline='2026-10-01; the city heat survey'))
+        report = ('p2', 'evidence', 'agree', 'w2', dict(source='The Leaf, 2031', extra='tag: test.came-true'))
+        for strong, weak, sources in (('p1', 'p2', dict(w1='record', w2='news')), ('p2', 'p1', dict(w1='news', w2='record'))):
+            self.r.commit('2026-10-01 08:00', [FOR, PREDICTED, second]); self.r.commit('2026-10-02 08:00', [FOR, PREDICTED, second, HAPPENED, report], **sources)
+            with tempfile.TemporaryDirectory() as out:
+                H.update(out, self.r.repo(), '2026-10-05')
+                (part,) = [m for m in H.read(out)['b'][-1].moved if m.what == 'result']
+            c = RS.Corpus(self.r.content, 'x'); oc = c.stats(c.tabs['b'])['outcome']
+            settles = {c.key[r['page']]: r['settles'] for r in oc['rows']}
+            self.assertGreater(settles[strong], settles[weak]); self.assertGreater(settles[weak], 0)
+            self.assertEqual(part.entry, strong)
+            self.assertIn(WORDS[strong][:-1], RS.outcome_step(RS.Html(c), c, c.tabs['b']))
+            self.r.close(); self.r = Repository()
+
+    def test_an_entry_with_no_page_of_its_own_is_followed_when_it_is_reworded_and_when_it_is_given_a_page(self):
+        """Sixty lines once said an entry was no longer listed and another was filed, where one had been reworded or given a page."""
+        def said(words, **more): return ('b', 'argument', 'agree', None, dict(text=words, **more))
+        self.r.commit('2026-09-01 08:00', [FOR, said('Trees are nice.'), said('Trees hum in the wind.'), AGAINST])
+        self.r.commit('2026-09-02 08:00', [FOR, said('Trees make a street pleasant to walk down.'), said('Trees hum in the wind.'), AGAINST])
+        self.r.commit('2026-09-03 08:00', [FOR, ('b', 'argument', 'agree', 'g1'), said('Trees hum in the wind.'), AGAINST])
+        self.r.commit('2026-09-04 08:00', [FOR, ('b', 'argument', 'agree', 'g1'), ('b', 'argument', 'agree', 'r3'), AGAINST, ('r3', 'argument', 'agree', 'x1')])
+        self.r.commit('2026-09-05 08:00', [FOR, ('b', 'argument', 'agree', 'g1'), AGAINST])
+        self.update('2026-10-01')
+        self.assertEqual([(l.day, [(m.what, m.entry, m.figures) for m in l.moved]) for l in H.read(self.out)['b']],
+                         [('2026-09-01', []), ('2026-09-04', [('changed', 'r3', (('argument_score', 0.0, 0.25),))]), ('2026-09-05', [('removed', 'r3', ())])],
+                         'rewording an entry, or giving it a page, moves no Score, so it has no line; what moved it since is said of its page')
+
+    def test_two_entries_that_read_alike_are_two_entries(self):
+        """Two findings filed with only a source once kept a whole day from being read."""
+        def survey(year): return ('b', 'evidence', 'agree', None, dict(source=f'City survey, {year}'))
+        same = ('b', 'argument', 'disagree', None, dict(text='Trees cost money.'))
+        self.r.commit('2026-09-01 08:00', [FOR, survey(2019), same, same]); self.r.commit('2026-09-02 08:00', [FOR, survey(2019), same, same, survey(2020), survey(2021)])
+        self.assertEqual(self.update('2026-10-01')['days'], ['2026-09-01', '2026-09-02'])
+        self.assertEqual([(m.what, m.entry, m.side) for m in H.read(self.out)['b'][-1].moved], [('added', None, 'for')] * 2)
+        # one more reason on their side leaves every finding in its place among the findings
+        self.r.commit('2026-09-03 08:00', [FOR, BENEATH, survey(2019), same, same, survey(2020), survey(2021), ('b', 'argument', 'agree', 'g1')]); self.update('2026-10-02')
+        self.assertEqual([(m.what, m.entry) for m in H.read(self.out)['b'][-1].moved], [('added', 'g1'), ('changed', 'r1')])
+
+    def test_a_claim_listed_twice_on_a_side_counts_once(self):
+        # as a finding, which weighs more for its strength, and as a prediction, which is read after it
+        found, forecast = ('b', 'evidence', 'agree', 'r1', dict(source='City survey, 2020')), ('b', 'prediction', 'agree', 'r1', dict(deadline='2030-01-01'))
+        self.r.commit('2026-09-01 08:00', [AGAINST], r1='rct'); self.r.commit('2026-09-02 08:00', [AGAINST, found, forecast], r1='rct')
+        self.r.commit('2026-09-03 08:00', [AGAINST, found], r1='rct')
+        self.assertEqual(self.update('2026-10-01')['days'], ['2026-09-01', '2026-09-02', '2026-09-03'])
+        self.assertEqual([(l.day, [(m.what, m.entry) for m in l.moved]) for l in H.read(self.out)['b']], [('2026-09-01', []), ('2026-09-02', [('added', 'r1')])])
+        c = RS.Corpus(self.r.content, 'x'); self.assertGreater(RS.entries_json(c, c.tabs['b'])[1]['strength'], 0, 'both listings weigh the same, so this shows nothing')
+        # a second listing changed to another claim leaves the entry after it in its place
+        said = ('b', 'argument', 'agree', None, dict(text='Trees hum in the wind.'))
+        self.r.commit('2026-09-04 08:00', [AGAINST, found, FOR, FOR, said], r1='rct'); self.r.commit('2026-09-05 08:00', [AGAINST, found, FOR, ('b', 'argument', 'agree', 'r3'), said], r1='rct')
+        self.update('2026-10-02')
+        self.assertEqual([(m.what, m.entry) for m in H.read(self.out)['b'][-1].moved], [('added', 'r3')])
+
+    def test_entries_that_do_not_add_up_to_the_score_are_refused(self):
+        """A new kind of entry, or a new factor on a line, has to reach the page's own list, or a line would explain a change wrongly."""
+        self.r.commit('2026-09-01 08:00', [FOR, AGAINST, FOUND], e1='rct')
+        real = RS.entries_json
+        RS.entries_json = lambda c, pid: real(c, pid)[1:]
+        try:
+            with self.assertRaisesRegex(ValueError, r'^b: its Score is not the sum of its entries, by \+0\.250000'): H.measure(self.r.content)
+        finally: RS.entries_json = real
+        self.assertEqual(len(H.measure(self.r.content).pages['b'].entries), 3)
 
     def test_a_day_at_a_time_and_all_at_once_give_the_same_files(self):
         a_season(self.r)
@@ -145,6 +223,12 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         finally: shutil.rmtree(once, ignore_errors=True)
         self.assertIsNone(self.update('2026-10-04'), 'a second run found something to add')
 
+    def test_a_line_changes_only_when_the_number_on_the_page_does(self):
+        state = lambda v: {'k': H.State('belief', v, 1.0, 0.0, None, {('e', 'for', None): H.Entry(v, (v, 0.0, 1.0, 1.0, 1.0, 0.0), ('reasons', 0))})}
+        last = {'k': 1.0}
+        self.assertEqual(H.lines_of('d2', state(1.0), state(1.004), last), [], 'a Score that moved by less than the page shows has a line')
+        self.assertEqual([(l[2], sum(m.amount for m in l[3])) for l in H.lines_of('d3', state(1.004), state(1.006), last)], [(1.01, 0.01)])
+
     def test_the_day_that_is_not_over_is_left_out(self):
         self.r.commit('2026-09-01 09:00', [FOR]); self.r.commit('2026-09-02 09:00', [FOR, AGAINST])
         self.assertEqual(self.update('2026-09-02')['days'], ['2026-09-01'])
@@ -155,21 +239,59 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         self.r.git('commit', '-q', '--allow-empty', '-m', 'before any table', at='2026-08-01 09:00 +0000')
         first = self.r.commit('2026-09-02 01:00', [FOR])
         r = self.r.repo()
-        self.assertEqual(r.versions('2026-09-03'), [('2026-09-02', first)])
+        self.assertEqual(r.versions('2026-09-03'), [('2026-09-02', [first])])
         # written at 23:30 in a zone an hour behind: past midnight in UTC, so the day after
         IT.write_csv([dict(key='b', kind='belief', text=WORDS['b'], topic='t')], [], self.r.content, topics=TOPICS)
         self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'late', at='2026-09-04 23:30 -0100')
         late = self.r.git('rev-parse', 'HEAD')
-        self.assertEqual(r.versions('2026-10-01'), [('2026-09-02', first), ('2026-09-05', late)])
+        self.assertEqual(r.versions('2026-10-01'), [('2026-09-02', [first]), ('2026-09-05', [late])])
         old = self.r.commit('2026-09-03 08:00', [FOR, AGAINST])
-        self.assertEqual(r.versions('2026-10-01'), [('2026-09-02', first), ('2026-09-05', old)], 'a version put on the branch after another cannot belong to an earlier day')
+        self.assertEqual(r.versions('2026-10-01'), [('2026-09-02', [first]), ('2026-09-05', [old, late])], 'a version put on the branch after another cannot belong to an earlier day')
 
     def test_work_counts_from_the_day_it_was_merged(self):
         first = self.r.commit('2026-09-01 08:00', [FOR])
         self.r.git('checkout', '-q', '-b', 'side'); self.r.commit('2026-09-02 08:00', [FOR, AGAINST])
         self.r.git('checkout', '-q', 'master'); self.r.git('merge', '-q', '--no-ff', '-m', 'merge', 'side', at='2026-09-04 08:00 +0000')
         merged = self.r.git('rev-parse', 'HEAD')
-        self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', first), ('2026-09-04', merged)])
+        self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first]), ('2026-09-04', [merged])])
+
+    def test_the_day_is_the_one_a_version_was_put_on_the_branch_and_not_the_one_it_was_written(self):
+        IT.write_csv([dict(key='b', kind='belief', text=WORDS['b'], topic='t')], [], self.r.content, topics=TOPICS)
+        self.r.git('add', '-A')
+        env = dict(os.environ, GIT_AUTHOR_DATE='2026-09-01 08:00 +0000', GIT_COMMITTER_DATE='2026-09-03 08:00 +0000')
+        subprocess.run(['git', '-C', self.r.root, 'commit', '-q', '-m', 'written on the 1st'], check=True, env=env)
+        self.assertEqual([day for day, _ in self.r.repo().versions('2026-10-01')], ['2026-09-03'])
+
+    def test_a_day_on_which_only_entries_changed_is_a_day(self):
+        self.r.commit('2026-09-01 08:00', [FOR, BENEATH]); pages = H.open_text(os.path.join(self.r.content, 'pages.csv'))
+        self.r.commit('2026-09-02 08:00', [FOR, BENEATH, ('b', 'argument', 'agree', 'x1')])
+        self.assertEqual(H.open_text(os.path.join(self.r.content, 'pages.csv')), pages, 'a page was added too, so this shows nothing')
+        self.assertEqual(self.update('2026-10-01')['days'], ['2026-09-01', '2026-09-02'])
+
+    def test_the_first_days_are_read_from_the_workbook_and_the_later_ones_never(self):
+        """The tables were a workbook for two months before they were files, and the workbook has been kept in step since."""
+        def workbook():
+            tables = [(IT.PAGE_COLS, 'pages'), (IT.EDGE_COLS, 'edges'), (IT.TOPIC_COLS, 'topics')]
+            wb = openpyxl.Workbook(); wb.remove(wb.active)
+            for cols, name in tables:
+                ws = wb.create_sheet(name); ws.append(list(cols))
+                with open(os.path.join(self.r.content, name + '.csv'), newline='', encoding='utf-8') as fh:
+                    for row in csv.DictReader(fh): ws.append([row.get(k) or None for k in cols])
+            wb.save(os.path.join(self.r.root, *H.WORKBOOK.split('/')))
+        import csv, openpyxl
+        # the tables once, for a workbook that holds them and the Score they come to; then a repository that begins with it alone
+        self.r.commit('2026-09-09 08:00', [FOR, FOUND], e1='rct'); workbook(); shown = self.shown_on('2026-09-09')
+        with open(os.path.join(self.r.root, *H.WORKBOOK.split('/')), 'rb') as fh: book = fh.read()
+        self.r.close(); self.r = Repository(); shutil.rmtree(self.r.content)
+        def save(data):
+            with open(os.path.join(self.r.root, *H.WORKBOOK.split('/')), 'wb') as fh: fh.write(data)
+        save(book); first = self.r.put('2026-09-01 08:00')
+        os.makedirs(self.r.content); again = self.r.commit('2026-09-03 08:00', [FOR, FOUND, AGAINST], e1='rct')
+        save(book + b'saved again'); self.r.put('2026-09-05 08:00')
+        self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first]), ('2026-09-03', [again])], 'a workbook saved again after the tables were files is no new version of them')
+        self.update('2026-10-01'); rec = H.read(self.out)
+        self.assertEqual(RS.sf(H.on(rec['b'], '2026-09-02')), shown['b']); self.assertNotEqual(shown['b'], '+0.00')
+        self.assertEqual([m.entry for m in rec['b'][-1].moved], ['r2'])
 
     def test_a_copy_that_holds_only_the_latest_versions_is_refused(self):
         self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-02 08:00', [FOR, AGAINST])
@@ -189,6 +311,14 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
                          [('2026-09-01', False, None, []), ('2026-09-02', True, None, []), ('2026-09-04', False, None, [])])
         self.assertIsNone(H.on(lines, '2026-09-03')); self.assertEqual(H.on(lines, '2026-09-09'), lines[-1].score)
         self.assertFalse(H.moved(lines), 'a page that came back has not had its Score moved by anything filed')
+
+    def test_a_claim_that_comes_back_at_nothing_and_one_that_becomes_a_belief_each_get_a_line(self):
+        r, held = self.r, [FOR, AGAINST, BENEATH]
+        r.commit('2026-09-01 08:00', held); r.commit('2026-09-02 08:00', [AGAINST]); r.commit('2026-09-03 08:00', [FOR, AGAINST])
+        r.commit('2026-09-04 08:00', [FOR, AGAINST], kinds=('r2',))
+        self.update('2026-10-01'); rec = H.read(self.out)
+        self.assertEqual([(l.day, l.score) for l in rec['r1']], [('2026-09-01', 0.25), ('2026-09-02', None), ('2026-09-03', 0.0)], 'a claim back on the site at +0.00 still reads as gone')
+        self.assertEqual([(l.day, l.score, l.moved) for l in rec['r2']], [('2026-09-04', 0.0, [])], 'a claim that became a belief has no first line')
 
     def test_a_claim_is_recorded_once_its_score_leaves_zero_and_the_line_says_what_moved_it(self):
         self.r.commit('2026-09-01 08:00', [FOR, AGAINST]); self.r.commit('2026-09-02 08:00', [FOR, AGAINST, BENEATH])
@@ -211,19 +341,106 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         text = H.open_text(os.path.join(self.out, H.FILE))
         self.assertEqual([l for l in text.split('\n') if not l.startswith('2026-10-03')], real[0].split('\n'), 'a day before the change still carries the old rule\'s Score')
 
+    def test_the_record_agrees_with_the_rule_only_when_every_page_is_the_same(self):
+        S_ = lambda v, kind='claim': H.State(kind, v, 1.0, 0.0, None, {})
+        self.assertTrue(H.agrees({'a': S_(0.4), 'b': S_(0.0)}, {'a': 0.4}), 'a claim at +0.00 has no line, and that is no difference')
+        self.assertTrue(H.agrees({'a': S_(0.4)}, {'a': 0.4, 'gone': None}))
+        self.assertFalse(H.agrees({'a': S_(0.41)}, {'a': 0.4}))
+        self.assertFalse(H.agrees({}, {'a': 0.4}), 'a page the record has and the tables no longer do went unnoticed')
+        self.assertFalse(H.agrees({'a': S_(0.0)}, {'a': None}), 'a page the record has as gone and the tables have at +0.00 went unnoticed')
+
+    def test_a_day_read_from_a_version_the_branch_no_longer_holds_is_worked_out_again(self):
+        a_season(self.r); self.update('2026-10-03')
+        real = [H.open_text(os.path.join(self.out, f)) for f in (H.FILE, H.DAYS)]
+        lines = [(l.day, k, l.score, l.moved) for k, ls in H.read(self.out).items() for l in ls]
+        for n, commit, entries in ((1, '0' * 40, 0), (-1, None, 1)):      # another version, and another count of what the last one held
+            days = H.read_days(self.out); day, was, held = days[n]; days[n] = (day, commit or was, held + entries)
+            H.write(self.out, lines, days)
+            self.assertEqual(self.waiting('2026-10-04', self.out), 1 if commit else 0)
+            self.assertEqual(self.update('2026-10-04')['again'], True)
+            self.assertEqual([H.open_text(os.path.join(self.out, f)) for f in (H.FILE, H.DAYS)], real)
+
+    def test_a_version_put_on_the_branch_after_its_day_was_recorded_is_read(self):
+        """A commit made at 23:59 and pushed a minute later belongs to the day that was over."""
+        self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-02 08:00', [FOR, AGAINST]); self.update('2026-09-03')
+        late = self.r.commit('2026-09-02 23:59', [FOR, AGAINST, FOUND], e1='rct')
+        self.assertEqual(self.waiting('2026-09-03', self.out), 1); self.assertEqual(self.update('2026-09-03')['again'], True)
+        self.assertEqual(H.read_days(self.out)[-1][:2], ('2026-09-02', late)); self.assertEqual(len(H.read(self.out)['b'][-1].moved), 2)
+        self.assertEqual(self.waiting('2026-09-03', self.out), 0)
+        # one that moved no Score and added nothing is still the day's last, or the job would find it waiting every night
+        last = self.r.commit('2026-09-02 23:59', [FOR, AGAINST, FOUND], e1='rct', kinds=('r2',))
+        self.assertEqual(self.waiting('2026-09-03', self.out), 1); self.update('2026-09-03')
+        self.assertEqual((H.read_days(self.out)[-1][1], self.waiting('2026-09-03', self.out)), (last, 0))
+
+    def test_a_version_that_cannot_be_fetched_stops_the_run_and_leaves_no_day_out(self):
+        """The job reads past days over the network. Once, a day whose download failed was left out as if its tables could not be
+        read, and a day left out in the middle is not tried again."""
+        a_season(self.r); self.update('2026-10-03')
+        before = [H.open_text(os.path.join(self.out, f)) for f in (H.FILE, H.DAYS)]
+        real, missing = H.Repo.tables, H.read_days(self.out)[2][1]
+        def tables(repo, commit, into):
+            if commit == missing: raise RuntimeError('git archive failed: could not fetch from the promisor remote')
+            return real(repo, commit, into)
+        H.Repo.tables = tables
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'could not fetch'): self.update('2026-10-03', every=True)
+        finally: H.Repo.tables = real
+        self.assertEqual([H.open_text(os.path.join(self.out, f)) for f in (H.FILE, H.DAYS)], before)
+        for fault in (MemoryError(), OSError(28, 'No space left on device')):
+            real = H.measure
+            def out_of_room(content): raise fault
+            H.measure = out_of_room
+            try:
+                with self.assertRaises(type(fault)): self.update('2026-10-03', every=True)
+            finally: H.measure = real
+        self.assertEqual([H.open_text(os.path.join(self.out, f)) for f in (H.FILE, H.DAYS)], before)
+
+    def test_a_version_with_a_table_missing_is_one_that_cannot_be_read(self):
+        path = os.path.join(self.r.content, 'edges.csv')
+        self.r.commit('2026-09-01 08:00', [FOR]); os.remove(path); self.r.put('2026-09-02 08:00'); self.r.commit('2026-09-03 08:00', [FOR, AGAINST])
+        with contextlib.redirect_stdout(io.StringIO()) as said: self.assertEqual(self.update('2026-10-01')['days'], ['2026-09-01', '2026-09-03'])
+        self.assertIn('::warning::The tables of 2026-09-02 cannot be read', said.getvalue())
+
+    def test_a_day_whose_last_tables_cannot_be_read_is_worked_out_from_the_ones_before_them(self):
+        """Tables that cannot be read are never published, so that evening the pages went on showing the version before."""
+        self.r.commit('2026-09-01 08:00', [FOR]); good = self.r.commit('2026-09-02 08:00', [FOR, FOUND], e1='rct')
+        self.r.broken('2026-09-02 09:00'); self.r.broken('2026-09-02 10:00'); self.r.commit('2026-09-03 08:00', [FOR, FOUND, AGAINST], e1='rct')
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said): self.assertEqual(self.update('2026-09-03')['days'], ['2026-09-01', '2026-09-02'])
+        self.assertIn(f'::warning::The last tables of 2026-09-02 cannot be read by the code in force now, so that day is worked out from the ones before them ({good})', said.getvalue())
+        self.assertEqual(H.read_days(self.out)[-1][:2], ('2026-09-02', good)); self.assertEqual([m.entry for m in H.read(self.out)['b'][-1].moved], ['e1'])
+        with contextlib.redirect_stdout(io.StringIO()): done = self.update('2026-09-04')
+        self.assertEqual((done['days'], done['again']), (['2026-09-03'], False), 'a day read from an earlier version of its own has every day worked out again')
+
+    def waiting(self, today, content, *more):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): self.assertEqual(H.main(['--waiting', '--content', content, '--repo', self.r.root, '--today', today, *more]), 0)
+        # no commit here holds the record, so the code always counts as changed since it was written: one more than is waiting
+        return int(out.getvalue()) - 1
+
+    def test_the_command_reads_the_branch_it_is_given_and_works_every_day_out_when_told(self):
+        def run(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): self.assertEqual(H.main([*args, '--content', self.out, '--repo', self.r.root, '--today', '2026-10-01']), 0)
+            return out.getvalue().strip()
+        self.r.commit('2026-09-01 08:00', [FOR]); self.r.git('checkout', '-q', '-b', 'side'); self.r.commit('2026-09-02 08:00', [FOR, AGAINST]); self.r.git('checkout', '-q', 'master')
+        self.assertEqual(run('--write'), 'added 2026-09-01'); self.assertEqual(run('--write'), 'nothing to add')
+        self.assertEqual(run('--write', '--ref', 'side'), 'added 2026-09-02'); self.assertEqual(self.waiting('2026-10-01', self.out, '--ref', 'side'), 0)
+        # a line nobody would notice was wrong until every day is worked out again
+        path = os.path.join(self.out, H.FILE); text = H.open_text(path)
+        with open(path, 'w', encoding='utf-8') as fh: fh.write(text.replace('2026-09-01,b,0.25', '2026-09-01,b,0.75'))
+        self.assertNotEqual(H.open_text(path), text); self.assertEqual(run('--write', '--ref', 'side'), 'nothing to add')
+        self.assertEqual(run('--write', '--all', '--ref', 'side'), 'worked out again; added no day'); self.assertEqual(H.open_text(path), text)
+
     def test_a_day_the_code_cannot_read_is_said_and_left_out(self):
-        self.r.commit('2026-09-01 08:00', [FOR])
-        good = H.open_text(os.path.join(self.r.content, 'pages.csv'))
-        with open(os.path.join(self.r.content, 'pages.csv'), 'w', encoding='utf-8') as fh: fh.write('nothing,a,table\nhas,these,columns\n')
-        self.r.git('commit', '-q', '-am', 'broken', at='2026-09-02 08:00 +0000')
-        with open(os.path.join(self.r.content, 'pages.csv'), 'w', encoding='utf-8') as fh: fh.write(good)
+        self.r.commit('2026-09-01 08:00', [FOR]); self.r.broken('2026-09-02 08:00')
         self.r.commit('2026-09-03 08:00', [FOR, FOUND], e1='rct')
         said = io.StringIO()
         with contextlib.redirect_stdout(said): done = self.update('2026-10-01')
         self.assertEqual(done['days'], ['2026-09-01', '2026-09-03'])
         self.assertRegex(said.getvalue(), r'^::warning::The tables of 2026-09-02 cannot be read')
         self.assertEqual([(m.what, m.entry) for m in H.read(self.out)['b'][-1].moved], [('added', 'e1')], 'the change falls on the next day that can be read')
-        self.assertIsNone(self.update('2026-10-01'), 'a day left out is tried again every night')
+        self.assertIsNone(self.update('2026-10-01')); self.assertEqual(self.waiting('2026-10-01', self.out), 0, 'a day left out is tried again every night')
 
     def test_when_no_day_can_be_read_the_record_stays_as_it_is(self):
         self.r.commit('2026-09-01 08:00', [FOR]); self.update('2026-10-01')
@@ -263,12 +480,25 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         self.assertIsNone(H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root))
         self.assertEqual(len(log), again, 'with nothing to add the job still ran a command')
 
+    def test_a_push_that_loses_its_race_is_worked_out_again_on_top_of_what_got_there_first(self):
+        a_season(self.r); log = []
+        def run(args, cwd=None):
+            log.append(' '.join(args[:3]))
+            if args[:2] == ['git', 'push']: return (1 if log.count('git push origin') == 1 else 0), ''
+            if args[:3] == ['git', 'pull', '--rebase']: return 1, 'conflict'
+            if args[:3] == ['git', 'reset', '--hard']:
+                for f in (H.FILE, H.DAYS): os.remove(os.path.join(self.r.content, f))
+            return 0, ''
+        H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root)
+        self.assertEqual((log.count('git push origin'), log.count('git commit -m')), (2, 2))
+        self.assertEqual(len(H.read_days(self.r.content)), 6, 'what was pushed the second time holds no record')
+
 
 class TestALineSaysWhatDidMost(unittest.TestCase):
 
     def state(self, *entries, open=1.0, tilt=0.0, by=None):
         """A page whose entries are (key, side, truth, argument score, linkage)."""
-        lines = {(k, side, ''): ((t + a) * l, t, a, l, 1.0, 1.0, 0.0) for k, side, t, a, l in entries}
+        lines = {(k, side, None): H.Entry((t + a) * l, (t, a, l, 1.0, 1.0, 0.0), ('reasons', i)) for i, (k, side, t, a, l) in enumerate(entries)}
         s = H.State('belief', 0.0, open, tilt, by, lines)
         return s._replace(score=sum(H.worth(k[1], e, s) for k, e in lines.items()))
 
@@ -292,23 +522,73 @@ class TestALineSaysWhatDidMost(unittest.TestCase):
         m = self.told(self.state(('k', 'for', 0.5, 0.0, 1.0)), self.state(('k', 'against', 0.5, 0.0, 1.0)))
         self.assertEqual(sorted((x.what, x.side, x.amount) for x in m), [('added', 'against', -0.5), ('removed', 'for', -0.5)])
 
+    def test_a_recorded_result_is_weighed_apart_from_what_was_filed_with_it(self):
+        """The day a prediction's result is recorded a reason against is filed too. The reason weighs what it would have weighed
+        without the result, and the result is what it did to everything filed, the prediction's own line with it."""
+        a = self.state(('r', 'for', 0.5, 0.0, 1.0), ('p', 'for', 0.5, 0.0, 1.0))
+        b = self.state(('r', 'for', 0.5, 0.0, 1.0), ('p', 'for', 0.5, 0.3, 1.0), ('n', 'against', 0.5, -0.1, 1.0), open=0.1, tilt=0.9, by='p')
+        (first, second) = H.moves(a, b)
+        self.assertEqual((first.what, first.entry, first.side, first.figures), ('result', 'p', 'for', (('settled', 0.0, 0.9),)))
+        self.assertAlmostEqual(first.amount, 0.3 + 0.4 * 0.9 * 2, places=12, msg='the prediction\'s own line, and the reason against turned round for the share the result settles')
+        self.assertEqual((second.what, second.entry, second.side), ('added', 'n', 'against')); self.assertAlmostEqual(second.amount, -0.4, places=12)
+        self.assertAlmostEqual(first.amount + second.amount, b.score - a.score, places=12)
+
+    def test_a_result_that_turns_round_or_is_taken_off_is_said_of_its_prediction(self):
+        entries = (('r', 'for', 0.5, 0.0, 1.0), ('p', 'for', 0.5, 0.3, 1.0))
+        up, down, none = self.state(*entries, open=0.1, tilt=0.9, by='p'), self.state(*entries, open=0.1, tilt=-0.9, by='p'), self.state(*entries)
+        (turned,), (off,) = H.moves(up, down), H.moves(down, none)
+        self.assertEqual((turned.what, turned.entry, turned.side, turned.figures), ('result', 'p', 'against', (('settled', -0.9, 0.9),)))
+        self.assertAlmostEqual(turned.amount, down.score - up.score, places=12); self.assertLess(turned.amount, -2)
+        self.assertEqual((off.what, off.entry, off.side, off.figures), ('result', 'p', 'against', (('settled', 0.9, 0.0),))); self.assertGreater(off.amount, 0)
+
+    def test_a_reason_that_has_lost_its_own_argument_still_counts_toward_what_a_result_settles(self):
+        """Its weight is below zero, and a result settles a share of how much was filed, whichever way each entry pushes."""
+        lost = H.Entry(-0.4, (0.5, -0.9, 1.0, 1.0, 1.0, 0.0), ('reasons', 0))
+        self.assertAlmostEqual(H.worth('for', lost, H.State('belief', 0.0, 0.1, 0.9, 'p', {})), -0.4 * 0.1 + 0.4 * 0.9, places=12)
+        self.assertAlmostEqual(H.worth('against', lost, H.State('belief', 0.0, 0.1, -0.9, 'p', {})), 0.4 * 0.1 - 0.4 * 0.9, places=12)
+
     def test_amounts_are_whole_hundredths_that_add_up(self):
-        for amounts, total in (([0.333, 0.333, 0.334], 100), ([0.005, 0.005], 1), ([-0.004, 0.009], 1), ([2.4999], 250), ([-0.335, -0.335], -67), ([0.001] * 7, 1)):
+        for amounts, total, want in (([0.333, 0.333, 0.334], 100, [33, 33, 34]), ([0.005, 0.005], 1, [1, 0]), ([-0.004, 0.009], 1, [0, 1]), ([2.4999], 250, [250]),
+                                     ([-0.335, -0.335], -67, [-33, -34]), ([0.001] * 3, 1, [1, 0, 0]), ([0.129, 0.121], 25, [13, 12]), ([0.121, 0.129], 25, [12, 13]), ([0.5, 0.509], 99, [49, 50])):
             got = H.hundredths(amounts, total)
             self.assertEqual(sum(got), total, amounts)
-            for g, x in zip(got, amounts): self.assertLessEqual(abs(g - 100 * x), 1.0 + 1e-9, amounts)
+            self.assertEqual(got, want, f'{amounts} as {total} hundredths')
 
-    def test_the_factor_named_is_the_one_that_did_most(self):
-        a, b = (0.5, 0.5, 0.0, 1.0, 1.0, 1.0, 0.0), (0.7, 0.6, 0.8, 0.5, 1.0, 1.0, 0.0)
-        self.assertEqual(H.factor(a, b), ('argument_score', 0.0, 0.8), 'it rose, and the linkage pulled the other way')
-        self.assertEqual(H.factor(b, a), ('argument_score', 0.8, 0.0))
-        self.assertEqual(H.factor((0.5, 0.5, 0.0, 1.0, 1.0, 1.0, 0.0), (0.95, 0.5, 0.0, 1.0, 1.0, 1.0, 0.9)), ('strength', 0.0, 0.9))
+    def test_an_entry_that_moved_the_score_by_nothing_a_page_shows_is_not_named(self):
+        a = self.state(('k', 'for', 0.5, 0.0, 1.0)); b = self.state(('k', 'for', 0.5, 0.001, 1.0), ('n', 'for', 0.5, 0.0, 1.0))
+        self.assertEqual([(m.what, m.entry, m.amount) for m in self.told(a, b)], [('added', 'n', 0.5)])
+        more = [(f'n{i}', 'for', 0.5, 0.0, 1.0) for i in range(4)]
+        b = self.state(('k', 'for', 0.5, 0.001, 1.0), *more)
+        self.assertEqual([m.entry for m in self.told(a, b)], ['n0', 'n1', 'n2', 'n3'], 'an entry that moved it by nothing took the place of one that did')
+
+    def test_every_figure_that_changed_is_named(self):
+        """One figure alone once stood beside an amount it did not account for: a finding given its source gains Truth and Strength together."""
+        line = lambda *f: H.Entry((f[0] + f[1]) * f[2] * f[3] * f[4] * (1 + f[5]), f, ('evidence', 0))
+        a, b = line(0.5, 0.0, 1.0, 0.5, 1.0, 0.0), line(0.95, 0.0, 1.0, 0.5, 1.0, 0.9)
+        self.assertEqual(H.figures(a, b), (('truth', 0.5, 0.95), ('strength', 0.0, 0.9)))
+        every = line(0.6, 0.25, 0.5, 0.75, 0.5, 0.1)
+        self.assertEqual(H.figures(line(0.5, 0.0, 1.0, 0.5, 1.0, 0.0), every),
+                         (('truth', 0.5, 0.6), ('argument_score', 0.0, 0.25), ('linkage', 1.0, 0.5), ('importance', 0.5, 0.75), ('uniqueness', 1.0, 0.5), ('strength', 0.0, 0.1)))
+        self.assertEqual(H.figures(a, line(0.501, 0.0, 1.0, 0.5, 1.0, 0.0)), (), 'a figure that reads the same is said to have changed')
+
+    def test_an_entry_is_followed_by_its_page_and_one_without_a_page_by_its_place(self):
+        E = lambda n, w=0.5: H.Entry(w, (w, 0.0, 1.0, 1.0, 1.0, 0.0), ('reasons', n))
+        S_ = lambda e: H.State('belief', 0.0, 1.0, 0.0, None, e)
+        was = {('a', 'for', None): E(0), (None, 'for', ('reasons', 1)): E(1), (None, 'for', ('reasons', 2)): E(2), (None, 'against', ('reasons', 0)): E(0)}
+        now = {('a', 'for', None): E(0), ('b', 'for', None): E(1, 0.7), (None, 'for', ('reasons', 2)): E(2, 0.6), ('c', 'for', None): E(3)}
+        self.assertEqual([(key[0], None if x is None else x.place[1], None if y is None else y.weight) for key, x, y in H.beside(S_(was), S_(now))],
+                         [('a', 0, 0.5), ('b', 1, 0.7), (None, 2, 0.6), (None, 0, None), ('c', None, 0.5)])
+        # what stands in the place of an entry that had a page is another entry
+        self.assertEqual([(k[0], y is None) for k, x, y in H.beside(S_({('a', 'for', None): E(0)}), S_({('b', 'for', None): E(0)}))], [('a', True), ('b', False)])
 
     def test_a_cell_reads_back_as_it_was_written(self):
-        ps = [H.Part(0.42, 'argument_score', 'a-key', 'for', 0.25, 1.65), H.Part(-0.5, 'added', None, 'against'), H.Part(-6.67, 'result', 'p'),
-              H.Part(0.02, 'others', others=9)]
-        self.assertEqual(H.cell(ps), '+0.42 argument_score for a-key 0.25 1.65; -0.50 added against -; -6.67 result - p; +0.02 others 9')
+        ps = [H.Part(0.42, 'changed', 'a-key', 'for', (('truth', 0.5, 0.95), ('strength', 0.0, 0.9))), H.Part(-0.5, 'added', None, 'against'),
+              H.Part(-6.67, 'result', 'p', 'against', (('settled', 0.0, 0.9),)), H.Part(0.02, 'others', others=9)]
+        self.assertEqual(H.cell(ps), '+0.42 changed for a-key truth 0.50 0.95 strength 0.00 0.90; -0.50 added against -; '
+                                     '-6.67 result against p settled 0.00 0.90; +0.02 others 9')
         self.assertEqual(H.parts(H.cell(ps)), ps); self.assertEqual(H.parts(''), [])
+        for key in ('two words', 'a;b', 'caf\u00e9', 'a/b', 'a%20b', "it's", 'A_1.x'):
+            self.assertEqual(H.parts(H.cell([H.Part(0.5, 'added', key, 'for'), H.Part(0.1, 'added', 'k', 'for')])), [H.Part(0.5, 'added', key, 'for'), H.Part(0.1, 'added', 'k', 'for')], key)
 
 
 class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
@@ -341,9 +621,18 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
         self.assertEqual(rows[-1][3], 'First recorded')
         self.assertRegex(s, r'Latest 5 of \d+ shown\. Show all')
         words = re.sub(r'<[^>]+>', ' ', s)
-        for said in ('filed for it', 'for it: Linkage 1.00 to 0.50', 'was against it, no longer listed', 'what happened was recorded', 'for it: Argument score 0.00 to'):
+        for said in ('filed for it', 'for it: Linkage 1.00 to 0.50', 'was against it, no longer listed', 'what is recorded there settles 0.90 of the question for it',
+                     'for it: Argument score 0.00 to 0.25'):
             self.assertIn(said, words)
         self.assertIn(f'<a href="r1.html">{WORDS["r1"][:-1]}</a>', s)
+
+    def test_each_thing_that_can_happen_to_an_entry_has_its_words(self):
+        P = lambda what, side='for', figures=(): RS.history_said(H.Part(0.1, what, 'k', side, figures))
+        self.assertEqual(P('changed', 'against', (('truth', 0.5, 0.95), ('strength', 0.0, 0.9))), 'against it: Truth 0.50 to 0.95, Strength 0.00 to 0.90')
+        self.assertEqual(P('changed'), 'for it, by less than the figures on its line show')
+        self.assertEqual(P('result', 'against', (('settled', 0.9, 0.45),)), 'what is recorded there settles 0.45 of the question against it, and had settled 0.90')
+        self.assertEqual(P('result', 'for', (('settled', -0.3, 0.6),)), 'what is recorded there settles 0.60 of the question for it, and had settled 0.30 against it')
+        self.assertEqual(P('result', 'for', (('settled', 0.9, 0.0),)), 'what is recorded there no longer settles any of the question, and had settled 0.90 for it')
 
     def test_the_caption_is_one_short_line_that_links_the_guide(self):
         s = self.section('b')
@@ -371,7 +660,9 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
     def test_the_pages_data_and_the_games_file_carry_the_record(self):
         d = json.loads(self.read('p', 'b.json'))['score_history']
         self.assertEqual([(x['day'], x['score'], x['change']) for x in d], [(l.day, l.score, l.change) for l in self.rec['b']])
-        self.assertEqual(d[3]['moved'], [{'amount': d[3]['change'], 'what': 'linkage', 'entry': 'r1', 'side': 'for', 'from': 1.0, 'to': 0.5}])
+        self.assertEqual(d[3]['moved'], [{'amount': d[3]['change'], 'what': 'changed', 'entry': 'r1', 'side': 'for', 'figures': {'linkage': {'from': 1.0, 'to': 0.5}}}])
+        self.assertEqual(d[1]['moved'], [{'amount': d[1]['change'], 'what': 'added', 'entry': 'e1', 'side': 'for'}])
+        self.assertEqual({**d[-1]['moved'][0], 'amount': 0}, {'amount': 0, 'what': 'result', 'entry': 'p1', 'side': 'for', 'figures': {'settled': {'from': 0.0, 'to': 0.9}}})
         self.assertEqual(json.loads(self.read('p', 'x1.json'))['score_history'], [])
         self.assertNotIn('score_history', json.loads(self.read('p', 'lk.json')))
         g = json.loads(self.read('api', 'v1', 'history.json'))
@@ -401,6 +692,51 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
             self.assertEqual((g['first_day'], g['last_day'], g['beliefs'][0]['scores']), (None, None, []))
         finally:
             for d in (bare, out): shutil.rmtree(d, ignore_errors=True)
+
+
+class TestTheDrawingAnswersAPointer(unittest.TestCase):
+    """page.js run in node over the least a page has to be: a drawing, its two days and the table beneath it."""
+    PAGE = r"""
+var fs = require('fs'), job = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+function El() { this.kids = []; this.style = {}; this.on = {}; this.textContent = ''; this.className = ''; }
+El.prototype.appendChild = function (k) { this.kids.push(k); return k; };
+El.prototype.removeChild = function (k) { this.kids.splice(this.kids.indexOf(k), 1); };
+El.prototype.addEventListener = function (n, f) { this.on[n] = f; };
+El.prototype.getBoundingClientRect = function () { return {left: 100, width: 200}; };
+Object.defineProperty(El.prototype, 'firstChild', {get: function () { return this.kids[0]; }});
+var words = function (list) { return list.map(function (t) { return {textContent: t}; }); }, plot = new El(), box = new El();
+plot.parentNode = box; box.parentNode = new El();
+box.querySelectorAll = function () { return words(job.days); };
+box.parentNode.querySelectorAll = function () { return job.lines.map(function (l) { return {children: words(l)}; }); };
+global.document = {createElement: function () { return new El(); }, querySelectorAll: function (sel) { return sel === '.hp' ? [plot] : []; }};
+eval(fs.readFileSync(process.argv[2], 'utf8'));
+process.stdout.write(JSON.stringify(job.events.map(function (e) {
+  plot.on[e[0]]({clientX: e[1], pointerType: e[2]});
+  var u = plot.kids[0]; return u ? [u.kids[0].textContent, u.style.left, u.className] : null;
+})));
+"""
+
+    def said(self, *events, lines=(('2026-09-25', '+0.75'), ('2026-09-22', ''), ('2026-09-19', '-0.25')), days=('2026-09-19', '2026-09-29')):
+        if not shutil.which('node'): self.skipTest('node is not on PATH')
+        with tempfile.TemporaryDirectory() as d:
+            for name, text in (('run.js', self.PAGE), ('job.json', json.dumps(dict(days=days, lines=lines, events=events)))):
+                with open(os.path.join(d, name), 'w', encoding='utf-8') as fh: fh.write(text)
+            r = subprocess.run(['node', os.path.join(d, 'run.js'), os.path.join(HERE, 'page.js'), os.path.join(d, 'job.json')], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_the_day_under_the_pointer_and_the_score_held_then(self):
+        got = self.said(*[('pointermove', x, 'mouse') for x in (100, 140, 160, 200, 220, 300, 20, 999)])
+        self.assertEqual([g[0] for g in got], ['-0.25 on 2026-09-19', '-0.25 on 2026-09-21', 'not on the site on 2026-09-22', 'not on the site on 2026-09-24',
+                                               '+0.75 on 2026-09-25', '+0.75 on 2026-09-29', '-0.25 on 2026-09-19', '+0.75 on 2026-09-29'])
+        self.assertEqual([g[1:] for g in got[1:5]], [['20%', ''], ['30%', ''], ['50%', ''], ['60%', 'end']], 'the reading stands somewhere else, or runs off the right edge')
+        self.assertEqual(self.said(('pointermove', 100, 'mouse'), lines=(('2026-09-25', '+0.75'),))[0][0], '+0.00 on 2026-09-19', 'a claim stood at +0.00 before its first line')
+
+    def test_a_mouse_that_leaves_takes_the_reading_with_it_and_a_finger_that_is_lifted_does_not(self):
+        """On a phone a finger that is lifted has left the drawing, and the reading a tap brought up was gone at once."""
+        self.assertEqual(self.said(('pointermove', 300, 'mouse'), ('pointerleave', 300, 'mouse'))[1], None)
+        tap = self.said(('pointerdown', 300, 'touch'), ('pointerleave', 300, 'touch'), ('pointerdown', 100, 'touch'))
+        self.assertEqual([t and t[0] for t in tap], ['+0.75 on 2026-09-29', '+0.75 on 2026-09-29', '-0.25 on 2026-09-19'])
 
 
 class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
@@ -442,6 +778,52 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
         finally: shutil.rmtree(d, ignore_errors=True)
 
 
+    def waits(self, d, *pools):
+        MK.write(d, [dict(key=k, login='u1', kind='score', side='agree', amount=5.0, price=None, issue=n, date='2026-09-02', due=due, line=0.0, rows=3) for n, (k, due) in enumerate(pools, 1)])
+
+    def test_a_day_whose_tables_cannot_be_read_is_worked_out_from_the_ones_the_pages_still_showed(self):
+        r = self.r
+        r.commit('2026-09-28 08:00', [FOR]); r.commit('2026-09-30 08:00', [FOR, AGAINST, FOUND], e1='rct'); c = RS.Corpus(r.content, 'x'); shown = RS.score_value(c, c.tabs['b'])
+        r.broken('2026-09-30 20:00'); r.broken('2026-10-02 08:00')
+        score_of = self.MARKS.scores(r.root)
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(score_of('b', '2026-09-30'), shown, 'the last version of the day cannot be read, so the one before it is the day\'s')
+            self.assertEqual(score_of('b', '2026-10-02'), shown, 'none of the day\'s own versions can be read, so the day before\'s is what the pages showed')
+        self.assertIn('::warning::The tables of 2026-10-02 cannot be read', said.getvalue())
+        self.assertEqual(shown, H.at_end_of(r.repo(), '2026-09-30')['b'].score)
+
+    def test_a_day_nothing_can_be_read_for_holds_up_its_own_bets_and_no_others(self):
+        """One such day once stopped every bet and every war after it from settling, for good."""
+        r = self.r; r.commit('2026-08-20 08:00', [FOR])
+        for n in range(1, H.LOOK_BACK + 1): r.broken(f'2026-08-3{n - 1} 08:00' if n < 3 else '2026-09-02 08:00')
+        r.commit('2026-09-10 08:00', [FOR, FOUND], e1='rct')
+        self.waits(r.content, ('b', '2026-09-05'), ('b', '2026-09-20'))
+        def record():
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                code = self.MARKS.main(['--record', '--dry-run', '--content', r.content, '--today', '2026-10-01'])
+            return code, said.getvalue()
+        here = self.MARKS.scores
+        self.MARKS.scores = lambda root, ref='HEAD': here(r.root)
+        try:
+            code, said = record()
+            self.assertEqual(list(MK.read_marks(r.content)), [('b', '2026-09-20')])
+            self.assertEqual(code, 1, 'the job ends as if all were well, so nobody looks'); self.assertIn('::error::No Score could be written down for b on 2026-09-05', said)
+            self.assertEqual(self.MARKS.waiting(r.content, datetime.date(2026, 10, 1)), [('b', '2026-09-05')], 'it is asked again the next night')
+            self.waits(r.content, ('b', '2026-09-20')); self.assertEqual(record()[0], 0)
+        finally: self.MARKS.scores = here
+
+    def test_a_version_that_cannot_be_fetched_stops_the_job_before_anything_is_written(self):
+        """A Score is written down once and never again, so a download that failed must not decide which tables it is read from."""
+        self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-02 08:00', [FOR, FOUND], e1='rct'); self.waits(self.r.content, ('b', '2026-09-02'))
+        real = H.Repo.tables
+        def tables(repo, commit, into): raise RuntimeError('git archive failed: could not fetch from the promisor remote')
+        H.Repo.tables = tables
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'could not fetch'): self.MARKS.take(self.r.content, datetime.date(2026, 10, 1), self.MARKS.scores(self.r.root))
+        finally: H.Repo.tables = real
+        self.assertEqual(MK.read_marks(self.r.content), {})
+
+
 class TestTheRecordOnTheSite(unittest.TestCase):
     """The record as it is checked in. It is worked out at night from what was merged, so nothing here compares it with
     the tables as they stand: a pull request that moves a Score, or changes the rule, must not have to touch it."""
@@ -469,7 +851,10 @@ class TestTheRecordOnTheSite(unittest.TestCase):
                     self.assertAlmostEqual(sum(m.amount for m in l.moved), l.change, places=6, msg=f'{key} on {l.day}')
                     self.assertAlmostEqual(held + l.change, l.score, places=6, msg=f'{key} on {l.day}')
                     self.assertLessEqual(len(l.moved), H.NAMED + 1, f'{key} on {l.day} names more entries than fit')
-                    for m in l.moved: self.assertIn(m.what, {*H.FACTORS, 'added', 'removed', 'result', 'result_changed', 'others'})
+                    for m in l.moved:
+                        self.assertIn(m.what, {'changed', 'added', 'removed', 'result', 'others'})
+                        self.assertEqual([f[0] for f in m.figures if f[0] not in H.FACTORS], ['settled'] if m.what == 'result' else [], f'{key} on {l.day}')
+                        self.assertEqual(bool(m.figures), m.what in ('changed', 'result'), f'{key} on {l.day}: an entry that changed names no figure')
                 held = l.score or 0.0
         self.assertGreater(seen, 1000)
 
@@ -485,6 +870,7 @@ class TestTheRecordOnTheSite(unittest.TestCase):
     def test_the_nightly_job_has_every_version_to_read_and_counts_before_it_installs(self):
         with open(os.path.join(HERE, '..', '..', '.github', 'workflows', 'marks.yml'), encoding='utf-8') as fh: wf = fh.read()
         for need in ('fetch-depth: 0', 'filter: blob:none', 'history.py --waiting', 'history.py --record', 'contents: write', 'actions: write'): self.assertIn(need, wf)
+        self.assertIn('ref: ${{ github.event.repository.default_branch }}', wf, 'started by hand on a branch, the job would push that branch to the default one')
         self.assertLess(wf.index('history.py --waiting'), wf.index('pip install')); self.assertLess(wf.index('pip install'), wf.index('history.py --record'))
 
 

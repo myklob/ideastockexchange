@@ -203,7 +203,7 @@ Every other belief is still published, marked "draft," saying what it still need
 | `sourcing` | 0.05 | Half for citing a source, half for naming what kind of source |
 | `testability` | 0.05 | Predictions that are dated and have a linkage page arguing how diagnostic they are |
 
-Bands: established at 0.75 or more, developing at 0.45, early at 0.15, unstarted below. The wiki's behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time) carry **weight 0** and are reported as "no data," because a two-table corpus has one snapshot and no user. See [[Confidence Stability Scores]].
+Bands: established at 0.75 or more, developing at 0.45, early at 0.15, unstarted below. The wiki's behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time) carry **weight 0** and are reported as "no data," because none of them is read into a score. See [[Confidence Stability Scores]].
 
 **3. ReasonRank: how much of the corpus depends on this page?** [`reasonrank.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reasonrank.py) runs a damped random walk that starts at the beliefs and steps along rows in proportion to how much each row can carry:
 

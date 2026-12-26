@@ -32,9 +32,11 @@ jobs:
     # one more day takes a minute. When the rule for a Score changes, every day is worked out again, a few seconds each.
     timeout-minutes: 90
     steps:
-      # every version, and only the files a step asks for: a past day's tables are fetched when they are read
+      # every version, and only the files a step asks for: a past day's tables are fetched when they are read. Always the
+      # default branch, because what this job writes is pushed there with whatever the checkout holds beneath it
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
           filter: blob:none
       - name: Count what is waiting to be written down

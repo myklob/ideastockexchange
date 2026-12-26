@@ -124,7 +124,8 @@ discount and is meant to be.
     similarity.py        which claims say the same thing in different words, so padding can be seen; and which pairs read
                          alike but say opposite things (a denial, a comparison turned round, one word swapped: 'expand' for
                          'reduce'), which no path ever merges into a vote for the other
-    integrity.py         faults the shape of the graph shows: circularity, question-begging, a page listed twice
+    integrity.py         faults the shape of the graph shows: circularity, question-begging, a page listed twice; and, given the
+                         edges table a branch is merged into, any entry the merge would move from its place
     standalone.py        words that point outside the claim they are in ("these rules", an opening "It", "the belief"): a
                          claim is read on its own page and can be a row on several, so it names what it is about. A short
                          published word list, like fallacy.py; the build fails on a claim that trips it, the forms show the
@@ -423,7 +424,9 @@ than it was when the betting opened (ledger kind `score`). Every bet placed on o
 settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
 shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
 `content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
-the tables (`history.at_end_of`), so what was filed in the hours before the job ran is not in the number. The
+the tables (`history.at_end_of`), so what was filed in the hours before the job ran is not in the number. Tables that cannot
+be read are never published, so where a day's last version is one of those the version before it is read; where nothing near
+the day can be read, the bets that end on it wait, every other one is settled, and the job ends with an error. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
 the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
@@ -434,10 +437,15 @@ that has already posted.
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
 `content/history_days.csv` names the version of the tables each day was read from and how many entries they held. `history.py` works a day out afterwards
 from the last version the default branch held before the day ended (UTC), so it needs a copy of the repository with its whole
-history, and refuses a shallow one. Every day is counted by the rule in force now: a run first works out the last recorded
+history, and refuses a shallow one. A day whose last version cannot be read is worked out from the last one of that day that
+can, and says so; a version that cannot be fetched stops the run with nothing written, so a failed download never costs a day.
+Every day is counted by the rule in force now: a run first works out the last recorded
 day again, and where any Score differs it works out every day again, so a line is always something filed. `moved` splits
-the change into entries (`+0.42 argument_score for <page> 0.25 1.65; -0.25 added against <page>; +0.02 others 9`), whose
-amounts add up to it to the hundredth. The page shows it as Score History, `p/<key>.json` as `score_history`, and
+the change into entries (`+0.42 changed for <page> truth 0.50 0.56 argument_score 0.25 1.65; -0.25 added against <page>;
+-6.67 result against <page> settled 0.00 0.45; +0.02 others 9`), whose amounts add up to it to the hundredth: every figure on
+an entry's line that changed, with its two values, and for a recorded result how much of the question it settles. An entry
+is followed by the page it lists, and one with no page of its own by its place in its table, so an entry that is reworded or
+given a page is not told as one taken off and another filed. The page shows it as Score History, `p/<key>.json` as `score_history`, and
 `api/v1/history.json` gives every belief's Scores by day. `python3 history.py --write` brings the two files up to date by
 hand; `--waiting` says whether there is anything to do without loading the tables.
 

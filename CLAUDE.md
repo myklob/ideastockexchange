@@ -863,7 +863,8 @@ line, latest first: the Score when the day ended (UTC), the change, and what mov
 part. The record is `content/history.csv` (only the days a Score changed) and `content/history_days.csv` (which version of the
 tables each day was read from, and how many entries they held). **The nightly job writes both and nobody else does**, so no pull request touches them. Nothing is
 measured on the day: the repository holds every version of the tables, so a day is worked out afterwards from the last version the
-default branch held before it ended, and a night the job misses is filled in by the next. **Every day is counted by the rule in
+default branch held before it ended that can be read, and a night the job misses is filled in by the next. A version that cannot be
+fetched stops the run; it is never taken for one that cannot be read, or a failed download would drop a day for good. **Every day is counted by the rule in
 force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
 worked out again (20 seconds for the first 20 versions). So a line is always something filed and never a change in how Scores are counted, a
 session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
@@ -871,7 +872,8 @@ the guide says. A Score is a sum, so a change splits exactly into the entries th
 less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
 kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
 refuses (`test_history.py`). At most three entries are named, the ones that moved the Score the way it went first, and the rest are
-one sum. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
+one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
+its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
 start there is not moved by a change in the rule; `p/<key>.json` carries each page's own. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
@@ -1261,7 +1263,10 @@ is kept there and not in a column, because a new column rewrites every line and 
 - **Branch convention:** Claude-driven work goes on `claude/<short-slug>-<id>` branches. **Every session that improves a page, fixes a bug
   or makes any other change worth keeping opens a pull request against `master` as soon as the work is pushed**, without
   waiting to be asked (the owner's standing instruction, November 2026), so no progress is left on a branch nobody merges.
-  Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. Later pushes to
+  Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. In `edges.csv` keep
+  every entry of `master`'s where it stands and put the branch's own after them: a bet on a Score and a war of ideas read an
+  entry's place as when it arrived, three merges of December 2026 moved up to 12,734 of them, and `check.yml` now refuses a pull
+  request that moves one (`integrity.py content before.csv`). Later pushes to
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.

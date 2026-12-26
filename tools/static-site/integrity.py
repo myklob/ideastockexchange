@@ -29,6 +29,13 @@ to publish. That refusal arrives as an exception in the middle of a build, which
 this file on the content first and it says the same thing in one line, before anything is rendered:
 
     python3 integrity.py content/        exits non-zero and names the loop
+
+The place an entry has in the edges table says when it arrived, because entries are only ever added at the end. A bet on a
+Score reads it to tell who posted after the bet was open, and a war of ideas to list what was added while it ran
+(render_site.posted_since, added_since). Three merges in December 2026 put a branch's entries above ones the main branch
+already held, which moved up to 12,734 of them, so a pull request is checked against the table it is merged into:
+
+    python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -328,7 +335,22 @@ def _a_loop_in(start, claims, inside):
     return [start, start]
 
 
+def displaced(was, now):
+    """[(its place then, its place now)], counted from 1, for every entry of the table `was` that stands somewhere else in
+    `now`. An entry edited where it stands has not moved, whatever was changed on it."""
+    said = lambda e: (e.get('page') or '', e.get('section') or '', e.get('side') or '', e.get('claim') or e.get('text') or '')
+    old, new, at, out = [said(e) for e in was], [said(e) for e in now], {}, []
+    for i, e in enumerate(new): at.setdefault(e, []).append(i)
+    for i, e in enumerate(old):
+        if i < len(new) and new[i] == e: continue
+        # the same words may stand twice in the table: only a place they did not have before is a move
+        gone_to = [j for j in at.get(e, ()) if j >= len(old) or old[j] != e]
+        if gone_to: out.append((i + 1, gone_to[0] + 1))
+    return out
+
+
 if __name__ == '__main__':
+    import csv
     import ise_tables as _IT
     where = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content')
     pages, edges = _IT.read_source(where)
@@ -340,3 +362,12 @@ if __name__ == '__main__':
             print('  ' + ' -> '.join(lp))
         sys.exit(1)
     print(f'no circular arguments in {where} ({len(pages)} pages, {len(edges)} rows)')
+    if len(sys.argv) > 2:
+        with open(sys.argv[2], newline='', encoding='utf-8') as _fh: before = list(csv.DictReader(_fh))
+        moved = displaced(before, edges)
+        if moved:
+            print(f'{len(moved)} entries the edges table already held have changed their place: entry {moved[0][0]} is entry '
+                  f'{moved[0][1]} here. An entry\'s place says when it arrived, so keep every entry of the main branch where it '
+                  f'stands and put the ones this branch adds after them.')
+            sys.exit(1)
+        print(f'every one of the {len(before)} entries the edges table already held is where it was')

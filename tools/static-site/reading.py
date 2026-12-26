@@ -440,11 +440,12 @@ def sections(min_voters=3):
             'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
             'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
             'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
-            'other way. An entry was filed, was taken off, or came to count for more or for less, and then the figure on its line that did '
-            'most is named with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. At most '
+            'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
+            'changed is given with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. At most '
             'three entries are named and the rest are one sum, so the amounts always add up to the change.',
             'When what happened to a prediction is recorded, the whole page is weighed again by the result '
-            '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name.',
+            '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name, with how much of the question the '
+            'result settles.',
             'No score reads the record. It is published as <a href="data/history.csv">data/history.csv</a>, with every belief&rsquo;s Scores in '
             '<a href="api.html#history">a file a game reads</a>.',
         ], None),

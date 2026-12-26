@@ -295,6 +295,40 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         self.assertEqual(loops, [], f'circular arguments in the published content: {loops[:3]}')
 
 
+class TestTheEntriesKeepTheirPlaces(unittest.TestCase):
+    """An entry's place in the edges table says when it arrived. A bet on a Score and a war of ideas both count by it, and
+    three merges in December 2026 put a branch's entries above ones the main branch already held."""
+
+    @staticmethod
+    def table(*names): return [{'page': 'b', 'section': 'argument', 'side': 'agree', 'claim': n} for n in names]
+
+    def moved(self, was, now):
+        import integrity
+        return integrity.displaced(was, now)
+
+    def test_entries_added_at_the_end_move_nothing(self):
+        self.assertEqual(self.moved(self.table('a', 'b'), self.table('a', 'b', 'c', 'd')), [])
+
+    def test_a_branch_put_before_what_was_there_moves_everything_after_it(self):
+        self.assertEqual(self.moved(self.table('a', 'b', 'c'), self.table('a', 'new', 'b', 'c')), [(2, 3), (3, 4)])
+        self.assertEqual(self.moved(self.table('a', 'b'), self.table('b', 'a')), [(1, 2), (2, 1)])
+
+    def test_an_entry_taken_out_moves_the_ones_after_it(self):
+        self.assertEqual(self.moved(self.table('a', 'b', 'c'), self.table('a', 'c')), [(3, 2)])
+
+    def test_an_entry_edited_where_it_stands_has_not_moved(self):
+        was = self.table('a', 'b', 'c'); now = self.table('a', 'z', 'c'); now[0]['text'] = 'New words'; now[2]['extra'] = 'added: 2026-12-26'
+        self.assertEqual(self.moved(was, now), [])
+        said = [{'page': 'b', 'section': 'argument', 'side': 'agree', 'claim': '', 'text': 'Trees are nice.'}]
+        self.assertEqual(self.moved(said, self.table('a')), [], 'an entry given a page of its own has not moved')
+
+    def test_the_same_words_standing_twice_are_told_apart_by_their_places(self):
+        self.assertEqual(self.moved(self.table('a', 'a', 'b'), self.table('a', 'a', 'b', 'a')), [])
+        self.assertEqual(self.moved(self.table('a', 'a', 'b'), self.table('a', 'b', 'a')), [(2, 3), (3, 2)])
+        other_side = [dict(self.table('a')[0], side='disagree')]
+        self.assertEqual(self.moved(self.table('a') + other_side, other_side + self.table('a')), [(1, 2), (2, 1)])
+
+
 class TestThePrePublishCheck(unittest.TestCase):
     """`python3 integrity.py content/` has to answer the same question the panel does, without the scorer."""
 

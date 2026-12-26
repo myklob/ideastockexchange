@@ -51,7 +51,7 @@
     var lines = Array.prototype.map.call(box.parentNode.querySelectorAll('.hist tbody tr'), function (row) {
       return Array.prototype.map.call(row.children, function (cell) { return cell.textContent; });
     });
-    plot.addEventListener('pointermove', function (e) {
+    function show(e) {
       var r = plot.getBoundingClientRect(), at = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
       var on = Math.round(from + at * (to - from)), i = 0;
       while (i < lines.length && day(lines[i][0]) > on) i++;
@@ -59,8 +59,11 @@
       mark.style.left = 100 * (on - from) / (to - from) + '%';
       mark.className = at > 0.5 ? 'end' : '';
       mark.firstChild.textContent = (i < lines.length ? lines[i][1] || 'not on the site' : '+0.00') + ' on ' + new Date(on * 864e5).toISOString().slice(0, 10);
-    });
-    plot.addEventListener('pointerleave', function () { if (mark) { plot.removeChild(mark); mark = null; } });
+    }
+    plot.addEventListener('pointermove', show);
+    plot.addEventListener('pointerdown', show);
+    // a finger leaves the drawing as soon as it is lifted, so what a tap showed stays until the next one
+    plot.addEventListener('pointerleave', function (e) { if (mark && e.pointerType !== 'touch') { plot.removeChild(mark); mark = null; } });
   }
 
   each('table', label);

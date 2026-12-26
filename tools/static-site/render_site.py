@@ -561,8 +561,9 @@ def collapse_tables(markup, n=5):
         i = f'x{counter[0]}'
         # a table that holds only the top of a longer list says how long the list is (data-of), and what ticking the box shows
         of = re.search(r'data-of="(\d+)"', head)
+        first = 'Latest' if 'hist"' in head else 'Top'
         toggle = (f'<input type="checkbox" class="xt" id="{i}" aria-controls="t{i}">'
-                  f'<label class="xl" for="{i}">{"Latest" if 'hist"' in head else "Top"} {n} of {of.group(1) if of else len(rows)} shown. '
+                  f'<label class="xl" for="{i}">{first} {n} of {of.group(1) if of else len(rows)} shown. '
                   f'Show {len(rows) if of else "all"}</label>')
         return head.replace('<table', f'<table id="t{i}"', 1) + out + '</tbody></table>' + toggle
     return re.sub(r'(<table class="(?:scored|plain|tpl ranked)[^"]*"[^>]*>(?:<thead>.*?</thead>)?<tbody>)(.*?)</tbody></table>', one, markup, flags=re.S)
@@ -1813,10 +1814,18 @@ def used_on(H, c, pid):
     return (H.section('Where This Page Is Used', None, GUIDE.link('used')) + '<table class="plain"><thead><tr><th>Page</th><th>Table</th><th>As</th>'
             '<th title="The truth score of the page in the first column">Truth</th><th>Respond</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>')
 
-# what happened to an entry on a line of Score History. A change in one factor on the entry's line is said by the factor's
-# name and its two values, and these say the rest; {side} is "for it" or "against it"
-HISTORY_SAID = {'added': 'filed {side}', 'removed': 'was {side}, no longer listed', 'result': 'what happened was recorded',
-                'result_changed': 'what its recorded result settles changed'}
+def history_said(m):
+    """What happened to an entry, on a line of Score History. A result is said in the words of the Score's own working."""
+    side = f'{m.side} it'
+    if m.what == 'added': return f'filed {side}'
+    if m.what == 'removed': return f'was {side}, no longer listed'
+    if m.what == 'result':
+        (_, was, now), = m.figures
+        had = f', and had settled {f2(abs(was))}' if was else ''
+        if not now: return f'what is recorded there no longer settles any of the question{had} {side}'
+        return f'what is recorded there settles {f2(now)} of the question {side}{had}' + ((' against it' if m.side == 'for' else ' for it') if was < 0 else '')
+    return side + (': ' + ', '.join(f'{HISTORY.FACTORS[name]} {f2(was)} to {f2(now)}' for name, was, now in m.figures) if m.figures else
+                   ', by less than the figures on its line show')
 
 def score_history(c, pid):
     """The page's record (history.py), or none for a page whose Score has not moved since it was first recorded."""
@@ -1834,11 +1843,7 @@ def history_section(H, c, pid):
         else:
             who = (H.a(c.tabs[m.entry], strip_period(c.text(c.tabs[m.entry]))) if m.entry in c.tabs else
                    'An entry that is not on the site now' if m.entry else 'An entry with no page of its own')
-            side = f'{m.side} it' if m.side else ''
-            if m.what in HISTORY_SAID: what = HISTORY_SAID[m.what].format(side=side)
-            else:
-                a, b = f2(m.was), f2(m.now)
-                what = f'{side}: {HISTORY.FACTORS[m.what]}' + (f' {a} to {b}' if a != b else '')
+            what = history_said(m)
         return f'<div class="mv"><b>{sf(m.amount)}</b><div>{who}' + (f'<div class="src">{what}</div>' if what else '') + '</div></div>'
     rows = []
     for i, l in enumerate(lines):
