@@ -42,6 +42,7 @@ import goals as GOALS
 import aif as AIF
 import ameliorate as AMEL
 import elsewhere as ELSE
+import personal as PERSONAL
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -1052,7 +1053,6 @@ def render_belief(c, pid):
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
     if who and k == 'belief':
         meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
-    meta.append(f'<span class="vnote">{VOTE_SHORT}</span>')
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
         axis = f'<a href="../t/{c.topic_href(tk)}#direction">the topic axis</a>' if tk else 'the topic axis'
@@ -1200,6 +1200,8 @@ def render_belief(c, pid):
                     f'{play(held["worth_agree"] + held["worth_disagree"])} at today&rsquo;s price. ' if held['people'] else '')
                  + f'Buy shares: {stake_links(c, pid, "invest", ("for", "against"), here=True)}.{sell_links(c, pid, held, here=True)} '
                  'Play money, which moves no score. <a href="../invest.html">Investing</a>.'))
+    if k == 'belief':
+        read.append(('My conclusion', f'<a href="../{PERSONAL.PAGE}?page={esc(c.key[pid])}">Work out my own conclusion</a> from my answers and what I value.'))
     read.append(('Bets on this Score', score_bets(c, pid)))
     read.append(('War of ideas', wars_line(c, pid)))
     read.extend(on_exchanges(c, pid))
@@ -1513,10 +1515,18 @@ def render_belief(c, pid):
         del o[mark:]; todo.append('Legal Framework')
     mark = len(o)
     o.append(H.section('General to Specific Belief Mapping', None, GUIDE.link('general')))
+    def mapped(part):
+        # the linkage of one belief to another is shown at both ends where a linkage page argues it, and no Score reads it
+        def link(d):
+            pair = (pid, d.get('id')) if part.startswith('down') else (d.get('id'), pid)
+            return PERSONAL.connections(c).get(pair, (0, None))[1]
+        items = sp.get(part, [])
+        return simple_rows(H, c, items, votes=True, extra_head='Linkage',
+                           extra=(lambda d: H.num(c.link_shown(link(d)), link(d)) if link(d) else '') if any(map(link, items)) else None)
     if sp.get('up_for') or sp.get('up_against'):
-        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', simple_rows(H, c, sp.get('up_for', []), votes=True), simple_rows(H, c, sp.get('up_against', []), votes=True)))
+        o.append('<h3 class="sub">Upstream (More General)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('up_for'), mapped('up_against')))
     if sp.get('down_for') or sp.get('down_against'):
-        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', simple_rows(H, c, sp.get('down_for', []), votes=True), simple_rows(H, c, sp.get('down_against', []), votes=True)))
+        o.append('<h3 class="sub">Downstream (More Specific)</h3>' + two_sided(H, c, 'Support', 'Oppose', mapped('down_for'), mapped('down_against')))
     o.append(forms_grid(H.up, key, ('upstream', 'downstream'), first=False) + '</section>')
     if not any(sp.get(k) for k in ('up_for', 'up_against', 'down_for', 'down_against')):
         del o[mark:]; todo.append('General to Specific Belief Mapping')
@@ -1995,8 +2005,7 @@ def render_special(c, pid):
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('Listed as', 'rowkind'), ('Value', 'value')):
         if (k, key) in (('importance', 'rowkind'), ('driver', 'direction')): continue
         if sp.get(key): fields.append(f'{lab}: {esc(sp[key])}')
-    fields.append(f'<span class="vnote">{VOTE_SHORT}</span>')
-    o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
+    if fields: o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
     key = c.key[pid]
     # connected pages
     x, y = sp.get('x'), (sp.get('y') if k != 'uniqueness' else sp.get('z'))
@@ -2183,8 +2192,7 @@ def render_media(c, pid):
     o.append(f'{kind_label(c, "media", typ)}<h1>{esc(c.standalone(pid))} {vote_links(c, pid, detail=True)}</h1>')
     meta = []
     if sp.get('where'): meta.append('Where to find it: ' + esc(sp['where']))
-    meta.append(f'<span class="vnote">{VOTE_SHORT}</span>')
-    o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    if meta: o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
     # ---- beliefs this work carries
     cites = work_cites(c, pid)
     spare = []
@@ -2374,10 +2382,10 @@ def claim_kind(c, pid):
     return memo[pid]
 
 def kind_line(c, pid, up='../'):
-    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer and saying how it was read."""
-    kind, how, words = claim_kind(c, pid)
-    return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>, '
-            f'{esc(CT.describe(kind, how, words))}')
+    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer. How the kind was read is
+    in the Score panel, beside the kind of debate it sets."""
+    kind = claim_kind(c, pid)[0]
+    return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>')
 
 # ------------------------------------------------------------------------------------------------ the Score
 # One number on every heading, opening the rule for the page's kind of debate (score_rules.py says which).
@@ -2506,10 +2514,11 @@ def score_panel(H, c, pid):
     if d is None: return ''
     up = H.up; rule = rule_of(c, pid); rid = rule['id']; s = c.stats(pid); k = c.kind(pid)
     kind = f'<a href="{up}{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
+    read = f' How the kind was read: {esc(CT.describe(*claim_kind(c, pid)))}.' if k in ('belief', 'claim') else ''
     o = ['<div class="how" id="score-how" popover aria-labelledby="score-how-title">',
          '<button type="button" class="x" popovertarget="score-how" popovertargetaction="hide" aria-label="Close">×</button>',
          f'<p class="ht" id="score-how-title">How this score is worked out</p>',
-         f'<p><span class="lab">Kind of debate</span> {kind}. {esc(d["asks"])}</p>',
+         f'<p><span class="lab">Kind of debate</span> {kind}. {esc(d["asks"])}{read}</p>',
          f'<p><span class="lab">What settles it</span> {d["settles"]}</p>',
          f'<p><span class="lab">Rule</span> <a href="{up}{rule["href"]}">{esc(rule["name"])}</a>. {esc(rule["short"])}</p>',
          f'<p class="form">{esc(rule["formula"])}</p>',
@@ -2607,8 +2616,6 @@ NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
 VOTE_NOTE = 'A vote says what a person feels is true, not what is true. Votes are shown next to what the analysis says and never move a score.'
 VOTE_HOW = 'Thumbs up when a claim feels true to you, thumbs down when it feels false. One click is the whole vote, with no account.'
-# on the line under a page's heading; every page that carries it is one folder down
-VOTE_SHORT = 'Votes say <a href="../reading.html#votes">what feels true</a> and never move a score.'
 GIT_NOTE = 'If you would rather use git, everything here is stored in the <a href="%s">repository</a>' % REPO
 NEXT_NOTE = ('What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
              'as your vote for that claim or opens a pull request with your post for the maintainer to merge.')
@@ -2975,15 +2982,23 @@ def forms_grid(up, page, sections, first=True):
     return '<div class="forms">' + ''.join(add_form(up, s, 'agree', page, first=first) for s in sections) + '</div>'
 
 
+def votes_note(up):
+    """What the thumbs on a page measure and what they leave alone, said with the rest of how to take part (the owner,
+    December 2026, of the line that stood under every heading: "It is weird to say this, and not have it be near the
+    discussion of the vote")."""
+    return ('<p class="fine" id="votes-note"><strong>Votes</strong> show what is popular, not what is strong, so they never move a score. '
+            f'<a href="{up}{GUIDE.PAGE}#votes">What a vote says</a>.</p>')
+
+
 def take_part(up, page_kind='page', key=None):
     """The one note on a page about taking part, in its Contribute section at the foot (an explanation goes under what
     it explains, and every table already ends with its own Add link): what a form does and the account it needs, with
-    a link to the guide page for what happens after the button and the ways in without a form or an account; then,
-    for a page with a key, the page as a Reason Outline."""
+    a link to the guide page for what happens after the button and the ways in without a form or an account; then what a
+    vote measures; then, for a page with a key, the page as a Reason Outline."""
     return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Each Add link opens a short form that becomes a GitHub '
             f'issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            + (outline_link(key, up) if key else ''))
+            + votes_note(up) + (outline_link(key, up) if key else ''))
 
 
 OUTLINE_LINK = 'This page as a Reason Outline'
@@ -4252,6 +4267,9 @@ def faq(c):
          'list, and a draft says what it still needs. Nothing is deleted for being unfinished.'),
         ('Do votes change a score?',
          'No. ' + VOTE_NOTE + ' A wide gap between the two shows where a reason is missing from the page.'),
+        ('Can I work out what follows from my own beliefs?',
+         'Yes. Answer the arguments under a belief, say what you value, and see what they add up to and why. Your answers stay in your own '
+         f'browser and change nothing on the site. <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a>.'),
         ('Is the money real?',
          'No. It is play money: nothing can be paid in or taken out, and no amount invested or bet moves a score. '
          '<a href="invest.html">Investing</a> · <a href="bets.html">Betting</a>.'),
@@ -4300,7 +4318,7 @@ def site_map(c):
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
-        ('Taking part', [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
+        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), ('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
@@ -4656,6 +4674,8 @@ def render_privacy(c, title):
                                    'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
                                    'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.')
                                    + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you choose to have it counted on GitHub.'),
+        ('My answers', f'What you answer on <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> is kept by your own browser, on your own device. It is sent '
+                       'nowhere and no score reads it. Clear every answer on that page removes it.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
@@ -4821,7 +4841,7 @@ def render_index(c, title):
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
-    o.append(f'<p class="under">{meta}<a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
+    o.append(f'<p class="under">{meta}<a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> · <a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
              f'<a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
     o.append(stamp(c))
@@ -5622,6 +5642,83 @@ def posted_since(c, key, opened_at, opened):
 # from scratch with today's belief score (about god or anything else) and if the score goes up their game's player's
 # strength score would go up." wars.py is the rule and site_api.py the files a game reads; these are the pages. A war's
 # page is one template, so nothing on it is written for one war, and no scorer reads a war (test_wars.py).
+# A reader's own conclusions (the owner, December 2026: "allows users to enter their own positions on arguments and
+# prioritize their values", to work out "which conclusions follow from their beliefs and values"). One page serves every
+# belief: personal.js fills it in from mine/<key>.json and from answers that never leave the reader's browser.
+MINE_START = 10
+
+def meaning_links(c):
+    """What each value can mean, each a claim people argue: linked to its page where the site has one, and to the form
+    that proposes it where it does not. The site takes no side between them, and no number reads them."""
+    at = {strip_period(c.standalone(p)).lower(): p for p in c.specs if c.kind(p) in ('belief', 'claim')}
+    out = []
+    for key, name, _, meanings in PERSONAL.VALUES:
+        said = []
+        for m in meanings:
+            pid = at.get(strip_period(m).lower())
+            go = (f'<a href="p/{c.href(pid)}">{esc(m)}</a> (Score {score_text(c, pid)})' if pid is not None else
+                  f'{esc(m)} <a href="{NEW_ISSUE}?{esc(_q([("template", "belief.yml"), ("labels", "belief"), ("title", "Belief: " + clip(m, 110)), ("text", m)]))}"{LEAVES}>Propose it as a belief to argue</a>')
+            said.append(f'<li>{go}</li>')
+        out.append(f'<details data-value="{key}"><summary>What it can mean</summary><ul class="gaps">{"".join(said)}</ul></details>')
+    return ''.join(out)
+
+def render_mine(c, title):
+    """My conclusions. The parts are here for every belief alike and are shown once one is chosen; a reader without
+    scripts is told what the page needs and where the same arguments can be read."""
+    T = PERSONAL.TITLE
+    def part(ident, name, body, wants=True, cap=''):
+        return (f'<section id="{ident}"{" data-needs=" + chr(34) + "conclusion" + chr(34) + " hidden" if wants else ""}><h2><span>{name}</span></h2>{body}'
+                + (f'<p class="blurb">{cap}</p>' if cap else '') + '</section>')
+    ready = [b for b in c.beliefs if c.complete(b) and (c.stats(b)['cba']['ben'] or c.stats(b)['cba']['cos'])] or sorted(c.beliefs)
+    start = sorted(ready, key=lambda b: (-c.engaged.of(b), c.key[b]))[:MINE_START]
+    o = [root_head(T, [('Home', 'index.html'), (T, '')], main_class='index')]
+    o.append(f'<h1>{T}</h1>' + deck('Answer the arguments, say what you value, and see what follows.', jump='About this page'))
+    o.append('<noscript><p class="take">Working out a conclusion here needs scripts turned on. Every argument can be read without them, from '
+             '<a href="all.html">Scores</a>.</p></noscript>')
+    o.append('<div id="mine-app" hidden>')
+    o.append('<p class="take" id="kept" role="status" hidden></p>')
+    o.append('<div class="filter"><label for="find">Find a belief</label><input id="find" type="search" autocomplete="off"></div><div id="found" role="status"></div>')
+    o.append(part('result', 'What follows', '<p class="bl" id="conclusion"></p><p class="verdict"><span class="lab">On my answers</span> <strong id="verdict"></strong></p>'
+                  '<div class="bar" id="bar" role="img"></div><dl class="readout" id="parts"></dl><p class="src" id="basis"></p>'
+                  '<h3 class="sub">My own view of it</h3><div id="own"></div>'
+                  '<p class="src"><label><input type="checkbox" id="unanswered"> Count only what I have answered</label></p>',
+                  cap='My own view is compared with the result and is never part of it. <a href="method.html#personal">How each number is worked out</a>.'))
+    o.append(part('arguments', 'Reasons and evidence', '<div id="tree"></div>'))
+    o.append(part('held-part', 'Beliefs that lead here', '<div id="held"></div>', cap='A belief counts here only once I answer it, in proportion to its Linkage to this conclusion.'))
+    o.append(part('outcomes-part', 'Costs and benefits', '<div id="outcomes"></div>',
+                  cap='Estimates are in units that do not convert into each other, so they are shown and not added. If an outcome does not serve what I mean by a value, I can change what it counts toward.'))
+    o.append('<section id="values"><h2><span>What I value</span></h2>'
+             '<div class="rankby" role="group" aria-label="How I say it"><label><input type="radio" name="how" value="weights"> Weigh each one</label> '
+             '<label><input type="radio" name="how" value="order"> Put them in order</label></div><div id="value-list"></div>'
+             '<p class="blurb">My priority is 1 when every value is weighed alike. It weighs costs and benefits and never changes what is true.</p>'
+             f'<div id="meanings" hidden>{meaning_links(c)}</div></section>')
+    o.append(part('why', 'Why', '<h3 class="sub">What counts most</h3><div id="influences"></div><h3 class="sub">What my values add</h3><div id="by-value"></div>'
+                  '<h3 class="sub">What I am unsure of</h3><div id="unsure"></div><h3 class="sub">What would change the verdict</h3><div id="flips"></div>'
+                  '<h3 class="sub">Where my answers pull apart</h3><div id="apart"></div>'))
+    o.append(part('look', 'What to look into next', '<div id="ask"></div>', cap='First what could change the verdict, then what moves My score most and is least settled.'))
+    o.append(part('leads-part', 'Where this belief leads', '<div id="leads"></div>', cap='My own view of this belief adds to each conclusion in proportion to its Linkage there, so one belief can count for a lot in one place and little in another.'))
+    o.append(part('compare', 'Where we differ', '<p class="src" id="with"></p><div id="differ"></div><p class="acts"><label class="file">Compare with another person&rsquo;s file '
+                  '<input type="file" id="compare-file" accept="application/json,.json"></label><button type="button" id="site-again" hidden>Compare with the site again</button></p>'))
+    o.append('<section id="reach-part" hidden><h2><span>Conclusions my answers reach</span></h2><div id="reach"></div></section>')
+    o.append('<section id="keep"><h2><span>Keep or share my answers</span></h2><p class="acts"><button type="button" id="save">Save to a file</button> '
+             '<label class="file">Open a saved file <input type="file" id="open" accept="application/json,.json"></label> <button type="button" id="forget">Clear every answer</button></p></section>')
+    o.append('</div>')
+    o.append('<section id="start"><h2><span>Beliefs to start with</span></h2><ol class="sibs">' + ''.join(
+        f'<li><a href="{PERSONAL.PAGE}?page={esc(c.key[b])}">{esc(c.standalone(b))}</a></li>' for b in start) + '</ol></section>')
+    o.append(about_foot([
+        ('My score', 'It adds up as the Score on a belief&rsquo;s page does, with my answers in place of the site&rsquo;s. With no answers, its '
+                     'reasons and evidence come to exactly the site&rsquo;s Score.'),
+        ('Kept apart', 'My answers never change a score on the site, my values never change what counts as true, and how many people agree '
+                       'with something is never counted as a reason for it.'),
+        ('Where they are kept', 'In this browser, on this device, and nowhere else. Save them to a file to keep them longer, move them, or let '
+                                'somebody compare theirs.'),
+        ('A verdict is not an order', 'It says what my answers add up to under a stated rule. If it looks wrong, one of the answers, a weight or a missing '
+                                      'argument is worth another look.')],
+        [('method.html#personal', 'The rule, with every number'), ('privacy.html', PRIVACY_TITLE), ('reading.html', 'How to read a belief page')], heading='About this page'))
+    o.append(stamp(c) + '<script src="personal.js" defer></script>' + FOOT)
+    return ''.join(o)
+
+
 WARS_TITLE = 'Wars of ideas'
 API_TITLE = 'API'
 WAR_SHOWN = 3     # the wars a belief or claim page names among its numbers before it sends the reader to the list
@@ -7364,7 +7461,7 @@ ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}.vnote{color:var(--mute)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px;font-size:13px;color:var(--mute)}.rate:empty{display:none}.rate .q{color:var(--ink2);margin-right:4px}.rate button{min-width:28px;min-height:28px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:600 12px/1 var(--sans);cursor:pointer}.rate button:hover,.rate button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.votes .vote[aria-pressed=true]{font-weight:700}.votes .vote.up[aria-pressed=true]{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down[aria-pressed=true]{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}.votes .vn.mine{white-space:normal}.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}td.day{white-space:nowrap}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}td code{overflow-wrap:anywhere}p code{overflow-wrap:anywhere}table.fields td.t code{overflow-wrap:normal;white-space:nowrap}table.grouped td{vertical-align:top}table.grouped td.t{width:26%}table.grouped tr.cont td{border-top:0;padding-top:0}.vk{margin:0 0 10px}.vk:last-child{margin-bottom:0}.vk a.post{font:500 12px var(--sans);margin-left:4px}.vk code{white-space:nowrap}.vk .ex{color:var(--mute);font-style:italic}#jumps span:not([hidden])~span:not([hidden])::before{content:' \00b7  '}table.grouped .vl{font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}@media (max-width:640px){table.grouped td[data-l]:empty{display:none}table.grouped td[data-l],table.grouped td.both{flex:1 1 100%}}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.rate,.votes,a.argue,.acts,.how{display:none}}
@@ -7385,6 +7482,15 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 @media screen and (hover:hover){@container side (max-width:659px){.fx .f{position:relative}.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
 .fx :is(.f:hover,.f:has(:focus-visible))>.k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
+.item{border-top:1px solid var(--line);padding:10px 2px;font-size:13.5px}.item .cl{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}.item .cl a,.val summary{border-bottom-color:transparent}.item .cl a:hover{border-bottom-color:currentColor}#ask li>a,#differ li>a{border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
+.ans{font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0}.ans .src{flex-basis:100%;margin:0}.ans input[type=range]{flex:1 1 140px;max-width:260px;min-width:0;min-height:24px;accent-color:var(--navy2)}.ans input.idle{opacity:.45}.ans output{min-width:6.5em}
+.ans button,.rankby label,#mine-app .acts button,#mine-app .acts .file{font:600 12.5px/1.3 var(--sans)}.ans button,#mine-app .acts button{padding:6px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--navy);cursor:pointer}
+.ans button:hover,#mine-app .acts button:hover{border-color:var(--navy)}.ans button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}.ans button:disabled{color:var(--mute);cursor:default}.ans .btns{display:inline-flex;gap:4px}
+.ans button:focus-visible,#mine-app .acts button:focus-visible,.ans input:focus-visible,.ans select:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.ans select{font:inherit;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.nest{border-left:2px solid var(--line);margin:8px 0 0 4px;padding-left:12px}.item details>summary,.val summary{cursor:pointer;color:var(--navy);font-size:12.5px;font-weight:600;margin-top:8px}
+.verdict{font-size:20px;margin:8px 0}.verdict .lab{display:block;margin:0 0 2px}.bar{height:12px;border-radius:6px;margin:0 0 12px;border:1px solid var(--line);background:linear-gradient(90deg,var(--agree-ink) var(--for,50%),var(--dis-ink) var(--for,50%))}
+.val{display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,2fr) 9em;align-items:center;gap:2px 14px;border-top:1px solid var(--line);padding:6px 2px;font-size:13.5px}.val .ans{margin:0}.val details{grid-column:1/-1}@media (max-width:640px){.val{grid-template-columns:1fr}}
+#mine-app .acts .file input{font:inherit;font-weight:400;max-width:100%}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
 .tile{background:var(--tile);border-radius:5px;padding:10px 12px}.tile .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}.tile .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0}.tile .sub{font-size:12px;color:var(--ink2)}
@@ -8975,6 +9081,14 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
         json.dump([dict(page=r['page'], **x) for r in c.elsewhere if r['page'] in c.tabs for x in ELSE.as_json([r])],
                   fh, indent=1, ensure_ascii=False)
+    # what a reader's own conclusions are worked out from (personal.py), one file a belief; the arithmetic is personal.js,
+    # in the reader's browser, and nothing a reader answers comes back
+    os.makedirs(os.path.join(outdir, PERSONAL.DIR))
+    for name, data in [('index', PERSONAL.index(c, c.prov.get('rev')))] + [(c.key[b], PERSONAL.belief_file(c, b, c.prov.get('rev'))) for b in sorted(c.beliefs)]:
+        with open(os.path.join(outdir, PERSONAL.DIR, name + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+    _write(os.path.join(outdir, PERSONAL.PAGE), blurbs_below(ths(render_mine(c, title))))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'personal.js'), os.path.join(outdir, 'personal.js'))
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
