@@ -881,7 +881,7 @@ every row of the pool (`line`, `rows`). Once that day is over `marks.py` writes 
 the tables as they stood when the day ended (`history.py`), because the nightly job starts up to six hours after midnight, and
 never rewrites it (`.github/workflows/marks.yml`; it installs nothing on a night with nothing waiting); a page that was gone
 that day is recorded as gone. It is kept apart from the Score History, which is counted again when the rule changes, because a
-bet is paid once. The Score opened at and the Score written down are both what the page showed, at two decimals. The money on the side that was wrong is shared
+bet is paid once; what a change in the rule did to a pool while it was open is left out of it (`recount.py`, below). The Score opened at and the Score written down are both what the page showed, at two decimals. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
@@ -911,8 +911,8 @@ less, with a recorded result as one part of its own; the split reads `entries_js
 kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
 refuses (`test_history.py`). The ones that moved the Score the way it went are named first; where more than four entries moved it,
 three are named and the rest are one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
-its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
-start there always compares two Scores counted by one rule, though a change in the rule can change how far apart they are; `p/<key>.json`
+its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, always counted by one rule, with its `steady_score` beside them, the one
+to keep for a game with a number of its own (below); `p/<key>.json`
 carries each page's own. Scores that moved most (`moved.html`, with a home page card) ranks the beliefs by how far their Score went
 over the 30 days to the last day recorded, the furthest first whichever way it went. Both Scores on a line come from the record and
 are headed by their days, never the Score of the build: until the nightly job has worked the past out again, a changed rule would
@@ -947,7 +947,7 @@ or anything else) and if the score goes up their game's player's strength score 
 in an early note of his, "Battle Field of Ideas": a player goes "looking for the idea that he thought was the best", and
 "maybe once a day, your game would download the strengths for your character from our database". The site has no server, so
 the API is files written at every build under `api/v1/` and served to any origin: `index.json`, `beliefs.json` (every belief
-with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it changed), `wars.json` and `wars/<number>.json`. A war is one row of
+with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. A war is one row of
 `content/wars.csv`: a belief or claim, the day it started, the Score the page had that day and a last day when it has one. The
 war form (`war.yml`, the link among the numbers on every belief and claim page) starts one, and intake writes the row straight
 to the default branch as it does a stake, because nothing typed reaches a page (`process_war`); a war is known by its number,
@@ -961,7 +961,7 @@ bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a
 a Score is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
 is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
-strengths and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
+strengths, what a change in how Scores are counted did where it has met one, and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
 and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
 both directions. What was added (`added_since`) is every entry a Score reads that was filed on the page or beneath it while the
 war ran, on the side of the war it was filed for, and on both where reasons on each side rest on the page it was filed on. The
@@ -972,6 +972,22 @@ field may be added; a breaking change goes under `api/v2/`. The number is always
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
 "Battlefield of Ideas" prototype is a separate thing and is not wired to this.
+
+**A change in how Scores are counted decides no war and no bet** (`recount.py`, `content/recounts.csv`; December 2026). A war and a
+pool hold a Score against the one written down when they began, and one change in the rule can move every Score with nobody having
+filed anything. Counting both ends again by the new rule is not enough, because how far apart they are changes too: one belief's
+fall over 33 days read 12.89 before December's linkage change and 5.97 after it. So this does what a share index does when its
+members change: the same tables are counted both ways, and the difference is left out. It comes off a war's Change, and so off both
+sides' Player strength, and is added to the number a pool has to beat. The run that finds the last recorded day reading differently
+(`history.recounted`) is the one place with the same tables counted by both rules, so it writes the table: a line for every belief
+the change moved, and for the page of each war still running and each pool still open. A war or a pool that run is the first to see,
+or that has begun since the last recorded day, is counted on the tables it began from, which is why `wars.csv` and `stakes.csv` keep
+their version (`commit`). A belief's lines are for a game with a number of its own: `steady_score` in `api/v1/history.json` is its
+Score with every one of them left out, and the sample character on `api.html` keeps that. **A session that changes the rule has
+nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It brings the history up to date
+first, and `marks.py` writes nothing down while the last recorded day does not read as the record has it (`history.up_to_date`),
+because a number written once has to be written after the change has been left out. Until that run has published, some 15 to 20
+minutes, a running war shows the jump. The job alone writes the table, and no scorer reads it (`test_recount.py`).
 
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
 every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
@@ -1308,7 +1324,7 @@ been read, and no page may say what it holds.
 beliefs none prices a cost and a benefit in the same unit, and 2 have an ease of resolution, so a vote tied to both analyses
 would read "not settled" fourteen times, and a vote read from the Score alone is not the goal the owner set. The costs come
 first (`tasks.csv`). A game character with several abilities needs nothing stored here: `api.html#character` gives each
-ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
+ability a belief, a side and the belief's `steady_score` on the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
 that sample against a build's own files, so change the sample and the rule together.
 
 ## One belief first

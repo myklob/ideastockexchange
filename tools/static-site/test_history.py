@@ -485,7 +485,7 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         def run(args, cwd=None): log.append(list(args)); return 0, ''
         done = H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root)
         self.assertEqual(len(done['days']), 6)
-        self.assertEqual([x for a in log if a[:2] == ['git', 'add'] for x in a[2:] if x != '--'], [os.path.join(self.r.content, f) for f in (H.FILE, H.DAYS)])
+        self.assertEqual([x for a in log if a[:2] == ['git', 'add'] for x in a[2:] if x != '--'], [os.path.join(self.r.content, f) for f in (H.FILE, H.DAYS, H.RECOUNT.FILE)])
         self.assertEqual([a[3] for a in log if a[:2] == ['git', 'commit']], ['Add 2026-09-01, 2026-09-03, 2026-09-05 and 3 more days to the Score history'])
         self.assertIn(['gh', 'workflow', 'run', 'pages.yml', '--ref', 'master'], log)
         again = len(log)
@@ -500,10 +500,10 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
             with open(path, 'w', encoding='utf-8', newline='') as fh: fh.write(text)
         record('2026-10-03'); text = H.open_text(path); wrong = text.replace('2026-09-01,b,0.00', '2026-09-01,b,0.07'); self.assertNotEqual(wrong, text)
         save_as(wrong); self.assertIsNone(record('2026-10-05')); self.assertEqual(H.open_text(path), wrong)
-        self.assertEqual(record('2026-10-04'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        self.assertEqual(record('2026-10-04'), dict(days=[], again=True, recounts=False)); self.assertEqual(H.open_text(path), text)
         self.assertIsNone(record('2026-10-04'), 'a Sunday that finds nothing wrong writes nothing')
         # and a file a program saved its own way is put back on any night
-        save_as(text.replace('\n', '\r\n')); self.assertEqual(record('2026-10-05'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        save_as(text.replace('\n', '\r\n')); self.assertEqual(record('2026-10-05'), dict(days=[], again=True, recounts=False)); self.assertEqual(H.open_text(path), text)
         self.assertEqual([a[3] for a in log if a[:2] == ['git', 'commit']][1:], ['Write every day of the Score history out again'] * 2)
 
     def test_a_push_that_loses_its_race_is_worked_out_again_on_top_of_what_got_there_first(self):

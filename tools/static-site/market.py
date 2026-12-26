@@ -47,6 +47,8 @@ BETTING ON A SCORE is putting money on which way a belief's or a claim's Score w
     paid out                   the whole pool goes to the side that was right, in proportion. Every stake is returned
                                when the Score is where the line was, to the two decimals a page shows, when nobody
                                who can be paid backed the right side, or when the page was gone on the day
+    a change in the rule       moves the line as far as it moves the Score (recount.py), so a pool is decided by what
+                               was filed and never by a change in how Scores are counted
     nobody wins by posting     an account that added anything to the page, or to a page beneath it, after the pool
                                opened gets its stake back when its side was right, and no winnings. A Score counts
                                every reason from the day it is posted, so without this a player could bet, post a
@@ -70,6 +72,7 @@ the order the issues were opened, because a sale can only sell what was bought b
     line     for a bet on a Score, the Score its pool asks about
     rows     for a bet on a Score, how many rows the edges table held when its pool opened. Rows are only ever
              appended, so whatever sits at or past that count was added after the pool opened
+    commit   for a bet on a Score, the version of the tables the line was counted from
 
 The Scores that settle those bets are a second table, content/marks.csv, one row per pool, written by marks.py:
 
@@ -78,9 +81,9 @@ The Scores that settle those bets are a second table, content/marks.csv, one row
     score    the page's Score as the tables stood when the day was over; empty when the page was gone
     taken    the day it was written down
 """
-import csv, datetime, os
+import csv, datetime, os, re
 
-STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows']
+STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows', 'commit']
 MARK_COLS = ['key', 'due', 'score', 'taken']
 KINDS = ('invest', 'sell', 'bet', 'score')
 PRICED = ('invest', 'sell')   # the kinds that happen at a price, which the ledger keeps beside the amount
@@ -90,6 +93,7 @@ DUST = 0.005                  # less than half a cent of a holding left after a 
 SIDES = ('agree', 'disagree')
 START = 10000.0       # play dollars every account begins with, the figure the app's play-money accounts use
 MIN_STAKE = 1.0       # the smallest stake the form takes
+COMMIT = re.compile(r'[0-9a-f]{40}|[0-9a-f]{64}')       # a version of the tables, by its name in the repository
 
 
 def path_of(content):
@@ -143,8 +147,9 @@ def read(content):
                 due, line = _day(r['due']), _num(r['line'])
                 if due is None or line is None or not r['rows'].isdigit(): continue
                 r['due'] = due.isoformat(); r['line'] = line; r['rows'] = int(r['rows'])
+                r['commit'] = r['commit'] if COMMIT.fullmatch(r['commit']) else None
             else:
-                r['due'] = r['line'] = r['rows'] = None
+                r['due'] = r['line'] = r['rows'] = r['commit'] = None
             out.append(r)
     return out
 
@@ -185,6 +190,20 @@ def due_unmarked(rows, marks, today):
                   key=lambda kd: (kd[1], kd[0]))
 
 
+def in_order(rows):
+    """The ledger in the order the issues were opened, whatever order the file has them in."""
+    return [r for _, r in sorted(enumerate(rows), key=lambda ir: (_issue_order(ir[1]), ir[0]))]
+
+
+def opened_by(rows):
+    """{(key, due): the bet that opened the pool}. Its line, its row count, its day and its version are the pool's, whatever
+    a later row says."""
+    out = {}
+    for r in in_order(rows):
+        if r['kind'] == ON_SCORE: out.setdefault((r['key'], r['due']), r)
+    return out
+
+
 def write(content, rows):
     with open(path_of(content), 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=STAKE_COLS, lineterminator='\n')
@@ -206,15 +225,16 @@ def _plain(v):
     return str(int(v)) if v == int(v) else f'{v:.2f}'
 
 
-def record(rows, key, login, kind, side, amount, price, issue, date, due=None, line=None, opened_at=None):
+def record(rows, key, login, kind, side, amount, price, issue, date, due=None, line=None, opened_at=None, commit=None):
     """One row per issue: a form that is edited and read again replaces the stake it made the first time, so a
     typo corrected is not a second purchase. Stakes from different issues all stand, because each is a purchase.
-    A bet on a Score also carries its pool's day, its line and the row count the pool opened at."""
+    A bet on a Score also carries its pool's day, its line, and the row count and the version of the tables it opened at."""
     kept = [r for r in rows if str(r.get('issue') or '') != str(issue)]
     on = kind == ON_SCORE
     kept.append({'key': key, 'login': login, 'kind': kind, 'side': side, 'amount': float(amount),
                  'price': float(price) if kind in PRICED else None, 'issue': str(issue), 'date': date,
-                 'due': str(due) if on else None, 'line': float(line) if on else None, 'rows': int(opened_at) if on else None})
+                 'due': str(due) if on else None, 'line': float(line) if on else None, 'rows': int(opened_at) if on else None,
+                 'commit': commit or None if on else None})
     return kept
 
 
@@ -238,22 +258,24 @@ class Book:
     settled_of(key) is 'agree' when a prediction came true, 'disagree' when it did not, and None while no
     outcome is recorded. mark_of(key, due) is the Score recorded for the day a pool on a Score settles (GONE when
     the page was not there), or None while nothing is recorded. posted_of(key, opened_at, opened) is the set of
-    accounts that added anything to the page or to a page beneath it after a pool opened. All four are passed in
-    so this file reads no tables and can be checked on its own."""
+    accounts that added anything to the page or to a page beneath it after a pool opened. left_out_of(key, due) is
+    how far changes in how Scores are counted have moved the page's Score since the pool opened (recount.py). All
+    five are passed in so this file reads no tables and can be checked on its own."""
 
-    def __init__(self, rows, truth_of, settled_of=None, mark_of=None, posted_of=None):
+    def __init__(self, rows, truth_of, settled_of=None, mark_of=None, posted_of=None, left_out_of=None):
         self.rows = list(rows)
         settled_of = settled_of or (lambda key: None)
         mark_of = mark_of or (lambda key, due: None)
         posted_of = posted_of or (lambda key, opened_at, opened: ())
+        left_out_of = left_out_of or (lambda key, due: 0.0)
+        opening = opened_by(self.rows)
         self.holdings = {}      # key -> side -> {'paid', 'shares', 'worth', 'people'}: what is held now, sales taken out
         self.pools = {}         # key -> {'agree', 'disagree', 'people', 'settled', 'paid_out': {login: amount}}
         self.accounts = {}      # login -> what it bought, sold, holds, has at stake, won and lost, its cash and its worth
         self.positions = {}     # (login, key, side) -> {'shares', 'cost'}
         self.lines = {}         # (key, due) -> a pool on a Score: its line, each side, who is in it, how it settled
         # in the order the issues were opened: a sale sells only what was bought before it
-        ordered = [r for _, r in sorted(enumerate(self.rows), key=lambda ir: (_issue_order(ir[1]), ir[0]))]
-        for r in ordered:
+        for r in in_order(self.rows):
             a = self.accounts.setdefault(r['login'], dict(bought=0.0, sold=0.0, realized=0.0, holdings_cost=0.0, holdings_worth=0.0,
                                                           at_stake=0.0, won=0.0, lost=0.0, returned=0.0))
             if r['kind'] == 'invest':
@@ -269,9 +291,10 @@ class Book:
                 p['shares'] -= shares; p['cost'] -= cost
                 a['sold'] += proceeds; a['realized'] += proceeds - cost
             elif r['kind'] == ON_SCORE:
-                # the pool's line, its row count and its opening day are its first bet's, whatever a later row says
+                first, left_out = opening[r['key'], r['due']], left_out_of(r['key'], r['due'])
                 p = self.lines.setdefault((r['key'], r['due']), dict(
-                    key=r['key'], due=r['due'], line=r['line'], opened_at=r['rows'], opened=r['date'], agree=0.0, disagree=0.0,
+                    key=r['key'], due=r['due'], line=first['line'], line_now=shown(shown(first['line']) + left_out), left_out=left_out,
+                    opened_at=first['rows'], opened=first['date'], commit=first.get('commit'), agree=0.0, disagree=0.0,
                     people=set(), settled=None, mark=None, barred=set(), paid_out={}, stakes=[]))
                 p[r['side']] += r['amount']; p['people'].add(r['login']); p['stakes'].append(r)
             else:
@@ -305,7 +328,7 @@ class Book:
             if mark is None: won = None
             elif mark == GONE: won = 'returned'
             else:
-                at, line = shown(mark), shown(p['line'])
+                at, line = shown(mark), p['line_now']
                 won = 'agree' if at > line else 'disagree' if at < line else 'returned'
             if won in SIDES:
                 p['barred'] = {_who(x) for x in posted_of(key, p['opened_at'], p['opened'])} & {_who(r['login']) for r in p['stakes']}
@@ -351,15 +374,16 @@ class Book:
                     people=len(p['people']), settled=p['settled'])
 
     def line(self, key, due):
-        """One pool on a Score: its line, the money on each side, the share of it saying the Score ends higher (None
-        while the pool is empty), the Score recorded for its day, how it settled ('agree' for higher, 'disagree' for
-        lower, 'returned', or None while open) and the accounts that posted and so cannot win. None when nobody has
-        bet on that page for that day."""
+        """One pool on a Score: the line it opened at, where a change in how Scores are counted has moved it (line_now, which is
+        what the Score is held to) and how far (left_out), the money on each side, the share of it saying the Score ends
+        higher (None while the pool is empty), the Score recorded for its day, how it settled ('agree' for higher,
+        'disagree' for lower, 'returned', or None while open) and the accounts that posted and so cannot win. None when
+        nobody has bet on that page for that day."""
         p = self.lines.get((key, str(due)))
         if not p: return None
         total = p['agree'] + p['disagree']
-        return dict(key=p['key'], due=p['due'], line=p['line'], opened_at=p['opened_at'], opened=p['opened'], agree=p['agree'],
-                    disagree=p['disagree'], total=total, share=(p['agree'] / total) if total else None, people=len(p['people']),
+        return dict(key=p['key'], due=p['due'], line=p['line'], line_now=p['line_now'], left_out=p['left_out'], opened_at=p['opened_at'],
+                    opened=p['opened'], commit=p['commit'], agree=p['agree'], disagree=p['disagree'], total=total, share=(p['agree'] / total) if total else None, people=len(p['people']),
                     mark=p['mark'], settled=p['settled'], barred=sorted(p['barred']), paid_out=dict(p['paid_out']))
 
     def lines_on(self, key=None):

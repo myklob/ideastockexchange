@@ -12,6 +12,7 @@ import wars as W
 import site_api as API
 import market as MK
 import marks as MARKS
+import recount as RC
 import intake as K
 from test_views import corpus, text
 from test_intake import Runner, event, small_corpus
@@ -88,12 +89,12 @@ class TestTheTableOfWars(unittest.TestCase):
         self.assertEqual(W.read(self.d), []); self.assertEqual(W.read(os.path.join(self.d, 'nowhere')), []); self.assertEqual(W.read(''), [])
 
     def test_a_war_reads_back_as_it_was_recorded(self):
-        rows = W.record([], 41, 'a', '2026-12-22', '', 2.156686, 17257, 'ann', 41)
+        rows = W.record([], 41, 'a', '2026-12-22', '', 2.156686, 17257, 'ann', 41, 'c' * 40)
         rows = W.record(rows, 42, 'b', '2026-12-23', '2027-03-31', -0.25, None, '', '')
         W.write(self.d, rows)
         self.assertEqual(W.read(self.d), [
-            {'war': '41', 'page': 'a', 'started': '2026-12-22', 'ends': '', 'start': 2.156686, 'entries': 17257, 'added_by': 'ann', 'issue': '41'},
-            {'war': '42', 'page': 'b', 'started': '2026-12-23', 'ends': '2027-03-31', 'start': -0.25, 'entries': None, 'added_by': '', 'issue': ''}])
+            {'war': '41', 'page': 'a', 'started': '2026-12-22', 'ends': '', 'start': 2.156686, 'entries': 17257, 'added_by': 'ann', 'issue': '41', 'commit': 'c' * 40},
+            {'war': '42', 'page': 'b', 'started': '2026-12-23', 'ends': '2027-03-31', 'start': -0.25, 'entries': None, 'added_by': '', 'issue': '', 'commit': ''}])
         with open(W.path(self.d), newline='', encoding='utf-8') as fh: self.assertEqual(next(csv.reader(fh)), W.COLS)
         W.write(self.d, W.read(self.d))
         self.assertEqual(len(W.read(self.d)), 2, 'what was read can be written and read again')
@@ -108,6 +109,12 @@ class TestTheTableOfWars(unittest.TestCase):
             w = csv.DictWriter(fh, fieldnames=W.COLS); w.writeheader(); w.writerows([good] + bad)
         got = W.read(self.d)
         self.assertEqual([(r['war'], r['start']) for r in got], [('7', 1.5)])
+
+    def test_a_version_that_is_not_the_name_of_one_is_read_as_none(self):
+        """What stands there is handed to git, so nothing but a version's own name may."""
+        for said, read in (('c' * 40, 'c' * 40), ('0' * 64, '0' * 64), ('HEAD', ''), ('c' * 39, ''), ('C' * 40, ''), ('--output=x', '')):
+            W.write(self.d, W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'ann', 1, said))
+            self.assertEqual([r['commit'] for r in W.read(self.d)], [read], said)
 
     def test_the_same_war_and_an_accounts_wars_that_day_are_found(self):
         rows = W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'Ann')
@@ -292,11 +299,11 @@ class TestTheFormThatStartsAWar(unittest.TestCase):
 
     def test_a_war_starts_at_the_score_the_page_has_that_day_and_goes_straight_in(self):
         score, entries = self.score('b')
-        done, r = self.run_(start(page='b', number=41, login='ann'))
+        done, r = self.run_(start(page='b', number=41, login='ann'), say={('git', 'rev-parse', 'HEAD'): 'c' * 40 + '\n'})
         self.assertEqual((done['did'], done['war'], done['key'], done['ends']), ('war', '41', 'b', ''))
         self.assertEqual(done['start'], score)
         self.assertEqual(W.read(self.content), [{'war': '41', 'page': 'b', 'started': '2026-09-29', 'ends': '', 'start': round(score, 6),
-                                                 'entries': entries, 'added_by': 'ann', 'issue': '41'}])
+                                                 'entries': entries, 'added_by': 'ann', 'issue': '41', 'commit': 'c' * 40}])
         added = [a for add in r.ran('git', 'add') for a in add[2:] if not a.startswith('-')]
         self.assertEqual(added, [W.path(self.content)], 'the commit holds the table of wars and nothing a score reads')
         self.assertEqual(r.ran('git', 'push')[0], ['git', 'push', 'origin', 'HEAD:master'])

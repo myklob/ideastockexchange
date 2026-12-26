@@ -12,6 +12,10 @@ with no Score, which returns every stake and leaves a war with no numbers. A day
 the pools and wars that settle on it and nothing else: the rest are written down, and the job ends in an error, so
 somebody looks.
 
+A Score is written down by the rule in force, and what a change in the rule did to a pool or a war while it ran has to be known
+by then (recount.py), so the record of past Scores is brought up to date first: while its last day no longer reads as the
+record has it, nothing is written down here and everything goes on waiting.
+
     python3 marks.py --due                 how many are waiting, read from the ledger and the wars alone (no tables loaded)
     python3 marks.py --record              write them down, commit, push to the default branch, start the publish
     python3 marks.py --record --dry-run    print every git and gh command instead of running it
@@ -64,8 +68,12 @@ def scores(root, ref='HEAD'):
     hand over stops the job, because what is written here is never rewritten and the next night's run works the same day
     out just as well."""
     import history as HISTORY
-    repo, days = HISTORY.Repo(root, ref), {}
+    repo, days, ready = HISTORY.Repo(root, ref), {}, []
     def score_of(key, due):
+        if not ready:
+            ready.append(HISTORY.up_to_date(os.path.join(root, HISTORY.AT, 'content'), repo))
+            if not ready[0]: print('::warning::How Scores are counted has changed since the record of them was last written, so nothing is written down until it has been again (history.py --record)')
+        if not ready[0]: return LATER
         if due not in days:
             try: days[due] = HISTORY.at_end_of(repo, due)
             except HISTORY.Unreadable: days[due] = None

@@ -167,6 +167,9 @@ discount and is meant to be.
     marks.py             the nightly job behind a bet on a Score and a war of ideas with a last day: once that day is
                          over it writes the Score the page had when it ended to content/marks.csv, once, and the pool
                          is paid, and the war fixed, from that record
+    recount.py           what a change in how Scores are counted did to a belief, a running war or an open pool, so that
+                         it decides none of them; history.py finds it, the table is content/recounts.csv, and nothing
+                         that scores reads it
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either
@@ -437,7 +440,7 @@ money on the side that was wrong is shared among the accounts on the side that w
 the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
-that has already posted.
+that has already posted. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
 
 **Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
@@ -487,8 +490,8 @@ page shows. A war with a last day is fixed at the Score `marks.py` writes down f
 a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
 down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
-belief with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it
-changed), `wars.json` and `wars/<number>.json`. `api.html`
+belief with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game
+that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
 documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
 under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
 the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
@@ -499,6 +502,18 @@ the belief, and an entry on an interest that reasons on both sides serve is on b
 those past that count are the war's; a war that is over stops at the count `history_days.csv` gives for its last day. The
 war's own file carries the same list as `added`. Not built: joining a side under an account, and a tournament over several
 beliefs.
+
+**A change in how Scores are counted.** One change in the rule can move every Score with nobody having filed anything, and it
+must not decide a war or a bet. `history.py` works the last recorded day out again whenever the site's code has changed, so when a
+page's Score on those tables comes out different, the change did it. `history.recounted` writes the two Scores to
+`content/recounts.csv` (`of,key,due,day,commit,was,now,found`) for every belief, every running war and every open pool, and from then
+on the difference is left out: of a war's Change and Player strength, and of the distance between a pool's line and the Score it is
+held to. A share index leaves out a change in its members the same way. A war or a pool that has begun since that day is counted on
+the tables it began from (`commit` in `wars.csv` and `stakes.csv`). `marks.yml` runs when the site's code changes on the default
+branch as well as at night, with the history first, and `marks.py` writes no Score down while the last recorded day does not read
+as the record has it. A game that keeps a number of its own reads `steady_score` in `api/v1/history.json`, a belief's Score with
+every such difference left out. The table is published as `data/recounts.csv`, with the version of the tables each pair of Scores
+was counted from.
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

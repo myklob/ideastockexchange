@@ -37,6 +37,7 @@ Pick a belief. Write down its Score today. Two sides start level, and from then 
 - **The start.** Both sides get a **Player strength** of 1,000 (`BASE`), whatever the Score is that day. A belief that was already well argued gives no head start.
 - **The rule.** The side for the belief gains 100 (`PER_POINT`) for each point the Score rises and loses 100 for each point it falls. The side against gets the opposite. Neither goes below 0 (`FLOOR`).
 - **Rounding.** Scores are compared at the two decimals a page shows, so a strength is always a whole number. A move nobody can see on the page is no move.
+- **A change in the rule.** When the way a Score is counted changes, every Score can move with nobody having filed anything. How far the change moved the page's Score is left out of the war's Change and shown on its page as Rule change (`recount.py`).
 - **The end.** A war may have a last day. Once that day is over, a daily job writes down the Score the page had, and the war reads that number from then on. A war with no last day keeps running.
 - **What was added.** The war's page lists what was filed on the belief, or on a page beneath it, while the war ran: who filed it, what it counts for where it was filed, and the side of the war it was filed for. A reason against a reason to agree is on the side against the belief (`added_since` in `render_site.py`).
 - **Limits.** One account can start three wars a day (`A_DAY`). A second war over the same page, started the same day with the same last day, is the first one. Editing the form does not move the starting line.
@@ -58,8 +59,8 @@ The site has no server, so its API is a set of files rewritten at every build, w
 | File under `api/v1/` | What it holds |
 |---|---|
 | [`index.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/index.json) | Every address, the strength rule with its numbers, and the form that starts a war |
-| [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score, for a game that keeps its own starting line |
-| [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, for a game that starts a character on a past day |
+| [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score |
+| [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, and its `steady_score`, which a change in how Scores are counted does not move, for a game that keeps its own starting line |
 | [`wars.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/wars.json) | Every war with its numbers, running wars first |
 | `wars/<number>.json` | One war, with what was added while it ran, on which side and by whom |
 
@@ -93,6 +94,7 @@ For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann 
 - **The day.** It settles on the last day of the month after. A bet placed on 24 December 2026 settles on 31 January 2027.
 - **The record.** Once the day is over, `marks.py` writes the Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
 - **The payout.** The money on the wrong side is shared among the accounts on the right side, in proportion to their stakes.
+- **A change in the rule.** When the way a Score is counted changes, the number to beat moves as far as the change moved the page's Score, so a bet is decided by what was filed.
 - **Refunds.** Every stake is returned if the Score shows the same number, if the page is gone, or if nobody who can be paid was right.
 
 **Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back with no winnings, and loses a losing one. A bet from an account that has already posted since the pool opened is refused.

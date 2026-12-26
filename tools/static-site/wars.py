@@ -17,6 +17,9 @@ for every hundredth of a point the Score moves, and is always a whole number. St
 A war that has an end day stops there: once that day is over, the daily job (marks.py) writes down the Score the
 page had on it, and the war reads that number from then on, whatever the page says later.
 
+When the way a Score is counted changes, a war goes on from where it stood: how far the change moved the page's Score is
+left out of what the war reads (recount.py), so a side gains and loses only by what is filed.
+
 A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
 posting to the page. A war is fought by posting: the only thing that moves a Score is a reason, a finding or a
 prediction added to the page or beneath it, and each is argued down like any other.
@@ -26,7 +29,7 @@ and this module imports none of them: it is handed a page's Score by whoever cal
 import csv, datetime, os, re
 
 FILE = 'wars.csv'
-COLS = ['war', 'page', 'started', 'ends', 'start', 'entries', 'added_by', 'issue']
+COLS = ['war', 'page', 'started', 'ends', 'start', 'entries', 'added_by', 'issue', 'commit']
 # Measured on the live tables (December 2026): one reason added to a belief moves its Score by about 0.25 to 0.33 and one
 # finding by about 0.8, so with these two numbers a reason is worth about 30 of a side's 1,000 and a finding about 80,
 # and a side is driven to nothing only by a Score that has moved ten whole points against it. With a base of 100 three
@@ -38,6 +41,7 @@ STANDS = ('for', 'against')
 A_DAY = 3          # the most wars one account can start in a day
 RUNNING, ENDED = 'running', 'ended'
 ID = re.compile(r'[a-z0-9][a-z0-9-]{0,39}')
+COMMIT = re.compile(r'[0-9a-f]{40}|[0-9a-f]{64}')
 
 
 def path(content):
@@ -72,7 +76,7 @@ def read(content):
             if r['ends'] and (ends is None or ends <= started): continue
             seen.add(r['war'])
             r.update(started=started.isoformat(), ends=ends.isoformat() if ends else '', start=start,
-                     entries=int(r['entries']) if r['entries'].isdigit() else None)
+                     entries=int(r['entries']) if r['entries'].isdigit() else None, commit=r['commit'] if COMMIT.fullmatch(r['commit']) else '')
             out.append(r)
     return out
 
@@ -87,12 +91,13 @@ def write(content, rows):
             w.writerow(row)
 
 
-def record(rows, war, page, started, ends, start, entries, login, issue=''):
-    """The wars with one more at the end. `start` is the page's Score as the war begins and `entries` how many entries
-    the tables held then, which says later what has been added since."""
+def record(rows, war, page, started, ends, start, entries, login, issue='', commit=''):
+    """The wars with one more at the end. `start` is the page's Score as the war begins, `entries` how many entries the
+    tables held then, which says later what has been added since, and `commit` the version of the tables both were read from."""
     return list(rows) + [{'war': str(war), 'page': page, 'started': _day(started).isoformat(),
                           'ends': _day(ends).isoformat() if ends else '', 'start': float(start),
-                          'entries': None if entries is None else int(entries), 'added_by': login or '', 'issue': str(issue or '')}]
+                          'entries': None if entries is None else int(entries), 'added_by': login or '', 'issue': str(issue or ''),
+                          'commit': commit or ''}]
 
 
 def same(rows, page, started, ends):
@@ -113,11 +118,12 @@ def hundredths(score):
     return int(round(float(f'{float(score):.2f}') * 100))
 
 
-def strength(start, score):
-    """What a war reads from the Score it started at and the Score it is compared with: how far the Score has moved,
-    and each side's Player strength. None when either Score is missing."""
+def strength(start, score, left_out=0.0):
+    """What a war reads from the Score it started at and the Score it is compared with: how far the Score has moved, less
+    `left_out`, which is how far changes in how Scores are counted moved it, and each side's Player strength. None when
+    either Score is missing."""
     if start is None or score is None: return None
-    moved = hundredths(score) - hundredths(start)
+    moved = hundredths(score) - hundredths(start) - hundredths(left_out)
     gained = int(round(moved * PER_POINT / 100))
     return {'change': moved / 100 + 0.0, 'for': max(FLOOR, BASE + gained), 'against': max(FLOOR, BASE - gained)}
 
@@ -134,13 +140,16 @@ def due_unmarked(rows, marks, today):
                   key=lambda pd: (pd[1], pd[0]))
 
 
-def reading(row, today, score_of, mark_of):
+def reading(row, today, score_of, mark_of, recounts_of=lambda war: ()):
     """One war with its numbers. `score_of(page)` is the page's Score as the tables stand, or None when the page is not
     there or has no Score of that kind; `mark_of(page, day)` is the Score written down for a day that is over, None when
     nothing is written yet, and anything that is not a number when the page was gone that day.
 
     A war runs until its end day's Score is written down, and reads that Score from then on. In the hours between the
-    end of the day and the record being written it still reads the page's Score as it stands."""
+    end of the day and the record being written it still reads the page's Score as it stands.
+
+    `recounts_of(war)` is each change in how Scores are counted that the war has met (recount.Recount): what it moved the
+    page's Score by is left out of the war's change."""
     out = dict(row)
     mark = mark_of(row['page'], row['ends']) if over(row, today) else None
     if mark is not None:
@@ -149,7 +158,9 @@ def reading(row, today, score_of, mark_of):
     else:
         out['state'] = RUNNING
         out['score'] = score_of(row['page'])
-    s = strength(row['start'], out['score'])
+    out['recounts'] = list(recounts_of(row['war']))
+    out['left_out'] = sum(hundredths(r.now) - hundredths(r.was) for r in out['recounts']) / 100
+    s = strength(row['start'], out['score'], out['left_out'])
     out['change'] = s['change'] if s else None
     out['strength'] = {k: s[k] for k in STANDS} if s else None
     return out
@@ -166,18 +177,19 @@ def ranked(readings):
 
 def rule_json():
     return {'base': BASE, 'per_point': PER_POINT, 'floor': FLOOR,
-            'formula': 'for = base + per_point x (score - score_at_start); against = base - per_point x (score - score_at_start); '
-                       'neither below floor; Scores compared at two decimals'}
+            'formula': 'for = base + per_point x change; against = base - per_point x change; neither below floor; '
+                       'change = score - score_at_start - (to - from, for each of rule_changes); Scores compared at two decimals'}
 
 
-def as_json(w, statement, kind, site):
-    """One war as data, for a game or any other program. Addresses are whole, so a program follows them as they are."""
+def as_json(w, statement, kind, site, rule_changes=list):
+    """One war as data, for a game or any other program. Addresses are whole, so a program follows them as they are.
+    `rule_changes` turns the war's recounts into what the file lists."""
     r2 = lambda v: None if v is None else round(float(f'{float(v):.2f}') + 0.0, 2)
     return {
         'war': w['war'], 'state': w['state'], 'started': w['started'], 'ends': w['ends'] or None,
         'belief': {'key': w['page'], 'statement': statement, 'kind': kind,
                    'page': f'{site}p/{w["page"]}.html', 'data': f'{site}p/{w["page"]}.json'},
-        'score_at_start': r2(w['start']), 'score': r2(w['score']), 'change': w['change'],
+        'score_at_start': r2(w['start']), 'score': r2(w['score']), 'change': w['change'], 'rule_changes': rule_changes(w['recounts']),
         'player_strength': w['strength'],
         'started_by': w.get('added_by') or None,
         'page': f'{site}w/{w["war"]}.html', 'data': f'{site}api/v1/wars/{w["war"]}.json',

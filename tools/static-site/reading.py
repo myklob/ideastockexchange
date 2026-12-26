@@ -528,7 +528,8 @@ def sections(min_voters=3):
             'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
             'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
             'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page after '
-            'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
+            'the pool opens gets a winning stake back and no winnings, and a change in how Scores are counted moves the number to beat '
+            'as far as it moved the Score (<a href="method.html#score-bets">the rules</a>). '
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
@@ -762,7 +763,9 @@ WAR_PAGE = [
     '<strong>Score at the start</strong> is the Score the page had on the day the war started, and it never changes. '
     '<strong>Score</strong> is the page&rsquo;s Score now; on a war that has ended it reads <strong>Score at the end</strong>, the '
     'Score the page had on the war&rsquo;s last day, written down once that day was over. <strong>Change</strong> is the second '
-    'less the first, both at the two decimals a page shows.',
+    'less the first, both at the two decimals a page shows, and less any <strong>Rule change</strong>: how far a change in the way Scores '
+    'are counted moved the page&rsquo;s Score while the war ran, with nobody having filed anything '
+    '(<a href="method.html#recounts">how that is found</a>). The line is there only on a war that has met one.',
     f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
     'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
     f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '

@@ -442,7 +442,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'was taken, and never rewrites it. Nothing filed after the day ended is in that number. The pool is paid from '
              'that record: the money on the side that was wrong is shared among the accounts on the side that was '
              'right, in proportion to what each put in. Every stake is returned if the Score shows the same number as when the pool opened, if '
-             'the page is gone, or if nobody who can be paid was right. <b>Nobody wins by posting.</b> A Score counts every reason from the '
+             'the page is gone, or if nobody who can be paid was right. When the way a Score is counted changes while a pool is open, the number '
+             'to beat moves as far as the change moved the page&rsquo;s Score (<a href="#recounts">how that is found</a>). <b>Nobody wins by posting.</b> A Score counts every reason from the '
              'day it is posted, so an account that adds anything to the page, or to a page beneath it, after the pool opened is paid no '
              'winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a bet from an account that has '
              'posted since the pool opened is refused. The rule stops one account doing both; it cannot tell when two accounts act '
@@ -488,10 +489,20 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'other side can answer it. Where a result has been recorded, the part of the question it settles counts everything filed, on either side, for '
              'the side it came out on (<a href="#outcome">how</a>), so once more than half is settled a reason filed for the other side lowers that '
              'side&rsquo;s strength. The war&rsquo;s page lists what has been added for each side since it began, and who added it. <b>Limits.</b> An account can start '
-             f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. A '
-             'change to the rule a Score is counted by moves a war&rsquo;s numbers as it moves the Score. <b>For a game.</b> Every war is a '
+             f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. <b>For a game.</b> Every war is a '
              'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
-             '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p></section>')
+             '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p>')
+    import recount as RECOUNT
+    o.append('<p class="blurb" id="recounts"><b>A change in how Scores are counted.</b> The rule for a Score is improved now and then, and one change can '
+             'move every Score with nobody having filed anything. That must not decide a bet or a war of ideas, so it is left out of both, the way '
+             'a share index leaves out a change in its members. The job that keeps the <a href="reading.html#history">Score History</a> counts the '
+             'tables of the last day it recorded again whenever the site&rsquo;s code has changed. Where a page&rsquo;s Score comes out different, '
+             'the change did it, because the tables are the same. That difference is taken off a war&rsquo;s Change, shown on its page as Rule '
+             'change, and added to the number a pool has to beat. A bet or a war that has begun since that day is counted again on the tables it '
+             'began from. A game that keeps a belief&rsquo;s number of its own reads one with every such difference left out: <code>steady_score</code> '
+             'in <a href="api.html#history">the file of every belief&rsquo;s Scores</a>. Each difference is a line of '
+             f'<a href="data/{RECOUNT.FILE}">data/{RECOUNT.FILE}</a>, with both Scores and the version of the tables they were counted from, so '
+             'anybody can count them again.</p></section>')
 
     # ---------------------------------------------------------------- a reader's own conclusions
     import personal as PER
@@ -656,6 +667,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              f'<li><a href="data/{HISTORY.FILE}">Every belief and claim page&rsquo;s Score on each day it changed</a>, with what moved it, worked out from '
              f'<a href="data/{HISTORY.DAYS}">the version of the tables each day ended on</a> (<a href="reading.html#history">Score History</a>); no score reads it.</li>'
              '<li><a href="data/stakes.csv">The play-money ledger</a>, one row per stake; no score reads it. <a href="data/accounts.json">What it adds up to</a>: every account by what it is worth today, and what each holds.</li>'
+             '<li><a href="data/recounts.csv">What each change in how Scores are counted did</a> to a belief, a war of ideas or an open bet (<a href="#recounts">how it is found</a>); no score reads it.</li>'
              '<li>Every page and topic as a <a href="outline.html">Reason Outline</a>, the plain text a post is written in, beside it at '
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '
              'sending one back adds nothing. The names the outline reads are in <a href="data/outline-spec.json">outline-spec.json</a>.</li></ul></section>')

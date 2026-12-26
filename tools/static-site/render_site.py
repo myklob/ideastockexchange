@@ -37,6 +37,7 @@ import market as MARKET
 import exchanges as EXCH
 import wars as WARS, site_api as API
 import history as HISTORY
+import recount as RECOUNT
 import ads as ADS
 import builders as BUILDERS
 import goals as GOALS
@@ -132,6 +133,7 @@ class Corpus:
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
+        self.recounts = {}      # what a change in how Scores are counted did (content/recounts.csv); shown, never scored
         self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
         self.elsewhere = []     # the same claim on another argument site (content/elsewhere.csv, elsewhere.py); a link, never scored
@@ -5868,6 +5870,10 @@ def bet_month(c):
     today = PRED.today_of(c)
     return today.strftime('%B %Y'), MARKET.due_of(today).isoformat()
 
+def pool_line(p):
+    """The Score a pool asks about, and what it was before a change in how Scores are counted moved it (recount.py)."""
+    return sf(p['line_now']) + (f' ({sf(p["line"])} before a rule change)' if p['left_out'] else '')
+
 def score_bets(c, pid):
     """The line a belief or claim page carries for bets on its Score (market.py): the pool of the month the page was
     built in, with its line once somebody has opened it, then any earlier pool that has yet to settle. A pool nobody
@@ -5875,14 +5881,14 @@ def score_bets(c, pid):
     book = book_of(c); key = c.key[pid]; month, due = bet_month(c)
     now, links = book.line(key, due), score_bet_links(c, pid, here=True)
     if now:
-        out = (f'Bets placed in {month}: will this Score be higher than {sf(now["line"])} on {due}? In the pool: {pool_money(now)}. '
+        out = (f'Bets placed in {month}: will this Score be higher than {pool_line(now)} on {due}? In the pool: {pool_money(now)}. '
                f'Bet that it will be: {links}.')
     else:
         out = (f'Bet that it will be {links} on the last day of the month after your bet than on the day the first bet of your month is '
                f'recorded. A bet placed in {month} settles on {due}.')
     for p in book.lines_on(key):
         if p['settled'] is None and p['due'] != due:
-            out += f' Closed to new bets: higher than {sf(p["line"])} on {p["due"]}, with {pool_money(p)}.'
+            out += f' Closed to new bets: higher than {pool_line(p)} on {p["due"]}, with {pool_money(p)}.'
     return out + ' <a href="../method.html#score-bets">The rules</a>.'
 
 def posted_since(c, key, opened_at, opened):
@@ -6002,7 +6008,7 @@ def wars_of(c):
     shows them. Made once. A war over a page this build does not write (a draft, in the build that leaves drafts out)
     is left out with it."""
     if getattr(c, '_wars', None) is None:
-        marks, today = getattr(c, 'marks', {}), PRED.today_of(c)
+        marks, recounts, today = getattr(c, 'marks', {}), getattr(c, 'recounts', {}), PRED.today_of(c)
         def pid_of(key):
             pid = c.tabs.get(key)
             return pid if pid is not None and pid in c.specs and c.kind(pid) in ('belief', 'claim') else None
@@ -6010,7 +6016,8 @@ def wars_of(c):
             pid = pid_of(key)
             return score_value(c, pid) if pid is not None else None
         live = [r for r in getattr(c, 'wars', []) if pid_of(r['page']) is not None]
-        c._wars = WARS.ranked([WARS.reading(r, today, score_of, lambda k, d: marks.get((k, d))) for r in live])
+        c._wars = WARS.ranked([WARS.reading(r, today, score_of, lambda k, d: marks.get((k, d)), lambda war: recounts.get((RECOUNT.WAR, war, ''), ()))
+                               for r in live])
     return c._wars
 
 def war_num(v):
@@ -6021,6 +6028,11 @@ def strength_words(w):
     """Both sides' Player strength, in words."""
     s = w['strength']
     return f'{s["for"]:,} for and {s["against"]:,} against' if s else ''
+
+def rule_change(w):
+    """How far changes in how Scores are counted have moved the Score of a war's page while it ran, which its Change leaves out;
+    blank for a war that has met none."""
+    return f'{sf(w["left_out"])}, left out of Change' if w['recounts'] else ''
 
 def war_dates(w):
     """The day a war started and, when it has a last day, the day it ends or ended."""
@@ -6125,6 +6137,7 @@ def render_war(c, w, title):
     o.append(f'<p class="meta">War {esc(w["war"])} · {war_dates(w)}</p>')
     read = [('Score at the start', war_num(w['start'])),
             ('Score at the end' if ended else 'Score', war_num(w['score'])),
+            ('Rule change', rule_change(w)),
             ('Change', war_num(w['change'])),
             ('Player strength', strength_words(w))]
     o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
@@ -6169,7 +6182,8 @@ def render_wars(c, title):
              f'<th>{"Score at the end" if ended else "Score"}</th><th>Change</th><th>Player strength</th></tr></thead><tbody>']
         for i, w in enumerate(rows, first):
             pid = c.tabs[w['page']]
-            under = f'<div class="src"><a href="w/{esc(w["war"])}.html">War {esc(w["war"])}</a> · {war_dates(w)}</div>'
+            under = (f'<div class="src"><a href="w/{esc(w["war"])}.html">War {esc(w["war"])}</a> · {war_dates(w)}'
+                     + (f' · Rule change {rule_change(w)}' if w['recounts'] else '') + '</div>')
             h.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>{under}</td>'
                      f'<td>{war_num(w["start"])}</td><td>{war_num(w["score"])}</td><td>{war_num(w["change"])}</td>'
                      f'<td class="sc">{strength_words(w)}</td></tr>')
@@ -6199,14 +6213,21 @@ def render_wars(c, title):
         out[here] = ''.join(o)
     return out
 
+def steady_score(c, b):
+    """The Score a belief's record ends at, less what every change in how Scores are counted has done to it since the record
+    began (recount.py), so it moves only when something is filed. None until the belief is recorded, and once it is gone."""
+    lines = c.history.get(c.key[b]) or []
+    if not lines or lines[-1].score is None: return None
+    return MARKET.shown(lines[-1].score - RECOUNT.left_out(c.recounts.get((RECOUNT.BELIEF, c.key[b], ''), ())))
+
 def api_files(c):
     """Every file under api/v1/ (site_api.py), as {path under the site: data}: every belief with its Score, in the
     order the list of beliefs shows them, and every war of ideas."""
     beliefs = [dict(key=c.key[b], statement=c.standalone(b), score=MARKET.shown(score_value(c, b)), truth=round(c.truth(b), 4),
                     topic=(c.topics.get(c.topic_of(b)) or {}).get('name') or None, complete=bool(c.complete(b)),
-                    history=[(l.day, l.score) for l in c.history.get(c.key[b], [])])
+                    history=[(l.day, l.score) for l in c.history.get(c.key[b], [])], steady=steady_score(c, b))
                for b in best_beliefs(c)]
-    wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC) for w in wars_of(c)]
+    wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC, RECOUNT.as_json) for w in wars_of(c)]
     added = {w['war']: [dict(key=c.key.get(x['d'].get('id')), statement=c.rowtext(x['d']), kind=x['kind'], side=x['side'], listed_on=c.key[x['on']],
                              total_score=None if x['total'] is None else MARKET.shown(x['total']),
                              added_by=x['d'].get('added_by') or None, added=x['d'].get('added') or None) for x in added_since(c, w)]
@@ -6236,15 +6257,17 @@ def render_api(c, title):
                f'<code>{API.DIR}</code> carries ' + ' and '.join(f'<code>{a}</code>' for a, _ in API.EVERY_FILE)
                + ', the revision and the day its numbers are as of.</p></section>')
     o.append('<section id="strength"><h2><span>Player strength</span></h2>'
-             f'<p class="form"><span class="lab">For it</span> {WARS.BASE:,} + {WARS.PER_POINT} &times; (Score &minus; Score at the start), never below {WARS.FLOOR}</p>'
-             f'<p class="form"><span class="lab">Against it</span> {WARS.BASE:,} &minus; {WARS.PER_POINT} &times; (Score &minus; Score at the start), never below {WARS.FLOOR}</p>'
+             '<p class="form"><span class="lab">Change</span> Score &minus; Score at the start &minus; Rule change</p>'
+             f'<p class="form"><span class="lab">For it</span> {WARS.BASE:,} + {WARS.PER_POINT} &times; Change, never below {WARS.FLOOR}</p>'
+             f'<p class="form"><span class="lab">Against it</span> {WARS.BASE:,} &minus; {WARS.PER_POINT} &times; Change, never below {WARS.FLOOR}</p>'
              '<p class="blurb">Both Scores are taken at the two decimals a page shows, so a strength is a whole number and moves one point for '
-             'every hundredth of a point the Score moves. <a href="method.html#wars">The rules</a>.</p></section>')
+             'every hundredth of a point the Score moves. Rule change is what a change in how Scores are counted did to the Score, and is 0 until one is met '
+             '(<a href="method.html#recounts">how that is found</a>). <a href="method.html#wars">The rules</a>.</p></section>')
     o.append('<section id="start"><h2><span>Starting a war</span></h2><p class="blurb">Every belief and claim page has a link among its numbers that '
              'starts a war of ideas over it. ' + GITHUB_FORM % 'It' + ' The Score the page has that day is written down as the starting '
              f'line, the war gets a number, and its file is at <code>{esc(at)}wars/{{war}}.json</code> from the next build of the site, usually '
-             'within the hour. A war may be given a last day. A program that keeps its own starting line needs no war: it reads a '
-             'belief&rsquo;s Score, keeps it, and applies the rule above.</p></section>')
+             'within the hour. A war may be given a last day. A program that keeps its own starting line needs no war: it keeps a '
+             'belief&rsquo;s <code>steady_score</code> and applies the rule above, as <a href="#character">a character</a> does.</p></section>')
     o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS + API.ITS_OWN_FILE)
              + f'<p class="blurb"><code>{esc(at)}wars.json</code> holds every war in this shape under <code>wars</code>, running wars first. '
                'It and a war&rsquo;s own file also carry <code>strength_rule</code>, the rule as <code>index.json</code> gives it.</p></section>')
@@ -6253,9 +6276,9 @@ def render_api(c, title):
     o.append('<section id="history"><h2><span>Score History</span></h2>' + table(API.HISTORY_FIELDS)
              + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}history.json</code>. The file also carries '
              + ' and '.join(f'<code>{a}</code>' for a, _ in API.WITH_THE_HISTORY) + ', the first and the last day recorded. Every day is counted by the rule the Score '
-               'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so a game that keeps the day a character was made, and reads that '
-               'day&rsquo;s Score here, always compares two Scores counted by one rule. When the rule changes both are worked out again, and how far apart they '
-               'are can change with it. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
+               'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so two days read from here are always counted by one rule. When the '
+               'rule changes both are worked out again, and how far apart they are can change with it, so a game keeps <code>steady_score</code>, as '
+               'in <a href="#character">the sample below</a>. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
     o.append('<section id="index"><h2><span>Where everything is</span></h2>' + table(API.INDEX_FIELDS) + '</section>')
     js = (f"const war = await (await fetch('{at}wars/WAR.json')).json();\n"
           "const mine = war.player_strength ? war.player_strength.for : null;   // or .against\n"
@@ -6269,28 +6292,29 @@ def render_api(c, title):
              + '<h3 class="sub">In Python</h3>' + code(py)
              + '<p class="blurb">Put the war&rsquo;s number where WAR is. A war&rsquo;s number is on its page and in the reply to the form '
                'that started it.</p></section>')
-    # a character needs no war: the game keeps each ability's belief, side and starting Score, and the rule is the same one.
+    # a character needs no war: the game keeps each ability's belief, side and starting number, and the rule is the same one. The
+    # number is the one that a change in how Scores are counted does not move, so no such change makes every character jump.
     # test_wars.py runs the Python against the files of a build, so the sample cannot drift from the rule or the fields.
-    cjs = ("// kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+    cjs = ("// kept by the game from the day the character was made: each ability's belief, side, and the belief's steady_score that day\n"
            "const abilities = {strength: ['KEY1', 'for', 0.00], speed: ['KEY2', 'against', 0.00], recovery: ['KEY3', 'for', 0.00]};\n"
            f"const read = async f => (await fetch('{at}' + f)).json();\n"
            "const rule = (await read('index.json')).strength_rule;\n"
-           "const scores = Object.fromEntries((await read('beliefs.json')).beliefs.map(b => [b.key, b.score]));\n"
+           "const scores = Object.fromEntries((await read('history.json')).beliefs.map(b => [b.key, b.steady_score]));\n"
            "const character = {};\n"
            "for (const [name, [key, side, start]] of Object.entries(abilities)) {\n"
-           "  if (!(key in scores)) { character[name] = null; continue; }   // the belief is gone\n"
+           "  if (scores[key] == null) { character[name] = null; continue; }   // the belief is gone\n"
            "  const gained = Math.round(rule.per_point * (scores[key] - start));\n"
            "  character[name] = Math.max(rule.floor, rule.base + (side === 'for' ? gained : -gained));\n"
            "}")
     cpy = ("import json, urllib.request\n"
-           "# kept by the game from the day the character was made: each ability's belief, side, and the Score it had that day\n"
+           "# kept by the game from the day the character was made: each ability's belief, side, and the belief's steady_score that day\n"
            "abilities = {'strength': ('KEY1', 'for', 0.00), 'speed': ('KEY2', 'against', 0.00), 'recovery': ('KEY3', 'for', 0.00)}\n"
            f"read = lambda f: json.load(urllib.request.urlopen('{at}' + f))\n"
            "rule = read('index.json')['strength_rule']\n"
-           "scores = {b['key']: b['score'] for b in read('beliefs.json')['beliefs']}\n"
+           "scores = {b['key']: b['steady_score'] for b in read('history.json')['beliefs']}\n"
            "character = {}\n"
            "for name, (key, side, start) in abilities.items():\n"
-           "    if key not in scores: character[name] = None; continue   # the belief is gone\n"
+           "    if scores.get(key) is None: character[name] = None; continue   # the belief is gone\n"
            "    gained = round(rule['per_point'] * (scores[key] - start))\n"
            "    character[name] = max(rule['floor'], rule['base'] + (gained if side == 'for' else -gained))")
     o.append('<section id="character"><h2><span>A character with several abilities</span></h2>'
@@ -6298,8 +6322,8 @@ def render_api(c, title):
              + '<h3 class="sub">In Python</h3>' + code(cpy)
              + f'<p class="blurb">Give each ability a belief of its own and a side. Every ability starts at {WARS.BASE:,} on the day the character '
                'is made and moves by the rule for <a href="#strength">Player strength</a>, so a character grows stronger, faster or quicker to '
-               'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its Score that day where KEY1 and 0.00 '
-               'are. The game keeps that list, and nothing about a character is stored here.</p></section>')
+               'recover as the beliefs behind it are argued up or down. Put each belief&rsquo;s key and its <code>steady_score</code> that day '
+               'where KEY1 and 0.00 are. The game keeps that list, and nothing about a character is stored here.</p></section>')
     o.append(about_foot([
         ('How often to read', 'The files change when the site is rebuilt, which happens when something is added to it and at most a few '
                               'times an hour. Reading once a day is enough for a game, and once an hour is the most that is useful.'),
@@ -6322,9 +6346,10 @@ def book_of(c):
         settled = {}
         for r in PRED.tracker(c)['resolved']:
             if r['outcome'] in ('came true', 'did not'): settled[c.key[r['page']]] = 'agree' if r['outcome'] == 'came true' else 'disagree'
-        marks = getattr(c, 'marks', {})
+        marks, recounts = getattr(c, 'marks', {}), getattr(c, 'recounts', {})
         c._book = MARKET.Book(getattr(c, 'stakes', []), truth_of, settled.get, lambda key, due: marks.get((key, due)),
-                              lambda key, opened_at, opened: posted_since(c, key, opened_at, opened))
+                              lambda key, opened_at, opened: posted_since(c, key, opened_at, opened),
+                              lambda key, due: RECOUNT.left_out(recounts.get((RECOUNT.POOL, key, due), ())))
     return c._book
 
 def accounts_table(c, book):
@@ -6428,12 +6453,13 @@ def render_bets(c, title):
         for p in rows:
             pid = c.tabs.get(p['key'])
             name = f'<a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>' if pid is not None else esc(p['key'])
+            ruled = f'A rule change moved the question to {sf(p["line_now"])}. ' if p['left_out'] else ''
             if settled:
                 at = '' if p['mark'] == MARKET.GONE else sf(p['mark'])
                 if p['settled'] == 'returned':
                     last = 'returned'
                     under = ('The page was gone on the day' if p['mark'] == MARKET.GONE else
-                             'The Score was where it opened' if MARKET.shown(p['mark']) == MARKET.shown(p['line']) else
+                             ('The Score was exactly that' if ruled else 'The Score was where it opened') if MARKET.shown(p['mark']) == p['line_now'] else
                              'Nobody who could be paid backed the side that was right') + ', so every stake was returned.'
                 else:
                     last = 'higher' if p['settled'] == 'agree' else 'lower'
@@ -6447,7 +6473,7 @@ def render_bets(c, title):
                 under = (f'A bet placed in {month} joins this pool: {score_bet_links(c, pid)}' if p['due'] == this_month and pid is not None else
                          'Closed to new bets.' if p['due'] >= today.isoformat() else
                          'Its day has passed. The pool is paid when the Score for that day is written down, by a job that runs daily.')
-            h.append(f'<tr><td class="t">{name}<div class="src">{under}</div></td><td>{p["due"]}</td><td>{sf(p["line"])}</td><td>{at}</td>'
+            h.append(f'<tr><td class="t">{name}<div class="src">{ruled}{under}</div></td><td>{p["due"]}</td><td>{sf(p["line"])}</td><td>{at}</td>'
                      f'<td>{play(p["agree"])}</td><td>{play(p["disagree"])}</td><td class="sc">{last}</td></tr>')
         return ''.join(h) + '</tbody></table>'
     def table(rows, settled=False):
@@ -9610,6 +9636,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
     c.marks = MARKET.read_marks(content)
+    # what a change in how Scores are counted did to a belief, a war or a pool, which a war, a pool and a game leave out (recount.py)
+    c.recounts = RECOUNT.read(content)
     # how each belief and claim page's Score has moved: shown on the page and in the files a game reads, and read by no score (history.py)
     c.history, c.history_days = HISTORY.read(content), HISTORY.read_days(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
@@ -9699,6 +9727,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
+    # what each change in how Scores are counted did, or a table with nothing in it yet, because the method page links it
+    RECOUNT.write(os.path.join(outdir, 'data'), c.recounts)
     # the record of past Scores, or a table with nothing in it yet, because the guide links it
     HISTORY.write(os.path.join(outdir, 'data'), [], [])
     for f in (HISTORY.FILE, HISTORY.DAYS):

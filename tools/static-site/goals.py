@@ -86,7 +86,7 @@ GOALS = [
          built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
                'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
                'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
-               'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
+               'own. A change in how Scores are counted is left out of both, so a player gains and loses only by what is filed. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
          where=[('api.html', 'API'), ('api.html#character', 'A character with several abilities'), ('reading.html#war-page', 'A page for a war of ideas'),
@@ -102,7 +102,7 @@ GOALS = [
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+               'month after, a change in how Scores are counted decides none of them, and the page shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
          where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
@@ -202,7 +202,6 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
-    ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),

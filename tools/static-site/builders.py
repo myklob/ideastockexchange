@@ -247,6 +247,7 @@ FILES = [
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
     ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
     ('data/history.csv', 'The same for every belief and claim page, with what moved the Score each day.'),
+    ('data/recounts.csv', 'What each change in how Scores are counted did to a belief, a war of ideas or an open bet: its Score on the same tables before the change and after it.'),
 ]
 
 BUILT, PART, NOT = 'Yes', 'In part', 'No'

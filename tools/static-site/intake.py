@@ -801,9 +801,7 @@ class Git:
         it lands or the tries run out. If a rebase itself cannot finish, the vote is applied again on top of
         what is there, because latest wins makes that the same answer. A push made with the workflow's own
         token starts no push-triggered run, so the publish workflow is started by hand once the vote is in."""
-        if self.start is None:
-            code, out = self('git', 'rev-parse', 'HEAD', ok=False)
-            self.start = out.strip() if code == 0 and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', out.strip()) else ''
+        if self.start is None: self.start = self.version()
         self.commit(paths, message)
         for n in range(tries):
             code, _ = self('git', 'push', 'origin', f'HEAD:{self.base}', ok=n == tries - 1)
@@ -818,6 +816,11 @@ class Git:
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '
                   f'shows it after the next push. The intake workflow needs "actions: write" for this.\n{out.strip()}')
+
+    def version(self):
+        """The version of the tables this run read, by its name in the repository, or '' where there is none to name."""
+        code, out = self('git', 'rev-parse', 'HEAD', ok=False)
+        return out.strip() if code == 0 and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', out.strip()) else ''
 
     def with_body(self, args, body, ok=True):
         """A gh call that takes a body: as an argument when it is short enough to be one, and from a file when not."""
@@ -1087,7 +1090,7 @@ def process_stake(sub, tables, git, matcher, content):
     the Score a pool on a Score opens at is written the same way; nothing a scorer reads is touched. A stake that cannot
     be taken (no such page, a bet on something that is not a prediction, more than the account has left) is
     answered in a comment and the issue closed, because it is the sender's to correct and not a fault to fail on."""
-    import market as MK, predictions as PR, render_site as RS
+    import market as MK, predictions as PR, recount as RC, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, kind = f['page'], f['kind'].strip().lower()
     side = STAKE_SIDE.get(f['side'].strip().lower())
@@ -1143,17 +1146,21 @@ def process_stake(sub, tables, git, matcher, content):
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
     marks = MK.read_marks(content)
     posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
-    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of)
+    recounts = RC.read(content)
+    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of,
+                   lambda k, d: RC.left_out(recounts.get((RC.POOL, k, d), ())))
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     words = 'for' if side == 'agree' else 'against'
-    due = line = opened_at = None
+    due = line = opened_at = version = asks = None
     if kind == MK.ON_SCORE:
         # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
         # question is the Score on the day its first bet was recorded, which later bets copy
         due = MK.due_of(sub['date']).isoformat()
         pool = book.line(key, due)
-        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'])
+        line, opened_at, opened, version = ((pool['line'], pool['opened_at'], pool['opened'], pool['commit']) if pool else
+                                            (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'], git.version()))
+        asks = pool['line_now'] if pool else line        # a change in how Scores are counted moves a pool's line with it
         if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
@@ -1172,7 +1179,7 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at))
+        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at, version))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1183,10 +1190,10 @@ def process_stake(sub, tables, git, matcher, content):
                        f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
     elif kind == MK.ON_SCORE:
         way = 'higher' if side == 'agree' else 'lower'
-        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {line:+.2f} on {due}', apply)
-        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {line:+.2f} on {due}. The Score is '
+        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. The Score is '
                        f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
-                       f'in proportion to what each person put in. If the Score reads {line:+.2f} that day, every stake is returned. If this account adds anything '
+                       f'in proportion to what each person put in. If the Score reads {asks:+.2f} that day, every stake is returned. If this account adds anything '
                        f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
                        f'{left:,.2f} play dollars left. It is play money and no score reads it.')
     elif kind == 'invest':
@@ -1372,11 +1379,11 @@ def process_war(sub, tables, git, matcher, content):
     if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
         return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
                       'too many', again=False)
-    start, entries = MK.shown(RS.score_value(c, pid)), len(c.rows[1])
+    start, entries, version = MK.shown(RS.score_value(c, pid)), len(c.rows[1]), git.version()
     path = WARS.path(content)
 
     def apply():
-        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n))
+        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n, version))
     apply()
     git.identity()
     git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {RS.sf(start)}', apply)
