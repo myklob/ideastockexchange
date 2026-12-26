@@ -7,7 +7,7 @@ blind scientific studies."
 
 So a belief has reached consensus when it passes every one of five tests, one for each part of the first sentence:
 
-    settled     the Score has stayed within SWING of everything filed for DAYS days (score_history.py keeps the past)
+    settled     the Score has stayed within SWING of everything filed for DAYS days (history.py keeps the past)
     people      at least PEOPLE accounts have filed a reason, finding or prediction on the page or beneath it
     diversity   no one account filed more than SHARE of those entries
     sources     at least SOURCES of the findings beneath it carry the day their source was checked
@@ -50,10 +50,10 @@ TESTS = {
 
 def steady_since(line, now, today, band):
     """The first day of the longest run, ending today, over which the Score moved by no more than `band`. line is the
-    belief's lines in the record, [(day, Score or 'gone')], and now the Score its page has."""
+    belief's lines in the record, [(day, Score, or None when the page was gone)] as history.levels gives them, and now the Score its page has."""
     since, lo, hi = str(today), now, now
     for day, v in reversed([dv for dv in line or () if dv[0] <= str(today)]):
-        if isinstance(v, str): break
+        if v is None: break
         lo, hi = min(lo, v), max(hi, v)
         if hi - lo > band + 1e-9: break
         since = day

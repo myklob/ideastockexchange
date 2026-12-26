@@ -1,9 +1,9 @@
-"""Tests for consensus (consensus.py) and the record of past Scores it reads (score_history.py)."""
+"""Tests for consensus (consensus.py)."""
 import ast, datetime, glob, json, os, re, shutil, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import consensus as CN
-import score_history as SH
+import history as HISTORY
 
 TODAY = '2026-12-26'
 READ = ({'example.org/a'}, 'rct', 1, 'double', True)
@@ -43,7 +43,7 @@ class TheFiveTests(unittest.TestCase):
         self.assertEqual(CN.steady_since(line, 4.0, TODAY, 1.0), '2026-10-01')
         self.assertEqual(CN.steady_since(line, 4.0, TODAY, 0.5), '2026-11-01')
         self.assertEqual(CN.steady_since(line, 9.0, TODAY, 1.0), TODAY)
-        self.assertEqual(CN.steady_since([('2026-09-01', 4.0), ('2026-10-01', 'gone'), ('2026-11-01', 4.0)], 4.0, TODAY, 1.0), '2026-11-01')
+        self.assertEqual(CN.steady_since([('2026-09-01', 4.0), ('2026-10-01', None), ('2026-11-01', 4.0)], 4.0, TODAY, 1.0), '2026-11-01')
 
     def test_a_slow_drift_is_not_steady(self):
         """The band is over the whole run, not from one day to the next."""
@@ -75,77 +75,6 @@ class TheFiveTests(unittest.TestCase):
         self.assertFalse(CN.dated(None))
 
 
-class TheRecord(unittest.TestCase):
-    def test_a_line_is_added_only_when_the_score_moves(self):
-        rec = {}
-        self.assertEqual(SH.add(rec, '2026-01-01', {'a': 1.0, 'b': 2.0}), ['a', 'b'])
-        self.assertEqual(SH.add(rec, '2026-01-02', {'a': 1.0, 'b': 2.5}), ['b'])
-        self.assertEqual(SH.add(rec, '2026-01-03', {'b': 2.5}), ['a'])
-        self.assertEqual(rec, {'a': [('2026-01-01', 1.0), ('2026-01-03', SH.GONE)], 'b': [('2026-01-01', 2.0), ('2026-01-02', 2.5)]})
-        self.assertEqual(SH.add(rec, '2026-01-04', {'b': 2.5}), [], 'a page that is gone is closed once')
-
-    def test_a_second_count_on_one_day_replaces_the_first(self):
-        rec = {'a': [('2026-01-01', 1.0), ('2026-01-02', 3.0)]}
-        SH.add(rec, '2026-01-02', {'a': 1.0})
-        self.assertEqual(rec, {'a': [('2026-01-01', 1.0)]})
-        with self.assertRaises(ValueError): SH.add(rec, '2025-12-31', {'a': 2.0})
-
-    def test_it_reads_back_what_it_wrote(self):
-        with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(SH.read(d), {})
-            rec = {'a': [('2026-01-01', -1.25), ('2026-01-03', SH.GONE)]}
-            SH.write(d, rec)
-            self.assertEqual(SH.read(d), rec)
-
-    def test_a_line_nobody_can_read_stops_the_daily_job_and_not_a_build(self):
-        with tempfile.TemporaryDirectory() as d:
-            with open(SH.path(d), 'w', encoding='utf-8') as fh: fh.write('day,page,score\n9/20/2026,a,1\n2026-01-01,a,\n2026-01-01\n2026-01-01,a,nan\n2026-01-02,a,1.50\n')
-            self.assertEqual(SH.read(d), {'a': [('2026-01-02', 1.5)]})
-            with self.assertRaises(ValueError): SH.read(d, strict=True)
-
-    def test_a_shallow_copy_cannot_overwrite_the_record(self):
-        import subprocess
-        with tempfile.TemporaryDirectory() as d:
-            git = lambda at, *a: subprocess.run(['git', '-C', at, '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True)
-            full, part = os.path.join(d, 'full'), os.path.join(d, 'part'); os.makedirs(os.path.join(full, 'c'))
-            git(d, 'init', '-q', full)
-            for n in '12':
-                with open(os.path.join(full, 'c', 'f'), 'w') as fh: fh.write(n)
-                git(full, 'add', '.'); git(full, 'commit', '-qm', n)
-            git(d, 'clone', '-q', '--depth', '1', 'file://' + full, part)
-            SH.write(part, {'a': [('2026-01-01', 1.0)]})
-            with self.assertRaises(SystemExit): SH.recount(part, part, 'c', lambda _: {'a': 2.0}, lambda _: None)
-            self.assertEqual(SH.read(part), {'a': [('2026-01-01', 1.0)]})
-            SH.recount(full, full, 'c', lambda _: {'a': 2.0}, lambda _: None)
-            self.assertEqual([v for _, v in SH.read(full)['a']], [2.0])
-
-    def test_the_line_drawn_ends_at_the_score_the_page_shows(self):
-        line = [('2026-01-01', 1.0), ('2026-12-01', 2.0)]
-        self.assertEqual(SH.window(line, 2.5, TODAY, 90), [('2026-09-27', 1.0), ('2026-12-01', 2.0), (TODAY, 2.5)])
-        self.assertEqual(SH.window(line, 2.0, TODAY, 90), [('2026-09-27', 1.0), ('2026-12-01', 2.0)])
-        self.assertEqual(SH.window([], 2.0, TODAY, 90), [(TODAY, 2.0)])
-
-    def test_the_daily_job_writes_and_pushes_only_when_something_moved(self):
-        import intake as IN
-        calls = []
-        def run(args, **kw):
-            calls.append(list(args)); return IN.dry_runner(args, **kw)
-        with tempfile.TemporaryDirectory() as d:
-            day = datetime.date(2026, 12, 26)
-            self.assertEqual(SH.record_today(d, day, run, d, lambda _: {'a': 1.0}), ['a'])
-            self.assertTrue(any('push' in a for a in calls), calls)
-            calls.clear()
-            self.assertEqual(SH.record_today(d, day + datetime.timedelta(days=1), run, d, lambda _: {'a': 1.0}), [])
-            self.assertEqual(calls, [])
-
-    def test_the_live_record_holds_a_line_for_each_belief_and_only_moves(self):
-        rec = SH.read(os.path.join(HERE, 'content'))
-        self.assertGreater(len(rec), 300)
-        for page, line in rec.items():
-            self.assertEqual([d for d, _ in line], sorted({d for d, _ in line}), page)
-            self.assertTrue(all(a[1] != b[1] for a, b in zip(line, line[1:])), page)
-
-
 class TheFirewall(unittest.TestCase):
     def test_no_scorer_reads_either(self):
         for name in ('score_reference', 'evidence', 'confidence', 'tally', 'sensitivity', 'reasonrank', 'similarity', 'integrity', 'conformance',
@@ -153,8 +82,7 @@ class TheFirewall(unittest.TestCase):
             with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
             got = {a.name.split('.')[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Import) for a in n.names}
             got |= {(n.module or '').split('.')[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.ImportFrom)}
-            self.assertFalse(got & {'consensus', 'score_history'}, name)
-            self.assertNotIn('scores.csv', src, name)
+            self.assertNotIn('consensus', got, name)
 
     def test_the_measure_takes_no_vote(self):
         import inspect
@@ -178,7 +106,8 @@ class ThePages(unittest.TestCase):
         for e in edges:
             if e.get('claim') == 'f': e['extra'] = 'url: https://example.org/s | checked: 2026-12-01 | added_by: reader-two | blind: single'
         IT.write_csv(pages, edges, cls.src, topics=[])
-        SH.write(cls.src, {'b': [('2026-01-05', 1.0), ('2026-02-01', -2.0)]})
+        HISTORY.write(cls.src, [('2026-01-05', 'b', 1.0, []), ('2026-02-01', 'b', -2.0, [HISTORY.Part(-3.0, 'others', others=2)])],
+                      [('2026-01-05', 'x', 1), ('2026-02-01', 'y', 3)])
         cls.site = os.path.join(cls.out, 's')
         cls.c, cls.broken = RS.build(cls.src, cls.site)
         with open(os.path.join(cls.site, 'p', 'b.html'), encoding='utf-8') as fh: cls.page = fh.read()
@@ -188,14 +117,14 @@ class ThePages(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.src); shutil.rmtree(cls.out)
 
-    def test_a_belief_page_shows_the_five_tests_and_the_score_over_time(self):
+    def test_a_belief_page_shows_the_five_tests_and_opens_the_score_history(self):
         self.assertFalse(self.broken)
         part = self.page.split('id="consensus"')[1].split('</section>')[0]
         for name, _ in CN.TESTS.values(): self.assertIn(name, part)
         self.assertIn('Not reached', part)
         self.assertIn('Independent studies cited: 1 (1 blind)', part)
-        self.assertIn('<svg', part)
-        self.assertIn('2026-02-01: ', part)
+        self.assertIn('<a href="#history">', part)
+        self.assertIn('id="history"', self.page)
         self.assertNotIn('id="consensus"', self.claim, 'a claim page has no such section')
 
     def test_the_page_and_its_data_file_agree(self):
@@ -212,9 +141,6 @@ class ThePages(unittest.TestCase):
 
     def test_the_finding_says_whether_its_study_was_blind(self):
         self.assertIn('single blind', self.claim)
-
-    def test_the_record_is_published(self):
-        self.assertTrue(os.path.exists(os.path.join(self.site, 'data', 'scores.csv')))
 
 
 if __name__ == '__main__': unittest.main()

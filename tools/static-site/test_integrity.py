@@ -295,6 +295,95 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         self.assertEqual(loops, [], f'circular arguments in the published content: {loops[:3]}')
 
 
+class TestTheEntriesKeepTheirPlaces(unittest.TestCase):
+    """An entry's place in the edges table says when it arrived. A bet on a Score and a war of ideas both count by it, and
+    three merges in December 2026 put a branch's entries above ones the main branch already held."""
+
+    @staticmethod
+    def table(*names): return [{'page': 'b', 'section': 'argument', 'side': 'agree', 'claim': n} for n in names]
+
+    def moved(self, was, now):
+        import integrity
+        return integrity.displaced(was, now)
+
+    def test_entries_added_at_the_end_move_nothing(self):
+        self.assertEqual(self.moved(self.table('a', 'b'), self.table('a', 'b', 'c', 'd')), [])
+
+    def test_a_branch_put_before_what_was_there_moves_everything_after_it(self):
+        self.assertEqual(self.moved(self.table('a', 'b', 'c'), self.table('a', 'new', 'b', 'c')), [(2, 3), (3, 4)])
+        self.assertEqual(self.moved(self.table('a', 'b'), self.table('b', 'a')), [(1, 2), (2, 1)])
+
+    def test_an_entry_taken_out_moves_the_ones_after_it(self):
+        self.assertEqual(self.moved(self.table('a', 'b', 'c'), self.table('a', 'c')), [(3, 2)])
+
+    def test_an_entry_edited_where_it_stands_has_not_moved(self):
+        was = self.table('a', 'b', 'c'); now = self.table('a', 'z', 'c'); now[0]['text'] = 'New words'; now[2]['extra'] = 'added: 2026-12-26'
+        self.assertEqual(self.moved(was, now), [])
+        said = [{'page': 'b', 'section': 'argument', 'side': 'agree', 'claim': '', 'text': 'Trees are nice.'}]
+        self.assertEqual(self.moved(said, self.table('a')), [], 'an entry given a page of its own has not moved')
+
+    def test_the_same_words_standing_twice_are_told_apart_by_their_places(self):
+        self.assertEqual(self.moved(self.table('a', 'a', 'b'), self.table('a', 'a', 'b', 'a')), [])
+        self.assertEqual(self.moved(self.table('a', 'a', 'b'), self.table('a', 'b', 'a')), [(2, 3), (3, 2)])
+        other_side = [dict(self.table('a')[0], side='disagree')]
+        self.assertEqual(self.moved(self.table('a') + other_side, other_side + self.table('a')), [(1, 2), (2, 1)])
+
+    def test_an_entry_that_is_gone_is_found_wherever_it_stood(self):
+        import integrity
+        gone = lambda was, now: integrity.replaced(was, now)
+        self.assertEqual(gone(self.table('a', 'b', 'c'), self.table('a')), [2, 3], 'entries cut off the end leave the others where they were')
+        other = dict(self.table('z')[0], page='another')
+        self.assertEqual(gone(self.table('a', 'b', 'c'), self.table('a') + [other] + self.table('c', 'd')), [2])
+        self.assertEqual(gone(self.table('a', 'b'), self.table('a', 'z', 'c')), [], 'an entry reworded where it stands is still there')
+        self.assertEqual(gone(self.table('a', 'b'), self.table('a') + [dict(self.table('b')[0], page='another', side='disagree')]), [],
+                         'an entry put under another page with its words kept is still there')
+
+    def test_an_entry_refiled_and_changed_in_one_go_is_still_there(self):
+        """A reader of the site's own reasons moved an entry to the claim it answers and gave it a page, or a better sentence, in
+        one change, and the check called both lost."""
+        import integrity
+        said = {'page': 'b', 'section': 'argument', 'side': 'agree', 'text': 'A dog left alone all day will bark at every passing van.'}
+        gone = lambda now, **k: integrity.replaced([said], [dict(said, page='another', **now)], {'dog-bark': said['text'], 'cat-sleep': 'Cats sleep on warm roofs in summer.'}, **k)
+        self.assertEqual(gone(dict(text='', claim='dog-bark')), [], 'an entry given a page of its own says what it said')
+        self.assertEqual(gone(dict(text='Every passing van sets off a dog that was left alone.')), [], 'more than half its words are there')
+        self.assertEqual(gone(dict(text='', claim='cat-sleep')), [1])
+        self.assertEqual(gone(dict(text='A dog is a good friend to a child who has none.')), [1], 'two entries about dogs are two entries')
+        self.assertEqual(gone(dict(text='')), [1], 'an entry with no words is nobody\'s')
+
+    def test_an_entry_folded_into_the_page_that_says_the_same_is_not_lost(self):
+        import integrity
+        was, now = self.table('a', 'b', 'c'), self.table('a') + [dict(self.table('z')[0], page='another')] + self.table('c')
+        self.assertEqual(integrity.replaced(was, now), [2])
+        self.assertEqual(integrity.replaced(was, now, {}, {'b': 'a'}), [])
+        self.assertEqual(integrity.replaced(was, now[:1], {}, {'b': 'a'}), [3], 'only the folded one is let off')
+
+    def test_the_check_on_a_pull_request_says_what_it_found(self):
+        """The command .github/workflows/check.yml runs, on two versions of a small table. It once said that every entry was where
+        it had been over a table fifty entries shorter."""
+        import csv, subprocess, tempfile
+        def run(was, now, folded=()):
+            with tempfile.TemporaryDirectory(prefix='places-') as d:
+                if folded:
+                    with open(os.path.join(d, 'moved.csv'), 'w', encoding='utf-8') as fh: fh.write('key,to\n' + ''.join(f'{k},a\n' for k in folded))
+                for name, rows in (('before.csv', was), ('edges.csv', now)):
+                    with open(os.path.join(d, name), 'w', newline='', encoding='utf-8') as fh:
+                        w = csv.DictWriter(fh, ['page', 'section', 'side', 'claim', 'text', 'magnitude']); w.writeheader(); w.writerows(rows)
+                with open(os.path.join(d, 'pages.csv'), 'w', encoding='utf-8') as fh: fh.write('key,kind\nb,belief\nanother,belief\n')
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'integrity.py'), d, os.path.join(d, 'before.csv')], capture_output=True, text=True)
+                return r.returncode, r.stdout.strip().split('\n')[-1]
+        was, blank = [dict(x, magnitude='45.0') for x in self.table('a', 'c', 'd')], {}
+        self.assertEqual(run(was, was + self.table('e')), (0, 'every one of the 3 entries the edges table already held is where it was'))
+        self.assertEqual(run(was, self.table('a', 'z') + was[2:]), (0, 'every one of the 3 entries the edges table already held is where it was, and 2 of them read differently'))
+        self.assertEqual(run(was[:1] + [blank] + was[1:], was), (0, 'every one of the 3 entries the edges table already held is where it was'), 'an empty line takes up no place')
+        self.assertEqual(run(was, was[:1] + [blank] + was[1:])[0], 0)
+        code, said = run(was, was[:1]); self.assertEqual(code, 1); self.assertIn('entry 2 of those the edges table already held is gone, and 1 more.', said)
+        code, said = run(was, was[:2] + [dict(was[0], page='another', claim='z')]); self.assertEqual(code, 1); self.assertIn('entry 3 of those the edges table already held is gone.', said)
+        in_its_place = was[:1] + [dict(was[0], page='another', claim='z')] + was[2:]
+        self.assertEqual(run(was, in_its_place)[0], 1)
+        self.assertEqual(run(was, in_its_place, 'c'), (0, 'every one of the 2 entries the edges table already held is where it was; 1 more folded into the page that says the same'))
+        code, said = run(was, was[1:]); self.assertEqual(code, 1); self.assertIn('entry 2 is entry 1 here', said)
+
+
 class TestThePrePublishCheck(unittest.TestCase):
     """`python3 integrity.py content/` has to answer the same question the panel does, without the scorer."""
 

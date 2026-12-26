@@ -681,7 +681,11 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     (`When / Score / Change / What moved it`), latest first, written exclusively
     by score propagation. The visible answer to the clean-slate problem; nothing
     here is hand-entered, so history rows are never authored (Rule 6 by
-    construction). Also served by `GET /api/beliefs/[id]/history`.
+    construction). Also served by `GET /api/beliefs/[id]/history`. The published
+    static site (`tools/static-site/history.py`) has one line for each day the Score
+    changed, the Score when that day ended, under a drawing of the whole record. Every
+    day there is counted by the rule in force now, so a line is always something filed.
+    It renders on belief and claim pages whose Score has changed at least once.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
     you measure it?), not philosophically), last analysis section (Rule 1). The published
     static site heads the last column Truth, the definition page's truth score, for the same reason
@@ -707,10 +711,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     Passed`, the five tests a belief passes when its Score has settled and enough different
     people have tested it (days steady, people who tested it, the largest share one person filed,
     sources checked, reasons tested), then on one line the linkages argued and the
-    independent studies cited, with how many were blind, then the Score over every day on
-    record once it has moved. It never says people agree or that the belief is true, votes
-    are not counted, and no score reads it (`tools/static-site/consensus.py`,
-    `score_history.py`).
+    independent studies cited, with how many were blind. The days steady are read from Score
+    History and link to it. It never says people agree or that the belief is true, votes
+    are not counted, and no score reads it (`tools/static-site/consensus.py`).
 14. **What the numbers are made of**: the readout, formerly the Scorecard. It sits
     here, after the arguments and after What This Page Needs Right Now, because no
     score or verdict is announced before the arguments; the single Score on

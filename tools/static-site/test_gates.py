@@ -64,6 +64,21 @@ class TestTheGatesFailWhenTheyShould(unittest.TestCase):
         self.assertIn('circular argument', out)
         self.assertIn(a, out, 'it does not name the loop')
 
+    def test_the_place_gate_catches_a_merge_that_moves_entries(self):
+        content, before = os.path.join(self.work, 'content'), os.path.join(self.work, 'before.csv')
+        shutil.copy(os.path.join(content, 'edges.csv'), before); pages, edges = IT.read_csv(content)
+        new = {'page': pages[0]['key'], 'section': 'argument', 'side': 'agree', 'text': 'A reason this branch adds.'}
+        IT.write_csv(pages, edges + [new], content); code, out = _run(self.work, 'integrity.py', 'content', 'before.csv')
+        self.assertEqual(code, 0, out); self.assertIn(f'every one of the {len(edges)} entries', out)
+        IT.write_csv(pages, edges[:5] + [new] + edges[5:], content); code, out = _run(self.work, 'integrity.py', 'content', 'before.csv')
+        self.assertNotEqual(code, 0, 'the gate passed on tables whose entries had moved')
+        self.assertIn('entry 6 is entry 7 here', out, 'it does not name the first one'); self.assertIn('put the ones this branch adds after them', out, 'it does not say how to fix it')
+
+    def test_a_pull_request_is_held_to_the_table_it_is_merged_into(self):
+        with io.open(os.path.join(HERE, '..', '..', '.github', 'workflows', 'check.yml'), encoding='utf-8') as fh: wf = fh.read()
+        self.assertIn('fetch-depth: 2', wf, 'the version it is merged into is not there to compare with')
+        self.assertRegex(wf, r'git show HEAD\^1:tools/static-site/content/edges\.csv > "\$RUNNER_TEMP/before\.csv"\n +python3 tools/static-site/integrity\.py tools/static-site/content "\$RUNNER_TEMP/before\.csv"')
+
     def test_the_conformance_gate_catches_a_changed_rule(self):
         """A deliberate rule change arrives as a reviewed diff in expected.json. An accidental one has to
         arrive as a failure, naming every number that moved."""

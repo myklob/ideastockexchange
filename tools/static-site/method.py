@@ -21,6 +21,7 @@ import standalone as SA
 import views as VW
 from reason_tracker import RULE as TRACKER_RULE
 import market as MARKET
+import history as HISTORY
 import predictions as PRED
 import score_rules as SR
 
@@ -326,7 +327,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         w = CF.STRUCTURAL[name]
         o.append(f'<tr><td class="t"><strong>{esc(name.replace("_", " "))}</strong></td><td>{w:.2f}</td><td class="u">{esc(why)}</td></tr>')
     o.append('</tbody></table>')
-    o.append(f'<p class="tot">Components that do not apply to a page are dropped and the rest renormalised, so a page is never punished for a signal its shape cannot carry. Across these {len(c.specs)} pages confidence runs from {f2(ks[0])} to {f2(ks[-1])}, mean {f2(sum(ks) / len(ks))}. The wiki also lists behavioural signals: up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a score over time. All seven carry weight zero here. Votes are shown and never scored, past Scores are read by the test of <a href="#consensus">consensus</a> below and not by Confidence, and the site does not record the others.</p></section>')
+    o.append(f'<p class="tot">Components that do not apply to a page are dropped and the rest renormalised, so a page is never punished for a signal its shape cannot carry. Across these {len(c.specs)} pages confidence runs from {f2(ks[0])} to {f2(ks[-1])}, mean {f2(sum(ks) / len(ks))}. The wiki also lists behavioural signals: up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a score over time. None of them is read here: votes are shown and never scored, visits are not counted, and how a Score has moved is shown on its page as Score History and read by the test of <a href="#consensus">consensus</a> below. All seven carry weight zero and are reported as having no data rather than scored as zero. Wire them up and they take weight from the structural components.</p></section>')
 
     # ---------------------------------------------------------------- consensus
     o.append(sec('Consensus: a settled Score that enough people have tested', 'A belief has reached consensus when it passes all five tests. It is not a measure of agreement, no score reads it, and a belief can reach it with a Score below zero.', a='consensus'))
@@ -344,9 +345,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'and observational studies, each study once however many findings cite it; a working paper and the article it became count as two unless a citation ties them), with how many were blind. A study is called blind only where '
              'the study itself says that the people taking part, or the people judging the result, did not know who was in which group.</p>')
     o.append('<p class="blurb"><b>The five bars are this site&rsquo;s judgment.</b> Nothing outside it sets them. A steady Score alone is not '
-             'enough, because the Score of a page nobody visits is the steadiest of all. Past Scores are in <a href="data/scores.csv">data/scores.csv</a>. '
-             'They are counted by the rule the site uses now, from the tables as they stood each day, so a change to the rule does not read as people '
-             'changing their minds.</p></section>')
+             'enough, because the Score of a page nobody visits is the steadiest of all. Past Scores come from the <a href="reading.html#history">Score History</a>, which counts every day by the rule the site uses now, '
+             'so a change to the rule does not read as people changing their minds.</p></section>')
 
     # ---------------------------------------------------------------- every check on one argument
     o.append(sec('Every check an argument goes through', 'Each one looks at a different way an argument can fail. Those marked Yes change a Score, on the page the argument is listed on or on a page above it.', a='every-check'))
@@ -475,8 +475,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'lower on a set day than it was when the betting opened. Every bet placed on one page in one month is one pool, and the pool '
              'settles on the last day of the month after, so the last bet into it still has a month to run. The first bet fixes the question: '
              'the Score that day, to the two decimals a page shows, is the number to beat, and the ledger carries it beside every bet in the '
-             'pool. Once the pool&rsquo;s day is over, a job that runs daily just after midnight UTC writes the page&rsquo;s Score to '
-             '<code>content/marks.csv</code>, one row per pool with the day it was taken, and never rewrites it. The pool is paid from '
+             'pool. Once the pool&rsquo;s day is over, in UTC, a job that runs every night works out the Score the page had when that day '
+             'ended, from the tables as they stood then, writes it to <code>content/marks.csv</code>, one row per pool with the day it '
+             'was taken, and never rewrites it. Nothing filed after the day ended is in that number. The pool is paid from '
              'that record: the money on the side that was wrong is shared among the accounts on the side that was '
              'right, in proportion to what each put in. Every stake is returned if the Score shows the same number as when the pool opened, if '
              'the page is gone, or if nobody who can be paid was right. <b>Nobody wins by posting.</b> A Score counts every reason from the '
@@ -522,7 +523,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. The '
              'only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it; each counts '
              'from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
-             'other side can answer it. <b>Limits.</b> An account can start '
+             'other side can answer it. Where a result has been recorded, the part of the question it settles counts everything filed, on either side, for '
+             'the side it came out on (<a href="#outcome">how</a>), so once more than half is settled a reason filed for the other side lowers that '
+             'side&rsquo;s strength. The war&rsquo;s page lists what has been added for each side since it began, and who added it. <b>Limits.</b> An account can start '
              f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. A '
              'change to the rule a Score is counted by moves a war&rsquo;s numbers as it moves the Score. <b>For a game.</b> Every war is a '
              'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '
@@ -688,6 +691,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              '<li><a href="data/pages_index.json">Every page\'s computed numbers</a>, indexed, and <a href="data/claims_index.json">every claim in the tables</a>, drafts included.</li>'
              '<li><a href="data/drafts.json">Every draft and what it still needs</a>.</li>'
              '<li>Every belief&rsquo;s Score and every war of ideas, as files a game or program reads: <a href="api.html">API</a>.</li>'
+             f'<li><a href="data/{HISTORY.FILE}">Every belief and claim page&rsquo;s Score on each day it changed</a>, with what moved it, worked out from '
+             f'<a href="data/{HISTORY.DAYS}">the version of the tables each day ended on</a> (<a href="reading.html#history">Score History</a>); no score reads it.</li>'
              '<li><a href="data/stakes.csv">The play-money ledger</a>, one row per stake; no score reads it. <a href="data/accounts.json">What it adds up to</a>: every account by what it is worth today, and what each holds.</li>'
              '<li>Every page and topic as a <a href="outline.html">Reason Outline</a>, the plain text a post is written in, beside it at '
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '
