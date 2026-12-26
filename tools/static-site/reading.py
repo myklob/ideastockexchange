@@ -339,8 +339,8 @@ def sections(min_voters=3):
             'recorded whose own Truth could still move the truth score most, either way, as it is argued toward 0 or 1: '
             f'At stake = {STAKE_RULE}, largest at a Truth of 0.50.',
             'Interests at stake, under a prediction, are the ones its importance page lists, each with the side of this belief '
-            'that has it among its interests. They are what people stand to lose if they plan on the prediction and it turns out '
-            'wrong, so two people who disagree about a forecast can still agree on what to protect.',
+            'that has it among its interests. They are what people stand to gain or lose by how the prediction comes out, so two '
+            'people who disagree about a forecast can still agree on what to protect.',
             'An outcome is recorded on <a href="predictions.html">the predictions page</a>: a report that a prediction came '
             'true, or that it did not.',
         ], ('counting what has happened', 'method.html#outcome')),

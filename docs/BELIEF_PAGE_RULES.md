@@ -515,7 +515,8 @@ feed it. Renders nothing when no open contract exists.
    Would Weaken / Score`, each row a realistic, bet-specific score-mover) +
    **Testable Predictions**, two tables, Follows If the Belief Is True and Follows If the
    Belief Is False, each `Prediction / Result So Far / Confidence / Linkage / Importance /
-   Contribution / At Stake`, with the timeframe and how it is checked under the prediction.
+   Contribution / At Stake`, with the timeframe and how it is checked under the prediction and,
+   where its importance page lists any, the interests at stake with the side that holds each.
    At Stake = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|), what a
    pending prediction would add once settled; the footnote says so, and says the share of
    predictions that are dated with a linkage reading of 0.50 or more.

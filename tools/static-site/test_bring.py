@@ -17,7 +17,7 @@ import render_site as RS
 
 JS = os.path.join(HERE, 'bring.js')
 RUNNER = ("var B = require(process.argv[2]), job = JSON.parse(require('fs').readFileSync(process.argv[3], 'utf8'));"
-          "process.stdout.write(JSON.stringify({here: B.HERE, got: job.map(function (t) { var g = B.outline(t); g.said = B.said(g); return g; })}));")
+          "process.stdout.write(JSON.stringify({here: B.HERE, from: B.FROM, listed: B.LISTED, got: job.map(function (t) { var g = B.outline(t); g.said = B.said(g); return g; })}));")
 
 
 def bring(topics):
@@ -99,7 +99,7 @@ class Case(unittest.TestCase):
     @classmethod
     def tearDownClass(cls): shutil.rmtree(cls.content, ignore_errors=True)
 
-    def filed(self, text):
+    def filed(self, text, reworded=()):
         """What an outline adds to the tables: its new rows as (page, section, side, words), after reading it with no stop."""
         post = R.read(text)
         self.assertEqual([m.text for m in post.stops], [], text)
@@ -107,6 +107,7 @@ class Case(unittest.TestCase):
         got = F.file(post, t, login='somebody', date='2026-12-25')
         self.assertEqual([m.text for m in got.stops], [], text)
         self.assertEqual([str(x) for x in got.corrections], [], 'words the site already has were read as a correction')
+        self.assertEqual([(x['kind'], x['about'], x['text'].split(': ', 1)[1]) for x in got.requests], [('house.correction', k, w) for k, w in reworded])
         said = {p['key']: p.get('text', '') for p in t.pages}
         return {(e['page'], e['section'], e.get('side') or '', said.get(e.get('claim'), '') or e.get('text', '')) for e in got.edges}, got, t
 
@@ -120,8 +121,9 @@ class WhatThisSiteAlreadyHasIsNotSentBack(Case):
             self.assertEqual((g['text'], g['added'], g['held'], g['fault']), ('', 0, 0, ''), c.key[b])
             self.assertTrue(g['said'].startswith('Nothing new'), g['said'])
 
-    def test_both_files_name_a_listed_line_in_the_same_words(self):
-        self.assertEqual(bring([])['here'], A.HERE)
+    def test_both_files_mark_what_came_from_here_in_the_same_words(self):
+        got = bring([])
+        self.assertEqual((got['here'], got['from'], got['listed']), (A.HERE, A.FROM, A.LISTED))
 
     def test_only_what_was_added_there_comes_back_and_each_line_is_filed_where_it_was_drawn(self):
         t = Topic(reopened(self.sent)); root = t.find('Cities should')
@@ -168,6 +170,60 @@ class WhatThisSiteAlreadyHasIsNotSentBack(Case):
         link = next(p for p in tabs.pages if p['key'] == page)
         self.assertEqual((link['kind'], link['x'], link['y']), ('linkage', 'k1', 'a'))
         self.assertEqual(sum(e.get('claim') == 'k1' and e['page'] == 'a' for e in tabs.edges), 1, 'the benefit was listed a second time')
+
+    def test_an_argument_about_the_line_to_an_opponents_obstacle_keeps_its_side(self):
+        t = Topic(reopened(self.sent)); wires, root = t.find('Power lines'), t.find('Cities should')
+        t.argue(next(e['id'] for e in t.st['edges'] if (e['sourceId'], e['targetId']) == (wires, root)), 'critique', 'Buried lines are common in new districts.')
+        rows, got, tabs = self.filed(bring([t.t])['got'][0]['text'])
+        page = next(iter(rows))[0]
+        self.assertEqual([(p['kind'], p['x'], p['y']) for p in tabs.pages if p['key'] == page], [('linkage', 'o1', 'a')])
+        self.assertEqual([e['side'] for e in tabs.edges if e.get('claim') == 'o1'], ['disagree'], 'the obstacle was moved to the other side')
+
+    def test_new_words_on_a_claim_come_back_as_a_correction_of_its_page(self):
+        t = Topic(reopened(self.sent)); node = {n['data']['text']: n for n in t.st['nodes']}
+        node['Trees cost money to water and prune.']['data']['text'] = 'Trees cost cities $50 each a year to water and prune'
+        node['Cities should plant more trees.']['data']['text'] = 'Cities should plant more shade trees.'
+        node['Plant short trees under power lines.']['data']['text'] = 'Bury the power lines.'
+        g = bring([t.t])['got'][0]
+        self.assertEqual((g['added'], g['held']), (2, 1), g['text'])
+        rows, _, _ = self.filed(g['text'], (('a', 'Cities should plant more shade trees.'), ('r2', 'Trees cost cities $50 each a year to water and prune.')))
+        self.assertEqual(rows, set()); self.assertIn('// Its words here are "Plant short trees under power lines." and it was reworded there: Bury the power lines.', g['text'])
+
+    def test_notes_typed_on_a_box_from_here_are_said_on_its_page(self):
+        t = Topic(reopened(self.sent)); node = next(n for n in t.st['nodes'] if n['data']['text'].startswith('Trees cost money'))
+        for typed in ('The city budget says $48. ', '\n\nThe city budget says $48.', ' The city budget says $48.'):
+            kept = node['data']['notes']; node['data']['notes'] = typed.strip(' ') + '\n\n' + kept if typed.endswith(' ') else kept + typed
+            g = bring([t.t])['got'][0]; node['data']['notes'] = kept
+            self.assertEqual(g['text'], 'Page: [r2]\n  // Notes added there: The city budget says $48.\n')
+        tie = next(e for e in t.st['edges'] if e['sourceId'] == node['id']); tie['data']['notes'] += ' Only in dry years.'
+        self.assertIn('// Notes added there on the line to "Trees cost money to water and prune.": Only in dry years.', bring([t.t])['got'][0]['text'])
+
+    def test_a_claim_given_another_type_there_says_what_it_was_and_is_not_filed_again(self):
+        t = Topic(reopened(self.sent))
+        for n in t.st['nodes']:
+            if n['data']['text'].startswith('Cooler streets'): n['type'] = 'detriment'
+            if n['data']['text'].startswith('Trees cool'): n['type'] = 'critique'
+        for e in t.st['edges']:
+            if e['sourceId'] == t.find('Trees cost money'): e['type'] = 'supports'
+            if e['targetId'] == t.find('Plant short trees') or e['sourceId'] == t.find('Plant short trees'): e['data']['customLabel'] = 'makes worse'
+        g = bring([t.t])['got'][0]
+        self.assertEqual((g['added'], g['held']), (0, 4), g['text'])
+        self.assertIn('// Listed here against the claim it points to, and the line to it there says "supports": Trees cost money to water and prune.', g['text'])
+        self.assertIn('// Listed here as a compromise, and the line to it there says "makes worse": Plant short trees under power lines.', g['text'])
+        self.assertIn('// Listed here as a benefit and made a detriment there: Cooler streets reduce heat illness.', g['text'])
+        self.assertIn('// Listed here for the claim it points to and made a critique there: Trees cool the streets beneath them.', g['text'])
+
+    def test_a_new_claim_whose_notes_mention_a_page_here_keeps_its_own_words(self):
+        t = Topic(reopened(self.sent)); there = next(n['data']['notes'] for n in t.st['nodes'] if n['data']['text'].startswith('Shaded asphalt')).split(A.FROM)[1]
+        t.argue(t.find('Cities should'), 'support', 'Street trees raise the price of nearby homes.', notes='Compare ' + there + ', which says something else.')
+        g = bring([t.t])['got'][0]
+        self.assertEqual({r[3] for r in self.filed(g['text'])[0]}, {'Street trees raise the price of nearby homes.'})
+        self.assertNotIn('Address:', g['text'], 'a page of this site is not where the claim was read'); self.assertIn('// Its notes there: Compare', g['text'])
+
+    def test_a_belief_added_beside_one_from_here_is_written(self):
+        t = Topic(reopened(self.sent)); t.box('solution', 'Cities should pay people to plant trees at home.')
+        g = bring([t.t])['got'][0]
+        self.assertEqual((g['text'], g['added']), ('Belief: Cities should pay people to plant trees at home.\n', 1))
 
     def test_what_is_added_under_a_line_with_no_page_is_said_and_not_filed(self):
         t = Topic(reopened(self.sent)); t.argue(t.find('Plant short trees'), 'critique', 'Short trees give little shade.')
@@ -226,6 +282,7 @@ class ATopicFromSomewhereElse(Case):
         for n in self.t.st['nodes']:
             if n['type'] in ('rootClaim', 'solutionComponent'): continue
             self.assertIn(n['data']['text'].rstrip('.')[1:], g['text'], n['type'])
+            self.assertIn(n['data']['notes'], g['text'], 'the notes of a ' + n['type'])
         self.assertRegex(g['text'], r'(?m)^// Question: What do the traffic counts say\?$')
         self.assertRegex(g['text'], r'(?m)^// Part of a solution: a rubber bump$')
 
@@ -243,6 +300,112 @@ class ATopicFromSomewhereElse(Case):
         post = R.read(bring([t.t])['got'][0]['text'])
         self.assertEqual([m.text for m in post.stops], [])
         self.assertEqual([n.words for n in post.nodes if n.shape == 'entry'], [w[0].upper() + w[1:] for w in said])
+
+    def test_a_belief_with_nothing_drawn_to_it_is_still_written(self):
+        for kind in ('solution', 'problem'):
+            t = Topic(); t.box(kind, 'the hill needs a speed bump')
+            g = bring([t.t])['got'][0]
+            self.assertEqual((g['text'], g['added']), ('Belief: The hill needs a speed bump.\n', 1), kind)
+
+    def test_a_box_nobody_typed_in_is_not_a_claim(self):
+        t = Topic(); root = t.box('solution', 'The hill needs a speed bump.'); t.argue(root, 'support', 'new node'); t.line('causes', root, t.box('benefit', 'new node'))
+        t.box('solution', 'new node'); t.box('question', 'new node')
+        self.assertEqual(bring([t.t])['got'][0]['text'], 'Belief: The hill needs a speed bump.\n')
+        t = Topic(); t.box('problem', 'new node')
+        self.assertTrue(bring([t.t])['got'][0]['said'].startswith('Nothing new'))
+
+    def test_what_follows_through_an_effect_is_filed_and_the_effect_is_named(self):
+        t = Topic(); root, mid = t.box('solution', 'The hill needs a speed bump.'), t.box('effect', 'Cars drive at 20 miles an hour.')
+        t.line('causes', root, mid); t.line('causes', mid, t.box('benefit', 'Fewer people are hit.')); t.line('causes', mid, t.box('detriment', 'Ambulances take longer.'))
+        g = bring([t.t])['got'][0]
+        self.assertEqual({r[1:] for r in self.filed(g['text'])[0]}, {('cba', 'agree', 'Fewer people are hit.'), ('cba', 'disagree', 'Ambulances take longer.')})
+        self.assertIn('// Effect: Cars drive at 20 miles an hour.', g['text'])
+
+    def test_a_mitigation_of_an_obstacle_is_a_compromise(self):
+        t = Topic(); root, bus = t.box('solution', 'The hill needs a speed bump.'), t.box('obstacle', 'The street is a bus route.')
+        t.line('impedes', bus, root); t.line('mitigates', t.box('mitigation', 'Use a bump buses can straddle.'), bus)
+        self.assertEqual({r[1:] for r in self.filed(bring([t.t])['got'][0]['text'])[0]},
+                         {('obstacle', 'agree', 'The street is a bus route.'), ('compromise', '', 'Use a bump buses can straddle.')})
+
+    def test_the_box_says_which_side_an_argument_is_on(self):
+        t = Topic(); n = t.argue(t.box('solution', 'The hill needs a speed bump.'), 'support', 'Bumps make cars louder.')
+        next(x for x in t.st['nodes'] if x['id'] == n)['type'] = 'critique'      # its line still says supports, as it does there
+        self.assertEqual({r[1:3] for r in self.filed(bring([t.t])['got'][0]['text'])[0]}, {('argument', 'disagree')})
+
+    def test_a_line_given_words_of_its_own_is_not_read_as_a_cause(self):
+        t = Topic(); root = t.box('solution', 'The hill needs a speed bump.')
+        tie = t.line('causes', root, t.box('detriment', 'Children are hit on the hill.'))
+        next(x for x in t.st['edges'] if x['id'] == tie)['data']['customLabel'] = 'prevents'
+        g = bring([t.t])['got'][0]
+        self.assertEqual(self.filed(g['text'])[0], set())
+        self.assertIn('// The line to it there says "prevents", so it was not filed as a cost: Children are hit on the hill.', g['text'])
+
+    def test_notes_on_a_line_a_fact_and_a_second_source_are_all_there(self):
+        t = Topic(); root = t.box('solution', 'The hill needs a speed bump.')
+        tie = t.line('causes', root, t.box('detriment', 'Ambulances take longer.')); next(x for x in t.st['edges'] if x['id'] == tie)['data']['notes'] = 'Measured in 2022.'
+        fact = t.box('fact', 'Crashes fell by a third on Elm Street.', notes='Counted by hand.'); t.line('relevantFor', fact, root)
+        for name, notes in (('Town crash log', 'https://example.org/log'), ('State crash file', 'Page 9.')): t.line('sourceOf', t.box('source', name, notes=notes), fact)
+        g = bring([t.t])['got'][0]
+        for words in ('// Notes on the line to it there: Measured in 2022.', '// Its notes there: Counted by hand.', '//   Address: https://example.org/log',
+                      '// Another source there: State crash file (its notes there: Page 9.)'): self.assertIn(words, g['text'])
+        self.assertEqual(self.filed(g['text'])[1].stops, [])
+
+    def test_an_argument_with_no_place_says_what_it_argues(self):
+        t = Topic(); root, slow = t.box('solution', 'The hill needs a speed bump.'), t.box('problem', 'Cars go too fast.')
+        t.argue(t.line('addresses', root, slow), 'critique', 'Drivers speed up again after a bump.'); t.argue(slow, 'support', 'The radar sign says so.')
+        g = bring([t.t])['got'][0]
+        self.assertIn('// Critique of the line from "The hill needs a speed bump." to "Cars go too fast.": Drivers speed up again after a bump.', g['text'])
+        self.assertIn('// Support of "Cars go too fast.": The radar sign says so.', g['text'])
+
+    def test_an_argument_about_any_line_to_a_row_is_filed_on_its_linkage_page(self):
+        t = Topic(); root, bump, gain = t.box('solution', 'The hill needs a speed bump.'), t.box('solutionComponent', 'a rubber bump'), t.box('benefit', 'Cars slow down.')
+        t.line('has', root, bump); t.line('causes', root, gain)
+        t.argue(t.line('causes', bump, gain), 'critique', 'Rubber wears flat in a year.')
+        rows, _, tabs = self.filed(bring([t.t])['got'][0]['text'])
+        page = next(r[0] for r in rows if r[3] == 'Rubber wears flat in a year.')
+        self.assertEqual(next(p['kind'] for p in tabs.pages if p['key'] == page), 'linkage')
+
+    def test_an_address_in_a_boxs_words_stays_in_its_words(self):
+        page = RS.PUBLIC + 'p/r1.html'
+        said = {'Shade cools streets, see https://example.org/a.': 'https://example.org/b', 'Shade cools streets (https://example.org/a and www.example.org/b).': '',
+                f'Shade cools streets, see {page}.': ''}
+        t = Topic(); root = t.box('solution', 'The town should plant trees.')
+        for words, notes in said.items(): t.argue(root, 'support', words, notes=notes)
+        fact = t.box('fact', 'Shade was measured, see https://example.org/c.'); t.line('relevantFor', fact, root)
+        t.line('sourceOf', t.box('source', 'Survey at https://example.org/d', notes='https://example.org/d'), fact)
+        text = re.sub(r'(?m)^(\s*)// (\+ Evidence|  Source|  Address)', r'\1\2', bring([t.t])['got'][0]['text'])
+        rows, got, _ = self.filed(text)
+        self.assertEqual({r[3] for r in rows}, set(said) | {'Shade was measured, see https://example.org/c.'})
+        self.assertIn('https://example.org/b', {IT.parse_extra(e['extra']).get('url') for e in got.edges})
+
+    def test_an_address_is_whole_when_it_ends_in_a_bracket_and_ends_where_the_sentence_does(self):
+        t = Topic(); root = t.box('solution', 'The town should plant trees.')
+        want = {'https://en.wikipedia.org/wiki/Tree_(plant)': 'https://en.wikipedia.org/wiki/Tree_(plant)', '(see https://example.org/a).': 'https://example.org/a',
+                '[https://example.org/a[1]]': 'https://example.org/a[1]', 'Page 3, https://example.org/b.': 'https://example.org/b'}
+        for i, notes in enumerate(want): t.argue(root, 'support', f'Trees are plants of kind {i}.', notes=notes)
+        self.assertEqual(re.findall(r'(?m)^ *Address: (.*)$', bring([t.t])['got'][0]['text']), list(want.values()))
+
+    def test_words_typed_another_way_stay_words(self):
+        said = ['Cost\uff1athe town pays little.', '- Shade is cheap.', '[r1] is a claim.', 'iPhone maps mark it closed\u2026', '\u9053\u8def\u306f\u51a0\u6c34\u3059\u308b\u3002']
+        typed = said[:1] + ['\u200b' + w for w in said[1:3]] + said[3:]       # a character nobody can see, as a web page leaves in copied text
+        t = Topic(); root = t.box('solution', 'The town should close the road.')
+        for w in typed: t.argue(root, 'support', w)
+        self.assertEqual({r[1:] for r in self.filed(bring([t.t])['got'][0]['text'])[0]}, {('argument', 'agree', w) for w in said})
+
+    def test_the_same_new_words_in_two_places_do_not_stop_the_rest(self):
+        t = Topic(); root = t.box('solution', 'The town should plant trees.')
+        t.line('causes', root, t.box('benefit', 'Cars slow down')); t.argue(root, 'support', 'cars slow down.'); t.argue(root, 'support', 'Walkers get shade.')
+        g = bring([t.t])['got'][0]
+        self.assertEqual({r[1:] for r in self.filed(g['text'])[0]}, {('cba', 'agree', 'Cars slow down.'), ('argument', 'agree', 'Walkers get shade.')})
+        self.assertIn('// Listed on this page already: Cars slow down.', g['text'])
+
+    def test_a_circle_of_reasons_is_held_back_and_the_rest_files(self):
+        t = Topic(); root = t.box('solution', 'The town should close the road.')
+        a, b = t.argue(root, 'support', 'The road floods.'), t.argue(root, 'support', 'The drains are full.')
+        t.line('supports', b, a); t.line('supports', a, b)
+        g = bring([t.t])['got'][0]
+        rows, _, _ = self.filed(g['text'])
+        self.assertEqual(len(rows), 3, rows); self.assertIn('an argument for a claim cannot rest on that claim', g['text'])
 
     def test_a_loop_drawn_there_ends(self):
         t = Topic(); root = t.box('solution', 'The town should close the road.')

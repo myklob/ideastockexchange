@@ -50,6 +50,8 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
     def test_the_part_that_names_the_claim_on_debate_map_is_kept_and_nothing_else_is(self):
         self.assertEqual(EL.clean(MAPPED + '&timeline=x#frag'), MAPPED)
         self.assertEqual(EL.clean(MAPPED.replace('?', '?analytics=1&')), MAPPED)
+        both = MAPPED.split('?')[0] + '?s=7O-/_EX/abcdefghij-klmnop_qrst'      # a claim's number there holds dashes and underscores
+        self.assertEqual((EL.clean(both), EL.fault('debatemap', both)), (both, None))
         self.assertEqual(EL.clean(CLAIM + '?' + MAPPED.split('?')[1]), CLAIM, 'no other site names a claim that way')
 
     def test_every_site_listed_is_https_on_its_own_host(self):

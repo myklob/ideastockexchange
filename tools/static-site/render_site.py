@@ -5560,28 +5560,29 @@ def market_line(c, pid):
     """The same, as one line under a prediction where it is listed."""
     return ''.join(f'<div class="src">On {esc(name)}: {links}</div>' for name, links in market_names(c, pid))
 
-HOLDS = {'agree': 'for supporters', 'disagree': 'for opponents'}
+HOLDS = {None: '', 'agree': 'for supporters, ', 'disagree': 'for opponents, ', 'both': 'for both sides, '}
 
 def at_stake(c, belief, d):
     """The interests a prediction bears on, as [(interest, side)]: those listed on the importance page of its row d. The
-    side is the side of this belief whose interests list it, None where both do or neither does. Two people who cannot
-    agree on whether a forecast will hold can still agree on what to protect in case it does not."""
+    side is the side of this belief whose interests list it: agree, disagree, both, or None where neither does. Two people
+    who cannot agree on whether a forecast will hold can still agree on what to protect in case it does not."""
     imp = d.get('imp')
     if not is_page(imp) or imp not in c.specs: return []
     sp, out = c.specs.get(belief) or {}, []
     mine = {s: {x.get('id') for x in sp.get(k, [])} for s, k in (('agree', 'int_sup'), ('disagree', 'int_opp'))}
     for x in c.specs[imp].get('interests', []):
         if not is_page(x.get('id')) or any(x['id'] == pid for pid, _ in out): continue
-        on = [s for s in HOLDS if x['id'] in mine[s]]
-        out.append((x['id'], on[0] if len(on) == 1 else None))
-    return sorted(out, key=lambda i: list(HOLDS).index(i[1]) if i[1] else len(HOLDS))
+        on = [s for s in mine if x['id'] in mine[s]]
+        out.append((x['id'], 'both' if len(on) == 2 else on[0] if on else None))
+    return sorted(out, key=lambda i: list(HOLDS).index(i[1]))
 
 def stake_line(c, belief, d, base):
-    """The same, as one line under a prediction where it is listed; nothing where its importance page names none."""
+    """The same, as one line under a prediction where it is listed; nothing where its importance page names none. An
+    interest neither side lists comes first, before any side is named, so that it cannot be read as either's."""
     said, last = [], None
     for pid, side in at_stake(c, belief, d):
         a = f'<a href="{base}{c.href(pid)}">{esc(strip_period(c.standalone(pid)))}</a>'
-        said.append(a if side is None or side == last else f'{HOLDS[side]}, {a}'); last = side
+        said.append(a if side == last else HOLDS[side] + a); last = side
     return f'<div class="src">{"Interests" if len(said) > 1 else "Interest"} at stake: {"; ".join(said)}</div>' if said else ''
 
 def market_question(H, c, pid):
@@ -7606,7 +7607,7 @@ def aif_map(c, pid):
                                   'holds': 'reasons and findings, and the reasons filed on each linkage page',
                                   'left_out': AIF.LEFT_OUT})
 
-AMEL_PARTS = (('benefits', 'benefit'), ('costs', 'detriment'), ('obst_sup', 'obstacle'), ('obst_opp', 'obstacle'), ('compromise', 'mitigation'))
+AMEL_PARTS = (('benefits', 'benefit'), ('costs', 'detriment'), ('obst_sup', 'obstacle'), ('obst_opp', 'obstacle against'), ('compromise', 'mitigation'))
 
 def ameliorate_topic(c, pid):
     """A belief as a topic file Ameliorate opens (ameliorate.py): its costs, benefits, obstacles and compromises, and its
@@ -7645,7 +7646,7 @@ def entries_json(c, pid):
             if section == 'evidence': e['strength'] = round(TALLY.finding_strength(c.specs.get(d.get('id'))), 6)
             e.update(total_score=round(float(r['weight']), 6) + 0.0, counted=bool(r['counted']),
                      linkage_page=key(d.get('link')), importance_page=key(d.get('imp')), uniqueness_page=key(d.get('uniq')))
-            if section == 'predictions': e['interests_at_stake'] = [{'page': key(i), 'side': {'agree': 'for', 'disagree': 'against'}.get(on)} for i, on in at_stake(c, pid, d)]
+            if section == 'predictions': e['interests_at_stake'] = [{'page': key(i), 'side': {'agree': 'for', 'disagree': 'against'}.get(on, on)} for i, on in at_stake(c, pid, d)]
             out.append(e)
     return out
 
@@ -8811,22 +8812,22 @@ def render_outline(c, title):
              'printed, because here it argues the row&apos;s linkage page, which a printout writes as a Linkage: list. Argdown&apos;s braces, '
              '#tags, block comments and argument names are only words here. And where Argdown merges every <code>[same title]</code> into one '
              'statement with several wordings, here a different wording under a key on the site is a correction request.</li></ul></section>')
-    o.append('<section id="ameliorate"><h2><span>Ameliorate</span></h2><p>A decision worked out in <a href="https://ameliorate.app/">Ameliorate</a> '
+    o.append('<section id="ameliorate"><h2><span>Ameliorate</span></h2><p>A decision you worked out in <a href="https://ameliorate.app/">Ameliorate</a> '
              'can come in as an outline. There, open More and download the topic, then choose the file here. It is read in your browser and '
-             'sent nowhere; you word the lines and post them yourself.</p>'
+             'sent nowhere; you word the lines and post them yourself. Bring only a topic you wrote.</p>'
              '<noscript><p>Reading the file needs scripts turned on.</p></noscript>'
              '<div id="bring" class="bring" hidden><p><label>The downloaded topic <input type="file" accept=".json,application/json"></label></p>'
              '<p role="status"></p>'
              '<div class="after" hidden><textarea class="share" rows="6" spellcheck="true" aria-label="The topic as a Reason Outline, to edit and copy"></textarea>'
-             f'<p><button type="button">Copy the outline</button> {github_link([("template", "outline.yml")], "Open the outline form")}</p></div></div>'
+             f'<p><button type="button">Copy the outline</button> {github_link([("template", "outline.yml")], "Open the outline form", LEAVES)}</p></div></div>'
              '<ul class="links"><li>A solution becomes a belief. A benefit it causes becomes a benefit and a detriment a cost; an obstacle '
              'stays an obstacle and a mitigation becomes a compromise.</li>'
              '<li>What supports or critiques a box becomes a reason to agree or disagree with that box&apos;s claim. What supports or critiques the '
              'line drawn to a box becomes a reason on its linkage page.</li>'
-             '<li>A fact there has no side, so it waits behind two slashes until you give it one. Anything a belief page has no place '
-             'for is named at the foot the same way, and is not filed.</li>'
-             '<li>Every belief here is also a topic file, linked at the foot of its page. Add to it in Ameliorate and bring it back: only what was '
-             'added comes in, each line on the page it was added to.</li></ul></section>')
+             '<li>A fact there has no side, so it waits behind two slashes for you to choose one. Notes, and anything a belief page has no '
+             'place for, are written the same way and not filed.</li>'
+             '<li>Every belief here is also a topic file, linked at the foot of its page. Work on it in Ameliorate and bring it back: only what '
+             'you added comes in, each line on the page it was added to, and a claim you reworded comes in as a correction.</li></ul></section>')
     o.append('<section id="ai"><h2><span>Asking an AI to write one</span></h2><p>Any AI assistant can write an outline. Paste this '
              'to it with the address of the page you want it to add to, read what it returns, and paste the outline into the outline form. You '
              'are the one posting it, so check each line first.</p>')
