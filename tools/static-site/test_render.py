@@ -3220,11 +3220,13 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         self.assertGreater(lines, 50, 'hardly any belief carries the line of links, so where it lands was barely checked')
 
     def test_the_low_validity_line_sits_only_under_a_side_that_has_one(self):
-        """Interests argued below 0.50 are named under their side's table, the same way on both sides; a side with none
+        """Interests argued below 0.45 are named under their side's table, the same way on both sides; a side with none
         has no such line, because a line that says nothing printed under both sides of a hundred pages is the
         boilerplate the owner asked to have taken out."""
         import render_site as RS
-        sides = named = 0
+        self.assertFalse(RS.low_validity(0.4937), 'one bare objection is enough to have an interest called pretextual')
+        self.assertTrue(RS.low_validity(0.44))
+        sides = 0
         for pid in self.c.specs:
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             h = self.html[pid]
@@ -3234,12 +3236,11 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
             self.assertIsNotNone(pair, f'{self.c.key[pid]}: the interests are not a pair')
             sp = self.c.specs[pid]
             for typed, side in zip((sp.get('int_sup', []), sp.get('int_opp', [])), pair):
-                low = [d for d in typed if RS.is_page(d.get('id')) and self.c.truth(d['id']) < 0.5]
+                low = [d for d in typed if RS.is_page(d.get('id')) and RS.low_validity(self.c.truth(d['id']))]
                 self.assertEqual('Pretextual or low validity</strong>' in side, bool(low),
-                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued below 0.50 on that side')
-                sides += 1; named += bool(low)
+                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued below the bar on that side')
+                sides += 1
         self.assertGreater(sides, 50, 'hardly any side of interests was read')
-        self.assertGreater(named, 0, 'no side has an interest argued below 0.50, so the line itself was not checked')
 
     def test_the_line_under_a_heading_repeats_no_link_of_the_trail(self):
         checked = 0
@@ -3292,6 +3293,8 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
                  dict(key='i2', kind='interest', text='Taxpayers need low upkeep costs.', parent='a'),
                  dict(key='s1', kind='claim', text='Parks cost more to keep than pavement.', parent='b'),
                  dict(key='s2', kind='claim', text='Paved lots flood the streets around them.', parent='b'),
+                 dict(key='n1', kind='claim', text='Taxpayers in the city already pay the lowest park levy in the state.', parent='i2', etype='statistics', erq='5', erp='100'),
+                 dict(key='n2', kind='claim', text='The upkeep taxpayers object to costs each household two dollars a year.', parent='i2', etype='statistics', erq='5', erp='100'),
                  dict(key='e3', kind='claim', text='Park upkeep runs to a third of the parks budget.', parent='s1'),
                  dict(key='e4', kind='claim', text='Runoff from paved lots doubled in the 2019 storm survey.', parent='s2'),
                  dict(key='e5', kind='claim', text='Three cities paved parks and kept the budget flat.', parent='b'),
@@ -3303,6 +3306,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
                  dict(page='a', section='prediction', side='agree', claim='p1'),
                  dict(page='a', section='component', claim='m1', extra='type: Empirical | lb: Y'),
                  dict(page='a', section='cba', side='agree', claim='k1', category='cases', magnitude='10'),
+                 dict(page='i2', section='argument', side='disagree', claim='n1'), dict(page='i2', section='argument', side='disagree', claim='n2'),
                  dict(page='a', section='interest', side='agree', claim='i1', extra='prevalence: 62% | prevalence_source: City survey, 2024'),
                  dict(page='a', section='interest', side='disagree', claim='i2', extra='prevalence: 40%'),
                  dict(page='a', section='value', extra='value: Health | srank: 1 | orank: 3 | why: Opponents weigh cost first. | shift: A costed heat illness study'),
@@ -3529,7 +3533,9 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertIn('What would shift these rankings?</strong> Health: A costed heat illness study', block)
         self.assertIn('Prevalence (typed): 62% (City survey, 2024)', block)
         self.assertNotIn('40%', block, 'a prevalence with no source is printed')
-        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued below 0.50 still carries the pretextual line')
+        named = re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', block, re.S)
+        self.assertEqual([re.sub(r'<[^>]+>', '', n) for n in named], ['Taxpayers need low upkeep costs.'],
+                         'the one interest argued below the bar is not named, or an interest that is not is named with it')
         self.assertIn('Evidence for divergence: Realtor ads that list tree cover', block)
         self.assertEqual(block.count('Evidence for divergence:'), 1, 'a motive with no evidence typed still carries the line')
         self.assertNotIn('none cited yet', block)

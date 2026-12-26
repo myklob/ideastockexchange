@@ -47,11 +47,8 @@ VERDICTS = {
     'moves it up': f'This page sits exactly on {FLIP:.2f}, and held false or held true, the input moves it up by more than {n(INERT)}.',
     'moves it either way': (f'This page sits exactly on {FLIP:.2f}, and the input moves it down by more than {n(INERT)} held one way '
                             f'and up by more than {n(INERT)} held the other.'),
-    'worth settling': (f'It moves this page by {n(INERT)} or less now, and If settled is above {n(INERT)}. On a page that '
-                       f'sits exactly on {FLIP:.2f}, that means settling it would move the page; on a page off {FLIP:.2f}, If settled '
-                       'counts the page’s own distance from the line, so an input that settling would not move can '
-                       'get this phrase too.'),
-    'inert': f'Held false or held true with its confidence at 1, it leaves this page within {n(INERT)} of {FLIP:.2f}.',
+    'worth settling': f'It moves this page by {n(INERT)} or less now, and by more than that once the work behind it is finished.',
+    'inert': f'Held false and then true with its confidence at 1, it moves this page by {n(INERT)} or less.',
 }
 
 # The column headings of What Would Change the Answer, as the hover text each carries on the page.
@@ -60,7 +57,7 @@ SWEEP_COLUMNS = {
     'Confidence': 'How much of the work behind the input has been done',
     'If false': 'Where this page’s truth score lands with the input held false',
     'If true': 'Where this page’s truth score lands with the input held true',
-    'Move': f'How far from {FLIP:.2f} the farther of If false and If true lands',
+    'Move': 'The distance between If false and If true',
     'If settled': 'Move with the input’s confidence held at 1, as if the work behind it were finished',
     'What it does here': 'What holding the input false or true does to this page; point at a phrase for its meaning',
 }
@@ -270,15 +267,15 @@ def sections(min_voters=3):
         ], ('counting every reason', 'method.html#tally')),
         ('change', 'What Would Change the Answer', [
             'Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed '
-            'each time. If false and If true are where this page&rsquo;s truth score lands. Move is how far from 0.50 the '
-            'farther of the two lands, 0.50 being the line a truth score crosses when the conclusion changes sides. If '
-            'settled is the same with the input&rsquo;s confidence held at 1, as if the work behind it were finished. The '
+            'each time. If false and If true are where this page&rsquo;s truth score lands. Move is the '
+            'distance between the two. If '
+            'settled is the same distance with the input&rsquo;s confidence held at 1, as if the work behind it were finished. The '
             'inputs are ranked by the larger of the two.',
-            'On a page that sits exactly on 0.50, Move is how far one input can move the page, and the gap between Move '
-            'and If settled is the value of doing the work behind it. On a page off 0.50, both include the distance the '
-            'page already sits from the line, so what an input moves there is the gap between If false and If true. A '
-            'truth score shown as 0.50 can sit just above or below the line; such a page reads for or against, and its '
-            'inputs take the phrases for a page off 0.50.',
+            'The gap between Move and If settled is the value of doing the work behind an input. The last column says '
+            'whether an input alone carries the page across 0.50, the line a truth score crosses when the conclusion '
+            'changes sides, and is left off where every input shown only moves the page. A truth score shown as 0.50 can '
+            'sit just above or below the line; such a page reads for or against, and its inputs take the phrases for a '
+            'page off 0.50.',
             'This is one input at a time and finds single points of failure; it does not test several inputs moving '
             'together, which is how correlated assumptions actually fail. The Not shown line counts the inputs ranked '
             'after the last one shown, several of which can tie with it, and any that sit deeper than the sweep looks.',
@@ -350,8 +347,8 @@ def sections(min_voters=3):
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
             'Score is not computed. The line under the table gives the weakest of the load-bearing components that can '
             'hold it down (those with a page of their own that has been argued or sourced), logical validity as the reasons '
-            'argue it and as counted, the truth score that results, and the product of those same '
-            'components&rsquo; truths, which is shown for comparison and read by nothing. A load-bearing component nobody '
+            'argue it and as counted, and the truth score that results. '
+            'A load-bearing component nobody '
             'has argued or sourced is left out of both, so the product can differ from multiplying the Truth of every '
             'component marked Yes.',
             'Foundational Assumptions lists, under Required to Accept This Belief and Required to Reject This Belief, the '
@@ -365,7 +362,8 @@ def sections(min_voters=3):
             'estimate a decision can be checked against.',
             'Each is filed under a category by the unit it is counted in (<a href="method.html#categories">the list of '
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
-            'two units gives no total. Net by unit adds up the costs and benefits within each unit, and Who gains, who '
+            'two units gives no total. Net by unit adds up the costs and benefits within each unit, and is left off where '
+            'each unit belongs to one interest, because Who gains, who pays then shows the same figures. Who gains, who '
             'pays adds them by the interest each names, saying mixed units where an interest&rsquo;s are counted in more '
             'than one. Short vs. Long-Term lists the effects expected '
             'within two years and from five years on, each a claim with its own truth.',
@@ -380,7 +378,7 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
+            'and the same suspicion applies to both sides. The interests argued below 0.45 are named under their side&rsquo;s '
             'table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
@@ -394,7 +392,7 @@ def sections(min_voters=3):
             'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
             'Solutions, Primary Obstacles to Resolution and Biases are each listed with their truth beside them. Dispute types says what '
             'exactly is disputed and what would move it; the kind leading here is computed from the tables (evidence '
-            'two-sidedness, linkage leaning against relevance, the value-ranking gap) and marked in the table, or named '
+            'on both sides, linkages argued down, the value-ranking gap) and marked in the table, or named '
             'under it when no row it marks leads, and a definitional dispute is not computed.',
         ], ('kind of dispute', 'method.html#dispute')),
         ('media', 'Media Resources', [
@@ -422,7 +420,8 @@ def sections(min_voters=3):
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
             'Each wording is a claim with its own page; Equivalence is the truth score of the equivalence page that says it makes the '
-            'same claim as this one, and Verdict reads it on four bands. Shorter is better only once the equivalence holds: '
+            'same claim as this one, and Verdict reads it on four bands once somebody has argued it. A more extreme or more '
+            'moderate belief is under Similar Beliefs and not here. Shorter is better only once the equivalence holds: '
             f'the shortest wording whose equivalence scores at least {MERGE:.2f} stands in for this page in breadcrumbs and '
             'index columns. Until one does, the page&rsquo;s own wording is used wherever space is short; argue an '
             'equivalence page up to that line and the shortest wording that clears it takes over.',

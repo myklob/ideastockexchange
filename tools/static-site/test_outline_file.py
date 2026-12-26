@@ -828,8 +828,8 @@ class TestWhatAReviewFound(unittest.TestCase):
         cases = [
             (HEAD + '  Dispute (Causal): Whether holdings actually change votes, and whether any trading advantage survived the STOCK Act.\n',
              [('Dispute kind', 'Empirical', 'Causal')]),
-            (HEAD + '  Definition of Single stock: A holding in a single company, as opposed to a diversified fund holding many. Every serious '
-                    'proposal permits diversified funds and Treasuries.\n', [('Term', 'Individual stock', 'Single stock')]),
+            (HEAD + '  Definition of Single stock: A holding in a single company, as opposed to a diversified fund holding many. Many '
+                    'proposals exempt diversified funds and Treasuries.\n', [('Term', 'Individual stock', 'Single stock')]),
             (f'Page: [{TOPIC}]\n  Position (+50): Existing disclosure rules and conflict-of-interest statutes already catch what matters; new bans '
              'mostly deter capable people of ordinary means from serving.\n', [('the category in its brackets', '-50', '+50')]),
             (HEAD + '  + [members-regularly-trade-industries]\n    Relevance:\n      - The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n',
