@@ -594,8 +594,9 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         self.assertEqual([x['war'] for x in ws], self.shown)
         for x in ws:
             one = self.data(self.out_w, f'wars/{x["war"]}.json')
-            self.assertEqual(set(one), every | with_war | names(API.WAR_FIELDS))
+            self.assertEqual(set(one), every | with_war | names(API.WAR_FIELDS + API.ITS_OWN_FILE))
             self.assertEqual({k: one[k] for k in x}, x, 'a war is the same in its own file as in the list')
+            self.assertEqual(one['added'], [], 'nothing was filed after these wars began')
             self.assertEqual(set(x['belief']), {'key', 'statement', 'kind', 'page', 'data'})
         got = {a for a, _ in API.ADDRESSES}
         under = {os.path.relpath(f, API.DIR) for f in self.files(self.out_w) if f.startswith(API.DIR)}
@@ -605,7 +606,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         h = self.page(self.out_w, 'api.html')
         self.assertRegex(h, r'<h1[^>]*>API</h1>')
         for a, _ in API.ADDRESSES: self.assertIn(f'<code>{self.RS.PUBLIC}{API.DIR}{a}</code>', h)
-        for part, fields in (('war', API.WAR_FIELDS), ('beliefs', API.BELIEF_FIELDS), ('history', API.HISTORY_FIELDS), ('index', API.INDEX_FIELDS)):
+        for part, fields in (('war', API.WAR_FIELDS + API.ITS_OWN_FILE), ('beliefs', API.BELIEF_FIELDS), ('history', API.HISTORY_FIELDS), ('index', API.INDEX_FIELDS)):
             sec = re.search(rf'<section\b[^>]*id="{part}".*?</section>', h, re.S).group(0)
             self.assertEqual(re.findall(r'<td class="t"[^>]*><code>([^<]+)</code></td>', sec), [n for n, _ in fields], part)
         for n, _ in API.EVERY_FILE + API.WITH_A_WAR + API.WITH_THE_HISTORY: self.assertIn(f'<code>{n}</code>', h)
@@ -722,6 +723,137 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertIn(v, m)
         self.assertIn(f'Both sides start with {W.BASE:,}', g)
         self.assertIn('no score reads a war', m)
+
+
+class TestWhatWasAddedWhileAWarRan(unittest.TestCase):
+    """Belief a with a reason each way, a linkage page and an importance page, and then thirteen entries filed after a war over it
+    began: on the belief, on its reasons, on the page behind a reason's linkage, on the one behind its importance, on an interest,
+    and four a war does not list (another belief's, a cost, a criterion, and a reason beneath the cost)."""
+    WORDS = dict(n1='Trees lower the summer peak load.', n2='Shade cools only the ground it falls on.', n3='City crews already water the medians.',
+                 n4='Thermometers under trees read four degrees lower.', n5='What a tree costs does not say whether to plant it.',
+                 n6='Paved parks flood in heavy rain.', n7='Street heat kills people every summer.', n8='The upkeep is paid for by lower cooling bills.',
+                 n9='Residents ask for cooler streets at every council meeting.', c9='The hottest block on the July map.', k9='Each tree costs the city two hundred dollars.',
+                 k8='The city pays two hundred dollars a tree.')
+    FILED = [('a', 'argument', 'agree', 'n1', 'added_by: ann | added: 2026-01-05'), ('r1', 'argument', 'disagree', 'n2', 'added_by: bob | added: 2026-01-06'),
+             ('r2', 'argument', 'disagree', 'n3', ''), ('r1', 'evidence', 'agree', 'n4', 'added_by: ann | added: 2026-01-07'),
+             ('lk', 'argument', 'disagree', 'n5', 'added_by: cat | added: 2026-01-08'), ('b', 'argument', 'disagree', 'n6', 'added_by: bob | added: 2026-01-08'),
+             ('im', 'interest_listing', '', 'i1', 'added_by: ann | added: 2026-01-09'), ('i1', 'argument', 'agree', 'n9', 'added_by: ann | added: 2026-01-09'),
+             ('a', 'cba', 'disagree', 'k9', ''), ('a', 'criterion', '', 'c9', ''), ('k9', 'argument', 'agree', 'k8', ''),
+             ('a', 'prediction', 'disagree', 'n7', 'added_by: bob | added: 2026-02-01'), ('n1', 'argument', 'disagree', 'n8', 'added_by: bob | added: 2026-02-02')]
+    FOR = {('a', 'n1', 'reason'), ('r2', 'n3', 'reason'), ('r1', 'n4', 'finding'), ('lk', 'n5', 'reason'), ('im', 'i1', 'interest'), ('i1', 'n9', 'reason')}
+    AGAINST = {('r1', 'n2', 'reason'), ('a', 'n7', 'prediction'), ('n1', 'n8', 'reason')}
+
+    @classmethod
+    def setUpClass(cls):
+        import history as HISTORY, render_site as RS
+        cls.RS, cls.H = RS, HISTORY
+        cls.d = corpus()
+        pages, edges = RS.IT.read_csv(cls.d)[:2]
+        pages += [dict(key='lk', kind='linkage', parent='a', x='r2', y='a', type='Argument', direction='Weakens'),
+                  dict(key='im', kind='importance', parent='a', x='r1', y='a', rowkind='reason')]
+        pages += [dict(key=k, kind='claim', text=t, parent='a', **(dict(etype='rct', erq='2', erp='100') if k == 'n4' else {})) for k, t in cls.WORDS.items()]
+        for e in edges:
+            if (e['page'], e.get('claim')) == ('a', 'r1'): e['imp'] = 'im'
+            if (e['page'], e.get('claim')) == ('a', 'r2'): e['link'] = 'lk'
+        cls.began = len(edges)
+        edges += [dict(page=p, section=s, side=side, claim=k, extra=x) for p, s, side, k, x in cls.FILED]
+        RS.IT.write_csv(pages, edges, cls.d, topics=[dict(key='t', name='Cities')])
+        n = cls.began
+        # 21 runs on; 22 ended on January 7; 23 ended on January 8, which the record has not reached; 24 began after everything was filed
+        rows = W.record([], 21, 'a', '2026-01-04', '', 1.0, n, 'ann', 21)
+        rows = W.record(rows, 22, 'a', '2026-01-04', '2026-01-07', 1.0, n, 'ann', 22)
+        rows = W.record(rows, 23, 'a', '2026-01-04', '2026-01-08', 1.0, n, 'bob', 23)
+        rows = W.record(rows, 24, 'a', '2026-02-03', '', 1.0, len(edges), 'ann', 24)
+        rows = W.record(rows, 25, 'r1', '2026-01-04', '', 1.0, n, 'bob', 25)
+        rows = W.record(rows, 26, 'a', '2026-01-04', '', 1.0, None, 'ann', 26)
+        W.write(cls.d, rows)
+        MK.write_marks(cls.d, {('a', '2026-01-07'): 1.5, ('a', '2026-01-08'): 1.6}, {('a', '2026-01-07'): '2026-01-08', ('a', '2026-01-08'): '2026-01-09'})
+        HISTORY.write(cls.d, [], [('2026-01-04', '0' * 40, n), ('2026-01-07', '1' * 40, n + 3)])
+        cls.out = tempfile.mkdtemp(prefix='wars-added-')
+        cls.c, cls.broken = RS.build(cls.d, cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in ('d', 'out'): shutil.rmtree(getattr(cls, d, ''), ignore_errors=True)
+
+    def page(self, war):
+        with open(os.path.join(self.out, 'w', f'{war}.html'), encoding='utf-8') as fh: return fh.read()
+
+    def data(self, war):
+        with open(os.path.join(self.out, API.DIR, 'wars', f'{war}.json'), encoding='utf-8') as fh: return json.load(fh)
+
+    def listed(self, war, side):
+        return {(x['listed_on'], x['key'], x['kind']) for x in self.data(war)['added'] if x['side'] == side}
+
+    def test_each_entry_stands_on_the_side_of_the_war_it_was_filed_for(self):
+        self.assertEqual(self.broken, [])
+        self.assertEqual(self.listed(21, 'for'), self.FOR)
+        self.assertEqual(self.listed(21, 'against'), self.AGAINST)
+        # the same entries, over the reason they were filed beneath: only what is beneath that reason is the war's
+        self.assertEqual(self.listed(25, 'for'), {('r1', 'n4', 'finding')})
+        self.assertEqual(self.listed(25, 'against'), {('r1', 'n2', 'reason')})
+
+    def test_the_sides_are_the_way_each_entry_moves_the_score(self):
+        """The side a war gives an entry is worked out from the sides on the way up. Taking the entry off the tables and
+        reading the belief's Score again says the same without asking how, for every entry that moves it at all."""
+        RS = self.RS
+        pages, edges = RS.IT.read_csv(self.d)[:2]
+        full, moved = RS.score_value(self.c, self.c.tabs['a']), 0
+        for x in self.data(21)['added']:
+            at = next(i for i, e in enumerate(edges) if i >= self.began and (e['page'], e.get('claim')) == (x['listed_on'], x['key']))
+            d = tempfile.mkdtemp(prefix='wars-less-'); self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+            RS.IT.write_csv(pages, edges[:at] + edges[at + 1:], d, topics=[dict(key='t', name='Cities')])
+            c = RS.Corpus(d, 'less'); gone = full - RS.score_value(c, c.tabs['a'])
+            if abs(gone) < 1e-9: continue
+            self.assertEqual('for' if gone > 0 else 'against', x['side'], (x['listed_on'], x['key'], gone)); moved += 1
+        self.assertGreaterEqual(moved, 6)
+
+    def test_the_page_lists_what_its_file_does_with_the_number_each_page_shows(self):
+        import html as HT
+        h = re.search(r'<section\b[^>]*id="added".*?</section>', self.page(21), re.S).group(0)
+        left, right = re.search(r'<div class="side agree">(.*?)</div><div class="side disagree">(.*)</div></div>', h, re.S).groups()
+        seen = 0
+        for side, part in (('for', left), ('against', right)):
+            rows = re.findall(r'<tr\b[^>]*><td class="rk"[^>]*>\d+</td><td class="t"[^>]*>(.*?)</td><td class="sc"[^>]*>(.*?)</td></tr>', part, re.S)
+            want = [x for x in self.data(21)['added'] if x['side'] == side]
+            self.assertEqual(len(rows), len(want), side)
+            for (cell, total), x in zip(rows, want):
+                self.assertIn(f'<a href="../p/{x["key"]}.html">{HT.escape(x["statement"])}</a>', cell)
+                v = x['total_score']
+                # an interest page signs the number itself, and an interest listed for its importance has none
+                self.assertEqual(total, '' if v is None else f'{v:+.2f}' if x['listed_on'] == 'i1' else f'{v:.2f}', x['key'])
+                self.assertEqual(f'<a href="../p/{x["listed_on"]}.html">' in cell, x['listed_on'] != 'a', x['key'])
+                self.assertEqual(re.findall(r'href="\.\./u/([^"]+)\.html"', cell), [x['added_by']] if x['added_by'] else [], x['key'])
+                self.assertIn(x['added'] or '', cell)
+                seen += 1
+        self.assertEqual(seen, len(self.FOR) + len(self.AGAINST))
+        # the number is the one at the end of the entry's line on the page it is listed on
+        n1 = next(x for x in self.data(21)['added'] if x['key'] == 'n1')
+        with open(os.path.join(self.out, 'p', 'a.json'), encoding='utf-8') as fh: entries = {e['page']: e for e in json.load(fh)['entries']}
+        self.assertEqual(f'{n1["total_score"]:.2f}', f'{entries["n1"]["total_score"]:.2f}')
+        self.assertGreater(n1['total_score'], 0)
+
+    def test_a_war_that_is_over_lists_nothing_filed_after_its_last_day(self):
+        # the record says how many entries there were when January 7 ended: the first three and no more
+        self.assertEqual({k for x in ('for', 'against') for _, k, _ in self.listed(22, x)}, {'n1', 'n2', 'n3'})
+        # it has not reached January 8, so there the day each entry carries decides, and one that carries none is listed
+        self.assertEqual({k for x in ('for', 'against') for _, k, _ in self.listed(23, x)}, {'n1', 'n2', 'n3', 'n4', 'n5'})
+        self.assertEqual(self.H.entries_at(self.c.history_days, '2026-01-06'), self.began)
+        self.assertIsNone(self.H.entries_at(self.c.history_days, '2026-01-08'))
+        self.assertIsNone(self.H.entries_at(self.c.history_days, '2026-01-01'))
+
+    def test_a_war_with_nothing_added_shows_no_such_part(self):
+        for war in (24, 26):
+            self.assertEqual(self.data(war)['added'], [], war)
+            self.assertNotIn('id="added"', self.page(war)); self.assertNotIn('Added Since', self.page(war))
+
+    def test_the_api_page_names_everything_an_entry_holds(self):
+        said = dict(API.ITS_OWN_FILE)['added']
+        for x in self.data(21)['added']:
+            self.assertEqual(set(x), {'key', 'statement', 'kind', 'side', 'listed_on', 'total_score', 'added_by', 'added'})
+        for k in x: self.assertIn(k, said)
+        with open(os.path.join(self.out, API.DIR, 'wars.json'), encoding='utf-8') as fh:
+            for w in json.load(fh)['wars']: self.assertNotIn('added', w)
 
 
 if __name__ == '__main__':

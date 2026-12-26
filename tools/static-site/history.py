@@ -4,7 +4,7 @@ A Score is free to range like a price, and it moves whenever something is filed 
 only the Score of its own day, so a page could not say how it had moved, and a game could not start from the Score of
 a past day. This module keeps the record: content/history.csv has a line for each day on which a page's Score came out
 different from the day before, back to the day the tables were first published, and content/history_days.csv names the
-version of the tables each day was worked out from.
+version of the tables each day was worked out from, with how many entries they held.
 
     a day           is a UTC day, and its tables are the last version the default branch held before the day ended.
                     The repository keeps every version, so nothing is measured on the day: a day is worked out
@@ -36,7 +36,7 @@ from market import shown        # a Score at the two decimals a page shows, one 
 
 CONTENT = os.path.join(HERE, 'content')
 FILE, DAYS = 'history.csv', 'history_days.csv'
-COLS, DAY_COLS = ('day', 'page', 'score', 'moved'), ('day', 'commit')
+COLS, DAY_COLS = ('day', 'page', 'score', 'moved'), ('day', 'commit', 'entries')
 AT = 'tools/static-site/'                    # where the tables sit in the repository
 TABLES = (AT + 'content/pages.csv', AT + 'content/edges.csv')
 WORKBOOK = AT + 'ISE_Data_Entry.xlsx'        # what the first days were kept in, before the tables were files
@@ -51,6 +51,9 @@ SIGN = {'for': 1, 'against': -1}
 # page still open and the side the settled share went to; the prediction that settled most; and {(entry, side, words): its line},
 # a line being its weight and then its factors, in the order of FACTORS
 State = collections.namedtuple('State', 'kind score open tilt settled_by entries')
+# one version of the tables: {page: State}, and how many entries the tables held. Entries are only ever appended, so the count
+# says later which of them were there (a war of ideas lists what was added while it ran)
+Version = collections.namedtuple('Version', 'pages entries')
 # one part of a change: the amount, what happened, the entry (None for one with no page), its side, and the values of the
 # factor that moved, where one did. `others` carries how many entries the sum is over
 Part = collections.namedtuple('Part', 'amount what entry side was now others', defaults=(None, None, None, None, 0))
@@ -59,8 +62,8 @@ Line = collections.namedtuple('Line', 'day score change moved')
 
 # ------------------------------------------------------------------------------------------------ one version of the tables
 def measure(content):
-    """{page: State} for every belief and claim page in one version of the tables. The entries are the ones the page's own
-    file lists (render_site.entries_json), so the record splits a Score the way the page does."""
+    """One version of the tables, with a State for every belief and claim page. The entries are the ones the page's own file
+    lists (render_site.entries_json), so the record splits a Score the way the page does."""
     import render_site as RS
     c = RS.Corpus(content, 'history')
     out = {}
@@ -77,7 +80,7 @@ def measure(content):
         left = s['score'] - sum(worth(k[1], e, state) for k, e in entries.items())
         if abs(left) > 1e-4: raise ValueError(f'{c.key[pid]}: its Score is not the sum of its entries, by {left:+.6f}')
         out[c.key[pid]] = state
-    return out
+    return Version(out, len(c.rows[1]))
 
 
 def worth(side, line, state):
@@ -189,8 +192,14 @@ def read(content):
 
 
 def read_days(content):
-    """[(day, the version of the tables it was worked out from)], the oldest first."""
-    return [(d['day'], d['commit']) for d in _rows(content, DAYS)]
+    """[(day, the version of the tables it was worked out from, how many entries they held)], the oldest first."""
+    return [(d['day'], d['commit'], int(d.get('entries') or 0)) for d in _rows(content, DAYS)]
+
+
+def entries_at(days, day):
+    """How many entries the tables held at the end of `day`, or None while the record has not reached it."""
+    held = [d for d in days if d[0] <= day]
+    return held[-1][2] if held and days[-1][0] >= day else None
 
 
 def write(content, lines, days):
@@ -313,11 +322,11 @@ def at_end_of(repo, day):
     """{page: State} at the end of `day`, from the last version of the tables the default branch held by then."""
     held = repo.versions((datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat())
     if not held: raise RuntimeError(f'The repository holds no tables from {day} or before.')
-    with tempfile.TemporaryDirectory(prefix='history-') as d: return measure(repo.tables(held[-1][1], d))
+    with tempfile.TemporaryDirectory(prefix='history-') as d: return measure(repo.tables(held[-1][1], d)).pages
 
 
 def _measure(job):
-    """One day, in a process of its own: its States, or in words why its tables could not be read."""
+    """One day, in a process of its own: its Version, or in words why its tables could not be read."""
     root, ref, commit = job
     try:
         with tempfile.TemporaryDirectory(prefix='history-') as d: return measure(Repo(root, ref).tables(commit, d))
@@ -325,7 +334,7 @@ def _measure(job):
 
 
 def states(repo, versions):
-    """The States of every page in each version, in order. Days are worked out side by side, one to a processor, and only
+    """Each version measured, in order. Days are worked out side by side, one to a processor, and only
     a few are held at a time, however many there are."""
     from concurrent.futures import ProcessPoolExecutor
     jobs, n = [(repo.root, repo.ref, commit) for _, commit in versions], os.cpu_count() or 1
@@ -371,20 +380,21 @@ def update(content, repo, today, every=False):
     held, pages = read_days(content), read(content)
     lines = [(l.day, p, l.score, l.moved) for p, ls in pages.items() for l in ls]
     last = {p: ls[-1].score for p, ls in pages.items()}
-    a, days, again = {}, list(held), every or not held or any(d not in versions for d in held)
+    a, days, again = {}, list(held), every or not held or any(d[:2] not in versions for d in held)
     if not again:
-        a = next(states(repo, held[-1:]))
-        again = isinstance(a, str) or not agrees(a, last)
+        a = next(states(repo, [held[-1][:2]]))
+        again = isinstance(a, str) or a.entries != held[-1][2] or not agrees(a.pages, last)
+        if not again: a = a.pages
     if again: a, lines, last, days = {}, [], {}, []
     new = [v for v in versions if not days or v[0] > days[-1][0]]
     for (day, commit), b in zip(new, states(repo, new)):
         if isinstance(b, str): print(f'::warning::The tables of {day} cannot be read by the code in force now, so that day is left out ({b})'); continue
-        lines += lines_of(day, a, b, last); a = b; days.append((day, commit))
+        lines += lines_of(day, a, b.pages, last); a = b.pages; days.append((day, commit, b.entries))
     if not days: raise RuntimeError('No day could be worked out, so the record is left as it is.')
     before = [open_text(os.path.join(content, f)) for f in (FILE, DAYS)]
     write(content, lines, days)
     if before == [open_text(os.path.join(content, f)) for f in (FILE, DAYS)]: return None
-    return dict(days=[d for d, _ in days if (d, _) not in held], again=again and bool(held))
+    return dict(days=[d[0] for d in days if d not in held], again=again and bool(held))
 
 
 def open_text(path):
@@ -423,7 +433,7 @@ def main(argv=None):
     elif a.write: done = update(a.content, repo, today, a.all)
     else:
         days, versions = read_days(a.content), repo.versions(today)
-        print(len([v for v in versions if v not in days]) + bool(repo.code_changed()))
+        print(len(set(versions) - {d[:2] for d in days}) + bool(repo.code_changed()))
         return 0
     print('nothing to add' if done is None else ('worked out again; ' if done['again'] else '') + f'added {", ".join(done["days"]) or "no day"}')
     return 0

@@ -470,7 +470,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. The '
              'only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it; each counts '
              'from the day it is posted and is argued down like any other, so a side raises its strength by making its case where the '
-             'other side can answer it. <b>Limits.</b> An account can start '
+             'other side can answer it. The war&rsquo;s page lists what each side has added since it began, and who added it. <b>Limits.</b> An account can start '
              f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. A '
              'change to the rule a Score is counted by moves a war&rsquo;s numbers as it moves the Score. <b>For a game.</b> Every war is a '
              'file a game or any other program reads, as often as once a day: <a href="api.html">API</a> lists the addresses and fields. '

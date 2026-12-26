@@ -83,8 +83,8 @@ GOALS = [
          goal='A video game where your character&rsquo;s strength, speed, recovery rate, and other abilities depend on the '
               'performance scores of different beliefs in an argument analysis system.',
          standing=PART,
-         built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
-               'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score, every war, and every Score a belief has had '
+         built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
+               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, every war, and every Score a belief has had '
                'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
@@ -202,7 +202,6 @@ LEFT = [
     ('Show what a linked market', 'markets'),
     ('List the beliefs whose Scores', 'game markets'),
     ('Keep a change in how', 'game markets'),
-    ('Show on each war of', 'game'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),

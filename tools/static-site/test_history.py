@@ -451,12 +451,14 @@ class TestTheRecordOnTheSite(unittest.TestCase):
 
     def test_it_goes_back_to_the_first_day_of_the_tables(self):
         self.assertEqual(self.days[0][0], '2026-09-19'); self.assertGreaterEqual(len(self.days), 20)
-        names = [d for d, _ in self.days]
+        names, held = [d[0] for d in self.days], [d[2] for d in self.days]
         self.assertEqual(names, sorted(set(names)))
-        for _, commit in self.days: self.assertRegex(commit, r'^[0-9a-f]{40}$')
+        for _, commit, _ in self.days: self.assertRegex(commit, r'^[0-9a-f]{40}$')
+        # entries are only ever appended, so a day never holds fewer than the day before it
+        self.assertEqual(held, sorted(held)); self.assertGreater(held[0], 0)
 
     def test_every_line_holds_together(self):
-        names, seen = {d for d, _ in self.days}, 0
+        names, seen = {d[0] for d in self.days}, 0
         for key, lines in self.rec.items():
             self.assertEqual([l.day for l in lines], sorted({l.day for l in lines}), key)
             held = 0.0

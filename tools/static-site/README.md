@@ -432,7 +432,7 @@ that has already posted.
 
 **Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
-`content/history_days.csv` names the version of the tables each day was read from. `history.py` works a day out afterwards
+`content/history_days.csv` names the version of the tables each day was read from and how many entries they held. `history.py` works a day out afterwards
 from the last version the default branch held before the day ended (UTC), so it needs a copy of the repository with its whole
 history, and refuses a shallow one. Every day is counted by the rule in force now: a run first works out the last recorded
 day again, and where any Score differs it works out every day again, so a line is always something filed. `moved` splits
@@ -475,8 +475,13 @@ changed), `wars.json` and `wars/<number>.json`. `api.html`
 documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
 under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
 the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
-(`test_wars.py` scans the scoring modules), and a war moves no number on any page. Not built: a war page's account of
-what was added since it began, joining a side under an account, and a tournament over several beliefs.
+(`test_wars.py` scans the scoring modules), and a war moves no number on any page. A war's page lists what was filed on
+its belief, or on a page beneath it, while the war ran, with who filed it and what it counts for on the page it was filed
+on, each on the side of the war it was filed for (`render_site.added_since`; a reason against a reason to agree is against
+the belief). `wars.csv` keeps how many entries the tables held when a war began, and entries are only ever appended, so
+those past that count are the war's; a war that is over stops at the count `history_days.csv` gives for its last day. The
+war's own file carries the same list as `added`. Not built: joining a side under an account, and a tournament over several
+beliefs.
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

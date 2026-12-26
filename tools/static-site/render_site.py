@@ -7,7 +7,7 @@ Input is the data-entry workbook (two flat sheets). Output is a folder that work
 subfolder of ideastockexchange.org, or a local file. No JavaScript is required to read a page. Nothing typed is a
 score: every number here is computed by score_reference.Model from the same tables the workbook is built from.
 """
-import html, json, os, re, shutil, sys
+import collections, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ise_tables import read_source, read_topics, read_groups, tables_to_specs, entry_keys, is_page, topic_rows, group_rows
 import ise_tables as IT
@@ -5818,9 +5818,62 @@ def wars_line(c, pid):
 WAR_RULE = (f'Player strength = {WARS.BASE:,} + {WARS.PER_POINT} &times; Change for the side for it, and {WARS.BASE:,} &minus; {WARS.PER_POINT} '
             f'&times; Change for the side against it, never below {WARS.FLOOR}.')
 
+# the parts of a page a Score reads: (section, side) of an entry -> (where its line is in Corpus.stats, what it is called, which
+# way it pushes the page it is listed on). An interest is listed on an importance page, and raises the importance of a reason.
+READ_BY_A_SCORE = {('argument', 'agree'): ('agree', 'reason', 1), ('argument', 'disagree'): ('disagree', 'reason', -1),
+                   ('evidence', 'agree'): ('for', 'finding', 1), ('evidence', 'disagree'): ('against', 'finding', -1),
+                   ('prediction', 'agree'): ('pt', 'prediction', 1), ('prediction', 'disagree'): ('pf', 'prediction', -1),
+                   ('interest_listing', ''): ('interests', 'interest', 1)}
+
+def read_by_a_score(c):
+    """{page: [(an entry's place in the tables, the entry, its line in Corpus.stats and its place there, what it is called, which way
+    it pushes the page)]}, for every entry a Score reads. Made once."""
+    if getattr(c, '_read', None) is None:
+        c._read, n = {}, collections.Counter()
+        for i, e in enumerate(c.rows[1]):
+            part = READ_BY_A_SCORE.get((e.get('section'), e.get('side') or ''))
+            if part is None: continue
+            line, kind, way = part
+            c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
+    return c._read
+
+def added_since(c, w):
+    """Every entry filed on a war's page, or on a page beneath it, while the war ran, the heaviest first: what the entry is, the
+    page it is listed on, its Total score as that page shows it, and the side of the war it was filed for. A reason against a
+    reason to agree is against the belief, and a page read from both sides counts where it is read nearest the top.
+
+    An entry is the war's when it is past the count the tables held as the war began, because entries are only ever appended. A
+    war that is over stops at the count they held when its last day ended (history.entries_at); until the record has reached
+    that day, at the entries dated after it."""
+    if w.get('entries') is None: return []
+    over = w['state'] == WARS.ENDED
+    end = HISTORY.entries_at(c.history_days, w['ends']) if over else None
+    side, level, out = {w['page']: 1}, [w['page']], []
+    while level:
+        beneath = []
+        for key in level:
+            pid = c.tabs[key]
+            for i, e, (line, n), kind, part_way in read_by_a_score(c).get(key, ()):
+                way = part_way * side[key]
+                if i >= w['entries'] and (end is None or i < end):
+                    d = dict(id=c.tabs.get(e.get('claim')), text=e.get('text'), source=e.get('source'), **IT.parse_extra(e.get('extra')))
+                    if not (over and end is None and (d.get('added') or '') > w['ends']):
+                        r = c.stats(pid)['rows'][line][n] if line in c.stats(pid)['rows'] else None
+                        counting = r is not None and 'weight' in r
+                        # a page that counts every reason shows a weight, which its side signs; any other shows it signed already
+                        total = counted_weight(r) if counting else r['score'] if r is not None else None
+                        out.append(dict(d=d, on=pid, kind=kind, own='for' if part_way > 0 else 'against', side='for' if way > 0 else 'against',
+                                        total=total, shown=f2(total) if counting else sf(total),
+                                        pull=0.0 if total is None else total if counting else total * part_way))
+                for col in ('claim', 'link', 'imp', 'uniq'):
+                    k = e.get(col)
+                    if k in c.tabs and k not in side: side[k] = way; beneath.append(k)
+        level = beneath
+    return sorted(out, key=lambda x: (x['total'] is None, -x['pull'], c.rowtext(x['d'])))
+
 def render_war(c, w, title):
-    """One war of ideas: what it is over, the Score it started at, the Score it is compared with, and each side's
-    Player strength. Every war's page is this template and differs only in its numbers."""
+    """One war of ideas: what it is over, the Score it started at, the Score it is compared with, each side's Player
+    strength, and what has been added since it began. Every war's page is this template and differs only in its numbers."""
     pid = c.tabs[w['page']]; name = c.standalone(pid); ended = w['state'] == WARS.ENDED
     o = [root_head(f'War of ideas {w["war"]}: {name}', [('Home', '../index.html'), (WARS_TITLE, '../wars.html'), (f'War {w["war"]}', '')],
                    up='../', main_class='index')]
@@ -5832,9 +5885,26 @@ def render_war(c, w, title):
             ('Player strength', strength_words(w))]
     o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
              f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
-    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {"belief" if c.kind(pid) == "belief" else "claim"}'),
-          (f'../{API.DIR}wars/{w["war"]}.json', 'This war as data'), ('../api.html', API_TITLE)]
+    noun = 'belief' if c.kind(pid) == 'belief' else 'claim'
+    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {noun}')]
+    if score_history(c, pid): go.append((f'../p/{c.href(pid)}#history', 'Score History'))
+    go += [(f'../{API.DIR}wars/{w["war"]}.json', 'This war as data'), ('../api.html', API_TITLE)]
     o.append('<p class="views">' + ' · '.join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in go) + '</p>')
+    added = added_since(c, w)
+    if added:
+        H = Html(c, '../p/', '../')
+        def filed(rows):
+            if not rows: return ''
+            h = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Added</th><th>Total score</th></tr></thead><tbody>']
+            for i, x in enumerate(rows, 1):
+                # an entry beneath the belief says which page it was filed on, and as what
+                on = '' if x['on'] == pid else f'<div class="src">{x["kind"].capitalize()} {x["own"]}: {H.a(x["on"], strip_period(c.standalone(x["on"])))}</div>'
+                h.append(f'<tr><td class="rk">{i}</td><td class="t">{H.rowtext(x["d"])}{on}</td><td class="sc">{x["shown"]}</td></tr>')
+            return ''.join(h) + '</tbody></table>'
+        o.append(H.section('Added Since the War Began', f'Filed on the {noun}, or on a page beneath it, while the war ran. Total score is what each counts for on the page it was filed on.',
+                           GUIDE.link('war-page'), anchor='added')
+                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed([x for x in added if x['side'] == 'for']), filed([x for x in added if x['side'] == 'against']))
+                 + '</section>')
     o.append(stamp(c, up='../') + FOOT)
     return ''.join(o)
 
@@ -5889,7 +5959,11 @@ def api_files(c):
                     history=[(l.day, l.score) for l in c.history.get(c.key[b], [])])
                for b in best_beliefs(c)]
     wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC) for w in wars_of(c)]
-    return API.files(PUBLIC, NEW_ISSUE, c.prov.get('rev') or None, c.prov.get('date') or None, beliefs, wars, [d for d, _ in c.history_days])
+    added = {w['war']: [dict(key=c.key.get(x['d'].get('id')), statement=c.rowtext(x['d']), kind=x['kind'], side=x['side'], listed_on=c.key[x['on']],
+                             total_score=None if x['total'] is None else MARKET.shown(x['total']),
+                             added_by=x['d'].get('added_by') or None, added=x['d'].get('added') or None) for x in added_since(c, w)]
+             for w in wars_of(c)}
+    return API.files(PUBLIC, NEW_ISSUE, c.prov.get('rev') or None, c.prov.get('date') or None, beliefs, wars, [d[0] for d in c.history_days], added)
 
 def render_api(c, title):
     """The reference page for the files a game or program reads (site_api.py): every address, every field, the rule for
@@ -5923,7 +5997,7 @@ def render_api(c, title):
              f'line, the war gets a number, and its file is at <code>{esc(at)}wars/{{war}}.json</code> from the next build of the site, usually '
              'within the hour. A war may be given a last day. A program that keeps its own starting line needs no war: it reads a '
              'belief&rsquo;s Score, keeps it, and applies the rule above.</p></section>')
-    o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS)
+    o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS + API.ITS_OWN_FILE)
              + f'<p class="blurb"><code>{esc(at)}wars.json</code> holds every war in this shape under <code>wars</code>, running wars first. '
                'It and a war&rsquo;s own file also carry <code>strength_rule</code>, the rule as <code>index.json</code> gives it.</p></section>')
     o.append('<section id="beliefs"><h2><span>Every belief</span></h2>' + table(API.BELIEF_FIELDS)
@@ -9155,7 +9229,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
-        for w in wars_of(c): _write(os.path.join(outdir, 'w', w['war'] + '.html'), blurbs_below(ths(render_war(c, w, title))))
+        for w in wars_of(c): _write(os.path.join(outdir, 'w', w['war'] + '.html'), collapse_tables(blurbs_below(ths(render_war(c, w, title)))))
         shutil.copy(WARS.path(content), os.path.join(outdir, 'data', WARS.FILE))
     for fname, page in render_wars(c, title).items(): _write(os.path.join(outdir, fname), blurbs_below(ths(page)))
     _write(os.path.join(outdir, 'api.html'), blurbs_below(ths(render_api(c, title))))

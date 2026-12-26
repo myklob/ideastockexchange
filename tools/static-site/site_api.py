@@ -34,8 +34,14 @@ EVERY_FILE = [
     ('built_from', 'The revision of the site&rsquo;s tables the file was worked out from.'),
     ('built_on', 'The day of that revision, as YYYY-MM-DD. The numbers are as of that day.'),
 ]
-# what the list of wars and a war's own file carry beside the war
+# what the list of wars and a war's own file carry beside the war, and what its own file alone carries
 WITH_A_WAR = [('strength_rule', 'The rule for Player strength, as index.json gives it.')]
+ITS_OWN_FILE = [
+    ('added', 'What was filed on the belief, or on a page beneath it, while the war ran, the heaviest first. Each has key (its own page, or null), '
+              'statement, kind (reason, finding, prediction or interest), side (for or against: the side of the war it was filed for), '
+              'listed_on (the key of the page it was filed on), total_score (what it counts for on that page, or null), and added_by and '
+              'added (the GitHub account that filed it and the day, each null where the tables hold none). In the war&rsquo;s own file only.'),
+]
 INDEX_FIELDS = [
     ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
     ('explained', 'The page that explains these files.'),
@@ -84,10 +90,11 @@ def start_a_war(new_issue, key='{key}'):
     return f'{new_issue}?template=war.yml&labels=war&page={key}'
 
 
-def files(site, new_issue, built_from, built_on, beliefs, wars, days=()):
+def files(site, new_issue, built_from, built_on, beliefs, wars, days=(), added=None):
     """Every file under api/v1/, as {path under the site: data}. `beliefs` is one dict a belief with key, statement,
     score, truth, topic, complete and history, its [(day, Score)]; `wars` is every war as wars.as_json gives it, in the
-    order the list shows them; `days` is every day the record of past Scores was worked out for."""
+    order the list shows them; `days` is every day the record of past Scores was worked out for; `added` is what was filed
+    while each war ran, {war: [entry]}."""
     stamp = {'built_from': built_from, 'built_on': built_on}
     at = site + DIR
     out = {
@@ -104,5 +111,5 @@ def files(site, new_issue, built_from, built_on, beliefs, wars, days=()):
         DIR + 'wars.json': dict(stamp, strength_rule=WARS.rule_json(), wars=list(wars)),
     }
     for w in wars:
-        out[f'{DIR}wars/{w["war"]}.json'] = dict(stamp, strength_rule=WARS.rule_json(), **w)
+        out[f'{DIR}wars/{w["war"]}.json'] = dict(stamp, strength_rule=WARS.rule_json(), **w, added=(added or {}).get(w['war'], []))
     return out

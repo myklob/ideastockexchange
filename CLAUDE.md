@@ -861,7 +861,7 @@ from scratch with today's belief score", and section 11c of his page rules). Eac
 line, latest first: the Score when the day ended (UTC), the change, and what moved it, with a drawing above the table
 (`history_section`, `history.chart`, the readout under the pointer in `page.js`). A page whose Score has never moved has no such
 part. The record is `content/history.csv` (only the days a Score changed) and `content/history_days.csv` (which version of the
-tables each day was read from). **The nightly job writes both and nobody else does**, so no pull request touches them. Nothing is
+tables each day was read from, and how many entries they held). **The nightly job writes both and nobody else does**, so no pull request touches them. Nothing is
 measured on the day: the repository holds every version of the tables, so a day is worked out afterwards from the last version the
 default branch held before it ended, and a night the job misses is filled in by the next. **Every day is counted by the rule in
 force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
@@ -916,10 +916,12 @@ one reason added to a belief moves its Score by about 0.25 to 0.33 and one findi
 bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: the only thing that moves
 a Score is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
-is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change and both
-strengths, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
+is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
+strengths and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
 and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
-both directions. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+both directions. What was added (`added_since`) is every entry a Score reads that was filed on the page or beneath it while the
+war ran, on the side of the war it was filed for, which a test holds to the way taking the entry off moves the Score; it rests
+on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
 field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's

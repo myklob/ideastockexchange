@@ -38,6 +38,7 @@ Pick a belief. Write down its Score today. Two sides start level, and from then 
 - **The rule.** The side for the belief gains 100 (`PER_POINT`) for each point the Score rises and loses 100 for each point it falls. The side against gets the opposite. Neither goes below 0 (`FLOOR`).
 - **Rounding.** Scores are compared at the two decimals a page shows, so a strength is always a whole number. A move nobody can see on the page is no move.
 - **The end.** A war may have a last day. Once that day is over, a daily job writes down the Score the page had, and the war reads that number from then on. A war with no last day keeps running.
+- **What was added.** The war's page lists what was filed on the belief, or on a page beneath it, while the war ran: who filed it, what it counts for where it was filed, and the side of the war it was filed for. A reason against a reason to agree is on the side against the belief (`added_since` in `render_site.py`).
 - **Limits.** One account can start three wars a day (`A_DAY`). A second war over the same page, started the same day with the same last day, is the first one. Editing the form does not move the starting line.
 
 A war that starts at a Score of 4.16:
@@ -60,7 +61,7 @@ The site has no server, so its API is a set of files rewritten at every build, w
 | [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score, for a game that keeps its own starting line |
 | [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, for a game that starts a character on a past day |
 | [`wars.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/wars.json) | Every war with its numbers, running wars first |
-| `wars/<number>.json` | One war |
+| `wars/<number>.json` | One war, with what was added while it ran, on which side and by whom |
 
 `site_api.py` calls v1 a promise: no address or field is removed, renamed or given a new meaning. A field may be added. A change that would break a program goes under `api/v2/`. Every field is described on the [API page](https://myklob.github.io/ideastockexchange/beliefs/api.html).
 
