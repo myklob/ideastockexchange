@@ -6170,7 +6170,8 @@ WEIGHED_BY = ('claim', 'link', 'imp', 'uniq', 'bearing')
 def read_by_a_score(c):
     """{page: [(an entry's place in the tables, the entry, its line in Corpus.stats and its place there, what it is called, which way
     it pushes the page)]}, for every entry a Score reads. A premise the page cannot stand without is on no line of a Score, but it can
-    hold the page's truth down, so it is here with None for its line. Made once."""
+    hold the page's truth down, so it is here with None for its line, and so is a necessary helping argument, which can hold a linkage
+    down. Made once."""
     if getattr(c, '_read', None) is None:
         c._read, n = {}, collections.Counter()
         for i, e in enumerate(c.rows[1]):
@@ -6180,6 +6181,8 @@ def read_by_a_score(c):
                 c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
             elif e.get('section') == 'component' and IT.parse_extra(e.get('extra')).get('lb', '').upper() == 'Y':
                 c._read.setdefault(e['page'], []).append((i, e, None, 'premise', 1))
+            elif (e.get('section'), e.get('side')) == ('assumption', 'agree') and c.link_counts(c.tabs.get(e['page'])):
+                c._read.setdefault(e['page'], []).append((i, e, None, 'helping argument', 1))
     return c._read
 
 def rests_on(c, key):
@@ -6189,12 +6192,15 @@ def rests_on(c, key):
     while level:
         steps, beneath = steps + 1, []
         for page, way in level:
-            for _, e, line, _, part_way in read_by_a_score(c).get(page, ()):
+            for _, e, line, part, part_way in read_by_a_score(c).get(page, ()):
                 if line is None and page == key: continue      # a premise holds down a page's own truth, which its own Score does not read
-                for k in (e.get(col) for col in WEIGHED_BY):
+                for col in WEIGHED_BY:
+                    k = e.get(col)
                     if k not in c.tabs: continue
+                    # a reason that a helping argument is needed tightens its hold on the linkage, and one that it is not loosens it
+                    to = part_way * way * (-1 if col == 'link' and part == 'helping argument' else 1)
                     ways = out.setdefault(k, (steps, set()))[1]
-                    if part_way * way not in ways: ways.add(part_way * way); beneath.append((k, part_way * way))
+                    if to not in ways: ways.add(to); beneath.append((k, to))
         level = beneath
     return out
 
