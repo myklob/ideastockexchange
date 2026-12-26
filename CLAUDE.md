@@ -1125,6 +1125,20 @@ score goes in it**, because a score there is one reader's typed opinion. A made-
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
 
+**A topic comes back the same way, by hand** (`bring.js`, on `outline.html#ameliorate`). It reads a downloaded topic file in
+the reader's browser, sends nothing, and writes a Reason Outline into a box for the reader to word and post, so intake, the
+duplicate check and `standalone.py` all apply. Ameliorate gives every box and line a new id when it opens a file and keeps
+their notes, so the notes are what says a line came from here: a box's hold its page's address and a line's hold
+`ameliorate.HERE`, the same words in both files (`test_bring.py`). Every belief sent out and brought back adds nothing, and
+what was added there comes back filed where it was drawn. A fact there has no side, so it waits behind two slashes until the
+reader gives it one, and everything a belief page has no place for is named at the foot: nothing is dropped without a word.
+
+**A prediction shows what is at stake in it** (`at_stake()`, `stake_line()`; from Alex Weissenfels's suggestion that people who
+disagree about a forecast can still plan together for its failing). The line under a prediction names the interests its
+importance page lists, each on the side of this belief that lists it, and `p/<key>.json` carries them as
+`interests_at_stake`. No new cell holds it: file an interest on the prediction's importance page and the line appears. No
+scorer reads it.
+
 The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
