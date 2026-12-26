@@ -91,10 +91,10 @@ CREATE TABLE IF NOT EXISTS page (
 );
 
 -- The question of a formula-built page is rendered, never stored:
---   linkage   (Argument/Evidence): If it were true that: "{x.text}",  it would significantly {strengthen|weaken} the conclusion that: "{y.text}"
---   linkage   (Prediction):        If it were observed that: "{x.text}", ...
---   linkage   (Interest):          If it were true that: "{x.text}",  it would matter to the interest: "{y.text}"
---   linkage   (Media):             The work: "{x.text}"  {supports|weakens} the conclusion that: "{y.text}"
+--   linkage   (Argument/Evidence): If this were true ({x.text}), it would necessarily {strengthen|weaken} the belief that: {y.text}
+--   linkage   (Prediction):        If this came true ({x.text}), ...
+--   linkage   (Interest):          If this were true ({x.text}), it would matter to the interest: {y.text}
+--   linkage   (Media):             If this work were right ({x.text}), it would necessarily {strengthen|weaken} the belief that: {y.text}
 --   importance:                    This {rowkind}: "{x.text}"  addresses the most important interest at stake in the belief: "{y.text}"
 --   uniqueness:                    The reason: "{x.text}"  makes a different point from: "{y.text}"
 --   equivalence:                   The belief: "{x.text}"  makes the same claim as: "{y.text}"

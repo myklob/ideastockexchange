@@ -222,7 +222,8 @@ FILES = [
                      'the Argument Interchange Format.'),
     ('p/{key}.json', 'Everything worked out for one page: its Score, its truth score and what each is made of. On a belief or a '
                      'claim it lists each reason, finding and prediction by its own address, with the figures on its line, so a '
-                     'program can walk a belief&rsquo;s tree from file to file.'),
+                     'program can walk a belief&rsquo;s tree from file to file, and the claims that say much the same thing, broader and '
+                     'narrower ones apart (sayings).'),
     ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
                        'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '

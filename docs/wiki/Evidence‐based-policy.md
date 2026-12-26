@@ -299,7 +299,7 @@ For an evidence-based-policy page this is the right property to have. It means y
 
 #### Linkage: relevance between evidence and conclusion
 
-**Built, and wider than the 2025 page said.** A row may name a linkage page, a page of kind `linkage` whose question is rendered "If it were true that X, it would significantly strengthen/weaken the conclusion that Y" ([`export_db.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/export_db.py)). Its truth score, argued like any other page, is the `Link` factor. With no linkage page, `DEFLINK = 1`: start trusting, and let a challenger argue it down. The 2025 page tied linkage to evidence; the code applies it identically to arguments, evidence and predictions ("One formula for arguments, evidence and predictions alike"). Readers can also vote yes or no on whether a reason bears on the page it is filed under, counted apart from votes on whether it is true; shown, never scored. 34 linkage pages exist for the whole corpus. See [[Evidence to Conclusion Relevance Score]], [[Linkage Scores]] and [[Template: Linkage Evaluation]].
+**Built, and wider than the 2025 page said.** A row may name a linkage page, a page of kind `linkage` whose question is rendered "If this were true (X), it would necessarily strengthen/weaken the belief that: Y" ([`export_db.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/export_db.py)). Its truth score, argued like any other page, is the `Link` factor. With no linkage page, `DEFLINK = 1`: start trusting, and let a challenger argue it down. The 2025 page tied linkage to evidence; the code applies it identically to arguments, evidence and predictions ("One formula for arguments, evidence and predictions alike"). Readers can also vote yes or no on whether a reason bears on the page it is filed under, counted apart from votes on whether it is true; shown, never scored. 34 linkage pages exist for the whole corpus. See [[Evidence to Conclusion Relevance Score]], [[Linkage Scores]] and [[Template: Linkage Evaluation]].
 
 **The app differs.** Its `Argument` table defaults `linkageScore` to 0.1 ([`prisma/schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)), and its linkage debates score `LS = (A - D) / (A + D)` on [-1, 1] (`scoreLinkageDebate` in [`scoring-engine.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts)).
 
@@ -364,7 +364,7 @@ What each of the three is on the site today:
 |---|---|---|
 | Measurement: "We observed Y" | The finding's own page. Its truth is argued by its own rows, starting from its evidence starting point | **Built** |
 | Methodology: "Our method was reliable" | The three typed columns `etype`, `erq`, `erp`. Random assignment is the `rct` tier (0.85); "N=5000" has no field | **Partly built.** Typed by an author, not argued. The method page: "The wiki says the category should itself be argued in pro and con form. Here it is typed" |
-| Inference: "Observing Y proves X" | The row's linkage page, "If it were true that X, it would significantly strengthen/weaken the conclusion that Y" | **Built**, default `DEFLINK = 1` |
+| Inference: "Observing Y proves X" | The row's linkage page, "If this were true (X), it would necessarily strengthen/weaken the belief that: Y" | **Built**, default `DEFLINK = 1` |
 
 #### The impact formula
 
