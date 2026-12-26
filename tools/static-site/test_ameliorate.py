@@ -2,7 +2,7 @@
 
 The owner, December 2026, of six other projects: "search these projects for ways we could integrate our efforts, merge,
 share resources, share code, get our APIs to do stuff together". The file is what Ameliorate's playground opens under
-More, Upload. These hold it to that tool's own limits, to the tables it is made from, and away from every score.
+More, Topic, Upload. These hold it to that tool's own limits, to the tables it is made from, and away from every score.
 """
 import ast, copy, json, os, re, shutil, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))

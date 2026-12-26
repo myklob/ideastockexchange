@@ -201,7 +201,7 @@ WORDS = [
 # get our APIs to do stuff together". What works today is held by a test where it is a file or an address of this site's.
 PROJECTS = [
     (AMELIORATE, 'Each belief is written as a topic file, <code>ameliorate/{key}.json</code>, which Ameliorate&rsquo;s playground opens under '
-                 'More, Upload, with no account. A topic downloaded there comes in as <a href="outline.html#ameliorate">an outline to edit and '
+                 'More, Topic, Upload, with no account. A topic downloaded there comes in as <a href="outline.html#ameliorate">an outline to edit and '
                  'post</a>, and from a belief that went out only what was added or changed comes back. A page here can also name the same claim there.',
      'The file is carried by hand each way. A topic somebody else wrote can be brought in once Ameliorate says what license its '
      'readers&rsquo; words carry.'),
@@ -226,8 +226,8 @@ FILES = [
                      'the Argument Interchange Format.'),
     ('p/{key}.json', 'Everything worked out for one page: its Score, its truth score and what each is made of. On a belief or a '
                      'claim it lists each reason, finding and prediction by its own address, with the figures on its line, so a '
-                      'program can walk a belief&rsquo;s tree from file to file, and the claims that say much the same thing, broader and '
-                      'narrower ones apart (sayings). A prediction also names the interests at stake in it.'),
+                     'program can walk a belief&rsquo;s tree from file to file, each day its Score changed with what moved it, and the '
+                     'claims that say much the same thing, broader and narrower ones apart (sayings). A prediction also names the interests at stake in it.'),
     ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown and adds labels of its own.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
                        'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
@@ -248,6 +248,8 @@ FILES = [
     ('mine/{key}.json', 'What a reader&rsquo;s own conclusion about a belief is worked out from: every claim beneath it with the figures on its '
                        'line, its costs and benefits with the value each counts toward, and the conclusions it leads to with the linkage of each.'),
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
+    ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
+    ('data/history.csv', 'The same for every belief and claim page, with what moved the Score each day.'),
 ]
 
 BUILT, PART, NOT = 'Yes', 'In part', 'No'

@@ -68,7 +68,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
         row = lambda site, address: {'site': site, 'address': address}
         self.assertEqual(EL.words(row('kialo', CLAIM)), 'claim 15551.2')
         self.assertEqual(EL.words(row('kialo', THESIS)), 'debate 15551')
-        self.assertEqual(EL.words(row('debatemap', MAPPED)), 'claim RQre92wNQ3mDdq3E7hUD7Q')
+        self.assertEqual(EL.words(row('debatemap', MAPPED)), 'a claim in the map \u201cwhat shape is the earth demo\u201d')
         self.assertEqual(EL.words(row('wikidata', 'https://www.wikidata.org/wiki/Q42')), 'Q42')
         self.assertLessEqual(len(EL.words(row('howdju', 'https://www.howdju.com/p/' + 'x' * 90))), 40)
 

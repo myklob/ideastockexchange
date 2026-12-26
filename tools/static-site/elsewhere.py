@@ -117,12 +117,13 @@ def linked(rows):
 def words(r):
     """What a link to the claim there says. Nothing is fetched, so the claim's wording there is not known: the link says
     the number the other site knows the claim by, which is the end of its address (on Kialo a claim is debate.number
-    and a debate's own thesis is the debate's number)."""
+    and a debate's own thesis is the debate's number). Debate Map knows a claim by 22 letters that say nothing to a
+    reader, so its link names the map, from the address."""
     last = urlsplit(r['address']).path.rstrip('/').rsplit('/', 1)[-1]
     if r['site'] == 'kialo':
         m = re.search(r'(\d+)(\.\d+)?$', last)
         if m: return ('claim ' if m.group(2) else 'debate ') + m.group(0)
-    if r['site'] == 'debatemap': return 'claim ' + urlsplit(r['address']).query.rsplit('/', 1)[-1].rsplit('=', 1)[-1]
+    if r['site'] == 'debatemap': return f'a claim in the map \u201c{last.rsplit(".", 1)[0].replace("-", " ")[:60].strip()}\u201d'
     return last[:40] or SITES[r['site']]['name']
 
 
