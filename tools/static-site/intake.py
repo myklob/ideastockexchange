@@ -235,7 +235,7 @@ class Tables:
         self.by_key = {p['key']: p for p in self.pages}
         # a group's key is taken too: a page and a group with one key would make a row's `page` ambiguous
         self.groups = IT.read_groups(content) if content and os.path.exists(content) else []
-        self.keys = set(self.by_key) | {t['key'] for t in self.topics} | {g['key'] for g in self.groups}
+        self.keys = set(self.by_key) | {t['key'] for t in self.topics} | {g['key'] for g in self.groups} | set(IT.read_moved(content))
 
     def has(self, key): return key in self.by_key
 
