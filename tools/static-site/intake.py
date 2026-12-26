@@ -1153,7 +1153,7 @@ def process_stake(sub, tables, git, matcher, content):
         # question is the Score on the day its first bet was recorded, which later bets copy
         due = MK.due_of(sub['date']).isoformat()
         pool = book.line(key, due)
-        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (RS.score_value(c, pid), len(c.rows[1]), sub['date'])
+        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'])
         if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
@@ -1329,7 +1329,7 @@ def process_war(sub, tables, git, matcher, content):
     scorer reads is touched. It goes straight to the default branch, as a stake does, because nothing typed reaches a
     page: a war is a page, a day and an optional last day. A war that cannot be started (no such page, a page with no
     Score of this kind, a last day that is not a later day) is answered in a comment and the issue closed."""
-    import wars as WARS, render_site as RS
+    import market as MK, wars as WARS, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, typed_end = key_typed(f['page']), (f.get('ends') or '').strip()
 
@@ -1372,7 +1372,7 @@ def process_war(sub, tables, git, matcher, content):
     if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
         return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
                       'too many', again=False)
-    start, entries = RS.score_value(c, pid), len(c.rows[1])
+    start, entries = MK.shown(RS.score_value(c, pid)), len(c.rows[1])
     path = WARS.path(content)
 
     def apply():

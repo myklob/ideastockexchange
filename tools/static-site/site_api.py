@@ -26,6 +26,7 @@ NAME = 'Idea Stock Exchange API'
 ADDRESSES = [
     ('index.json', 'Where everything is: every address here, the rule for Player strength with its numbers, and the form that starts a war.'),
     ('beliefs.json', 'Every belief with its Score.'),
+    ('history.json', 'Every belief with its Score on each day it changed, back to the first day of the site&rsquo;s tables.'),
     ('wars.json', 'Every war of ideas with its numbers, running wars first.'),
     ('wars/{war}.json', 'One war of ideas.'),
 ]
@@ -33,12 +34,21 @@ EVERY_FILE = [
     ('built_from', 'The revision of the site&rsquo;s tables the file was worked out from.'),
     ('built_on', 'The day of that revision, as YYYY-MM-DD. The numbers are as of that day.'),
 ]
-# what the list of wars and a war's own file carry beside the war
+# what the list of wars and a war's own file carry beside the war, and what its own file alone carries
 WITH_A_WAR = [('strength_rule', 'The rule for Player strength, as index.json gives it.')]
+ITS_OWN_FILE = [
+    ('added', 'What was filed on the belief, or on a page beneath it, while the war ran: what was filed on the belief itself first, then a step '
+              'beneath it and so on, the heaviest first at each step. Each has key (its own page, or null), '
+              'statement, kind (reason, finding, prediction or interest), side (the side of the war it was filed for: for, against, or both when '
+              'reasons on each side rest on the page it was filed on), '
+              'listed_on (the key of the page it was filed on), total_score (what it counts for on that page, or null), and added_by and '
+              'added (the GitHub account that filed it and the day, each null where the tables hold none). In the war&rsquo;s own file only.'),
+]
 INDEX_FIELDS = [
     ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
     ('explained', 'The page that explains these files.'),
-    ('beliefs', 'The address of every belief with its Score.'), ('wars', 'The address of every war of ideas.'),
+    ('beliefs', 'The address of every belief with its Score.'),
+    ('history', 'The address of every belief with its Score on each day it changed.'), ('wars', 'The address of every war of ideas.'),
     ('war', 'The address of one war, with {war} where its number goes.'),
     ('page', 'The address of everything worked out for one page, with {key} where the page&rsquo;s key goes. It serves a claim as well as a belief.'),
     ('strength_rule', 'The rule for Player strength: base, per_point, floor and the formula in words.'),
@@ -53,6 +63,14 @@ BELIEF_FIELDS = [
     ('complete', 'false for a draft, which still lacks a part a complete page has.'),
     ('page', 'Its page.'), ('data', 'Everything worked out for its page, as data.'),
     ('start_a_war', 'The form that starts a war of ideas over it, filled in.'),
+]
+# what the file of every belief's past Scores carries beside them
+WITH_THE_HISTORY = [('first_day', 'The first day recorded, as YYYY-MM-DD.'), ('last_day', 'The last day recorded. A Score that did not change after its last day here still held at the end of this one.')]
+HISTORY_FIELDS = [
+    ('key', 'The belief&rsquo;s key.'),
+    ('scores', 'Each day its Score came out different from the day before, oldest first, as day and score: the Score at the end of that day, in UTC, '
+               'to two decimals. It holds until the next day listed. score is null from a day the page was gone, and the list is empty until '
+               'the day after a belief was filed.'),
 ]
 WAR_FIELDS = [
     ('war', 'The war&rsquo;s number.'),
@@ -74,22 +92,26 @@ def start_a_war(new_issue, key='{key}'):
     return f'{new_issue}?template=war.yml&labels=war&page={key}'
 
 
-def files(site, new_issue, built_from, built_on, beliefs, wars):
+def files(site, new_issue, built_from, built_on, beliefs, wars, days=(), added=None):
     """Every file under api/v1/, as {path under the site: data}. `beliefs` is one dict a belief with key, statement,
-    score, truth, topic and complete; `wars` is every war as wars.as_json gives it, in the order the list shows them."""
+    score, truth, topic, complete and history, its [(day, Score)]; `wars` is every war as wars.as_json gives it, in the
+    order the list shows them; `days` is every day the record of past Scores was worked out for; `added` is what was filed
+    while each war ran, {war: [entry]}."""
     stamp = {'built_from': built_from, 'built_on': built_on}
     at = site + DIR
     out = {
         DIR + 'index.json': dict(
-            name=NAME, version=VERSION, **stamp, site=site, explained=site + 'api.html', beliefs=at + 'beliefs.json',
+            name=NAME, version=VERSION, **stamp, site=site, explained=site + 'api.html', beliefs=at + 'beliefs.json', history=at + 'history.json',
             wars=at + 'wars.json', war=at + 'wars/{war}.json', page=site + 'p/{key}.json',
             strength_rule=WARS.rule_json(), start_a_war=start_a_war(new_issue)),
         DIR + 'beliefs.json': dict(stamp, beliefs=[
             dict(key=b['key'], statement=b['statement'], score=b['score'], truth=b['truth'], topic=b['topic'], complete=b['complete'],
                  page=f'{site}p/{b["key"]}.html', data=f'{site}p/{b["key"]}.json', start_a_war=start_a_war(new_issue, b['key']))
             for b in beliefs]),
+        DIR + 'history.json': dict(stamp, first_day=days[0] if days else None, last_day=days[-1] if days else None, beliefs=[
+            dict(key=b['key'], scores=[dict(day=d, score=v) for d, v in b['history']]) for b in beliefs]),
         DIR + 'wars.json': dict(stamp, strength_rule=WARS.rule_json(), wars=list(wars)),
     }
     for w in wars:
-        out[f'{DIR}wars/{w["war"]}.json'] = dict(stamp, strength_rule=WARS.rule_json(), **w)
+        out[f'{DIR}wars/{w["war"]}.json'] = dict(stamp, strength_rule=WARS.rule_json(), **w, added=(added or {}).get(w['war'], []))
     return out
