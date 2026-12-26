@@ -1187,7 +1187,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         best = RS.best_beliefs(self.c)[:max(3, len(self.c.beliefs) // 4)]
         for b in bs:
-            self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(self.c.stats(b)['belief']), 0)
+            self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(RS.score_value(self.c, b)), 0)
         for p in rs:
             self.assertEqual(self.c.kind(p), 'claim')
             self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
@@ -1252,12 +1252,12 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertEqual(len(facts), 1, 'what the home page leaves out is no longer one line at its foot')
         line = readable(facts[0])
         self.assertIn('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero.', line)
-        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest belief scores, and can be on the other cards.', line)
+        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest scoring beliefs, and can be on the other cards.', line)
         self.assertNotIn('a claim only while', line)
         with open(os.path.join(self.parent.dir, 'lists.html')) as fh: lists = fh.read()
         i = lists.find('<section id="engagement"'); entry = readable(lists[i:lists.find('</section>', i)])
         self.assertGreater(i, 0)
-        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest belief scores.', entry)
+        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs.', entry)
         self.assertIn('It can still be listed under Most argued over, Hardest to resolve and the cards that list votes', entry)
         self.assertIn('is not shown there on any card while its Score is below zero', entry)
         # and the cards do as the line says. The first belief each card lists is held to a Score of -0.75 and the home
@@ -1269,7 +1269,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             RS.score_value = lambda c, p: -0.75 if p == victim else real(c, p)
             try: return RS.render_index(c, 'Idea Stock Exchange')
             finally: RS.score_value = real
-        for name in ('Short and strong beliefs', 'Highest belief scores'):
+        for name in ('Short and strong beliefs', 'Highest scoring beliefs'):
             listed = on(self.h, name)
             self.assertTrue(listed, f'{name} lists nothing, so the line is untested for it')
             for b in listed:
@@ -1286,9 +1286,9 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         # has both cards, in TestVotesAreShownAndNeverCounted, because the live home page has them only once people vote
 
     def test_the_zero_line_is_held_at_the_two_decimals_a_page_shows(self):
-        """A Score of -0.004 shows as +0.00 and a belief score of +0.004 as +0.00. A reader can only check a bar against
-        what the page shows, so a claim at -0.004 is not below zero and a belief at +0.004 is not above it. No page
-        sits in either band on the live tables, so one is held there."""
+        """A Score of -0.004 and one of +0.004 both show as +0.00. A reader can only check a bar against what the page
+        shows, so a claim at -0.004 is not below zero and a belief at +0.004 is not above it. No page sits in either
+        band on the live tables, so one is held there."""
         import render_site as RS
         c = self.c
         up = [p for p in c.specs if c.kind(p) == 'claim' and c.engaged.home(p) and not RS.argued_down(c, p)]
@@ -1300,19 +1300,17 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             finally: RS.score_value = real
             self.assertEqual(victim in rows, stays, f'a claim whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} a card')
             self.assertEqual((down, back), (not stays, not stays))
-        # the belief score a short and strong belief is argued to, with the order of the best-beliefs list held still
-        # so that only the bar is tried
+        # the Score a short and strong belief is held to, with the order of the best-beliefs list held still so that only
+        # the bar is tried
         bs = RS.short_beliefs(c)
         self.assertTrue(bs)
-        victim, order, real_stats, real_best = bs[0], RS.best_beliefs(c), c.stats, RS.best_beliefs
+        victim, order, real_best = bs[0], RS.best_beliefs(c), RS.best_beliefs
         for value, stays in ((0.004, False), (0.006, True)):
-            c.stats = lambda pid, value=value: dict(real_stats(pid), belief=value) if pid == victim else real_stats(pid)
+            RS.score_value = lambda c, p, value=value: value if p == victim else real(c, p)
             RS.best_beliefs = lambda c, limit=None: order[:limit] if limit else order
             try: now = RS.short_beliefs(c)
-            finally:
-                del c.stats
-                RS.best_beliefs = real_best
-            self.assertEqual(victim in now, stays, f'a belief argued to a belief score of {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
+            finally: RS.score_value, RS.best_beliefs = real, real_best
+            self.assertEqual(victim in now, stays, f'a belief whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
         self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
 
     def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
@@ -1388,7 +1386,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         pages = lambda card: {by_href[x] for x in re.findall(r'href="p/([^"#]+)"', card) if x in by_href}
         before = {t: pages(card) for t, card in self.cards_of(self.h).items() if t not in self.NOT_RANKED_PAGES}
         before = {t: ps for t, ps in before.items() if ps}
-        for name in ('Short and strong reasons', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
+        for name in ('Short and strong reasons', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
             self.assertIn(name, before, f'{name} is not on the home page or lists nothing, so it is untested')
         held = set().union(*before.values())
         real = RS.argued_down
@@ -1600,18 +1598,17 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertIn(name, h)
         self.assertNotIn(f'href="p/{c.href(victim)}"', card(h), 'a card listed a page the rule holds to be losing its own argument')
 
-    def test_the_highest_belief_scores_card_lists_no_belief_that_is_behind_on_its_own_page(self):
-        """A belief's page leads with its Score, which counts every reason from the day it is posted; the card ranks by
-        the belief score, which waits for an argument. Twelve beliefs in the top quarter of that list had a Score below
-        zero when this was written, and the card says highest."""
+    def test_the_highest_scoring_beliefs_card_lists_no_belief_that_is_behind_on_its_own_page(self):
+        """The card says highest, and it is filled from the beliefs over the engagement bar, so where few of them are
+        ahead its order alone would let a belief with a Score below zero in."""
         import render_site as RS
         c = self.c
-        card = lambda h: h[h.find('<span>Highest belief scores</span>'):h.find('</section>', h.find('<span>Highest belief scores</span>'))]
+        card = lambda h: h[h.find('<span>Highest scoring beliefs</span>'):h.find('</section>', h.find('<span>Highest scoring beliefs</span>'))]
         by_href = {c.href(p): p for p in c.specs}
         listed = [by_href[h] for h in re.findall(r'href="p/([^"#]+)"', card(self.h)) if h in by_href]
         self.assertTrue(listed, 'the card lists nothing, so the rule is untested')
         for b in listed:
-            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(c, b)), 0, f'{c.standalone(b)!r} is under Highest belief scores with a Score below zero')
+            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(c, b)), 0, f'{c.standalone(b)!r} is under Highest scoring beliefs with a Score below zero')
         real = RS.behind
         RS.behind = lambda c, p: p == listed[0] or real(c, p)
         try: h = RS.render_index(c, 'Idea Stock Exchange')
@@ -1625,8 +1622,8 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         finally: RS.behind = real
 
     def test_the_best_beliefs_card_says_what_each_number_is(self):
-        card = self.card('Highest belief scores')
-        self.assertIn('The number is the belief score', card)
+        card = self.card('Highest scoring beliefs')
+        self.assertIn('The Score is everything filed for the belief less everything filed against it', readable(card))
         self.assertIn('0 to 1, where 0.50 means', card)
 
     def test_shares_on_the_home_page_are_multiples_of_the_average_page(self):
@@ -1847,7 +1844,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertEqual(h[:i].count('<section'), 0, 'a section sits above the card grid')
         self.assertGreaterEqual(h.count('<section class="card"'), 6, 'fewer than six ways in')
         self.assertEqual(h.count('<section'), h.count('<section class="card"'), 'a section on the home page is not a card')
-        for way in ('Search', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Groups', 'Conflicts', 'Best books, studies and reports', 'Topics'):
+        for way in ('Search', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Groups', 'Conflicts', 'Best books, studies and reports', 'Topics'):
             self.assertIn(f'<span>{way}</span>', h, f'{way} is not a way in')
 
     def test_the_groups_and_the_conflicts_are_ways_in_from_the_home_page(self):
@@ -1990,7 +1987,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertNotIn(gone, self.text, f'"{gone}" is back on the home page')
 
     def test_the_four_lists_are_there_and_ranked(self):
-        for heading in ('Highest belief scores', 'Most argued over', 'Most relied on'):
+        for heading in ('Highest scoring beliefs', 'Most argued over', 'Most relied on'):
             i = self.text.find(heading)
             self.assertGreater(i, 0, f'{heading} is missing')
             self.assertRegex(self.text[i:i + 900], r'\b1\b', f'{heading} printed no ranked rows')
@@ -1999,24 +1996,51 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         """The list used to rank every page by truth score, so a court record at 0.95 came first and no belief
         appeared at all. A reader opening a debate site wants the best argued positions, not the best sourced
         footnotes."""
-        i = self.text.find('Highest belief scores'); j = self.text.find('Most argued over')
-        block = self.c['index.html'][self.c['index.html'].find('Highest belief scores'):self.c['index.html'].find('Most argued over')]
+        i = self.text.find('Highest scoring beliefs'); j = self.text.find('Most argued over')
+        block = self.c['index.html'][self.c['index.html'].find('Highest scoring beliefs'):self.c['index.html'].find('Most argued over')]
         linked = re.findall(r'href="p/([^"#]+)"', block)
         self.assertTrue(linked, 'the best-beliefs list is empty')
         keys = {self.corpus.key[b] + '.html' for b in self.corpus.beliefs}
         for h in linked:
             self.assertIn(h, keys, f'{h} is in the best-beliefs list and is not a belief')
         scores = [float(x) for x in re.findall(r'<td class="sc">([+-][0-9.]+)</td>', block)]
-        self.assertEqual(scores, sorted(scores, reverse=True), 'best beliefs are not in belief-score order')
+        self.assertEqual(scores, sorted(scores, reverse=True), 'best beliefs are not in Score order')
         from test_paging import follow
         full = ''.join(h for _, h in follow(self.parent.dir, 'best.html'))
         self.assertEqual(len(re.findall(r'href="p/', full)), len(self.corpus.beliefs), 'best.html and its later files do not list every belief exactly once')
+
+    def test_every_list_of_beliefs_shows_the_score_the_beliefs_own_page_leads_with(self):
+        """One number has one name on every page. The ranked list, the short list, the home cards and the topic pages
+        once showed and ranked by the net of argued weight, a number a page shows further down, so a belief with a Score
+        of -3.61 on its own page was seventh among the highest at +0.24 (December 2026)."""
+        import render_site as RS
+        from test_paging import follow
+        c, d = self.corpus, self.parent.dir
+        def leads(href):
+            with open(os.path.join(d, 'p', href)) as fh: m = re.search(r'class="hs"[^>]*>Score <b>([^<]+)</b>', fh.read())
+            return m.group(1)
+        rows = re.findall(r'<tr><td class="rk">.*?</tr>', ''.join(h for _, h in follow(d, 'best.html')), re.S)
+        listed = [(re.search(r'href="p/([^"]+)"', r).group(1), re.search(r'<td class="sc">([^<]+)</td>', r).group(1)) for r in rows]
+        self.assertEqual(len(listed), len(c.beliefs))
+        for href, score in listed: self.assertEqual(score, leads(href), f'best.html and {href} show different Scores')
+        # one order: the Scores list of beliefs, with every reader's column on it, is this list
+        scores = ''.join(h[h.index('id="all"'):h.index('</table>', h.index('id="all"'))] for n, h in follow(d, 'all.html') if re.fullmatch(r'all(-\d+)?\.html', n))
+        self.assertEqual(re.findall(r'<td class="t"><a href="p/([^"]+)"', scores), [href for href, _ in listed], 'the ranked list and the Scores list put beliefs in different orders')
+        for done in (True, False):
+            shown = [float(v.replace(',', '')) for href, v in listed if c.complete(c.tabs[href[:-5]]) == done]
+            self.assertEqual(shown, sorted(shown, reverse=True), 'the ranked list is not in Score order')
+        h = self.c['index.html']
+        for name, cell in (('Highest scoring beliefs', r'href="p/([^"]+)".*?<td class="sc">([^<]+)</td>'), ('Short and strong beliefs', r'href="p/([^"]+)".*?Score ([+-][\d.,]+)')):
+            i = h.find(f'<span>{name}</span>')
+            got = [m.groups() for r in re.findall(r'<tr><td class="rk">.*?</tr>', h[i:h.find('</section>', i)], re.S) for m in [re.search(cell, r, re.S)]]
+            self.assertTrue(got, f'{name} lists nothing')
+            for href, score in got: self.assertEqual(score.rstrip(','), leads(href), f'the {name} card and {href} show different Scores')
 
     def test_each_home_list_is_short_and_links_to_the_full_ranking(self):
         """Three rows a list on the home page; the whole ranking lives on its own page. A home page that
         prints ten of everything is the all-pages list again."""
         h = self.c['index.html']
-        for heading, href in (('Highest belief scores', 'best.html'), ('Most argued over', 'contested.html'), ('Most relied on', 'relied.html')):
+        for heading, href in (('Highest scoring beliefs', 'best.html'), ('Most argued over', 'contested.html'), ('Most relied on', 'relied.html')):
             i = h.find(f'<span>{heading}</span>'); j = h.find('</section>', i)
             block = h[i:j]
             self.assertLessEqual(len(re.findall(r'<td class="rk">', block)), 3, f'{heading} prints more than three rows on the home page')
@@ -2376,6 +2400,73 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
                 self.assertIn(band, t, f'topic {k} lacks the {band} band')
             for b in self.corpus.topic_beliefs(k):
                 self.assertIn(self.corpus.href(b), self.pages[k], f'{self.corpus.key[b]} is filed under {k} and not on its page')
+
+    def _direction(self, h):
+        """The rows of a topic page's Direction table, each as its cells."""
+        i = h.index('id="direction"')
+        return [re.findall(r'<td\b[^>]*>(.*?)</td>', r, re.S) for r in re.findall(r'<tr>.*?</tr>', h[i:h.index('</table>', i)], re.S) if '<td' in r]
+
+    def test_each_belief_on_a_topic_page_stands_beside_its_own_score(self):
+        """A position's beliefs shared one cell and their Scores another, so the first claim to wrap moved every Score
+        under it beside the wrong belief, and the unlabelled row listed them in two different orders."""
+        import render_site as RS
+        c, seen, crowded = self.corpus, 0, 0
+        def leads(href):
+            with open(os.path.join(self.parent.dir, 'p', href)) as fh: return re.search(r'class="hs"[^>]*>Score <b>([^<]+)</b>', fh.read()).group(1)
+        for k in c.topics:
+            h = self.pages[k]
+            if 'id="direction"' not in h: continue
+            by_position = {}
+            for position, claim, argument, media, score in self._direction(h):
+                pages = re.findall(r'href="\.\./p/([^"#]+)"', claim)
+                self.assertLessEqual(len(pages), 1, f'topic {k}: two beliefs share a row')
+                self.assertEqual(bool(score), bool(pages), f'topic {k}: a Score with no belief beside it, or a belief with none')
+                for href in pages:
+                    seen += 1
+                    self.assertEqual(score, leads(href), f'topic {k}: {href} stands beside a Score its own page does not show')
+                    by_position.setdefault(position, []).append(c.tabs[href[:-5]])
+            for bs in by_position.values():
+                crowded += len(bs) > 1
+                self.assertEqual(bs, RS.by_score(c, bs), f'topic {k}: a position does not list its beliefs in the order of their Scores')
+        self.assertGreater(seen, 50, 'hardly any topic page places a belief, so this checked nothing')
+        self.assertGreater(crowded, 5, 'hardly any position holds two beliefs, so the order went untested')
+
+    def test_a_topic_directory_lists_beliefs_by_the_score_their_pages_lead_with(self):
+        import render_site as RS
+        c, seen = self.corpus, 0
+        for k in c.topics:
+            h = self.pages[k]; i = h.find('Beliefs filed beneath')
+            if 'id="direction"' in h or i < 0: continue
+            listed = []
+            for r in re.findall(r'<tr>.*?</tr>', h[i:h.index('</table>', i)], re.S):
+                m = re.search(r'href="\.\./p/([^"#]+)"', r)
+                if not m: continue
+                pid = c.tabs[m.group(1)[:-5]]; listed.append(pid)
+                shown = re.findall(r'<td class="num">([^<]*)</td>', r)
+                self.assertEqual(shown, [f2(c.truth(pid)), RS.score_text(c, pid)], f'topic {k}: {m.group(1)}')
+            self.assertEqual(listed, RS.by_score(c, listed), f'topic {k} does not list its beliefs in the order of their Scores')
+            seen += len(listed)
+        self.assertGreater(seen, 100, 'hardly any topic directory lists a belief, so this checked nothing')
+
+    def test_beliefs_nobody_has_placed_keep_their_own_scores_beside_them(self):
+        """Three unplaced beliefs filed lowest Score first: the case the old row got wrong, held here because the live
+        tables place nearly every belief."""
+        import tempfile
+        import ise_tables as IT, render_site as RS
+        pages = [dict(key=k, kind='belief', text=f'Weather claim {k} is right.', topic='t') for k in ('low', 'mid', 'top')]
+        edges = []
+        for k, sides in (('low', ('disagree',)), ('mid', ('agree',)), ('top', ('agree', 'agree'))):
+            for n, side in enumerate(sides):
+                pages.append(dict(key=f'{k}-{n}', kind='claim', text=f'Reason {n} about {k} holds.', parent=k))
+                edges.append(dict(page=k, section='argument', side=side, claim=f'{k}-{n}'))
+        d = tempfile.mkdtemp(); IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Weather', parent='', definition='', scope='', axis='more rain is better for farming')])
+        c = RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}
+        rows = [r for r in self._direction(RS.render_topic(c, 't', 'x')) if 'Not labelled yet' in r[0]]
+        self.assertEqual([re.search(r'p/([a-z]+)\.html', r[1]).group(1) for r in rows], ['top', 'mid', 'low'])
+        self.assertEqual([r[4] for r in rows], [RS.score_text(c, c.tabs[k]) for k in ('top', 'mid', 'low')])
+        self.assertEqual([r[4][0] for r in rows], ['+', '+', '-'])
+        # the argument beneath each belief carries what it adds to that Score, below zero for the one filed against
+        self.assertEqual([re.search(r'class="tn"[^>]*>([+-])', r[2]).group(1) for r in rows], ['+', '+', '-'])
 
     def test_a_belief_with_no_position_is_not_filed_as_neutral(self):
         """A belief nobody has placed on the axis goes in its own row, not the 0% band. Built on a second
@@ -4182,10 +4273,21 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertLessEqual(self._names(f), self.BELIEF_FIELDS)
             self.assertIn('data-index="../data/claims_index.json"', f)
             self.assertIn('rather use git', h, f'topic {k} lost the sentence for people who prefer git')
-        # A belief is proposed where its topic is already known, on a topic page or beneath a belief, never out
-        # of nowhere on the home page, which only points at the shelf.
-        home = self.html['index.html']
-        self.assertIsNone(self._forms(home).get('belief'), 'the home page carries a propose-a-belief form out of nowhere')
+        # A visitor with a belief of their own arrives on the home page or the topics list, and the form was only at the
+        # foot of a belief or topic page (December 2026). These two leave the topic to be typed.
+        for name in ('index.html', 'topics.html'):
+            with open(os.path.join(self.dir, name)) as fh: h = fh.read()
+            f = self._forms(h).get('belief')
+            self.assertIsNotNone(f, f'{name} has no propose-a-belief form')
+            self.assertIn('name="template" value="belief.yml"', f)
+            self.assertIn('id="add-belief"', f, f'{name}: links to #add-belief open nothing')
+            self.assertLessEqual(self._names(f), self.BELIEF_FIELDS)
+            self.assertIn('data-index="data/claims_index.json"', f)
+        # and a search that finds nothing leads to it, on the home page and above the Scores list
+        home = self.html['index.html']; card = home[home.index('<span>Search</span>'):]; card = card[:card.index('</section>')]
+        self.assertIn('id="add-belief"', card, 'the form is not in the Search card, whose empty result points below')
+        self.assertIn('you can propose one below', card)
+        with open(os.path.join(self.dir, 'all.html')) as fh: self.assertIn('index.html#add-belief', fh.read())
         for b in self.c.beliefs:
             if self.c.topic_of(b): self.assertIn('belief', self._forms(self.html[b]), f'{self.c.key[b]} has no propose-a-belief form under Related Beliefs')
 
