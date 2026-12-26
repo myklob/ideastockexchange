@@ -53,8 +53,19 @@ def fault(site, address):
     if u.scheme != 'https': return 'the address does not start with https://'
     if u.username or u.password or port: return 'the address carries a login or a port'
     if (u.hostname or '') not in x['hosts']: return f'the address is not on {x["hosts"][0]}'
+    if u.path.endswith('.php'): return 'the address names its page after the question mark, and only what stands before that is kept'
     if len(u.path.strip('/')) < 2: return f'the address is the front of {x["hosts"][0]}, not a claim'
     return None
+
+
+def same_claim(site, a, b):
+    """Whether two addresses on one site open one claim. Kialo opens a claim by the number that ends its address,
+    whatever words stand before it. A debate's own number, with no claim's after it, opens its main claim, whose number
+    is not known here; both callers ask about one page, so it is taken as the claim of that debate the page names."""
+    x, y = (re.search(r'\d+(?:\.\d+)?$', v) for v in (a, b)) if site == 'kialo' else (None, None)
+    if not (x and y): return a == b
+    x, y = x.group(), y.group()
+    return x == y or (('.' in x) != ('.' in y) and x.split('.')[0] == y.split('.')[0])
 
 
 def read(content):
@@ -83,9 +94,9 @@ def write(content, rows):
 
 
 def record(rows, page, site, address, how, date, added_by=''):
-    """The table with one more link. A page linked to the same address twice is one row, the later one."""
+    """The table with one more link. A page linked to the same claim twice is one row, the later one."""
     address = clean(address)
-    kept = [r for r in rows if not (r['page'] == page and r['address'] == address)]
+    kept = [r for r in rows if not (r['page'] == page and r['site'] == site and same_claim(site, r['address'], address))]
     return kept + [{'page': page, 'site': site, 'address': address, 'how': how, 'date': date, 'added_by': added_by}]
 
 

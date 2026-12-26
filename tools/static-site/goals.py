@@ -124,7 +124,8 @@ GOALS = [
                'the way PageRank does and says how much of the site rests on each claim.',
          where=[('all.html', 'Scores'), ('relied.html', 'Most relied on'),
                 ('method.html#tally', 'Counting every reason until it is argued down'),
-                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim')],
+                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim'),
+                ('compare.html', 'Where counting every reason and the truth score disagree')],
          reads=[('p/{key}.json', 'A page&rsquo;s Score and truth score, and each reason listed on it with the figures on its line, by the '
                                  'reason&rsquo;s own address.'),
                 ('data/ise.json', 'Every page and every entry, with no score stored, for a program that runs its own rule.'),
@@ -140,13 +141,14 @@ GOALS = [
          standing=PART,
          built='A post is compared with every claim already on the site as it is typed, and a repeat becomes a vote for the claim '
                'already there. In a Score, reasons on one side whose wording is nearly the same share the worth of one. Whether two '
-               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. The '
-               'comparison reads wording and not meaning, so the same point in different words is missed until a person says so.',
+               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. A click on '
+               'Uniqueness under a reason lists the other ways of saying it, broader ones apart from narrower ones. The comparison reads '
+               'wording and not meaning, so the same point in different words is missed until a person says so.',
          where=[('grouping.html', 'How claims are grouped and placed'), ('reading.html#uniqueness-page', 'A uniqueness page'),
                 ('reading.html#equivalence-page', 'An equivalence page'),
                 ('method.html#equivalency', 'Computed equivalency, and what it gets wrong')],
          reads=[('data/claims_index.json', 'Every claim&rsquo;s words, which is what a new post is compared with.'),
-                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, and the address of its uniqueness page.')],
+                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, the address of its uniqueness page, and the claims that say much the same thing (sayings).')],
          code=['tools/static-site/similarity.py'],
          argued=['p/repeating-claim-adds-nothing-evidence', 'p/same-bad-argument-remade-thousands'],
          uses=['truth']),
@@ -176,8 +178,9 @@ GOALS = [
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
-                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.')],
-         code=['tools/static-site/tally.py', 'tools/static-site/aif.py'],
+                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
+                ('argdown/{key}.argdown', 'The same map as plain text, for Argdown&rsquo;s tools.')],
+         code=['tools/static-site/tally.py', 'tools/static-site/aif.py', 'tools/static-site/argdown.py'],
          argued=[],
          uses=['rank']),
 ]
@@ -189,7 +192,6 @@ LEFT = [
     ('Bring an Ameliorate topic in', 'costs'),
     ('Compare the claims in Debate', 'grouping'),
     ('Show on each prediction what', 'conflict'),
-    ("Run Reason Tracker's published scoring", 'rank'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
     ('Argue which conclusions each belief', 'linkage'),

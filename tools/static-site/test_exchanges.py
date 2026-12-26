@@ -365,6 +365,14 @@ class TestTheFormThatLinksAMarket(unittest.TestCase):
         ev = link(); ev['issue']['labels'] = []
         self.assertEqual(K.submission(ev['issue'])['form'], 'market')
 
+    def test_an_edited_form_that_no_longer_asks_for_the_link_closes_the_pull_request_its_first_version_opened(self):
+        """Left open, it could be merged with a market its sender took back."""
+        ev = link(address='https://example.org/markets/x')
+        done, r = self.run_(ev, say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-7\n'})
+        self.assertEqual(done['did'], 'nothing')
+        self.assertEqual([a[3] for a in r.ran('gh', 'pr', 'close')], [f"contrib/issue-{ev['issue']['number']}"])
+        self.assertFalse(self.run_(ev)[1].ran('gh', 'pr', 'close'), 'a first version has no pull request to close')
+
     def test_the_issue_form_declares_the_fields_the_page_sends(self):
         import render_site as RS
         with open(os.path.join(HERE, '..', '..', '.github', 'ISSUE_TEMPLATE', 'market.yml')) as fh: yml = fh.read()

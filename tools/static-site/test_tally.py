@@ -315,7 +315,7 @@ class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
         c = self.build(against=2)
         self.assertEqual(RS.score_text(c, c.tabs['l']), '33%')
         row = RS.render_belief(c, c.tabs['b'])
-        self.assertRegex(row, r'Linkage</abbr></span> <a\b[^>]*href="l\.html"[^>]*>0\.33</a>')
+        self.assertRegex(row, r'<a class="fa" href="l\.html"><span class="w"><abbr[^>]*>Linkage</abbr></span> [^\n]{0,40}?0\.33')
         page = RS.render_special(c, c.tabs['l'])
         self.assertIn('Weight for 0.00 · weight against 0.50 · being listed 0.25 · linkage score 0.33', page)
         self.assertIn('(0.00 + 0.25 × 1.00) ÷ (0.00 + 0.50 + 0.25) = 33%', page, msg='the Score opens its own working')
