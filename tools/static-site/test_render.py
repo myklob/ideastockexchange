@@ -1811,10 +1811,10 @@ class TestNoPageGrowsWithTheSite(unittest.TestCase):
     LIST_PER (render_site.chain) and each has a test of its own. This one is the backstop over the whole built site:
     any page that is not a claim's own page, holding more than a file of a list may, or weighing more than a phone
     should parse at once, is a list that grows with the site and was never cut. The reference pages are written from
-    the rules and not from what is filed (every kind of post, every kind of claim, the method), so their length moves
+    the rules and not from what is filed (every kind of post, every kind of claim, the method, every algorithm), so their length moves
     only when the code does."""
 
-    REFERENCE = ('vocab.html', 'types.html', 'method.html')
+    REFERENCE = ('vocab.html', 'types.html', 'method.html', 'algorithms.html')
     MOST_KB = 250
 
     @classmethod

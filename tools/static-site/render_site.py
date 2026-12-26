@@ -4536,7 +4536,7 @@ def render_lists(c, title):
         there = f'<a class="wiki" href="{LIST_PAGE[k]}">Open the list &rarr;</a>' if k in LIST_PAGE and LIST_IF.get(k, bool)(c) else ''
         o.append(f'<section id="{k}"><h2><span>{esc(t)}</span>{there}</h2><div class="explain"><p><strong>What it shows.</strong> {esc(w)}</p>'
                  f'<p><strong>How it is worked out.</strong> {esc(h)}{tech}</p><p><strong>Why it is tracked.</strong> {esc(y)}</p></div></section>')
-    o.append(goes([('method.html', 'Method')]))
+    o.append(goes([('method.html', 'Method'), (RANKING_PAGE, RANKING_TITLE)]))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -4694,7 +4694,7 @@ def site_map(c):
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
         ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), ('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
-        ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), ('method.html', 'Method'),
+        ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), (RANKING_PAGE, RANKING_TITLE), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
                           ('api.html', API_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
                          + ([(f't/{c.topic_href(FOUNDATIONS)}', c.topics[FOUNDATIONS]['name'])] if FOUNDATIONS in c.topics else [])),
@@ -4860,7 +4860,7 @@ def render_goals(c, title):
     for r in read_tasks():
         for k in r['goals']: left.setdefault(k, []).append(r)
     o = [root_head(G.TITLE, [('Home', 'index.html'), (G.TITLE, '')], main_class='index')]
-    o.append(f'<h1>{G.TITLE}</h1>' + deck('What the Idea Stock Exchange is being built to do, part by part, and how far along each part is.',
+    o.append(f'<h1>{G.TITLE}</h1>' + deck('The goals the maintainer has set down here so far, and how far along each one is.',
                                           jump='About this page'))
     o.append('<section id="goals"><table class="scored"><thead><tr><th class="rk">#</th><th>Goal</th><th>Built</th></tr></thead><tbody>')
     for i, g in enumerate(G.GOALS, 1):
@@ -4880,7 +4880,8 @@ def render_goals(c, title):
                  + ''.join(f'<tr><td class="t"><strong>{esc(label)}</strong><div class="src">{body}</div></td></tr>' for label, body in lines if body)
                  + '</tbody></table></section>')
     o.append(about_foot([
-        ('Whose goals these are', 'The maintainer set them in December 2026, and each is given in the maintainer&rsquo;s own words.'),
+        ('Whose goals these are', 'The maintainer set them in December 2026, and each is given in the maintainer&rsquo;s own words. They are some of the '
+                                  'maintainer&rsquo;s goals and not all of them, and more will be added here.'),
         ('Built', 'Yes means the part works on the site today. In part means some of it does, and the line beside it says what does not. '
                   'No means none of it is built. None of the three says whether the goal is a good one: that is argued as beliefs, on the '
                   'pages under Where it is argued.'),
@@ -4890,8 +4891,82 @@ def render_goals(c, title):
         ('Working with other tools', f'The parts are meant to work, in time, with the tools other members of the {esc(G.COMMUNITY)} community '
                                      f'build. <a href="{esc(G.CHANNEL)}"{LEAVES}>A channel on the community&rsquo;s Discord</a> opens for a '
                                      f'member who is signed in, and <a href="{esc(G.INVITE)}"{LEAVES}>the invitation</a> is open to anyone.')],
-        [('tasks.html', TASKS_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('api.html', API_TITLE), ('similar.html', SIMILAR_TITLE),
+        [(RANKING_PAGE, RANKING_TITLE), ('tasks.html', TASKS_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('api.html', API_TITLE), ('similar.html', SIMILAR_TITLE),
          ('about.html#map', 'Where everything is')], heading='About this page'))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+# Every algorithm and process by which a better idea ends up higher and a worse one lower (the owner, December 2026: "I
+# would like one complete list somewhere of all the the algorithms or processes we use to promote good ideas and punish
+# bad ideas"). One file, algorithms.csv beside this module, a line a measure, those not used and why among them. Its
+# last column says where in the repository the rule or the design is, for whoever checks the line, and is not shown.
+RANKING_TITLE = 'Algorithms that promote good ideas and demote bad ones'
+RANKING_PAGE = 'algorithms.html'
+RANKING_COLS = ('part', 'name', 'also', 'looks', 'raises', 'lowers', 'used', 'moves', 'note', 'address', 'source')
+RANKING_PARTS = (('reasons', 'Reasons and logic'), ('evidence', 'Evidence and tests'), ('bearing', 'Linkage, importance and repetition'),
+                 ('premises', 'Assumptions and connected beliefs'), ('stability', 'Stability and confidence'),
+                 ('laws', 'Laws, books and other works'), ('interests', 'Interests, costs and benefits'), ('popularity', 'Popularity and attention'),
+                 ('effort', 'Contributions and effort'), ('people', 'Who contributed'), ('games', 'Markets and games'),
+                 ('checks', 'Checks and corrections'), ('order', 'What is shown first'))
+RANKING_USED = {'scores': 'Yes, in scores', 'site': 'Yes, not in scores', 'app': 'In the app only', 'design': 'Not built',
+                'replaced': 'Replaced', 'refused': 'No, by choice'}
+
+def read_algorithms(path=None):
+    """algorithms.csv as rows, in the file's order. A line that could not be shown as it should be stops the build: a
+    part or a state the page does not have, no name, nothing said about what it looks at, neither a rise nor a fall, no
+    note on a measure that is not used, or a name listed twice."""
+    import csv
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'algorithms.csv')
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8-sig') as fh: rows = list(csv.DictReader(fh))
+    parts, seen = {k for k, _ in RANKING_PARTS}, set()
+    for i, r in enumerate(rows, 2):
+        if tuple(r) != RANKING_COLS: raise ValueError(f'algorithms.csv has columns {tuple(r)}, not {RANKING_COLS}')
+        for k in RANKING_COLS: r[k] = (r[k] or '').strip()
+        at = f'algorithms.csv line {i}'
+        if r['part'] not in parts: raise ValueError(f'{at}: part {r["part"]!r} is not one of {sorted(parts)}')
+        if r['used'] not in RANKING_USED: raise ValueError(f'{at}: used {r["used"]!r} is not one of {sorted(RANKING_USED)}')
+        if not r['name'] or not r['looks'] or not r['source']: raise ValueError(f'{at} has no name, nothing it looks at or no source')
+        if not (r['raises'] or r['lowers']): raise ValueError(f'{at} says neither what raises an idea nor what lowers it')
+        if r['used'] == 'scores' and not r['moves']: raise ValueError(f'{at} is used in scores and names none')
+        if r['used'] != 'scores' and r['moves']: raise ValueError(f'{at} names a score and is not used in one')
+        if r['used'] not in ('scores', 'site') and not r['note']: raise ValueError(f'{at} is not used on the site and says nothing about why')
+        if r['name'].lower() in seen: raise ValueError(f'{at}: {r["name"]!r} is listed twice')
+        seen.add(r['name'].lower())
+    return rows
+
+def render_algorithms(c, title):
+    """Every algorithm and process on one page, in parts: what each looks at, what raises an idea under it and what
+    lowers one, the number it moves, and whether it is used on this site today."""
+    rows = read_algorithms()
+    o = [root_head(RANKING_TITLE, [('Home', 'index.html'), (RANKING_TITLE, '')], main_class='index')]
+    o.append(f'<h1>{RANKING_TITLE}</h1>' + deck('What each one looks at, and whether it is used on this site today. Open a line for what raises an idea and what lowers one.',
+                                               jump='About this list'))
+    listed = [(k, t, [r for r in rows if r['part'] == k]) for k, t in RANKING_PARTS]
+    o.append('<ul class="toc">' + ''.join(f'<li><a href="#{k}">{esc(t)}</a></li>' for k, t, rs in listed if rs) + '</ul>')
+    for k, t, rs in listed:
+        if not rs: continue
+        o.append(f'<section id="{k}"><h2><span>{esc(t)}</span></h2><table class="scored" data-stack="off"><thead><tr><th>Algorithm</th><th>Used</th></tr></thead><tbody>')
+        for r in rs:
+            name = f'<a href="{esc(r["address"])}">{esc(r["name"])}</a>' if r['address'] else esc(r['name'])
+            more = [f'<div><span class="lab">{lab}</span> {esc(r[f])}</div>' for f, lab in
+                    (('raises', 'Raises an idea'), ('lowers', 'Lowers an idea'), ('moves', 'Changes'), ('also', 'Also called')) if r[f]]
+            if r['note']: more.append(f'<div>{esc(r["note"])}</div>')
+            o.append(f'<tr><td class="t"><strong>{name}</strong>'
+                     f'<details class="how"><summary>{esc(r["looks"])}</summary>{"".join(more)}</details></td><td>{RANKING_USED[r["used"]]}</td></tr>')
+        o.append('</tbody></table></section>')
+    o.append(about_foot([
+        ('Used', 'Yes, in scores means it changes a number an idea is scored by, and opening the line names the number. Yes, not in scores means it '
+                 'decides what is shown, in what order, what is let in or what is corrected, and changes no score. In the app only means it runs '
+                 'in an app that is not published. Not built means it has only been described. No, by choice means it was turned down.'),
+        ('Votes, visits and money', 'A vote says what feels true, and neither a vote nor money moves a score here. Visits and time on a page are not '
+                                    'counted at all, because this site is plain files with nothing behind them that records a visitor.'),
+        ('Whether a rule is a good one', 'That is not said here. The reasons for and against the way this site scores ideas are argued as beliefs, like any other claim.'),
+        ('Something missing', 'A measure that belongs here and is not listed can be added to the file the list is read from.')],
+        [('lists.html', 'What the lists mean'), ('method.html', 'Method'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]
+        + ([(f't/{c.topic_href(FOUNDATIONS)}', c.topics[FOUNDATIONS]['name'])] if FOUNDATIONS in c.topics else [])
+        + [(f'{REPO}/blob/master/tools/static-site/algorithms.csv', 'The list as a file, with where each rule is')]))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -5225,7 +5300,7 @@ def render_index(c, title):
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
     o.append(f'<p class="under">{meta}<a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> · <a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
-             f'<a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
+             f'<a href="{RANKING_PAGE}">{RANKING_TITLE}</a> · <a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
     o.append(stamp(c))
     o.append(contribute_script(''))
     o.append(FOOT)
@@ -8071,6 +8146,7 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 .views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
 .g{color:var(--const)}
 details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointer;font-weight:600;color:var(--navy)}details.rest .sibs{margin-top:6px}
+details.how{font-size:13px;margin:1px 0 0;padding:0;border:0;background:none}details.how>summary{cursor:pointer;color:var(--ink2);line-height:1.4}details.how>div{margin:4px 0 0 14px}
 .find label{font-weight:600}
 .find input{font:inherit;padding:6px 10px;max-width:100%;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .find input:focus-visible,.filter input:focus-visible,.filter select:focus-visible{outline:2px solid var(--navy2);outline-offset:1px}
@@ -9837,7 +9913,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
