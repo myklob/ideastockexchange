@@ -1354,7 +1354,8 @@ is kept there and not in a column, because a new column rewrites every line and 
   Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. In `edges.csv` keep
   every entry of `master`'s where it stands and put the branch's own after them: a bet on a Score and a war of ideas read an
   entry's place as when it arrived, three merges of December 2026 moved up to 12,734 of them, and `check.yml` now refuses a pull
-  request that moves or loses one (`integrity.py content before.csv`). Later pushes to
+  request that moves or loses one (`integrity.py content before.csv`); an entry reworded, refiled, given a page, or folded into the
+  page that says the same (`content/moved.csv`) is not lost. Later pushes to
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.

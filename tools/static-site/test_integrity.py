@@ -338,12 +338,33 @@ class TestTheEntriesKeepTheirPlaces(unittest.TestCase):
         self.assertEqual(gone(self.table('a', 'b'), self.table('a') + [dict(self.table('b')[0], page='another', side='disagree')]), [],
                          'an entry put under another page with its words kept is still there')
 
+    def test_an_entry_refiled_and_changed_in_one_go_is_still_there(self):
+        """A reader of the site's own reasons moved an entry to the claim it answers and gave it a page, or a better sentence, in
+        one change, and the check called both lost."""
+        import integrity
+        said = {'page': 'b', 'section': 'argument', 'side': 'agree', 'text': 'A dog left alone all day will bark at every passing van.'}
+        gone = lambda now, **k: integrity.replaced([said], [dict(said, page='another', **now)], {'dog-bark': said['text'], 'cat-sleep': 'Cats sleep on warm roofs in summer.'}, **k)
+        self.assertEqual(gone(dict(text='', claim='dog-bark')), [], 'an entry given a page of its own says what it said')
+        self.assertEqual(gone(dict(text='Every passing van sets off a dog that was left alone.')), [], 'more than half its words are there')
+        self.assertEqual(gone(dict(text='', claim='cat-sleep')), [1])
+        self.assertEqual(gone(dict(text='A dog is a good friend to a child who has none.')), [1], 'two entries about dogs are two entries')
+        self.assertEqual(gone(dict(text='')), [1], 'an entry with no words is nobody\'s')
+
+    def test_an_entry_folded_into_the_page_that_says_the_same_is_not_lost(self):
+        import integrity
+        was, now = self.table('a', 'b', 'c'), self.table('a') + [dict(self.table('z')[0], page='another')] + self.table('c')
+        self.assertEqual(integrity.replaced(was, now), [2])
+        self.assertEqual(integrity.replaced(was, now, {}, {'b': 'a'}), [])
+        self.assertEqual(integrity.replaced(was, now[:1], {}, {'b': 'a'}), [3], 'only the folded one is let off')
+
     def test_the_check_on_a_pull_request_says_what_it_found(self):
         """The command .github/workflows/check.yml runs, on two versions of a small table. It once said that every entry was where
         it had been over a table fifty entries shorter."""
         import csv, subprocess, tempfile
-        def run(was, now):
+        def run(was, now, folded=()):
             with tempfile.TemporaryDirectory(prefix='places-') as d:
+                if folded:
+                    with open(os.path.join(d, 'moved.csv'), 'w', encoding='utf-8') as fh: fh.write('key,to\n' + ''.join(f'{k},a\n' for k in folded))
                 for name, rows in (('before.csv', was), ('edges.csv', now)):
                     with open(os.path.join(d, name), 'w', newline='', encoding='utf-8') as fh:
                         w = csv.DictWriter(fh, ['page', 'section', 'side', 'claim', 'text', 'magnitude']); w.writeheader(); w.writerows(rows)
@@ -357,6 +378,9 @@ class TestTheEntriesKeepTheirPlaces(unittest.TestCase):
         self.assertEqual(run(was, was[:1] + [blank] + was[1:])[0], 0)
         code, said = run(was, was[:1]); self.assertEqual(code, 1); self.assertIn('entry 2 of those the edges table already held is gone, and 1 more.', said)
         code, said = run(was, was[:2] + [dict(was[0], page='another', claim='z')]); self.assertEqual(code, 1); self.assertIn('entry 3 of those the edges table already held is gone.', said)
+        in_its_place = was[:1] + [dict(was[0], page='another', claim='z')] + was[2:]
+        self.assertEqual(run(was, in_its_place)[0], 1)
+        self.assertEqual(run(was, in_its_place, 'c'), (0, 'every one of the 2 entries the edges table already held is where it was; 1 more folded into the page that says the same'))
         code, said = run(was, was[1:]); self.assertEqual(code, 1); self.assertIn('entry 2 is entry 1 here', said)
 
 

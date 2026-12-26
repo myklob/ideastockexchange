@@ -35,9 +35,12 @@ Score reads it to tell who posted after the bet was open, and a war of ideas to 
 (render_site.posted_since, added_since). Three merges in December 2026 put a branch's entries above ones the main branch
 already held, which moved up to 12,734 of them, so a pull request is checked against the table it is merged into:
 
-    python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place
+    python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place or is gone
+
+A finding that says word for word what the reason above it says is folded into that reason (atomic/apply.py), and an entry the
+same change adds takes its place. That is not a loss, and a war or a bet running then reads the new entry as there from before.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SEVERITY = ('serious', 'worth checking', 'a note')
@@ -349,12 +352,19 @@ def displaced(was, now):
     return out
 
 
-def replaced(was, now):
+def replaced(was, now, says=None, folded=()):
     """The places, counted from 1, at which an entry of the table `was` is gone from `now`: the table ends before them, or an
-    entry of another page with other words stands there. An entry reworded where it stands, or put under another page with
-    its words kept, is still that entry."""
-    of = lambda e: (e.get('page') or '', e.get('claim') or e.get('text') or '')
-    return [i + 1 for i, e in enumerate(was) if i >= len(now) or all(a != b for a, b in zip(of(e), of(now[i])))]
+    entry of another page with other words stands there. `says` is each page's words by its key, so an entry given a page of
+    its own still says what it said. An entry reworded where it stands, or put under another page, is still that entry, and so
+    is one that was both and keeps half its words. One whose page is in `folded` is not gone either: that page was folded into
+    the page that says the same (content/moved.csv), and its place may hold something else."""
+    says = says or {}
+    def the_same(a, b):
+        if (a.get('page') or '') == (b.get('page') or ''): return True
+        a, b = ((says.get(e.get('claim') or '') or e.get('claim') or e.get('text') or '').lower() for e in (a, b))
+        x, y = (set(re.findall(r"[a-z0-9']{4,}", s)) for s in (a, b))
+        return a == b or 2 * len(x & y) >= min(len(x), len(y)) > 0
+    return [i + 1 for i, e in enumerate(was) if (e.get('claim') or '') not in folded and (i >= len(now) or not the_same(e, now[i]))]
 
 
 if __name__ == '__main__':
@@ -376,7 +386,8 @@ if __name__ == '__main__':
                 rows = [{k: v for k, v in r.items() if k and v not in (None, '')} for r in csv.DictReader(_IT._joined(_fh))]
             return [r for r in rows if r]
         before, now = _read(sys.argv[2]), _read(os.path.join(where, 'edges.csv'))
-        moved, lost = displaced(before, now), replaced(before, now)
+        folded = _IT.read_moved(where)
+        moved, lost = displaced(before, now), replaced(before, now, {p['key']: p.get('text') for p in pages if p.get('key')}, folded)
         if moved:
             print(f'{len(moved)} entries the edges table already held have changed their place: entry {moved[0][0]} is entry '
                   f'{moved[0][1]} here. An entry\'s place says when it arrived, so keep every entry of the main branch where it '
@@ -386,6 +397,8 @@ if __name__ == '__main__':
             print(f'entry {lost[0]} of those the edges table already held is gone' + (f', and {len(lost) - 1} more' if len(lost) > 1 else '')
                   + '. Nothing filed is ever deleted: put back what stood there, and the entries this branch adds after them.')
             sys.exit(1)
-        edited = sum(a != b for a, b in zip(before, now))
-        print(f'every one of the {len(before)} entries the edges table already held is where it was'
-              + (f', and {edited} of them read differently' if edited else ''))
+        gone = [i for i, e in enumerate(before) if (e.get('claim') or '') in folded]
+        edited = sum(a != b for i, (a, b) in enumerate(zip(before, now)) if i not in set(gone))
+        print(f'every one of the {len(before) - len(gone)} entries the edges table already held is where it was'
+              + (f', and {edited} of them read differently' if edited else '')
+              + (f'; {len(gone)} more folded into the page that says the same' if gone else ''))
