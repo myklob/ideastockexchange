@@ -19,6 +19,7 @@ import fallacy as FALLACY
 import standalone as SA
 import views as VW
 import market as MARKET
+import history as HISTORY
 import predictions as PRED
 import score_rules as SR
 
@@ -421,8 +422,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'lower on a set day than it was when the betting opened. Every bet placed on one page in one month is one pool, and the pool '
              'settles on the last day of the month after, so the last bet into it still has a month to run. The first bet fixes the question: '
              'the Score that day, to the two decimals a page shows, is the number to beat, and the ledger carries it beside every bet in the '
-             'pool. Once the pool&rsquo;s day is over, a job that runs daily just after midnight UTC writes the page&rsquo;s Score to '
-             '<code>content/marks.csv</code>, one row per pool with the day it was taken, and never rewrites it. The pool is paid from '
+             'pool. Once the pool&rsquo;s day is over, in UTC, a job that runs every night works out the Score the page had when that day '
+             'ended, from the tables as they stood then, writes it to <code>content/marks.csv</code>, one row per pool with the day it '
+             'was taken, and never rewrites it. Nothing filed after the day ended is in that number. The pool is paid from '
              'that record: the money on the side that was wrong is shared among the accounts on the side that was '
              'right, in proportion to what each put in. Every stake is returned if the Score shows the same number as when the pool opened, if '
              'the page is gone, or if nobody who can be paid was right. <b>Nobody wins by posting.</b> A Score counts every reason from the '
@@ -634,6 +636,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              '<li><a href="data/pages_index.json">Every page\'s computed numbers</a>, indexed, and <a href="data/claims_index.json">every claim in the tables</a>, drafts included.</li>'
              '<li><a href="data/drafts.json">Every draft and what it still needs</a>.</li>'
              '<li>Every belief&rsquo;s Score and every war of ideas, as files a game or program reads: <a href="api.html">API</a>.</li>'
+             f'<li><a href="data/{HISTORY.FILE}">Every belief and claim page&rsquo;s Score on each day it changed</a>, with what moved it, worked out from '
+             f'<a href="data/{HISTORY.DAYS}">the version of the tables each day ended on</a> (<a href="reading.html#history">Score History</a>); no score reads it.</li>'
              '<li><a href="data/stakes.csv">The play-money ledger</a>, one row per stake; no score reads it. <a href="data/accounts.json">What it adds up to</a>: every account by what it is worth today, and what each holds.</li>'
              '<li>Every page and topic as a <a href="outline.html">Reason Outline</a>, the plain text a post is written in, beside it at '
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '
