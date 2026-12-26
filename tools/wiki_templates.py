@@ -111,9 +111,20 @@ CATALOGUE = [
      'the candidates are compared, then the ordinary argument trees, evidence ledger and conflict resolution framework.',
      'follows the belief page; no dedicated renderer',
      ''),
-    ('product-review-template.html', 'Product Review', 'Special analysis',
-     'A belief page specialised to "[Product] is the best [type] for [use]": a scorecard, then the ordinary two-sided tables.',
-     'src/app/product-reviews/[slug]',
+    ('product-category-template.html', 'Best Product for a Use', 'Page template',
+     '"The best [Product Type] for [Use]": every product compared for one use on one set of criteria fixed before any product is entered, with '
+     'readings, cost over the years, which one for which need, and ways to do without one. Holds the rules on paid links all product pages follow.',
+     'not built yet; tools/static-site/tasks.csv has the plan',
+     ''),
+    ('product-comparison-template.html', 'Product Comparison', 'Page template',
+     '"[Product A] is a better choice than [Product B] for [Use]": agreeing is choosing A and disagreeing is choosing B, so one page holds the '
+     'case for both, side by side on the category page\'s criteria.',
+     'not built yet; tools/static-site/tasks.csv has the plan',
+     ''),
+    ('product-review-template.html', 'Product Review', 'Page template',
+     '"[Product] is the best [Product Type] for [Use]": one product judged on the criteria its category page sets, with its reasons, readings, '
+     'costs, alternatives and what it ties a buyer to.',
+     'not built yet on the published site; the unpublished app\'s src/app/product-reviews/[slug] renders the July 2026 form',
      ''),
     ('conflict-analysis.html', 'Conflict Analysis', 'Special analysis',
      'One conflict between named stakeholders: ranked interest profiles, the evidence ledger testing linkage accuracy, judging the interests, the '
