@@ -10,7 +10,7 @@ Every belief and claim page has one link under every table: "Add a reason to agr
 
 - **Under each table** of a belief page there is a form for that table. There are twenty-five of them (`BELIEF_FORMS`, `render_site.py:2008`): reasons on either side, findings, what would strengthen or weaken it, predictions, criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar beliefs, definitions and people on the record.
 - **Under Add to this page**, each part nothing is filed in gets a link that opens the form for its first row. The part itself is left off the page until it holds something.
-- **A propose-a-belief form** sits under Related Beliefs on every belief page, and on the home page and topic pages.
+- **A propose-a-belief form** sits under Related Beliefs on every belief page, on every topic page, in the Search card of the [home page](https://myklob.github.io/ideastockexchange/beliefs/index.html#add-belief) and on the topics list. A search that finds nothing leads to it.
 - **Topic pages** carry a form under each of their cell tables, which files a row with the topic as its page ([[Topic Pages]]).
 - **Linkage, importance, uniqueness, interest, equivalence and media pages** carry forms under their argued tables.
 - **The prediction tracker** has "It happened" and "It did not" links on every prediction ([[Predictions]]).
