@@ -558,7 +558,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         ('Behavioural confidence signals (votes, visitors, dwell time and four more)', wiki('Confidence Stability Scores'), 'Weight zero, as the confidence section says; votes are shown and never scored.'),
     ]:
         o.append(f'<tr><td class="t">{rule}</td><td class="u">{where}</td><td class="u">{instead}</td></tr>')
-    o.append('</tbody></table></section>')
+    o.append('</tbody></table><p class="goes"><a href="algorithms.html">Algorithms that promote good ideas and demote bad ones &rarr;</a></p></section>')
 
     # ---------------------------------------------------------------- constants
     o.append(sec('The labelled constants', 'What the engine reads when nobody has argued a factor. Each is a presumption, and each is visible in grey on the page so a reader can see which factors are still resting on one.', a='constants'))
