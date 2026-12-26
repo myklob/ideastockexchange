@@ -294,6 +294,11 @@ class Integrity:
 
 
 # ------------------------------------------------------------------------------------------------------------
+def helping_argument(kind, e):
+    """Whether a row is a necessary helping argument: an assumption filed on a linkage page as one the link needs."""
+    return kind == 'linkage' and e.get('section') == 'assumption' and e.get('side') == 'agree'
+
+
 def cycles_in_tables(pages, edges):
     """Loops in the claim graph, found from the two tables alone. The scorer cannot be asked this: it refuses a
     cyclic corpus before it can answer anything, and so does everything built on it. A pre-publish check has to
@@ -303,10 +308,16 @@ def cycles_in_tables(pages, edges):
     tangles a person has to go and fix rather than an artefact of the order the rows happen to be in."""
     claims = {}
     keys = {p['key'] for p in pages if p.get('key')}
+    kinds = {p['key']: p.get('kind') for p in pages if p.get('key')}
     for e in edges:
         src, dst = e.get('page'), e.get('claim')
-        if src in keys and dst in keys and e.get('section') in ('argument', 'evidence', 'prediction', 'component', 'interest_listing'):
+        if src not in keys: continue
+        if dst in keys and (e.get('section') in ('argument', 'evidence', 'prediction', 'component', 'interest_listing')
+                            or helping_argument(kinds.get(src), e)):
             claims.setdefault(src, []).append(dst)
+        # a Score reads a row's linkage page, and through it the row's necessary helping arguments and theirs
+        if e.get('link') in keys and (e.get('section') in ('argument', 'evidence', 'prediction') or helping_argument(kinds.get(src), e)):
+            claims.setdefault(src, []).append(e['link'])
     comp = sccs_of(sorted(keys), lambda k: claims.get(k, ()))
     members = {}
     for k, c in comp.items(): members.setdefault(c, []).append(k)

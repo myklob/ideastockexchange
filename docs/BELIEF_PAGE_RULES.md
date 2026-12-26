@@ -426,6 +426,17 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    (December 2026): its Score is the bare signed sum, everything for less everything against,
    free to range like a price and not a percentage, so that one argument can score 17 and
    another 5 and each one's linkage decides what it adds to a given belief.
+   Under a reason that needs them, a line reads `Necessary helping arguments:` with each one
+   linked to its own page: the claims that have to be true before the reason, if true, bears on
+   this belief (the owner, December 2026: "Arguments with lower linkage scores that need
+   connecting arguments should list necessary assumptions"). "Die Hard is an R-rated film built
+   around killing" counts against its being a Christmas movie only if a Christmas movie has to
+   share the values Christmas celebrates. They are filed on the reason's linkage page, because
+   they belong to that one step; the linkage reads no higher than the weakest holds up; and a
+   claim that only adds support, without which the reason would still bear on the belief, is a
+   reason to agree and not a helping argument. Whether the step needs one at all is argued from the
+   Respond link beside it on the linkage page, and showing that it does not loosens its hold. A reason
+   that needs none shows no line.
 1b. **Contrast Class** *(only when the topic has a rival option set)*: the *external*
    denominator made visible: the mutually exclusive rivals this belief is priced against,
    each with its own argument-tree score `S` and an **opportunity-cost value**
@@ -520,7 +531,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    Would Weaken / Score`, each row a realistic, bet-specific score-mover) +
    **Testable Predictions**, two tables, Follows If the Belief Is True and Follows If the
    Belief Is False, each `Prediction / Result So Far / Confidence / Linkage / Importance /
-   Contribution / At Stake`, with the timeframe and how it is checked under the prediction.
+   Contribution / At Stake`, with the timeframe and how it is checked under the prediction and,
+   where its importance page lists any, the interests at stake with the side that holds each.
    At Stake = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|), what a
    pending prediction would add once settled; the footnote says so, and says the share of
    predictions that are dated with a linkage reading of 0.50 or more.

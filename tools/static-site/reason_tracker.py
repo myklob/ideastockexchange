@@ -21,7 +21,8 @@ averaged over the ways of breaking it. Two cases the simplified form leaves open
 What this site hands it: the reasons, findings and predictions listed on a page, and as reasons about relevance the ones
 filed on a listing's linkage page. A finding counts as a reason does, whatever its source, because that rule has no
 measure of a source. An importance page is part of relevance there, but it lists interests and no reasons, so there is nothing
-on one to hand over; a uniqueness page has no counterpart in it.
+on one to hand over; a uniqueness page has no counterpart in it, and nor has
+a necessary helping argument, which caps a linkage here and is not handed over.
 
 It is a readout and nothing else. No page's own number reads it, no scorer imports it (test_reason_tracker.py), and it
 imports nothing of the site's."""

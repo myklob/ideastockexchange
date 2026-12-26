@@ -926,11 +926,13 @@ class TestAWarLooksUnderEveryPageItsScoreRestsOn(unittest.TestCase):
             want, todo = {b}, list(own)
             while todo:
                 p = todo.pop()
-                if p not in want: want.add(p); todo += c.model._reads(p)
+                if p in want: continue
+                # a Score also reads what a linkage needs to be true, which no truth score does (tally.held)
+                want.add(p); todo += list(c.model._reads(p)) + [q for h in c.helping(p) for q in (h.get('id'), h.get('link')) if RS.is_page(q)]
             got = RS.rests_on(c, c.key[b])
             self.assertEqual({c.tabs[k] for k in got}, want, c.key[b])
             seen |= {e['section'] for k in got for _, e, *_ in RS.read_by_a_score(c).get(k, ())}
-        self.assertEqual(seen, {'argument', 'evidence', 'prediction', 'interest_listing', 'component'})
+        self.assertEqual(seen, {'argument', 'evidence', 'prediction', 'interest_listing', 'component', 'assumption'})
 
     def test_a_premise_a_reason_cannot_stand_without_is_looked_under_and_not_listed(self):
         import render_site as RS
@@ -944,6 +946,31 @@ class TestAWarLooksUnderEveryPageItsScoreRestsOn(unittest.TestCase):
         self.assertEqual(got['pr'], (2, {1})); self.assertNotIn('own', got, "a belief's own premise moves its truth and not its Score")
         war = dict(page='a', entries=n, state=W.RUNNING, ends='')
         self.assertEqual([(c.key[x['on']], x['side']) for x in RS.added_since(c, war)], [('pr', 'against')])
+
+    def test_what_is_filed_on_a_helping_argument_is_listed_for_the_side_it_helps(self):
+        """An objection to what a reason to agree needs is against the belief, and a reason that it is not needed is for it."""
+        import render_site as RS
+        d = corpus(); self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        pages, edges = RS.IT.read_csv(d)[:2]; before = RS.Corpus(d, 'before')
+        reason = next(e for e in edges if e['page'] == 'a' and e['section'] == 'argument' and e['side'] == 'agree' and e.get('claim'))
+        self.assertFalse(reason.get('link'))
+        claim = lambda k: dict(key=k, kind='claim', text=f'Claim {k} stands by itself.', parent='a')
+        link = lambda k, x, y: dict(key=k, kind='linkage', parent='a', x=x, y=y, type='Argument', direction='Supports')
+        reason['link'] = 'ln'
+        pages += [claim('hp'), claim('ob'), claim('un'), link('ln', reason['claim'], 'a'), link('lh', 'hp', 'ln')]
+        edges += [dict(page='ln', section='assumption', side='agree', claim='hp', link='lh')]
+        n = len(edges)
+        edges += [dict(page='hp', section='argument', side='disagree', claim='ob')]
+        def read():
+            RS.IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities')])
+            c = RS.Corpus(d, 'helping'); war = dict(page='a', entries=n, state=W.RUNNING, ends='')
+            return c.score(c.tabs['a']), sorted((c.key[x['on']], x['side']) for x in RS.added_since(c, war))
+        start = before.score(before.tabs['a'])
+        held, listed = read()
+        self.assertLess(held, start); self.assertEqual(listed, [('hp', 'against')])
+        edges += [dict(page='lh', section='argument', side='disagree', claim='un')]
+        loosened, listed = read()
+        self.assertGreater(loosened, held); self.assertEqual(listed, [('hp', 'against'), ('lh', 'for')])
 
 
 if __name__ == '__main__':
