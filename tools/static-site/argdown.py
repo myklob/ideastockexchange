@@ -2,8 +2,8 @@
 
 The owner, December 2026, forwarding a note from a builder in the Collaborative Reasoning Tech community: "strengthen
 the weak portions of the site and code to better explain and ensure work with collaborative reasoning". The Reason
-Outline is built on Argdown and adds headings and labels of its own, which Argdown reads as part of a claim's words, so
-an Argdown tool could not open a printout as a map. This file is Argdown and nothing else, and holds what the
+Outline is built on Argdown and adds headings and labels of its own, and Argdown's parser stops at one that stands in
+front of a [key], as the first line of every printout does, so an Argdown tool could not open a printout as a map. This file is Argdown and nothing else, and holds what the
 argument map in aif.py holds: reasons and findings, theirs in turn, and the reasons filed on each listing's linkage page.
 
 How the site's tables become the file (argdown.org/syntax, and the parser @argdown/core, both read on 2026-12-25):

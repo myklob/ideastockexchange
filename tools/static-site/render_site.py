@@ -188,7 +188,7 @@ class Corpus:
         same side, opposite sides). A number a page would show as 0.00 is on neither side."""
         way = lambda v: 0 if abs(v) < 0.005 else 1 if v > 0 else -1
         both = [(way(self.tracker(b)), way(self.score(b))) for b in self.beliefs if self.stats(b)['tally']['share'] is not None]
-        return len(both), sum(1 for a, b in both if a == b), sum(1 for a, b in both if a * b < 0)
+        return len(both), sum(1 for a, b in both if a * b > 0), sum(1 for a, b in both if a * b < 0)
     def topic_children(self, tkey):
         return sorted((k for k, t in self.topics.items() if (t.get('parent') or '') == tkey), key=lambda k: self.topics[k]['name'])
     def topic_descendants(self, tkey):
@@ -3989,7 +3989,7 @@ EXPLAIN = [
      ''),
     ('compare', 'Where counting every reason and the truth score disagree',
      'Every belief with a reason listed, ordered by how far apart its two strength numbers are: the truth score and the share for when every reason is counted until it is argued down.',
-     'The truth score counts a reason as two times its truth minus one, times its confidence, linkage, importance and uniqueness, so a reason nobody has argued counts zero. The second rule counts a reason as its truth times its linkage, importance and uniqueness, and a finding as that times one plus its uncapped evidence strength, then takes the share for from the same starting point the truth score uses (an even split, unless the page declares what it rests on). The gap is the second number minus the first. The last column is what the rule Reason Tracker publishes makes of the same entries: an average of the reasons, from -1.00 to +1.00.',
+     'The truth score counts a reason as two times its truth minus one, times its confidence, linkage, importance and uniqueness, so a reason nobody has argued counts zero. The second rule counts a reason as its truth times its linkage, importance and uniqueness, and a finding as that times one plus its uncapped evidence strength, then takes the share for from the same starting point the truth score uses (an even split, unless the page declares what it rests on). The gap is the second number minus the first. The last column is what the simplified form of the rule Reason Tracker publishes makes of the same entries: an average of the reasons, from -1.00 to +1.00, in which a reason argued below 0 counts for the other side.',
      'The second rule leads every belief page as its Score, and the truth score is what a page passes up. The owner asked for that choice to be judged on real cases rather than in the abstract, and the beliefs where the rules disagree most are the cases that test it.',
      'method.html#tally'),
     ('scores', 'Scores',
@@ -6201,14 +6201,18 @@ def render_compare(c, title):
                         'is shown in the panel the Score opens.'),
         ('Why list the gaps', 'So the choice of which number leads can be checked on real cases. Where the share looks right, the volume of honest reasons '
                               'is telling us something. Where it looks wrong, it is being padded.'),
-        ('Reason Tracker', f'What <a href="{TRACKER.RULE}"{LEAVES}>the rule another argument site publishes</a> makes of the same entries, from -1.00, all '
-                           'against, to +1.00, all for. It averages the reasons where a Score adds them up, so three weak ones do not beat one strong '
-                           'one, and a claim nobody has questioned scores 1. It has no measure of a source, so a finding counts as a reason does.')],
-        [('method.html#compared', 'How they compare across the site')])
+        ('Reason Tracker', f'What the simplified form of <a href="{TRACKER.RULE}"{LEAVES}>the rule another argument site publishes</a> makes of the same '
+                           'entries. It averages the reasons where a Score adds them up, so six unquestioned reasons with none against come to what '
+                           'one does. It has no measure of a source, so a finding counts as a reason does.'),
+        ('Reading that column', 'It runs from -1.00, against, to +1.00, for. A claim with nothing filed on it scores 1. A reason argued below 0 counts for '
+                                'the other side, so a belief with reasons against it can read +1.00. That site&rsquo;s full rule counts such a reason as '
+                                'nothing, unless it is marked as one that can flip.')],
+        [('method.html#compared', 'How the two compare across the site')]
+        + ([('method.html#reason-tracker', "Another site's rule, run over the same entries")] if rows else []))
     def section(pg, i):
         o = ['<section><h2><span>Ranked by the gap between the two</span>'
              + '</h2>' + pager(pages, i) + '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Truth score</th><th title="Every reason counted from the moment it is posted, as a share of everything filed">Share for</th>'
-             '<th>Gap</th><th title="The average of the same entries by the rule Reason Tracker publishes, from -1.00, all against, to +1.00, all for">Reason Tracker</th></tr></thead><tbody>']
+             '<th>Gap</th><th title="The average of the same entries by the simplified form of the rule Reason Tracker publishes, from -1.00, against, to +1.00, for">Reason Tracker</th></tr></thead><tbody>']
         for n, (b, tr, sh, gap) in enumerate(pg['rows'], pg['first']):
             t = c.stats(b)['tally']
             nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
@@ -7618,7 +7622,8 @@ def argdown_file(c, pid):
     """The same argument in Argdown, the plain-text format (argdown.py)."""
     return ARGDOWN.document(pid, lambda p: c.key[p], c.standalone, lambda p: list(filed_as_argument(c, p)), lambda l: filed_on_link(c, l),
                             head={'title': c.standalone(pid), 'author': 'Idea Stock Exchange', 'source': PUBLIC + 'p/' + c.href(pid),
-                                  'pages': PUBLIC + 'p/[title].html', 'about': PUBLIC + BUILDERS.PAGE, 'left_out': ARGDOWN.LEFT_OUT})
+                                  'pages': PUBLIC + 'p/[title].html', 'about': PUBLIC + BUILDERS.PAGE, 'left_out': ARGDOWN.LEFT_OUT,
+              'selection': {'excludeDisconnected': False}})     # else a belief nothing is filed on draws nothing
 
 AMEL_PARTS = (('benefits', 'benefit'), ('costs', 'detriment'), ('obst_sup', 'obstacle'), ('obst_opp', 'obstacle'), ('compromise', 'mitigation'))
 
@@ -8816,10 +8821,11 @@ def render_outline(c, title):
              'mention <code>@[name]</code>.</li>'
              '<li><code>[name]: words</code> makes a statement and <code>[name]</code> refers to it, as in Argdown, and <code>===</code> '
              'frontmatter, whole-line // notes and a backslash escape are Argdown&apos;s too. An outline that uses only these is an Argdown '
-             'document, and Argdown&apos;s tools draw the same tree. Every printout writes its rows as <code>[key]: words</code>, so its tree of '
-             'statements is Argdown&apos;s.</li>'
-             '<li>What does not carry over: Argdown reads a label, a detail or a heading as part of a statement&apos;s words, so its tree is the '
-             'same but it does not know what they say. Argdown&apos;s <code>_</code>, which attacks a step of reasoning, is read here and never '
+             'document, and Argdown&apos;s tools draw the same tree. Leave an empty line after the closing <code>===</code>: Argdown '
+             'needs one, and here it changes nothing.</li>'
+             '<li>What does not carry over: Argdown reads a label, a detail or a heading as part of a statement&apos;s words, and stops at one that '
+             'stands in front of a <code>[key]</code>. The first line of every printout is one, so Argdown&apos;s tools do not open a '
+             'printout. Argdown&apos;s <code>_</code>, which attacks a step of reasoning, is read here and never '
              'printed, because here it argues the row&apos;s linkage page, which a printout writes as a Linkage: list. Argdown&apos;s braces, '
              '#tags, block comments and argument names are only words here. And where Argdown merges every <code>[same title]</code> into one '
              'statement with several wordings, here a different wording under a key on the site is a correction request.</li>'

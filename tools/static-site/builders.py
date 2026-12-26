@@ -208,7 +208,8 @@ PROJECTS = [
      'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),
     (LOKI, 'Every argument there has an address of its own and stands on its own words, so a page here can name the same claim there.',
      'LokiTalk has no published way for a program to read or post, so anything more takes an agreement with its maker.'),
-    (TRACKER, 'It publishes its scoring rule, which is <a href="compare.html">run over every belief here</a> beside this site&rsquo;s own.',
+    (TRACKER, 'It publishes its scoring rule, whose simplified form is run over the beliefs here beside this site&rsquo;s own: '
+              '<a href="compare.html">Where counting every reason and the truth score disagree</a>.',
      'It gives a claim no address and states no license for its code or its maps, so nothing of it can be linked claim by claim or copied yet.'),
     (PAPER, 'The paper asks for one page for each claim, reused wherever it is needed, with a reason&rsquo;s relevance argued apart from its truth, '
             'and this site works that way.',

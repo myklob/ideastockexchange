@@ -18,9 +18,9 @@ Every belief and claim page has one link under every table: "Add a reason to agr
 
 Each form is a plain GET request to GitHub's new-issue address, prefilled with the page, the section and the side, so it works with scripts turned off. Without an account, the **Copy as text** button in any form puts the submission on the clipboard in the shape intake reads, so it can be sent another way (`contribute.js:280`).
 
-## The five issue forms
+## The issue forms
 
-Every form on the site opens one of five GitHub issue forms in `.github/ISSUE_TEMPLATE/`:
+Every form on the site opens one of the GitHub issue forms in `.github/ISSUE_TEMPLATE/`:
 
 | Form | Label | What it takes |
 |---|---|---|
@@ -29,6 +29,9 @@ Every form on the site opens one of five GitHub issue forms in `.github/ISSUE_TE
 | `vote.yml` | vote | Page, Vote, On page, Why. Nothing needs filling in; the thumb fills it |
 | `outline.yml` | outline | Any number of rows as plain text ([[The Reason Outline]]) and a Note |
 | `stake.yml` | stake | Play money: Page, Kind (invest or bet), Side, Amount |
+| `market.yml` | market | A market on Kalshi or Polymarket that asks a page's question: Page, Exchange, Market address, Market title |
+| `war.yml` | war | A war of ideas over a belief or claim: Page, Ends on |
+| `elsewhere.yml` | elsewhere | The same claim on another argument site: Page, Other site, Claim address |
 
 Intake accepts thirty-six sections in all: twenty-seven a page can take and nine topic cells (`PAGE_SECTIONS` and `TOPIC_SECTIONS`, `intake.py:97-101`). A topic cell with fixed categories takes only those, for example the four strength bands Modest, Moderate, Strong and Total, or shared, conflict and compromise for common ground (`CATEGORIES`, `intake.py:108-110`).
 
@@ -91,4 +94,4 @@ Keys are slugs, never numbers, so nothing renumbers. No column holds a score: ev
 
 ## Where this lives
 
-`render_site.py:2200` (the take-part paragraph), `contribute.js` (the as-you-type check and Copy as text), `intake.py` (everything after the button), `.github/ISSUE_TEMPLATE/` (the five forms), `.github/workflows/intake.yml` and `check.yml`. See also [[Votes Are Shown, Never Scored]], [[The Reason Outline]] and [[What a Post Can Be]].
+`render_site.py:2200` (the take-part paragraph), `contribute.js` (the as-you-type check and Copy as text), `intake.py` (everything after the button), `.github/ISSUE_TEMPLATE/` (the forms), `.github/workflows/intake.yml` and `check.yml`. See also [[Votes Are Shown, Never Scored]], [[The Reason Outline]] and [[What a Post Can Be]].

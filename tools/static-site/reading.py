@@ -448,7 +448,7 @@ def sections(min_voters=3):
             'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
             'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
-            'The last line opens a form for saying that the same claim is argued on another site.',
+            'On a belief or claim page the last line opens a form for saying that the same claim is argued on another site.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '

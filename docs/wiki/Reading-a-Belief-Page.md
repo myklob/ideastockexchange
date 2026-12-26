@@ -114,7 +114,7 @@ Books, studies and films, Supporting on the left and Weakening on the right, eac
 
 ## Add to this page, and What this page needs right now
 
-**Add to this page** holds the link that posts the first entry of every part of the template nothing is filed in on this page. A part with nothing filed is not shown and not listed as missing: an empty table is not a finding, and a line saying a part is empty is not one either. Each empty part is still a reason the page's confidence is not higher.
+**Add to this page** holds the link that posts the first entry of every part of the template nothing is filed in on this page. A part with nothing filed is not shown and not listed as missing: an empty table is not a finding, and a line saying a part is empty is not one either. Each empty part is still a reason the page's confidence is not higher. Its last line, on every belief and claim page, opens the form that links the same claim on another argument site ([[Taking Part]]).
 
 **What this page needs right now** (`page_gaps` in `render_site.py`) is at most three concrete gaps read off the tables above (# / The gap / Where it goes / Who is best placed to fill it): the missing counterargument on the thinner side, a study for the reason resting on argument alone, a first reading for a yardstick the page lists, and a criterion that fails. Each points at something the page holds, never at a part that is empty. None of them requires agreeing with the page, and each links to the form it goes in.
 

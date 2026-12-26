@@ -13,7 +13,7 @@ body:
     id: page
     attributes:
       label: Page
-      description: Filled in for you. The page's address on this site (the last part of its link, before .html). A belief or a claim.
+      description: Filled in for you. The page's address on this site, or the last part of its link before .html. A belief or a claim.
       placeholder: public-office-should-not
     validations:
       required: true

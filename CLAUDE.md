@@ -1126,8 +1126,8 @@ its views drawn; test with made-up sentences, never the site's. If Ameliorate ch
 are the versions to raise after reading its source again.
 
 **`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
-(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, which Argdown reads as part of a
-claim's words, so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
+(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
+first one that stands in front of a `[key]` (the `Page:` line), so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
 `render_site.py` feeds both). Argdown has a mark for an attack on a step of reasoning (`_`) and none for support of one, so a
 listing whose linkage page has reasons is written as an argument named by that page, with the listed reason and the reasons for
 the link under it as support and the objections as undercuts. Every sentence on the site was put through Argdown's own parser,
@@ -1139,8 +1139,10 @@ no scorer imports it (`test_argdown.py`).
 **Reason Tracker's published rule is run over the same tables and shown on `compare.html`** (`reason_tracker.py`,
 `Corpus.tracker`; December 2026, on the owner's direction to publish a rule beside the current one before choosing). It averages
 the reasons where a Score adds them up, from -1 to +1, and a claim with nothing filed scores 1. It was written from the
-description on that site and no code was copied, because no license is stated. Over 325 beliefs it came out on the same side as
-the Score on 220 and on the opposite side on 26; `method.html#reason-tracker` recounts that on every build. It is a readout: no
+description on that site and no code was copied, because no license is stated. It is the form that site calls simplified, in
+which a reason argued below 0 counts for the other side; its full rule holds most claims at 0 instead, and every page that shows
+the column says so. Over 325 beliefs it came out on the same side as the Score on 175 and on the opposite side on 26, one or both
+reading zero on the rest; `method.html#reason-tracker` recounts that on every build. It is a readout: no
 number of a page's own reads it, no scorer imports it (`test_reason_tracker.py`), and it is not a sixth engine.
 
 The session that made the builders page corrected what a builder would have tripped on: the method and grouping pages said in four places that
@@ -1164,7 +1166,9 @@ with the form behind Link the same claim on another site, the last line of Add t
 page (`elsewhere_link`, `elsewhere.yml`, `intake.process_elsewhere`): one row with `how` = `same`, through a pull request, so
 somebody reads the claim there first. Merge one only when somebody who agrees with one sentence would have to agree with the
 other. The form lists the sites in `SITES` by name and a test holds the two to each other. A row that says a page's words came
-`from` an address is never written over by a form that says `same`.
+`from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
+whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
+that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read

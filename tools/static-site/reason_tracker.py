@@ -2,7 +2,7 @@
 
 The owner's direction (October 2026): "prefer publishing a rule beside the current one and comparing them on real pages
 over replacing a rule unseen." Reason Tracker, Bentley Davis's site for mapping the reasons for and against a decision,
-averages reasons where this site adds them up, so three weak reasons do not beat one strong one there. The rule is
+averages reasons where this site adds them up, so six unquestioned reasons with none against read what one does there. The rule is
 written here from the description on reasontracker.com/a-formula-you-can-inspect/ (read 2026-12-25); no code was copied,
 because no license is stated where that site's source is kept.
 
@@ -14,12 +14,14 @@ because no license is stated where that site's source is kept.
                  that has itself been argued below 0 counts for the other side.
 
 That page calls this the simplified form, for claims that can all come out against as well as for and never support
-themselves, and says the full rules handle the rest without giving them. Two cases it leaves open are settled here: a
-claim whose reasons all weigh nothing scores 0, and a claim met again beneath itself scores 1, as if nothing were filed.
+themselves, and says the full rules handle the rest. Those are described at reasontracker.com/technical/software/engine/src/scoring/ (read
+2026-12-26) and are not what is run here: a claim argued below 0 is held at 0 there unless it is marked reversible, and a loop is
+averaged over the ways of breaking it. Two cases the simplified form leaves open are settled here: a claim whose reasons all weigh nothing scores 0, and a claim met again beneath itself scores 1, as if nothing were filed.
 
 What this site hands it: the reasons, findings and predictions listed on a page, and as reasons about relevance the ones
 filed on a listing's linkage page. A finding counts as a reason does, whatever its source, because that rule has no
-measure of a source; importance and uniqueness pages have no counterpart in it.
+measure of a source. An importance page is part of relevance there, but it lists interests and no reasons, so there is nothing
+on one to hand over; a uniqueness page has no counterpart in it.
 
 It is a readout and nothing else. No page's own number reads it, no scorer imports it (test_reason_tracker.py), and it
 imports nothing of the site's."""

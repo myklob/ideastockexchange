@@ -1,11 +1,12 @@
 """Tests for the Argdown file of each belief (argdown.py, written as argdown/<key>.argdown).
 
-The Reason Outline is built on Argdown and adds labels Argdown reads as part of a claim's words, so a tool that opens
+The Reason Outline is built on Argdown and adds labels Argdown's parser stops at, so a tool that opens
 Argdown could not open a printout as a map. These hold the file to Argdown's own rules, to the tables it is made from,
 and away from every score. Argdown's own parser is not in this repository: what it does with each awkward sentence
 below was seen in @argdown/core 1.7.5 and 2.0.3 on 2026-12-25, and is written here as the text the file has to hold.
 """
 import ast, json, os, re, shutil, sys, tempfile, unittest
+from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import argdown as A
@@ -129,11 +130,16 @@ class NoScoreIsInItAndNoScorerReadsIt(unittest.TestCase):
             self.assertNotIn('argdown', self.imports(name), f'{name}.py reads the Argdown file')
 
 
+# the small site of test_score_rules, with a finding against a claim and a reason that has no page of its own
+AGAINST = [dict(key='fa', kind='claim', text='Pavement under old street trees needed repair twice as often in one count.', parent='b', etype='statistics', erq='1', erp='100')]
+LISTINGS = [dict(page='b', section='evidence', side='disagree', claim='fa'), dict(page='b', section='argument', side='agree', text='Shade slows the traffic on a street.')]
+
+
 class TheFilesOnTheSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.src = tempfile.mkdtemp(prefix='argdown-src-')
-        IT.write_csv(PAGES, EDGES, cls.src, topics=TOPIC)
+        IT.write_csv(PAGES + AGAINST, EDGES + LISTINGS, cls.src, topics=TOPIC)
         cls.out = tempfile.mkdtemp(prefix='argdown-out-')
         cls.site = os.path.join(cls.out, 's')
         cls.c, cls.broken = RS.build(cls.src, cls.site)
@@ -154,13 +160,29 @@ class TheFilesOnTheSite(unittest.TestCase):
             self.assertIn('source: ' + json.dumps(RS.PUBLIC + 'p/' + key + '.html'), doc)
         self.assertFalse(self.broken, self.broken[:5])
 
+    def test_the_build_refuses_a_file_that_breaks_a_rule(self):
+        with mock.patch.object(RS.ARGDOWN, 'faults', lambda doc: ['a made-up fault']), self.assertRaisesRegex(ValueError, r'argdown/.*a made-up fault'):
+            RS.build(self.src, os.path.join(self.out, 'refused'))
+
+    def test_a_file_holds_the_words_of_its_claims_and_no_score(self):
+        seen = 0
+        for key, doc in self.files.items():
+            top = doc.split('===\n')[1]
+            self.assertEqual(re.findall(r'^(\w+): ', top, re.M), ['title', 'author', 'source', 'pages', 'about', 'left_out', 'selection'], key)
+            for _, _, _, title, said in A.read(doc):
+                if said is None: continue
+                want = self.c.standalone(self.c.tabs[title]) if title else 'Shade slows the traffic on a street.'
+                self.assertEqual(A.plain(said), ' '.join(want.split()), key); seen += 1
+        self.assertGreater(seen, 5)
+
     def test_the_file_holds_what_the_page_lists_as_reasons_and_findings(self):
         with open(os.path.join(self.site, 'p', 'b.json'), encoding='utf-8') as fh: page = json.load(fh)
-        want = sorted((e['page'], '+' if e['side'] == 'for' else '-') for e in page['entries'] if e['section'] in ('reasons', 'evidence'))
+        want = sorted((e['page'] or e['text'], '+' if e['side'] == 'for' else '-') for e in page['entries'] if e['section'] in ('reasons', 'evidence'))
+        self.assertIn(('fa', '-'), want); self.assertIn(('Shade slows the traffic on a street.', '+'), want)
         rows, got = A.read(self.files['b']), []
-        for i, (depth, mark, kind, title, _) in enumerate(rows):
+        for i, (depth, mark, kind, title, said) in enumerate(rows):
             if depth != 1: continue
-            got.append((title if kind == 'claim' else rows[i + 1][3], mark))      # an argued link's reason is the first line under it
+            got.append(((title or A.plain(said)) if kind == 'claim' else rows[i + 1][3], mark))      # an argued link's reason is the first line under it
         self.assertGreaterEqual(len(want), 3); self.assertEqual(sorted(got), want)
 
     def test_a_reason_on_a_linkage_page_stands_under_the_argument_and_an_interest_nowhere(self):

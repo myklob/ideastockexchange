@@ -64,7 +64,7 @@ This page, [[Home]], is the map. Read the pages below roughly in this order: fir
 5. **[[Predictions]].** What each belief says should happen, the page that holds it to the date, how an outcome is recorded as a finding rather than a verdict, and the separate reading that counts what has happened first.
 6. **[[Games and Gamification]].** Wars of ideas, play-money shares and bets, the questions handed to Kalshi and Polymarket, and the two games in the unpublished app: every rule as the code has it, and the tests that keep all of it out of every score.
 7. **[[Votes Are Shown, Never Scored]].** What you can vote on, where your vote shows, and why no vote, flag or computed similarity moves a score.
-8. **[[Taking Part]].** The forms under every table, the five GitHub issue forms, the duplicate check, what intake does with a submission, and where your name shows.
+8. **[[Taking Part]].** The forms under every table, the GitHub issue forms, the duplicate check, what intake does with a submission, and where your name shows.
 9. **[[The Reason Outline]].** Plain text for posting any number of rows at once, which is also how every page prints itself.
 10. **[[What a Post Can Be]].** The 197 kinds of post in fourteen families, where each files, what it can move once argued, and its names in AIF, ASPIC+, Walton's schemes and schema.org.
 11. **[[How Rows Are Fact-Checked]].** How published rows are checked against sources in three stages, and why a wrong row gets a sourced reason to disagree instead of an edit.

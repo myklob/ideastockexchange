@@ -4,8 +4,9 @@
     python3 intake.py --event event.json --dry-run            print every gh and git command instead of running it
 
 There is no backend. A reader on a belief page fills in a form, the form opens a prefilled GitHub issue, and
-this runs on the issue. Four forms arrive here (.github/ISSUE_TEMPLATE): a contribution to an existing page
-or to a cell of a topic page, a proposed belief, a vote, and a Reason Outline, which carries any number of rows
+this runs on the issue. Every form of the site's in .github/ISSUE_TEMPLATE arrives here: a contribution to an existing
+page or to a cell of a topic page, a proposed belief, a vote, a play-money stake, a market on Kalshi or Polymarket, a
+war of ideas, the same claim on another argument site, and a Reason Outline, which carries any number of rows
 at once as plain text (outline_read reads it, outline_file files it; see process_outline). GitHub renders a
 submitted form as markdown, one "### Label" heading per field with the value under it ("_No response_" when the
 field was left empty), so the first job is to read that back.
@@ -1210,15 +1211,21 @@ def process_market(sub, tables, git, content):
     sender's to correct and not a fault to fail on."""
     import exchanges as EX
     f, n, login = sub['fields'], sub['number'], sub['login']
-    key, exchange = f['page'], f['exchange'].strip().lower()
+    key, exchange = key_typed(f['page']), f['exchange'].strip().lower()
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+
+    def withdraw():
+        # an edited form is the request: the pull request its earlier version opened carries a link it no longer asks for
+        if git.has_branch(n): git.close_pr(n, f'#{n} was edited and no longer asks for this link, so this pull request is closed.')
 
     def refuse(why, code, again=True):
+        withdraw()
         git.comment(n, f'{why} Nothing was linked.' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
 
     if not tables.has(key):
-        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+        return refuse(f'There is no page with the key {said(key)}. Check the address of the page.', 'unknown page')
     if tables.by_key[key].get('kind') not in ('belief', 'claim'):
         return refuse('A market is linked to a belief, a claim or a prediction, and that page is none of them.', 'not a claim')
     if exchange not in EX.EXCHANGES:
@@ -1233,6 +1240,7 @@ def process_market(sub, tables, git, content):
     rows = EX.read(content)
     name, page = EX.EXCHANGES[exchange]['name'], tables.by_key[key].get('text') or key
     if any(r['page'] == key and r['address'] == address and r['title'] == title for r in rows):
+        withdraw()
         git.comment(n, f'That market is already linked to [{page}]({page_link(key)}), so there is nothing to add.')
         git.close(n)
         return {'did': 'nothing', 'why': 'already linked'}
@@ -1260,16 +1268,22 @@ def process_elsewhere(sub, tables, git, content):
     linked is answered in a comment and the issue closed, because it is the sender's to correct."""
     import elsewhere as EL
     f, n, login = sub['fields'], sub['number'], sub['login']
-    key = f['page']
+    key = key_typed(f['page'])
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
     site = next((k for k, x in EL.SITES.items() if x['name'].lower() == f['site'].strip().lower()), None)
 
+    def withdraw():
+        # an edited form is the request: the pull request its earlier version opened carries a link it no longer asks for
+        if git.has_branch(n): git.close_pr(n, f'#{n} was edited and no longer asks for this link, so this pull request is closed.')
+
     def refuse(why, code):
+        withdraw()
         git.comment(n, f'{why} Nothing was linked. Correct the form and submit it again.')
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
 
     if not tables.has(key):
-        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+        return refuse(f'There is no page with the key {said(key)}. Check the address of the page.', 'unknown page')
     if tables.by_key[key].get('kind') not in ('belief', 'claim'):
         return refuse('The same claim on another site is linked to a belief or a claim, and that page is neither.', 'not a claim')
     if not site:
@@ -1279,7 +1293,8 @@ def process_elsewhere(sub, tables, git, content):
     if why:
         return refuse(f'That address cannot be linked: {why}. Paste the address of the claim\'s own page on {EL.SITES[site]["hosts"][0]}.', 'bad address')
     rows, page = EL.read(content), tables.by_key[key].get('text') or key
-    if any(r['page'] == key and r['address'] == address for r in rows):
+    if any(r['page'] == key and r['site'] == site and EL.same_claim(site, r['address'], address) for r in rows):
+        withdraw()
         git.comment(n, f'[{page}]({page_link(key)}) already names that page on {name}, so there is nothing to add.')
         git.close(n)
         return {'did': 'nothing', 'why': 'already linked'}

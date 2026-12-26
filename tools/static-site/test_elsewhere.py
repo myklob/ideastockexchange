@@ -40,7 +40,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
                               ('kialo', 'https://evil.example/www.kialo.com/a-1'), ('kialo', 'https://user:pw@www.kialo.com/a-debate-1234'),
                               ('kialo', 'https://www.kialo.com:8443/a-debate-1234'), ('kialo', 'https://www.kialo.com/'), ('kialo', ''),
                               ('kialo', 'https://www.kialo.com/a"onmouseover="x'), ('kialo', 'javascript:alert(1)'),
-                              ('kialo', 'https://www.kialo.com/a debate'), ('howdju', CLAIM), ('nowhere', CLAIM)):
+                              ('kialo', 'https://www.kialo.com/a debate'), ('wikidata', 'https://www.wikidata.org/w/index.php'), ('howdju', CLAIM), ('nowhere', CLAIM)):
             self.assertIsNotNone(EL.fault(site, address), f'{site}: {address}')
 
     def test_what_follows_the_path_is_dropped(self):
@@ -129,8 +129,8 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
         kw.setdefault('title', f'Also argued elsewhere: {page}')
         return event(f'### Page\n\n{page}\n\n### Other site\n\n{site}\n\n### Claim address\n\n{address}\n', 'elsewhere', **kw)
 
-    def run_(self, ev):
-        r = Runner(say={('gh', 'pr', 'create'): 'https://github.com/x/y/pull/9\n'})
+    def run_(self, ev, r=None):
+        r = r or Runner(say={('gh', 'pr', 'create'): 'https://github.com/x/y/pull/9\n'})
         return K.process(ev, content=self.content, run=r, root=self.root), r
 
     def comment(self, r): return next(a[a.index('--body') + 1] for a in r.ran('gh', 'issue', 'comment'))
@@ -165,7 +165,7 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
         self.assertFalse([a for a in r.ran('git', 'push') if 'master' in ' '.join(a) and 'contrib/issue-31' not in ' '.join(a)], 'a link is never pushed straight to the main line')
         body = r.ran('gh', 'pr', 'create')[0]; body = body[body.index('--body') + 1]
         for want in (self.MAP, 'Closes #31', 'would have to agree with the other'): self.assertIn(want, body)
-        self.assertIn('https://github.com/x/y/pull/9', self.comment(r))
+        self.assertTrue(self.comment(r).startswith('Thank you.'), self.comment(r)); self.assertIn('https://github.com/x/y/pull/9', self.comment(r))
         self.assertFalse(r.ran('gh', 'issue', 'close'), 'the pull request closes the issue when it is merged')
 
     def test_what_cannot_be_linked_is_answered_and_nothing_is_written(self):
@@ -189,11 +189,44 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
         self.assertEqual((done['did'], done['why']), ('nothing', 'already linked'))
         self.assertEqual(EL.read(self.content), rows, 'where the words were brought in from was written over'); self.assertFalse(r.ran('git', 'commit'))
 
+    def test_an_edited_form_that_no_longer_asks_for_the_link_closes_the_pull_request_its_first_version_opened(self):
+        """Left open, it could be merged with an address its sender took back."""
+        EL.write(self.content, EL.record([], 'p2', 'debatemap', self.MAP, 'same', '2026-09-01', 'bob'))
+        for ev in (self.sent(address='https://example.org/x', number=31), self.sent(page='p2', number=31), self.sent(page='nope', number=31)):
+            done, r = self.run_(ev, Runner(say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-31\n'}))
+            self.assertEqual(done['did'], 'nothing'); self.assertEqual([a[3] for a in r.ran('gh', 'pr', 'close')], ['contrib/issue-31'], done)
+            _, r = self.run_(ev)
+            self.assertFalse(r.ran('gh', 'pr', 'close'), 'a first version has no pull request to close')
+
+    def test_the_page_can_be_given_by_its_whole_address(self):
+        done, r = self.run_(self.sent(page=K.SITE + 'p/p1.html'))
+        self.assertEqual((done['did'], done['key']), ('pr', 'p1'))
+
+    def test_what_was_typed_for_a_page_reaches_the_answer_as_plain_words(self):
+        done, r = self.run_(self.sent(page='p1` @octocat fixes #1 `'))
+        self.assertEqual(done['why'], 'unknown page'); self.assertIn('`p1 @octocat fixes #1 `', self.comment(r)); self.assertEqual(self.comment(r).count('`'), 2)
+
+    def test_one_kialo_claim_under_two_addresses_is_linked_once(self):
+        """Kialo opens a claim by the number at the end, and its own page writes more words before that than the table does."""
+        same = ('https://www.kialo.com/trees-cool-15551.2', 'https://www.kialo.com/planting-street-trees-cools-the-streets-beneath-them-15551.2')
+        self.assertTrue(EL.same_claim('kialo', *same))
+        self.assertTrue(EL.same_claim('kialo', 'https://www.kialo.com/x-15551.0', 'https://www.kialo.com/y-15551'), "a debate's main claim")
+        for a, b in (('x-15551.2', 'x-15551.20'), ('x-15551.2', 'x-15552.2'), ('x-15551', 'x-1555')):
+            self.assertFalse(EL.same_claim('kialo', 'https://www.kialo.com/' + a, 'https://www.kialo.com/' + b), (a, b))
+        self.assertFalse(EL.same_claim('howdju', 'https://www.howdju.com/propositions/12/x', 'https://www.howdju.com/propositions/12/y'))
+        rows = EL.record([], 'p1', 'kialo', same[0], 'from', '2026-09-01', 'bob'); EL.write(self.content, rows)
+        done, r = self.run_(self.sent(site='Kialo', address=same[1]))
+        self.assertEqual((done['did'], done['why']), ('nothing', 'already linked')); self.assertEqual(EL.read(self.content), rows)
+
     def test_an_edited_form_brings_its_own_pull_request_up_to_date(self):
         ev = self.sent(site='Howdju', address='https://www.howdju.com/propositions/12/x', number=31)
-        done, r = self.run_(ev)
-        self.assertEqual((done['did'], done['site']), ('pr', 'howdju'))
+        done, r = self.run_(ev, Runner(fail={('gh', 'pr', 'create'): 1}, say={('gh', 'pr', 'create'):
+                            'a pull request for branch "contrib/issue-31" into branch "master" already exists:\nhttps://github.com/x/y/pull/9'}))
+        self.assertEqual((done['did'], done['site'], done['url']), ('pr', 'howdju', 'https://github.com/x/y/pull/9'))
         self.assertTrue(r.ran('git', 'checkout', '-B', 'contrib/issue-31'))
+        edit = r.ran('gh', 'pr', 'edit')
+        self.assertEqual((len(edit), edit[0][3]), (1, 'contrib/issue-31')); self.assertIn('https://www.howdju.com/propositions/12/x', edit[0][edit[0].index('--body') + 1])
+        self.assertTrue(self.comment(r).startswith('Updated: '), self.comment(r))
 
 
 class WhatAPageShows(unittest.TestCase):
