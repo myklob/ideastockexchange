@@ -664,6 +664,7 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
                       f'<div class="acts">{thumbs("reason")}{thumbs("reason", "home")}{thumbs("elsewhere")}</div></td></tr></tbody></table><p>{stakes}'
                       + RS.github_link([('template', 'war.yml'), ('page', 'home')], 'Start a war of ideas')
                       + RS.github_link([('template', 'market.yml'), ('page', 'home')], 'Link a market that asks this')
+                      + RS.github_link([('template', 'elsewhere.yml'), ('page', 'home')], 'Link the same claim on another site')
                       + RS.github_link([('template', 'outline.yml')], 'outline form')
                       + RS.github_link([('template', 'contribute.yml'), ('page', 'home'), ('section', 'argument'), ('side', 'disagree')], 'The finding is out of date')
                       + link(RS.vote_url('home', 'agree', text='A title of its own'), 'titled') + '</p>')
@@ -677,7 +678,7 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
         want += [RS.vote_title('reason', v, 'home', row, here) for v in ('agree', 'disagree')]
         want += [RS.vote_title('elsewhere', v, None, None) for v in ('agree', 'disagree')]   # nothing beside it says the claim, so its key does
         want += [dict(RS.stake_query('home', k, s, here))['title'] for k in ('invest', 'sell', 'bet', 'score') for s in ('agree', 'disagree')]
-        want += [parse_qs(urlsplit(RS.war_url('home', here)).query)['title'][0], f'Link a market: {here}', 'Reason Outline: home', 'The finding is out of date: ',
+        want += [parse_qs(urlsplit(RS.war_url('home', here)).query)['title'][0], f'Link a market: {here}', f'Also argued elsewhere: {here}', 'Reason Outline: home', 'The finding is out of date: ',
                  RS.vote_title('home', 'agree', None, 'A title of its own')]
         got = [parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.out]
         self.assertEqual(got, want)

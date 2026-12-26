@@ -1,0 +1,41 @@
+name: Link the same claim on another argument site
+description: A page on another argument site that makes the same claim as a page here. What happens next, in one sentence, is that the address is checked, a pull request adds the link, and once it is merged the page says where else its claim is argued; no score reads it.
+title: "Also argued elsewhere: "
+labels: [elsewhere]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You are saying that a page on another argument site makes the same claim as a page here.** Link it when somebody who agrees with one sentence would have to agree with the other. A claim on the same subject that says more, or less, is a different claim. The page is filled in when you come from a link on the site. Choose the other site, paste the address of the claim there, press the green button at the bottom, and you are done.
+
+        The page here then names the other site among its numbers, with a link to the claim there. Nothing on the other site is copied, shown or scored. If you build another argument tool and it is not in the list, open an ordinary issue with the address of one of its claims.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you. The page's address on this site, or the last part of its link before .html. A belief or a claim.
+      placeholder: public-office-should-not
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Other site
+      description: Which site the same claim is argued on.
+      options:
+        - Ameliorate
+        - Debate Map
+        - Howdju
+        - Kialo
+        - LokiTalk
+        - Wikidata
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Claim address
+      description: The claim's own page on that site, starting with https. An address anywhere else is refused.
+      placeholder: https://debatemap.app/debates/
+    validations:
+      required: true

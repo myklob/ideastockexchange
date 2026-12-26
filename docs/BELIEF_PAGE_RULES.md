@@ -744,7 +744,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
-    Related Beliefs section carries a propose-a-belief form; the heading line
+    Related Beliefs section carries a propose-a-belief form; the block's last line,
+    on every belief and claim page, opens the form that links the same claim on
+    another argument site; the heading line
     carries Feels true and Feels false thumbs after the score badge, with their counts,
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
