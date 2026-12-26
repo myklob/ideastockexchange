@@ -13,7 +13,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE UNIQUENESS EVALUATION TEMPLATE (2026-12-06, generated) =====
+> ===== ISE UNIQUENESS EVALUATION TEMPLATE (2026-12-25, generated) =====
 > The template for a uniqueness page. What it says: A row adds something the other rows on the page do not already say.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -88,4 +88,4 @@ The questions above are answered by claims of these kinds: [Causal](https://gith
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Uniqueness Evaluation template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Uniqueness Evaluation template (2026-12-25), generated from claim_types.py · ~Myclob
