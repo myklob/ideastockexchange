@@ -737,7 +737,9 @@ WAR_PAGE = [
     'argued gives no head start: only what has changed since the war began counts.',
     '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
     'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for, so a '
-    'reason to disagree with a reason to agree is against the belief. The belief&rsquo;s own Score History says what moved its Score, day by day.',
+    'reason to disagree with a reason to agree is against the belief. What was filed on the belief itself comes first, because its Score is the '
+    'sum of what is listed there, then what was filed a step beneath it and so on, the heaviest first at each step. The belief&rsquo;s own Score '
+    'History says what moved its Score, day by day.',
     'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
     'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',

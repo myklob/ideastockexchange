@@ -559,8 +559,11 @@ def collapse_tables(markup, n=5):
             marked = re.sub(r'^<tr class="([^"]*)"', r'<tr class="\1 xtra"', r) if r.startswith('<tr class=') else r.replace('<tr', '<tr class="xtra"', 1)
             out = out.replace(r, marked, 1)
         i = f'x{counter[0]}'
+        # a table that holds only the top of a longer list says how long the list is (data-of), and what ticking the box shows
+        of = re.search(r'data-of="(\d+)"', head)
         toggle = (f'<input type="checkbox" class="xt" id="{i}" aria-controls="t{i}">'
-                  f'<label class="xl" for="{i}">{"Latest" if 'hist"' in head else "Top"} {n} of {len(rows)} shown. Show all</label>')
+                  f'<label class="xl" for="{i}">{"Latest" if 'hist"' in head else "Top"} {n} of {of.group(1) if of else len(rows)} shown. '
+                  f'Show {len(rows) if of else "all"}</label>')
         return head.replace('<table', f'<table id="t{i}"', 1) + out + '</tbody></table>' + toggle
     return re.sub(r'(<table class="(?:scored|plain|tpl ranked)[^"]*"[^>]*>(?:<thead>.*?</thead>)?<tbody>)(.*?)</tbody></table>', one, markup, flags=re.S)
 
@@ -5766,6 +5769,7 @@ def render_mine(c, title):
 WARS_TITLE = 'Wars of ideas'
 API_TITLE = 'API'
 WAR_SHOWN = 3     # the wars a belief or claim page names among its numbers before it sends the reader to the list
+WAR_ADDED = 50    # the entries a war's page lists on each side; the war's own file holds every one
 
 def war_url(key, text=None):
     """A prefilled issue that starts a war of ideas over a page; intake writes down the Score the page has that day."""
@@ -5838,9 +5842,10 @@ def read_by_a_score(c):
     return c._read
 
 def added_since(c, w):
-    """Every entry filed on a war's page, or on a page beneath it, while the war ran, the heaviest first: what the entry is, the
-    page it is listed on, its Total score as that page shows it, and the side of the war it was filed for. A reason against a
-    reason to agree is against the belief, and a page read from both sides counts where it is read nearest the top.
+    """Every entry filed on a war's page, or on a page beneath it, while the war ran: what the entry is, the page it is listed on, its
+    Total score as that page shows it, and the side of the war it was filed for. A reason against a reason to agree is against
+    the belief, and a page read from both sides counts where it is read nearest the top. What was filed on the war's own page,
+    which is what its Score adds up, comes first, then what was filed a step beneath it and so on, the heaviest first at each step.
 
     An entry is the war's when it is past the count the tables held as the war began, because entries are only ever appended. A
     war that is over stops at the count they held when its last day ended (history.entries_at); until the record has reached
@@ -5848,7 +5853,7 @@ def added_since(c, w):
     if w.get('entries') is None: return []
     over = w['state'] == WARS.ENDED
     end = HISTORY.entries_at(c.history_days, w['ends']) if over else None
-    side, level, out = {w['page']: 1}, [w['page']], []
+    side, level, steps, out = {w['page']: 1}, [w['page']], 0, []
     while level:
         beneath = []
         for key in level:
@@ -5862,14 +5867,14 @@ def added_since(c, w):
                         counting = r is not None and 'weight' in r
                         # a page that counts every reason shows a weight, which its side signs; any other shows it signed already
                         total = counted_weight(r) if counting else r['score'] if r is not None else None
-                        out.append(dict(d=d, on=pid, kind=kind, own='for' if part_way > 0 else 'against', side='for' if way > 0 else 'against',
+                        out.append(dict(d=d, on=pid, steps=steps, kind=kind, own='for' if part_way > 0 else 'against', side='for' if way > 0 else 'against',
                                         total=total, shown=f2(total) if counting else sf(total),
                                         pull=0.0 if total is None else total if counting else total * part_way))
                 for col in ('claim', 'link', 'imp', 'uniq'):
                     k = e.get(col)
                     if k in c.tabs and k not in side: side[k] = way; beneath.append(k)
-        level = beneath
-    return sorted(out, key=lambda x: (x['total'] is None, -x['pull'], c.rowtext(x['d'])))
+        level, steps = beneath, steps + 1
+    return sorted(out, key=lambda x: (x['steps'], x['total'] is None, -x['pull'], c.rowtext(x['d'])))
 
 def render_war(c, w, title):
     """One war of ideas: what it is over, the Score it started at, the Score it is compared with, each side's Player
@@ -5888,23 +5893,27 @@ def render_war(c, w, title):
     noun = 'belief' if c.kind(pid) == 'belief' else 'claim'
     go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {noun}')]
     if score_history(c, pid): go.append((f'../p/{c.href(pid)}#history', 'Score History'))
-    go += [(f'../{API.DIR}wars/{w["war"]}.json', 'This war as data'), ('../api.html', API_TITLE)]
+    data = f'../{API.DIR}wars/{w["war"]}.json'
+    go += [(data, 'This war as data'), ('../api.html', API_TITLE)]
     o.append('<p class="views">' + ' · '.join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in go) + '</p>')
     added = added_since(c, w)
     if added:
         H = Html(c, '../p/', '../')
+        sides = {s: [x for x in added if x['side'] == s] for s in ('for', 'against')}
         def filed(rows):
             if not rows: return ''
-            h = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Added</th><th>Total score</th></tr></thead><tbody>']
-            for i, x in enumerate(rows, 1):
+            h = ['<table class="scored"' + (f' data-of="{len(rows)}"' if len(rows) > WAR_ADDED else '')
+                 + '><thead><tr><th class="rk">#</th><th>Added</th><th>Total score</th></tr></thead><tbody>']
+            for i, x in enumerate(rows[:WAR_ADDED], 1):
                 # an entry beneath the belief says which page it was filed on, and as what
                 on = '' if x['on'] == pid else f'<div class="src">{x["kind"].capitalize()} {x["own"]}: {H.a(x["on"], strip_period(c.standalone(x["on"])))}</div>'
                 h.append(f'<tr><td class="rk">{i}</td><td class="t">{H.rowtext(x["d"])}{on}</td><td class="sc">{x["shown"]}</td></tr>')
             return ''.join(h) + '</tbody></table>'
-        o.append(H.section('Added Since the War Began', f'Filed on the {noun}, or on a page beneath it, while the war ran. Total score is what each counts for on the page it was filed on.',
-                           GUIDE.link('war-page'), anchor='added')
-                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed([x for x in added if x['side'] == 'for']), filed([x for x in added if x['side'] == 'against']))
-                 + '</section>')
+        cut = (f' The first {WAR_ADDED} on a side are listed here, and all of them in <a href="{esc(data)}">this war as data</a>.'
+               if any(len(x) > WAR_ADDED for x in sides.values()) else '')
+        o.append(H.section('Added Since the War Began', f'Filed on the {noun}, or on a page beneath it, while the war ran. Total score is what each counts for on the page '
+                           f'it was filed on.{cut}', GUIDE.link('war-page'), anchor='added', raw=True)
+                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed(sides['for']), filed(sides['against'])) + '</section>')
     o.append(stamp(c, up='../') + FOOT)
     return ''.join(o)
 

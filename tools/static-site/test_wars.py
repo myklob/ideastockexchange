@@ -808,6 +808,17 @@ class TestWhatWasAddedWhileAWarRan(unittest.TestCase):
             self.assertEqual('for' if gone > 0 else 'against', x['side'], (x['listed_on'], x['key'], gone)); moved += 1
         self.assertGreaterEqual(moved, 6)
 
+    def test_what_was_filed_on_the_belief_itself_comes_first_and_the_heaviest_first_at_each_step(self):
+        got = {s: [(x['listed_on'], x['key'], x['total_score']) for x in self.data(21)['added'] if x['side'] == s] for s in ('for', 'against')}
+        steps = {'a': 0, 'r1': 1, 'r2': 1, 'lk': 1, 'im': 1, 'n1': 1, 'i1': 2}
+        for side, rows in got.items():
+            self.assertEqual([steps[on] for on, _, _ in rows], sorted(steps[on] for on, _, _ in rows), side)
+            for step in set(steps[on] for on, _, _ in rows):
+                at = [v for on, _, v in rows if steps[on] == step and v is not None]
+                self.assertEqual(at, sorted(at, reverse=True), (side, step))
+        self.assertEqual([k for _, k, _ in got['for']][:2], ['n1', 'n4'], 'a lighter reason on the belief comes before a heavier finding beneath it')
+        self.assertGreater(got['for'][1][2], got['for'][0][2])
+
     def test_the_page_lists_what_its_file_does_with_the_number_each_page_shows(self):
         import html as HT
         h = re.search(r'<section\b[^>]*id="added".*?</section>', self.page(21), re.S).group(0)
@@ -841,6 +852,21 @@ class TestWhatWasAddedWhileAWarRan(unittest.TestCase):
         self.assertEqual(self.H.entries_at(self.c.history_days, '2026-01-06'), self.began)
         self.assertIsNone(self.H.entries_at(self.c.history_days, '2026-01-08'))
         self.assertIsNone(self.H.entries_at(self.c.history_days, '2026-01-01'))
+
+    def test_a_long_war_lists_the_heaviest_on_its_page_and_every_one_in_its_file(self):
+        """A belief can have hundreds of entries filed beneath it in a week, and a page that held them all would grow with the site."""
+        from unittest import mock
+        RS = self.RS
+        w = next(w for w in RS.wars_of(self.c) if w['war'] == '21')
+        with mock.patch.object(RS, 'WAR_ADDED', 5), mock.patch.object(RS, 'added_since', lambda c, w, real=RS.added_since: [x for x in real(c, w) for _ in range(3)]):
+            h = RS.collapse_tables(RS.blurbs_below(RS.ths(RS.render_war(self.c, w, 'title'))), n=2)
+        for side, n in (('agree', len(self.FOR)), ('disagree', len(self.AGAINST))):
+            part = re.search(rf'<div class="side {side}">.*?</table>.*?</label>', h, re.S).group(0)
+            self.assertEqual(len(re.findall(r'<td class="rk"', part)), 5)
+            self.assertIn(f'Top 2 of {3 * n} shown. Show 5<', part)
+        self.assertIn('The first 5 on a side are listed here, and all of them in <a href="../api/v1/wars/21.json">this war as data</a>.', h)
+        self.assertNotIn('on a side are listed', self.page(21), 'nothing is left out of this one')
+        self.assertIn('Top 5 of 6 shown. Show all<', self.page(21))
 
     def test_a_war_with_nothing_added_shows_no_such_part(self):
         for war in (24, 26):
