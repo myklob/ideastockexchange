@@ -188,7 +188,6 @@ KEYS = [g['key'] for g in GOALS]
 NAME = {g['key']: g['name'] for g in GOALS}
 
 LEFT = [
-    ('Compare the claims in Debate', 'grouping'),
     ("Run Reason Tracker's published scoring", 'rank'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),

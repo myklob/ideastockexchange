@@ -202,11 +202,13 @@ WORDS = [
 PROJECTS = [
     (AMELIORATE, 'Each belief is written as a topic file, <code>ameliorate/{key}.json</code>, which Ameliorate&rsquo;s playground opens under '
                  'More, Upload, with no account. A topic downloaded there comes in as <a href="outline.html#ameliorate">an outline to edit and '
-                 'post</a>, and from a belief that went out only what was added comes back. A page here can also name the same claim there.',
+                 'post</a>, and from a belief that went out only what was added or changed comes back. A page here can also name the same claim there.',
      'The file is carried by hand each way. A topic somebody else wrote can be brought in once Ameliorate says what license its '
      'readers&rsquo; words carry.'),
-    (MAP, 'A page here can name the same claim there. Its public maps can be read by any program with no account.',
-     'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),
+    (MAP, 'Its public maps can be read by any program with no account. The claims in them were compared with the claims here on December 26, 2026, '
+          'and a page whose claim is there too links it.',
+     'The claims rarely meet, because its longest maps are about how to govern AI. Only its administrators can load a file into it, so a '
+     'belief goes over when its maintainer agrees to load one.'),
     (LOKI, 'Every argument there has an address of its own and stands on its own words, so a page here can name the same claim there.',
      'LokiTalk has no published way for a program to read or post, so anything more takes an agreement with its maker.'),
     (TRACKER, 'It publishes its whole scoring rule, and the tables here are free to run it over.',

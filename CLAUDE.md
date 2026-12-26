@@ -1131,10 +1131,15 @@ are the versions to raise after reading its source again.
 **A topic comes back the same way, by hand** (`bring.js`, on `outline.html#ameliorate`). It reads a downloaded topic file in
 the reader's browser, sends nothing, and writes a Reason Outline into a box for the reader to word and post, so intake, the
 duplicate check and `standalone.py` all apply. Ameliorate gives every box and line a new id when it opens a file and keeps
-their notes, so the notes are what says a line came from here: a box's hold its page's address and a line's hold
-`ameliorate.HERE`, the same words in both files (`test_bring.py`). Every belief sent out and brought back adds nothing, and
-what was added there comes back filed where it was drawn. A fact there has no side, so it waits behind two slashes until the
-reader gives it one, and everything a belief page has no place for is named at the foot: nothing is dropped without a word.
+their notes, so the notes are what says a box or a line came from here: a box's hold its sentence and, after
+`ameliorate.FROM`, its page's address, and a line's hold `ameliorate.HERE` and what it was listed as, the same words in both
+files (`test_bring.py`). Only an address after `FROM` makes a box one of this site's pages, because a person's own notes may
+name a page. Every belief sent out and brought back adds nothing, and what was added there comes back filed where it was
+drawn. New words on one of this site's claims come back as a Correction on its page, and a changed side, type or note as a
+line behind two slashes. A fact there has no side, so it waits the same way until the reader gives it one, and everything a
+belief page has no place for is named at the foot: nothing is dropped without a word. The filer refuses a whole post for one
+bad line, so `bring.js` holds back what it would refuse (a circle of reasons, a claim the page lists already); after a change
+to either, bring in a few thousand made-up topics at random and file them, which found faults no written test had.
 
 **A prediction shows what is at stake in it** (`at_stake()`, `stake_line()`; from Alex Weissenfels's suggestion that people who
 disagree about a forecast can still plan together for its failing). The line under a prediction names the interests its
@@ -1156,10 +1161,14 @@ claim by (nothing is fetched, so its wording there is not known), and the link b
 `builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
 `sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
-answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
+answered. A Debate Map address has to carry the claim's own part (`?s=`, the first three characters of each step down the
+map and the claim's whole id), because without it the link opens a map and no claim. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
-Only `kialo/apply.py` writes a row so far; a form for a reader to say a claim also stands elsewhere is a line on the
-task list.
+`kialo/apply.py` writes the Kialo rows; a form for a reader to say a claim also stands elsewhere is a line on the task
+list. Debate Map was compared once, on 2026-12-26: 429 public maps, about 23,500 claims that look typed by a person (the
+rest were written by a program), read against every belief and claim here by two similarity models and then by three readers.
+**One claim there is the claim a page here makes** (`earth-flat-but-spherical`). Its long maps are on governing AI and brain
+technology, so comparing again is worth it only once either site has grown into the other's subjects.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read
