@@ -29,8 +29,18 @@ to publish. That refusal arrives as an exception in the middle of a build, which
 this file on the content first and it says the same thing in one line, before anything is rendered:
 
     python3 integrity.py content/        exits non-zero and names the loop
+
+The place an entry has in the edges table says when it arrived, because entries are only ever added at the end. A bet on a
+Score reads it to tell who posted after the bet was open, and a war of ideas to list what was added while it ran
+(render_site.posted_since, added_since). Three merges in December 2026 put a branch's entries above ones the main branch
+already held, which moved up to 12,734 of them, so a pull request is checked against the table it is merged into:
+
+    python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place or is gone
+
+A finding that says word for word what the reason above it says is folded into that reason (atomic/apply.py), and an entry the
+same change adds takes its place. That is not a loss, and a war or a bet running then reads the new entry as there from before.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SEVERITY = ('serious', 'worth checking', 'a note')
@@ -328,7 +338,37 @@ def _a_loop_in(start, claims, inside):
     return [start, start]
 
 
+def displaced(was, now):
+    """[(its place then, its place now)], counted from 1, for every entry of the table `was` that stands somewhere else in
+    `now`. An entry edited where it stands has not moved, whatever was changed on it."""
+    said = lambda e: (e.get('page') or '', e.get('section') or '', e.get('side') or '', e.get('claim') or e.get('text') or '')
+    old, new, at, out = [said(e) for e in was], [said(e) for e in now], {}, []
+    for i, e in enumerate(new): at.setdefault(e, []).append(i)
+    for i, e in enumerate(old):
+        if i < len(new) and new[i] == e: continue
+        # the same words may stand twice in the table: only a place they did not have before is a move
+        gone_to = [j for j in at.get(e, ()) if j >= len(old) or old[j] != e]
+        if gone_to: out.append((i + 1, gone_to[0] + 1))
+    return out
+
+
+def replaced(was, now, says=None, folded=()):
+    """The places, counted from 1, at which an entry of the table `was` is gone from `now`: the table ends before them, or an
+    entry of another page with other words stands there. `says` is each page's words by its key, so an entry given a page of
+    its own still says what it said. An entry reworded where it stands, or put under another page, is still that entry, and so
+    is one that was both and keeps half its words. One whose page is in `folded` is not gone either: that page was folded into
+    the page that says the same (content/moved.csv), and its place may hold something else."""
+    says = says or {}
+    def the_same(a, b):
+        if (a.get('page') or '') == (b.get('page') or ''): return True
+        a, b = ((says.get(e.get('claim') or '') or e.get('claim') or e.get('text') or '').lower() for e in (a, b))
+        x, y = (set(re.findall(r"[a-z0-9']{4,}", s)) for s in (a, b))
+        return a == b or 2 * len(x & y) >= min(len(x), len(y)) > 0
+    return [i + 1 for i, e in enumerate(was) if (e.get('claim') or '') not in folded and (i >= len(now) or not the_same(e, now[i]))]
+
+
 if __name__ == '__main__':
+    import csv
     import ise_tables as _IT
     where = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content')
     pages, edges = _IT.read_source(where)
@@ -340,3 +380,25 @@ if __name__ == '__main__':
             print('  ' + ' -> '.join(lp))
         sys.exit(1)
     print(f'no circular arguments in {where} ({len(pages)} pages, {len(edges)} rows)')
+    if len(sys.argv) > 2:
+        def _read(path):      # an empty line a spreadsheet left behind takes up no place, as in ise_tables.read_csv
+            with open(path, newline='', encoding='utf-8') as _fh:
+                rows = [{k: v for k, v in r.items() if k and v not in (None, '')} for r in csv.DictReader(_IT._joined(_fh))]
+            return [r for r in rows if r]
+        before, now = _read(sys.argv[2]), _read(os.path.join(where, 'edges.csv'))
+        folded = _IT.read_moved(where)
+        moved, lost = displaced(before, now), replaced(before, now, {p['key']: p.get('text') for p in pages if p.get('key')}, folded)
+        if moved:
+            print(f'{len(moved)} entries the edges table already held have changed their place: entry {moved[0][0]} is entry '
+                  f'{moved[0][1]} here. An entry\'s place says when it arrived, so keep every entry of the main branch where it '
+                  f'stands and put the ones this branch adds after them.')
+            sys.exit(1)
+        if lost:
+            print(f'entry {lost[0]} of those the edges table already held is gone' + (f', and {len(lost) - 1} more' if len(lost) > 1 else '')
+                  + '. Nothing filed is ever deleted: put back what stood there, and the entries this branch adds after them.')
+            sys.exit(1)
+        gone = [i for i, e in enumerate(before) if (e.get('claim') or '') in folded]
+        edited = sum(a != b for i, (a, b) in enumerate(zip(before, now)) if i not in set(gone))
+        print(f'every one of the {len(before) - len(gone)} entries the edges table already held is where it was'
+              + (f', and {edited} of them read differently' if edited else '')
+              + (f'; {len(gone)} more folded into the page that says the same' if gone else ''))

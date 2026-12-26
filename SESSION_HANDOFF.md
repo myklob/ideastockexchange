@@ -3,6 +3,40 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-26: the stock-ban page read through before the owner reads it (branch `claude/upbeat-knuth-4wifzo`)
+
+Read as a visitor would, top to bottom, the page `CLAUDE.md` puts first had five faults. All are fixed.
+
+- "Pretextual or low validity" named every interest reading under 0.50, so "Citizens want government decisions made on the
+  merits" was called pretextual at 0.49, on this page and four others. The bar is now `render_site.LOW_VALIDITY`, 0.20, the
+  owner's own band ("Invalid, 0-20"). No interest on the live tables is that low, so a test builds a small site that has one.
+- Two motives carried a sentence that began "Evidence:" and cited nothing. Each is now a reason on that motive's own page.
+- The narrower belief that staff should face the same ban was filed on the Oppose side. It is under Support.
+- The definition of use of public office for private gain said it was defined on another page. It now says what it means.
+- The study of trades placed before legislative events covers senators only, by its own abstract. Filed as a sourced
+  objection on that finding's page. The paper's full text would not open to a program that day, so its "about 3 to 5
+  percent" stands on the November check.
+- The page's Score went from +2.16 to +1.98 and no truth score moved anywhere.
+- Not settled: two findings on opposite sides each say "2 independent replications, 50% consistent", and no line names the
+  studies meant, while a reason under one of them says it has not been replicated.
+
+## 2026-12-26: every list of beliefs ranks by the Score its pages lead with (branch `claude/upbeat-knuth-4wifzo`)
+
+The owner asked for everything that would improve the site. This closes two lines of `tasks.csv`.
+
+- The Highest scoring beliefs list and card (once "Highest belief scores"), Short and strong beliefs and every topic page
+  ranked by the belief score, the net of argued weight, while a belief's own page leads with its Score. On 332 beliefs the
+  two had opposite signs on 41, 117 read +0.00 on the list and something else on the page, and one at -3.61 was seventh.
+  `by_score()` is now the one order, shared with the Scores list. The belief score stays under Scoring Engine and in the
+  exports.
+- A topic page put a position's beliefs in one cell and their Scores in another, so a claim that wrapped moved every Score
+  under it beside the wrong belief, and the unlabelled row listed the two in different orders (live on Taxes). Each belief
+  now has a row, with its own argument, work and Score.
+- Propose a belief is on the home page (in the Search card) and the topics list, and a search that finds nothing leads to it.
+  It leaves the topic to be typed.
+- Seen and left alone: tipping leads every list at +31.60, of which one review of 74 studies is +27.09, because the owner
+  wants evidence strength with no ceiling. Told to the owner.
+
 ## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
 
 The owner asked for a page where a person answers the arguments, ranks what they value and sees which conclusions follow and
@@ -15,6 +49,17 @@ why, with every existing score left as it is, and asked that the pull request wa
 - Learned: a linkage page takes its key and direction from `intake.factor_page` (x the listed claim, y the page listing it);
   several sessions merge on one evening, so merge `master` in and run the whole suite again right before merging.
 - On the task list: arguing more connections between beliefs, and arguing what each value means.
+
+## 2026-12-25: three ways to work with other argument tools (branch `claude/awesome-feynman-krt9a9`)
+
+The owner asked whether anything else could be done toward his first request here, to make the site work better with other
+collaborative reasoning tools. Three lines of the task list were done; `CLAUDE.md`, "For builders of other argument tools", has
+the rules.
+
+- `argdown/<key>.argdown` (`argdown.py`, `test_argdown.py`): each belief in Argdown and nothing else. Checked with Argdown's own
+  parser, versions 1.7.5 and 2.0.3: 332 files, 12,130 relations and 16,164 sentences, no error and no word changed.
+- Reason Tracker's rule on `compare.html` and `method.html#reason-tracker` (`reason_tracker.py`, `test_reason_tracker.py`).
+- A form for saying that a claim here is also argued on another site (`elsewhere.yml`, `intake.process_elsewhere`).
 
 ## 2026-12-25: every page is lighter (branch `claude/awesome-feynman-krt9a9`)
 
@@ -587,13 +632,9 @@ Written 2026-12-14 at the end of the "do everything you can to improve the site"
 
 A usage limit stopped every background run twice. What survived is in the repository, so none of it has to be redone.
 
-- **Splitting compound reasons (Rule 3).** `atomic/batches.py` finds 1,650 reasons on 345 pages not yet judged, 46
-  batches. Eleven batches had their first reading (387 reasons: 313 rewrites, 74 kept) and **none had a second
-  reader**, so nothing was filed. The batches and the first reader's decisions are in
-  `tools/static-site/atomic/first_pass/` (`decisions.json` is `{batch: [decisions]}`). To finish them, run a second
-  reader over each batch against its decisions (the Verify stage of `atomic/atomic.js`), then
-  `python3 atomic/apply.py atomic/first_pass --decisions <the second reader's file>`. A reason whose words changed
-  since the batch was cut is held by `apply.py`, so stale batches are safe to file. Delete the folder once filed.
+- **Splitting compound reasons (Rule 3) is finished** (December 26, 2026). Every listed reason has been read, all but 292 by
+  two readers (`second_reader` in `atomic/judged.json`); `atomic/batches.py` hands out only what is added from now on. The section on `atomic/` in
+  `CLAUDE.md` says what was learned.
 - **Finishing drafts.** The method that worked: one writer per belief produces a Reason Outline of only the missing
   parts; a second reader opens every address and confirms each figure; the outline is filed the way intake files one
   (`outline_file.file`), then Hook, Question and Ask are stored where the page had none. An outline must put its

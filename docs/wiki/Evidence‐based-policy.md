@@ -159,19 +159,20 @@ The five labelled constants ([`score_reference.py`](https://github.com/myklob/id
 
 How much those presumptions carry today: only 32 rows in the whole corpus name a linkage page, 50 an importance page and 2 a uniqueness page. In the worked example above, all 22 scored rows rest on all three defaults.
 
-#### The link to an assumption: a cap, not a weight
+#### The link to an assumption: a hold, not a weight
 
 The link from a conclusion to an *assumption* is quantified in exactly one way, through the load-bearing flag:
 
 ```
-Truth, published = min(Truth argued, the smallest truth among load-bearing components that have a page of their own)
+Logical validity, counted = min(Logical validity as argued, the smallest truth among load-bearing components
+                                that have a page of their own and something behind it)
 ```
 
-A conclusion cannot be more settled than a premise it needs. It is a minimum and not a replacement, so a premise better established than the conclusion leaves it where its rows put it, and a premise stated in words with no page caps nothing. The `assumption` rows ("Required to accept / Required to reject") are listed and read by no formula.
+An argument is no sounder than a premise it needs. Logical validity is the part of a truth score that comes from the reasons; the other part, verification, comes from the findings and predictions and is not held, and the truth score is the average of the two, each weighted by what stands behind it. The hold is a minimum and not a replacement, so a premise better established than the argument leaves it where its rows put it, and a premise stated in words with no page holds nothing down. The `assumption` rows ("Required to accept / Required to reject") are listed and read by no formula.
 
 The method page says so in print: "Which components are load-bearing is typed by the author (the load-bearing flag on the Logical Anatomy table), not argued. The wiki's Necessity Score, an argued number for how much a conclusion needs each premise, is not computed, so this one typed flag decides which premise can cap a page." **The Necessity Score is proposed, not built** (see [[Assumptions]]).
 
-That cap matters more than its size suggests. An unargued load-bearing premise reads 0.50, so it holds any conclusion above it at 0.50, however much evidence that conclusion cites. A structural check names this case: "Evidence filed above the premise it bears on." It is open decision 6 in the project's CLAUDE.md.
+A premise nobody has argued, and that names no source, holds nothing down either. Until November 2026 it did, and it kept every belief that needed one at or below 0.50 however much evidence the belief cited. A premise argued to 0.50, or whose source says the studies split, still holds. A structural check, "Evidence filed above the premise it bears on," speaks when a belief cites findings and is held by a premise that cites nothing.
 
 #### Prioritizing what is well supported
 
@@ -203,7 +204,7 @@ Every other belief is still published, marked "draft," saying what it still need
 | `sourcing` | 0.05 | Half for citing a source, half for naming what kind of source |
 | `testability` | 0.05 | Predictions that are dated and have a linkage page arguing how diagnostic they are |
 
-Bands: established at 0.75 or more, developing at 0.45, early at 0.15, unstarted below. The wiki's behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time) carry **weight 0** and are reported as "no data," because a two-table corpus has one snapshot and no user. See [[Confidence Stability Scores]].
+Bands: established at 0.75 or more, developing at 0.45, early at 0.15, unstarted below. The wiki's behavioural signals (up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, evaluation responses, score variance over time) carry **weight 0** and are reported as "no data," because none of them is read into a score. See [[Confidence Stability Scores]].
 
 **3. ReasonRank: how much of the corpus depends on this page?** [`reasonrank.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reasonrank.py) runs a damped random walk that starts at the beliefs and steps along rows in proportion to how much each row can carry:
 
@@ -236,7 +237,10 @@ From [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/mas
 POS             = sum of the positive row contributions
 NEG             = sum of the negative row contributions, as a magnitude
 truth (argued)  = (POS + w x p0) / (POS + NEG + w)
-truth           = min(truth argued, weakest load-bearing component with a page)
+logical validity = the same share over the reasons alone, held at the weakest load-bearing
+                   component that has its own page and something behind it
+verification     = the same share over the findings and predictions alone
+truth            = the average of the two, each weighted by what stands behind it
 belief score    = POS - NEG     (open-ended)
 ```
 
@@ -295,7 +299,7 @@ For an evidence-based-policy page this is the right property to have. It means y
 
 #### Linkage: relevance between evidence and conclusion
 
-**Built, and wider than the 2025 page said.** A row may name a linkage page, a page of kind `linkage` whose question is rendered "If it were true that X, it would significantly strengthen/weaken the conclusion that Y" ([`export_db.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/export_db.py)). Its truth score, argued like any other page, is the `Link` factor. With no linkage page, `DEFLINK = 1`: start trusting, and let a challenger argue it down. The 2025 page tied linkage to evidence; the code applies it identically to arguments, evidence and predictions ("One formula for arguments, evidence and predictions alike"). Readers can also vote yes or no on whether a reason bears on the page it is filed under, counted apart from votes on whether it is true; shown, never scored. 34 linkage pages exist for the whole corpus. See [[Evidence to Conclusion Relevance Score]], [[Linkage Scores]] and [[Template: Linkage Evaluation]].
+**Built, and wider than the 2025 page said.** A row may name a linkage page, a page of kind `linkage` whose question is rendered "If this were true (X), it would necessarily strengthen/weaken the belief that: Y" ([`export_db.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/export_db.py)). Its truth score, argued like any other page, is the `Link` factor. With no linkage page, `DEFLINK = 1`: start trusting, and let a challenger argue it down. The 2025 page tied linkage to evidence; the code applies it identically to arguments, evidence and predictions ("One formula for arguments, evidence and predictions alike"). Readers can also vote yes or no on whether a reason bears on the page it is filed under, counted apart from votes on whether it is true; shown, never scored. 34 linkage pages exist for the whole corpus. See [[Evidence to Conclusion Relevance Score]], [[Linkage Scores]] and [[Template: Linkage Evaluation]].
 
 **The app differs.** Its `Argument` table defaults `linkageScore` to 0.1 ([`prisma/schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)), and its linkage debates score `LS = (A - D) / (A + D)` on [-1, 1] (`scoreLinkageDebate` in [`scoring-engine.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts)).
 
@@ -360,7 +364,7 @@ What each of the three is on the site today:
 |---|---|---|
 | Measurement: "We observed Y" | The finding's own page. Its truth is argued by its own rows, starting from its evidence starting point | **Built** |
 | Methodology: "Our method was reliable" | The three typed columns `etype`, `erq`, `erp`. Random assignment is the `rct` tier (0.85); "N=5000" has no field | **Partly built.** Typed by an author, not argued. The method page: "The wiki says the category should itself be argued in pro and con form. Here it is typed" |
-| Inference: "Observing Y proves X" | The row's linkage page, "If it were true that X, it would significantly strengthen/weaken the conclusion that Y" | **Built**, default `DEFLINK = 1` |
+| Inference: "Observing Y proves X" | The row's linkage page, "If this were true (X), it would necessarily strengthen/weaken the belief that: Y" | **Built**, default `DEFLINK = 1` |
 
 #### The impact formula
 
@@ -513,7 +517,7 @@ The SQLite file carries analyst views: `page_uses`, `page_start`, `page_coverage
 
 - **Scrutiny.** [The method page](https://myklob.github.io/ideastockexchange/beliefs/method.html) is generated from the live modules, so it "cannot describe a rule the site is not running." It prints [the formula](https://myklob.github.io/ideastockexchange/beliefs/method.html#formula), [the starting points](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts), [the confidence weights](https://myklob.github.io/ideastockexchange/beliefs/method.html#confidence), [the constants](https://myklob.github.io/ideastockexchange/beliefs/method.html#constants), [ReasonRank](https://myklob.github.io/ideastockexchange/beliefs/method.html#reasonrank), [the structural checks](https://myklob.github.io/ideastockexchange/beliefs/method.html#checks), [the rules it does not run](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun) and [what it cannot do](https://myklob.github.io/ideastockexchange/beliefs/method.html#limits). Every belief page ends with a Scoring Engine table, each quantity with a "How" cell, plus the typed inputs it reads but does not compute.
 - **Replication.** "Cite this page" prints the claim, page key, truth, confidence and "revision <short sha> of <commit date>" from git; a build outside a checkout says "revision unidentified" rather than dropping the line. Anyone can check out that revision and rebuild the same numbers. `TestThePublishedNumbersAreReproducible` holds published precision to the engine's tolerance.
-- **Validation.** [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) states the scoring contract in eight numbered rules (starting point, confidence, row contribution, POS and NEG, argued truth and belief score, the load-bearing cap, importance pages, media pages), ships a corpus that exercises each (28 pages and 30 edges at revision `3eb69f1`), checks the five constants and eighteen tiers against the engine, and compares at `TOL = 1e-9`. A port in any language can be held to it without reading this repository. It is published as `data/conformance_corpus.json` and `data/conformance_expected.json`, and CI runs it before publishing.
+- **Validation.** [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) states the scoring contract in eight numbered rules (starting point, confidence, row contribution, POS and NEG, argued truth and belief score, the two parts of truth and the load-bearing hold, importance pages, media pages), ships a corpus that exercises each (30 pages and 34 edges), checks the five constants and eighteen tiers against the engine, and compares at `TOL = 1e-9`. A port in any language can be held to it without reading this repository. It is published as `data/conformance_corpus.json` and `data/conformance_expected.json`, and CI runs it before publishing.
 
 #### Trust
 
@@ -600,7 +604,7 @@ Things the code does that bear on evidence-based policy and that neither the 202
 
 - **Nine structural checks** ([`integrity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py)), each naming the rows that set it off and moving no score. Serious: "Circular support," "Assumes its own conclusion" (a load-bearing premise rests on the claim, or is argued the same at equivalence 0.90 or more). Worth checking: "The same page listed more than once," "Rows that may be the same point twice," "Rests only on authority or experience," "Evidence filed above the premise it bears on," "Costs and benefits given as single figures." A note: "Nothing stated would show it false," "Nobody has argued the other side." The two serious ones are also refused outright by the scorer, and CI runs the cycle check first.
 - **The fallacy flagger** ([`fallacy.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/fallacy.py)): nine patterns (Attacking the person, Appeal to popularity, Appeal to authority, Slippery slope, False choice, Sweeping generalization, Appeal to tradition, Pointing at the other side, After therefore because of), each a question with the words that set it off, argued on the flagged claim's page, moving no score.
-- **Evidence filed above its premise.** The structural check that explains most of today's 0.50s: a belief that cites findings and argues higher than it reads, held down by a load-bearing premise beneath it that cites nothing. Re-filing the finding under the premise it supports would fix it, and changes what the argument says, so it is an editorial act (open decision 2 in CLAUDE.md).
+- **Evidence filed above its premise.** The structural check for a belief that cites findings and argues higher than it reads, held down by a load-bearing premise beneath it that cites nothing. It named 51 pages on 27 November 2026 and names none today: a premise nobody has argued no longer holds anything down, and the findings on two beliefs were also filed under the premises they support.
 - **Cost-benefit expected value** with low and high bands, worst case taking every benefit at its low end and every cost at its high end, and benefit-to-cost printed only when everything is in one unit. This is the "choices of action" half of the owner's direction.
 - **Crux ranking, in the app** ([`decision-leverage.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/decision-leverage.ts), shown as section 1c of the app's belief page): ranks a belief's argument edges by the points of conclusion score still at stake on each, `weight x openRange x 100`, where `weight = |linkage| x importance x uniqueness x 0.5^depth` and `openRange` is a weighted shortfall over four gaps: evidence 0.40, linkage 0.25, scoring 0.15, examination 0.20. It is the app's counterpart to the site's work value: where the next piece of evidence would buy the most.
 - **The pro-share fix in the app.** `calculateTruthScoreBreakdown` in [`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts) used to average every argument's weight regardless of side, so one strong objection could raise a belief's logical validity from 0.600 to 0.775. It now takes the pro share of argued weight.
@@ -630,7 +634,7 @@ Calls rather than bugs. The owner asked not to be asked again at the level of de
 3. **Uniqueness.** Keep it argued-only with a lexical reading queue, wire the computed similarity in as the app does, or let a flagged and unargued pair cap the pair's combined weight as a middle rule.
 4. **Assumptions.** Keep the typed load-bearing flag, add an argued necessity page per premise (like a linkage page), or give assumption rows their own scored pages so "challenge an assumption" has a target.
 5. **Who classifies evidence.** Author only (today), add `etype`, `erq`, `erp` and `lb` to the contribution form, or make the tier itself an argued page as the EVS wiki asks. Until one of these, a reader-submitted finding moves nothing.
-6. **The load-bearing cap at 0.50.** It holds most beliefs at 0.50, which is correct as probability and at odds with the direction on counting contributions from the start (CLAUDE.md open decision 6).
+6. **The load-bearing cap at 0.50.** Settled in November 2026: a premise with nothing behind it holds nothing down. Since December 2026 a premise that does hold, holds logical validity and not the total.
 
 ---
 

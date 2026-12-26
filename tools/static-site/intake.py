@@ -4,8 +4,9 @@
     python3 intake.py --event event.json --dry-run            print every gh and git command instead of running it
 
 There is no backend. A reader on a belief page fills in a form, the form opens a prefilled GitHub issue, and
-this runs on the issue. Four forms arrive here (.github/ISSUE_TEMPLATE): a contribution to an existing page
-or to a cell of a topic page, a proposed belief, a vote, and a Reason Outline, which carries any number of rows
+this runs on the issue. Every form of the site's in .github/ISSUE_TEMPLATE arrives here: a contribution to an existing
+page or to a cell of a topic page, a proposed belief, a vote, a play-money stake, a market on Kalshi or Polymarket, a
+war of ideas, the same claim on another argument site, and a Reason Outline, which carries any number of rows
 at once as plain text (outline_read reads it, outline_file files it; see process_outline). GitHub renders a
 submitted form as markdown, one "### Label" heading per field with the value under it ("_No response_" when the
 field was left empty), so the first job is to read that back.
@@ -84,12 +85,13 @@ from integrity import cycles_in_tables
 from similarity import FLAG, MERGE, words, grams, idf, wjaccard, opposite, reverses, substitutes
 import vocab as V
 import standalone as ST
+import address as ADDRESS
 
 CONTENT = os.path.join(HERE, 'content')
 WORKBOOK = os.path.join(HERE, 'ISE_Data_Entry.xlsx')
 # `on` is last so a votes.csv written before it existed is still the same table with one column fewer
 VOTE_COLS = ['key', 'login', 'vote', 'issue', 'date', 'on']
-SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
+SITE = ADDRESS.SITE
 REPO = 'https://github.com/myklob/ideastockexchange'
 DEFAULT_BRANCH = 'master'
 BOT = ('github-actions[bot]', '41898282+github-actions[bot]@users.noreply.github.com')
@@ -125,6 +127,7 @@ FIELDS = {
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
     'market': {'Page': 'page', 'Exchange': 'exchange', 'Market address': 'address', 'Market title': 'title'},
     'war': {'Page': 'page', 'Ends on': 'ends'},
+    'elsewhere': {'Page': 'page', 'Other site': 'site', 'Claim address': 'address'},
 }
 FORMS = tuple(FIELDS)
 # a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
@@ -141,7 +144,7 @@ OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the pa
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
 SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount',
-             'market': 'Market address', 'war': 'Ends on'}
+             'market': 'Market address', 'war': 'Ends on', 'elsewhere': 'Claim address'}
 TITLE_ROOM = 200    # the longest title of an outside market a page will show
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
@@ -232,7 +235,7 @@ class Tables:
         self.by_key = {p['key']: p for p in self.pages}
         # a group's key is taken too: a page and a group with one key would make a row's `page` ambiguous
         self.groups = IT.read_groups(content) if content and os.path.exists(content) else []
-        self.keys = set(self.by_key) | {t['key'] for t in self.topics} | {g['key'] for g in self.groups}
+        self.keys = set(self.by_key) | {t['key'] for t in self.topics} | {g['key'] for g in self.groups} | set(IT.read_moved(content))
 
     def has(self, key): return key in self.by_key
 
@@ -1150,7 +1153,7 @@ def process_stake(sub, tables, git, matcher, content):
         # question is the Score on the day its first bet was recorded, which later bets copy
         due = MK.due_of(sub['date']).isoformat()
         pool = book.line(key, due)
-        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (RS.score_value(c, pid), len(c.rows[1]), sub['date'])
+        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'])
         if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
@@ -1209,15 +1212,21 @@ def process_market(sub, tables, git, content):
     sender's to correct and not a fault to fail on."""
     import exchanges as EX
     f, n, login = sub['fields'], sub['number'], sub['login']
-    key, exchange = f['page'], f['exchange'].strip().lower()
+    key, exchange = key_typed(f['page']), f['exchange'].strip().lower()
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+
+    def withdraw():
+        # an edited form is the request: the pull request its earlier version opened carries a link it no longer asks for
+        if git.has_branch(n): git.close_pr(n, f'#{n} was edited and no longer asks for this link, so this pull request is closed.')
 
     def refuse(why, code, again=True):
+        withdraw()
         git.comment(n, f'{why} Nothing was linked.' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
 
     if not tables.has(key):
-        return refuse(f'There is no page with the key `{key}`. Check the address of the page.', 'unknown page')
+        return refuse(f'There is no page with the key {said(key)}. Check the address of the page.', 'unknown page')
     if tables.by_key[key].get('kind') not in ('belief', 'claim'):
         return refuse('A market is linked to a belief, a claim or a prediction, and that page is none of them.', 'not a claim')
     if exchange not in EX.EXCHANGES:
@@ -1232,6 +1241,7 @@ def process_market(sub, tables, git, content):
     rows = EX.read(content)
     name, page = EX.EXCHANGES[exchange]['name'], tables.by_key[key].get('text') or key
     if any(r['page'] == key and r['address'] == address and r['title'] == title for r in rows):
+        withdraw()
         git.comment(n, f'That market is already linked to [{page}]({page_link(key)}), so there is nothing to add.')
         git.close(n)
         return {'did': 'nothing', 'why': 'already linked'}
@@ -1252,11 +1262,64 @@ def process_market(sub, tables, git, content):
     return {'did': 'pr', 'kind': 'market', 'key': key, 'exchange': exchange, 'address': address, 'title': title, 'url': url}
 
 
+def process_elsewhere(sub, tables, git, content):
+    """The same claim on another argument site linked to a page: one row of content/elsewhere.csv with how = same, through
+    a pull request, so somebody reads the claim there before the page names it (elsewhere.py). The address has to be on
+    that site's own hosts, and what follows its path is dropped; nothing a scorer reads is touched. What cannot be
+    linked is answered in a comment and the issue closed, because it is the sender's to correct."""
+    import elsewhere as EL
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key = key_typed(f['page'])
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    site = next((k for k, x in EL.SITES.items() if x['name'].lower() == f['site'].strip().lower()), None)
+
+    def withdraw():
+        # an edited form is the request: the pull request its earlier version opened carries a link it no longer asks for
+        if git.has_branch(n): git.close_pr(n, f'#{n} was edited and no longer asks for this link, so this pull request is closed.')
+
+    def refuse(why, code):
+        withdraw()
+        git.comment(n, f'{why} Nothing was linked. Correct the form and submit it again.')
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    if not tables.has(key):
+        return refuse(f'There is no page with the key {said(key)}. Check the address of the page.', 'unknown page')
+    if tables.by_key[key].get('kind') not in ('belief', 'claim'):
+        return refuse('The same claim on another site is linked to a belief or a claim, and that page is neither.', 'not a claim')
+    if not site:
+        return refuse(f'The other site has to be one of {", ".join(sorted(x["name"] for x in EL.SITES.values()))}.', 'unknown site')
+    name, address = EL.SITES[site]['name'], EL.clean(f['address'])
+    why = EL.fault(site, address)
+    if why:
+        return refuse(f'That address cannot be linked: {why}. Paste the address of the claim\'s own page on {EL.SITES[site]["hosts"][0]}.', 'bad address')
+    rows, page = EL.read(content), tables.by_key[key].get('text') or key
+    if any(r['page'] == key and r['site'] == site and EL.same_claim(site, r['address'], address) for r in rows):
+        withdraw()
+        git.comment(n, f'[{page}]({page_link(key)}) already names that page on {name}, so there is nothing to add.')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already linked'}
+    git.identity()
+    git.branch(n)
+    EL.write(content, EL.record(rows, key, site, address, 'same', sub['date'], login))
+    head = inert(f'Link the same claim on {name}: {page[:60]}')
+    git.commit([EL.path(content)], f'{head}\n\nFrom #{n} by @{login}.')
+    body = [f'From #{n}, submitted by @{login}.', '', f'Says that a page on {name} makes the same claim as `{key}` ({page_link(key)}):', '',
+            f'- The claim here: {inert(page)}', f'- Address there: {address}', '',
+            'Before merging, open the address and check that somebody who agrees with one of the two sentences would have to agree with '
+            'the other. A claim on the same subject that says more, or less, is a different claim. No score reads this table.', '', f'Closes #{n}']
+    url, existed = git.open_pr(n, head, '\n'.join(body))
+    git.comment(n, (f'Updated: the pull request now carries the link as you edited it: {url}.' if existed else
+                    f'Thank you. A pull request now links that page on {name} to [{page}]({page_link(key)}): {url}. Once somebody has read '
+                    f'the claim there and merged it, the page says it is also argued on {name}. Nothing on {name} is copied or scored.'))
+    return {'did': 'pr', 'kind': 'elsewhere', 'key': key, 'site': site, 'address': address, 'url': url}
+
+
 def key_typed(v):
     """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
     part after #. Anything else is handed back as typed, and is then no page."""
     v = (v or '').strip()
-    m = re.fullmatch(re.escape(SITE) + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
+    m = re.fullmatch(ADDRESS.PAGE + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
     return m.group(1) if m else v
 
 
@@ -1266,7 +1329,7 @@ def process_war(sub, tables, git, matcher, content):
     scorer reads is touched. It goes straight to the default branch, as a stake does, because nothing typed reaches a
     page: a war is a page, a day and an optional last day. A war that cannot be started (no such page, a page with no
     Score of this kind, a last day that is not a later day) is answered in a comment and the issue closed."""
-    import wars as WARS, render_site as RS
+    import market as MK, wars as WARS, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, typed_end = key_typed(f['page']), (f.get('ends') or '').strip()
 
@@ -1309,7 +1372,7 @@ def process_war(sub, tables, git, matcher, content):
     if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
         return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
                       'too many', again=False)
-    start, entries = RS.score_value(c, pid), len(c.rows[1])
+    start, entries = MK.shown(RS.score_value(c, pid)), len(c.rows[1])
     path = WARS.path(content)
 
     def apply():
@@ -1384,6 +1447,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
     if sub['form'] == 'market': return process_market(sub, tables, git, content)
     if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
+    if sub['form'] == 'elsewhere': return process_elsewhere(sub, tables, git, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):

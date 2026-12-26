@@ -83,9 +83,9 @@ GOALS = [
          goal='A video game where your character&rsquo;s strength, speed, recovery rate, and other abilities depend on the '
               'performance scores of different beliefs in an argument analysis system.',
          standing=PART,
-         built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
-               'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score and every war is a file a game reads, '
-               'as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+         built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
+               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
+               'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
@@ -93,6 +93,7 @@ GOALS = [
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),
+                ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
                 ('api/v1/wars.json', 'Every war of ideas with each side&rsquo;s Player strength.')],
          code=['tools/static-site/wars.py', 'tools/static-site/site_api.py', 'src/lib/battlefield.ts'],
          argued=[],
@@ -101,15 +102,15 @@ GOALS = [
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+               'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
-         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'),
-                ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
+         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
+                ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
-         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py'],
+         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
          argued=[],
          uses=['rank', 'truth']),
     dict(key='rank', name='Scoring an argument by the arguments beneath it',
@@ -124,7 +125,8 @@ GOALS = [
                'the way PageRank does and says how much of the site rests on each claim.',
          where=[('all.html', 'Scores'), ('relied.html', 'Most relied on'),
                 ('method.html#tally', 'Counting every reason until it is argued down'),
-                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim')],
+                ('method.html#reasonrank', 'ReasonRank: how much depends on a claim'),
+                ('compare.html', 'Where counting every reason and the truth score disagree')],
          reads=[('p/{key}.json', 'A page&rsquo;s Score and truth score, and each reason listed on it with the figures on its line, by the '
                                  'reason&rsquo;s own address.'),
                 ('data/ise.json', 'Every page and every entry, with no score stored, for a program that runs its own rule.'),
@@ -140,13 +142,14 @@ GOALS = [
          standing=PART,
          built='A post is compared with every claim already on the site as it is typed, and a repeat becomes a vote for the claim '
                'already there. In a Score, reasons on one side whose wording is nearly the same share the worth of one. Whether two '
-               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. The '
-               'comparison reads wording and not meaning, so the same point in different words is missed until a person says so.',
+               'reasons make the same point, and whether two wordings are one claim, are each argued on a page of their own. A click on '
+               'Uniqueness under a reason lists the other ways of saying it, broader ones apart from narrower ones. The comparison reads '
+               'wording and not meaning, so the same point in different words is missed until a person says so.',
          where=[('grouping.html', 'How claims are grouped and placed'), ('reading.html#uniqueness-page', 'A uniqueness page'),
                 ('reading.html#equivalence-page', 'An equivalence page'),
                 ('method.html#equivalency', 'Computed equivalency, and what it gets wrong')],
          reads=[('data/claims_index.json', 'Every claim&rsquo;s words, which is what a new post is compared with.'),
-                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, and the address of its uniqueness page.')],
+                ('p/{key}.json', 'Each reason&rsquo;s Uniqueness on the page it is listed on, the address of its uniqueness page, and the claims that say much the same thing (sayings).')],
          code=['tools/static-site/similarity.py'],
          argued=['p/repeating-claim-adds-nothing-evidence', 'p/same-bad-argument-remade-thousands'],
          uses=['truth']),
@@ -176,8 +179,9 @@ GOALS = [
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
-                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.')],
-         code=['tools/static-site/tally.py', 'tools/static-site/aif.py'],
+                ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
+                ('argdown/{key}.argdown', 'The same map as plain text, for Argdown&rsquo;s tools.')],
+         code=['tools/static-site/tally.py', 'tools/static-site/aif.py', 'tools/static-site/argdown.py'],
          argued=[],
          uses=['rank']),
 ]
@@ -189,7 +193,6 @@ LEFT = [
     ('Bring an Ameliorate topic in', 'costs'),
     ('Compare the claims in Debate', 'grouping'),
     ('Show on each prediction what', 'conflict'),
-    ("Run Reason Tracker's published scoring", 'rank'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
     ('Argue which conclusions each belief', 'linkage'),
@@ -199,8 +202,7 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
-    ('Keep a daily record of', 'game markets'),
-    ('Show on each war of', 'game'),
+    ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),
@@ -212,8 +214,6 @@ LEFT = [
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
-    ('Show and rank by Score', 'rank'),
-    ('Finish splitting compound reasons into', 'rank'),
     ('Fact-check the published entries that', 'truth'),
     ('Finish the draft beliefs.', 'conflict costs'),
     ("Choose between the app's two", 'rank'),

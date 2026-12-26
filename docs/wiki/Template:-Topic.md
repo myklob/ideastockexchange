@@ -83,7 +83,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   finding's truth with its source type under it. The producer is printed once.
 >
 > SECTION ORDER:
->   Header (breadcrumb / Topic name / Definition + Scope + Dewey / Topic Metrics)
+>   Header (breadcrumb / Topic name / Definition + Scope / Topic Metrics)
 >   Continuum 1: Direction (Oppose <-> Support)
 >   Continuum 2: Claim Strength (Modest <-> Total)
 >   Continuum 3: General to Specific, with Branching Subcategories
@@ -98,14 +98,14 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >     "what this is" text)
 >   Related Topics
 >   Contribute
+>   Filing line (Dewey, only when the topic has one typed; small, grey, right-aligned)
 
 ## Home (`/`) › Topics (`/topics`) › [Parent Category, linked to its own topic page; a top-level topic leaves it and the arrow before it out]
 
 # Topic: [Topic Name]
 
 Definition: [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]  
-Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]  
-Dewey: [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
+Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]
 
 Topic Metrics  
 Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a source type named \| Controversy (`/algorithms/reason-rank`): [XX%] of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides) \| Importance (`/algorithms/importance-score`): [0.XX], from [the belief it comes from, linked]
@@ -114,11 +114,15 @@ Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a 
 
 ## Continuum 1: Direction (Oppose ↔ Support)
 
-Which way the belief runs, from total opposition (-100%) to total support (+100%). The Belief Score column is a separate thing: how well the belief holds up once its arguments are scored, not which way it points. A claim can sit at +100% and still score badly.
+Which way the belief runs, from total opposition (-100%) to total support (+100%). The Score column is a separate thing: everything filed for the belief less everything filed against it, not which way it points. A claim can sit at +100% and still score badly.
 
 Positive means: [What a positive position on this topic is for, and what a negative one is for.]
 
-| Position | Core Belief / Claim | Top Underlying Argument | Media | Belief Score |
+> **Builder notes**
+>
+> One row for each belief, the highest Score first within a position. A position with three beliefs takes three rows, so each belief stands beside its own argument, media and Score. The Score is the number the belief's own page leads with.
+
+| Position | Core Belief / Claim | Top Underlying Argument | Media | Score |
 |---|---|---|---|---|
 | -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
 | -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
@@ -200,7 +204,7 @@ What both sides want, where they differ on values that no evidence settles, and 
 
 ## The Evidence Ledger
 
-A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.
+A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by Total score (what the finding adds to its belief’s Score), highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.
 
 | Supporting Evidence (Pro) | Truth | Weakening Evidence (Con) | Truth |
 |---|---|---|---|
@@ -248,5 +252,7 @@ Every table above that takes a row has a form under it that files a row in that 
 [Propose a belief form: one complete sentence someone could agree or disagree with, filed under this topic.]
 
 If you would rather use git, every cell here is a row in the [repository](https://github.com/myklob/ideastockexchange): a belief is a page row with this topic's key, and a cell on this page is an edges row with the topic's key as its page.
+
+Dewey [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
 
 Built from revision [revision], committed [date]. Every number above is computed from the tables in that revision.

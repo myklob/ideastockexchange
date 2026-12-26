@@ -10,7 +10,7 @@ Every belief and claim page has one link under every table: "Add a reason to agr
 
 - **Under each table** of a belief page there is a form for that table. There are twenty-five of them (`BELIEF_FORMS`, `render_site.py:2008`): reasons on either side, findings, what would strengthen or weaken it, predictions, criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar beliefs, definitions and people on the record.
 - **Under Add to this page**, each part nothing is filed in gets a link that opens the form for its first row. The part itself is left off the page until it holds something.
-- **A propose-a-belief form** sits under Related Beliefs on every belief page, and on the home page and topic pages.
+- **A propose-a-belief form** sits under Related Beliefs on every belief page, on every topic page, in the Search card of the [home page](https://myklob.github.io/ideastockexchange/beliefs/index.html#add-belief) and on the topics list. A search that finds nothing leads to it.
 - **Topic pages** carry a form under each of their cell tables, which files a row with the topic as its page ([[Topic Pages]]).
 - **Linkage, importance, uniqueness, interest, equivalence and media pages** carry forms under their argued tables.
 - **The prediction tracker** has "It happened" and "It did not" links on every prediction ([[Predictions]]).
@@ -18,9 +18,9 @@ Every belief and claim page has one link under every table: "Add a reason to agr
 
 Each form is a plain GET request to GitHub's new-issue address, prefilled with the page, the section and the side, so it works with scripts turned off. Without an account, the **Copy as text** button in any form puts the submission on the clipboard in the shape intake reads, so it can be sent another way (`contribute.js:280`).
 
-## The five issue forms
+## The issue forms
 
-Every form on the site opens one of five GitHub issue forms in `.github/ISSUE_TEMPLATE/`:
+Every form on the site opens one of the GitHub issue forms in `.github/ISSUE_TEMPLATE/`:
 
 | Form | Label | What it takes |
 |---|---|---|
@@ -29,6 +29,9 @@ Every form on the site opens one of five GitHub issue forms in `.github/ISSUE_TE
 | `vote.yml` | vote | Page, Vote, On page, Why. Nothing needs filling in; the thumb fills it |
 | `outline.yml` | outline | Any number of rows as plain text ([[The Reason Outline]]) and a Note |
 | `stake.yml` | stake | Play money: Page, Kind (invest or bet), Side, Amount |
+| `market.yml` | market | A market on Kalshi or Polymarket that asks a page's question: Page, Exchange, Market address, Market title |
+| `war.yml` | war | A war of ideas over a belief or claim: Page, Ends on |
+| `elsewhere.yml` | elsewhere | The same claim on another argument site: Page, Other site, Claim address |
 
 Intake accepts thirty-six sections in all: twenty-seven a page can take and nine topic cells (`PAGE_SECTIONS` and `TOPIC_SECTIONS`, `intake.py:97-101`). A topic cell with fixed categories takes only those, for example the four strength bands Modest, Moderate, Strong and Total, or shared, conflict and compromise for common ground (`CATEGORIES`, `intake.py:108-110`).
 
@@ -62,6 +65,8 @@ A stake is checked against the account's balance (every account starts with 10,0
 
 A market on Kalshi or Polymarket that asks the same question as a page is linked with the market form (`.github/ISSUE_TEMPLATE/market.yml`): the page, the exchange, the market's address and its title. Intake checks that the address is https on the exchange's own site, drops whatever follows its path, and opens a pull request that adds one row to `content/markets.csv` (`process_market` in `intake.py`), so somebody reads the market before the page shows it. An address anywhere else is answered in a comment and closed. No score reads the table, and a market's price is never copied onto a page.
 
+A page on another argument site that makes the same claim as a page here is linked with the form behind **Link the same claim on another site**, the last line of Add to this page (`.github/ISSUE_TEMPLATE/elsewhere.yml`): the page, the other site and the address of the claim there. Intake checks that the address is https on that site's own hosts, drops whatever follows its path, and opens a pull request that adds one row to `content/elsewhere.csv` (`process_elsewhere` in `intake.py`), so somebody reads the claim there before the page names it. The bar is that somebody who agrees with one of the two sentences would have to agree with the other. Nothing on the other site is copied, shown or scored.
+
 A war of ideas is started with the war form (`.github/ISSUE_TEMPLATE/war.yml`), from the link among the numbers on any belief or claim page: the page, and a last day if the war is to have one. Intake writes down the Score the page has that day as the starting line and adds one row to `content/wars.csv`, pushed like a vote (`process_war` in `intake.py`). Both sides start with the same Player strength, and from then on the side for the belief gains as its Score rises and the side against it gains as it falls (`wars.py`). The war gets a page and a file a game reads, both listed in the reply. An edited form does not move a starting line, one account can start three wars a day, and a form that cannot start a war (no such page, a page that is not a belief or claim, a last day that is not a later day) is answered in a comment and closed. No score reads a war. A war is fought the way any page is argued: by adding reasons, findings and predictions, which are reviewed and argued down like any others.
 
 Typed words that reach a pull request, its title, a commit message or a comment are made inert first: `#12` and `@name` are written with full-width characters and a `[skip ci]` marker with full-width brackets, so a post cannot close another issue, notify anyone or skip the checks (`inert`, `intake.py:894`).
@@ -89,4 +94,4 @@ Keys are slugs, never numbers, so nothing renumbers. No column holds a score: ev
 
 ## Where this lives
 
-`render_site.py:2200` (the take-part paragraph), `contribute.js` (the as-you-type check and Copy as text), `intake.py` (everything after the button), `.github/ISSUE_TEMPLATE/` (the five forms), `.github/workflows/intake.yml` and `check.yml`. See also [[Votes Are Shown, Never Scored]], [[The Reason Outline]] and [[What a Post Can Be]].
+`render_site.py:2200` (the take-part paragraph), `contribute.js` (the as-you-type check and Copy as text), `intake.py` (everything after the button), `.github/ISSUE_TEMPLATE/` (the forms), `.github/workflows/intake.yml` and `check.yml`. See also [[Votes Are Shown, Never Scored]], [[The Reason Outline]] and [[What a Post Can Be]].

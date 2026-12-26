@@ -277,10 +277,10 @@ class TestTheListPages(Site):
         doors = re.search(r'<ul\b[^>]*class="doors"[^>]*>.*?</ul>', h, re.S)
         self.assertIsNotNone(doors, 'the home page has lost the card that leads to the five views')
         for name in ('all', 'costs', 'invest', 'bets', 'resolve'): self.assertIn(f'href="{name}.html"', doors.group(0))
-        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Lists of every belief', 'Highest belief scores')]
+        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Lists of every belief', 'Highest scoring beliefs')]
         self.assertTrue(all(i > 0 for i in at), 'a card is missing from the home page')
         self.assertEqual(at, sorted(at), 'the five views sit after Search and before the best-argued beliefs')
-        self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest belief scores')
+        self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest scoring beliefs')
         for name in ('short', 'about') + self.VIEWS:
             self.assertTrue(os.path.exists(os.path.join(self.out, name + '.html')), f'{name}.html was not written')
 
@@ -506,7 +506,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
     explains itself at the foot, in short notes that link to the longer account. A paragraph of explanation above a
     table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
 
-    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'relied', 'short',
+    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'moved', 'relied', 'short',
              'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
     REFERENCE = ('lists', 'vocab', 'types')
 
@@ -544,6 +544,12 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
             for head in re.findall(r'<h2\b[^>]*>(.*?)</h2>', h, re.S):
                 self.assertNotRegex(text(head), r'\d[\d,]* of \d[\d,]*', f'{name}.html: a heading counts its table: {text(head)!r}')
             self.assertNotRegex(h, r'>All \d', f'{name}.html: a link to a full list counts it')
+        heads = 0
+        for name in sorted(n for n in os.listdir(self.out) if n.endswith('.html')):
+            for head in re.findall(r'<h[23]\b[^>]*>(.*?)</h[23]>', self.page(name), re.S):
+                heads += 1
+                self.assertNotRegex(head, r'<span class="n">\d', f'{name}: a heading counts what is under it: {text(head)!r}')
+        self.assertGreater(heads, 100, 'too few headings were read for this to have checked anything')
         notes = re.search(r'<div class="notes[^"]*">(.*?)</div>\s*</div>', self.page('about.html'), re.S)
         self.assertNotRegex(text(notes.group(1)) if notes else '', r'\b\d[\d,]* beliefs\b', 'about.html opens by counting the beliefs')
         self.assertGreater(checked, 10, 'too few opening lines were found for this to have checked anything')
@@ -744,12 +750,12 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         nobody, names anonymous, or names a page that is not a belief."""
         c, broken, out, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('b', 'anonymous', '2026-10-03', '32'), ('r1', 'mallory', '2026-10-03', '33')])
         self.assertEqual(broken, [], 'the proposer link on a belief page points at a page that was not written')
-        def meta(key):
+        def filed(key):
             with open(os.path.join(out, 'p', c.href(c.tabs[key])), encoding='utf-8') as fh: h = fh.read()
-            m = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
-            self.assertIsNotNone(m, f'{key} has no meta line'); return m.group(1)
-        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', meta('c'))
-        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', meta(key), f'{key} names no proposer the site credits')
+            m = re.search(r'<p class="filed"[^>]*>(.*?)</p>', h, re.S)
+            self.assertIsNotNone(m, f'{key} has no filing line'); return m.group(1)
+        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', filed('c'))
+        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', filed(key), f'{key} names no proposer the site credits')
 
     def test_a_row_added_by_nobody_named_is_credited_to_nobody(self):
         """A row recorded as added by anonymous came from an issue that named nobody. The maintainer did not enter

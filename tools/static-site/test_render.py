@@ -107,6 +107,21 @@ def sec_at(h, sec):
     return i
 
 
+def sec_block(h, sec):
+    """A section's HTML, '' where the page has none. A claim page answers Is it true? in one section with two halves, so
+    there the reasons, the findings and the predictions are the parts of it under their own headings."""
+    i = h.find('<span>Is it true?</span>')
+    if i < 0 or sec not in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
+        i = sec_at(h, sec)
+        return h[i:h.find('</section>', i)] if i >= 0 else ''
+    h = h[i:h.find('</section>', i)]
+    cuts = [0] + [h.find(f' id="{x}"') for x in ('evidence', 'predictions', 'two-parts')]
+    if sec == 'Argument Trees': return h[:cuts[1]]
+    end = cuts[3] if cuts[3] >= 0 else len(h)
+    if sec == 'Evidence Ledger': return h[cuts[1]:cuts[2] if cuts[2] >= 0 else end]
+    return h[cuts[2]:end] if cuts[2] >= 0 else ''
+
+
 def _letters(t): return re.sub(r'[^a-z0-9]+', '', htmlmod.unescape(t).lower())
 
 
@@ -1124,9 +1139,12 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
         self.assertIn('objective criteria', row)
         i = self.f['best.html'].find('href="p/a.html"'); row = self.f['best.html'][i:self.f['best.html'].find('</tr>', i)]
         self.assertNotIn('class="dm"', row, 'the finished belief is marked as a draft')
-        meta = self.f['b'][self.f['b'].find('<p class="meta">'):]; meta = meta[:meta.find('</p>')]
-        self.assertIn('>draft</span> Still needs: reasons to disagree, evidence, objective criteria', meta)
-        self.assertNotIn('Still needs', self.f['a'][self.f['a'].find('<p class="meta">'):self.f['a'].find('</p>', self.f['a'].find('<p class="meta">'))])
+        line = lambda k, cls: re.search(rf'<p class="{cls}"[^>]*>.*?</p>', self.f[k], re.S).group(0)
+        self.assertIn('<a href="#filed"><span class="dm">draft</span></a>', line('b', 'meta'))
+        self.assertIn('Still needs: reasons to disagree, evidence, objective criteria', line('b', 'filed'))
+        top = self.f['a'][self.f['a'].find('</h1>'):self.f['a'].find('<section')]
+        self.assertGreater(len(top), 0); self.assertNotIn('class="dm"', top, 'the finished belief is marked as a draft on its own page')
+        self.assertNotIn('Still needs', line('a', 'filed'))
 
     def test_the_home_page_says_the_finished_ones_come_first_without_counting_them(self):
         lede = self.f['index.html'][self.f['index.html'].find('<p class="lede"'):]; lede = lede[:lede.find('</p>')]
@@ -1172,7 +1190,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
         best = RS.best_beliefs(self.c)[:max(3, len(self.c.beliefs) // 4)]
         for b in bs:
-            self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(self.c.stats(b)['belief']), 0)
+            self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(RS.score_value(self.c, b)), 0)
         for p in rs:
             self.assertEqual(self.c.kind(p), 'claim')
             self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
@@ -1237,12 +1255,12 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertEqual(len(facts), 1, 'what the home page leaves out is no longer one line at its foot')
         line = readable(facts[0])
         self.assertIn('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero.', line)
-        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest belief scores, and can be on the other cards.', line)
+        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest scoring beliefs, and can be on the other cards.', line)
         self.assertNotIn('a claim only while', line)
         with open(os.path.join(self.parent.dir, 'lists.html')) as fh: lists = fh.read()
         i = lists.find('<section id="engagement"'); entry = readable(lists[i:lists.find('</section>', i)])
         self.assertGreater(i, 0)
-        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest belief scores.', entry)
+        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs.', entry)
         self.assertIn('It can still be listed under Most argued over, Hardest to resolve and the cards that list votes', entry)
         self.assertIn('is not shown there on any card while its Score is below zero', entry)
         # and the cards do as the line says. The first belief each card lists is held to a Score of -0.75 and the home
@@ -1254,7 +1272,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             RS.score_value = lambda c, p: -0.75 if p == victim else real(c, p)
             try: return RS.render_index(c, 'Idea Stock Exchange')
             finally: RS.score_value = real
-        for name in ('Short and strong beliefs', 'Highest belief scores'):
+        for name in ('Short and strong beliefs', 'Highest scoring beliefs'):
             listed = on(self.h, name)
             self.assertTrue(listed, f'{name} lists nothing, so the line is untested for it')
             for b in listed:
@@ -1271,9 +1289,9 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         # has both cards, in TestVotesAreShownAndNeverCounted, because the live home page has them only once people vote
 
     def test_the_zero_line_is_held_at_the_two_decimals_a_page_shows(self):
-        """A Score of -0.004 shows as +0.00 and a belief score of +0.004 as +0.00. A reader can only check a bar against
-        what the page shows, so a claim at -0.004 is not below zero and a belief at +0.004 is not above it. No page
-        sits in either band on the live tables, so one is held there."""
+        """A Score of -0.004 and one of +0.004 both show as +0.00. A reader can only check a bar against what the page
+        shows, so a claim at -0.004 is not below zero and a belief at +0.004 is not above it. No page sits in either
+        band on the live tables, so one is held there."""
         import render_site as RS
         c = self.c
         up = [p for p in c.specs if c.kind(p) == 'claim' and c.engaged.home(p) and not RS.argued_down(c, p)]
@@ -1285,19 +1303,17 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             finally: RS.score_value = real
             self.assertEqual(victim in rows, stays, f'a claim whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} a card')
             self.assertEqual((down, back), (not stays, not stays))
-        # the belief score a short and strong belief is argued to, with the order of the best-beliefs list held still
-        # so that only the bar is tried
+        # the Score a short and strong belief is held to, with the order of the best-beliefs list held still so that only
+        # the bar is tried
         bs = RS.short_beliefs(c)
         self.assertTrue(bs)
-        victim, order, real_stats, real_best = bs[0], RS.best_beliefs(c), c.stats, RS.best_beliefs
+        victim, order, real_best = bs[0], RS.best_beliefs(c), RS.best_beliefs
         for value, stays in ((0.004, False), (0.006, True)):
-            c.stats = lambda pid, value=value: dict(real_stats(pid), belief=value) if pid == victim else real_stats(pid)
+            RS.score_value = lambda c, p, value=value: value if p == victim else real(c, p)
             RS.best_beliefs = lambda c, limit=None: order[:limit] if limit else order
             try: now = RS.short_beliefs(c)
-            finally:
-                del c.stats
-                RS.best_beliefs = real_best
-            self.assertEqual(victim in now, stays, f'a belief argued to a belief score of {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
+            finally: RS.score_value, RS.best_beliefs = real, real_best
+            self.assertEqual(victim in now, stays, f'a belief whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
         self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
 
     def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
@@ -1373,7 +1389,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         pages = lambda card: {by_href[x] for x in re.findall(r'href="p/([^"#]+)"', card) if x in by_href}
         before = {t: pages(card) for t, card in self.cards_of(self.h).items() if t not in self.NOT_RANKED_PAGES}
         before = {t: ps for t, ps in before.items() if ps}
-        for name in ('Short and strong reasons', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
+        for name in ('Short and strong reasons', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
             self.assertIn(name, before, f'{name} is not on the home page or lists nothing, so it is untested')
         held = set().union(*before.values())
         real = RS.argued_down
@@ -1585,18 +1601,17 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertIn(name, h)
         self.assertNotIn(f'href="p/{c.href(victim)}"', card(h), 'a card listed a page the rule holds to be losing its own argument')
 
-    def test_the_highest_belief_scores_card_lists_no_belief_that_is_behind_on_its_own_page(self):
-        """A belief's page leads with its Score, which counts every reason from the day it is posted; the card ranks by
-        the belief score, which waits for an argument. Twelve beliefs in the top quarter of that list had a Score below
-        zero when this was written, and the card says highest."""
+    def test_the_highest_scoring_beliefs_card_lists_no_belief_that_is_behind_on_its_own_page(self):
+        """The card says highest, and it is filled from the beliefs over the engagement bar, so where few of them are
+        ahead its order alone would let a belief with a Score below zero in."""
         import render_site as RS
         c = self.c
-        card = lambda h: h[h.find('<span>Highest belief scores</span>'):h.find('</section>', h.find('<span>Highest belief scores</span>'))]
+        card = lambda h: h[h.find('<span>Highest scoring beliefs</span>'):h.find('</section>', h.find('<span>Highest scoring beliefs</span>'))]
         by_href = {c.href(p): p for p in c.specs}
         listed = [by_href[h] for h in re.findall(r'href="p/([^"#]+)"', card(self.h)) if h in by_href]
         self.assertTrue(listed, 'the card lists nothing, so the rule is untested')
         for b in listed:
-            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(c, b)), 0, f'{c.standalone(b)!r} is under Highest belief scores with a Score below zero')
+            self.assertGreaterEqual(RS.MARKET.shown(RS.score_value(c, b)), 0, f'{c.standalone(b)!r} is under Highest scoring beliefs with a Score below zero')
         real = RS.behind
         RS.behind = lambda c, p: p == listed[0] or real(c, p)
         try: h = RS.render_index(c, 'Idea Stock Exchange')
@@ -1609,9 +1624,47 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         try: self.assertEqual(RS.home_rows(c, ok, 1), ok[:1])
         finally: RS.behind = real
 
+    def test_scores_that_moved_most_are_read_from_the_record_and_the_card_takes_the_first_of_them(self):
+        """Every belief whose Score reads differently at the end of the last day recorded than 30 days before it, the
+        furthest first. Worked out here from the file a game reads (api/v1/history.json) and from nothing the list used."""
+        import datetime
+        from test_paging import follow
+        with open(os.path.join(self.parent.dir, 'api', 'v1', 'history.json'), encoding='utf-8') as fh: g = json.load(fh)
+        end = g['last_day']; start = str(datetime.date.fromisoformat(end) - datetime.timedelta(days=30))
+        want = {}
+        for b in g['beliefs']:
+            held = [s for s in b['scores'] if s['day'] <= start][-1:]
+            first = held or b['scores'][:1]
+            if first and round(b['scores'][-1]['score'] - first[0]['score'], 2):
+                want[b['key']] = (first[0]['score'] if held else None, b['scores'][-1]['score'], round(b['scores'][-1]['score'] - first[0]['score'], 2), first[0])
+        files = follow(self.parent.dir, 'moved.html')
+        for name, h in files:
+            self.assertEqual(re.findall(r'<th\b[^>]*>([^<]*)</th>', h), ['#', 'Belief', f'Score, {start}', f'Score, {end}', 'Change'], name)
+        rows = re.findall(r'<tr><td class="rk">(\d+)</td><td class="t"><a href="p/([^"]+)\.html">(.*?)</td><td>([^<]*)</td><td>([^<]*)</td>'
+                          r'<td class="sc"><a href="p/([^"]+)\.html#history">([^<]*)</a></td></tr>', ''.join(h for _, h in files))
+        self.assertEqual([int(r[0]) for r in rows], list(range(1, len(rows) + 1)))
+        self.assertEqual({k for _, k, *_ in rows}, set(want), 'the list and the record disagree about which Scores moved')
+        self.assertGreater(len(rows), 20, 'too few Scores moved for this to have checked anything')
+        signed = lambda v: '' if v is None else f'{v + 0.0:+.2f}'
+        for _, key, said, then, now, opens, change in rows:
+            was, is_, moved, first = want[key]
+            self.assertEqual((then, now, change, opens), (signed(was), signed(is_), signed(moved), key))
+            new = f'First recorded {first["day"]}, at {signed(first["score"])}'
+            self.assertEqual(new in said, was is None, key)
+        far = [abs(want[k][2]) for _, k, *_ in rows]
+        self.assertEqual(far, sorted(far, reverse=True), 'a Score that moved further stands lower')
+        card = self.card('Scores that moved most')
+        on_card = re.findall(r'<td class="t"><a href="p/([^"]+)\.html">.*?<div class="src">([^<]*)</div></td><td class="sc"><a href="p/[^"]+#history">([^<]*)</a>', card)
+        tabs = self.c.tabs
+        self.assertEqual([k for k, *_ in on_card], [k for _, k, *_ in rows if self.c.engaged.home(tabs[k])][:3])
+        self.assertTrue(on_card, 'no belief whose Score moved clears the bar for the home page, so the card is untested')
+        for k, said, change in on_card:
+            was, is_, moved, first = want[k]
+            self.assertEqual((said, change), (f'Score from {signed(first["score"])} to {signed(is_)}', signed(moved)))
+
     def test_the_best_beliefs_card_says_what_each_number_is(self):
-        card = self.card('Highest belief scores')
-        self.assertIn('The number is the belief score', card)
+        card = self.card('Highest scoring beliefs')
+        self.assertIn('The Score is everything filed for the belief less everything filed against it', readable(card))
         self.assertIn('0 to 1, where 0.50 means', card)
 
     def test_shares_on_the_home_page_are_multiples_of_the_average_page(self):
@@ -1832,7 +1885,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertEqual(h[:i].count('<section'), 0, 'a section sits above the card grid')
         self.assertGreaterEqual(h.count('<section class="card"'), 6, 'fewer than six ways in')
         self.assertEqual(h.count('<section'), h.count('<section class="card"'), 'a section on the home page is not a card')
-        for way in ('Search', 'Highest belief scores', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Groups', 'Conflicts', 'Best books, studies and reports', 'Topics'):
+        for way in ('Search', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next', 'Who has a stake', 'Groups', 'Conflicts', 'Best books, studies and reports', 'Topics'):
             self.assertIn(f'<span>{way}</span>', h, f'{way} is not a way in')
 
     def test_the_groups_and_the_conflicts_are_ways_in_from_the_home_page(self):
@@ -1975,7 +2028,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertNotIn(gone, self.text, f'"{gone}" is back on the home page')
 
     def test_the_four_lists_are_there_and_ranked(self):
-        for heading in ('Highest belief scores', 'Most argued over', 'Most relied on'):
+        for heading in ('Highest scoring beliefs', 'Most argued over', 'Most relied on'):
             i = self.text.find(heading)
             self.assertGreater(i, 0, f'{heading} is missing')
             self.assertRegex(self.text[i:i + 900], r'\b1\b', f'{heading} printed no ranked rows')
@@ -1984,24 +2037,51 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         """The list used to rank every page by truth score, so a court record at 0.95 came first and no belief
         appeared at all. A reader opening a debate site wants the best argued positions, not the best sourced
         footnotes."""
-        i = self.text.find('Highest belief scores'); j = self.text.find('Most argued over')
-        block = self.c['index.html'][self.c['index.html'].find('Highest belief scores'):self.c['index.html'].find('Most argued over')]
+        i = self.text.find('Highest scoring beliefs'); j = self.text.find('Most argued over')
+        block = self.c['index.html'][self.c['index.html'].find('Highest scoring beliefs'):self.c['index.html'].find('Most argued over')]
         linked = re.findall(r'href="p/([^"#]+)"', block)
         self.assertTrue(linked, 'the best-beliefs list is empty')
         keys = {self.corpus.key[b] + '.html' for b in self.corpus.beliefs}
         for h in linked:
             self.assertIn(h, keys, f'{h} is in the best-beliefs list and is not a belief')
         scores = [float(x) for x in re.findall(r'<td class="sc">([+-][0-9.]+)</td>', block)]
-        self.assertEqual(scores, sorted(scores, reverse=True), 'best beliefs are not in belief-score order')
+        self.assertEqual(scores, sorted(scores, reverse=True), 'best beliefs are not in Score order')
         from test_paging import follow
         full = ''.join(h for _, h in follow(self.parent.dir, 'best.html'))
         self.assertEqual(len(re.findall(r'href="p/', full)), len(self.corpus.beliefs), 'best.html and its later files do not list every belief exactly once')
+
+    def test_every_list_of_beliefs_shows_the_score_the_beliefs_own_page_leads_with(self):
+        """One number has one name on every page. The ranked list, the short list, the home cards and the topic pages
+        once showed and ranked by the net of argued weight, a number a page shows further down, so a belief with a Score
+        of -3.61 on its own page was seventh among the highest at +0.24 (December 2026)."""
+        import render_site as RS
+        from test_paging import follow
+        c, d = self.corpus, self.parent.dir
+        def leads(href):
+            with open(os.path.join(d, 'p', href)) as fh: m = re.search(r'class="hs"[^>]*>Score <b>([^<]+)</b>', fh.read())
+            return m.group(1)
+        rows = re.findall(r'<tr><td class="rk">.*?</tr>', ''.join(h for _, h in follow(d, 'best.html')), re.S)
+        listed = [(re.search(r'href="p/([^"]+)"', r).group(1), re.search(r'<td class="sc">([^<]+)</td>', r).group(1)) for r in rows]
+        self.assertEqual(len(listed), len(c.beliefs))
+        for href, score in listed: self.assertEqual(score, leads(href), f'best.html and {href} show different Scores')
+        # one order: the Scores list of beliefs, with every reader's column on it, is this list
+        scores = ''.join(h[h.index('id="all"'):h.index('</table>', h.index('id="all"'))] for n, h in follow(d, 'all.html') if re.fullmatch(r'all(-\d+)?\.html', n))
+        self.assertEqual(re.findall(r'<td class="t"><a href="p/([^"]+)"', scores), [href for href, _ in listed], 'the ranked list and the Scores list put beliefs in different orders')
+        for done in (True, False):
+            shown = [float(v.replace(',', '')) for href, v in listed if c.complete(c.tabs[href[:-5]]) == done]
+            self.assertEqual(shown, sorted(shown, reverse=True), 'the ranked list is not in Score order')
+        h = self.c['index.html']
+        for name, cell in (('Highest scoring beliefs', r'href="p/([^"]+)".*?<td class="sc">([^<]+)</td>'), ('Short and strong beliefs', r'href="p/([^"]+)".*?Score ([+-][\d.,]+)')):
+            i = h.find(f'<span>{name}</span>')
+            got = [m.groups() for r in re.findall(r'<tr><td class="rk">.*?</tr>', h[i:h.find('</section>', i)], re.S) for m in [re.search(cell, r, re.S)]]
+            self.assertTrue(got, f'{name} lists nothing')
+            for href, score in got: self.assertEqual(score.rstrip(','), leads(href), f'the {name} card and {href} show different Scores')
 
     def test_each_home_list_is_short_and_links_to_the_full_ranking(self):
         """Three rows a list on the home page; the whole ranking lives on its own page. A home page that
         prints ten of everything is the all-pages list again."""
         h = self.c['index.html']
-        for heading, href in (('Highest belief scores', 'best.html'), ('Most argued over', 'contested.html'), ('Most relied on', 'relied.html')):
+        for heading, href in (('Highest scoring beliefs', 'best.html'), ('Most argued over', 'contested.html'), ('Most relied on', 'relied.html')):
             i = h.find(f'<span>{heading}</span>'); j = h.find('</section>', i)
             block = h[i:j]
             self.assertLessEqual(len(re.findall(r'<td class="rk">', block)), 3, f'{heading} prints more than three rows on the home page')
@@ -2361,6 +2441,73 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
                 self.assertIn(band, t, f'topic {k} lacks the {band} band')
             for b in self.corpus.topic_beliefs(k):
                 self.assertIn(self.corpus.href(b), self.pages[k], f'{self.corpus.key[b]} is filed under {k} and not on its page')
+
+    def _direction(self, h):
+        """The rows of a topic page's Direction table, each as its cells."""
+        i = h.index('id="direction"')
+        return [re.findall(r'<td\b[^>]*>(.*?)</td>', r, re.S) for r in re.findall(r'<tr>.*?</tr>', h[i:h.index('</table>', i)], re.S) if '<td' in r]
+
+    def test_each_belief_on_a_topic_page_stands_beside_its_own_score(self):
+        """A position's beliefs shared one cell and their Scores another, so the first claim to wrap moved every Score
+        under it beside the wrong belief, and the unlabelled row listed them in two different orders."""
+        import render_site as RS
+        c, seen, crowded = self.corpus, 0, 0
+        def leads(href):
+            with open(os.path.join(self.parent.dir, 'p', href)) as fh: return re.search(r'class="hs"[^>]*>Score <b>([^<]+)</b>', fh.read()).group(1)
+        for k in c.topics:
+            h = self.pages[k]
+            if 'id="direction"' not in h: continue
+            by_position = {}
+            for position, claim, argument, media, score in self._direction(h):
+                pages = re.findall(r'href="\.\./p/([^"#]+)"', claim)
+                self.assertLessEqual(len(pages), 1, f'topic {k}: two beliefs share a row')
+                self.assertEqual(bool(score), bool(pages), f'topic {k}: a Score with no belief beside it, or a belief with none')
+                for href in pages:
+                    seen += 1
+                    self.assertEqual(score, leads(href), f'topic {k}: {href} stands beside a Score its own page does not show')
+                    by_position.setdefault(position, []).append(c.tabs[href[:-5]])
+            for bs in by_position.values():
+                crowded += len(bs) > 1
+                self.assertEqual(bs, RS.by_score(c, bs), f'topic {k}: a position does not list its beliefs in the order of their Scores')
+        self.assertGreater(seen, 50, 'hardly any topic page places a belief, so this checked nothing')
+        self.assertGreater(crowded, 5, 'hardly any position holds two beliefs, so the order went untested')
+
+    def test_a_topic_directory_lists_beliefs_by_the_score_their_pages_lead_with(self):
+        import render_site as RS
+        c, seen = self.corpus, 0
+        for k in c.topics:
+            h = self.pages[k]; i = h.find('Beliefs filed beneath')
+            if 'id="direction"' in h or i < 0: continue
+            listed = []
+            for r in re.findall(r'<tr>.*?</tr>', h[i:h.index('</table>', i)], re.S):
+                m = re.search(r'href="\.\./p/([^"#]+)"', r)
+                if not m: continue
+                pid = c.tabs[m.group(1)[:-5]]; listed.append(pid)
+                shown = re.findall(r'<td class="num">([^<]*)</td>', r)
+                self.assertEqual(shown, [f2(c.truth(pid)), RS.score_text(c, pid)], f'topic {k}: {m.group(1)}')
+            self.assertEqual(listed, RS.by_score(c, listed), f'topic {k} does not list its beliefs in the order of their Scores')
+            seen += len(listed)
+        self.assertGreater(seen, 100, 'hardly any topic directory lists a belief, so this checked nothing')
+
+    def test_beliefs_nobody_has_placed_keep_their_own_scores_beside_them(self):
+        """Three unplaced beliefs filed lowest Score first: the case the old row got wrong, held here because the live
+        tables place nearly every belief."""
+        import tempfile
+        import ise_tables as IT, render_site as RS
+        pages = [dict(key=k, kind='belief', text=f'Weather claim {k} is right.', topic='t') for k in ('low', 'mid', 'top')]
+        edges = []
+        for k, sides in (('low', ('disagree',)), ('mid', ('agree',)), ('top', ('agree', 'agree'))):
+            for n, side in enumerate(sides):
+                pages.append(dict(key=f'{k}-{n}', kind='claim', text=f'Reason {n} about {k} holds.', parent=k))
+                edges.append(dict(page=k, section='argument', side=side, claim=f'{k}-{n}'))
+        d = tempfile.mkdtemp(); IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Weather', parent='', definition='', scope='', axis='more rain is better for farming')])
+        c = RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}
+        rows = [r for r in self._direction(RS.render_topic(c, 't', 'x')) if 'Not labelled yet' in r[0]]
+        self.assertEqual([re.search(r'p/([a-z]+)\.html', r[1]).group(1) for r in rows], ['top', 'mid', 'low'])
+        self.assertEqual([r[4] for r in rows], [RS.score_text(c, c.tabs[k]) for k in ('top', 'mid', 'low')])
+        self.assertEqual([r[4][0] for r in rows], ['+', '+', '-'])
+        # the argument beneath each belief carries what it adds to that Score, below zero for the one filed against
+        self.assertEqual([re.search(r'class="tn"[^>]*>([+-])', r[2]).group(1) for r in rows], ['+', '+', '-'])
 
     def test_a_belief_with_no_position_is_not_filed_as_neutral(self):
         """A belief nobody has placed on the axis goes in its own row, not the 0% band. Built on a second
@@ -2805,6 +2952,13 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         'person': (re.escape('<span>People on the Record</span>'), 'On record agreeing', 'On record disagreeing'),
     }
 
+    # the same three on a claim page, where they are the parts of Is it true?, a level below its heading
+    HALVES = {
+        'argument': (r'<h3\b[^>]*id="reasons"', 'Reasons to agree', 'Reasons to disagree'),
+        'evidence': (r'<h3\b[^>]*id="evidence"', 'Supporting', 'Weakening'),
+        'prediction': (r'<h4\b[^>]*id="predictions"', 'Follows if the claim is true', 'Follows if the claim is false'),
+    }
+
     @staticmethod
     def _div(h, k):
         """The div that opens at h[k], whole, found by balancing div tags."""
@@ -2853,7 +3007,8 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             if sec not in self.PAIRS or side not in ('agree', 'disagree') or not RS.is_page(e.get('claim_id')): continue
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             start, for_head, against_head = self.PAIRS[sec]
-            if sec == 'argument': start = re.escape(f'<span>{RS.REASONS_TITLE[self.c.kind(pid) == "claim"]}</span>')
+            claim = self.c.kind(pid) == 'claim' and sec in self.HALVES
+            if claim: start, for_head, against_head = self.HALVES[sec]
             if sec == 'person':
                 # the section holds two pairs once a dated earliest record is filed, each found by its own heading
                 rows = self.c.specs[pid]['people_for' if side == 'agree' else 'people_against']
@@ -2865,7 +3020,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
             left, right = pair
             # a pair under an h4 (the parts of Resolution) heads its sides a level below it, at h5
-            lv = 5 if start.startswith('<h4') else 3
+            lv = 5 if start.startswith('<h4') else 4 if claim and sec != 'prediction' else 5 if claim else 3
             self.assertTrue(left.startswith(f'<div class="side agree"><h{lv}>{for_head}</h{lv}>'), f'{where} does not head its left side {for_head}')
             self.assertTrue(right.startswith(f'<div class="side disagree"><h{lv}>{against_head}</h{lv}>'), f'{where} does not head its right side {against_head}')
             row = f'<td class="t"><a href="{self.c.href(e["claim_id"])}"'
@@ -2950,9 +3105,9 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         checked = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
-            mine = [b for b in self._blocks(h, 'sides') if b.startswith('<div class="side agree"><h3>Reasons to agree</h3>')]
+            mine = [b for b in self._blocks(h, 'sides') if re.match(r'<div class="side agree"><h[34]>Reasons to agree</h', b)]
             self.assertEqual(len(mine), 1, f'{self.c.key[pid]} does not open its two-sided reasons with the reasons to agree')
-            self.assertIn('<div class="side disagree"><h3>Reasons to disagree</h3>', mine[0],
+            self.assertRegex(mine[0], r'<div class="side disagree"><h[34]>Reasons to disagree</h',
                           f'{self.c.key[pid]} does not put the reasons to disagree beside the reasons to agree')
             checked += 1
         self.assertGreater(checked, 0, 'no belief or claim page was found, so nothing here was checked')
@@ -3024,7 +3179,7 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         are gone with the box that held them."""
         for b in self.beliefs:
             self.assertNotIn('class="invite"', self.html[b], f'{self.c.key[b]} has a box under its heading')
-            self.assertRegex(self.html[b], r'</h1>\s*<p class="meta">', f'{self.c.key[b]}: something sits between the heading and the line under it')
+            self.assertRegex(self.html[b], r'</h1>\s*<(?:p class="(?:meta|due|wording)"|div class="rate"|nav\b|p class="views")', f'{self.c.key[b]}: something sits between the heading and the line under it')
         for b in self.beliefs:
             self.assertNotIn('column for you', self.html[b], f'{self.c.key[b]} still prints the line every page carried')
             self.assertNotIn('class="promise"', self.html[b], f'{self.c.key[b]} still prints the promise every page carried')
@@ -3040,9 +3195,8 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
     def test_the_ledger_says_what_each_finding_bears_on(self):
         seen = 0
         for pid, h in self.html.items():
-            if isinstance(pid, str) or '<span>Evidence Ledger</span>' not in h: continue
-            i = h.find('<span>Evidence Ledger</span>')
-            for row in re.findall(r'<td class="t">(.*?)</td>', h[i:h.find('</section>', i)], re.S):
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            for row in re.findall(r'<td class="t">(.*?)</td>', sec_block(h, 'Evidence Ledger'), re.S):
                 self.assertIn('<div class="src">Bears on: ', row, f'{self.c.key[pid]}: a finding does not say what it bears on')
                 seen += 1
         self.assertGreater(seen, 0)
@@ -3220,11 +3374,12 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         self.assertGreater(lines, 50, 'hardly any belief carries the line of links, so where it lands was barely checked')
 
     def test_the_low_validity_line_sits_only_under_a_side_that_has_one(self):
-        """Interests argued below 0.50 are named under their side's table, the same way on both sides; a side with none
-        has no such line, because a line that says nothing printed under both sides of a hundred pages is the
-        boilerplate the owner asked to have taken out."""
+        """Interests argued down to 0.20 or lower are named under their side's table, the same way on both sides; a side
+        with none has no such line, because a line that says nothing printed under both sides of a hundred pages is the
+        boilerplate the owner asked to have taken out. TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow builds a
+        site that has the line."""
         import render_site as RS
-        sides = named = 0
+        sides = 0
         for pid in self.c.specs:
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             h = self.html[pid]
@@ -3234,12 +3389,11 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
             self.assertIsNotNone(pair, f'{self.c.key[pid]}: the interests are not a pair')
             sp = self.c.specs[pid]
             for typed, side in zip((sp.get('int_sup', []), sp.get('int_opp', [])), pair):
-                low = [d for d in typed if RS.is_page(d.get('id')) and self.c.truth(d['id']) < 0.5]
+                low = RS.low_validity(self.c, typed)
                 self.assertEqual('Pretextual or low validity</strong>' in side, bool(low),
-                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued below 0.50 on that side')
-                sides += 1; named += bool(low)
+                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued to 0.20 or lower on that side')
+                sides += 1
         self.assertGreater(sides, 50, 'hardly any side of interests was read')
-        self.assertGreater(named, 0, 'no side has an interest argued below 0.50, so the line itself was not checked')
 
     def test_the_line_under_a_heading_repeats_no_link_of_the_trail(self):
         checked = 0
@@ -3257,6 +3411,25 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
                 self.assertNotIn(kind.group(1), items, f'{self.c.key[pid]}: the line under the heading names its kind again')
         self.assertGreater(checked, 1000)
 
+    def test_how_a_page_is_filed_is_at_the_foot_of_the_page_and_never_under_its_title(self):
+        """The owner, December 2026, of a line under the title that opened "Dewey 791.4": "it needs to be more in the
+        background, right justified or at the bottom of the page"."""
+        checked = numbered = 0
+        for pid in self.c.specs:
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
+            h, key = self.html[pid], self.c.key[pid]
+            body = h[h.index('</h1>'):]; top = body[:body.index('<section')]
+            for words in ('Dewey', 'Kind of claim:', 'Position on', 'Still needs', 'Proposed by'):
+                self.assertNotIn(words, re.sub(r'<p class="(?:wording|due)">.*?</p>', '', top, flags=re.S), f'{key}: how the page is filed is under its title')
+            self.assertEqual(h.count('id="filed"'), 1, key)
+            foot = h[h.index('id="filed"'):]
+            self.assertIn('Kind of claim:', foot[:foot.index('</p>')], key)
+            self.assertNotIn('<section', foot, f'{key}: a section follows the line that closes the page')
+            checked += 1; numbered += 'Dewey' in foot[:foot.index('</p>')]
+        self.assertGreater(checked, 1000); self.assertGreater(numbered, 0, 'no page has a Dewey number to look at')
+        css = self.root('ise.css')
+        for cls in ('meta', 'filed'): self.assertRegex(css, rf'(?m)^\.{cls}\{{[^}}]*text-align:right', f'.{cls} is not at the right')
+
     def test_a_list_is_headed_by_the_words_every_link_to_it_uses(self):
         for href, words in list(self.RS.VIEWS) + [x for x in self.RS.RESOLVE_PARTS if x[0] != 'resolve.html']:
             h = self.root(href)
@@ -3267,6 +3440,47 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         h = self.html['index.html']
         self.assertIn('<h1>Idea Stock Exchange</h1>', h)
         self.assertNotIn('<p class="kind">Idea Stock Exchange</p>', h, 'the home page names the site twice at the top')
+
+
+class TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow(unittest.TestCase):
+    """The owner's wiki keeps the word for an invalid interest, "0-20: domination, tribal winning, pretextual claims". The
+    page printed it for any reading under 0.50, so a single weak objection had it calling "Citizens want government
+    decisions made on the merits" pretextual at 0.49."""
+
+    def test_the_bar_is_read_at_the_two_decimals_a_page_shows(self):
+        import render_site as RS
+        truths = {1: 0.49, 2: 0.21, 3: 0.2049, 4: 0.2, 5: 0.05, 6: 0.2051}
+        class Truths:
+            truth = staticmethod(truths.get)
+        got = [d['id'] for d in RS.low_validity(Truths, [{'id': k} for k in truths] + [{'id': None}, {}])]
+        self.assertEqual(got, [3, 4, 5])
+
+    def test_the_page_names_it_and_leaves_a_weak_one_alone(self):
+        import tempfile
+        import ise_tables as IT, render_site as RS
+        n = 40
+        pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 dict(key='low', kind='interest', text='Rivals want the other side humiliated.', parent='a'),
+                 dict(key='weak', kind='interest', text='Residents want cool streets.', parent='a')]
+        pages += [dict(key=f'f{i}', kind='claim', text=f'Survey {i} found that humiliating rivals harmed district {i}.', parent='low', etype='meta') for i in range(n)]
+        pages += [dict(key='g', kind='claim', text='Some residents like the heat.', parent='weak', etype='news')]
+        edges = [dict(page='a', section='interest', side='agree', claim='low'), dict(page='a', section='interest', side='disagree', claim='weak')]
+        edges += [dict(page='low', section='argument', side='disagree', claim=f'f{i}') for i in range(n)]
+        edges += [dict(page='weak', section='argument', side='disagree', claim='g')]
+        src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+        try:
+            IT.write_csv(pages, edges, src, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+            c, _ = RS.build(src, out)
+            with open(os.path.join(out, 'p', 'a.html'), encoding='utf-8') as fh: h = fh.read()
+        finally:
+            for d in (src, out): shutil.rmtree(d, ignore_errors=True)
+        at = {k: p for p, k in c.key.items()}
+        self.assertLessEqual(round(c.truth(at['low']), 2), 0.20, 'the interest meant to be argued down is not')
+        self.assertLess(c.truth(at['weak']), 0.5, 'the interest meant to be a little weak is not')
+        lines = re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h)
+        self.assertEqual(len(lines), 1)
+        self.assertIn('humiliated', lines[0])
+        self.assertNotIn('cool streets', lines[0])
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -3458,7 +3672,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertEqual(rules.get('.fx .f', {}).get('position'), 'relative', 'a word is not placed against its own letter and number')
         hidden = rules.get('.fx .k+.w')
         self.assertTrue(hidden, 'no rule tucks the word away where its initial shows')
-        shown = [(sel, d) for sel, d in rules.items() if sel.endswith('>.k+.w') and ':hover' in sel]
+        shown = [(sel, d) for sel, d in rules.items() if sel.endswith('.k+.w') and ':hover' in sel]
         self.assertEqual(len(shown), 1, f'one rule should bring the word back under the pointer, found {[s for s, _ in shown]}')
         sel, show = shown[0]
         self.assertIn('.f:hover', sel, 'the word does not come back when the pointer is on the letter or its number')
@@ -3529,7 +3743,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertIn('What would shift these rankings?</strong> Health: A costed heat illness study', block)
         self.assertIn('Prevalence (typed): 62% (City survey, 2024)', block)
         self.assertNotIn('40%', block, 'a prevalence with no source is printed')
-        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued below 0.50 still carries the pretextual line')
+        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued to 0.20 or lower still carries the pretextual line')
         self.assertIn('Evidence for divergence: Realtor ads that list tree cover', block)
         self.assertEqual(block.count('Evidence for divergence:'), 1, 'a motive with no evidence typed still carries the line')
         self.assertNotIn('none cited yet', block)
@@ -3862,7 +4076,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         """Each Add link goes to GitHub's form for its table by itself, and every other link to one of those forms holds
         each field intake reads. Only the title is left to the script, and what needs scripts is on the guide."""
         from urllib.parse import parse_qs, urlsplit
-        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'outline.yml': set(),
+        need = {'vote.yml': {'page', 'vote'}, 'stake.yml': {'page', 'kind', 'side'}, 'war.yml': {'page'}, 'market.yml': {'page'}, 'elsewhere.yml': {'page'}, 'outline.yml': set(),
                 'contribute.yml': {'page', 'section', 'side'}}
         seen, titled = Counter(), 0
         for pid in self.claims:
@@ -3872,7 +4086,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertLessEqual(need[form], set(q), f'{key}: a link to {form} leaves a field empty: {href}')
                 if 'title' not in q: self.assertLessEqual(len(href) - sum(len(q[k][0]) for k in ('page', 'on') if k in q), 230, f'{key}: {href} has grown')
                 seen[form] += 1; titled += 'title' in q
-        for form in ('vote.yml', 'stake.yml', 'war.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
+        for form in ('vote.yml', 'stake.yml', 'war.yml', 'elsewhere.yml', 'outline.yml', 'contribute.yml'): self.assertGreater(seen[form], 0, f'no link to {form} was read')
         # a link whose claim the page does not have beside it keeps the title in its address, and there are few of those
         self.assertGreater(titled, 0); self.assertLess(titled / seen['vote.yml'], 0.1, 'the claim is written out again inside the votes')
         with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
@@ -4160,10 +4374,21 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertLessEqual(self._names(f), self.BELIEF_FIELDS)
             self.assertIn('data-index="../data/claims_index.json"', f)
             self.assertIn('rather use git', h, f'topic {k} lost the sentence for people who prefer git')
-        # A belief is proposed where its topic is already known, on a topic page or beneath a belief, never out
-        # of nowhere on the home page, which only points at the shelf.
-        home = self.html['index.html']
-        self.assertIsNone(self._forms(home).get('belief'), 'the home page carries a propose-a-belief form out of nowhere')
+        # A visitor with a belief of their own arrives on the home page or the topics list, and the form was only at the
+        # foot of a belief or topic page (December 2026). These two leave the topic to be typed.
+        for name in ('index.html', 'topics.html'):
+            with open(os.path.join(self.dir, name)) as fh: h = fh.read()
+            f = self._forms(h).get('belief')
+            self.assertIsNotNone(f, f'{name} has no propose-a-belief form')
+            self.assertIn('name="template" value="belief.yml"', f)
+            self.assertIn('id="add-belief"', f, f'{name}: links to #add-belief open nothing')
+            self.assertLessEqual(self._names(f), self.BELIEF_FIELDS)
+            self.assertIn('data-index="data/claims_index.json"', f)
+        # and a search that finds nothing leads to it, on the home page and above the Scores list
+        home = self.html['index.html']; card = home[home.index('<span>Search</span>'):]; card = card[:card.index('</section>')]
+        self.assertIn('id="add-belief"', card, 'the form is not in the Search card, whose empty result points below')
+        self.assertIn('you can propose one below', card)
+        with open(os.path.join(self.dir, 'all.html')) as fh: self.assertIn('index.html#add-belief', fh.read())
         for b in self.c.beliefs:
             if self.c.topic_of(b): self.assertIn('belief', self._forms(self.html[b]), f'{self.c.key[b]} has no propose-a-belief form under Related Beliefs')
 
@@ -4372,14 +4597,16 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
 
     def test_an_empty_section_still_gets_a_form_for_its_first_row(self):
         """r1 has no findings, predictions, criteria, costs or interests. Its page shows none of those parts and does
-        not list them as missing, and every one of them has a form for the first row under Add to this page."""
+        not list them as missing, and every one of them has a form for its first entry: a finding and a prediction under Is it
+        verified?, which a claim page always asks, and the rest under Add to this page."""
         h = self._page(self.out_v, 'p/r1.html')
         i = h.find('Add to this page'); block = h[i:h.find('</section>', i)]
         self.assertGreater(i, -1, 'r1 has nowhere to start the parts it does not show')
+        verified = sec_block(h, 'Evidence Ledger')
         for sec in ('evidence', 'prediction', 'criterion', 'cba', 'interest'):
-            self.assertIn(f'id="add-{sec}"', block, f'r1 has no first-row form for {sec}')
+            self.assertIn(f'id="add-{sec}"', verified if sec in ('evidence', 'prediction') else block, f'r1 has no first-row form for {sec}')
             self.assertEqual(h.count(f'id="add-{sec}"'), 1)
-        self.assertIn('Add the first finding', block); self.assertIn('Add the first interest', block)
+        self.assertIn('Add a finding', verified); self.assertIn('Add the first interest', block)
         for said in ('Evidence Ledger</span>', 'no findings cited yet', 'Nothing here yet', 'that bears on this claim directly'):
             self.assertNotIn(said, h, 'r1 shows or names a part that has nothing filed in it')
         self.assertEqual(self.broken_v, [])
@@ -4549,17 +4776,13 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     SCORED = r'<table\b[^>]*class="scored(?: flat)?(?: pred)?"[^>]*>.*?</table>'
 
     def _side_tables(self, h, section):
-        i = sec_at(h, section)
-        if i < 0: return []
-        block = h[i:h.find('</section>', i)]
-        return re.findall(self.SCORED, block, re.S)
+        return re.findall(self.SCORED, sec_block(h, section), re.S)
 
     def _pair_tables(self, h, section):
         """The scored tables in each side of a section's first pair, as [the left side's, the right side's]. A side with
         nothing filed draws no table, so a side is read from its own half of the pair and never by counting the
         section's tables: the first table after a heading is the right side's when the left side is empty."""
-        i = sec_at(h, section)
-        pair = TestNoTableIsWiderThanWhatHoldsIt._pair(h[i:], '') if i >= 0 else None
+        pair = TestNoTableIsWiderThanWhatHoldsIt._pair(sec_block(h, section), '')
         if not pair: return [[], []]
         return [re.findall(self.SCORED, half, re.S) for half in pair]
 
@@ -4655,7 +4878,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     def test_a_list_of_claims_ends_each_claim_once(self):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
-        "...what enriches the decider., Voters..." among the interests argued below 0.50. Each claim is named
+        "...what enriches the decider., Voters..." among the interests named as low validity. Each claim is named
         without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
         names = 0
         for pid, h in self.html.items():
@@ -4757,9 +4980,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
             for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
-                i = sec_at(h, sec)
-                if i < 0: continue
-                block = h[i:h.find('</section>', i)]
+                block = sec_block(h, sec)
                 for m in re.finditer(r'<td class="t">(.*?)</td>', block, re.S):
                     cell = m.group(1)
                     line = re.search(r'<div class="fx">(.*?)</div>', cell, re.S)
@@ -4803,7 +5024,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         self.assertGreater(sides, checked, 'the working was found but no weight was read off the pages\' rows')
 
     def test_a_page_carries_one_meaning_of_complete(self):
-        """A draft says what it still needs on its meta line; the Scoring Engine must not say yes to a second,
+        """A draft says what it still needs on its filing line; the Scoring Engine must not say yes to a second,
         looser test under the same word."""
         import publish as PUBLISH
         for b in self.beliefs:
@@ -5238,18 +5459,19 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_a_second_parent_and_the_dewey_line(self):
         block = self._between('Related Topics', 'Contribute')
         self.assertIn('Farming', block); self.assertIn('Climate', block)
-        self.assertIn('Dewey: 551.6', self.t)
+        self.assertIn('<p class="filed" id="filed">Dewey 551.6</p>', self.h)
+        self.assertGreater(self.h.find('class="filed"'), self.h.rfind('</h2>'), 'the Dewey number is not at the foot of the topic page')
         self.assertNotIn('Dewey', _plain(self.dir))
 
     def test_the_facts_under_a_topics_name_take_a_line_each_and_leave_no_gap(self):
-        """Definition, Scope and Dewey are each typed or left empty. With Scope empty, as on most topics, the page had
-        a blank line where it would have been, and a topic with none of the three had an empty paragraph."""
+        """Definition and Scope are each typed or left empty. With Scope empty, as on most topics, the page had
+        a blank line where it would have been, and a topic with neither had an empty paragraph."""
         import render_site as RS
         t = self.c.topics['t']; kept = dict(t)
-        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.', dewey='551.6')
+        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.')
         seen = 0
         try:
-            for mask in range(8):
+            for mask in range(4):
                 want = [k for i, k in enumerate(typed) if mask >> i & 1]
                 t.update({k: typed[k] if k in want else '' for k in typed})
                 h = RS.render_topic(self.c, 't', 'x')
@@ -5265,7 +5487,7 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
                 seen += 1
         finally:
             t.clear(); t.update(kept)
-        self.assertEqual(seen, 7)
+        self.assertEqual(seen, 3)
 
     def test_only_ranked_tables_fold(self):
         folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
@@ -5352,11 +5574,11 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
 
     def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
         import render_site as RS
-        meta = lambda: re.search(r'<p class="meta">.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
-        self.assertIn('Dewey 551.6', meta())
+        filed = lambda: re.search(r'<p class="filed"[^>]*>.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
+        self.assertIn('Dewey 551.6', filed())
         was = self.c.topics['t']['dewey']
         self.c.topics['t']['dewey'] = ''
-        try: self.assertNotIn('Dewey', meta())
+        try: self.assertNotIn('Dewey', filed())
         finally: self.c.topics['t']['dewey'] = was
 
     def test_importance_is_left_off_when_no_belief_beneath_lists_an_interest(self):
@@ -5572,11 +5794,11 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
         checked = 0
         for pid in self.claims:
             h = self.html[pid]
-            i = sec_at(h, 'Argument Trees'); block = h[i:h.find('</section>', i)]
+            block = sec_block(h, 'Argument Trees')
             for lab, cls in (('Strongest reason for', 'agree'), ('Strongest reason against', 'disagree')):
                 m = re.search(r'<dt>' + lab + r'</dt><dd>(.*?) <span class="tn"', h, re.S)
                 if not m: continue
-                side = re.search(r'<div class="side ' + cls + r'"><h3>[^<]*</h3>(.*?)</table>', block, re.S)
+                side = re.search(r'<div class="side ' + cls + r'"><h[34]>[^<]*</h[34]>(.*?)</table>', block, re.S)
                 self.assertIsNotNone(side, f'{self.c.key[pid]}: the readout names a {lab.lower()} but the trees have no such side')
                 first = re.search(r'<td class="t">(.*?)</td>', side.group(1), re.S)
                 self.assertTrue(first and first.group(1).startswith(m.group(1)),
@@ -5748,18 +5970,22 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
             kinds.add(ck['id'])
         self.assertGreaterEqual(len(kinds), 4, 'too few kinds of claim were read for this check to mean much')
 
-    def test_a_claim_page_lists_no_part_as_missing_and_keeps_a_form_for_each(self):
-        """A claim page names no empty part as missing, and every empty part still has its form."""
+    def test_a_claim_page_lists_no_part_as_missing_and_keeps_a_link_for_each(self):
+        """No belief or claim page names an empty part as missing. Add to this page is on every one of them: the links for
+        its empty parts, when it has any (every part's link is held by test_every_belief_and_claim_page_carries_every_form_with_the_issue_form_fields), and last the
+        form that links the same claim on another site."""
         checked = 0
         for pid, h in self.html.items():
-            if isinstance(pid, str) or self.c.kind(pid) != 'claim': continue
-            self.assertNotIn('Not filled in yet', h, self.c.key[pid]); self.assertNotIn('class="plain todo"', h, self.c.key[pid])
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            key = self.c.key[pid]
+            self.assertNotIn('Not filled in yet', h, key); self.assertNotIn('class="plain todo"', h, key)
             i = h.find('<span>Add to this page</span>')
-            if i < 0: continue
+            self.assertGreater(i, -1, f'{key} has no Add to this page')
             block = h[i:h.find('</section>', i)]
-            self.assertIn('<div class="forms">', block, f'{self.c.key[pid]} has empty parts and gives no form for them')
-            checked += 1
-        self.assertGreater(checked, 100, 'hardly any claim page had an empty part, so the forms were barely checked')
+            self.assertTrue(block.endswith(f'?template=elsewhere.yml&amp;page={key}" rel="nofollow">Link the same claim on another site</a></p>'),
+                            f'{key}: Add to this page does not end in the link to the same claim on another site')
+            checked += '<div class="forms">' in block
+        self.assertGreater(checked, 100, 'hardly any page had an empty part, so the links for them were barely checked')
 
     def test_every_listed_argument_has_a_respond_link_that_names_it(self):
         """Under each reason, finding, prediction and work with a page: Respond to this <what it is>, to the respond
@@ -5815,6 +6041,136 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
                 checked[cells[2]] += 1
         self.assertGreater(checked['a reason'], 100, 'hardly any claim used as a reason was read')
         self.assertGreater(checked['a finding'], 100, 'hardly any claim used as a finding was read')
+
+
+class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
+    """The owner, December 2026: "When you click on truth (i.e., Truth 0.51), you should see the sub-arguments that the
+    argument is or isn't 1) logically valid and 2) verified", "When you click on linkage (Linkage 1.00) you should see the
+    format: If this were true (...) it would necessarily strengthen the belief that: ...", and "When you click on
+    'Uniqueness 1.00' it would take you to a page with all the similar ways of saying the same thing and see upstream and
+    downstream"."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html') or not os.path.isdir(cls.parent.dir): cls.parent.setUpClass()
+        cls.c, cls.html, cls.dir = cls.parent.c, cls.parent.html, cls.parent.dir
+
+    def _read(self, name):
+        with open(os.path.join(self.dir, name), encoding='utf-8') as fh: return fh.read()
+
+    def test_each_figure_on_an_arguments_line_opens_the_page_that_argues_it(self):
+        from ise_tables import is_page
+        c, seen = self.c, Counter()
+        files = {'Linkage': ('linkage.html', 'link'), 'Importance': ('importance.html', 'imp'), 'Uniqueness': ('uniqueness.html', 'uniq')}
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or c.kind(pid) not in ('belief', 'claim'): continue
+            sp = c.specs[pid]
+            for nouns, sides in (('argument', (('agree', sp['args']['agree']), ('disagree', sp['args']['disagree']))),
+                                 ('finding', (('agree', sp['evid']['for']), ('disagree', sp['evid']['against'])))):
+                for side, rows in sides:
+                    for d in rows:
+                        if not is_page(d.get('id')): continue
+                        row = c.key[d['id']]
+                        at = '#true' if c.kind(d['id']) == 'claim' else '#reasons'
+                        self.assertRegex(h, r'<a class="fa" href="' + re.escape(row) + r'\.html' + at + r'">[^\n]{0,400}?Truth',
+                                         f'{c.key[pid]}: the Truth of {row} does not open its arguments')
+                        seen['Truth'] += 1
+                        for word, (file, field) in files.items():
+                            if is_page(d.get(field)): want = f'<a class="fa" href="{c.key[d[field]]}.html'; seen['argued'] += 1
+                            else:
+                                want = (f'<a class="fa" href="../{file}?page={c.key[pid]}&amp;row={row}' + ('&amp;side=disagree' if side == 'disagree' else '')
+                                        + ('&amp;as=finding' if nouns == 'finding' else ''))
+                                seen[word] += 1
+                            self.assertIn(want, h, f'{c.key[pid]}: the {word} of {row} opens nothing')
+        for word in ('Truth', 'Linkage', 'Importance', 'Uniqueness', 'argued'): self.assertGreater(seen[word], 40, f'hardly any {word} was read: {seen}')
+
+    def test_a_claim_page_answers_in_two_halves(self):
+        """Logically valid, then verified, in one section, both there whether or not anything is filed in them."""
+        import render_site as RS
+        claims = beliefs = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            if self.c.kind(pid) == 'belief':
+                self.assertNotIn(RS.VALID_ASKS, h); beliefs += 1; continue
+            i = h.find('id="true"'); block = h[i:h.find('</section>', i)]
+            self.assertGreater(i, 0, self.c.key[pid])
+            order = [block.find(x) for x in ('<span>Is it true?</span>', RS.VALID_ASKS, 'Reasons to agree', 'Reasons to disagree',
+                                             RS.VERIFIED_ASKS, 'Supporting', 'Weakening', 'id="two-parts"', 'claim has to show')]
+            self.assertTrue(all(x >= 0 for x in order) and order == sorted(order), f'{self.c.key[pid]}: {order}')
+            self.assertNotIn('<span>Evidence Ledger</span>', h, self.c.key[pid]); claims += 1
+        self.assertGreater(claims, 100); self.assertGreater(beliefs, 100)
+
+    def test_a_linkage_page_asks_in_the_owners_words(self):
+        way, seen = {'Weakens': 'weaken'}, Counter()
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) != 'linkage': continue
+            sp = self.c.specs[pid]
+            if sp.get('typ') in ('Interest', 'Media', 'Prediction'): continue
+            head = re.search(r'<h1\b[^>]*>(.*?)</h1>', h, re.S).group(1)
+            word = way.get(sp.get('direction'), 'strengthen')
+            self.assertRegex(re.sub(r'<(?!/?a\b)[^>]+>', '', head), r'^If this were true \(<a href="[^"]+">.+?</a>\), it would necessarily ' + word
+                             + r' the (belief|case) that: <a href="[^"]+">', self.c.key[pid])
+            seen[word] += 1
+        self.assertGreater(seen['strengthen'], 10); self.assertGreater(seen['weaken'], 10)
+
+    def test_the_three_shared_pages_ask_their_question_and_post_each_answer(self):
+        import render_site as RS, vocab as V
+        for what, file in RS.LISTING_PAGE.items():
+            h = self._read(file); L = RS.LISTINGS[what]
+            group = next(g for g in V.GROUPS if g[1] == L['posts'])
+            posted = {m for u in re.findall(r'<a class="post"[^>]*href="([^"]+)"', h) for m in re.findall(r'[?&]tag=([a-z.\-]+)', htmlmod.unescape(u))}
+            self.assertEqual(posted, {k for k in V.BY_ID if k.startswith(what + '.')} & posted, file)
+            self.assertGreaterEqual(len(posted), 3, f'{file} takes hardly any answer')
+            self.assertTrue(group and L['title'] in h, file)
+            self.assertNotIn('innerHTML', h[h.rfind('LISTING') if 'LISTING' in h else h.find('var WHAT='):h.find('.catch(function(){})})()')], f'{file} writes markup from an address')
+            self.assertIn('/^[a-z0-9-]+$/', h, f'{file} takes any key it is given')
+        head = lambda f: re.sub(r'<[^>]+>', '', re.search(r'<h1\b[^>]*>(.*?)</h1>', self._read(f), re.S).group(1))
+        self.assertIn('If this were true (X), it would necessarily strengthen the belief that: Y', head('linkage.html'))
+        self.assertIn('Other ways of saying: X', head('uniqueness.html'))
+        for name in ('Upstream (More General)', 'Downstream (More Specific)'): self.assertIn(f'<span>{name}</span>', self._read('uniqueness.html'))
+
+    def test_another_way_of_saying_a_claim_is_posted_on_that_claims_page(self):
+        """The page for one listing is one file for every listing, so its Add links hold a stand-in for the claim's key and
+        the page's script puts the key in. The script runs where it stands, so the form it fills has to come before it."""
+        h = self._read('uniqueness.html')
+        self.assertEqual(len(add_links(h)), 3)
+        form, script = h.find('<form id="gh"'), h.find("all('#gh input[name=page],#gd input[name=page]'")
+        self.assertGreater(form, 0); self.assertGreater(script, form, 'the script runs before the form it fills is on the page')
+        self.assertRegex(h[form:script], r'<input type="hidden" name="page" value="KEY">')
+
+    def test_the_sayings_of_a_claim_are_pages_and_run_both_ways(self):
+        """A claim filed as broader than another lists that one as narrower, and a claim is in one group once."""
+        import render_site as RS
+        filed = worded = 0; keys = set(self.c.key.values())
+        for pid in self.c.specs:
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
+            data = json.loads(self._read(f'p/{self.c.key[pid]}.json')).get('sayings', {})
+            self.assertLessEqual(set(data), {g for g, _ in RS.SAYINGS})
+            pages = [r['page'] for rows in data.values() for r in rows]
+            self.assertEqual(len(pages), len(set(pages)), f'{self.c.key[pid]} lists one claim twice')
+            self.assertNotIn(self.c.key[pid], pages)
+            for rows in data.values():
+                for r in rows:
+                    self.assertIn(r['page'], keys)
+                    self.assertIn(r['placed_by'], RS.SAID_HOW)
+                    filed += r['placed_by'] != 'wording'; worded += r['placed_by'] == 'wording'
+        self.assertGreater(filed, 10); self.assertGreater(worded, 1000)
+        turned, n, apart = {'general': 'specific', 'specific': 'general', 'same': 'same', 'extreme': 'moderate', 'moderate': 'extreme'}, 0, 0
+        for pid in list(self.c.specs):
+            for group, b, how, argued in RS.filed_sayings(self.c)(pid, ()):
+                if group == 'apart':
+                    self.assertNotIn(b, [r[0] for rows in RS.sayings_of(self.c, pid).values() for r in rows])
+                    apart += 1
+                elif group:
+                    self.assertIn((turned[group], pid, how, argued), RS.filed_sayings(self.c)(b, ()))
+                    n += 1
+        self.assertGreater(n, 10); self.assertGreater(apart, 0, 'no principle filed against a belief was read')
+
+    def test_no_scorer_reads_the_sayings(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        for f in ('score_reference.py', 'tally.py', 'evidence.py', 'confidence.py', 'outcome.py', 'sensitivity.py', 'reasonrank.py', 'score_rules.py', 'integrity.py'):
+            with open(os.path.join(here, f), encoding='utf-8') as fh: self.assertNotIn('sayings', fh.read(), f)
 
 
 if __name__ == '__main__':
