@@ -692,7 +692,11 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     (`When / Score / Change / What moved it`), latest first, written exclusively
     by score propagation. The visible answer to the clean-slate problem; nothing
     here is hand-entered, so history rows are never authored (Rule 6 by
-    construction). Also served by `GET /api/beliefs/[id]/history`.
+    construction). Also served by `GET /api/beliefs/[id]/history`. The published
+    static site (`tools/static-site/history.py`) has one line for each day the Score
+    changed, the Score when that day ended, under a drawing of the whole record. Every
+    day there is counted by the rule in force now, so a line is always something filed.
+    It renders on belief and claim pages whose Score has changed at least once.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
     you measure it?), not philosophically), last analysis section (Rule 1). The published
     static site heads the last column Truth, the definition page's truth score, for the same reason

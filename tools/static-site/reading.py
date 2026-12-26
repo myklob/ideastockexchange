@@ -452,6 +452,23 @@ def sections(min_voters=3):
             'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
             'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
         ], None),
+        ('history', 'Score History', [
+            'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
+            'above it. A page whose Score has not moved since it was first recorded has no such part.',
+            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, each from the '
+            'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
+            'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
+            'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
+            'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
+            'changed is given with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. Where '
+            'more than four entries moved it, three are named and the rest are one sum, so the amounts always add up to the change.',
+            'When what happened to a prediction is recorded, the whole page is weighed again by the result '
+            '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name, with how much of the question the '
+            'result settles.',
+            'The beliefs whose Scores went furthest over 30 days are on <a href="moved.html">Scores that moved most</a>.',
+            'No score reads the record. It is published as <a href="data/history.csv">data/history.csv</a>, with every belief&rsquo;s Scores in '
+            '<a href="api.html#history">a file a game reads</a>.',
+        ], None),
         ('definitions', 'Definitions', [
             'Terms the debate turns on, defined operationally (how would you measure it?), not philosophically. A '
             'definition with a page of its own has a Score; one without stays blank.',
@@ -766,6 +783,15 @@ WAR_PAGE = [
     'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
     f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
     'argued gives no head start: only what has changed since the war began counts.',
+    '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
+    'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for: a '
+    'reason to disagree with a reason to agree is against the belief, and an entry on a page that reasons on both sides rest on, such as an '
+    'interest they all serve, is on both. What was filed on the belief itself comes first, because that is what its Score adds up, then '
+    'what was filed a step beneath it and so on, the heaviest first at each step.',
+    'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
+    'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
+    'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
+    'moved its Score, day by day.',
     'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
     'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',

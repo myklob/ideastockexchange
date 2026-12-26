@@ -7,7 +7,7 @@ Input is the data-entry workbook (two flat sheets). Output is a folder that work
 subfolder of ideastockexchange.org, or a local file. No JavaScript is required to read a page. Nothing typed is a
 score: every number here is computed by score_reference.Model from the same tables the workbook is built from.
 """
-import html, json, os, re, shutil, sys
+import collections, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ise_tables import read_source, read_topics, read_groups, tables_to_specs, entry_keys, is_page, topic_rows, group_rows
 import ise_tables as IT
@@ -36,6 +36,7 @@ import views as VW
 import market as MARKET
 import exchanges as EXCH
 import wars as WARS, site_api as API
+import history as HISTORY
 import ads as ADS
 import builders as BUILDERS
 import goals as GOALS
@@ -131,6 +132,7 @@ class Corpus:
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
+        self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
         self.elsewhere = []     # the same claim on another argument site (content/elsewhere.csv, elsewhere.py); a link, never scored
         self.relevance = {}     # (key, on) -> counts of votes on whether a claim bears on a page; shown, never scored
@@ -402,9 +404,11 @@ class Corpus:
             s['outcome'] = OUTCOME.reading(self, pid) if self.kind(pid) == 'belief' else None
             # The Score: everything for less everything against. What a belief predicted and was then observed takes
             # the settled part of everything filed, to the side it came out on, and the net keeps the rest.
+            # Kept to nine places, so the last bit of a sum never decides which hundredth a page shows: 81 pages came out
+            # on a half hundredth, and read one way on the page and the other once a bet or a war had written it down.
             oc = s['outcome']; t = s['tally']
-            s['score'] = (oc['rest'] * t['net'] + (oc['up'] - oc['down']) * t['gross']
-                          if oc and oc['up'] + oc['down'] > 0 else t['net']) + 0.0
+            s['score'] = round(oc['rest'] * t['net'] + (oc['up'] - oc['down']) * t['gross']
+                               if oc and oc['up'] + oc['down'] > 0 else t['net'], 9) + 0.0
             comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id')) and self.model.caps(c['id'])]
             s['weakest'] = min((t for _, t in comps), default=None)
             s['weakest_comp'] = min(comps, key=lambda ct: ct[1])[0] if comps else None
@@ -624,8 +628,12 @@ def collapse_tables(markup, n=5):
             marked = re.sub(r'^<tr class="([^"]*)"', r'<tr class="\1 xtra"', r) if r.startswith('<tr class=') else r.replace('<tr', '<tr class="xtra"', 1)
             out = out.replace(r, marked, 1)
         i = f'x{counter[0]}'
+        # a table that holds only the top of a longer list says how long the list is (data-of), and what ticking the box shows
+        of = re.search(r'data-of="(\d+)"', head)
+        first = 'Latest' if 'hist"' in head else 'Top'
         toggle = (f'<input type="checkbox" class="xt" id="{i}" aria-controls="t{i}">'
-                  f'<label class="xl" for="{i}">Top {n} of {len(rows)} shown. Show all</label>')
+                  f'<label class="xl" for="{i}">{first} {n} of {of.group(1) if of else len(rows)} shown. '
+                  f'Show {len(rows) if of else "all"}</label>')
         return head.replace('<table', f'<table id="t{i}"', 1) + out + '</tbody></table>' + toggle
     return re.sub(r'(<table class="(?:scored|plain|tpl ranked)[^"]*"[^>]*>(?:<thead>.*?</thead>)?<tbody>)(.*?)</tbody></table>', one, markup, flags=re.S)
 
@@ -1706,6 +1714,7 @@ def render_belief(c, pid):
     else: todo.append('Similar Beliefs')
     o.append(wordings(H, c, pid))
     o.append(used_on(H, c, pid))
+    o.append(history_section(H, c, pid))
     if sp.get('definitions'):
         o.append(H.section('Definitions', None, GUIDE.link('definitions'), anchor='definitions'))
         # blank, not 0.50, for a definition no page argues (Rule 6)
@@ -1972,6 +1981,48 @@ def used_on(H, c, pid):
                     f'<td>{f2(c.truth(page_id))}</td><td class="u">{act}</td></tr>')
     return (H.section('Where This Page Is Used', None, GUIDE.link('used')) + '<table class="plain"><thead><tr><th>Page</th><th>Table</th><th>As</th>'
             '<th title="The truth score of the page in the first column">Truth</th><th>Respond</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>')
+
+def history_said(m):
+    """What happened to an entry, on a line of Score History. A result is said in the words of the Score's own working."""
+    side = f'{m.side} it'
+    if m.what == 'added': return f'filed {side}'
+    if m.what == 'removed': return f'was {side}, no longer listed'
+    if m.what == 'result':
+        (_, was, now), = m.figures
+        had = f', and had settled {f2(abs(was))}' if was else ''
+        if not now: return f'what is recorded there no longer settles any of the question{had} {side}'
+        return f'what is recorded there settles {f2(now)} of the question {side}{had}' + ((' against it' if m.side == 'for' else ' for it') if was < 0 else '')
+    return side + (': ' + ', '.join(f'{HISTORY.FACTORS[name]} {f2(was)} to {f2(now)}' for name, was, now in m.figures) if m.figures else
+                   ', by less than the figures on its line show')
+
+def score_history(c, pid):
+    """The page's record (history.py), or none for a page whose Score has not moved since it was first recorded."""
+    lines = c.history.get(c.key[pid]) or []
+    return lines if c.history_days and HISTORY.moved(lines) else []
+
+def history_section(H, c, pid):
+    """Score History, the section docs/BELIEF_PAGE_RULES.md names: every day on which this page's Score moved, latest
+    first, and what moved it. Nothing in it is typed: history.py works each day out from that day's tables."""
+    lines = score_history(c, pid)
+    if not lines: return ''
+    def entry(m):
+        """One entry that moved the Score: by how much, which one, and what changed about it."""
+        if m.what == 'others': who, what = f'{m.others} other entries' if m.others else 'Rounding', ''
+        else:
+            who = (H.a(c.tabs[m.entry], strip_period(c.text(c.tabs[m.entry]))) if m.entry in c.tabs else
+                   'An entry that is not on the site now' if m.entry else 'An entry with no page of its own')
+            what = history_said(m)
+        return f'<div class="mv"><b>{sf(m.amount)}</b><div>{who}' + (f'<div class="src">{what}</div>' if what else '') + '</div></div>'
+    rows = []
+    for i, l in enumerate(lines):
+        if l.moved: said = ''.join(map(entry, l.moved))
+        else: said = 'Not on the site' if l.score is None else 'On the site again' if i else 'First recorded'
+        rows.append(f'<tr><td>{l.day}</td><td class="sc">{sf(l.score)}</td><td>{sf(l.change)}</td><td class="u">{said}</td></tr>')
+    through = c.history_days[-1][0]
+    return (H.section('Score History', f'The Score at the end of each day it moved, by the rule the Score uses now. Recorded through {through}, in UTC days.',
+                      GUIDE.link('history'), anchor='history')
+            + HISTORY.chart(lines, through) + '<table class="plain hist"><thead><tr><th>When</th><th>Score</th><th>Change</th><th>What moved it</th></tr></thead><tbody>'
+            + ''.join(reversed(rows)) + '</tbody></table></section>')
 
 # what a row is, by the table it sits in, for the link that responds to it
 RESPOND_NOUN = {'argument': 'argument', 'evidence': 'finding', 'prediction': 'prediction', 'media': 'work'}
@@ -2772,6 +2823,7 @@ def score_panel(H, c, pid):
         o.append('<p><span class="lab">Costs and benefits</span> Whether acting on it is worth what it costs is weighed apart from '
                  f'the Score, across everyone with a stake: {net} (<a href="{where}">Cost-Benefit Analysis</a>).</p>')
     more = '<a href="#numbers">What the numbers are made of</a> · ' if k in ('belief', 'claim') else '<a href="#engine">Scoring Engine</a> · '
+    if score_history(c, pid): more = '<a href="#history">Score History</a> · ' + more
     o.append(f'<p class="more">{more}<a href="{up}method.html#score">The Score, and the rule behind it</a></p></div>')
     return ''.join(o)
 
@@ -4024,6 +4076,54 @@ def render_contested(c, title):
     return list_files(c, pages, 'Most argued over', 'Most argued over',
                       deck('The beliefs with the most reasons for and against, counted at every level beneath them.'), section, about)
 
+# The Scores that moved are the Score History (history.py) read across beliefs instead of down one. Both Scores on a line
+# come from that record and neither from the build: the record counts every day by one rule, so a change in how Scores are
+# counted moves nothing here, while a Score of today set beside a recorded one would move with the rule until the nightly
+# job had worked the past out again. Each column is headed by its day, because the page a line opens can have moved since.
+MOVED_TITLE = 'Scores that moved most'
+MOVED_DAYS = 30
+
+def moved_most(c):
+    """[(belief, the day it is measured from, its Score then, its Score on the last day recorded, the change)], for every
+    belief whose Score reads differently on the two days, the furthest first whichever way it went. A tie goes to the
+    belief more of the site rests on. Made once."""
+    if getattr(c, '_moved', None) is None:
+        c._moved = []
+        if c.history_days:
+            start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+            for b in c.beliefs:
+                m = HISTORY.between(c.history.get(c.key[b]) or [], start, end)
+                change = round(m[2] - m[1], 2) if m else 0
+                if change: c._moved.append((b, *m, change))
+            c._moved.sort(key=lambda x: (-abs(x[4]), -c.rank.of(x[0]), x[0]))
+    return c._moved
+
+def moved_change(c, b, change):
+    """A belief's change, which opens what moved it: the Score History on the belief's own page. A belief that was off the site
+    and is back can read differently with no day to show for it, and then its page has no such part to open."""
+    return f'<a href="p/{c.href(b)}#history">{sf(change)}</a>' if score_history(c, b) else sf(change)
+
+def render_moved(c, title):
+    """Every belief whose Score has moved over MOVED_DAYS days, the furthest first, a hundred to a file."""
+    pages = one_list('moved', 'Beliefs', 'the Score that moved furthest first', moved_most(c))
+    about = about_list('moved', [
+        ('Change', 'The Score on the later day less the Score on the earlier one. It opens the belief&rsquo;s Score History, which names what moved it.'),
+        ('The two days', 'Each Score is the one the belief had as that day ended, in UTC, by the rule the Score uses now. The belief&rsquo;s page can have moved since.'),
+        ('First recorded', 'A belief that was not on the site on the earlier day is measured from the first Score recorded for it.'),
+        ('Not listed', 'A belief whose Score reads the same on both days.')], [(f'{GUIDE.PAGE}#history', 'Score History')])
+    def section(pg, i):
+        if not pg['rows']: return '<section><p class="empty">No Score has moved yet.</p></section>'
+        start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+        o = [H_section_plain('Ranked by how far the Score moved'), pager(pages, i),
+             f'<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Score, {start}</th><th>Score, {end}</th><th>Change</th></tr></thead><tbody>']
+        for n, (b, day, then, now, change) in enumerate(pg['rows'], pg['first']):
+            new = f'<div class="src">First recorded {day}, at {sf(then)}</div>' if day != start else ''
+            o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{new}</td>'
+                     f'<td>{"" if new else sf(then)}</td><td>{sf(now)}</td><td class="sc">{moved_change(c, b, change)}</td></tr>')
+        return ''.join(o) + '</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>'
+    return list_files(c, pages, MOVED_TITLE, MOVED_TITLE,
+                      deck(f'Beliefs by how far their Score rose or fell over {MOVED_DAYS} days, the furthest first.'), section, about)
+
 RELIED_SHOWN = 100
 
 def render_relied(c, title):
@@ -4219,6 +4319,11 @@ EXPLAIN = [
      'Every reason under the belief is counted, then every reason under each of those, and so on down, each once. A reason that appears in two places beneath the same belief is counted once.',
      'To show where the debate has actually been worked through in depth, and where it has barely started. It measures how much has been argued, not how well, which is what the Highest scoring beliefs list is for. Hours spent arguing are not recorded anywhere, so they are not counted; the count of reasons is the part that can be checked.',
      None),
+    ('moved', 'Scores that moved most',
+     'Beliefs by how far their Score rose or fell over 30 days, the furthest first whichever way it went.',
+     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Every day is counted by the rule the Score uses now, so a change in how Scores are counted moves nothing here. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
+     'Because a Score on the move is an argument somebody is working on, or a prediction that has just been tested. The Score says how a belief stands; this says which way it is going, and the Score History on the belief\'s own page names what did it.',
+     None),
     ('hardest', 'Hardest to resolve',
      'Beliefs ordered by the kind of disagreement they are, from the kind no measurement can settle to the kind one measurement could.',
      'Each belief is classified from its own tables. A factual dispute: both sides have real weight in the evidence, so the fight is over what is true. A linkage dispute: most of the reasons are argued to be beside the point, so the fight is over whether the facts bear on the belief at all. A values conflict: supporters and opponents rank the same values in a different order (the gap in their rankings is the largest signal). A mixed dispute: no one of those three leads the others by at least 0.1. The two value-rank columns are typed by the author; they are the only typed input to this classification. The order on the list (values, mixed, linkage, factual) is a judgment about which is hardest to settle, not a computed number.',
@@ -4405,7 +4510,7 @@ def deck(text, jump='About this list'):
     return f'<p class="deck">{esc(text)}{j}</p>'
 
 # where each explained list is, so its explanation can lead back to it; a ranking shown only on the home page has no entry
-LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html',
+LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html',
              'hardest': 'hardest.html', 'relied': 'relied.html', 'next': 'next.html', 'predictions': 'predictions.html',
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
@@ -4578,7 +4683,7 @@ def site_map(c):
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
-        ('More lists', [('contested.html', 'Most argued over'), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
+        ('More lists', [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
@@ -5029,6 +5134,12 @@ def render_index(c, title):
                            note=lambda p: f'truth score {f2(c.truth(p))}'), see_all('best.html', None, 'beliefs, ranked'), 'best'),
         # the card says highest, so a belief that is behind is off it even where too few others clear the engagement bar
         bar=lambda c, p: not behind(c, p))
+    went = {b: (then, now, change) for b, _, then, now, change in moved_most(c)}
+    if went:
+        start, end = HISTORY.window(c.history_days, MOVED_DAYS)
+        add(list(went), lambda rows: card(MOVED_TITLE, f'How far each belief&rsquo;s Score rose or fell between {start} and {end}, the furthest first.',
+                          mini(c, rows, 'Change', lambda p: moved_change(c, p, went[p][2]), 'moved', what='Belief',
+                               note=lambda p: f'Score from {sf(went[p][0])} to {sf(went[p][1])}'), see_all('moved.html', None, 'Scores that moved'), 'moved'))
     con, n = contested(c)
     volume = ''
     if con and ranked.index(con[0]) > 0:
@@ -5994,6 +6105,7 @@ def render_mine(c, title):
 WARS_TITLE = 'Wars of ideas'
 API_TITLE = 'API'
 WAR_SHOWN = 3     # the wars a belief or claim page names among its numbers before it sends the reader to the list
+WAR_ADDED = 50    # the entries a war's page lists on each side; the war's own file holds every one
 
 def war_url(key, text=None):
     """A prefilled issue that starts a war of ideas over a page; intake writes down the Score the page has that day."""
@@ -6046,9 +6158,81 @@ def wars_line(c, pid):
 WAR_RULE = (f'Player strength = {WARS.BASE:,} + {WARS.PER_POINT} &times; Change for the side for it, and {WARS.BASE:,} &minus; {WARS.PER_POINT} '
             f'&times; Change for the side against it, never below {WARS.FLOOR}.')
 
+# the parts of a page a Score reads: (section, side) of an entry -> (where its line is in Corpus.stats, what it is called, which
+# way it pushes the page it is listed on). An interest is listed on an importance page, and raises the importance of a reason.
+READ_BY_A_SCORE = {('argument', 'agree'): ('agree', 'reason', 1), ('argument', 'disagree'): ('disagree', 'reason', -1),
+                   ('evidence', 'agree'): ('for', 'finding', 1), ('evidence', 'disagree'): ('against', 'finding', -1),
+                   ('prediction', 'agree'): ('pt', 'prediction', 1), ('prediction', 'disagree'): ('pf', 'prediction', -1),
+                   ('interest_listing', ''): ('interests', 'interest', 1)}
+# the pages an entry names that its weight is worked out from: the claim itself, and the pages that argue what it is multiplied by
+WEIGHED_BY = ('claim', 'link', 'imp', 'uniq', 'bearing')
+
+def read_by_a_score(c):
+    """{page: [(an entry's place in the tables, the entry, its line in Corpus.stats and its place there, what it is called, which way
+    it pushes the page)]}, for every entry a Score reads. A premise the page cannot stand without is on no line of a Score, but it can
+    hold the page's truth down, so it is here with None for its line. Made once."""
+    if getattr(c, '_read', None) is None:
+        c._read, n = {}, collections.Counter()
+        for i, e in enumerate(c.rows[1]):
+            part = READ_BY_A_SCORE.get((e.get('section'), e.get('side') or ''))
+            if part:
+                line, kind, way = part
+                c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
+            elif e.get('section') == 'component' and IT.parse_extra(e.get('extra')).get('lb', '').upper() == 'Y':
+                c._read.setdefault(e['page'], []).append((i, e, None, 'premise', 1))
+    return c._read
+
+def rests_on(c, key):
+    """{page: (the fewest steps to it from `key`, the ways it pushes that page's Score, 1 for and -1 against)}: every page the Score of
+    `key` is worked out from, `key` itself first. A page read by entries on both sides, such as an interest they all serve, pushes both."""
+    out, level, steps = {key: (0, {1})}, [(key, 1)], 0
+    while level:
+        steps, beneath = steps + 1, []
+        for page, way in level:
+            for _, e, line, _, part_way in read_by_a_score(c).get(page, ()):
+                if line is None and page == key: continue      # a premise holds down a page's own truth, which its own Score does not read
+                for k in (e.get(col) for col in WEIGHED_BY):
+                    if k not in c.tabs: continue
+                    ways = out.setdefault(k, (steps, set()))[1]
+                    if part_way * way not in ways: ways.add(part_way * way); beneath.append((k, part_way * way))
+        level = beneath
+    return out
+
+def added_since(c, w):
+    """Every entry filed on a war's page, or on a page its Score rests on, while the war ran: what the entry is, the page it is listed
+    on, its Total score as that page shows it, and the side of the war it was filed for. A reason against a reason to agree is
+    against the belief, and an entry on a page that both sides rest on is on both. What was filed on the war's own page, which is
+    what its Score adds up, comes first, then what was filed a step beneath it and so on, the heaviest first at each step.
+
+    The side an entry was filed for is not always the way it moved the Score: a recorded result turns most of what either side
+    files to the side it came out on, and an objection to a reason that already counts below 0 helps the side that reason is on.
+
+    An entry is the war's when it is past the count the tables held as the war began, because entries are only ever appended. A
+    war that is over stops at the count they held when its last day ended (history.entries_at); until the record has reached
+    that day, at the entries dated after it."""
+    if w.get('entries') is None: return []
+    over = w['state'] == WARS.ENDED
+    end = HISTORY.entries_at(c.history_days, w['ends']) if over else None
+    out = []
+    for key, (steps, ways) in rests_on(c, w['page']).items():
+        pid = c.tabs[key]
+        for i, e, line, kind, part_way in read_by_a_score(c).get(key, ()):
+            if line is None or i < w['entries'] or (end is not None and i >= end): continue
+            d = dict(id=c.tabs.get(e.get('claim')), text=e.get('text'), source=e.get('source'), **IT.parse_extra(e.get('extra')))
+            if over and end is None and (d.get('added') or '') > w['ends']: continue
+            rows = c.stats(pid)['rows'].get(line[0]); r = rows[line[1]] if rows else None
+            counting = r is not None and 'weight' in r
+            # a page that counts every reason shows a weight, which its side signs; any other shows it signed already
+            total = counted_weight(r) if counting else r['score'] if r is not None else None
+            out.append(dict(d=d, on=pid, steps=steps, kind=kind, own='for' if part_way > 0 else 'against',
+                            side='both' if len(ways) > 1 else 'for' if part_way in ways else 'against',
+                            total=total, shown=f2(total) if counting else sf(total),
+                            pull=0.0 if total is None else total if counting else total * part_way))
+    return sorted(out, key=lambda x: (x['steps'], x['total'] is None, -x['pull'], c.rowtext(x['d'])))
+
 def render_war(c, w, title):
-    """One war of ideas: what it is over, the Score it started at, the Score it is compared with, and each side's
-    Player strength. Every war's page is this template and differs only in its numbers."""
+    """One war of ideas: what it is over, the Score it started at, the Score it is compared with, each side's Player
+    strength, and what has been added since it began. Every war's page is this template and differs only in its numbers."""
     pid = c.tabs[w['page']]; name = c.standalone(pid); ended = w['state'] == WARS.ENDED
     o = [root_head(f'War of ideas {w["war"]}: {name}', [('Home', '../index.html'), (WARS_TITLE, '../wars.html'), (f'War {w["war"]}', '')],
                    up='../', main_class='index')]
@@ -6060,9 +6244,30 @@ def render_war(c, w, title):
             ('Player strength', strength_words(w))]
     o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
              f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
-    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {"belief" if c.kind(pid) == "belief" else "claim"}'),
-          (f'../{API.DIR}wars/{w["war"]}.json', 'This war as data'), ('../api.html', API_TITLE)]
+    noun = 'belief' if c.kind(pid) == 'belief' else 'claim'
+    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {noun}')]
+    if score_history(c, pid): go.append((f'../p/{c.href(pid)}#history', 'Score History'))
+    data = f'../{API.DIR}wars/{w["war"]}.json'
+    go += [(data, 'This war as data'), ('../api.html', API_TITLE)]
     o.append('<p class="views">' + ' · '.join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in go) + '</p>')
+    added = added_since(c, w)
+    if added:
+        H = Html(c, '../p/', '../')
+        sides = {s: [x for x in added if x['side'] in (s, 'both')] for s in ('for', 'against')}
+        def filed(rows):
+            if not rows: return ''
+            h = ['<table class="scored"' + (f' data-of="{len(rows)}"' if len(rows) > WAR_ADDED else '')
+                 + '><thead><tr><th class="rk">#</th><th>Added</th><th>Total score</th></tr></thead><tbody>']
+            for i, x in enumerate(rows[:WAR_ADDED], 1):
+                # an entry beneath the belief says which page it was filed on, and as what
+                on = '' if x['on'] == pid else f'<div class="src">{x["kind"].capitalize()} {x["own"]}: {H.a(x["on"], strip_period(c.standalone(x["on"])))}</div>'
+                h.append(f'<tr><td class="rk">{i}</td><td class="t">{H.rowtext(x["d"])}{on}</td><td class="sc">{x["shown"]}</td></tr>')
+            return ''.join(h) + '</tbody></table>'
+        cut = (f'<p class="more"><a href="{esc(data)}">All of them in this war as data &rarr;</a></p>'
+               if any(len(x) > WAR_ADDED for x in sides.values()) else '')
+        o.append(H.section('Added Since the War Began', f'Filed on the {noun}, or on a page beneath it, while the war ran. Total score is what each counts for on the page '
+                           'it was filed on.', GUIDE.link('war-page'), anchor='added', raw=True)
+                 + two_sided(H, c, f'For the {noun}', f'Against the {noun}', filed(sides['for']), filed(sides['against'])) + cut + '</section>')
     o.append(stamp(c, up='../') + FOOT)
     return ''.join(o)
 
@@ -6113,10 +6318,15 @@ def api_files(c):
     """Every file under api/v1/ (site_api.py), as {path under the site: data}: every belief with its Score, in the
     order the list of beliefs shows them, and every war of ideas."""
     beliefs = [dict(key=c.key[b], statement=c.standalone(b), score=MARKET.shown(score_value(c, b)), truth=round(c.truth(b), 4),
-                    topic=(c.topics.get(c.topic_of(b)) or {}).get('name') or None, complete=bool(c.complete(b)))
+                    topic=(c.topics.get(c.topic_of(b)) or {}).get('name') or None, complete=bool(c.complete(b)),
+                    history=[(l.day, l.score) for l in c.history.get(c.key[b], [])])
                for b in best_beliefs(c)]
     wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC) for w in wars_of(c)]
-    return API.files(PUBLIC, NEW_ISSUE, c.prov.get('rev') or None, c.prov.get('date') or None, beliefs, wars)
+    added = {w['war']: [dict(key=c.key.get(x['d'].get('id')), statement=c.rowtext(x['d']), kind=x['kind'], side=x['side'], listed_on=c.key[x['on']],
+                             total_score=None if x['total'] is None else MARKET.shown(x['total']),
+                             added_by=x['d'].get('added_by') or None, added=x['d'].get('added') or None) for x in added_since(c, w)]
+             for w in wars_of(c)}
+    return API.files(PUBLIC, NEW_ISSUE, c.prov.get('rev') or None, c.prov.get('date') or None, beliefs, wars, [d[0] for d in c.history_days], added)
 
 def render_api(c, title):
     """The reference page for the files a game or program reads (site_api.py): every address, every field, the rule for
@@ -6132,7 +6342,7 @@ def render_api(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{API_TITLE}</h1>')
     o.append(deck('Every belief\'s Score and every war of ideas, as files a game or any other program reads.', 'About these files'))
     parts = [('addresses', 'Addresses'), ('strength', 'Player strength'), ('start', 'Starting a war'), ('war', 'A war of ideas'),
-             ('beliefs', 'Every belief'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game'),
+             ('beliefs', 'Every belief'), ('history', 'Score History'), ('index', 'Where everything is'), ('reading', 'Reading a war from a game'),
              ('character', 'A character with several abilities')]
     o.append('<p class="facts">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t in parts) + '</p>')
     o.append('<section id="addresses"><h2><span>Addresses</span></h2>'
@@ -6150,11 +6360,17 @@ def render_api(c, title):
              f'line, the war gets a number, and its file is at <code>{esc(at)}wars/{{war}}.json</code> from the next build of the site, usually '
              'within the hour. A war may be given a last day. A program that keeps its own starting line needs no war: it reads a '
              'belief&rsquo;s Score, keeps it, and applies the rule above.</p></section>')
-    o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS)
+    o.append('<section id="war"><h2><span>A war of ideas</span></h2>' + table(API.WAR_FIELDS + API.ITS_OWN_FILE)
              + f'<p class="blurb"><code>{esc(at)}wars.json</code> holds every war in this shape under <code>wars</code>, running wars first. '
                'It and a war&rsquo;s own file also carry <code>strength_rule</code>, the rule as <code>index.json</code> gives it.</p></section>')
     o.append('<section id="beliefs"><h2><span>Every belief</span></h2>' + table(API.BELIEF_FIELDS)
              + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}beliefs.json</code>.</p></section>')
+    o.append('<section id="history"><h2><span>Score History</span></h2>' + table(API.HISTORY_FIELDS)
+             + f'<p class="blurb">One of these for each belief, under <code>beliefs</code> in <code>{esc(at)}history.json</code>. The file also carries '
+             + ' and '.join(f'<code>{a}</code>' for a, _ in API.WITH_THE_HISTORY) + ', the first and the last day recorded. Every day is counted by the rule the Score '
+               'uses now (<a href="' + GUIDE.PAGE + '#history">how the record is made</a>), so a game that keeps the day a character was made, and reads that '
+               'day&rsquo;s Score here, always compares two Scores counted by one rule. When the rule changes both are worked out again, and how far apart they '
+               'are can change with it. A claim&rsquo;s record is under <code>score_history</code> in its page&rsquo;s own file.</p></section>')
     o.append('<section id="index"><h2><span>Where everything is</span></h2>' + table(API.INDEX_FIELDS) + '</section>')
     js = (f"const war = await (await fetch('{at}wars/WAR.json')).json();\n"
           "const mine = war.player_strength ? war.player_strength.for : null;   // or .against\n"
@@ -6391,7 +6607,7 @@ def render_bets(c, title):
         ('Kalshi and Polymarket', 'A dated prediction&rsquo;s own page words it as a market question, with the close date and settlement source both '
                                   'exchanges ask for, ready to suggest. A market that already asks it is linked under the prediction. '
                                   '<a href="method.html#exchanges">The rules</a>.')],
-        [('predictions.html', 'Record what happened')])
+        [('predictions.html', 'Record what happened'), ('moved.html', MOVED_TITLE)])
     heads = {key: (head, blurb) for key, _, head, blurb in parts}
     heads.update({key: (head, blurb) for key, head, blurb in on_scores})
     out = {}
@@ -7793,6 +8009,12 @@ main.index h1{font-size:clamp(24px,3vw,36px)}.lede{font-size:15px;color:var(--in
 .facts{font-size:13.5px;color:var(--ink2);margin:0 0 10px}.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
 .notes{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 0}.note{flex:1 1 250px;min-width:0}.notes.c3 .note{flex-basis:300px}
 .note h3{background:none;padding:0;margin:0 0 2px;font:600 13px/1.4 var(--sans);color:var(--ink)}.note p{margin:0;font-size:13px;color:var(--ink2)}.notes+.defs{margin-top:12px}
+.hc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;margin:18px 0 14px;font:500 12px/1.2 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.hy{position:relative;width:3.4em}.hy span{position:absolute;right:0;transform:translateY(-50%)}.hy:nth-of-type(3) span{right:auto;left:0;font-weight:700;color:var(--ink)}
+.hp{position:relative;height:120px;touch-action:pan-y}.hp svg{display:block;width:100%;height:100%;overflow:visible}.hp path{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hp path.z{stroke:var(--line);stroke-width:1}
+.hp i{position:absolute;left:100%;box-sizing:content-box;width:8px;height:8px;margin:-6px 0 0 -6px;border:2px solid var(--ground);border-radius:50%;background:var(--navy)}.hc>p{grid-column:2;display:flex;justify-content:space-between;margin:0;color:var(--mute)}
+.hp u{position:absolute;top:0;bottom:0;width:1px;background:var(--mute);pointer-events:none}.hp u b{position:absolute;bottom:100%;left:0;padding:2px 6px;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:500;white-space:nowrap}.hp u.end b{left:auto;right:0}
+.mv{display:flex;gap:10px}.mv+.mv{margin-top:6px}.mv>b{flex:0 0 3.4em;text-align:right;font:600 13px/1.5 var(--sans);font-variant-numeric:tabular-nums}.hist td{white-space:nowrap}.hist td.u{white-space:normal;width:100%}
 .goes{margin:12px 0 0;font-size:13px}.goes a{font-weight:600}h2 .n{font-weight:400;font-size:12px;white-space:nowrap}
 .toc{columns:240px;column-gap:28px;margin:0 0 4px;padding-left:18px;font-size:13.5px}.toc li{padding:2px 0;break-inside:avoid}
 .help{font-size:13px;margin:14px 0 0}
@@ -8049,6 +8271,7 @@ def page_json(c, pid):
         ck, how, words = claim_kind(c, pid)
         out['claim_kind'] = {'kind': ck, 'read': how, 'from': words}
         out['entries'] = entries_json(c, pid)
+        out['score_history'] = HISTORY.as_json(c.history.get(c.key[pid], []))
         out['sayings'] = sayings_json(c, pid)
     d = debate_of(c, pid)
     if d is not None:
@@ -9527,6 +9750,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
     c.marks = MARKET.read_marks(content)
+    # how each belief and claim page's Score has moved: shown on the page and in the files a game reads, and read by no score (history.py)
+    c.history, c.history_days = HISTORY.read(content), HISTORY.read_days(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
     c.markets = EXCH.read(content)
     # the same claim on another argument site, or where a page's words were brought in from: a link beside the page's
@@ -9558,7 +9783,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
@@ -9614,6 +9839,10 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
+    # the record of past Scores, or a table with nothing in it yet, because the guide links it
+    HISTORY.write(os.path.join(outdir, 'data'), [], [])
+    for f in (HISTORY.FILE, HISTORY.DAYS):
+        if os.path.exists(os.path.join(content, f)): shutil.copy(os.path.join(content, f), os.path.join(outdir, 'data', f))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
     with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
@@ -9630,7 +9859,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
-        for w in wars_of(c): _write(os.path.join(outdir, 'w', w['war'] + '.html'), blurbs_below(ths(render_war(c, w, title))))
+        for w in wars_of(c): _write(os.path.join(outdir, 'w', w['war'] + '.html'), collapse_tables(blurbs_below(ths(render_war(c, w, title)))))
         shutil.copy(WARS.path(content), os.path.join(outdir, 'data', WARS.FILE))
     for fname, page in render_wars(c, title).items(): _write(os.path.join(outdir, fname), blurbs_below(ths(page)))
     _write(os.path.join(outdir, 'api.html'), blurbs_below(ths(render_api(c, title))))

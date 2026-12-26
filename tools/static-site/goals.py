@@ -83,9 +83,9 @@ GOALS = [
          goal='A video game where your character&rsquo;s strength, speed, recovery rate, and other abilities depend on the '
               'performance scores of different beliefs in an argument analysis system.',
          standing=PART,
-         built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
-               'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score and every war is a file a game reads, '
-               'as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+         built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
+               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
+               'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
@@ -93,6 +93,7 @@ GOALS = [
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),
+                ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
                 ('api/v1/wars.json', 'Every war of ideas with each side&rsquo;s Player strength.')],
          code=['tools/static-site/wars.py', 'tools/static-site/site_api.py', 'src/lib/battlefield.ts'],
          argued=[],
@@ -101,15 +102,15 @@ GOALS = [
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+               'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
-         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'),
-                ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
+         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
+                ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
-         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py'],
+         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
          argued=[],
          uses=['rank', 'truth']),
     dict(key='rank', name='Scoring an argument by the arguments beneath it',
@@ -204,8 +205,7 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
     ('Show what a linked market', 'markets'),
-    ('Keep a daily record of', 'game markets'),
-    ('Show on each war of', 'game'),
+    ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),

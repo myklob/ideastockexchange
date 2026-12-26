@@ -1624,6 +1624,44 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         try: self.assertEqual(RS.home_rows(c, ok, 1), ok[:1])
         finally: RS.behind = real
 
+    def test_scores_that_moved_most_are_read_from_the_record_and_the_card_takes_the_first_of_them(self):
+        """Every belief whose Score reads differently at the end of the last day recorded than 30 days before it, the
+        furthest first. Worked out here from the file a game reads (api/v1/history.json) and from nothing the list used."""
+        import datetime
+        from test_paging import follow
+        with open(os.path.join(self.parent.dir, 'api', 'v1', 'history.json'), encoding='utf-8') as fh: g = json.load(fh)
+        end = g['last_day']; start = str(datetime.date.fromisoformat(end) - datetime.timedelta(days=30))
+        want = {}
+        for b in g['beliefs']:
+            held = [s for s in b['scores'] if s['day'] <= start][-1:]
+            first = held or b['scores'][:1]
+            if first and round(b['scores'][-1]['score'] - first[0]['score'], 2):
+                want[b['key']] = (first[0]['score'] if held else None, b['scores'][-1]['score'], round(b['scores'][-1]['score'] - first[0]['score'], 2), first[0])
+        files = follow(self.parent.dir, 'moved.html')
+        for name, h in files:
+            self.assertEqual(re.findall(r'<th\b[^>]*>([^<]*)</th>', h), ['#', 'Belief', f'Score, {start}', f'Score, {end}', 'Change'], name)
+        rows = re.findall(r'<tr><td class="rk">(\d+)</td><td class="t"><a href="p/([^"]+)\.html">(.*?)</td><td>([^<]*)</td><td>([^<]*)</td>'
+                          r'<td class="sc"><a href="p/([^"]+)\.html#history">([^<]*)</a></td></tr>', ''.join(h for _, h in files))
+        self.assertEqual([int(r[0]) for r in rows], list(range(1, len(rows) + 1)))
+        self.assertEqual({k for _, k, *_ in rows}, set(want), 'the list and the record disagree about which Scores moved')
+        self.assertGreater(len(rows), 20, 'too few Scores moved for this to have checked anything')
+        signed = lambda v: '' if v is None else f'{v + 0.0:+.2f}'
+        for _, key, said, then, now, opens, change in rows:
+            was, is_, moved, first = want[key]
+            self.assertEqual((then, now, change, opens), (signed(was), signed(is_), signed(moved), key))
+            new = f'First recorded {first["day"]}, at {signed(first["score"])}'
+            self.assertEqual(new in said, was is None, key)
+        far = [abs(want[k][2]) for _, k, *_ in rows]
+        self.assertEqual(far, sorted(far, reverse=True), 'a Score that moved further stands lower')
+        card = self.card('Scores that moved most')
+        on_card = re.findall(r'<td class="t"><a href="p/([^"]+)\.html">.*?<div class="src">([^<]*)</div></td><td class="sc"><a href="p/[^"]+#history">([^<]*)</a>', card)
+        tabs = self.c.tabs
+        self.assertEqual([k for k, *_ in on_card], [k for _, k, *_ in rows if self.c.engaged.home(tabs[k])][:3])
+        self.assertTrue(on_card, 'no belief whose Score moved clears the bar for the home page, so the card is untested')
+        for k, said, change in on_card:
+            was, is_, moved, first = want[k]
+            self.assertEqual((said, change), (f'Score from {signed(first["score"])} to {signed(is_)}', signed(moved)))
+
     def test_the_best_beliefs_card_says_what_each_number_is(self):
         card = self.card('Highest scoring beliefs')
         self.assertIn('The Score is everything filed for the belief less everything filed against it', readable(card))
