@@ -136,7 +136,9 @@ discount and is meant to be.
                          atomic.js has one editor rewrite a batch and a second reader try to break each rewrite, and
                          apply.py files the decisions. The reason keeps its page and key and takes the core claim as its
                          words; a "because" half becomes a reason on its own page, a "so" half the sentence on its linkage
-                         page, a second claim a new reason beside it, a poll or figure a finding on its own page. Nothing
+                         page, a second claim a new reason beside it, a poll or figure a finding on its own page. A core
+                         that comes out saying word for word what a finding on its own page says takes that finding's
+                         source and the two become one page, the old address forwarding (content/moved.csv). Nothing
                          argued is deleted; judged.json records every reason judged, in the words it was judged in
     groups/              a page for each group of people with a stake (g/<key>.html, groups.html, conflicts.html):
                          research.js has one researcher per group find sourced needs, stories, arguments, conclusions,

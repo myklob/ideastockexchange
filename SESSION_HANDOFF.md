@@ -632,13 +632,9 @@ Written 2026-12-14 at the end of the "do everything you can to improve the site"
 
 A usage limit stopped every background run twice. What survived is in the repository, so none of it has to be redone.
 
-- **Splitting compound reasons (Rule 3).** `atomic/batches.py` finds 1,650 reasons on 345 pages not yet judged, 46
-  batches. Eleven batches had their first reading (387 reasons: 313 rewrites, 74 kept) and **none had a second
-  reader**, so nothing was filed. The batches and the first reader's decisions are in
-  `tools/static-site/atomic/first_pass/` (`decisions.json` is `{batch: [decisions]}`). To finish them, run a second
-  reader over each batch against its decisions (the Verify stage of `atomic/atomic.js`), then
-  `python3 atomic/apply.py atomic/first_pass --decisions <the second reader's file>`. A reason whose words changed
-  since the batch was cut is held by `apply.py`, so stale batches are safe to file. Delete the folder once filed.
+- **Splitting compound reasons (Rule 3) is finished** (December 26, 2026). Every listed reason has been read, all but 292 by
+  two readers (`second_reader` in `atomic/judged.json`); `atomic/batches.py` hands out only what is added from now on. The section on `atomic/` in
+  `CLAUDE.md` says what was learned.
 - **Finishing drafts.** The method that worked: one writer per belief produces a Reason Outline of only the missing
   parts; a second reader opens every address and confirms each figure; the outline is filed the way intake files one
   (`outline_file.file`), then Hook, Question and Ask are stored where the page had none. An outline must put its

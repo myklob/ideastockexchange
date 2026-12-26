@@ -50,6 +50,13 @@ import personal as PERSONAL
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
+def moved_page(c, pid):
+    """What stands at the address of a page folded into the page that says the same words: a way on, and nothing else."""
+    to = c.href(pid)
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><title>Moved: {esc(c.standalone(pid))}</title></head>'
+            f'<body><p>This page is now <a href="{to}">{esc(c.standalone(pid))}</a></p></body></html>')
+
 def _write(path, text):
     with open(path, 'w', encoding='utf-8') as fh: fh.write(text)
 
@@ -660,10 +667,13 @@ class Html:
         self.up = ('../' if prefix == '' else '') if up is None else up   # how this page reaches the site root
     def a(self, pid, text=None, cls=''): return f'<a href="{self.p}{self.c.href(pid)}"{" class=%s" % chr(34) + cls + chr(34) if cls else ""}>{esc(text if text is not None else self.c.text(pid))}</a>'
     def num(self, v, pid, fmt=f2, const_label=None):
-        """A number that is a link to the page it came from, or a grey constant when no page argues it yet."""
+        """A number that is a link to the page it came from, or a grey constant when no page argues it yet. A linkage
+        page's one sentence, how the listed claim bears on this page, is the hover text of the number that opens it: a
+        reason split into single claims keeps its "so" half there, and a reader should not have to leave to see it."""
         if is_page(pid):
-            return (f'<a class="n" href="{self.p}{self.c.href(pid)}{TRUTH_AT.get(self.c.kind(pid), "")}" '
-                    f'aria-label="{fmt(v)}, argued on its own page">{fmt(v)}</a>')
+            why = self.c.specs[pid].get('bridge') if self.c.kind(pid) == 'linkage' else ''
+            return (f'<a class="n" href="{self.p}{self.c.href(pid)}{TRUTH_AT.get(self.c.kind(pid), "")}"'
+                    + (f' title="{esc(why)}"' if why else '') + f' aria-label="{fmt(v)}, argued on its own page">{fmt(v)}</a>')
         lab = const_label or NO_FACTOR_PAGE
         said = tip_attr(lab)
         return f'<span class="n c"{said}' + ('' if ' data-t=' in said else f' aria-label="{fmt(v)}. {esc(lab)}"') + f'>{fmt(v)}</span>'
@@ -6849,9 +6859,6 @@ def render_interests(c, title):
     profile = {(g.get('heading') or g.get('name')): k for k, g in sorted(c.groups.items()) if g.get('name')}
     group = dict(named + generic)
     lead = named[:12]
-    def counts(g):
-        n, m = len(group[g]), len({b for p in group[g] for b in stake_beliefs(c, p)})
-        return f'<span class="n">{n} interest{"s" if n != 1 else ""} · {m} belief{"s" if m != 1 else ""}</span>'
     def table(o, ps):
         valued = any((c.specs[p].get('value') or '').strip() for p in ps)
         o.append('<table class="scored"><thead><tr><th>Interest</th>' + ('<th>Value it serves</th>' if valued else '')
@@ -6884,7 +6891,7 @@ def render_interests(c, title):
                      else f' · <a href="{home}#groups">every group, A to Z</a>') if len(named) > len(lead) else '')
             o.append('<p class="facts">The groups with a stake in the most beliefs: '
                      + ' · '.join(f'<a href="{stake_href(c, g, here)}">{esc(g)}</a>' for g, _ in lead) + more + '</p>')
-        # the pagers sit inside the list's block, so only the title's line and the counts are above what the page shows
+        # the pagers sit inside the list's block, so only the lines under the title are above what the page shows
         o.append('<div>' + pager(pages, i))
         runs = []
         for g, p in pg['rows']:
@@ -6902,11 +6909,11 @@ def render_interests(c, title):
                 o.append(f'<h3 id="{group_anchor(g)}">{esc(g)}</h3>' if opens else f'<h3>{esc(g)}, continued</h3>'); table(o, ps)
                 continue
             if not opens:
-                o.append(f'<section><h2><span>{esc(g)}, continued</span>{counts(g)}</h2>'); table(o, ps); o.append('</section>')
+                o.append(f'<section><h2><span>{esc(g)}, continued</span></h2>'); table(o, ps); o.append('</section>')
                 continue
             prof = profile.get(g)
             link = f'<a class="wiki" href="g/{group_href(prof)}">Group page &rarr;</a>' if prof else ''
-            o.append(f'<section><h2 id="{group_anchor(g)}"><span>{esc(g)}</span>{link}{counts(g)}</h2>')
+            o.append(f'<section><h2 id="{group_anchor(g)}"><span>{esc(g)}</span>{link}</h2>')
             named_as = sorted({group_of(c, p) for p in group[g]}, key=str.lower)
             if len(named_as) > 1 or (named_as and named_as[0] != g):
                 o.append('<p class="blurb">Named in these interests as: ' + '; '.join(esc(n) for n in named_as) + '.</p>')
@@ -6915,7 +6922,7 @@ def render_interests(c, title):
         if not named and not generic: o.append('<p class="empty">No interest has a page yet.</p>')
         o.append(pager(pages, i, 'Pages of this list, at its foot') + '</div>')
         if here == home and len(named) > len(lead):
-            o.append(f'<section id="groups"><h2><span>Every group, A to Z</span><span class="n">{len(named):,} groups</span></h2><ul class="toc">'
+            o.append(f'<section id="groups"><h2><span>Every group, A to Z</span></h2><ul class="toc">'
                      + ''.join(f'<li><a href="{stake_href(c, g, here)}">{esc(g)}</a></li>' for g, _ in sorted(named, key=lambda x: x[0].lower()))
                      + '</ul></section>')
         o.append(about)
@@ -7577,7 +7584,7 @@ def kind_section(c, k, heading, ps, crit, pages):
     title with all its numbers (`pages`, from kind_pages, a hundred to a file)."""
     things = plural_kind(heading)
     one = things[:-3] + 'y' if things.endswith('ies') else things[:-1]
-    o = [f'<section><h2 id="{kind_anchor(k)}"><span>{esc(heading)}</span><span class="n">{len(ps)} work{"s" if len(ps) != 1 else ""}</span></h2>']
+    o = [f'<section><h2 id="{kind_anchor(k)}"><span>{esc(heading)}</span></h2>']
     cards, flat = [], []
     for key, name, col, how, q, src in WORK_MEASURES:
         title = f'<h3><a href="lists.html#works-{key}">{esc(name)}</a></h3>'
@@ -7613,7 +7620,7 @@ def kind_files(c, title, pages, about):
         o = [root_head(f'{title}: {where}', [('Home', 'index.html'), (title, f'media.html#{pg["anchor"]}'), (where, '')], main_class='index'),
              f'<p class="kind">Idea Stock Exchange</p><h1>Every {esc(pg["one"])}, by title</h1>',
              deck(f'Each {pg["one"]} cited here with its reading under every yardstick for best; the ten highest under each are on the list of works.'),
-             f'<section><h2><span>{esc(pg["name"])}, by title</span><span class="n">{pg["total"]} work{"s" if pg["total"] != 1 else ""}</span></h2>',
+             f'<section><h2><span>{esc(pg["name"])}, by title</span></h2>',
              pager(pages, i), by_title_table(c, pg['rows']), pager(pages, i, 'Pages of this list, at its foot'), '</section>',
              about, stamp(c) + FOOT]
         out[pg['file']] = ''.join(o)
@@ -9142,8 +9149,7 @@ OUTLINE_REPLY = (
     '// Filed: 3 new pages and 3 new rows.\n'
     '// Until the pull request is merged, edit the original issue rather than sending this back: its new keys are not on the site yet.\n'
     'Page: [barring-members-congress-president]\n'
-    '  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private '
-    'financial stake on both sides of decisions they control.\n'
+    '  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries their own committees oversee.\n'
     '  // already on the page: nothing added\n'
     '    - Matters less: [most-trades-small-next-members]: Most trades are small next to members\' total wealth.\n'
     '    // new page [most-trades-small-next-members] (claim)\n'
@@ -9802,6 +9808,10 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
             target = os.path.normpath(os.path.join(outdir, base, where.split('?')[0])) if where else path
             if not os.path.exists(target): broken.append((fn, href))
             elif part and target.endswith('.html') and html.unescape(part) not in ids_on(target): broken.append((fn, href))
+    # after the check, so a link the site itself still draws to an old address is a fault and not carried
+    for key, to in IT.read_moved(content).items():
+        path = os.path.join(outdir, 'p', key + '.html')
+        if to in c.tabs and not os.path.exists(path): _write(path, moved_page(c, c.tabs[to]))
     return c, broken
 
 # GitHub Pages publishes a site of at most 1 GB, and says so only in its documentation. Stopping a tenth short leaves
