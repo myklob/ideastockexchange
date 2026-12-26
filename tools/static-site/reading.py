@@ -433,6 +433,21 @@ def sections(min_voters=3):
             'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
             'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
         ], None),
+        ('history', 'Score History', [
+            'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
+            'above it. A page whose Score has not moved since it was first recorded has no such part.',
+            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, each from the '
+            'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
+            'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
+            'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
+            'other way. An entry was filed, was taken off, or came to count for more or for less, and then the figure on its line that did '
+            'most is named with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. At most '
+            'three entries are named and the rest are one sum, so the amounts always add up to the change.',
+            'When what happened to a prediction is recorded, the whole page is weighed again by the result '
+            '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name.',
+            'No score reads the record. It is published as <a href="data/history.csv">data/history.csv</a>, with every belief&rsquo;s Scores in '
+            '<a href="api.html#history">a file a game reads</a>.',
+        ], None),
         ('definitions', 'Definitions', [
             'Terms the debate turns on, defined operationally (how would you measure it?), not philosophically. A '
             'definition with a page of its own has a Score; one without stays blank.',

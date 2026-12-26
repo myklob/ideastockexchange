@@ -26,6 +26,7 @@ NAME = 'Idea Stock Exchange API'
 ADDRESSES = [
     ('index.json', 'Where everything is: every address here, the rule for Player strength with its numbers, and the form that starts a war.'),
     ('beliefs.json', 'Every belief with its Score.'),
+    ('history.json', 'Every belief with its Score on each day it changed, back to the first day of the site&rsquo;s tables.'),
     ('wars.json', 'Every war of ideas with its numbers, running wars first.'),
     ('wars/{war}.json', 'One war of ideas.'),
 ]
@@ -38,7 +39,8 @@ WITH_A_WAR = [('strength_rule', 'The rule for Player strength, as index.json giv
 INDEX_FIELDS = [
     ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
     ('explained', 'The page that explains these files.'),
-    ('beliefs', 'The address of every belief with its Score.'), ('wars', 'The address of every war of ideas.'),
+    ('beliefs', 'The address of every belief with its Score.'),
+    ('history', 'The address of every belief with its Score on each day it changed.'), ('wars', 'The address of every war of ideas.'),
     ('war', 'The address of one war, with {war} where its number goes.'),
     ('page', 'The address of everything worked out for one page, with {key} where the page&rsquo;s key goes. It serves a claim as well as a belief.'),
     ('strength_rule', 'The rule for Player strength: base, per_point, floor and the formula in words.'),
@@ -53,6 +55,14 @@ BELIEF_FIELDS = [
     ('complete', 'false for a draft, which still lacks a part a complete page has.'),
     ('page', 'Its page.'), ('data', 'Everything worked out for its page, as data.'),
     ('start_a_war', 'The form that starts a war of ideas over it, filled in.'),
+]
+# what the file of every belief's past Scores carries beside them
+WITH_THE_HISTORY = [('first_day', 'The first day recorded, as YYYY-MM-DD.'), ('last_day', 'The last day recorded. A Score that did not change after its last day here still held at the end of this one.')]
+HISTORY_FIELDS = [
+    ('key', 'The belief&rsquo;s key.'),
+    ('scores', 'Each day its Score came out different from the day before, oldest first, as day and score: the Score at the end of that day, in UTC, '
+               'to two decimals. It holds until the next day listed. score is null from a day the page was gone, and the list is empty until '
+               'the day after a belief was filed.'),
 ]
 WAR_FIELDS = [
     ('war', 'The war&rsquo;s number.'),
@@ -74,20 +84,23 @@ def start_a_war(new_issue, key='{key}'):
     return f'{new_issue}?template=war.yml&labels=war&page={key}'
 
 
-def files(site, new_issue, built_from, built_on, beliefs, wars):
+def files(site, new_issue, built_from, built_on, beliefs, wars, days=()):
     """Every file under api/v1/, as {path under the site: data}. `beliefs` is one dict a belief with key, statement,
-    score, truth, topic and complete; `wars` is every war as wars.as_json gives it, in the order the list shows them."""
+    score, truth, topic, complete and history, its [(day, Score)]; `wars` is every war as wars.as_json gives it, in the
+    order the list shows them; `days` is every day the record of past Scores was worked out for."""
     stamp = {'built_from': built_from, 'built_on': built_on}
     at = site + DIR
     out = {
         DIR + 'index.json': dict(
-            name=NAME, version=VERSION, **stamp, site=site, explained=site + 'api.html', beliefs=at + 'beliefs.json',
+            name=NAME, version=VERSION, **stamp, site=site, explained=site + 'api.html', beliefs=at + 'beliefs.json', history=at + 'history.json',
             wars=at + 'wars.json', war=at + 'wars/{war}.json', page=site + 'p/{key}.json',
             strength_rule=WARS.rule_json(), start_a_war=start_a_war(new_issue)),
         DIR + 'beliefs.json': dict(stamp, beliefs=[
             dict(key=b['key'], statement=b['statement'], score=b['score'], truth=b['truth'], topic=b['topic'], complete=b['complete'],
                  page=f'{site}p/{b["key"]}.html', data=f'{site}p/{b["key"]}.json', start_a_war=start_a_war(new_issue, b['key']))
             for b in beliefs]),
+        DIR + 'history.json': dict(stamp, first_day=days[0] if days else None, last_day=days[-1] if days else None, beliefs=[
+            dict(key=b['key'], scores=[dict(day=d, score=v) for d, v in b['history']]) for b in beliefs]),
         DIR + 'wars.json': dict(stamp, strength_rule=WARS.rule_json(), wars=list(wars)),
     }
     for w in wars:

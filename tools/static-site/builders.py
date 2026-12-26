@@ -222,7 +222,7 @@ FILES = [
                      'the Argument Interchange Format.'),
     ('p/{key}.json', 'Everything worked out for one page: its Score, its truth score and what each is made of. On a belief or a '
                      'claim it lists each reason, finding and prediction by its own address, with the figures on its line, so a '
-                     'program can walk a belief&rsquo;s tree from file to file.'),
+                     'program can walk a belief&rsquo;s tree from file to file, and each day its Score changed, with what moved it.'),
     ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
                        'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
@@ -241,6 +241,8 @@ FILES = [
     ('mine/{key}.json', 'What a reader&rsquo;s own conclusion about a belief is worked out from: every claim beneath it with the figures on its '
                        'line, its costs and benefits with the value each counts toward, and the conclusions it leads to with the linkage of each.'),
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
+    ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
+    ('data/history.csv', 'The same for every belief and claim page, with what moved the Score each day.'),
 ]
 
 BUILT, PART, NOT = 'Yes', 'In part', 'No'

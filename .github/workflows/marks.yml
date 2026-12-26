@@ -1,17 +1,23 @@
-name: Record Scores for bets and wars
+name: Record Scores
 
-# A bet on a Score (tools/static-site/market.py) settles on the Score its page had on a set day, a war of ideas with
-# an end day (tools/static-site/wars.py) stops at the Score its page had on that day, and a build cannot say
-# afterwards what either was. Once a day this writes it down, in content/marks.csv, for every pool and every war
-# whose day is over, and starts the publish so the pool shows as paid and the war as ended. On a day with nothing
-# waiting it stops after its first step, which reads three small files with the standard library and loads no tables.
+# Two records are kept of Scores that are over, and both are worked out from the tables as they stood at the end of
+# the day in question, which the repository holds, so it does not matter how late in the night this runs.
+#
+# The Score History on every page (tools/static-site/history.py): what each page's Score was at the end of each day it
+# changed, and what moved it, in content/history.csv.
+#
+# The Score a bet or a war of ideas is held to (tools/static-site/marks.py): a pool settles on the Score its page had on
+# a set day, and a war with an end day stops there, in content/marks.csv, written once and never rewritten.
+#
+# On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
+# with the standard library and loads no tables.
 on:
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
 
-# contents: write pushes marks.csv to the default branch. actions: write lets marks.py start the publish workflow,
-# because a push made with the workflow's own token starts no push-triggered run.
+# contents: write pushes the records to the default branch. actions: write starts the publish workflow, because a push
+# made with the workflow's own token starts no push-triggered run.
 permissions:
   contents: write
   actions: write
@@ -23,21 +29,33 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # one more day takes a minute. When the rule for a Score changes, every day is worked out again, a few seconds each.
+    timeout-minutes: 90
     steps:
+      # every version, and only the files a step asks for: a past day's tables are fetched when they are read
       - uses: actions/checkout@v4
-      - name: Count the pools and wars waiting for their Score
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Count what is waiting to be written down
         id: due
-        run: echo "n=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "marks=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
+          echo "history=$(python3 tools/static-site/history.py --waiting)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: steps.due.outputs.n != '0'
+        if: steps.due.outputs.marks != '0' || steps.due.outputs.history != '0'
         with:
           python-version: '3.12'
       - name: Install what the tables need
-        if: steps.due.outputs.n != '0'
+        if: steps.due.outputs.marks != '0' || steps.due.outputs.history != '0'
         run: pip install -r tools/static-site/requirements.txt
-      - name: Write the Scores down and start the publish
-        if: steps.due.outputs.n != '0'
+      - name: Write down the Scores bets and wars are held to, and start the publish
+        if: steps.due.outputs.marks != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/static-site/marks.py --record
+      - name: Bring the Score History up to date, and start the publish
+        if: ${{ !cancelled() && steps.due.outputs.history != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/static-site/history.py --record

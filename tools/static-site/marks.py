@@ -4,9 +4,11 @@ A bet on a Score (market.py) asks whether a page's Score will be higher on a set
 opened, and a war of ideas with an end day (wars.py) stops at the Score its page had on that day. A build cannot
 answer either afterwards: a Score moves whenever a reason is posted, so the Score "on the day" is gone by the next
 build unless something wrote it down. This is the one job that does. Once a day it finds every pool and every war
-whose day is over and has no Score recorded, counts each page's Score from the tables as they stand, and adds a row to
-content/marks.csv. A page that is gone that day is recorded with no Score, which returns every stake and leaves a war
-with no numbers.
+whose day is over and has no Score recorded, counts each page's Score from the tables as they stood at the end of that
+day, and adds a row to content/marks.csv. The repository keeps every version of the tables (history.py), so the
+number is the day's own however late the job runs: GitHub starts it up to six hours after midnight, and a Score taken
+from the tables as they stood by then would hold what was filed in those hours. A page that was gone that day is recorded
+with no Score, which returns every stake and leaves a war with no numbers.
 
     python3 marks.py --due                 how many are waiting, read from the ledger and the wars alone (no tables loaded)
     python3 marks.py --record              write them down, commit, push to the default branch, start the publish
@@ -38,26 +40,29 @@ def waiting(content, today, marks=None):
 
 
 def take(content, today, score_of):
-    """Write down the Score for every pool and war that is waiting. score_of(key) is the page's Score now, or None
-    when the page is not there or is not a belief or claim. Returns what was written, as [(key, the day, the Score or
-    GONE)]."""
+    """Write down the Score for every pool and war that is waiting, at the two decimals its page showed.
+    score_of(key, day) is the page's Score at the end of that day, or None when the page was not there or was not a belief
+    or claim. Returns what was written, as [(key, the day, the Score or GONE)]."""
     marks, new = MK.read_marks(content), []
     for key, due in waiting(content, today, marks):
-        v = score_of(key)
-        marks[(key, due)] = MK.GONE if v is None else float(v)
+        v = score_of(key, due)
+        marks[(key, due)] = MK.GONE if v is None else MK.shown(v)
         new.append((key, due, marks[(key, due)]))
     if new: MK.write_marks(content, marks, {(k, d): today.isoformat() for k, d, _ in new})
     return new
 
 
-def scores(content):
-    """key -> the Score its page leads with, read from the tables as they stand; None for a key with no belief or
-    claim page. The tables are loaded on the first call, which takes a while, so --due never gets here."""
-    import render_site as RS
-    c = RS.Corpus(content, 'marks')
-    def score_of(key):
-        pid = c.tabs.get(key)
-        return RS.score_value(c, pid) if pid is not None and c.kind(pid) in ('belief', 'claim') else None
+def scores(root, ref='HEAD'):
+    """(key, day) -> the Score its page led with at the end of that day, read from that day's tables in the repository at
+    `root`; None for a key with no belief or claim page then. A day's tables are loaded the first time they are asked for,
+    which takes a while, so --due never gets here. A day that cannot be read stops the job: what is written here is
+    never rewritten, and the next night's run works the same day out just as well."""
+    import history as HISTORY
+    repo, days = HISTORY.Repo(root, ref), {}
+    def score_of(key, due):
+        if due not in days: days[due] = HISTORY.at_end_of(repo, due)
+        page = days[due].get(key)
+        return None if page is None else page.score
     return score_of
 
 
@@ -66,7 +71,7 @@ def record(content=CONTENT, today=None, run=None, root=None, score_of=None):
     import intake as IN
     today = today or today_utc()
     if not waiting(content, today): return []
-    score_of = score_of or scores(content)
+    score_of = score_of or scores(root or IN.ROOT)
     new = take(content, today, score_of)
     if not new: return []
     git = IN.Git(run or IN.subprocess_runner, root or IN.ROOT)
