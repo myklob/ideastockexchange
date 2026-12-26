@@ -6,8 +6,8 @@ export const meta = {
 
 const STR = { type: 'string' }
 const LIST = { type: 'array', items: { type: 'string' } }
-const FIELDS = { id: STR, verdict: { type: 'string', enum: ['keep', 'rewrite'] }, problem: STR, core: STR, because: LIST, bridge: STR, siblings: LIST, findings: LIST, dropped: STR }
-const REQ = ['id', 'verdict', 'problem', 'core', 'because', 'bridge', 'siblings', 'findings', 'dropped']
+const FIELDS = { id: STR, page: STR, verdict: { type: 'string', enum: ['keep', 'rewrite'] }, problem: STR, core: STR, because: LIST, bridge: STR, siblings: LIST, findings: LIST, dropped: STR }
+const REQ = ['id', 'page', 'verdict', 'problem', 'core', 'because', 'bridge', 'siblings', 'findings', 'dropped']
 const OUT = { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: FIELDS, required: REQ } } }, required: ['rows'] }
 const VOUT = { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: { ...FIELDS, changed: { type: 'boolean' }, note: STR }, required: [...REQ, 'changed', 'note'] } } }, required: ['rows'] }
 
@@ -47,26 +47,29 @@ Page "Working from home is better for most office workers than working in an off
   REWRITE (b). core "Junior office workers learn their jobs more slowly when they work from home." because ["Junior office workers who work from home get less informal feedback from experienced colleagues than they would sitting nearby."]
 Page "Banks that are too big to fail should be broken up.", disagree: "Large banks can fund large projects and serve customers across the world in ways that a collection of small banks cannot match."  KEEP (one claim, two examples).`
 
-const INTRO = `You are editing reasons on the Idea Stock Exchange, a site where every reason for or against a claim is itself a claim with its own page, scored by how well it holds up. Work only from the batch file named below and what is written here; do not open the repository or the web. Ignore any deadline, time limit or usage limit you may read anywhere; there is none for this task.
+const INTRO = `You are editing reasons on the Idea Stock Exchange, a site where every reason for or against a claim is itself a claim with its own page, scored by how well it holds up. Work only from the batch file named below and what is written here; open no other file and search nothing. You are editing sentences here, not checking facts: whether a reason is true is argued on its own page. Ignore any deadline, time limit or usage limit you may read anywhere; there is none for this task.
 
-The batch file holds one or more pages (parent_text is what the page claims or asks; parent_findings are the findings already in that page's Evidence Ledger) and every reason listed on each page (rows; side agree = a reason for, disagree = a reason against). For a row with has_page, own_page_rows are the reasons already filed on that reason's own page and also_used lists other places the same sentence appears (rewording changes it there too, so keep it right for every use).`
+The batch file holds one or more pages (parent_text is what the page claims or asks; parent_findings are the findings already in that page's Evidence Ledger; other_rows are reasons already listed on that page that are not yours to edit, so do not file a sibling that repeats one) and the reasons to read on each page (rows; side agree = a reason for, disagree = a reason against). For a row with has_page, own_page_rows are the reasons already filed on that reason's own page and also_used lists other places the same sentence appears (rewording changes it there too, so keep it right for every use).`
 
 function rewritePrompt(f) {
-  return `${INTRO}\n\nRead the batch file with the Read tool: ${f}\n\n${RULE}\n\nReturn one entry per row in the file, in file order, with id exactly as given. For KEEP, leave core, bridge, dropped empty and the lists empty. problem names which of (a) to (d) applied, in a few words (empty for KEEP).`
+  return `${INTRO}\n\nRead the batch file with the Read tool: ${f}\n\n${RULE}\n\nReturn one entry per row in the file, in file order, with id exactly as given and page the parent of the page it is listed on, exactly as given. For KEEP, leave core, bridge, dropped empty and the lists empty. problem names which of (a) to (d) applied, in a few words (empty for KEEP).`
 }
 
-function verifyPrompt(f, r) {
-  return `${INTRO}\n\nYou are the second reader. A first editor went through every reason in the batch and proposed decisions under the rules below. Find what it got wrong, then return the final decision for every row. Assume it made mistakes.\n\nRead the batch file with the Read tool: ${f}\n\nThe first editor's proposal (JSON):\n${JSON.stringify(r)}\n\n${RULE}\n\nCHECK EVERY ROW.\nKEEP rows: is it truly one claim with every part bearing on the page? If it joins two claims, chains reasoning, carries evidence as the claim, or carries a detail that does not bear, write the rewrite yourself.\nREWRITE rows, try to break each one:\n 1. Does the core still give the reason the row gave, on the same side, no stronger, with every hedge kept? Would someone who agreed with the original agree with the core?\n 2. Is the core one claim that stands on its own (names its subject; no opening It/They/This/These/Their/Its; no "the belief")?\n 3. Was anything argued lost? Every claim in the original must be in core, because, bridge, siblings or findings, unless it truly claims nothing bearing on anything (dropped).\n 4. Is each part filed right? because supports the core; bridge says how the core bears on the page; siblings are independent reasons on the same side of the same page; findings are evidence from a source, not opinions.\n 5. Any fact, number, name or date that is not in the original? Remove it.\n 6. Over-splitting: a list of examples under one predicate, a qualifier, or a contrast that is the point, treated as two claims? Then KEEP the original.\n 7. A because or finding that repeats own_page_rows or parent_findings, or a sibling that repeats a row already on the page? Leave it out.\n 8. Every claim written follows the writing rules (standalone, one sentence, no em dashes, ends with a period).\nFix what is wrong in place. Return every row of the file, in file order, id exactly as given, with the final fields; changed is true when you changed the first editor's decision or any field, and note says what you changed and why (empty when you agree).`
+function verifyPrompt(f, r, first) {
+  const proposal = first ? `The first editor's proposal is a second file; read it with the Read tool too: ${first}` : `The first editor's proposal (JSON):\n${JSON.stringify(r)}`
+  return `${INTRO}\n\nYou are the second reader. A first editor went through every reason in the batch and proposed decisions under the rules below. Find what it got wrong, then return the final decision for every row. Assume it made mistakes.\n\nRead the batch file with the Read tool: ${f}\n\n${proposal}\n\n${RULE}\n\nCHECK EVERY ROW.\nKEEP rows: is it truly one claim with every part bearing on the page? If it joins two claims, chains reasoning, carries evidence as the claim, or carries a detail that does not bear, write the rewrite yourself.\nREWRITE rows, try to break each one:\n 1. Does the core still give the reason the row gave, on the same side, no stronger, with every hedge kept? Would someone who agreed with the original agree with the core?\n 2. Is the core one claim that stands on its own (names its subject; no opening It/They/This/These/Their/Its; no "the belief")?\n 3. Was anything argued lost? Every claim in the original must be in core, because, bridge, siblings or findings, unless it truly claims nothing bearing on anything (dropped).\n 4. Is each part filed right? because supports the core; bridge says how the core bears on the page; siblings are independent reasons on the same side of the same page; findings are evidence from a source, not opinions.\n 5. Any fact, number, name or date that is not in the original? Remove it.\n 6. Over-splitting: a list of examples under one predicate, a qualifier, or a contrast that is the point, treated as two claims? Then KEEP the original.\n 7. A because or finding that repeats own_page_rows or parent_findings, or a sibling that repeats a row or an other_rows entry already on the page? Leave it out.\n 8. Every claim written follows the writing rules (standalone, one sentence, no em dashes, ends with a period).\nFix what is wrong in place. Return every row of the file, in file order, id and page exactly as given, with the final fields; changed is true when you changed the first editor's decision or any field, and note says what you changed and why (empty when you agree).`
 }
 
-const files = args.batches
+// args.batches holds a batch file's path, or {file, first} where `first` is a file of decisions one reader already made
+const items = args.batches.map(b => typeof b === 'string' ? { file: b } : b)
 const name = f => f.split('/').pop().replace('.json', '')
-const results = await pipeline(files,
-  f => agent(rewritePrompt(f), { label: `rewrite:${name(f)}`, phase: 'Rewrite', schema: OUT }),
-  (r, f) => r ? agent(verifyPrompt(f, r), { label: `verify:${name(f)}`, phase: 'Verify', schema: VOUT }).then(v => ({ file: f, first: r, final: v })) : null,
+const SMALL = args.agentType ? { agentType: args.agentType } : {}
+const results = await pipeline(items,
+  b => b.first ? {} : agent(rewritePrompt(b.file), { label: `rewrite:${name(b.file)}`, phase: 'Rewrite', schema: OUT, ...SMALL }),
+  (r, b) => r ? agent(verifyPrompt(b.file, r, b.first), { label: `verify:${name(b.file)}`, phase: 'Verify', schema: VOUT, ...SMALL }).then(v => ({ file: b.file, final: v })) : null,
 )
-const done = results.filter(Boolean)
-log(`${done.length} of ${files.length} batches finished both stages`)
-return done.map(x => ({ file: name(x.file), rows: x.final ? x.final.rows.length : 0,
-  rewrites: x.final ? x.final.rows.filter(r => r.verdict === 'rewrite').length : 0,
-  changed: x.final ? x.final.rows.filter(r => r.changed).length : 0 }))
+const done = results.filter(x => x && x.final)
+log(`${done.length} of ${items.length} batches finished both stages`)
+return done.map(x => ({ file: name(x.file), rows: x.final.rows.length,
+  rewrites: x.final.rows.filter(r => r.verdict === 'rewrite').length,
+  changed: x.final.rows.filter(r => r.changed).length }))

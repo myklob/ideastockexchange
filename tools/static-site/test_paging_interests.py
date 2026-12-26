@@ -204,14 +204,14 @@ class TestWhoHasAStakeIsCut(Built):
                 self.assertIn(f'<a href="interests.html">Who has a stake</a></em></p>', h, f'{name}: the trail does not end where the list opens')
         self.assertIn('<title>Who has a stake</title>', self.files[0][1])
 
-    def test_each_file_opens_with_its_title_one_line_and_its_counts(self):
+    def test_each_file_opens_with_its_title_and_the_lines_under_it(self):
         """test_views.TestAPageShowsFirstAndExplainsAtItsFoot, held on every file: the pager is part of the list, so
-        nothing but the line under the title and the counts sits between the title and the list."""
+        nothing but the lines under the title sits between the title and the list."""
         for name, h in self.files:
             i = h.index('</h1>') + 5
             top = h[i:min(x for x in (h.find('<section', i), h.find('<table', i), h.find('<div', i), h.find('<ul', i)) if x >= 0)]
             rest = re.sub(r'<p class="(?:deck|facts)"[^>]*>.*?</p>', '', top, flags=re.S)
-            self.assertEqual(visible(rest).strip(), '', f'{name} has more than a line and its counts above its list')
+            self.assertEqual(visible(rest).strip(), '', f'{name} has more than the lines under its title above its list')
             self.assertLess(h.find('<nav class="pager"'), h.find('<section'), f'{name}: the pager is not the first thing the list shows')
 
     def test_a_column_every_interest_on_a_table_leaves_empty_is_not_shown(self):

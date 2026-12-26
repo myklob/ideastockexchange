@@ -17,32 +17,42 @@ sentence: the part's own words were never checked, and a row that says it was is
 are appended, never inserted, because other records name a row by where it sits in edges.csv. A reason that is words
 only has no page to hold a because, a bridge or a finding, so it takes a core and siblings or is left as it is.
 
+A core that says word for word what a finding on the reason's own page says is one claim on two pages: a fact-check had
+filed the bare fact a compound reason rests on under it, and the reason now states only that fact. The reason takes the
+finding's source and strength, as a reason that states only checked facts always has, and the finding's page, which holds
+nothing of its own, is folded into it: moved.csv sends its address on, factcheck/split.json says the reason is the whole
+fact, and its place in edges.csv goes to the last row, because a reason that is words only is named by where it sits.
+
 A decision is held, and its reason left exactly as it was, when any sentence in it fails the stand-alone rule
 (standalone.py), carries a number the reason and its page did not, or repeats another part; when the reason's words
 have changed since its batch was cut; when it is words only and the decision needs a page; when it is a correction
 a fact-check filed, whose words were checked against its source as they stand; or when its page says what it rests
 on (an evidence type), because that strength was given to the sentence as it reads and a rewrite could leave it on
-an inference the source never stated. Held decisions are listed in the report
+an inference the source never stated; or when its core is word for word another page that cannot be folded into it. Held decisions are listed in the report
 and not recorded.
 
 judged.json records every reason judged, with the words it was judged in. It is read first and written after, so
-filing the same decisions twice adds nothing.
+filing the same decisions twice adds nothing. A heading somebody typed for a reason's page because its words did not
+stand alone (`standalone`) repeats the compound sentence, and the core stands alone or is held, so the heading is
+taken off and its words are kept there.
 
 usage: python3 apply.py BATCHDIR [JOURNAL ...] [--decisions FILE] [--content DIR] [--ledger judged.json] [--first-pass]
-                       [--report FILE] [--dry]
+                       [--split factcheck/split.json] [--report FILE] [--dry]
   JOURNAL is a Workflow run's journal.jsonl. A batch is filed from its second reader's decisions; --first-pass also
   files a batch only the first editor finished. --decisions FILE is {batch name: [decisions]} from a second reading
   made some other way, and files exactly the reasons it lists; with --first-pass they are recorded as one reader's.
 """
-import json, os, re, sys
+import csv, glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import ise_tables as IT
 import intake as K
+import evidence as E
 import standalone as STANDALONE
 from atomic import batches as B
 
+SPLIT = os.path.join(os.path.dirname(HERE), 'factcheck', 'split.json')
 LISTS = ('because', 'siblings', 'findings')
 SOURCE = ('url',)
 NUMBER = re.compile(r'\d+(?:[.,]\d+)*')
@@ -114,14 +124,15 @@ class Filer:
         self.by_text = {}
         for p in tables.pages:
             if p.get('kind') in ('claim', 'belief') and p.get('text'): self.by_text.setdefault(norm(p['text']), p['key'])
-        self.count = dict(kept=0, rewritten=0, because=0, siblings=0, findings=0, bridges=0, held=0, already=0)
-        self.held, self.dropped = [], []
+        self.count = dict(kept=0, rewritten=0, because=0, siblings=0, findings=0, bridges=0, folded=0, held=0, already=0)
+        self.held, self.dropped, self.moved, self.free = [], [], {}, []
 
     def add(self, page, section, side, text, src):
         """One new row on `page` saying `text`: on the page that already says exactly that if there is one."""
         t = self.t
         same = self.by_text.get(norm(text))
-        if same == page or (same and t.on_page(page, same, section)): return None
+        if same == page or (same and any(e.get('page') == page and e.get('claim') == same and e.get('section') in ('argument', 'evidence')
+                                         for e in t.edges)): return None
         f = {'page': page, 'section': section, 'side': side, 'text': text, 'source': ''}
         if same: key, pages = same, []
         else:
@@ -144,6 +155,46 @@ class Filer:
         elif not any(x.get('page') == lk and norm(x.get('text')) == norm(sentence) for x in t.edges):
             t.add([], [{'page': lk, 'section': 'argument', 'side': 'agree', 'text': sentence}])
 
+    def spare(self, f, k):
+        """Where in edges.csv page f is listed, when it can be folded into reason k: a finding for k, listed nowhere
+        else, with nothing filed on it and nothing else in the tables naming it. None when it cannot."""
+        t, page = self.t, self.t.by_key[f]
+        at = [i for i, e in enumerate(t.edges) if f in e.values()]
+        if len(at) != 1: return None
+        e = t.edges[at[0]]
+        if (e.get('page'), e.get('section'), e.get('side'), e.get('claim')) != (k, 'evidence', 'agree', f): return None
+        if any(e.get(c) for c in ('link', 'imp', 'uniq', 'drives')): return None
+        if any(v for c, v in page.items() if c not in ('key', 'kind', 'text', 'parent', 'tab', *E.FIELDS)): return None
+        if any(f in p.values() for p in t.pages if p is not page): return None
+        for path in glob.glob(os.path.join(t.content, '*.csv')):
+            if os.path.basename(path) in ('pages.csv', 'edges.csv', 'moved.csv'): continue
+            with open(path, encoding='utf-8', newline='') as fh:
+                if any(f in row for row in csv.reader(fh)): return None
+        return at[0]
+
+    def fold(self, f, k, e, at):
+        """One claim, one page: reason k says exactly what finding f says, so k takes f's source and strength."""
+        t, page = self.t, self.t.by_key[f]
+        for c in E.FIELDS:
+            if page.get(c): t.by_key[k][c] = page[c]
+        x, found = IT.parse_extra(e.get('extra')), IT.parse_extra(t.edges[at].get('extra'))
+        if not (x.get('url') and x.get('checked')): e['extra'] = IT.fmt_extra(dict(x, **{c: found[c] for c in ('url', 'checked') if found.get(c)}))
+        t.pages.remove(page); del t.by_key[f]
+        t.edges[at] = {}
+        self.free.append(at); self.moved[f] = k; self.count['folded'] += 1
+
+    def settle(self):
+        """Fill each place a folded finding left with the last row, so no other row changes place. A row that is words
+        only is named by its place, so a judged one that is moved takes its record with it."""
+        t = self.t
+        for i in sorted(self.free, reverse=True):
+            e = t.edges.pop()
+            if i == len(t.edges): continue
+            t.edges[i] = e
+            was, now = (B.ledger_key(e.get('page'), f'row:{n}') for n in (len(t.edges), i))
+            if not e.get('claim') and was in self.ledger: self.ledger[now] = self.ledger.pop(was)
+        self.free = []
+
     def hold(self, page, rid, why):
         self.count['held'] += 1
         self.held.append((page, rid, why))
@@ -165,32 +216,37 @@ class Filer:
         wrong = faults(d, row['text'], group.get('parent_text', ''))
         if not k and (d['because'] or d['bridge'] or d['findings']):
             wrong.append('it is words only, with no page to hold a because, a bridge or a finding')
-        if k and (t.by_key[k].get('kind') != 'claim' or t.by_key[k].get('standalone')):
-            wrong.append('its page is not a plain claim page, or carries a stand-alone wording typed by hand')
+        if k and t.by_key[k].get('kind') != 'claim': wrong.append('its page is not a claim page')
         if B.correction(e):
             wrong.append('it is a correction a fact-check filed, in words that were checked against its source')
         if k and B.grounded(t.by_key[k]):
             wrong.append('its page says what it rests on, a strength given to the sentence as it reads')
         if page not in t.by_key and (d['bridge'] or d['siblings']):
             wrong.append('it is listed on a topic page, which takes no linkage page and no reason of its own')
+        twin = self.by_text.get(norm(d['core'])) if k else None
+        at = self.spare(twin, k) if twin and twin != k else None
+        if twin and twin != k and at is None: wrong.append(f'another page already says exactly that ({twin})')
         if wrong: return self.hold(page, rid, '; '.join(wrong))
         src = {n: v for n, v in IT.parse_extra(e.get('extra')).items() if n in SOURCE}
         if k:
             if self.by_text.get(norm(row['text'])) == k: del self.by_text[norm(row['text'])]
             t.by_key[k]['text'] = d['core']
-            self.by_text.setdefault(norm(d['core']), k)
+            alone = t.by_key[k].pop('standalone', '')
+            if at is not None: self.fold(twin, k, e, at)
+            self.by_text[norm(d['core'])] = k
             for s in d['because']: self.count['because'] += bool(self.add(k, 'argument', 'agree', s, src))
             for s in d['findings']: self.count['findings'] += bool(self.add(k, 'evidence', 'agree', s, src))
             for s in d['siblings']: self.count['siblings'] += bool(self.add(page, 'argument', e.get('side') or 'agree', s, src))
             if d['bridge']: self.bridge(e, d['bridge']); self.count['bridges'] += 1
         else:
-            e['text'] = d['core']
+            alone, e['text'] = '', d['core']
             for s in d['siblings']:
                 t.add([], [{'page': page, 'section': 'argument', 'side': e.get('side', ''), 'text': s}])
                 self.count['siblings'] += 1
         if d['dropped']: self.dropped.append((page, rid, d['dropped']))
         self.ledger[key] = dict({'verdict': 'rewrite', 'was': row['text'], 'second_reader': second},
-                                **{n: d[n] for n in ('core', *LISTS, 'bridge', 'dropped', 'problem') if d[n]})
+                                **{n: d[n] for n in ('core', *LISTS, 'bridge', 'dropped', 'problem') if d[n]},
+                                **({'folded': twin} if at is not None else {}), **({'standalone': alone} if alone else {}))
         self.count['rewritten'] += 1
 
     def batch(self, batch, rows, second):
@@ -209,6 +265,7 @@ class Filer:
                f'{c["already"]} filed before.',
                f'Filed from them: {c["because"]} reasons on the rewritten reasons\' own pages, {c["siblings"]} new reasons beside them, '
                f'{c["findings"]} findings, {c["bridges"]} sentences on linkage pages.']
+        if c['folded']: out.append(f'{c["folded"]} findings that said word for word what the reason above them now says were folded into it.')
         if self.dropped:
             out.append('\nDetails dropped because they claimed nothing that bears on anything:')
             out += [f'  {page} | {rid}: {what}' for page, rid, what in self.dropped]
@@ -218,13 +275,34 @@ class Filer:
         return '\n'.join(out)
 
 
+def write_moved(path, moved):
+    """Add the pages folded away to moved.csv, each with the page its address now leads to."""
+    rows = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8', newline='') as fh: rows = {r['key']: r['to'] for r in csv.DictReader(fh)}
+    rows.update(moved)
+    with open(path, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n'); w.writerow(('key', 'to'))
+        w.writerows(sorted(rows.items()))
+
+
+def whole(path, moved, by_key):
+    """Say in the fact-check's own record that each reason a finding was folded into is now the fact itself."""
+    if not moved or not os.path.exists(path): return
+    with open(path, encoding='utf-8') as fh: items = json.load(fh)
+    into = set(moved.values())
+    for x in items:
+        if x.get('claim') in into and x.get('kind') == 'fact': x.update(kind='whole', was=by_key[x['claim']]['text'], fact='')
+    with open(path, 'w', encoding='utf-8') as fh: fh.write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in items) + '\n]\n')
+
+
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv)
     def opt(name, default=None):
         if name not in a: return default
         i = a.index(name); v = a[i + 1]; del a[i:i + 2]; return v
     content = opt('--content', os.path.join(os.path.dirname(HERE), 'content'))
-    ledger_path, report_path, given = opt('--ledger', B.JUDGED), opt('--report'), opt('--decisions')
+    ledger_path, report_path, given, split_path = opt('--ledger', B.JUDGED), opt('--report'), opt('--decisions'), opt('--split', SPLIT)
     first, dry = '--first-pass' in a, '--dry' in a
     a = [x for x in a if not x.startswith('--')]
     batch_dir, journals = a[0], a[1:]
@@ -239,8 +317,12 @@ def main(argv=None):
         if rows is None: unread.append(name[:-5]); continue
         filer.batch(batch, rows, second)
     text = filer.report() + (f'\n\n{len(unread)} batches have no decision to file yet.' if unread else '')
+    filer.settle()
     if not dry:
         tables.write()
+        if filer.moved:
+            write_moved(os.path.join(content, 'moved.csv'), filer.moved)
+            whole(split_path, filer.moved, tables.by_key)
         with open(ledger_path, 'w', encoding='utf-8') as fh: json.dump(ledger, fh, indent=1, ensure_ascii=False, sort_keys=True); fh.write('\n')
     if report_path:
         with open(report_path, 'w', encoding='utf-8') as fh: fh.write(text + '\n')

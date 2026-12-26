@@ -4,7 +4,8 @@ A row is one reason (section argument) on any page, except a correction a fact-c
 says what it rests on, which keep the words that were checked. A reason with a page of its own is named by its key; one that is
 words only is named row:<its index in edges.csv>, which never changes because rows are only ever appended. A batch
 keeps a page's reasons together, so an editor reads one argument at a time, with what that page already holds: the
-findings in its Evidence Ledger, and for each reason the rows on its own page and the other places it is listed.
+findings in its Evidence Ledger, the reasons listed there that are not handed out (other_rows, so a part split off does
+not repeat one), and for each reason the rows on its own page and the other places it is listed.
 
 usage: python3 batches.py OUTDIR [--content DIR] [--all] [--pages key,key,...] [--size 40]
   by default only reasons not yet judged: judged.json records each one with the words it was judged in, and a reason
@@ -74,14 +75,18 @@ def groups(tables, pages=None, everything=False, ledger=None, single=()):
     for e in edges:
         if e.get('claim'): uses.setdefault(e['claim'], []).append(e)
         on.setdefault(e.get('page'), []).append(e)
-    out = {}
+    out, settled_rows = {}, {}
     for i, e in enumerate(edges):
         pk = e.get('page')
         if e.get('section') != 'argument' or (pages and pk not in pages): continue
         k = e.get('claim')
-        if k and (by.get(k) or {}).get('kind') != 'claim': continue
+        listed = {'side': e.get('side', ''), 'text': text(k) if k else e.get('text') or ''}
+        if k and (by.get(k) or {}).get('kind') != 'claim':
+            settled_rows.setdefault(pk, []).append(listed); continue
         rid, words = (k, text(k)) if k else (f'row:{i}', e.get('text') or '')
-        if not words.strip() or correction(e) or grounded(by.get(k)) or (not everything and (k in single or settled(ledger, pk, rid, words))): continue
+        if not words.strip(): continue
+        if correction(e) or grounded(by.get(k)) or (not everything and (k in single or settled(ledger, pk, rid, words))):
+            settled_rows.setdefault(pk, []).append(listed); continue
         row = {'id': rid, 'edge': i, 'side': e.get('side', ''), 'text': words, 'has_page': bool(k)}
         if k:
             row['own_page_rows'] = [{'section': x['section'], 'side': x.get('side', ''), 'text': text(x['claim']) if x.get('claim') else x.get('text', '')}
@@ -94,6 +99,7 @@ def groups(tables, pages=None, everything=False, ledger=None, single=()):
                                 'parent_findings': [text(x['claim']) if x.get('claim') else x.get('text', '')
                                                     for x in on.get(pk, []) if x['section'] == 'evidence'], 'rows': []})
         g['rows'].append(row)
+    for pk, g in out.items(): g['other_rows'] = settled_rows.get(pk, [])
     return list(out.values())
 
 
