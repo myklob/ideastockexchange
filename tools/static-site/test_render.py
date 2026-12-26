@@ -316,19 +316,21 @@ class TestTheRenderedSite(unittest.TestCase):
         """The bare address of the site opened a page written by hand, with invented scores and counts years out of
         date, because nothing built it and no test could keep it true. It is the site's own home page now, one folder
         up, so the same links are read from another place."""
-        import address, shutil, tempfile
+        import front, render_site, shutil, tempfile
         sys.path.insert(0, os.path.dirname(HERE))
         import check_front_page as FRONT
         d = tempfile.mkdtemp(prefix='ise-render-top-'); self.addCleanup(shutil.rmtree, d, True)
         os.symlink(self.dir, os.path.join(d, 'beliefs'))
-        address.top(d)
+        front.top(d)
         self.assertEqual(FRONT.broken(d), [])
         links = FRONT.parse(os.path.join(d, 'index.html')).links
         self.assertGreater(len(links), 60)
         self.assertEqual(len(links) - 1, len(FRONT.parse(os.path.join(self.dir, 'index.html')).links), 'every link and the canonical one')
-        for link in re.findall(r'href="([^"]+)"', address.missing()):
-            if not link.startswith(address.SITE): continue
-            self.assertTrue(os.path.exists(os.path.join(self.dir, link[len(address.SITE):] or 'index.html')), link)
+        with open(os.path.join(d, '404.html'), encoding='utf-8') as fh: whole = re.findall(r'href="([^"]+)"', fh.read())
+        self.assertEqual(len(whole), 3)
+        for link in whole:
+            self.assertTrue(link.startswith(render_site.PUBLIC), link)
+            self.assertTrue(os.path.exists(os.path.join(self.dir, link[len(render_site.PUBLIC):] or 'index.html')), link)
 
     def test_finding_a_page_is_an_enhancement_and_not_a_requirement(self):
         """Thousands of pages with no way to look one up is a filing cabinet with no drawer labels. The search box is

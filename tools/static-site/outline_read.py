@@ -141,7 +141,6 @@ from functools import lru_cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import address as ADDRESS
 import intake as K
 import outline_names as N
 import vocab as V
@@ -208,7 +207,7 @@ _LOOK_NAME = {'\u2013': 'en dash', '\u2212': 'minus sign', '\ufe63': 'small hyph
               '\u2011': 'hyphen', '\uff0b': 'full-width plus', '\ufe62': 'small plus', '\u2795': 'heavy plus', '\u2796': 'heavy minus',
               '\u2014': 'long dash', '\u2015': 'long dash', '--': 'double hyphen'}
 _TAB_AFTER = re.compile(r'(<\+|<-|<_|\+|-|_|\*|\u2022|\u00b7|\d+[.)])\t[ \t]*')
-_SITE = ADDRESS.AT + r'([pt])/([A-Za-z0-9_-]{1,60})\.(?:html|txt)(?:[#?][^\s\]]+)?'
+_SITE = r'(?:https?://)?(?:www\.)?myklob\.github\.io/ideastockexchange/beliefs/([pt])/([A-Za-z0-9_-]{1,60})\.(?:html|txt)(?:[#?][^\s\]]+)?'
 _SITE_AT = re.compile(_SITE + r':?(?= |$)', re.I)
 _SITE_ONLY = re.compile(_SITE + r'$', re.I)
 _ADDRESS = re.compile(r'(?:https?://|www\.)\S+', re.I)

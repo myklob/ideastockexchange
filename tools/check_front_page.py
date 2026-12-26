@@ -1,7 +1,7 @@
 """Check that every relative link on the published front page reaches a file in the published site.
 
 The renderer counts broken links inside beliefs/ and the build stops on any. The front page is the site's home page,
-written one folder up after that count (tools/static-site/address.py), so its links are read from a different place:
+written one folder up after that count (tools/static-site/front.py), so its links are read from a different place:
 one that no longer reached a file would be on the first page a visitor sees, and the site would still publish.
 
     python3 tools/check_front_page.py _site      exits non-zero, naming each broken link, if any href or src fails

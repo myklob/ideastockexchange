@@ -86,8 +86,8 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 | The page templates are current | `tools/check_templates.py` | `pages.yml:67-70` |
 | The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:71-72` |
 | The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:73-76` |
-| Render, refuse any broken internal link | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:77-82` |
-| Write the top of the address: the home page, the page for a missing address, the blog's old addresses | `address.py top _site` | `pages.yml:83-86` |
+| Render, refuse any broken internal link | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:78-83` |
+| Write what stands above `beliefs/`: the home page, and a page for an address that holds nothing | `front.py _site` | `pages.yml:84-86` |
 | Put `ads.txt` and Google's owner tag there, once a publisher id is filed | `ads.py top _site` | `pages.yml:87-91` |
 | Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:92-95` |
 | Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:100-110` |

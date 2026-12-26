@@ -81,10 +81,9 @@ jobs:
           python3 tools/static-site/render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs | tee render.log
           grep -q 'broken internal links: 0' render.log
           touch _site/.nojekyll
-      - name: Put the home page, the page for a missing address and the blog's old addresses at the top of the site
-        # The build writes into beliefs/, one folder down. A reader who types the bare address gets the home page, and
-        # one who follows a link to the blog that stood at ideastockexchange.org is sent on to where it is now.
-        run: python3 tools/static-site/address.py top _site
+      - name: Put the home page and the page for a missing address at the top of the site
+        # The build writes into beliefs/, one folder down. A reader who types the bare address gets the home page.
+        run: python3 tools/static-site/front.py _site
       - name: Put ads.txt and Google's owner tag at the top of the site when a publisher id is filed
         # An ad network reads ads.txt at the top of a web address, and Google checks the page that stands there.
         # The top page is written in the step above. This writes nothing while ads.csv names no publisher id.

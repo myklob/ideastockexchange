@@ -26,6 +26,7 @@ COLW = {'A': 6, 'B': 5, 'C': 46, 'D': 8, 'E': 8, 'F': 8, 'G': 8, 'H': 8, 'I': 8,
 LS = dict(id='A', rank='B', text='C', c1='D', c2='E', c3='F', c4='G', c5='H', c6='I', c7='J', c8='K')
 RS = dict(id='L', rank='M', text='N', c1='O', c2='P', c3='Q', c4='R', c5='S', c6='T', c7='U', c8='V')
 IDFONT = Font(size=8, color='A0A0A0'); IDLINK = Font(size=8, color='7F9FBF', underline='single')
+SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
 # Where the long explanation of a rule lives. Every target is a section of this site's own
 # method page, so a built site carries its whole methodology and depends on nothing outside it.
 WIKI = {k: 'method.html#' + a for k, a in {
@@ -40,7 +41,6 @@ WIKI = {k: 'method.html#' + a for k, a in {
 END = 'V'
 MIRROR_TRUTH, MIRROR_SCORE = '$W$1', '$X$1'
 MIRROR_CONF = '$W$3'   # this page's confidence: how much of the work behind its score has been done
-from address import SITE
 from score_reference import CONSTS as _SCORER_CONSTS
 KVAL = _SCORER_CONSTS['K']   # k, kept here so the engine rows can compute the starting weight as a literal
 # The labels and the meanings live here, beside the workbook that prints them. The numbers do not: they

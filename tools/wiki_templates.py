@@ -17,12 +17,10 @@ import os, re, sys
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(HERE, 'tools', 'static-site'))
-from address import SITE
-
 TEMPLATES = os.path.join(HERE, 'templates')
 WIKI = os.path.join(HERE, 'docs', 'wiki')
 SOURCE_URL = 'https://github.com/myklob/ideastockexchange/blob/master/templates/'
+SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
 
 KINDS = ('Page template', 'Index template', 'Special analysis', 'Explainer', 'Retired')
 # file, title, kind, purpose, the code that renders pages of this shape, a live example (or '')

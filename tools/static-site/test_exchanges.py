@@ -177,10 +177,10 @@ class TestAQuestionHoldsOnlyWhatThePredictionHolds(unittest.TestCase):
                          ['Title', 'The case for it', 'Settlement source', 'Close date', 'The prediction, with what is argued for and against it'])
         self.assertEqual(lines[0], 'Title: Planted blocks will read cooler within five years.')
         self.assertEqual(lines[1], 'The case for it: It tests the belief "Cities should plant more trees.", and follows if that belief is true. '
-                                   f'The reasons on both sides are at {self.RS.PUBLIC}p/a.html')
+                                   'The reasons on both sides are at https://myklob.github.io/ideastockexchange/beliefs/p/a.html')
         self.assertEqual(lines[2], 'Settlement source: The city heat map')
         self.assertEqual(lines[3], 'Close date: 2031-12-31')
-        self.assertTrue(lines[4].endswith(self.RS.PUBLIC + 'p/p1.html'))
+        self.assertTrue(lines[4].endswith('https://myklob.github.io/ideastockexchange/beliefs/p/p1.html'))
         self.assertIn('follows if that belief is false', EX.as_text(self.c, self.qs['p7'], self.RS.PUBLIC))
 
     def test_the_post_tags_polymarket_and_carries_the_title_the_day_and_the_page(self):
@@ -188,7 +188,7 @@ class TestAQuestionHoldsOnlyWhatThePredictionHolds(unittest.TestCase):
         self.assertEqual((u.scheme, u.hostname, u.path), ('https', 'twitter.com', '/intent/tweet'))
         self.assertTrue(q['text'][0].startswith('@Polymarket market suggestion: Planted blocks will read cooler within five years.'))
         self.assertIn('Close date: 2031-12-31', q['text'][0])
-        self.assertEqual(q['url'], [self.RS.PUBLIC + 'p/p1.html'])
+        self.assertEqual(q['url'], ['https://myklob.github.io/ideastockexchange/beliefs/p/p1.html'])
 
 
 class TestNoScoreReadsAnExchange(unittest.TestCase):

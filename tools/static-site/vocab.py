@@ -19,7 +19,6 @@ The outside names, so a port or another site can line up with this one:
            Schemes (Cambridge, 2008), each with its critical questions; a "no" to one is a post of a known type.
   schema   the schema.org type the thing is, where one exists (Claim is still a pending type there).
 """
-import address as ADDRESS
 
 FAMILIES = [
     ('truth', 'Is it true?', 'Reasons a claim is true or false: the claim on the page you are reading, or an argument listed on it, whose truth is argued on its own page.'),
@@ -576,8 +575,7 @@ def as_json(version):
 # does not, so a page's data block can be read by tools that know schema.org and nothing else.
 CONTEXT = {
     '@vocab': 'https://schema.org/',
-    # a term's name is the address it was first published under, and stays that wherever the site moves
-    'ise': ADDRESS.FIRST + 'vocab.html#',
+    'ise': 'https://myklob.github.io/ideastockexchange/beliefs/vocab.html#',
     'Belief': 'ise:Belief', 'Row': 'ise:Row',
     'rows': {'@id': 'ise:row', '@container': '@list'},
     'section': 'ise:section', 'side': 'ise:side', 'tag': 'ise:postType',

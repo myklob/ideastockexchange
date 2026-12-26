@@ -466,7 +466,7 @@ TOP_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>I
 class TestTheTopOfTheSitesAddress(unittest.TestCase):
     """An ad network reads ads.txt at the top of a web address and nowhere else, and Google checks the page that
     stands there for its owner tag. The pages are published in a folder (beliefs/), so on an address of the site's own
-    the file would have sat one folder too deep. `ads.py top` is run on the published folder, after address.py has
+    the file would have sat one folder too deep. `ads.py top` is run on the published folder, after front.py has
     written the page that stands at the top of it."""
 
     def site(self):
@@ -534,7 +534,7 @@ class TestTheTopOfTheSitesAddress(unittest.TestCase):
         path = os.path.join(HERE, '..', '..', '.github', 'workflows', 'pages.yml')
         if not os.path.exists(path): self.skipTest('this checkout holds no publish workflow')
         with open(path, encoding='utf-8') as fh: flow = fh.read()
-        steps = [flow.find(part) for part in ('render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs', 'python3 tools/static-site/address.py top _site\n',
+        steps = [flow.find(part) for part in ('render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs', 'python3 tools/static-site/front.py _site\n',
                                               'python3 tools/static-site/ads.py top _site\n', 'upload-pages-artifact')]
         self.assertNotIn(-1, steps, 'the publish no longer builds into _site/beliefs, writes the top page, runs ads.py top on _site and uploads it')
         self.assertEqual(steps, sorted(steps), 'ads.py top runs before the top page is in the folder, or after the folder is uploaded')

@@ -3,22 +3,20 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
-## 2026-12-25: ready to move to ideastockexchange.org (branch `claude/admiring-bardeen-o0syrg`)
+## 2026-12-26: the bare address opens the home page (branch `claude/admiring-bardeen-o0syrg`)
 
-The owner, asked whether the debate site can take ideastockexchange.org with the blog moving to
-blog.ideastockexchange.org, answered "Use my .org address".
-
-- `address.py` says the site's address once. Eight modules had each spelled it out, one of them wrongly: the workbook
-  builder's links to the method page left out the folder and opened nothing.
-- Both addresses are read wherever a person pastes one. The bare address opens the home page and not the old hand-written
-  front page, which showed invented scores and is now in `_archive/front-page/`. The blog's posts and pages forward from
-  their old addresses.
-- The finished move was tried on a copy of the repository: one line, three commands, and the tests that read addresses
-  passed.
-- Two readers tried to break it before the merge. The steps as first written would have locked the owner's own browser out
-  of the blog (it keeps the redirect it was given before the switch), would have had the owner wait for a page that browser
-  cannot show, and could have taken the blog down with a catch-all DNS record. A session now makes those checks by lookup.
-- Waits on the owner: the steps on the first line of `tasks.csv`. Then the last part there is for a session.
+- What stood at the bare address was a page written by hand, with invented scores. It is the home page now (`front.py`),
+  with a page for an address that holds nothing. The workbook builder's links to the method page had left out a folder and
+  opened nothing; they are right now. The check that every assertion runs prints which test failed and why.
+- This branch first held a move of the site to ideastockexchange.org, with the blog going to blog.ideastockexchange.org,
+  on the owner's "Use my .org address". Later the same day, in another session, the owner said "Keep both", "Use the free
+  address" and "I want to work out some more kinks before I pay for an address", so the move was taken out before the merge.
+  If it is ever wanted, commit 4a3b434 has it, tried on a copy: the address said once, forwarding pages for the blog's
+  old addresses, and the owner's steps.
+- Learned: several sessions talk to the owner at once. Before merging anything that rests on an answer of the owner's,
+  read the other open pull requests for a later one.
+- The owner's DNS has a catch-all record: any name under ideastockexchange.org answers as the blog until it has a record
+  of its own, so a name that opens there proves nothing.
 
 ## 2026-12-25: a reader's own conclusions (branch `claude/cool-ptolemy-qrcntn`)
 
