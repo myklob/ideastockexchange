@@ -459,7 +459,7 @@ def sections(min_voters=3):
         ('consensus', 'Consensus', [
             'A belief has reached consensus when its Score has settled and enough different people have tested it. Five tests '
             'say whether that has happened, and all five have to be passed: the Score has been steady, enough people have filed '
-            'entries here or beneath, no one person filed most of them, the sources have been opened and read, and the reasons '
+            'reasons, findings or predictions here or beneath, no one person filed most of them, the sources have been checked, and the reasons '
             'have something filed on their own pages.',
             'Consensus here means the question has been worked through, and never that people agree or that the belief is true. '
             'A belief can reach it with a Score below zero. Votes are not counted, and no score reads any of this.',

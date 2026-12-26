@@ -6,7 +6,7 @@ import consensus as CN
 import score_history as SH
 
 TODAY = '2026-12-26'
-READ = ('https://example.org/a', 'rct', 1, 'double', True)
+READ = ({'example.org/a'}, 'rct', 1, 'double', True)
 
 
 def passing(**change):
@@ -51,9 +51,28 @@ class TheFiveTests(unittest.TestCase):
         self.assertEqual(CN.steady_since(line, 12.0, TODAY, 2.0), '2026-10-01')
 
     def test_a_study_two_findings_cite_counts_once(self):
-        got = CN.studies([('s1', 'rct', 1, 'double'), ('s1', 'rct', 3, None), ('s2', 'meta', 13, 'not reported'), ('s3', 'observational', 1, 'open'),
-                          ('n', 'news', 1, None)])
+        got = CN.studies([({'s1'}, 'rct', 1, 'double'), ({'s1'}, 'rct', 3, None), ({'s2'}, 'meta', 13, 'not reported'), ({'s3'}, 'observational', 1, 'open'),
+                          ({'n'}, 'news', 1, None)])
         self.assertEqual(got, dict(studies=3, results=17, trials=1, blind=1))
+
+    def test_one_paper_cited_three_ways_is_one_study(self):
+        cite = 'David Figlio and Umut Özek, NBER Working Paper 34388'
+        a = CN.names('https://www.nber.org/papers/w34388', cite)
+        b = CN.names('https://www.nber.org/system/files/working_papers/w34388/w34388.pdf', 'Figlio, 2025')
+        self.assertEqual(CN.studies([(a, 'rct', 1, None), (b, 'rct', 1, None), (CN.names(None, cite), 'rct', 1, None)])['studies'], 1)
+        x, y, z = {'p'}, {'q'}, {'p', 'q'}
+        self.assertEqual(CN.studies([(x, 'rct', 1, None), (y, 'rct', 1, None), (z, 'rct', 1, None)])['studies'], 1, 'a third citation ties the first two')
+        self.assertIn('doi:10.1038/s41586-024-07500-2', CN.names('https://doi.org/10.1038/s41586-024-07500-2', None))
+        self.assertIn('arxiv:2510.13939', CN.names('https://arxiv.org/abs/2510.13939', None))
+        self.assertIn('pmc:11208135', CN.names('https://pmc.ncbi.nlm.nih.gov/articles/PMC11208135/', None))
+
+    def test_a_typed_cell_is_read_the_way_people_type_it(self):
+        for typed, v in (('Double', 'double'), ('double-blind', 'double'), ('Single blinded', 'single'), ('not blind', 'open'),
+                         ('Not reported', 'not reported'), ('banana', None), ('', None)):
+            self.assertEqual(CN.blind_as(typed), v, typed)
+        self.assertTrue(CN.dated('2026-12-01'))
+        self.assertFalse(CN.dated('not yet'))
+        self.assertFalse(CN.dated(None))
 
 
 class TheRecord(unittest.TestCase):
@@ -77,6 +96,28 @@ class TheRecord(unittest.TestCase):
             rec = {'a': [('2026-01-01', -1.25), ('2026-01-03', SH.GONE)]}
             SH.write(d, rec)
             self.assertEqual(SH.read(d), rec)
+
+    def test_a_line_nobody_can_read_stops_the_daily_job_and_not_a_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(SH.path(d), 'w', encoding='utf-8') as fh: fh.write('day,page,score\n9/20/2026,a,1\n2026-01-01,a,\n2026-01-01\n2026-01-01,a,nan\n2026-01-02,a,1.50\n')
+            self.assertEqual(SH.read(d), {'a': [('2026-01-02', 1.5)]})
+            with self.assertRaises(ValueError): SH.read(d, strict=True)
+
+    def test_a_shallow_copy_cannot_overwrite_the_record(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            git = lambda at, *a: subprocess.run(['git', '-C', at, '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True)
+            full, part = os.path.join(d, 'full'), os.path.join(d, 'part'); os.makedirs(os.path.join(full, 'c'))
+            git(d, 'init', '-q', full)
+            for n in '12':
+                with open(os.path.join(full, 'c', 'f'), 'w') as fh: fh.write(n)
+                git(full, 'add', '.'); git(full, 'commit', '-qm', n)
+            git(d, 'clone', '-q', '--depth', '1', 'file://' + full, part)
+            SH.write(part, {'a': [('2026-01-01', 1.0)]})
+            with self.assertRaises(SystemExit): SH.recount(part, part, 'c', lambda _: {'a': 2.0}, lambda _: None)
+            self.assertEqual(SH.read(part), {'a': [('2026-01-01', 1.0)]})
+            SH.recount(full, full, 'c', lambda _: {'a': 2.0}, lambda _: None)
+            self.assertEqual([v for _, v in SH.read(full)['a']], [2.0])
 
     def test_the_line_drawn_ends_at_the_score_the_page_shows(self):
         line = [('2026-01-01', 1.0), ('2026-12-01', 2.0)]
@@ -129,8 +170,13 @@ class ThePages(unittest.TestCase):
         cls.RS = RS
         cls.src = tempfile.mkdtemp(prefix='consensus-src-'); cls.out = tempfile.mkdtemp(prefix='consensus-out-')
         pages, edges = TE.tables()
+        # a more general belief with a finding of its own, linked above b, and definitions somebody added to b
+        pages += [dict(key='up', kind='belief', text='Denver should make every street safe for people who cycle.'),
+                  dict(key='h', kind='claim', text='A 2020 count found 40,000 people cycling in Denver each weekday.', parent='up', etype='statistics')]
+        edges += [dict(page='b', section='upstream', side='agree', claim='up'), dict(page='up', section='evidence', side='agree', claim='h', source='Denver count, 2020')]
+        edges += [dict(page='b', section='definition', extra=f'term: lane {i} | definition: A lane. | added_by: definer-{i}') for i in range(6)]
         for e in edges:
-            if e['section'] == 'evidence': e['extra'] = 'url: https://example.org/s | checked: 2026-12-01 | added_by: reader-two | blind: single'
+            if e.get('claim') == 'f': e['extra'] = 'url: https://example.org/s | checked: 2026-12-01 | added_by: reader-two | blind: single'
         IT.write_csv(pages, edges, cls.src, topics=[])
         SH.write(cls.src, {'b': [('2026-01-05', 1.0), ('2026-02-01', -2.0)]})
         cls.site = os.path.join(cls.out, 's')
@@ -157,6 +203,12 @@ class ThePages(unittest.TestCase):
         self.assertEqual(j['tests']['people']['value'], 2, 'the maintainer, and the reader who filed the finding')
         self.assertEqual(j['passed'], sum(t['passed'] for t in j['tests'].values()))
         self.assertIn(f'{j["passed"]} of 5 tests passed', self.page)
+
+    def test_a_belief_is_not_lent_what_is_filed_on_the_one_above_it_nor_its_definitions(self):
+        pid = {k: p for p, k in self.c.key.items()}
+        m = self.RS.consensus_of(self.c, pid['b'])
+        self.assertEqual(m['tests']['sources']['of'], 1, 'the finding on the more general belief is not beneath this one')
+        self.assertEqual(m['tests']['people']['value'], 2, 'six people who each added a definition tested nothing')
 
     def test_the_finding_says_whether_its_study_was_blind(self):
         self.assertIn('single blind', self.claim)

@@ -16,7 +16,7 @@ history of the repository (git fetch --unshallow).
 
 The record measures and is never measured by: consensus.py and the pages read it and no scorer does
 (test_consensus.py)."""
-import argparse, csv, datetime, io, os, subprocess, sys, tarfile, tempfile
+import argparse, csv, datetime, io, math, os, subprocess, sys, tarfile, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -32,15 +32,21 @@ def path(content):
     return os.path.join(content, NAME)
 
 
-def read(content):
-    """page key -> [(day, Score or GONE)], oldest first; nothing for a folder with no record yet."""
+def read(content, strict=False):
+    """page key -> [(day, Score or GONE)], oldest first; nothing for a folder with no record yet. A line that cannot be
+    read is passed over, because a build should not stop on a hand edit; strict stops on it, so that the daily job never
+    writes a damaged file back without its lines."""
     out = {}
     if not (content and os.path.exists(path(content))): return out
     with open(path(content), encoding='utf-8-sig', newline='') as fh:
         for r in csv.DictReader(fh):
-            day = datetime.date.fromisoformat(r['day'].strip()).isoformat()
-            v = GONE if r['score'].strip() == GONE else float(r['score'])
-            out.setdefault(r['page'].strip(), []).append((day, v))
+            try:
+                day, page, score = (str(r.get(k) or '').strip() for k in FIELDS)
+                v = GONE if score == GONE else float(score)
+                if not page or (v != GONE and not math.isfinite(v)): raise ValueError('no page, or no number')
+                out.setdefault(page, []).append((datetime.date.fromisoformat(day).isoformat(), v))
+            except ValueError as err:
+                if strict: raise ValueError(f'{NAME} has a line that cannot be read ({dict(r)}): {err}')
     for line in out.values(): line.sort(key=lambda dv: dv[0])
     return out
 
@@ -100,7 +106,7 @@ def record_today(content=CONTENT, today=None, run=None, root=None, count=scores)
     import intake as IN
     day = (today or datetime.datetime.now(datetime.timezone.utc).date()).isoformat()
     def take():
-        rec = read(content)
+        rec = read(content, strict=True)
         moved = add(rec, day, count(content))
         if moved: write(content, rec)
         return moved
@@ -127,6 +133,10 @@ def days(root=ROOT, folder='tools/static-site/content'):
 def recount(content=CONTENT, root=ROOT, folder='tools/static-site/content', count=scores, say=print):
     """Write the record again from the repository's history, by the rule the site runs now. A line for a day no commit
     accounts for cannot arise: the tables change only by a commit."""
+    shallow = subprocess.run(['git', '-C', root, 'rev-parse', '--is-shallow-repository'], capture_output=True, text=True, check=True)
+    if shallow.stdout.strip() != 'false':
+        raise SystemExit('This copy of the repository holds only its latest commits, so the past cannot be counted from it. '
+                         'Run git fetch --unshallow first. Nothing was written.')
     record = {}
     for day, rev in days(root, folder):
         with tempfile.TemporaryDirectory(prefix='ise-history-') as tmp:

@@ -1621,23 +1621,33 @@ def consensus_of(c, pid):
     the page and on every page beneath it. Nothing here goes back into a number."""
     memo = c.__dict__.setdefault('_consensus', {})
     if pid in memo: return memo[pid]
-    by = c.__dict__.get('_rows_by_page')
+    # only what argues the belief: its reasons, findings and predictions, the page behind each one's linkage, importance
+    # and uniqueness, and the same beneath those. A more general belief it links, or a definition, tests nothing here.
+    below = c.__dict__.get('_argued_below')
+    if below is None:
+        below = c._argued_below = {}
+        for e in c.norm_edges:
+            if e['section'] in CONS.ENTRIES:
+                below.setdefault(e['page_id'], set()).update(e[k] for k in ('claim_id', 'link_id', 'imp_id', 'uniq_id') if e.get(k))
+    by = c.__dict__.get('_entries_by_page')
     if by is None:
-        by = c._rows_by_page = {}
+        by = c._entries_by_page = {}
         for e in c.rows[1]:
+            if e.get('section') not in CONS.ENTRIES: continue
             x = IT.parse_extra(e.get('extra'))
             by.setdefault(e.get('page'), []).append((e, x, user_slug(x.get('added_by')) or getattr(c, 'maintainer', None) or 'maintainer'))
     seen, todo = {pid}, [pid]
     while todo:
-        for r in c.reads.get(todo.pop(), ()):
+        for r in below.get(todo.pop(), ()):
             if r not in seen: seen.add(r); todo.append(r)
     filed, findings = {}, []
     for p in sorted(seen):
         for e, x, who in by.get(c.key.get(p), ()):
-            if who != CONS.NOBODY: filed[who] = filed.get(who, 0) + 1
-            if e.get('section') == 'evidence':
+            if who.lower() != CONS.NOBODY: filed[who.lower()] = filed.get(who.lower(), 0) + 1
+            if e['section'] == 'evidence':
                 own = EV.classify(c.specs.get(c.tabs.get(e.get('claim'))) or {})
-                findings.append((x.get('url') or e.get('source') or e.get('claim'), own['key'], own['erq'], x.get('blind'), bool(x.get('checked'))))
+                findings.append((CONS.names(x.get('url'), e.get('source')) or {e.get('claim') or e.get('text')}, own['key'], own['erq'],
+                                 x.get('blind'), CONS.dated(x.get('checked'))))
     sp, s = c.specs[pid], c.stats(pid)
     reasons = sp['args']['agree'] + sp['args']['disagree']
     listed = reasons + sp['evid']['for'] + sp['evid']['against'] + sp.get('pred_true', []) + sp.get('pred_false', [])
@@ -1659,13 +1669,16 @@ def score_chart(c, pid):
     t0, t1 = day(line[0][0]), max(today.toordinal(), day(line[-1][0]))
     lo, hi = min(v for _, v in line), max(v for _, v in line)
     if t1 == t0 or hi == lo: return ''
+    # the scale is never narrower than twice the band a steady Score may move in, so a small move looks small
+    least, mid = 2 * CONS.SWING * c.stats(pid)['tally']['gross'], (lo + hi) / 2
+    bot, top = (lo, hi) if hi - lo >= least else (mid - least / 2, mid + least / 2)
     X = lambda t: 8 + 584 * (t - t0) / (t1 - t0)
-    Y = lambda v: 108 - 88 * (v - lo) / (hi - lo)
+    Y = lambda v: 108 - 88 * (v - bot) / (top - bot)
     path = f'M{X(t0):.0f} {Y(line[0][1]):.0f}' + ''.join(f'H{X(day(d)):.0f}V{Y(v):.0f}' for d, v in line[1:]) + f'H{X(t1):.0f}'
     dots = ''.join(f'<g><title>{d}: {sf(v)}</title><circle class="hit" cx="{X(day(d)):.0f}" cy="{Y(v):.0f}" r="12"/>'
                    f'<circle cx="{X(day(d)):.0f}" cy="{Y(v):.0f}" r="4"/></g>' for d, v in line)
     return (f'<figure class="hist"><figcaption>Score from {line[0][0]} to {today}</figcaption>'
-            f'<div class="plot"><span class="hi">{sf(hi)}</span><span class="lo">{sf(lo)}</span>'
+            f'<div class="plot"><span class="hi">{sf(top)}</span><span class="lo">{sf(bot)}</span>'
             f'<svg viewBox="0 0 600 120" role="img" aria-label="Score {sf(line[0][1])} on {line[0][0]}, {sf(now)} on {today}, lowest {sf(lo)}, highest {sf(hi)}">'
             f'<path d="{path}"/>{dots}</svg></div></figure>')
 
@@ -9156,7 +9169,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(outline_spec(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
-    if os.path.exists(HISTORY.path(content)): shutil.copy(HISTORY.path(content), HISTORY.path(os.path.join(outdir, 'data')))
+    HISTORY.write(os.path.join(outdir, 'data'), c.history)
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)

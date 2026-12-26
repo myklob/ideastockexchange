@@ -699,8 +699,8 @@ feed it. Renders nothing when no open contract exists.
     agreeing with the page.
 13a. **Consensus** *(built site; belief pages with an entry filed)*: `Test / Now / Needed /
     Passed`, the five tests a belief passes when its Score has settled and enough different
-    people have tested it (days steady, people who filed, the largest share one person filed,
-    sources opened and read, reasons tested), then on one line the linkages argued and the
+    people have tested it (days steady, people who tested it, the largest share one person filed,
+    sources checked, reasons tested), then on one line the linkages argued and the
     independent studies cited, with how many were blind, then the Score over every day on
     record once it has moved. It never says people agree or that the belief is true, votes
     are not counted, and no score reads it (`tools/static-site/consensus.py`,

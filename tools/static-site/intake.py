@@ -810,7 +810,8 @@ class Git:
             if code != 0:
                 self('git', 'rebase', '--abort', ok=False)
                 self('git', 'reset', '--hard', f'origin/{self.base}')
-                reapply(); self.commit(paths, message)
+                # a job that finds its own work already there has nothing to commit, and still starts the publish
+                if reapply() != []: self.commit(paths, message)
         code, out = self('gh', 'workflow', 'run', 'pages.yml', '--ref', self.base, ok=False)
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '

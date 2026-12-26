@@ -314,22 +314,22 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         w = CF.STRUCTURAL[name]
         o.append(f'<tr><td class="t"><strong>{esc(name.replace("_", " "))}</strong></td><td>{w:.2f}</td><td class="u">{esc(why)}</td></tr>')
     o.append('</tbody></table>')
-    o.append(f'<p class="tot">Components that do not apply to a page are dropped and the rest renormalised, so a page is never punished for a signal its shape cannot carry. Across these {len(c.specs)} pages confidence runs from {f2(ks[0])} to {f2(ks[-1])}, mean {f2(sum(ks) / len(ks))}. The wiki also lists behavioural signals: up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a score over time. A published corpus has one snapshot and no users, so all seven carry weight zero and are reported as having no data rather than scored as zero. Wire them up and they take weight from the structural components.</p></section>')
+    o.append(f'<p class="tot">Components that do not apply to a page are dropped and the rest renormalised, so a page is never punished for a signal its shape cannot carry. Across these {len(c.specs)} pages confidence runs from {f2(ks[0])} to {f2(ks[-1])}, mean {f2(sum(ks) / len(ks))}. The wiki also lists behavioural signals: up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a score over time. All seven carry weight zero here. Votes are shown and never scored, past Scores are read by the test of <a href="#consensus">consensus</a> below and not by Confidence, and the site does not record the others.</p></section>')
 
     # ---------------------------------------------------------------- consensus
     o.append(sec('Consensus: a settled Score that enough people have tested', 'A belief has reached consensus when it passes all five tests. It is not a measure of agreement, no score reads it, and a belief can reach it with a Score below zero.', a='consensus'))
     T = CONS.TESTS
     o.append('<table class="plain"><thead><tr><th>Test</th><th>Passed at</th><th>How it is counted</th></tr></thead><tbody>'
              + ''.join(f'<tr><td class="t"><strong>{esc(T[k][0])}</strong></td><td>{need}</td><td class="u">{how}</td></tr>' for k, need, how in (
-                 ('settled', f'{CONS.DAYS} days', f'Counting back from today, the days over which the Score moved by no more than {pct(CONS.SWING)} of everything filed on the page, for and against together. A Score of 4 with 40 points filed has settled if it stayed within 4 points. A new reason on a page with little filed starts the count again.'),
-                 ('people', f'{CONS.PEOPLE} people', 'Accounts that added any entry to the page or to a page beneath it. An entry that names nobody is the maintainer&rsquo;s. One added anonymously counts for no one. Text drafted with AI tools counts for the person who filed it.'),
+                 ('settled', f'{CONS.DAYS} days', f'Counting back from the day this copy of the site was made from, the days over which the Score moved by no more than {pct(CONS.SWING)} of everything filed on the page, for and against together. A Score of 4 with 40 points filed has settled if it stayed within 4 points. A new reason on a page with little filed starts the count again.'),
+                 ('people', f'{CONS.PEOPLE} people', 'Accounts that filed a reason, a finding or a prediction on the page, on one beneath it, or on the linkage, importance or uniqueness page of any of those. A definition, a value or a work tests nothing and is not counted, and neither is what is filed on a more general or a similar belief. An entry that names nobody is the maintainer&rsquo;s. One added anonymously counts for no one. Text drafted with AI tools counts for the person who filed it.'),
                  ('diversity', f'{pct(CONS.SHARE)} or less', 'The entries the busiest of those accounts added, over all of those entries. It cannot see whether two accounts are one person, or whether five people think alike.'),
-                 ('sources', pct(CONS.SOURCES), 'Of the findings on the page and beneath it, those whose listing carries the day somebody opened the source.'),
+                 ('sources', pct(CONS.SOURCES), 'Of the findings on the page and beneath it, those whose listing carries the day the source was checked. Sometimes that was a record or an abstract of the source and not its full text.'),
                  ('reasons', pct(CONS.REASONS), 'Of the reasons listed on the page, those with at least one reason or finding on their own page, for or against.'),
              )) + '</tbody></table>')
     o.append('<p class="blurb"><b>What makes it stronger.</b> Two figures are shown with no bar, because consensus is improved by them and not made '
              'of them: the linkages argued on their own pages, and the independent studies cited beneath the belief (randomized trials, meta-analyses '
-             'and observational studies, each study once however many findings cite it), with how many were blind. A study is called blind only where '
+             'and observational studies, each study once however many findings cite it; a working paper and the article it became count as two unless a citation ties them), with how many were blind. A study is called blind only where '
              'the study itself says that the people taking part, or the people judging the result, did not know who was in which group.</p>')
     o.append('<p class="blurb"><b>The five bars are this site&rsquo;s judgment.</b> Nothing outside it sets them. A steady Score alone is not '
              'enough, because the Score of a page nobody visits is the steadiest of all. Past Scores are in <a href="data/scores.csv">data/scores.csv</a>. '
@@ -337,7 +337,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'changing their minds.</p></section>')
 
     # ---------------------------------------------------------------- every check on one argument
-    o.append(sec('Every check an argument goes through', 'Each one looks at a different way an argument can fail. Those marked Yes change what the argument adds to a Score.', a='every-check'))
+    o.append(sec('Every check an argument goes through', 'Each one looks at a different way an argument can fail. Those marked Yes change a Score, on the page the argument is listed on or on a page above it.', a='every-check'))
     o.append('<table class="plain"><thead><tr><th>Check</th><th>What it asks</th><th>Changes the Score</th></tr></thead><tbody>'
              + ''.join(f'<tr><td class="t"><a href="#{at}">{name}</a></td><td class="u">{ask}</td><td>{moves}</td></tr>' for name, at, ask, moves in (
                  ('Logical validity', 'parts', 'Do the reasons for it outweigh the reasons against it?', 'Yes'),
@@ -349,7 +349,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  ('A fallacy somebody has named', 'checks', 'Does it commit a named fallacy? Anyone can file that as a reason, on the argument&rsquo;s own page or on its linkage page, and anyone can answer it there.', 'Yes'),
                  ('A fallacy the wording suggests', 'checks', 'Does it use a phrase that often marks a fallacy? The page asks, and people argue the answer.', 'No'),
                  ('Structural checks', 'checks', 'Does it lead back to itself, rest only on authority, or stand unanswered?', 'No'),
-                 ('Confidence', 'confidence', 'How much work stands behind it?', 'No'),
+                 ('Confidence', 'confidence', 'How much work stands behind it? That sets how far it moves the truth of the claim it is listed under.', 'Yes'),
                  ('What would change the answer', 'sensitivity', 'If this one claim were settled, how far would the belief move?', 'No'),
                  ('Consensus', 'consensus', 'Has the Score settled, with enough different people testing it?', 'No'),
              )) + '</tbody></table></section>')

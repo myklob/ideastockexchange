@@ -586,9 +586,9 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 | Test | Now | Needed | Passed |
 |---|---|---|---|
 | Days the Score has been steady |   | 90 or more |   |
-| People who have filed entries |   | 5 or more |   |
+| People who have tested it |   | 5 or more |   |
 | Largest share filed by one person |   | 50% or less |   |
-| Sources opened and read |   | 90% or more |   |
+| Sources checked |   | 90% or more |   |
 | Reasons tested |   | 75% or more |   |
 
 Linkages argued: [N of N] · Independent studies cited: [N] ([N] randomized, [N] blind)
