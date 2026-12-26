@@ -372,6 +372,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                     'the claims tying them to the group, or findings under two different ties) and are not listed: they read alike '
                     'because each names the group and the people it is compared with, and no page weighs them side by side.'
                     if rep.get('one_group') else '')
+                 + (f' {rep["reasons"]:,} more are a reason and the claim it argues, which share their subject and are never weighed '
+                    f'side by side; such a pair is listed only at {MERGE:.2f} or more, where the reason says the claim again.'
+                    if rep.get('reasons') else '')
                  + '</p>')
     else:
         o.append('<p class="tot">Nothing in this corpus is above the flag.</p>')
