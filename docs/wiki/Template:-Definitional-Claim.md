@@ -4,7 +4,7 @@
 
 **Kind:** Page template  
 **Purpose:** What a word means or what counts as what. Settled by criteria both sides accept before the case is judged, then a check of the case against each one; the edge cases and the purpose of the definition are argued too.  
-**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind on its meta line  
+**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind at its foot  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/coda-best-picture-winner.html  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
