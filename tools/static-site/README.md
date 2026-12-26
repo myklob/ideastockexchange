@@ -161,6 +161,11 @@ discount and is meant to be.
     marks.py             the daily job behind a bet on a Score and a war of ideas with a last day: the day after
                          that day it writes the page's Score to content/marks.csv, once, and the pool is paid, and
                          the war fixed, from that record
+    score_history.py     what every belief's Score was on past days, in content/scores.csv: a line for each day a Score
+                         moved, added daily (.github/workflows/scores.yml). --recount writes the file again from the
+                         repository's history by the rule the site runs now; run it after changing how a Score is counted
+    consensus.py         whether a belief has reached consensus: a Score that has settled and enough different people
+                         testing it, five tests with published bars; nothing that scores reads it
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either

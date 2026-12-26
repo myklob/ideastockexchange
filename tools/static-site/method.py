@@ -11,6 +11,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import evidence as EV
 import confidence as CF
+import consensus as CONS
 from sensitivity import FLIP, STEPS, INERT, DEPTH
 from reasonrank import DAMPING
 from similarity import FLAG, MERGE, NGRAM
@@ -315,6 +316,44 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('</tbody></table>')
     o.append(f'<p class="tot">Components that do not apply to a page are dropped and the rest renormalised, so a page is never punished for a signal its shape cannot carry. Across these {len(c.specs)} pages confidence runs from {f2(ks[0])} to {f2(ks[-1])}, mean {f2(sum(ks) / len(ks))}. The wiki also lists behavioural signals: up and down votes, weekly visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a score over time. A published corpus has one snapshot and no users, so all seven carry weight zero and are reported as having no data rather than scored as zero. Wire them up and they take weight from the structural components.</p></section>')
 
+    # ---------------------------------------------------------------- consensus
+    o.append(sec('Consensus: a settled Score that enough people have tested', 'A belief has reached consensus when it passes all five tests. It is not a measure of agreement, no score reads it, and a belief can reach it with a Score below zero.', a='consensus'))
+    T = CONS.TESTS
+    o.append('<table class="plain"><thead><tr><th>Test</th><th>Passed at</th><th>How it is counted</th></tr></thead><tbody>'
+             + ''.join(f'<tr><td class="t"><strong>{esc(T[k][0])}</strong></td><td>{need}</td><td class="u">{how}</td></tr>' for k, need, how in (
+                 ('settled', f'{CONS.DAYS} days', f'Counting back from today, the days over which the Score moved by no more than {pct(CONS.SWING)} of everything filed on the page, for and against together. A Score of 4 with 40 points filed has settled if it stayed within 4 points. A new reason on a page with little filed starts the count again.'),
+                 ('people', f'{CONS.PEOPLE} people', 'Accounts that added any entry to the page or to a page beneath it. An entry that names nobody is the maintainer&rsquo;s. One added anonymously counts for no one. Text drafted with AI tools counts for the person who filed it.'),
+                 ('diversity', f'{pct(CONS.SHARE)} or less', 'The entries the busiest of those accounts added, over all of those entries. It cannot see whether two accounts are one person, or whether five people think alike.'),
+                 ('sources', pct(CONS.SOURCES), 'Of the findings on the page and beneath it, those whose listing carries the day somebody opened the source.'),
+                 ('reasons', pct(CONS.REASONS), 'Of the reasons listed on the page, those with at least one reason or finding on their own page, for or against.'),
+             )) + '</tbody></table>')
+    o.append('<p class="blurb"><b>What makes it stronger.</b> Two figures are shown with no bar, because consensus is improved by them and not made '
+             'of them: the linkages argued on their own pages, and the independent studies cited beneath the belief (randomized trials, meta-analyses '
+             'and observational studies, each study once however many findings cite it), with how many were blind. A study is called blind only where '
+             'the study itself says that the people taking part, or the people judging the result, did not know who was in which group.</p>')
+    o.append('<p class="blurb"><b>The five bars are this site&rsquo;s judgment.</b> Nothing outside it sets them. A steady Score alone is not '
+             'enough, because the Score of a page nobody visits is the steadiest of all. Past Scores are in <a href="data/scores.csv">data/scores.csv</a>. '
+             'They are counted by the rule the site uses now, from the tables as they stood each day, so a change to the rule does not read as people '
+             'changing their minds.</p></section>')
+
+    # ---------------------------------------------------------------- every check on one argument
+    o.append(sec('Every check an argument goes through', 'Each one looks at a different way an argument can fail. Those marked Yes change what the argument adds to a Score.', a='every-check'))
+    o.append('<table class="plain"><thead><tr><th>Check</th><th>What it asks</th><th>Changes the Score</th></tr></thead><tbody>'
+             + ''.join(f'<tr><td class="t"><a href="#{at}">{name}</a></td><td class="u">{ask}</td><td>{moves}</td></tr>' for name, at, ask, moves in (
+                 ('Logical validity', 'parts', 'Do the reasons for it outweigh the reasons against it?', 'Yes'),
+                 ('Verification', 'parts', 'Do its findings and its predictions bear it out?', 'Yes'),
+                 ('Strength of evidence', 'starts', 'What kind of source is it, how many times has the result been repeated, and how often did it hold?', 'Yes'),
+                 ('Linkage', 'linkage-counted', 'If it were true, would it strengthen or weaken this claim? Is it about the same subject, and does it answer the claim as stated?', 'Yes'),
+                 ('Importance', 'importance-page', 'How much does what it says matter here?', 'Yes'),
+                 ('Uniqueness', 'compared', 'Does it repeat another reason on the page?', 'Yes'),
+                 ('A fallacy somebody has named', 'checks', 'Does it commit a named fallacy? Anyone can file that as a reason, on the argument&rsquo;s own page or on its linkage page, and anyone can answer it there.', 'Yes'),
+                 ('A fallacy the wording suggests', 'checks', 'Does it use a phrase that often marks a fallacy? The page asks, and people argue the answer.', 'No'),
+                 ('Structural checks', 'checks', 'Does it lead back to itself, rest only on authority, or stand unanswered?', 'No'),
+                 ('Confidence', 'confidence', 'How much work stands behind it?', 'No'),
+                 ('What would change the answer', 'sensitivity', 'If this one claim were settled, how far would the belief move?', 'No'),
+                 ('Consensus', 'consensus', 'Has the Score settled, with enough different people testing it?', 'No'),
+             )) + '</tbody></table></section>')
+
     # ---------------------------------------------------------------- sensitivity and rank
     o.append(sec('What would change the answer', 'On every belief and claim page, each claim beneath it is held at false and then at true, one at a time, and the whole graph is recomputed.', a='sensitivity'))
     o.append(f'<p class="blurb">The sweep reaches {DEPTH} levels below a page, and every page says so along with how many pages sit deeper than that. The flip point, where a page crosses {f2(FLIP)} and the conclusion changes sides, is found by bisection to {STEPS} places rather than by algebra, because a closed form would be a second implementation of the rule and would drift from the first. An input that moves a page by less than {INERT:g} is reported as inert: nothing anyone could learn about it changes the answer. A second sweep holds the input’s confidence at 1, which is what it would be worth once the work behind it is finished, and the gap between the two sweeps is the value of doing that work.</p>')
@@ -545,7 +584,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         shown = ' · '.join('<code>' + esc(p) + '</code>' for p in pats)
         o.append(f'<tr><td class="t"><strong>{esc(name)}</strong></td><td class="u">{esc(what)}</td><td class="u">{shown}</td><td>{fcount.get(name, 0)}</td></tr>')
     o.append('</tbody></table>')
-    o.append('<p class="blurb">The two serious ones are also refused outright: before anything is published, a check over the two tables looks for a claim that supports itself, because a loop can hold any value at all and stay consistent, so there is no number to publish. <strong>Fallacy detection is not done.</strong> The wiki specifies pattern-matching the prose for ten named fallacies, each deducting from a score. On a site whose subject is often officials acting on their own interests, a matcher looking for &ldquo;attacking the person rather than the argument&rdquo; would fire on the central legitimate argument on page after page, and a score moved by a pattern match has no page anyone can argue with. A fallacy is argued instead, as a reason to disagree on the linkage page of the row it infects.</p></section>')
+    o.append('<p class="blurb">The two serious ones are also refused outright: before anything is published, a check over the two tables looks for a claim that supports itself, because a loop can hold any value at all and stay consistent, so there is no number to publish. <strong>A phrase match never lowers a score.</strong> The wiki specifies pattern-matching the prose for ten named fallacies, each deducting from a score. Here the match asks the question and people settle it. On a site whose subject is often officials acting on their own interests, a matcher looking for &ldquo;attacking the person rather than the argument&rdquo; would fire on the central legitimate argument on page after page, and a score moved by a pattern match has no page anyone can argue with. A fallacy is argued instead, and anyone can keep adding to that argument: a reason to disagree saying which fallacy it is, on the claim&rsquo;s own page or on its linkage page, counts from the day it is posted, and a reason against that one takes it back down.</p></section>')
 
     sa_claims = sum(1 for p in c.rows[0] if p.get('kind') in SA.KINDS)
     sa_rows = SA.row_pointers(c.rows[0], c.rows[1])[1]

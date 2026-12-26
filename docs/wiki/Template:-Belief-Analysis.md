@@ -577,6 +577,24 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 
 > **Builder notes**
 >
+> CONSENSUS: built site. A belief has reached consensus when it passes all five tests: its Score
+>     has settled and enough different people have tested it. Every cell is computed. Votes are not
+>     counted, no score reads it, and it never says that people agree or that the belief is true.
+
+## Consensus
+
+| Test | Now | Needed | Passed |
+|---|---|---|---|
+| Days the Score has been steady |   | 90 or more |   |
+| People who have filed entries |   | 5 or more |   |
+| Largest share filed by one person |   | 50% or less |   |
+| Sources opened and read |   | 90% or more |   |
+| Reasons tested |   | 75% or more |   |
+
+Linkages argued: [N of N] · Independent studies cited: [N] ([N] randomized, [N] blind)
+
+> **Builder notes**
+>
 > WHAT THE NUMBERS ARE MADE OF: the readout, formerly the Scorecard. It sits here,
 >     after the arguments and after What This Page Needs Right Now, because no score or
 >     verdict is announced before the arguments; the single Score on the heading

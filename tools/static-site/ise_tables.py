@@ -108,7 +108,7 @@ REFS = [('claim', 'id'), ('link', 'link'), ('imp', 'imp'), ('uniq', 'uniq'), ('d
 PLAIN = [('text', 'text'), ('source', 'source'), ('pattern', 'pattern'), ('category', 'category'),
          ('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'), ('deadline', 'deadline')]
 # everything else a row can carry, by section, written into and read out of the `extra` column
-EXTRA = {'component': ['type', 'stated', 'lb', 'assumes'], 'motive': ['advertised', 'actual', 'evidence'],
+EXTRA = {'evidence': ['blind'], 'component': ['type', 'stated', 'lb', 'assumes'], 'motive': ['advertised', 'actual', 'evidence'],
          'compromise': ['premise', 'difficult'], 'shared_interest': ['direction'],
          'value': ['value', 'srank', 'orank', 'why', 'shift'], 'definition': ['term', 'definition'],
          'dispute': ['what', 'move'], 'interest': ['value', 'measured', 'prevalence', 'prevalence_source'], 'media': ['type'],
