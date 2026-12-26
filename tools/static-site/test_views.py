@@ -544,6 +544,12 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
             for head in re.findall(r'<h2\b[^>]*>(.*?)</h2>', h, re.S):
                 self.assertNotRegex(text(head), r'\d[\d,]* of \d[\d,]*', f'{name}.html: a heading counts its table: {text(head)!r}')
             self.assertNotRegex(h, r'>All \d', f'{name}.html: a link to a full list counts it')
+        heads = 0
+        for name in sorted(n for n in os.listdir(self.out) if n.endswith('.html')):
+            for head in re.findall(r'<h[23]\b[^>]*>(.*?)</h[23]>', self.page(name), re.S):
+                heads += 1
+                self.assertNotRegex(head, r'<span class="n">\d', f'{name}: a heading counts what is under it: {text(head)!r}')
+        self.assertGreater(heads, 100, 'too few headings were read for this to have checked anything')
         notes = re.search(r'<div class="notes[^"]*">(.*?)</div>\s*</div>', self.page('about.html'), re.S)
         self.assertNotRegex(text(notes.group(1)) if notes else '', r'\b\d[\d,]* beliefs\b', 'about.html opens by counting the beliefs')
         self.assertGreater(checked, 10, 'too few opening lines were found for this to have checked anything')
@@ -744,12 +750,12 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         nobody, names anonymous, or names a page that is not a belief."""
         c, broken, out, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('b', 'anonymous', '2026-10-03', '32'), ('r1', 'mallory', '2026-10-03', '33')])
         self.assertEqual(broken, [], 'the proposer link on a belief page points at a page that was not written')
-        def meta(key):
+        def filed(key):
             with open(os.path.join(out, 'p', c.href(c.tabs[key])), encoding='utf-8') as fh: h = fh.read()
-            m = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
-            self.assertIsNotNone(m, f'{key} has no meta line'); return m.group(1)
-        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', meta('c'))
-        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', meta(key), f'{key} names no proposer the site credits')
+            m = re.search(r'<p class="filed"[^>]*>(.*?)</p>', h, re.S)
+            self.assertIsNotNone(m, f'{key} has no filing line'); return m.group(1)
+        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', filed('c'))
+        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', filed(key), f'{key} names no proposer the site credits')
 
     def test_a_row_added_by_nobody_named_is_credited_to_nobody(self):
         """A row recorded as added by anonymous came from an issue that named nobody. The maintainer did not enter

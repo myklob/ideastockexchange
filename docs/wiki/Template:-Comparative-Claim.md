@@ -4,7 +4,7 @@
 
 **Kind:** Page template  
 **Purpose:** Two cases side by side: an analogy, a precedent, a comparison of places or times. Its questions ask in what respect the cases are alike, whether they differ in a way that matters, and whether both are measured the same way.  
-**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind on its meta line  
+**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind at its foot  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/federal-reserve-barred-its.html  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE COMPARATIVE CLAIM TEMPLATE (2026-12-06, generated) =====
+> ===== ISE COMPARATIVE CLAIM TEMPLATE (2026-12-25, generated) =====
 > The template for a comparative claim. What it says: Two cases set side by side: one is like the other in the way that matters, or one ranks above the other on a named measure.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -66,12 +66,12 @@ The questions include the critical questions of the argumentation schemes [analo
 
 ## 1. Is it true?
 
-These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
 | 1 | In what respect are they compared?<br>Two things are alike in some ways and unlike in others; a comparison with no named respect cannot be checked. | [A] and [B] are compared on [respect] | [Definitional](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-definitional-template.html) | Definitions, on this page<br>[`meaning.definition`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#meaning.definition) |
-| 2 | Is the claim true of the other case?<br>An analogy borrows its force from what happened in the other case, so that comes first. | [B] [did / has] [the property] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
+| 2 | Is the claim true of the other case?<br>An analogy borrows its force from what happened in the other case, so that comes first. | [B] [did / has] [the property] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
 | 3 | Are the two alike in the way that matters?<br>Every two cases differ somewhere. The question is whether they differ where it counts for this conclusion. | [A] differs from [B] in [a respect that bears on the outcome] | [Comparative](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-comparative-template.html) | Reasons to disagree, on this page<br>[`truth.reason-against`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.reason-against) |
 | 4 | Is there a case just as similar that went the other way?<br>One good counterexample outweighs a stack of agreeable ones. | [C], as like [A] as [B] is, turned out [the other way] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Reasons to disagree, on this page<br>[`truth.counterexample`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.counterexample) |
 | 5 | Were both cases measured the same way?<br>A gap between two numbers can be a gap between two methods. | [A] was measured by [method], [B] by [another] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the cited finding's own page<br>[`challenge.proxy`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#challenge.proxy) |
@@ -104,4 +104,4 @@ The questions above are answered by claims of these kinds: [Comparative](https:/
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Comparative Claim template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Comparative Claim template (2026-12-25), generated from claim_types.py · ~Myclob

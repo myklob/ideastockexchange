@@ -61,7 +61,7 @@ class TheFile(unittest.TestCase):
         n = next(n for n in sample()['diagram']['state']['nodes'] if n['type'] == 'mitigation')['data']
         self.assertLessEqual(len(n['text']), A.TEXT); self.assertTrue(n['text'].endswith('...'))
         self.assertTrue(LONG.startswith(n['text'][:-3])); self.assertIn(LONG[len(n['text']) - 3], ' ,', 'cut inside a word')
-        self.assertEqual(n['notes'], LONG + '\n\n' + A.FROM + 'https://example.org/m')
+        self.assertEqual(n['notes'], LONG + '\n\n' + A.signed(LONG, 'https://example.org/m')); self.assertIn(': https://example.org/m (keep this line: ', n['notes'])
 
     def test_a_circle_of_pages_ends_and_reasons_stop_three_steps_down(self):
         circle = {None: [('a', 'One.', 1)], 'a': [('b', 'Two.', 1)], 'b': [('a', 'One.', 1)]}

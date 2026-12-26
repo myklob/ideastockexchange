@@ -70,7 +70,7 @@
     finding's truth with its source type under it. The producer is printed once.
 
   SECTION ORDER:
-    Header (breadcrumb / Topic name / Definition + Scope + Dewey / Topic Metrics)
+    Header (breadcrumb / Topic name / Definition + Scope / Topic Metrics)
     Continuum 1: Direction (Oppose <-> Support)
     Continuum 2: Claim Strength (Modest <-> Total)
     Continuum 3: General to Specific, with Branching Subcategories
@@ -85,11 +85,12 @@
       "what this is" text)
     Related Topics
     Contribute
+    Filing line (Dewey, only when the topic has one typed; small, grey, right-aligned)
 -->
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold; text-align: right;"><a style="font-size: 13px;" href="/">Home</a><span style="font-size: 13px;"> &rsaquo; </span><a style="font-size: 13px;" href="/topics">Topics</a><span style="font-size: 13px;"> &rsaquo; </span>[Parent Category, linked to its own topic page; a top-level topic leaves it and the arrow before it out]</h2>
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
 <h1>Topic: [Topic Name]</h1>
-<p style="font-size: 13px;"><strong>Definition:</strong> [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]<br /><strong>Scope:</strong> [What sits inside this page and what belongs to a neighbouring topic with its own page.]<br /><strong>Dewey:</strong> [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]</p>
+<p style="font-size: 13px;"><strong>Definition:</strong> [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]<br /><strong>Scope:</strong> [What sits inside this page and what belongs to a neighbouring topic with its own page.]</p>
 <div style="border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;">
 <p style="text-align: center; margin: 0;"><strong>Topic Metrics</strong><br /><a href="/algorithms/evidence-scores">Evidence Depth</a>: <strong>[N] findings listed</strong>, [N] with a source type named | <a href="/algorithms/reason-rank">Controversy</a>: <strong>[XX%]</strong> of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides) | <a href="/algorithms/importance-score">Importance</a>: <strong>[0.XX]</strong>, from [the belief it comes from, linked]</p>
 <p style="text-align: center; margin: 6px 0 0 0; font-size: 11px; color: #777;">[N] beliefs and [N] pages beneath them. Every score on this page is read from one of those pages. Where a belief sits under Direction and Claim Strength is typed by its author: it says which way the belief points and how strongly it is worded, not how well it holds up. Importance is the highest importance among the beliefs here, each the validity of the most valid interest it lists; it is grey while nothing behind it is argued, and blank, never a constant, when no belief here lists an interest.</p>
@@ -444,5 +445,6 @@
 <p style="font-size: 13px;">Every table above that takes a row has a form under it that files a row in that table; the Evidence Ledger and Best Media are read from the belief pages beneath the topic, so a finding or a work is added on the belief page it bears on. Submitting opens a prefilled GitHub issue; you need a free account. A check runs first for a claim already saying the same thing, so a duplicate becomes a vote for the claim already here.</p>
 <p style="font-size: 13px;">[Propose a belief form: one complete sentence someone could agree or disagree with, filed under this topic.]</p>
 <p style="font-size: 13px;">If you would rather use git, every cell here is a row in the <a href="https://github.com/myklob/ideastockexchange">repository</a>: a belief is a page row with this topic's key, and a cell on this page is an edges row with the topic's key as its page.</p>
+<p style="font-size: 11px; color: #666; text-align: right;">Dewey [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]</p>
 <p style="font-size: 11px; color: #777;">Built from revision [revision], committed [date]. Every number above is computed from the tables in that revision.</p>
 </div>

@@ -63,19 +63,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Breadcrumb (Home › Topics › Category › Subcategory, then the page this belief
 >       is listed on when it is a row on another page; it stops at the page above,
 >       because the belief is the heading right under it)
->   Header (Belief / metadata: Dewey N,
->       only when the topic's dewey column is typed · Kind of claim: empirical,
->       causal, predictive, comparative, definitional, value, policy or legal,
->       which sets the questions the page has to answer
->       (templates/claim-<kind>-template.html; read from the claim, never scored)
->       · Position on the topic axis (typed, not scored); the topic and the page
->       the belief is listed on are the breadcrumb's, so the line does not repeat
->       them / As listed: "[the wording on the page that lists it]", only when
+>   Header (Belief / As listed: "[the wording on the page that lists it]", only when
 >       that wording differs from the heading, unlinked because the breadcrumb
->       names that page). The heading line's single Score is the only number above the
->       arguments, and it opens the rule that produced it. No "Sections:" jump list
+>       names that page). Nothing under the title says how the page is filed: that is
+>       the Filing line, the last line of the page. The heading line's single Score
+>       is the only number above the arguments, and it opens the rule that produced it. No "Sections:" jump list
 >       on PBworks, which strips the anchors it needs (Rule 5); the built site puts
->       one unlabelled line of plain links under the metadata, to the parts the page has,
+>       one unlabelled line of plain links under the heading, to the parts the page has,
 >       in the owner's words: Arguments, Evidence, Criteria, Assumptions,
 >       Cost-Benefit, Interests, Values, Resolution, Definitions (Rule 2).
 >   1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
@@ -134,7 +128,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          a subject, with Measured By and Prevalence under it / Validity /
 >          Drives / Score / Value; Score = Validity x Drives; under the side, a
 >          Pretextual or low validity line naming each interest whose validity
->          reads below 0.50, only when the side has one)
+>          reads 0.20 or lower, only when the side has one)
 >       c. Interests and Motivations, the Opponents side (symmetric)
 >       d. Shared and Conflicting Interests (Shared Interests with Score + the
 >          computed Primary Conflict Pair line: the highest Validity x Drives
@@ -192,7 +186,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       close date Kalshi and Polymarket ask of a suggested market, as text to
 >       copy, with the way each takes a suggestion; no score reads an exchange)
 >   14b. Add to This Page (the participation block: one form per table on the
->       built site, vote links on the heading line; a vote never moves a score)
+>       built site, vote links on the heading line; a vote never moves a score; its
+>       last line opens the form that links the same claim on another argument site)
 >   14c. Structural Checks (built site; Finding / How serious / What it means;
 >       faults the shape of the argument shows, none of which moves a score)
 >   14d. Scoring Engine and Cite This Page (built site; Quantity / Value, with
@@ -201,6 +196,11 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   15. Contribute / footer
 >   16. Related Topics (the category cluster; current page as plain text; the
 >       static site calls it Related Beliefs)
+>   Filing line (the last line, small, grey, right-aligned: Dewey N, only when the
+>       topic's dewey column is typed · Kind of claim: empirical, causal, predictive,
+>       comparative, definitional, value, policy or legal, which sets the questions the
+>       page has to answer (templates/claim-<kind>-template.html; read from the claim,
+>       never scored) · Position on the topic axis (typed, not scored))
 >   The static site may also follow Definitions with Structural Checks and Scoring
 >   Engine, which list or derive rather than analyse (Rule 1). A part with nothing
 >   filed is left off the built page; its Add link sits under Add to this page.
@@ -210,8 +210,6 @@ Home (`/`) › Topics (`/topics`) › [Category] › [Subcategory] › [The page
 AUTHORING RULES (hidden text; leave in place, readers never see this): state the belief in positive form so the page headlines the supported claim. Every argument cell must be a complete, atomic proposition whose pro/con direction is evident from the cell alone. Each claim stands on its own with its context written in: name what it is about, never “these rules”, an opening “It” or “the belief”, because the claim is read on its own page. Never fill a score cell for an empty item. All scores stay [bracketed] until the ReasonRank engine computes them. Every table sorts by its rank key, descending; rows enter and rank only by the performance of their pro/con sub-arguments, never by editorial placement. Every row in every table is a scored relationship between this belief and the row's content; the software renders each table's top five rows and collapses the rest, so a row's position always traces to its score. Every evidence item must name what it bears on: a specific argument above, identified by its opening words, or this belief directly. Cells of the readout (What the numbers are made of) marked auto-derived are computed from the tables above it, never hand-picked. Arguments fail logically and go in the tree; evidence fails empirically and goes in the ledger. Spell words out: no abbreviated column headers, no cryptic placeholder tokens. Underscored [Bracketed_Tokens] are machine-replaceable substitution slots; leave the underscores so a script can find them, but keep every word readable. An Importance of [0.50] is the default that means not yet differentiated, the neutral start rather than a penalty or a claim of importance either way; differentiate it whenever the material supports doing so. Never ship an unverified link: check every href before publishing, and when a target page does not exist, use plain text rather than a dead link. When publishing an instance of this template, delete any section that would ship with nothing but blank cells; empty scaffolding is not analysis, and a short correct page beats a long blank one. When migrating an old page, preserve its filled content somewhere on the new page (People lists go to People on the Record; equivalent phrasings go to Similar Beliefs) rather than deleting it. SCORE: the Score on the heading line is the only number above the arguments; a click on it opens the rule that scores this kind of debate, worked through with this page’s numbers, with the truth score the page passes up printed beside it, and what it is made of is read out after What This Page Needs Right Now. INVITATION BLOCK: the boxed block under the H1 holds what is typed for the page and nothing printed on every page alike: it names an itch the reader already feels, asks the one question this page dissects, and names one specific slot a newcomer can fill in five minutes; a part nobody typed is left out rather than worked out from What This Page Needs Right Now, and a page with none of them typed has no box; it never asks "what do you think," it invites the reader who disagrees, and it passes the reciprocity test (it names a behavior, never a tribe, so it would read the same to either side). OBJECTIVE CRITERIA: each criterion is a belief with its own page and its Score is that page’s truth; it also carries four labels (validity, reliability, linkage, importance) typed by the author, which no score reads; the Reading That Would Strengthen and the Reading That Would Weaken must differ from each other, and every page includes at least one deliberately failing criterion scored low with its reasons, because a rubric with no failing example does not show readers where the line is. WHAT THIS PAGE NEEDS: the table above Contribute names concrete gaps (a missing counterargument stated as the shape of the argument wanted, an evidence slot, an unfilled criterion reading), each with where it goes and who is best placed to fill it; update it as gaps fill. ADD TO THIS PAGE: the block between that table and Contribute is the participation block; on the built site every table that takes rows carries a form like it, the heading line carries Agree and Disagree vote links after the score, and a vote is shown and never counted, because a claim nobody has argued is worth nothing however many people like it. ROW FORMULA: a row in the Argument Trees or the Evidence Ledger contributes sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness to the page above it. Truth is the row's own page score on 0 to 1; a claim nobody has argued sits at 0.50, so (2 x Truth - 1) is 0 and the row reads exactly 0, however famous the claim. Confidence is how much of the work behind that page has been done (0 to 1); a claim with no page contributes 0. Linkage, Importance and Uniqueness are each argued on a page of their own and read a labelled constant until then (Linkage 1, Importance 0.5, Uniqueness 1). Nothing on this page can be padded by listing more. SOURCE TYPES: the Evidence Ledger's Source type cell holds one of the engine's eighteen types, and the type sets where a finding's truth starts before anyone argues it (the weight is how far that kind of source can move it; a finding every replication confirms starts at 0.5 plus half the weight, one every replication contradicts starts at 0.5 minus half the weight, and one at half agreement starts at 0.50 whatever its type): Statistics and data, with the source cited (statistics, 0.90, starts at 0.95) / Primary official record: statute, judicial holding, agency rule, sworn filing (record, 0.90, starts at 0.95) / Randomized controlled trial (rct, 0.85, starts at 0.925) / Meta-analysis (meta, 0.80, starts at 0.90) / Observational or correlational study (observational, 0.75, starts at 0.875) / Historical trend, with references (historical, 0.70, starts at 0.85) / Expert testimony with supporting data (expert_data, 0.65, starts at 0.825) / Expert or social media claim (expert_claim, 0.60, starts at 0.80) / Personal experience or anecdote (anecdote, 0.55, starts at 0.775) / Common sense or logic (logic, 0.50, starts at 0.75) / Analogy or metaphor (analogy, 0.45, starts at 0.725) / Cultural norm (norm, 0.40, starts at 0.70) / Intuition or gut feeling (intuition, 0.35, starts at 0.675) / News or media report (news, 0.30, starts at 0.65) / Survey or poll (survey, 0.25, starts at 0.625) / Eyewitness testimony (eyewitness, 0.20, starts at 0.60) / Visual evidence (visual, 0.15, starts at 0.575) / Historical artifact (artifact, 0.10, starts at 0.55). A finding with no source type named starts at 0.50 exactly and pulls nothing either way. Classify what the claim says, not the instrument that produced it: a published poll result is a statistic, what the public believes inferred from it is a survey. TYPED INPUTS: cost and benefit estimates and their ranges, Prevalence (interest tables), each finding’s source type, replications and share agreeing, the four criteria labels, the supporters’ and opponents’ value ranks, the load-bearing flag and the position on the topic axis are typed by a person, not computed; each is labelled typed where it appears, a typed number carries its source in the cell or in a parenthetical, and a typed number without a source stays blank. No sentence written for this one page goes on it: no hook, question, ask, bottom line or commentary. No em dashes anywhere on the page; use commas, parentheses, or separate sentences.
 
 # Belief: [Insert Belief Statement Here] Score [Score] (`/algorithms/truth-scores`)
-
-Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] · Position on the topic axis (typed, not scored): [-100 to +100]
 
 As listed: “[The wording on the page that lists this belief, only when it differs from the heading above; leave this line out otherwise]”
 
@@ -424,7 +422,7 @@ Each interest is a need with a subject (who needs what), argued two ways that ne
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 **Opponents**
 
@@ -432,7 +430,7 @@ Pretextual or low validity: [each interest on this side whose validity reads bel
 |---|---|---|---|---|
 | [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
-Pretextual or low validity: [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
+Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 ## 🔗 Shared and Conflicting Interests
 
@@ -597,7 +595,7 @@ How to read this page: nothing here is placed by editorial choice. The heading l
 
 Every table above takes rows from readers. On the built site each of those tables carries a form like the one below: type one complete sentence, and as you type the page shows the claims already on the site that say the same thing, so a duplicate becomes a vote for the claim already here instead of a second page. Submitting opens a prefilled GitHub issue; a free GitHub account is the cost. A check on GitHub then either records your vote or opens a pull request that adds your rows for the maintainer to merge.
 
-The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
+The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The last line of the block opens a form that links the same claim on another argument site. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.
 
 > **Builder notes**
 >
@@ -646,3 +644,5 @@ Posted by ~Myclob. Contact me (`/contact`) to contribute to the Idea Stock Excha
 1. [Sibling belief 1]
 
 2. [Sibling belief 2]
+
+Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] · Position on the topic axis (typed, not scored): [-100 to +100]

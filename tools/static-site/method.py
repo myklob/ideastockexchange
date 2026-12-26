@@ -18,6 +18,7 @@ import integrity as IG
 import fallacy as FALLACY
 import standalone as SA
 import views as VW
+from reason_tracker import RULE as TRACKER_RULE
 import market as MARKET
 import predictions as PRED
 import score_rules as SR
@@ -191,6 +192,17 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'It feeds no truth score: what a page passes up to the truth score of '
              'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
+    n, alike, apart = c.tracker_agrees()
+    if n:
+        o.append('<p class="blurb" id="reason-tracker"><b>Another site&rsquo;s rule, run over the same entries.</b> '
+                 f'<a href="{TRACKER_RULE}">Reason Tracker</a> averages the reasons where a Score adds them up, so six unquestioned reasons with '
+                 'none against come to what one does there, and a claim with nothing filed on it scores 1. What is run here is the simplified form '
+                 'that site publishes, in which a reason argued below 0 counts for the other side; in its full rule such a reason counts for '
+                 'nothing, unless it is marked as one that can flip. '
+                 f'Over the {n} beliefs with anything listed it comes out on the same side as the Score on {alike} and on the opposite side on '
+                 f'{apart}; on the rest, one or both read zero. Its number for each belief is beside the truth score and the share for, in '
+                 '<a href="compare.html">Where counting every reason and the truth score disagree</a>. '
+                 'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
     fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)
@@ -354,6 +366,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                     'the claims tying them to the group, or findings under two different ties) and are not listed: they read alike '
                     'because each names the group and the people it is compared with, and no page weighs them side by side.'
                     if rep.get('one_group') else '')
+                 + (f' {rep["reasons"]:,} more are a reason and the claim it argues, which share their subject and are never weighed '
+                    f'side by side; such a pair is listed only at {MERGE:.2f} or more, where the reason says the claim again.'
+                    if rep.get('reasons') else '')
                  + '</p>')
     else:
         o.append('<p class="tot">Nothing in this corpus is above the flag.</p>')

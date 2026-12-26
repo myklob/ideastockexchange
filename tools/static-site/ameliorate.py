@@ -24,8 +24,9 @@ notes above the address of its page here. A justification there is a tree, so a 
 nodes, and a claim met again beneath itself is not walked again. LEFT_OUT has no counterpart there.
 
 Ameliorate gives every node and edge a new id when it opens a file and keeps their notes, so the notes are what tells a
-line drawn there from one of these: a node's hold its sentence and, after FROM, its page's address, and an edge's hold what
-it was listed as. bring.js reads both, on outline.html, and turns what was added or changed there into a Reason Outline.
+line drawn there from one of these. A node's hold its sentence and then a line that starts with FROM: its page's address and
+a mark of the sentence (mark), so the words can be told from whatever a person types around them. An edge's hold what it was
+listed as. bring.js reads both, on outline.html, and turns what was added or changed there into a Reason Outline.
 
 No score is in the file. A score there is one reader's typed opinion from 1 to 9, and a number of this site's put in its
 place would read as a person's. Nothing here reads a score or is read by one: the builder hands this module plain lists
@@ -38,7 +39,7 @@ TEXT, NOTES, DEPTH = 200, 10000, 3      # its limit on a node's text and notes; 
 LEFT_OUT = 'scores, linkage, importance and uniqueness pages, predictions, interests, and reasons more than three steps down'
 COSTS, REASONS = 'Costs and benefits', 'Reasons for and against'     # the two views a file opens with
 # In the notes of every node and edge written here, and in the same words in bring.js, which reads them back
-FROM = 'On the Idea Stock Exchange: '
+FROM = 'On the Idea Stock Exchange'
 HERE = 'Listed on the Idea Stock Exchange '
 LISTED = {'benefit': 'as a benefit', 'detriment': 'as a cost', 'obstacle': 'as an obstacle for supporters',
           'obstacle against': 'as an obstacle for opponents', 'mitigation': 'as a compromise', 'support': 'for the claim it points to', 'critique': 'against the claim it points to'}
@@ -52,6 +53,22 @@ def short(words):
     words = ' '.join(str(words).split())
     if len(words) <= TEXT: return words
     return words[:TEXT - 3].rsplit(' ', 1)[0].rstrip(' ,;:') + '...'
+
+
+def mark(words):
+    """A sentence's length and a sum of its letters, which bring.js works out again to tell whether a box still has its
+    words and to find the sentence among whatever a person typed around it. Letters are counted the way a browser counts
+    them, and those nobody can see are left out, as they are there."""
+    words = ' '.join(re.sub(r'[\x00-\x08\x0e-\x1f\x7f\u180e\u200b\u2060\ufeff\ufffe\uffff]', '', str(words)).split()).encode('utf-16-le')
+    letters = [words[i] + 256 * words[i + 1] for i in range(0, len(words), 2)]
+    total = 0
+    for x in letters: total = (total * 31 + x) % 2 ** 32
+    return f'{len(letters)}.{total:x}'
+
+
+def signed(words, address=None, belief=False):
+    """The last line of a box's notes: where its claim stands here, and its mark."""
+    return f'{FROM}{": " + address if address else ""} (keep this line: {"belief " if belief else ""}{mark(words)})'
 
 
 def topic(key, words, action, listed, parts, url=None, about=''):
@@ -68,7 +85,8 @@ def topic(key, words, action, listed, parts, url=None, about=''):
     def node(kind, text, page, *path, own=False, argued=None, custom=None):
         whole = ' '.join(str(text).split())
         at = url(page) if url and (own or page is not None) else None
-        notes = '\n\n'.join(x for x in ('' if kind == 'rootClaim' else whole, FROM + at if at else '') if x)[:NOTES]
+        last = '' if kind == 'rootClaim' else signed(whole, at, own)
+        notes = whole[:NOTES - len(last) - 2] + '\n\n' + last if last else ''
         data = {'customType': custom, 'text': short(whole), 'notes': notes}
         if argued: data['arguedDiagramPartId'] = argued
         nodes.append({'id': ident('n', *path), 'type': kind, 'data': data})

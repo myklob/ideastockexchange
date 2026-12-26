@@ -358,8 +358,8 @@ need at stake); it chooses the heading's number and nothing else, and no scorer 
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
 effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
-`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
-heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
+`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line at its
+foot: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
 No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with one exception that moves nothing yet: a Score's factor weights are looked up by it (`tally.BY_KIND`, empty today).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
@@ -415,11 +415,27 @@ atomic claims, Rule 3 (the owner, December 2026, of a Die Hard reason that also 
 and kids inclusion doesn't seem to support the argument"): `batches.py` cuts the reasons not yet judged, `atomic.js` is the
 Workflow script (one editor a batch, then a second reader told to break each rewrite), and `apply.py` files the decisions.
 The reason keeps its page and key and takes the core claim as its words; a "because" half becomes a reason on the reason's
-own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing), a second claim a new
-reason beside it, and a poll or figure a finding on its own page. Nothing argued is deleted, new rows are appended because
-`factcheck/judged.json` names rows by position, and a rewrite that fails `standalone.py` or carries a number the reason did
-not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
-hands out only what is left (1,827 reasons on 358 pages when the first run stopped). A reason one reader kept as it was, which no second reader saw,
+own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing, and shown as hover text on
+the row's Linkage figure), a second claim a new
+reason beside it, and a poll or figure a finding on its own page. **The core is the half that shows which side the reason
+is on**: a reader given every new sentence without its side could not place 73 of 1,613, nearly all of them a fact kept as
+the core ("Every gasoline car sold today will be on the road for many years.") with its point moved to the linkage page.
+**A half that only backs up the core goes under it, never beside it**, because a Score adds up what is filed side by side
+and would count one point twice: of 128 pairs split from reasons that were words only, 79 were one claim and its support,
+filed side by side because such a reason had no page. `apply.py` now opens the page. A premise the core needs and does not
+follow from ("An unusable check deters nobody") is the step on the linkage page, not a support. Before a step is added to a
+linkage page that already has its sentence, read what that page says: three of the last run's repeated a reason there. And word
+the halves of a pair apart: reasons on one side that read nearly alike (`similarity.MERGE`) share the worth of one, and four pairs
+had been halved only because both halves opened with the same words.
+Nothing argued is deleted, and a rewrite that fails `standalone.py` or carries a number the reason did
+not have is held and listed. **One claim, one page:** where the core comes out word for word what a finding on the reason's
+own page says, `apply.py` gives the reason that finding's source and strength and folds the finding's page into it
+(`content/moved.csv` holds the old address, which forwards); where a part says what a page already says, that page is
+listed. A folded row's place is filled by the last row, because `atomic/judged.json` names a words-only reason by its place.
+Run new sentences past the pages already there (`similarity`) before filing: the word-for-word check misses a rewording.
+`atomic/judged.json` records every reason judged with the words it was judged in, and every part split off (`part`), so a rerun
+hands out only what is new. Every reason has been judged (December 2026). Of the reasons the first reader of all kept, about 200 looked
+compound and were read again; a reason one reader kept as it was, which no second reader saw,
 is marked `second_reader: false`, and `batches.py --all` hands every reason out again. A correction a fact-check filed is never handed out: its words were checked as they stand.
 Nor is a reason whose page says what it rests on (an `etype`): a fact-check gives a reason that states only facts its source's
 strength for the sentence as it reads, and reworded, two of them had left a dictionary's and a court's strength on the inference
@@ -428,13 +444,12 @@ because its own words were never checked and a row that says it was is not hande
 sentences another way (`factcheck/split.json`: the fact a confirmed reason rests on, filed as a sourced finding under it), so
 where a reason was reworded to exactly that fact the reason holds the tier itself (`whole` in `split.json`) and no second page
 says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
-Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
-beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
-more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). The one exception is a reason
-reworded to exactly a fact the fact-check had already checked: 16 of them hold their source's strength themselves, and seven
-beliefs' truth moved by 0.005 or more through those alone (fish feeling pain 0.51 to 0.60, Texas connecting its grid across
-0.50 to 0.55), because a reason that states only a checked fact counts at its source's strength. An argument already on a reason's
-own page may answer a half that became a separate reason; refile it under the claim it answers, by hand. There is no verdict module any more: a
+Splitting barely moves a truth score, because nothing split off is argued yet: the last 1,225 rewrites moved the truth of 31
+of 332 beliefs by 0.005 or more, the most by 0.064, nearly all where a reason now states only a fact the fact-check had
+checked and so counts at its source's strength. A Score moves by what each new reason weighs (180 beliefs, 1.06 at most, and
+a belief near zero can cross it). **An entry already on a reason's own page may answer a half that became a separate claim:
+refile it under the claim it answers.** Two readers of 369 such entries moved 64, among them corrections of a half the
+reason no longer states ("Most of the bills do reach spouses and dependent children"). There is no verdict module any more: a
 page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
 page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
@@ -477,7 +492,7 @@ and the what-to-argue-next queue each have a page of their own. **Every belief i
 analysis is ever deleted.** That is the owner's standing rule (quality is ranked, not gated): a belief that meets
 `publish.CORE_BAR` (reasons both ways, evidence, objective criteria, predictions or a falsifiability test, costs and
 benefits, interests) is complete and comes first in every ranking (`Corpus.complete`, `best_beliefs`); every other
-belief is a draft, published with a `draft` mark in lists and on its own meta line, saying what it still needs, and
+belief is a draft, published with a `draft` mark in lists and under its own title, what it still needs on the filing line at its foot, and
 listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking it lower, never by removing it or its
 rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
 keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
@@ -702,7 +717,8 @@ and adds Google's owner tag to the page that stands there. This site is still a 
 takes no address with a folder in it. It does take a name under a public suffix, which `github.io` is, so
 `myklob.github.io` itself could be tried, but its top belongs to a repository that does not exist and Google's own pages
 disagree about it; an address of the site's own is the sure way. `ideastockexchange.org` is the owner's and shows his
-WordPress.com blog, and moving the blog to `blog.ideastockexchange.org` frees it (`tasks.csv`, first line, has the steps). `privacy.html` says what
+WordPress.com blog, and it stays there (the owner, December 2026: "Keep both"), so this site needs a name beside it (`tasks.csv`, the
+advertising line, has the choices). `privacy.html` says what
 the site records and what runs today, from the same file. **An advertisement never reads or moves a score, a ranking or
 what a card lists**: nothing but `render_site.py` imports `ads.py`, which imports no module of the site's and names no
 file but its own, and the builder hands it only a finished page's file; `test_ads.py` holds all three by what each file
@@ -711,6 +727,23 @@ and `import zlib, tally` alike). The owner's earlier
 writing argued against ranking for revenue ("Can't buy rankings (no ad revenue motive)"); that is why the firewall is a
 test, and those words are filed as reasons to disagree on the advertising belief's page. No secret goes in `ads.csv`; a
 publisher id is public by design. The owner chose AdSense on 2026-12-25; the first line of `tasks.csv` says what is done and what waits on him.
+
+### Product pages (templates only so far)
+
+The owner, December 2026: "I think we will make more money on the product analysis portion of the website. Can you do more to
+develop that? At least the templates?" Three templates share one form: `product-category-template.html` (the best product for
+a use, the page a shopper looks for first), `product-comparison-template.html` (product A or product B, where agreeing is
+choosing A) and `product-review-template.html` (one product). Each title is an ordinary belief, so a product's Score is
+counted by the rule every Score is and there is **no product scoring rule**: the 70/15/15 blend in the unpublished app is not
+to be carried over. Criteria are fixed for the use before any product is entered. **No score, ranking or order reads whether
+a product pays**, a product that pays nothing is listed and linked on the same terms, each seller row says whether its link
+pays, `(paid link)` stands beside every link that does, and no sentence reads as if this site tested anything. The templates'
+notes hold those rules with their sources; `tasks.csv` has the steps. No product type is filled until the owner names one.
+
+**The address is on hold** (the owner, the same day, after choosing the free debate.ideastockexchange.org: "I want to work
+out some more kinks before I pay for an address"). `address.py` holds the site's address: the publish workflow passes the one
+GitHub serves, everything else uses the first one, and a pasted address of either kind is read as the site's own. Never write
+the address out in the builder; use `address.SITE`. The vocabulary's `ise:` prefix stays at the first address on purpose.
 
 ### The views (`views.py`, `market.py`)
 
@@ -743,11 +776,16 @@ is the side page, questions and answers beside a map of the site, and `help_line
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
-Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and
-no explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
+Contribute heading at the foot for the same reason, and the line under the heading holds a draft's mark and no
+explanation. "Votes never move a score." stood there on every page until the owner (December 2026) said "I want to move all
 explanations like this to the bottom or keep them in context. It is weird to say this, and not have it be near the discussion
 of the vote": it is now `votes_note()`, under how to take part, in terms of what is popular and what is strong, linking
-What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens. Under a belief's meta line sits one line of links with no
+What a vote says in the guide, which links Votes vs the analysis. How a claim's kind was read moved the same day into the panel the Score opens.
+**How a page is filed is a quiet, right-aligned line at its foot** (`filed_line()`, `.filed`; the owner, December 2026, of a line
+that opened "Dewey 791.4": "it needs to be more in the background, right justified or at the bottom of the page"): Dewey, the kind
+of claim, the position on the topic axis, what a draft still needs and who proposed it. Whatever is left under a title is short,
+grey and right-aligned, and so are captions and totals under the tables, by one CSS rule. A prediction's deadline stays under its title
+on a line of its own (`.due`), because the claim cannot be judged without it. Under a belief's heading sits one line of links with no
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
@@ -917,9 +955,27 @@ listed on and asks what can be asked of it: is it true, does it bear on this pag
 repeat another reason here, is its reasoning flawed, each answer a post for or against (`RESPOND`, `render_respond()`).
 Intake's field is `Argument listed on the page`, and the two older labels still parse (`intake.RENAMED`).
 
+**Every number on an argument's line opens what argues it** (the owner, December 2026: "When you click on truth ... you
+should see the sub-arguments that the argument is or isn't 1) logically valid and 2) verified", "When you click on linkage
+... If this were true (X) it would necessarily strengthen the belief that: Y", and "When you click on 'Uniqueness 1.00' it
+would take you to a page with all the similar ways of saying the same thing and see upstream and downstream"). So a claim
+page's one section Is it true? has two halves, `VALID_ASKS` (reasons) and `VERIFIED_ASKS` (findings and predictions), always
+both shown, and Truth links to `#true` (`TRUTH_AT`). Linkage, Importance and Uniqueness open the argument's own page of that
+kind, and where it has none (nearly all of 11,000 listings) one shared file for each question, `linkage.html`,
+`importance.html` and `uniqueness.html` with the page and the argument in the address (`render_listing`, `LISTING_JS`), filled
+in from `p/<key>.json`; never write a file per listing, which would be some 30,000. Importance was not asked for by name and
+was made to work the same way, because one dead number beside three that open reads as a fault. The linkage wording is the
+owner's and is settled: "necessarily", never "significantly". Upstream and downstream come from what a person filed first
+(`filed_sayings`), then from wording (`Similarity.sayings`: a claim that holds most of the other's words and adds its own is
+the narrower one), each line saying which. A Similar Beliefs row is a more extreme or more moderate version and never "the
+same point"; a broader or narrower belief filed on the disagree side is a principle against the claim and is kept off both
+pages; and wording never shows a conclusion as the broader version of what is listed under it (a poll about a belief quotes
+the belief). A shared page opened for a listing that is gone, or that cannot load, says so and offers no post. It is display only, in `sayings` in `p/<key>.json`, and no scorer reads it.
+Only an argued uniqueness page or the wording bar that was there before moves a Uniqueness.
+
 **A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
-agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
-(`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
+agree/disagree template"). Its section is headed `Is it true?` where a belief page says Argument Trees
+(`REASONS_TITLE`), holds the two halves above, and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
 its answer is filed and a link that posts one (`kind_questions()`). A part nothing is filed in is not shown and not listed as missing (the owner, December 2026, of a table that read
 "Evidence Ledger: no findings cited yet": "Don't do this. Just hide fields that don't have findings yet."); every empty
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
@@ -1131,15 +1187,18 @@ are the versions to raise after reading its source again.
 **A topic comes back the same way, by hand** (`bring.js`, on `outline.html#ameliorate`). It reads a downloaded topic file in
 the reader's browser, sends nothing, and writes a Reason Outline into a box for the reader to word and post, so intake, the
 duplicate check and `standalone.py` all apply. Ameliorate gives every box and line a new id when it opens a file and keeps
-their notes, so the notes are what says a box or a line came from here: a box's hold its sentence and, after
-`ameliorate.FROM`, its page's address, and a line's hold `ameliorate.HERE` and what it was listed as, the same words in both
-files (`test_bring.py`). Only an address after `FROM` makes a box one of this site's pages, because a person's own notes may
-name a page. Every belief sent out and brought back adds nothing, and what was added there comes back filed where it was
-drawn. New words on one of this site's claims come back as a Correction on its page, and a changed side, type or note as a
-line behind two slashes. A fact there has no side, so it waits the same way until the reader gives it one, and everything a
-belief page has no place for is named at the foot: nothing is dropped without a word. The filer refuses a whole post for one
-bad line, so `bring.js` holds back what it would refuse (a circle of reasons, a claim the page lists already); after a change
-to either, bring in a few thousand made-up topics at random and file them, which found faults no written test had.
+their notes, so the notes are what says a box or a line came from here: a box's hold its sentence and then a line that starts
+with `ameliorate.FROM`, its page's address and a mark of the sentence (`ameliorate.mark`), and a line's hold `ameliorate.HERE`
+and what it was listed as, the same words in both files (`test_bring.py`). **A box or line is known by these and never by its
+type, its label or where its words stand**, all of which a person changes there: the mark tells whether a box still has its
+words and finds the sentence among whatever was typed around it. A line drawn again there loses its notes, so its box is held
+for the reader to place. Every belief sent out and brought back adds nothing, and what was added there comes back filed where
+it was drawn. New words on one of this site's claims come back as a Correction on its page, and a changed side, type or note as
+a line behind two slashes. A fact there has no side, so it waits the same way until the reader gives it one, and a sweep at the
+end lists every box, note, name and label nothing else has written: nothing is dropped without a word. The filer refuses a
+whole post for one bad line, so `bring.js` holds back what it would refuse (a circle of reasons, a claim the page lists
+already); after a change to either, bring in a few thousand made-up topics at random and file them, which found faults no
+written test had.
 
 **A prediction shows what is at stake in it** (`at_stake()`, `stake_line()`; from Alex Weissenfels's suggestion that people who
 disagree about a forecast can still plan together for its failing). The line under a prediction names the interests its
@@ -1147,7 +1206,27 @@ importance page lists, each on the side of this belief that lists it, and `p/<ke
 `interests_at_stake`. No new cell holds it: file an interest on the prediction's importance page and the line appears. No
 scorer reads it.
 
-The same session corrected what a builder would have tripped on: the method and grouping pages said in four places that
+**`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
+(`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
+first one that stands in front of a `[key]` (the `Page:` line), so an Argdown tool could not open one as a map. It holds what the AIF map holds (`filed_as_argument` in
+`render_site.py` feeds both). Argdown has a mark for an attack on a step of reasoning (`_`) and none for support of one, so a
+listing whose linkage page has reasons is written as an argument named by that page, with the listed reason and the reasons for
+the link under it as support and the objections as undercuts. Every sentence on the site was put through Argdown's own parser,
+versions 1.7.5 and 2.0.3, on 2026-12-25 and came back word for word, and every relation matched the tables; that parser is not in
+the repository, so after changing `argdown.words` run the site's sentences through `@argdown/core` again. It reads `.name.` and
+`:name:` as one piece and draws some names as symbols (`N.A.S.A.` holds `.A.`), which is what `CODES` is for. No score is in it and
+no scorer imports it (`test_argdown.py`).
+
+**Reason Tracker's published rule is run over the same tables and shown on `compare.html`** (`reason_tracker.py`,
+`Corpus.tracker`; December 2026, on the owner's direction to publish a rule beside the current one before choosing). It averages
+the reasons where a Score adds them up, from -1 to +1, and a claim with nothing filed scores 1. It was written from the
+description on that site and no code was copied, because no license is stated. It is the form that site calls simplified, in
+which a reason argued below 0 counts for the other side; its full rule holds most claims at 0 instead, and every page that shows
+the column says so. Over 325 beliefs it came out on the same side as the Score on 175 and on the opposite side on 26, one or both
+reading zero on the rest; `method.html#reason-tracker` recounts that on every build. It is a readout: no
+number of a page's own reads it, no scorer imports it (`test_reason_tracker.py`), and it is not a sixth engine.
+
+The session that made the builders page corrected what a builder would have tripped on: the method and grouping pages said in four places that
 wording alone never lowers what a reason counts for, which is true of a truth score and false of a Score (reasons on one
 side that read nearly alike share the worth of one there), so each now says which number it means; the guide described a
 box under a belief's heading that no page has had since the typed hook, question and ask were retired; and the README said
@@ -1164,8 +1243,16 @@ own hosts stops the build (`elsewhere.fault`), and a site is added with a line i
 answered. A Debate Map address has to carry the claim's own part (`?s=`, the first three characters of each step down the
 map and the claim's whole id), because without it the link opens a map and no claim. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
-`kialo/apply.py` writes the Kialo rows; a form for a reader to say a claim also stands elsewhere is a line on the task
-list. Debate Map was compared once, on 2026-12-26: 429 public maps, about 23,500 claims that look typed by a person (the
+`kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
+with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
+page (`elsewhere_link`, `elsewhere.yml`, `intake.process_elsewhere`): one row with `how` = `same`, through a pull request, so
+somebody reads the claim there first. Merge one only when somebody who agrees with one sentence would have to agree with the
+other. The form lists the sites in `SITES` by name and a test holds the two to each other. A row that says a page's words came
+`from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
+whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
+that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
+
+Debate Map was compared once, on 2026-12-26: 429 public maps, about 23,500 claims that look typed by a person (the
 rest were written by a program), read against every belief and claim here by two similarity models and then by three readers.
 **One claim there is the claim a page here makes** (`earth-flat-but-spherical`). Its long maps are on governing AI and brain
 technology, so comparing again is worth it only once either site has grown into the other's subjects.
