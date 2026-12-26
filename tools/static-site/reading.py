@@ -391,8 +391,8 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
-            'table as pretextual or low validity, and kept; a side with none has no such line.',
+            'and the same suspicion applies to both sides. An interest whose Validity is argued down to 0.20 or lower is named '
+            'under its side&rsquo;s table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',
@@ -475,6 +475,7 @@ def sections(min_voters=3):
             'has an Add link here for its first entry, and the part appears once that entry is filed. A part that is '
             'missing says nobody has filed anything there yet: an empty table is not a finding. Of the parts a page '
             'can carry, only the Evidence Ledger and Testable Predictions feed the confidence score.',
+            'On a belief or claim page the last line opens a form for saying that the same claim is argued on another site.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. Each one points '
@@ -537,7 +538,8 @@ def sections(min_voters=3):
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
             '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
             'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
-            'also argued on, where the page there makes the same claim. Nothing on the other site is fetched or scored '
+            'also argued on, where the page there makes the same claim. A link at the end of Add to this page opens the form that says so. Nothing on '
+            'the other site is fetched or scored '
             '(<a href="builders.html#elsewhere">what the link is</a>).',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),

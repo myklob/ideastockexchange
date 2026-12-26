@@ -112,7 +112,7 @@ Three settings live outside the repository's files, and each workflow fails with
 2. **Settings, Pages, Build and deployment: Source set to "GitHub Actions".** The workflow token can read but not change it, so the publish workflow stops with this instruction (`pages.yml:36-46`).
 3. **Settings, Environments, github-pages: the branch policy must allow `master`.** Otherwise the deploy job dies before its first step (`pages.yml:86-87`).
 
-Two things need no setting: intake creates the six labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
+Two things need no setting: intake creates the labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
 
 ## The page templates, and this wiki
 

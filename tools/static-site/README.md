@@ -195,6 +195,10 @@ discount and is meant to be.
     sync_content.py      keeps ISE_Data_Entry.xlsx and content/*.csv in step; --check runs in CI
     contribute.js        the browser side of taking part: the duplicate check as a reader types, and the prefilled issue URLs
     intake.py            the GitHub Action side: parses a submitted issue form, re-checks for duplicates, records a vote or opens a PR
+    aif.py, argdown.py,  each belief with everything beneath it as a file another argument tool opens: aif/<key>.json for AIFdb
+      ameliorate.py      and OVA, argdown/<key>.argdown for Argdown's tools, ameliorate/<key>.json for Ameliorate
+    reason_tracker.py    the rule another argument site publishes, run over the same tables for compare.html; no score reads it
+    elsewhere.py         links from a page to the same claim on another argument site (content/elsewhere.csv, elsewhere.yml)
     vocab.py             what a post can be: 197 kinds in 14 families, each with where it files, what it can move once argued,
                          and its names in AIF, ASPIC+, Walton's schemes (65 critical questions) and schema.org; vocab.html,
                          data/vocab.json, and the JSON-LD context every claim page's structured data uses
