@@ -199,12 +199,12 @@ class TestTheDailyJobWritesDownAWarsLastDay(unittest.TestCase):
     def test_the_score_is_written_once_and_the_war_reads_it_from_then_on(self):
         import datetime
         day = datetime.date(2026, 12, 1)
-        new = MARKS.take(self.d, day, lambda k: {'a': 1.42, 'b': 7.0}.get(k))
+        new = MARKS.take(self.d, day, lambda k, due: {'a': 1.42, 'b': 7.0}.get(k))
         self.assertEqual(new, [('gone', '2026-11-20', MK.GONE), ('a', '2026-11-30', 1.42)])
         marks = MK.read_marks(self.d)
         self.assertEqual(marks, {('a', '2026-11-30'): 1.42, ('gone', '2026-11-20'): MK.GONE})
         # a later run, with the page's Score somewhere else, writes nothing and changes nothing
-        self.assertEqual(MARKS.take(self.d, datetime.date(2026, 12, 9), lambda k: 99.0), [])
+        self.assertEqual(MARKS.take(self.d, datetime.date(2026, 12, 9), lambda k, due: 99.0), [])
         self.assertEqual(MK.read_marks(self.d), marks)
         by = {r['war']: W.reading(r, day, lambda k: 99.0, lambda k, d: marks.get((k, d))) for r in W.read(self.d)}
         self.assertEqual((by['1']['state'], by['1']['score'], by['1']['strength']), (W.ENDED, 1.42, {'for': W.BASE + 42, 'against': W.BASE - 42}))
@@ -315,7 +315,7 @@ class TestTheFormThatStartsAWar(unittest.TestCase):
         from unittest import mock
         with mock.patch.object(RS, 'score_value', return_value=-0.003):
             done, r = self.run_(start(page='b', number=44))
-        self.assertEqual((done['did'], done['start']), ('war', -0.003))
+        self.assertEqual((done['did'], done['start']), ('war', 0.0))
         said = self.comment(r)
         message = next(a[a.index('-m') + 1] for a in r.ran('git', 'commit'))
         for text in (said, message):
@@ -583,6 +583,10 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertEqual(set(b), every | {'beliefs'})
             self.assertEqual(len(b['beliefs']), len(self.cw.beliefs))
             for x in b['beliefs']: self.assertEqual(set(x), names(API.BELIEF_FIELDS), x['key'])
+            past = self.data(out, 'history.json')
+            self.assertEqual(set(past), every | names(API.WITH_THE_HISTORY) | {'beliefs'})
+            self.assertEqual([x['key'] for x in past['beliefs']], [x['key'] for x in b['beliefs']])
+            for x in past['beliefs']: self.assertEqual(set(x), names(API.HISTORY_FIELDS), x['key'])
             ws = self.data(out, 'wars.json')
             self.assertEqual(set(ws), every | with_war | {'wars'})
             for x in ws['wars']: self.assertEqual(set(x), names(API.WAR_FIELDS), x['war'])
@@ -601,10 +605,10 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         h = self.page(self.out_w, 'api.html')
         self.assertRegex(h, r'<h1[^>]*>API</h1>')
         for a, _ in API.ADDRESSES: self.assertIn(f'<code>{self.RS.PUBLIC}{API.DIR}{a}</code>', h)
-        for part, fields in (('war', API.WAR_FIELDS), ('beliefs', API.BELIEF_FIELDS), ('index', API.INDEX_FIELDS)):
+        for part, fields in (('war', API.WAR_FIELDS), ('beliefs', API.BELIEF_FIELDS), ('history', API.HISTORY_FIELDS), ('index', API.INDEX_FIELDS)):
             sec = re.search(rf'<section\b[^>]*id="{part}".*?</section>', h, re.S).group(0)
             self.assertEqual(re.findall(r'<td class="t"[^>]*><code>([^<]+)</code></td>', sec), [n for n, _ in fields], part)
-        for n, _ in API.EVERY_FILE + API.WITH_A_WAR: self.assertIn(f'<code>{n}</code>', h)
+        for n, _ in API.EVERY_FILE + API.WITH_A_WAR + API.WITH_THE_HISTORY: self.assertIn(f'<code>{n}</code>', h)
         for v in (f'{W.BASE:,}', str(W.PER_POINT), 'never below ' + str(W.FLOOR)): self.assertIn(v, h)
         self.assertIn('href="method.html#wars"', h); self.assertIn('href="wars.html"', h)
         self.assertNotIn('href="wars.html"', self.page(self.out_n, 'api.html'))
@@ -710,7 +714,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         for name in self.files(self.out_w):
             if not (name.startswith(('w/', 'api/')) or name in ('wars.html', 'api.html')): continue
             self.assertEqual(self.page(self.out_w, name), self.page(self.out_2, name), name); seen += 1
-        self.assertEqual(seen, 2 * len(self.shown) + 5)
+        self.assertEqual(seen, 2 * len(self.shown) + 2 + len([a for a, _ in API.ADDRESSES if '{' not in a]))
 
     def test_the_method_and_the_guide_state_the_rule_as_the_code_has_it(self):
         m, g = text(self.page(self.out_w, 'method.html')), text(self.page(self.out_w, self.RS.GUIDE.PAGE))
