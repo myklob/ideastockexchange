@@ -437,7 +437,7 @@ the tables (`history.at_end_of`), so what was filed in the hours before the job 
 be read are never published, so where a day's last version is one of those the version before it is read; where nothing near
 the day can be read, the bets that end on it wait, every other one is settled, and the job ends with an error. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
-the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
+the Score shows exactly the number to beat, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
 that has already posted. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
@@ -458,8 +458,8 @@ is followed by the page it lists, and one with no page of its own by its place i
 given a page is not told as one taken off and another filed. The page shows it as Score History, `p/<key>.json` as `score_history`, and
 `api/v1/history.json` gives every belief's Scores by day. `moved.html` and its home page card rank the beliefs by how far
 their Score went over the 30 days to the last day recorded (`render_site.moved_most`), both Scores read from the record.
-`python3 history.py --write` brings the two files up to date by
-hand; `--waiting` says whether there is anything to do without loading the tables.
+`python3 history.py --write` brings the record up to date by
+hand, `recounts.csv` with it; `--waiting` says whether there is anything to do without loading the tables.
 
 **Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
 (their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
@@ -487,7 +487,7 @@ nothing typed reaches a page (`process_war`). Both sides start with a Player str
 belief gains `wars.PER_POINT` for every point the Score has risen since and loses it for every point it has fallen,
 the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
 page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
-a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
+a war is fought by posting: the only thing that moves a strength is a reason, a finding or a prediction, each argued
 down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
 belief with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game

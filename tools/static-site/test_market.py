@@ -213,10 +213,22 @@ class TestABetOnAScoreIsAPool(unittest.TestCase):
         p = M.Book([late, first], lambda k: 0.5).line('a', self.DUE)
         self.assertEqual((p['line'], p['opened_at'], p['opened']), (2.16, 100, '2026-12-05'))
 
+    def test_a_pool_opened_on_the_day_its_first_bet_was_placed_whichever_form_is_the_older(self):
+        """Form 5 was put right and taken a day after form 9 had opened the pool. The forms are read in the order they were
+        sent in, and the day the later one was taken is not the day the pool opened."""
+        opener = srow('a', 'u2', 'disagree', 70, 9, date='2026-12-04'); opener['opened'] = '2026-12-04'
+        joined = srow('a', 'u1', 'agree', 30, 5, date='2026-12-05'); joined['opened'] = '2026-12-04'
+        for rows in ([opener, joined], [joined, opener]): self.assertEqual(M.Book(rows, lambda k: 0.5).line('a', self.DUE)['opened'], '2026-12-04')
+        with tempfile.TemporaryDirectory() as d:
+            M.write(d, [opener, joined]); self.assertEqual([r['opened'] for r in M.read(d)], ['2026-12-04'] * 2)
+            M.write(d, [dict(joined, opened=None)]); self.assertEqual(M.read(d)[0]['opened'], '2026-12-05', 'a row that does not say when its pool opened opened it')
+
     def test_a_change_in_how_scores_are_counted_moves_the_number_to_beat(self):
         """The rule put the Score up by a quarter of a point while the pool was open. Held to 2.16 a Score of 2.40 would pay the
         side that said higher for something nobody filed."""
-        book = lambda mark: M.Book(self.ROWS, lambda k: 0.5, None, lambda key, due: mark, None, lambda key, due: 0.25 if (key, due) == ('a', self.DUE) else 9.0)
+        rows = [dict(r, commit='c' * 40) for r in self.ROWS]
+        book = lambda mark: M.Book(rows, lambda k: 0.5, None, lambda key, due: mark, None,
+                                   lambda key, due, commit: 0.25 if (key, due, commit) == ('a', self.DUE, 'c' * 40) else 9.0)
         for mark, settled in ((2.40, 'disagree'), (2.41, 'returned'), (2.42, 'agree')):
             p = book(mark).line('a', self.DUE)
             self.assertEqual((p['line'], p['line_now'], p['left_out'], p['settled']), (2.16, 2.41, 0.25, settled), mark)

@@ -436,7 +436,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         # a character reads the record of a belief's Score, which holds belief a here, and belief a has met a change in the rule
         for d in (cls.with_, cls.without):
             HISTORY.write(d, [('2020-01-01', 'a', 2.5, [])], [('2020-01-01', '0' * 40, n)])
-            RC.write(d, {(RC.BELIEF, 'a', ''): [RC.Recount('2020-01-01', '0' * 40, 1.0, 1.75, '2020-01-02')]})
+            RC.write(d, {RC.belief('a'): [RC.Recount('2020-01-01', '0' * 40, 1.0, 1.75, '2020-01-02')]})
         cls.out_w, cls.out_n, cls.out_2 = (tempfile.mkdtemp(prefix=p) for p in ('wars-w-', 'wars-n-', 'wars-2-'))
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
         cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)

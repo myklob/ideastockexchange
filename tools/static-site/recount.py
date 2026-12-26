@@ -12,8 +12,11 @@ is left out.
     found        by the job that keeps the record of past Scores (history.py). It works the last recorded day out again
                  whenever the site's code has changed, and where a page's Score on that day's tables comes out different,
                  the change did it and no entry did
-    counted on   the tables of that day, for every belief, and for a war or a pool that had begun by then. A war or a pool
-                 that has begun since is counted on the tables it began from, and what it was before is its own starting Score
+    counted on   the tables of that day, for every belief, and for a war or a pool that had begun by then. A page that was
+                 gone that day is counted on the last recorded day it was there, and where the code in force cannot read
+                 that day's tables, every page is counted on the newest recorded day before it whose tables it can. A war
+                 or a pool that had not begun by the day its page is counted on, or that came into the repository after the
+                 job last ran, is counted on the tables it began from, and what it was before is its own starting Score
     left out     of a war's Change, and so of each side's Player strength. A pool's line moves by it. For a game it is left
                  out of the Score a belief's record ends at, which the game's file gives as steady_score
     over         once its Score has been written down (marks.csv) a war or a pool is over, and no later change touches it
@@ -24,6 +27,9 @@ until a change is met:
     of        belief, war or pool
     key       the belief's page, the war's number, or the page the pool is on
     due       the day the pool settles; empty for the others
+    began     the version of the tables the pool was opened from; empty for the others. The only bet in a pool can be edited
+              on the day it was placed, which opens the pool again at the Score of that moment, and what the pool before it
+              had met is not the new one's
     day       the day of the tables both Scores were counted from
     commit    those tables, by their name in the repository, so anybody can count them again
     was       the page's Score on them as it was counted before
@@ -31,21 +37,31 @@ until a change is met:
     found     the day the change was found
 
 A second change met on the same version moves `now` and leaves `was`: the two differences add up to the one between the
-first count and the last. The table sits behind the same wall as marks.csv: Scores are read to write it, and no scorer
-reads it (test_recount.py)."""
+first count and the last. A war or a pool counted on the tables it began from has that row alone, because its starting
+Score against what they give now holds every change since. The table sits behind the same wall as marks.csv: Scores are read
+to write it, and no scorer reads it (test_recount.py)."""
 import collections, csv, os
 
 import market as MK
 
 FILE = 'recounts.csv'
-COLS = ('of', 'key', 'due', 'day', 'commit', 'was', 'now', 'found')
+COLS = ('of', 'key', 'due', 'began', 'day', 'commit', 'was', 'now', 'found')
 BELIEF, WAR, POOL = 'belief', 'war', 'pool'
 
 # one row, as whatever it is about reads it
 Recount = collections.namedtuple('Recount', 'day commit was now found')
-# a war or a pool whose Score has not been written down: which one, as (war or pool, its key, its day), the page it is on, the
-# day it began, the Score it began at, and the version of the tables that Score was counted from ('' when nobody wrote it down)
+# a war or a pool whose Score has not been written down: which one, as war() or pool() names it, the page it is on, the day it
+# began, the Score it began at, and the version of the tables that Score was counted from ('' when nobody wrote it down)
 Running = collections.namedtuple('Running', 'which page began start commit')
+
+
+def belief(key): return BELIEF, key, '', ''
+
+
+def war(number): return WAR, str(number), '', ''
+
+
+def pool(key, due, commit): return POOL, key, str(due), commit or ''
 
 
 def path(content):
@@ -53,8 +69,8 @@ def path(content):
 
 
 def read(content):
-    """{(belief, war or pool, its key, its day): [Recount, ...]}, in the order they were found. A row that could not have been
-    written here is left out, as the other tables of this kind leave one out."""
+    """{a belief(), a war() or a pool(): [Recount, ...]}, in the order they were found. A row that could not have been written
+    here is left out, as the other tables of this kind leave one out."""
     p = path(content) if content and os.path.isdir(content) else None
     if not p or not os.path.exists(p): return {}
     out = {}
@@ -62,8 +78,8 @@ def read(content):
         for d in csv.DictReader(fh):
             r = {c: (d.get(c) or '').strip() for c in COLS}
             was, now, day, due = MK._num(r['was']), MK._num(r['now']), MK._day(r['day']), MK._day(r['due'])
-            if r['of'] not in (BELIEF, WAR, POOL) or not r['key'] or None in (was, now, day) or (r['of'] == POOL) != (due is not None): continue
-            out.setdefault((r['of'], r['key'], r['due']), []).append(Recount(r['day'], r['commit'], MK.shown(was), MK.shown(now), r['found']))
+            if r['of'] not in (BELIEF, WAR, POOL) or not r['key'] or None in (was, now, day) or (r['of'] == POOL) != (due is not None) or r['began'] and r['of'] != POOL: continue
+            out.setdefault((r['of'], r['key'], r['due'], r['began']), []).append(Recount(r['day'], r['commit'], MK.shown(was), MK.shown(now), r['found']))
     return out
 
 
@@ -74,12 +90,19 @@ def write(content, table):
 
 
 def met(table, which, day, commit, was, now, found):
-    """The table takes in what the tables at `commit` say of a belief, a war or a pool: the Score they gave its page before,
-    and the one they give it now."""
+    """The table takes in what the tables at `commit` say of a belief, a war or a pool: the Score they gave its page before a
+    change, and the one they give it since. A change that goes on from where another left it on the same tables moves that row."""
+    if was == now: return
     rows = table.setdefault(which, [])
-    at = next((i for i, r in enumerate(rows) if r.commit == commit), None)
+    at = next((i for i, r in enumerate(rows) if (r.commit, r.now) == (commit, was)), None)
     if at is None: rows.append(Recount(day, commit, was, now, found))
-    elif rows[at].now != now: rows[at] = rows[at]._replace(now=now, found=found)
+    else: rows[at] = rows[at]._replace(now=now, found=found)
+
+
+def whole(table, which, day, commit, start, now, found):
+    """The table takes in a war or a pool counted on the tables it began from: its starting Score, and the one they give its page now."""
+    same = next((r for r in table.get(which, ()) if (r.commit, r.now) == (commit, now)), None)
+    table[which] = [Recount(day, commit, start, now, same.found if same else found)]
 
 
 def left_out(rows):
@@ -94,7 +117,7 @@ def as_json(rows):
 
 def running(wars, stakes, marks):
     """Every war and every pool whose Score has yet to be written down, as wars.read, market.read and market.read_marks give them."""
-    return ([Running((WAR, w['war'], ''), w['page'], w['started'], MK.shown(w['start']), w.get('commit') or '')
+    return ([Running(war(w['war']), w['page'], w['started'], MK.shown(w['start']), w.get('commit') or '')
              for w in wars if not (w['ends'] and (w['page'], w['ends']) in marks)]
-            + [Running((POOL, key, due), key, r['date'], MK.shown(r['line']), r.get('commit') or '')
+            + [Running(pool(key, due, r.get('commit')), key, r.get('opened') or r['date'], MK.shown(r['line']), r.get('commit') or '')
                for (key, due), r in MK.opened_by(stakes).items() if (key, due) not in marks])

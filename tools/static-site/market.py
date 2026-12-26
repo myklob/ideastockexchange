@@ -73,6 +73,8 @@ the order the issues were opened, because a sale can only sell what was bought b
     rows     for a bet on a Score, how many rows the edges table held when its pool opened. Rows are only ever
              appended, so whatever sits at or past that count was added after the pool opened
     commit   for a bet on a Score, the version of the tables the line was counted from
+    opened   for a bet on a Score, the day its pool opened. Later bets copy it with the three before it, because an older
+             form can join a pool on a later day
 
 The Scores that settle those bets are a second table, content/marks.csv, one row per pool, written by marks.py:
 
@@ -83,7 +85,7 @@ The Scores that settle those bets are a second table, content/marks.csv, one row
 """
 import csv, datetime, os, re
 
-STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows', 'commit']
+STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows', 'commit', 'opened']
 MARK_COLS = ['key', 'due', 'score', 'taken']
 KINDS = ('invest', 'sell', 'bet', 'score')
 PRICED = ('invest', 'sell')   # the kinds that happen at a price, which the ledger keeps beside the amount
@@ -148,8 +150,9 @@ def read(content):
                 if due is None or line is None or not r['rows'].isdigit(): continue
                 r['due'] = due.isoformat(); r['line'] = line; r['rows'] = int(r['rows'])
                 r['commit'] = r['commit'] if COMMIT.fullmatch(r['commit']) else None
+                r['opened'] = r['opened'] if _day(r['opened']) else r['date']
             else:
-                r['due'] = r['line'] = r['rows'] = r['commit'] = None
+                r['due'] = r['line'] = r['rows'] = r['commit'] = r['opened'] = None
             out.append(r)
     return out
 
@@ -196,8 +199,8 @@ def in_order(rows):
 
 
 def opened_by(rows):
-    """{(key, due): the bet that opened the pool}. Its line, its row count, its day and its version are the pool's, whatever
-    a later row says."""
+    """{(key, due): a bet that says how the pool opened}. Every bet in a pool carries its line, its row count, its version and the
+    day it opened, and the first form sent in is the one read, whatever another row says."""
     out = {}
     for r in in_order(rows):
         if r['kind'] == ON_SCORE: out.setdefault((r['key'], r['due']), r)
@@ -225,16 +228,17 @@ def _plain(v):
     return str(int(v)) if v == int(v) else f'{v:.2f}'
 
 
-def record(rows, key, login, kind, side, amount, price, issue, date, due=None, line=None, opened_at=None, commit=None):
+def record(rows, key, login, kind, side, amount, price, issue, date, due=None, line=None, opened_at=None, commit=None, opened=None):
     """One row per issue: a form that is edited and read again replaces the stake it made the first time, so a
     typo corrected is not a second purchase. Stakes from different issues all stand, because each is a purchase.
-    A bet on a Score also carries its pool's day, its line, and the row count and the version of the tables it opened at."""
+    A bet on a Score also carries its pool's day, its line, the row count and the version of the tables it opened at, and the
+    day it opened, which is the bet's own when it opens the pool."""
     kept = [r for r in rows if str(r.get('issue') or '') != str(issue)]
     on = kind == ON_SCORE
     kept.append({'key': key, 'login': login, 'kind': kind, 'side': side, 'amount': float(amount),
                  'price': float(price) if kind in PRICED else None, 'issue': str(issue), 'date': date,
                  'due': str(due) if on else None, 'line': float(line) if on else None, 'rows': int(opened_at) if on else None,
-                 'commit': commit or None if on else None})
+                 'commit': commit or None if on else None, 'opened': str(opened or date) if on else None})
     return kept
 
 
@@ -258,8 +262,8 @@ class Book:
     settled_of(key) is 'agree' when a prediction came true, 'disagree' when it did not, and None while no
     outcome is recorded. mark_of(key, due) is the Score recorded for the day a pool on a Score settles (GONE when
     the page was not there), or None while nothing is recorded. posted_of(key, opened_at, opened) is the set of
-    accounts that added anything to the page or to a page beneath it after a pool opened. left_out_of(key, due) is
-    how far changes in how Scores are counted have moved the page's Score since the pool opened (recount.py). All
+    accounts that added anything to the page or to a page beneath it after a pool opened. left_out_of(key, due, commit) is
+    how far changes in how Scores are counted have moved the page's Score since the pool opened from that version (recount.py). All
     five are passed in so this file reads no tables and can be checked on its own."""
 
     def __init__(self, rows, truth_of, settled_of=None, mark_of=None, posted_of=None, left_out_of=None):
@@ -267,7 +271,7 @@ class Book:
         settled_of = settled_of or (lambda key: None)
         mark_of = mark_of or (lambda key, due: None)
         posted_of = posted_of or (lambda key, opened_at, opened: ())
-        left_out_of = left_out_of or (lambda key, due: 0.0)
+        left_out_of = left_out_of or (lambda key, due, commit: 0.0)
         opening = opened_by(self.rows)
         self.holdings = {}      # key -> side -> {'paid', 'shares', 'worth', 'people'}: what is held now, sales taken out
         self.pools = {}         # key -> {'agree', 'disagree', 'people', 'settled', 'paid_out': {login: amount}}
@@ -291,10 +295,10 @@ class Book:
                 p['shares'] -= shares; p['cost'] -= cost
                 a['sold'] += proceeds; a['realized'] += proceeds - cost
             elif r['kind'] == ON_SCORE:
-                first, left_out = opening[r['key'], r['due']], left_out_of(r['key'], r['due'])
+                first = opening[r['key'], r['due']]; left_out = left_out_of(r['key'], r['due'], first.get('commit'))
                 p = self.lines.setdefault((r['key'], r['due']), dict(
                     key=r['key'], due=r['due'], line=first['line'], line_now=shown(shown(first['line']) + left_out), left_out=left_out,
-                    opened_at=first['rows'], opened=first['date'], commit=first.get('commit'), agree=0.0, disagree=0.0,
+                    opened_at=first['rows'], opened=first.get('opened') or first['date'], commit=first.get('commit'), agree=0.0, disagree=0.0,
                     people=set(), settled=None, mark=None, barred=set(), paid_out={}, stakes=[]))
                 p[r['side']] += r['amount']; p['people'].add(r['login']); p['stakes'].append(r)
             else:

@@ -26,7 +26,7 @@ version of the tables each day was worked out from, with how many entries they h
 
     python3 history.py --waiting           is there anything to do, read from the repository alone (no tables loaded)
     python3 history.py --record            bring the record up to date, commit, push, start the publish
-    python3 history.py --write             bring the two files up to date here and stop
+    python3 history.py --write             bring it up to date here and stop (history.csv, history_days.csv and recounts.csv)
     python3 history.py --write --all       work every day out again
 
 The record sits behind the same wall as marks.csv and wars.csv: Scores are read to write it, and no scorer reads it
@@ -34,7 +34,7 @@ The record sits behind the same wall as marks.csv and wars.csv: Scores are read 
 finds the rule has changed is the one place that has the same tables counted both ways, so it also writes down how far the
 change moved each belief, and the page of each war still running and each pool still open (recount.py), which is then left
 out of what they compare."""
-import argparse, collections, csv, datetime, io, math, os, subprocess, sys, tarfile, tempfile, time, urllib.parse
+import argparse, collections, csv, datetime, io, math, os, re, subprocess, sys, tarfile, tempfile, time, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -43,6 +43,7 @@ import recount as RECOUNT
 
 CONTENT = os.path.join(HERE, 'content')
 FILE, DAYS = 'history.csv', 'history_days.csv'
+COUNTED_FROM = 'Counted-from'                # what names, in a commit of the record, the version it was worked out from
 COLS, DAY_COLS = ('day', 'page', 'score', 'moved'), ('day', 'commit', 'entries')
 AT = 'tools/static-site/'                    # where the tables sit in the repository
 TABLES = (AT + 'content/pages.csv', AT + 'content/edges.csv')
@@ -353,9 +354,13 @@ class Repo:
         """Whether the repository has a version of that name."""
         return subprocess.run(['git', '-C', self.root, 'cat-file', '-e', f'{commit}^{{commit}}'], capture_output=True).returncode == 0
 
-    def written(self):
-        """The version that last wrote the record, or what a change in the rule did, or '' when none has."""
-        return self.git('log', '-1', '--format=%H', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS, RECOUNT.FILE)))
+    def counted_from(self):
+        """The version the run that last wrote the record was working from, or '' when none has: its code is the rule the record was
+        counted by, and its wars and bets are the ones that run had in hand. The run names it in what it writes, because a push that
+        loses a race goes on top of whatever got there first. Without a name it is the version that holds what was written."""
+        said = self.git('log', '-1', '--format=%H%n%B', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS, RECOUNT.FILE)))
+        named = re.search(rf'(?m)^{COUNTED_FROM}: ([0-9a-f]{{40}}|[0-9a-f]{{64}})$', said)
+        return named.group(1) if named and self.holds(named.group(1)) else said.split('\n')[0]
 
     def beside(self, commit, names, into):
         """Those of `names` that stood in the content folder at `commit`, written under `into`."""
@@ -370,9 +375,9 @@ class Repo:
         return os.path.join(into, *(AT + 'content' if folder else WORKBOOK).split('/'))
 
     def code_changed(self, since=None):
-        """Whether any of the site's code but its tests has changed since the version `since`, or since the record was last
-        written, so the rule may have."""
-        at = since or self.written()
+        """Whether any of the site's code but its tests has changed since the version `since`, or since the one the record was last
+        counted from, so the rule may have."""
+        at = since or self.counted_from()
         return not at or bool(self.git('diff', '--name-only', at, self.ref, '--', AT + '*.py', f':(exclude){AT}test_*.py'))
 
 
@@ -461,58 +466,85 @@ def up_to_date(content, repo):
 
 
 def running(content, repo):
-    """The wars still running and the pools still open, in the two ways a change in the rule is left out of them (recount.py):
-    {page: [which]}, those that had begun by the last recorded day and that the run which last wrote the record had in hand,
-    which go on from what is recorded; and {(day, version): [Running]}, each other one, by the tables it began from, when the
-    site's code has changed since."""
+    """The wars still running and the pools still open, each as recount.Running, in the two ways a change in the rule is left out
+    of them (recount.py): those that had begun by the last recorded day and that the run which last wrote the record had in hand,
+    which go on from what is recorded; and each other one that is older than the site's code, by the tables it began from."""
     import market as MK, wars as WARS
-    held, written, begun, since = read_days(content), repo.written(), {}, {}
+    held, at, begun, since, older = read_days(content), repo.counted_from(), [], [], {}
     with tempfile.TemporaryDirectory(prefix='history-') as d:
-        if written: repo.beside(written, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
+        if at: repo.beside(at, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
         in_hand = {t.which for t in RECOUNT.running(WARS.read(d), MK.read(d), {})}
     for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content)):
-        if held and t.began <= held[-1][0] and (t.which in in_hand or not t.commit): begun.setdefault(t.page, []).append(t.which)
-        elif t.commit: since.setdefault((t.began, t.commit), []).append(t)
-    return begun, {at: things for at, things in since.items() if not repo.holds(at[1]) or repo.code_changed(at[1])}
+        if held and t.began <= held[-1][0] and (t.which in in_hand or not t.commit): begun.append(t); continue
+        if t.commit and t.commit not in older: older[t.commit] = not repo.holds(t.commit) or repo.code_changed(t.commit)
+        if older.get(t.commit): since.append(t)
+    return begun, since
 
 
-def recounted(content, repo, today, last, again, got):
+class BothWays:
+    """The recorded days as the record has them and as the rule in force counts them: `at` is {page: (day, version, its Score by
+    the record, its Score by the rule in force, its kind)}, on the newest recorded day both have it on. The days are taken in
+    order, and only the ones read from the version the record was read from, so the tables are the same and the rule is not."""
+
+    def __init__(self, lines, held):
+        self.recorded, self.at, self.taken = {d[:2] for d in held}, {}, set()
+        self.lines, self.score = collections.deque(sorted((l[:3] for l in lines), key=lambda l: l[:2])), {}
+
+    def take(self, day, commit, state):
+        if (day, commit) not in self.recorded: return
+        self.taken.add((day, commit))
+        while self.lines and self.lines[0][0] <= day:
+            _, page, score = self.lines.popleft(); self.score[page] = score
+        for page, s in state.items():
+            was = self.score.get(page, 0.0)
+            if was is not None: self.at[page] = (day, commit, was, shown(s.score), s.kind)
+
+
+def counted_again(repo, commit):
+    """Every page of one version of the tables by the rule in force, or in words why it cannot be had."""
+    if not repo.holds(commit): return 'the repository has no version of that name'
+    got = _measure((repo.root, repo.ref, (commit,)))
+    return got if isinstance(got, str) else got[1].pages
+
+
+def recounted(content, repo, both, today):
     """recounts.csv as this run leaves it (recount.py): how far the change in the rule that this run met moved each belief, and
-    the page of each war still running and each pool still open. `again` says the last day recorded, whose Scores `last`
-    holds, no longer reads as the record has it, or was not looked at; `got` is what its versions read now, when they were."""
-    table, held, (begun, since) = RECOUNT.read(content), read_days(content), running(content, repo)
-    counted = {} if got is None or isinstance(got, str) else {got[0]: got[1].pages}
-    def pages_at(commit, who):
-        """Every page of one version by the rule in force, or None, said, when it cannot be had."""
-        if commit not in counted:
-            what = _measure((repo.root, repo.ref, (commit,))) if repo.holds(commit) else 'the repository has no version of that name'
-            if isinstance(what, str): print(f'::warning::The tables of {commit} cannot be counted again, so a change in the rule is not left out of {who} ({what})')
-            counted[commit] = None if isinstance(what, str) else what[1].pages
-        return counted[commit]
-    if again and held:
-        day, recorded, _ = held[-1]
-        for page, state in (pages_at(recorded, 'the beliefs, wars and pools it moved') or {}).items():
-            was, now = last.get(page, 0.0), shown(state.score)
-            if was is None or was == now: continue
-            for which in [(RECOUNT.BELIEF, page, '')] * (state.kind == 'belief') + begun.get(page, []):
-                RECOUNT.met(table, which, day, recorded, was, now, today)
-    for (began, commit), things in since.items():
-        pages = pages_at(commit, ', '.join(sorted(' '.join(filter(None, t.which)) for t in things))) or {}
+    the page of each war still running and each pool still open. `both` is BothWays.at, empty when the last day recorded reads
+    as the record has it. A war or a pool goes on from the record when it had begun by the day its page was counted both ways
+    on, and otherwise is counted on the tables it began from. Also the ones no tables tell it for, in words, so somebody looks."""
+    table, (begun, since), own, lost = RECOUNT.read(content), running(content, repo), {}, []
+    by_the_record = lambda which, page: RECOUNT.met(table, which, *both[page][:4], today)
+    for page, (*_, kind) in both.items():
+        if kind == 'belief': by_the_record(RECOUNT.belief(page), page)
+    changed = any(was != now for _, _, was, now, _ in both.values())
+    for t in begun:
+        if t.page in both and both[t.page][0] >= t.began: by_the_record(t.which, t.page)
+        elif changed: since.append(t)
+    for t in since: own.setdefault(t.commit, []).append(t)
+    for commit, things in own.items():
+        pages = counted_again(repo, commit)
         for t in things:
-            if t.page in pages: RECOUNT.met(table, t.which, began, commit, t.start, shown(pages[t.page].score), today)
-    return table
+            name = ' '.join(filter(None, t.which[:3]))
+            if not isinstance(pages, str):
+                if t.page in pages: RECOUNT.whole(table, t.which, t.began, commit, t.start, shown(pages[t.page].score), today)
+            elif t.page in both:
+                print(f'::warning::The tables {name} began from cannot be counted again, so what a change in the rule did to it is read from the record ({commit}: {pages})')
+                by_the_record(t.which, t.page)
+            else: lost.append(f'{name} ({commit}: {pages})')
+    return table, lost
 
 
-def every_day_again(today):
+def every_day_again(today, pushed=False):
     """Whether tonight's run works every day out again whatever the last day says, as it does on a Sunday: a change in the
-    rule that moves no Score on the last day recorded can still move one on a day before it."""
-    return datetime.date.fromisoformat(today).weekday() == 6
+    rule that moves no Score on the last day recorded can still move one on a day before it. A run a change to the code
+    started leaves that to the night's, because no war and no bet waits for it."""
+    return not pushed and datetime.date.fromisoformat(today).weekday() == 6
 
 
 def update(content, repo, today, every=False):
-    """Bring the two files up to date with every day before `today`, and write down what a change in the rule did (recount.py).
-    Returns what was done, as the days added, whether what was already there was written out again, and whether a change was
-    written down, or None when the files stay as they are.
+    """Bring the record up to date with every day before `today`, and write down what a change in the rule did (recount.py).
+    Returns what was done, as the days added, whether what was already there was written out again, whether a change was written
+    down and what one could not be told for, or None when there was nothing to do.
 
     A day none of whose versions can be read by the code in force now is said and left out: its changes fall on the next
     day that can be read. It is tried again whenever every day is."""
@@ -520,26 +552,33 @@ def update(content, repo, today, every=False):
     held, pages = read_days(content), read(content)
     lines = [(l.day, p, l.score, l.moved) for p, ls in pages.items() for l in ls]
     last = {p: ls[-1].score for p, ls in pages.items()}
-    a, got, days, again = {}, None, list(held), every or not held or off_the_branch(held, versions)
+    a, days, again, both = {}, list(held), every or not held or off_the_branch(held, versions), BothWays(lines, held)
     if not again:
         got = next(states(repo, [v for v in versions if v[0] == held[-1][0]]))
         again = isinstance(got, str) or (got[0], got[1].entries) != held[-1][1:] or not agrees(got[1].pages, last)
         if not again: a = got[1].pages
-    table = recounted(content, repo, today, last, again, got)
     if again: a, lines, last, days = {}, [], {}, []
     new = [v for v in versions if not days or v[0] > days[-1][0]]
     for (day, commits), got in zip(new, states(repo, new)):
         if isinstance(got, str): print(f'::warning::The tables of {day} cannot be read by the code in force now, so that day is left out ({got})'); continue
         commit, b = got
         if commit != commits[0]: print(f'::warning::The last tables of {day} cannot be read by the code in force now, so that day is worked out from the ones before them ({commit})')
+        if again: both.take(day, commit, b.pages)
         lines += lines_of(day, a, b.pages, last); a = b.pages; days.append((day, commit, b.entries))
     if not days: raise RuntimeError('No day could be worked out, so the record is left as it is.')
+    if again and held and held[-1][:2] not in both.taken:       # its day was worked out from another version, or not at all
+        got = counted_again(repo, held[-1][1])
+        if not isinstance(got, str): both.take(*held[-1][:2], got)
+        elif not both.at and any(repo.holds(commit) for _, commit, _ in held):
+            raise RuntimeError(f'None of the days recorded can be counted by the code in force now ({got}), so what it changed cannot be told from what was filed. The record is left as it is.')
+        else: print(f'::warning::The last day recorded cannot be counted again, so what a change in the rule did is read from the newest day before it that can be ({got})')
+    table, lost = recounted(content, repo, both.at, today)
     texts = lambda: [open_text(os.path.join(content, f)) or '' for f in (FILE, DAYS)]
     before, met = texts(), RECOUNT.read(content); write(content, lines, days); RECOUNT.write(content, table); after = texts()
     recounts = RECOUNT.read(content) != met
-    if before == after and not recounts: return None
+    if before == after and not recounts and not lost: return None
     # a day added goes under the ones already there, so whatever else has changed was written out again
-    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts)
+    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts, **({'lost': lost} if lost else {}))
 
 
 def open_text(path):
@@ -547,46 +586,50 @@ def open_text(path):
     with open(path, encoding='utf-8', newline='') as fh: return fh.read()
 
 
-def record(content=CONTENT, repo=None, today=None, run=None, root=None):
-    """update(), then put what it wrote on the default branch and start the publish."""
+def record(content=CONTENT, repo=None, today=None, run=None, root=None, pushed=False):
+    """update(), then put what it wrote on the default branch, with the version it was worked out from (Repo.counted_from), and
+    start the publish. `pushed` says a change to the code started this run and not the clock."""
     import intake as IN
     root = root or IN.ROOT
     repo, today = repo or Repo(root), today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    every = every_day_again(today)
+    every = every_day_again(today, pushed)
     done = update(content, repo, today, every)
-    if done is None: return None
-    git = IN.Git(run or IN.subprocess_runner, root)
+    if done is None or not (done['days'] or done['again'] or done['recounts']): return done
+    git = IN.Git(run or IN.subprocess_runner, root); at = git.version()
     git.identity()
     added = ', '.join(done['days'][:3]) + (f' and {len(done["days"]) - 3} more days' if len(done['days']) > 3 else '')
     said = ('Write every day of the Score history out again' if done['again'] else f'Add {added} to the Score history' if added else
-            'Write down what a change in how Scores are counted did')
+            'Write down what a change in how Scores are counted did') + (f'\n\n{COUNTED_FROM}: {at}' if at else '')
     git.push_master([os.path.join(content, f) for f in (FILE, DAYS, RECOUNT.FILE)], said, lambda: update(content, repo, today, every))
     return done
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--waiting', action='store_true', help='print how many days are to be added, one more when the code has changed since or it is Sunday, and stop')
+    ap.add_argument('--waiting', action='store_true', help='print how many days are to be added, and one more when the days already there have to be worked out again or a change in the rule left out of a war or a bet, and stop')
     ap.add_argument('--record', action='store_true', help='bring the record up to date, commit and push')
-    ap.add_argument('--write', action='store_true', help='bring the two files up to date and stop')
+    ap.add_argument('--write', action='store_true', help='bring the record up to date (history.csv, history_days.csv and recounts.csv) and stop')
     ap.add_argument('--all', action='store_true', help='with --write: work every day out again')
+    ap.add_argument('--pushed', action='store_true', help='with --waiting or --record: a change to the code started this run, so a Sunday\'s round is left to the night')
     ap.add_argument('--content', default=CONTENT, help='the content folder (default: this repository\'s)')
     ap.add_argument('--repo', default=os.path.dirname(os.path.dirname(HERE)), help='the repository to read past versions from (default: this one)')
     ap.add_argument('--ref', default='HEAD', help='where the default branch stands in it (default: HEAD)')
     ap.add_argument('--today', help='the day to stop before, YYYY-MM-DD (default: today, UTC)')
     a = ap.parse_args(argv)
     repo, today = Repo(a.repo, a.ref), a.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    if a.record: done = record(a.content, repo, today)
+    if a.record: done = record(a.content, repo, today, pushed=a.pushed)
     elif a.write: done = update(a.content, repo, today, a.all)
     else:
         days, versions = read_days(a.content), repo.versions(today)
         # a day left out is not tried every night, and one that gained a version after it was recorded is
         new = [v for v in versions if not days or v[0] >= days[-1][0] and (v[0], v[1][0]) != days[-1][:2]]
-        print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today) or repo.code_changed() or running(a.content, repo)[1]))
+        print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today, a.pushed) or repo.code_changed() or running(a.content, repo)[1]))
         return 0
     print('nothing to add' if done is None else ('written out again; ' if done['again'] else '') + f'added {", ".join(done["days"]) or "no day"}'
           + ('; wrote down what a change in the rule did' if done['recounts'] else ''))
-    return 0
+    lost = (done or {}).get('lost', ())
+    if lost: print('::error::What a change in the rule did cannot be told, and so is not left out, for ' + ', '.join(lost))
+    return 1 if lost else 0
 
 
 if __name__ == '__main__':

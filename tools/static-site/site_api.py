@@ -8,13 +8,17 @@ for your character from our database."
 The site has no server, so the API is files, written again at every build under api/v1/ and served to any origin.
 A game reads a war's file, or the list of every war, as often as once a day, and takes each side's Player strength
 from it (wars.py is the rule). A game that would rather keep its own starting line for each player reads
-history.json, keeps the belief's steady_score on the day a player started, and applies the same rule itself: that is
-the Score with every change in how Scores are counted left out (recount.py), as a war leaves them out.
+history.json and keeps the belief's steady_score on the day a player started. Its Change is steady_score now less that
+one: every change in how Scores are counted is already left out of both (recount.py), as a war leaves them out.
 
 v1 is a promise: an address or a field under api/v1/ is never removed or renamed and never changes what it means.
 A field may be added. A change that would break a program that reads v1 goes under api/v2/ instead. ADDRESSES and
 the field lists below are what api.html shows, and test_wars.py holds them to the files, so the page cannot describe
 a field a file does not carry or miss one it does.
+
+A war's `change`, and the formula that says it, took their present meaning on 2026-12-26, when what a change in how Scores
+are counted did was first left out. No war had been started by then, so no file had ever carried the field. From the
+first war on the promise holds for it as for the rest.
 
 Nothing here is read by any scorer, and this module computes no number: it is handed every one."""
 import wars as WARS
@@ -27,7 +31,8 @@ NAME = 'Idea Stock Exchange API'
 ADDRESSES = [
     ('index.json', 'Where everything is: every address here, the rule for Player strength with its numbers, and the form that starts a war.'),
     ('beliefs.json', 'Every belief with its Score.'),
-    ('history.json', 'Every belief with its Score on each day it changed, back to the first day of the site&rsquo;s tables.'),
+    ('history.json', 'Every belief with its Score on each day it changed, back to the first day of the site&rsquo;s tables, and its steady_score: the '
+                     'number for a game to keep, which a change in how Scores are counted does not move.'),
     ('wars.json', 'Every war of ideas with its numbers, running wars first.'),
     ('wars/{war}.json', 'One war of ideas.'),
 ]
@@ -49,7 +54,7 @@ INDEX_FIELDS = [
     ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
     ('explained', 'The page that explains these files.'),
     ('beliefs', 'The address of every belief with its Score.'),
-    ('history', 'The address of every belief with its Score on each day it changed.'), ('wars', 'The address of every war of ideas.'),
+    ('history', 'The address of every belief with its Score on each day it changed and its steady_score.'), ('wars', 'The address of every war of ideas.'),
     ('war', 'The address of one war, with {war} where its number goes.'),
     ('page', 'The address of everything worked out for one page, with {key} where the page&rsquo;s key goes. It serves a claim as well as a belief.'),
     ('strength_rule', 'The rule for Player strength: base, per_point, floor and the formula in words.'),
@@ -85,9 +90,9 @@ WAR_FIELDS = [
     ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
     ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day.'),
     ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it.'),
-    ('rule_changes', 'Each change in how Scores are counted that came while the war ran, in the order they were found: found (the day), counted_on (the day whose '
-                     'tables were counted both ways), and from and to (the page&rsquo;s Score on those tables before the change and after it), so to '
-                     'less from is how far it moved the Score. Empty for a war that has met none.'),
+    ('rule_changes', 'What changes in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: found (the day), counted_on (the day whose '
+                     'tables were counted both ways), and from and to (the Score on those tables before and after), so to less from is how far it moved. '
+                     'Changes met on the same tables are one entry, found on the day of the latest. Empty until one has moved the Score.'),
     ('player_strength', 'for and against: each side&rsquo;s Player strength, a whole number. null when score is.'),
     ('started_by', 'The GitHub account that started it, or null.'),
     ('page', 'The war&rsquo;s page.'), ('data', 'The address of this war as data.'),

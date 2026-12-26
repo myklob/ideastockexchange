@@ -1148,11 +1148,11 @@ def process_stake(sub, tables, git, matcher, content):
     posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
     recounts = RC.read(content)
     book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of,
-                   lambda k, d: RC.left_out(recounts.get((RC.POOL, k, d), ())))
+                   lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v), ())))
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     words = 'for' if side == 'agree' else 'against'
-    due = line = opened_at = version = asks = None
+    due = line = opened_at = version = opened = asks = None
     if kind == MK.ON_SCORE:
         # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
         # question is the Score on the day its first bet was recorded, which later bets copy
@@ -1179,7 +1179,7 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at, version))
+        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at, version, opened))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1391,8 +1391,9 @@ def process_war(sub, tables, git, matcher, content):
              else 'It has no last day.')
     git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {RS.sf(start)}, and that is the starting line. Both sides start '
                    f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
-                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. {until} The '
-                   f'only thing that moves the Score is a reason, a finding or a prediction added to the page or to a page beneath it: '
+                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. A change in how Scores '
+                   f'are counted is left out. {until} The '
+                   f'only thing that moves a strength is a reason, a finding or a prediction added to the page or to a page beneath it: '
                    f'{page_link(key)}#take-part. {links(n)} Both appear once the site has been rebuilt, usually within the hour. No '
                    f'score reads a war.')
     git.close(n)

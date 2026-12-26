@@ -958,7 +958,7 @@ compared at the two decimals a page shows. The two numbers are a judgment about 
 one reason added to a belief moves its Score by about 0.25 to 0.33 and one finding by about 0.8, so a reason is worth about
 30 of a side's 1,000. A war with a last day is fixed at the Score `marks.py` writes down for that day, in the same file as a
 bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: the only thing that moves
-a Score is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
+a strength is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
 is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
 strengths, what a change in how Scores are counted did where it has met one, and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)

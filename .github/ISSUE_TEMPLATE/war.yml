@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **You are starting a war of ideas over one belief or claim.** Both sides start with a Player strength of 1,000. The side for it gains one point for every hundredth of a point its Score rises from today and loses one for every hundredth it falls; the side against it gets the opposite. The page is filled in when you come from a link on the site.
+        **You are starting a war of ideas over one belief or claim.** Both sides start with a Player strength of 1,000. The side for it gains one point for every hundredth of a point its Score rises from today and loses one for every hundredth it falls; the side against it gets the opposite. A change in how Scores are counted is left out. The page is filled in when you come from a link on the site.
 
-        The only thing that moves a Score is a reason, a finding or a prediction added to the page or to a page beneath it, so a war is fought by adding them. A game or program reads the war from the site's API. No score reads a war.
+        The only thing that moves a strength is a reason, a finding or a prediction added to the page or to a page beneath it, so a war is fought by adding them. A game or program reads the war from the site's API. No score reads a war.
   - type: input
     id: page
     attributes:

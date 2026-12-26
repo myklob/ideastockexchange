@@ -12,7 +12,8 @@ name: Record Scores
 # On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
 # with the standard library and loads no tables. Two kinds of night go on all the same: one after the site's code has
 # changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; and a
-# Sunday, when every day is worked out again, for a change in the rule that the last day does not show.
+# Sunday, when every day is worked out again, for a change in the rule that the last day does not show. A run that a push
+# started (--pushed) leaves the second to the night.
 #
 # What a change in the rule did to a belief, a war or a pool (tools/static-site/recount.py, content/recounts.csv) is found by
 # the same look at the last day, so it also runs when the site's code changes: a war that is running should not show the
@@ -38,10 +39,13 @@ concurrency:
   group: marks
   cancel-in-progress: false
 
+env:
+  PUSHED: ${{ github.event_name == 'push' && '--pushed' || '' }}
+
 jobs:
   record:
     runs-on: ubuntu-latest
-    # one more day takes a minute. When the rule for a Score changes, and on Sundays, every day is, a few seconds each.
+    # one more day takes a minute. When the rule for a Score changes, and on a Sunday night, every day is, a few seconds each.
     timeout-minutes: 90
     steps:
       # every version, and only the files a step asks for: a past day's tables are fetched when they are read. Always the
@@ -55,7 +59,7 @@ jobs:
         id: due
         run: |
           echo "marks=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
-          echo "history=$(python3 tools/static-site/history.py --waiting)" >> "$GITHUB_OUTPUT"
+          echo "history=$(python3 tools/static-site/history.py --waiting $PUSHED)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.due.outputs.marks != '0' || steps.due.outputs.history != '0'
         with:
@@ -67,7 +71,7 @@ jobs:
         if: steps.due.outputs.history != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/static-site/history.py --record
+        run: python3 tools/static-site/history.py --record $PUSHED
       - name: Write down the Scores bets and wars are held to, and start the publish
         if: steps.due.outputs.marks != '0'
         env:

@@ -95,7 +95,7 @@ For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann 
 - **The record.** Once the day is over, `marks.py` writes the Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
 - **The payout.** The money on the wrong side is shared among the accounts on the right side, in proportion to their stakes.
 - **A change in the rule.** When the way a Score is counted changes, the number to beat moves as far as the change moved the page's Score, so a bet is decided by what was filed.
-- **Refunds.** Every stake is returned if the Score shows the same number, if the page is gone, or if nobody who can be paid was right.
+- **Refunds.** Every stake is returned if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.
 
 **Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back with no winnings, and loses a losing one. A bet from an account that has already posted since the pool opened is refused.
 

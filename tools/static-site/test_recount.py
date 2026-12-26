@@ -4,7 +4,7 @@ What is held here is one rule, looked at from every moment such a change can com
 same Change, a pool is as far from the number it has to beat, and a belief's steady_score is what it was. From then on what
 is filed counts as the new rule counts it. The repositories are made up, a few pages each, with commits dated by the test,
 and a change in the rule multiplies every Score by a number."""
-import ast, contextlib, datetime, io, json, os, re, shutil, sys, tempfile, unittest
+import ast, contextlib, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -19,7 +19,7 @@ from test_intake import Runner, small_corpus
 from test_market import stake
 from test_views import corpus, text
 
-BELIEF_B, POOL_B = (RC.BELIEF, 'b', ''), (RC.POOL, 'b', '2026-10-31')
+BELIEF_B, POOL_B = RC.belief('b'), RC.pool('b', '2026-10-31', 'e' * 40)
 MORE, MORE_BENEATH = ('b', 'argument', 'agree', 'r3'), ('r1', 'argument', 'agree', 'g1')
 
 
@@ -38,19 +38,20 @@ class TestTheTable(unittest.TestCase):
 
     def test_what_is_written_reads_back_and_a_change_that_moved_nothing_is_not_written(self):
         table = {BELIEF_B: [RC.Recount('2026-09-03', 'c' * 40, 1.0, 1.5, '2026-09-04'), RC.Recount('2026-09-08', 'd' * 40, 2.0, 1.25, '2026-09-09')],
-                 (RC.WAR, '7', ''): [RC.Recount('2026-09-03', 'c' * 40, -0.25, -0.5, '2026-09-04')], POOL_B: [RC.Recount('2026-09-03', 'c' * 40, 1.0, 1.5, '2026-09-04')]}
+                 RC.war(7): [RC.Recount('2026-09-03', 'c' * 40, -0.25, -0.5, '2026-09-04')], POOL_B: [RC.Recount('2026-09-03', 'c' * 40, 1.0, 1.5, '2026-09-04')]}
         RC.write(self.d, table); self.assertEqual(RC.read(self.d), table)
-        RC.write(self.d, {**table, (RC.WAR, '8', ''): [RC.Recount('2026-09-03', 'c' * 40, 0.4, 0.4, '2026-09-04')]})
+        RC.write(self.d, {**table, RC.war(8): [RC.Recount('2026-09-03', 'c' * 40, 0.4, 0.4, '2026-09-04')]})
         self.assertEqual(RC.read(self.d), table); self.assertEqual(len(self.text().splitlines()), 5)
 
     def test_a_line_the_job_could_not_have_written_is_left_out(self):
-        good = ['war,7,,2026-09-03,,1.00,1.50,2026-09-04', 'pool,b,2026-10-31,2026-09-03,,1.00,1.50,2026-09-04', 'belief,b,,2026-09-03,,1.00,1.50,2026-09-04']
-        bad = ['claim,r1,,2026-09-03,,1.00,1.50,2026-09-04', 'war,,,2026-09-03,,1.00,1.50,2026-09-04', 'war,7,,soon,,1.00,1.50,2026-09-04',
-               'war,7,,2026-09-03,,,1.50,2026-09-04', 'war,7,,2026-09-03,,1.00,nan,2026-09-04', 'war,7,2026-10-31,2026-09-03,,1.00,1.50,2026-09-04',
-               'pool,b,,2026-09-03,,1.00,1.50,2026-09-04', 'pool,b,later,2026-09-03,,1.00,1.50,2026-09-04']
+        v = 'e' * 40
+        good = ['war,7,,,2026-09-03,,1.00,1.50,2026-09-04', f'pool,b,2026-10-31,{v},2026-09-03,,1.00,1.50,2026-09-04', 'belief,b,,,2026-09-03,,1.00,1.50,2026-09-04']
+        bad = ['claim,r1,,,2026-09-03,,1.00,1.50,2026-09-04', 'war,,,,2026-09-03,,1.00,1.50,2026-09-04', 'war,7,,,soon,,1.00,1.50,2026-09-04',
+               'war,7,,,2026-09-03,,,1.50,2026-09-04', 'war,7,,,2026-09-03,,1.00,nan,2026-09-04', 'war,7,2026-10-31,,2026-09-03,,1.00,1.50,2026-09-04',
+               f'war,7,,{v},2026-09-03,,1.00,1.50,2026-09-04', 'pool,b,,,2026-09-03,,1.00,1.50,2026-09-04', 'pool,b,later,,2026-09-03,,1.00,1.50,2026-09-04']
         with open(RC.path(self.d), 'w', encoding='utf-8') as fh: fh.write('\n'.join([','.join(RC.COLS)] + good + bad) + '\n')
         got = RC.read(self.d)
-        self.assertEqual(set(got), {(RC.WAR, '7', ''), POOL_B, BELIEF_B}); self.assertEqual([len(rows) for rows in got.values()], [1, 1, 1])
+        self.assertEqual(set(got), {RC.war(7), POOL_B, BELIEF_B}); self.assertEqual([len(rows) for rows in got.values()], [1, 1, 1])
 
     def test_a_second_change_on_the_same_tables_moves_the_end_of_the_line_and_not_its_start(self):
         table = {}
@@ -64,6 +65,16 @@ class TestTheTable(unittest.TestCase):
         self.assertEqual(RC.left_out(table[BELIEF_B]), -0.15, 'two changes met on two versions are left out together, at two decimals')
         self.assertEqual(RC.left_out(()), 0.0)
         self.assertEqual(RC.as_json(table[BELIEF_B])[1], {'found': '2026-09-09', 'counted_on': '2026-09-08', 'from': 2.0, 'to': 2.1})
+        # one met on tables it was counted on before, but not since the change after that one, is a line of its own
+        RC.met(table, BELIEF_B, '2026-09-03', 'c' * 40, 0.9, 1.4, '2026-09-10')
+        self.assertEqual([(r.was, r.now) for r in table[BELIEF_B]], [(1.0, 0.75), (2.0, 2.1), (0.9, 1.4)]); self.assertEqual(RC.left_out(table[BELIEF_B]), 0.35)
+
+    def test_one_counted_on_its_own_tables_has_that_line_alone(self):
+        table = {}
+        RC.met(table, RC.war(7), '2026-09-05', 'd' * 40, 1.0, 1.5, '2026-09-06')
+        RC.whole(table, RC.war(7), '2026-09-02', 'c' * 40, 0.5, 0.9, '2026-09-07'); self.assertEqual(table[RC.war(7)], [RC.Recount('2026-09-02', 'c' * 40, 0.5, 0.9, '2026-09-07')])
+        RC.whole(table, RC.war(7), '2026-09-02', 'c' * 40, 0.5, 0.9, '2026-09-08'); self.assertEqual(table[RC.war(7)][0].found, '2026-09-07', 'a run that found nothing new changed the line')
+        RC.whole(table, RC.war(7), '2026-09-02', 'c' * 40, 0.5, 0.2, '2026-09-09'); self.assertEqual(table[RC.war(7)], [RC.Recount('2026-09-02', 'c' * 40, 0.5, 0.2, '2026-09-09')])
 
     def test_a_war_or_a_pool_runs_until_its_score_is_written_down(self):
         wars = W.record([], 1, 'b', '2026-09-02', '', 0.5, 3, 'ann', 1, 'c' * 40)
@@ -72,21 +83,22 @@ class TestTheTable(unittest.TestCase):
         bets = MK.record(bets, 'b', 'ann', MK.ON_SCORE, 'agree', 5, None, 11, '2026-09-04', '2026-10-31', 0.75, 4, 'e' * 40)
         bets = MK.record(bets, 'b', 'ann', 'invest', 'agree', 5, 0.5, 13, '2026-09-04')
         on = {t.which: t for t in RC.running(wars, bets, {})}
-        self.assertEqual(set(on), {(RC.WAR, '1', ''), (RC.WAR, '2', ''), POOL_B})
-        self.assertEqual(on[RC.WAR, '1', ''], RC.Running((RC.WAR, '1', ''), 'b', '2026-09-02', 0.5, 'c' * 40)); self.assertEqual(on[RC.WAR, '2', ''].commit, '')
+        self.assertEqual(set(on), {RC.war(1), RC.war(2), POOL_B})
+        self.assertEqual(on[RC.war(1)], RC.Running(RC.war(1), 'b', '2026-09-02', 0.5, 'c' * 40)); self.assertEqual(on[RC.war(2)].commit, '')
         self.assertEqual(on[POOL_B], RC.Running(POOL_B, 'b', '2026-09-04', 0.75, 'e' * 40), 'a pool is the bet that opened it, whatever order the ledger is in')
-        self.assertEqual({t.which for t in RC.running(wars, bets, {('b', '2026-09-10'): 1.0})}, {(RC.WAR, '1', ''), POOL_B})
-        self.assertEqual({t.which for t in RC.running(wars, bets, {('b', '2026-10-31'): MK.GONE})}, {(RC.WAR, '1', ''), (RC.WAR, '2', '')})
+        self.assertEqual({t.which for t in RC.running(wars, bets, {('b', '2026-09-10'): 1.0})}, {RC.war(1), POOL_B})
+        self.assertEqual({t.which for t in RC.running(wars, bets, {('b', '2026-10-31'): MK.GONE})}, {RC.war(1), RC.war(2)})
 
 
 class TheJob(unittest.TestCase):
     """A repository of made-up tables, a rule for a Score a test can change, and the nightly job run over both."""
 
     def setUp(self):
-        self.r = Repository(); self.addCleanup(self.r.close); self.times = 1.0; self.content = self.r.content
+        self.r = Repository(); self.addCleanup(self.r.close); self.times, self.refused = 1.0, ''; self.content = self.r.content
         real = H.measure
         def measure(content):
             v, t = real(content), self.times
+            if self.refused in v.pages: raise KeyError('claim')
             return v._replace(pages={p: s._replace(score=s.score * t, entries={k: e._replace(weight=e.weight * t) for k, e in s.entries.items()}) for p, s in v.pages.items()})
         for name, what in (('measure', measure), ('states', lambda repo, versions: iter([H._measure((repo.root, repo.ref, commits)) for _, commits in versions]))):
             p = mock.patch.object(H, name, what); p.start(); self.addCleanup(p.stop)
@@ -97,20 +109,31 @@ class TheJob(unittest.TestCase):
         """The Score a page shows on a version of the tables, by the rule in force."""
         with tempfile.TemporaryDirectory() as d: return MK.shown(H.measure(self.r.repo().tables(commit or self.head(), d)).pages[page].score)
 
-    def rule(self, at, times):
-        self.times = times
+    def rule(self, at, times, refused=''):
+        """The site's code changes: every Score is multiplied by `times`, and tables that hold the page `refused` cannot be read."""
+        self.times, self.refused = times, refused
         with open(os.path.join(self.r.root, 'tools', 'static-site', 'tally.py'), 'w', encoding='utf-8') as fh: fh.write(f'TIMES = {times}\n')
         return self.r.put(at, 'rule')
 
-    def begin(self, what, at, ends='', page='b', commit=True):
+    def begin(self, what, at, ends='', page='b', commit=True, issue=None):
         """A war (its number) or a pool ('pool'), with the Score it begins at read from the tables as they stand. Returns what
         puts it into the repository, which happens a little later than the form was read."""
         version, start, day = self.head() if commit else '', self.score(page), at[:10]
         def land(at=at):
-            if what == 'pool': MK.write(self.content, MK.record(MK.read(self.content), page, 'ann', MK.ON_SCORE, 'agree', 5, None, 900 + len(MK.read(self.content)), day, ends, start, 3, version))
+            if what == 'pool': MK.write(self.content, MK.record(MK.read(self.content), page, 'ann', MK.ON_SCORE, 'agree', 5, None, issue or 900 + len(MK.read(self.content)), day, ends, start, 3, version))
             else: W.write(self.content, W.record(W.read(self.content), what, page, day, ends or None, start, 3, 'ann', what, version))
             return self.r.put(at, 'begun')
         return land
+
+    def join(self, at, issue, page='b', due='2026-10-31'):
+        """A second bet in an open pool, which copies what the pool opened at."""
+        p = self.pool(due, page)
+        MK.write(self.content, MK.record(MK.read(self.content), page, 'bob', MK.ON_SCORE, 'disagree', 5, None, issue, at[:10], due, p['line'], p['opened_at'], p['commit'], p['opened']))
+        return self.r.put(at, 'joined')
+
+    def waiting(self, today, *more):
+        with contextlib.redirect_stdout(io.StringIO()) as said: H.main(['--waiting', '--content', self.content, '--repo', self.r.root, '--today', today, *more])
+        return int(said.getvalue())
 
     def night(self, today, at='06:12', settle=True):
         """The nightly job, and what it did and said: the record first, then the Scores bets and wars are held to."""
@@ -126,12 +149,14 @@ class TheJob(unittest.TestCase):
         """What a war's page shows as its Change."""
         table, marks = self.table(), MK.read_marks(self.content)
         row = next(w for w in W.read(self.content) if w['war'] == str(war))
-        return W.reading(row, today, self.score, lambda p, d: marks.get((p, d)), lambda n: table.get((RC.WAR, n, ''), ()))['change']
+        return W.reading(row, today, self.score, lambda p, d: marks.get((p, d)), lambda n: table.get(RC.war(n), ()))['change']
 
     def pool(self, due='2026-10-31', page='b'):
         table, marks = self.table(), MK.read_marks(self.content)
         return MK.Book(MK.read(self.content), lambda k: 0.5, None, lambda k, d: marks.get((k, d)), None,
-                       lambda k, d: RC.left_out(table.get((RC.POOL, k, d), ()))).line(page, due)
+                       lambda k, d, v: RC.left_out(table.get(RC.pool(k, d, v), ()))).line(page, due)
+
+    def pool_b(self, due='2026-10-31'): return RC.pool('b', due, self.pool(due)['commit'])
 
     def ahead(self, due='2026-10-31', page='b'):
         """How far a page's Score stands above the number its pool has to beat."""
@@ -139,7 +164,7 @@ class TheJob(unittest.TestCase):
 
     def steady(self, page='b'):
         """steady_score as history.json gives it (render_site.steady_score)."""
-        return MK.shown(H.read(self.content)[page][-1].score - RC.left_out(self.table().get((RC.BELIEF, page, ''), ())))
+        return MK.shown(H.read(self.content)[page][-1].score - RC.left_out(self.table().get(RC.belief(page), ())))
 
 
 class TestAChangeDecidesNothing(TheJob):
@@ -172,9 +197,9 @@ class TestAChangeDecidesNothing(TheJob):
         self.assertEqual(shown()[3], before[3], 'the number a game keeps jumped with the rule')
         self.assertEqual((done['days'], done['again'], done['recounts']), ([], True, True))
         table = self.table()
-        self.assertEqual(set(table), {BELIEF_B, (RC.WAR, '1', ''), (RC.WAR, '2', ''), POOL_B}, 'a claim nobody is at war over or has bet on takes a line')
+        self.assertEqual(set(table), {BELIEF_B, RC.war(1), RC.war(2), self.pool_b()}, 'a claim nobody is at war over or has bet on takes a line')
         self.assertEqual({(r.day, r.commit, r.found) for rows in table.values() for r in rows}, {(recorded[0], recorded[1], '2026-09-03')})
-        self.assertEqual([[(r.was, r.now) for r in table[k]] for k in (BELIEF_B, (RC.WAR, '1', ''), (RC.WAR, '2', ''), POOL_B)],
+        self.assertEqual([[(r.was, r.now) for r in table[k]] for k in (BELIEF_B, RC.war(1), RC.war(2), self.pool_b())],
                          [[(was[0], self.score('b', recorded[1]))]] * 2 + [[(was[1], self.score('r1', recorded[1]))]] + [[(was[0], self.score('b', recorded[1]))]])
         # each reads what it had moved by the end of that day, by the old rule, and what has moved it since, by the new one
         starts = {w['war']: w['start'] for w in W.read(self.content)}
@@ -224,7 +249,7 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
         version, start = self.head(), self.score(); self.begin(1, '2026-09-02 09:00')(); self.begin('pool', '2026-09-02 09:10', '2026-10-31')()
         self.r.commit('2026-09-02 10:00', [FOR, FOUND, BENEATH, MORE], e1='rct')
         self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05')
-        for which in ((RC.WAR, '1', ''), POOL_B):
+        for which in (RC.war(1), self.pool_b()):
             self.assertEqual([(r.day, r.commit, r.was, r.now) for r in self.table()[which]][0][:1] + (version,) * (which[0] == RC.WAR), ('2026-09-02',) + (version,) * (which[0] == RC.WAR))
             self.assertEqual([(r.was, r.now) for r in self.table()[which]], [(start, self.score('b', version))], 'it was held to a day on which it had not begun')
         # both rose by what was filed since, as the new rule counts it
@@ -233,7 +258,7 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
         # the next night adds the day, and a change after that is met on the tables of that day
         before = self.change(1), self.ahead(); self.night('2026-09-03'); self.assertEqual((self.change(1), self.ahead()), before)
         self.rule('2026-09-03 09:00', 0.4); self.night('2026-09-03', '09:05')
-        self.assertEqual((self.change(1), self.ahead()), before); self.assertEqual([r.day for r in self.table()[RC.WAR, '1', '']], ['2026-09-02', '2026-09-02'])
+        self.assertEqual((self.change(1), self.ahead()), before); self.assertEqual([r.day for r in self.table()[RC.war(1)]], ['2026-09-02', '2026-09-02'])
 
     def test_one_that_landed_after_the_night_that_recorded_its_day_is_too(self):
         """A form read a minute before midnight is written into the repository after it, when the job may have recorded the
@@ -245,13 +270,11 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
         self.assertNotEqual(self.change(1), 0.0, 'the war began by the old rule and is read by the new one, so it has to jump until the job runs')
         self.night('2026-09-04')
         self.assertEqual((self.change(1), self.ahead()), (0.0, 0.0), 'nothing was filed, and a side is ahead')
-        self.assertEqual([(r.day, r.was, r.now) for r in self.table()[RC.WAR, '1', '']], [('2026-09-02', start, self.score('b', version))])
+        self.assertEqual([(r.day, r.was, r.now) for r in self.table()[RC.war(1)]], [('2026-09-02', start, self.score('b', version))])
         self.rule('2026-09-04 09:00', 0.4); self.night('2026-09-04', '09:05'); self.assertEqual((self.change(1), self.ahead()), (0.0, 0.0))
 
     def test_a_night_with_such_a_one_waiting_is_not_a_night_with_nothing_to_do(self):
-        def waiting():
-            with contextlib.redirect_stdout(io.StringIO()) as said: H.main(['--waiting', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-03'])
-            return int(said.getvalue())
+        waiting = lambda: self.waiting('2026-09-03')
         self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct'); land = self.begin(1, '2026-09-02 23:59')
         self.rule('2026-09-03 00:10', 1.7); self.night('2026-09-03', '00:20'); self.assertEqual(waiting(), 0)
         land('2026-09-03 00:25'); self.assertEqual(waiting(), 1, 'a war that began before the change and landed after the job waits for somebody to file something')
@@ -260,7 +283,7 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
 
     def test_one_that_carries_no_version_goes_on_from_the_record(self):
         self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct'); self.begin(1, '2026-09-02 09:00', commit=False)()
-        self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05'); self.assertNotIn((RC.WAR, '1', ''), self.table())
+        self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05'); self.assertNotIn(RC.war(1), self.table())
         self.night('2026-09-03'); before = self.change(1); self.rule('2026-09-03 09:00', 0.4); self.night('2026-09-03', '09:05')
         self.assertEqual(self.change(1), before)
         # nor does one that landed after its day was recorded have tables of its own to be counted on
@@ -268,16 +291,50 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
         self.night('2026-09-04', '00:20'); land('2026-09-04 00:25'); before = self.change(2); self.rule('2026-09-04 09:00', 1.3); self.night('2026-09-04', '09:05')
         self.assertEqual(self.change(2), before)
 
-    def test_a_version_that_cannot_be_counted_is_said_and_holds_up_nothing_else(self):
-        self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct')
-        self.begin(1, '2026-09-02 09:00')()
+    def test_one_whose_own_tables_cannot_be_counted_is_read_from_the_record_and_said(self):
+        recorded = H.read_days(self.content)[-1]; self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct')
+        self.begin(1, '2026-09-02 09:00')(); was = self.score('b', recorded[1])
         rows = W.record(W.read(self.content), 2, 'b', '2026-09-02', None, 0.5, 3, 'ann', 2, '0' * 40)
         W.write(self.content, W.record(rows, 3, 'b', '2026-09-02', None, 0.5, 3, 'ann', 3, self.r.broken('2026-09-02 09:30'))); self.r.put('2026-09-02 09:40', 'begun')
         self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05')
-        self.assertEqual({k for k in self.table() if k[0] == RC.WAR}, {(RC.WAR, '1', '')})
-        for part in ('0' * 40 + ' cannot be counted again, so a change in the rule is not left out of war 2 (the repository has no version of that name)', 'left out of war 3 ('):
+        self.assertEqual([[(r.was, r.now) for r in self.table()[RC.war(n)]] for n in (2, 3)], [[(was, self.score('b', recorded[1]))]] * 2)
+        self.assertNotEqual([(r.was, r.now) for r in self.table()[RC.war(1)]], [(was, self.score('b', recorded[1]))])
+        for part in ('The tables war 2 began from cannot be counted again', f'({"0" * 40}: the repository has no version of that name)', 'The tables war 3 began from'):
             self.assertIn(part, self.said)
         self.assertEqual(self.said.count('::warning::'), 2)
+
+    def test_one_that_no_tables_tell_it_for_is_said_out_loud_and_the_others_are_counted(self):
+        """A war over a claim filed the same day, begun from tables the new code cannot read: no day in the record has the claim."""
+        self.r.commit('2026-09-02 08:00', [FOR, BENEATH, MORE, ('n', 'argument', 'agree', 'r4')], kinds=('n',)); self.begin(1, '2026-09-02 08:10', page='r3')()
+        self.r.commit('2026-09-02 09:00', [FOR, BENEATH, MORE, ('r3', 'argument', 'agree', 'x1')]); self.begin(2, '2026-09-02 09:10', page='r3')(); self.begin(3, '2026-09-02 09:20')()
+        self.rule('2026-09-02 11:00', 1.7, refused='n')
+        with contextlib.redirect_stdout(io.StringIO()) as said: code = H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-02'])
+        self.assertEqual(code, 1, 'the job ends as if nothing were wrong'); self.assertEqual(said.getvalue().count('::error::'), 1); self.assertRegex(said.getvalue(), r'not left out, for war 1 \([0-9a-f]{40}: KeyError')
+        self.assertEqual({k for k in self.table() if k[0] == RC.WAR}, {RC.war(2), RC.war(3)}); self.assertEqual((self.change(2), self.change(3)), (0.0, 0.0))
+
+
+class TestAPoolIsTheOneItsFirstBetOpened(TheJob):
+
+    def setUp(self):
+        super().setUp()
+        self.r.commit('2026-09-01 09:00', [FOR, FOUND, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+
+    def test_one_opened_again_by_an_edited_bet_has_met_nothing_the_one_before_it_met(self):
+        self.begin('pool', '2026-09-02 08:00', '2026-10-31', issue=31)(); first = self.pool()
+        self.rule('2026-09-02 09:00', 1.7); self.night('2026-09-02', '09:05'); self.assertEqual(self.ahead(), 0.0); self.assertNotEqual(self.pool()['line_now'], first['line'])
+        self.begin('pool', '2026-09-02 12:00', '2026-10-31', issue=31)(); again = self.pool()
+        self.assertNotEqual(again['line'], first['line'], 'the pool did not open again at another Score, so this test shows nothing')
+        for night in ('', '2026-09-03', '2026-09-04'):
+            if night: self.night(night)
+            self.assertEqual((self.pool()['line_now'], self.ahead()), (again['line'], 0.0), night or 'at once')
+        self.rule('2026-09-04 09:00', 0.4); self.night('2026-09-04', '09:05'); self.assertEqual(self.ahead(), 0.0)
+
+    def test_an_older_form_that_joins_on_a_later_day_makes_no_change_count_twice(self):
+        self.begin('pool', '2026-09-02 08:00', '2026-10-31', issue=906)(); self.night('2026-09-03')
+        self.rule('2026-09-03 09:00', 1.7); self.night('2026-09-03', '09:05'); rows = self.table()[self.pool_b()]; self.assertEqual((self.ahead(), len(rows)), (0.0, 1))
+        self.join('2026-09-03 12:00', 905); self.assertEqual(self.pool()['people'], 2)
+        for night in ('2026-09-03', '2026-09-04'):
+            self.night(night, '13:00'); self.assertEqual((self.ahead(), self.table()[self.pool_b()]), (0.0, rows), night)
 
 
 class TestWhatIsOver(TheJob):
@@ -288,11 +345,11 @@ class TestWhatIsOver(TheJob):
         self.r.commit('2026-09-03 08:00', [FOR, FOUND, BENEATH], e1='rct')
         self.rule('2026-09-03 09:00', 1.7); self.night('2026-09-03', '09:05'); self.night('2026-09-04')
         self.assertEqual(set(MK.read_marks(self.content)), {('b', '2026-09-03')})
-        ended = self.change(1), self.pool('2026-09-03'), self.table()[RC.WAR, '1', ''], self.table()[RC.POOL, 'b', '2026-09-03']
+        ended = self.change(1), self.pool('2026-09-03'), self.table()[RC.war(1)], self.table()[self.pool_b('2026-09-03')]
         self.assertEqual(ended[1]['settled'], 'agree'); self.assertEqual(ended[0], MK.shown(ended[1]['mark'] - ended[1]['line_now']))
         self.rule('2026-09-04 09:00', 0.4); self.night('2026-09-04', '09:05')
-        self.assertEqual((self.change(1), self.pool('2026-09-03'), self.table()[RC.WAR, '1', ''], self.table()[RC.POOL, 'b', '2026-09-03']), ended)
-        self.assertEqual(len(self.table()[RC.WAR, '2', '']), 2, 'the war still running met no second change, so this test shows nothing')
+        self.assertEqual((self.change(1), self.pool('2026-09-03'), self.table()[RC.war(1)], self.table()[self.pool_b('2026-09-03')]), ended)
+        self.assertEqual(len(self.table()[RC.war(2)]), 2, 'the war still running met no second change, so this test shows nothing')
 
     def test_no_score_is_written_down_until_the_change_has_been(self):
         """A Score is written down once. Taken by the new rule before the job knows what the rule did, it would decide a bet
@@ -319,7 +376,128 @@ class TestWhatIsOver(TheJob):
         self.r.commit('2026-09-02 09:00', [FOR, FOUND, ('g1', 'argument', 'agree', 'x2')], kinds=('g1',), e1='rct'); self.night('2026-09-03')
         self.assertIsNone(H.read(self.content)['n'][-1].score, 'the belief that was taken off is not recorded as gone')
         self.rule('2026-09-03 09:00', 1.7); self.night('2026-09-03', '09:05')
-        self.assertEqual({k[1] for k in self.table()}, {'b', 'g1'}, 'a belief that is gone met the change, or one filed on the last day did not')
+        self.assertEqual({k[1]: [r.day for r in rows] for k, rows in self.table().items()}, {'b': ['2026-09-02'], 'g1': ['2026-09-02'], 'n': ['2026-09-01']},
+                         'a belief that is gone is counted on the last day it was there, and one filed on the last day on that day')
+
+    def test_a_page_that_goes_and_comes_back_has_met_the_change_that_came_in_between(self):
+        rows = [FOR, FOUND, BENEATH, ('n', 'argument', 'agree', 'r4')]; without = [('b', 'evidence', 'agree', 'e1', dict(source='City survey, 2020'))]
+        self.r.commit('2026-09-01 09:00', rows, kinds=('n',), e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.begin(1, '2026-09-02 08:00', page='r1')(); self.begin('pool', '2026-09-02 08:10', '2026-10-31', page='r1')()
+        self.r.commit('2026-09-02 20:00', rows + [MORE_BENEATH], kinds=('n',), e1='rct'); self.night('2026-09-03')
+        shown = lambda: (self.change(1), self.ahead(page='r1'), self.steady('n')); before = shown(); self.assertTrue(all(before))
+        self.r.commit('2026-09-03 08:00', without, e1='rct'); self.night('2026-09-04')
+        self.assertEqual((H.read(self.content)['r1'][-1].score, H.read(self.content)['n'][-1].score), (None, None), 'neither page is recorded as gone')
+        self.rule('2026-09-04 09:00', 1.7); self.night('2026-09-04', '09:05')
+        self.r.commit('2026-09-04 20:00', rows + [MORE_BENEATH], kinds=('n',), e1='rct'); self.night('2026-09-05')
+        self.assertEqual(shown(), before, 'the tables are what they were, and a side is ahead by the rule')
+        self.assertEqual({k[0]: [r.day for r in v] for k, v in self.table().items() if k[1] != 'b'}, {'belief': ['2026-09-02'], 'war': ['2026-09-02'], 'pool': ['2026-09-02']})
+
+    def test_where_the_last_day_cannot_be_read_the_newest_day_before_it_says_what_the_rule_did(self):
+        """The new code cannot read the tables the last recorded day was worked out from. Dropped, the change would decide both."""
+        rows = [FOR, FOUND, BENEATH]; n = ('n', 'argument', 'agree', 'r4')
+        self.r.commit('2026-09-01 09:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.r.commit('2026-09-02 07:00', rows, e1='rct'); self.begin(1, '2026-09-02 08:00', '2026-09-04')(); self.begin('pool', '2026-09-02 08:10', '2026-09-04')()
+        self.r.commit('2026-09-03 08:00', rows + [n], kinds=('n',), e1='rct'); self.night('2026-09-04')
+        self.begin(2, '2026-09-04 07:00')()             # begun since, from tables the new code can read no better
+        self.rule('2026-09-04 09:00', 1.7, refused='n'); self.r.commit('2026-09-04 09:30', rows, e1='rct')
+        self.assertNotEqual(self.change(1, '2026-09-04'), 0.0); self.night('2026-09-04', '10:05')
+        self.assertEqual([[r.day for r in self.table()[k]] for k in (BELIEF_B, RC.war(1), self.pool_b('2026-09-04'), RC.war(2))], [['2026-09-02']] * 4)
+        self.assertIn('what a change in the rule did is read from the newest day before it that can be', self.said); self.assertIn('The tables war 2 began from cannot be counted again', self.said)
+        self.assertEqual((self.change(1, '2026-09-04'), self.ahead('2026-09-04'), self.change(2, '2026-09-04')), (0.0, 0.0, 0.0))
+        self.night('2026-09-05'); self.assertEqual((self.change(1), self.pool('2026-09-04')['settled']), (0.0, 'returned'), 'nothing was filed, and the rule paid a side')
+
+    def test_one_that_had_not_begun_by_that_day_is_counted_on_its_own_tables(self):
+        rows = [FOR, FOUND, BENEATH]; n = ('n', 'argument', 'agree', 'r4')
+        self.r.commit('2026-09-01 09:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.r.commit('2026-09-02 08:00', rows, e1='rct'); version = self.head(); self.begin(1, '2026-09-02 09:00')()
+        self.r.commit('2026-09-02 20:00', rows + [n], kinds=('n',), e1='rct'); self.night('2026-09-03')
+        self.rule('2026-09-03 09:00', 1.7, refused='n'); self.r.commit('2026-09-03 09:30', rows, e1='rct'); self.night('2026-09-03', '10:05')
+        self.assertEqual([(r.day, r.commit) for r in self.table()[RC.war(1)]], [('2026-09-02', version)], 'it was held to a day on which it had not begun')
+        self.assertEqual([r.day for r in self.table()[BELIEF_B]], ['2026-09-01']); self.assertEqual(self.change(1), 0.0)
+
+    def test_where_no_recorded_day_can_be_read_the_job_stops_and_nothing_is_settled(self):
+        self.r.commit('2026-09-01 09:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.begin(1, '2026-09-02 08:00', '2026-09-03')(); before = [H.open_text(os.path.join(self.content, f)) for f in (H.FILE, H.DAYS, RC.FILE)]
+        self.rule('2026-09-02 09:00', 1.7, refused='r2'); self.r.commit('2026-09-02 09:30', [FOR, BENEATH], e1='rct')
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(RuntimeError, 'None of the days recorded can be counted.*The record is left as it is'): H.update(self.content, self.r.repo(), '2026-09-04')
+        self.assertEqual([H.open_text(os.path.join(self.content, f)) for f in (H.FILE, H.DAYS, RC.FILE)], before)
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(MARKS.take(self.content, datetime.date(2026, 9, 4), MARKS.scores(self.r.root)), [])
+        # the code is put right, and the change is left out then
+        self.rule('2026-09-04 09:00', 1.7); self.night('2026-09-04', '09:05'); self.assertTrue(self.table()[RC.war(1)]); self.assertEqual(set(MK.read_marks(self.content)), {('b', '2026-09-03')})
+
+
+class TestSomethingLandsWhileTheJobIsAtWork(TheJob):
+    """The job reads everything, works for a minute and pushes. What got to the default branch in that minute is beneath the
+    record once the push has gone again on top of it, and the run has seen none of it. Real clones of a real repository."""
+
+    def setUp(self):
+        super().setUp()
+        self.r.commit('2026-09-01 09:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.folder = tempfile.mkdtemp(prefix='recount-clones-'); self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)
+        self.origin, self.other = os.path.join(self.folder, 'origin.git'), os.path.join(self.folder, 'other')
+        self.r.git('clone', '-q', '--bare', self.r.root, self.origin); self.r.git('remote', 'add', 'origin', self.origin); self.r.git('clone', '-q', self.origin, self.other)
+
+    def push(self, at, name, text):
+        """Somebody else's commit reaches the default branch: `text` is the whole file, or what to add under it."""
+        git = lambda *args: subprocess.run(['git', '-C', self.other, *args], check=True, capture_output=True, text=True,
+                                           env=dict(os.environ, GIT_COMMITTER_DATE=f'{at} +0000', GIT_AUTHOR_DATE=f'{at} +0000'))
+        git('pull', '-q'); path = os.path.join(self.other, 'tools', 'static-site', name); under = text.startswith('+') and os.path.exists(path)
+        with open(path, 'a' if under else 'w', encoding='utf-8') as fh: fh.write(text[text.startswith('+'):])
+        git('add', '-A'); git('-c', 'user.name=Other', '-c', 'user.email=other@example.com', 'commit', '-q', '-m', 'landed'); git('push', '-q', 'origin', 'HEAD:master')
+
+    def job(self, today, at, meanwhile=None, **kw):
+        """The job as the workflow runs it. `meanwhile` happens after it has read everything and before its first push."""
+        self.log = []
+        def run(args, cwd=None):
+            self.log.append(list(args))
+            if args[0] == 'gh': return 0, ''
+            if args[:2] == ['git', 'push'] and meanwhile and sum(a[:2] == ['git', 'push'] for a in self.log) == 1: meanwhile()
+            p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=dict(os.environ, GIT_COMMITTER_DATE=f'{today} {at}:00 +0000', GIT_AUTHOR_DATE=f'{today} {at}:00 +0000'))
+            return p.returncode, p.stdout + p.stderr
+        with contextlib.redirect_stdout(io.StringIO()) as said: done = H.record(self.content, self.r.repo(), today, run=run, root=self.r.root, **kw)
+        self.said = said.getvalue()
+        return done
+
+    def pushes(self): return sum(a[:2] == ['git', 'push'] for a in self.log)
+
+    def test_a_change_in_the_rule_that_lands_then_is_met_by_the_next_run(self):
+        self.begin(1, '2026-09-02 08:00')(); self.begin('pool', '2026-09-02 08:10', '2026-10-31')(); self.r.commit('2026-09-02 20:00', [FOR, FOUND, BENEATH], e1='rct')
+        self.r.git('push', '-q', 'origin', 'HEAD:master'); read = self.head(); before = self.change(1), self.ahead(); self.assertTrue(all(before))
+        self.job('2026-09-03', '06:12', lambda: self.push('2026-09-03 06:13', 'tally.py', 'TIMES = 1.7\n')); self.times = 1.7
+        self.assertEqual(self.pushes(), 2, 'the push lost no race, so this test shows nothing'); self.assertEqual(self.r.git('rev-parse', 'HEAD'), self.r.git('rev-parse', 'origin/master'))
+        self.assertEqual(H.read_days(self.content)[-1][0], '2026-09-02'); self.assertNotEqual((self.change(1), self.ahead()), before)
+        self.assertEqual(self.r.repo().counted_from(), read, 'the record names a version whose code it was not counted by')
+        self.assertGreater(self.waiting('2026-09-03'), 0, 'the next run finds nothing to do, and the rule goes on standing in the war')
+        self.job('2026-09-03', '06:20'); self.assertEqual((self.change(1), self.ahead()), before); self.assertEqual(self.waiting('2026-09-03'), 0)
+
+    def test_a_war_that_lands_then_is_not_taken_for_one_the_run_had_in_hand(self):
+        """Its form was read before the rule changed, and it reached the branch after the job had met the change."""
+        self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct'); version, start = self.head(), self.score(); self.rule('2026-09-03 00:10', 1.7); self.r.git('push', '-q', 'origin', 'HEAD:master')
+        with tempfile.TemporaryDirectory() as d:
+            W.write(d, W.record([], 1, 'b', '2026-09-02', None, start, 3, 'ann', 1, version)); wars = H.open_text(os.path.join(d, W.FILE))
+        self.job('2026-09-03', '00:20', lambda: self.push('2026-09-03 00:21', 'content/' + W.FILE, wars))
+        self.assertEqual((self.pushes(), [w['war'] for w in W.read(self.content)], self.table().get(RC.war(1))), (2, ['1'], None)); self.assertNotEqual(self.change(1), 0.0)
+        self.assertEqual(self.waiting('2026-09-03'), 1, 'the next run takes the war for one the last had in hand')
+        self.job('2026-09-03', '00:30'); self.assertEqual(self.change(1), 0.0, 'nothing was filed, and a side is ahead')
+        self.assertEqual([(r.commit, r.was, r.now) for r in self.table()[RC.war(1)]], [(version, start, self.score('b', version))])
+        self.job('2026-09-04', '06:12'); self.times = 0.4; self.push('2026-09-04 09:00', 'tally.py', 'TIMES = 0.4\n'); self.r.git('pull', '-q', '--rebase', 'origin', 'master'); self.job('2026-09-04', '09:05')
+        self.assertEqual(self.change(1), 0.0)
+
+    def test_a_record_worked_out_again_on_top_of_what_landed_still_names_the_version_the_run_began_with(self):
+        """The rebase cannot finish, so the day is worked out again on the tables that are there now, by the code the run was started
+        with. A name that is too old costs a second look, and one that is too new hides a change."""
+        self.begin(1, '2026-09-02 08:00')(); self.r.commit('2026-09-02 20:00', [FOR, FOUND, BENEATH], e1='rct'); self.r.git('push', '-q', 'origin', 'HEAD:master'); read = self.head(); before = self.change(1)
+        def meanwhile():
+            self.push('2026-09-03 06:13', 'tally.py', 'TIMES = 1.7\n'); self.push('2026-09-03 06:14', 'content/' + H.DAYS, '+2026-09-02,' + 'f' * 40 + ',9\n')
+        self.job('2026-09-03', '06:12', meanwhile); self.times = 1.7
+        self.assertIn(['git', 'rebase', '--abort'], self.log); self.assertEqual(H.read_days(self.content)[-1][:2], ('2026-09-02', read)); self.assertEqual(self.r.repo().counted_from(), read)
+        self.assertGreater(self.waiting('2026-09-03'), 0); self.job('2026-09-03', '06:20'); self.assertEqual(self.change(1), before)
+
+    def test_a_name_the_repository_does_not_hold_is_not_gone_by(self):
+        at = f'{H.COUNTED_FROM}: '
+        for said, named in ((at + 'c' * 40, None), ('Add a day', None), (at + self.head(), self.head()), (f'Add a day about {at}{self.head()}', None)):
+            with open(os.path.join(self.content, H.DAYS), 'a', encoding='utf-8') as fh: fh.write('\n')
+            made = self.r.put('2026-09-02 07:00', 'Add 2026-09-01 to the Score history\n\n' + said); self.assertEqual(self.r.repo().counted_from(), named or made, said)
 
 
 class TestTheJobPutsItOnTheSite(TheJob):
@@ -346,7 +524,19 @@ class TestTheJobPutsItOnTheSite(TheJob):
         self.assertIn('cron:', when); self.assertIn('workflow_dispatch:', when)
         self.assertLess(steps.index('history.py --record'), steps.index('marks.py --record'))
         self.assertNotRegex(steps, r'always\(\)|cancelled\(\)|failure\(\)|continue-on-error', 'a Score is written down though the record could not be brought up to date')
+        self.assertIn("PUSHED: ${{ github.event_name == 'push' && '--pushed' || '' }}\n", wf)
+        for command in ('--waiting', '--record'): self.assertIn(f'history.py {command} $PUSHED', steps, 'every push of code on a Sunday works every day out again')
         self.assertIn('group: marks', wf); self.assertIn('cancel-in-progress: false', wf)
+
+    def test_a_run_a_push_started_leaves_sundays_round_to_the_night(self):
+        self.r.commit('2026-09-01 09:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct'); self.night('2026-09-03')
+        path = os.path.join(self.content, H.FILE); wrong = H.open_text(path).replace('2026-09-01,b,0.12', '2026-09-01,b,0.19'); self.assertNotEqual(wrong, H.open_text(path))
+        with open(path, 'w', encoding='utf-8') as fh: fh.write(wrong)                                  # what only a Sunday finds
+        self.r.put('2026-09-03 07:00', 'record'); sunday = '2026-09-06'; self.assertEqual((self.waiting(sunday), self.waiting(sunday, '--pushed'), self.waiting('2026-09-07')), (1, 0, 0))
+        record = lambda **kw: H.record(self.content, self.r.repo(), sunday, run=lambda args, cwd=None: (0, ''), root=self.r.root, **kw)
+        self.assertIsNone(record(pushed=True)); self.assertEqual(H.open_text(path), wrong); self.assertEqual(record()['again'], True); self.assertNotEqual(H.open_text(path), wrong)
+        # a push that changed the rule is another matter on any day
+        self.r.put('2026-09-03 07:10', 'record'); self.rule('2026-09-06 08:00', 1.7); self.assertEqual(self.waiting(sunday, '--pushed'), 1); self.assertEqual(record(pushed=True)['recounts'], True)
 
 
 class TestThePagesLeaveItOut(unittest.TestCase):
@@ -369,9 +559,9 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         wars = W.record(wars, 33, 'r1', '2020-01-01', '', 0.0, n, 'ann', 33)
         bets = lambda key, due, line, *who: [dict(key=key, login=l, kind=MK.ON_SCORE, side=s, amount=a, price=None, issue=str(i), date='2020-01-02', due=due, line=line, rows=n, commit=None)
                                              for i, (l, s, a) in enumerate(who, 40 if key == 'b' else 50 if key == 'r1' else 60)]
-        cls.table = {(RC.WAR, '31', ''): [line('2020-02-01', 1.00, 3.50), line('2020-03-01', 3.00, 2.50)], (RC.WAR, '32', ''): [line('2020-02-01', 0.50, -0.13)],
-                     (RC.POOL, 'b', '2020-06-30'): [line('2020-02-01', 0.25, 1.75)], (RC.POOL, 'r1', '2020-06-30'): [line('2020-02-01', 0.25, 0.75)],
-                     (RC.POOL, 'a', '2099-12-31'): [line('2020-02-01', 2.00, 1.40)], (RC.BELIEF, 'a', ''): [line('2020-02-01', 1.00, 1.75)]}
+        cls.table = {RC.war(31): [line('2020-02-01', 1.00, 3.50), line('2020-03-01', 3.00, 2.50)], RC.war(32): [line('2020-02-01', 0.50, -0.13)],
+                     RC.pool('b', '2020-06-30', None): [line('2020-02-01', 0.25, 1.75)], RC.pool('r1', '2020-06-30', None): [line('2020-02-01', 0.25, 0.75)],
+                     RC.pool('a', '2099-12-31', None): [line('2020-02-01', 2.00, 1.40)], RC.belief('a'): [line('2020-02-01', 1.00, 1.75)]}
         record = [('2020-02-01', 'a', 1.75, []), ('2020-03-01', 'a', 2.0, [H.Part(0.25, 'added', 'r1', 'for')]), ('2020-02-01', 'b', -0.4, []), ('2020-02-01', 'n', 0.5, []), ('2020-03-01', 'n', None, [])]
         for d in (cls.with_, cls.without):
             RS.IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities')])
@@ -413,6 +603,7 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         self.assertEqual((got['Score at the end'], got['Rule change'], got['Change']), ('+1.47', '-0.63, left out of Change', '+2.00'))
         self.assertNotIn('Rule change', self.page('w/33.html'), 'a war that has met no change says something about one')
         self.assertNotIn('Rule change', self.page('w/31.html', self.out_n))
+        self.assertEqual(self.RS.rule_change(dict(left_out=0.0, recounts=self.table[RC.war(31)])), '', 'two changes that undo each other are shown as one of nothing')
 
     def test_the_list_of_wars_says_so_under_the_war(self):
         h = self.page('wars.html')
@@ -425,7 +616,7 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         rule = W.rule_json(); self.assertIn('rule_changes', rule['formula'])
         for war in ('31', '32', '33'):
             j = self.data(f'wars/{war}.json')
-            self.assertEqual(j['rule_changes'], RC.as_json(self.table.get((RC.WAR, war, ''), ())))
+            self.assertEqual(j['rule_changes'], RC.as_json(self.table.get(RC.war(war), ())))
             change = round(j['score'] - j['score_at_start'] - sum(c['to'] - c['from'] for c in j['rule_changes']), 2)
             self.assertEqual(j['change'], change, war)
             gained = round(rule['per_point'] * change)
@@ -439,16 +630,16 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         done = re.search(r'<section id="scored">.*?</section>', self.page('bets.html'), re.S).group(0)
         rows = {re.search(r'href="p/([a-z0-9]+)\.html"', r).group(1): r for r in re.findall(r'<tr><td class="t">.*?</tr>', done, re.S)}
         self.assertEqual(set(rows), {'b', 'r1'})
-        self.assertIn('A rule change moved the question to +1.75. Paid out: 100 to the side that said lower.', text(rows['b']))
+        self.assertIn('A rule change moved the number to beat to +1.75. Paid out: 100 to the side that said lower.', text(rows['b']))
         self.assertRegex(rows['b'], r'<td>\+0\.25</td><td>\+1\.47</td>')
-        self.assertIn('A rule change moved the question to +0.75. The Score was exactly that, so every stake was returned.', text(rows['r1']))
-        self.assertNotIn('rule change', text(self.page('bets.html', self.out_n)).lower())
+        self.assertIn('A rule change moved the number to beat to +0.75. The Score was exactly that, so every stake was returned.', text(rows['r1']))
+        self.assertNotIn('A rule change moved', text(self.page('bets.html', self.out_n)), 'a pool that has met no change says it has')
 
     def test_an_open_pool_names_the_number_it_has_to_beat_now_and_the_one_it_opened_at(self):
         self.assertIn('higher than +1.40 (+2.00 before a rule change) on 2099-12-31', text(self.page('p/a.html')))
         self.assertIn('higher than +2.00 on 2099-12-31', text(self.page('p/a.html', self.out_n)))
         open_ = re.search(r'<section id="scores">.*?</section>', self.page('bets.html'), re.S).group(0)
-        self.assertIn('A rule change moved the question to +1.40.', text(open_)); self.assertRegex(open_, r'<td>2099-12-31</td><td>\+2\.00</td>')
+        self.assertIn('A rule change moved the number to beat to +1.40.', text(open_)); self.assertRegex(open_, r'<td>2099-12-31</td><td>\+2\.00</td>')
 
     def test_a_game_reads_a_score_no_change_has_moved(self):
         got = {b['key']: b for b in self.data('history.json')['beliefs']}
@@ -490,10 +681,27 @@ class TestABetPlacedAfterAChange(unittest.TestCase):
         self.bet(31, 'ann', 'higher', 'c' * 40); self.bet(32, 'bob', 'lower', 'd' * 40)
         self.assertEqual([(b['login'], b['commit']) for b in MK.read(self.content)], [('ann', 'c' * 40), ('bob', 'c' * 40)])
 
+    def test_a_bet_put_right_the_same_day_opens_its_pool_again_and_leaves_what_the_first_had_met(self):
+        self.bet(31, 'ann', 'higher', 'c' * 40); line = MK.read(self.content)[0]['line']
+        RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('2026-09-29', 'c' * 40, line, line + 1.5, '2026-09-29')]})
+        _, said, message = self.bet(31, 'ann', 'lower', 'd' * 40)
+        self.assertIn(f'will be lower than {line:+.2f} on 2026-10-31', said); self.assertIn(f'ends lower than {line:+.2f} on 2026-10-31', message)
+        self.assertEqual([(b['commit'], b['line']) for b in MK.read(self.content)], [('d' * 40, line)])
+
+    def test_an_older_form_taken_a_day_later_joins_the_pool_as_it_opened(self):
+        def on(day, **kw):
+            import intake as K
+            form = stake(kind='score', **kw); form['issue'].update(created_at='2026-09-28T09:00:00Z', updated_at=f'{day}T10:00:00Z')
+            return K.process(form, content=self.content, run=Runner(say={('git', 'rev-parse', 'HEAD'): ('c' if day == '2026-09-28' else 'd') * 40 + '\n'}), root=self.root)
+        self.assertEqual(on('2026-09-28', number=31, login='ann', side='higher', amount='lots')['why'], 'bad amount')
+        self.assertEqual(on('2026-09-28', number=32, login='bob', side='lower')['did'], 'stake'); self.assertEqual(on('2026-09-29', number=31, login='ann', side='higher')['did'], 'stake')
+        bets = MK.read(self.content); self.assertEqual([(b['login'], b['date'], b['opened'], b['commit']) for b in bets], [('ann', '2026-09-29', '2026-09-28', 'c' * 40), ('bob', '2026-09-28', '2026-09-28', 'c' * 40)])
+        self.assertEqual([t.began for t in RC.running([], bets, {})], ['2026-09-28'])
+
     def test_the_answer_names_the_number_the_pool_has_to_beat_now(self):
         done, said, _ = self.bet(31, 'ann', 'higher', 'c' * 40); line = MK.read(self.content)[0]['line']
         self.assertIn(f'will be higher than {line:+.2f} on 2026-10-31', said)
-        RC.write(self.content, {(RC.POOL, 'a', '2026-10-31'): [RC.Recount('2026-09-29', 'c' * 40, line, line + 1.5, '2026-09-30')]})
+        RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('2026-09-29', 'c' * 40, line, line + 1.5, '2026-09-30')]})
         done, said, message = self.bet(32, 'bob', 'lower', 'd' * 40)
         self.assertEqual(done['did'], 'stake')
         self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'If the Score reads {line + 1.5:+.2f} that day', said)
