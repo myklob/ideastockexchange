@@ -167,8 +167,8 @@ discount and is meant to be.
     marks.py             the nightly job behind a bet on a Score and a war of ideas with a last day: once that day is
                          over it writes the Score the page had when it ended to content/marks.csv, once, and the pool
                          is paid, and the war fixed, from that record
-    recount.py           what a change in how Scores are counted did to a belief, a running war or an open pool, so that
-                         it decides none of them; history.py finds it, the table is content/recounts.csv, and nothing
+    recount.py           what a change in how Scores are counted did to a belief, a running war or an open pool on a Score, so
+                         that it decides neither of the two; history.py finds it, the table is content/recounts.csv, and nothing
                          that scores reads it
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
@@ -490,8 +490,8 @@ nothing typed reaches a page (`process_war`). Both sides start with a Player str
 belief gains `wars.PER_POINT` for every point the Score has risen since and loses it for every point it has fallen,
 the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
 page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
-a war is fought by posting: a strength moves only with what is filed on the page or beneath it (a reason, a finding or a
-prediction added, a source named for one already there, one taken off), each argued down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
+a war is fought by posting: a strength moves only with what is filed on the page or beneath it (such as a reason, a finding or a
+prediction added, a source named for one already there, or one taken off), each argued down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
 belief with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game
 that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
@@ -514,10 +514,12 @@ then on the difference is left out: of a war's Change and Player strength, and o
 is held to. A stock market index such as the S&P 500 does the same when one company in it is replaced by another. Where the new code cannot read that day's tables, or a
 page was gone on it, the newest recorded day that both rules can count stands in (`history.BothWays`); where there is none the job
 stops and nothing is settled. A war or a pool that had not begun by that day, or that the last run did not have in hand, is counted on
-the tables it began from (`commit` in `wars.csv` and `stakes.csv`). Where the code cannot count those either, and no recorded day it can
-count has the page, the job stops the same way (`history.Stopped`): it writes nothing, says which war or bet it is, and ends with an error
-every night until the code can count those tables. Taking the version out of that one's row lets the rest go on, with whatever the change
-did to it left in. A pool is named by the version it opened from (`began`), because a
+the tables it began from (`commit` in `wars.csv` and `stakes.csv`). Where the code cannot count those either, the record stands in for
+one that the last run had in hand, or that began by the same code the record was last counted by. For any other, and where no recorded day
+has its page, the job stops the same way (`history.Stopped`): it writes nothing, says which war or bet it is, and ends with an error
+every night until the code can count those tables. Taking the version out of that one's row lets the rest go on, and what the change
+did to that one can then stay in it. Both are dated by the later of two days, the one the form was sent on and the one the tables it was
+read from were put there (`intake.Git.day`), because a form can be read after midnight, or days late when a run is started again. A pool is named by the version it opened from (`began`), because a
 bet corrected on its own day opens its pool again, and every bet in it carries the day it opened (`opened` in `stakes.csv`), because an
 older form can join it on a later day. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
 change in the rule, a war or a bet that reaches the branch while it works is met by the next run. `marks.yml` runs when the site's code

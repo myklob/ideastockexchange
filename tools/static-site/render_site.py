@@ -4083,9 +4083,9 @@ def render_contested(c, title):
                       deck('The beliefs with the most reasons for and against, counted at every level beneath them.'), section, about)
 
 # The Scores that moved are the Score History (history.py) read across beliefs instead of down one. Both Scores on a line
-# come from that record and neither from the build: the record counts every day by one rule, so a belief is here only
-# because something was filed, while a Score of today set beside a recorded one would move with the rule until the nightly
-# job had worked the past out again. Each column is headed by its day, because the page a line opens can have moved since.
+# come from that record and neither from the build: the record counts every day by one rule, while a Score of today set
+# beside a recorded one would move with the rule until the nightly job had worked the past out again. Each column is headed
+# by its day, because the page a line opens can have moved since.
 MOVED_TITLE = 'Scores that moved most'
 MOVED_DAYS = 30
 
@@ -4327,7 +4327,7 @@ EXPLAIN = [
      None),
     ('moved', 'Scores that moved most',
      'Beliefs by how far their Score rose or fell over 30 days, the furthest first whichever way it went.',
-     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Both Scores are counted by the rule in use now, so a belief moves here only when something is filed on it or beneath it. When the rule changes both are worked out again, so how far each belief has moved, and the order, can change. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
+     'The Score of every page is written down for each day it changed. A belief\'s change here is its Score at the end of the last day recorded less its Score at the end of the day 30 days before it, so a belief that rose and fell back again is not on the list. Both Scores are counted by the rule in use now. When that rule changes both are worked out again, and how far apart they are can change, and with it the order. A belief that joined the site within the 30 days is measured from the first Score recorded for it.',
      'Because a Score on the move is an argument somebody is working on, or a prediction that has just been tested. The Score says how a belief stands; this says which way it is going, and the Score History on the belief\'s own page names what did it.',
      None),
     ('hardest', 'Hardest to resolve',
@@ -4379,7 +4379,7 @@ EXPLAIN = [
      'method.html#market'),
     ('bets', 'Betting',
      'Every prediction a belief makes, the play money on each side of it, and what the analysis says beside what the money says. Bets on whether a page\'s Score will rise or fall are listed after the predictions.',
-     'All the money bet on a prediction is one pool. When an outcome is recorded on the prediction\'s page, the whole pool goes to the side that was right, split in proportion to what each person put in; if nobody backed the right side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something. Truth is the prediction\'s truth score, which is what the analysis says. A prediction counts as settled the same way it does on the predictions page: a report of what happened is filed, and what is recorded weighs ' + f'{PRED.SETTLED_AT:.2f}' + ' or more one way. An official record does that, and a news report alone does not. A bet on a Score is a pool too: every bet placed on one belief or claim in one month asks whether its Score will be higher on the last day of the month after than on the day of the first bet, with any change in how Scores are counted left out, and the money on the side that was wrong is shared among the accounts that were right. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back and no winnings.',
+     'All the money bet on a prediction is one pool. When an outcome is recorded on the prediction\'s page, the whole pool goes to the side that was right, split in proportion to what each person put in; if nobody backed the right side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something. Truth is the prediction\'s truth score, which is what the analysis says. A prediction counts as settled the same way it does on the predictions page: a report of what happened is filed, and what is recorded weighs ' + f'{PRED.SETTLED_AT:.2f}' + ' or more one way. In between, the pool stays open. A bet on a Score is a pool too: every bet placed on one belief or claim in one month asks whether its Score will be higher on the last day of the month after than on the day of the first bet, with any change in how Scores are counted left out, and the money on the side that was wrong is shared among the accounts that were right. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back and no winnings.',
      'An investment is a position on an argument and never ends; a bet is a position on the world and does. Keeping them apart keeps what people expect apart from what has been established, and the gap between the two is worth seeing, the way the gap between votes and the analysis is. A bet on a Score says where people expect the argument on a page to go next.',
      'method.html#market'),
     ('resolve', 'Conflict resolution',

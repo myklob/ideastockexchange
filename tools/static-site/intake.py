@@ -825,6 +825,14 @@ class Git:
         code, out = self('git', 'rev-parse', 'HEAD', ok=False)
         return out.strip() if code == 0 and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', out.strip()) else ''
 
+    def day(self, sent):
+        """The day a Score read from these tables belongs to: the day the form was sent, or the day the tables were put there where
+        that is later. A form sent just before midnight is read after it, and a run that failed can be started again days later."""
+        code, out = self('git', 'log', '-1', '--format=%ct', ok=False)
+        if code or not out.strip().isdigit(): return sent
+        there = datetime.datetime.fromtimestamp(int(out), datetime.timezone.utc).date().isoformat()
+        return max(sent, min(there, today()))           # nothing was put there after today: a later date is a wrong clock's
+
     def with_body(self, args, body, ok=True):
         """A gh call that takes a body: as an argument when it is short enough to be one, and from a file when not."""
         if len(body.encode('utf-8')) <= ARG_ROOM: return self(*args, '--body', body, ok=ok)
@@ -1159,10 +1167,11 @@ def process_stake(sub, tables, git, matcher, content):
     if kind == MK.ON_SCORE:
         # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
         # question is the Score on the day its first bet was recorded, which later bets copy
-        due = MK.due_of(sub['date']).isoformat()
+        day = git.day(sub['date'])
+        due = next(d for d in (MK.due_of(x).isoformat() for x in (sub['date'], day)) if d > day)
         pool = book.line(key, due)
         line, opened_at, opened, version = ((pool['line'], pool['opened_at'], pool['opened'], pool['commit']) if pool else
-                                            (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'], git.version()))
+                                            (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), day, git.version()))
         asks = pool['line_now'] if pool else line        # a change in how Scores are counted moves a pool's line with it
         if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
@@ -1209,7 +1218,7 @@ def process_stake(sub, tables, git, matcher, content):
         outcome = 'happens' if side == 'agree' else 'does not happen'
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles once what is recorded on the '
-                       f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way: an official record does that, and a news report alone does not. '
+                       f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way. '
                        f'The whole pool then goes to the side that was right, in proportion to what each person put in. You have {left:,.2f} play dollars left. {PLAY}')
     git.close(n)
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
@@ -1363,31 +1372,31 @@ def process_war(sub, tables, git, matcher, content):
         git.close(n)
         return {'did': 'nothing', 'why': 'already started', 'war': str(n)}
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
-    ends = None
+    ends, day = None, git.day(sub['date'])
     if typed_end:
         ends = WARS._day(typed_end) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', typed_end) else None
         if ends is None: return refuse(f'The last day must be a date written as YYYY-MM-DD, and {said(typed_end)} is not one.', 'bad end day')
-        if ends.isoformat() <= sub['date']:
-            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {sub["date"]}.', 'end day passed')
+        if ends.isoformat() <= day:
+            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {day}.', 'end day passed')
     c = matcher.c if matcher is not None else RS.Corpus(content, 'intake')
     pid = c.tabs[key]
     name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
     if c.kind(pid) not in ('belief', 'claim'):
         return refuse(f'A war of ideas is over a belief or a claim, and {name} is neither.', 'not a claim')
-    twin = WARS.same(rows, key, sub['date'], ends)
+    twin = WARS.same(rows, key, day, ends)
     if twin:
         git.comment(n, f'A war of ideas over {name} with the same last day was already started today, so no second one was: it is war '
                        f'{twin["war"]}. {links(twin["war"])}')
         git.close(n)
         return {'did': 'nothing', 'why': 'already running', 'war': twin['war']}
-    if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
+    if login != 'anonymous' and WARS.started_by(rows, login, day) >= WARS.A_DAY:
         return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
                       'too many', again=False)
     start, entries, version = MK.shown(RS.score_value(c, pid)), len(c.rows[1]), git.version()
     path = WARS.path(content)
 
     def apply():
-        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n, version))
+        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, day, ends, start, entries, login, n, version))
     apply()
     git.identity()
     git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {RS.sf(start)}', apply)

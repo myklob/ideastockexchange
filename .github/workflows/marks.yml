@@ -9,12 +9,12 @@ name: Record Scores
 # The Score a bet or a war of ideas is held to (tools/static-site/marks.py): a pool settles on the Score its page had on
 # a set day, and a war with an end day stops there, in content/marks.csv, written once and never rewritten.
 #
-# On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
-# with the standard library and loads no tables. Three kinds of night go on all the same: one after the site's code has
-# changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; one with a
-# war or a bet that reached the branch after the job last ran, from a Score read before the code changed; and a Sunday, when
-# every day is worked out again, for a change in the rule that the last day does not show. A run that a push started
-# (--pushed) leaves the last to the night.
+# On a night with nothing to do it stops after its first step, which reads a few small files and the list of versions
+# with the standard library and loads no tables. A night with nothing to add can still have something to look at: the last
+# day, after the site's code has changed and until a day has been added since, to see whether the rule for a Score has; a
+# war or a bet that reached the branch after the job last ran, from a Score read before the code changed; and on a Sunday
+# every day, for a change in the rule that the last one does not show. A run that a push started (--pushed) leaves the
+# Sunday's round to the night.
 #
 # What a change in the rule did to a belief, a war or a pool (tools/static-site/recount.py, content/recounts.csv) is found by
 # the same look at the last day, so it also runs when the site's code changes: a war that is running should not show the

@@ -89,11 +89,11 @@ WAR_FIELDS = [
     ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data.'),
     ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
     ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day.'),
-    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it. What was filed before such a change '
-               'stays counted as it was then, so this can differ from the distance between two days of history.json. null when score is.'),
+    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it. What had been filed by the '
+               'day in counted_on stays as it was counted before that change, so this can differ from the distance between two days of history.json. null when score is.'),
     ('rule_changes', 'What changes in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: found (the day), counted_on (the day whose '
                      'tables were counted both ways), and from and to (the Score on those tables before and after), so to less from is how far it moved. '
-                     'Changes met on the same tables are one entry, found on the day of the latest. Empty until one has moved the Score.'),
+                     'Changes met on the same tables are one entry, found on the day of the latest. Empty until one is found.'),
     ('player_strength', 'for and against: each side&rsquo;s Player strength, a whole number. null when score is.'),
     ('started_by', 'The GitHub account that started it, or null.'),
     ('page', 'The war&rsquo;s page.'), ('data', 'The address of this war as data.'),

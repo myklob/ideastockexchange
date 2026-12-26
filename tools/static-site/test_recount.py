@@ -9,6 +9,7 @@ from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import history as H
+import intake as K
 import market as MK
 import marks as MARKS
 import recount as RC
@@ -18,6 +19,7 @@ from test_history import Repository, FOR, AGAINST, FOUND, BENEATH
 from test_intake import Runner, small_corpus
 from test_market import stake
 from test_views import corpus, text
+from test_wars import start as war_form
 
 BELIEF_B, POOL_B = RC.belief('b'), RC.pool('b', '2026-10-31', 'e' * 40)
 MORE, MORE_BENEATH = ('b', 'argument', 'agree', 'r3'), ('r1', 'argument', 'agree', 'g1')
@@ -116,9 +118,9 @@ class TheJob(unittest.TestCase):
         return self.r.put(at, 'rule')
 
     def begin(self, what, at, ends='', page='b', commit=True, issue=None):
-        """A war (its number) or a pool ('pool'), with the Score it begins at read from the tables as they stand. Returns what
-        puts it into the repository, which happens a little later than the form was read."""
-        version, start, day = self.head() if commit else '', self.score(page), at[:10]
+        """A war (its number) or a pool ('pool') whose form was sent at `at`, with the Score it begins at read from the tables as
+        they stand. Returns what puts it into the repository, which happens a little later than the form was read."""
+        version, start, day = self.head() if commit else '', self.score(page), K.Git(K.subprocess_runner, self.r.root).day(at[:10])
         def land(at=at):
             if what == 'pool': MK.write(self.content, MK.record(MK.read(self.content), page, 'ann', MK.ON_SCORE, 'agree', 5, None, issue or 900 + len(MK.read(self.content)), day, ends, start, 3, version))
             else: W.write(self.content, W.record(W.read(self.content), what, page, day, ends or None, start, 3, 'ann', what, version))
@@ -294,14 +296,48 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
     def test_one_whose_own_tables_cannot_be_counted_is_read_from_the_record_and_said(self):
         recorded = H.read_days(self.content)[-1]; self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct')
         self.begin(1, '2026-09-02 09:00')(); was = self.score('b', recorded[1])
-        rows = W.record(W.read(self.content), 2, 'b', '2026-09-02', None, 0.5, 3, 'ann', 2, '0' * 40)
-        W.write(self.content, W.record(rows, 3, 'b', '2026-09-02', None, 0.5, 3, 'ann', 3, self.r.broken('2026-09-02 09:30'))); self.r.put('2026-09-02 09:40', 'begun')
+        W.write(self.content, W.record(W.read(self.content), 2, 'b', '2026-09-02', None, 0.5, 3, 'ann', 2, self.r.broken('2026-09-02 09:30'))); self.r.put('2026-09-02 09:40', 'begun')
         self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05')
-        self.assertEqual([[(r.was, r.now) for r in self.table()[RC.war(n)]] for n in (2, 3)], [[(was, self.score('b', recorded[1]))]] * 2)
-        self.assertNotEqual([(r.was, r.now) for r in self.table()[RC.war(1)]], [(was, self.score('b', recorded[1]))])
-        for part in ('The tables war 2 began from cannot be counted again', f'({"0" * 40}: the repository has no version of that name)', 'The tables war 3 began from'):
-            self.assertIn(part, self.said)
-        self.assertEqual(self.said.count('::warning::'), 2)
+        self.assertEqual([(r.was, r.now) for r in self.table()[RC.war(2)]], [(was, self.score('b', recorded[1]))])
+        self.assertNotEqual(self.table()[RC.war(1)], self.table()[RC.war(2)], 'both are read from the record, so this test shows nothing')
+        self.assertIn('The tables war 2 began from cannot be counted again', self.said); self.assertEqual(self.said.count('::warning::'), 1)
+
+    def test_the_record_is_not_asked_about_a_change_it_was_counted_after(self):
+        """Read before a change and landed after the job had met it. The code of the change after that cannot read the tables the two
+        began from, and the record says what the second change did and nothing of the first, which would stay in both."""
+        rows = [FOR, FOUND, BENEATH]; self.r.commit('2026-09-02 08:00', rows + [('n', 'argument', 'agree', 'r4')], kinds=('n',), e1='rct')
+        lands = self.begin(1, '2026-09-02 08:10'), self.begin('pool', '2026-09-02 08:20', '2026-10-31'); self.r.commit('2026-09-02 09:00', rows, e1='rct')
+        self.rule('2026-09-02 10:00', 1.7); self.night('2026-09-02', '10:05'); [land(f'2026-09-02 10:1{i}') for i, land in enumerate(lands)]
+        self.rule('2026-09-02 11:00', 0.4, refused='n')
+        with self.assertRaisesRegex(H.Stopped, r'cannot be told for war 1 \([0-9a-f]{40}: KeyError.*, pool b 2026-10-31 \('): self.night('2026-09-02', '11:05')
+        self.rule('2026-09-02 12:00', 0.4); self.night('2026-09-02', '12:05'); self.assertEqual((self.change(1), self.ahead()), (0.0, 0.0), 'nothing was filed, and a side is ahead')
+
+    def test_code_that_moves_no_score_stops_nothing_though_it_cannot_read_the_tables_a_war_began_from(self):
+        rows = [FOR, FOUND, BENEATH]; self.r.commit('2026-09-02 08:00', rows + [('n', 'argument', 'agree', 'r4')], kinds=('n',), e1='rct')
+        self.begin(1, '2026-09-02 08:10')(); self.begin('pool', '2026-09-02 08:20', '2026-10-31')(); self.r.commit('2026-09-02 09:00', rows, e1='rct')
+        self.rule('2026-09-02 11:00', 1, refused='n'); self.assertGreater(self.waiting('2026-09-02'), 0, 'the job does not look, so this test shows nothing')
+        self.assertIsNone(self.night('2026-09-02', '11:05')); self.assertEqual((self.table(), self.change(1), self.ahead()), ({}, 0.0, 0.0))
+
+    def test_a_change_put_back_leaves_nothing_behind(self):
+        """The code is again what it was when both began, to the letter, so nothing in it says that it has changed since. What was
+        written down for the change that came between has to go, or it would decide both."""
+        for i, recorded in enumerate((False, True)):
+            war, due, day = 1 + i, f'2026-1{i}-30', f'2026-09-0{2 + 2 * i}'
+            self.r.commit(f'{day} 07:00', [FOR, FOUND, BENEATH] + [MORE] * i, e1='rct'); self.begin(war, f'{day} 08:00')(); self.begin('pool', f'{day} 08:10', due)()
+            if recorded: day = f'2026-09-0{3 + 2 * i}'; self.night(day, '06:12')
+            self.rule(f'{day} 09:00', 1.7); self.night(day, '09:05'); self.assertTrue({RC.war(war), self.pool_b(due)} <= set(self.table()))
+            self.rule(f'{day} 10:00', 1.0); self.assertNotEqual((self.change(war), self.ahead(due)), (0.0, 0.0), 'the rule moved no Score, so this test shows nothing')
+            self.night(day, '10:05'); self.assertEqual((self.change(war), self.ahead(due), self.table()), (0.0, 0.0, {}), f'day recorded: {recorded}')
+
+    def test_one_sent_before_midnight_and_read_after_it_begins_on_the_day_of_the_tables_it_was_read_from(self):
+        """The night's record of the day before was counted from other tables, so held to them what was filed after midnight would be
+        counted by one rule at the start and by another now."""
+        self.r.commit('2026-09-02 08:00', [FOR, FOUND, BENEATH], e1='rct'); self.r.commit('2026-09-03 00:01', [FOR, FOUND, BENEATH, MORE], e1='rct')
+        self.begin(1, '2026-09-02 23:59')('2026-09-03 00:03'); self.begin('pool', '2026-09-02 23:59', '2026-10-31')('2026-09-03 00:04')
+        self.assertEqual((W.read(self.content)[0]['started'], self.pool()['opened']), ('2026-09-03',) * 2)
+        self.night('2026-09-03'); self.assertEqual(H.read_days(self.content)[-1][0], '2026-09-02')
+        self.rule('2026-09-03 09:00', 1.7); self.night('2026-09-03', '09:05'); self.assertEqual((self.change(1), self.ahead()), (0.0, 0.0), 'nothing was filed, and a side is ahead')
+        self.night('2026-09-04'); self.rule('2026-09-04 09:00', 0.4); self.night('2026-09-04', '09:05'); self.assertEqual((self.change(1), self.ahead()), (0.0, 0.0))
 
     def test_one_that_no_tables_tell_it_for_stops_the_job_until_somebody_has_put_it_right(self):
         """A war over a claim filed the same day, begun from tables the new code cannot read: no day in the record has the claim.
@@ -317,16 +353,20 @@ class TestWhatBeganSinceTheLastRecordedDay(TheJob):
             with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(MARKS.take(self.content, datetime.date.fromisoformat(today), MARKS.scores(self.r.root)), [], 'a side was paid')
         # the code is put right, and every one of them is what was filed while it ran
         self.rule('2026-09-05 09:00', 1.7); self.night('2026-09-05', '09:05'); self.assertEqual(set(MK.read_marks(self.content)), {('r3', '2026-09-03')})
-        self.assertEqual((self.change(1), self.pool('2026-09-03', 'r3')['settled'], self.change(3)), (MK.shown(self.score('r3') - self.score('r3', self.pool('2026-09-03', 'r3')['commit'])) or self.change(1), 'returned', 0.0))
+        filed = MK.shown(self.score('r3') - self.score('r3', W.read(self.content)[0]['commit'])); self.assertNotEqual(filed, 0.0)
+        self.assertEqual((self.change(1), self.pool('2026-09-03', 'r3')['settled'], self.change(3)), (filed, 'returned', 0.0))
 
     def test_a_version_typed_by_hand_that_is_in_no_history_stops_it_too_and_an_empty_one_lets_it_go_on(self):
-        with_version = lambda version: W.write(self.content, W.record([], 1, 'r4', '2026-09-02', None, 0.5, 3, 'ann', 1, version))
+        with_version = lambda version: W.write(self.content, W.record([], 1, 'b', '2026-09-02', None, 0.5, 3, 'ann', 1, version))
         with_version('0' * 40); self.r.put('2026-09-02 09:00', 'begun')
         for night in ('the first', 'the second'):
             with contextlib.redirect_stdout(io.StringIO()) as said: code = H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-02'])
             self.assertEqual((code, said.getvalue().count('::error::')), (1, 1), night); self.assertIn('the repository has no version of that name', said.getvalue())
         self.assertEqual(self.waiting('2026-09-02'), 1)
         with_version(''); self.r.put('2026-09-02 10:00', 'put right'); self.assertEqual(self.waiting('2026-09-02'), 0); self.assertIsNone(self.night('2026-09-02', '10:05'))
+        # nor does the record speak for it once a change has moved the Score of its page
+        with_version('0' * 40); self.r.put('2026-09-02 10:10', 'begun'); self.rule('2026-09-02 11:00', 1.7)
+        with self.assertRaisesRegex(H.Stopped, 'war 1 '): self.night('2026-09-02', '11:05')
 
 
 class TestAPoolIsTheOneItsFirstBetOpened(TheJob):
@@ -745,6 +785,43 @@ class TestABetPlacedAfterAChange(unittest.TestCase):
         self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'That number is {line + 1.5:+.2f}, and a change in how Scores are counted moves it', said)
         self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-10-31', message)
         self.assertEqual({b['line'] for b in MK.read(self.content)}, {line}, 'the ledger keeps the line the pool opened at, and what moved it stands in its own table')
+
+
+class TestTheDayAFormIsReadOn(unittest.TestCase):
+    """A form is dated by when it was sent, and the Score a war or a pool begins at comes from the tables as they stand when it is
+    read: minutes later as a rule, and days later where a run failed and was started again. The later of the two days is the one
+    the Score belongs to."""
+
+    def read(self, form, there, content=None):
+        content, root = content or small_corpus(), tempfile.mkdtemp(prefix='recount-root-')
+        for d in (content, root): self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        put = f'{datetime.datetime.fromisoformat(there + ":00+00:00").timestamp():.0f}\n' if there else 'fatal: not a git repository'
+        run = Runner(say={('git', 'rev-parse', 'HEAD'): 'c' * 40 + '\n', ('git', 'log', '-1', '--format=%ct'): put})
+        done = K.process(form, content=content, run=run, root=root)
+        return done, content, ' '.join(a[a.index('--body') + 1] for a in run.ran('gh', 'issue', 'comment'))
+
+    def test_a_pool_opens_on_the_later_of_the_two(self):
+        for there, opened, due in (('2026-09-20 08:00', '2026-09-29', '2026-10-31'), ('2026-09-29 23:59', '2026-09-29', '2026-10-31'), ('', '2026-09-29', '2026-10-31'),
+                                   ('2026-09-30 00:01', '2026-09-30', '2026-10-31'), ('2026-10-01 00:01', '2026-10-01', '2026-10-31'), ('2026-10-31 08:00', '2026-10-31', '2026-11-30')):
+            _, content, _ = self.read(stake(kind='score', side='higher', amount='25'), there); b = MK.read(content)[0]
+            self.assertEqual((b['opened'], b['date'], b['due']), (opened, '2026-09-29', due), f'the form was sent on 2026-09-29 and the tables were put there {there or "nobody knows when"}')
+
+    def test_a_war_starts_on_the_later_of_the_two_and_not_after_its_last_day(self):
+        for there, started in (('2026-09-20 08:00', '2026-09-29'), ('2026-09-30 00:01', '2026-09-30')):
+            _, content, _ = self.read(war_form(ends='2026-10-05'), there); self.assertEqual([(w['started'], w['ends']) for w in W.read(content)], [(started, '2026-10-05')])
+        for there in ('2026-10-05 00:01', '2026-10-06 08:00'):
+            done, content, said = self.read(war_form(ends='2026-10-05'), there); self.assertEqual((done['why'], W.read(content)), ('end day passed', []))
+            self.assertIn(f'2026-10-05 is not after {there[:10]}', said)
+
+    def test_two_of_one_day_are_one_war_and_the_limit_for_a_day_holds_whichever_day_they_were_sent_on(self):
+        there = '2026-09-30 00:01'; done, content, _ = self.read(war_form(number=1), there); self.assertEqual(done['did'], 'war')
+        self.assertEqual(self.read(war_form(number=2), there, content)[0]['why'], 'already running')
+        for n in range(1, W.A_DAY): self.assertEqual(self.read(war_form(number=2 + n, ends=f'2026-10-0{n}'), there, content)[0]['did'], 'war')
+        self.assertEqual(self.read(war_form(number=9, ends='2026-10-09'), there, content)[0]['why'], 'too many')
+
+    def test_a_version_dated_by_a_clock_that_was_wrong_starts_nothing_in_the_future(self):
+        with mock.patch.object(K, 'today', return_value='2026-10-02'):
+            _, content, _ = self.read(war_form(), '2031-01-01 08:00'); self.assertEqual(W.read(content)[0]['started'], '2026-10-02')
 
 
 class TestNoScoreReadsIt(unittest.TestCase):

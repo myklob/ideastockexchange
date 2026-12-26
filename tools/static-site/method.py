@@ -677,7 +677,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              f'<li><a href="data/{HISTORY.FILE}">Every belief and claim page&rsquo;s Score on each day it changed</a>, with what moved it, worked out from '
              f'<a href="data/{HISTORY.DAYS}">the version of the tables each day ended on</a> (<a href="reading.html#history">Score History</a>); no score reads it.</li>'
              '<li><a href="data/stakes.csv">The play-money ledger</a>, one row per stake; no score reads it. <a href="data/accounts.json">What it adds up to</a>: every account by what it is worth today, and what each holds.</li>'
-             '<li><a href="data/recounts.csv">What each change in how Scores are counted did</a> to a belief, a war of ideas or an open bet (<a href="#recounts">how it is found</a>); no score reads it.</li>'
+             '<li><a href="data/recounts.csv">What each change in how Scores are counted did</a> to a belief, a war of ideas or an open bet on a Score (<a href="#recounts">how it is found</a>); no score reads it.</li>'
              '<li>Every page and topic as a <a href="outline.html">Reason Outline</a>, the plain text a post is written in, beside it at '
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '
              'sending one back adds nothing. The names the outline reads are in <a href="data/outline-spec.json">outline-spec.json</a>.</li></ul></section>')

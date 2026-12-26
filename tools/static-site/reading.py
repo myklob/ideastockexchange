@@ -797,8 +797,8 @@ WAR_PAGE = [
     'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
     'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
     'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
-    'moved its Score, day by day. It counts every day by the rule in use now, while a war keeps what was filed before a change in how '
-    'Scores are counted at what it came to then, so the two can differ.',
+    'moved its Score, day by day. It counts every day by the rule in use now. A war does not: where that rule changed while it ran, what had '
+    'been filed by the last day recorded before the change stays as it was counted then, so the two can differ.',
     'A war is fought on the belief&rsquo;s own page. A strength moves only with what is filed there or on a page beneath it, such as a '
     'reason, a finding or a prediction added, a source named for one already there, or one taken off, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',

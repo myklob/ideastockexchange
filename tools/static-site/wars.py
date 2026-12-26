@@ -22,7 +22,7 @@ left out of what the war reads (recount.py), so a side gains and loses only by w
 
 A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
 posting to the page. A war is fought by posting: a side's strength moves only with what is filed on the page or
-beneath it (a reason, a finding or a prediction added, a source named for one already there, one taken off), and each is
+beneath it (such as a reason, a finding or a prediction added, a source named for one already there, one taken off), and each is
 argued down like any other.
 
 Nothing here is read by any scorer. Scores come in and nothing goes back (test_wars.py scans the scoring modules),

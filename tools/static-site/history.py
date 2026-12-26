@@ -374,11 +374,11 @@ class Repo:
             t.extractall(into, filter='data')
         return os.path.join(into, *(AT + 'content' if folder else WORKBOOK).split('/'))
 
-    def code_changed(self, since=None):
+    def code_changed(self, since=None, by=None):
         """Whether any of the site's code but its tests has changed since the version `since`, or since the one the record was last
-        counted from, so the rule may have."""
+        counted from, so the rule may have. `by` is the version to compare it with, the newest when none is given."""
         at = since or self.counted_from()
-        return not at or bool(self.git('diff', '--name-only', at, self.ref, '--', AT + '*.py', f':(exclude){AT}test_*.py'))
+        return not at or bool(self.git('diff', '--name-only', at, by or self.ref, '--', AT + '*.py', f':(exclude){AT}test_*.py'))
 
 
 class Unreadable(Exception):
@@ -469,9 +469,11 @@ def running(content, repo):
     """The wars still running and the pools still open, each as recount.Running, in the two ways a change in the rule is left out
     of them (recount.py): those that had begun by the last recorded day and that the run which last wrote the record had in hand,
     which go on from what is recorded; and each other one that is older than the site's code, by the tables it began from. One
-    that run had in hand and whose day is not recorded yet has met all there is until the code changes again."""
+    that run had in hand and whose day is not recorded yet has met all there is until the code changes again. Beside each of the
+    second kind is whether the record can speak for it should those tables not be readable: it can for one that run had in hand,
+    and for one that began by the same code as the record was last counted by."""
     import market as MK, wars as WARS
-    held, at, changed, begun, since, older = read_days(content), repo.counted_from(), repo.code_changed(), [], [], {}
+    held, at, changed, begun, since, older, table = read_days(content), repo.counted_from(), repo.code_changed(), [], [], {}, RECOUNT.read(content)
     with tempfile.TemporaryDirectory(prefix='history-') as d:
         if at: repo.beside(at, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
         in_hand = {t.which for t in RECOUNT.running(WARS.read(d), MK.read(d), {})}
@@ -479,7 +481,8 @@ def running(content, repo):
         if held and t.began <= held[-1][0] and (t.which in in_hand or not t.commit): begun.append(t); continue
         if t.which in in_hand and not changed: continue
         if t.commit and t.commit not in older: older[t.commit] = not repo.holds(t.commit) or repo.code_changed(t.commit)
-        if older.get(t.commit): since.append(t)
+        # one with a line whose code is again what it was when it began has nothing left to leave out
+        if older.get(t.commit) or t.which in table: since.append((t, t.which in in_hand or repo.holds(t.commit) and not repo.code_changed(t.commit, at)))
     return begun, since
 
 
@@ -518,8 +521,9 @@ def recounted(content, repo, both, today):
     """recounts.csv as this run leaves it (recount.py): how far the change in the rule that this run met moved each belief, and
     the page of each war still running and each pool still open. `both` is BothWays.at, empty when the last day recorded reads
     as the record has it. A war or a pool goes on from the record when it had begun by the day its page was counted both ways
-    on, and otherwise is counted on the tables it began from. One that no tables tell it for stops the job (Stopped): written
-    down as if it had met nothing, it would be settled with the change still in it."""
+    on, and otherwise is counted on the tables it began from. Where the code in force cannot count those, the record speaks for it
+    if it can. One that nothing tells it for stops the job (Stopped): written down as if it had met nothing, it would be settled
+    with the change still in it. One whose row names no version goes on as it is."""
     table, (begun, since), own, lost = RECOUNT.read(content), running(content, repo), {}, []
     by_the_record = lambda which, page: RECOUNT.met(table, which, *both[page][:4], today)
     for page, (*_, kind) in both.items():
@@ -527,19 +531,20 @@ def recounted(content, repo, both, today):
     changed = any(was != now for _, _, was, now, _ in both.values())
     for t in begun:
         if t.page in both and both[t.page][0] >= t.began: by_the_record(t.which, t.page)
-        elif changed: since.append(t)
-    for t in since: own.setdefault(t.commit, []).append(t)
+        elif changed: since.append((t, True))
+    for t, told in since: own.setdefault(t.commit, []).append((t, told))
     for commit, things in own.items():
         pages = counted_again(repo, commit)
-        for t in things:
+        for t, told in things:
             name = ' '.join(filter(None, t.which[:3]))
             if not isinstance(pages, str):
                 if t.page in pages: RECOUNT.whole(table, t.which, t.began, commit, t.start, shown(pages[t.page].score), today)
-            elif t.page in both:
-                print(f'::warning::The tables {name} began from cannot be counted again, so what a change in the rule did to it is read from the record ({commit}: {pages})')
-                by_the_record(t.which, t.page)
+            elif told and not changed: continue         # every recorded day reads as it did, so the record says nothing has moved
+            elif told and t.page in both or not commit:
+                print(f'::warning::The tables {name} began from cannot be counted again, so what a change in the rule did to it is read from the record ({commit or "no version is named"}: {pages})')
+                if t.page in both: by_the_record(t.which, t.page)
             else: lost.append(f'{name} ({commit}: {pages})')
-    if lost: raise Stopped('What a change in the rule did cannot be told for ' + ', '.join(lost) + ', because the tables it began from cannot be counted by the code in force now and no recorded day has its page. The record is left as it is, and nothing is settled until it can be told.')
+    if lost: raise Stopped('What a change in the rule did cannot be told for ' + ', '.join(lost) + ', because the tables it began from cannot be counted by the code in force now and the record cannot say it either. The record is left as it is, and nothing is settled until it can be told.')
     return table
 
 

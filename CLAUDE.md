@@ -977,7 +977,7 @@ compared at the two decimals a page shows. The two numbers are a judgment about 
 one reason added to a belief moves its Score by about 0.25 to 0.33 and one finding by about 0.8, so a reason is worth about
 30 of a side's 1,000. A war with a last day is fixed at the Score `marks.py` writes down for that day, in the same file as a
 bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: a strength moves only with
-what is filed on the page or beneath it (a reason, a finding or a prediction added, a source named for one already there, one taken off),
+what is filed on the page or beneath it (such as a reason, a finding or a prediction added, a source named for one already there, or one taken off),
 each argued down like any other. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
 is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
@@ -1005,7 +1005,8 @@ or that has begun since the last recorded day, is counted on the tables it began
 their version (`commit`). Where the new code cannot read that day, or a page was gone on it, the newest recorded day both rules can
 count stands in, and where there is none, for every page or for one war or bet, the job writes nothing, ends with an error that names it, and
 settles nothing until the code can count those tables (`history.Stopped`). A pool is named by the version it opened from (`began`),
-because a bet corrected on its own day opens its pool again. A run names the version it began with in its commit (`Counted-from:`),
+because a bet corrected on its own day opens its pool again. Each is dated by the day its form was sent, or the day the tables it was read
+from were put there where that is later (`intake.Git.day`). A run names the version it began with in its commit (`Counted-from:`),
 so whatever lands while it works is met by the next one: never drop that line from the message. A belief's lines are for a game with a number of its own: `steady_score` in `api/v1/history.json` is its
 Score with every one of them left out, and the sample character on `api.html` keeps that. **A session that changes the rule has
 nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It brings the history up to date
