@@ -1642,7 +1642,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         cells = re.findall(r'<td class="sc">([0-9.]+)&times;</td>', card)
         self.assertTrue(cells, 'the relied-on card prints no multiples')
         self.assertNotRegex(card, r'<td class="sc">[0-9.]+%</td>', 'a share is still printed as a percent on the card')
-        first = [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'][0]
+        first = RS.home_rows(self.c, [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'], 1)[0]
         self.assertEqual(RS.times_avg(self.c, self.c.rank.of(first)), cells[0] + '&times;')
         self.assertAlmostEqual(sum(self.c.rank.of(p) for p in self.c.specs), 1.0, places=6, msg='the shares do not add to 1, so 1x is not the average page')
 

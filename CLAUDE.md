@@ -266,7 +266,12 @@ page, it is a reason to agree and not a helping argument. Write it as weak as th
 argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
 its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
 a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
-reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+reader and checked by a second told to break each, with reasons filed both ways on each helping argument. The owner then said
+"Add to other beliefs" (December 2026), and every argument on every belief was judged by the same two readers and a third who was
+not told who wrote them (`helping/`: `batches.py` hands out what is not judged, `helping.js` is the Workflow script, `apply.py` files,
+`judged.json` records each with its words). Those are filed with **no reasons for or against them**, on purpose: one unanswered objection
+halves a linkage, so a stock objection written under each would have halved nearly every argument on the site at once. Listing them moved
+no truth score, and one Score by a tenth, where an argument needs a claim that already had objections. A new belief's arguments are handed out by the next run; the reasons beneath reasons are on the task list.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
