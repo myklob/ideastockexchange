@@ -1,0 +1,1085 @@
+{
+"artificial-general-intelligence-meaning|every-past-prediction-human": {
+"belief": "Artificial general intelligence, meaning an AI that can do nearly any thinking job a person can, will exist before 2035.",
+"was": "Every past prediction of human-level AI within a decade, from the 1950s through the 2000s, has been wrong.",
+"needs": [
+"today-s-predictions-human-level"
+]
+},
+"artificial-general-intelligence-meaning|largest-survey-ai-researchers": {
+"belief": "Artificial general intelligence, meaning an AI that can do nearly any thinking job a person can, will exist before 2035.",
+"was": "In the largest survey of AI researchers, the median answer put a 50 percent chance of machines doing every task better and cheaper than people at 2047, not before 2035.",
+"needs": [
+"opinions-ai-researchers-give-surveys",
+"ai-can-do-nearly-any"
+]
+},
+"artificial-general-intelligence-meaning|leaders-three-largest-ai": {
+"belief": "Artificial general intelligence, meaning an AI that can do nearly any thinking job a person can, will exist before 2035.",
+"was": "The leaders of the three largest AI labs (Anthropic, OpenAI and Google DeepMind) have each said in public that AI matching human experts across most fields is likely within two to ten years.",
+"needs": [
+"public-forecasts-leaders-ai-companies"
+]
+},
+"artificial-general-intelligence-meaning|three-quarters-ai-researchers": {
+"belief": "Artificial general intelligence, meaning an AI that can do nearly any thinking job a person can, will exist before 2035.",
+"was": "Three quarters of the AI researchers surveyed by the AAAI in 2025 said scaling current approaches is unlikely or very unlikely to produce AGI.",
+"needs": [
+"opinions-ai-researchers-give-surveys",
+"new-approaches-ai-could-reach"
+]
+},
+"artificial-general-intelligence-meaning|training-compute-frontier-models": {
+"belief": "Artificial general intelligence, meaning an AI that can do nearly any thinking job a person can, will exist before 2035.",
+"was": "Training compute for frontier models has grown about four times a year, and Epoch AI finds that power, chips, data and latency allow that pace to continue through 2030.",
+"needs": [
+"adding-more-compute-data"
+]
+},
+"barring-president-members-congress|anti-nepotism-statute-stops": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "The anti-nepotism statute stops at the White House door.",
+"needs": [
+"official-title-gives-relative"
+]
+},
+"barring-president-members-congress|competence-neither-inherited-nor": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "A blanket bar on officials' relatives holding government roles excludes people for a relationship rather than for a conflict.",
+"needs": [
+"relative-official-no-more-likely"
+]
+},
+"barring-president-members-congress|competence-neither-inherited-nor-disqualified": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "Competence is neither inherited nor disqualified by relation to an official.",
+"needs": [
+"relative-official-no-more-likely"
+]
+},
+"barring-president-members-congress|congress-s-power-tell-president": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "Congress's power to tell a president whom he may consult is constitutionally contested.",
+"needs": [
+"barring-president-giving-relatives-official"
+]
+},
+"barring-president-members-congress|formal-appointment-what-brings": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "A bar on a president's relatives holding official roles pushes the relatives' influence outside the ethics rules, where nothing applies.",
+"needs": [
+"federal-ethics-disclosure-rules-keep"
+]
+},
+"barring-president-members-congress|official-role-gives-family": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "An official role gives a family member a channel that foreign governments and business partners can use, with the family's private interests attached to it.",
+"needs": [
+"official-title-gives-relative"
+]
+},
+"barring-president-members-congress|president-entitled-advisers-he": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "A president is entitled to advisers he trusts.",
+"needs": [
+"relatives-whom-president-trusts-official"
+]
+},
+"barring-president-members-congress|problem-people-actually-point": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "The problem people actually point to with officials' relatives is trading on the family name in private business.",
+"needs": [],
+"why_none": "The step, that a bar does not reach private business, is already on its linkage page"
+},
+"barring-president-members-congress|relative-cannot-supervised-disciplined": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "A relative working under an official cannot be supervised, disciplined or fired the way another official can.",
+"needs": [
+"official-title-gives-relative"
+]
+},
+"barring-president-members-congress|rule-already-applies-every": {
+"belief": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+"was": "Extending the federal anti-nepotism rule to the White House closes a gap rather than inventing a restriction.",
+"needs": [
+"official-title-gives-relative"
+]
+},
+"democracies-embrace-well-organized-immigration|all-things-being-equal-hard": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "All things being equal, hard-working good citizens who have marketable skills and the resources should be free to vote with their feet and move where they want.",
+"needs": [],
+"why_none": "Directly says such workers should be free to come"
+},
+"democracies-embrace-well-organized-immigration|allowing-poor-countries-unload-all": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Allowing poor countries to unload all their criminals or uneducated peasants on rich countries is unfair.",
+"needs": [
+"immigration-program-meant-skilled-workers"
+]
+},
+"democracies-embrace-well-organized-immigration|america-can-attract-best-immigrants": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America can attract the best immigrants that provide the most human capital.",
+"needs": [],
+"why_none": "Only gap is that human capital helps a country compete, a near truism"
+},
+"democracies-embrace-well-organized-immigration|america-could-support-1-billion": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America could support 1 billion citizens.",
+"needs": [
+"larger-population-makes-democracy-better"
+]
+},
+"democracies-embrace-well-organized-immigration|america-has-room-1-billion": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America has room for 1 billion citizens.",
+"needs": [
+"larger-population-makes-democracy-better"
+]
+},
+"democracies-embrace-well-organized-immigration|america-having-one-billion-citizens": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America having one billion citizens would be bad for the environment.",
+"needs": [
+"competing-china-through-immigration-require"
+]
+},
+"democracies-embrace-well-organized-immigration|america-keep-having-largest-gdp": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America should keep having the largest GDP as a goal.",
+"needs": [
+"admitting-more-skilled-immigrants-make"
+]
+},
+"democracies-embrace-well-organized-immigration|america-too-divided-allow-much": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America is too divided to allow much immigration.",
+"needs": [
+"embracing-skilled-immigration-way-compete"
+]
+},
+"democracies-embrace-well-organized-immigration|america-was-great-when-was": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America was great when it was open to the world, not afraid of competition, immigration, or foreigners.",
+"needs": [
+"openness-immigration-was-one-causes"
+]
+},
+"democracies-embrace-well-organized-immigration|america-world-already-too-crowded": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "America and the world are already too crowded for immigration to be beneficial.",
+"needs": [],
+"why_none": "Directly says immigration would not be beneficial"
+},
+"democracies-embrace-well-organized-immigration|americans-more-likely-share-culture": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Americans are more likely to share their culture, language, and values with immigrants and their children (whom they work, play, and go to school with) than by exporting American values to strangers overseas.",
+"needs": [
+"democracy-gains-when-people-born"
+]
+},
+"democracies-embrace-well-organized-immigration|countries-strict-immigration-policies-can": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Countries with strict immigration policies can handle lots of growth and still be strong nice places to live.",
+"needs": [],
+"why_none": "Directly shows that well-organized immigration can work without harm"
+},
+"democracies-embrace-well-organized-immigration|democrats-right-america-doesn-t": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Democrats are right that America doesn't need to limit immigration drastically.",
+"needs": [],
+"why_none": "Directly removes a reason to keep such immigrants out"
+},
+"democracies-embrace-well-organized-immigration|enough-people-want-move-america": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Enough people want to move to America that it could reach 1 billion citizens without having to accept immigrants who don't want to learn English, don't share its values (democracy, freedom, the rule of law, anti-corruption) or don't have the skills it needs.",
+"needs": [],
+"why_none": "Directly shows enough skilled, English-speaking immigrants are available"
+},
+"democracies-embrace-well-organized-immigration|even-if-america-tried-grow": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Even if America tried to grow to a billion people over the next 25 years, China would probably already pass America.",
+"needs": [
+"population-growth-comes-after-china"
+]
+},
+"democracies-embrace-well-organized-immigration|even-if-rural-americans-small": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Even if rural Americans and small-town residents don't like big cities or their inhabitants, they benefit from a growing America.",
+"needs": [
+"rural-americans-benefit-population-growth"
+]
+},
+"democracies-embrace-well-organized-immigration|get-1-billion-citizens-usa": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "To get to 1 billion citizens, the USA would have to import a lot of low-skilled immigrants.",
+"needs": [
+"competing-china-through-immigration-require"
+]
+},
+"democracies-embrace-well-organized-immigration|having-more-citizens-offers-many": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Having more citizens offers many advantages over counting the allies' citizens as generally being on your \"side.\"",
+"needs": [],
+"why_none": "Immigration plainly adds citizens, so the advantage follows directly"
+},
+"democracies-embrace-well-organized-immigration|if-america-doesn-t-increase": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "If America doesn't increase its population now, Americans will regret it.",
+"needs": [
+"united-states-cannot-grow-its"
+]
+},
+"democracies-embrace-well-organized-immigration|if-china-much-larger-than": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "If China is much larger than the USA, it will be able to manipulate other countries to support its authoritarian views.",
+"needs": [
+"admitting-more-skilled-immigrants-noticeably"
+]
+},
+"democracies-embrace-well-organized-immigration|immigrants-united-states-will-bring": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Immigrants to the United States will bring their own incompatible values and cultures.",
+"needs": [
+"skilled-immigrants-who-already-speak"
+]
+},
+"democracies-embrace-well-organized-immigration|importing-lot-low-skilled-immigrants": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Importing a lot of low-skilled immigrants would not help the USA compete with China.",
+"needs": [
+"using-immigration-compete-china-require"
+]
+},
+"democracies-embrace-well-organized-immigration|increased-immigration-will-harm-wages": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Increased immigration will harm wages.",
+"needs": [
+"increased-immigration-harms-wages-even"
+]
+},
+"democracies-embrace-well-organized-immigration|only-thing-usa-has-do": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "The only thing the USA has to do to compete with China is stop trading with China.",
+"needs": [],
+"why_none": "Directly says immigration is not needed to compete with China"
+},
+"democracies-embrace-well-organized-immigration|people-who-want-reduce-barriers": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "People who want to reduce barriers to American immigration should stop appealing to America's kindness and instead appeal to Americans' desire for strength when competing against much larger countries like China or India.",
+"needs": [
+"how-well-case-immigration-persuade"
+]
+},
+"democracies-embrace-well-organized-immigration|population-democracy-grow-figure-1": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "As a population for a democracy to grow to, the figure of 1 billion citizens is arbitrary.",
+"needs": [
+"case-skilled-immigration-united-states"
+]
+},
+"democracies-embrace-well-organized-immigration|republicans-right-america-has-right": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Republicans are right that America has a right to bring in immigrants that are most likely to strengthen it.",
+"needs": [
+"skilled-workers-who-speak-host"
+]
+},
+"democracies-embrace-well-organized-immigration|there-moral-benefit-keeping-democracy": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "There is a moral benefit in keeping a democracy as the strongest economic power on the planet.",
+"needs": [
+"admitting-more-skilled-immigrants-make"
+]
+},
+"democracies-embrace-well-organized-immigration|there-moral-benefit-opportunities-america": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "There is a moral benefit in the opportunities America could give to those who moved there.",
+"needs": [
+"democracy-give-weight-good-people"
+]
+},
+"democracies-embrace-well-organized-immigration|trying-grow-population-usa-between": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Trying to grow the population of the USA between 2.5% and 5% over the next 25 to 50 years is too extreme of a plan to meet the goal of trying to grow large enough to compete with China.",
+"needs": [
+"competing-china-through-immigration-require-2"
+]
+},
+"democracies-embrace-well-organized-immigration|united-states-do-things-respect": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "The United States should do things that respect national boundaries.",
+"needs": [
+"well-organized-immigration-skilled-workers"
+]
+},
+"democracies-embrace-well-organized-immigration|usa-government-already-pursues-too": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "The USA government already pursues too many goals that conflict with one another, so using immigration to compete with China and Russia would be a distraction.",
+"needs": [],
+"why_none": "Directly states a cost of using immigration to compete"
+},
+"democracies-embrace-well-organized-immigration|using-immigration-ensure-america-competitive": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "Using immigration to ensure that America is competitive with China and almost the same size as China 50 years from now will help each side of the immigration debate focus on a shared goal of American strength.",
+"needs": [],
+"why_none": "States a direct benefit of using immigration to compete"
+},
+"democracies-embrace-well-organized-immigration|we-can-t-sure-china": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "We can't be sure China will pass America in the future.",
+"needs": [
+"without-near-certainty-china-will"
+]
+},
+"democracies-embrace-well-organized-immigration|you-cannot-force-immigrants-americans": {
+"belief": "Democracies should embrace well-organized immigration of skilled workers who speak the host country language as a way to compete with China and Russia.",
+"was": "You cannot force immigrants to be Americans.",
+"needs": [
+"many-skilled-immigrants-united-states",
+"skilled-immigrants-who-do-come"
+]
+},
+"kialo-allow-users-post-media|allowing-kialo-users-post-media": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Allowing Kialo users to post media that supports or contradicts beliefs would enhance debate quality and potentially generate revenue through affiliate links.",
+"needs": [],
+"why_none": "It states direct benefits of allowing media."
+},
+"kialo-allow-users-post-media|anything-helps-further-analysis-issue": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Anything that helps further the analysis of an issue is relevant.",
+"needs": [
+"media-supports-contradicts-belief-often"
+]
+},
+"kialo-allow-users-post-media|everything-can-simplified-into-isolated": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Not everything can be simplified into isolated ideas on the internet.",
+"needs": [
+"pointing-users-books-films-other"
+]
+},
+"kialo-allow-users-post-media|if-kialo-debate-were-about": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "If a Kialo debate were about the best global warming movie, having links on Kialo to global warming movies would not be harmful to the conversation.",
+"needs": [
+"links-relevant-media-about-harmless"
+]
+},
+"kialo-allow-users-post-media|kialo-become-too-much-like": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Kialo would become too much like a marketplace if it linked to books, movies and other media for and against beliefs.",
+"needs": [
+"being-like-marketplace-make-kialo"
+]
+},
+"kialo-allow-users-post-media|making-money-inherently-wrong": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Making money is inherently wrong.",
+"needs": [
+"letting-users-post-media-supports"
+]
+},
+"kialo-allow-users-post-media|media-supports-contradicts-belief-integrated": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Media that supports or contradicts a belief should be integrated into a Kialo debate much more organically than ads on the side, by having pro/con arguments as to why a movie is relevant, has accurate data, or has well-supported conclusions.",
+"needs": [],
+"why_none": "It directly calls for such media to be part of Kialo debates."
+},
+"kialo-allow-users-post-media|proposal-allow-kialo-users-post": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "The proposal to allow Kialo users to post media that supports or contradicts beliefs is not a suggestion to have ads on the side.",
+"needs": [
+"some-opposition-media-links-kialo"
+]
+},
+"kialo-allow-users-post-media|tracking-media-agrees-disagrees-belief": {
+"belief": "Kialo should allow users to post media that supports or contradicts beliefs.",
+"was": "Tracking media that agrees or disagrees with a belief would be a great way to know how people are getting their valid data or misinformation.",
+"needs": [
+"media-kialo-users-post-belief"
+]
+},
+"kialo-implement-system-allows-users|getting-yes-negotiating-agreement-without": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "\"Getting to Yes, Negotiating Agreement Without Giving in\" by Roger Fisher and William Ury is a good book that agrees that we should look at interests instead of pro/con reasons to agree.",
+"needs": [
+"advice-how-two-parties-can"
+]
+},
+"kialo-implement-system-allows-users|if-kialo-let-users-identify": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "If Kialo let users identify and rank the likely interests of those who agree or disagree, organized and validated using Maslow's Hierarchy of Needs, conflict resolution and policy formulation would improve.",
+"needs": [],
+"why_none": "It states a direct benefit of the system."
+},
+"kialo-implement-system-allows-users|kialo-system-identifying-ranking-likely": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "A Kialo system for identifying and ranking the likely interests of those who agree or disagree with a claim would improve conflict resolution and policy formulation.",
+"needs": [],
+"why_none": "It states a direct benefit of the system."
+},
+"kialo-implement-system-allows-users|kialo-users-need-able-sort": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "Kialo users need to be able to sort lists of interests, with the most likely interest of each side at the top of the list.",
+"needs": [],
+"why_none": "It states a direct need for the ranking the system provides."
+},
+"kialo-implement-system-allows-users|shared-compatible-opposing-interests-cannot": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "Shared and compatible or opposing interests cannot be identified with just Kialo's pro/con format.",
+"needs": [
+"debate-site-such-kialo-suitable"
+]
+},
+"kialo-implement-system-allows-users|we-must-identify-opposing-interests": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "We must identify the opposing interests of people on all sides of any issue.",
+"needs": [
+"debate-site-such-kialo-suitable"
+]
+},
+"kialo-implement-system-allows-users|we-must-identify-shared-compatible": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "We must identify shared or compatible interests between people on both sides of a conflict.",
+"needs": [
+"debate-site-such-kialo-suitable"
+]
+},
+"kialo-implement-system-allows-users|we-must-identify-shared-compatible-2": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "We must identify shared and compatible or opposing interests.",
+"needs": [
+"debate-site-such-kialo-suitable"
+]
+},
+"kialo-implement-system-allows-users|will-challenging-crowdsource-accurate-lists": {
+"belief": "Kialo should implement a system that allows users to identify and rank the likely interests of those who agree or disagree, using Maslow's Hierarchy of Needs to organize and validate these interests.",
+"was": "It will be challenging to crowdsource accurate lists of the interests of those on each side of a conflict.",
+"needs": [
+"list-interests-each-side-conflict"
+]
+},
+"letting-congress-overturn-presidential|article-ii-grants-power": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "Letting Congress overturn a presidential pardon requires a constitutional amendment rather than a statute.",
+"needs": [
+"constitutional-amendment-letting-congress-overturn"
+]
+},
+"letting-congress-overturn-presidential|clemency-exists-correct-injustices": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "A legislative veto over clemency would remove precisely the unpopular mercy that the clemency power is for.",
+"needs": [
+"losing-unpopular-but-just-acts"
+]
+},
+"letting-congress-overturn-presidential|clemency-only-executive-power": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "Clemency is the only executive power with no check at all.",
+"needs": [
+"enough-members-congress-will"
+]
+},
+"letting-congress-overturn-presidential|most-states-already-put": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "Structural checks on clemency already function in most states.",
+"needs": [
+"structural-checks-clemency-states-have"
+]
+},
+"letting-congress-overturn-presidential|narrower-fix-reaches-actual": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "A fix narrower than a congressional override reaches the actual abuse of pardons without touching the pardon power: prosecute bribes paid for pardons, and require the review file to be published.",
+"needs": [
+"prosecuting-bribes-pardons-publishing-pardon"
+]
+},
+"letting-congress-overturn-presidential|nothing-reviews-pardons-granted-president": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "Nothing reviews pardons granted to the president's relatives, donors, business partners and co-defendants.",
+"needs": [
+"enough-members-congress-will"
+]
+},
+"letting-congress-overturn-presidential|pardons-granted-president-s": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "Pardons granted to the president's relatives, donors, business partners and co-defendants are the clearest case of office used for private benefit.",
+"needs": [
+"enough-members-congress-will"
+]
+},
+"letting-congress-overturn-presidential|reversible-pardon-pardon-nobody": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "A reversible pardon is not a pardon.",
+"needs": [
+"harm-done-pardons-granted"
+]
+},
+"letting-congress-overturn-presidential|two-thirds-threshold-means": {
+"belief": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+"was": "A two-thirds threshold for a congressional override means only the pardons that both parties find indefensible would ever be reversed.",
+"needs": [
+"enough-members-congress-will"
+]
+},
+"moderators-kialo-almost-always-defeat|allowing-people-delete-arguments-disagree": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Allowing people to delete arguments they disagree with unnecessarily feeds something evil inside them and follows the trend that is causing such dysfunction in societies.",
+"needs": [
+"moderators-kialo-sometimes-delete-argument"
+]
+},
+"moderators-kialo-almost-always-defeat|defeating-sub-arguments-kialo-using": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Defeating sub-arguments on Kialo using the pro/con format instead of deleting them promotes engagement, transparency, and continuous improvement in discussions.",
+"needs": [],
+"why_none": "It states direct benefits of the practice over deletion."
+},
+"moderators-kialo-almost-always-defeat|deleting-argument-doesn-t-defeat": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Deleting an argument doesn't defeat it in the mind of the person who posted it, the way allowing it to stay and defeating its pro sub-arguments would.",
+"needs": [
+"changing-minds-people-who-believe"
+]
+},
+"moderators-kialo-almost-always-defeat|deleting-argument-you-disagree-way": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Deleting an argument that you disagree with is a way of silencing debate, and is a tool of authoritarianism.",
+"needs": [
+"moderators-kialo-sometimes-delete-argument"
+]
+},
+"moderators-kialo-almost-always-defeat|even-if-something-100-false": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Even if something is 100% false, the best way to show falsehood is with pro/con arguments.",
+"needs": [
+"showing-why-false-claim-false"
+]
+},
+"moderators-kialo-almost-always-defeat|fact-kialo-moderators-could-provide-2": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "The fact that Kialo moderators could provide benefit is irrelevant to an argument about what should be done.",
+"needs": [
+"case-letting-kialo-moderators-delete"
+]
+},
+"moderators-kialo-almost-always-defeat|false-claim-kialo-ends-up": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "A false claim on Kialo ends up with cons that say it is not true, which is why the burden of making it true falls on the parent claim itself.",
+"needs": [
+"cons-only-say-claim-true"
+]
+},
+"moderators-kialo-almost-always-defeat|fewer-people-will-stick-around": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Fewer people will stick around and continue using Kialo if a lot of their arguments are deleted.",
+"needs": [
+"kialo-better-off-keeping-users"
+]
+},
+"moderators-kialo-almost-always-defeat|following-evidence-cornerstone-reason-scientific": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Following the evidence is a cornerstone of reason and the scientific method.",
+"needs": [
+"deleting-argument-kialo-follows-evidence"
+]
+},
+"moderators-kialo-almost-always-defeat|giving-moderators-kialo-extra-powers": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Giving moderators on Kialo extra powers is not justified.",
+"needs": [],
+"why_none": "Deleting arguments is plainly one of the extra powers."
+},
+"moderators-kialo-almost-always-defeat|if-we-stop-deleting-arguments": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "If we stop deleting arguments we don't like, it will become a norm to read their sub-arguments.",
+"needs": [],
+"why_none": "That reading sub-arguments is a good habit is hardly disputed."
+},
+"moderators-kialo-almost-always-defeat|just-having-someone-delete-your": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Just having someone delete your argument doesn't prove to you that your beliefs were wrong in the same way as seeing all your supporting sub-arguments defeated.",
+"needs": [
+"changing-minds-people-who-believe"
+]
+},
+"moderators-kialo-almost-always-defeat|moderators-kialo-don-t-currently": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Moderators on Kialo don't currently have to show any qualifications to justify them having more power and authority than anyone else.",
+"needs": [
+"deleting-other-people-s-arguments"
+]
+},
+"moderators-kialo-almost-always-defeat|most-claims-kialo-moderators-delete": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Most claims that Kialo moderators delete are removed for being redundant, duplicated or unsupported, and rarely if ever because a moderator disagrees with them.",
+"needs": [
+"redundant-duplicated-unsupported-claims-kialo"
+]
+},
+"moderators-kialo-almost-always-defeat|people-who-afraid-truth-have": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "People who are not afraid of the truth have no reason to silence debate.",
+"needs": [
+"deleting-argument-kialo-often-silences"
+]
+},
+"moderators-kialo-almost-always-defeat|people-who-support-deleting-arguments": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "People who support deleting arguments on Kialo have a valid interest in keeping a clean presentation with only the best high-quality arguments.",
+"needs": [
+"ranking-weak-arguments-lower-kialo"
+]
+},
+"moderators-kialo-almost-always-defeat|pro-con-arguments-rarely-100": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Pro/con arguments are rarely 100% false in a way that should require deletion.",
+"needs": [
+"kialo-moderators-rarely-have-good"
+]
+},
+"moderators-kialo-almost-always-defeat|proper-voting-system-kialo-wouldn": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "With a proper voting system, Kialo wouldn't need moderators.",
+"needs": [
+"kialo-could-adopt-voting-system"
+]
+},
+"moderators-kialo-almost-always-defeat|reading-argument-s-sub-arguments": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Reading an argument's sub-arguments is a very good norm to promote.",
+"needs": [
+"leaving-disputed-arguments-kialo-answered"
+]
+},
+"moderators-kialo-almost-always-defeat|trusting-moderators-kialo-unbiased-outside": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Trusting moderators on Kialo to be unbiased, outside of the strength of sub-arguments, is impossible and destined to fail.",
+"needs": [
+"moderators-kialo-often-have-make"
+]
+},
+"moderators-kialo-almost-always-defeat|using-pro-con-format-show": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Using the pro/con format to show why an argument is wrong lets those who believe the argument come to accept that it is wrong, once they go through all the sub-arguments and deal with each one being defeated.",
+"needs": [
+"changing-minds-people-who-believe"
+]
+},
+"moderators-kialo-almost-always-defeat|using-pro-con-sub-arguments": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Using pro/con sub-arguments is a way of following the evidence.",
+"needs": [
+"deleting-argument-kialo-follows-evidence"
+]
+},
+"moderators-kialo-almost-always-defeat|very-few-claims-kialo-can": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Very few claims on Kialo can be shown to be false, with universally accepted criteria that are better than pro/con sub-arguments.",
+"needs": [
+"kialo-moderators-rarely-have-good"
+]
+},
+"moderators-kialo-almost-always-defeat|voters-kialo-can-use-impact": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "Voters on Kialo can use impact voting to confirm their own biases and to agree with things on the strength of uneducated opinion.",
+"needs": [
+"whether-argument-kialo-seen-defeated",
+"kialo-moderators-less-likely-than"
+]
+},
+"moderators-kialo-almost-always-defeat|we-shouldn-t-make-forum": {
+"belief": "Moderators on Kialo should almost always defeat sub-arguments using the pro/con format instead of deleting them.",
+"was": "We shouldn’t make a forum that assumes bad behavior on the part of the forum participants.",
+"needs": [
+"letting-moderators-kialo-delete-arguments"
+]
+},
+"pineapple-belongs-pizza|italian-pizzerias-already-serve": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Italian pizzerias already serve pizzas with sweet fruit, such as figs with prosciutto.",
+"needs": [
+"toppings-italian-pizza-makers-choose",
+"pineapple-pizza-similar-enough-figs"
+]
+},
+"pineapple-belongs-pizza|italians-whose-country-gave": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Italians reject pineapple on pizza by a wide margin.",
+"needs": [
+"country-created-dish-has"
+]
+},
+"pineapple-belongs-pizza|more-american-adults-disliked": {
+"belief": "Pineapple belongs on pizza.",
+"was": "More American adults dislike pineapple on pizza than like it.",
+"needs": [
+"whether-food-combination-good"
+]
+},
+"pineapple-belongs-pizza|most-americans-march-2023": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Most Americans like pineapple on pizza.",
+"needs": [
+"whether-food-combination-good"
+]
+},
+"pineapple-belongs-pizza|neapolitan-pizza-style-protected": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Neapolitan pizza, the style protected by a European Union quality label since 2010, has a short list of allowed ingredients that does not include pineapple.",
+"needs": [
+"ingredient-rules-neapolitan-pizza-guide"
+]
+},
+"pineapple-belongs-pizza|pineapple-generally-releases-juice": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Pineapple can leave the center of a thin-crust pizza wet and soggy.",
+"needs": [
+"draining-drying-pineapple-before-baking"
+]
+},
+"pineapple-belongs-pizza|pineapple-s-sweetness-sharp": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Pineapple's sweetness and sharp acidity balance the salt and fat of ham and melted cheese on a pizza.",
+"needs": [],
+"why_none": "A topping that balances the other flavors is a direct reason it suits the dish."
+},
+"pineapple-belongs-pizza|pizza-has-always-changed": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Pizza has always changed with the cooks who make it.",
+"needs": [
+"dish-s-history-change-reason"
+]
+},
+"pineapple-belongs-pizza|respected-italian-pizza-makers": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Respected Italian pizza makers, including Gino Sorbillo in Naples and Franco Pepe in Caiazzo, have put pineapple pizzas on their own menus.",
+"needs": [
+"toppings-italian-pizza-makers-choose"
+]
+},
+"pineapple-belongs-pizza|syrup-sweet-taste-canned": {
+"belief": "Pineapple belongs on pizza.",
+"was": "The syrup-sweet taste of canned pineapple makes a pizza taste more like dessert and covers up the tomato and cheese that a pizza is built around.",
+"needs": [
+"topping-overpowers-tomato-cheese-dough"
+]
+},
+"pineapple-belongs-pizza|whether-topping-belongs-pizza": {
+"belief": "Pineapple belongs on pizza.",
+"was": "Whether a topping belongs on a pizza is decided by the person eating that pizza.",
+"needs": [],
+"why_none": "It needs only that some people choose pineapple, which nobody disputes."
+},
+"ranked-choice-voting-produces-2|elections-more-complicated-run-under": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Elections are more complicated to run under ranked-choice voting.",
+"needs": [
+"burden-running-election-counts-judging"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-adds": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting adds cost to running elections.",
+"needs": [
+"burden-running-election-counts-judging"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-causes": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting causes ballot errors.",
+"needs": [
+"ballot-errors-under-ranked-choice"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-eliminates": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting eliminates the spoiler effect.",
+"needs": [],
+"why_none": "Few dispute that a losing candidate tipping the result makes an outcome worse."
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-makes": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting makes third parties more viable.",
+"needs": [
+"elections-give-better-results-when"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-non": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Under ranked-choice voting, ranking a candidate higher can cause that candidate to lose.",
+"needs": [
+"real-ranked-choice-elections-which"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-produces-3": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting produces winners backed by a majority of voters.",
+"needs": [
+"election-winner-backed-majority-voters"
+]
+},
+"ranked-choice-voting-produces-2|ranked-choice-voting-rewards": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Ranked-choice voting rewards candidates who build coalitions.",
+"needs": [
+"candidates-who-win-building-coalitions"
+]
+},
+"ranked-choice-voting-produces-2|under-ranked-choice-voting": {
+"belief": "Ranked-choice voting produces better electoral outcomes than plurality voting.",
+"was": "Under ranked-choice voting, ballots become exhausted and stop counting before the final round.",
+"needs": [
+"voter-whose-ballot-exhausted-under"
+]
+},
+"requiring-president-members-congress|every-president-carter-through": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "Requiring presidents to publish their tax returns would restore a forty-year norm rather than invent an obligation.",
+"needs": [
+"practice-presidents-publishing-tax-returns"
+]
+},
+"requiring-president-members-congress|internal-check-failed-one": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "The internal check on presidents' tax returns failed in the one case that tested it.",
+"needs": [
+"voters-reporters-ethics-investigators"
+]
+},
+"requiring-president-members-congress|publication-exposes-spouses-children": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "Requiring the president and members of Congress to publish their tax returns would publish the finances of spouses, children and business partners who never ran for office.",
+"needs": [
+"privacy-officials-relatives-business-partners"
+]
+},
+"requiring-president-members-congress|published-return-can-checked": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "Public checking of the president's or a lawmaker's published tax return is the only enforcement that does not depend on an agency the official appoints.",
+"needs": [
+"voters-reporters-ethics-investigators"
+]
+},
+"requiring-president-members-congress|return-shows-tax-positions": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "Officials' financial disclosure form already lists assets, income sources, liabilities and positions in categories built for conflict screening.",
+"needs": [
+"what-tax-return-shows-beyond"
+]
+},
+"requiring-president-members-congress|return-shows-what-financial": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "A published tax return shows what the federal financial disclosure form does not: exact income and its character, foreign income and foreign tax credits, business losses carried forward, charitable giving, and the rate actually paid.",
+"needs": [
+"officials-less-likely-use"
+]
+},
+"requiring-president-members-congress|route-constitutionally-narrow-disclosure": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "The route to requiring the president and members of Congress to publish their tax returns is constitutionally narrow.",
+"needs": [],
+"why_none": "The step from a narrow legal route to less effect is already on its linkage page"
+},
+"requiring-president-members-congress|sophisticated-wealth-sits-pass": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "Sophisticated wealth sits in pass-through entities and trusts that file their own returns.",
+"needs": [
+"official-who-determined-profit"
+]
+},
+"requiring-president-members-congress|tax-return-shows-tax-positions": {
+"belief": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+"was": "A tax return shows tax positions, not conflicts of interest.",
+"needs": [
+"disclosure-does-show-official-s"
+]
+},
+"strength-conclusion-scored-proportion-strength|argument-judged-its-merit-who": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "An argument should be judged on its merit and not on who makes the argument.",
+"needs": [
+"merit-argument-depends-mainly-how"
+]
+},
+"strength-conclusion-scored-proportion-strength|bad-actors-can-manipulate-system": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Bad actors can manipulate a system that scores arguments by flooding the system with weak arguments.",
+"needs": [
+"bad-actors-can-distort-system"
+]
+},
+"strength-conclusion-scored-proportion-strength|beliefs-about-ethics-beauty-resist": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Beliefs about ethics and beauty resist being reduced to a number.",
+"needs": [
+"rule-scoring-strength-conclusions-has"
+]
+},
+"strength-conclusion-scored-proportion-strength|citizen-who-can-see-how": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "A citizen who can see how well a claim is supported can update a view when new data arrives.",
+"needs": [
+"many-citizens-change-views-seeing"
+]
+},
+"strength-conclusion-scored-proportion-strength|label-evidence-based-regularly": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "The label \"evidence-based\" is regularly used as a rhetorical weapon to favor some kinds of knowledge over others.",
+"needs": [
+"scores-based-evidence-used-dismiss"
+]
+},
+"strength-conclusion-scored-proportion-strength|many-people-fear-central-system": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Many people fear that a central system for scoring beliefs will be used to censor or manipulate.",
+"needs": [
+"scoring-conclusions-strength-evidence-requires",
+"fear-central-system-scoring-beliefs"
+]
+},
+"strength-conclusion-scored-proportion-strength|people-must-often-act-before": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "People must often act before the evidence on a question is in.",
+"needs": [
+"low-scores-conclusions-little-evidence"
+]
+},
+"strength-conclusion-scored-proportion-strength|proportioning-belief-evidence-ideal-enlightenment": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Proportioning belief to evidence was impractical at scale until software could score arguments.",
+"needs": [
+"software-can-weigh-evidence-conclusion"
+]
+},
+"strength-conclusion-scored-proportion-strength|proportioning-belief-evidence-was-ideal": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Proportioning belief to evidence was the ideal of the Enlightenment.",
+"needs": [
+"ideals-enlightenment-good-guide-how"
+]
+},
+"strength-conclusion-scored-proportion-strength|published-studies-score-rest-often": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Published studies often fail when other researchers repeat them.",
+"needs": [
+"score-based-evidence-cannot-reliably"
+]
+},
+"strength-conclusion-scored-proportion-strength|repeating-claim-adds-nothing-evidence": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Repeating a claim adds nothing to the evidence for the claim.",
+"needs": [],
+"why_none": "Direct instance of scoring by evidence and nothing else"
+},
+"strength-conclusion-scored-proportion-strength|score-shows-which-arguments-what": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "A score that shows which arguments and what evidence produced the score can be checked by anyone.",
+"needs": [],
+"why_none": "That a score open to checking is better is a truism"
+},
+"strength-conclusion-scored-proportion-strength|some-traditions-put-wisdom-intuition": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "Some traditions put wisdom, intuition or revelation ahead of empirical scoring.",
+"needs": [
+"wisdom-intuition-revelation-better-guide"
+]
+},
+"strength-conclusion-scored-proportion-strength|ten-thousand-people-clicking-disagree": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "The number of people who click disagree on an argument does not make the argument wrong.",
+"needs": [
+"number-people-who-reject-argument"
+]
+},
+"strength-conclusion-scored-proportion-strength|when-reasoning-behind-policy": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "When the reasoning behind a policy is laid out openly, with each claim linked to its evidence and the quality of that evidence shown, motivated reasoning becomes visible and can be corrected.",
+"needs": [
+"scoring-conclusions-strength-evidence-leads"
+]
+},
+"strength-conclusion-scored-proportion-strength|when-study-retracted-score-built": {
+"belief": "The strength of a conclusion should be scored in proportion to the strength of the evidence for that conclusion.",
+"was": "When a study is retracted, a score built from evidence falls for every conclusion that rested on the study.",
+"needs": [],
+"why_none": "Direct benefit of scoring by evidence, with no disputable gap"
+},
+"tipping-american-restaurants-replaced|customer-tipping-american-restaurants": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Customer tipping in American restaurants lets diners' racial biases help set servers' pay.",
+"needs": [
+"wages-set-restaurant-employers-less"
+]
+},
+"tipping-american-restaurants-replaced|experienced-servers-busy-american": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Experienced servers at busy American restaurants earn more from tips than most restaurants could afford to pay them as a flat wage.",
+"needs": [],
+"why_none": "Lower earnings for these servers are a direct cost of the change."
+},
+"tipping-american-restaurants-replaced|most-american-diners-rather": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Most American diners would rather keep tipping than pay higher menu prices to get rid of it.",
+"needs": [],
+"why_none": "That diners' wishes carry some weight in how restaurants charge is a truism."
+},
+"tipping-american-restaurants-replaced|replacing-tips-wages-cost": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Replacing tips with wages would cost American restaurant servers the federal tax deduction on up to $25,000 of tip income that runs through 2028.",
+"needs": [],
+"why_none": "A lost tax deduction is a direct cost of the change to servers."
+},
+"tipping-american-restaurants-replaced|restaurants-most-other-wealthy": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Restaurants in most other wealthy countries build service into menu prices and still deliver good service.",
+"needs": [
+"american-restaurants-enough-like-those"
+]
+},
+"tipping-american-restaurants-replaced|servers-whose-income-depends": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Servers whose income depends on tips have to put up with customer harassment to protect their earnings.",
+"needs": [
+"servers-paid-higher-wage-instead"
+]
+},
+"tipping-american-restaurants-replaced|small-independent-american-restaurants": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Small independent American restaurants would carry the risk of switching to higher fixed wages that large chains can spread across many locations.",
+"needs": [],
+"why_none": "The added risk to small restaurants is a direct cost of the change."
+},
+"tipping-american-restaurants-replaced|tip-size-american-restaurants": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Tip size in American restaurants tracks the quality of service only weakly.",
+"needs": [
+"rewarding-good-service-one-main"
+]
+},
+"tipping-american-restaurants-replaced|tipping-american-restaurants-sends": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Tipping in American restaurants sends most of the money diners pay for service to dining-room staff and leaves cooks and dishwashers with little of it.",
+"needs": [
+"cooks-dishwashers-deserve-larger-share",
+"restaurant-owners-who-stop"
+]
+},
+"tipping-american-restaurants-replaced|tipping-lets-american-diners": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Tipping lets American diners pay more for good service and less for bad service.",
+"needs": [
+"customers-better-placed-than"
+]
+},
+"tipping-american-restaurants-replaced|waitstaff-bartenders-who-depend": {
+"belief": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+"was": "Waitstaff and bartenders who depend on tips have unpredictable paychecks that can collapse in a slow week or a bad season.",
+"needs": [
+"restaurants-pay-higher-wages-place"
+]
+}
+}

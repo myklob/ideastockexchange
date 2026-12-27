@@ -87,12 +87,12 @@ barring-members-congress-president,bias,agree,scandal-salience-handful-vivid,,,,
 barring-members-congress-president,bias,disagree,self-interest-status-quo,,,,,,,,,,,,,,,,
 barring-president-members-congress,argument,agree,anti-nepotism-statute-stops,,justice.gov,argu-anti-nepotism-statute-barring-president,imp-anti-nepotism-statute-barring-president,,,,,,,,,,,,url: https://www.justice.gov/olc/opinion/application-anti-nepotism-statute-presidential-appointment-white-house-office | checked: 2026-11-08
 barring-president-members-congress,argument,agree,relative-cannot-supervised-disciplined,,,argu-relative-cannot-supervised-barring-president,imp-relative-cannot-supervised-barring-president,,,,,,,,,,,,
-barring-president-members-congress,argument,agree,official-role-gives-family,,,,imp-official-role-gives-barring-president,,,,,,,,,,,,
-barring-president-members-congress,argument,agree,rule-already-applies-every,,,,imp-rule-already-applies-barring-president,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/3110 | checked: 2026-11-08
+barring-president-members-congress,argument,agree,official-role-gives-family,,,argu-official-role-gives-barring-president,imp-official-role-gives-barring-president,,,,,,,,,,,,
+barring-president-members-congress,argument,agree,rule-already-applies-every,,,argu-rule-already-applies-barring-president,imp-rule-already-applies-barring-president,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/3110 | checked: 2026-11-08
 barring-president-members-congress,argument,disagree,formal-appointment-what-brings,,,argu-formal-appointment-what-barring-president,imp-formal-appointment-what-barring-president,,,,,,,,,,,,
 barring-president-members-congress,argument,disagree,problem-people-actually-point,,,argu-problem-people-actually-barring-president,imp-problem-people-actually-barring-president,,,,,,,,,,,,
-barring-president-members-congress,argument,disagree,president-entitled-advisers-he,,,,imp-president-entitled-advisers-barring-president,,,,,,,,,,,,
-barring-president-members-congress,argument,disagree,competence-neither-inherited-nor,,,,imp-competence-neither-inherited-barring-president,,,,,,,,,,,,
+barring-president-members-congress,argument,disagree,president-entitled-advisers-he,,,argu-president-entitled-advisers-barring-president,imp-president-entitled-advisers-barring-president,,,,,,,,,,,,
+barring-president-members-congress,argument,disagree,competence-neither-inherited-nor,,,argu-competence-neither-inherited-barring-president,imp-competence-neither-inherited-barring-president,,,,,,,,,,,,
 barring-president-members-congress,evidence,agree,justice-department-concluded-federal,,"Office of Legal Counsel opinion, January 20, 2017",,,,,,,,,,,,,,url: https://www.justice.gov/olc/opinion/application-anti-nepotism-statute-presidential-appointment-white-house-office | checked: 2026-11-08
 barring-president-members-congress,evidence,agree,relatives-marriage-have-held,,"Congressional nomination records and contemporaneous reporting, 2025 to 2026",,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/CREC-2025-05-19/pdf/CREC-2025-05-19-dailydigest.pdf | checked: 2026-11-13
 barring-president-members-congress,evidence,disagree,relatives-who-became-federal,,Office of Government Ethics filings reported July 2017,,,,,,,,,,,,,,
@@ -138,12 +138,12 @@ barring-president-members-congress,category,,,number of otherwise qualified peop
 barring-president-members-congress,category,,,number of advisers operating with access but no disclosure,,,,,,,,,,,,,,,
 barring-president-members-congress,bias,agree,,Partisan selection: the examples of relatives in government that are cited are almost always from the other party's administrations.,,,,,,,,,,,,,,,
 barring-president-members-congress,bias,disagree,,Loyalty framing: treating criticism of a relative's role as an attack on the family rather than on the arrangement.,,,,,,,,,,,,,,,
-requiring-president-members-congress,argument,agree,return-shows-what-financial,,,,imp-return-shows-what-requiring-president,,,,,,,,,,,,url: https://rollcall.com/2017/06/26/what-voters-can-learn-from-tax-returns/ | checked: 2026-11-14
-requiring-president-members-congress,argument,agree,internal-check-failed-one,,,,imp-internal-check-failed-requiring-president,,,,,,,,,,,,
-requiring-president-members-congress,argument,agree,every-president-carter-through,,,,imp-every-president-carter-requiring-president,,,,,,,,,,,,url: https://co-equal.org/guide-to-congressional-oversight/tax-records | checked: 2026-11-14
-requiring-president-members-congress,argument,agree,published-return-can-checked,,,,imp-published-return-can-requiring-president,,,,,,,,,,,,
+requiring-president-members-congress,argument,agree,return-shows-what-financial,,,argu-return-shows-what-requiring-president,imp-return-shows-what-requiring-president,,,,,,,,,,,,url: https://rollcall.com/2017/06/26/what-voters-can-learn-from-tax-returns/ | checked: 2026-11-14
+requiring-president-members-congress,argument,agree,internal-check-failed-one,,,argu-internal-check-failed-requiring-president,imp-internal-check-failed-requiring-president,,,,,,,,,,,,
+requiring-president-members-congress,argument,agree,every-president-carter-through,,,argu-every-president-carter-requiring-president,imp-every-president-carter-requiring-president,,,,,,,,,,,,url: https://co-equal.org/guide-to-congressional-oversight/tax-records | checked: 2026-11-14
+requiring-president-members-congress,argument,agree,published-return-can-checked,,,argu-published-return-can-requiring-president,imp-published-return-can-requiring-president,,,,,,,,,,,,
 requiring-president-members-congress,argument,disagree,return-shows-tax-positions,,,argu-return-shows-tax-requiring-president,imp-return-shows-tax-requiring-president,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-14
-requiring-president-members-congress,argument,disagree,publication-exposes-spouses-children,,,,imp-publication-exposes-spouses-requiring-president,,,,,,,,,,,,
+requiring-president-members-congress,argument,disagree,publication-exposes-spouses-children,,,argu-publication-exposes-spouses-requiring-president,imp-publication-exposes-spouses-requiring-president,,,,,,,,,,,,
 requiring-president-members-congress,argument,disagree,route-constitutionally-narrow-disclosure,,,argu-route-constitutionally-narrow-requiring-president,imp-route-constitutionally-narrow-requiring-president,,,,,,,,,,,,url: https://www4.courts.ca.gov/opinions/archive/S257302.PDF | checked: 2026-11-14
 requiring-president-members-congress,argument,disagree,sophisticated-wealth-sits-pass,,irs.gov,argu-sophisticated-wealth-sits-requiring-president,imp-sophisticated-wealth-sits-requiring-president,,,,,,,,,,,,url: https://www.irs.gov/forms-pubs/about-form-1065 | checked: 2026-11-14
 requiring-president-members-congress,evidence,agree,mandatory-irs-audit-presidential,,"House Ways and Means Committee report and release of tax years 2015 to 2020, December 2022",,,,,,,,,,,,,,
@@ -191,14 +191,14 @@ requiring-president-members-congress,category,,,dollars of avoidable tax and res
 requiring-president-members-congress,category,,,number of contested public interpretations per published return,,,,,,,,,,,,,,,
 requiring-president-members-congress,bias,agree,,Assuming that what is hidden in an unpublished tax return must be damning.,,,,,,,,,,,,,,,
 requiring-president-members-congress,bias,disagree,,Treating a tax return's complexity as a reason nobody should see it.,,,,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,agree,clemency-only-executive-power,,,,imp-clemency-only-executive-letting-congress,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,agree,pardons-granted-president-s,,,,imp-pardons-granted-president-letting-congress,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,agree,two-thirds-threshold-means,,,,imp-two-thirds-threshold-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,agree,clemency-only-executive-power,,,argu-clemency-only-executive-letting-congress,imp-clemency-only-executive-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,agree,pardons-granted-president-s,,,argu-pardons-granted-president-letting-congress,imp-pardons-granted-president-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,agree,two-thirds-threshold-means,,,argu-two-thirds-threshold-letting-congress,imp-two-thirds-threshold-letting-congress,,,,,,,,,,,,
 letting-congress-overturn-presidential,argument,agree,most-states-already-put,,,argu-most-states-already-letting-congress,imp-most-states-already-letting-congress,,,,,,,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ | checked: 2026-11-13
 letting-congress-overturn-presidential,argument,disagree,article-ii-grants-power,,,argu-article-ii-grants-letting-congress,imp-article-ii-grants-letting-congress,,,,,,,,,,,,url: https://www.law.cornell.edu/constitution-conan/article-2/section-2/clause-1/congresss-role-in-pardons | checked: 2026-11-13
-letting-congress-overturn-presidential,argument,disagree,clemency-exists-correct-injustices,,,,imp-clemency-exists-correct-letting-congress,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,disagree,reversible-pardon-pardon-nobody,,,,imp-reversible-pardon-pardon-letting-congress,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,disagree,narrower-fix-reaches-actual,,,,imp-narrower-fix-reaches-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,disagree,clemency-exists-correct-injustices,,,argu-clemency-exists-correct-letting-congress,imp-clemency-exists-correct-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,disagree,reversible-pardon-pardon-nobody,,,argu-reversible-pardon-pardon-letting-congress,imp-reversible-pardon-pardon-letting-congress,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,disagree,narrower-fix-reaches-actual,,,argu-narrower-fix-reaches-letting-congress,imp-narrower-fix-reaches-letting-congress,,,,,,,,,,,,
 letting-congress-overturn-presidential,evidence,agree,58-percent-americans-said,,"Economist and YouGov poll, December 2025",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53702-majorities-americans-say-donald-trump-gives-too-many-pardons-want-to-limit-pardon-power-december-5-8-2025-economist-yougov-poll | checked: 2026-11-13
 letting-congress-overturn-presidential,evidence,agree,federal-judge-unsealed-redacted,,"Opinion of Chief Judge Beryl Howell, unsealed December 1, 2020",,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-13
 letting-congress-overturn-presidential,evidence,agree,independent-boards-hold-gate,,"Collateral Consequences Resource Center fifty-state survey, 2024 to 2025",,,,,,,,,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ | checked: 2026-11-13
@@ -1772,13 +1772,13 @@ united-states-stop-outsourcing,interest,disagree,opponents-need-lower-costs,,,,,
 united-states-stop-outsourcing,interest,disagree,opponents-need-strong-international,,,,,,,,,,,,,,,,
 united-states-stop-outsourcing,interest,disagree,opponents-need-global-economic,,,,,,,,,,,,,,,,
 ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-eliminates,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-produces-3,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-rewards,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-makes,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-causes,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,disagree,under-ranked-choice-voting,,,,,,,,,,,,,,,,url: https://arxiv.org/abs/2301.12075 | checked: 2026-11-08
-ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-non,,,,,,,,,,,,,,,,url: https://arxiv.org/abs/2301.12075 | checked: 2026-11-08
-ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-adds,,,,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-produces-3,,,argu-ranked-choice-voting-ranked-choice,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-rewards,,,argu-ranked-choice-voting-ranked-choice-2,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,agree,ranked-choice-voting-makes,,,argu-ranked-choice-voting-ranked-choice-3,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-causes,,,argu-ranked-choice-voting-ranked-choice-4,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,disagree,under-ranked-choice-voting,,,argu-under-ranked-choice-ranked-choice,,,,,,,,,,,,,url: https://arxiv.org/abs/2301.12075 | checked: 2026-11-08
+ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-non,,,argu-ranked-choice-voting-ranked-choice-5,,,,,,,,,,,,,url: https://arxiv.org/abs/2301.12075 | checked: 2026-11-08
+ranked-choice-voting-produces-2,argument,disagree,ranked-choice-voting-adds,,,argu-ranked-choice-voting-ranked-choice-6,,,,,,,,,,,,,
 ranked-choice-voting-produces-2,evidence,agree,maine-has-run-statewide,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/2018_United_States_House_of_Representatives_elections_in_Maine | checked: 2026-11-08
 ranked-choice-voting-produces-2,evidence,agree,australia-has-used-preferential,,,,,,,,,,,,,,,,url: https://www.legislation.gov.au/Series/C1918A00027 | checked: 2026-11-08
 ranked-choice-voting-produces-2,evidence,agree,academic-simulations-find-ranked,,Tideman; Levin and Nalebuff,,,,,,,,,,,,,,
@@ -8054,7 +8054,7 @@ everyday-arguments,topic_media,,famous-people-weigh-heated,,,,,,,,,,,,,,,,medium
 pineapple-belongs-pizza,argument,agree,most-americans-march-2023,,,argu-most-americans-march-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/45715-americans-favorite-pizza-topping-pepperoni-poll | checked: 2026-11-14
 pineapple-belongs-pizza,argument,agree,pineapple-s-sweetness-sharp,,,,,,,,,,,,,,,,
 pineapple-belongs-pizza,argument,agree,pizza-has-always-changed,,,argu-pizza-has-always-pineapple-belongs,,,,,,,,,,,,,url: https://time.com/4814056/hawaiian-pizza-pineapple-sam-panopoulos-death/ | checked: 2026-11-14
-pineapple-belongs-pizza,argument,agree,respected-italian-pizza-makers,,,,,,,,,,,,,,,,url: https://www.thelocal.it/20240104/have-italians-finally-digested-the-idea-of-pineapple-on-pizza | checked: 2026-11-14
+pineapple-belongs-pizza,argument,agree,respected-italian-pizza-makers,,,argu-respected-italian-pizza-pineapple-belongs,,,,,,,,,,,,,url: https://www.thelocal.it/20240104/have-italians-finally-digested-the-idea-of-pineapple-on-pizza | checked: 2026-11-14
 pineapple-belongs-pizza,argument,agree,italian-pizzerias-already-serve,,,argu-italian-pizzerias-already-pineapple-belongs,,,,,,,,,,,,,url: https://www.pepeingrani.it/menu | checked: 2026-11-14
 pineapple-belongs-pizza,argument,agree,whether-topping-belongs-pizza,,,argu-whether-topping-belongs-pineapple-belongs,,,,,,,,,,,,,
 pineapple-belongs-pizza,evidence,agree,yougov-poll-1-000,,"YouGov, ""Americans' favorite pizza topping is pepperoni. Their least favorite, by far: anchovies,"" May 16, 2023",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/45715-americans-favorite-pizza-topping-pepperoni-poll | checked: 2026-11-14
@@ -8070,11 +8070,11 @@ pineapple-belongs-pizza,assumption,agree,sweet-salty-flavors-can,,,,,,,,,,,,,,,,
 pineapple-belongs-pizza,person,agree,canadian-prime-minister-justin,,,,,,,,,,,,,,,,url: https://www.narcity.com/pineapple-on-pizza-is-a-delicious-national-treasure-says-trudeau | checked: 2026-11-14
 pineapple-belongs-pizza,person,agree,franco-pepe-pizza-maker,,,,,,,,,,,,,,,,url: https://www.identitagolose.it/sito/it/112/22986/news/la-pizza-all-ananas-di-franco-pepe-piatto-dell-anno-di-identit-milano.html | checked: 2026-11-14
 pineapple-belongs-pizza,media,agree,pizza-global-history-carol,,,,,,,,,,,,,,,,url: https://reaktionbooks.co.uk/work/pizza | checked: 2026-11-14
-pineapple-belongs-pizza,argument,disagree,pineapple-generally-releases-juice,,,,,,,,,,,,,,,,
+pineapple-belongs-pizza,argument,disagree,pineapple-generally-releases-juice,,,argu-pineapple-generally-releases-pineapple-belongs,,,,,,,,,,,,,
 pineapple-belongs-pizza,argument,disagree,italians-whose-country-gave,,,argu-italians-whose-country-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/articles/40810-italian-food-crimes | checked: 2026-11-14
-pineapple-belongs-pizza,argument,disagree,syrup-sweet-taste-canned,,,,,,,,,,,,,,,,
+pineapple-belongs-pizza,argument,disagree,syrup-sweet-taste-canned,,,argu-syrup-sweet-taste-pineapple-belongs,,,,,,,,,,,,,
 pineapple-belongs-pizza,argument,disagree,more-american-adults-disliked,,,argu-more-american-adults-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/34075-most-liked-disliked-pizza-toppings-poll-data | checked: 2026-11-14
-pineapple-belongs-pizza,argument,disagree,neapolitan-pizza-style-protected,,,,,,,,,,,,,,,,url: https://publications.europa.eu/resource/celex/32010R0097 | checked: 2026-11-14
+pineapple-belongs-pizza,argument,disagree,neapolitan-pizza-style-protected,,,argu-neapolitan-pizza-style-pineapple-belongs,,,,,,,,,,,,,url: https://publications.europa.eu/resource/celex/32010R0097 | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,disagree,yougov-poll-6-168,,"YouGov, ""These are the most liked - and disliked - pizza toppings in America,"" February 8, 2021",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/34075-most-liked-disliked-pizza-toppings-poll-data | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,disagree,2022-yougov-survey-across,,"YouGov, ""You're doing Italian food all wrong, say Italians,"" February 3, 2022",,,,,,,,,,,,,,url: https://yougov.com/articles/40810-italian-food-crimes | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,disagree,2019-yougov-survey-24,,"YouGov, ""Pineapple remains a controversial pizza topping,"" February 4, 2019",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/22421-pineapple-pizza-toppings-pepperoni-popular | checked: 2026-11-14
@@ -8119,11 +8119,11 @@ pineapple-belongs-pizza,dispute,,,Values,,,,,,,,,,,,,,,"what: The two sides disa
 pineapple-belongs-pizza,dispute,,,Definitional,,,,,,,,,,,,,,,"what: The two sides often mean different things by pizza, with one side meaning the Neapolitan original and the other meaning any pizza sold anywhere. | move: Agreeing at the start which pizza is meant would remove much of the argument."
 pineapple-belongs-pizza,value,,,,,,,,,,,,,,,,,,"value: Personal choice | srank: 1 | orank: 3 | why: Those who back pineapple on pizza put the diner's own taste first, while critics accept people can eat what they like but deny that makes it good pizza."
 tipping-american-restaurants-replaced,argument,agree,tip-size-american-restaurants,,ecommons.cornell.edu,argu-tip-size-american-tipping-american,,,,,,,,,,,,,url: https://ecommons.cornell.edu/server/api/core/bitstreams/ee516993-4e91-4a48-923f-7f7f2d886b5d/content | checked: 2026-11-14
-tipping-american-restaurants-replaced,argument,agree,customer-tipping-american-restaurants,,,,,,,,,,,,,,,,url: https://api.crossref.org/works/10.1111/peps.12261 | checked: 2026-11-14
-tipping-american-restaurants-replaced,argument,agree,waitstaff-bartenders-who-depend,,,,,,,,,,,,,,,,
-tipping-american-restaurants-replaced,argument,agree,tipping-american-restaurants-sends,,,,,,,,,,,,,,,,url: https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa | checked: 2026-11-14
-tipping-american-restaurants-replaced,argument,agree,servers-whose-income-depends,,,,,,,,,,,,,,,,url: https://time.com/3478041/restaurant-sexual-harassment-survey | checked: 2026-11-14
-tipping-american-restaurants-replaced,argument,agree,restaurants-most-other-wealthy,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/List_of_tipping_customs_by_country | checked: 2026-11-14
+tipping-american-restaurants-replaced,argument,agree,customer-tipping-american-restaurants,,,argu-customer-tipping-american-tipping-american,,,,,,,,,,,,,url: https://api.crossref.org/works/10.1111/peps.12261 | checked: 2026-11-14
+tipping-american-restaurants-replaced,argument,agree,waitstaff-bartenders-who-depend,,,argu-waitstaff-bartenders-who-tipping-american,,,,,,,,,,,,,
+tipping-american-restaurants-replaced,argument,agree,tipping-american-restaurants-sends,,,argu-tipping-american-restaurants-tipping-american,,,,,,,,,,,,,url: https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa | checked: 2026-11-14
+tipping-american-restaurants-replaced,argument,agree,servers-whose-income-depends,,,argu-servers-whose-income-tipping-american,,,,,,,,,,,,,url: https://time.com/3478041/restaurant-sexual-harassment-survey | checked: 2026-11-14
+tipping-american-restaurants-replaced,argument,agree,restaurants-most-other-wealthy,,,argu-restaurants-most-other-tipping-american,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/List_of_tipping_customs_by_country | checked: 2026-11-14
 tipping-american-restaurants-replaced,evidence,agree,meta-analysis-13-studies,,"Michael Lynn and Michael McCall, ""Gratitude and Gratuity: A Meta-analysis of Research on the Service-tipping Relationship,"" Journal of Socio-Economics, 2000",,,,,,,,,,,,,,url: https://ecommons.cornell.edu/server/api/core/bitstreams/ee516993-4e91-4a48-923f-7f7f2d886b5d/content | checked: 2026-11-14
 tipping-american-restaurants-replaced,evidence,agree,meta-analysis-74-studies,,"George C. Banks and colleagues, ""A meta-analytic review of tipping compensation practices: An agency theory perspective,"" Personnel Psychology, 2018",,,,,,,,,,,,,,url: https://api.crossref.org/works/10.1111/peps.12261 | checked: 2026-11-14
 tipping-american-restaurants-replaced,evidence,agree,one-restaurant-study-white,,"Michael Lynn, Michael Sturman, Christie Ganley, Elizabeth Adams, Mathew Douglas and Jessica McNeil, ""Consumer Racial Discrimination in Tipping: A Replication and Extension,"" Journal of Applied Social Psychology, 2008",,,,,,,,,,,,,,url: https://ecommons.cornell.edu/server/api/core/bitstreams/89d09228-e5a1-48a8-bac1-cf1ffc5a9735/content | checked: 2026-11-14
@@ -8142,7 +8142,7 @@ tipping-american-restaurants-replaced,media,agree,glass-floor-sexual-harassment,
 tipping-american-restaurants-replaced,media,agree,tipping-abomination-brian-palmer,,,,,,,,,,,,,,,,url: https://slate.com/business/2013/07/abolish-tipping-its-bad-for-servers-customers-and-restaurants.html | checked: 2026-11-14
 tipping-american-restaurants-replaced,argument,disagree,most-american-diners-rather,,,,,,,,,,,,,,,,url: https://www.fsrmagazine.com/industry-news/study-finds-most-consumers-not-ready-stop-tipping/ | checked: 2026-11-14
 tipping-american-restaurants-replaced,argument,disagree,experienced-servers-busy-american,,,,,,,,,,,,,,,,
-tipping-american-restaurants-replaced,argument,disagree,tipping-lets-american-diners,,,,,,,,,,,,,,,,
+tipping-american-restaurants-replaced,argument,disagree,tipping-lets-american-diners,,,argu-tipping-lets-american-tipping-american,,,,,,,,,,,,,
 tipping-american-restaurants-replaced,argument,disagree,replacing-tips-wages-cost,,,,,,,,,,,,,,,,url: https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors | checked: 2026-11-14
 tipping-american-restaurants-replaced,argument,disagree,small-independent-american-restaurants,,,,,,,,,,,,,,,,
 tipping-american-restaurants-replaced,evidence,disagree,joe-s-crab-shack,,"NBC News, ""Joe's Crab Shack Ditches No-Tip Policy at Customer Request,"" May 13, 2016",,,,,,,,,,,,,,url: https://www.nbcnews.com/business/business-news/60-percent-customers-disliked-groundbreaking-no-tip-trial-n573521 | checked: 2026-11-14
@@ -10583,8 +10583,8 @@ ai-will-have-destroyed,dispute,,,Causal,,,,,,,,,,,,,,,"what: The two sides disag
 ai-will-have-destroyed,dispute,,,Definitional,,,,,,,,,,,,,,,"what: The two sides disagree about whether an opening that was never posted counts as a destroyed job and whether a job in a firm that grew because AI made it cheaper counts as a created job. | move: Agreeing in advance on one measure, such as employment in the most AI-exposed fifth of occupations compared with the least exposed fifth on Bureau of Labor Statistics data, would settle what gets counted."
 ai-will-have-destroyed,dispute,,,Empirical,,,,,,,,,,,,,,,what: The two sides disagree about how quickly new occupations and new firms built on AI will hire enough people to offset losses in exposed occupations. | move: Tracking job postings and employment in new occupation codes and in firms founded after 2022 through 2030 would show whether creation is keeping pace.
 ai-will-have-destroyed,value,,,,,,,,,,,,,,,,,,value: Security | srank: 1 | orank: 3 | why: People who hold the belief put the most weight on workers who could lose a livelihood before any new jobs appear.
-artificial-general-intelligence-meaning,argument,agree,leaders-three-largest-ai,,,,,,,,,,,,,,,,url: https://www.anthropic.com/news/paris-ai-summit | checked: 2026-11-21
-artificial-general-intelligence-meaning,argument,agree,training-compute-frontier-models,,,,,,,,,,,,,,,,url: https://epoch.ai/blog/can-ai-scaling-continue-through-2030 | checked: 2026-11-21
+artificial-general-intelligence-meaning,argument,agree,leaders-three-largest-ai,,,argu-leaders-three-largest-artificial-general,,,,,,,,,,,,,url: https://www.anthropic.com/news/paris-ai-summit | checked: 2026-11-21
+artificial-general-intelligence-meaning,argument,agree,training-compute-frontier-models,,,argu-training-compute-frontier-artificial-general,,,,,,,,,,,,,url: https://epoch.ai/blog/can-ai-scaling-continue-through-2030 | checked: 2026-11-21
 artificial-general-intelligence-meaning,evidence,agree,metr-s-time-horizon,,"METR, Time Horizon 1.1, January 29, 2026",,,,,,,,,,,,,,url: https://metr.org/blog/2026-1-29-time-horizon-1-1/ | checked: 2026-11-21
 artificial-general-intelligence-meaning,evidence,agree,epoch-ai-s-2024,,"Epoch AI, Can AI scaling continue through 2030?, August 2024",,,,,,,,,,,,,,url: https://epoch.ai/blog/can-ai-scaling-continue-through-2030 | checked: 2026-11-21
 artificial-general-intelligence-meaning,prediction,agree,metaculus-weakly-general-ai,,,,,,,,,,,,,,,"By January 1, 2030; checked on the question's page at metaculus.com.",url: https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/ | checked: 2026-11-21
@@ -10598,8 +10598,8 @@ artificial-general-intelligence-meaning,person,agree,dario-amodei-chief-executiv
 artificial-general-intelligence-meaning,person,agree,sam-altman-chief-executive-2,,,,,,,,,,,,,,,,url: https://blog.samaltman.com/reflections | checked: 2026-11-21
 artificial-general-intelligence-meaning,media,agree,singularity-nearer-when-we,,,,,,,,,,,,,,,,url: https://www.penguinrandomhouse.com/books/535433/the-singularity-is-nearer-by-ray-kurzweil/ | checked: 2026-11-21
 artificial-general-intelligence-meaning,media,agree,situational-awareness-decade-ahead,,,,,,,,,,,,,,,,url: https://situational-awareness.ai/ | checked: 2026-11-21
-artificial-general-intelligence-meaning,argument,disagree,largest-survey-ai-researchers,,,,,,,,,,,,,,,,url: https://arxiv.org/abs/2401.02843 | checked: 2026-11-21
-artificial-general-intelligence-meaning,argument,disagree,three-quarters-ai-researchers,,,,,,,,,,,,,,,,url: https://futurism.com/ai-researchers-tech-industry-dead-end | checked: 2026-11-21
+artificial-general-intelligence-meaning,argument,disagree,largest-survey-ai-researchers,,,argu-largest-survey-ai-artificial-general,,,,,,,,,,,,,url: https://arxiv.org/abs/2401.02843 | checked: 2026-11-21
+artificial-general-intelligence-meaning,argument,disagree,three-quarters-ai-researchers,,,argu-three-quarters-ai-artificial-general,,,,,,,,,,,,,url: https://futurism.com/ai-researchers-tech-industry-dead-end | checked: 2026-11-21
 artificial-general-intelligence-meaning,argument,disagree,every-past-prediction-human,,en.wikipedia.org,argu-every-past-prediction-artificial-general,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Artificial_general_intelligence | checked: 2026-11-21
 artificial-general-intelligence-meaning,evidence,disagree,2023-expert-survey-progress,,"Grace, Sandkühler, Stewart, Thomas, Weinstein-Raun and Brauner, 2023 Expert Survey on Progress in AI, AI Impacts, January 2024",,,,,,,,,,,,,,url: https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai | checked: 2026-11-21
 artificial-general-intelligence-meaning,evidence,disagree,aaai-2025-presidential-panel,,"AAAI, 2025 Presidential Panel on the Future of AI Research, March 2025",,,,,,,,,,,,,,url: https://aaai.org/about-aaai/presidential-panel-on-the-future-of-ai-research/ | checked: 2026-11-21
@@ -17278,17 +17278,17 @@ contested-public-question-argued-better,cba,agree,scored-page-reasons-reader-fin
 contested-public-question-argued-better,cba,disagree,scored-page-reasons-person-who,,,,,,,,people-who-argue-online-want,,,replies lost per repeated post,,,,,
 strength-conclusion-scored-proportion-strength,interest,agree,citizens-want-know-how-well,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,interest,disagree,people-who-hold-conviction-faith,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,proportioning-belief-evidence-ideal-enlightenment,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,proportioning-belief-evidence-ideal-enlightenment,,,argu-proportioning-belief-evidence-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,score-shows-which-arguments-what,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,repeating-claim-adds-nothing-evidence,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,ten-thousand-people-clicking-disagree,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,argument-judged-its-merit-who,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,citizen-who-can-see-how,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,ten-thousand-people-clicking-disagree,,,argu-ten-thousand-people-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,argument-judged-its-merit-who,,,argu-argument-judged-its-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,citizen-who-can-see-how,,,argu-citizen-who-can-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,beliefs-about-ethics-beauty-resist,,,argu-beliefs-about-ethics-strength-conclusion,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,bad-actors-can-manipulate-system,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,many-people-fear-central-system,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,some-traditions-put-wisdom-intuition,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,people-must-often-act-before,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,bad-actors-can-manipulate-system,,,argu-bad-actors-can-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,many-people-fear-central-system,,,argu-many-people-fear-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,some-traditions-put-wisdom-intuition,,,argu-some-traditions-put-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,people-must-often-act-before,,,argu-people-must-often-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,disagree,published-studies-score-rest-often,,,argu-published-studies-score-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,criterion,,how-closely-person-s-stated,,,,,,,,,,,,,,,,"method: Have people state a probability for each of a set of dated predictions, then compare each stated probability with the share of those predictions that came true. | validity: High | reliability: High | linkage: High | importance: High | strengthen: People who use scored pages of reasons state probabilities that match outcomes more closely than people who do not. | weaken: People who use scored pages of reasons are no better calibrated than people who do not."
 strength-conclusion-scored-proportion-strength,prediction,agree,predictions-made-pages-idea-stock,,,,,,,,,,,,,,,"By 2029-12-31; the Idea Stock Exchange's record of settled predictions, and its tables as the public source history holds them for January 1, 2027",
@@ -17392,8 +17392,8 @@ contested-public-question-argued-better,argument,agree,thread-orders-posts-when-
 few-people-have-time-list,prediction,agree,fewer-than-100-accounts-have,,,pred-fewer-than-100-few-people,,,,,,,,,,,,By 2027-12-31; the Idea Stock Exchange's list of contributors,
 most-people-do-want-see,argument,agree,readers-avoid-pages-put-dissent,,,,,,,,,,,,,,,,
 argument-kept-one-organized-place,argument,agree,same-bad-argument-remade-thousands,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,disagree,label-evidence-based-regularly,,,,,,,,,,,,,,,,
-strength-conclusion-scored-proportion-strength,argument,agree,when-reasoning-behind-policy,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,disagree,label-evidence-based-regularly,,,argu-label-evidence-based-strength-conclusion,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,when-reasoning-behind-policy,,,argu-when-reasoning-behind-strength-conclusion,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,argument,agree,when-study-retracted-score-built,,,,,,,,,,,,,,,,
 strength-conclusion-scored-proportion-strength,interest,disagree,people-new-idea-has-been,,,,,,,,,,,,,,,,
 argu-beliefs-about-ethics-strength-conclusion,argument,disagree,score-built-reasons-measures-strength,,,,,,,,,,,,,,,,tag: link.straw-man
@@ -17855,19 +17855,19 @@ we-start-cost-benefit-risk,argument,disagree,ideas-values-better-thing-crowdsour
 ideas-values-better-thing-crowdsource,argument,disagree,there-no-reason-we-cannot,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 ideas-values-better-thing-crowdsource,argument,disagree,there-no-reason-leave-anything,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 ideas-values-better-thing-crowdsource,argument,disagree,humans-currently-doing-better-job,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,agree,everything-can-simplified-into-isolated,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,agree,everything-can-simplified-into-isolated,,,argu-everything-can-simplified-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 everything-can-simplified-into-isolated,argument,agree,sometimes-takes-whole-book-write,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,agree,anything-helps-further-analysis-issue,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,agree,anything-helps-further-analysis-issue,,,argu-anything-helps-further-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 anything-helps-further-analysis-issue,argument,agree,if-kialo-had-lists-pro,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 anything-helps-further-analysis-issue,argument,agree,if-kialo-grouped-pro-con,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 if-kialo-grouped-pro-con,argument,agree,weighing-validity-media-average-validity,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 anything-helps-further-analysis-issue,argument,agree,kialo-could-make-lot-money,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,agree,tracking-media-agrees-disagrees-belief,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,agree,tracking-media-agrees-disagrees-belief,,,argu-tracking-media-agrees-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 tracking-media-agrees-disagrees-belief,argument,agree,participate-world-ideas-effectively-we,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-allow-users-post-media,argument,agree,media-supports-contradicts-belief-integrated,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,agree,proposal-allow-kialo-users-post,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,agree,if-kialo-debate-were-about,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,disagree,making-money-inherently-wrong,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,agree,proposal-allow-kialo-users-post,,,argu-proposal-allow-kialo-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,agree,if-kialo-debate-were-about,,,argu-if-kialo-debate-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,disagree,making-money-inherently-wrong,,,argu-making-money-inherently-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 making-money-inherently-wrong,argument,agree,very-few-things-right-wrong,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 very-few-things-right-wrong,argument,agree,devil-almost-always-details,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 very-few-things-right-wrong,argument,agree,well-regulated-capitalism-same-robber,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -17877,7 +17877,7 @@ money-tool-can-do-good,argument,agree,npr-just-controlled-people-who,,,,,,,,,,,,
 npr-just-controlled-people-who,argument,agree,npr-has-make-money,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 npr-just-controlled-people-who,argument,agree,npr-s-non-commercials-exactly,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 npr-just-controlled-people-who,argument,agree,because-npr-gets-money-government,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-allow-users-post-media,argument,disagree,kialo-become-too-much-like,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-allow-users-post-media,argument,disagree,kialo-become-too-much-like,,,argu-kialo-become-too-kialo-allow,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-become-too-much-like,argument,agree,kialo-s-aim-being-free,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-s-aim-being-free,argument,disagree,listing-pro-con-media-belief,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 listing-pro-con-media-belief,argument,agree,link-lets-kialo-s-users,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -17893,7 +17893,7 @@ objection-kialo-become-too-much,argument,agree,kialo-may-criticize-companies-ver
 objection-kialo-become-too-much,argument,agree,kialo-could-have-links-generate,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-become-too-much-like,argument,disagree,whether-kialo-become-too-much,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-become-too-much-like,argument,disagree,having-kialo-list-pro-con,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,agree,getting-yes-negotiating-agreement-without,,,,,,,,,,,,,,,,url: https://www.amazon.com/Getting-Yes-Negotiating-Agreement-Without/dp/0143118757 | added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,agree,getting-yes-negotiating-agreement-without,,,argu-getting-yes-negotiating-kialo-implement,,,,,,,,,,,,,url: https://www.amazon.com/Getting-Yes-Negotiating-Agreement-Without/dp/0143118757 | added_by: myklob | added: 2026-12-24
 getting-yes-negotiating-agreement-without,argument,agree,chapter-2-getting-yes-roger,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 chapter-2-getting-yes-roger,argument,agree,basic-problem-negotiation-lies-conflicting,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 chapter-2-getting-yes-roger,argument,agree,interests-motivate-people-silent-movers,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -17903,7 +17903,7 @@ behind-opposed-positions-lie-shared,argument,agree,people-negotiation-tend-assum
 behind-opposed-positions-lie-shared,argument,agree,many-negotiations-close-examination-underlying,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 getting-yes-negotiating-agreement-without,argument,agree,pro-con-arguments-try-leave,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 getting-yes-negotiating-agreement-without,argument,agree,if-you-focus-interests-you,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,agree,we-must-identify-opposing-interests,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,agree,we-must-identify-opposing-interests,,,argu-we-must-identify-kialo-implement,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 we-must-identify-opposing-interests,argument,agree,discussing-interest-best-way-create,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 we-must-identify-opposing-interests,argument,agree,meet-valid-interest-each-party,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 meet-valid-interest-each-party,argument,agree,solve-conflict-well-you-have,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -17916,7 +17916,7 @@ meet-valid-interest-each-party,argument,agree,most-debates-skip-steps-listing,,,
 we-must-identify-opposing-interests,argument,agree,agreement-often-made-possible-precisely,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 agreement-often-made-possible-precisely,argument,agree,shared-interests-differing-but-complementary,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 shared-interests-differing-but-complementary,argument,agree,buyer-shoe-seller-may-both,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,agree,we-must-identify-shared-compatible,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,agree,we-must-identify-shared-compatible,,,argu-we-must-identify-kialo-implement-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-implement-system-allows-users,argument,agree,kialo-users-need-able-sort,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 kialo-users-need-able-sort,argument,agree,we-need-realize-each-side,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 we-need-realize-each-side,argument,agree,book-getting-yes-fisher-ury,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -17926,11 +17926,11 @@ book-getting-yes-fisher-ury,argument,agree,common-error-diagnosing-negotiating-s
 common-error-diagnosing-negotiating-situation,argument,agree,during-vietnam-war-president-johnson,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 during-vietnam-war-president-johnson,argument,agree,during-vietnam-war-president-johnson-2,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 common-error-diagnosing-negotiating-situation,argument,agree,if-you-fail-appreciate-differing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,agree,shared-compatible-opposing-interests-cannot,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,agree,shared-compatible-opposing-interests-cannot,,,argu-shared-compatible-opposing-kialo-implement,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 shared-compatible-opposing-interests-cannot,argument,agree,shared-interest-isn-t-pro,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 shared-compatible-opposing-interests-cannot,argument,agree,kialo-users-will-able-sort,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,agree,we-must-identify-shared-compatible-2,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
-kialo-implement-system-allows-users,argument,disagree,will-challenging-crowdsource-accurate-lists,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,agree,we-must-identify-shared-compatible-2,,,argu-we-must-identify-kialo-implement-3,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
+kialo-implement-system-allows-users,argument,disagree,will-challenging-crowdsource-accurate-lists,,,argu-will-challenging-crowdsource-kialo-implement,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 will-challenging-crowdsource-accurate-lists,argument,agree,people-complicated-have-many-conflicting,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 will-challenging-crowdsource-accurate-lists,argument,agree,crowdsourced-efforts-will-have-people,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
 will-challenging-crowdsource-accurate-lists,argument,disagree,we-sometimes-do-difficult-things,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-24
@@ -18809,7 +18809,7 @@ laws-against-rape-tell-us,argument,agree,unchecked-lust-results-rape,,,,,,,,,,,,
 laws-severe-punishments-can-point,argument,agree,beliefs-go-against-laws-severe,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 laws-severe-punishments-can-point,argument,agree,fact-society-so-strongly-condemns,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 fact-society-so-strongly-condemns,argument,agree,unbridled-jealousy-hatred-result-murder,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,fewer-people-will-stick-around,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,fewer-people-will-stick-around,,,argu-fewer-people-will-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 fewer-people-will-stick-around,argument,agree,having-your-arguments-kialo-deleted,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 having-your-arguments-kialo-deleted,argument,agree,allowing-deletion-comments-surely-results,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-deletion-comments-surely-results,argument,agree,there-little-point-participating-forum,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -18888,8 +18888,8 @@ having-lots-low-ranked-arguments,argument,agree,encyclopedia-s-length-isn-t,,,,,
 if-arguments-kialo-ranked-score,argument,agree,ranking-arguments-kialo-score-linked,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-kialo-gives-arguments-scores,argument,agree,kialo-could-modify-font-bad,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 kialo-users-can-come-up,argument,agree,there-many-methods-can-remove,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,using-pro-con-format-show,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,allowing-people-delete-arguments-disagree,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,using-pro-con-format-show,,,argu-using-pro-con-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,allowing-people-delete-arguments-disagree,,,argu-allowing-people-delete-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-people-delete-arguments-disagree,argument,agree,preventing-debate-using-un-earned,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-people-delete-arguments-disagree,argument,agree,moderators-kialo-democrats-republicans-fox,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 moderators-kialo-democrats-republicans-fox,argument,agree,fox-news-new-york-times-2,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -18915,21 +18915,21 @@ allowing-people-delete-arguments-disagree,argument,agree,we-strengthen-something
 we-strengthen-something-good-inside,argument,agree,listening-arguments-we-disagree-using,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 moderators-kialo-almost-always-defeat,argument,agree,if-we-stop-deleting-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-we-stop-deleting-arguments,argument,agree,whole-problem-world-ideas-when,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,reading-argument-s-sub-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,we-shouldn-t-make-forum,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,reading-argument-s-sub-arguments,,,argu-reading-argument-s-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,we-shouldn-t-make-forum,,,argu-we-shouldn-t-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 we-shouldn-t-make-forum,argument,agree,we-design-forums-smart-fair,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,proper-voting-system-kialo-wouldn,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,pro-con-arguments-rarely-100,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,proper-voting-system-kialo-wouldn,,,argu-proper-voting-system-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,pro-con-arguments-rarely-100,,,argu-pro-con-arguments-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 pro-con-arguments-rarely-100,argument,agree,deleting-argument-implies-there-nothing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,even-if-something-100-false,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,moderators-kialo-don-t-currently,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,deleting-argument-you-disagree-way,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,using-pro-con-sub-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,even-if-something-100-false,,,argu-even-if-something-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,moderators-kialo-don-t-currently,,,argu-moderators-kialo-don-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,deleting-argument-you-disagree-way,,,argu-deleting-argument-you-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,using-pro-con-sub-arguments,,,argu-using-pro-con-moderators-kialo-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 using-pro-con-sub-arguments,argument,agree,evidence-based-practice-any-practice,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Evidence-based_practice | added_by: myklob | added: 2026-12-25
 evidence-based-practice-any-practice,argument,agree,practices-evidence-based-may-rely,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 using-pro-con-sub-arguments,argument,agree,evidence-based-practices-have-been,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,following-evidence-cornerstone-reason-scientific,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,very-few-claims-kialo-can,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,following-evidence-cornerstone-reason-scientific,,,argu-following-evidence-cornerstone-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,very-few-claims-kialo-can,,,argu-very-few-claims-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 very-few-claims-kialo-can,argument,agree,when-people-speak-usually-have,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 very-few-claims-kialo-can,argument,agree,difficulty-what-people-say-determining,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 very-few-claims-kialo-can,argument,agree,statement-socialism-good-statement-socialism,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -18942,9 +18942,9 @@ capitalism-good-bad,argument,agree,free-market-competition-doesn-t,,,,,,,,,,,,,,
 capitalism-good-bad,argument,agree,capitalism-doesn-t-always-reward,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 capitalism-good-bad,argument,agree,capitalism-sometimes-monopoly,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 capitalism-good-bad,argument,agree,capitalism-sometimes-rewards-people-who,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,deleting-argument-doesn-t-defeat,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,deleting-argument-doesn-t-defeat,,,argu-deleting-argument-doesn-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 deleting-argument-doesn-t-defeat,argument,agree,man-convinced-against-his-will,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,disagree,people-who-support-deleting-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,disagree,people-who-support-deleting-arguments,,,argu-people-who-support-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-who-support-deleting-arguments,argument,disagree,keeping-clean-presentation-only-best,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 keeping-clean-presentation-only-best,argument,agree,arguments-messy,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 keeping-clean-presentation-only-best,argument,agree,we-can-t-keep-clean,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -18954,11 +18954,11 @@ keeping-clean-presentation-only-best,argument,agree,there-no-universally-approve
 keeping-clean-presentation-only-best,argument,agree,people-who-post-arguments-kialo,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 keeping-clean-presentation-only-best,argument,agree,requiring-people-who-post-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 kialo-s-pro-con-format,argument,agree,just-having-someone-delete-your,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,trusting-moderators-kialo-unbiased-outside,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,just-having-someone-delete-your,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,trusting-moderators-kialo-unbiased-outside,,,argu-trusting-moderators-kialo-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,just-having-someone-delete-your,,,argu-just-having-someone-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-people-delete-arguments-disagree,argument,agree,people-who-afraid-truth-have,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,fact-kialo-moderators-could-provide-2,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,agree,people-who-afraid-truth-have,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,fact-kialo-moderators-could-provide-2,,,argu-fact-kialo-moderators-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,agree,people-who-afraid-truth-have,,,argu-people-who-afraid-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 deleting-argument-implies-there-nothing,argument,agree,we-shouldn-t-make-forum,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 even-if-something-100-false,argument,agree,there-better-methods-promoting-quality,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 moderators-kialo-almost-always-defeat,argument,agree,giving-moderators-kialo-extra-powers,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -20130,7 +20130,7 @@ politicians-embrace-high-transparency-during,argument,disagree,implementing-high
 politicians-embrace-high-transparency-during,argument,disagree,usually-things-sort-working-replaced,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 politicians-embrace-high-transparency-during,argument,disagree,high-transparency-politicians-carry-ongoing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 politicians-embrace-high-transparency-during,argument,disagree,requiring-high-transparency-politicians-raises,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,disagree,false-claim-kialo-ends-up,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,disagree,false-claim-kialo-ends-up,,,argu-false-claim-kialo-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 false-claim-kialo-ends-up,argument,agree,some-claims-state-belief-has,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 some-claims-state-belief-has,argument,disagree,solution-claims-have-no-reason,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 solution-claims-have-no-reason,argument,agree,giving-moderators-unmoderated-power-delete,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -20148,12 +20148,12 @@ invalid-branches-kialo-debate-marked,argument,agree,people-kialo-need-see-which,
 invalid-branches-kialo-debate-marked,argument,agree,if-dead-branches-disproven-arguments,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 invalid-branches-kialo-debate-marked,argument,agree,people-kialo-cannot-prove-truth,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 false-claim-kialo-ends-up,argument,disagree,pro-con-arguments-best-method,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,disagree,voters-kialo-can-use-impact,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,disagree,voters-kialo-can-use-impact,,,argu-voters-kialo-can-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 voters-kialo-can-use-impact,argument,disagree,deleting-arguments-kialo-can-used,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 voters-kialo-can-use-impact,argument,disagree,deleting-arguments-kialo-can-based,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 voters-kialo-can-use-impact,argument,disagree,if-people-kialo-can-biased,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-people-kialo-can-biased,argument,agree,fact-people-can-biased-when,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-moderators-kialo-almost-always-defeat,argument,disagree,most-claims-kialo-moderators-delete,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+moderators-kialo-almost-always-defeat,argument,disagree,most-claims-kialo-moderators-delete,,,argu-most-claims-kialo-moderators-kialo,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 most-claims-kialo-moderators-delete,argument,disagree,rather-than-being-removed-kialo,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 rather-than-being-removed-kialo,argument,disagree,kialo-author-unsupported-claim-generally,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 kialo-author-unsupported-claim-generally,argument,disagree,finding-link-people-who-agree,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -20803,7 +20803,7 @@ crowdsourcing-can-done-such-way,argument,agree,people-love-correcting-other-peop
 crowdsourcing-can-done-such-way,argument,agree,highly-skilled-people-groups-different,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 highly-skilled-people-groups-different,argument,agree,quality-easier-recognize-than-construct,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 highly-skilled-people-groups-different,argument,agree,proper-forum-highly-skilled-people,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,if-america-doesn-t-increase,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,if-america-doesn-t-increase,,,argu-if-america-doesn-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-america-doesn-t-increase,argument,agree,usa-incredibly-foolish-squander-chance,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 usa-incredibly-foolish-squander-chance,argument,agree,america-competing-against-ruthless-heartless,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 usa-incredibly-foolish-squander-chance,argument,agree,importing-innovative-skilled-immigrants-will,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -20831,7 +20831,7 @@ america-will-better-off-integrating,argument,agree,immigrants-take-while-become-
 immigrants-take-while-become-integrated,argument,agree,every-new-immigrant-wave-america,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 every-new-immigrant-wave-america,argument,agree,irish-polish-italians-lived-through,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-will-better-off-integrating,argument,agree,america-get-integration-immigrants-over,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,america-could-support-1-billion,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,america-could-support-1-billion,,,argu-america-could-support-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-could-support-1-billion,argument,agree,america-has-room-1-billion,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-could-support-1-billion,argument,agree,america-could-do-many-things,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-could-do-many-things,argument,agree,america-can-afford-increase-its,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21061,21 +21061,21 @@ people-whose-government-sucks-free,argument,agree,governments-exist-protect-peop
 people-whose-government-sucks-free,argument,agree,people-don-t-belong-leaders,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 all-things-being-equal-hard,argument,agree,governments-shouldn-t-allowed-prevent,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 all-things-being-equal-hard,argument,agree,if-citizen-unemployment-low-there,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,even-if-rural-americans-small,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,even-if-rural-americans-small,,,argu-even-if-rural-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 even-if-rural-americans-small,argument,agree,products-rural-america-sold-larger,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 even-if-rural-americans-small,argument,agree,because-number-us-citizens-united,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 because-number-us-citizens-united,argument,agree,bigger-countries-tend-get-way,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,republicans-right-america-has-right,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,republicans-right-america-has-right,,,argu-republicans-right-america-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 republicans-right-america-has-right,argument,agree,america-can-t-just-give,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-can-t-just-give,argument,agree,america-rich-but-doesn-t,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-can-t-just-give,argument,agree,america-has-massive-debt,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-can-t-just-give,argument,agree,america-probably-prove-can-balance,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 republicans-right-america-has-right,argument,agree,america-rich-but-important-things,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 democracies-embrace-well-organized-immigration,argument,agree,democrats-right-america-doesn-t,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,america-was-great-when-was,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,america-was-great-when-was,,,argu-america-was-great-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-was-great-when-was,argument,agree,mitt-romney-said-protecting-country,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-was-great-when-was,argument,agree,america-can-t-achieve-greatness,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,people-who-want-reduce-barriers,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,people-who-want-reduce-barriers,,,argu-people-who-want-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-who-want-reduce-barriers,argument,agree,america-will-more-willing-cheer,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-will-more-willing-cheer,argument,agree,americans-will-less-easy-manipulate,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-will-more-willing-cheer,argument,agree,only-way-america-remain-more,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21162,7 +21162,7 @@ gaining-integrating-more-citizens-than,argument,agree,growth-china-india-leads-r
 gaining-integrating-more-citizens-than,argument,agree,unlike-china-russia-america-could,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 unlike-china-russia-america-could,argument,agree,china-russia-brutalize-dominate-citizens,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-who-want-reduce-barriers,argument,agree,military-spending-like-all-spending,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,america-has-room-1-billion,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,america-has-room-1-billion,,,argu-america-has-room-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-has-room-1-billion,argument,agree,america-mainly-empty,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-mainly-empty,argument,agree,america-over-crowded,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population_density | added_by: myklob | added: 2026-12-25
 america-over-crowded,argument,agree,lower-48-states-could-have,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21199,13 +21199,13 @@ using-immigration-ensure-america-competitive,argument,agree,every-american-want-
 using-immigration-ensure-america-competitive,argument,agree,if-united-states-does-increase,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-united-states-does-increase,argument,agree,if-usa-doesn-t-make,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 using-immigration-ensure-america-competitive,argument,agree,china-s-gdp-being-much,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,america-keep-having-largest-gdp,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,america-keep-having-largest-gdp,,,argu-america-keep-having-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-keep-having-largest-gdp,argument,agree,there-many-benefits-having-largest,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-keep-having-largest-gdp,argument,agree,having-largest-market-allows-country,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 having-largest-market-allows-country,argument,agree,nations-companies-must-try-make,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-keep-having-largest-gdp,argument,agree,size-larger-economies-gives-them,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 size-larger-economies-gives-them,argument,agree,having-largest-economy-overall-gdp,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,if-china-much-larger-than,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,if-china-much-larger-than,,,argu-if-china-much-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-china-much-larger-than,argument,agree,larger-countries-can-get-smaller,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-china-much-larger-than,argument,agree,largest-country-planet-can-determine,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 largest-country-planet-can-determine,argument,agree,largest-country-planet-can-shape,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21219,10 +21219,10 @@ if-america-were-large-china,argument,agree,machiavellian-technique-divide-conque
 democracies-embrace-well-organized-immigration,argument,agree,having-more-citizens-offers-many,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 having-more-citizens-offers-many,argument,agree,country-cannot-tax-citizens-its,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 having-more-citizens-offers-many,argument,agree,china-can-do-big-nuclear,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,there-moral-benefit-opportunities-america,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,there-moral-benefit-opportunities-america,,,argu-there-moral-benefit-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 there-moral-benefit-opportunities-america,argument,agree,america-perfect-but-has-rule,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,there-moral-benefit-keeping-democracy,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,allowing-poor-countries-unload-all,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,there-moral-benefit-keeping-democracy,,,argu-there-moral-benefit-democracies-embrace-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,allowing-poor-countries-unload-all,,,argu-allowing-poor-countries-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-poor-countries-unload-all,argument,agree,united-states-help-poor-countries,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 united-states-help-poor-countries,argument,disagree,if-everyone-mexico-canada-central,,,,,,,,,,,,,,,,url: https://www.nytimes.com/2020/09/15/books/review/one-billion-americans-matthew-yglesias.html | added_by: myklob | added: 2026-12-25
 if-everyone-mexico-canada-central,argument,agree,if-everyone-mexico-128-million,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21247,7 +21247,7 @@ americans-stop-viewing-immigration-charity,argument,agree,immigration-what-made-
 allowing-poor-countries-unload-all,argument,disagree,if-political-negotiations-show-americans,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-political-negotiations-show-americans,argument,agree,if-united-states-allowed-only,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 allowing-poor-countries-unload-all,argument,disagree,united-states-could-require-immigrants,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,united-states-do-things-respect,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,united-states-do-things-respect,,,argu-united-states-do-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 united-states-do-things-respect,argument,agree,people-need-countries-need-agreed,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-need-countries-need-agreed,argument,agree,bad-things-happen-when-fellow,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-need-countries-need-agreed,argument,agree,politics-application-reality-idealism,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21276,7 +21276,7 @@ united-states-local-opposition-grassroots,argument,agree,local-housing-markets-u
 united-states-local-opposition-grassroots,argument,agree,every-construction-project-near-somebody,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 reason-housing-expensive-america-because,argument,agree,japan-contrast-united-states-sets,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-can-increase-number-its,argument,agree,americans-wrong-complain-about-too,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,america-too-divided-allow-much,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,america-too-divided-allow-much,,,argu-america-too-divided-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-too-divided-allow-much,argument,disagree,there-many-things-liberals-those,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 there-many-things-liberals-those,argument,agree,liberals-frame-immigration-long-term,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 there-many-things-liberals-those,argument,agree,liberals-stop-being-hypocrites-concerning,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21291,7 +21291,7 @@ america-too-divided-allow-much,argument,disagree,people-who-say-impossible-ameri
 people-who-say-impossible-america,argument,agree,no-one-knows-future,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-who-say-impossible-america,argument,agree,blowhards-internet-rarely-correct-when,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-too-divided-allow-much,argument,disagree,purpose-debating-whether-democracies-embrace,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,america-having-one-billion-citizens,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,america-having-one-billion-citizens,,,argu-america-having-one-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-having-one-billion-citizens,argument,agree,importing-people-america-makes-greenhouse,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/List_of_countries_by_greenhouse_gas_emissions_per_person | added_by: myklob | added: 2026-12-25
 importing-people-america-makes-greenhouse,argument,agree,america-has-second-highest-greenhouse,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 importing-people-america-makes-greenhouse,argument,agree,america-has-13th-worst-greenhouse,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21338,7 +21338,7 @@ immigrants-more-likely-address-global,argument,agree,only-way-beat-global-warmin
 immigrants-more-likely-address-global,argument,agree,america-much-better-leveraging-human,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 immigrants-more-likely-address-global,argument,agree,elon-musk-immigrant-made-electric,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-having-one-billion-citizens,argument,disagree,we-can-t-win-battle,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,we-can-t-sure-china,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,we-can-t-sure-china,,,argu-we-can-t-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 we-can-t-sure-china,argument,agree,china-s-command-economy-will,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 china-s-command-economy-will,argument,disagree,if-china-has-three-times,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-china-has-three-times,argument,agree,every-indication-tells-us-china,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21378,12 +21378,12 @@ american-economic-growth-much-slower,argument,agree,adjusting-purchasing-power-p
 american-economic-growth-much-slower,argument,agree,last-30-years-china-s,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 american-economic-growth-much-slower,argument,agree,japanese-think-tank-has-recently,,,,,,,,,,,,,,,,url: https://www.theguardian.com/business/2021/dec/28/from-economic-miracle-to-mirage-will-chinas-gdp-ever-overtake-the-us | added_by: myklob | added: 2026-12-25
 american-economic-growth-much-slower,argument,agree,no-one-thinks-will-take,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,even-if-america-tried-grow,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,trying-grow-population-usa-between,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,even-if-america-tried-grow,,,argu-even-if-america-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,trying-grow-population-usa-between,,,argu-trying-grow-population-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 trying-grow-population-usa-between,argument,agree,usa-do-cost-benefit-analysis,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 usa-do-cost-benefit-analysis,argument,agree,keeping-economy-usa-larger-than,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 usa-do-cost-benefit-analysis,argument,agree,because-usa-already-trying-make,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,increased-immigration-will-harm-wages,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,increased-immigration-will-harm-wages,,,argu-increased-immigration-will-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 increased-immigration-will-harm-wages,argument,disagree,if-increased-immigration-harmed-wages,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-increased-immigration-harmed-wages,argument,agree,13-colonies-got-more-people,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 increased-immigration-will-harm-wages,argument,disagree,there-little-evidence-assumption-people,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21398,9 +21398,9 @@ allowing-china-s-economy-pass,argument,agree,if-china-s-economy-lot,,,,,,,,,,,,,
 increased-immigration-will-harm-wages,argument,disagree,usa-can-limit-immigration-those,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 increased-immigration-will-harm-wages,argument,disagree,if-political-negotiations-show-americans,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 if-political-negotiations-show-americans,argument,agree,if-usa-allowed-immigration-only,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,get-1-billion-citizens-usa,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,get-1-billion-citizens-usa,,,argu-get-1-billion-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 get-1-billion-citizens-usa,argument,disagree,idea-those-who-support-immigration,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,importing-lot-low-skilled-immigrants,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,importing-lot-low-skilled-immigrants,,,argu-importing-lot-low-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 democracies-embrace-well-organized-immigration,argument,disagree,only-thing-usa-has-do,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 only-thing-usa-has-do,argument,agree,china-s-recent-rise-power,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 only-thing-usa-has-do,argument,agree,once-trade-us-goes-away,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21419,11 +21419,11 @@ moving-manufacturing-away-china-back,argument,agree,united-states-needs-get-big,
 moving-manufacturing-away-china-back,argument,agree,all-goods-globally-competitive-if,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 moving-manufacturing-away-china-back,argument,agree,moving-manufacturing-out-country-easy,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 moving-manufacturing-away-china-back,argument,agree,usa-only-makes-up-17,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,immigrants-united-states-will-bring,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,immigrants-united-states-will-bring,,,argu-immigrants-united-states-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 immigrants-united-states-will-bring,argument,disagree,you-cannot-say-america-must,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 you-cannot-say-america-must,argument,agree,americans-all-mostly-got-values,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 you-cannot-say-america-must,argument,agree,unless-you-talking-about-native,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,you-cannot-force-immigrants-americans,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,you-cannot-force-immigrants-americans,,,argu-you-cannot-force-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-needs-melting-pot,argument,agree,unchecked-grievances-grow-resentment-never,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 increased-immigration-africa-could-coupled,argument,agree,unchecked-grievances-grow-resentment-never,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 increased-immigration-mexico-could-coupled,argument,agree,unchecked-grievances-grow-resentment-never,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21436,7 +21436,7 @@ america-can-attract-best-immigrants,argument,agree,united-states-has-technology-
 people-whose-government-sucks-free,argument,agree,most-part-governments-shouldn-t,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 all-things-being-equal-hard,argument,agree,citizens-europe-north-america-australia,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 democracies-embrace-well-organized-immigration,argument,agree,enough-people-want-move-america,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,agree,americans-more-likely-share-culture,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,agree,americans-more-likely-share-culture,,,argu-americans-more-likely-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 people-who-want-reduce-barriers,argument,agree,usa-incredibly-foolish-squander-chance,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-will-more-willing-cheer,argument,agree,only-valid-national-competition-become,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 america-needs-more-immigrants,argument,agree,many-places-america-shrinking-rural,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -21475,7 +21475,7 @@ trying-grow-population-usa-between,argument,disagree,if-political-negotiations-s
 if-increased-immigration-harmed-wages,argument,agree,america-was-able-win-against,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 idea-those-who-support-immigration,argument,agree,united-states-could-allow-highly,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 idea-those-who-support-immigration,argument,agree,enough-people-want-move-america,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
-democracies-embrace-well-organized-immigration,argument,disagree,population-democracy-grow-figure-1,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
+democracies-embrace-well-organized-immigration,argument,disagree,population-democracy-grow-figure-1,,,argu-population-democracy-grow-democracies-embrace,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 population-democracy-grow-figure-1,argument,disagree,goal-1-billion-citizens-democracy,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 population-democracy-grow-figure-1,argument,disagree,united-states-has-have-specific,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
 population-democracy-grow-figure-1,argument,disagree,china-country-will-overtake-american,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-25
@@ -22334,7 +22334,7 @@ united-states-stop-outsourcing,argument,disagree,reducing-united-states-outsourc
 united-states-stop-outsourcing,argument,disagree,increased-manufacturing-united-states-could,,,,,,,,,,,,,,,,
 united-states-stop-outsourcing,argument,disagree,protectionist-policies-end-outsourcing-may,,,,,,,,,,,,,,,,
 ranked-choice-voting-causes,argument,agree,ranked-choice-voting-causes-voter,,,,,,,,,,,,,,,,
-ranked-choice-voting-produces-2,argument,disagree,elections-more-complicated-run-under,,,,,,,,,,,,,,,,
+ranked-choice-voting-produces-2,argument,disagree,elections-more-complicated-run-under,,,argu-elections-more-complicated-ranked-choice,,,,,,,,,,,,,
 cutting-taxes-workers-exempting-2,argument,agree,cutting-taxes-workers-exempting-tips,,,,,,,,,,,,,,,,
 workers-get-tax-cuts,argument,disagree,tax-system-cuts-taxes-workers,,,,,,,,,,,,,,,,
 workers-get-tax-cuts,argument,disagree,cutting-taxes-workers-exempting-tips-2,,,,,,,,,,,,,,,,
@@ -22523,15 +22523,15 @@ december-usually-one-cheapest,argument,agree,winter-blend-gasoline-costs-less,,,
 december-usually-one-cheapest,argument,agree,people-u-s-generally-drive,,,,,,,,,,,,,,,,url: https://www.eia.gov/energyexplained/gasoline/price-fluctuations.php
 u-s-gasoline-consumption,argument,agree,more-fuel-efficient-cars-forecast,,,,,,,,,,,,,,,,url: https://www.eia.gov/outlooks/steo/tables/pdf/4atab.pdf
 attacks-gulf-oil-export,argument,agree,attacks-gulf-oil-export-routes,,,,,,,,,,,,,,,,url: https://www.eia.gov/outlooks/steo/archives/oct26.pdf
-strength-conclusion-scored-proportion-strength,argument,agree,proportioning-belief-evidence-was-ideal,,,,,,,,,,,,,,,,
+strength-conclusion-scored-proportion-strength,argument,agree,proportioning-belief-evidence-was-ideal,,,argu-proportioning-belief-evidence-strength-conclusion-2,,,,,,,,,,,,,
 new-party-s-candidate-draws,argument,agree,new-party-s-candidate-draws-2,,,,,,,,,,,,,,,,
 formal-appointment-what-brings,argument,agree,formal-appointment-what-brings-president,,,,,,,,,,,,,,,,
-barring-president-members-congress,argument,disagree,congress-s-power-tell-president,,,,,,,,,,,,,,,,
-barring-president-members-congress,argument,disagree,competence-neither-inherited-nor-disqualified,,,,,,,,,,,,,,,,
+barring-president-members-congress,argument,disagree,congress-s-power-tell-president,,,argu-congress-s-power-barring-president,,,,,,,,,,,,,
+barring-president-members-congress,argument,disagree,competence-neither-inherited-nor-disqualified,,,argu-competence-neither-inherited-barring-president-2,,,,,,,,,,,,,
 published-return-can-checked,argument,agree,published-tax-return-president-member,,,,,,,,,,,,,,,,
-requiring-president-members-congress,argument,disagree,tax-return-shows-tax-positions,,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104
+requiring-president-members-congress,argument,disagree,tax-return-shows-tax-positions,,,argu-tax-return-shows-requiring-president,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104
 argu-route-constitutionally-narrow-requiring-president,argument,agree,,"A badly drafted rule requiring officials to publish their tax returns would be litigated rather than obeyed, so a constitutionally narrow route makes the requirement less likely to reduce the use of public office for private gain.",,,,,,,,,,,,,,,
-letting-congress-overturn-presidential,argument,agree,nothing-reviews-pardons-granted-president,,,,,,,,,,,,,,,,
+letting-congress-overturn-presidential,argument,agree,nothing-reviews-pardons-granted-president,,,argu-nothing-reviews-pardons-letting-congress,,,,,,,,,,,,,
 clemency-exists-correct-injustices,argument,agree,clemency-exists-correct-injustices-political,,,,,,,,,,,,,,,,
 stated-level-principle-decides,argument,agree,every-real-dispute-about-using,,,,,,,,,,,,,,,,
 publishers-pay-authors-advance,argument,agree,publishers-pay-authors-advance-2,,,,,,,,,,,,,,,,
@@ -22741,3 +22741,138 @@ argu-christmas-began-celebration-christmas-movie,assumption,agree,what-holiday-f
 what-holiday-first-celebrated-still,argument,agree,keeping-what-tradition-was-founded,,,,,,,,,,,,,,,,
 what-holiday-first-celebrated-still,argument,disagree,holidays-change-over-centuries-what,,,,,,,,,,,,,,,,
 argu-forced-divestiture-individual-barring-members,assumption,agree,people-whom-forced-stock-sales,,,,,,,,,,,,,,,,
+argu-most-americans-march-pineapple-belongs,assumption,agree,whether-food-combination-good,,,,,,,,,,,,,,,,
+argu-pizza-has-always-pineapple-belongs,assumption,agree,dish-s-history-change-reason,,,,,,,,,,,,,,,,
+argu-respected-italian-pizza-pineapple-belongs,assumption,agree,toppings-italian-pizza-makers-choose,,,,,,,,,,,,,,,,
+argu-italian-pizzerias-already-pineapple-belongs,assumption,agree,toppings-italian-pizza-makers-choose,,,,,,,,,,,,,,,,
+argu-italian-pizzerias-already-pineapple-belongs,assumption,agree,pineapple-pizza-similar-enough-figs,,,,,,,,,,,,,,,,
+argu-pineapple-generally-releases-pineapple-belongs,assumption,agree,draining-drying-pineapple-before-baking,,,,,,,,,,,,,,,,
+argu-italians-whose-country-pineapple-belongs,assumption,agree,country-created-dish-has,,,,,,,,,,,,,,,,
+argu-syrup-sweet-taste-pineapple-belongs,assumption,agree,topping-overpowers-tomato-cheese-dough,,,,,,,,,,,,,,,,
+argu-more-american-adults-pineapple-belongs,assumption,agree,whether-food-combination-good,,,,,,,,,,,,,,,,
+argu-neapolitan-pizza-style-pineapple-belongs,assumption,agree,ingredient-rules-neapolitan-pizza-guide,,,,,,,,,,,,,,,,
+argu-leaders-three-largest-artificial-general,assumption,agree,public-forecasts-leaders-ai-companies,,,,,,,,,,,,,,,,
+argu-training-compute-frontier-artificial-general,assumption,agree,adding-more-compute-data,,,,,,,,,,,,,,,,
+argu-largest-survey-ai-artificial-general,assumption,agree,opinions-ai-researchers-give-surveys,,,,,,,,,,,,,,,,
+argu-largest-survey-ai-artificial-general,assumption,agree,ai-can-do-nearly-any,,,,,,,,,,,,,,,,
+argu-three-quarters-ai-artificial-general,assumption,agree,opinions-ai-researchers-give-surveys,,,,,,,,,,,,,,,,
+argu-three-quarters-ai-artificial-general,assumption,agree,new-approaches-ai-could-reach,,,,,,,,,,,,,,,,
+argu-every-past-prediction-artificial-general,assumption,agree,today-s-predictions-human-level,,,,,,,,,,,,,,,,
+argu-tip-size-american-tipping-american,assumption,agree,rewarding-good-service-one-main,,,,,,,,,,,,,,,,
+argu-customer-tipping-american-tipping-american,assumption,agree,wages-set-restaurant-employers-less,,,,,,,,,,,,,,,,
+argu-waitstaff-bartenders-who-tipping-american,assumption,agree,restaurants-pay-higher-wages-place,,,,,,,,,,,,,,,,
+argu-tipping-american-restaurants-tipping-american,assumption,agree,cooks-dishwashers-deserve-larger-share,,,,,,,,,,,,,,,,
+argu-tipping-american-restaurants-tipping-american,assumption,agree,restaurant-owners-who-stop,,,,,,,,,,,,,,,,
+argu-servers-whose-income-tipping-american,assumption,agree,servers-paid-higher-wage-instead,,,,,,,,,,,,,,,,
+argu-restaurants-most-other-tipping-american,assumption,agree,american-restaurants-enough-like-those,,,,,,,,,,,,,,,,
+argu-tipping-lets-american-tipping-american,assumption,agree,customers-better-placed-than,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice,assumption,agree,election-winner-backed-majority-voters,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice-2,assumption,agree,candidates-who-win-building-coalitions,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice-3,assumption,agree,elections-give-better-results-when,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice-4,assumption,agree,ballot-errors-under-ranked-choice,,,,,,,,,,,,,,,,
+argu-under-ranked-choice-ranked-choice,assumption,agree,voter-whose-ballot-exhausted-under,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice-5,assumption,agree,real-ranked-choice-elections-which,,,,,,,,,,,,,,,,
+argu-ranked-choice-voting-ranked-choice-6,assumption,agree,burden-running-election-counts-judging,,,,,,,,,,,,,,,,
+argu-elections-more-complicated-ranked-choice,assumption,agree,burden-running-election-counts-judging,,,,,,,,,,,,,,,,
+argu-if-america-doesn-democracies-embrace,assumption,agree,united-states-cannot-grow-its,,,,,,,,,,,,,,,,
+argu-america-could-support-democracies-embrace,assumption,agree,larger-population-makes-democracy-better,,,,,,,,,,,,,,,,
+argu-even-if-rural-democracies-embrace,assumption,agree,rural-americans-benefit-population-growth,,,,,,,,,,,,,,,,
+argu-republicans-right-america-democracies-embrace,assumption,agree,skilled-workers-who-speak-host,,,,,,,,,,,,,,,,
+argu-america-was-great-democracies-embrace,assumption,agree,openness-immigration-was-one-causes,,,,,,,,,,,,,,,,
+argu-people-who-want-democracies-embrace,assumption,agree,how-well-case-immigration-persuade,,,,,,,,,,,,,,,,
+argu-america-has-room-democracies-embrace,assumption,agree,larger-population-makes-democracy-better,,,,,,,,,,,,,,,,
+argu-america-keep-having-democracies-embrace,assumption,agree,admitting-more-skilled-immigrants-make,,,,,,,,,,,,,,,,
+argu-if-china-much-democracies-embrace,assumption,agree,admitting-more-skilled-immigrants-noticeably,,,,,,,,,,,,,,,,
+argu-there-moral-benefit-democracies-embrace,assumption,agree,democracy-give-weight-good-people,,,,,,,,,,,,,,,,
+argu-there-moral-benefit-democracies-embrace-2,assumption,agree,admitting-more-skilled-immigrants-make,,,,,,,,,,,,,,,,
+argu-americans-more-likely-democracies-embrace,assumption,agree,democracy-gains-when-people-born,,,,,,,,,,,,,,,,
+argu-allowing-poor-countries-democracies-embrace,assumption,agree,immigration-program-meant-skilled-workers,,,,,,,,,,,,,,,,
+argu-united-states-do-democracies-embrace,assumption,agree,well-organized-immigration-skilled-workers,,,,,,,,,,,,,,,,
+argu-america-too-divided-democracies-embrace,assumption,agree,embracing-skilled-immigration-way-compete,,,,,,,,,,,,,,,,
+argu-america-having-one-democracies-embrace,assumption,agree,competing-china-through-immigration-require,,,,,,,,,,,,,,,,
+argu-we-can-t-democracies-embrace,assumption,agree,without-near-certainty-china-will,,,,,,,,,,,,,,,,
+argu-even-if-america-democracies-embrace,assumption,agree,population-growth-comes-after-china,,,,,,,,,,,,,,,,
+argu-trying-grow-population-democracies-embrace,assumption,agree,competing-china-through-immigration-require-2,,,,,,,,,,,,,,,,
+argu-increased-immigration-will-democracies-embrace,assumption,agree,increased-immigration-harms-wages-even,,,,,,,,,,,,,,,,
+argu-get-1-billion-democracies-embrace,assumption,agree,competing-china-through-immigration-require,,,,,,,,,,,,,,,,
+argu-importing-lot-low-democracies-embrace,assumption,agree,using-immigration-compete-china-require,,,,,,,,,,,,,,,,
+argu-immigrants-united-states-democracies-embrace,assumption,agree,skilled-immigrants-who-already-speak,,,,,,,,,,,,,,,,
+argu-you-cannot-force-democracies-embrace,assumption,agree,many-skilled-immigrants-united-states,,,,,,,,,,,,,,,,
+argu-you-cannot-force-democracies-embrace,assumption,agree,skilled-immigrants-who-do-come,,,,,,,,,,,,,,,,
+argu-population-democracy-grow-democracies-embrace,assumption,agree,case-skilled-immigration-united-states,,,,,,,,,,,,,,,,
+argu-fewer-people-will-moderators-kialo,assumption,agree,kialo-better-off-keeping-users,,,,,,,,,,,,,,,,
+argu-using-pro-con-moderators-kialo,assumption,agree,changing-minds-people-who-believe,,,,,,,,,,,,,,,,
+argu-allowing-people-delete-moderators-kialo,assumption,agree,moderators-kialo-sometimes-delete-argument,,,,,,,,,,,,,,,,
+argu-reading-argument-s-moderators-kialo,assumption,agree,leaving-disputed-arguments-kialo-answered,,,,,,,,,,,,,,,,
+argu-we-shouldn-t-moderators-kialo,assumption,agree,letting-moderators-kialo-delete-arguments,,,,,,,,,,,,,,,,
+argu-proper-voting-system-moderators-kialo,assumption,agree,kialo-could-adopt-voting-system,,,,,,,,,,,,,,,,
+argu-pro-con-arguments-moderators-kialo,assumption,agree,kialo-moderators-rarely-have-good,,,,,,,,,,,,,,,,
+argu-even-if-something-moderators-kialo,assumption,agree,showing-why-false-claim-false,,,,,,,,,,,,,,,,
+argu-moderators-kialo-don-moderators-kialo,assumption,agree,deleting-other-people-s-arguments,,,,,,,,,,,,,,,,
+argu-deleting-argument-you-moderators-kialo,assumption,agree,moderators-kialo-sometimes-delete-argument,,,,,,,,,,,,,,,,
+argu-using-pro-con-moderators-kialo-2,assumption,agree,deleting-argument-kialo-follows-evidence,,,,,,,,,,,,,,,,
+argu-following-evidence-cornerstone-moderators-kialo,assumption,agree,deleting-argument-kialo-follows-evidence,,,,,,,,,,,,,,,,
+argu-very-few-claims-moderators-kialo,assumption,agree,kialo-moderators-rarely-have-good,,,,,,,,,,,,,,,,
+argu-deleting-argument-doesn-moderators-kialo,assumption,agree,changing-minds-people-who-believe,,,,,,,,,,,,,,,,
+argu-trusting-moderators-kialo-moderators-kialo,assumption,agree,moderators-kialo-often-have-make,,,,,,,,,,,,,,,,
+argu-just-having-someone-moderators-kialo,assumption,agree,changing-minds-people-who-believe,,,,,,,,,,,,,,,,
+argu-fact-kialo-moderators-moderators-kialo,assumption,agree,case-letting-kialo-moderators-delete,,,,,,,,,,,,,,,,
+argu-people-who-afraid-moderators-kialo,assumption,agree,deleting-argument-kialo-often-silences,,,,,,,,,,,,,,,,
+argu-people-who-support-moderators-kialo,assumption,agree,ranking-weak-arguments-lower-kialo,,,,,,,,,,,,,,,,
+argu-false-claim-kialo-moderators-kialo,assumption,agree,cons-only-say-claim-true,,,,,,,,,,,,,,,,
+argu-voters-kialo-can-moderators-kialo,assumption,agree,whether-argument-kialo-seen-defeated,,,,,,,,,,,,,,,,
+argu-voters-kialo-can-moderators-kialo,assumption,agree,kialo-moderators-less-likely-than,,,,,,,,,,,,,,,,
+argu-most-claims-kialo-moderators-kialo,assumption,agree,redundant-duplicated-unsupported-claims-kialo,,,,,,,,,,,,,,,,
+argu-getting-yes-negotiating-kialo-implement,assumption,agree,advice-how-two-parties-can,,,,,,,,,,,,,,,,
+argu-we-must-identify-kialo-implement,assumption,agree,debate-site-such-kialo-suitable,,,,,,,,,,,,,,,,
+argu-we-must-identify-kialo-implement-2,assumption,agree,debate-site-such-kialo-suitable,,,,,,,,,,,,,,,,
+argu-shared-compatible-opposing-kialo-implement,assumption,agree,debate-site-such-kialo-suitable,,,,,,,,,,,,,,,,
+argu-we-must-identify-kialo-implement-3,assumption,agree,debate-site-such-kialo-suitable,,,,,,,,,,,,,,,,
+argu-will-challenging-crowdsource-kialo-implement,assumption,agree,list-interests-each-side-conflict,,,,,,,,,,,,,,,,
+argu-everything-can-simplified-kialo-allow,assumption,agree,pointing-users-books-films-other,,,,,,,,,,,,,,,,
+argu-anything-helps-further-kialo-allow,assumption,agree,media-supports-contradicts-belief-often,,,,,,,,,,,,,,,,
+argu-tracking-media-agrees-kialo-allow,assumption,agree,media-kialo-users-post-belief,,,,,,,,,,,,,,,,
+argu-proposal-allow-kialo-kialo-allow,assumption,agree,some-opposition-media-links-kialo,,,,,,,,,,,,,,,,
+argu-if-kialo-debate-kialo-allow,assumption,agree,links-relevant-media-about-harmless,,,,,,,,,,,,,,,,
+argu-making-money-inherently-kialo-allow,assumption,agree,letting-users-post-media-supports,,,,,,,,,,,,,,,,
+argu-kialo-become-too-kialo-allow,assumption,agree,being-like-marketplace-make-kialo,,,,,,,,,,,,,,,,
+argu-anti-nepotism-statute-barring-president,assumption,agree,official-title-gives-relative,,,,,,,,,,,,,,,,
+argu-relative-cannot-supervised-barring-president,assumption,agree,official-title-gives-relative,,,,,,,,,,,,,,,,
+argu-official-role-gives-barring-president,assumption,agree,official-title-gives-relative,,,,,,,,,,,,,,,,
+argu-rule-already-applies-barring-president,assumption,agree,official-title-gives-relative,,,,,,,,,,,,,,,,
+argu-formal-appointment-what-barring-president,assumption,agree,federal-ethics-disclosure-rules-keep,,,,,,,,,,,,,,,,
+argu-president-entitled-advisers-barring-president,assumption,agree,relatives-whom-president-trusts-official,,,,,,,,,,,,,,,,
+argu-competence-neither-inherited-barring-president,assumption,agree,relative-official-no-more-likely,,,,,,,,,,,,,,,,
+argu-congress-s-power-barring-president,assumption,agree,barring-president-giving-relatives-official,,,,,,,,,,,,,,,,
+argu-competence-neither-inherited-barring-president-2,assumption,agree,relative-official-no-more-likely,,,,,,,,,,,,,,,,
+argu-return-shows-what-requiring-president,assumption,agree,officials-less-likely-use,,,,,,,,,,,,,,,,
+argu-internal-check-failed-requiring-president,assumption,agree,voters-reporters-ethics-investigators,,,,,,,,,,,,,,,,
+argu-every-president-carter-requiring-president,assumption,agree,practice-presidents-publishing-tax-returns,,,,,,,,,,,,,,,,
+argu-published-return-can-requiring-president,assumption,agree,voters-reporters-ethics-investigators,,,,,,,,,,,,,,,,
+argu-return-shows-tax-requiring-president,assumption,agree,what-tax-return-shows-beyond,,,,,,,,,,,,,,,,
+argu-publication-exposes-spouses-requiring-president,assumption,agree,privacy-officials-relatives-business-partners,,,,,,,,,,,,,,,,
+argu-sophisticated-wealth-sits-requiring-president,assumption,agree,official-who-determined-profit,,,,,,,,,,,,,,,,
+argu-tax-return-shows-requiring-president,assumption,agree,disclosure-does-show-official-s,,,,,,,,,,,,,,,,
+argu-clemency-only-executive-letting-congress,assumption,agree,enough-members-congress-will,,,,,,,,,,,,,,,,
+argu-pardons-granted-president-letting-congress,assumption,agree,enough-members-congress-will,,,,,,,,,,,,,,,,
+argu-two-thirds-threshold-letting-congress,assumption,agree,enough-members-congress-will,,,,,,,,,,,,,,,,
+argu-most-states-already-letting-congress,assumption,agree,structural-checks-clemency-states-have,,,,,,,,,,,,,,,,
+argu-nothing-reviews-pardons-letting-congress,assumption,agree,enough-members-congress-will,,,,,,,,,,,,,,,,
+argu-article-ii-grants-letting-congress,assumption,agree,constitutional-amendment-letting-congress-overturn,,,,,,,,,,,,,,,,
+argu-clemency-exists-correct-letting-congress,assumption,agree,losing-unpopular-but-just-acts,,,,,,,,,,,,,,,,
+argu-reversible-pardon-pardon-letting-congress,assumption,agree,harm-done-pardons-granted,,,,,,,,,,,,,,,,
+argu-narrower-fix-reaches-letting-congress,assumption,agree,prosecuting-bribes-pardons-publishing-pardon,,,,,,,,,,,,,,,,
+argu-proportioning-belief-evidence-strength-conclusion,assumption,agree,software-can-weigh-evidence-conclusion,,,,,,,,,,,,,,,,
+argu-ten-thousand-people-strength-conclusion,assumption,agree,number-people-who-reject-argument,,,,,,,,,,,,,,,,
+argu-argument-judged-its-strength-conclusion,assumption,agree,merit-argument-depends-mainly-how,,,,,,,,,,,,,,,,
+argu-citizen-who-can-strength-conclusion,assumption,agree,many-citizens-change-views-seeing,,,,,,,,,,,,,,,,
+argu-when-reasoning-behind-strength-conclusion,assumption,agree,scoring-conclusions-strength-evidence-leads,,,,,,,,,,,,,,,,
+argu-proportioning-belief-evidence-strength-conclusion-2,assumption,agree,ideals-enlightenment-good-guide-how,,,,,,,,,,,,,,,,
+argu-beliefs-about-ethics-strength-conclusion,assumption,agree,rule-scoring-strength-conclusions-has,,,,,,,,,,,,,,,,
+argu-bad-actors-can-strength-conclusion,assumption,agree,bad-actors-can-distort-system,,,,,,,,,,,,,,,,
+argu-many-people-fear-strength-conclusion,assumption,agree,scoring-conclusions-strength-evidence-requires,,,,,,,,,,,,,,,,
+argu-many-people-fear-strength-conclusion,assumption,agree,fear-central-system-scoring-beliefs,,,,,,,,,,,,,,,,
+argu-some-traditions-put-strength-conclusion,assumption,agree,wisdom-intuition-revelation-better-guide,,,,,,,,,,,,,,,,
+argu-people-must-often-strength-conclusion,assumption,agree,low-scores-conclusions-little-evidence,,,,,,,,,,,,,,,,
+argu-published-studies-score-strength-conclusion,assumption,agree,score-based-evidence-cannot-reliably,,,,,,,,,,,,,,,,
+argu-label-evidence-based-strength-conclusion,assumption,agree,scores-based-evidence-used-dismiss,,,,,,,,,,,,,,,,
