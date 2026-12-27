@@ -370,7 +370,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  ('Confidence', 'confidence', 'How much work stands behind it? That sets how far it moves the truth of the claim it is listed under.', 'Yes'),
                  ('What would change the answer', 'sensitivity', 'If this one claim were settled, how far would the belief move?', 'No'),
                  ('Consensus', 'consensus', 'Has the Score settled, with enough different people testing it?', 'No'),
-             )) + '</tbody></table></section>')
+             )) + '</tbody></table><p class="goes"><a href="algorithms.html">Algorithms that promote good ideas and demote bad ones &rarr;</a></p></section>')
 
     # ---------------------------------------------------------------- sensitivity and rank
     o.append(sec('What would change the answer', 'On every belief and claim page, each claim beneath it is held at false and then at true, one at a time, and the whole graph is recomputed.', a='sensitivity'))
