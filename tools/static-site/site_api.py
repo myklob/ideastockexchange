@@ -16,9 +16,10 @@ A field may be added. A change that would break a program that reads v1 goes und
 the field lists below are what api.html shows, and test_wars.py holds them to the files, so the page cannot describe
 a field a file does not carry or miss one it does.
 
-A war's `change`, and the formula that says it, took their present meaning on 2026-12-26, when what a change in how Scores
-are counted did was first left out. No war had been started by then, so no file had ever carried the field. From the
-first war on the promise holds for it as for the rest.
+A war's `change`, and the formula that says it, took their present meaning in the last days of December 2026, when what a change
+in how Scores are counted did was first left out. No war had been started by then, so no file had ever carried the field. From the
+first war on the promise holds for it as for the rest. It holds for the address of a war too: a war goes on having its file when the
+page it is over is folded into another or gone.
 
 Nothing here is read by any scorer, and this module computes no number: it is handed every one."""
 import wars as WARS
@@ -48,7 +49,8 @@ ITS_OWN_FILE = [
               'statement, kind (reason, finding, prediction or interest), side (the side of the war it was filed for: for, against, or both when '
               'reasons on each side rest on the page it was filed on), '
               'listed_on (the key of the page it was filed on), total_score (what it counts for on that page, or null), and added_by and '
-              'added (the GitHub account that filed it and the day, each null where the tables hold none). In the war&rsquo;s own file only.'),
+              'added (the GitHub account that filed it and the day, each null where the tables hold none). Empty once the page the war is over is gone. '
+              'In the war&rsquo;s own file only.'),
 ]
 INDEX_FIELDS = [
     ('name', 'What this is.'), ('version', 'v1.'), ('site', 'The address every page sits under.'),
@@ -79,21 +81,21 @@ HISTORY_FIELDS = [
                'the day after a belief was filed.'),
     ('steady_score', 'The Score at the end of last_day with every change in how Scores are counted since December 2026 left out, so it moves only with '
                      'what is filed on the belief or beneath it. It is for a game that keeps a belief&rsquo;s number from the day a character was made and reads it again later: '
-                     'compare it only with itself. null until the day after a belief was filed, and once it is gone.'),
+                     'compare it only with itself. null until the day after a belief was filed. A belief that is gone is no longer in the file.'),
 ]
 WAR_FIELDS = [
     ('war', 'The war&rsquo;s number.'),
     ('state', 'running, or ended once the Score for its last day has been written down.'),
     ('started', 'The day it started, as YYYY-MM-DD.'),
     ('ends', 'Its last day, or null for a war with none.'),
-    ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data.'),
+    ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data. key never changes. When that page is folded into another that '
+               'says the same, the other four are that one&rsquo;s, and when it is gone they are null.'),
     ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
-    ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day.'),
-    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it. What had been filed by the '
-               'day in counted_on stays as it was counted before that change, so this can differ from the distance between two days of history.json. null when score is.'),
-    ('rule_changes', 'What changes in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: found (the day), counted_on (the day whose '
-                     'tables were counted both ways), and from and to (the Score on those tables before and after), so to less from is how far it moved. '
-                     'Changes met on the same tables are one entry, found on the day of the latest. Empty until one is found.'),
+    ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day, or is gone while the war runs.'),
+    ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it (its to less its from). What was '
+               'filed before such a change stays as it was counted then, so this can differ from the distance between two days of history.json. null when score is.'),
+    ('rule_changes', 'What each change in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: day (the day the change was put there), and '
+                     'from and to (the Score of the same tables as it was counted before the change and as it is counted since). Empty until one has moved the Score.'),
     ('player_strength', 'for and against: each side&rsquo;s Player strength, a whole number. null when score is.'),
     ('started_by', 'The GitHub account that started it, or null.'),
     ('page', 'The war&rsquo;s page.'), ('data', 'The address of this war as data.'),

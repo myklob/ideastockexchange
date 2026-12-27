@@ -20,6 +20,9 @@ page had on it, and the war reads that number from then on, whatever the page sa
 When the way a Score is counted changes, a war goes on from where it stood: how far the change moved the page's Score is
 left out of what the war reads (recount.py), so a side gains and loses only by what is filed.
 
+A page can be folded into the one that says the same (content/moved.csv), or taken off. A war over it keeps its own page and its
+file, because a game has the address. It has no Score to compare from then on, unless it was over before.
+
 A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
 posting to the page. A war is fought by posting: a side's strength moves only with what is filed on the page or
 beneath it (such as a reason, a finding or a prediction added, a source named for one already there, one taken off), and each is
@@ -187,14 +190,15 @@ def rule_json():
                        'change = score - score_at_start - (to - from, for each of rule_changes); Scores compared at two decimals'}
 
 
-def as_json(w, statement, kind, site, rule_changes=list):
-    """One war as data, for a game or any other program. Addresses are whole, so a program follows them as they are.
-    `rule_changes` turns the war's recounts into what the file lists."""
+def as_json(w, statement, kind, at, site, rule_changes=list):
+    """One war as data, for a game or any other program. Addresses are whole, so a program follows them as they are. `at` is the key
+    of the page that makes the war's claim today, with its statement and its kind: the war's own, or the one that page has been
+    folded into; all three are None when there is neither. `rule_changes` turns the war's recounts into what the file lists."""
     r2 = lambda v: None if v is None else round(float(f'{float(v):.2f}') + 0.0, 2)
     return {
         'war': w['war'], 'state': w['state'], 'started': w['started'], 'ends': w['ends'] or None,
         'belief': {'key': w['page'], 'statement': statement, 'kind': kind,
-                   'page': f'{site}p/{w["page"]}.html', 'data': f'{site}p/{w["page"]}.json'},
+                   'page': f'{site}p/{at}.html' if at else None, 'data': f'{site}p/{at}.json' if at else None},
         'score_at_start': r2(w['start']), 'score': r2(w['score']), 'change': w['change'], 'rule_changes': rule_changes(w['recounts']),
         'player_strength': w['strength'],
         'started_by': w.get('added_by') or None,

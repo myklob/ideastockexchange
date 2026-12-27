@@ -410,8 +410,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
     """One set of tables built twice, with wars and with none. The wars: three running over belief a that have moved
     different ways (11, 12 and 15, the last far enough to put a side on the floor), one over belief b that ended at a
     Score written down for its last day (13), one over a claim that has not moved (14), one whose page was gone on its
-    last day (16), one past its last day with no Score written down yet (19), and two over pages a war cannot be over
-    (17 on a page that is not there, 18 on an interest)."""
+    last day (16) and one past its last day with no Score written down yet (19)."""
 
     @classmethod
     def setUpClass(cls):
@@ -427,8 +426,6 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         rows = W.record(rows, 14, 'r1', '2020-04-04', '', cls.sr, n, '', 14)
         rows = W.record(rows, 15, 'a', '2020-05-05', '', cls.sa + 20, n, 'ann', 15)
         rows = W.record(rows, 16, 'a', '2020-06-06', '2020-07-07', 1.0, n, 'ann', 16)
-        rows = W.record(rows, 17, 'nope', '2020-07-07', '', 1.0, n, 'ann', 17)
-        rows = W.record(rows, 18, 'i1', '2020-07-08', '', 1.0, n, 'ann', 18)
         rows = W.record(rows, 19, 'a', '2020-08-08', '2020-09-09', cls.sa - 0.10, n, 'ann', 19)
         W.write(cls.with_, rows)
         MK.write_marks(cls.with_, {('b', '2020-06-30'): 1.47, ('a', '2020-07-07'): MK.GONE},
@@ -463,7 +460,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
 
     def test_both_builds_are_whole(self):
         self.assertEqual((self.broken_w, self.broken_n), ([], []))
-        self.assertEqual(len(self.cw.wars), 9); self.assertEqual(self.cn.wars, [])
+        self.assertEqual(len(self.cw.wars), 7); self.assertEqual(self.cn.wars, [])
         self.assertEqual([w['war'] for w in self.RS.wars_of(self.cw)], self.shown)
         self.assertNotEqual(MK.shown(self.sb), 1.47, 'the ended war would read the same from the page as from the Score written down')
 
@@ -527,6 +524,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertEqual((got['Score at the start'], got[second], got['Change'], got['Player strength']), (at_start, score, change, strength), war)
         # a war whose page was gone on its last day has a start and nothing to compare it with
         self.assertEqual(self.numbers(self.out_w, 'w/16.html'), {'Score at the start': '+1.00'})
+        self.assertIn('>The page this war is over had no Score on the last day of the war, so there is nothing to compare.</p>', self.page(self.out_w, 'w/16.html'))
 
     def test_a_wars_page_is_the_same_template_for_every_war(self):
         def shape(war):
@@ -550,10 +548,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         self.assertIn(f'id="take-part"', self.page(self.out_w, 'p/a.html')); self.assertIn('id="take-part"', self.page(self.out_w, 'p/r1.html'))
         self.assertIn('id="war-page"', self.page(self.out_w, self.RS.GUIDE.PAGE)); self.assertIn('id="wars"', self.page(self.out_w, 'method.html'))
 
-    def test_a_war_over_a_page_that_is_not_a_belief_or_claim_of_this_build_is_left_out(self):
-        for war in ('17', '18'):
-            self.assertFalse(os.path.exists(os.path.join(self.out_w, 'w', f'{war}.html')))
-            self.assertFalse(os.path.exists(os.path.join(self.out_w, API.DIR, 'wars', f'{war}.json')))
+    def test_every_war_has_a_page_and_a_file_and_an_interest_page_names_none(self):
         self.assertEqual(sorted(os.listdir(os.path.join(self.out_w, 'w'))), sorted(f'{w}.html' for w in self.shown))
         self.assertEqual(sorted(os.listdir(os.path.join(self.out_w, API.DIR, 'wars'))), sorted(f'{w}.json' for w in self.shown))
         self.assertNotIn('War of ideas', self.page(self.out_w, 'p/i1.html'))
@@ -781,6 +776,66 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertIn(v, m)
         self.assertIn(f'Both sides start with {W.BASE:,}', g)
         self.assertIn('no score reads a war', m)
+
+
+class TestAWarOutlivesItsPage(unittest.TestCase):
+    """A page can be folded into the one that says the same words (content/moved.csv), and an address a game reads must go on answering.
+    War 1 is over a page folded into belief a, 2 over one that is gone and named nowhere, 3 the same but over, with the Score of its last
+    day written down before the page went, 4 over belief b, which is a draft, 5 over the claim r1 and 6 over an interest, which no form can start."""
+
+    @classmethod
+    def setUpClass(cls):
+        import ise_tables as IT, render_site as RS
+        cls.RS, src = RS, corpus(); cls.addClassCleanup(shutil.rmtree, src, True); pages, edges = IT.read_csv(src)[:2]
+        # belief a is given the one part it lacks, so the build that leaves drafts out has a belief to publish
+        IT.write_csv(pages + [dict(key='y1', kind='claim', text='Summer street temperature is a fair yardstick for tree planting.', parent='a')],
+                     edges + [dict(page='a', section='criterion', claim='y1')], src, topics=IT.read_topics(src))
+        with open(os.path.join(src, 'moved.csv'), 'w', encoding='utf-8') as fh: fh.write('key,to\nold-a,older-a\nolder-a,a\n')
+        rows = []
+        for n, (page, ends) in enumerate((('old-a', ''), ('gone', ''), ('gone', '2020-06-30'), ('b', ''), ('r1', ''), ('i1', '')), 1): rows = W.record(rows, n, page, f'2020-01-0{n}', ends, 1.0, 3, 'ann', n)
+        W.write(src, rows); MK.write_marks(src, {('gone', '2020-06-30'): 1.47}, {}); RC.write(src, {RC.war(w): [RC.Recount('a' * 40, '2020-02-01', '0' * 40, 1.0, 1.25)] for w in (1, 3)})
+        cls.built = {}
+        for gate in (False, True):
+            out = tempfile.mkdtemp(prefix='wars-gone-'); cls.addClassCleanup(shutil.rmtree, out, True); cls.built[gate] = (out, *RS.build(src, out, gate=gate))
+
+    def page(self, war, gate=False):
+        with open(os.path.join(self.built[gate][0], 'w', f'{war}.html'), encoding='utf-8') as fh: return fh.read()
+
+    def data(self, war, gate=False):
+        with open(os.path.join(self.built[gate][0], API.DIR, 'wars', f'{war}.json'), encoding='utf-8') as fh: return json.load(fh)
+
+    def test_each_goes_on_having_its_page_and_its_file_and_only_a_drafts_war_is_left_out_with_the_draft(self):
+        for gate, wars in ((False, '123456'), (True, '12356')):
+            out, c, broken = self.built[gate]; self.assertEqual(broken, [])
+            self.assertEqual(sorted(os.listdir(os.path.join(out, 'w'))), [f'{w}.html' for w in wars])
+            self.assertEqual(sorted(os.listdir(os.path.join(out, API.DIR, 'wars'))), [f'{w}.json' for w in wars])
+            with open(os.path.join(out, API.DIR, 'wars.json'), encoding='utf-8') as fh: self.assertEqual(sorted(w['war'] for w in json.load(fh)['wars']), list(wars))
+            with open(os.path.join(out, 'wars.html'), encoding='utf-8') as fh: self.assertEqual(sorted(re.findall(r'href="w/(\d+)\.html"', fh.read())), list(wars))
+
+    def test_a_running_war_has_no_numbers_once_its_page_is_gone_and_names_the_page_that_says_the_same_now(self):
+        said = 'which has a Score of its own, so there is nothing to compare.</p>'
+        for war, title, why in (('1', '<h1><a href="../p/a.html">Cities should plant more trees.</a></h1>', f'>The page this war began on is now the one above, {said}'),
+                                ('2', '<h1>gone</h1>', '>The page this war began on is gone, so there is nothing to compare.</p>'), ('6', '<h1>i1</h1>', '>The page this war began on is gone, so there is nothing to compare.</p>')):
+            h = self.page(war); self.assertIn(title, h); self.assertIn(why, h); self.assertEqual(re.findall(r'<dt>(.*?)</dt>', h), ['Score at the start'], war)
+            self.assertNotIn('take-part', h); self.assertNotIn('Added Since the War Began', h); self.assertIn('This war as data', h)
+            j = self.data(war); self.assertEqual((j['state'], j['score_at_start'], j['score'], j['change'], j['player_strength'], j['added']), ('running', 1.0, None, None, None, []))
+        self.assertEqual(self.data('1')['belief'], dict(key='old-a', statement='Cities should plant more trees.', kind='belief', page=self.RS.PUBLIC + 'p/a.html', data=self.RS.PUBLIC + 'p/a.json'))
+        self.assertEqual(self.data('2')['belief'], dict(key='gone', statement=None, kind=None, page=None, data=None))
+        self.assertEqual(self.data('5')['belief']['key'], 'r1'); self.assertIsNotNone(self.data('5')['score']); self.assertIn('take-part', self.page('5'))
+
+    def test_one_that_was_over_before_its_page_went_keeps_every_number(self):
+        h, j = self.page('3'), self.data('3'); self.assertNotIn('nothing to compare', h)
+        self.assertEqual(re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', h), [('Score at the start', '+1.00'), ('Score at the end', '+1.47'), ('Rule change', '+0.25, left out of Change'),
+                                                                        ('Change', '+0.22'), ('Player strength', f'{W.BASE + 22:,} for and {W.BASE - 22:,} against')])
+        self.assertEqual((j['state'], j['score'], j['change'], j['rule_changes']), ('ended', 1.47, 0.22, [{'day': '2020-02-01', 'from': 1.0, 'to': 1.25}]))
+
+    def test_the_links_of_a_wars_page_are_checked_with_every_other_pages(self):
+        import render_site as RS
+        real = RS.render_war; RS.render_war = lambda c, w, title: real(c, w, title).replace('</main>', '<a href="../p/never-written.html">x</a></main>')
+        out = tempfile.mkdtemp(prefix='wars-gone-'); self.addCleanup(shutil.rmtree, out, True); src = corpus(); self.addCleanup(shutil.rmtree, src, True)
+        try: W.write(src, W.record([], 1, 'a', '2020-01-01', '', 1.0, 3, 'ann', 1)); broken = RS.build(src, out)[1]
+        finally: RS.render_war = real
+        self.assertEqual(broken, [('../w/1.html', '../p/never-written.html')])
 
 
 class TestWhatWasAddedWhileAWarRan(unittest.TestCase):

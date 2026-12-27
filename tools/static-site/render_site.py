@@ -6152,9 +6152,10 @@ def war_url(key, text=None):
                                  ('page', key)])
 
 def wars_of(c):
-    """Every war of ideas over a belief or claim page of this build, with its numbers (wars.py), in the order the list
-    shows them. Made once. A war over a page this build does not write (a draft, in the build that leaves drafts out)
-    is left out with it."""
+    """Every war of ideas, with its numbers (wars.py), in the order the list shows them. Made once. `over` is the belief or claim page it is
+    over; once that is gone, the page that says the same today (content/moved.csv), or None. A game has a war's address, so a war whose page
+    is gone keeps its own page and file, with no Score to compare unless it ended before. A war over a page this build holds back (a draft,
+    in the build that leaves drafts out) is left out with it."""
     if getattr(c, '_wars', None) is None:
         marks, recounts, today = getattr(c, 'marks', {}), getattr(c, 'recounts', {}), PRED.today_of(c)
         def pid_of(key):
@@ -6163,9 +6164,12 @@ def wars_of(c):
         def score_of(key):
             pid = pid_of(key)
             return score_value(c, pid) if pid is not None else None
-        live = [r for r in getattr(c, 'wars', []) if pid_of(r['page']) is not None]
-        c._wars = WARS.ranked([WARS.reading(r, today, score_of, lambda k, d: marks.get((k, d)), lambda war: recounts.get(RECOUNT.war(war), ()))
-                               for r in live])
+        def over(key):
+            pid = pid_of(key)
+            return pid if pid is not None else pid_of(getattr(c, 'moved', {}).get(key))
+        c._wars = WARS.ranked([dict(WARS.reading(r, today, score_of, lambda k, d: marks.get((k, d)), lambda war: recounts.get(RECOUNT.war(war), ())),
+                                    over=over(r['page']), gone=pid_of(r['page']) is None)
+                               for r in getattr(c, 'wars', []) if r['page'] not in getattr(c, 'held_back', ())])
     return c._wars
 
 def war_num(v):
@@ -6179,8 +6183,15 @@ def strength_words(w):
 
 def rule_change(w):
     """How far changes in how Scores are counted have moved the Score of a war's page while it ran, which its Change leaves out;
-    blank for a war none has moved."""
-    return f'{sf(w["left_out"])}, left out of Change' if w['left_out'] else ''
+    blank for a war none has moved, and for one with no Change."""
+    return f'{sf(w["left_out"])}, left out of Change' if w['left_out'] and w['change'] is not None else ''
+
+def no_score(w):
+    """Why a war has no Score to compare with the one it started at; blank for one that has."""
+    if w['score'] is not None: return ''
+    return ('The page this war is over had no Score on the last day of the war' if w['state'] == WARS.ENDED else
+            'The page this war began on is now the one above, which has a Score of its own' if w['over'] is not None else
+            'The page this war began on is gone') + ', so there is nothing to compare.'
 
 def war_dates(w):
     """The day a war started and, when it has a last day, the day it ends or ended."""
@@ -6260,8 +6271,8 @@ def added_since(c, w):
 
     An entry is the war's when it is past the count the tables held as the war began, because entries are only ever appended. A
     war that is over stops at the count they held when its last day ended (history.entries_at); until the record has reached
-    that day, at the entries dated after it."""
-    if w.get('entries') is None: return []
+    that day, at the entries dated after it. Nothing is filed on a page that is gone, or beneath it."""
+    if w.get('entries') is None or w['page'] not in c.tabs: return []
     over = w['state'] == WARS.ENDED
     end = HISTORY.entries_at(c.history_days, w['ends']) if over else None
     out = []
@@ -6284,10 +6295,11 @@ def added_since(c, w):
 def render_war(c, w, title):
     """One war of ideas: what it is over, the Score it started at, the Score it is compared with, each side's Player
     strength, and what has been added since it began. Every war's page is this template and differs only in its numbers."""
-    pid = c.tabs[w['page']]; name = c.standalone(pid); ended = w['state'] == WARS.ENDED
+    pid = w['over']; name = c.standalone(pid) if pid is not None else w['page']; ended = w['state'] == WARS.ENDED
+    head = f'<a href="../p/{c.href(pid)}">{esc(name)}</a>' if pid is not None else esc(name)
     o = [root_head(f'War of ideas {w["war"]}: {name}', [('Home', '../index.html'), (WARS_TITLE, '../wars.html'), (f'War {w["war"]}', '')],
                    up='../', main_class='index')]
-    o.append(f'{kind_label(c, "war", "War of ideas")}<h1><a href="../p/{c.href(pid)}">{esc(name)}</a></h1>')
+    o.append(f'{kind_label(c, "war", "War of ideas")}<h1>{head}</h1>')
     o.append(f'<p class="meta">War {esc(w["war"])} · {war_dates(w)}</p>')
     read = [('Score at the start', war_num(w['start'])),
             ('Score at the end' if ended else 'Score', war_num(w['score'])),
@@ -6295,10 +6307,12 @@ def render_war(c, w, title):
             ('Change', war_num(w['change'])),
             ('Player strength', strength_words(w))]
     o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
-             f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
-    noun = 'belief' if c.kind(pid) == 'belief' else 'claim'
-    go = [(f'../p/{c.href(pid)}#take-part', f'Add to this {noun}')]
-    if score_history(c, pid): go.append((f'../p/{c.href(pid)}#history', 'Score History'))
+             + (f'<p class="facts">{no_score(w)}</p>' if no_score(w) else '')
+             + f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
+    go, noun = [], 'belief' if pid is not None and c.kind(pid) == 'belief' else 'claim'
+    if not w['gone']:
+        go.append((f'../p/{c.href(pid)}#take-part', f'Add to this {noun}'))
+        if score_history(c, pid): go.append((f'../p/{c.href(pid)}#history', 'Score History'))
     data = f'../{API.DIR}wars/{w["war"]}.json'
     go += [(data, 'This war as data'), ('../api.html', API_TITLE)]
     o.append('<p class="views">' + ' · '.join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in go) + '</p>')
@@ -6335,10 +6349,10 @@ def render_wars(c, title):
         h = ['<table class="scored"><thead><tr><th class="rk">#</th><th>Belief or claim</th><th>Score at the start</th>'
              f'<th>{"Score at the end" if ended else "Score"}</th><th>Change</th><th>Player strength</th></tr></thead><tbody>']
         for i, w in enumerate(rows, first):
-            pid = c.tabs[w['page']]
+            pid = w['over']; name = f'<a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>' if pid is not None else esc(w['page'])
             under = (f'<div class="src"><a href="w/{esc(w["war"])}.html">War {esc(w["war"])}</a> · {war_dates(w)}'
-                     + (f' · Rule change {rule_change(w)}' if w['left_out'] else '') + '</div>')
-            h.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>{under}</td>'
+                     + (f' · Rule change {rule_change(w)}' if rule_change(w) else '') + '</div>')
+            h.append(f'<tr><td class="rk">{i}</td><td class="t">{name}{under}</td>'
                      f'<td>{war_num(w["start"])}</td><td>{war_num(w["score"])}</td><td>{war_num(w["change"])}</td>'
                      f'<td class="sc">{strength_words(w)}</td></tr>')
         return ''.join(h) + '</tbody></table>'
@@ -6371,7 +6385,7 @@ def render_wars(c, title):
 
 def steady_score(c, b):
     """The Score a belief's record ends at, less what every change in how Scores are counted has done to it since the record
-    began (recount.py), so it moves only with what is filed. None until the belief is recorded, and once it is gone."""
+    began (recount.py), so it moves only with what is filed. None until the belief is recorded."""
     lines = c.history.get(c.key[b]) or []
     if not lines or lines[-1].score is None: return None
     return MARKET.shown(lines[-1].score - RECOUNT.left_out(c.recounts.get(RECOUNT.belief(c.key[b]), ())))
@@ -6383,7 +6397,8 @@ def api_files(c):
                     topic=(c.topics.get(c.topic_of(b)) or {}).get('name') or None, complete=bool(c.complete(b)),
                     history=[(l.day, l.score) for l in c.history.get(c.key[b], [])], steady=steady_score(c, b))
                for b in best_beliefs(c)]
-    wars = [WARS.as_json(w, c.standalone(c.tabs[w['page']]), c.kind(c.tabs[w['page']]), PUBLIC, RECOUNT.as_json) for w in wars_of(c)]
+    wars = [WARS.as_json(w, *((c.standalone(w['over']), c.kind(w['over']), c.key[w['over']]) if w['over'] is not None else (None, None, None)),
+                         PUBLIC, RECOUNT.as_json) for w in wars_of(c)]
     added = {w['war']: [dict(key=c.key.get(x['d'].get('id')), statement=c.rowtext(x['d']), kind=x['kind'], side=x['side'], listed_on=c.key[x['on']],
                              total_score=None if x['total'] is None else MARKET.shown(x['total']),
                              added_by=x['d'].get('added_by') or None, added=x['d'].get('added') or None) for x in added_since(c, w)]
@@ -6669,8 +6684,8 @@ def render_bets(c, title):
                      'that was right, split in proportion to what each person put in.'),
         ('When nobody was right', 'If nobody backed the right side, every stake is returned.'),
         ('A bet on a Score', 'Every belief and claim page has two links to bet that its Score will be higher, or lower, on the last day of the month '
-                             'after the bet than on the day that month&rsquo;s first bet was recorded. The whole pool goes to the side that was right. '
-                             'A <a href="method.html#recounts">change in how Scores are counted</a> moves the number to beat as far as it moved the Score.'),
+                             'after the bet than on the day that month&rsquo;s first bet was recorded. The whole pool goes to the side that was right.'),
+        ('Rule change', 'A change in how Scores are counted moves the number to beat as far as it moved the Score (<a href="method.html#recounts">how that is found</a>).'),
         ('Nobody wins by posting', 'An account that adds anything to the page, or to a page beneath it, after the pool opens gets its stake back '
                                    'when it was right, and no winnings.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),
@@ -9854,8 +9869,10 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # the same claim on another argument site, or where a page's words were brought in from: a link beside the page's
     # numbers, and read by no score (elsewhere.py)
     c.elsewhere = ELSE.read(content)
-    # wars of ideas: a belief, a start day and the Score it had then; shown on their own pages and read by no score (wars.py)
-    c.wars = WARS.read(content)
+    # wars of ideas: a belief, a start day and the Score it had then; shown on their own pages and read by no score (wars.py). One
+    # over a page that has been folded into another names that one, and one over a page this build holds back is left out with it
+    c.wars, c.moved = WARS.read(content), IT.read_moved(content)
+    c.held_back = {d['key'] for d in read_source(entry)[0]} - set(c.tabs) if gate else set()
     load_people(c, content)
     if os.path.isdir(outdir): shutil.rmtree(outdir)
     os.makedirs(os.path.join(outdir, 'p')); os.makedirs(os.path.join(outdir, 'data'))
@@ -10030,6 +10047,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     tops = ['../t/' + f for f in os.listdir(os.path.join(outdir, 't'))]
     users = ['../u/' + f for f in os.listdir(os.path.join(outdir, 'u'))]
     groups = ['../g/' + f for f in os.listdir(os.path.join(outdir, 'g'))]
+    wars = [f'../w/{w["war"]}.html' for w in wars_of(c)]
     broken, ids = [], {}
     def ids_on(path, page=None):
         if path not in ids:
@@ -10037,9 +10055,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
                 with open(path) as fh: page = fh.read()
             ids[path] = {html.unescape(i) for i in re.findall(r'(?<![\w-])id="([^"]+)"', page)}
         return ids[path]
-    for fn in list(files) + roots + tops + users + groups:
+    for fn in list(files) + roots + tops + users + groups + wars:
         path = os.path.normpath(os.path.join(outdir, 'p', fn) if not fn.startswith('../') else os.path.join(outdir, fn[3:]))
-        base = 'p' if not fn.startswith('../') else next((d for d in ('t', 'u', 'g') if fn.startswith(f'../{d}/')), '')
+        base = 'p' if not fn.startswith('../') else next((d for d in ('t', 'u', 'g', 'w') if fn.startswith(f'../{d}/')), '')
         with open(path) as fh: page = fh.read()
         if path.endswith('.html'): ids_on(path, page)
         for href in set(re.findall(r'href="([^"]+)"', page)):
@@ -10049,7 +10067,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
             if not os.path.exists(target): broken.append((fn, href))
             elif part and target.endswith('.html') and html.unescape(part) not in ids_on(target): broken.append((fn, href))
     # after the check, so a link the site itself still draws to an old address is a fault and not carried
-    for key, to in IT.read_moved(content).items():
+    for key, to in c.moved.items():
         path = os.path.join(outdir, 'p', key + '.html')
         if to in c.tabs and not os.path.exists(path): _write(path, moved_page(c, c.tabs[to]))
     return c, broken

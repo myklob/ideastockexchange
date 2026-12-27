@@ -14,7 +14,8 @@ version of the tables each day was worked out from, with how many entries they h
     the rule        is the one in force now, for every day. The rule changes, and a line that moved because the
                     counting changed would read as somebody arguing the page down. So each run first works out the
                     last recorded day again, and where any Score differs every day is worked out again. A change that
-                    shows only on an older day waits for Sunday, when every day is worked out again whatever the last says
+                    shows only on an older day waits for Sunday or Monday, when every day is worked out again whatever the
+                    last says
     a line          is the Score at the two decimals a page shows, and it holds until the page's next line. A belief
                     gets its first line on the first day it is in the tables, a claim on the first day its Score is
                     not +0.00, and a page that is gone gets a line with no Score

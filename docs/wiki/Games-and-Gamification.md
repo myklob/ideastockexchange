@@ -39,6 +39,7 @@ Pick a belief. Write down its Score today. Two sides start level, and from then 
 - **Rounding.** Scores are compared at the two decimals a page shows, so a strength is always a whole number. A move nobody can see on the page is no move.
 - **A change in the rule.** When the way a Score is counted changes, every Score can move with nobody having filed anything. How far the change moved the page's Score is left out of the war's Change and shown on its page as Rule change (`recount.py`).
 - **The end.** A war may have a last day. Once that day is over, a daily job writes down the Score the page had, and the war reads that number from then on. A war with no last day keeps running.
+- **A page that goes.** When the page is folded into another that says the same, or taken off, the war keeps its page and its file. A war still running then has no Score to compare, and one that was over keeps its numbers.
 - **What was added.** The war's page lists what was filed on the belief, or on a page beneath it, while the war ran: who filed it, what it counts for where it was filed, and the side of the war it was filed for. A reason against a reason to agree is on the side against the belief (`added_since` in `render_site.py`).
 - **Limits.** One account can start three wars a day (`A_DAY`). A second war over the same page, started the same day with the same last day, is the first one. Editing the form does not move the starting line.
 

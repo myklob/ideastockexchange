@@ -900,7 +900,7 @@ the tables as they stood when the day ended (`history.py`), because the nightly 
 never rewrites it (`.github/workflows/marks.yml`; it installs nothing on a night with nothing waiting); a page that was gone
 that day is recorded as gone. It is kept apart from the Score History, which is counted again when the rule changes, because a
 bet is paid once; what a change in the rule did to a pool while it was open is left out of it (`recount.py`, below). The Score opened at is what the page showed, at two decimals; the Score written down is counted from that day's
-tables by the rule in force when the job runs, so where the rule has changed since it is not what the page showed, and the number to beat has moved by the same change. The money on the side that was wrong is shared
+tables by the code that stood there that day, so it is what the page showed when the day ended. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
@@ -923,12 +923,12 @@ measured on the day: the repository holds every version of the tables, so a day 
 default branch held before it ended that can be read, and a night the job misses is filled in by the next. A version that cannot be
 fetched stops the run; it is never taken for one that cannot be read, or a failed download would drop a day for good. **Every day is counted by the rule in
 force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
-worked out again (under a minute for the first 20), as it is every Sunday, for a change in the rule that the last day does not show. So a line is always something filed and never a change in how Scores are counted, a
+worked out again (under a minute for the first 20), as it is on the nights that begin a Sunday and a Monday, for a change in the rule that the last day does not show. So a line is always something filed and never a change in how Scores are counted, a
 session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
 the guide says. A Score is a sum, so a change splits exactly into the entries that were filed, taken off, or came to weigh more or
 less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
 kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
-refuses (`test_history.py`). The ones that moved the Score the way it went are named first; where more than four entries moved it,
+refuses (`test_history.py`). `history.scores(content)` is what the job asks **every earlier version** of the site for its Scores with, so its name, its argument and what it gives back never change. The ones that moved the Score the way it went are named first; where more than four entries moved it,
 three are named and the rest are one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
 its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, all counted by one rule, with its `steady_score` beside them, the one
 to keep for a game with a number of its own (below); `p/<key>.json`
@@ -994,7 +994,8 @@ both directions. What was added (`added_since`) is every entry a Score reads tha
 war ran, on the side of the war it was filed for, and on both where reasons on each side rest on the page it was filed on. The
 pages looked under are the scorer's own (`rests_on`, which a test holds to `Model._reads` on every belief), and the sides are held to
 the way taking an entry off moves the Score, which is the same thing until a result is recorded or a reason counts below 0: both cases
-are said in the guide. It rests on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+are said in the guide. It rests on entries only ever being appended, so never put a new entry anywhere but at the end of the table. A war keeps its page and
+its file when the page it is over is folded into another or gone, because a game has the address; one still running then has no Score to compare. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
 field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
@@ -1005,21 +1006,22 @@ pool hold a Score against the one written down when they began, and one change i
 filed anything. Counting both ends again by the new rule is not enough, because how far apart they are changes too: one belief's
 fall over 33 days read 12.89 before December's linkage change and 5.97 after it. So this does what a stock market index does when
 one company in it is replaced by another: the same tables are counted both ways, and the difference is left out. It comes off a war's Change, and so off both
-sides' Player strength, and is added to the number a pool has to beat. The run that finds the last recorded day reading differently
-(`history.recounted`) is the one place with the same tables counted by both rules, so it writes the table: a line for every belief
-the change moved, and for the page of each war still running and each pool still open. A war or a pool that run is the first to see,
-or that has begun since the last recorded day, is counted on the tables it began from, which is why `wars.csv` and `stakes.csv` keep
-their version (`commit`). Where the new code cannot read that day, or a page was gone on it, the newest recorded day both rules can
-count stands in, and where there is none, for every page or for one war or bet, the job writes nothing, ends with an error that names it, and
-settles nothing until the code can count those tables (`history.Stopped`). A pool is named by the version it opened from (`began`),
-because a bet corrected on its own day opens its pool again. Each is dated by the day its form was sent, or the day the tables it was read
-from were put there where that is later (`intake.Git.day`). A run names the version it began with in its commit (`Counted-from:`),
-so whatever lands while it works is met by the next one: never drop that line from the message. A belief's lines are for a game with a number of its own: `steady_score` in `api/v1/history.json` is its
-Score with every one of them left out, and the sample character on `api.html` keeps that. **A session that changes the rule has
-nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It brings the history up to date
-first, and `marks.py` writes nothing down while the last recorded day does not read as the record has it (`history.up_to_date`),
-because a number written once has to be written after the change has been left out. Until that run has published, some 15 to 20
-minutes, a running war shows the jump. The job alone writes the table, and no scorer reads it (`test_recount.py`). Not covered: a share, priced at the
+sides' Player strength, and is added to the number a pool has to beat. **Each change is measured where it was put** (`history.Chain`): the
+tables that stood just before it, counted by the code before it and by its own, each version's code taken out of the repository and run in a
+process of its own (`Repo.count`). So what was filed before a change stays as it was counted then, and what is filed after it counts by
+the new rule. A war or a pool goes on from the version it began from (`commit` in `wars.csv` and `stakes.csv`), or from the one the last
+run had in hand, which a run names in its commit (`Counted-from:`): never drop that line from the message. It meets no change made after its last
+day. A pool is named by the version it opened from (`began`), because a bet corrected on its own day opens its pool again. Each is dated by the
+day its form was sent, or the day the tables it was read from were put there where that is later (`intake.Git.day`). Where what a change
+did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`). A
+belief's lines are for a game with a number of its own, and come from the last day recorded, by the record and by the new rule:
+`steady_score` in `api/v1/history.json` is its Score with every one of them left out, and the sample character on `api.html` keeps that.
+**A session that changes the rule has nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It
+brings the history up to date first, and `marks.py` holds back a war or a bet that has met a change not yet written down
+(`history.waiting_for_a_change`), because a number written once has to be written after the change has been left out. Until that run has
+published, some 15 to 20 minutes, a running war shows the jump. The job alone writes the table, and no scorer reads it
+(`test_recount.py`). A line of the four tables of wars and bets that the site could not have written counts for nothing and is kept as it stands (`ledger.py`),
+and `check.yml` refuses a pull request that has one (`history.py --lines`). Not covered: a share, priced at the
 truth score, and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`); the task list has what to build.
 
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for

@@ -786,6 +786,9 @@ WAR_PAGE = [
     'less the first, both at the two decimals a page shows, and less any <strong>Rule change</strong>: how far a change in the way Scores '
     'are counted moved the page&rsquo;s Score while the war ran, with nobody having filed anything '
     '(<a href="method.html#recounts">how that is found</a>). The line is there only on a war that has met one.',
+    'A war outlives the page it began on. When that page is folded into another that says the same, the war&rsquo;s title is the other '
+    'one, and when it is gone the title is the last part of its address. A war still running then has no Score to compare, and one that '
+    'was over keeps its numbers.',
     f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
     'for the belief gains one point for every hundredth of a point that Change is above 0 and loses one for every '
     f'hundredth it is below; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
@@ -799,7 +802,7 @@ WAR_PAGE = [
     'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
     'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
     'moved its Score, day by day. It counts every day by the rule in use now. A war does not: where that rule changed while it ran, what had '
-    'been filed by the last day recorded before the change stays as it was counted then, so the two can differ.',
+    'been filed before the change stays as it was counted then, so the two can differ.',
     'A war is fought on the belief&rsquo;s own page. A strength moves only with what is filed there or on a page beneath it, such as a '
     'reason, a finding or a prediction added, a source named for one already there, or one taken off, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',
