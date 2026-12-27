@@ -529,11 +529,15 @@ class Chain:
         return k, was[page], now[page]
 
     def last_with(self, page, since, i):
-        """The place of the last tables up to `i` that have a page the ones at `since` have. It is taken to have gone once."""
-        at = [since] + [k for k in self.tables if since < k <= i]; low, high = 0, len(at)
+        """The place of the last tables up to `i` that have a page the ones at `since` have. They are looked at from `i` back, one by one
+        at first (TRIES) and then each step twice as long as the one before, because a page may have been gone for hundreds of versions.
+        One that had come back for a few of them, long before `i`, can be stepped over."""
+        at = [since] + [k for k in self.tables if since < k <= i]; low, high, looked = len(at) - 1, len(at), 0
+        has = lambda n: page in self.repo.pages(self.line[at[n]].commit)
+        while low and not has(low): low, high, looked = max(0, low - max(1, 2 ** (looked - TRIES))), low, looked + 1
         while high - low > 1:
             mid = (low + high) // 2
-            if page in self.repo.pages(self.line[at[mid]].commit): low = mid
+            if has(mid): low = mid
             else: high = mid
         return at[low]
 

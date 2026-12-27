@@ -604,6 +604,14 @@ class TestOneVersionAfterAnother(unittest.TestCase):
         for gone, on in (((3,), 2), ((2, 3), 1), ((1, 2, 3), 0)): self.assertEqual(did_to('ct t t t c', 4, 0, without=gone), (on, ('v0', f'v{on}'), ('v4', f'v{on}')), gone)
         with self.assertRaisesRegex(H.Untold, 'no tables that have the page p can be counted both by the code at v4'): did_to('ct t t t c', 4, 0, without=[2, 3], cannot=[(4, 1)])
 
+    def test_a_page_that_goes_more_than_once_is_read_on_the_tables_before_it_went_last(self):
+        """Pages go when they are folded into another, and one can be filed again. The first time a page went was once taken for the only one."""
+        last = lambda versions, i, without: H.Chain(Branch(versions, without=without)).last_with('p', 0, i)
+        for without, on in (((1, 2, 3, 5, 6), 4), ((2, 4, 6), 5), ((1, 2, 5, 6), 4), ((1, 3, 4, 5, 6), 2)): self.assertEqual(last('ct t t t t t t c', 6, without), on, without)
+        # one gone for hundreds of versions is found in a few looks, each of which may have to fetch a table of pages
+        b = Branch('ct' + ' t' * 400, without=range(8, 401)); looked, pages = [], b.pages; b.pages = lambda commit: looked.append(commit) or pages(commit)
+        self.assertEqual(H.Chain(b).last_with('p', 0, 400), 7); self.assertLessEqual(len(looked), 30)
+
     def test_what_one_change_needs_is_counted_ahead_and_nothing_else(self):
         """The counts are made side by side, so one that is missing here is made on its own and one too many costs as long as any."""
         b = Branch('ct t c t c'); chain = H.Chain(b); chain.known.add(4); chain.ahead([2, 4]); ahead = list(b.asked); self.assertEqual(len(ahead), len(set(ahead)))
