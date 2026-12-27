@@ -7248,7 +7248,7 @@ superhero-movies-have-exhausted,dispute,,,Causal,,,,,,,,,,,,,,,"what: The two si
 superhero-movies-have-exhausted,dispute,,,Definitional,,,,,,,,,,,,,,,"what: The two sides disagree about whether one or two record-breaking films, like Spider-Man: Brand New Day, count as the genre returning to its 2010s box office. | move: Agreeing in advance to judge by the genre's total yearly gross or its median film's gross over several years would settle what counts as a return."
 superhero-movies-have-exhausted,dispute,,,Empirical,,,,,,,,,,,,,,,"what: The two sides disagree about whether the 2026 surge is a lasting recovery or a short spike driven by two beloved characters. | move: The combined grosses of Avengers: Doomsday in December 2026 and the 2027 superhero slate, including Avengers: Secret Wars, will show whether the totals stay at 2010s levels."
 superhero-movies-have-exhausted,value,,,,,,,,,,,,,,,,,,"value: Variety | srank: 1 | orank: 3 | why: People who hold the belief tend to want theater schedules that are not dominated by one genre, while people who reject it treat variety as less important than giving fans the films they buy tickets for."
-hollywood-s-reliance-sequels,argument,agree,sequels-now-take-far,,,,,,,,,,,,,,,,url: https://stephenfollows.com/are-there-more-movie-sequels-than-there-used-to-be/ | checked: 2026-11-08
+hollywood-s-reliance-sequels,argument,agree,sequels-now-take-far,,,argu-sequels-now-take-hollywood-s,,,,,,,,,,,,,url: https://stephenfollows.com/are-there-more-movie-sequels-than-there-used-to-be/ | checked: 2026-11-08
 hollywood-s-reliance-sequels,argument,agree,movie-sequels-rated-lower,,alexbass.me,argu-movie-sequels-rated-hollywood-s,,,,,,,,,,,,,url: https://alexbass.me/posts/movie_sequels/ | checked: 2026-11-08
 hollywood-s-reliance-sequels,argument,agree,hollywood-studios-spending-franchise,,,argu-hollywood-studios-spending-hollywood-s,,,,,,,,,,,,,url: https://www.publishersweekly.com/9780544789760 | checked: 2026-11-08
 hollywood-s-reliance-sequels,argument,agree,studios-build-business-around,,,argu-studios-build-business-hollywood-s,,,,,,,,,,,,,
@@ -7520,11 +7520,11 @@ taylor-swift-most-important,dispute,,,Definitional,,,,,,,,,,,,,,,"what: Supporte
 taylor-swift-most-important,dispute,,,Empirical,,,,,,,,,,,,,,,"what: The two sides disagree about whether Taylor Swift's lead holds worldwide or only in English-speaking markets. | move: Comparing IFPI's global charts with country-by-country streaming data for every year from 2001 to 2025 to see who led outside the United States, Britain and Australia."
 taylor-swift-most-important,dispute,,,Causal,,,,,,,,,,,,,,,"what: The two sides disagree about whether Taylor Swift's re-recordings and master buyback changed standard record contracts or were a one-off only a superstar could afford. | move: A study of new major-label contract terms before and after 2019, checking for changes in master ownership and re-recording limits."
 taylor-swift-most-important,value,,,,,,,,,,,,,,,,,,"value: Reach | srank: 1 | orank: 3 | why: Supporters treat how many people a musician moves as the core of importance, while opponents see it as easier to inflate and less telling."
-beatles-overrated,argument,agree,beatles-generally-credited-ideas,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/The_Beatles | checked: 2026-12-27
+beatles-overrated,argument,agree,beatles-generally-credited-ideas,,,argu-beatles-generally-credited-beatles-overrated,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/The_Beatles | checked: 2026-12-27
 beatles-overrated,argument,agree,beatles-standing-greatest-band,,,argu-beatles-standing-greatest-beatles-overrated,,,,,,,,,,,,,
 beatles-overrated,argument,agree,beatles-were-capable-rather,,,argu-beatles-were-capable-beatles-overrated,,,,,,,,,,,,,
 beatles-overrated,argument,agree,much-sound-credited-beatles,,,argu-much-sound-credited-beatles-overrated,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Geoff_Emerick | checked: 2026-11-14
-beatles-overrated,argument,agree,several-innovations-popularly-credited,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Concept_album | checked: 2026-12-27
+beatles-overrated,argument,agree,several-innovations-popularly-credited,,,argu-several-innovations-popularly-beatles-overrated,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Concept_album | checked: 2026-12-27
 beatles-overrated,argument,agree,rise-hip-hop-changed,,,argu-rise-hip-hop-beatles-overrated,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
 beatles-overrated,evidence,agree,audio-analysis-about-17,,"Mauch, MacCallum, Levy and Leroi, ""The evolution of popular music: USA 1960-2010,"" Royal Society Open Science 2:150081, 2015",,,,,,,,,,,,,,url: https://arxiv.org/abs/1502.05417 | checked: 2026-11-14
 rise-hip-hop-changed,evidence,agree,same-2015-study-found,,"Mauch, MacCallum, Levy and Leroi, ""The evolution of popular music: USA 1960-2010,"" Royal Society Open Science 2:150081, 2015",,,,,,,,,,,,,,url: https://arxiv.org/abs/1502.05417 | checked: 2026-11-14
@@ -7597,7 +7597,7 @@ beatles-overrated,value,,,,,,,,,,,,,,,,,,"value: Originality | srank: 1 | orank:
 streaming-has-made-harder,argument,agree,streaming-services-pay-recording,,,argu-streaming-services-pay-streaming-has,,,,,,,,,,,,,url: https://tlaib.house.gov/posts/tlaib-introduces-living-wage-for-musicians-act | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,streaming-concentrates-listening-very,,,argu-streaming-concentrates-listening-streaming-has,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-and-streaming-market-study-final-report/executive-summary | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,streaming-replaced-album-download,,,argu-streaming-replaced-album-streaming-has,,,,,,,,,,,,,url: https://riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf | checked: 2026-11-08
-streaming-has-made-harder,argument,agree,pro-rata-payout-system,,,,,,,,,,,,,,,,url: https://fuqua.duke.edu/duke-fuqua-insights/sasa-pekec-how-should-music-streaming-services-pay-artists | checked: 2026-12-27
+streaming-has-made-harder,argument,agree,pro-rata-payout-system,,,argu-pro-rata-payout-streaming-has,,,,,,,,,,,,,url: https://fuqua.duke.edu/duke-fuqua-insights/sasa-pekec-how-should-music-streaming-services-pay-artists | checked: 2026-12-27
 streaming-has-made-harder,argument,agree,spotify-s-2024-rule,,,argu-spotify-s-2024-streaming-has,,,,,,,,,,,,,url: https://artists.spotify.com/en/blog/modernizing-our-royalty-system | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,streaming-makes-releasing-music,,,argu-streaming-makes-releasing-streaming-has,,,,,,,,,,,,,
 streaming-has-made-harder,evidence,agree,survey-uk-musicians-47,,"David Hesmondhalgh, Richard Osborne, Hyojung Sun and Kenny Barr, Music Creators' Earnings in the Digital Era, UK Intellectual Property Office, 2021",,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-creators-earnings-in-the-digital-era/executive-summary | checked: 2026-11-08
@@ -7613,7 +7613,7 @@ streaming-has-made-harder,assumption,agree,meaningful-number-mid-level,,,,,,,,,,
 streaming-has-made-harder,person,agree,thom-yorke-radiohead-pulled,,,,,,,,,,,,,,,,url: https://www.csmonitor.com/The-Culture/Music/2013/0716/Thom-Yorke-vs.-Spotify-Yorke-and-Nigel-Godrich-pull-album-from-the-streaming-service | checked: 2026-11-08
 streaming-has-made-harder,person,agree,taylor-swift-removed-her,,,,,,,,,,,,,,,,url: https://www.hypebot.com/taylor-swift-breaks-spotify-silence-im-not-willing-to-contribute-my-lifes-work-to-an-experiment | checked: 2026-11-08
 streaming-has-made-harder,person,agree,u-s-representative-rashida,,,,,,,,,,,,,,,,url: https://tlaib.house.gov/posts/tlaib-introduces-living-wage-for-musicians-act | checked: 2026-11-08
-streaming-has-made-harder,argument,disagree,streaming-ended-piracy-driven,,,,,,,,,,,,,,,,url: https://www.ifpi.org/ifpi-global-music-report-2018/ | checked: 2026-12-27
+streaming-has-made-harder,argument,disagree,streaming-ended-piracy-driven,,,argu-streaming-ended-piracy-streaming-has,,,,,,,,,,,,,url: https://www.ifpi.org/ifpi-global-music-report-2018/ | checked: 2026-12-27
 streaming-has-made-harder,argument,disagree,before-streaming-recorded-music,,,argu-before-streaming-recorded-streaming-has,,,,,,,,,,,,,
 streaming-has-made-harder,argument,disagree,streaming-lets-independent-musicians,,,argu-streaming-lets-independent-streaming-has,,,,,,,,,,,,,
 streaming-has-made-harder,argument,disagree,streaming-pays-musician-every,,,argu-streaming-pays-musician-streaming-has,,,,,,,,,,,,,
@@ -13870,7 +13870,7 @@ borrowing-american-rhythm-blues,argument,agree,every-major-popular-musician-buil
 borrowing-american-rhythm-blues,argument,agree,beatles-openly-named-artists-who,,,,,,,,,,,,,,,,
 streaming-concentrates-listening-very,argument,agree,streaming-concentrates-listening-very-small,,,,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-and-streaming-market-study-final-report/executive-summary
 streaming-makes-releasing-music,argument,agree,streaming-makes-releasing-music-nearly,,,,,,,,,,,,,,,,
-streaming-has-made-harder,argument,disagree,global-recorded-music-revenue-has,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/
+streaming-has-made-harder,argument,disagree,global-recorded-music-revenue-has,,,argu-global-recorded-music-streaming-has,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/
 streaming-lets-independent-musicians,argument,agree,streaming-lets-independent-musicians-reach,,,,,,,,,,,,,,,,
 streaming-pays-musician-every,argument,agree,streaming-pays-musician-every-time,,,,,,,,,,,,,,,,
 streaming-pays-play-rewards,argument,agree,streaming-s-pay-play-model,,,,,,,,,,,,,,,,url: https://dev.to/tonywangca/are-songs-really-getting-shorter-6618-hot-100-hits-1959-2025-4cdg
@@ -22788,8 +22788,8 @@ barring-members-congress-president,assumption,agree,personal-financial-stake-can
 barring-members-congress-president,assumption,agree,owning-diversified-fund-gives-public,,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/cfr/text/5/2640.201 | checked: 2026-12-25
 barring-members-congress-president,assumption,disagree,when-member-congress-owns-stock,,,,,,,,,,,,,,,,url: https://www.everycrsreport.com/files/2026-07-29_R48641_9b6bf9d1d30d89a7f883f954573828d533cce5b4.html | checked: 2026-12-25
 barring-members-congress-president,obstacle,disagree,member-congress-who-holds-shares,,,,,,,,,,,,,,,,
-barring-members-congress-president,argument,agree,ban-individual-stocks-names-president,,,,,,,,,,,,,,,,url: https://wtop.com/business-finance/2026/05/trump-discloses-thousands-of-stock-trades-some-in-companies-directly-influenced-by-his-policies/ | checked: 2026-12-25
-barring-members-congress-president,argument,disagree,ban-individual-stocks-still-allows,,,,,,,,,,,,,,,,
+barring-members-congress-president,argument,agree,ban-individual-stocks-names-president,,,argu-ban-individual-stocks-barring-members,,,,,,,,,,,,,url: https://wtop.com/business-finance/2026/05/trump-discloses-thousands-of-stock-trades-some-in-companies-directly-influenced-by-his-policies/ | checked: 2026-12-25
+barring-members-congress-president,argument,disagree,ban-individual-stocks-still-allows,,,argu-ban-individual-stocks-barring-members-2,,,,,,,,,,,,,
 evid-2025-study-stock-barring-members,argument,disagree,,"The Wei and Zhou study of congressional leaders' trades is a working paper resting on only twenty lawmakers who traded both before and after becoming leaders, so a few people could drive the 47-point gap.",,,,,,,,,Scope mismatch,,,,,,
 barring-members-congress-president,evidence,agree,2025-study-stock-trades-members,,"Shang-Jin Wei and Yifan Zhou, ""Captain Gains"" on Capitol Hill, NBER Working Paper 34524 (2025)",evid-2025-study-stock-barring-members,,,,,,,,,,,,,url: https://ideas.repec.org/p/nbr/nberwo/34524.html | checked: 2026-12-25
 evid-2021-study-major-barring-members,argument,disagree,,"Peterson and Grose's study of House votes reports associations, so members who already favored deregulation or bailouts may simply have been the ones who bought those stocks.",,,,,,,,,Scope mismatch,,,,,,
@@ -22848,23 +22848,23 @@ hollywood-s-reliance-sequels,interest,disagree,movie-theater-owners-want-steady,
 most-americans-march-2023,evidence,agree,october-2025-yougov-poll-1,,"YouGov, ""Accounting for taste: 12 food fights that split Americans,"" October 17, 2025",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans | checked: 2026-12-27
 pizza-has-always-changed,evidence,agree,tomato-now-standard-pizza-reached,,"en.wikipedia.org, ""Tomato""",,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Tomato | checked: 2026-12-27
 argu-colorado-s-2024-colorado-override,argument,disagree,colorado-city-misses-deadline-state,,"Colorado Department of Local Affairs, Compliance Framework and Guidelines; Executive Order D 2025 011, August 13, 2025",,,,,,,,,,,,,,url: https://dlg.colorado.gov/compliance-framework-and-guidelines | checked: 2026-12-27 | tag: link.does-not-follow
-republican-party-disassociate-itself-donald,argument,agree,donald-trump-republicans-who-say,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,agree,donald-trump-republicans-who-say,,,argu-donald-trump-republicans-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 donald-trump-republicans-who-say,evidence,agree,november-27-2020-united-states,,"United States Court of Appeals for the Third Circuit, Donald J. Trump for President, Inc. v. Secretary Commonwealth of Pennsylvania, No. 20-3371",,,,,,,,,,,,,,url: https://www2.ca3.uscourts.gov/opinarch/203371np.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 donald-trump-republicans-who-say,evidence,agree,house-january-6-committee-reported,,"House Select Committee to Investigate the January 6th Attack, Final Report, chapter 1",,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/GPO-J6-REPORT/html-submitted/ch1.html | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 republican-party-disassociate-itself-donald,argument,agree,donald-trump-s-attempt-stay,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 donald-trump-s-attempt-stay,evidence,agree,special-counsel-jack-smith-s,,"CBS News, report on the release of the special counsel's final report",,,,,,,,,,,,,,url: https://www.cbsnews.com/news/special-counsel-report-trump-partially-released | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-republican-party-disassociate-itself-donald,argument,agree,donald-trump-s-unpopularity-general,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,agree,donald-trump-s-unpopularity-general,,,argu-donald-trump-s-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 donald-trump-s-unpopularity-general,evidence,agree,abc-news-voter-polls-november,,"ABC News, Repudiation of Trump, economic pain drove Democrats to victory in the House: Voter Poll analysis",,,,,,,,,,,,,,url: https://abc7news.com/20015855/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-republican-party-disassociate-itself-donald,argument,agree,republican-nominees-who-deny-2020,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,agree,republican-nominees-who-deny-2020,,,argu-republican-nominees-who-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 republican-nominees-who-deny-2020,evidence,agree,2023-stanford-study-janet-malzahn,,"Stanford Institute for Economic Policy Research, Election-Denying Republican Candidates Underperformed in the 2022 Midterms",,,,,,,,,,,,,,url: https://siepr.stanford.edu/publications/working-paper/election-denying-republican-candidates-underperformed-2022-midterms | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 republican-party-disassociate-itself-donald,argument,agree,elections-more-likely-settle-disputes,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-republican-party-disassociate-itself-donald,argument,agree,republican-party-s-standing-after,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-republican-party-disassociate-itself-donald,argument,disagree,party-officials-who-cast-out,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,agree,republican-party-s-standing-after,,,argu-republican-party-s-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,disagree,party-officials-who-cast-out,,,argu-party-officials-who-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 party-officials-who-cast-out,evidence,agree,pbs-news-reported-may-27,,"PBS News, All the Republicans Trump has unseated so far this year",,,,,,,,,,,,,,url: https://www.pbs.org/newshour/politics/all-the-republicans-trump-has-unseated-so-far-this-year | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 party-officials-who-cast-out,evidence,disagree,marquette-law-school-poll-december,,"Marquette Law School Poll, national survey press release, December 15, 2026",,,,,,,,,,,,,,url: https://law.marquette.edu/poll/2026/12/15/mlsp36-press-release/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 republican-party-disassociate-itself-donald,argument,disagree,republican-party-split-if-cast,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 republican-party-split-if-cast,evidence,agree,prri-s-2026-american-values-10,,"PRRI, Darkening Mood and Shifting Political Loyalties Ahead of Midterm Elections: Findings from the 2026 American Values Survey",,,,,,,,,,,,,,url: https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-republican-party-disassociate-itself-donald,argument,disagree,republican-party-respect-verdict-voters,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+republican-party-disassociate-itself-donald,argument,disagree,republican-party-respect-verdict-voters,,,argu-republican-party-respect-republican-party,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 republican-party-respect-verdict-voters,evidence,agree,donald-trump-won-2024-presidential,,"The American Presidency Project, University of California, Santa Barbara, 2024 election",,,,,,,,,,,,,,url: https://www.presidency.ucsb.edu/statistics/elections/2024 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 republican-party-disassociate-itself-donald,argument,disagree,donald-trump-brought-republican-party,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 donald-trump-brought-republican-party,evidence,agree,pew-research-center-s-2025-2,,"Pew Research Center, Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",,,,,,,,,,,,,,url: https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
@@ -22886,24 +22886,24 @@ republican-party-disassociate-itself-donald,assumption,agree,political-party-has
 republican-party-disassociate-itself-donald,assumption,disagree,choice-party-s-primary-voters,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invade-iran,argument,agree,united-states-invasion-iran-probably,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invasion-iran-probably,evidence,agree,costs-war-project-estimated-march,,"Costs of War, Brown University: Blood and Treasure: United States Budgetary Costs and Human Costs of 20 Years of War in Iraq and Syria",,,,,,,,,,,,,,url: https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-invade-iran,argument,agree,iran-too-large-too-populous,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-invade-iran,argument,agree,united-states-president-order-invasion,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,agree,iran-too-large-too-populous,,,argu-iran-too-large-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,agree,united-states-president-order-invasion,,,argu-united-states-president-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-president-order-invasion,evidence,agree,war-powers-resolution-1973-says,,"Legal Information Institute, Cornell Law School: 50 U.S.C. 1541, Purpose and policy",,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/50/1541 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-invade-iran,argument,agree,negotiated-agreement-international-inspections-could,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,agree,negotiated-agreement-international-inspections-could,,,argu-negotiated-agreement-international-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 negotiated-agreement-international-inspections-could,evidence,agree,international-atomic-energy-agency-reported,,"International Atomic Energy Agency: Report by the Director General, GOV/2026/63, 13 November 2026, paragraph 18",,,,,,,,,,,,,,url: https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 negotiated-agreement-international-inspections-could,evidence,disagree,president-trump-told-reporters-july,,"International Atomic Energy Agency: Report by the Director General, GOV/2026/63, 13 November 2026, paragraph 19",,,,,,,,,,,,,,url: https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-invade-iran,argument,agree,invasion-iran-united-states-rally,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invade-iran,argument,agree,invasion-iran-tie-down-united,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-invade-iran,argument,disagree,only-ground-forces-inside-iran,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,only-ground-forces-inside-iran,,,argu-only-ground-forces-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 only-ground-forces-inside-iran,evidence,agree,international-atomic-energy-agency-reported-2,,"International Atomic Energy Agency: Report by the Director General, GOV/2026/63, 13 November 2026, paragraph 46",,,,,,,,,,,,,,url: https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 only-ground-forces-inside-iran,evidence,agree,associated-press-reported-march-19,,Associated Press via PBS NewsHour: Trump faces his most difficult Iran war decision: Will he deploy U.S. troops to seize uranium?,,,,,,,,,,,,,,url: https://www.pbs.org/newshour/politics/trump-faces-his-most-difficult-iran-war-decision-will-he-deploy-u-s-troops-to-seize-uranium | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-invade-iran,argument,disagree,united-states-ground-forces-holding,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,united-states-ground-forces-holding,,,argu-united-states-ground-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-ground-forces-holding,evidence,agree,uk-maritime-trade-operations-reported,,Anadolu Agency via A News: Strait of Hormuz shipping traffic down 80% from pre-war levels: UK maritime agency,,,,,,,,,,,,,,url: https://www.anews.com.tr/middle-east/2026/12/11/strait-of-hormuz-shipping-traffic-down-80-from-pre-war-levels-uk-maritime-agency | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-invade-iran,argument,disagree,invasion-removed-islamic-republic-could,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,invasion-removed-islamic-republic-could,,,argu-invasion-removed-islamic-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 invasion-removed-islamic-republic-could,evidence,agree,iranian-state-television-reported-january,,"Al Jazeera: At least 3,117 people killed during Iran protests, state media report",,,,,,,,,,,,,,url: https://www.aljazeera.com/news/2026/1/21/at-least-3117-people-killed-during-iran-protests-state-media-reports | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-invade-iran,argument,disagree,fighting-iran-only-airstrikes-blockade,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-invade-iran,argument,disagree,ruling-out-invasion-iran-remove,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-invade-iran,argument,disagree,united-states-could-gain-great,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,fighting-iran-only-airstrikes-blockade,,,argu-fighting-iran-only-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,ruling-out-invasion-iran-remove,,,argu-ruling-out-invasion-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-invade-iran,argument,disagree,united-states-could-gain-great,,,argu-united-states-could-united-states-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invade-iran,evidence,agree,chicago-council-survey-july-10,,Chicago Council on Global Affairs: 7 in 10 Americans Say Iran War Not Worth Fighting,,,,,,,,,,,,,,url: https://globalaffairs.org/research/public-opinion-survey/7-10-americans-say-iran-war-not-worth-fighting | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-invade-iran,prediction,agree,international-atomic-energy-agency-will,,,,,,,,,,,,,,,"December 31, 2027, settled against the International Atomic Energy Agency Director General's reports to the Board of Governors on Iran",added_by: myklob | added: 2026-12-27
 united-states-invade-iran,prediction,disagree,commercial-shipping-through-strait-hormuz,,,,,,,,,,,,,,,"December 31, 2027, settled against the last UK Maritime Trade Operations traffic report published on or before that day",added_by: myklob | added: 2026-12-27
@@ -22919,27 +22919,27 @@ united-states-invade-iran,criterion,,expected-number-american-iranian-deaths,,,,
 united-states-invade-iran,criterion,,share-iran-s-highly-enriched,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invade-iran,assumption,agree,diplomacy-inspections-pressure-short-invasion,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-invade-iran,assumption,disagree,united-states-ground-forces-could,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-french-voters-elect-national-rally,argument,agree,marine-le-pen-s-conviction,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,agree,marine-le-pen-s-conviction,,,argu-marine-le-pen-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 marine-le-pen-s-conviction,evidence,agree,july-7-2026-paris-court,,"Cour d'appel de Paris, Communiqué de presse, Décision du 7 juillet 2026",,,,,,,,,,,,,,url: https://www.cours-appel.justice.fr/sites/default/files/2026-07/20260707%20-%20CA%20Paris%20-%20CP.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 marine-le-pen-s-conviction,evidence,disagree,paris-court-appeal-held-july,,"Cour d'appel de Paris, Communiqué de presse, Décision du 7 juillet 2026",,,,,,,,,,,,,,url: https://www.cours-appel.justice.fr/sites/default/files/2026-07/20260707%20-%20CA%20Paris%20-%20CP.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-french-voters-elect-national-rally,argument,agree,national-rally-s-plan-reserve,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,agree,national-rally-s-plan-reserve,,,argu-national-rally-s-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 national-rally-s-plan-reserve,evidence,agree,france-s-constitutional-council-ruled,,"Conseil constitutionnel, Décision n° 2024-6 RIP du 11 avril 2024",,,,,,,,,,,,,,url: https://www.conseil-constitutionnel.fr/decision/2024/20246RIP.htm | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 french-voters-elect-national-rally,argument,agree,national-rally-president-set-france,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 national-rally-president-set-france,evidence,agree,al-jazeera-reported-october-25,,"Al Jazeera, Marine Le Pen vows French 'renaissance' as far right eyes seat of power",,,,,,,,,,,,,,url: https://www.aljazeera.com/news/2026/10/25/marine-le-pen-vows-a-french-renaissance-as-far-right-eyes-seat-of-power | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-french-voters-elect-national-rally,argument,agree,national-rally-s-tax-cuts,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,agree,national-rally-s-tax-cuts,,,argu-national-rally-s-french-voters-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 national-rally-s-tax-cuts,evidence,agree,institut-montaigne-estimated-2024-national,,"Institut Montaigne, Législatives 2024: chiffrage global des programmes",,,,,,,,,,,,,,url: https://institutmontaigne.org/communiques-de-presse/legislatives-2024-chiffrage-global-des-programmes | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 national-rally-s-tax-cuts,evidence,disagree,marine-le-pen-presented-plan,,"Public Sénat, 140 milliards d'euros d'économies d'ici 2032 (October 6, 2026)",,,,,,,,,,,,,,url: https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 french-voters-elect-national-rally,argument,agree,national-rally-president-weaken-europe,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 national-rally-president-weaken-europe,evidence,agree,marine-le-pen-said-may,,"Reuters in The Star, Le Pen says France should quit NATO command structure",,,,,,,,,,,,,,url: https://www.thestar.com.my/news/world/2026/05/23/le-pen-says-france-should-quit-nato-command-structure | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-french-voters-elect-national-rally,argument,agree,national-rally-president-who-changed,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-french-voters-elect-national-rally,argument,disagree,french-voters-deserve-referendum-immigration,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,agree,national-rally-president-who-changed,,,argu-national-rally-president-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,disagree,french-voters-deserve-referendum-immigration,,,argu-french-voters-deserve-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 french-voters-deserve-referendum-immigration,evidence,agree,elabe-poll-1-002-adults,,"Elabe for BFMTV, Le regard des Français sur l'actualité",,,,,,,,,,,,,,url: https://elabe.fr/wp-content/uploads/2025/09/17092025_elabe_bfmtv_le-regard-des-francais-sur-lactualite.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-french-voters-elect-national-rally,argument,disagree,french-citizens-come-before-foreigners,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-french-voters-elect-national-rally,argument,disagree,parties-have-governed-france-lost,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,disagree,french-citizens-come-before-foreigners,,,argu-french-citizens-come-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,disagree,parties-have-governed-france-lost,,,argu-parties-have-governed-french-voters,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 parties-have-governed-france-lost,evidence,agree,insee-france-s-national-statistics,,"Public Sénat, La dette publique de la France explose à 119,6 % du PIB au troisième trimestre (December 18, 2026)",,,,,,,,,,,,,,url: https://www.publicsenat.fr/actualites/economie/la-dette-publique-de-la-france-explose-a-1196-du-pib-au-troisieme-trimestre | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-french-voters-elect-national-rally,argument,disagree,national-rally-s-promised-cut,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,disagree,national-rally-s-promised-cut,,,argu-national-rally-s-french-voters-3,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 french-voters-elect-national-rally,argument,disagree,national-rally-president-make-france,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-french-voters-elect-national-rally,argument,disagree,national-rally-president-return-power,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+french-voters-elect-national-rally,argument,disagree,national-rally-president-return-power,,,argu-national-rally-president-french-voters-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 french-voters-elect-national-rally,prediction,agree,if-national-rally-candidate-wins,,,,,,,,,,,,,,,"June 30, 2029, settled against Insee's published annual public deficit figures; void if no National Rally candidate wins",added_by: myklob | added: 2026-12-27
 french-voters-elect-national-rally,prediction,disagree,if-national-rally-candidate-wins-2,,,,,,,,,,,,,,,"June 30, 2029, settled against the French Interior Ministry's annual figures on first residence permits; void if no National Rally candidate wins",added_by: myklob | added: 2026-12-27
 french-voters-elect-national-rally,cba,agree,if-french-voters-elect-president,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
@@ -22957,12 +22957,12 @@ french-voters-elect-national-rally,assumption,disagree,national-rally-president-
 united-states-lift-its-remaining,argument,agree,keeping-remaining-united-states-sanctions,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 keeping-remaining-united-states-sanctions,evidence,agree,2015-study-christian-von-soest,,"Lund University Publications, abstract of ""Are democratic sanctions really counterproductive?"" (Democratization, 2015)",,,,,,,,,,,,,,url: https://lup.lub.lu.se/search/publication/f62a4f11-a181-46ab-b681-a305a731fabe | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 keeping-remaining-united-states-sanctions,evidence,disagree,united-states-put-sanctions-venezuela,,"Congressional Research Service, Venezuela's Post-Maduro Political Transition and U.S. Policy (R49186, November 30, 2026)",,,,,,,,,,,,,,url: https://www.everycrsreport.com/files/2026-11-30_R49186_70eef5e4827f40ce0edc8b54a89549cdd81bc521.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-united-states-lift-its-remaining,argument,agree,venezuela-s-ruling-party-has,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-lift-its-remaining,argument,agree,venezuela-s-ruling-party-has,,,argu-venezuela-s-ruling-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 venezuela-s-ruling-party-has,evidence,agree,senior-united-states-officials-said,,"The White House (archived), Background Press Call by Senior Administration Officials on Venezuela, April 17, 2024",,,,,,,,,,,,,,url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/04/17/background-press-call-by-senior-administration-officials-on-venezuela-3 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-lift-its-remaining,argument,agree,lifting-all-united-states-sanctions,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 lifting-all-united-states-sanctions,evidence,agree,congressional-research-service-reported-november,,"Congressional Research Service, Venezuela's Post-Maduro Political Transition and U.S. Policy (R49186, November 30, 2026)",,,,,,,,,,,,,,url: https://www.everycrsreport.com/files/2026-11-30_R49186_70eef5e4827f40ce0edc8b54a89549cdd81bc521.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-lift-its-remaining,argument,agree,oil-money-frozen-assets-full,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-lift-its-remaining,argument,agree,united-states-treasury-licenses-can,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-lift-its-remaining,argument,agree,united-states-treasury-licenses-can,,,argu-united-states-treasury-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-treasury-licenses-can,evidence,agree,venezuela-s-oil-production-rose,,"Congressional Research Service, Venezuela's Post-Maduro Political Transition and U.S. Policy (R49186, November 30, 2026), citing OPEC",,,,,,,,,,,,,,url: https://www.everycrsreport.com/files/2026-11-30_R49186_70eef5e4827f40ce0edc8b54a89549cdd81bc521.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-lift-its-remaining,argument,agree,united-states-owes-venezuelans-whose,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-lift-its-remaining,argument,disagree,united-states-sanctions-venezuela-s,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
@@ -22974,7 +22974,7 @@ lifting-united-states-sanctions-one,evidence,agree,venezuelan-rights-group-foro-
 lifting-united-states-sanctions-one,evidence,disagree,al-jazeera-reported-october-14,,"Al Jazeera, US lifts sanctions on Venezuela's top legislator (October 14, 2026)",,,,,,,,,,,,,,url: https://www.aljazeera.com/news/2026/10/14/us-lifts-sanctions-on-venezuelas-top-legislator | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-lift-its-remaining,argument,disagree,venezuelan-officials-who-expect-lose,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-lift-its-remaining,argument,disagree,united-states-sanctions-venezuelan-official,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-united-states-lift-its-remaining,argument,disagree,using-united-states-sanctions-press,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+united-states-lift-its-remaining,argument,disagree,using-united-states-sanctions-press,,,argu-using-united-states-united-states,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 united-states-lift-its-remaining,evidence,agree,united-states-house-representatives-passed,,"Congressional Research Service, Venezuela's Post-Maduro Political Transition and U.S. Policy (R49186, November 30, 2026)",,,,,,,,,,,,,,url: https://www.everycrsreport.com/files/2026-11-30_R49186_70eef5e4827f40ce0edc8b54a89549cdd81bc521.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 united-states-lift-its-remaining,prediction,agree,venezuela-s-national-electoral-council,,,,,,,,,,,,,,,"September 30, 2027, settled against the National Electoral Council's published election calendar and the United States Treasury's sanctions list",added_by: myklob | added: 2026-12-27
 united-states-lift-its-remaining,prediction,disagree,venezuela-will-hold-no-presidential,,,,,,,,,,,,,,,"December 31, 2027, settled against the National Electoral Council's published results and the United States Treasury's sanctions list",added_by: myklob | added: 2026-12-27
@@ -22995,22 +22995,22 @@ china-invade-taiwan,argument,agree,chinese-invasion-taiwan-kill-thousands,,,,,,,
 chinese-invasion-taiwan-kill-thousands,evidence,agree,base-scenario-war-game-published,,"Center for Strategic and International Studies, The First Battle of the Next War, page 88 (copy of the report hosted by indi.ca)",,,,,,,,,,,,,,url: https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 china-invade-taiwan,argument,agree,chinese-invasion-taiwan-do-severe,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 chinese-invasion-taiwan-do-severe,evidence,agree,bloomberg-economics-estimated-february-2026,,"Bloomberg Economics (Jennifer Welch and Maeva Cousin), republished by Insurance Journal, February 12, 2026",,,,,,,,,,,,,,url: https://www.insurancejournal.com/news/international/2026/02/12/857770.htm | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-china-invade-taiwan,argument,agree,chinese-invasion-taiwan-break-rule,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,agree,chinese-invasion-taiwan-break-rule,,,argu-chinese-invasion-taiwan-china-invade,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 chinese-invasion-taiwan-break-rule,evidence,agree,article-2-4-united-nations,,"Yale Law School, Avalon Project, Charter of the United Nations",,,,,,,,,,,,,,url: https://avalon.law.yale.edu/20th_century/unchart.asp | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-china-invade-taiwan,argument,agree,chinese-invasion-taiwan-probably-fail,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,agree,chinese-invasion-taiwan-probably-fail,,,argu-chinese-invasion-taiwan-china-invade-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 chinese-invasion-taiwan-probably-fail,evidence,agree,none-18-pessimistic-runs-2023,,"Center for Strategic and International Studies, The First Battle of the Next War, page 89 (copy of the report hosted by indi.ca)",,,,,,,,,,,,,,url: https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 china-invade-taiwan,argument,agree,chinese-invasion-taiwan-could-grow,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-china-invade-taiwan,argument,disagree,china-recovering-its-own-territory,,"State Council of the People's Republic of China, The Taiwan Question and China's Reunification in the New Era (August 2022)",,,,,,,,,,,,,,url: https://us.china-embassy.gov.cn/eng/zgyw/202208/t20220810_10740168.htm | added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,disagree,china-recovering-its-own-territory,,"State Council of the People's Republic of China, The Taiwan Question and China's Reunification in the New Era (August 2022)",argu-china-recovering-its-china-invade,,,,,,,,,,,,,url: https://us.china-embassy.gov.cn/eng/zgyw/202208/t20220810_10740168.htm | added_by: myklob | added: 2026-12-27
 china-recovering-its-own-territory,evidence,agree,cairo-communique-1943-united-states,,"United States Department of State, Office of the Historian, Foreign Relations of the United States, The Conferences at Cairo and Tehran, 1943",,,,,,,,,,,,,,url: https://history.state.gov/historicaldocuments/frus1943CairoTehran/d343 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-china-invade-taiwan,argument,disagree,use-force-china-against-taiwan,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,disagree,use-force-china-against-taiwan,,,argu-use-force-china-china-invade,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 use-force-china-against-taiwan,evidence,agree,china-s-foreign-ministry-position,,"Ministry of Foreign Affairs of the People's Republic of China, position paper on United Nations General Assembly Resolution 2758",,,,,,,,,,,,,,url: https://www.mfa.gov.cn/eng/zy/wjzc/202509/t20250930_11721842.html | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 use-force-china-against-taiwan,evidence,disagree,legal-study-published-german-marshall,,"German Marshall Fund, deLisle and Glaser, Why UN General Assembly Resolution 2758 Does Not Establish Beijing's One China Principle, page 8",,,,,,,,,,,,,,url: https://www.gmfus.org/sites/default/files/2024-04/GMF_UNGA%20Res.%202758_April%202024%20Report.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-china-invade-taiwan,argument,disagree,china-has-duty-use-force,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,disagree,china-has-duty-use-force,,,argu-china-has-duty-china-invade,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 china-has-duty-use-force,evidence,agree,article-8-china-s-anti,,"Embassy of the People's Republic of China in the United States, Anti-Secession Law (Full text)",,,,,,,,,,,,,,url: https://us.china-embassy.gov.cn/eng./zt/twwt/200503/t20050315_4912997.htm | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-china-invade-taiwan,argument,disagree,china-cannot-rely-waiting-bring,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,disagree,china-cannot-rely-waiting-bring,,,argu-china-cannot-rely-china-invade,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 china-cannot-rely-waiting-bring,evidence,agree,share-people-taiwan-who-identify,,"Taipei Times, editorial of July 12, 2026, reporting Election Study Center, National Chengchi University figures",,,,,,,,,,,,,,url: https://www.taipeitimes.com/News/editorials/archives/2026/07/12/2003860595 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 china-invade-taiwan,argument,disagree,china-entitled-take-taiwan-force,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-china-invade-taiwan,argument,disagree,ending-division-left-chinese-civil,,"State Council of the People's Republic of China, The Taiwan Question and China's Reunification in the New Era (August 2022)",,,,,,,,,,,,,,url: https://us.china-embassy.gov.cn/eng/zgyw/202208/t20220810_10740168.htm | added_by: myklob | added: 2026-12-27
+china-invade-taiwan,argument,disagree,ending-division-left-chinese-civil,,"State Council of the People's Republic of China, The Taiwan Question and China's Reunification in the New Era (August 2022)",argu-ending-division-left-china-invade,,,,,,,,,,,,,url: https://us.china-embassy.gov.cn/eng/zgyw/202208/t20220810_10740168.htm | added_by: myklob | added: 2026-12-27
 china-invade-taiwan,prediction,agree,fewer-than-12-percent-people,,,,,,,,,,,,,,,"March 31, 2028, settled against the Election Study Center, National Chengchi University chart of unification and independence stances, 2027 figures",added_by: myklob | added: 2026-12-27
 china-invade-taiwan,prediction,disagree,more-than-30-percent-people,,,,,,,,,,,,,,,"March 31, 2028, settled against the Election Study Center, National Chengchi University chart of unification and independence stances, 2027 figures",added_by: myklob | added: 2026-12-27
 china-invade-taiwan,cba,agree,if-china-does-invade-taiwan,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
@@ -23031,20 +23031,20 @@ what-political-party-do-means,argument,agree,election-often-comes-too-soon,,"Har
 election-often-comes-too-soon,evidence,agree,andrew-healy-neil-malhotra-found,,"American Political Science Review: Myopic Voters and Natural Disaster Policy (2009), abstract at Loyola Marymount University",,,,,,,,,,,,,,url: https://digitalcommons.lmu.edu/econ_fac/4 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 what-political-party-do-means,argument,agree,political-party-owes-something-children,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 what-political-party-do-means,argument,agree,if-what-political-party-do,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-what-political-party-do-means,argument,agree,political-party-seen-put-its,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,agree,political-party-seen-put-its,,,argu-political-party-seen-what-political,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 political-party-seen-put-its,evidence,agree,pew-research-center-reported-november,,"Pew Research Center: Perceptions of elected officials and the role of money in politics (November 23, 2015)",,,,,,,,,,,,,,url: https://www.pewresearch.org/politics/2015/11/23/6-perceptions-of-elected-officials-and-the-role-of-money-in-politics/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 what-political-party-do-means,argument,disagree,political-party-democracy-do-what,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 political-party-democracy-do-what,evidence,disagree,edmund-burke-told-voters-bristol,,"University of Chicago Press, The Founders' Constitution: Edmund Burke, Speech to the Electors of Bristol, November 3, 1774",,,,,,,,,,,,,,url: https://press-pubs.uchicago.edu/founders/documents/v1ch13s7.html | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 political-party-democracy-do-what,evidence,agree,survey-made-kaiser-family-foundation,,"Brookings Institution: Kay Lehman Schlozman, Vox Populi: Public Opinion and the Democratic Dilemma (June 1, 2003)",,,,,,,,,,,,,,url: https://www.brookings.edu/articles/vox-populi-public-opinion-and-the-democratic-dilemma/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 political-party-democracy-do-what,evidence,disagree,survey-made-kaiser-family-foundation-2,,"Brookings Institution: Kay Lehman Schlozman, Vox Populi: Public Opinion and the Democratic Dilemma (June 1, 2003)",,,,,,,,,,,,,,url: https://www.brookings.edu/articles/vox-populi-public-opinion-and-the-democratic-dilemma/ | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-what-political-party-do-means,argument,disagree,political-party-has-win-office,,"Liberty Fund: Edmund Burke, Thoughts on the Cause of the Present Discontents (1770)",,,,,,,,,,,,,,url: https://www.econlib.org/library/LFBooks/Burke/brkSWv1c.html?chapter_num=6 | added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,disagree,political-party-has-win-office,,"Liberty Fund: Edmund Burke, Thoughts on the Cause of the Present Discontents (1770)",argu-political-party-has-what-political,,,,,,,,,,,,,url: https://www.econlib.org/library/LFBooks/Burke/brkSWv1c.html?chapter_num=6 | added_by: myklob | added: 2026-12-27
 political-party-has-win-office,evidence,agree,2017-study-more-than-20,,"American Journal of Political Science: Robert Thomson and others, The Fulfillment of Parties' Election Pledges (2017), abstract",,,,,,,,,,,,,,url: https://ideas.repec.org/a/wly/amposc/v61y2017i3p527-542.html | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-what-political-party-do-means,argument,disagree,duty-serve-country-over-long,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,disagree,duty-serve-country-over-long,,,argu-duty-serve-country-what-political,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 duty-serve-country-over-long,evidence,agree,2023-study-philip-tetlock-others,,"Futures and Foresight Science, in press: Philip Tetlock and others, Long-Range Subjective-Probability Forecasts of Slow-Motion Variables in World Politics (2023), abstract",,,,,,,,,,,,,,url: https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/Long-range-subjective-probability.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 duty-serve-country-over-long,evidence,disagree,2023-study-philip-tetlock-others-2,,"Futures and Foresight Science, in press: Philip Tetlock and others, Long-Range Subjective-Probability Forecasts of Slow-Motion Variables in World Politics (2023), abstract",,,,,,,,,,,,,,url: https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/Long-range-subjective-probability.pdf | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-what-political-party-do-means,argument,disagree,winning-votes-people-who-live,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-what-political-party-do-means,argument,disagree,political-party-claims-know-country,,"Yale Law School, Avalon Project: James Madison, The Federalist No. 10, November 23, 1787",,,,,,,,,,,,,,url: https://avalon.law.yale.edu/18th_century/fed10.asp | added_by: myklob | added: 2026-12-27
-what-political-party-do-means,argument,disagree,fear-losing-next-election-what,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,disagree,winning-votes-people-who-live,,,argu-winning-votes-people-what-political,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,disagree,political-party-claims-know-country,,"Yale Law School, Avalon Project: James Madison, The Federalist No. 10, November 23, 1787",argu-political-party-claims-what-political,,,,,,,,,,,,,url: https://avalon.law.yale.edu/18th_century/fed10.asp | added_by: myklob | added: 2026-12-27
+what-political-party-do-means,argument,disagree,fear-losing-next-election-what,,,argu-fear-losing-next-what-political,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 fear-losing-next-election-what,evidence,agree,2002-study-1956-1996-elections,,"American Political Science Review: Brandice Canes-Wrone, David Brady and John Cogan, Out of Step, Out of Office (2002), abstract",,,,,,,,,,,,,,url: https://econpapers.repec.org/RePEc:cup:apsrev:v:96:y:2002:i:01:p:127-140_00 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
 what-political-party-do-means,prediction,agree,majority-adults-national-united-states,,,,,,,,,,,,,,,"December 31, 2028, settled against the first poll by the Pew Research Center, Gallup, KFF or AP-NORC that asks adults to choose between the two; unsettled if none is published",added_by: myklob | added: 2026-12-27
 what-political-party-do-means,prediction,disagree,majority-adults-national-united-states-2,,,,,,,,,,,,,,,"December 31, 2028, settled against the first poll by the Pew Research Center, Gallup, KFF or AP-NORC that asks adults to choose between the two; unsettled if none is published",added_by: myklob | added: 2026-12-27
@@ -23059,11 +23059,11 @@ what-political-party-do-means,interest,disagree,voters-who-backed-winning-politi
 what-political-party-do-means,criterion,,measured-effect-political-party-s,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 what-political-party-do-means,assumption,agree,people-can-judge-what-serves,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 what-political-party-do-means,assumption,disagree,political-party-can-do-everything,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-prediction-markets-let-people-bet,argument,agree,bettors-who-stand-win-money,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-prediction-markets-let-people-bet,argument,agree,market-which-side-argument-will,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
-prediction-markets-let-people-bet,argument,disagree,bettors-could-move-score-argument,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+prediction-markets-let-people-bet,argument,agree,bettors-who-stand-win-money,,,argu-bettors-who-stand-prediction-markets,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+prediction-markets-let-people-bet,argument,agree,market-which-side-argument-will,,,argu-market-which-side-prediction-markets,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+prediction-markets-let-people-bet,argument,disagree,bettors-could-move-score-argument,,,argu-bettors-could-move-prediction-markets,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 bettors-could-move-score-argument,evidence,agree,united-states-commodity-exchange-act,,"7 U.S.C. 7(d)(3), Legal Information Institute, Cornell Law School",,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/7/7 | added_by: myklob | added: 2026-12-27 | checked: 2026-12-27
-prediction-markets-let-people-bet,argument,disagree,price-which-side-argument-will,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
+prediction-markets-let-people-bet,argument,disagree,price-which-side-argument-will,,,argu-price-which-side-prediction-markets,,,,,,,,,,,,,added_by: myklob | added: 2026-12-27
 argu-political-parties-compete-political-party,assumption,agree,political-party-s-process-reaching,,,,,,,,,,,,,,,,
 argu-policies-measurable-outcomes-political-party,assumption,agree,political-party-ties-its-conclusions,,,,,,,,,,,,,,,,
 argu-voters-can-only-political-party,assumption,agree,political-party-ties-its-conclusions,,,,,,,,,,,,,,,,
@@ -23193,10 +23193,12 @@ argu-key-members-chiefs-kansas-city,assumption,agree,kansas-city-chiefs-will-str
 argu-chiefs-went-6-kansas-city,assumption,agree,kansas-city-chiefs-unlikely-recover,,,,,,,,,,,,,,,,
 argu-lebron-james-has-lebron-james-2,assumption,agree,how-long-basketball-player-stays,,,,,,,,,,,,,,,,
 argu-lebron-james-reached-lebron-james,assumption,agree,reaching-nba-finals-adds-player,,,,,,,,,,,,,,,,
+argu-lebron-james-has-lebron-james,assumption,agree,how-long-basketball-player-stays,,,,,,,,,,,,,,,,
 argu-lebron-james-played-lebron-james,assumption,agree,how-hard-was-win-basketball,,,,,,,,,,,,,,,,
 argu-lebron-james-won-lebron-james,assumption,agree,success-olympic-basketball-count-noticeably,,,,,,,,,,,,,,,,
 argu-michael-jordan-won-lebron-james,assumption,agree,winning-six-nba-finals-six,,,,,,,,,,,,,,,,
 argu-michael-jordan-built-lebron-james,assumption,agree,winning-titles-one-franchise-says,,,,,,,,,,,,,,,,
+argu-michael-jordan-s-lebron-james,assumption,agree,lead-career-points-comes-playing,,,,,,,,,,,,,,,,
 argu-forward-party-member-forward-party,assumption,agree,minor-party-member-s-appointment,,,,,,,,,,,,,,,,
 argu-colorado-s-minor-forward-party,assumption,agree,legislative-district-where-one-major,,,,,,,,,,,,,,,,
 argu-no-candidate-outside-forward-party,assumption,agree,past-colorado-legislative-results,,,,,,,,,,,,,,,,
@@ -23433,12 +23435,14 @@ argu-if-united-states-european-countries,assumption,agree,governments-asia-see-u
 argu-1994-budapest-memorandum-european-countries,assumption,agree,duty-united-states-took-1994,,,,,,,,,,,,,,,,
 argu-making-ukraine-s-european-countries,assumption,agree,asking-european-countries-pay-larger,,,,,,,,,,,,,,,,
 argu-europe-acts-through-european-countries,assumption,agree,paying-smaller-share-ukraine-s,,,,,,,,,,,,,,,,
+argu-sequels-now-take-hollywood-s,assumption,agree,films-hollywood-make-place-its,,,,,,,,,,,,,,,,
 argu-movie-sequels-rated-hollywood-s,assumption,agree,films-hollywood-make-place-its,,,,,,,,,,,,,,,,
 argu-hollywood-studios-spending-hollywood-s,assumption,agree,movies-whole-worse-when-fewer,,,,,,,,,,,,,,,,
 argu-studios-build-business-hollywood-s,assumption,agree,stories-shaped-extend-brand-set,,,,,,,,,,,,,,,,
 argu-when-biggest-budgets-hollywood-s,assumption,agree,movies-get-worse-when-fewer,,,,,,,,,,,,,,,,
 argu-hollywood-remade-films-hollywood-s,assumption,agree,many-remakes-hollywood-made-1930s,,,,,,,,,,,,,,,,
 argu-hollywood-remade-films-hollywood-s,assumption,agree,hollywood-s-remakes-1930s-1950s,,,,,,,,,,,,,,,,
+argu-most-new-american-hollywood-s,assumption,agree,films-few-people-see-count,,,,,,,,,,,,,,,,
 argu-movie-sequels-look-hollywood-s,assumption,agree,gap-quality-between-sequels-originals,,,,,,,,,,,,,,,,
 argu-franchise-profits-steady-hollywood-s,assumption,agree,hollywood-studios-spend-meaningful-part,,,,,,,,,,,,,,,,
 argu-many-sequels-remakes-hollywood-s,assumption,agree,best-sequels-remakes-count-much,,,,,,,,,,,,,,,,
@@ -23520,6 +23524,7 @@ argu-commercial-size-same-taylor-swift-2,assumption,agree,case-taylor-swift-most
 argu-bad-bunny-won-taylor-swift,assumption,agree,being-first-win-album-year,,,,,,,,,,,,,,,,
 argu-allowing-apartments-right-colorado-override,assumption,agree,many-colorado-cities-allow-apartments,,,,,,,,,,,,,,,,
 argu-colorado-taxpayers-have-colorado-override,assumption,agree,many-colorado-cities-allow-apartments,,,,,,,,,,,,,,,,
+argu-colorado-s-2024-colorado-override,assumption,agree,many-colorado-cities-allow-apartments,,,,,,,,,,,,,,,,
 argu-allowing-apartments-right-colorado-override-2,assumption,agree,many-colorado-cities-allow-apartments,,,,,,,,,,,,,,,,
 argu-colorado-s-constitution-colorado-override,assumption,agree,housing-near-colorado-transit-stations,,,,,,,,,,,,,,,,
 argu-many-front-range-colorado-override,assumption,agree,statewide-override-local-zoning-near,,,,,,,,,,,,,,,,
@@ -23572,13 +23577,16 @@ argu-companies-have-incentive-ai-will,assumption,agree,many-u-s-employers-using,
 argu-ai-generally-raises-ai-will,assumption,agree,u-s-employers-whose-workers,,,,,,,,,,,,,,,,
 argu-u-s-population-ai-will,assumption,agree,shortages-workers-will-common-enough,,,,,,,,,,,,,,,,
 argu-counting-jobs-ai-ai-will,assumption,agree,counts-u-s-jobs-created,,,,,,,,,,,,,,,,
+argu-beatles-generally-credited-beatles-overrated,assumption,agree,part-beatles-high-reputation-rests,,,,,,,,,,,,,,,,
 argu-beatles-standing-greatest-beatles-overrated,assumption,agree,people-tend-rate-music-own,,,,,,,,,,,,,,,,
 argu-beatles-were-capable-beatles-overrated,assumption,agree,how-skilled-band-s-members,,,,,,,,,,,,,,,,
 argu-much-sound-credited-beatles-overrated,assumption,agree,band-judged-what-its-own,,,,,,,,,,,,,,,,
-argu-rise-hip-hop-beatles-overrated,assumption,agree,part-beatles-high-reputation-rests,,,,,,,,,,,,,,,,
+argu-several-innovations-popularly-beatles-overrated,assumption,agree,part-beatles-high-reputation-rests,,,,,,,,,,,,,,,,
+argu-rise-hip-hop-beatles-overrated,assumption,agree,part-beatles-high-reputation-rests-2,,,,,,,,,,,,,,,,
 argu-beatles-wrote-unusually-beatles-overrated,assumption,agree,how-long-songs-stay,,,,,,,,,,,,,,,,
 argu-beatles-changed-about-beatles-overrated,assumption,agree,how-much-band-s-music,,,,,,,,,,,,,,,,
 argu-beatles-helped-make-beatles-overrated,assumption,agree,band-s-influence-how-popular,,,,,,,,,,,,,,,,
+argu-beatles-often-sound-beatles-overrated,assumption,agree,finding-beatles-songs-ordinary-one,,,,,,,,,,,,,,,,
 argu-borrowing-american-rhythm-beatles-overrated,assumption,agree,borrowing-american-rhythm-blues-one,,,,,,,,,,,,,,,,
 argu-colorado-can-start-colorado-build,assumption,agree,passenger-trains-existing-freight-tracks,,,,,,,,,,,,,,,,
 argu-widening-i-25-colorado-build,assumption,agree,front-range-passenger-train-meet,,,,,,,,,,,,,,,,
@@ -23592,11 +23600,15 @@ argu-sales-tax-pay-colorado-build,assumption,agree,front-range-passenger-rail-gi
 argu-streaming-services-pay-streaming-has,assumption,agree,streaming-pays-many-mid-level,,,,,,,,,,,,,,,,
 argu-streaming-concentrates-listening-streaming-has,assumption,agree,sales-cds-downloads-spread-recording,,,,,,,,,,,,,,,,
 argu-streaming-replaced-album-streaming-has,assumption,agree,streaming-pays-many-mid-level,,,,,,,,,,,,,,,,
+argu-pro-rata-payout-streaming-has,assumption,agree,many-working-musicians-earn-more,,,,,,,,,,,,,,,,
 argu-spotify-s-2024-streaming-has,assumption,agree,recording-royalties-tracks-fewer-than,,,,,,,,,,,,,,,,
 argu-streaming-makes-releasing-streaming-has,assumption,agree,when-more-tracks-compete-each,,,,,,,,,,,,,,,,
+argu-streaming-ended-piracy-streaming-has,assumption,agree,meaningful-share-growth-recorded-music,,,,,,,,,,,,,,,,
+argu-streaming-ended-piracy-streaming-has,assumption,agree,without-streaming-piracy-have,,,,,,,,,,,,,,,,
 argu-before-streaming-recorded-streaming-has,assumption,agree,before-streaming-few-working-musicians,,,,,,,,,,,,,,,,
 argu-streaming-lets-independent-streaming-has,assumption,agree,larger-share-streaming-income-leaves,,,,,,,,,,,,,,,,
 argu-streaming-pays-musician-streaming-has,assumption,agree,many-musicians-streaming-income-built,,,,,,,,,,,,,,,,
+argu-global-recorded-music-streaming-has,assumption,agree,meaningful-share-growth-recorded-music,,,,,,,,,,,,,,,,
 argu-colorado-voters-approved-colorado-s,assumption,agree,carrying-out-what-majority-voters,,,,,,,,,,,,,,,,
 argu-gray-wolves-native-colorado-s,assumption,agree,restoring-native-animal-people,,,,,,,,,,,,,,,,
 argu-colorado-s-wolf-colorado-s,assumption,agree,wolf-population-lasts-count-favor,,,,,,,,,,,,,,,,
@@ -23668,6 +23680,7 @@ argu-world-health-organization-world-health-2,assumption,agree,strained-who-reso
 argu-political-backlash-after-world-health,assumption,agree,political-cost-who-influences-whether,,,,,,,,,,,,,,,,
 argu-phones-class-pull-schools-ban,assumption,agree,rule-against-phones-only-during,,,,,,,,,,,,,,,,
 argu-when-every-student-schools-ban,assumption,agree,fear-being-left-out-socially,,,,,,,,,,,,,,,,
+argu-largest-recent-u-schools-ban,assumption,agree,better-learning-kind-test-scores,,,,,,,,,,,,,,,,
 argu-parents-need-able-schools-ban,assumption,agree,parents-need-direct-instant,,,,,,,,,,,,,,,,
 argu-ban-phones-during-schools-ban,assumption,agree,good-school-phone-ban-can,,,,,,,,,,,,,,,,
 argu-students-who-never-schools-ban,assumption,agree,using-phone-outside-school-hours,,,,,,,,,,,,,,,,
@@ -23690,6 +23703,7 @@ argu-large-language-models-ai-written,assumption,agree,ai-can-write-short-fictio
 argu-ai-written-novels-ai-written,assumption,agree,low-production-costs-will-let,,,,,,,,,,,,,,,,
 argu-readers-fast-release-ai-written,assumption,agree,many-readers-fast-release-genre,,,,,,,,,,,,,,,,
 argu-readers-fast-release-ai-written,assumption,agree,fast-release-genre-series-such,,,,,,,,,,,,,,,,
+argu-most-readers-cannot-ai-written,assumption,agree,within-ten-years-ai-will,,,,,,,,,,,,,,,,
 argu-no-u-s-ai-written,assumption,agree,many-novel-buyers-turn-down,,,,,,,,,,,,,,,,
 argu-no-u-s-ai-written,assumption,agree,booksellers-will-often-tell-buyers,,,,,,,,,,,,,,,,
 argu-ai-writing-has-ai-written,assumption,agree,ai-language-models-will,,,,,,,,,,,,,,,,
@@ -25179,6 +25193,7 @@ argu-united-states-needs-united-states-3,assumption,agree,strategy-safe-zones-in
 argu-united-states-needs-united-states-4,assumption,agree,offering-immigrants-refugees-conditional-residency,,,,,,,,,,,,,,,,
 argu-constitution-s-counter-we-defend,assumption,agree,defending-united-states-constitution-includes,,,,,,,,,,,,,,,,
 argu-constitution-s-counter-we-defend,assumption,agree,shielding-minority-preferences-majority-rule,,,,,,,,,,,,,,,,
+argu-most-americans-march-pineapple-belongs,assumption,agree,how-many-people-like-topping,,,,,,,,,,,,,,,,
 argu-pizza-has-always-pineapple-belongs,assumption,agree,dish-s-history-change-reason,,,,,,,,,,,,,,,,
 argu-respected-italian-pizza-pineapple-belongs,assumption,agree,toppings-italian-pizza-makers-choose,,,,,,,,,,,,,,,,
 argu-italian-pizzerias-already-pineapple-belongs,assumption,agree,toppings-italian-pizza-makers-choose,,,,,,,,,,,,,,,,
@@ -25186,6 +25201,7 @@ argu-italian-pizzerias-already-pineapple-belongs,assumption,agree,pineapple-pizz
 argu-pineapple-generally-releases-pineapple-belongs,assumption,agree,draining-drying-pineapple-before-baking,,,,,,,,,,,,,,,,
 argu-italians-whose-country-pineapple-belongs,assumption,agree,country-created-dish-has,,,,,,,,,,,,,,,,
 argu-syrup-sweet-taste-pineapple-belongs,assumption,agree,pizza-built-around-tomato,,,,,,,,,,,,,,,,
+argu-more-american-adults-pineapple-belongs,assumption,agree,how-many-people-like-topping,,,,,,,,,,,,,,,,
 argu-neapolitan-pizza-style-pineapple-belongs,assumption,agree,ingredient-rules-neapolitan-pizza-guide,,,,,,,,,,,,,,,,
 argu-leaders-three-largest-artificial-general,assumption,agree,public-forecasts-leaders-ai-companies,,,,,,,,,,,,,,,,
 argu-training-compute-frontier-artificial-general,assumption,agree,adding-more-compute-data,,,,,,,,,,,,,,,,
@@ -25312,3 +25328,53 @@ argu-some-traditions-put-strength-conclusion,assumption,agree,wisdom-intuition-r
 argu-people-must-often-strength-conclusion,assumption,agree,low-scores-conclusions-little-evidence,,,,,,,,,,,,,,,,
 argu-published-studies-score-strength-conclusion,assumption,agree,score-based-evidence-cannot-reliably,,,,,,,,,,,,,,,,
 argu-label-evidence-based-strength-conclusion,assumption,agree,scores-based-evidence-used-dismiss,,,,,,,,,,,,,,,,
+argu-chinese-invasion-taiwan-china-invade,assumption,agree,what-united-nations-charter-says,,,,,,,,,,,,,,,,
+argu-chinese-invasion-taiwan-china-invade-2,assumption,agree,united-states-might-help-defend,,,,,,,,,,,,,,,,
+argu-china-recovering-its-china-invade,assumption,agree,country-can-justified-using-force,,,,,,,,,,,,,,,,
+argu-use-force-china-china-invade,assumption,agree,what-united-nations-charter-says,,,,,,,,,,,,,,,,
+argu-china-has-duty-china-invade,assumption,agree,authorities-taiwan-might-formally-secede,,,,,,,,,,,,,,,,
+argu-china-cannot-rely-china-invade,assumption,agree,union-taiwan-china-worth-war,,,,,,,,,,,,,,,,
+argu-ending-division-left-china-invade,assumption,agree,china-cannot-rely-waiting-bring,,,,,,,,,,,,,,,,
+argu-donald-trump-republicans-republican-party,assumption,agree,political-party-has-duty-honest,,,,,,,,,,,,,,,,
+argu-donald-trump-republicans-republican-party,assumption,agree,political-party-shares-responsibility-false,,,,,,,,,,,,,,,,
+argu-donald-trump-s-republican-party,assumption,agree,republican-candidates-win-back-some,,,,,,,,,,,,,,,,
+argu-republican-nominees-who-republican-party,assumption,agree,denying-2020-election-result-itself,,,,,,,,,,,,,,,,
+argu-republican-party-s-republican-party,assumption,agree,republican-party-unlikely-become-known,,,,,,,,,,,,,,,,
+argu-party-officials-who-republican-party,assumption,agree,choice-party-s-primary-voters,,,,,,,,,,,,,,,,
+argu-republican-party-respect-republican-party,assumption,agree,political-party-cannot-fully-respect,,,,,,,,,,,,,,,,
+argu-marine-le-pen-french-voters,assumption,agree,marine-le-pen-have-large,,,,,,,,,,,,,,,,
+argu-national-rally-s-french-voters,assumption,agree,national-rally-president-could-carry,,,,,,,,,,,,,,,,
+argu-national-rally-s-french-voters,assumption,agree,foreigners-who-live-work-lawfully,,,,,,,,,,,,,,,,
+argu-national-rally-s-french-voters-2,assumption,agree,national-rally-president-could-carry,,,,,,,,,,,,,,,,
+argu-national-rally-president-french-voters,assumption,agree,national-rally-president-elected-2027,,,,,,,,,,,,,,,,
+argu-french-voters-deserve-french-voters,assumption,agree,national-rally-president-could-carry,,,,,,,,,,,,,,,,
+argu-french-citizens-come-french-voters,assumption,agree,national-rally-president-could-carry,,,,,,,,,,,,,,,,
+argu-parties-have-governed-french-voters,assumption,agree,national-rally-president-do-no,,,,,,,,,,,,,,,,
+argu-national-rally-s-french-voters-3,assumption,agree,national-rally-president-could-carry,,,,,,,,,,,,,,,,
+argu-national-rally-president-french-voters-2,assumption,agree,some-power-over-french-laws,,,,,,,,,,,,,,,,
+argu-political-party-seen-what-political,assumption,agree,political-parties-put-own-success,,,,,,,,,,,,,,,,
+argu-political-party-has-what-political,assumption,agree,political-party-sometimes-choose-policy,,,,,,,,,,,,,,,,
+argu-duty-serve-country-what-political,assumption,agree,standard-nobody-can-check-time,,,,,,,,,,,,,,,,
+argu-winning-votes-people-what-political,assumption,agree,what-political-party-do-depends-2,,,,,,,,,,,,,,,,
+argu-political-party-claims-what-political,assumption,agree,holding-political-parties-country-s,,,,,,,,,,,,,,,,
+argu-political-party-claims-what-political,assumption,agree,ways-political-parties-can-abuse,,,,,,,,,,,,,,,,
+argu-fear-losing-next-what-political,assumption,agree,political-party-puts-country-s,,,,,,,,,,,,,,,,
+argu-bettors-who-stand-prediction-markets,assumption,agree,bettors-who-find-missing-reason,,,,,,,,,,,,,,,,
+argu-market-which-side-prediction-markets,assumption,agree,attention-betting-brings-public-argument,,,,,,,,,,,,,,,,
+argu-bettors-could-move-prediction-markets,assumption,agree,rules-against-betting-argument-one,,,,,,,,,,,,,,,,
+argu-price-which-side-prediction-markets,assumption,agree,clear-label-saying-what-betting,,,,,,,,,,,,,,,,
+argu-ban-individual-stocks-barring-members,assumption,agree,owning-trading-individual-stocks-sometimes,,,,,,,,,,,,,,,,
+argu-ban-individual-stocks-barring-members-2,assumption,agree,personal-stake-whole-stock-market,,,,,,,,,,,,,,,,
+argu-iran-too-large-united-states,assumption,agree,there-real-chance-united-states,,,,,,,,,,,,,,,,
+argu-united-states-president-united-states,assumption,agree,congress-unlikely-vote-authorize-invasion,,,,,,,,,,,,,,,,
+argu-negotiated-agreement-international-united-states,assumption,agree,there-realistic-chance-iran-s,,,,,,,,,,,,,,,,
+argu-only-ground-forces-united-states,assumption,agree,iranian-government-will-probably-keep,,,,,,,,,,,,,,,,
+argu-united-states-ground-united-states,assumption,agree,strait-hormuz-unlikely-reopen-shipping,,,,,,,,,,,,,,,,
+argu-invasion-removed-islamic-united-states,assumption,agree,whatever-replaced-islamic-republic-after,,,,,,,,,,,,,,,,
+argu-invasion-removed-islamic-united-states,assumption,agree,freeing-another-country-s-people,,,,,,,,,,,,,,,,
+argu-fighting-iran-only-united-states,assumption,agree,united-states-unlikely-reach-settlement,,,,,,,,,,,,,,,,
+argu-ruling-out-invasion-united-states,assumption,agree,iran-s-leaders-fear-united,,,,,,,,,,,,,,,,
+argu-united-states-could-united-states-2,assumption,agree,seizing-limited-piece-iranian-territory,,,,,,,,,,,,,,,,
+argu-venezuela-s-ruling-united-states,assumption,agree,venezuela-s-acting-government-likely,,,,,,,,,,,,,,,,
+argu-united-states-treasury-united-states,assumption,agree,united-states-sanctions-still-put,,,,,,,,,,,,,,,,
+argu-using-united-states-united-states,assumption,agree,people-s-right-settle-its,,,,,,,,,,,,,,,,

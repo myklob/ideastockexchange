@@ -271,7 +271,7 @@ reader and checked by a second told to break each, with reasons filed both ways 
 not told who wrote them (`helping/`: `batches.py` hands out what is not judged, `helping.js` is the Workflow script, `apply.py` files,
 `judged.json` records each with its words). Those are filed with **no reasons for or against them**, on purpose: one unanswered objection
 halves a linkage, so a stock objection written under each would have halved nearly every argument on the site at once. Listing them moved
-no Score and no truth score. A new belief's arguments are handed out by the next run; the reasons beneath reasons are on the task list.
+no truth score, and one Score by a tenth, where an argument needs a claim that already had objections. A new belief's arguments are handed out by the next run; the reasons beneath reasons are on the task list.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
