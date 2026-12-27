@@ -545,6 +545,21 @@ def read_topics(path):
     return _read_table(path, 'topics')
 
 
+def read_moved(content):
+    """{key: key} for each page folded into the page that says the same words (content/moved.csv, written by
+    atomic/apply.py), each followed to the page that stands today. The build leaves a page at the old address that
+    leads on, and no new page takes the old key."""
+    import csv, os
+    path = os.path.join(content or '', 'moved.csv')
+    if not content or not os.path.exists(path): return {}
+    with open(path, encoding='utf-8', newline='') as fh: to = {r['key']: r['to'] for r in csv.DictReader(fh)}
+    def last(k):
+        seen = set()
+        while k in to and k not in seen: seen.add(k); k = to[k]
+        return k
+    return {k: last(k) for k in to}
+
+
 def read_groups(path):
     """The fourth table, one row per group of people with a stake, from either surface; [] when there is none."""
     return _read_table(path, 'groups')

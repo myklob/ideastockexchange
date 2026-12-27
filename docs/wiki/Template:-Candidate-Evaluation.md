@@ -217,7 +217,7 @@ See: Evidence Scoring Methodology (`/algorithms/evidence-scores`)
 
 ## 📊 Spectrum 1: Positivity Toward This Candidacy (Negative ↔ Positive)
 
-| Position | Core Belief / Claim | Top Underlying Argument | Belief Score | Media |
+| Position | Core Belief / Claim | Top Underlying Argument | Score | Media |
 |---|---|---|---|---|
 | -100%<br>(Strongly Oppose) | [Candidate] is completely unfit for [Office]. | [e.g., Ethical disqualifier / severe attendance failure] | [-XX] | [Link] |
 | -50%<br>(Skeptical) | [Candidate] has significant shortcomings that outweigh their record. | [e.g., Attendance record / policy divergence] | [-XX] | [Link] |

@@ -12,12 +12,12 @@ At confidence 0 a claim moves its parent not at all however true it looks, which
 wouldn't count". As the work accumulates the same claim counts more and more. This is deliberately NOT a cap on
 the truth score itself: truth stays what the arguments say it is, and confidence says how much to bet on it.
 
-WHAT IS MEASURED HERE, AND WHAT IS NOT. The wiki lists behavioural signals too: up and down votes, weekly
-visitors, dwell time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the
-standard deviation of a score over time. A two-table corpus has none of those: there is one snapshot and no
-user. Those live in BEHAVIOURAL below with weight 0 and are reported as "no data" rather than scored as 0, so a
-page is never punished for a signal the format cannot carry. Wire them up and they take weight from the
-structural components, which is the migration the wiki describes.
+WHAT IS MEASURED HERE, AND WHAT IS NOT. The wiki lists behavioural signals too: up and down votes, weekly visitors, dwell
+time, edit frequency, duplicate submission attempts, per-argument evaluation responses, and the standard deviation of a
+score over time. None of them is read here: votes are shown and never scored, visits are not counted, and how a Score has
+moved is a record (history.py) and not an input. They sit in BEHAVIOURAL below with weight 0 and are reported as "no data"
+rather than scored as 0, so a page is never punished for a signal the format cannot carry. Wire them up and they take
+weight from the structural components, which is the migration the wiki describes.
 """
 
 import os, sys

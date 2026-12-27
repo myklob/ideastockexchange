@@ -201,14 +201,18 @@ WORDS = [
 # get our APIs to do stuff together". What works today is held by a test where it is a file or an address of this site's.
 PROJECTS = [
     (AMELIORATE, 'Each belief is written as a topic file, <code>ameliorate/{key}.json</code>, which Ameliorate&rsquo;s playground opens under '
-                 'More, Upload, with no account. A page here can also name the same claim there.',
-     'A topic there can be read by a program with no account, and its text can be copied in here once Ameliorate says what license its '
+                 'More, Topic, Upload, with no account. A topic downloaded there comes in as <a href="outline.html#ameliorate">an outline to edit and '
+                 'post</a>, and from a belief that went out only what was added or changed comes back. A page here can also name the same claim there.',
+     'The file is carried by hand each way. A topic somebody else wrote can be brought in once Ameliorate says what license its '
      'readers&rsquo; words carry.'),
-    (MAP, 'A page here can name the same claim there. Its public maps can be read by any program with no account.',
-     'Only its administrators can load a file into it, so a belief goes over when its maintainer agrees to load one.'),
+    (MAP, 'Its public maps can be read by any program with no account. The claims in them were compared with the claims here on December 26, 2026, '
+          'and a page whose claim is there too links it.',
+     'The claims rarely meet, because its longest maps are about how to govern AI. Only its administrators can load a file into it, so a '
+     'belief goes over when its maintainer agrees to load one.'),
     (LOKI, 'Every argument there has an address of its own and stands on its own words, so a page here can name the same claim there.',
      'LokiTalk has no published way for a program to read or post, so anything more takes an agreement with its maker.'),
-    (TRACKER, 'It publishes its whole scoring rule, and the tables here are free to run it over.',
+    (TRACKER, 'It publishes its scoring rule, whose simplified form is run over the beliefs here beside this site&rsquo;s own: '
+              '<a href="compare.html">Where counting every reason and the truth score disagree</a>.',
      'It gives a claim no address and states no license for its code or its maps, so nothing of it can be linked claim by claim or copied yet.'),
     (PAPER, 'The paper asks for one page for each claim, reused wherever it is needed, with a reason&rsquo;s relevance argued apart from its truth, '
             'and this site works that way.',
@@ -222,11 +226,14 @@ FILES = [
                      'the Argument Interchange Format.'),
     ('p/{key}.json', 'Everything worked out for one page: its Score, its truth score and what each is made of. On a belief or a '
                      'claim it lists each reason, finding and prediction by its own address, with the figures on its line, so a '
-                     'program can walk a belief&rsquo;s tree from file to file.'),
-    ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown.'),
+                     'program can walk a belief&rsquo;s tree from file to file, each day its Score changed with what moved it, and the '
+                     'claims that say much the same thing, broader and narrower ones apart (sayings). A prediction also names the interests at stake in it.'),
+    ('p/{key}.txt', 'The page as a Reason Outline, the plain-text format a post is sent in. It is built on Argdown and adds labels of its own.'),
     ('aif/{key}.json', 'A belief with everything beneath it as an argument map, in the JSON that AIFdb stores and the mapping tool '
-                       'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons filed on each '
-                       'linkage page.'),
+                       'OVA opens (the Argument Interchange Format). It holds reasons and findings, and the reasons and necessary '
+                       'helping arguments filed on each linkage page.'),
+    ('argdown/{key}.argdown', 'The same argument as plain text in <a href="https://argdown.org/">Argdown</a>, which Argdown&rsquo;s own '
+                              'editor and tools open and draw as a map. A claim&rsquo;s title there is the last part of its page&rsquo;s address.'),
     ('ameliorate/{key}.json', 'A belief with its costs, its benefits and its reasons as a topic file that Ameliorate opens in its playground. '
                               'It holds no score, because a score there is one reader&rsquo;s opinion.'),
     ('data/ise.json', 'Every page and every entry, with no score stored. The same tables are data/ise.xml, data/ise.sqlite, and '
@@ -241,6 +248,8 @@ FILES = [
     ('mine/{key}.json', 'What a reader&rsquo;s own conclusion about a belief is worked out from: every claim beneath it with the figures on its '
                        'line, its costs and benefits with the value each counts toward, and the conclusions it leads to with the linkage of each.'),
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
+    ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
+    ('data/history.csv', 'The same for every belief and claim page, with what moved the Score each day.'),
 ]
 
 BUILT, PART, NOT = 'Yes', 'In part', 'No'

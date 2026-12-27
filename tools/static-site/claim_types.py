@@ -32,14 +32,15 @@ wording that reads as two kinds at once is usually two claims, which Rule 3 alre
 """
 import html, io, os, re, sys
 from collections import namedtuple
+import address as ADDRESS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'templates')
-SITE = 'https://myklob.github.io/ideastockexchange/beliefs/'
+SITE = ADDRESS.SITE
 SOURCE = 'https://github.com/myklob/ideastockexchange/blob/master/templates/'
 # The date the templates' wording was last revised. Change it with the wording, never on a routine regeneration, so a
 # --check stays quiet until the text itself changes.
-DATE = '2026-12-06'
+DATE = '2026-12-25'
 
 # One question a page of a kind has to answer.
 #   ask    the question, in plain words
@@ -54,7 +55,7 @@ WHERE = {
     'component': 'Logical Anatomy, as a load-bearing component',
     'agree': 'Reasons to agree, on this page',
     'disagree': 'Reasons to disagree, on this page',
-    'evidence': 'the Evidence Ledger, on this page',
+    'evidence': 'Is it verified? on a claim page, the Evidence Ledger on a belief page',
     'prediction': 'Testable Predictions, on this page',
     'criterion': 'Objective Criteria, on this page',
     'definition': 'Definitions, on this page',
@@ -75,6 +76,7 @@ WHERE = {
     'interest': 'the interest&apos;s own page',
     'bearing': 'the page that argues how far the row bears on the interest',
     'finding': 'the cited finding&apos;s own page',
+    'helping': 'Necessary Helping Arguments, on this page',
     'own': 'its own page',
 }
 
@@ -376,6 +378,10 @@ KINDS = [
                'A reply to "jokes that poke at a stereotype" does not reach a claim about jokes that mock people.'),
              Q('follows', 'Does the claim follow, or is a step missing?', '[Row] does not show [claim] without [missing step]',
                'causal', 'disagree', 'link.does-not-follow', 'The gap between a true reason and its conclusion is where most bad arguments live.'),
+             Q('needs', 'What else has to be true for the row to move the claim?', '[Row] moves [the claim] only if [helping argument]',
+               'causal', 'helping', 'link.needs',
+               'A step that rests on a claim nobody has said out loud is a step nobody can check. Listed, the claim gets a page of its '
+               'own, and the linkage can be no higher than it holds up.'),
              Q('scope', 'Does the row cover the cases the claim is about?', '[Row] holds only for [cases]', 'definitional', 'disagree',
                'link.only-in-some-cases', 'A finding about large hospitals does not settle a claim about all hospitals.'),
              Q('strength', 'Does it support the claim as stated, or only a weaker one?', '[Row] shows [weaker claim], not [claim]',
@@ -773,7 +779,9 @@ def ends_text(k):
 def lead_text(kid):
     """What the first table of a kind's questions settles, and for the importance page, which of them the engine reads."""
     k = BY_ID[kid]
-    lead = ('These questions move this page&apos;s truth score. A no to any of them is a reason to disagree, filed where the last '
+    lead = ('A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and '
+            'predictions. A belief page has Argument Trees and an Evidence Ledger for the same. '
+            'These questions move this page&apos;s truth score. A no to any of them is a reason to disagree, filed where the last '
             'column says; a yes is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
             f'These questions are argued on this page, and what they settle moves one factor of one row: {MOVES[k["moves"]]}.')
     if kid == 'importance':

@@ -136,7 +136,9 @@ truth = (POS + w x p0) / (POS + NEG + w)
 ```
 
 with POS and NEG the summed positive and negative contributions, and `p0`, `w` the evidence prior the page
-declares (`evidence.py`). Finally truth is capped by the weakest load-bearing premise that someone stands behind.
+declares (`evidence.py`). That share is the average of two parts, logical validity (the reasons alone) and
+verification (the findings and predictions alone), each weighted by what stands behind it. Finally logical
+validity, and not the total, is held at the weakest load-bearing premise that has been argued or sourced.
 
 **Decay with distance.** There is no explicit `1/n` term. Influence fades with depth already, because every
 multiplier is at most 1 and `(2 x Truth - 1)` shrinks toward 0 at each level. A `1/n` or `0.5^(n-1)` term is a

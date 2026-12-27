@@ -77,8 +77,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      examples live on the Linkage Scores hub)
 >   5. Where Else X and Y Are Used (software only; other Ys for this X; other
 >      Xs for this Y)
->   6. Hidden Assumptions Required and 7. Bias Risks Specific to This Linkage
->      (built when either has rows; hold / fail and inflate / deflate, scored)
+>   6. Necessary Helping Arguments (built when it has rows, right after the
+>      Check Table: Helping argument / Holds up / Truth. What has to be true
+>      for X, if true, to bear on Y. Each is a claim with its own page, is
+>      shown under X wherever X is listed under Y, and the linkage score reads
+>      no higher than the weakest of them holds up)
+>   7. Bias Risks Specific to This Linkage (built when it has rows; inflate /
+>      deflate, scored; claims required for the linkage to fail sit beside it)
 >   8. Definitions and Scoring Concepts (the linkage question, the score, audit
 >      lock)
 >   9. Where This Page Is Used (Page / Table / As / Truth: every page that
@@ -88,16 +93,15 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       typed and a citation naming the revision)
 >   11. Contribute
 >
-> WORDING STILL TO DECIDE: this template asks "would it necessarily support /
-> weaken"; the static site currently titles the page "it would significantly
-> strengthen / weaken". Which word stays is the owner's call; until then the
-> two differ only in that word.
+> WORDING, decided by the owner in December 2026: "If this were true ([X]), it
+> would necessarily strengthen / weaken the belief that: [Y]". The static site
+> titles every linkage page with it, X and Y each linked to its own page.
 
 Home (`/`) › Linkage Scores (`/algorithms/linkage-scores`)
 
-AUTHORING RULES (hidden; readers never see this). This page scores one linkage: whether X supports (or weakens) Y, never whether X or Y is true on its own. The page title IS the linkage question, written in full words; never use arrow notation anywhere on the page. The linkage question is asked at full strength: if X were true, would it necessarily [support / weaken] Y? The Linkage Score is the answer as a degree: 1.0 means yes, Y must move if X is true; 0 means no, X's truth leaves Y untouched; in between means yes, but only if the assumptions named on this page hold. BRIDGE-FRAMING RULE: every reason cell is a complete proposition about whether X supports Y, its direction evident from the cell alone; a cell arguing that X or Y is true or false is misfiled and belongs on X's or Y's own page. Build a dedicated linkage page only when the connection is contested or load-bearing; routine linkages stay as rows on the belief page, and each Linkage cell on a belief page links to its linkage page like this one. All scores stay [bracketed] until the ReasonRank engine computes them; never fill a score cell for an empty row. Every table row ranks by its score, never by editorial placement; the software shows each table's top five rows and collapses the rest. The bold lead-in on each reason row is that row's pattern name (a stored field, not decoration); the four patterns per side are starter scaffolding, not fixed content or fixed order. A provisional estimate entered in the software is an author's bracket that the computed score supersedes; linkage scores are never hand-assigned as final (audit lock). Drift is signed: the rephrasing's linkage minus the canonical linkage. Worked failure-mode examples with real names and real politics live on the canonical Linkage Scores page, never in this template; keep the pattern rows here generic. Underscored [Bracketed_Tokens] are machine-replaceable slots; spell all words out, no abbreviations and no symbols in place of words.
+AUTHORING RULES (hidden; readers never see this). This page scores one linkage: whether X supports (or weakens) Y, never whether X or Y is true on its own. The page title IS the linkage question, written in full words; never use arrow notation anywhere on the page. The linkage question is asked at full strength: if this were true (X), would it necessarily [strengthen / weaken] the belief that: Y? The Linkage Score is the answer as a degree: 1.0 means yes, Y must move if X is true; 0 means no, X's truth leaves Y untouched; in between means yes, but only if the assumptions named on this page hold. BRIDGE-FRAMING RULE: every reason cell is a complete proposition about whether X supports Y, its direction evident from the cell alone; a cell arguing that X or Y is true or false is misfiled and belongs on X's or Y's own page. Build a dedicated linkage page only when the connection is contested or load-bearing; routine linkages stay as rows on the belief page, and each Linkage cell on a belief page links to its linkage page like this one. All scores stay [bracketed] until the ReasonRank engine computes them; never fill a score cell for an empty row. Every table row ranks by its score, never by editorial placement; the software shows each table's top five rows and collapses the rest. The bold lead-in on each reason row is that row's pattern name (a stored field, not decoration); the four patterns per side are starter scaffolding, not fixed content or fixed order. A provisional estimate entered in the software is an author's bracket that the computed score supersedes; linkage scores are never hand-assigned as final (audit lock). Drift is signed: the rephrasing's linkage minus the canonical linkage. Worked failure-mode examples with real names and real politics live on the canonical Linkage Scores page, never in this template; keep the pattern rows here generic. Underscored [Bracketed_Tokens] are machine-replaceable slots; spell all words out, no abbreviations and no symbols in place of words.
 
-# If [X: short-form argument or evidence statement] were true, would it necessarily [support / weaken] [Y: short-form claim statement]?
+# If this were true ([X: short-form argument or evidence statement]), it would necessarily [strengthen / weaken] the belief that: [Y: short-form claim statement]
 
 That is the only question on this page. The Linkage Score is the answer, as a degree: 1.0 means yes, Y must move if X is true. 0 means no, X can be completely true and Y doesn't budge. Anything in between means yes, but only if the assumptions named below hold. This page never debates whether X or Y is true; each has its own page for that.
 
@@ -212,9 +216,9 @@ A linkage is a single connection, but the graph it lives in matters. The tables 
 | [Other X] |   |   |
 | [Other X] |   |   |
 
-# 📜 Hidden Assumptions Required
+# 📜 Necessary Helping Arguments
 
-If the Linkage Score is below 1.0, something must be true in addition to X for Y to follow. Naming those assumptions is half the work of evaluating any linkage: they are the exact distance between this linkage and "necessarily." Each assumption is itself a claim, scored by its own sub-debate. See the Assumptions page (`/algorithms/assumptions`).
+What has to be true for X, if true, to bear on Y. Each helping argument is a claim with its own page, and the linkage score reads no higher than the weakest of them holds up there. List only what the step cannot do without: suppose X true and the helping argument false, and if X would still move Y, it is a reason to agree and not a helping argument. See the Assumptions page (`/algorithms/assumptions`).
 
 | Required for the linkage to hold | Score | Required for the linkage to fail | Score |
 |---|---|---|---|
@@ -236,7 +240,7 @@ The linkage question: If X were true, would it necessarily support (or weaken) Y
 
 Linkage Score: The degree to which the answer to the linkage question is yes: this page’s truth score, the agree share of the scored weight in the Linkage Arguments, shrunk toward the 0.50 starting point by weight k. The page Y reads it as the Linkage multiplier on X’s row. See Linkage Scores (`/algorithms/linkage-scores`).
 
-The Type field changes the question. Prediction asks “if it were observed” (how diagnostic it is: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.
+The Type field changes the question. Prediction asks “if this came true” (how diagnostic it is: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.
 
 Relevance fallacies: a straw man, whataboutism or attack on the person is a reason to disagree on this page, scored like any other row. An accusation with no support changes nothing.
 

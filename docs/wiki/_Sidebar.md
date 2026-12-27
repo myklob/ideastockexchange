@@ -59,6 +59,9 @@
 - [[Template: Uniqueness Evaluation]]
 - [[Template: Interest Validity Debate]]
 - [[Template: Stakeholder Profile]]
+- [[Template: Best Product for a Use]]
+- [[Template: Product Comparison]]
+- [[Template: Product Review]]
 
 *Index template*
 - [[Template: Media Index]]
@@ -68,7 +71,6 @@
 *Special analysis*
 - [[Template: Belief Equivalence Scorecard]]
 - [[Template: Candidate Evaluation]]
-- [[Template: Product Review]]
 - [[Template: Conflict Analysis]]
 
 *Explainer*

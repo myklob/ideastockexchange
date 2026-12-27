@@ -124,7 +124,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
   // it is made of is read out after What This Page Needs Right Now.
   const headlineTruth = truthShare(scores.totalPro, scores.totalCon)
   const position = belief.stance == null ? null : Math.round(belief.stance)
-  const meta = [
+  const filed = [
     belief.deweyNumber && <>Dewey {belief.deweyNumber}</>,
     position != null && (
       <>
@@ -183,10 +183,9 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
           Header per the canonical template (docs/BELIEF_PAGE_RULES.md):
             Belief statement, with its single Score on the heading line (the only
             number above the arguments; no sentence written for this one page, Rule 2) →
-            metadata line (Dewey / Position on the topic axis / Related / Topic pages; the
-            topic is in the breadcrumb) → "Beliefs this supports" → Argument Trees. The
-            readout of what the numbers are made of comes after What This Page Needs Right
-            Now.
+            "Beliefs this supports" → Argument Trees. The readout of what the numbers are
+            made of comes after What This Page Needs Right Now, and the filing line (Dewey /
+            Position on the topic axis / Related / Topic pages) closes the page.
         */}
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2 leading-tight">
           Belief: {belief.statement}
@@ -200,25 +199,6 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           )}
         </h1>
-        {/* Net Belief Score lives in What the numbers are made of, at the back,
-            not here: the metadata line carries only Dewey / Position on the topic
-            axis / Related / Topic pages. The position is the typed `stance`, never
-            `positivity`, which propagation overwrites with the engine's net score
-            once the belief has arguments or evidence: shown here, it would be a second
-            computed score above the arguments beside the heading's one Score. Dewey
-            is a typed number; the rules doc says a typed number without a source
-            stays blank, and the belief record carries no source field yet, so the
-            number is shown as stored. */}
-        {meta.length > 0 && (
-          <p className="text-xs text-[var(--muted-foreground)] mb-3">
-            {meta.map((part, i) => (
-              <span key={i}>
-                {i > 0 && ' · '}
-                {part}
-              </span>
-            ))}
-          </p>
-        )}
         {supports.length > 0 && (
           <p className="text-sm mb-6">
             <strong>🔗 Beliefs this supports:</strong> <LabelList labels={supports} slugs={labelSlugs} />
@@ -414,6 +394,21 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             currentBeliefId={belief.id}
           />
         </div>
+        {/* The filing line: how the page is filed is the last line on it, small, grey and
+            right-aligned, never under the title. The position is the typed `stance`, never
+            `positivity`, which propagation overwrites with the engine's net score once the
+            belief has arguments or evidence. Dewey is a typed number with no source field
+            yet, so it is shown as stored. */}
+        {filed.length > 0 && (
+          <p className="text-right text-xs text-[var(--muted-foreground)] mt-10">
+            {filed.map((part, i) => (
+              <span key={i}>
+                {i > 0 && ' · '}
+                {part}
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     </div>
   )

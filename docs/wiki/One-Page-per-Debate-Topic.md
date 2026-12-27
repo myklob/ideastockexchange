@@ -169,7 +169,7 @@ Look at the last row. "Strongly Positive" scores +22, lower than "Moderately Pos
 | -74 to -25 | -50% | Skeptical |
 | -75 and below | -100% | Strongly Oppose |
 
-Each row shows the belief, its "Top Underlying Argument" (the argument row carrying the most weight either way, or the first listed when none carries any yet: `strongest_reason`), and a **Belief Score** column. The page's caption draws the line the owner's table drew: "The Belief Score column is a separate thing: how well the belief holds up once its arguments are scored, not which way it points. A claim can sit at +100% and still score badly." On each belief page the position is printed as "Position on the topic axis (typed, not scored): -70 on a -100 to +100 scale", with a tooltip that says "It is a label, not a score: nothing on this site reads it." A belief nobody has placed goes in a row of its own, "Not labelled yet (no position typed)", rather than borrowing the 0% row, because unplaced is not the same as neutral. 180 pages carry a typed position today.
+Each row shows the belief, its "Top Underlying Argument" (the argument with the largest Total score either way: `strongest_reason`), and a **Score** column. The page's caption draws the line the owner's table drew: "The Score column is a separate thing: everything filed for the belief less everything filed against it, not which way it points. A claim can sit at +100% and still score badly." On each belief page the position is printed as "Position on the topic axis (typed, not scored): -70 on a -100 to +100 scale", with a tooltip that says "It is a label, not a score: nothing on this site reads it." A belief nobody has placed goes in a row of its own, "Not labelled yet (no position typed)", rather than borrowing the 0% row, because unplaced is not the same as neutral. 180 pages carry a typed position today.
 
 **What "positive" means is written down per topic.** "Positive" is meaningless until somebody says positive about *what*. The `axis` column of `topics.csv` says it, and the page prints it as "Positive means: ..." For online-life: "social media and phones do more good than harm; negative means more harm". For immigration: "favors more immigration; negative favors less, down to halting it". For taxes: "favors higher or broader taxation; negative favors lower or narrower taxation." 17 of the 95 topics have one. The other 78 are subjects nobody is for or against as a whole (History, Music, Physics), and see "Subjects versus sides" below for what their pages do instead.
 
@@ -238,12 +238,15 @@ See [[Pros and Cons on the Same Page]] for why the two columns belong on one pag
     row contribution    = sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
     page truth (argued) = (POS + w x p0) / (POS + NEG + w),  k = 1
-    page truth          = min(argued, weakest load-bearing component that has its own page)
+    logical validity    = the same share over the reasons alone, held at the weakest load-bearing
+                          component that has its own page and something behind it
+    verification        = the same share over the findings and predictions alone
+    page truth          = the average of the two, each weighted by what stands behind it
     belief score        = POS - NEG, open ended
 
 A multiplier with no page of its own reads a labelled constant: `CONSTS = {'K': 1, 'UNARG': 0.5, 'DEFLINK': 1, 'DEFIMP': 0.5, 'DEFUNIQ': 1}`, shown in grey on the page so a reader can see which factors nobody has argued yet ([method page, constants](https://myklob.github.io/ideastockexchange/beliefs/method.html#constants)). "Truth" is the reason's own page's truth score, so a reason rises when its own reasons get better and falls when they get knocked down, all the way down the tree. Full detail: [[Truth Score]], [[Argument Scores from Sub-Argument Scores]], [[ReasonRank]].
 
-The topic page uses two of those numbers per belief: the **truth score** (0 to 1, printed beside each linked cell) and the **belief score** (`POS - NEG`, printed in the Direction table). The Next.js app scores differently (`A / (A + D)` over argument strengths in [`scoring-engine.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts), and the overall score above for the topic axis); the two engines disagree about whether listing an unargued reason should move a score, and that disagreement is open.
+The topic page uses two of those numbers per belief: the **truth score** (0 to 1, printed beside each linked cell) and the **Score** (everything filed for the belief less everything filed against it, the number its own page leads with, printed in the Direction table). The Next.js app scores differently (`A / (A + D)` over argument strengths in [`scoring-engine.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts), and the overall score above for the topic axis); the two engines disagree about whether listing an unargued reason should move a score, and that disagreement is open.
 
 **Linkage Scores: built.** A reason's `Link` factor is the truth score of a separate linkage page that argues whether the reason, if true, bears on the conclusion. With no linkage page, `DEFLINK = 1`: a reason is trusted to be relevant until someone argues it is not, and a linkage argued well can rise as far as the page's truth goes. That is the owner's direction exactly ("start trusting, fall when argued down, rise when argued well"). See [[Linkage Scores]], [[Evidence to Conclusion Relevance Score]] and [[Template: Linkage Evaluation]].
 
@@ -277,7 +280,7 @@ The owner's page describes the three axes. The live topic page has ten more sect
 
 | Section on the page | Edge section | What the row carries | Rows filed today | Read by a score? |
 |---|---|---|---|---|
-| Continuum 1: Direction | `direction` | `category` = -100, -50, 0, +50 or +100 | 236 | No; a cell that is a page shows that page's belief score |
+| Continuum 1: Direction | `direction` | `category` = -100, -50, 0, +50 or +100 | 236 | No; a cell that is a page shows that page's Score |
 | Continuum 2: Claim Strength | `strength` | `category` = Modest, Moderate, Strong or Total; `side` = agree or disagree | 461 | No |
 | Continuum 3: General to Specific | `rung` | `category` = general, A, A.1 ...; `extra` = "branch: name" | 1,143 | No; page cells show truth |
 | Assumption Stack Behind Each Position | `stack` | `category` = oppose, mixed or support; `extra` = worldview, political, causal, specific | 231 | No |
@@ -301,7 +304,7 @@ A few of these deserve a sentence each.
 
 ## Subjects versus sides: directory pages
 
-Not every topic has two sides. Nobody is for or against History. So a topic whose `axis` column is empty, or which has nothing filed yet, renders as a **directory** instead of the full layout (code: `topic_has_sides` and the directory branch of `render_topic`). The page says: "History is a subject, not a position: nobody is simply for or against it, so this page lists what is filed here rather than placing it on a scale from oppose to support. Each belief below takes its own side, and so does any sub-topic that has two." It then lists every belief filed beneath the topic or any topic under it, with truth and belief score, the media cited under them, related topics, and the forms. A belief's typed position is not printed at all when its topic has no axis, because a position on a scale nobody defined means nothing. A topic with nothing filed says "Once a belief is filed here, this page takes the full topic layout."
+Not every topic has two sides. Nobody is for or against History. So a topic whose `axis` column is empty, or which has nothing filed yet, renders as a **directory** instead of the full layout (code: `topic_has_sides` and the directory branch of `render_topic`). The page says: "History is a subject, not a position: nobody is simply for or against it, so this page lists what is filed here rather than placing it on a scale from oppose to support. Each belief below takes its own side, and so does any sub-topic that has two." It then lists every belief filed beneath the topic or any topic under it, with its truth score and its Score, the media cited under them, related topics, and the forms. A belief's typed position is not printed at all when its topic has no axis, because a position on a scale nobody defined means nothing. A topic with nothing filed says "Once a belief is filed here, this page takes the full topic layout."
 
 This is the owner's three-dimensional idea applied honestly: the Negative-to-Positive axis exists only where someone has said what negative and positive are.
 

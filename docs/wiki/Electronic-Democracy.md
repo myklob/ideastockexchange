@@ -70,11 +70,14 @@ Positive contributions add up to POS and negative ones to NEG (as magnitudes; a 
 
 ```
 page truth (argued) = (POS + w x p0) / (POS + NEG + w)
-page truth          = min(argued, weakest load-bearing component that has its own page)
+logical validity    = the same share over the reasons alone, held at the weakest load-bearing
+                      component that has its own page and something behind it
+verification        = the same share over the findings and predictions alone
+page truth          = the average of the two, each weighted by what stands behind it
 belief score        = POS - NEG   (open-ended)
 ```
 
-`p0` and `w` are where the page starts and how heavily, set by the evidence it declares (next section). The cap means a conclusion can never be more settled than a premise it needs: if "We should go to war" rests on a load-bearing claim that reads 0.55, the conclusion reads 0.55 at most, however good everything else looks.
+`p0` and `w` are where the page starts and how heavily, set by the evidence it declares (next section). The hold means an argument can never be sounder than a premise it needs: if "We should go to war" rests on a load-bearing claim that has been argued to 0.55, the argument-based part of the conclusion reads 0.55 at most, however many good reasons are piled on it. The part that comes from findings and predictions is not held, so the conclusion can read higher than 0.55 only as far as what has been checked against the world carries it.
 
 **The consequence nobody expected.** A claim nobody has argued sits at 0.5, and `(2 x 0.5 - 1)` is 0, so listing it is worth exactly nothing. That is the defence against padding, and it is deliberate. But follow it down: a page with no rows reads 0.50, so its parent reads 0.50, and by induction every page in an argument graph where nothing is cited reads 0.50 forever. Argument about argument never touches the world. A test pins this ([`test_engines.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py), `test_argument_alone_can_never_leave_the_neutral_point`), and if it ever fails, something has been added that lets a score move without evidence. The way out is evidence, which sets `p0`.
 
@@ -122,7 +125,7 @@ The 2025 page said reasons can include:
 | Kind | Status | What happens to it today |
 |---|---|---|
 | Costs & Benefits | **Replaced** | Not reason rows, and they do not enter the truth score. They are a separate priced section, "Cost-Benefit Analysis" (the owner's heading; until December 2026 the site called it "What Acting On This Would Cost and Gain"), where each cost or benefit is a claim with its own page and Likelihood is that page's truth. See [Cost and benefit dimensions](#cost-and-benefit-dimensions). "Man-hours" is `person-hours` in the app's types ([`cba.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/types/cba.ts)) and `hours` in the Prisma schema. |
-| Logical Arguments | **Partly built** | A belief may type a `form` (its logical form), which is displayed under Logical Anatomy and not scored; 4 pages carry one. A claim can be split into components (125 component rows), each with a load-bearing flag, and the truth is capped at the weakest load-bearing component. [`integrity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py) finds structural faults (a claim used to support itself, a conclusion among its own premises, a page counted twice) that change no score. Nothing types a reason as if-then, causal or strengthening, and nothing scores a causal chain. See [[Assumptions]]. |
+| Logical Arguments | **Partly built** | A belief may type a `form` (its logical form), which is displayed under Logical Anatomy and not scored; 4 pages carry one. A claim can be split into components (125 component rows), each with a load-bearing flag, and logical validity, the part of the truth score that comes from reasons, is held at the weakest load-bearing component that has something behind it. [`integrity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/integrity.py) finds structural faults (a claim used to support itself, a conclusion among its own premises, a page counted twice) that change no score. Nothing types a reason as if-then, causal or strengthening, and nothing scores a causal chain. See [[Assumptions]]. |
 | Scientific Studies | **Replaced** | Rigor is not scored by sample size, randomization, blinding, controls or setting; none of those is a field anywhere. A finding's page declares a source type, a replication count and an agreement share instead, and those set where its truth starts. See [Scientific studies: the evidence prior](#scientific-studies-the-evidence-prior). The five rigor factors stay here as a **proposed** refinement no field carries. |
 | Media References | **Built, but shown, not counted** | 361 media pages and 375 media rows at revision `3eb69f1`. A work is not a reason on the site: the section prints "These works are shown, not counted," and its guide gives the reason, "the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason" ([reading.html#media](https://myklob.github.io/ideastockexchange/beliefs/reading.html#media)). The site's media types are Book, Study, Article, Report, Film, Podcast, Video ([`ise_tables.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/ise_tables.py)); speeches and poems are not on the list. See [Using Media as Evidence](#using-media-as-evidence). |
 
@@ -201,7 +204,7 @@ Say the genocide claim's page reads T = 0.95 with confidence 1, its linkage page
 | Linkage never argued | L = DEFLINK = 1, contribution 0.45, belief `(0.45 + 0.5)/(1.45) = 0.66` | weight 0.475, share 0.66 | linkage = its static value |
 | Genocide claim never argued (T = 0.5) | contribution exactly 0, belief stays 0.50 | weight `0.5 x 0.6 x 0.5 = 0.15`, share 0.57 | rawImpact still positive, belief still 0.99 |
 
-The last row is the volume disagreement in one line. And the second premise, "We should violently oppose genocide", has two homes on the site: as a reason on the linkage page (it is why the genocide is a reason for war), or as a load-bearing component under Logical Anatomy, in which case the war belief can read no higher than that premise does.
+The last row is the volume disagreement in one line. And the second premise, "We should violently oppose genocide", has two homes on the site: as a reason on the linkage page (it is why the genocide is a reason for war), or as a load-bearing component under Logical Anatomy, in which case the argument-based part of the war belief's truth score can read no higher than that premise does.
 
 ---
 
@@ -236,7 +239,7 @@ Every belief page has a section headed **Cost-Benefit Analysis**, which its guid
 
 A worked illustration: a benefit typed as $10 million, low $6 million, high $14 million, on a page reading 0.7, has expected value $7 million and range $4.2 million to $9.8 million.
 
-The corpus at revision `3eb69f1` (28 November 2026): 451 cost and benefit rows on 91 pages, 411 naming who gains or pays, 151 carrying a magnitude, and **0** carrying a range (`content/edges.csv`, section `cba`; open decision 3 in CLAUDE.md). Filling the ranges is the owner's estimate to make, and every belief page says so.
+The tables at revision `1d88409` (25 December 2026): 486 cost and benefit rows on 101 pages, 446 naming who gains or pays, 162 carrying a magnitude, and **2** carrying a range (`content/edges.csv`, section `cba`). A range is filled only where a row's own sentence states one. Every other magnitude is a single figure, and the belief page says so.
 
 None of this enters the truth score. A cost is a claim about the world that gets priced, not a reason that scores: the belief score is arguments, evidence and predictions only (the row rule at `tools/static-site/score_reference.py:172`; `cba` rows are not among the rows it reads). That matches the owner's direction: for choices of action, the question is costs and benefits across every stakeholder with a legitimate interest, the quantity and quality of interests met, under different assumptions about which interests are valid. It is a different question from whether a belief is true, answered in a different section.
 

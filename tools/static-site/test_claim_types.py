@@ -136,7 +136,7 @@ class TestOnTheSite(unittest.TestCase):
         for key in ('b', 'c', 'n', 'r'):
             h = RS.render_belief(self.c, self.c.tabs[key])
             m = re.search(r'Kind of claim: <a href="\.\./types\.html#(\w+)">[^<]+</a>(?= ·|</p>)', h)
-            self.assertIsNotNone(m, f'{key}: no kind line under the heading')
+            self.assertIsNotNone(m, f'{key}: no kind line on the page')
             panel = h[h.find('id="score-how"'):]
             read = re.search(r'How the kind was read: ([^<]+)\.</p>', panel)
             self.assertIsNotNone(read, f'{key}: the Score panel does not say how the kind was read')
