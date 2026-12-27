@@ -751,7 +751,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     prediction's own, as text to copy, with Kalshi's instructions, a post that tags Polymarket
     and a form that links a market already listed. A linked market is shown among the page's
     numbers under the exchange's name, **On Kalshi** or **On Polymarket**, and under the
-    prediction wherever it is listed. Neither exchange lets a site open a market, no price is
+    prediction wherever it is listed. Beside a single market on Polymarket, **Show its price**
+    opens Polymarket's own card for it. Neither exchange lets a site open a market, no price is
     copied onto a page, and no score reads an exchange (`tools/static-site/exchanges.py`).
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a

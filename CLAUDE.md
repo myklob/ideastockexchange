@@ -972,12 +972,19 @@ rules, not its title, would settle the page's question: the same measure, the sa
 method page). A market that has closed is not linked;
 what happened is recorded from the primary source. `kalshi.com` answers a script with a bot checkpoint, so a Kalshi address
 is confirmed another way (a search index) and never by getting past it; `polymarket.com` answers 200 for any address, so the
-page's own title is checked. No price, volume or outcome on an
-exchange is fetched, shown or read by any score, and no scorer imports the module (`test_exchanges.py`). **A Score is not
-offered as an exchange question**, which is this site's judgment and is said so on the method page: anyone can move a Score
-by posting, the site's own pools can bar a poster from winning and an outside exchange could not, so real money on the
-number would pay people to post junk. If the owner wants it anyway, the question to offer is a pool's own: higher or lower
-on its day than the Score it opened at.
+page's own title is checked. **A linked market's price is shown by the exchange and never copied.** A link to a single
+market on Polymarket (`/event/<event>/<market>`, `exchanges.card`) has a button, Show its price, that opens the card
+Polymarket makes for other websites, without its trade buttons (`price()` in `page.js`); nothing is asked of Polymarket
+until it is pressed, and `privacy.html` says so. An address that names an event of several markets has no button, because
+the card would show the first of them. **Never read Kalshi's data through its API**: its developer agreement
+(`exchanges.TERMS`, section 3, read 2026-12-27) limits it to a member's own trading and forbids storing it or showing it to
+others without written authorization, so a Kalshi link is a link and its markets are looked for with a web search. (Three
+findings filed before this was read quote a price from it; the unpublished app's `scripts/sync-external-markets.ts` would
+read it, so do not run that.) No price, volume or outcome on an exchange is read by any score, and no scorer imports the
+module (`test_exchanges.py`). **A Score is not offered as an exchange question**, which is this site's judgment and is said
+so on the method page: anyone can move a Score by posting, the site's own pools can bar a poster from winning and an outside
+exchange could not, so real money on the number would pay people to post junk. If the owner wants it anyway, the question to
+offer is a pool's own: higher or lower on its day than the Score it opened at.
 
 **A war of ideas ties a game to a Score, and nothing comes back** (`wars.py`, `site_api.py`; the owner, December 2026: "an
 API that would let people have a 'war of ideas' that allows them to start from scratch with today's belief score (about god
