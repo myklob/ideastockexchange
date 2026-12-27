@@ -6,7 +6,7 @@ simply decline to count. It is somebody's bet or war all the same, so it is neve
 
     a reader      leaves it out
     a writer      puts it back as it stands when it writes the table out again (unread)
-    the check     on a pull request fails and names it (integrity.py)
+    the check     on a pull request fails and names it (history.py --lines)
     the nightly   job writes nothing down while a table it goes by has one (history.unread)
 
 Each table's own module says what its lines are. This one reads them, knows no rule and works out no number."""

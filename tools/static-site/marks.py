@@ -120,7 +120,7 @@ def main(argv=None):
     left, lost = waiting(a.content, today), HISTORY.unread(a.content, 'marks.csv', 'recounts.csv')
     if lost: print('::error::Nothing is written down while a line cannot be read: ' + '; '.join(lost))
     if left: print('::error::No Score could be written down for ' + ', '.join(f'{k} on {d}' for k, d in left))
-    return 1 if left else 0
+    return 1 if left or lost else 0
 
 
 if __name__ == '__main__':

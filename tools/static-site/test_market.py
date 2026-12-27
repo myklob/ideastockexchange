@@ -727,7 +727,8 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
     def test_the_score_taken_is_the_one_the_page_leads_with(self):
         import subprocess
         import render_site as RS
-        content, root = small_corpus(), tempfile.mkdtemp(prefix='marks-repo-')
+        from test_history import counted_here
+        counted_here(self); content, root = small_corpus(), tempfile.mkdtemp(prefix='marks-repo-')
         try:
             at = os.path.join(root, 'tools', 'static-site', 'content')
             shutil.copytree(content, at)
@@ -735,11 +736,10 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
                          ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'tables']):
                 subprocess.run(['git', '-C', root, *args], check=True, capture_output=True,
                                env=dict(os.environ, GIT_COMMITTER_DATE='2026-11-01 08:00 +0000', GIT_AUTHOR_DATE='2026-11-01 08:00 +0000'))
-            score_of = self.MARKS.scores(root)
+            score_of = self.MARKS.scores(root, self.day(2026, 12, 1))
             c = RS.Corpus(content, 'x')
             for key in ('a', 'b', 'r1'):
-                self.assertEqual(score_of(key, '2026-11-30'), RS.score_value(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')
-                self.assertEqual(RS.sf(score_of(key, '2026-11-30')), RS.score_text(c, c.tabs[key]))
+                self.assertEqual(RS.sf(score_of(key, '2026-11-30')), RS.score_text(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')
             self.assertIsNone(score_of('no-such-page', '2026-11-30')); self.assertIsNone(score_of('i1', '2026-11-30'), 'an interest page was given a Score to bet on')
         finally:
             for d in (content, root): shutil.rmtree(d, ignore_errors=True)

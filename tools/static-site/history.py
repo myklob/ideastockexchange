@@ -28,6 +28,7 @@ version of the tables each day was worked out from, with how many entries they h
     python3 history.py --record            bring the record up to date, commit, push, start the publish
     python3 history.py --write             bring it up to date here and stop (history.csv, history_days.csv and recounts.csv)
     python3 history.py --write --all       work every day out again
+    python3 history.py --lines             is every line of the tables of wars and bets one the site can read (ledger.py)
 
 The record sits behind the same wall as marks.csv and wars.csv: Scores are read to write it, and no scorer reads it
 (test_history.py). It is not what a bet or a war is held to: those keep the number written down for them. The job that
@@ -428,12 +429,16 @@ class Repo:
         """scores() of the tables at one version by the code of another, or in words why that code cannot count them."""
         if (code, tables) not in self.counted:
             with tempfile.TemporaryDirectory(prefix='history-') as d:
-                at, said = os.path.join(d, 'code'), os.path.join(d, 'said.json'); self.unpack(code, at, *BESIDE)
-                r = subprocess.run([sys.executable, '-B', '-c', ASK, self.tables(tables, os.path.join(d, 'tables')), said], cwd=os.path.join(at, *AT.strip('/').split('/')),
-                                   env={k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}, capture_output=True, text=True, timeout=LONG)
-                if r.returncode or not os.path.exists(said): raise RuntimeError(f'The tables at {tables} could not be counted by the code at {code}: {r.stderr.strip()[-600:] or "it gave no answer"}')
-                with open(said, encoding='utf-8') as fh: self.counted[code, tables] = json.load(fh)
+                self.counted[code, tables] = self.ask(code, self.tables(tables, os.path.join(d, 'tables')), d)
         return self.counted[code, tables]
+
+    def ask(self, code, content, into):
+        """The same of tables that lie in a folder, by the code of a version, which is written under `into` and run in a process of its own."""
+        at, said = os.path.join(into, 'code'), os.path.join(into, 'said.json'); self.unpack(code, at, *BESIDE)
+        r = subprocess.run([sys.executable, '-B', '-c', ASK, content, said], cwd=os.path.join(at, *AT.strip('/').split('/')),
+                           env={k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}, capture_output=True, text=True, timeout=LONG)
+        if r.returncode or not os.path.exists(said): raise RuntimeError(f'The code at {code} ended without saying how it counts the tables: {r.stderr.strip()[-600:] or "it gave no reason"}')
+        with open(said, encoding='utf-8') as fh: return json.load(fh)
 
 
 class Unreadable(Exception):
@@ -784,6 +789,7 @@ def record(content=CONTENT, repo=None, today=None, run=None, root=None, pushed=F
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--waiting', action='store_true', help='print how many days are to be added, and one more when the days already there have to be worked out again or a change in the rule left out of a war or a bet, and stop')
+    ap.add_argument('--lines', action='store_true', help='name every line of the tables of wars and bets that cannot be read, end in an error when there is one, and stop')
     ap.add_argument('--record', action='store_true', help='bring the record up to date, commit and push')
     ap.add_argument('--write', action='store_true', help='bring the record up to date (history.csv, history_days.csv and recounts.csv) and stop')
     ap.add_argument('--all', action='store_true', help='with --write: work every day out again')
@@ -793,6 +799,10 @@ def main(argv=None):
     ap.add_argument('--ref', default='HEAD', help='where the default branch stands in it (default: HEAD)')
     ap.add_argument('--today', help='the day to stop before, YYYY-MM-DD (default: today, UTC)')
     a = ap.parse_args(argv)
+    if a.lines:
+        lost = unread(a.content)
+        if lost: print(f'::error::Not a line the site could have written, so it counts for nothing: {"; ".join(lost)}. A day is written 2026-12-31, and a number stands alone.')
+        return 1 if lost else 0
     repo, today = Repo(a.repo, a.ref), a.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     if not (a.record or a.write):
         days, versions = read_days(a.content), repo.versions(today)

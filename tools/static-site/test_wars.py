@@ -241,7 +241,7 @@ class TestNoScoreReadsAWar(unittest.TestCase):
                                 f'{name}.py reads the wars of ideas')
 
     def test_the_rule_and_the_files_score_nothing_and_fetch_nothing(self):
-        for name, may in (('wars', {'csv', 'datetime', 'os', 're'}), ('site_api', {'wars'})):
+        for name, may in (('wars', {'csv', 'datetime', 'os', 're', 'ledger'}), ('ledger', {'csv', 'os', 're'}), ('site_api', {'wars'})):
             with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
             got = set()
             for node in ast.walk(ast.parse(src)):
@@ -436,7 +436,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         # a character reads the record of a belief's Score, which holds belief a here, and belief a has met a change in the rule
         for d in (cls.with_, cls.without):
             HISTORY.write(d, [('2020-01-01', 'a', 2.5, [])], [('2020-01-01', '0' * 40, n)])
-            RC.write(d, {RC.belief('a'): [RC.Recount('2020-01-01', '0' * 40, 1.0, 1.75, '2020-01-02')]})
+            RC.write(d, {RC.belief('a'): [RC.Recount('a' * 40, '2020-01-01', '0' * 40, 1.0, 1.75)]})
         cls.out_w, cls.out_n, cls.out_2 = (tempfile.mkdtemp(prefix=p) for p in ('wars-w-', 'wars-n-', 'wars-2-'))
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
         cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
