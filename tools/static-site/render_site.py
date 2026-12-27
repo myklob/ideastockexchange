@@ -996,20 +996,32 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
 def ledger_with_reasons(H, c, pid, s):
     """The findings filed on this page, plus those filed under its reasons, each saying which it bears on. A
     finding under a reason reaches this page through that reason's truth score, so its row here shows the
-    score it earns on the reason's own page and is marked as counted there."""
+    score it earns on the reason's own page and is marked as counted there. A finding filed in more than one of
+    these places is one row that names each of them: a poll listed twice reads as two polls. The row keeps the
+    figures of the first place, which is this page wherever the finding is filed here."""
     sp = c.specs[pid]
-    F, A = list(sp['evid']['for']), list(sp['evid']['against'])
-    RF, RA = list(s['rows']['for']), list(s['rows']['against'])
-    BF, BA = [None] * len(F), [None] * len(A)
+    here = 'this belief' if c.kind(pid) == 'belief' else 'this claim'
+    out = {}
+    for side in ('for', 'against'):
+        specs, rows = list(sp['evid'][side]), list(s['rows'][side])
+        out[side] = (specs, rows, [None] * len(specs), {d['id']: n for n, d in enumerate(specs) if is_page(d.get('id'))})
     for side, lst in (('agree', sp['args']['agree']), ('disagree', sp['args']['disagree'])):
         for d in lst:
             if not is_page(d.get('id')): continue
             rs, rst = c.specs[d['id']], c.stats(d['id'])
-            tag = H.a(d['id'], c.short(d['id'], 60)) + ' <span class="tk">counted on that page</span>'
-            for ev, rows, supports in ((rs['evid']['for'], rst['rows']['for'], True), (rs['evid']['against'], rst['rows']['against'], False)):
-                helps = supports if side == 'agree' else not supports
-                if helps: F += ev; RF += rows; BF += [(tag, d['id'])] * len(ev)
-                else: A += ev; RA += rows; BA += [(tag, d['id'])] * len(ev)
+            reason = H.a(d['id'], c.short(d['id'], 60))
+            tag = reason + ' <span class="tk">counted on that page</span>'
+            for sec in ('for', 'against'):
+                specs, rows, bears, at = out['for' if (sec == 'for') == (side == 'agree') else 'against']
+                for ev, r in zip(rs['evid'][sec], rst['rows'][sec]):
+                    n = at.get(ev['id']) if is_page(ev.get('id')) else None
+                    if n is None:
+                        if is_page(ev.get('id')): at[ev['id']] = len(specs)
+                        specs.append(ev); rows.append(r); bears.append((tag, d['id']))
+                    else:
+                        first, home = bears[n] or (here, pid)
+                        bears[n] = (f'{first}, and {reason if home == pid else tag}', home)
+    (F, RF, BF, _), (A, RA, BA, _) = out['for'], out['against']
     return F, A, RF, RA, BF, BA
 
 def sensitivity_section(H, c, pid):
@@ -1177,13 +1189,12 @@ def two_parts_line(c, pid, s):
             f'{f2(tp["verification"])} (weight {f2(tp["w_verification"])}) · truth {f2(s["truth"])}, their weighted average '
             '(<a href="../method.html#parts">how</a>)</p>')
 
-def evidence_totals(c, pid, s, counting, shown):
-    """The lines under a page's findings. `shown` counts those filed under its reasons too, which weigh on the reason's page."""
-    sp = c.specs[pid]; weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
+def evidence_totals(c, pid, s, counting, bears):
+    """The lines under a page's findings. `bears` says of each one shown whether it is filed under a reason too, where it weighs on the reason's page."""
+    weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
     if counting:
-        under = shown - len(sp['evid']['for']) - len(sp['evid']['against'])
         first = (f'<p class="tot">Findings filed on this {"belief" if c.kind(pid) == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
-                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
+                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if any(bears) else '') + '</p>')
     else:
         first = f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>'
     return first + (f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
@@ -1448,7 +1459,7 @@ def render_belief(c, pid):
         o.append(two_sided(H, c, 'Supporting', 'Weakening',
                            evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                            evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting), level=4))
-        if LF or LA: o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA)))
+        if LF or LA: o.append(evidence_totals(c, pid, s, counting, LBF + LBA))
         o.append(add_form(H.up, 'evidence', 'agree', key))
         if predicted:
             o.append(f'<h4 class="sub" id="predictions">{esc(PREDICTED_TITLE)}</h4>')
@@ -1481,7 +1492,7 @@ def render_belief(c, pid):
       o.append(two_sided(H, c, 'Supporting', 'Weakening',
                          evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                          evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting)))
-      o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA))
+      o.append(evidence_totals(c, pid, s, counting, LBF + LBA)
                + add_form(H.up, 'evidence', 'agree', key) + '</section>')
     else: todo.append('Evidence Ledger')
     # ---- objective criteria: the yardstick named before the reading
