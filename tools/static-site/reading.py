@@ -304,7 +304,8 @@ def sections(min_voters=3):
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, shown '
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. A finding filed in '
+            'more than one of these places is shown once and names each of them. Rests on, shown '
             'where the kind of source or more than one replication is recorded, names them; both are typed by the '
             'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
@@ -493,6 +494,18 @@ def sections(min_voters=3):
             'to this page. None of them requires agreeing with the page, and each one links to the form it goes in, or to '
             'Contribute when no form takes it (a criterion&rsquo;s first reading).',
         ], None),
+        ('consensus', 'Consensus', [
+            'A belief has reached consensus when its Score has settled and enough different people have tested it. Five tests '
+            'say whether that has happened, and all five have to be passed: the Score has been steady, enough people have filed '
+            'reasons, findings or predictions here or beneath, no one person filed most of them, the sources have been checked, and the reasons '
+            'have something filed on their own pages.',
+            'Consensus here means the question has been worked through, and never that people agree or that the belief is true. '
+            'A belief can reach it with a Score below zero. Votes are not counted, and no score reads any of this.',
+            'Two figures under the table make a consensus stronger without being needed for it: how many linkages have been '
+            'argued, and how many independent studies are cited, with how many of those were blind (the people taking part, or '
+            'the people judging the result, did not know who was in which group).',
+            'The number of days the Score has been steady opens the page&rsquo;s <a href="#history">Score History</a>, which it is read from.',
+        ], ('consensus', 'method.html#consensus')),
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
             'are read off the tables above; What this rests on is the source the page itself cites, Relied on reads the '

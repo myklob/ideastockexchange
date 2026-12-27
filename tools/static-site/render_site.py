@@ -46,6 +46,8 @@ import ameliorate as AMEL
 import argdown as ARGDOWN
 import reason_tracker as TRACKER
 import elsewhere as ELSE
+import datetime
+import consensus as CONS
 import address as ADDRESS
 import personal as PERSONAL
 from export_db import export as export_db
@@ -133,7 +135,7 @@ class Corpus:
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
         self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
-        self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, never scored
+        self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, read by consensus.py, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
         self.elsewhere = []     # the same claim on another argument site (content/elsewhere.csv, elsewhere.py); a link, never scored
         self.relevance = {}     # (key, on) -> counts of votes on whether a claim bears on a page; shown, never scored
@@ -571,6 +573,7 @@ def provenance_line(d, up='../'):
     url = str(d.get('url') or '').strip()
     if re.match(r'^https?://', url): parts.append(f'<a href="{esc(url)}" rel="nofollow noopener">read the source</a>')
     if d.get('checked'): parts.append(f'checked {esc(d["checked"])}')
+    if d.get('blind') in CONS.BLIND: parts.append(CONS.BLIND[d['blind']])
     if d.get('added_by'):
         who = str(d['added_by']).lstrip('@'); slug = user_slug(who)
         on = f' on {esc(d["added"])}' if d.get('added') else ''
@@ -994,20 +997,32 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
 def ledger_with_reasons(H, c, pid, s):
     """The findings filed on this page, plus those filed under its reasons, each saying which it bears on. A
     finding under a reason reaches this page through that reason's truth score, so its row here shows the
-    score it earns on the reason's own page and is marked as counted there."""
+    score it earns on the reason's own page and is marked as counted there. A finding filed in more than one of
+    these places is one row that names each of them: a poll listed twice reads as two polls. The row keeps the
+    figures of the first place, which is this page wherever the finding is filed here."""
     sp = c.specs[pid]
-    F, A = list(sp['evid']['for']), list(sp['evid']['against'])
-    RF, RA = list(s['rows']['for']), list(s['rows']['against'])
-    BF, BA = [None] * len(F), [None] * len(A)
+    here = 'this belief' if c.kind(pid) == 'belief' else 'this claim'
+    out = {}
+    for side in ('for', 'against'):
+        specs, rows = list(sp['evid'][side]), list(s['rows'][side])
+        out[side] = (specs, rows, [None] * len(specs), {d['id']: n for n, d in enumerate(specs) if is_page(d.get('id'))})
     for side, lst in (('agree', sp['args']['agree']), ('disagree', sp['args']['disagree'])):
         for d in lst:
             if not is_page(d.get('id')): continue
             rs, rst = c.specs[d['id']], c.stats(d['id'])
-            tag = H.a(d['id'], c.short(d['id'], 60)) + ' <span class="tk">counted on that page</span>'
-            for ev, rows, supports in ((rs['evid']['for'], rst['rows']['for'], True), (rs['evid']['against'], rst['rows']['against'], False)):
-                helps = supports if side == 'agree' else not supports
-                if helps: F += ev; RF += rows; BF += [(tag, d['id'])] * len(ev)
-                else: A += ev; RA += rows; BA += [(tag, d['id'])] * len(ev)
+            reason = H.a(d['id'], c.short(d['id'], 60))
+            tag = reason + ' <span class="tk">counted on that page</span>'
+            for sec in ('for', 'against'):
+                specs, rows, bears, at = out['for' if (sec == 'for') == (side == 'agree') else 'against']
+                for ev, r in zip(rs['evid'][sec], rst['rows'][sec]):
+                    n = at.get(ev['id']) if is_page(ev.get('id')) else None
+                    if n is None:
+                        if is_page(ev.get('id')): at[ev['id']] = len(specs)
+                        specs.append(ev); rows.append(r); bears.append((tag, d['id']))
+                    else:
+                        first, home = bears[n] or (here, pid)
+                        bears[n] = (f'{first}, and {reason if home == pid else tag}', home)
+    (F, RF, BF, _), (A, RA, BA, _) = out['for'], out['against']
     return F, A, RF, RA, BF, BA
 
 def sensitivity_section(H, c, pid):
@@ -1175,13 +1190,12 @@ def two_parts_line(c, pid, s):
             f'{f2(tp["verification"])} (weight {f2(tp["w_verification"])}) · truth {f2(s["truth"])}, their weighted average '
             '(<a href="../method.html#parts">how</a>)</p>')
 
-def evidence_totals(c, pid, s, counting, shown):
-    """The lines under a page's findings. `shown` counts those filed under its reasons too, which weigh on the reason's page."""
-    sp = c.specs[pid]; weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
+def evidence_totals(c, pid, s, counting, bears):
+    """The lines under a page's findings. `bears` says of each one shown whether it is filed under a reason too, where it weighs on the reason's page."""
+    weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
     if counting:
-        under = shown - len(sp['evid']['for']) - len(sp['evid']['against'])
         first = (f'<p class="tot">Findings filed on this {"belief" if c.kind(pid) == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
-                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
+                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if any(bears) else '') + '</p>')
     else:
         first = f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>'
     return first + (f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
@@ -1338,6 +1352,9 @@ def render_belief(c, pid):
     if kv > 0 or s['nrows']: read.append(('Confidence', pct(kv) + '. Weakest parts: ' + ' · '.join(f'{k.replace("_"," ")} {pct(v)}' for k, v in weak_first)))
     read.append(('Relied on', rank_note(c, pid)))
     read.append(('Engagement', engagement_note(c, pid)))
+    if k == 'belief' and s['nrows']:
+        cn = consensus_of(c, pid)
+        read.append(('Consensus', f'{"Reached" if cn["reached"] else "Not reached"}, {cn["met"]} of {len(cn["tests"])} <a href="#consensus">tests</a> passed.'))
     for side, lab in (('agree', 'Strongest reason for'), ('disagree', 'Strongest reason against')):
         pairs = list(zip(sp['args'][side], s['rows'][side]))
         if pairs and counting:
@@ -1443,7 +1460,7 @@ def render_belief(c, pid):
         o.append(two_sided(H, c, 'Supporting', 'Weakening',
                            evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                            evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting), level=4))
-        if LF or LA: o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA)))
+        if LF or LA: o.append(evidence_totals(c, pid, s, counting, LBF + LBA))
         o.append(add_form(H.up, 'evidence', 'agree', key))
         if predicted:
             o.append(f'<h4 class="sub" id="predictions">{esc(PREDICTED_TITLE)}</h4>')
@@ -1476,7 +1493,7 @@ def render_belief(c, pid):
       o.append(two_sided(H, c, 'Supporting', 'Weakening',
                          evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                          evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting)))
-      o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA))
+      o.append(evidence_totals(c, pid, s, counting, LBF + LBA)
                + add_form(H.up, 'evidence', 'agree', key) + '</section>')
     else: todo.append('Evidence Ledger')
     # ---- objective criteria: the yardstick named before the reading
@@ -1771,6 +1788,7 @@ def render_belief(c, pid):
         o.append(H.section('What this page needs right now', None, GUIDE.link('needs')))
         o.append('<table class="plain"><thead><tr><th class="rk">#</th><th>The gap</th><th>Where it goes</th><th>Who is best placed to fill it</th></tr></thead><tbody>'
                  + ''.join(f'<tr><td class="rk">{i}</td><td class="t">{g}</td><td class="u"><a href="#{anchor}">{esc(w)}</a></td><td class="u">{esc(who)}</td></tr>' for i, (g, w, who, anchor) in enumerate(gaps, 1)) + '</tbody></table></section>')
+    if k == 'belief' and s['nrows']: o.append(consensus_section(H, c, pid))
     o.append(H.section('What the numbers are made of', GREY_KEY if '<span class="g"' in readout else None, GUIDE.link('numbers'), anchor='numbers'))
     o.append(readout)
     o.append('</section>')
@@ -1801,6 +1819,70 @@ PUBLIC = ADDRESS.SITE
 # What the names in a page's structured data mean: schema.org's own, then this site's (vocab.CONTEXT, written once to
 # data/ise-context.jsonld). A program follows the address, and one that knows only schema.org reads the first.
 LD_CONTEXT = [{'@vocab': 'https://schema.org/'}, PUBLIC + 'data/ise-context.jsonld']
+
+def consensus_of(c, pid):
+    """The five tests of consensus and its two strengths for a belief page (consensus.py), read from what is filed on
+    the page and on every page beneath it. Nothing here goes back into a number."""
+    memo = c.__dict__.setdefault('_consensus', {})
+    if pid in memo: return memo[pid]
+    # only what argues the belief: its reasons, findings and predictions, the page behind each one's linkage, importance
+    # and uniqueness, and the same beneath those. A more general belief it links, or a definition, tests nothing here.
+    below = c.__dict__.get('_argued_below')
+    if below is None:
+        below = c._argued_below = {}
+        for e in c.norm_edges:
+            if e['section'] in CONS.ENTRIES:
+                below.setdefault(e['page_id'], set()).update(e[k] for k in ('claim_id', 'link_id', 'imp_id', 'uniq_id') if e.get(k))
+    by = c.__dict__.get('_entries_by_page')
+    if by is None:
+        by = c._entries_by_page = {}
+        for e in c.rows[1]:
+            if e.get('section') not in CONS.ENTRIES: continue
+            x = IT.parse_extra(e.get('extra'))
+            by.setdefault(e.get('page'), []).append((e, x, user_slug(x.get('added_by')) or getattr(c, 'maintainer', None) or 'maintainer'))
+    seen, todo = {pid}, [pid]
+    while todo:
+        for r in below.get(todo.pop(), ()):
+            if r not in seen: seen.add(r); todo.append(r)
+    filed, findings = {}, []
+    for p in sorted(seen):
+        for e, x, who in by.get(c.key.get(p), ()):
+            if who.lower() != CONS.NOBODY: filed[who.lower()] = filed.get(who.lower(), 0) + 1
+            if e['section'] == 'evidence':
+                own = EV.classify(c.specs.get(c.tabs.get(e.get('claim'))) or {})
+                findings.append((CONS.names(x.get('url'), e.get('source')) or {e.get('claim') or e.get('text')}, own['key'], own['erq'],
+                                 x.get('blind'), CONS.dated(x.get('checked'))))
+    sp, s = c.specs[pid], c.stats(pid)
+    reasons = sp['args']['agree'] + sp['args']['disagree']
+    listed = reasons + sp['evid']['for'] + sp['evid']['against'] + sp.get('pred_true', []) + sp.get('pred_false', [])
+    def argued(p):
+        q = c.specs.get(p) if is_page(p) else None
+        return bool(q) and any((q.get(a) or {}).get(b) for a, b in (('args', 'agree'), ('args', 'disagree'), ('evid', 'for'), ('evid', 'against')))
+    memo[pid] = CONS.measure(HISTORY.levels(c.history.get(c.key[pid]) or []), MARKET.shown(score_value(c, pid)), s['tally']['gross'], PRED.today_of(c), filed, findings,
+                             sum(argued(d.get('id')) for d in reasons), len(reasons), sum(argued(d.get('link')) for d in listed), len(listed))
+    return memo[pid]
+
+
+def consensus_section(H, c, pid):
+    m = consensus_of(c, pid); T = m['tests']
+    of = lambda t: f'{pct(t["value"])} ({t["n"]} of {t["of"]})' if t['of'] else ''
+    days = str(T['settled']['value'])
+    now = {'settled': f'<a href="#history">{days}</a>' if score_history(c, pid) else days, 'people': str(T['people']['value']),
+           'diversity': pct(T['diversity']['value']) if T['diversity']['value'] is not None else '', 'sources': of(T['sources']), 'reasons': of(T['reasons'])}
+    need = {'settled': f'{CONS.DAYS} or more', 'people': f'{CONS.PEOPLE} or more', 'diversity': f'{pct(CONS.SHARE)} or less',
+            'sources': f'{pct(CONS.SOURCES)} or more', 'reasons': f'{pct(CONS.REASONS)} or more'}
+    o = [H.section('Consensus', f'{"Reached" if m["reached"] else "Not reached"}: {m["met"]} of {len(T)} tests passed. Votes are not counted.', GUIDE.link('consensus'), anchor='consensus')]
+    o.append('<table class="plain"><thead><tr><th>Test</th><th>Now</th><th>Needed</th><th>Passed</th></tr></thead><tbody>'
+             + ''.join(f'<tr><td class="t"><span{tip_attr(CONS.TESTS[k][1])}>{esc(CONS.TESTS[k][0])}</span></td><td>{now[k]}</td><td>{need[k]}</td>'
+                       f'<td>{"Yes" if t["met"] else "No"}</td></tr>' for k, t in T.items()) + '</tbody></table>')
+    st, more = m['studies'], []
+    if m['links']['of']: more.append(f'Linkages argued: {m["links"]["n"]} of {m["links"]["of"]}')
+    if st['studies']:
+        kinds = [f'{n} {w}' for n, w in ((st['trials'], 'randomized'), (st['blind'], 'blind')) if n]
+        more.append(f'Independent studies cited: {st["studies"]}' + (f' ({", ".join(kinds)})' if kinds else ''))
+    if more: o.append('<p class="tot">' + ' · '.join(more) + '</p>')
+    return ''.join(o) + '</section>'
+
 
 def share_text(c, pid):
     """A belief page as plain text a reader can paste into a reply anywhere: the claim, its Score, the two strongest
@@ -8564,6 +8646,11 @@ def page_json(c, pid):
                           'weight_of_logical_validity': r6(tp['w_validity']), 'weight_of_verification': r6(tp['w_verification']),
                           'total': round(s['truth'], 6), 'argued': tp['argued'], 'verified': tp['verified']}
     out['share_price'] = {'for': round(MARKET.price(s['truth'], 'agree'), 6), 'against': round(MARKET.price(s['truth'], 'disagree'), 6)}
+    if k == 'belief':
+        m = consensus_of(c, pid)
+        out['consensus'] = {'reached': m['reached'], 'passed': m['met'],
+                            'tests': {n: dict(value=r6(t['value']), needed=t['need'], passed=t['met']) for n, t in m['tests'].items()},
+                            'linkages_argued': m['links']['n'], 'linkages': m['links']['of'], 'studies': m['studies']}
     if k in ('belief', 'claim'):
         im = VW.importance(c, pid)
         out['importance'] = ({'value': round(im['value'], 6), 'interest': c.key[im['interest']], 'argued': im['argued']} if im else None)
@@ -9666,6 +9753,7 @@ OUTLINE_DETAILS = [
     ('Address', 'Where the source can be read. In an outline that is not strict, a bare web address in new words moves here by itself.',
      'Address: https://www.example.org/report'),
     ('Checked', 'The day the address was checked, as YYYY-MM-DD.', 'Checked: 2026-10-31'),
+    ('Blind', 'On a finding that is a study: double, single, open or not reported.', 'Blind: double'),
     ('Settled by', 'When and how a prediction is settled.', 'Settled by: Annual financial disclosure reports filed in 2032'),
     ('Estimate', 'The central estimate of a cost or benefit, as a number, written positive: the side says whether it is a cost.', 'Estimate: 40000'),
     ('Low end', 'The low end of the estimate; High end: is the high end.', 'Low end: 5000'),
@@ -9994,6 +10082,7 @@ def tips():
         out.update({f'i{i}': t for i, t in enumerate(GUIDE.INTEREST_COLUMNS.values())})
         out.update({f's{i}': t for i, t in enumerate(GUIDE.SWEEP_COLUMNS.values())})
         out.update({f'v{i}': t for i, t in enumerate(GUIDE.VERDICTS.values())})
+        out.update({f'c{i}': t for i, (_, t) in enumerate(CONS.TESTS.values())})
         _TIPS = out
     return _TIPS
 _TIPS = None

@@ -26,7 +26,7 @@ COLW = {'A': 6, 'B': 5, 'C': 46, 'D': 8, 'E': 8, 'F': 8, 'G': 8, 'H': 8, 'I': 8,
 LS = dict(id='A', rank='B', text='C', c1='D', c2='E', c3='F', c4='G', c5='H', c6='I', c7='J', c8='K')
 RS = dict(id='L', rank='M', text='N', c1='O', c2='P', c3='Q', c4='R', c5='S', c6='T', c7='U', c8='V')
 IDFONT = Font(size=8, color='A0A0A0'); IDLINK = Font(size=8, color='7F9FBF', underline='single')
-SITE = 'https://myklob.github.io/ideastockexchange/'
+from address import SITE  # where the site is, so a link in a workbook opened anywhere still works
 # Where the long explanation of a rule lives. Every target is a section of this site's own
 # method page, so a built site carries its whole methodology and depends on nothing outside it.
 WIKI = {k: 'method.html#' + a for k, a in {

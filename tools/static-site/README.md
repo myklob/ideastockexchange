@@ -161,6 +161,8 @@ discount and is meant to be.
     market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
                          pool on whether a page's Score will be higher or lower on a set day; the ledger is
                          content/stakes.csv, and nothing that scores reads it
+    consensus.py         whether a belief has reached consensus: a Score that has settled and enough different people
+                         testing it, five tests with published bars; nothing that scores reads it
     history.py           each belief and claim page's Score at the end of each day it changed, and what moved it, worked
                          out from the versions of the tables the repository holds; a nightly job keeps
                          content/history.csv, every page's Score History shows it, and nothing that scores reads it
@@ -551,8 +553,8 @@ falsifiability test, costs and benefits, interests) is complete and comes first 
 only the complete beliefs and the pages beneath them, for a build that has to be finished work only.
 
 `.github/workflows/pages.yml` runs the test suite and then `render_site.py` on every push to `master` that touches
-this folder or the root `index.html`, then deploys: the root `index.html` becomes the site front page and the
-generated pages sit under `beliefs/`. The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
+this folder, then deploys: the generated pages sit under `beliefs/`, and `front.py` writes what stands above them (the
+home page again, and a page for an address that holds nothing). The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
 Build and deployment).
 
 To change the content, edit `ISE_Data_Entry.xlsx` (the how-to-use sheet inside it explains the columns), run

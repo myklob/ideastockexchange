@@ -586,6 +586,26 @@ reads the same on every page is never written into a page**. It goes in `page.js
 `test_render.py::TestPeopleCanTakePart` holds the size of a bare claim page, and the publish fails above 900 MB
 (`SIZE_LIMIT`). The answer to that failure is to write a repeated part once, never to remove an entry.
 
+### Consensus (`consensus.py`)
+
+The owner's definition (December 2026): "Consensus is achieved when belief scores stabilize with a sufficient number and
+diversity of people verifying the validity of data and the soundness of arguments supporting the likelihood of
+cause-and-effect relationships. Consensus is improved with linkage scores and the quality and quantity of independent, blind
+scientific studies." A belief page's Consensus section is that sentence as five tests, all needed: the Score within a tenth of
+everything filed for 90 days, five people filing reasons, findings or predictions on the page or beneath, none of them filing more than half, nine in ten
+findings with the day their source was checked, three in four reasons with something filed on their own page. Linkages argued and
+independent studies (how many were blind) stand beside them with no bar. The bars are this site's judgment, on
+`method.html#consensus`. It never says people agree, counts no vote, and no scorer reads it (`test_consensus.py`). No belief
+passes the two tests about people while one account files everything: never lower a bar to make one pass.
+
+How long a Score has been steady is read from the Score History (`history.py`), the one record of past Scores: a second one was
+written the same week and taken out before it was published. A finding that is a study can carry `blind` (double, single, open, not
+reported), filed only from the study's own words or its registration.
+
+His second line, "We will use every available algorithm to quantify the validity of each argument, including allowing users to
+continually provide and evaluate evidence that an argument is a logical fallacy", is `method.html#every-check`: every check an
+argument goes through and which of them change a Score. A new check gets a line there.
+
 ### Engagement, and what the home page may show (`engagement.py`)
 
 A page's **Engagement** score is the number of entries filed on it and on every page beneath it, each counted once, plus the
@@ -1142,6 +1162,14 @@ uniqueness) or a labelled constant when no such page exists yet.
   linkage as a ratio of counts). All three share the zoning argument tree as
   their example set; they must produce identical numbers on it.
 
+### The front page (`front.py`)
+
+The pages are published in the folder `beliefs/`, and `front.py` writes what stands above it in the publish: the site's
+own home page again, so the bare address opens the site, and `404.html`. A page written by hand used to stand at the
+bare address, with invented scores and counts long out of date; it is in `_archive/front-page/`. Never put a second front
+page there: nothing would keep it true. `front.py` reads the site's address from the build (`api/v1/index.json`), so it
+follows the address wherever the site is served.
+
 ### Similar efforts and inspirations (`similar.csv`, `similar.html`)
 
 The owner, December 2026: "a public page of all the similar efforts and inspirations including the book David's Sling",
@@ -1402,12 +1430,21 @@ more"), and the page says so. Add each one he sends to `goals.GOALS` in his word
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
 years (laws that agree, books, movies, songs, poems, shortest way of saying the same thing, oldest recorded person who said
 something...". The one is `barring-members-congress-president`. No other belief gets new content until the owner has read
-that page; every other page stays published. What was asked for in the owner's old pages and has no place yet is on the
+that page and said so; every other page stays published. Asked on 2026-12-27 "Have you read the stock-ban page, so I can start
+fixing the other belief pages?", the owner answered "Fix the other pages": so a fault on any page is fixed, with whatever
+sourced entry the fix takes, and entries that are not a fix still wait for a yes to that question. What was asked for in the owner's old pages and has no place yet is on the
 task list. A person row with `earliest: <date>` in its `extra` is shown under **Earliest Found**, oldest first. It says
 "found" and never "first": give the oldest record of the idea and the oldest that is about the same people and the same thing,
 each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
+
+**A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
+the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on
+the linkage page it now bears on); a finding about something else gets a linkage page with the reason on it; a finding that
+repeats a fuller one is folded into it (`content/moved.csv`, the fuller page's source on the row). Count one study once: a
+finding filed on a belief is not filed again under a reason to give the reason a source. The Evidence Ledger shows a finding
+filed in two places as one row that names both (`ledger_with_reasons`).
 
 **Read the finished page the way a visitor does before calling it done** (December 2026): every entry had passed a second
 reader, and three fresh readers given the page's text and pictures still found an entry on the wrong side (Kennedy asking
