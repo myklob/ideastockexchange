@@ -1105,6 +1105,11 @@ def process_stake(sub, tables, git, matcher, content):
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, kind = f['page'], f['kind'].strip().lower()
     side = STAKE_SIDE.get(f['side'].strip().lower())
+    everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
+    amount = None if everything else MK._num(f['amount'])
+    if amount is not None: amount = round(amount, 2)
+    name = f'[{(tables.by_key.get(key) or {}).get("text") or key}]({page_link(key)})'
+    words, way, outcome = ('for', 'higher', 'happens') if side == 'agree' else ('against', 'lower', 'does not happen')
 
     def refuse(why, code, again=True):
         git.comment(n, f'{why} Nothing was recorded.' + (' Correct the form and submit it again.' if again else ''))
@@ -1119,21 +1124,27 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'This form already recorded a stake on {earlier.get("date") or "an earlier day"}. A stake can be corrected on the day '
                       f'it is made, and after that it stands. To stake again, use the link on the page, which opens a new form.',
                       'stake stands', again=False)
+    # A form that says what is recorded of it already was read before, by a run that failed afterwards and has been started again,
+    # maybe days later. Written down again, its stake would take that day's price, or open its pool at that day's Score.
+    if earlier and (earlier['key'], earlier['kind'], earlier['side']) == (key, kind, side) and (
+            today() > earlier['date'] if everything else amount is not None and abs(amount - earlier['amount']) <= MK.DUST):
+        what = {'invest': f'play dollars {words} {name}, at {earlier["price"] or 0:.2f} a share', 'bet': f'play dollars that {name} {outcome}',
+                'sell': f'play dollars of your shares {words} {name}, sold at {earlier["price"] or 0:.2f} a share',
+                MK.ON_SCORE: f'play dollars that the Score of {name} will be {way} on {earlier["due"]} than the number its page gives for that day'}[kind]
+        git.comment(n, f'Recorded on {earlier["date"]}, and it stands as it was recorded then: {earlier["amount"]:,.2f} {what}. {PLAY}')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already recorded'}
 
     # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
     said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
     if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell, bet or score, not {said(f["kind"])}.', 'unknown kind')
     if side is None: return refuse(f'Side must be for or against, or higher or lower for a bet on a Score, not {said(f["side"])}.', 'unknown side')
-    everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
-    amount = None if everything else MK._num(f['amount'])
     if not everything and (amount is None or amount < (0.01 if kind == 'sell' else MK.MIN_STAKE)):
         least = 'or the word all' if kind == 'sell' else f'at least {MK.MIN_STAKE:g}'
         return refuse(f'The amount must be a number of play dollars, {least}; {said(f["amount"])} is not.', 'bad amount')
-    if amount is not None: amount = round(amount, 2)
     c = (matcher or Matcher(content)).c
     pid = c.tabs[key]
-    name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
     settled = {}
     tracked = PR.tracker(c)
     for r in tracked['resolved']:
@@ -1153,15 +1164,15 @@ def process_stake(sub, tables, git, matcher, content):
             return refuse(f'{name} has already been settled, so its pool is closed.', 'already settled')
     truth_of = lambda k: c.truth(c.tabs[k]) if k in c.tabs else None
     path = MK.path_of(content)
+    def book_of(rows):
+        marks, posted, recounts = MK.read_marks(content), MK.read_posted(content), RC.read(content)
+        return MK.Book(rows, truth_of, settled.get, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()),
+                       lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v), ())))
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
-    marks, posted = MK.read_marks(content), MK.read_posted(content)
-    recounts = RC.read(content)
-    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()),
-                   lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v, recounts), ())))
+    book = book_of(before())
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
-    words = 'for' if side == 'agree' else 'against'
     due = line = opened_at = version = opened = asks = None
     if kind == MK.ON_SCORE:
         # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
@@ -1190,7 +1201,10 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at, version, opened))
+        rows = before(); first = MK.opened_by(rows).get((key, due)) if kind == MK.ON_SCORE else None
+        # somebody else's bet can have opened the pool since this run read the tables, and then it is that pool this one joins
+        at = (first['line'], first['rows'], first['commit'], first['opened']) if first else (line, opened_at, version, opened)
+        MK.write(content, MK.record(rows, key, login, kind, side, amount, price, n, sub['date'], due, *at))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1200,8 +1214,8 @@ def process_stake(sub, tables, git, matcher, content):
         git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
                        f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
     elif kind == MK.ON_SCORE:
-        way = 'higher' if side == 'agree' else 'lower'
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
+        asks = book_of(MK.read(content)).line(key, due)['line_now']         # as the ledger has it now that the bet is in it
         git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. The Score is '
                        f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
                        f'in proportion to what each person put in. If the Score reads exactly the number to beat, every stake is returned. That number is '
@@ -1214,7 +1228,6 @@ def process_stake(sub, tables, git, matcher, content):
                        f'They are worth more when the truth score moves your way. A better reason or a finding, on the page or beneath it, is what you can '
                        f'do about that: {page_link(key)}#take-part. A change in how truth scores are counted can move it too. You have {left:,.2f} play dollars left. {PLAY}')
     else:
-        outcome = 'happens' if side == 'agree' else 'does not happen'
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles once what is recorded on the '
                        f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way. '

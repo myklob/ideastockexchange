@@ -1021,7 +1021,7 @@ one reason added to a belief moves its Score by about 0.25 to 0.33 and one findi
 30 of a side's 1,000. A war with a last day is fixed at the Score `marks.py` writes down for that day, in the same file as a
 bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: a strength moves only with
 what is filed on the page or beneath it (such as a reason, a finding or a prediction added, a source named for one already there, or one taken off),
-each argued down like any other. An edited form does not move a starting
+and what is added is argued down like anything else. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
 is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
 strengths, what a change in how Scores are counted did where it has met one, and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
@@ -1046,19 +1046,20 @@ sides' Player strength, and is added to the number a pool has to beat. **Each ch
 tables the pages last showed before it, counted by the code before it and by its own, each version's code taken out of the repository and run in a
 process of its own (`Repo.count`). So what was filed counts by the rule a page first showed it by: what was filed before a change stays as it was
 counted then, and what is filed after it counts by the new rule. A war or a pool goes on from the version it began from (`commit` in `wars.csv` and `stakes.csv`), or from the one the last
-run had in hand, which a run names in its commit (`Counted-from:`): never drop that line from the message. It meets no change made after its last
+run that counted it had in hand, which a run names in its commit (`Counted-from:`): never drop that line from the message. It meets no change made after its last
 day. A pool is named by the version it opened from (`began`), because a bet corrected on its own day opens its pool again. Each is dated by the
 day its form was sent, or the day the tables it was read from were put there where that is later (`intake.Git.day`). Where what a change
-did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`), unless its page
-has no Score any more. Nothing filed after a last day has a part in what a change did to a war or a pool that ended on it. A
+did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`) and gives the line of
+`recounts.csv` a person can tell it with. One whose line names no version stops it too, and one whose page is gone holds nobody up until the page is back. A line
+that is lost from `recounts.csv` comes back with the next run, so put a wrong one right by its numbers and never by taking it out. Nothing filed after a last day has a part in what a change did to a war or a pool that ended on it. A
 belief's lines are for a game with a number of its own, and come from the last day recorded, by the record and by the new rule:
 `steady_score` in `api/v1/history.json` is its Score with every one of them left out, and the sample character on `api.html` keeps that.
 **A session that changes the rule has nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It
 brings the history up to date first, and `marks.py` holds back a war or a bet that has met a change not yet written down
 (`history.waiting_for_a_change`), because a number written once has to be written after the change has been left out. Until that run has
-published, some 15 to 20 minutes, a running war shows the jump. The job alone writes the table, and no scorer reads it
+published, some 15 to 20 minutes, a running war shows the jump. No scorer reads the table
 (`test_recount.py`). A line of the four tables of wars and bets that the site could not have written counts for nothing and is kept as it stands (`ledger.py`),
-and `check.yml` refuses a pull request that has one (`history.py --lines`). Not covered: a share, priced at the
+no Score is written down for anybody while there is one, and `check.yml` refuses a pull request that has one (`history.py --lines`). Not covered: a share, priced at the
 truth score, and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`); the task list has what to build.
 Nor a question about a Score worded for an exchange (`issues.as_text`), which settles on the Score as it was counted that day and says so.
 

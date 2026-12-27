@@ -47,6 +47,7 @@ import recount as RECOUNT
 CONTENT = os.path.join(HERE, 'content')
 FILE, DAYS = 'history.csv', 'history_days.csv'
 COUNTED_FROM = 'Counted-from'                # what names, in a commit of the record, the version it was worked out from
+PULLED = re.compile(r"Merge (?:branch '|remote-tracking branch '[^/']+/)(?:master|main)'")      # what git calls a merge that brings the default branch in
 COLS, DAY_COLS = ('day', 'page', 'score', 'moved'), ('day', 'commit', 'entries')
 AT = 'tools/static-site/'                    # where the tables sit in the repository
 TABLES = (AT + 'content/pages.csv', AT + 'content/edges.csv')
@@ -362,12 +363,25 @@ class Repo:
     """The versions of the site a repository holds. `ref` is where the default branch stands in it."""
 
     def __init__(self, root, ref='HEAD'):
-        self.root, self.ref, self.held, self.counted = root, ref, (None, []), {}
+        self.root, self.ref, self.held, self.counted, self.has = root, ref, (None, []), {}, {}
 
     def git(self, *args, raw=False):
         r = subprocess.run(['git', '-C', self.root, *args], capture_output=True)
         if r.returncode: raise RuntimeError(f'git {" ".join(args[:3])} failed: {r.stderr.decode("utf-8", "replace").strip()}')
         return r.stdout if raw else r.stdout.decode('utf-8').strip()
+
+    def own(self, tip):
+        """The versions the default branch itself has held up to `tip`, the last first, as {version: when it was made}, and {a merge: what the branch held
+        before it} for every merge made the other way round. What the branch held before a merge is its first parent, unless its own words say that
+        the default branch is what came in (PULLED): somebody who has committed in a clone, pulls and pushes makes it the second."""
+        made, own, turned = {}, {}, {}
+        for said in self.git('log', '--format=%H %ct %P%x09%s', tip).split('\n'):
+            of, _, subject = said.partition('\t'); commit, at, *parents = of.split(); made[commit] = int(at), parents, subject
+        while tip:
+            own[tip], parents, subject = made[tip]
+            if len(parents) > 1 and PULLED.match(subject): turned[tip] = parents[1]
+            tip = turned.get(tip) or next(iter(parents), '')
+        return own, turned
 
     def line(self):
         """Every version the default branch has held, as At, the first first. Only the branch's own line of commits is read, so work
@@ -377,13 +391,16 @@ class Repo:
         if self.git('rev-parse', '--is-shallow-repository') == 'true':
             raise RuntimeError('This copy of the repository holds only its latest versions, so past days cannot be worked out '
                                'from it. Fetch the whole history first (git fetch --unshallow --filter=blob:none).')
-        def changed(*paths): return set(self.git('log', '--first-parent', '--format=%H', tip, '--', *paths).split())
+        own, turned = self.own(tip)
+        def changed(*paths):
+            """The versions that changed any of `paths` from what the branch held before them."""
+            said = set(self.git('log', '--first-parent', '--format=%H', tip, *turned.values(), '--', *paths).split())
+            return said - set(turned) | {commit for commit, before in turned.items() if self.git('diff', '--name-only', before, commit, '--', *paths)}
         tables, book, code = changed(*TABLES), changed(WORKBOOK), changed(*CODE)
         put, now = [], time.time(); after = now
-        for said in self.git('log', '--first-parent', '--format=%H %ct', tip).split('\n'):      # the last first
-            commit, at = said.split()
+        for commit, at in own.items():
             # nothing was put there in the future: a version dated so came from a wrong clock, and counts from the one after it
-            after = int(at) if int(at) <= now else after; put.append((commit, after))
+            after = at if at <= now else after; put.append((commit, after))
         out, day, filed = [], '', False
         for commit, at in reversed(put):
             # a version dated before the one it follows was put there after it, so it counts from that one's day
@@ -401,18 +418,20 @@ class Repo:
             if v.tables and v.day < before: days.setdefault(v.day, []).insert(0, v.commit)
         return list(days.items())
 
-    def counted_from(self):
-        """The version the run that last wrote the record was working from, or '' when none has said: its code is the rule the record was
-        counted by, and its wars and bets are the ones that run had in hand. The run names it in what it writes, because a push that
-        loses a race goes on top of whatever got there first. What anybody else has written into those files since says nothing of it."""
-        said = self.git('log', '--first-parent', f'--grep=^{COUNTED_FROM}: ', '--format=%B%x00', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS, RECOUNT.FILE)))
-        has = {v.commit for v in self.line()}
-        return next((name for name in re.findall(rf'(?m)^{COUNTED_FROM}: ([0-9a-f]+)$', said) if name in has), '')
+    def runs(self):
+        """[(what a run of the job put on the branch, the version it was working from)] for every run that wrote the record, the last first. The code
+        of that version is the rule the run counted by, and its wars and bets are the ones it had in hand. A run names it in what it
+        writes, because a push that loses a race goes on top of whatever got there first. What anybody else has written into those files
+        since says nothing of it."""
+        place = {v.commit: i for i, v in enumerate(self.line())}
+        said = self.git('log', '--full-history', f'--grep=^{COUNTED_FROM}: ', '--format=%H%n%B%x00', self.ref, '--', *(AT + 'content/' + f for f in (FILE, DAYS, RECOUNT.FILE)))
+        ran = [(run.split()[0], name) for run in said.split('\0') for name in re.findall(rf'(?m)^{COUNTED_FROM}: ([0-9a-f]+)$', run)]
+        return sorted((r for r in ran if all(commit in place for commit in r)), key=lambda r: -place[r[0]])
 
     def code_changed(self):
         """Whether the site's code has changed since the record was last counted, so the rule may have."""
-        at = self.counted_from()
-        return not at or any(v.code for v in itertools.takewhile(lambda v: v.commit != at, reversed(self.line())))
+        ran = self.runs()
+        return not ran or any(v.code for v in itertools.takewhile(lambda v: v.commit != ran[0][1], reversed(self.line())))
 
     def holds(self, commit):
         """Whether the repository has a version of that name."""
@@ -420,7 +439,10 @@ class Repo:
 
     def pages(self, commit):
         """The keys of the beliefs and claims the tables have at `commit`: the pages that lead with a Score."""
-        return {d['key'] for d in csv.DictReader(io.StringIO(self.git('show', f'{commit}:{TABLES[0]}', raw=True).decode('utf-8'))) if (d.get('kind') or 'claim') in ('belief', 'claim')}
+        if commit not in self.has:
+            rows = csv.DictReader(io.StringIO(self.git('show', f'{commit}:{TABLES[0]}', raw=True).decode('utf-8', 'replace')))
+            self.has[commit] = {d.get('key') for d in rows if (d.get('kind') or 'claim') in ('belief', 'claim')}
+        return self.has[commit]
 
     def beside(self, commit, names, into):
         """Those of `names` that stood in the content folder at `commit`, written under `into`."""
@@ -490,6 +512,10 @@ class Chain:
     def counts(self, i, k):
         """The Scores by the code that stood at place `i`, of the tables that stood at place `k`, or in words why it cannot count them."""
         return self.repo.count(*self.name(i, k))
+
+    def has(self, page, i):
+        """Whether the tables that stood at place `i` have a page of that name that leads with a Score."""
+        return page in self.repo.pages(self.name(i, i)[1])
 
     def ahead(self, changes):
         """Counts side by side what the changes at these places will ask for when nothing is wrong with them."""
@@ -562,7 +588,7 @@ class Chain:
         old, k, was, now = got
         if page in was and page in now: return k, was[page], now[page]
         for k in itertools.chain((self.shown_with(page, since, i - 1),), self.around(i, upto)):
-            if page not in self.repo.pages(self.name(i, k)[1]): continue
+            if not self.has(page, k): continue
             was, now = self.counts(old, k), self.counts(i, k)
             if not isinstance(was, str) and not isinstance(now, str): return k, was[page], now[page]
         raise Untold(f'no tables that have the page {page} can be counted both by the code at {self.line[i].commit} and by the code before it')
@@ -570,7 +596,7 @@ class Chain:
     def shown_with(self, page, since, i):
         """The place of the last version the pages showed, up to the one at `i`, that has a page the one at `since` has."""
         i = self.published(i)
-        while i > since and page not in self.repo.pages(self.name(i, i)[1]):
+        while i > since and not self.has(page, i):
             k = self.last_with(page, since, i)
             i = self.published(min(i, next((j for j in self.tables if j > k), i)) - 1)          # the last version those tables stood in
         return i
@@ -580,7 +606,7 @@ class Chain:
         at first (TRIES) and then each step twice as long as the one before, because a page may have been gone for hundreds of versions.
         One that had come back for a few of them, long before `i`, can be stepped over."""
         at = [since] + [k for k in self.tables if since < k <= i]; low, high, looked = len(at) - 1, len(at), 0
-        has = lambda n: page in self.repo.pages(self.name(at[n], at[n])[1])
+        has = lambda n: self.has(page, at[n])
         while low and not has(low): low, high, looked = max(0, low - max(1, 2 ** (looked - TRIES))), low, looked + 1
         while high - low > 1:
             mid = (low + high) // 2
@@ -686,24 +712,27 @@ class BothWays:
                 if which not in self.lost: return which
 
 
-def to_meet(content, repo, chain):
-    """[(recount.Running, the place it goes on from, the places of the changes in the code it has not been counted past)] for every war still
-    running and every pool still open that has any. The run that last wrote the record had the wars and bets of the version it was
-    working from in hand, and counted each past every change up to it. One it did not have goes on from the version it began from, which
-    is None where the default branch has held no version of that name. No change after its last day is one it meets."""
+def to_meet(content, repo, chain, today):
+    """[(recount.Running, whether its last day is over, the place it goes on from, the places of the changes in the code after that)] for every war
+    still running and every pool still open that has any. A run that wrote the record counted the wars and bets of the version it was working
+    from past every change up to it, except one whose line could not be read. So each goes on from the last run that did count it, or from
+    the version it began from. That is None where its line names no version, or one the default branch has never held. No change after its last day is one
+    it meets. While its page is not there a change that cannot be told holds nobody up (left_out), because there is no Score to hold against the one it
+    began at. So once the page is back it goes on from the last run that counted it with the page there."""
     import market as MK, wars as WARS
-    at, in_hand, out, table = chain.place.get(repo.counted_from()), set(), [], RECOUNT.read(content)
-    if at is not None:
-        with tempfile.TemporaryDirectory(prefix='history-') as d:
-            repo.beside(chain.line[at].commit, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
-            in_hand = {t.which for t in RECOUNT.running(WARS.read(d), MK.read(d), {}, table)}
-    for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content), table):
-        since = at if t.which in in_hand else chain.place.get(t.commit)
-        if since is None:
-            if t.commit: out.append((t, None, []))
-            continue                             # it names no version, and there is nothing to say what it has met: it goes on from here
-        met = [i for i in chain.codes if i > since and not (t.ends and chain.line[i].day > t.ends)]
-        if met: out.append((t, since, met))
+    ran, held, out = [chain.place[at] for _, at in repo.runs()], {}, []
+    def counted(t, i):
+        if i not in held:
+            with tempfile.TemporaryDirectory(prefix='history-') as d:
+                repo.beside(chain.line[i].commit, (WARS.FILE, os.path.basename(MK.path_of(d))), d)
+                held[i] = {t.which for t in RECOUNT.running(WARS.read(d), MK.read(d), {})}
+        return t.which in held[i]
+    for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content)):
+        began, over = chain.place.get(t.commit), bool(t.ends) and t.ends < max(today, chain.line[-1].day)
+        gone = not over and not chain.has(t.page, len(chain.line) - 1)
+        since = next((i for i in ran if (began is None or i > began) and counted(t, i) and (gone or chain.has(t.page, i))), began)
+        met = [i for i in chain.codes if since is not None and i > since and not (t.ends and chain.line[i].day > t.ends)]
+        if met or since is None and not gone: out.append((t, over, since, met))
     return out
 
 
@@ -718,35 +747,33 @@ def unread(content, *of):
 def left_out(content, repo, today):
     """{a war or a pool, as recount.py names it: [recount.Recount, ...]}: what each change in the code that one still running has not been counted
     past did to its page's Score (Chain.did). A change after which its page shows the same is there too, and is not written down. One that is over meets
-    the changes up to the version its page showed at the end of its last day. Where a change cannot be told the job stops (Stopped):
-    passed over, it would decide who is ahead or who is paid. It decides nothing where the page has no Score to hold against the one it began at, and
-    one whose row names no version goes on as it is, which is how a person lets the job go on. The newest code can be unable to count the tables it stands
-    beside. Nothing can be published then, so somebody has to put it right, and until then the job stops whether the page has a Score or not."""
-    chain, lost, runs = Chain(repo), [], []
+    the changes up to the version its page showed at the end of its last day. Where a change cannot be told the job stops (Stopped): passed over,
+    it would decide who is ahead or who is paid. It decides nothing while the page is gone, and is asked about again once the page is back (to_meet). A line of
+    recounts.csv that somebody has written tells it."""
+    chain, lost, say, runs, told = Chain(repo), [], [], [], RECOUNT.read(content)
     name = lambda t: ' '.join(filter(None, t.which[:3]))
-    def compares(page, upto):
-        try: k = chain.published(upto)
-        except Unreadable: return True
-        return page in chain.counts(k, k)
-    for t, since, met in to_meet(content, repo, chain):
-        if since is None: lost.append(f'{name(t)} (the default branch has held no version named {t.commit})'); continue
+    for t, over, since, met in to_meet(content, repo, chain, today):
+        if since is None: lost.append(f'{name(t)} (' + (f'the default branch has held no version named {t.commit})' if t.commit else 'its line names no version of the tables)')); continue
         upto = chain.by(t.ends)
-        if t.ends and t.ends < max(today, chain.line[-1].day):
+        if over:
             try: upto = chain.published(upto)
             except Unreadable as why: print(f'::warning::Nothing by the last day of {name(t)} can be counted by its own code, so no Score can be written down for it and it has met no change ({why})'); continue
             met = [i for i in met if i <= upto]
-        runs.append((t, chain.place.get(t.commit, since), upto, met))
+        gone = not chain.has(t.page, upto)
+        if met and not (over and gone): runs.append((t, chain.place.get(t.commit, since), upto, met, gone))
     out = {}
-    chain.ahead(dict.fromkeys(i for *_, met in runs for i in met))
-    for t, since, upto, met in runs:
+    chain.ahead(dict.fromkeys(i for *_, met, _ in runs for i in met))
+    for t, since, upto, met, gone in runs:
         for i in met:
             try: got = chain.did_to(t.page, i, since, upto)
             except Untold as why:
-                goes_on = 'it names no version' if not t.commit else '' if chain.first(i, upto) is None or compares(t.page, upto) else 'its page has no Score to compare'
-                if not goes_on: lost.append(f'{name(t)} ({why})'); break
-                print(f'::warning::What a change in the code did to {name(t)} cannot be told, and {goes_on}, so it goes on as if nothing had changed ({why})'); continue
+                if gone or any(r.code == chain.line[i].commit for r in told.get(t.which, ())): continue
+                lost.append(f'{name(t)} ({why})')
+                if chain.first(i, upto) is not None: say.append(','.join((*t.which, chain.line[i].commit, chain.line[i].day, '', '0.00', '0.00')))
+                continue
             if got: out.setdefault(t.which, []).append(RECOUNT.Recount(chain.line[i].commit, chain.line[i].day, chain.name(i, got[0])[1], *got[1:]))
-    if lost: raise Stopped('What a change in how Scores are counted did cannot be told for ' + ', '.join(lost) + '. The record is left as it is, and nothing is settled until it can be told.')
+    if lost: raise Stopped('What a change in how Scores are counted did cannot be told for ' + ', '.join(lost) + '. The record is left as it is, and nothing is settled until it can be told.'
+                           + (f' Where it never will be, a line in {RECOUNT.FILE} tells it, with the Score before the change and the Score after it, or the same number twice to leave nothing out: ' + ' and '.join(say) if say else ''))
     return out
 
 
@@ -758,27 +785,44 @@ def waiting_for_a_change(content, repo, today):
     except Stopped as why: return str(why)
     import market as MK, wars as WARS
     behind = {which for which, rows in met.items() if any(r.was != r.now and r not in table.get(which, ()) for r in rows)}
-    return {(t.page, t.ends) for t in RECOUNT.running(WARS.read(content), MK.read(content), {}, table) if t.which in behind and t.ends}
+    return {(t.page, t.ends) for t in RECOUNT.running(WARS.read(content), MK.read(content), {}) if t.which in behind and t.ends}
 
 
 def recounted(content, repo, both, today, by=None):
     """recounts.csv as this run leaves it (recount.py): how far the change in the rule that this run met moved each belief, as `both` has it
     (BothWays.at, empty when the last day recorded reads as the record has it), by the code of the version `by`, and what every change
-    in the code did to the wars still running and the pools still open. A line about one of those that names a version the default branch has not
-    held was worked out on another branch. The change is met again under the name it has here, so that line would leave it out twice, and goes."""
+    in the code did to the wars still running and the pools still open. A line that the job wrote and somebody has lost since goes back in. One about a war
+    or a pool that names a version the default branch has not held was worked out on another branch. The change is met again under the name
+    it has here, so that line would leave it out twice, and goes."""
     import market as MK, wars as WARS
     table, line = RECOUNT.read(content), repo.line()
     upto = next((i for i, v in enumerate(line) if v.commit == by), len(line) - 1)
     code = next((v for v in reversed(line[:upto + 1]) if v.code), line[upto])
+    for which, rows in dropped(content, repo).items():
+        print(f'::warning::{RECOUNT.FILE} had lost what the job wrote of {" ".join(filter(None, which[:3]))}, and it is put back')
+        for r in rows: RECOUNT.met(table, which, r)
     for page, (_, tables, was, now, kind) in both.items():
         if kind == 'belief' and was != now: RECOUNT.met(table, RECOUNT.belief(page), RECOUNT.Recount(code.commit, code.day, tables, was, now))
     held = {v.commit for v in line}
-    for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content), table):
+    for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content)):
         rows = table.get(t.which, [])
         if any(r.code not in held for r in rows): table[t.which] = [r for r in rows if r.code in held]
     for which, rows in left_out(content, repo, today).items():
         for r in rows: RECOUNT.met(table, which, r)
     return table
+
+
+def dropped(content, repo):
+    """{a belief, a war or a pool: [recount.Recount, ...]}: what the last run that wrote the record left in recounts.csv and is there no more, because
+    somebody took back what the run had written or lost it in a merge. No war and no bet is asked about a change twice, so what
+    is lost there would count for good. A belief is, when the record was taken back with it, and then its line is not missed."""
+    ran, table = repo.runs(), RECOUNT.read(content)
+    if not ran: return {}
+    with tempfile.TemporaryDirectory(prefix='history-') as d:
+        repo.beside(ran[0][0], (RECOUNT.FILE, FILE), d)
+        left, stands = RECOUNT.read(d), open_text(os.path.join(d, FILE)) == open_text(os.path.join(content, FILE))
+    gone = {which: [r for r in rows if all(r.code != has.code for has in table.get(which, ()))] for which, rows in left.items() if stands or which[0] != RECOUNT.BELIEF}
+    return {which: rows for which, rows in gone.items() if rows}
 
 
 def every_day_again(today, pushed=False):
@@ -842,7 +886,7 @@ def open_text(path):
 
 
 def record(content=CONTENT, repo=None, today=None, run=None, root=None, pushed=False):
-    """update(), then put what it wrote on the default branch, with the version it was worked out from (Repo.counted_from), and
+    """update(), then put what it wrote on the default branch, with the version it was worked out from (Repo.runs), and
     start the publish. `pushed` says a change to the code started this run and not the clock."""
     import intake as IN
     root = root or IN.ROOT
@@ -881,7 +925,7 @@ def main(argv=None):
         days, versions = read_days(a.content), repo.versions(today)
         # a day left out is not tried every night, and one that gained a version after it was recorded is
         new = [v for v in versions if not days or v[0] >= days[-1][0] and (v[0], v[1][0]) != days[-1][:2]]
-        print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today, a.pushed) or repo.code_changed() or to_meet(a.content, repo, Chain(repo))))
+        print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today, a.pushed) or repo.code_changed() or dropped(a.content, repo) or to_meet(a.content, repo, Chain(repo), today)))
         return 0
     try: done = record(a.content, repo, today, pushed=a.pushed) if a.record else update(a.content, repo, today, a.all)
     except Stopped as why: print(f'::error::{why}'); return 1

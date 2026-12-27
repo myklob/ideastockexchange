@@ -20,9 +20,9 @@ name: Record Scores
 # at the last day, and to a war or a pool by counting the tables as they stood when the change was put there twice, by the
 # code before it and by its own. So it also runs when the site's code changes: a war that is running should not show the
 # jump for a day. The history comes first and the Scores bets and wars are held to are written down only after it has
-# worked, because they are written once and a change in the rule has to be left out of them. Where it cannot tell what a change did,
-# or cannot read a line of the two tables it writes, it ends with an error and nothing is written until somebody has put it right. A
-# line of the wars or the bets that cannot be read is passed over, and it ends with an error all the same.
+# worked, because they are written once and a change in the rule has to be left out of them. Where it cannot tell what a change did
+# it ends with an error, and nothing is written until somebody has put it right. While a line of the wars, the bets or the two tables it
+# writes cannot be read, no Score is written down for anybody, and it ends with an error that names the line.
 on:
   push:
     branches: [master]

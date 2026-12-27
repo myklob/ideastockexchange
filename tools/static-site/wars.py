@@ -25,8 +25,8 @@ file, because a game has the address. It has no Score to compare from then on, u
 
 A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
 posting to the page. A war is fought by posting: a side's strength moves only with what is filed on the page or
-beneath it (such as a reason, a finding or a prediction added, a source named for one already there, one taken off), and each is
-argued down like any other.
+beneath it (such as a reason, a finding or a prediction added, a source named for one already there, or one taken off), and what
+is added is argued down like anything else on the page.
 
 Nothing here is read by any scorer. Scores come in and nothing goes back (test_wars.py scans the scoring modules),
 and this module imports none of them: it is handed a page's Score by whoever calls it."""
@@ -169,7 +169,7 @@ def reading(row, today, score_of, mark_of, recounts_of=lambda war: ()):
     else:
         out['state'] = RUNNING
         out['score'] = score_of(row['page'])
-    out['recounts'] = list(recounts_of(row['war']))
+    out['recounts'] = [r for r in recounts_of(row['war']) if hundredths(r.was) != hundredths(r.now)]
     out['left_out'] = sum(hundredths(r.now) - hundredths(r.was) for r in out['recounts']) / 100
     s = strength(row['start'], out['score'], out['left_out'])
     out['change'] = s['change'] if s else None

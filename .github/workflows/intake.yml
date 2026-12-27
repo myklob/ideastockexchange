@@ -14,13 +14,19 @@ on:
 
 # actions: write is what lets intake.py start the publish workflow after a vote lands on master; a push made
 # with the workflow's own token starts no push-triggered run on its own, so without it the counts never show.
-# There is no concurrency group: a group holds one pending run and cancels the rest, and a cancelled vote is a
-# vote lost. Two votes at once race on votes.csv instead, and intake.py rebases and retries until they converge.
 permissions:
   contents: write
   issues: write
   pull-requests: write
   actions: write
+
+# One run at a time for one issue, so a form as it was first sent is never written down after its correction. A group holds one
+# pending run and cancels the rest, which for one issue drops only an older reading of the same form. Two issues share no
+# group, because a cancelled vote is a vote lost: two votes at once race on votes.csv instead, and intake.py rebases and
+# retries until they converge.
+concurrency:
+  group: intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
 
 jobs:
   intake:

@@ -31,11 +31,14 @@ content/recounts.csv has a row for each change that moved the Score of one of th
               had met is not the new one's
     code      the version that changed how Scores are counted, by its name in the repository; for a belief the newest the run had
     day       the day it was put there
-    tables    the version of the tables both Scores were counted from, so anybody can count them again
+    tables    the version of the tables both Scores were counted from, so anybody can count them again; empty in a row a person wrote
     was       the page's Score on them as it was counted before the change
     now       its Score on them as it is counted since
 
-A change that is taken back is a change of its own, and with nothing filed in between the two rows undo each other. The table sits behind the same wall as
+A change that is taken back is a change of its own, and with nothing filed in between the two rows undo each other. Where the job cannot tell what
+a change did (history.left_out), a person can, with a row of their own: the job takes it as it stands, and the same number twice leaves nothing
+out. A row that was there when the job last wrote and has been lost since is put back (history.dropped), so what one says is changed by its numbers
+and never by taking it out. The table sits behind the same wall as
 marks.csv: Scores are read to write it, and no scorer reads it (test_recount.py)."""
 import collections, csv, os
 
@@ -59,11 +62,9 @@ def belief(key): return BELIEF, key, '', ''
 def war(number): return WAR, str(number), '', ''
 
 
-def pool(key, due, commit, table=()):
-    """The pool on a page that settles on a day. One whose bets name no version, because somebody took it out so the job could go on, goes by
-    the name its lines in `table` have, so what was left out of it before stays left out."""
-    name = POOL, key, str(due), commit or ''
-    return name if commit else next((which for which in reversed(table) if which[:3] == name[:3]), name)
+def pool(key, due, commit):
+    """The pool on a page that settles on a day, opened from a version of the tables."""
+    return POOL, key, str(due), commit or ''
 
 
 def path(content):
@@ -89,7 +90,7 @@ def write(content, table):
     kept = LEDGER.unread(path(content), _row)
     with open(path(content), 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh, lineterminator='\n'); w.writerow(COLS)
-        w.writerows((*which, r.code, r.day, r.tables, f'{r.was:.2f}', f'{r.now:.2f}') for which, rows in table.items() for r in rows if r.was != r.now)
+        w.writerows((*which, r.code, r.day, r.tables, f'{r.was:.2f}', f'{r.now:.2f}') for which, rows in table.items() for r in rows if r.was != r.now or not r.tables)
         fh.write(kept)
 
 
@@ -111,8 +112,7 @@ def as_json(rows):
     return [{'day': r.day, 'from': r.was, 'to': r.now} for r in rows]
 
 
-def running(wars, stakes, marks, table=()):
-    """Every war and every pool whose Score has yet to be written down, as wars.read, market.read and market.read_marks give them. `table` is
-    what read() gives."""
+def running(wars, stakes, marks):
+    """Every war and every pool whose Score has yet to be written down, as wars.read, market.read and market.read_marks give them."""
     return ([Running(war(w['war']), w['page'], w.get('commit') or '', w['ends']) for w in wars if not (w['ends'] and (w['page'], w['ends']) in marks)]
-            + [Running(pool(key, due, r.get('commit'), table), key, r.get('commit') or '', due) for (key, due), r in MK.opened_by(stakes).items() if (key, due) not in marks])
+            + [Running(pool(key, due, r.get('commit')), key, r.get('commit') or '', due) for (key, due), r in MK.opened_by(stakes).items() if (key, due) not in marks])

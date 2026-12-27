@@ -10,7 +10,8 @@ number is the day's own however late the job runs: GitHub starts it up to six ho
 from what stood by then would hold what was filed, and any change in how Scores are counted, in those hours. A page that was gone
 that day is recorded with no Score, which returns every stake and leaves a war with no numbers. A day nothing can be counted for
 holds up the pools and wars that settle on it and nothing else: the rest are written down, and the job ends in an error, so
-somebody looks. It does the same where a line of either table cannot be read (ledger.py).
+somebody looks. While a line of one of the tables it goes by cannot be read nothing is written down at all (ledger.py): it may be a war or a bet
+that settles on the same row as another, or has to do with who cannot win.
 
 An account that added anything to a page, or to a page beneath it, while a pool on its Score was open cannot win from it, and who that is
 is written beside the Score, by the same tables and the same code. What is filed or folded into another page afterwards changes neither.
@@ -102,11 +103,11 @@ def asked(root, today=None, ref='HEAD'):
 
 
 def record(content=CONTENT, today=None, run=None, root=None, score_of=None, posted_of=lambda key, due: ()):
-    """Write down what is waiting and put it on the default branch. Returns what was written, which is nothing while a line of either
-    table it goes by cannot be read: that line may be the Score of a day already written down."""
+    """Write down what is waiting and put it on the default branch. Returns what was written, which is nothing while a line of a
+    table it goes by cannot be read."""
     import history as HISTORY, intake as IN
     today = today or today_utc()
-    if not waiting(content, today) or HISTORY.unread(content, 'marks.csv', 'recounts.csv'): return []
+    if not waiting(content, today) or HISTORY.unread(content): return []
     if not score_of: score_of, posted_of = asked(root or IN.ROOT, today)
     new = take(content, today, score_of, posted_of)
     if not new: return []
@@ -121,7 +122,7 @@ def record(content=CONTENT, today=None, run=None, root=None, score_of=None, post
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--due', action='store_true', help='print how many pools and wars are waiting for their Score, and how many lines of either table nobody can read, and stop')
+    ap.add_argument('--due', action='store_true', help='print how many pools and wars are waiting for their Score, and how many lines of their tables nobody can read, and stop')
     ap.add_argument('--record', action='store_true', help='write the Scores down, commit and push')
     ap.add_argument('--dry-run', action='store_true', help='with --record: print every git and gh command instead of running it')
     ap.add_argument('--content', default=CONTENT, help='the content folder (default: this repository\'s)')
@@ -129,18 +130,17 @@ def main(argv=None):
     a = ap.parse_args(argv)
     today = datetime.date.fromisoformat(a.today) if a.today else today_utc()
     import history as HISTORY
-    over = HISTORY.unread(a.content, 'wars.csv', 'stakes.csv')
+    lost = HISTORY.unread(a.content)
     if a.due or not a.record:
-        print(len(waiting(a.content, today)) + len(over))
+        print(len(waiting(a.content, today)) + len(lost))
         return 0
     import intake as IN
     for key, due, v in record(a.content, today, IN.dry_runner if a.dry_run else IN.subprocess_runner):
         print(f'{key}\t{due}\t{"gone" if v == MK.GONE else format(v, "+.2f")}')
-    left, lost = waiting(a.content, today), HISTORY.unread(a.content, 'marks.csv', 'recounts.csv')
-    if lost: print('::error::Nothing is written down while a line cannot be read: ' + '; '.join(lost))
-    if over: print('::error::A war or a bet counts for nothing until its line has been put right: ' + '; '.join(over))
+    left = waiting(a.content, today)
+    if lost: print('::error::No Score is written down while a line of these tables cannot be read, and a war or a bet counts for nothing until its line has been put right: ' + '; '.join(lost))
     if left: print('::error::No Score could be written down for ' + ', '.join(f'{k} on {d}' for k, d in left))
-    return 1 if left or lost or over else 0
+    return 1 if left or lost else 0
 
 
 if __name__ == '__main__':

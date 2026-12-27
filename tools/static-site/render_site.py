@@ -6749,7 +6749,7 @@ def book_of(c):
         marks, posted, recounts = getattr(c, 'marks', {}), getattr(c, 'posted', {}), getattr(c, 'recounts', {})
         c._book = MARKET.Book(getattr(c, 'stakes', []), truth_of, settled.get, lambda key, due: marks.get((key, due)),
                               lambda key, due: posted.get((key, due), ()),
-                              lambda key, due, commit: RECOUNT.left_out(recounts.get(RECOUNT.pool(key, due, commit, recounts), ())))
+                              lambda key, due, commit: RECOUNT.left_out(recounts.get(RECOUNT.pool(key, due, commit), ())))
     return c._book
 
 def accounts_table(c, book):

@@ -500,7 +500,7 @@ belief gains `wars.PER_POINT` for every point the Score has risen since and lose
 the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
 page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
 a war is fought by posting: a strength moves only with what is filed on the page or beneath it (such as a reason, a finding or a
-prediction added, a source named for one already there, or one taken off), each argued down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
+prediction added, a source named for one already there, or one taken off), and what is added is argued down like anything else. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
 belief with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game
 that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
@@ -543,16 +543,25 @@ older form can join it on a later day. Wars and pools are dated by the later of 
 read from were put there (`intake.Git.day`), because a form can be read after midnight, or days late when a run is started again.
 
 Where what a change did to a war or a pool cannot be told, the job stops (`history.Stopped`): it writes nothing, says which one it is, and
-ends with an error every night until it can be told. Taking the version (`commit`) out of that one's row lets the rest go on, and what the change
-did to that one then stays in it. One whose page has no Score now, because it was folded into another, holds nobody up: the job says so and goes on.
-While the newest code cannot count the tables it stands beside, nothing can be published, so then the job stops for any war or pool there is.
-A line about a war or a pool that names a version the default branch has not held was worked out on another branch, and the run that meets the change
+ends with an error every night until it can be told. Where it never will be, because no tables that have the page can be counted by both codes, a
+person tells it with a line in `recounts.csv`, which the error gives in full: the Score before the change and the Score after it, or the same number
+twice to leave nothing out. A war or a pool whose line names no version of the tables (`commit`), or one the default branch has never held, stops the job as
+well, because nothing says which changes it has met. Write in the version the branch held just before the commit that added the line.
+One whose page is gone, because it was folded into another, holds nobody up: what can be told of it is written down, and once the page is back it is asked
+again about every change since.
+While the newest code cannot count the tables it stands beside, nothing can be published, so then the job stops for any war or pool whose page is there.
+A line the job wrote to `recounts.csv` and somebody has lost since, by taking the job's commit back or in a merge put right by hand, goes back in with the next
+run (`history.dropped`), so a wrong one is put right by its numbers and never by taking it out. A line about a war or a pool that names a version the
+default branch has not held was worked out on another branch, and the run that meets the change
 under the name it has here takes that line out. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
-change in the rule, a war or a bet that reaches the branch while it works is met by the next run. `marks.yml` runs when the site's code
+change in the rule, a war or a bet that reaches the branch while it works is met by the next run. What the branch held before a merge is the merge's first
+parent, except where somebody committed in a clone, pulled and pushed: git then calls it a merge of the default branch, and the second parent is
+followed (`history.Repo.own`). `marks.yml` runs when the site's code
 changes on the default branch as well as at night (`--pushed`, which leaves working every day out again to the night), with the history first,
 and `marks.py` holds back any war or pool that has met a change the table does not have yet (`history.waiting_for_a_change`). A line of
 `wars.csv`, `stakes.csv`, `marks.csv` or `recounts.csv` that the site could not have written is named by `python3 history.py --lines`: a pull
-request with one is refused, and the job writes nothing while one of the two it keeps itself has one. Not covered: a share, priced at the truth score,
+request with one is refused, and no Score is written down for anybody while there is one, because it may be a war or a bet that settles by the same
+Score as another. Not covered: a share, priced at the truth score,
 and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`). A change in how truth scores
 are counted can move either. Nor is anything left out of a question about a Score worded for an outside exchange, which settles on the Score as it was
 counted on its day and says so (`issues.as_text`).
@@ -747,7 +756,7 @@ claim, a bet on a dated prediction that has not settled, and a bet on a Score on
 has added nothing to that page since the month's pool opened, that the account has the amount left of the 10,000 it
 started with, and for a sale that it holds that much on that side (the amount can be the word all); it computes the
 price from the tables as they stand, writes one row to `content/stakes.csv`, pushes it to the default branch the
-way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A stake that cannot be taken is answered
+way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A form that says what is recorded of it already leaves the stake as it is: it was read before, by a run that failed afterwards and was started again. A first bet on a page that lands after somebody else's joins the pool that one opened, with its number. The runs for one issue wait for each other, so a form is never written down after its correction. A stake that cannot be taken is answered
 in a comment and closed, not failed. It touches no table a score is computed from, and `test_market.py` checks that.
 
 ## Reason Outline

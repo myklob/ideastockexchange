@@ -957,6 +957,11 @@ class TestTheOutlineForm(unittest.TestCase):
         self.assertIn("contains(github.event.issue.body, '### The outline')", wf)
         self.assertIn('gh label create outline', wf)
 
+    def test_two_readings_of_one_form_wait_for_each_other_and_two_forms_do_not(self):
+        """Corrected seconds after it was sent, a form is read twice. Side by side, the slower run wrote the form as it was first sent over its correction."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'intake.yml')) as fh: wf = fh.read()
+        self.assertEqual(re.findall(r'(?m)^ *concurrency:\n((?: .*\n)+)', wf), ['  group: intake-${{ github.event.issue.number }}\n  cancel-in-progress: false\n'])
+
     # ---------------------------------------------------------------- filed
     def test_an_outline_files_its_rows_in_one_pull_request_whose_body_is_the_reply(self):
         text = ('Page: [a]\n  + Street trees drop limbs on parked cars every storm.\n'
@@ -1269,7 +1274,7 @@ class TestTheOutlineForm(unittest.TestCase):
         self.assertEqual(K.fenced('a\n```\nb'), '````reasons\na\n```\nb\n````')
 
     def test_a_vote_push_rebased_onto_newer_rows_leaves_them_in_the_pull_request(self):
-        """The workflow has no concurrency group, so a run that pushes a vote can find the default branch moved on: a
+        """Two issues share no concurrency group, so a run that pushes a vote can find the default branch moved on: a
         pull request merged meanwhile. The outline's pull request must add rows to what it read and take none away."""
         import subprocess
         if not shutil.which('git'): self.skipTest('git is not installed')

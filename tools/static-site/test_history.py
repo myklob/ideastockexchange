@@ -943,7 +943,8 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
 
 
     def waits(self, d, *pools):
-        MK.write(d, [dict(key=k, login='u1', kind='score', side='agree', amount=5.0, price=None, issue=n, date='2026-09-02', due=due, line=0.0, rows=3) for n, (k, due) in enumerate(pools, 1)])
+        began = self.r.git('rev-parse', 'HEAD')
+        MK.write(d, [dict(key=k, login='u1', kind='score', side='agree', amount=5.0, price=None, issue=n, date='2026-09-02', due=due, line=0.0, rows=3, commit=began) for n, (k, due) in enumerate(pools, 1)])
 
     def test_a_day_whose_tables_cannot_be_read_is_worked_out_from_the_ones_the_pages_still_showed(self):
         r = self.r
@@ -996,9 +997,9 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
     def test_who_had_posted_is_read_off_the_tables_of_the_pools_last_day_and_never_again(self):
         """Who had added to the page was once read off the newest tables at every build: a winner who posted a year later lost what had been
         won, and one who had been barred was paid once the page was folded into another."""
-        r = self.r; by = lambda who, day: dict(extra=f'added_by: {who} | added: {day}'); bet = lambda who, n, side, page='b': dict(key=page, login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date='2026-09-02', due='2026-10-31', line=-9.0, rows=2)
+        r = self.r; by = lambda who, day: dict(extra=f'added_by: {who} | added: {day}'); bet = lambda who, n, side, page='b': dict(key=page, login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date='2026-09-02', due='2026-10-31', line=-9.0, rows=2, commit=began)
         early = ('b', 'argument', 'agree', 'r3', by('dan', '2026-09-01')); cat, ann = (*FOUND[:4], {**FOUND[4], **by('Cat', '2026-10-20')}), ('r1', 'argument', 'agree', 'g1', by('ann', '2026-11-01'))
-        r.commit('2026-09-01 08:00', [FOR, early]); r.commit('2026-10-20 08:00', [FOR, early, cat, BENEATH], e1='rct'); r.commit('2026-11-01 00:30', [FOR, early, cat, BENEATH, ann], e1='rct')
+        began = r.commit('2026-09-01 08:00', [FOR, early]); r.commit('2026-10-20 08:00', [FOR, early, cat, BENEATH], e1='rct'); r.commit('2026-11-01 00:30', [FOR, early, cat, BENEATH, ann], e1='rct')
         bets = [bet('ann', 1, 'agree'), bet('cat', 2, 'agree'), bet('dan', 3, 'agree'), bet('eve', 4, 'disagree'), bet('eve', 5, 'agree', 'r1'), bet('cat', 6, 'disagree', 'r1')]
         want = {'ann': 5.0, 'cat': -10.0, 'dan': 5.0, 'eve': 0.0}
         marks, posted, paid = self.settled('2026-11-01', bets)
@@ -1009,8 +1010,8 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
     def test_each_pool_on_a_page_bars_who_had_posted_since_it_opened_itself(self):
         """One account adds a reason between the openings of two pools on one page. Asked with the count the later one opened at, the
         earlier one would pay it."""
-        by = dict(extra='added_by: cat | added: 2026-09-10'); self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-10 08:00', [FOR, ('b', 'argument', 'agree', 'r3', by)])
-        bet = lambda who, n, side, date, due, rows: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date=date, due=due, line=-9.0, rows=rows)
+        by = dict(extra='added_by: cat | added: 2026-09-10'); began = self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-10 08:00', [FOR, ('b', 'argument', 'agree', 'r3', by)])
+        bet = lambda who, n, side, date, due, rows: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date=date, due=due, line=-9.0, rows=rows, commit=began)
         bets = [bet(who, n + k, side, *when) for n, when in ((1, ('2026-09-02', '2026-10-31', 1)), (3, ('2026-10-02', '2026-11-30', 2))) for k, (who, side) in enumerate((('cat', 'agree'), ('eve', 'disagree')))]
         self.assertEqual(self.settled('2026-11-01', bets)[1], {('b', '2026-10-31'): ('cat',)}); self.assertEqual(self.settled('2026-12-01', bets)[1], {('b', '2026-10-31'): ('cat',)}, 'an entry the second pool opened with bars somebody')
 
