@@ -1427,12 +1427,21 @@ more"), and the page says so. Add each one he sends to `goals.GOALS` in his word
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
 years (laws that agree, books, movies, songs, poems, shortest way of saying the same thing, oldest recorded person who said
 something...". The one is `barring-members-congress-president`. No other belief gets new content until the owner has read
-that page; every other page stays published. What was asked for in the owner's old pages and has no place yet is on the
+that page and said so; every other page stays published. Asked on 2026-12-27 "Have you read the stock-ban page, so I can start
+fixing the other belief pages?", the owner answered "Fix the other pages": so a fault on any page is fixed, with whatever
+sourced entry the fix takes, and entries that are not a fix still wait for a yes to that question. What was asked for in the owner's old pages and has no place yet is on the
 task list. A person row with `earliest: <date>` in its `extra` is shown under **Earliest Found**, oldest first. It says
 "found" and never "first": give the oldest record of the idea and the oldest that is about the same people and the same thing,
 each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
+
+**A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
+the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on
+the linkage page it now bears on); a finding about something else gets a linkage page with the reason on it; a finding that
+repeats a fuller one is folded into it (`content/moved.csv`, the fuller page's source on the row). Count one study once: a
+finding filed on a belief is not filed again under a reason to give the reason a source. The Evidence Ledger shows a finding
+filed in two places as one row that names both (`ledger_with_reasons`).
 
 **Read the finished page the way a visitor does before calling it done** (December 2026): every entry had passed a second
 reader, and three fresh readers given the page's text and pictures still found an entry on the wrong side (Kennedy asking

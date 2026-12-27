@@ -304,7 +304,8 @@ def sections(min_voters=3):
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, shown '
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. A finding filed in '
+            'more than one of these places is shown once and names each of them. Rests on, shown '
             'where the kind of source or more than one replication is recorded, names them; both are typed by the '
             'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
