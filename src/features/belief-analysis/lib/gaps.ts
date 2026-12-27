@@ -2,9 +2,7 @@ import type { ArgumentWithBelief, EvidenceItem, ObjectiveCriteriaItem } from '..
 
 /**
  * What a belief page needs right now, read off its own tables, for the template's "What This Page Needs
- * Right Now" section, so the page never asks for a contribution to a slot that is already full. The
- * invitation block's ask is only what the author typed: a blank ask is left out of the box, never
- * filled from these gaps.
+ * Right Now" section, so the page never asks for a contribution to a slot that is already full.
  */
 export interface PageGap {
   /** The gap, stated as the shape of the contribution wanted, not a topic label. */

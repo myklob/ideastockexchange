@@ -116,8 +116,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
     fetchBeliefLeverage(belief.id),
   ])
   // What the page needs, read off its own tables, for the "What This Page Needs
-  // Right Now" table. The invitation's ask is only what the author typed; a
-  // blank ask is left out of the box.
+  // Right Now" table.
   const gaps = pageGaps(belief.arguments, belief.evidence, belief.objectiveCriteria)
   // The heading line's single Score: the only number above the arguments, linked
   // to the rule that produced it. Blank until arguments are scored (Rule 6); what
