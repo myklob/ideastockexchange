@@ -3014,7 +3014,8 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
                 rows = self.c.specs[pid]['people_for' if side == 'agree' else 'people_against']
                 if next(d for d in rows if d.get('id') == e['claim_id']).get('earliest'):
                     for_head, against_head = 'Earliest found agreeing', 'Earliest found disagreeing'
-                start = re.escape(f'<div class="sides"><div class="side agree"><h3>{for_head}</h3>')
+                start = (re.escape(f'<div class="sides"><div class="side agree"><h3>{for_head}</h3>') + '|'
+                         + re.escape(f'<div class="sides"><div class="side agree"></div><div class="side disagree"><h3>{against_head}</h3>'))
             where = f'{self.c.key[pid]} ({sec})'
             pair = self._pair(self.html[pid], start)
             self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
@@ -6127,7 +6128,8 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         for word in ('Truth', 'Linkage', 'Importance', 'Uniqueness', 'argued'): self.assertGreater(seen[word], 40, f'hardly any {word} was read: {seen}')
 
     def test_a_claim_page_answers_in_two_halves(self):
-        """Logically valid, then verified, in one section, both there whether or not anything is filed in them."""
+        """Logically valid, then verified, in one section, both there whether or not anything is filed in them. A side
+        of the findings is headed only when a finding is filed on it."""
         import render_site as RS
         claims = beliefs = 0
         for pid, h in self.html.items():
@@ -6136,8 +6138,15 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
                 self.assertNotIn(RS.VALID_ASKS, h); beliefs += 1; continue
             i = h.find('id="true"'); block = h[i:h.find('</section>', i)]
             self.assertGreater(i, 0, self.c.key[pid])
+            ev = self.c.specs[pid]['evid']
+            sides = []
+            for on, head in (('for', 'Supporting'), ('against', 'Weakening')):
+                at = f'>{head}</h4>'
+                if at in block: sides.append(at)
+                filled = '<tr' in block[block.find(at):].split('<div class="side ')[0].split('</table>')[0]
+                self.assertTrue(filled if at in block else not ev[on], f'{self.c.key[pid]}: {head} is headed with nothing under it, or has findings and no heading')
             order = [block.find(x) for x in ('<span>Is it true?</span>', RS.VALID_ASKS, 'Reasons to agree', 'Reasons to disagree',
-                                             RS.VERIFIED_ASKS, 'Supporting', 'Weakening', 'id="two-parts"', 'claim has to show')]
+                                             RS.VERIFIED_ASKS, *sides, 'id="two-parts"', 'claim has to show')]
             self.assertTrue(all(x >= 0 for x in order) and order == sorted(order), f'{self.c.key[pid]}: {order}')
             self.assertNotIn('<span>Evidence Ledger</span>', h, self.c.key[pid]); claims += 1
         self.assertGreater(claims, 100); self.assertGreater(beliefs, 100)

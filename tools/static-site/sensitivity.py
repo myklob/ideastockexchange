@@ -31,7 +31,7 @@ A caution worth printing next to the table: this is one-at-a-time analysis. It f
 It does not find the case where three inputs each move a little in the same direction, which is how correlated
 assumptions actually fail. Reading a robust column here as "the conclusion is safe" is the mistake.
 """
-import os, sys
+import itertools, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 FLIP = 0.5          # the line a truth score crosses when the conclusion changes sides
@@ -147,8 +147,15 @@ class Sensitivity:
         return (lo + hi) / 2.0
 
     def _joint(self, pid, qs, settle):
-        """Every named input pushed to its unfavourable extreme at once. One-at-a-time analysis cannot see this,
-        and correlated assumptions failing together is how forecasts actually go wrong."""
+        """The lowest the page can be taken with every named input settled one way or the other at once.
+        One-at-a-time analysis cannot see this, and correlated assumptions failing together is how forecasts
+        actually go wrong. Every combination is tried, because the extreme that hurts most alone is not always
+        the one that hurts most in company: a reason held false pulls its page down, and a linkage held at 0
+        beside it takes that pull away."""
+        return min(self._held(pid, list(zip(qs, ends)), settle) for ends in itertools.product((0.0, 1.0), repeat=len(qs)))
+
+    def _held(self, pid, qs, settle):
+        """The page's truth with each named input held at the value given for it."""
         m = self.m; saved = m.memo; m.memo = {}
         for q, v in qs: m.pinned_truth[q] = v
         if settle:
@@ -212,7 +219,7 @@ class Sensitivity:
         latent = [r for r in rows if not (r['breaks'] or r['carries']) and (r['settled_breaks'] or r['settled_carries'])]
         inert = [r for r in rows if max(r['swing'], r['settled_swing']) <= INERT]
         top = rows[:3]
-        worst = [(r['page'], 0.0 if r['lo'] <= r['hi'] else 1.0) for r in top]
+        worst = [r['page'] for r in top]
         out = {'base': base, 'side': side, 'status': 'for' if side > 0 else 'against' if side < 0 else 'undecided',
                'rows': rows[:keep], 'all': rows, 'n': len(rows), 'depth': depth, 'deeper': self._deeper(pid, depth),
                'decisive': decisive, 'latent': latent, 'inert': inert,
@@ -221,7 +228,7 @@ class Sensitivity:
                'widest_settled': max((r['settled_swing'] for r in rows), default=0.0),
                'joint': self._joint(pid, worst, False) if top else base,
                'joint_settled': self._joint(pid, worst, True) if top else base,
-               'joint_pages': [q for q, _ in worst]}
+               'joint_pages': worst}
         self._memo[key] = out
         return out
 
