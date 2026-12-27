@@ -6223,7 +6223,7 @@ def score_question(H, c, pid):
     q = ISSUES.question(c.standalone(pid), address, ISSUES.day_for(PRED.today_of(c)), PUBLIC)
     text = ISSUES.as_text(q)
     post = EXCH.POST + '?' + _q([('text', f'@Polymarket market suggestion: {q["title"]} Settlement source and the case for it:'), ('url', address)])
-    return (H.section('Market Question', 'What Kalshi and Polymarket ask of a suggested market, about this page&rsquo;s Score. Each decides what it lists.',
+    return (H.section('Market Question', "What Kalshi and Polymarket ask of a suggested market, about this page's Score. Each decides what it lists.",
                       GUIDE.link('market-question'), anchor='market-question')
             + f'<textarea class="share" readonly rows="{text.count(chr(10)) + 5}" aria-label="This Score as a market question, to copy">{esc(text)}</textarea>'
             + f'<p class="fine"><a href="{esc(EXCH.EXCHANGES["kalshi"]["how"])}"{LEAVES}>How Kalshi takes a suggestion</a> · '

@@ -475,7 +475,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                     'moves it, and so can a change in how truth scores are counted, which is left out of a bet on a Score and not of a share.'),
         ('A sale', 'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again.'),
         ('A bet', 'It is on a dated prediction. All the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each person put '
-                  'in; if nobody backed that side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something.'),
+                  'in; if nobody backed that side, every stake is returned. The figure headed The pool says is the share of the money on it happening, shown only once the pool holds something.'),
         ('When a bet is settled', 'Exactly as the predictions page reads the prediction: a report of what happened is filed, and came true means what is recorded weighs '
                                   f'{PRED.SETTLED_AT:.2f} or more toward it happened, did not means {PRED.SETTLED_AT:.2f} or more toward it did not (<a href="#outcome">how a record is weighed</a>).'),
         ('A correction', 'Editing the issue a stake was made with corrects the stake, until the day it was made is over (UTC). After that the stake stands, so nobody prices '
