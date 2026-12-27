@@ -266,7 +266,12 @@ page, it is a reason to agree and not a helping argument. Write it as weak as th
 argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
 its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
 a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
-reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+reader and checked by a second told to break each, with reasons filed both ways on each helping argument. The owner then said
+"Add to other beliefs" (December 2026), and every argument on every belief was judged by the same two readers and a third who was
+not told who wrote them (`helping/`: `batches.py` hands out what is not judged, `helping.js` is the Workflow script, `apply.py` files,
+`judged.json` records each with its words). Those are filed with **no reasons for or against them**, on purpose: one unanswered objection
+halves a linkage, so a stock objection written under each would have halved nearly every argument on the site at once. Listing them moved
+no Score and no truth score. A new belief's arguments are handed out by the next run; the reasons beneath reasons are on the task list.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
@@ -877,7 +882,7 @@ best under every yardstick, and every work of the kind by title with all its num
 The home page's search box reads `scores_index.json` too, and the vocabulary page names a page from its own
 `p/<key>.json`, so no page loads the 4 MB `pages_index.json` or the 2 MB `claims_index.json` to show a line; both are
 still written, for the Android app and the duplicate check in the forms. `test_render.py::TestNoPageGrowsWithTheSite`
-is the backstop: no page outside `p/` but the three reference pages may hold more than a file and a half of rows or weigh
+is the backstop: no page outside `p/` but the four reference pages may hold more than a file and a half of rows or weigh
 more than 250 KB. A test of a list reads every file of it (`test_paging.follow`), never `stem.html` alone.
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
@@ -1363,6 +1368,28 @@ would read "not settled" fourteen times, and a vote read from the Score alone is
 first (`tasks.csv`). A game character with several abilities needs nothing stored here: `api.html#character` gives each
 ability a belief, a side and the Score of the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
 that sample against a build's own files, so change the sample and the rule together.
+
+### The one list of algorithms (`algorithms.csv`, `algorithms.html`)
+
+The owner, December 2026: "I would like one complete list somewhere of all the the algorithms or processes we use to promote
+good ideas and punish bad ideas. The laws that agree / disagree, argument stability score, popularity, time on the page, # of
+contributions, other ways of measuring effort." `algorithms.csv`, beside the builder, is that list, one line for each
+algorithm or process: the part of the page, its name (the site's own name for the number), other names, what it looks at,
+what raises an idea, what lowers one, whether it is used (`scores` it changes a number an idea is scored by, and `moves` names
+the number; `site` it decides what is shown, ordered, let in or corrected; `app` only in the unpublished app; `design`,
+`replaced`, `refused`), a note, the address that explains it and the files that hold the rule. `render_algorithms` shows it
+and `test_algorithms.py` holds it. **It lists what is not used as well**, because a list of only what runs would leave out half
+of what he named; nothing he named is ever taken off it. A session that adds, changes, replaces or drops a rule, a check or a
+ranking changes its line in the same pull request, and one that builds a measure marked `design` changes `used`. One line for
+an algorithm, never one for each factor inside it: the first sweep of the code and his old pages came back as 2,182 notes,
+which nobody could have read, and the note of a line names its parts. The page shows a name, one sentence and whether it is
+used, and opening the sentence shows the rest, so that 200 entries can be scanned; it is one of the four reference pages,
+because its length moves with the file and not with what is filed on the site. The page says what each does and never that it
+is good. Before the list went up, four readers checked every line against the code and 60 fields were corrected, most of them a
+number a rule moves that the line had left out: `moves` names every score a rule changes, on the page and on the pages above.
+
+The nine goals on `goals.html` are some of his goals and not all of them ("those were just some of my goals. I have a bunch
+more"), and the page says so. Add each one he sends to `goals.GOALS` in his words.
 
 ## One belief first
 
