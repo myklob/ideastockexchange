@@ -981,10 +981,21 @@ the card would show the first of them. **Never read Kalshi's data through its AP
 others without written authorization, so a Kalshi link is a link and its markets are looked for with a web search. (Three
 findings filed before this was read quote a price from it; the unpublished app's `scripts/sync-external-markets.ts` would
 read it, so do not run that.) No price, volume or outcome on an exchange is read by any score, and no scorer imports the
-module (`test_exchanges.py`). **A Score is not offered as an exchange question**, which is this site's judgment and is said
-so on the method page: anyone can move a Score by posting, the site's own pools can bar a poster from winning and an outside
-exchange could not, so real money on the number would pay people to post junk. If the owner wants it anyway, the question to
-offer is a pool's own: higher or lower on its day than the Score it opened at.
+module (`test_exchanges.py`). **A Score is offered as an exchange question only for the issues of `content/issues.csv`**
+(see below); the question says that anyone can move a Score by posting. Whether an exchange should list one is argued at
+`prediction-markets-let-people-bet`.
+
+**What should happen** (`issues.py`, `should.html`; the owner, December 2026: Kalshi and Polymarket "just bet on what will
+happen. I want to have our site argue about what SHOULD happen", on "the 5 main issues on these sites", and then they "could
+even bet on the score of what side will have the best score"). `content/issues.csv` has one line a market: the issue, the page
+that argues what should happen, the exchange, the market's address and title, its closing day, and the dollars bet on it on the
+day somebody read it. Issues are ranked by those dollars added up and never chosen by taste. The page lists each issue with its
+Score, the strongest argument each way, its markets (Show its price for a single market) and the two play-money bets; then
+every page a market asks the question of beside its Truth; then predictions that missed. Read dollars from Polymarket by
+hand or its public event list, never from Kalshi's API. **Never take an issue off the list**: its page offers a question that
+settles on a June 30 or December 31 (`issues.day_for`), and `marks.py` writes that day's Score down only for a listed issue.
+Truth is not a probability and a gap from a price is not investment advice; the page says both. What "should" means for a party
+is argued at `what-political-party-do-means`. No scorer reads any of it (`test_issues.py`).
 
 **A war of ideas ties a game to a Score, and nothing comes back** (`wars.py`, `site_api.py`; the owner, December 2026: "an
 API that would let people have a 'war of ideas' that allows them to start from scratch with today's belief score (about god
