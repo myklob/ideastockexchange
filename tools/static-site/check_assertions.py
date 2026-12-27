@@ -65,6 +65,9 @@ if __name__ == '__main__':
     if not res.wasSuccessful():
         print(f'{len(res.failures)} failure(s) and {len(res.errors)} error(s): fix the suite before asking '
               f'what it checked.')
+        # the last line of what each one said, so a red run says why without an hour spent running it again
+        for test, said in res.failures + res.errors:
+            print(f'  {test}: {(said.strip().splitlines() or [""])[-1][:300]}')
         sys.exit(1)
     if never:
         print(f'{len(never)} of {total} assertions never ran across {res.testsRun} passing tests. Each of these '
