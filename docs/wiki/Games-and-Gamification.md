@@ -112,9 +112,11 @@ Neither exchange lets another site open a market. Both take suggestions from any
 - **A market that already asks the question** can be linked to the page with a form. The link goes through a pull request, so somebody reads the market first. The address has to be https and on that exchange's own site, or the build stops.
 - **What comes back.** Nothing. No price, volume or outcome on an exchange is fetched, shown or read by any score.
 
-### Why a Score is not offered there
+### Which Scores are offered there
 
-The site takes play-money bets on a Score, so why not let people bet real money on one? Because anyone can move a Score by posting. The site's own pools can refuse to pay a player who posted. Kalshi and Polymarket would have no way to know. In the words of `exchanges.py`, "real money on the number would pay people to post junk."
+Only the Scores of the pages on [What should happen](https://myklob.github.io/ideastockexchange/beliefs/should.html): the issues with the most money bet on them at Polymarket, each with a page that argues what should be done about it. Each of those pages asks an exchange one more question: will its Score be above zero on a named day, a June 30 or a December 31? The nightly job writes that day's Score down once and never changes it, so there is one figure to settle by. The issues and their markets are rows of `content/issues.csv`, and the rule is `issues.py`.
+
+The weakness is that anyone can move a Score by posting. The site's own pools pay no winnings to a player who posted. An outside exchange would need a rule of its own, and the question says so. Neither exchange has listed one. Whether either should is [argued as a belief](https://myklob.github.io/ideastockexchange/beliefs/p/prediction-markets-let-people-bet.html), with reasons both ways.
 
 A prediction does not have that problem. Nobody can make a hurricane arrive by posting about it.
 

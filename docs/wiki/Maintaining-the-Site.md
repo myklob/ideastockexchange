@@ -16,6 +16,7 @@ Everything a reader sees is generated from flat tables. Nothing typed in them is
 | `content/proposals.csv` | Who proposed a belief and when; never scored |
 | `content/users.csv`, `content/user_links.csv` | Profiles for contributor pages; never scored |
 | `content/stakes.csv` | The play-money ledger, written by intake from the stake form and absent until the first stake (`market.py:39`); never scored |
+| `content/issues.csv` | The markets behind What should happen, with the dollars bet on each and the day somebody read them (`issues.py`); never scored. An issue is never taken off, because its page offers a question that settles on a later day |
 | `content/markets.csv` | Markets on Kalshi and Polymarket linked to a page, added by intake from the market form through a pull request and absent until the first link (`exchanges.py`); never scored. A row whose address is not on its exchange's own site stops the build |
 | `content/wars.csv` | Wars of ideas, one row each: a belief or claim, the day the war started, the Score the page had that day and a last day when it has one. Written by intake from the war form straight to `master` and absent until the first war (`wars.py`); never scored |
 
