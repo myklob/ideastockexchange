@@ -111,7 +111,7 @@
 "belief": "The 2028 Los Angeles Olympics will end with an operating surplus, as the 1984 Los Angeles Games did.",
 "was": "An Olympic organizing committee can finish with a surplus on its own books even when public spending around the Games is large.",
 "needs": [
-"whether-olympic-games-ends-operating"
+"operating-surplus-2028-los"
 ]
 },
 "2028-los-angeles-olympics|ticket-demand-2028-los": {
@@ -1471,7 +1471,7 @@
 "belief": "Bitcoin will trade above 200,000 dollars at some point before the end of 2027.",
 "was": "Bitcoin's four-year halving pattern places the next expected price peak after the end of 2027.",
 "needs": [
-"bitcoin-s-price-still-tends"
+"bitcoin-s-price-still"
 ]
 },
 "bitcoin-will-trade-above|bitcoin-s-price-swings": {
@@ -1766,7 +1766,7 @@
 "belief": "Caitlin Clark is the main reason WNBA attendance and television ratings rose sharply in 2024 and 2025.",
 "was": "WNBA national viewership was already rising before Caitlin Clark arrived, with 2023 viewership up 21 percent over 2022 and the most-watched regular season in 21 years.",
 "needs": [
-"rise-wnba-viewership-was-under"
+"rise-wnba-viewership-was"
 ]
 },
 "caitlin-clark-s-popularity|caitlin-clark-s-national": {
@@ -7497,7 +7497,7 @@
 "belief": "Leaving Caitlin Clark off the 2024 United States Olympic basketball team was the right call.",
 "was": "Casey Wasserman, the president of the Los Angeles 2028 organizing committee, called the omission a \"missed opportunity\" and said Caitlin Clark was \"clearly a generational talent at a time when the world was ready for it.\"",
 "needs": [
-"growing-audience-women-s-basketball"
+"growing-audience-women-s"
 ]
 },
 "leaving-caitlin-clark-off|diana-taurasi-42-averaged": {
@@ -7541,7 +7541,7 @@
 "was": "The United States' Olympic women's basketball gold medal game averaged 7.8 million viewers in a year when Caitlin Clark's three biggest Iowa games drew 12.3, 14.4 and 19.5 million.",
 "needs": [
 "caitlin-clark-s-presence-2024",
-"growing-audience-women-s-basketball"
+"growing-audience-women-s"
 ]
 },
 "leaving-caitlin-clark-off|united-states-won-all": {
@@ -7835,7 +7835,7 @@
 "belief": "Lionel Messi is a better soccer player than Cristiano Ronaldo.",
 "was": "Cristiano Ronaldo succeeded at the top of the Portuguese, English, Spanish and Italian leagues.",
 "needs": [
-"succeeding-several-soccer-leagues-harder"
+"proving-yourself-several-leagues"
 ]
 },
 "lionel-messi-better-soccer|cristiano-ronaldo-won-champions": {
@@ -7857,7 +7857,7 @@
 "belief": "Lionel Messi is a better soccer player than Cristiano Ronaldo.",
 "was": "Lionel Messi built most of his record inside one Barcelona system designed around him.",
 "needs": [
-"succeeding-several-soccer-leagues-harder"
+"proving-yourself-several-leagues"
 ]
 },
 "lionel-messi-better-soccer|lionel-messi-s-dribbling": {
@@ -7919,7 +7919,7 @@
 "belief": "Long prison sentences generally do little to reduce crime compared with raising the odds of being caught.",
 "was": "A person in prison cannot commit crimes against the public.",
 "needs": [
-"many-people-serving-long-prison"
+"many-people-held-added-years"
 ]
 },
 "long-prison-sentences-generally|small-number-repeat-offenders": {
@@ -7933,7 +7933,7 @@
 "belief": "Long prison sentences generally do little to reduce crime compared with raising the odds of being caught.",
 "was": "Young men commit most crimes and stop on their own as they get older.",
 "needs": [
-"much-long-prison-sentence-usually"
+"longer-prison-sentences-often-hold"
 ]
 },
 "longer-prison-sentences-generally|adding-years-sentence-raises": {
@@ -9237,7 +9237,7 @@
 "belief": "New movies should generally open in theaters for a period before they reach streaming services.",
 "was": "Families, rural viewers and people with disabilities find theaters costly or hard to reach.",
 "needs": [
-"having-wait-new-movie-reach"
+"having-wait-watch-new-film"
 ]
 },
 "new-movies-generally-open|piracy-fills-any-gap": {
@@ -9708,7 +9708,7 @@
 "belief": "Opposing players have targeted Caitlin Clark with harder and more frequent physical play than other rookies and stars receive.",
 "was": "Caitlin Clark drew far more of the WNBA's flagrant fouls in 2024 than a single player's share of minutes would predict.",
 "needs": [
-"flagrant-fouls-called-upgraded-wnba",
+"flagrant-fouls-called-upgraded",
 "caitlin-clark-s-high"
 ]
 },
@@ -9716,7 +9716,7 @@
 "belief": "Opposing players have targeted Caitlin Clark with harder and more frequent physical play than other rookies and stars receive.",
 "was": "Caitlin Clark has drawn more flagrant fouls than any other WNBA player since she entered the league in 2024, nine in her first 72 games, while players with far more games drew fewer.",
 "needs": [
-"flagrant-fouls-called-upgraded-wnba",
+"flagrant-fouls-called-upgraded",
 "caitlin-clark-s-high"
 ]
 },
@@ -10446,7 +10446,7 @@
 "belief": "Pineapple belongs on pizza.",
 "was": "The syrup-sweet taste of canned pineapple makes a pizza taste more like dessert and covers up the tomato and cheese that a pizza is built around.",
 "needs": [
-"topping-overpowers-tomato-cheese-dough"
+"pizza-built-around-tomato"
 ]
 },
 "pineapple-belongs-pizza|whether-topping-belongs-pizza": {
@@ -12415,7 +12415,7 @@
 "belief": "Schools should ban phones during the school day.",
 "was": "A full-day school phone ban cuts parents' line of contact with their children during emergencies such as lockdowns.",
 "needs": [
-"calls-through-school-office-adequate"
+"parents-need-direct-instant"
 ]
 },
 "schools-ban-phones-during|phones-class-pull-students": {
@@ -12927,7 +12927,7 @@
 "belief": "Shohei Ohtani is already the most valuable player in the history of Major League Baseball.",
 "was": "Shohei Ohtani is the only player in Major League Baseball history to have won four Most Valuable Player awards by unanimous vote, taking the 2021, 2023, 2024 and 2025 awards with every first-place vote, according to the Baseball Writers' Association of America.",
 "needs": [
-"unanimous-most-valuable-player-vote"
+"unanimous-most-valuable-player"
 ]
 },
 "shohei-ohtani-already-most|shohei-ohtani-s-body": {
@@ -12990,7 +12990,7 @@
 "belief": "Simple life exists on many planets in our galaxy.",
 "was": "Many planets that look friendly to life may be too harsh for even simple life to begin.",
 "needs": [
-"planets-mild-enough-simple-life"
+"our-galaxy-has-too-few"
 ]
 },
 "simple-life-exists-many|planets-turn-out-orbit": {
@@ -13381,7 +13381,7 @@
 "belief": "The Sopranos is the best television drama ever made.",
 "was": "The Sopranos proved that a weekly television series could carry the depth of a novel or a serious film.",
 "needs": [
-"how-far-drama-pushed-what"
+"how-much-drama-achieved"
 ]
 },
 "sopranos-best-television-drama|wire-portrays-institutions-whole": {
@@ -13870,7 +13870,7 @@
 "belief": "Streaming services generally pay working musicians too little to make a living from recorded music.",
 "was": "Total music income has grown again as a result of streaming.",
 "needs": [
-"good-part-growth-music-income"
+"meaningful-share-growth-recorded-music"
 ]
 },
 "streaming-services-generally-pay|streaming-has-spread-music-income": {
@@ -17878,7 +17878,7 @@
 "belief": "Western sanctions on Russia have failed to change its war aims.",
 "was": "The pressure of Western sanctions on Russia is building.",
 "needs": [
-"mounting-strain-russia-s-budget",
+"russia-s-leaders-do",
 "sanctions-have-yet-changed-government"
 ]
 },

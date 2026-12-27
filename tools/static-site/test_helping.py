@@ -74,6 +74,12 @@ class TestAHelpingArgumentsRun(unittest.TestCase):
             _, _, _, held = self.file([NEED, text]); self.assertEqual([h[1] for h in held], [text])
         self.assertEqual(((len(self.t.pages), len(self.t.edges)), self.ledger), (n, {}))
 
+    def test_a_sentence_that_already_has_a_page_is_that_page_whatever_its_wording(self):
+        old = 'Shade is worth money, so a city should pay for some.'
+        self.t.add([dict(key='o', kind='claim', text=old, parent='b')], []); self.t.write()
+        new, reused, _, held = self.file([old])
+        self.assertEqual((new, reused, held), ([], ['o'], []))
+
     def test_a_claim_that_rests_on_the_page_that_would_list_it_is_held(self):
         self.t.add([dict(key='z', kind='claim', text='Heat in cities is a problem.', parent='f')], [dict(page='z', section='argument', side='agree', claim='f')])
         self.t.write()

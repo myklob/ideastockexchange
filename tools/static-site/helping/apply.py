@@ -109,7 +109,8 @@ def file(tables, decided, batches, ledger, edits=None):
         now = lambda k: by[k].get('standalone') or by[k]['text']
         if (now(belief), now(claim)) != (belief_text, entry['text']): held.append((where, '', 'has changed since the batch was cut')); continue
         texts = [t for t in (edits.get(h['text'].strip(), h['text'].strip()) for h in d['helping']) if t]
-        bad = [(where, t, why) for t in texts for why in [fault(t, belief_text, entry['text'], shown)] if why]
+        # the words of a claim that already has a page were settled there
+        bad = [(where, t, why) for t in texts if t.lower() not in have or t.lower() in (belief_text.lower(), entry['text'].lower()) for why in [fault(t, belief_text, entry['text'], shown)] if why]
         for t in texts:
             k = have.get(t.lower())
             if k and not any(t == x[1] for x in bad) and any(rests_on(graph, k, at) for at in (belief, claim, e.get('link')) if at): bad.append((where, t, 'would argue in a circle'))
