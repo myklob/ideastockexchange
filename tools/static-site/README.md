@@ -83,7 +83,9 @@ finding, and that needs a reason, not a fix to the test.
     Whether a cause is real is never answered by       test_claim_types  test_whether_a_cause_is_real_is_never_answered_by_...
       whether its effect is good
     A claim stands on its own                          test_standalone  test_no_claim_in_the_tables_points_outside_itself
-    A computed similarity moves nothing                test_similarity  test_it_changes_no_score
+    A computed similarity moves no truth score         test_similarity  test_it_changes_no_score
+    A claim filed on one page never changes how alike  test_similarity  TestHowRareAWordIsWasCountedOnce
+      two reasons on another read
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
     Which rule leads a page moves no other number      test_score_rules  test_no_scorer_reads_which_rule_leads_a_page
     The weights under a belief's reasons, findings     test_render   test_the_weights_under_the_reasons_add_up_to_the_score
@@ -105,9 +107,10 @@ finding, and that needs a reason, not a fix to the test.
                                                                      test_the_works_card_ranks_by_a_yardstick_of_the_work_and_lists_none_argued_down_on_its_own_page
     Every port gives the same numbers                  conformance.py, run in CI
 
-Two things the list does not promise, on purpose. Two different claims that say nearly the same thing still count
+Two things the list does not promise, on purpose. In a truth score two different claims that say nearly the same thing still count
 twice until somebody argues the overlap on a uniqueness page: the duplicate detector flags the pair on the page and
-moves nothing, because a lexical match is a guess about meaning. And independent findings that agree are not
+moves nothing there, because a lexical match is a guess about meaning. (In a page's Score, reasons on one side that read
+`similarity.MERGE` alike or more share the worth of one until that page is argued.) And independent findings that agree are not
 duplicates at all: replication raises a finding's weight through ERQ, which is the opposite of the uniqueness
 discount and is meant to be.
 
@@ -124,6 +127,10 @@ discount and is meant to be.
     similarity.py        which claims say the same thing in different words, so padding can be seen; and which pairs read
                          alike but say opposite things (a denial, a comparison turned round, one word swapped: 'expand' for
                          'reduce'), which no path ever merges into a vote for the other
+    wording.csv          how many claims held each word and each run of four letters on the day that was counted: how rare a word is
+                         is how much it counts for in similarity.py. Counted over the whole site at every build, it let a claim filed on
+                         one page move the Score of another. `python3 similarity.py --count` counts it again, which is a change in how
+                         Scores are counted (history.CODE) and is left out of wars and bets; the build says when the site has outgrown it
     integrity.py         faults the shape of the graph shows: circularity, question-begging, a page listed twice; and, given the
                          edges table a branch is merged into, any entry the merge would move or lose
     standalone.py        words that point outside the claim they are in ("these rules", an opening "It", "the belief"): a

@@ -487,7 +487,7 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         self.assertEqual(waiting('2026-10-06'), 0, 'a night with nothing new installs and loads the tables')
         for day in ('2026-10-04', '2026-10-05'): self.assertEqual(waiting(day), 1, 'a Sunday and a Monday work every day out again')
         # the site's code changed, so the rule may have: one day is worked out to see. A test is no rule
-        for name, found in (('test_tally.py', 0), ('tally.py', 1)):
+        for name, found in (('test_tally.py', 0), ('wording.csv', 1), ('tally.py', 1)):
             with open(os.path.join(self.r.root, 'tools', 'static-site', name), 'w', encoding='utf-8') as fh: fh.write('WEIGHT = 2\n')
             self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'rule', at='2026-10-03 07:00 +0000')
             self.assertEqual(waiting('2026-10-06'), found, name)

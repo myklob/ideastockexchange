@@ -59,6 +59,7 @@ cd tools/static-site
 python3 render_site.py content/ site/                 the site; prints "broken internal links: 0" or the broken ones
 python3 render_site.py content/ site/ --complete-only the gated site (complete beliefs only)
 python3 integrity.py content/                         refuses a circular argument and names the loop
+python3 similarity.py --count                         counts again how many claims hold each word (wording.csv): a change in how Scores are counted, for when the build says the site has outgrown the last count
 python3 conformance.py --check                        the engine against the contract numbers (--print shows them, --write regenerates them)
 python3 run_tests.py                                  the whole suite, every module at once
 python3 check_assertions.py                           which assertions in the suite never ran

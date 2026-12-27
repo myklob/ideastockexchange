@@ -14,9 +14,10 @@ import intake as K
 import market as MK
 import marks as MARKS
 import recount as RC
+import similarity as SIM
 import site_api as API
 import wars as W
-from test_history import Repository, FOR, AGAINST, FOUND, BENEATH, LINKED, OBJECTION
+from test_history import Repository, WORDS, FOR, AGAINST, FOUND, BENEATH, LINKED, OBJECTION
 from test_intake import Runner, small_corpus
 from test_market import stake
 from test_views import corpus, text
@@ -1117,6 +1118,19 @@ class TestTheCodeOfAVersion(unittest.TestCase):
         self.assertEqual({k: v for k, v in table.items() if k[0] != RC.BELIEF}, {RC.war(1): [row], RC.pool('b', '2026-10-31', self.old): [row]})
         self.assertEqual(W.reading(W.read(content)[0], '2026-09-03', self.by_the_code_here(self.tables[1]).get, None, lambda n: table[RC.war(n)])['change'], MK.shown(end - start))
 
+    def test_counting_the_words_again_is_a_change_in_the_code_and_is_left_out_of_a_war(self):
+        """How much each word counts for is a table that sits with the code (similarity.KEPT). While the words two reasons share are on nearly
+        every page, the two make two points; counted again, they read as one point made twice, and nothing has been filed."""
+        r, content = self.r, self.r.content; pair = dict(s1='Street trees lower summer temperatures on hot pavements downtown.', s2='Street trees lower summer temperatures on hot pavements nearby.')
+        shared = [f'{kind},{t},900\n' for kind, of in (('word', SIM.words), ('run', SIM.grams)) for t in sorted(set(of(pair['s1'])) & set(of(pair['s2'])))]
+        self.keep(SIM.KEPT, 'kind,text,claims\nclaims,2026-09-02,1000\n' + ''.join(shared))
+        with mock.patch.dict(WORDS, pair): then = r.commit('2026-09-03 09:00', [('b', 'argument', 'agree', k) for k in pair])
+        self.keep(SIM.KEPT, 'kind,text,claims\nclaims,2026-09-04,1000\n'); now = r.put('2026-09-04 09:00', 'words')
+        two, one = (self.repo.count(c, then)['b'] for c in (then, now)); self.assertGreater(two, one)
+        W.write(content, W.record([], 1, 'b', '2026-09-03', None, two, 3, 'ann', 1, then)); r.put('2026-09-03 10:00', 'war')
+        with contextlib.redirect_stdout(io.StringIO()): H.update(content, r.repo(), '2026-09-05')
+        self.assertEqual(RC.read(content)[RC.war(1)], [RC.Recount(now, '2026-09-04', then, two, one)])
+
     def test_code_that_cannot_count_a_table_says_why_and_a_process_that_gives_no_answer_stops_the_run(self):
         r, now = self.r, {f: H.open_text(os.path.join(self.at, f)) for f in ('tally.py', 'history.py')}
         self.assertRegex(self.repo.count(self.new, r.broken('2026-09-02 13:00')), r'^[A-Za-z]+: ')
@@ -1151,7 +1165,7 @@ class TestTheJobPutsItOnTheSite(TheJob):
     def test_the_job_runs_when_the_rule_may_have_changed_and_settles_nothing_before_the_record_is_right(self):
         with open(os.path.join(HERE, '..', '..', '.github', 'workflows', 'marks.yml'), encoding='utf-8') as fh: wf = fh.read()
         when, steps = wf[wf.index('\non:'):wf.index('\npermissions:')], wf[wf.index('    steps:'):]
-        self.assertRegex(when, r"push:\n\s+branches: \[master\]\n\s+paths:\n\s+- 'tools/static-site/\*\.py'\n\s+- '!tools/static-site/test_\*\.py'\n")
+        self.assertRegex(when, r"push:\n\s+branches: \[master\]\n\s+paths:\n\s+- 'tools/static-site/\*\.py'\n\s+- '!tools/static-site/test_\*\.py'\n\s+- 'tools/static-site/wording\.csv'\n")
         self.assertIn('cron:', when); self.assertIn('workflow_dispatch:', when)
         self.assertLess(steps.index('history.py --record'), steps.index('marks.py --record'))
         self.assertNotRegex(steps, r'always\(\)|cancelled\(\)|failure\(\)|continue-on-error', 'a Score is written down though the record could not be brought up to date')

@@ -14,7 +14,7 @@ import confidence as CF
 import consensus as CONS
 from sensitivity import FLIP, STEPS, INERT, DEPTH
 from reasonrank import DAMPING
-from similarity import FLAG, MERGE, NGRAM
+from similarity import FLAG, KEPT, MERGE, NGRAM, kept
 import integrity as IG
 import fallacy as FALLACY
 import standalone as SA
@@ -161,7 +161,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'Linkage, importance and uniqueness are raised to their weights, and the weights of logical validity and verification set '
              'how much each counts inside Truth. Every weight is 1 today, which leaves every factor as it stands, and each belief page shows the weights for its kind of question under its reasons. '
              'Uniqueness is automatic until somebody argues it: reasons on one side whose wording is nearly identical share the worth of one, '
-             f'so the same point said two ways counts half each and three ways a third each (the bar is a wording similarity of {MERGE:.2f}, '
+             f'so the same point said two ways counts half each and three ways a third each (the bar is a <a href="#equivalency">wording similarity</a> of {MERGE:.2f}, '
              'the one that marks two pages as probably one), and a uniqueness page, once argued, replaces that. '
              'On the page a row reads Truth, Argument score, Linkage, Importance and Uniqueness, ending in its Total score; linkage and '
              'importance belong to that one use of the argument, so the same argument has separate ones on every belief that lists it. A claim '
@@ -385,7 +385,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     sim = c.sim; rep = sim.report(); pairs = rep['shown']
     o.append(sec('Computed equivalency, and what it gets wrong', 'The wiki splits the equivalency score into a computed half and an argued half. The argued half is the equivalence page. This is the computed one.', a='equivalency'))
     o.append('<p class="tot"><a href="grouping.html">How claims are grouped and placed</a> puts this beside the rest of the grouping and placement, with live examples.</p>')
-    o.append(f'<p class="blurb">Two lexical signals over the claim text, each weighted by inverse document frequency across this corpus and averaged: overlap of content words, and cosine over character {NGRAM}-grams. Pairs above {f2(FLAG)} are flagged for a human to read; above {f2(MERGE)} they are probably one page. It measures wording, not meaning. It will flag two claims that share a long subject phrase and say different things, and it will miss two claims that share no words and say the same thing.</p>')
+    day, counted, _, _ = kept()
+    o.append(f'<p class="blurb">Two lexical signals over the claim text, each weighted by how rare it is (inverse document frequency) and averaged: overlap of content words, and cosine over character {NGRAM}-grams. How rare each word and each run of letters is was counted once, over the {counted:,} claims the site had on {day}, and is kept in <a href="data/{KEPT}">data/{KEPT}</a>. So a claim filed on one page never changes how alike two reasons on another page read, and counting it again is a <a href="#recounts">change in how Scores are counted</a>. Pairs above {f2(FLAG)} are flagged for a human to read; above {f2(MERGE)} they are probably one page. It measures wording, not meaning. It will flag two claims that share a long subject phrase and say different things, and it will miss two claims that share no words and say the same thing.</p>')
     o.append(f'<p class="blurb"><strong>It changes no score and cannot.</strong> The wiki blends the computed and argued halves with weights set by a validity comparison argument. No such argument exists, so the computed weight is 0 and the argued page decides, which is the same rule as everywhere else here: an input nobody has argued counts nothing. The same goes for the uniqueness multiplier. The wiki defines it as one minus the highest similarity to any other row, computed; in a truth score this site leaves it presumed distinct and flags the overlap instead, because a number that silently discounts an argument and has no page behind it cannot be audited, and every other number on this site is a link to the page that argues it. A page&rsquo;s Score is the one place wording counts before anyone argues it: <a href="#tally">reasons on one side whose wording is nearly identical share the worth of one there</a>, and each such reason shows its Uniqueness on its line.</p>')
     if pairs:
         NONE_ARGUED = '<span class="c">nobody has argued the overlap</span>'

@@ -10283,6 +10283,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     elif c.issues: MARKET.write_marks(os.path.join(outdir, 'data'), {}, {})
     # what each change in how Scores are counted did, or a table with nothing in it yet, because the method page links it
     RECOUNT.write(os.path.join(outdir, 'data'), c.recounts)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), SIM.KEPT), os.path.join(outdir, 'data', SIM.KEPT))
     # the record of past Scores, or a table with nothing in it yet, because the guide links it
     HISTORY.write(os.path.join(outdir, 'data'), [], [])
     for f in (HISTORY.FILE, HISTORY.DAYS):
@@ -10425,5 +10426,6 @@ if __name__ == '__main__':
     c, broken = build(entry, out, gate='--complete-only' in sys.argv, advertise=True)
     n = len(c.specs); size = site_size(out)
     print(f'{n} pages -> {out}  ({size / 1e6:.1f} MB)  broken internal links: {len(broken)} {broken[:5]}')
+    if SIM.outgrown(len(c.sim.texts)): print(SIM.outgrown(len(c.sim.texts)))
     for b in sorted(c.beliefs): print(' ', b, f2(c.truth(b)), c.short(b, 70))
     if size_fault(size): sys.exit(size_fault(size))

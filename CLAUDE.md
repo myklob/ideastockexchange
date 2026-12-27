@@ -212,8 +212,11 @@ are the names it prints, and `Relevance:`, `Sameness:` and the votes `bears on i
 reasons shows the factor weights for the page's kind of question. Uniqueness is automatic
 for the Score until a uniqueness page is argued: reasons on one side whose wording reaches
 `similarity.MERGE` share the worth of one, so two count half each and three a third each
-(`Corpus.stats`, `test_tally.py::TestTheSamePointSaidTwiceCountsOnce`); no sibling pair
-on the live tables reaches that bar yet, so it moved no number when it went in. The truth
+(`Corpus.stats`, `test_tally.py::TestTheSamePointSaidTwiceCountsOnce`). How rare a word is, which is how much it counts
+for there, was counted once and is kept in `wording.csv`: counted over the whole site at every build, as it was until
+December 2026, it let claims filed under one belief move the Score of another with nothing filed on it, which decided wars
+and bets. `python3 similarity.py --count` counts it again. That is a change in how Scores are counted like any other
+(`history.CODE`), so do it only when the build says the site has outgrown it. The truth
 score still reads the uniqueness page or 1. Pages scored by the row rule keep the initials.
 `score_rules.py` says which rule scores which kind of debate; `render_site.score_button`
 prints the number and `score_panel` the popover it opens, which works the rule through

@@ -26,7 +26,7 @@ network, so it computes two lexical signals over the claim text and averages the
     Jaccard overlap of content words     catches the same words in a different order
     Cosine over character 4-grams        catches the same word in a different form, without a stemmer guessing
 
-Both are weighted by inverse document frequency over this corpus, which matters more than it sounds. Every
+Both are weighted by inverse document frequency over this corpus, counted once and kept (kept()), which matters more than it sounds. Every
 belief here contains "the president and members of Congress"; unweighted, that boilerplate alone put three
 plainly different policy proposals above the flag and a list of false alarms is a list nobody reads. Weighted,
 a word carries what it tells you apart from the rest of the corpus, and the shared subject of every page in a
@@ -37,15 +37,18 @@ trade bonds", which share nearly every word and say different things. It will mi
 against "no agency could police it", which share none and say the same thing. So it is a reading queue, not a
 verdict, and a flagged pair is a prompt to open a uniqueness or equivalence page and argue it.
 
-WHY IT CHANGES NO SCORE. w_ces is read from a VCA page when one exists and is 0 when none does, which is the
-same rule as everything else here: an input nobody has argued counts nothing. Until somebody argues that this
-lexical proxy tracks meaning well enough to act on, it does not act. It only points.
+WHERE IT COUNTS. In no truth score: w_ces is read from a VCA page when one exists and is 0 when none does, which is the
+same rule as everything else there, that an input nobody has argued counts nothing. In a page's Score it counts at one bar: reasons on
+one side that read MERGE alike or more share the worth of one until a uniqueness page is argued (render_site.Corpus._counting,
+the owner's direction of December 2026). Everywhere else it only points.
 """
-import math, os, re, sys, unicodedata
+import csv, functools, math, os, re, sys, unicodedata
 from collections import Counter
 from difflib import SequenceMatcher
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 
+KEPT = 'wording.csv'   # how many claims held each word and each run of letters on the day that was counted (kept)
 FLAG = 0.45      # worth a human reading the pair; tuned so the list stays short enough to actually be read
 IDF_FLOOR = 0.05   # a word this common carries no weight in the score, so pairing on it cannot find anything
 JMIN = 0.05        # weighted word overlap below which the character half cannot carry a pair on its own
@@ -243,6 +246,42 @@ def idf(docs):
     return {t: max(0.0, math.log((n + 1.0) / (c + 1.0))) for t, c in df.items()}
 
 
+def count(texts):
+    """How many of these claims hold each content word, and how many each run of NGRAM letters: ({word: claims}, {run: claims})."""
+    has_word, has_run = Counter(), Counter()
+    for t in texts: has_word.update(set(words(t))); has_run.update(set(grams(t)))
+    return has_word, has_run
+
+
+@functools.lru_cache(maxsize=None)
+def kept(path=os.path.join(HERE, KEPT)):
+    """KEPT as (the day it was counted, how many claims there were, {word: claims}, {run: claims}).
+
+    How much a word counts for goes by how few claims hold it, and that was once counted afresh over the whole site at every
+    build. So a claim filed on one page changed how alike two reasons on another page read, and where that took a pair over
+    MERGE or back under it, that page's Score moved with nothing filed on it: fourteen claims under one belief took another
+    from +4.72 to +3.30. A Score is to move by what is filed on its page or beneath it and by nothing else, so the
+    count is made once and kept with the code. To make it again (python3 similarity.py --count) is a change in how Scores are
+    counted, like any other change in the code, and is left out of wars of ideas and bets on a Score (recount.py)."""
+    with open(path, encoding='utf-8', newline='') as fh: rows = [(r['kind'], r['text'], int(r['claims'])) for r in csv.DictReader(fh)]
+    (_, day, claims), held = rows[0], {'word': {}, 'run': {}}
+    for kind, text, n in rows[1:]: held[kind][text] = n
+    return day, claims, held['word'], held['run']
+
+
+def outgrown(claims):
+    """What the build says once the site holds half as many claims again as were counted, or ''. A word that has come into wide use since
+    then still counts for as much as one a single claim holds."""
+    day, counted, _, _ = kept()
+    return f'{KEPT} was counted on {day} over {counted:,} claims and the site now has {claims:,}: count it again (python3 similarity.py --count).' if claims >= 1.5 * counted else ''
+
+
+def weights(terms, claims, held):
+    """How much each of these counts for: log((N + 1) / (claims that hold it + 1)), as idf(). One the table does not have was in one claim or
+    in none on the day it was made, and counts as one that was in one."""
+    return {t: max(0.0, math.log((claims + 1.0) / (held.get(t, 1) + 1.0))) for t in terms}
+
+
 def wjaccard(a, b, w):
     sa, sb = set(a), set(b)
     if not sa or not sb: return 0.0
@@ -269,16 +308,6 @@ class Similarity:
                       if corpus.kind(p) in ('belief', 'claim', 'interest') and (corpus.text(p) or '').strip()}
         self._w = {p: words(t) for p, t in self.texts.items()}
         self._g = {p: grams(t) for p, t in self.texts.items()}
-        self.widf = idf(list(self._w.values()))
-        self.gidf = idf([list(g) for g in self._g.values()])
-        # Each page's weighted gram vector, normalised once. Building it inside every comparison made the
-        # character half cost a hundred times the word half; as a dot product over the shorter of two sparse
-        # vectors it costs a few times as much, which is what lets the word half stop being a gate.
-        self._gv = {}
-        for p, g in self._g.items():
-            v = {k: n * self.gidf.get(k, 0.0) for k, n in g.items()}
-            norm = math.sqrt(sum(x * x for x in v.values()))
-            self._gv[p] = {k: x / norm for k, x in v.items() if x} if norm else {}
         self._pairs = None
         self._near = None
         self._group_of = None
@@ -291,6 +320,28 @@ class Similarity:
         self._findings = None
         self._unreached = None
         self.paircap = PAIRCAP
+
+    @functools.cached_property
+    def widf(self):
+        """How much each word on the site counts for."""
+        return weights({w for ws in self._w.values() for w in ws}, kept()[1], kept()[2])
+
+    @functools.cached_property
+    def gidf(self):
+        """How much each run of letters on the site counts for."""
+        return weights({k for g in self._g.values() for k in g}, kept()[1], kept()[3])
+
+    @functools.cached_property
+    def _gv(self):
+        """Each page's weighted gram vector, normalised once. Building it inside every comparison made the
+        character half cost a hundred times the word half; as a dot product over the shorter of two sparse
+        vectors it costs a few times as much, which is what lets the word half stop being a gate."""
+        out = {}
+        for p, g in self._g.items():
+            v = {k: n * self.gidf.get(k, 0.0) for k, n in g.items()}
+            norm = math.sqrt(sum(x * x for x in v.values()))
+            out[p] = {k: x / norm for k, x in v.items() if x} if norm else {}
+        return out
 
     def between(self, a, b):
         if a not in self._w or b not in self._w: return 0.0
@@ -512,3 +563,21 @@ class Similarity:
         comp = self.between(x, y) if (x in self.texts and y in self.texts) else None
         es = ues if (comp is None or w_ces <= 0) else w_ces * comp + (1 - w_ces) * ues
         return {'ces': comp, 'ues': ues, 'w_ces': w_ces, 'es': es}
+
+
+def keep(content, day, path=os.path.join(HERE, KEPT)):
+    """Counts the claims in these tables and writes KEPT, leaving out what only one claim holds (weights)."""
+    from render_site import Corpus
+    texts = Corpus(content, 'the wording').sim.texts.values(); has_word, has_run = count(texts)
+    with open(path, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n'); w.writerow(('kind', 'text', 'claims')); w.writerow(('claims', day, len(texts)))
+        for kind, held in (('word', has_word), ('run', has_run)): w.writerows((kind, t, n) for t, n in sorted(held.items()) if n > 1)
+    kept.cache_clear()
+    return len(texts)
+
+
+if __name__ == '__main__':
+    import argparse, datetime
+    ap = argparse.ArgumentParser(description=f'Counts again how many claims hold each word and writes {KEPT}. That changes how alike two reasons read, so it is a change in how Scores are counted.')
+    ap.add_argument('--count', action='store_true', required=True); ap.parse_args()
+    print(f"{keep(os.path.join(HERE, 'content'), datetime.datetime.now(datetime.timezone.utc).date().isoformat()):,} claims counted, written to {KEPT}")
