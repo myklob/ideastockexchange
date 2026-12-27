@@ -53,6 +53,11 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 - **Lives at:** [relied.html](https://myklob.github.io/ideastockexchange/beliefs/relied.html); home card; [lists.html#relied](https://myklob.github.io/ideastockexchange/beliefs/lists.html#relied).
 - **Rule:** ReasonRank, a PageRank-style walk that starts at a belief, follows a row to its page in proportion to that row's linkage, importance and uniqueness, and restarts at a random belief 15% of the time (`DAMPING = 0.85` in `reasonrank.py`). The share is of the walker's time; all shares sum to 1. The home card prints each share as a multiple of the average page; the full page prints the share and shows the top 100 (`RELIED_SHOWN` in `render_site.py`), saying the differences below that line are too small to rank usefully. Beliefs are excluded because the walk starts at them. Truth is deliberately not a factor in the ranking, so the full list keeps a claim that is argued false. The home card is narrower: it takes the first claims of this order that clear the engagement bar and leaves out a claim page whose Score is below zero ([lists.html#engagement](https://myklob.github.io/ideastockexchange/beliefs/lists.html#engagement)). See [[ReasonRank]].
 
+### Claims and objections that clash
+
+- **Lives at:** [clash.html](https://myklob.github.io/ideastockexchange/beliefs/clash.html); [lists.html#clash](https://myklob.github.io/ideastockexchange/beliefs/lists.html#clash).
+- **Rule:** every reason or finding filed against a belief or claim where both have a truth score of 0.60 or more and the two truth scores and the linkage between them add up to more than 2, the largest sum first (`clashes()` in `integrity.py`). A claim, an objection to it and "this objection defeats the claim" cannot all be true. An objection can bear on a claim without defeating it, so a pair is a question to argue. It moves no score, and the claim's own page names its strongest pair under Structural Checks.
+
 ### What to argue next
 
 - **Lives at:** [next.html](https://myklob.github.io/ideastockexchange/beliefs/next.html); home card; [lists.html#next](https://myklob.github.io/ideastockexchange/beliefs/lists.html#next).
