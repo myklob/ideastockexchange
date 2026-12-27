@@ -473,7 +473,10 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'checked it, and is shown under the name of its exchange: among the page&rsquo;s numbers, and under the prediction wherever it is '
              'listed. An address that is not on the exchange&rsquo;s own site is refused, and would stop the build if it reached the table. '
              f'{len(getattr(c, "markets", []))} are linked. <b>One way only.</b> The site&rsquo;s questions go out; no price, volume or '
-             'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. <b>A Score is not offered as '
+             'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. Beside a link to a single market on '
+             f'Polymarket, Show its price opens {out_link(EXCH.CARD_HOW, "the card Polymarket makes for other websites")}, with the price as it '
+             'stands. No such card of Kalshi&rsquo;s was found on December 27, 2026, and its developer agreement, read that day, keeps its prices for a '
+             f'member&rsquo;s own trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi. <b>A Score is not offered as '
              'a market question.</b> A Score counts every reason from the day it is posted, so anyone can move it by posting. The '
              'site&rsquo;s own pools keep an account from winning that way; an outside exchange could not, and real money on the number would '
              'pay people to post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p>')

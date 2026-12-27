@@ -105,7 +105,7 @@ GOALS = [
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
                'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
-               'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
+               'a market that already asks a page&rsquo;s question is linked from the page, with a button for its price where it is a single market on Polymarket. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
          where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
                 ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
@@ -203,7 +203,7 @@ LEFT = [
     ('Show how a political party', 'party'),
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
-    ('Show what a linked market', 'markets'),
+    ('Ask Kalshi whether what its', 'markets'),
     ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
