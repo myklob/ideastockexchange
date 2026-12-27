@@ -15,10 +15,10 @@ and how it is checked; the belief it tests is the case for asking. questions() p
 nothing of its own, so a question is exactly as good as the prediction it is read from: one whose row names a day and
 no way of checking has no settlement source, and is left out for want of one.
 
-A Score is not offered as a market question, though the site takes play-money bets on one (market.py). A Score counts
-every reason from the day it is posted, so anyone can move it by posting. The site's own pools keep an account from
-winning that way; an outside exchange could not, and real money on the number would pay people to post junk. That is a
-judgment about what would happen, not something either exchange has said.
+A Score is offered as a market question on the pages of issues.csv and nowhere else (issues.py), because the owner asked
+for it (December 2026: "Kalshi or Polymarket could even bet on the score of what side will have the best score"). The
+risk stands and the question says it: a Score counts every reason from the day it is posted, so anyone can move it by
+posting. The site's own pools keep an account from winning that way; an outside exchange would need a rule of its own.
 
 content/markets.csv is the other half: an outside market somebody found that asks a page's question, linked beside
 it. One row is a page's key, the exchange, the market's address there, the market's own title, the day it was checked,

@@ -514,10 +514,12 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. Beside a link to a single market on '
              f'Polymarket, Show its price opens {out_link(EXCH.CARD_HOW, "the card Polymarket makes for other websites")}, with the price as it '
              'stands. No such card of Kalshi&rsquo;s was found on December 27, 2026, and its developer agreement, read that day, keeps its prices for a '
-             f'member&rsquo;s own trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi. <b>A Score is not offered as '
-             'a market question.</b> A Score counts every reason from the day it is posted, so anyone can move it by posting. The '
-             'site&rsquo;s own pools keep an account from winning that way; an outside exchange could not, and real money on the number would '
-             'pay people to post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p>')
+             f'member&rsquo;s own trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi. <b>A question about '
+             'a Score</b> is worded for an exchange only on the pages that argue what should happen on the issues with the most money bet on them: '
+             'will the Score be above zero on the last day of the half year, which settles on the Score written down for that day. A Score counts '
+             'every reason from the day it is posted, so anyone can move it by posting, and the question says so. The site&rsquo;s own pools keep '
+             'an account from winning that way; an outside exchange would need a rule of its own, or real money on the number would pay people to '
+             'post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p>')
     import wars as WARS
     o.append('<p class="blurb" id="wars"><b>A war of ideas.</b> A war is over one belief or claim, and anyone can start one from the link '
              'among that page&rsquo;s numbers. The Score the page has that day is written down as the starting line, with the day. Both '
