@@ -1006,12 +1006,23 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
         # the page goes, and everybody who won posts: nobody is paid anything else
         r.commit('2026-11-05 08:00', [('r1', 'argument', 'agree', 'g1', by('dan', '2026-11-05'))]); self.assertEqual(self.settled('2026-11-06', bets), (marks, posted, want))
 
+    def test_each_pool_on_a_page_bars_who_had_posted_since_it_opened_itself(self):
+        """One account adds a reason between the openings of two pools on one page. Asked with the count the later one opened at, the
+        earlier one would pay it."""
+        by = dict(extra='added_by: cat | added: 2026-09-10'); self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-10 08:00', [FOR, ('b', 'argument', 'agree', 'r3', by)])
+        bet = lambda who, n, side, date, due, rows: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date=date, due=due, line=-9.0, rows=rows)
+        bets = [bet(who, n + k, side, *when) for n, when in ((1, ('2026-09-02', '2026-10-31', 1)), (3, ('2026-10-02', '2026-11-30', 2))) for k, (who, side) in enumerate((('cat', 'agree'), ('eve', 'disagree')))]
+        self.assertEqual(self.settled('2026-11-01', bets)[1], {('b', '2026-10-31'): ('cat',)}); self.assertEqual(self.settled('2026-12-01', bets)[1], {('b', '2026-10-31'): ('cat',)}, 'an entry the second pool opened with bars somebody')
+
     def test_a_day_whose_code_cannot_say_who_had_posted_goes_on_waiting(self):
         self.r.commit('2026-09-01 08:00', [FOR]); self.waits(self.r.content, ('b', '2026-10-31')); bets, here = MK.read(self.r.content), H.posted
         def no(content, pools): raise KeyError('added_by')
         with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[:2], ({}, {}))
         self.assertIn('::warning::Who had added to the pages bet on by the end of 2026-10-31 cannot be told (KeyError: ', self.said)
         with mock.patch.object(H, 'posted', here): self.assertEqual(set(self.settled('2026-11-01', bets)[0]), {('b', '2026-10-31')})
+        # a page that is gone pays every stake back whoever posted, so nobody needs to be told of
+        bets += [{**bets[0], 'key': 'x9'}]
+        with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[0]['x9', '2026-10-31'], MK.GONE)
 
 
 class TestTheRecordOnTheSite(unittest.TestCase):

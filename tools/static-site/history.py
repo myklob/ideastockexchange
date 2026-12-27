@@ -663,21 +663,27 @@ class Stopped(RuntimeError):
 
 class BothWays:
     """The recorded days as the record has them and as the rule in force counts them: `at` is {page: (day, version, its Score by
-    the record, its Score by the rule in force, its kind)}, on the newest recorded day both have it on. The days are taken in
-    order, and only the ones read from the version the record was read from, so the tables are the same and the rule is not."""
+    the record, its Score by the rule in force, its kind)}, on the newest recorded day both have it on. Only a day read from the
+    version the record was read from is taken, so the tables are the same and the rule is not. `lost` says why the others cannot be."""
 
-    def __init__(self, lines, held):
-        self.recorded, self.at, self.taken = {d[:2] for d in held}, {}, set()
-        self.lines, self.score = collections.deque(sorted((l[:3] for l in lines), key=lambda l: l[:2])), {}
+    def __init__(self, pages, held): self.pages, self.days, self.at, self.taken, self.lost = pages, [d[:2] for d in held], {}, set(), {}
 
     def take(self, day, commit, state):
-        if (day, commit) not in self.recorded: return
+        if (day, commit) not in self.days: return
         self.taken.add((day, commit))
-        while self.lines and self.lines[0][0] <= day:
-            _, page, score = self.lines.popleft(); self.score[page] = score
         for page, s in state.items():
-            was = self.score.get(page, 0.0)
-            if was is not None: self.at[page] = (day, commit, was, shown(s.score), s.kind)
+            was = ([0.0] + [l.score for l in self.pages.get(page, ()) if l.day <= day])[-1]
+            if was is not None and (page not in self.at or self.at[page][0] < day): self.at[page] = (day, commit, was, shown(s.score), s.kind)
+
+    def wanted(self):
+        """The next recorded day to count again, as (day, version), or None when what is taken says all it can: the last of all, the last that
+        each page gone since was there on, and where one of those is lost the newest before it that is not."""
+        went = {ls[-1].day for ls in self.pages.values() if ls[-1].score is None}
+        for n in range(len(self.days), 0, -1):
+            if n < len(self.days) and self.days[n][0] not in went: continue
+            for which in reversed(self.days[:n]):
+                if which in self.taken: break
+                if which not in self.lost: return which
 
 
 def to_meet(content, repo, chain):
@@ -796,7 +802,7 @@ def update(content, repo, today, every=False, by=None):
     held, pages = read_days(content), read(content)
     lines = [(l.day, p, l.score, l.moved) for p, ls in pages.items() for l in ls]
     last = {p: ls[-1].score for p, ls in pages.items()}
-    a, days, again, both = {}, list(held), every or not held or off_the_branch(held, versions), BothWays(lines, held)
+    a, days, again, both = {}, list(held), every or not held or off_the_branch(held, versions), BothWays(pages, held)
     if not again:
         got = next(states(repo, [v for v in versions if v[0] == held[-1][0]]))
         again = isinstance(got, str) or (got[0], got[1].entries) != held[-1][1:] or not agrees(got[1].pages, last)
@@ -804,18 +810,23 @@ def update(content, repo, today, every=False, by=None):
     if again: a, lines, last, days = {}, [], {}, []
     new = [v for v in versions if not days or v[0] > days[-1][0]]
     for (day, commits), got in zip(new, states(repo, new)):
-        if isinstance(got, str): print(f'::warning::The tables of {day} cannot be read by the code in force now, so that day is left out ({got})'); continue
+        if isinstance(got, str):
+            print(f'::warning::The tables of {day} cannot be read by the code in force now, so that day is left out ({got})')
+            both.lost.update(((day, commit), got) for commit in commits); continue
         commit, b = got
         if commit != commits[0]: print(f'::warning::The last tables of {day} cannot be read by the code in force now, so that day is worked out from the ones before them ({commit})')
         if again: both.take(day, commit, b.pages)
         lines += lines_of(day, a, b.pages, last); a = b.pages; days.append((day, commit, b.entries))
     if not days: raise Stopped('No day could be worked out, so the record is left as it is.')
-    if again and held and held[-1][:2] not in both.taken:       # its day was worked out from another version, or not at all
-        got = _measure((repo.root, repo.ref, held[-1][1:2])) if repo.holds(held[-1][1]) else 'the repository has no version of that name'
-        if not isinstance(got, str): both.take(*held[-1][:2], got[1].pages)
-        elif not both.at and any(repo.holds(commit) for _, commit, _ in held):
-            raise Stopped(f'None of the days recorded can be counted by the code in force now ({got}), so what it changed cannot be told from what was filed. The record is left as it is.')
-        else: print(f'::warning::The last day recorded cannot be counted again, so what a change in the rule did is read from the newest day before it that can be ({got})')
+    while again and (which := both.wanted()):               # its day was worked out from another version this time
+        got = _measure((repo.root, repo.ref, which[1:])) if repo.holds(which[1]) else 'the repository has no version of that name'
+        if isinstance(got, str): both.lost[which] = got
+        else: both.take(*which, got[1].pages)
+    if again and held and both.days[-1] in both.lost:
+        why = both.lost[both.days[-1]]
+        if not both.at and any(repo.holds(commit) for _, commit in both.days):
+            raise Stopped(f'None of the days recorded can be counted by the code in force now ({why}), so what it changed cannot be told from what was filed. The record is left as it is.')
+        print(f'::warning::The last day recorded cannot be counted again, so what a change in the rule did is read from the newest day before it that can be ({why})')
     table = recounted(content, repo, both.at, today, by)
     texts = lambda: [open_text(os.path.join(content, f)) or '' for f in (FILE, DAYS)]
     before, met = texts(), RECOUNT.read(content); write(content, lines, days); RECOUNT.write(content, table); after = texts()

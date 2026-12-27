@@ -441,8 +441,8 @@ settles on the last day of the month after. The first bet fixes the Score to bea
 shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
 `content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
 the tables by that day's own code (`history.ended_with`), so neither what was filed nor what was changed in the code in the hours before the job ran is in the number. Tables that cannot
-be read are never published, so where a day's last version is one of those the version before it is read; where nothing near
-the day can be read, the bets that end on it wait, every other one is settled, and the job ends with an error. The
+be read are never published, so where a day's last version is one of those the version before it is read; where no version up to
+the end of that day can be read, the bets and wars that end on it wait, every other one is settled, and the job ends with an error. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
 the Score shows exactly the number to beat, the page is gone, or nobody who can be paid was right. An account that added anything
 to the page or a page beneath it between the opening of the pool and the end of its day wins nothing from that pool, because a Score counts every reason
@@ -535,8 +535,9 @@ these words on 5,000 made-up histories.
 `content/recounts.csv` has a line for each change that moved one of them (`of,key,due,began,code,day,tables,was,now`): the version that
 changed the code and its day, the version of the tables, and the Score on them before the change and after it. It has one for every belief
 too, where changes made between two runs of the job are one line that names the newest of them, for a game that keeps a number of its own: `steady_score` in `api/v1/history.json` is a belief's Score with every one of its lines left
-out. A belief's line comes from the last day recorded, which the record has by the old rule and the run has just counted by the new, or
-from the newest recorded day the new code can read (`history.BothWays`). A pool is named by the version it opened from (`began`), because a
+out. A belief's line comes from the last day recorded, or for a belief that has gone the last day it was there, which the record has by the old
+rule and the run has just counted by the new; where the new code cannot count that day's tables, from the newest recorded day before it that it
+can (`history.BothWays`). A pool is named by the version it opened from (`began`), because a
 bet corrected on its own day opens its pool again, and every bet in it carries the day it opened (`opened` in `stakes.csv`), because an
 older form can join it on a later day. Wars and pools are dated by the later of two days, the one the form was sent on and the one the tables it was
 read from were put there (`intake.Git.day`), because a form can be read after midnight, or days late when a run is started again.

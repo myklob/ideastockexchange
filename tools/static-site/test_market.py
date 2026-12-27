@@ -194,10 +194,11 @@ class TestABetOnAScoreIsAPool(unittest.TestCase):
         self.assertEqual(b.line('a', self.DUE)['settled'], 'returned')
 
     def test_an_account_that_added_to_the_page_gets_its_stake_back_and_no_winnings(self):
-        # u3 posted after the pool opened (a login is the same account whatever its capitals) and was right
-        b = self.book(2.41, posted={'u3'})
-        self.assertEqual(self.cash(b), {'u1': 70.0, 'u2': -70.0, 'U3': 0.0})
-        self.assertEqual(b.line('a', self.DUE)['barred'], ['u3'])
+        # u3 posted after the pool opened (a login is the same account whatever its capitals, and however the line about it was typed) and was right
+        for said in ('u3', 'U3', '@u3'):
+            b = self.book(2.41, posted={said})
+            self.assertEqual(self.cash(b), {'u1': 70.0, 'u2': -70.0, 'U3': 0.0}, said)
+            self.assertEqual(b.line('a', self.DUE)['barred'], ['u3'], said)
         self.assertAlmostEqual(sum(a['net'] for a in b.accounts.values()), 3 * M.START)
         # posting cannot rescue a losing bet either: the stake is lost as any other
         b = self.book(2.00, posted={'u1'})

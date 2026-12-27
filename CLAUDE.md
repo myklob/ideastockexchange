@@ -926,7 +926,7 @@ never rewrites it (`.github/workflows/marks.yml`; it installs nothing on a night
 that day is recorded as gone. It is kept apart from the Score History, which is counted again when the rule changes, because a
 bet is paid once; what a change in the rule did to a pool while it was open is left out of it (`recount.py`, below). The Score opened at is what the page showed, at two decimals; the Score written down is counted from that day's
 tables by the code that stood there that day, so it is what the page showed when the day ended. The money on the side that was wrong is shared
-among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
+among the accounts on the side that was right; a Score that shows exactly the number to beat, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it between the opening of the pool and the end of its day
 (`render_site.posted_since`, read off that day's tables by that day's code and written beside the Score in `marks.csv`, so nothing filed or folded later changes who was paid) gets a winning stake back with no winnings, a losing stake is lost, and intake refuses a bet
