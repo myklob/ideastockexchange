@@ -5055,6 +5055,8 @@ def render_privacy(c, title):
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
+        ('Prices on Polymarket', 'Show its price, beside a linked market, opens a card that comes from Polymarket, which then learns your IP address and '
+                                 'may keep data in your browser. Nothing is asked of Polymarket until you press it.'),
         ('Taking part', 'Adding a reason or a bet, or having a vote counted for everyone, opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
         ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
@@ -5919,16 +5921,18 @@ def markets_of(c, pid):
 
 def market_names(c, pid):
     """Each exchange with a market linked to this page, as (its name, the links): a market under its own title, as the
-    exchange words it, and the day somebody checked that it asks this."""
+    exchange words it, and the day somebody checked that it asks this. page.js fills the span with a button that opens
+    Polymarket's own card for the market, so a page read with scripts off shows the link alone."""
     by = {}
     for m in markets_of(c, pid):
         by.setdefault(EXCH.EXCHANGES[m['exchange']]['name'], []).append(
-            f'<a href="{esc(m["address"])}"{LEAVES}>{esc(m["title"])}</a>, checked {esc(m["checked"])}')
+            f'<a href="{esc(m["address"])}"{LEAVES}>{esc(m["title"])}</a>, checked {esc(m["checked"])}'
+            + (f'<span data-card="{esc(EXCH.card(m))}"></span>' if EXCH.card(m) else ''))
     return [(name, ' · '.join(links)) for name, links in sorted(by.items())]
 
 def on_exchanges(c, pid):
-    """The lines a page's numbers end with when a market is linked to it. A market's price is the exchange's and is
-    not shown here; no score reads anything about it."""
+    """The lines a page's numbers end with when a market is linked to it. A market's price is the exchange's: a page
+    holds none, and no score reads anything about it."""
     return [(f'On {name}', links + '. <a href="../method.html#exchanges">The rules</a>.') for name, links in market_names(c, pid)]
 
 def elsewhere_link(c, pid):
@@ -8003,6 +8007,7 @@ table.scored td.t,table.all td.t{width:100%}table.scored td:not(.t):not(.rk),tab
 td.t .src a{border-bottom-color:color-mix(in srgb,var(--navy) 22%,transparent)}td.t a:hover,td.t a:focus-visible{border-bottom-color:var(--navy)}
 .scored td:not(.t):not(.u):not(.pat):not(.dl){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:3.7em;padding-inline:5px}.scored th{padding-inline:5px}.scored th:first-child,.scored td:first-child{padding-left:8px}.scored td.rk,.plain td.rk{width:1.8em;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
 td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:2px}td.pat{font-size:11.5px;font-weight:600;color:var(--navy);width:8em}td.dl{font-size:12px;color:var(--ink2)}td.n1{text-align:right;width:4.6em}td.ex{color:var(--ink2);font-size:13px}
+.px{margin:0 0 0 8px;padding:2px 0;border:0;background:none;color:var(--navy);font:600 12.5px/1.4 var(--sans);cursor:pointer}.px:hover{text-decoration:underline}.px:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}iframe.pxc{display:block;width:100%;max-width:400px;height:280px;margin:6px 0;border:0;border-radius:16px}@media print{.px,iframe.pxc{display:none}}
 .n{font-variant-numeric:tabular-nums}.n.c,.c{color:var(--const);border:none}.typed{color:var(--ink)}.src{font-size:12px;color:var(--mute);font-family:var(--sans);margin-top:2px}
 .empty{color:var(--mute);font-style:italic}
 .fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;margin:4px 0 0;font:12px/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
@@ -9772,11 +9777,14 @@ def tip_attr(text):
 _TIP_CODES = None
 
 def page_js():
-    """page.js with the shared hover texts filled in, from the constants the pages and the guide are written from."""
+    """page.js with the shared hover texts and the address of Polymarket's card filled in, from the constants the pages
+    and the guide are written from."""
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'page.js'), encoding='utf-8') as fh: js = fh.read()
     shared = dict(tips(), weak=WEAK_TIP, vote=VOTE_GO, engine=GUIDE.ENGINE_LINES)
     hole = '{/*TIPS*/}'
     if js.count(hole) != 1: raise ValueError('page.js has no one place for the shared hover texts')
+    if js.count("'/*CARD*/'") != 1: raise ValueError('page.js has no one place for the address of the card')
+    js = js.replace("'/*CARD*/'", json.dumps(EXCH.CARD))
     # '<' as its escape, so the file can be written inside a page (make_artifact.py) whatever a text holds
     return js.replace(hole, json.dumps(shared, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
 

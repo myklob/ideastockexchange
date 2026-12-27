@@ -4,7 +4,7 @@ Two rules matter here. A market question holds only cells the prediction already
 ask for, so every test of one reads the cell back from the tables. And everything goes one way: no score reads the
 table of linked markets, and an address that is not on an exchange's own site never reaches a page.
 """
-import csv, os, re, shutil, sys, tempfile, unittest
+import csv, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ise_tables as IT
@@ -18,6 +18,7 @@ from test_paging import follow
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARKET = '### Page\n\n{page}\n\n### Exchange\n\n{exchange}\n\n### Market address\n\n{address}\n\n### Market title\n\n{title}'
 KALSHI, POLY = 'https://kalshi.com/markets/kxheat', 'https://polymarket.com/event/planted-blocks-cooler'
+ONE = 'https://polymarket.com/event/trees-by/trees-by-2031'
 
 
 def link(page='p1', exchange='Kalshi', address=KALSHI, title='Will planted blocks read cooler by 2031?', **kw):
@@ -129,6 +130,58 @@ class TestTheTableOfLinkedMarkets(unittest.TestCase):
         self.assertEqual(len(got['a']), 1)
 
 
+class TestThePriceIsPolymarketsOwnCard(unittest.TestCase):
+    """A page holds no price. Beside a link to a single market on Polymarket a button opens the card Polymarket makes for
+    other websites, and nothing is asked of Polymarket before it is pressed. Kalshi's data is never read."""
+
+    PAGE = r"""
+var fs = require('fs'), made = [];
+function El(tag) { this.tag = tag; this.kids = []; this.at = {}; this.on = {}; this.textContent = ''; made.push(this); }
+El.prototype.appendChild = function (k) { k.parentNode = this; this.kids.push(k); return k; };
+El.prototype.remove = function () { this.parentNode.kids.splice(this.parentNode.kids.indexOf(this), 1); };
+El.prototype.addEventListener = function (n, f) { this.on[n] = f; };
+El.prototype.setAttribute = function (n, v) { this.at[n] = v; };
+El.prototype.getAttribute = function (n) { return this.at[n]; };
+var line = new El('dd'), span = line.appendChild(new El('span')), out = [];
+span.setAttribute('data-card', 'more-trees-by-2031');
+global.window = {matchMedia: function () { return {matches: process.argv[3] === 'dark'}; }};
+global.document = {createElement: function (t) { return new El(t); }, querySelectorAll: function (sel) { return sel === '[data-card]' ? [span] : []; }};
+eval(fs.readFileSync(process.argv[2], 'utf8'));
+var button = span.kids[0];
+function look() {
+  var f = made.filter(function (e) { return e.tag === 'iframe'; }), on = line.kids[1];
+  out.push([button.textContent, button.at['aria-expanded'], f.length, on ? on.src : '', on ? on.referrerPolicy : '']);
+}
+look(); button.on.click(); look(); button.on.click(); look();
+process.stdout.write(JSON.stringify(out));
+"""
+
+    def test_only_an_address_that_names_one_market_has_a_card(self):
+        has = lambda address, exchange='polymarket': EX.card(dict(exchange=exchange, address=address))
+        self.assertEqual(has('https://polymarket.com/event/trees-by/more-trees-by-2031'), 'more-trees-by-2031')
+        for address in (POLY, 'https://polymarket.com/event/trees-by/', 'https://polymarket.com/markets/trees/more-trees',
+                        'https://polymarket.com/event/a/b/c', 'https://polymarket.com/event/a/B%22onload'):
+            self.assertEqual(has(address), '', f'{address} is not known to name one market')
+        self.assertEqual(has('https://kalshi.com/event/trees-by/more-trees-by-2031', 'kalshi'), '', 'Kalshi has no card')
+
+    def pressed(self, scheme):
+        if not shutil.which('node'): self.skipTest('node is not on PATH')
+        import render_site as RS
+        with tempfile.TemporaryDirectory() as d:
+            for name, words in (('run.js', self.PAGE), ('page.js', RS.page_js())):
+                with open(os.path.join(d, name), 'w', encoding='utf-8') as fh: fh.write(words)
+            r = subprocess.run(['node', os.path.join(d, 'run.js'), os.path.join(d, 'page.js'), scheme], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_nothing_is_asked_of_polymarket_until_the_button_is_pressed(self):
+        before, open_, shut = self.pressed('light')
+        self.assertEqual(before, ['Show its price', 'false', 0, '', ''], 'a page asked for a price nobody pressed for')
+        self.assertEqual(open_, ['Hide its price', 'true', 1, EX.CARD + 'more-trees-by-2031&theme=light', 'no-referrer'])
+        self.assertEqual(shut, ['Show its price', 'false', 1, '', ''], 'the card stayed after it was put away')
+        self.assertTrue(self.pressed('dark')[1][3].endswith('&theme=dark'))
+
+
 class TestAQuestionHoldsOnlyWhatThePredictionHolds(unittest.TestCase):
 
     @classmethod
@@ -218,6 +271,7 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
         rows = EX.record(rows, 'a', 'polymarket', POLY, 'More city trees <b>by</b> 2031?', '2026-12-02')
         rows = EX.record(rows, 'p7', 'kalshi', KALSHI + '-b', 'Trees over parking by 2030?', '2026-12-03')
         rows = EX.record(rows, 'p7', 'polymarket', POLY + '-b', 'Trees outnumber parking?', '2026-12-04')
+        rows = EX.record(rows, 'b', 'polymarket', ONE, 'One market among several?', '2026-12-05')
         EX.write(cls.with_, rows)
         cls.out_w, cls.out_n = tempfile.mkdtemp(prefix='ex-w-'), tempfile.mkdtemp(prefix='ex-n-')
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
@@ -243,7 +297,7 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
 
     def test_both_builds_are_whole(self):
         self.assertEqual((self.broken_w, self.broken_n), ([], []))
-        self.assertEqual(len(self.cw.markets), 4); self.assertEqual(self.cn.markets, [])
+        self.assertEqual(len(self.cw.markets), 5); self.assertEqual(self.cn.markets, [])
 
     def test_no_linked_market_moves_any_number(self):
         moved = 0
@@ -256,7 +310,7 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
             self.assertEqual(self.cw.conf.of(pid), self.cn.conf.of(pid)); self.assertEqual(self.cw.rank.of(pid), self.cn.rank.of(pid))
         self.assertTrue(moved, 'every Score here is 0, so the comparison above shows nothing')
         # a page with no market linked to it, or to a prediction it lists, is the same page either way
-        for key in ('b', 'r1', 'p2', 'p6'):
+        for key in ('r1', 'p2', 'p6'):
             self.assertEqual(self.page(self.out_w, f'p/{key}.html'), self.page(self.out_n, f'p/{key}.html'), key)
 
     def test_an_open_dated_prediction_has_the_part_and_no_other_page_does(self):
@@ -306,6 +360,20 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
         for key in ('a', 'b', 'p1', 'p7'):
             for name in self.numbers(self.out_n, key): self.assertNotRegex(name, r'^On (Kalshi|Polymarket)$', f'{key}: no market is linked in this build')
         self.assertIn('id="exchanges"', self.page(self.out_w, 'method.html'))
+
+    def test_only_a_single_market_on_polymarket_has_a_place_for_its_card_and_no_page_holds_the_card(self):
+        self.assertIn('One market among several?</a>, checked 2026-12-05<span data-card="trees-by-2031"></span>', self.numbers(self.out_w, 'b')['On Polymarket'])
+        for key in ('a', 'p7'): self.assertNotIn('data-card', self.numbers(self.out_w, key)['On Polymarket'], f'{key}: the address names an event')
+        self.assertNotIn('data-card', self.numbers(self.out_w, 'p1')['On Kalshi'])
+        read = 0
+        for where, _, files in os.walk(self.out_w):
+            for name in files:
+                if not name.endswith('.html'): continue
+                h = self.page(where, name); read += 1
+                self.assertNotIn('embed.polymarket.com', h, f'{name} asks Polymarket for something as it opens')
+                self.assertNotIn('<iframe', h, name)
+        self.assertGreater(read, 20)
+        self.assertIn('Show its price', self.page(self.out_w, 'privacy.html')); self.assertIn(EX.CARD_HOW, self.page(self.out_w, 'method.html'))
 
     def test_a_linked_market_is_under_its_prediction_wherever_it_is_listed(self):
         a = self.page(self.out_w, 'p/a.html')

@@ -3,6 +3,15 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-27: a linked Polymarket market can show its price (branch `claude/cool-curie-ia75ub`)
+
+The daily job took the task on showing what a linked market is trading at. Neither way it named was open: Kalshi's developer
+agreement keeps its data for a member's own trading, and its API refuses a request from another site's page. Polymarket makes a card
+for other websites, so a link to a single market there now has a button that opens it (three pages: the ceasefire belief, its prediction, and
+Nvidia as the most valuable company). The rest of the task is a question for the owner. The reading of Kalshi's whole list on December
+23 went through that API, so the task to search again now says to use a web search. The task on what each contributor wants to work on
+waits for a second contributor. The tasks before this one change what other beliefs hold and wait for the owner to read the stock-ban page.
+
 ## 2026-12-26: a topic comes back from Ameliorate, Debate Map compared, what is at stake in a prediction (branch `claude/cool-curie-ia75ub`)
 
 The owner asked whether there was anything else to do for the request to work with other projects. This closes three lines of
