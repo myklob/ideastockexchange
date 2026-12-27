@@ -469,8 +469,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    sensitivity sweep: which single input, moved alone, would change this belief's
    score. Every claim beneath the page is held at false and then at true, one at a
    time, and the whole graph is recomputed. One row per input (`# / Input / Truth /
-   Confidence / If false / If true / Move / If settled / What it does here`), ranked by
-   Move descending. **If false** and **If true** are where this page's truth lands;
+   Confidence / If false / If true / Move / If settled / What it does here`, the last left
+   off where every input shown only moves the page), ranked by the larger of Move and If settled. **If false** and **If true** are where this page's truth lands;
    **Move** is the distance between them; **If settled** is the same distance with the
    input's confidence held at 1, which is what the input would be worth once the work
    behind it is finished, so the gap between Move and If settled is the value of doing
@@ -541,8 +541,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    Assumptions became the sub-heading below): the belief's logical form
    (ANDs/ORs), the Component Claims table (`Component Claim / Type / Stated? /
    Load Bearing (typed) / Truth / What it silently assumes`), whose heading marks the
-   load-bearing flag as typed, not argued, and whose footnote says the product of
-   load-bearing truths is read by nothing; then **Foundational Assumptions**, the owner's
+   load-bearing flag as typed, not argued, and whose footnote gives the weakest load-bearing
+   component and logical validity as argued and as counted; then **Foundational Assumptions**, the owner's
    heading, two-sided: `Required to Accept This Belief / Score / Required to Reject This
    Belief / Score`, his words for the two sides, each claim with its Score (the built site's
    narrow Truth column). On the built site
@@ -562,8 +562,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
    value` at its end. On the built site **Totals for each category** (`Category /
    Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
-   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each
-   unit something is priced in) and **Who gains, who pays (by interest)** (`Interest / Benefits,
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit something is priced in;
+   left off where each unit belongs to one interest the page lists, because Who gains, who pays
+   then shows the same figures) and **Who gains, who pays (by interest)** (`Interest / Benefits,
    expected value / Costs, expected value / Net`, shown only when it has rows: an interest the
    page lists that gains or pays something priced) follow, all computed. The readout, What the
    numbers are made of, carries a Net expected value line only when something is priced. Then
@@ -629,8 +630,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
      Evidence for divergence / Divergence Score, columns Supporters / Opponents)
    - 7g. Dispute Types (`Dispute Type / The Specific Disagreement / Evidence That Would
      Move Both Sides`; rows Factual dispute, Definitional dispute, Values conflict, Linkage
-     dispute), the kind computed from the page's own tables (evidence two-sidedness,
-     linkage leaning against relevance, value-ranking gap, a 0.1 margin; otherwise a mixed
+     dispute), the kind computed from the page's own tables (evidence on both sides,
+     linkages argued down, value-ranking gap, a 0.1 margin; otherwise a mixed
      dispute) marked "leading here". When the table marks a kind, the footnote reads only
      "The kind marked leading here is computed from the tables above. A definitional dispute
      is not computed." Otherwise it names the computed kind, or says that none leads yet
@@ -673,7 +674,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     until it is migrated.
 11a. **Ways of Saying the Same Thing** *(built site; renders only when an equivalence page
     connects this belief to another wording)*: `Wording / Characters / Equivalence / Verdict`; the
-    shortest wording whose equivalence scores at least 0.90 stands in where space is short.
+    shortest wording whose equivalence scores at least 0.90 stands in where space is short. A
+    belief filed as more extreme or more moderate is under Similar Beliefs and not here, and a
+    wording whose equivalence nobody has argued reads "Not argued yet".
     Every verdict on the site reads an equivalence score on the same four bands (decided
     2026-12-05): 0.90 or more, "Merge candidate: the arguments should live on one page";
     0.75 to 0.90, "Merge with a note naming the difference"; 0.50 to 0.75, "Overlapping:
@@ -700,7 +703,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     It renders on belief and claim pages whose Score has changed at least once.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
     you measure it?), not philosophically), last analysis section (Rule 1). The published
-    static site heads the last column Truth, the definition page's truth score, for the same reason
+    static site heads the last column Truth, the definition page's truth score, and leaves it
+    off while no definition on the page has a page of its own, for the same reason
 12b. **People on the Record** *(renders only when notable positions are on
     record)*: recorded public positions, preserved for tracing the debate
     (`On record agreeing / Source / On record disagreeing / Source`). The **Source**
