@@ -628,6 +628,11 @@ class TestABetOnAScoreIsOnThePages(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out_n, 'data', 'marks.csv')), 'a record of Scores is published where none was taken')
 
 
+def told(scores):
+    """What marks.py asks for a page's Score on a day, answered from a table that holds one number a page."""
+    return lambda key, due: scores.get(key)
+
+
 class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
     """marks.py: the day after a pool's day, the page's Score goes into content/marks.csv, and it is never rewritten."""
 
@@ -642,19 +647,19 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
 
     def test_nothing_is_taken_before_a_pools_day_is_over(self):
         self.assertEqual(self.MARKS.waiting(self.d, self.day(2027, 1, 31)), [])
-        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 1, 31), {'a': 2.41}.get), [])
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 1, 31), told({'a': 2.41})), [])
         self.assertFalse(os.path.exists(M.marks_path(self.d)), 'a record was started with nothing to record')
 
     def test_a_score_is_written_once_and_a_page_that_is_gone_is_recorded_as_gone(self):
         self.assertEqual(self.MARKS.waiting(self.d, self.day(2027, 2, 1)), [('a', '2027-01-31'), ('b', '2027-01-31')])
-        new = self.MARKS.take(self.d, self.day(2027, 2, 1), {'a': 2.41}.get)
+        new = self.MARKS.take(self.d, self.day(2027, 2, 1), told({'a': 2.41}))
         self.assertEqual(new, [('a', '2027-01-31', 2.41), ('b', '2027-01-31', M.GONE)])
         self.assertEqual(M.read_marks(self.d), {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE})
         # the Score moves afterwards and the job runs again: nothing is rewritten, and nothing is waiting
-        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 2, 2), {'a': 9.0, 'b': 1.0}.get), [])
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 2, 2), told({'a': 9.0, 'b': 1.0})), [])
         self.assertEqual(M.read_marks(self.d), {('a', '2027-01-31'): 2.41, ('b', '2027-01-31'): M.GONE})
         # the next month's pool is taken when its own day is over, and the first rows keep the day they were taken
-        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 3, 1), {'c': -0.5}.get), [('c', '2027-02-28', -0.5)])
+        self.assertEqual(self.MARKS.take(self.d, self.day(2027, 3, 1), told({'c': -0.5})), [('c', '2027-02-28', -0.5)])
         with open(M.marks_path(self.d), encoding='utf-8') as fh: lines = fh.read().splitlines()
         self.assertEqual(lines, ['key,due,score,taken', 'a,2027-01-31,2.410000,2027-02-01', 'b,2027-01-31,,2027-02-01', 'c,2027-02-28,-0.500000,2027-03-01'])
         # and the pools are paid from the record: a's 70 on lower goes to the 30 on higher, b's stake comes back
@@ -668,13 +673,13 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
 
     def test_recording_commits_only_the_record_and_starts_the_publish(self):
         r = Runner()
-        new = self.MARKS.record(self.d, self.day(2027, 2, 1), run=r, root=self.d, score_of={'a': 2.41}.get)
+        new = self.MARKS.record(self.d, self.day(2027, 2, 1), run=r, root=self.d, score_of=told({'a': 2.41}))
         self.assertEqual([k for k, _, _ in new], ['a', 'b'])
         added = [x for a in r.ran('git', 'add') for x in a[2:] if x != '--']
         self.assertEqual(added, [M.marks_path(self.d)], 'the job committed something other than the record of Scores')
         self.assertTrue(r.ran('git', 'push')); self.assertTrue(r.ran('gh', 'workflow', 'run', 'pages.yml'), 'the publish was not started, so the pool would not show as paid')
         again = Runner()
-        self.assertEqual(self.MARKS.record(self.d, self.day(2027, 2, 1), run=again, root=self.d, score_of={'a': 9.0}.get), [])
+        self.assertEqual(self.MARKS.record(self.d, self.day(2027, 2, 1), run=again, root=self.d, score_of=told({'a': 9.0})), [])
         self.assertEqual(again.log, [], 'with nothing waiting the job still ran a command')
 
     def test_the_count_is_read_from_the_ledger_alone(self):
@@ -692,17 +697,24 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
         self.assertLess(wf.find('marks.py --due'), wf.find('pip install'), 'the tables are installed for before the job knows anything is waiting')
 
     def test_the_score_taken_is_the_one_the_page_leads_with(self):
+        import subprocess
         import render_site as RS
-        content = small_corpus()
+        content, root = small_corpus(), tempfile.mkdtemp(prefix='marks-repo-')
         try:
-            score_of = self.MARKS.scores(content)
+            at = os.path.join(root, 'tools', 'static-site', 'content')
+            shutil.copytree(content, at)
+            for args in (['init', '-q', '-b', 'master'], ['add', '-A'],
+                         ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'tables']):
+                subprocess.run(['git', '-C', root, *args], check=True, capture_output=True,
+                               env=dict(os.environ, GIT_COMMITTER_DATE='2026-11-01 08:00 +0000', GIT_AUTHOR_DATE='2026-11-01 08:00 +0000'))
+            score_of = self.MARKS.scores(root)
             c = RS.Corpus(content, 'x')
             for key in ('a', 'b', 'r1'):
-                self.assertEqual(score_of(key), RS.score_value(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')
-                self.assertEqual(RS.sf(score_of(key)), RS.score_text(c, c.tabs[key]))
-            self.assertIsNone(score_of('no-such-page')); self.assertIsNone(score_of('i1'), 'an interest page was given a Score to bet on')
-        finally: shutil.rmtree(content, ignore_errors=True)
-
+                self.assertEqual(score_of(key, '2026-11-30'), RS.score_value(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')
+                self.assertEqual(RS.sf(score_of(key, '2026-11-30')), RS.score_text(c, c.tabs[key]))
+            self.assertIsNone(score_of('no-such-page', '2026-11-30')); self.assertIsNone(score_of('i1', '2026-11-30'), 'an interest page was given a Score to bet on')
+        finally:
+            for d in (content, root): shutil.rmtree(d, ignore_errors=True)
 
 class TestTheStakeForm(unittest.TestCase):
 

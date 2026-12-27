@@ -1593,6 +1593,44 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         try: self.assertEqual(RS.home_rows(c, ok, 1), ok[:1])
         finally: RS.behind = real
 
+    def test_scores_that_moved_most_are_read_from_the_record_and_the_card_takes_the_first_of_them(self):
+        """Every belief whose Score reads differently at the end of the last day recorded than 30 days before it, the
+        furthest first. Worked out here from the file a game reads (api/v1/history.json) and from nothing the list used."""
+        import datetime
+        from test_paging import follow
+        with open(os.path.join(self.parent.dir, 'api', 'v1', 'history.json'), encoding='utf-8') as fh: g = json.load(fh)
+        end = g['last_day']; start = str(datetime.date.fromisoformat(end) - datetime.timedelta(days=30))
+        want = {}
+        for b in g['beliefs']:
+            held = [s for s in b['scores'] if s['day'] <= start][-1:]
+            first = held or b['scores'][:1]
+            if first and round(b['scores'][-1]['score'] - first[0]['score'], 2):
+                want[b['key']] = (first[0]['score'] if held else None, b['scores'][-1]['score'], round(b['scores'][-1]['score'] - first[0]['score'], 2), first[0])
+        files = follow(self.parent.dir, 'moved.html')
+        for name, h in files:
+            self.assertEqual(re.findall(r'<th\b[^>]*>([^<]*)</th>', h), ['#', 'Belief', f'Score, {start}', f'Score, {end}', 'Change'], name)
+        rows = re.findall(r'<tr><td class="rk">(\d+)</td><td class="t"><a href="p/([^"]+)\.html">(.*?)</td><td>([^<]*)</td><td>([^<]*)</td>'
+                          r'<td class="sc"><a href="p/([^"]+)\.html#history">([^<]*)</a></td></tr>', ''.join(h for _, h in files))
+        self.assertEqual([int(r[0]) for r in rows], list(range(1, len(rows) + 1)))
+        self.assertEqual({k for _, k, *_ in rows}, set(want), 'the list and the record disagree about which Scores moved')
+        self.assertGreater(len(rows), 20, 'too few Scores moved for this to have checked anything')
+        signed = lambda v: '' if v is None else f'{v + 0.0:+.2f}'
+        for _, key, said, then, now, opens, change in rows:
+            was, is_, moved, first = want[key]
+            self.assertEqual((then, now, change, opens), (signed(was), signed(is_), signed(moved), key))
+            new = f'First recorded {first["day"]}, at {signed(first["score"])}'
+            self.assertEqual(new in said, was is None, key)
+        far = [abs(want[k][2]) for _, k, *_ in rows]
+        self.assertEqual(far, sorted(far, reverse=True), 'a Score that moved further stands lower')
+        card = self.card('Scores that moved most')
+        on_card = re.findall(r'<td class="t"><a href="p/([^"]+)\.html">.*?<div class="src">([^<]*)</div></td><td class="sc"><a href="p/[^"]+#history">([^<]*)</a>', card)
+        tabs = self.c.tabs
+        self.assertEqual([k for k, *_ in on_card], [k for _, k, *_ in rows if self.c.engaged.home(tabs[k])][:3])
+        self.assertTrue(on_card, 'no belief whose Score moved clears the bar for the home page, so the card is untested')
+        for k, said, change in on_card:
+            was, is_, moved, first = want[k]
+            self.assertEqual((said, change), (f'Score from {signed(first["score"])} to {signed(is_)}', signed(moved)))
+
     def test_the_best_beliefs_card_says_what_each_number_is(self):
         card = self.card('Highest scoring beliefs')
         self.assertIn('The Score is everything filed for the belief less everything filed against it', readable(card))
@@ -6060,6 +6098,32 @@ class TestEveryFigureOpensWhatArguesIt(unittest.TestCase):
         self.assertIn('If this were true (X), it would necessarily strengthen the belief that: Y', head('linkage.html'))
         self.assertIn('Other ways of saying: X', head('uniqueness.html'))
         for name in ('Upstream (More General)', 'Downstream (More Specific)'): self.assertIn(f'<span>{name}</span>', self._read('uniqueness.html'))
+
+    def test_a_linkage_nobody_has_questioned_can_be_given_a_helping_argument(self):
+        h = self._read('linkage.html'); part = h[h.find('<section id="needs">'):]; part = part[:part.find('</section>')]
+        self.assertIn('What does it need in order to bear on the belief?', part)
+        posts = [htmlmod.unescape(u) for u in re.findall(r'<a class="post"[^>]*href="([^"]+)"', part)]
+        self.assertEqual([re.findall(r'[?&]tag=([a-z.\-]+)', u) for u in posts], [['link.needs']])
+        for other in ('importance.html', 'uniqueness.html'): self.assertNotIn('id="needs"', self._read(other))
+
+    def test_a_beliefs_map_files_hold_the_helping_arguments_of_what_it_lists(self):
+        import argdown
+        from ise_tables import is_page
+        seen = 0
+        for pid in self.c.beliefs:
+            sp = self.c.specs[pid]
+            for d in sp['args']['agree'] + sp['args']['disagree']:
+                for h in self.c.helping(d.get('link')) if is_page(d.get('link')) else []:
+                    if not is_page(h.get('id')): continue
+                    key, link = self.c.key[h['id']], self.c.key[d['link']]
+                    rows = argdown.read(self._read(f'argdown/{self.c.key[pid]}.argdown'))
+                    at = next(i for i, r in enumerate(rows) if r[2] == 'step' and r[3].split(' ')[0] == link)
+                    under = [r for r in rows[at + 1:next((i for i in range(at + 1, len(rows)) if rows[i][0] <= rows[at][0]), len(rows))]
+                             if r[0] == rows[at][0] + 1]
+                    self.assertIn(('+', key), [(r[1], r[3]) for r in under], f'{link} does not hold {key}')
+                    self.assertIn(self.c.standalone(h['id']), [n['text'] for n in json.loads(self._read(f'aif/{self.c.key[pid]}.json'))['nodes']])
+                    seen += 1
+        self.assertGreater(seen, 10)
 
     def test_another_way_of_saying_a_claim_is_posted_on_that_claims_page(self):
         """The page for one listing is one file for every listing, so its Add links hold a stand-in for the claim's key and

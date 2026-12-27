@@ -43,7 +43,8 @@ GOALS = [
          standing=PART,
          built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed and '
                'the obstacles to them. From those the site works out the kind of dispute, the primary interest on each side and '
-               'how easy a settlement looks. It works out no compromise itself: each one is written in, as a claim to argue.',
+               'how easy a settlement looks. A prediction can show which interest each side has at stake in how it comes out. The site '
+               'works out no compromise itself: each one is written in, as a claim to argue.',
          where=[('resolve.html', 'Conflict resolution'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'),
                 ('hardest.html', 'Hardest to resolve'), ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                 ('method.html#dispute', 'Kind of dispute')],
@@ -57,13 +58,14 @@ GOALS = [
          built='Every cost and benefit is a claim with a page of its own. Its likelihood is that page&rsquo;s truth score, and its '
                'predicted value is the typed estimate times that likelihood. Predicted values add only inside one unit, so dollars are '
                'never added to lives. Most beliefs price their costs in one unit and their benefits in another, so the site can seldom say '
-               'which outweighs the other, and nearly every estimate is one figure with no range.',
-         where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'),
+               'which outweighs the other, and nearly every estimate is one figure with no range. A decision worked out in Ameliorate comes in '
+               'with its costs and benefits, as an outline to edit and post.',
+         where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'), ('outline.html#ameliorate', 'Ameliorate'),
                 ('method.html#categories', 'Categories of cost and benefit')],
          reads=[('data/ise.json', 'Every cost and benefit with its typed estimate and unit, as an entry of the belief it is listed on.'),
                 ('p/{key}.json', 'The truth score of a cost or a benefit, which is its likelihood.'),
                 ('ameliorate/{key}.json', 'A belief&rsquo;s costs and benefits as a topic file that Ameliorate opens, with no estimates in it.')],
-         code=['tools/static-site/views.py', 'tools/static-site/ameliorate.py'],
+         code=['tools/static-site/views.py', 'tools/static-site/ameliorate.py', 'tools/static-site/bring.js'],
          argued=[],
          uses=['truth']),
     dict(key='party', name='Evidence-based voting',
@@ -83,9 +85,9 @@ GOALS = [
          goal='A video game where your character&rsquo;s strength, speed, recovery rate, and other abilities depend on the '
               'performance scores of different beliefs in an argument analysis system.',
          standing=PART,
-         built='Anyone can start a war of ideas over a belief. Both sides start level, and each side&rsquo;s Player strength rises or '
-               'falls with the belief&rsquo;s Score from that day on. Every belief&rsquo;s Score and every war is a file a game reads, '
-               'as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+         built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
+               'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
+               'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
                'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
@@ -93,6 +95,7 @@ GOALS = [
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),
+                ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
                 ('api/v1/wars.json', 'Every war of ideas with each side&rsquo;s Player strength.')],
          code=['tools/static-site/wars.py', 'tools/static-site/site_api.py', 'src/lib/battlefield.ts'],
          argued=[],
@@ -101,15 +104,15 @@ GOALS = [
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
-               'a market that already asks a page&rsquo;s question is linked from the page. Both exchanges decide for themselves what they '
+               'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+               'a market that already asks a page&rsquo;s question is linked from the page, with a button for its price where it is a single market on Polymarket. Both exchanges decide for themselves what they '
                'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
-         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'),
-                ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
+         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
+                ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
-         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py'],
+         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
          argued=[],
          uses=['rank', 'truth']),
     dict(key='rank', name='Scoring an argument by the arguments beneath it',
@@ -174,8 +177,11 @@ GOALS = [
          built='Each time a reason is listed under a claim, that listing has a Linkage: whether the reason, if true, would strengthen '
                'or weaken this claim. It starts at 1 and has a page of its own, where reasons for and against the link are filed and '
                'two more questions are asked: is the reason about the same subject, and does it answer the claim as stated. One '
-               'unanswered objection halves it. Most links have not been questioned yet.',
+               'unanswered objection halves it. A reason can also list the necessary helping arguments it cannot bear on the claim '
+               'without, and its Linkage reads no higher than the weakest of them holds up. Most links have not been questioned yet, '
+               'and most reasons do not list what they need yet.',
          where=[('reading.html#linkage-page', 'A linkage page'), ('reading.html#linkage-counted', 'How a Linkage Is Counted'),
+                ('reading.html#helping', 'Necessary Helping Arguments'),
                 ('types.html#linkage', 'Linkage: Does it bear on the claim above it?')],
          reads=[('p/{key}.json', 'Each reason&rsquo;s Linkage on the page it is listed on, and the address of its linkage page.'),
                 ('aif/{key}.json', 'A belief as an argument map, with the reasons filed on each linkage page pointing at the step they question.'),
@@ -189,9 +195,6 @@ KEYS = [g['key'] for g in GOALS]
 NAME = {g['key']: g['name'] for g in GOALS}
 
 LEFT = [
-    ('Bring an Ameliorate topic in', 'costs'),
-    ('Compare the claims in Debate', 'grouping'),
-    ('Show on each prediction what', 'conflict'),
     ('Decide whether Linkage should be', 'linkage'),
     ('Have readers judge every listed', 'linkage'),
     ('Argue which conclusions each belief', 'linkage'),
@@ -200,9 +203,8 @@ LEFT = [
     ('Show how a political party', 'party'),
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Decide whether a question about', 'markets'),
-    ('Show what a linked market', 'markets'),
-    ('Keep a daily record of', 'game markets'),
-    ('Show on each war of', 'game'),
+    ('Ask Kalshi whether what its', 'markets'),
+    ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),
@@ -211,10 +213,10 @@ LEFT = [
     ('Give every other kind of', 'grouping linkage'),
     ('Argue how valid each group', 'conflict'),
     ('Propose compromises from the interests', 'conflict'),
+    ('List the necessary helping arguments', 'linkage'),
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
-    ('Finish splitting compound reasons into', 'rank'),
     ('Fact-check the published entries that', 'truth'),
     ('Finish the draft beliefs.', 'conflict costs'),
     ("Choose between the app's two", 'rank'),

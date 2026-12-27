@@ -506,7 +506,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
     explains itself at the foot, in short notes that link to the longer account. A paragraph of explanation above a
     table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
 
-    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'relied', 'short',
+    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'moved', 'relied', 'short',
              'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
     REFERENCE = ('lists', 'vocab', 'types')
 
@@ -544,6 +544,12 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
             for head in re.findall(r'<h2\b[^>]*>(.*?)</h2>', h, re.S):
                 self.assertNotRegex(text(head), r'\d[\d,]* of \d[\d,]*', f'{name}.html: a heading counts its table: {text(head)!r}')
             self.assertNotRegex(h, r'>All \d', f'{name}.html: a link to a full list counts it')
+        heads = 0
+        for name in sorted(n for n in os.listdir(self.out) if n.endswith('.html')):
+            for head in re.findall(r'<h[23]\b[^>]*>(.*?)</h[23]>', self.page(name), re.S):
+                heads += 1
+                self.assertNotRegex(head, r'<span class="n">\d', f'{name}: a heading counts what is under it: {text(head)!r}')
+        self.assertGreater(heads, 100, 'too few headings were read for this to have checked anything')
         notes = re.search(r'<div class="notes[^"]*">(.*?)</div>\s*</div>', self.page('about.html'), re.S)
         self.assertNotRegex(text(notes.group(1)) if notes else '', r'\b\d[\d,]* beliefs\b', 'about.html opens by counting the beliefs')
         self.assertGreater(checked, 10, 'too few opening lines were found for this to have checked anything')

@@ -250,6 +250,24 @@ signpost prediction (a rate rise as a test of where rates will be a year later) 
 and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
 ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
+**An argument lists the helping arguments it needs** (the owner, December 2026: "Arguments with lower linkage scores that
+need connecting arguments should list necessary assumptions", of "Die Hard is an R-rated film built around killing" filed
+against its being a Christmas movie, which "needs helper arguments to have a strong 'linkage score'"). A necessary helping
+argument is what has to be true before the argument, if true, bears on the page: a claim with a page of its own, filed as an
+`assumption` row with side `agree` on the argument's linkage page (`Corpus.helping`), shown under the argument in the owner's
+words and place, `Necessary helping arguments:` between the thumbs and the Respond link (`helping_line`), posted as
+`link.needs` from the respond page, and written `Helping argument:` under `Linkage:` in a Reason Outline. A linkage reads no
+higher than the weakest of them holds up (`tally.held`; `standing`, every reason on the helper's own page counted from a start
+of 1), so listing one moves nothing and one unanswered objection to it halves the linkage. Whether it is needed at all is argued on
+the helping row's own linkage page, from the Respond link beside it, and what is shown there loosens the hold (`tally.limit`:
+1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. No truth score reads any of it.
+The test for necessary is to suppose the argument true and the helping argument false: if the argument would still move the
+page, it is a reason to agree and not a helping argument. Write it as weak as the step allows, or it is a straw man of the
+argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
+its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
+a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
+reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
 need to be between them", shown after them as a Total "so you can see that the result
@@ -415,11 +433,27 @@ atomic claims, Rule 3 (the owner, December 2026, of a Die Hard reason that also 
 and kids inclusion doesn't seem to support the argument"): `batches.py` cuts the reasons not yet judged, `atomic.js` is the
 Workflow script (one editor a batch, then a second reader told to break each rewrite), and `apply.py` files the decisions.
 The reason keeps its page and key and takes the core claim as its words; a "because" half becomes a reason on the reason's
-own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing), a second claim a new
-reason beside it, and a poll or figure a finding on its own page. Nothing argued is deleted, new rows are appended because
-`factcheck/judged.json` names rows by position, and a rewrite that fails `standalone.py` or carries a number the reason did
-not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
-hands out only what is left (1,827 reasons on 358 pages when the first run stopped). A reason one reader kept as it was, which no second reader saw,
+own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing, and shown as hover text on
+the row's Linkage figure), a second claim a new
+reason beside it, and a poll or figure a finding on its own page. **The core is the half that shows which side the reason
+is on**: a reader given every new sentence without its side could not place 73 of 1,613, nearly all of them a fact kept as
+the core ("Every gasoline car sold today will be on the road for many years.") with its point moved to the linkage page.
+**A half that only backs up the core goes under it, never beside it**, because a Score adds up what is filed side by side
+and would count one point twice: of 128 pairs split from reasons that were words only, 79 were one claim and its support,
+filed side by side because such a reason had no page. `apply.py` now opens the page. A premise the core needs and does not
+follow from ("An unusable check deters nobody") is the step on the linkage page, not a support. Before a step is added to a
+linkage page that already has its sentence, read what that page says: three of the last run's repeated a reason there. And word
+the halves of a pair apart: reasons on one side that read nearly alike (`similarity.MERGE`) share the worth of one, and four pairs
+had been halved only because both halves opened with the same words.
+Nothing argued is deleted, and a rewrite that fails `standalone.py` or carries a number the reason did
+not have is held and listed. **One claim, one page:** where the core comes out word for word what a finding on the reason's
+own page says, `apply.py` gives the reason that finding's source and strength and folds the finding's page into it
+(`content/moved.csv` holds the old address, which forwards); where a part says what a page already says, that page is
+listed. A folded row's place is filled by the last row, because `atomic/judged.json` names a words-only reason by its place.
+Run new sentences past the pages already there (`similarity`) before filing: the word-for-word check misses a rewording.
+`atomic/judged.json` records every reason judged with the words it was judged in, and every part split off (`part`), so a rerun
+hands out only what is new. Every reason has been judged (December 2026). Of the reasons the first reader of all kept, about 200 looked
+compound and were read again; a reason one reader kept as it was, which no second reader saw,
 is marked `second_reader: false`, and `batches.py --all` hands every reason out again. A correction a fact-check filed is never handed out: its words were checked as they stand.
 Nor is a reason whose page says what it rests on (an `etype`): a fact-check gives a reason that states only facts its source's
 strength for the sentence as it reads, and reworded, two of them had left a dictionary's and a court's strength on the inference
@@ -428,13 +462,12 @@ because its own words were never checked and a row that says it was is not hande
 sentences another way (`factcheck/split.json`: the fact a confirmed reason rests on, filed as a sourced finding under it), so
 where a reason was reworded to exactly that fact the reason holds the tier itself (`whole` in `split.json`) and no second page
 says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
-Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
-beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
-more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). The one exception is a reason
-reworded to exactly a fact the fact-check had already checked: 16 of them hold their source's strength themselves, and seven
-beliefs' truth moved by 0.005 or more through those alone (fish feeling pain 0.51 to 0.60, Texas connecting its grid across
-0.50 to 0.55), because a reason that states only a checked fact counts at its source's strength. An argument already on a reason's
-own page may answer a half that became a separate reason; refile it under the claim it answers, by hand. There is no verdict module any more: a
+Splitting barely moves a truth score, because nothing split off is argued yet: the last 1,225 rewrites moved the truth of 31
+of 332 beliefs by 0.005 or more, the most by 0.064, nearly all where a reason now states only a fact the fact-check had
+checked and so counts at its source's strength. A Score moves by what each new reason weighs (180 beliefs, 1.06 at most, and
+a belief near zero can cross it). **An entry already on a reason's own page may answer a half that became a separate claim:
+refile it under the claim it answers.** Two readers of 369 such entries moved 64, among them corrections of a half the
+reason no longer states ("Most of the bills do reach spouses and dependent children"). There is no verdict module any more: a
 page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
 page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
@@ -862,10 +895,11 @@ allowing people to bet on if a score is going to go up or down"). Every belief a
 lower (`score_bets()`). A bet is ledger kind `score`, and every bet placed on one page in one month is one pool, which
 settles on the last day of the month after (`market.due_of`). The pool's first bet fixes the question: the Score that day,
 compared at the two decimals a page shows (`market.shown`), and the number of entries the tables held, both carried on
-every row of the pool (`line`, `rows`). A build cannot say later what a Score was on a past day, so `marks.py` writes it to
-`content/marks.csv` once that day is over and never rewrites it (`.github/workflows/marks.yml`, daily; it installs nothing
-on a day with no pool waiting), and a page that is gone that day is recorded as gone. The Score opened at and the Score
-written down are both `render_site.score_value`, the number the page leads with. The money on the side that was wrong is shared
+every row of the pool (`line`, `rows`). Once that day is over `marks.py` writes its Score to `content/marks.csv`, worked out from
+the tables as they stood when the day ended (`history.py`), because the nightly job starts up to six hours after midnight, and
+never rewrites it (`.github/workflows/marks.yml`; it installs nothing on a night with nothing waiting); a page that was gone
+that day is recorded as gone. It is kept apart from the Score History, which is counted again when the rule changes, because a
+bet is paid once. The Score opened at and the Score written down are both what the page showed, at two decimals. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
 a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
@@ -877,6 +911,30 @@ kind is corrected only on the day it is made:** an edited stake form replaces it
 once the Score had moved. A page is read long after it is built, so the bet line names the
 month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
 Scores (`test_market.py` scans for both).
+
+**A page shows how its Score has moved** (Score History, `history.py`; December 2026, from the owner's war of ideas, which "start[s]
+from scratch with today's belief score", and section 11c of his page rules). Each day a belief or claim page's Score changed has a
+line, latest first: the Score when the day ended (UTC), the change, and what moved it, with a drawing above the table
+(`history_section`, `history.chart`, the readout under the pointer in `page.js`). A page whose Score has never moved has no such
+part. The record is `content/history.csv` (only the days a Score changed) and `content/history_days.csv` (which version of the
+tables each day was read from, and how many entries they held). **The nightly job writes both and nobody else does**, so no pull request touches them. Nothing is
+measured on the day: the repository holds every version of the tables, so a day is worked out afterwards from the last version the
+default branch held before it ended that can be read, and a night the job misses is filled in by the next. A version that cannot be
+fetched stops the run; it is never taken for one that cannot be read, or a failed download would drop a day for good. **Every day is counted by the rule in
+force now.** Each run first works out the last recorded day again; where any Score differs the rule has changed, and every day is
+worked out again (under a minute for the first 20), as it is every Sunday, for a change in the rule that the last day does not show. So a line is always something filed and never a change in how Scores are counted, a
+session that changes the rule has nothing to do here, and a past Score can differ from the one the page showed at the time, which
+the guide says. A Score is a sum, so a change splits exactly into the entries that were filed, taken off, or came to weigh more or
+less, with a recorded result as one part of its own; the split reads `entries_json`, so a new factor on an entry's line or a new
+kind of entry has to reach `entries_json` and `history.FACTORS`, or the entries no longer add up to the Score and `measure`
+refuses (`test_history.py`). The ones that moved the Score the way it went are named first; where more than four entries moved it,
+three are named and the rest are one sum. An entry is followed by the page it lists, and by its place in its table when it has none; a change names every figure on
+its line that changed, and a result says how much of the question it settles. `api/v1/history.json` gives every belief's Scores by day, so a game that keeps the day a character was made and reads its
+start there always compares two Scores counted by one rule, though a change in the rule can change how far apart they are; `p/<key>.json`
+carries each page's own. Scores that moved most (`moved.html`, with a home page card) ranks the beliefs by how far their Score went
+over the 30 days to the last day recorded, the furthest first whichever way it went. Both Scores on a line come from the record and
+are headed by their days, never the Score of the build: until the nightly job has worked the past out again, a changed rule would
+show there as every belief moving. No scorer reads any of it.
 
 **Kalshi and Polymarket get the site's questions, and nothing comes back** (`exchanges.py`; the owner, December 2026, asked
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
@@ -894,12 +952,19 @@ rules, not its title, would settle the page's question: the same measure, the sa
 method page). A market that has closed is not linked;
 what happened is recorded from the primary source. `kalshi.com` answers a script with a bot checkpoint, so a Kalshi address
 is confirmed another way (a search index) and never by getting past it; `polymarket.com` answers 200 for any address, so the
-page's own title is checked. No price, volume or outcome on an
-exchange is fetched, shown or read by any score, and no scorer imports the module (`test_exchanges.py`). **A Score is not
-offered as an exchange question**, which is this site's judgment and is said so on the method page: anyone can move a Score
-by posting, the site's own pools can bar a poster from winning and an outside exchange could not, so real money on the
-number would pay people to post junk. If the owner wants it anyway, the question to offer is a pool's own: higher or lower
-on its day than the Score it opened at.
+page's own title is checked. **A linked market's price is shown by the exchange and never copied.** A link to a single
+market on Polymarket (`/event/<event>/<market>`, `exchanges.card`) has a button, Show its price, that opens the card
+Polymarket makes for other websites, without its trade buttons (`price()` in `page.js`); nothing is asked of Polymarket
+until it is pressed, and `privacy.html` says so. An address that names an event of several markets has no button, because
+the card would show the first of them. **Never read Kalshi's data through its API**: its developer agreement
+(`exchanges.TERMS`, section 3, read 2026-12-27) limits it to a member's own trading and forbids storing it or showing it to
+others without written authorization, so a Kalshi link is a link and its markets are looked for with a web search. (Three
+findings filed before this was read quote a price from it; the unpublished app's `scripts/sync-external-markets.ts` would
+read it, so do not run that.) No price, volume or outcome on an exchange is read by any score, and no scorer imports the
+module (`test_exchanges.py`). **A Score is not offered as an exchange question**, which is this site's judgment and is said
+so on the method page: anyone can move a Score by posting, the site's own pools can bar a poster from winning and an outside
+exchange could not, so real money on the number would pay people to post junk. If the owner wants it anyway, the question to
+offer is a pool's own: higher or lower on its day than the Score it opened at.
 
 **A war of ideas ties a game to a Score, and nothing comes back** (`wars.py`, `site_api.py`; the owner, December 2026: "an
 API that would let people have a 'war of ideas' that allows them to start from scratch with today's belief score (about god
@@ -907,7 +972,7 @@ or anything else) and if the score goes up their game's player's strength score 
 in an early note of his, "Battle Field of Ideas": a player goes "looking for the idea that he thought was the best", and
 "maybe once a day, your game would download the strengths for your character from our database". The site has no server, so
 the API is files written at every build under `api/v1/` and served to any origin: `index.json`, `beliefs.json` (every belief
-with its Score, for a game that keeps its own starting line), `wars.json` and `wars/<number>.json`. A war is one row of
+with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it changed), `wars.json` and `wars/<number>.json`. A war is one row of
 `content/wars.csv`: a belief or claim, the day it started, the Score the page had that day and a last day when it has one. The
 war form (`war.yml`, the link among the numbers on every belief and claim page) starts one, and intake writes the row straight
 to the default branch as it does a stake, because nothing typed reaches a page (`process_war`); a war is known by its number,
@@ -920,10 +985,14 @@ one reason added to a belief moves its Score by about 0.25 to 0.33 and one findi
 bet's. **A war is fought by posting**, the opposite of a bet on a Score, where a poster cannot win: the only thing that moves
 a Score is a reason, a finding or a prediction, each argued down like any other. An edited form does not move a starting
 line, one account starts at most three wars a day, and a second war over the same page with the same last day on the same day
-is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change and both
-strengths, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
+is the first one. Each war has a page (`w/<number>.html`, `render_war`: one template, the two Scores, the change, both
+strengths and what was added while it ran, nothing written for it), the list is `wars.html` (written only once a war exists, so every link to it asks first)
 and `api.html` documents every address and field from the lists in `site_api.py`, which `test_wars.py` holds the files to in
-both directions. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
+both directions. What was added (`added_since`) is every entry a Score reads that was filed on the page or beneath it while the
+war ran, on the side of the war it was filed for, and on both where reasons on each side rest on the page it was filed on. The
+pages looked under are the scorer's own (`rests_on`, which a test holds to `Model._reads` on every belief), and the sides are held to
+the way taking an entry off moves the Score, which is the same thing until a result is recorded or a reason counts below 0: both cases
+are said in the guide. It rests on entries only ever being appended, so never put a new entry anywhere but at the end of the table. **`api/v1/` is a promise**: an address or field under it is never removed, renamed or changed in meaning; a
 field may be added; a breaking change goes under `api/v2/`. The number is always "Player strength" in full, because
 Strength already names a finding's evidence strength, and columns read "Score at the start" and "Score", never "today". No
 scorer reads a war or imports either module, and a war moves no number on any page (`test_wars.py`). The unpublished app's
@@ -1168,7 +1237,7 @@ address the name opens, and the six are the same in both (`test_builders.py`). E
 or code. **No label here was renamed**: three of the six say Relevance where this site says Linkage, theirs folding Importance
 in, and the owner chose Linkage, so the change is his and sits on the task list.
 
-**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Upload, with no
+**`ameliorate/<key>.json` is each belief as a topic file Ameliorate opens** in its playground under More, Topic, Upload, with no
 account (`ameliorate.py`, modelled on `aif.py`: it is handed plain lists, imports nothing of the site's, and no scorer imports
 it). A policy belief is a solution there and any other a custom node named Belief; costs, benefits, obstacles and compromises
 join it; reasons and findings hang from a root claim, three steps down. `ameliorate.faults` holds a file to that tool's own
@@ -1176,6 +1245,28 @@ limits (200 characters a node, UUIDs, its versions of three stores) and the buil
 score goes in it**, because a score there is one reader's typed opinion. A made-up file was opened there on 2026-12-24, both
 its views drawn; test with made-up sentences, never the site's. If Ameliorate changes its shape, `TOPIC`, `DIAGRAM` and `VIEWS`
 are the versions to raise after reading its source again.
+
+**A topic comes back the same way, by hand** (`bring.js`, on `outline.html#ameliorate`). It reads a downloaded topic file in
+the reader's browser, sends nothing, and writes a Reason Outline into a box for the reader to word and post, so intake, the
+duplicate check and `standalone.py` all apply. Ameliorate gives every box and line a new id when it opens a file and keeps
+their notes, so the notes are what says a box or a line came from here: a box's hold its sentence and then a line that starts
+with `ameliorate.FROM`, its page's address and a mark of the sentence (`ameliorate.mark`), and a line's hold `ameliorate.HERE`
+and what it was listed as, the same words in both files (`test_bring.py`). **A box or line is known by these and never by its
+type, its label or where its words stand**, all of which a person changes there: the mark tells whether a box still has its
+words and finds the sentence among whatever was typed around it. A line drawn again there loses its notes, so its box is held
+for the reader to place. Every belief sent out and brought back adds nothing, and what was added there comes back filed where
+it was drawn. New words on one of this site's claims come back as a Correction on its page, and a changed side, type or note as
+a line behind two slashes. A fact there has no side, so it waits the same way until the reader gives it one, and a sweep at the
+end lists every box, note, name and label nothing else has written: nothing is dropped without a word. The filer refuses a
+whole post for one bad line, so `bring.js` holds back what it would refuse (a circle of reasons, a claim the page lists
+already); after a change to either, bring in a few thousand made-up topics at random and file them, which found faults no
+written test had.
+
+**A prediction shows what is at stake in it** (`at_stake()`, `stake_line()`; from Alex Weissenfels's suggestion that people who
+disagree about a forecast can still plan together for its failing). The line under a prediction names the interests its
+importance page lists, each on the side of this belief that lists it, and `p/<key>.json` carries them as
+`interests_at_stake`. No new cell holds it: file an interest on the prediction's importance page and the line appears. No
+scorer reads it.
 
 **`argdown/<key>.argdown` is the same argument in Argdown**, the plain-text format the Reason Outline is built on
 (`argdown.py`; December 2026). A printout (`p/<key>.txt`) adds headings and labels of its own, and Argdown's parser stops at the
@@ -1207,11 +1298,12 @@ the published site has no market.
 the other site, the claim's address there and how the two are related: `from`, where the person who wrote the claim
 there carried the words over to this site, and `same`, where the page there makes the claim this page makes. The page
 shows it among its numbers as Brought in from or Also argued on, the link saying the number the other site knows the
-claim by (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
+claim by, or on Debate Map the map it is in (nothing is fetched, so its wording there is not known), and the link beside it opens the note at the foot of
 `builders.html` (`#elsewhere`). The same links are in `p/<key>.json` (`elsewhere`), in the page's JSON-LD (`isBasedOn`,
 `sameAs`) and in `data/elsewhere.json`, which leaves out who recorded each. An address that is not https on that site's
 own hosts stops the build (`elsewhere.fault`), and a site is added with a line in `SITES` only once its front page has
-answered. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
+answered. A Debate Map address has to carry the claim's own part (`?s=`, the first three characters of each step down the
+map and the claim's whole id), because without it the link opens a map and no claim. No vote, score or text on the other site is fetched, shown or read by any score; `elsewhere.py` imports
 nothing of the site's and no scorer imports it or names its table (`test_elsewhere.py`, by each file's parsed imports).
 `kialo/apply.py` writes the rows for the owner's arguments. Anybody else says that a claim is also argued on another site
 with the form behind Link the same claim on another site, the last line of Add to this page on every belief and claim
@@ -1221,6 +1313,11 @@ other. The form lists the sites in `SITES` by name and a test holds the two to e
 `from` an address is never written over by a form that says `same`. Kialo opens a claim by the number that ends its address,
 whatever words stand before it, so two Kialo addresses with one number are one claim (`elsewhere.same_claim`). An edited form
 that no longer asks for a link closes the pull request its first version opened, as the market form now does too.
+
+Debate Map was compared once, on 2026-12-26: 429 public maps, about 23,500 claims that look typed by a person (the
+rest were written by a program), read against every belief and claim here by two similarity models and then by three readers.
+**One claim there is the claim a page here makes** (`earth-flat-but-spherical`). Its long maps are on governing AI and brain
+technology, so comparing again is worth it only once either site has grown into the other's subjects.
 
 `kialo/` brings the owner's Kialo arguments in (the owner, December 2026: "Can you include all my Kialo arguments on our
 example page?", and of his replies to other people's arguments there, "Bring replies in"). 54 public debates were read
@@ -1315,7 +1412,11 @@ is kept there and not in a column, because a new column rewrites every line and 
 - **Branch convention:** Claude-driven work goes on `claude/<short-slug>-<id>` branches. **Every session that improves a page, fixes a bug
   or makes any other change worth keeping opens a pull request against `master` as soon as the work is pushed**, without
   waiting to be asked (the owner's standing instruction, November 2026), so no progress is left on a branch nobody merges.
-  Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. Later pushes to
+  Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. In `edges.csv` keep
+  every entry of `master`'s where it stands and put the branch's own after them: a bet on a Score and a war of ideas read an
+  entry's place as when it arrived, three merges of December 2026 moved up to 12,734 of them, and `check.yml` now refuses a pull
+  request that moves or loses one (`integrity.py content before.csv`); an entry reworded, refiled, given a page, or folded into the
+  page that says the same (`content/moved.csv`) is not lost. Later pushes to
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.

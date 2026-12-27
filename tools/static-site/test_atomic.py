@@ -1,6 +1,6 @@
 """Splitting a compound reason (atomic/): every part goes where that kind of thing is argued, nothing argued is deleted,
 no truth score moves, and a rewrite that breaks the rules is held and the reason left as it was."""
-import copy, json, os, shutil, sys, tempfile, unittest
+import contextlib, copy, io, json, os, re, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -63,6 +63,12 @@ class TestSplittingAReason(unittest.TestCase):
         f.batch(self.batch, rows, True)
         t.write()
         return f, K.Tables(self.d)
+
+    def test_a_reader_sees_the_reasons_on_the_page_that_are_not_handed_out(self):
+        ledger = {'a|r4': {'verdict': 'keep', 'was': 'Trees cost money to water and prune.', 'second_reader': True}}
+        g = next(g for g in B.groups(self.before, ledger=ledger) if g['parent'] == 'a')
+        self.assertNotIn('r4', [r['id'] for r in g['rows']])
+        self.assertEqual(g['other_rows'], [{'side': 'disagree', 'text': 'Trees cost money to water and prune.'}])
 
     def test_a_reason_brought_in_from_kialo_is_not_handed_out_again(self):
         """It was split into single claims and read a second time on its way in, and so was every part split off it."""
@@ -144,7 +150,7 @@ class TestSplittingAReason(unittest.TestCase):
             decision('r1', core='They like shaded streets.'),                                              # names nothing
             decision('r2', core='Trees cool the streets beneath them by 4 degrees.'),                      # a number from nowhere
             decision('r3', core='Street trees raise nearby home prices.', because=['Street trees raise nearby home prices.']),
-            decision('row:4', core='Tree roots lift pavements.', because=['Roots grow toward water.']),    # no page to hold it
+            decision('row:4', core='Tree roots lift 7 pavements.', because=['Roots grow toward water.']),  # and again, on a reason with no page
         ]
         ledger = {}
         f, t = self.file(bad, ledger)
@@ -190,6 +196,120 @@ class TestSplittingAReason(unittest.TestCase):
         self.assertEqual([e['claim'] for e in t.edges if e.get('page') == 'r3'], ['shade'])
         self.assertEqual(sum(p.get('text') == 'Home buyers pay more for shade.' for p in t.pages), 1)
 
+    def beneath(self, **more):
+        """The tables with the bare fact r3 rests on already filed under it by a fact-check, as its own page."""
+        t = K.Tables(self.d)
+        t.add([dict(dict(key='fact', kind='claim', text='Street trees raise nearby home prices.', parent='r3', etype='observational'), **more)],
+              [dict(page='r3', section='evidence', side='agree', claim='fact', source='example.org', extra='url: https://example.org/homes | checked: 2026-11-08')])
+        t.write()
+        self.before = K.Tables(self.d)
+        self.batch = {'batch': 0, 'pages': B.groups(self.before)}
+        self.split = os.path.join(self.d, 'split.json')
+        with open(self.split, 'w', encoding='utf-8') as fh:
+            json.dump([{'claim': 'r3', 'was': CHAIN, 'kind': 'fact', 'fact': 'Street trees raise nearby home prices.'}], fh)
+
+    def run_filer(self, rows, ledger=None):
+        batches, given = os.path.join(self.d, 'cut'), os.path.join(self.d, 'given.json')
+        os.makedirs(batches)
+        led = os.path.join(self.d, 'judged.json')
+        for path, what in ((os.path.join(batches, 'b000.json'), self.batch), (given, {'b000': rows}), (led, ledger or {})):
+            with open(path, 'w', encoding='utf-8') as fh: json.dump(what, fh)
+        with contextlib.redirect_stdout(io.StringIO()):
+            f = A.main([batches, '--decisions', given, '--content', self.d, '--ledger', led, '--split', self.split])
+        with open(led, encoding='utf-8') as fh: return f, K.Tables(self.d), json.load(fh)
+
+    def test_a_reason_that_now_says_the_fact_beneath_it_takes_its_source_and_the_two_pages_are_one(self):
+        self.beneath()
+        t = K.Tables(self.d); t.add([], [dict(page='a', section='argument', side='disagree', text='Saplings die in dry summers.')]); t.write()
+        last = f'row:{len(t.edges) - 1}'
+        f, t, ledger = self.run_filer([decision('r3', core='Street trees raise nearby home prices.')],
+                                      {f'a|{last}': {'verdict': 'keep', 'was': 'Saplings die in dry summers.', 'second_reader': True}})
+        self.assertEqual((f.count['rewritten'], f.count['folded'], f.count['held']), (1, 1, 0), f.held)
+        r = t.by_key['r3']
+        self.assertEqual((r['text'], r['etype']), ('Street trees raise nearby home prices.', 'observational'))
+        self.assertNotIn('fact', t.by_key)
+        self.assertFalse([e for e in t.edges if 'fact' in e.values()], 'a row still points at the page that was folded away')
+        self.assertEqual([e.get('source') for e in t.edges if e.get('claim') == 'r3'], ['example.org'], 'the name of the source did not come with it')
+        row = next(e for e in t.edges if e.get('claim') == 'r3')
+        self.assertEqual(IT.parse_extra(row['extra']), {'url': 'https://example.org/homes', 'checked': '2026-11-08'})
+        # the place it left goes to the last row, which is words only: its record is named by where it sits, so it moves too
+        at = next(i for i, e in enumerate(t.edges) if e.get('text') == 'Saplings die in dry summers.')
+        self.assertEqual(len(t.edges), len(self.before.edges))
+        self.assertIn(f'a|row:{at}', ledger); self.assertNotIn(f'a|{last}', ledger)
+        self.assertEqual(ledger['a|r3']['folded'], 'fact')
+        # the fact-check's record, the way on from the old address, and the old key kept from any new page
+        with open(self.split, encoding='utf-8') as fh:
+            self.assertEqual(json.load(fh), [{'claim': 'r3', 'was': 'Street trees raise nearby home prices.', 'kind': 'whole', 'fact': ''}])
+        self.assertEqual(IT.read_moved(self.d), {'fact': 'r3'})
+        self.assertIn('fact', t.keys)
+        out = os.path.join(self.d, 'site')
+        with contextlib.redirect_stdout(io.StringIO()): c, broken = RS.build(self.d, out)
+        self.assertEqual(broken, [])
+        with open(os.path.join(out, 'p', 'fact.html'), encoding='utf-8') as fh: self.assertIn('url=r3.html', fh.read())
+
+    def test_a_heading_typed_for_the_compound_sentence_goes_and_its_words_are_kept_in_the_record(self):
+        t = K.Tables(self.d); t.by_key['r3']['standalone'] = 'Street trees raise the price of a home because buyers pay for shade.'; t.write()
+        ledger = {}
+        f, t = self.file([copy.deepcopy(GOOD[2])], ledger)
+        self.assertEqual(f.count['held'], 0, f.held)
+        self.assertEqual((t.by_key['r3']['text'], t.by_key['r3'].get('standalone') or ''), ('Street trees raise nearby home prices.', ''))
+        self.assertEqual(ledger['a|r3']['standalone'], 'Street trees raise the price of a home because buyers pay for shade.')
+
+    def test_a_part_split_off_is_not_handed_out_to_be_read_again(self):
+        ledger = {}
+        f, t = self.file(copy.deepcopy(GOOD), ledger)
+        new = [e for e in t.edges if e.get('section') == 'argument' and (e.get('claim') or '') not in ('', 'r1', 'r2', 'r3', 'r4')]
+        self.assertTrue(new)
+        self.assertEqual({B.ledger_key(e['page'], e['claim']) for e in new} - set(ledger), set())
+        self.assertEqual([r['text'] for g in B.groups(t, ledger=ledger) for r in g['rows'] if r['id'] in {e['claim'] for e in new}], [])
+
+    def test_a_reason_that_was_words_only_gets_a_page_when_something_supports_it(self):
+        """Filed beside the reason, a half that only backs it up would count the same point twice in a sum of reasons."""
+        ledger = {}
+        f, t = self.file([decision('row:4', core='Tree roots lift pavements.', because=['Tree roots grow toward water.'])], ledger)
+        self.assertEqual((f.count['held'], f.count['opened'], f.count['siblings']), (0, 1, 0), f.held)
+        k = t.edges[4]['claim']
+        self.assertEqual((t.by_key[k]['text'], t.edges[4].get('text') or '', t.edges[4]['page']), ('Tree roots lift pavements.', '', 'a'))
+        under = [e for e in t.edges if e['page'] == k]
+        self.assertEqual([(e['section'], e['side'], t.by_key[e['claim']]['text']) for e in under], [('argument', 'agree', 'Tree roots grow toward water.')])
+        self.assertEqual({n: d['verdict'] for n, d in ledger.items()}, {f'a|{k}': 'rewrite', f'{k}|{under[0]["claim"]}': 'part'})
+
+    def test_a_second_reader_may_split_what_a_first_reader_kept(self):
+        for second, verdict in ((False, 'rewrite'), (True, 'keep')):
+            row = [r for g in self.batch['pages'] for r in g['rows'] if r['id'] == 'r1'][0]
+            ledger = {'a|r1': {'verdict': 'keep', 'was': row['text'], 'second_reader': second}}
+            f, t = self.file([copy.deepcopy(GOOD[0])], ledger)
+            self.assertEqual(ledger['a|r1']['verdict'], verdict)
+
+    def test_a_part_the_site_already_has_a_page_for_lists_that_page(self):
+        """A second page is not written, and the words are not held for a number this reason did not have."""
+        t = K.Tables(self.d); t.by_key['r4']['text'] = 'Watering a young street tree took 20 gallons a week in 2019.'; t.write()
+        d = copy.deepcopy(GOOD[0]); d['because'] = ['Watering a young street tree took 20 gallons a week in 2019.']
+        f, t = self.file([d])
+        self.assertEqual(f.count['held'], 0, f.held)
+        self.assertEqual([e['claim'] for e in t.edges if e['page'] == 'r1' and e['section'] == 'argument'], ['r4'])
+        d['because'] = ['Watering a young street tree took 21 gallons a week in 2019.']
+        self.assertIn('a number the reason did not', ' '.join(A.faults(A.tidy(d), 'Shade.', '', f.by_text)))
+
+    def test_how_a_split_reason_bears_on_the_page_shows_on_its_linkage_figure(self):
+        """The "so" half of a split reason is on its linkage page, so the figure that opens that page says it on hover."""
+        self.file([copy.deepcopy(GOOD[0])])
+        out = os.path.join(self.d, 'site')
+        with contextlib.redirect_stdout(io.StringIO()): RS.build(self.d, out)
+        with open(os.path.join(out, 'p', 'a.html'), encoding='utf-8') as fh: h = fh.read()
+        self.assertRegex(h, r'<a class="n" href="argu-[^"]+" title="' + re.escape(GOOD[0]['bridge']) + '"')
+
+    def test_a_reason_is_held_when_the_page_that_says_the_same_holds_more(self):
+        """Folding a page away may lose nothing: one with an argument on it, or listed elsewhere, stays, and the reason waits."""
+        self.beneath()
+        t = K.Tables(self.d); t.add([], [dict(page='fact', section='argument', side='disagree', text='Prices rose on treeless streets too.')]); t.write()
+        self.batch = {'batch': 0, 'pages': B.groups(K.Tables(self.d))}
+        f, t, ledger = self.run_filer([decision('r3', core='Street trees raise nearby home prices.')])
+        self.assertEqual((f.count['held'], f.count['folded']), (1, 0))
+        self.assertIn('another page already says exactly that', f.held[0][2])
+        self.assertEqual((t.by_key['r3']['text'], ledger), (CHAIN, {}))
+        self.assertIn('fact', t.by_key)
+
     def test_the_decisions_are_read_from_a_run_journal(self):
         j = os.path.join(self.d, 'journal.jsonl')
         first = [{k: v for k, v in d.items() if k not in ('changed', 'note')} for d in GOOD]
@@ -208,7 +328,7 @@ class TestSplittingAReason(unittest.TestCase):
         seen = 0
         for key, d in ledger.items():
             page, rid = key.split('|', 1)
-            self.assertIn(d['verdict'], ('keep', 'rewrite'), key)
+            self.assertIn(d['verdict'], ('keep', 'rewrite', 'part'), key)
             if rid.startswith('row:'):
                 e = t.edges[int(rid[4:])]
                 self.assertEqual(e.get('page'), page, key)

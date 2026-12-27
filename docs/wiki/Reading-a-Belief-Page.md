@@ -165,7 +165,7 @@ Each table above carries one link under it ("Add a reason to agree", "Add a find
 
 The app's belief route, `src/app/beliefs/[slug]/page.tsx`, renders its own sixteen-section layout and is not what the public site serves. Differences a reader of the rules doc will notice:
 
-- It adds a **Contrast Class** (1b, rival options priced against each other), **Decision Leverage** (1c, which argument edge is worth settling next, `src/core/scoring/decision-leverage.ts`) and **Score History** (11c, every engine-computed movement of the score). The static site has none of the three.
+- It adds a **Contrast Class** (1b, rival options priced against each other), **Decision Leverage** (1c, which argument edge is worth settling next, `src/core/scoring/decision-leverage.ts`) and a **Score History** (11c) with every movement the engine computed, where the static site has one line for each day the Score changed. The static site has neither of the first two.
 - It has no What Would Change the Answer yet, because `src/core/scoring` has no sensitivity engine.
 - Its Evidence Ledger carries a **Standing** column from a verification lifecycle the static site does not have.
 - Every ranked table shows its top five rows with unscored rows last (`TABLE_TOP_LIMIT` in `src/features/belief-analysis/lib/ranking.ts`).

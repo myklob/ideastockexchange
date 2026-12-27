@@ -118,7 +118,11 @@ ENGINE_LINES = {
     'Weight for': 'The Total scores of the reasons to agree, added',
     'Weight against': 'The Total scores of the reasons to disagree, added',
     'Being listed': 'What one reason nobody has argued yet weighs: listing X under Y counts as one',
-    'Linkage score': '(weight for + being listed x starting point) / (weight for + weight against + being listed). Where a table has no '
+    'Weakest necessary helping argument': 'The lowest hold among the necessary helping arguments listed: 1 - the helping argument\'s own Linkage x '
+                                          'weight against / (weight for + weight against + being listed), over everything filed on its '
+                                          'own page',
+    'Linkage score': '(weight for + being listed x starting point) / (weight for + weight against + being listed), and no higher than the '
+                     'weakest necessary helping argument where the page lists any. Where a table has no '
                      'Being listed line, as on a work\'s linkage to a belief: (reasons to agree + weight x starting point) / (reasons to '
                      'agree and disagree + weight)',
     'Argued reasons to agree, total': 'The agree side added up, counting a reason only once something stands behind it',
@@ -254,6 +258,10 @@ def sections(min_voters=3):
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
             'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
+            '<strong>Necessary helping arguments</strong>, where a reason has them, are the claims that have to be true before the reason '
+            'bears on this page: that a film is built around killing counts against its being a Christmas movie only if a Christmas '
+            'movie has to share the values Christmas celebrates. Each links to a page of its own, where it is argued and can need '
+            'helping arguments in turn, and the Linkage reads no higher than the weakest of them holds up. The Respond link adds one. '
             'Under each reason that has a page of its own, the Feels true thumbs ask whether its claim feels true to you and the Linkage thumbs whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
             'it matters much or little to that claim. The last two pairs are named for the score each is a vote about. The Linkage thumbs say this page when the reason is filed '
@@ -349,6 +357,9 @@ def sections(min_voters=3):
             'Prediction with the most at stake, in What the numbers are made of, is the prediction with no outcome '
             'recorded whose own Truth could still move the truth score most, either way, as it is argued toward 0 or 1: '
             f'At stake = {STAKE_RULE}, largest at a Truth of 0.50.',
+            'Interests at stake, under a prediction, are the ones its importance page lists, each with the side of this belief '
+            'that has it among its interests. They are what people stand to gain or lose by how the prediction comes out, so two '
+            'people who disagree about a forecast can still agree on what to protect.',
             'An outcome is recorded on <a href="predictions.html">the predictions page</a>: a report that a prediction came '
             'true, or that it did not.',
         ], ('counting what has happened', 'method.html#outcome')),
@@ -444,6 +455,23 @@ def sections(min_voters=3):
             'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
             'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
         ], None),
+        ('history', 'Score History', [
+            'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
+            'above it. A page whose Score has not moved since it was first recorded has no such part.',
+            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, each from the '
+            'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
+            'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
+            'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
+            'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
+            'changed is given with its two values. A reason against the claim that loses its own argument raises the claim&rsquo;s Score. Where '
+            'more than four entries moved it, three are named and the rest are one sum, so the amounts always add up to the change.',
+            'When what happened to a prediction is recorded, the whole page is weighed again by the result '
+            '(<a href="method.html#outcome">how</a>). That is one amount, under the prediction&rsquo;s name, with how much of the question the '
+            'result settles.',
+            'The beliefs whose Scores went furthest over 30 days are on <a href="moved.html">Scores that moved most</a>.',
+            'No score reads the record. It is published as <a href="data/history.csv">data/history.csv</a>, with every belief&rsquo;s Scores in '
+            '<a href="api.html#history">a file a game reads</a>.',
+        ], None),
         ('definitions', 'Definitions', [
             'Terms the debate turns on, defined operationally (how would you measure it?), not philosophically. A '
             'definition with a page of its own has a Score; one without stays blank.',
@@ -518,7 +546,8 @@ def sections(min_voters=3):
             '<strong>War of ideas</strong>: a link that starts a war over the page&rsquo;s Score, and any war already started over it '
             'with both sides&rsquo; Player strength (<a href="#war-page">a war&rsquo;s page</a>, <a href="method.html#wars">the rules</a>). '
             '<strong>On Kalshi</strong> and <strong>On Polymarket</strong> appear once somebody has linked a market there that asks '
-            'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. Its price '
+            'this page&rsquo;s question: the market under its own title, as the exchange words it, and the day it was checked. '
+            '<strong>Show its price</strong>, beside a single market on Polymarket, opens a card that comes from Polymarket. The price '
             'is the exchange&rsquo;s and no score reads it (<a href="method.html#exchanges">the rules</a>). '
             '<strong>Brought in from</strong> and <strong>Also argued on</strong> name another argument site where the same claim '
             'stands, with a link to it there: brought in from, where the person who wrote the claim there carried the words over, and '
@@ -626,7 +655,15 @@ OTHER_MORE = {
                 'behind it. A work&rsquo;s linkage to a belief and a reason&rsquo;s linkage to an interest are multiplied into no '
                 'Score, so those two kinds of linkage page count a reason once it is argued.',
                 'A click on Linkage under a reason opens its linkage page. Where nobody has argued one yet, it opens the same '
-                'question with both claims filled in, and each kind of answer there is a link that posts it.'],
+                'question with both claims filled in, and each kind of answer there is a link that posts it.',
+                '<h3 class="sub" id="helping">Necessary Helping Arguments</h3>',
+                'Many reasons bear on a claim only if something else is true that nobody has said. Each such claim is listed here with a '
+                'page of its own and is shown under the reason wherever the reason is listed on that page. If it is false, the reason can be true '
+                'and the conclusion does not move, so the linkage reads no higher than the weakest of them. How far one holds up is '
+                'counted from everything filed on its own page, from the moment it is posted: in full until somebody questions '
+                'it, half with one objection nobody has answered. A helping argument belongs here only if the reason fails without it; '
+                'one that merely adds support is a reason to agree. The Respond link under it takes a reason that it is not needed, which loosens its hold. A helping argument can rest on reasons that need helping '
+                'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
                    'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.'],
     'uniqueness': ['<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
@@ -750,6 +787,15 @@ WAR_PAGE = [
     'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
     f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
     'argued gives no head start: only what has changed since the war began counts.',
+    '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
+    'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for: a '
+    'reason to disagree with a reason to agree is against the belief, and an entry on a page that reasons on both sides rest on, such as an '
+    'interest they all serve, is on both. What was filed on the belief itself comes first, because that is what its Score adds up, then '
+    'what was filed a step beneath it and so on, the heaviest first at each step.',
+    'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
+    'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
+    'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
+    'moved its Score, day by day.',
     'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
     'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',

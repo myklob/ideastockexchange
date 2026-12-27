@@ -173,7 +173,8 @@ class TestOnTheCorpus(unittest.TestCase):
         near = every_pair_near(self.s)
         self.assertGreater(len(near), len(self.s.pairs()) // 2, 'the sweep came back all but empty')
         full = {(a, b) for a, b in near if self.s.between(a, b) >= self.s.flag
-                and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)}
+                and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)
+                and not (self.s.between(a, b) < S.MERGE and self.s.reason_on(a, b))}
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
@@ -363,6 +364,30 @@ class TestAClaimAndTheFindingUnderItAreNotAPair(unittest.TestCase):
             flagged.append({(c.key[r['a']], c.key[r['b']]) for r in S.Similarity(c).pairs()})
         self.assertEqual(flagged[0], set())
         self.assertEqual(flagged[1], {('x', 'y')})
+
+    def test_a_reason_is_flagged_against_the_claim_it_argues_only_when_it_says_the_claim_again(self):
+        import shutil, tempfile, ise_tables as IT, render_site as RS
+        belief = 'Cities should plant more trees along every street.'
+        claim = 'Street trees make summer afternoons safer for older residents.'
+        shares = 'Street trees make summer afternoons cooler for older residents who walk to the shops.'
+        again = 'Street trees make summer afternoons safer for the older residents.'
+        found = {}
+        for name, words, on in (('shares', shares, 'x'), ('again', again, 'x'), ('beside', shares, 'b')):
+            pages = [dict(key='b', kind='belief', text=belief, topic='t'), dict(key='x', kind='claim', text=claim, parent='b'),
+                     dict(key='y', kind='claim', text=words, parent=on)]
+            edges = [dict(page='b', section='argument', side='agree', claim='x'), dict(page=on, section='argument', side='agree', claim='y')]
+            d = tempfile.mkdtemp()
+            try:
+                IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+                c = RS.Corpus(d, 'x')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+            s = S.Similarity(c, flag=0.3)
+            found[name] = ({(c.key[r['a']], c.key[r['b']]) for r in s.pairs()}, s.report()['reasons'], s.between(c.tabs['x'], c.tabs['y']))
+        self.assertTrue(0.3 <= found['shares'][2] < S.MERGE <= found['again'][2], found)
+        self.assertEqual(found['shares'][:2], (set(), 1), 'a reason that shares its claim\'s subject is not a repeat of it, and the report says one was held back')
+        self.assertEqual(found['again'][:2], ({('x', 'y')}, 0), 'a reason that says its claim again is')
+        self.assertEqual(found['beside'][:2], ({('x', 'y')}, 0), 'two reasons weighed side by side are flagged as before')
 
 
 if __name__ == '__main__':

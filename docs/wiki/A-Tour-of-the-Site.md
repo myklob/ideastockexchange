@@ -18,6 +18,7 @@ The cards, in the order `render_index()` adds them:
 | Topics | The shelf: every category with its topics and belief counts, and a "Most argued" line; inserted fourth once more than one topic has beliefs | [topics.html](https://myklob.github.io/ideastockexchange/beliefs/topics.html) |
 | Lists of every belief | Links to the five views, each with the question it answers | see "The five views" |
 | Highest scoring beliefs | Score, everything filed for a belief less everything filed against it, complete beliefs first | [best.html](https://myklob.github.io/ideastockexchange/beliefs/best.html) |
+| Scores that moved most | How far each belief's Score rose or fell over the 30 days to the last day recorded | [moved.html](https://myklob.github.io/ideastockexchange/beliefs/moved.html) |
 | Most argued over | Reasons counted at every level beneath a belief; the blurb adds where the most-argued belief sits on the best list (today: number 229 of 245) | [contested.html](https://myklob.github.io/ideastockexchange/beliefs/contested.html) |
 | Hardest to resolve | Kind of dispute, values conflicts first | [hardest.html](https://myklob.github.io/ideastockexchange/beliefs/hardest.html) |
 | Votes vs the analysis | Only once some page has three or more votes (`MIN_VOTERS = 3` in `render_site.py`); absent today | none; the card is the list |

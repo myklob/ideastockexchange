@@ -426,6 +426,17 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    (December 2026): its Score is the bare signed sum, everything for less everything against,
    free to range like a price and not a percentage, so that one argument can score 17 and
    another 5 and each one's linkage decides what it adds to a given belief.
+   Under a reason that needs them, a line reads `Necessary helping arguments:` with each one
+   linked to its own page: the claims that have to be true before the reason, if true, bears on
+   this belief (the owner, December 2026: "Arguments with lower linkage scores that need
+   connecting arguments should list necessary assumptions"). "Die Hard is an R-rated film built
+   around killing" counts against its being a Christmas movie only if a Christmas movie has to
+   share the values Christmas celebrates. They are filed on the reason's linkage page, because
+   they belong to that one step; the linkage reads no higher than the weakest holds up; and a
+   claim that only adds support, without which the reason would still bear on the belief, is a
+   reason to agree and not a helping argument. Whether the step needs one at all is argued from the
+   Respond link beside it on the linkage page, and showing that it does not loosens its hold. A reason
+   that needs none shows no line.
 1b. **Contrast Class** *(only when the topic has a rival option set)*: the *external*
    denominator made visible: the mutually exclusive rivals this belief is priced against,
    each with its own argument-tree score `S` and an **opportunity-cost value**
@@ -520,7 +531,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    Would Weaken / Score`, each row a realistic, bet-specific score-mover) +
    **Testable Predictions**, two tables, Follows If the Belief Is True and Follows If the
    Belief Is False, each `Prediction / Result So Far / Confidence / Linkage / Importance /
-   Contribution / At Stake`, with the timeframe and how it is checked under the prediction.
+   Contribution / At Stake`, with the timeframe and how it is checked under the prediction and,
+   where its importance page lists any, the interests at stake with the side that holds each.
    At Stake = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|), what a
    pending prediction would add once settled; the footnote says so, and says the share of
    predictions that are dated with a linkage reading of 0.50 or more.
@@ -681,7 +693,11 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     (`When / Score / Change / What moved it`), latest first, written exclusively
     by score propagation. The visible answer to the clean-slate problem; nothing
     here is hand-entered, so history rows are never authored (Rule 6 by
-    construction). Also served by `GET /api/beliefs/[id]/history`.
+    construction). Also served by `GET /api/beliefs/[id]/history`. The published
+    static site (`tools/static-site/history.py`) has one line for each day the Score
+    changed, the Score when that day ended, under a drawing of the whole record. Every
+    day there is counted by the rule in force now, so a line is always something filed.
+    It renders on belief and claim pages whose Score has changed at least once.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
     you measure it?), not philosophically), last analysis section (Rule 1). The published
     static site heads the last column Truth, the definition page's truth score, for the same reason
@@ -728,7 +744,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     prediction's own, as text to copy, with Kalshi's instructions, a post that tags Polymarket
     and a form that links a market already listed. A linked market is shown among the page's
     numbers under the exchange's name, **On Kalshi** or **On Polymarket**, and under the
-    prediction wherever it is listed. Neither exchange lets a site open a market, no price is
+    prediction wherever it is listed. Beside a single market on Polymarket, **Show its price**
+    opens Polymarket's own card for it. Neither exchange lets a site open a market, no price is
     copied onto a page, and no score reads an exchange (`tools/static-site/exchanges.py`).
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a

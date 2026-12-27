@@ -1,6 +1,6 @@
 """The owner's starting rule (tally.py): count every reason until it is argued down, weigh pro against con, and let
 evidence outweigh any argument with no ceiling. Shown beside the truth score; nothing else reads it."""
-import os, shutil, sys, tempfile, unittest
+import re, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -349,6 +349,115 @@ class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
         c = self.build(against=2)
         self.assertEqual(RS.rule_of(c, c.tabs['l'])['id'], 'linkage')
 
+
+class TestAnArgumentListsTheHelpingArgumentsItNeeds(unittest.TestCase):
+    """The owner, December 2026: "Arguments with lower linkage scores that need connecting arguments should list
+    necessary assumptions", of a reason that "needs helper arguments to have a strong linkage score"."""
+
+    HELPERS = ('Sidewalk repair is part of what planting a tree costs a city.',
+               'A cost to the city counts in deciding whether the city should do something.')
+
+    def build(self, helpers=1, against=0, linkage_against=0, deep=False, unneeded=False, second=False):
+        """A belief whose reason to disagree has a linkage page with this many helping arguments, the first of them with
+        `against` objections on its own page. With `deep`, the objection is itself linked by a page that needs one."""
+        pages, edges = belief(('argument', 'disagree'), ('argument', 'agree'))
+        pages.append(dict(key='l', kind='linkage', text='', parent='b', x='r0', y='b', type='Argument', direction='Weakens'))
+        edges[0]['link'] = 'l'
+        for i in range(helpers):
+            pages.append(dict(key=f'h{i}', kind='claim', text=self.HELPERS[i], parent='l'))
+            edges.append(dict(page='l', section='assumption', side='agree', claim=f'h{i}'))
+        for i, text in enumerate(('Insurers pay for sidewalk damage in most cities.', 'Property owners pay for repairs in several states.')[:against]):
+            pages.append(dict(key=f'o{i}', kind='claim', text=text, parent='h0'))
+            edges.append(dict(page='h0', section='argument', side='disagree', claim=f'o{i}'))
+        for i in range(linkage_against):
+            pages.append(dict(key='q', kind='claim', text='Repair bills are a different subject from planting.', parent='l'))
+            edges.append(dict(page='l', section='argument', side='disagree', claim='q'))
+        if unneeded:
+            pages += [dict(key='n', kind='linkage', text='', parent='b', x='h0', y='l', type='Argument', direction='Supports'),
+                      dict(key='nn', kind='claim', text='Cracked sidewalks count against planting whoever pays to mend them.', parent='n')]
+            next(e for e in edges if e['page'] == 'l' and e['claim'] == 'h0')['link'] = 'n'
+            edges.append(dict(page='n', section='argument', side='disagree', claim='nn'))
+        if second:
+            pages.append(dict(key='s', kind='claim', text='A city should weigh only health in deciding what to plant.', parent='h1'))
+            edges.append(dict(page='h1', section='argument', side='disagree', claim='s'))
+        if deep:
+            pages += [dict(key='l2', kind='linkage', text='', parent='h0', x='o0', y='h0', type='Argument', direction='Weakens'),
+                      dict(key='d', kind='claim', text='A bill an insurer pays is no cost to the city.', parent='l2'),
+                      dict(key='dd', kind='claim', text='Premiums rise after every claim a city files.', parent='d')]
+            next(e for e in edges if e['page'] == 'h0' and e['claim'] == 'o0')['link'] = 'l2'
+            edges += [dict(page='l2', section='assumption', side='agree', claim='d'), dict(page='d', section='argument', side='disagree', claim='dd')]
+        return corpus(pages, edges)
+
+    def link(self, c): return c.stats(c.tabs['b'])['rows']['disagree'][0]['link']
+
+    def test_listing_one_moves_no_number(self):
+        none, some = self.build(helpers=0), self.build(helpers=2)
+        self.assertAlmostEqual(self.link(some), 1.0)
+        for key in ('b', 'l', 'r0'):
+            self.assertAlmostEqual(none.score(none.tabs[key]), some.score(some.tabs[key]), msg=key)
+            self.assertAlmostEqual(none.truth(none.tabs[key]), some.truth(some.tabs[key]), msg=key)
+
+    def test_one_unanswered_objection_to_it_halves_the_linkage(self):
+        for n, want in ((1, 1 / 2), (2, 1 / 3)):
+            c = self.build(helpers=2, against=n)
+            self.assertAlmostEqual(self.link(c), want)
+            self.assertAlmostEqual(c.score(c.tabs['b']), 0.25 - 0.25 * want)
+
+    def test_the_linkage_is_the_lower_of_its_own_count_and_the_weakest_and_never_their_product(self):
+        self.assertAlmostEqual(self.link(self.build(against=1, linkage_against=1)), 1 / 2)
+        self.assertAlmostEqual(self.link(self.build(against=2, linkage_against=1)), 1 / 3)
+        self.assertAlmostEqual(self.link(self.build(against=0, linkage_against=1)), 1 / 2)
+
+    def test_showing_that_the_step_does_not_need_it_loosens_the_hold(self):
+        """Without this anyone could sink an argument by naming a false claim it never needed."""
+        c = self.build(against=1, unneeded=True)
+        self.assertAlmostEqual(self.link(c), 1 - 0.5 * 0.5)
+        page = RS.render_special(c, c.tabs['l'])
+        self.assertIn('as=helping" rel="nofollow">Respond to this helping argument</a>', page)
+        self.assertRegex(page, r'Linkage <a[^>]*href="n\.html"[^>]*>0\.50</a>')
+
+    def test_every_one_that_ties_for_weakest_says_it_holds_the_linkage(self):
+        c = self.build(helpers=2, against=1, second=True)
+        self.assertEqual(RS.render_belief(c, c.tabs['b']).count('(holds Linkage to 0.50)'), 2)
+
+    def test_its_own_page_does_not_say_nothing_depends_on_it(self):
+        c = self.build(against=1)
+        for key, words in (('h0', '· a necessary helping argument, which a Score reads'), ('o0', '· beneath a necessary helping argument, which a Score reads')):
+            self.assertIn(words, RS.rank_note(c, c.tabs[key]))
+        self.assertNotIn('helping argument', RS.rank_note(c, c.tabs['r0']))
+
+    def test_a_helping_argument_can_need_one_further_down(self):
+        shallow, deep = self.build(against=1), self.build(against=1, deep=True)
+        self.assertAlmostEqual(self.link(shallow), 1 / 2)
+        self.assertAlmostEqual(self.link(deep), 0.25 / (0.25 + 0.25 / 2), msg='the objection counts half once what it needs is questioned')
+
+    def test_no_truth_score_reads_one(self):
+        plain, argued = self.build(helpers=0), self.build(helpers=2, against=2)
+        for key in ('b', 'l', 'r0'):
+            self.assertAlmostEqual(plain.truth(plain.tabs[key]), argued.truth(argued.tabs[key]), places=12, msg=key)
+
+    def test_the_line_stands_between_the_thumbs_and_the_respond_link(self):
+        c = self.build(helpers=2, against=1)
+        page = RS.render_belief(c, c.tabs['b'])
+        cell = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r0.html"' in x)
+        at = [cell.index(x) for x in ('Linkage:', 'Necessary helping arguments:', self.HELPERS[0], self.HELPERS[1], 'Respond to this argument')]
+        self.assertEqual(at, sorted(at), 'the weakest first, after the thumbs and before the link')
+        self.assertRegex(cell, r'href="\.\./p/h0\.html">[^<]*</a> \(holds Linkage to 0\.50\)')
+        self.assertEqual(cell.count('holds Linkage to'), 1)
+        other = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r1.html"' in x)
+        self.assertNotIn('Necessary helping', other, 'a reason that lists none shows no line')
+
+    def test_the_linkage_page_lists_them_and_shows_the_same_number(self):
+        c = self.build(helpers=2, against=1)
+        self.assertEqual(RS.score_text(c, c.tabs['l']), '50%')
+        page = RS.render_special(c, c.tabs['l'])
+        self.assertIn('id="helping"', page)
+        self.assertIn('Linkage from the arguments above 1.00 · held to 0.50 by the weakest helping argument.', page)
+        self.assertRegex(RS.engine_table(RS.Html(c), c, c.tabs['l']), r'<td\b[^>]*>Linkage score</td><td\b[^>]*>0\.50</td>')
+        empty = self.build(helpers=0)
+        page = RS.render_special(empty, empty.tabs['l'])
+        self.assertNotIn('id="helping"', page, 'an empty part is not shown')
+        self.assertIn('Add a necessary helping argument', page)
 
 if __name__ == '__main__':
     unittest.main()

@@ -139,16 +139,41 @@ def linkage(rows, specs, ids, start=1.0, listing=0.25, fw=None):
 
     So a linkage nobody has questioned reads where it starts, one unargued objection halves it, and a reason filed
     for the link raises it again. A reason argued below 0 counts for the other side, as it does in a Score. The truth
-    score does not read this: it keeps the linkage page's own truth."""
+    score does not read this: it keeps the linkage page's own truth.
+
+    The same count, over a claim page's reasons, findings and predictions with a start of 1, is how far a necessary
+    helping argument has held up (Corpus.stats, 'standing'): 1 until somebody questions it, halved by one unanswered
+    objection. The linkage that needs it can read no higher (held)."""
     rw = row_weights(rows, specs, ids, fw)
     w_for = w_against = 0.0
-    for key, filed_for in (('agree', True), ('disagree', False)):
-        for wt, counted in rw.get(key, []):
-            if not counted: continue
-            if (wt >= 0) == filed_for: w_for += abs(wt)
-            else: w_against += abs(wt)
+    for (reason_keys, finding_key), filed_for in zip(SIDES, (True, False)):
+        for key in reason_keys + (finding_key,):
+            for wt, counted in rw.get(key, []):
+                if not counted: continue
+                if (wt >= 0) == filed_for: w_for += abs(wt)
+                else: w_against += abs(wt)
     return dict(weight_for=w_for, weight_against=w_against, start=start, listing=listing,
                 value=(w_for + listing * start) / (w_for + w_against + listing))
+
+
+def limit(standing, needed=1.0):
+    """The highest a linkage can read because of one helping argument: how far the helping argument has held up, loosened
+    by how far people have shown the step does not need it. `needed` is the linkage of the helping argument to the step
+    (its listing's own linkage page), 1 until somebody files a reason there that it is not necessary."""
+    return 1.0 - needed * (1.0 - standing)
+
+
+def held(counted, helping):
+    """A linkage held to the weakest of its necessary helping arguments. `helping` is (row, limit) pairs, the claims
+    the step from the reason to its conclusion cannot do without (the owner, December 2026, of "Die Hard is an R-rated
+    film built around killing" filed against its being a Christmas movie: it "needs helper arguments to have a strong
+    linkage score"). A step is no sounder than a premise it needs, so the linkage is the lower of what its own reasons
+    come to and what the weakest of those claims does. One nobody has questioned stands at 1 and holds nothing down,
+    so listing it moves no number; arguing it down does."""
+    weakest = min(helping, key=lambda h: h[1], default=None)
+    holds = weakest is not None and weakest[1] < counted['value']
+    return dict(counted, unheld=counted['value'], helping=helping, held_by=weakest if holds else None,
+                value=weakest[1] if holds else counted['value'])
 
 
 def tally(rows, specs, ids, basis=None, fw=None):

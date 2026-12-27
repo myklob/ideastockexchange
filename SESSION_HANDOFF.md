@@ -3,6 +3,36 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-27: a linked Polymarket market can show its price (branch `claude/cool-curie-ia75ub`)
+
+The daily job took the task on showing what a linked market is trading at. Neither way it named was open: Kalshi's developer
+agreement keeps its data for a member's own trading, and its API refuses a request from another site's page. Polymarket makes a card
+for other websites, so a link to a single market there now has a button that opens it (three pages: the ceasefire belief, its prediction, and
+Nvidia as the most valuable company). The rest of the task is a question for the owner. The reading of Kalshi's whole list on December
+23 went through that API, so the task to search again now says to use a web search. The task on what each contributor wants to work on
+waits for a second contributor. The tasks before this one change what other beliefs hold and wait for the owner to read the stock-ban page.
+
+## 2026-12-26: a topic comes back from Ameliorate, Debate Map compared, what is at stake in a prediction (branch `claude/cool-curie-ia75ub`)
+
+The owner asked whether there was anything else to do for the request to work with other projects. This closes three lines of
+`tasks.csv`.
+
+- **Ameliorate.** `outline.html#ameliorate` reads a topic file downloaded there, in the reader's browser, and writes it as a
+  Reason Outline to word and post (`bring.js`). Every belief sent out and brought back adds nothing.
+- Four readers and four refuters were set on the first version and proved about 30 faults in it, two of which filed a
+  person's words on the wrong side or replaced them with another claim. A fifth reader proved eight more in the rewrite, most
+  of them from judging a box by its type or by where its words stood, so each box sent out now carries a mark of its sentence.
+  All are fixed, each with a test. The last 3,800 random made-up topics all filed with no line refused, no typed word missing
+  and nothing on the wrong side: do that again after any change. A made-up topic opened in its playground
+  and downloaded again kept every word, type and note and gave every box a new id. The menu there is More, Topic, Download.
+- **Debate Map.** All 431 public maps were asked for and 429 answered. They hold 745,000 claims, of which about 23,500 look
+  typed by a person; most of the rest start with a phrase in brackets that a program wrote. Two similarity models cut the
+  pairs, and three readers, one of whom never saw the models' list, found the same single match
+  (`earth-flat-but-spherical`), which is linked. An address there needs the claim's own part or it opens a map and no claim,
+  and `elsewhere.fault` now refuses one without it. No words were copied.
+- **Predictions.** The line under a prediction names the interests its importance page lists, with the side that holds each
+  (`at_stake`, `stake_line`). File an interest on a prediction's importance page and the line appears. Six show one today.
+
 ## 2026-12-26: the stock-ban page read through before the owner reads it (branch `claude/upbeat-knuth-4wifzo`)
 
 Read as a visitor would, top to bottom, the page `CLAUDE.md` puts first had five faults. All are fixed.
@@ -647,13 +677,9 @@ Written 2026-12-14 at the end of the "do everything you can to improve the site"
 
 A usage limit stopped every background run twice. What survived is in the repository, so none of it has to be redone.
 
-- **Splitting compound reasons (Rule 3).** `atomic/batches.py` finds 1,650 reasons on 345 pages not yet judged, 46
-  batches. Eleven batches had their first reading (387 reasons: 313 rewrites, 74 kept) and **none had a second
-  reader**, so nothing was filed. The batches and the first reader's decisions are in
-  `tools/static-site/atomic/first_pass/` (`decisions.json` is `{batch: [decisions]}`). To finish them, run a second
-  reader over each batch against its decisions (the Verify stage of `atomic/atomic.js`), then
-  `python3 atomic/apply.py atomic/first_pass --decisions <the second reader's file>`. A reason whose words changed
-  since the batch was cut is held by `apply.py`, so stale batches are safe to file. Delete the folder once filed.
+- **Splitting compound reasons (Rule 3) is finished** (December 26, 2026). Every listed reason has been read, all but 292 by
+  two readers (`second_reader` in `atomic/judged.json`); `atomic/batches.py` hands out only what is added from now on. The section on `atomic/` in
+  `CLAUDE.md` says what was learned.
 - **Finishing drafts.** The method that worked: one writer per belief produces a Reason Outline of only the missing
   parts; a second reader opens every address and confirms each figure; the outline is filed the way intake files one
   (`outline_file.file`), then Hook, Question and Ask are stored where the page had none. An outline must put its

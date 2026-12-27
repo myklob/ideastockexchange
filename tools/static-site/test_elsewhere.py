@@ -14,6 +14,7 @@ from test_intake import Runner, event, small_corpus
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLAIM, THESIS = 'https://www.kialo.com/trees-cool-the-streets-15551.2', 'https://www.kialo.com/cities-should-plant-more-trees-15551'
+MAPPED = 'https://debatemap.app/debates/what-shape-is-the-earth-demo.1xSIqiEQR7u4Xn88Q9_t_g?s=0v-/iEX/57w/RQre92wNQ3mDdq3E7hUD7Q'
 SCORERS = ('score_reference', 'evidence', 'confidence', 'tally', 'sensitivity', 'reasonrank', 'similarity', 'integrity', 'conformance',
            'views', 'predictions', 'ise_tables', 'outcome', 'score_rules', 'engagement', 'market', 'marks', 'wars', 'exchanges', 'aif')
 
@@ -31,7 +32,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
 
     def test_a_claim_on_the_sites_own_hosts_is_taken(self):
         for site, address in (('kialo', CLAIM), ('kialo', 'https://kialo.com/a-debate-1234'), ('howdju', 'https://www.howdju.com/p/1234'),
-                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', 'https://debatemap.app/debates/a-map.abc'),
+                              ('wikidata', 'https://www.wikidata.org/wiki/Q42'), ('debatemap', MAPPED),
                               ('lokitalk', 'https://lokitalk.com/p/123')):
             self.assertIsNone(EL.fault(site, address), address)
 
@@ -40,12 +41,21 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
                               ('kialo', 'https://evil.example/www.kialo.com/a-1'), ('kialo', 'https://user:pw@www.kialo.com/a-debate-1234'),
                               ('kialo', 'https://www.kialo.com:8443/a-debate-1234'), ('kialo', 'https://www.kialo.com/'), ('kialo', ''),
                               ('kialo', 'https://www.kialo.com/a"onmouseover="x'), ('kialo', 'javascript:alert(1)'),
-                              ('kialo', 'https://www.kialo.com/a debate'), ('wikidata', 'https://www.wikidata.org/w/index.php'), ('howdju', CLAIM), ('nowhere', CLAIM)):
+                              ('kialo', 'https://www.kialo.com/a debate'), ('wikidata', 'https://www.wikidata.org/w/index.php'), ('howdju', CLAIM), ('nowhere', CLAIM),
+                              ('debatemap', 'https://debatemap.app/debates/a-map.abc'), ('debatemap', 'https://debatemap.app/debates/a-map.abc?s=abc'),
+                              ('debatemap', MAPPED + '&extra=x')):
             self.assertIsNotNone(EL.fault(site, address), f'{site}: {address}')
 
     def test_what_follows_the_path_is_dropped(self):
         self.assertEqual(EL.clean(CLAIM + '?path=15551.0~15551.2&active=x#frag'), CLAIM)
         self.assertEqual(EL.clean('HTTPS://WWW.Kialo.com/a-debate-1234/'), 'https://www.kialo.com/a-debate-1234')
+
+    def test_the_part_that_names_the_claim_on_debate_map_is_kept_and_nothing_else_is(self):
+        self.assertEqual(EL.clean(MAPPED + '&timeline=x#frag'), MAPPED)
+        self.assertEqual(EL.clean(MAPPED.replace('?', '?analytics=1&')), MAPPED)
+        both = MAPPED.split('?')[0] + '?s=7O-/_EX/abcdefghij-klmnop_qrst'      # a claim's number there holds dashes and underscores
+        self.assertEqual((EL.clean(both), EL.fault('debatemap', both)), (both, None))
+        self.assertEqual(EL.clean(CLAIM + '?' + MAPPED.split('?')[1]), CLAIM, 'no other site names a claim that way')
 
     def test_every_site_listed_is_https_on_its_own_host(self):
         self.assertGreater(len(EL.SITES), 1)
@@ -58,6 +68,7 @@ class AnAddressIsOnTheOtherSiteOrIsRefused(unittest.TestCase):
         row = lambda site, address: {'site': site, 'address': address}
         self.assertEqual(EL.words(row('kialo', CLAIM)), 'claim 15551.2')
         self.assertEqual(EL.words(row('kialo', THESIS)), 'debate 15551')
+        self.assertEqual(EL.words(row('debatemap', MAPPED)), 'a claim in the map \u201cwhat shape is the earth demo\u201d')
         self.assertEqual(EL.words(row('wikidata', 'https://www.wikidata.org/wiki/Q42')), 'Q42')
         self.assertLessEqual(len(EL.words(row('howdju', 'https://www.howdju.com/p/' + 'x' * 90))), 40)
 
@@ -116,7 +127,7 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
     """The builder of another tool says that a page of theirs makes the claim a page here makes. It goes through a pull
     request, so somebody reads the claim there first, and what cannot be linked is answered and nothing is written."""
 
-    MAP = 'https://debatemap.app/debates/street-trees.abc123'
+    MAP = 'https://debatemap.app/debates/street-trees.abc123?s=ab1/cd2EfGh3iJkL4mNoP5qRsT'
 
     def setUp(self):
         self.content = small_corpus()
@@ -157,7 +168,7 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
         for want in ("'elsewhere'", '### Claim address', 'gh label create elsewhere'): self.assertIn(want, wf)
 
     def test_a_link_goes_through_a_pull_request_with_one_row_and_nothing_else(self):
-        done, r = self.run_(self.sent(address=self.MAP + '/?s=1#x', number=31, login='ann'))
+        done, r = self.run_(self.sent(address=self.MAP + '&view=2#x', number=31, login='ann'))
         self.assertEqual((done['did'], done['kind'], done['key'], done['site'], done['address']), ('pr', 'elsewhere', 'p1', 'debatemap', self.MAP))
         self.assertEqual(EL.read(self.content), [{'page': 'p1', 'site': 'debatemap', 'address': self.MAP, 'how': 'same', 'date': '2026-09-29', 'added_by': 'ann'}])
         self.assertEqual([a for add in r.ran('git', 'add') for a in add[3:]], [EL.path(self.content)], 'the commit holds the table of links and nothing a score reads')
@@ -175,7 +186,8 @@ class TestTheFormThatLinksAClaim(unittest.TestCase):
                                (self.sent(address='https://example.org/debates/x.y'), 'bad address', 'not on debatemap.app'),
                                (self.sent(address=CLAIM), 'bad address', 'not on debatemap.app'),
                                (self.sent(address='http://debatemap.app/debates/x.y'), 'bad address', 'https://'),
-                               (self.sent(address='https://debatemap.app/'), 'bad address', 'the front of debatemap.app')):
+                               (self.sent(address='https://debatemap.app/'), 'bad address', 'the front of debatemap.app'),
+                               (self.sent(address=self.MAP.split('?')[0]), 'bad address', 'click the claim there')):
             done, r = self.run_(ev)
             self.assertEqual((done['did'], done['why']), ('nothing', code))
             self.assertIn(says, self.comment(r)); self.assertIn('Nothing was linked', self.comment(r))
