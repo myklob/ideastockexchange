@@ -482,12 +482,13 @@ a page's question is one row of `content/markets.csv` (page, exchange, address, 
 `.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
 its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
 the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
-only: the site fetches and keeps no price or outcome from an exchange, and no score reads one. Beside a link to a
-single market on Polymarket a button, Show its price, opens the card Polymarket makes for other websites
-(`exchanges.card`, `price()` in `page.js`); a Kalshi link has none, because Kalshi's developer agreement
-(`exchanges.TERMS`) keeps its prices for a member's own trading. A Score is not offered as a market question, because
-anyone can move a Score by posting and an outside exchange could not bar a poster from winning as the site's own
-pools do (a judgment, recorded on the method page as one).
+only: the site fetches and keeps no price or outcome from an exchange, and no score reads one. Beside a link to a single
+market on Polymarket a button, Show its price, opens the card Polymarket makes for other websites (`exchanges.card`,
+`price()` in `page.js`); a Kalshi link has none, because Kalshi's developer agreement (`exchanges.TERMS`) keeps its
+prices for a member's own trading. `content/issues.csv` groups the markets with the most money bet on them into issues
+and names, for each issue, the page that argues what should happen (`issues.py`, `should.html`). That page's Market
+Question asks whether its Score will be above zero on the last day of a half year, which `marks.py` writes down; the
+question says that anyone can move a Score by posting.
 
 **A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
 he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
@@ -552,7 +553,8 @@ and `marks.py` holds back any war or pool that has met a change the table does n
 `wars.csv`, `stakes.csv`, `marks.csv` or `recounts.csv` that the site could not have written is named by `python3 history.py --lines`: a pull
 request with one is refused, and the job writes nothing while one of the two it keeps itself has one. Not covered: a share, priced at the truth score,
 and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`). A change in how truth scores
-are counted can move either.
+are counted can move either. Nor is anything left out of a question about a Score worded for an outside exchange, which settles on the Score as it was
+counted on its day and says so (`issues.as_text`).
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever

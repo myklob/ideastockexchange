@@ -266,7 +266,12 @@ page, it is a reason to agree and not a helping argument. Write it as weak as th
 argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
 its own linkage page. `integrity.cycles_in_tables` follows a row to its linkage page and on to its helping arguments, because
 a Score does. The first two pages, `die-hard-christmas-movie` and `barring-members-congress-president`, were written by one
-reader and checked by a second told to break each (22 arguments, of which one needed none); the rest is on the task list.
+reader and checked by a second told to break each, with reasons filed both ways on each helping argument. The owner then said
+"Add to other beliefs" (December 2026), and every argument on every belief was judged by the same two readers and a third who was
+not told who wrote them (`helping/`: `batches.py` hands out what is not judged, `helping.js` is the Workflow script, `apply.py` files,
+`judged.json` records each with its words). Those are filed with **no reasons for or against them**, on purpose: one unanswered objection
+halves a linkage, so a stock objection written under each would have halved nearly every argument on the site at once. Listing them moved
+no truth score, and one Score by a tenth, where an argument needs a claim that already had objections. A new belief's arguments are handed out by the next run; the reasons beneath reasons are on the task list.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
@@ -982,10 +987,21 @@ the card would show the first of them. **Never read Kalshi's data through its AP
 others without written authorization, so a Kalshi link is a link and its markets are looked for with a web search. (Three
 findings filed before this was read quote a price from it; the unpublished app's `scripts/sync-external-markets.ts` would
 read it, so do not run that.) No price, volume or outcome on an exchange is read by any score, and no scorer imports the
-module (`test_exchanges.py`). **A Score is not offered as an exchange question**, which is this site's judgment and is said
-so on the method page: anyone can move a Score by posting, the site's own pools can bar a poster from winning and an outside
-exchange could not, so real money on the number would pay people to post junk. If the owner wants it anyway, the question to
-offer is a pool's own: higher or lower on its day than the Score it opened at.
+module (`test_exchanges.py`). **A Score is offered as an exchange question only for the issues of `content/issues.csv`**
+(see below); the question says that anyone can move a Score by posting. Whether an exchange should list one is argued at
+`prediction-markets-let-people-bet`.
+
+**What should happen** (`issues.py`, `should.html`; the owner, December 2026: Kalshi and Polymarket "just bet on what will
+happen. I want to have our site argue about what SHOULD happen", on "the 5 main issues on these sites", and then they "could
+even bet on the score of what side will have the best score"). `content/issues.csv` has one line a market: the issue, the page
+that argues what should happen, the exchange, the market's address and title, its closing day, and the dollars bet on it on the
+day somebody read it. Issues are ranked by those dollars added up and never chosen by taste. The page lists each issue with its
+Score, the strongest argument each way, its markets (Show its price for a single market) and the two play-money bets; then
+every page a market asks the question of beside its Truth; then predictions that missed. Read dollars from Polymarket by
+hand or its public event list, never from Kalshi's API. **Never take an issue off the list**: its page offers a question that
+settles on a June 30 or December 31 (`issues.day_for`), and `marks.py` writes that day's Score down only for a listed issue.
+Truth is not a probability and a gap from a price is not investment advice; the page says both. What "should" means for a party
+is argued at `what-political-party-do-means`. No scorer reads any of it (`test_issues.py`).
 
 **A war of ideas ties a game to a Score, and nothing comes back** (`wars.py`, `site_api.py`; the owner, December 2026: "an
 API that would let people have a 'war of ideas' that allows them to start from scratch with today's belief score (about god
@@ -1044,6 +1060,7 @@ published, some 15 to 20 minutes, a running war shows the jump. The job alone wr
 (`test_recount.py`). A line of the four tables of wars and bets that the site could not have written counts for nothing and is kept as it stands (`ledger.py`),
 and `check.yml` refuses a pull request that has one (`history.py --lines`). Not covered: a share, priced at the
 truth score, and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`); the task list has what to build.
+Nor a question about a Score worded for an exchange (`issues.as_text`), which settles on the Score as it was counted that day and says so.
 
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
 every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
@@ -1446,12 +1463,21 @@ more"), and the page says so. Add each one he sends to `goals.GOALS` in his word
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
 years (laws that agree, books, movies, songs, poems, shortest way of saying the same thing, oldest recorded person who said
 something...". The one is `barring-members-congress-president`. No other belief gets new content until the owner has read
-that page; every other page stays published. What was asked for in the owner's old pages and has no place yet is on the
+that page and said so; every other page stays published. Asked on 2026-12-27 "Have you read the stock-ban page, so I can start
+fixing the other belief pages?", the owner answered "Fix the other pages": so a fault on any page is fixed, with whatever
+sourced entry the fix takes, and entries that are not a fix still wait for a yes to that question. What was asked for in the owner's old pages and has no place yet is on the
 task list. A person row with `earliest: <date>` in its `extra` is shown under **Earliest Found**, oldest first. It says
 "found" and never "first": give the oldest record of the idea and the oldest that is about the same people and the same thing,
 each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
+
+**A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
+the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on
+the linkage page it now bears on); a finding about something else gets a linkage page with the reason on it; a finding that
+repeats a fuller one is folded into it (`content/moved.csv`, the fuller page's source on the row). Count one study once: a
+finding filed on a belief is not filed again under a reason to give the reason a source. The Evidence Ledger shows a finding
+filed in two places as one row that names both (`ledger_with_reasons`).
 
 **Read the finished page the way a visitor does before calling it done** (December 2026): every entry had passed a second
 reader, and three fresh readers given the page's text and pictures still found an entry on the wrong side (Kennedy asking

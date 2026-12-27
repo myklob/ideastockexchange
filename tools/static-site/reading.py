@@ -304,7 +304,8 @@ def sections(min_voters=3):
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, shown '
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. A finding filed in '
+            'more than one of these places is shown once and names each of them. Rests on, shown '
             'where the kind of source or more than one replication is recorded, names them; both are typed by the '
             'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
@@ -576,7 +577,9 @@ def sections(min_voters=3):
             'and decide for themselves what to list; neither lets a site open one. Kalshi asks for a title, the case for it, a '
             'settlement source and a close date, and Polymarket for a title, a resolution source and evidence of demand. The box '
             'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
-            'row says it is checked, and the day it falls due. Nothing in the box is written for the page.',
+            'row says it is checked, and the day it falls due. Nothing in the box is written for the page. A belief that argues what '
+            'should happen on an issue those exchanges take many bets on has the same part, asking whether its Score will be above zero '
+            'on the last day of the half year.',
             '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
             '<strong>Post it to @Polymarket on X</strong> opens a post that tags Polymarket with the title, the close date and the '
             'page&rsquo;s address. <strong>Link a market that asks this</strong> is for a market already listed on either exchange: '

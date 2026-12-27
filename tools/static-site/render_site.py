@@ -35,6 +35,7 @@ import publish as PUBLISH
 import views as VW
 import market as MARKET
 import exchanges as EXCH
+import issues as ISSUES
 import wars as WARS, site_api as API
 import history as HISTORY
 import recount as RECOUNT
@@ -998,20 +999,32 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, countin
 def ledger_with_reasons(H, c, pid, s):
     """The findings filed on this page, plus those filed under its reasons, each saying which it bears on. A
     finding under a reason reaches this page through that reason's truth score, so its row here shows the
-    score it earns on the reason's own page and is marked as counted there."""
+    score it earns on the reason's own page and is marked as counted there. A finding filed in more than one of
+    these places is one row that names each of them: a poll listed twice reads as two polls. The row keeps the
+    figures of the first place, which is this page wherever the finding is filed here."""
     sp = c.specs[pid]
-    F, A = list(sp['evid']['for']), list(sp['evid']['against'])
-    RF, RA = list(s['rows']['for']), list(s['rows']['against'])
-    BF, BA = [None] * len(F), [None] * len(A)
+    here = 'this belief' if c.kind(pid) == 'belief' else 'this claim'
+    out = {}
+    for side in ('for', 'against'):
+        specs, rows = list(sp['evid'][side]), list(s['rows'][side])
+        out[side] = (specs, rows, [None] * len(specs), {d['id']: n for n, d in enumerate(specs) if is_page(d.get('id'))})
     for side, lst in (('agree', sp['args']['agree']), ('disagree', sp['args']['disagree'])):
         for d in lst:
             if not is_page(d.get('id')): continue
             rs, rst = c.specs[d['id']], c.stats(d['id'])
-            tag = H.a(d['id'], c.short(d['id'], 60)) + ' <span class="tk">counted on that page</span>'
-            for ev, rows, supports in ((rs['evid']['for'], rst['rows']['for'], True), (rs['evid']['against'], rst['rows']['against'], False)):
-                helps = supports if side == 'agree' else not supports
-                if helps: F += ev; RF += rows; BF += [(tag, d['id'])] * len(ev)
-                else: A += ev; RA += rows; BA += [(tag, d['id'])] * len(ev)
+            reason = H.a(d['id'], c.short(d['id'], 60))
+            tag = reason + ' <span class="tk">counted on that page</span>'
+            for sec in ('for', 'against'):
+                specs, rows, bears, at = out['for' if (sec == 'for') == (side == 'agree') else 'against']
+                for ev, r in zip(rs['evid'][sec], rst['rows'][sec]):
+                    n = at.get(ev['id']) if is_page(ev.get('id')) else None
+                    if n is None:
+                        if is_page(ev.get('id')): at[ev['id']] = len(specs)
+                        specs.append(ev); rows.append(r); bears.append((tag, d['id']))
+                    else:
+                        first, home = bears[n] or (here, pid)
+                        bears[n] = (f'{first}, and {reason if home == pid else tag}', home)
+    (F, RF, BF, _), (A, RA, BA, _) = out['for'], out['against']
     return F, A, RF, RA, BF, BA
 
 def sensitivity_section(H, c, pid):
@@ -1179,13 +1192,12 @@ def two_parts_line(c, pid, s):
             f'{f2(tp["verification"])} (weight {f2(tp["w_verification"])}) · truth {f2(s["truth"])}, their weighted average '
             '(<a href="../method.html#parts">how</a>)</p>')
 
-def evidence_totals(c, pid, s, counting, shown):
-    """The lines under a page's findings. `shown` counts those filed under its reasons too, which weigh on the reason's page."""
-    sp = c.specs[pid]; weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
+def evidence_totals(c, pid, s, counting, bears):
+    """The lines under a page's findings. `bears` says of each one shown whether it is filed under a reason too, where it weighs on the reason's page."""
+    weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
     if counting:
-        under = shown - len(sp['evid']['for']) - len(sp['evid']['against'])
         first = (f'<p class="tot">Findings filed on this {"belief" if c.kind(pid) == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
-                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
+                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if any(bears) else '') + '</p>')
     else:
         first = f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>'
     return first + (f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
@@ -1450,7 +1462,7 @@ def render_belief(c, pid):
         o.append(two_sided(H, c, 'Supporting', 'Weakening',
                            evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                            evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting), level=4))
-        if LF or LA: o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA)))
+        if LF or LA: o.append(evidence_totals(c, pid, s, counting, LBF + LBA))
         o.append(add_form(H.up, 'evidence', 'agree', key))
         if predicted:
             o.append(f'<h4 class="sub" id="predictions">{esc(PREDICTED_TITLE)}</h4>')
@@ -1483,7 +1495,7 @@ def render_belief(c, pid):
       o.append(two_sided(H, c, 'Supporting', 'Weakening',
                          evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
                          evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting)))
-      o.append(evidence_totals(c, pid, s, counting, len(LF) + len(LA))
+      o.append(evidence_totals(c, pid, s, counting, LBF + LBA)
                + add_form(H.up, 'evidence', 'agree', key) + '</section>')
     else: todo.append('Evidence Ledger')
     # ---- objective criteria: the yardstick named before the reading
@@ -1520,16 +1532,17 @@ def render_belief(c, pid):
       o.append(prediction_totals(s, counting) + add_form(H.up, 'prediction', 'agree', key) + '</section>')
     else: todo.append('Testable Predictions')
     # ---- anatomy
-    if [d for d in sp.get('components', []) if has(d)]:
+    parts = [d for d in sp.get('components', []) if has(d)]
+    if parts or sp.get('assume_accept') or sp.get('assume_reject'):
       o.append(H.section('Logical Anatomy', 'Logical validity cannot exceed the weakest load-bearing component that has its own page and has been argued or sourced.', GUIDE.link('anatomy')))
       if sp.get('form'): o.append(f'<p class="form"><span class="lab">Logical form</span> {esc(sp["form"])}</p>')
-      o.append('<table class="plain"><thead><tr><th>Component claim</th><th>Type</th><th>Stated?</th><th>Load bearing (typed)</th><th>Truth</th><th>What it silently assumes</th></tr></thead><tbody>')
-      for d in sp.get('components', []):
-        if not has(d): continue
-        lb = str(d.get('lb', '')).upper() == 'Y'
-        o.append(f'<tr{" class=lb" if lb else ""}><td class="t">{H.rowtext(d)}</td><td>{esc(d.get("type") or "")}</td><td>{esc(d.get("stated") or "")}</td><td>{"Yes" if lb else "No"}</td><td>{H.num(c.pg(d.get("id"), UNARG), d.get("id"))}</td><td class="u">{esc(d.get("assumes") or "")}</td></tr>')
-      o.append('</tbody></table>')
-      o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none argued or sourced yet)"} · logical validity as argued {f2(s["validity_argued"])}, as counted {f2(s["validity"])} · truth score {f2(s["truth"])}.</p>')
+      if parts:
+        o.append('<table class="plain"><thead><tr><th>Component claim</th><th>Type</th><th>Stated?</th><th>Load bearing (typed)</th><th>Truth</th><th>What it silently assumes</th></tr></thead><tbody>')
+        for d in parts:
+          lb = str(d.get('lb', '')).upper() == 'Y'
+          o.append(f'<tr{" class=lb" if lb else ""}><td class="t">{H.rowtext(d)}</td><td>{esc(d.get("type") or "")}</td><td>{esc(d.get("stated") or "")}</td><td>{"Yes" if lb else "No"}</td><td>{H.num(c.pg(d.get("id"), UNARG), d.get("id"))}</td><td class="u">{esc(d.get("assumes") or "")}</td></tr>')
+        o.append('</tbody></table>')
+        o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none argued or sourced yet)"} · logical validity as argued {f2(s["validity_argued"])}, as counted {f2(s["validity"])} · truth score {f2(s["truth"])}.</p>')
       if sp.get('assume_accept') or sp.get('assume_reject'):
         o.append('<h3 class="sub" id="assumptions">Foundational Assumptions</h3>' + two_sided(H, c, 'Required to Accept This Belief', 'Required to Reject This Belief', simple_rows(H, c, sp.get('assume_accept', []), votes=True), simple_rows(H, c, sp.get('assume_reject', []), votes=True)))
       o.append(forms_grid(H.up, key, ('component', 'assumption'), first=False) + '</section>')
@@ -4533,6 +4546,11 @@ EXPLAIN = [
      'Each interest on a group\'s page names the one conflict it is most at stake in. This list gathers them: conflicts with interests from the most groups come first, and within a conflict the interests are ranked by Interest score, Validity x Drives.',
      'Groups mostly share the same core interests. A conflict is where groups distrust or dislike each other enough that the question becomes whose interests get met at whose cost. A compromise is built out of interests, not positions, and seeing every group\'s interests in one conflict shows which are at odds and which two sides share.',
      None),
+    ('should', 'What should happen',
+     'The issues Kalshi and Polymarket take the most bets on, each with the belief here that argues what should happen, its Score, and the strongest argument on each side.',
+     'An issue is a group of markets on one subject. Its dollars are what had been bet on those markets on the day somebody read them, added up, and the issue with the most comes first. The market titles and dollars were typed in from the exchanges on that day; prices are shown by the exchange and never kept here. Under them, every page here whose question a market also asks is listed with its Truth, the furthest from 0.50 first.',
+     'A market says what people expect to happen and leaves out whether it would be good. An issue with that much money on it has the attention of a great many people, so it is where an argument about what should happen can reach the most of them.',
+     'method.html#exchanges'),
     ('works', 'Best books, studies and reports',
      'Every book, study, report, article and film cited on a belief page, by kind, each kind ranked under every yardstick for best that can be worked out, with each work\'s numbers in a table by title.',
      'A work counts as one of the best on its question until somebody shows otherwise; it moves down only when an argument on its own page moves it, and it is never removed. Best by what is a separate question, so there is no single ranking: each kind of work (books, studies, reports, articles, films) gets a short list under each yardstick that tells its works apart. A yardstick that every work of that kind scores the same on is named and not ranked, because a numbered order among ties would be made up. A yardstick nobody can measure yet (most entertaining, so far) is named and left empty. Works that tie share a rank. The home page card lists works of every kind together, and only works over the Engagement bar. It numbers them under one yardstick: the first of Most influential and Best made under which one of those works has been argued above 0.50, where every work starts, or Most cited here when those works are cited by different numbers of beliefs. While nothing separates the works it lists, the card lists them by title with no number. It never ranks by Most accurate, which reads the beliefs a work is filed under and shows a sound study below zero when it is filed against a belief that reads as true. The card leaves out a work that the arguments on its own page have moved below 0.50, where every work starts, under Most influential or Best made; the full list keeps every work.',
@@ -4637,9 +4655,9 @@ LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons':
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
              'stake': 'interests.html', 'works': 'media.html', 'topics': 'topics.html', 'groups': 'groups.html', 'conflicts': 'conflicts.html',
-             'wars': 'wars.html'}
+             'wars': 'wars.html', 'should': 'should.html'}
 # a list that is written only once it holds something: its explanation links it only then
-LIST_IF = {'wars': lambda c: bool(wars_of(c))}
+LIST_IF = {'wars': lambda c: bool(wars_of(c)), 'should': lambda c: bool(getattr(c, 'issues', None))}
 
 def render_lists(c, title):
     """One page that says, for every list and ranking on the site, what it shows, how it is worked out and why it is
@@ -4805,7 +4823,7 @@ def site_map(c):
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
-        ('More lists', [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
+        ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
@@ -4988,7 +5006,7 @@ def render_goals(c, title):
     for g in G.GOALS:
         lines = [
             (f'Built: {g["standing"]}', g['built']),
-            ('On the site', links(g['where'])),
+            ('On the site', links([w for w in g['where'] if w[0] != 'should.html' or getattr(c, 'issues', None)])),
             ('What a program reads', '<br>'.join(f'<code>{esc(a)}</code> {holds}' for a, holds in g['reads'])),
             ('The code', ' · '.join(code(p) for p in g['code'])),
             ('Where it is argued', links((h, '') for h in g['argued'])),
@@ -5317,6 +5335,9 @@ def render_index(c, title):
                       '<ul class="doors">' + ''.join(f'<li><a href="{h}"><strong>{esc(t)}</strong></a> {esc(VIEW_ASKS[h])}</li>' for h, t in VIEWS) + '</ul>'))
     # a group's own page and the conflicts its interests are at stake in were reachable only from the site map, so nobody
     # arriving at the home page found them (the owner, December 2026); they sit in the second row, not at the foot
+    if getattr(c, 'issues', None):
+        cards.append(card(SHOULD_TITLE, 'Kalshi and Polymarket take bets on what will happen. These pages argue what should, on the issues with the most money bet on them.',
+                          should_card(c, len(c.issues)), see_all('should.html', None, 'arguments on both sides'), 'should'))
     if c.groups:
         cards.append(card('Groups', 'The interests that motivate each group of people, the stories it tells and the conclusions others reject. The best documented first.',
                           groups_card(c, TOP), see_all('groups.html', len(c.groups), 'group pages'), 'groups'))
@@ -6181,6 +6202,7 @@ def market_question(H, c, pid):
     """A dated prediction worded as Kalshi and Polymarket ask for a suggested market: the cells its own row holds, as
     text to copy, and the way each exchange takes a suggestion. An exchange that already has a market linked to the
     page is not offered again, and with both linked the part is left off."""
+    if any(x['page'] == c.key[pid] for x in getattr(c, 'issues', [])): return score_question(H, c, pid)
     q = questions_of(c).get(pid)
     if not q: return ''
     on = {m['exchange'] for m in markets_of(c, pid)}
@@ -6194,6 +6216,18 @@ def market_question(H, c, pid):
                       GUIDE.link('market-question'), anchor='market-question')
             + f'<textarea class="share" readonly rows="{text.count(chr(10)) + 4}" aria-label="This prediction as a market question, to copy">{esc(text)}</textarea>'
             + '<p class="fine">' + ' · '.join(ways) + '</p></section>')
+
+def score_question(H, c, pid):
+    """The same part on the page of an issue the exchanges take bets on: whether its Score will be above zero (issues.py)."""
+    address = PUBLIC + 'p/' + c.href(pid)
+    q = ISSUES.question(c.standalone(pid), address, ISSUES.day_for(PRED.today_of(c)), PUBLIC)
+    text = ISSUES.as_text(q)
+    post = EXCH.POST + '?' + _q([('text', f'@Polymarket market suggestion: {q["title"]} Settlement source and the case for it:'), ('url', address)])
+    return (H.section('Market Question', 'What Kalshi and Polymarket ask of a suggested market, about this page&rsquo;s Score. Each decides what it lists.',
+                      GUIDE.link('market-question'), anchor='market-question')
+            + f'<textarea class="share" readonly rows="{text.count(chr(10)) + 5}" aria-label="This Score as a market question, to copy">{esc(text)}</textarea>'
+            + f'<p class="fine"><a href="{esc(EXCH.EXCHANGES["kalshi"]["how"])}"{LEAVES}>How Kalshi takes a suggestion</a> · '
+            + f'<a href="{esc(post)}"{LEAVES}>Post it to @Polymarket on X</a> · <a href="../should.html">{SHOULD_TITLE}</a></p></section>')
 
 def pool_money(p):
     """What a pool on a Score holds, each way."""
@@ -6788,6 +6822,93 @@ def render_invest(c, title):
                              '<a href="bets.html">Betting</a>, where the money sets the odds.')])
     return list_files(c, pages, 'Investing', 'Investing', deck(VIEW_ASKS['invest.html']), section, about, view=True, last_only=''.join(tail))
 
+# The owner, December 2026: Kalshi and Polymarket "just bet on what will happen. I want to have our site argue about what
+# SHOULD happen." The issues are ranked by the money bet on them, never by a choice made here (issues.py).
+SHOULD_TITLE = 'What should happen'
+SHOULD_MEANS = 'what-political-party-do-means'     # the belief that argues what "should" means for a party
+SHOULD_BET = 'prediction-markets-let-people-bet'     # and the one that argues whether an exchange should take bets on a Score
+MISSED_SHOWN = 20
+
+def dollars(v):
+    return '' if not v else f'${v / 1e9:.1f} billion' if v >= 1e9 else f'${v / 1e6:.1f} million' if v >= 1e5 else f'${v:,.0f}'
+
+def strongest_line(c, pid, side):
+    """The argument with the largest Total score on one side of a belief, as a link, or '' where the side has none."""
+    pairs = list(zip(c.specs[pid]['args'][side], c.stats(pid)['rows'][side]))
+    if not pairs: return ''
+    d = max(pairs, key=lambda x: TALLY.weight(x[1]))[0]
+    words = esc(strip_period(c.rowtext(d)))
+    return f'<a href="p/{c.href(d["id"])}">{words}</a>' if is_page(d.get('id')) else words
+
+def issue_market(m, today):
+    """One market on an issue: its title there, the dollars bet, and a button for its price while it is open."""
+    shut = m['closes'] < today.isoformat()
+    money = dollars(m['volume'])
+    return (f'<a href="{esc(m["address"])}"{LEAVES}>{esc(m["title"])}</a> ({EXCH.EXCHANGES[m["exchange"]]["name"]}'
+            + (f', {money}' if money else '') + (', closed' if shut else '') + ')'
+            + (f'<span data-card="{esc(EXCH.card(m))}"></span>' if EXCH.card(m) and not shut else ''))
+
+def render_should(c, title):
+    """The issues the exchanges take the most bets on, each with the belief here that argues what should happen; then
+    every page a market asks the question of, to set its Truth beside the price; then the predictions that missed."""
+    if not c.issues: return {}
+    today = PRED.today_of(c)
+    o = [root_head(SHOULD_TITLE, [('Home', 'index.html'), (SHOULD_TITLE, '')], main_class='index'), f'<h1>{SHOULD_TITLE}</h1>']
+    o.append(deck('Kalshi and Polymarket take bets on what will happen. These pages argue what should.'))
+    o.append('<section id="issues"><h2><span>The issues with the most money bet on them</span></h2><table class="scored"><thead><tr><th class="rk">#</th>'
+             '<th>What should happen</th><th>Score</th><th>Bet there</th></tr></thead><tbody>')
+    for i, x in enumerate(c.issues, 1):
+        pid = c.tabs[x['page']]
+        under = [f'{esc(x["issue"])}. What will happen: ' + ' · '.join(issue_market(m, today) for m in x['markets'])]
+        for side, name in (('agree', 'Strongest argument for'), ('disagree', 'Strongest argument against')):
+            best = strongest_line(c, pid, side)
+            if best: under.append(f'{name}: {best}')
+        under.append(f'Bet that this Score will be {score_bet_links(c, pid)} · <a href="p/{c.href(pid)}#market-question">Market Question</a>')
+        o.append(f'<tr id="{ISSUES.slug(x["issue"])}"><td class="rk">{i}</td><td class="t"><a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>'
+                 + ''.join(f'<div class="src">{u}</div>' for u in under)
+                 + f'</td><td class="sc">{score_text(c, pid)}</td><td>{dollars(x["volume"])}</td></tr>')
+    o.append('</tbody></table></section>')
+    tr = PRED.tracker(c, today)
+    over = {r['page'] for r in tr['resolved']}
+    asked = [pid for pid in {c.tabs[m['page']] for m in c.markets if m['page'] in c.tabs} if pid not in over and c.kind(pid) in ('belief', 'claim')]
+    asked.sort(key=lambda p: (-abs(round(c.truth(p), 2) - 0.5), c.standalone(p)))
+    if asked:
+        o.append('<section id="prices"><h2><span>Is the price right?</span></h2><p class="blurb">Set the market&rsquo;s price beside this site&rsquo;s Truth. '
+                 'Where they are far apart, the page takes the reasons for a higher or lower one.</p>'
+                 '<table class="scored"><thead><tr><th>Question</th><th>Truth</th></tr></thead><tbody>')
+        for p in asked:
+            o.append(f'<tr><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>{market_line(c, p)}</td><td class="sc">{f2(c.truth(p))}</td></tr>')
+        o.append('</tbody></table></section>')
+    missed = [r for r in one_per_prediction(tr['resolved']) if r['outcome'] == 'did not']
+    if missed:
+        o.append('<section id="missed"><h2><span>Predictions that did not come true</span></h2><table class="scored"><tbody>')
+        for r in missed[:MISSED_SHOWN]:
+            follows = 'true' if r['side'] == 'true' else 'false'
+            o.append(f'<tr><td class="t"><a href="p/{c.href(r["page"])}">{esc(c.standalone(r["page"]))}</a><div class="src">Expected if '
+                     f'<a href="p/{c.href(r["belief"])}">{esc(strip_period(c.short(r["belief"], 90)))}</a> is {follows}.</div></td></tr>')
+        o.append('</tbody></table></section>')
+    means = (f' What it means for a party is <a href="p/{c.href(c.tabs[SHOULD_MEANS])}">argued on a page of its own</a>.' if SHOULD_MEANS in c.tabs else '')
+    o.append(about_list('should', [
+        ('What “should” means', 'Good for whom, and over how long, is part of every argument here: a page lists the interests, the values, '
+                                            'and the short and long term on both sides.' + means),
+        ('Truth is not a probability', 'A price is what bettors expect. Truth is how far the evidence filed here supports the claim, and 0.50 means nothing '
+                                       'sourced has moved it yet, so a gap is a question to argue and not advice to buy or sell.'),
+        ('Betting on the argument', 'The two links under each belief bet play money that its Score will rise or fall. The Market Question on its page asks an '
+                                    'exchange to take bets on which side will be ahead.'),
+        ('What could go wrong with that', 'Anyone can move a Score by posting. The pools here pay no winnings to an account that posted; an outside exchange would need a rule of its own.' + (f' Whether exchanges should list such a bet is <a href="p/{c.href(c.tabs[SHOULD_BET])}">argued here too</a>.' if SHOULD_BET in c.tabs else ''))],
+        [('invest.html', 'Investing'), ('bets.html', 'Betting'), ('predictions.html', 'Predictions')]))
+    o.append(take_part_foot('a reason for or against any of these goes on its own page.'))
+    o.append(stamp(c) + FOOT)
+    return {'should.html': ''.join(o)}
+
+def should_card(c, n):
+    """The home card: the issues with the most money bet on them, each with the belief that argues what should happen."""
+    o = ['<table class="scored mini"><thead><tr><th class="rk">#</th><th>Issue</th><th><a href="lists.html#should">Bet there</a></th></tr></thead><tbody>']
+    for i, x in enumerate(c.issues[:n], 1):
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="should.html#{ISSUES.slug(x["issue"])}">{esc(x["issue"])}</a></td>'
+                 f'<td class="sc">{dollars(x["volume"])}</td></tr>')
+    return ''.join(o) + '</tbody></table>'
+
 def render_bets(c, title):
     """The betting view, as {file: page}: every dated prediction, the money on each side of it, and what the analysis
     says, then every pool on a Score. Overdue first, then by the date due, settled last, a hundred to a file
@@ -6886,7 +7007,7 @@ def render_bets(c, title):
         ('Kalshi and Polymarket', 'A dated prediction&rsquo;s own page words it as a market question, with the close date and settlement source both '
                                   'exchanges ask for, ready to suggest. A market that already asks it is linked under the prediction. '
                                   '<a href="method.html#exchanges">The rules</a>.')],
-        [('predictions.html', 'Record what happened'), ('moved.html', MOVED_TITLE)])
+        [('predictions.html', 'Record what happened'), ('moved.html', MOVED_TITLE)] + ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []))
     heads = {key: (head, blurb) for key, _, head, blurb in parts}
     heads.update({key: (head, blurb) for key, head, blurb in on_scores})
     out = {}
@@ -10067,6 +10188,10 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.history, c.history_days = HISTORY.read(content), HISTORY.read_days(content)
     # markets on Kalshi and Polymarket that somebody linked to a page: shown beside it, and read by no score (exchanges.py)
     c.markets = EXCH.read(content)
+    # the issues the exchanges take the most bets on, and the page here that argues what should happen; read by no score (issues.py)
+    c.issues = ISSUES.ranked(ISSUES.read(content))
+    lost = [x['page'] for x in c.issues if x['page'] not in c.tabs]
+    if lost: raise ValueError('issues.csv names a page the tables do not have: ' + ', '.join(lost))
     # the same claim on another argument site, or where a page's words were brought in from: a link beside the page's
     # numbers, and read by no score (elsewhere.py)
     c.elsewhere = ELSE.read(content)
@@ -10097,7 +10222,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'data', 'scores_index.json'), 'w', encoding='utf-8') as fh:
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
-    for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
+    for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('should', render_should), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
                      ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
@@ -10153,7 +10278,9 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(outline_spec(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
+    # or a table with nothing in it yet, because a question about a Score names it as where it settles (issues.py)
     if os.path.exists(MARKET.marks_path(content)): shutil.copy(MARKET.marks_path(content), MARKET.marks_path(os.path.join(outdir, 'data')))
+    elif c.issues: MARKET.write_marks(os.path.join(outdir, 'data'), {}, {})
     # what each change in how Scores are counted did, or a table with nothing in it yet, because the method page links it
     RECOUNT.write(os.path.join(outdir, 'data'), c.recounts)
     # the record of past Scores, or a table with nothing in it yet, because the guide links it
@@ -10162,6 +10289,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         if os.path.exists(os.path.join(content, f)): shutil.copy(os.path.join(content, f), os.path.join(outdir, 'data', f))
     # every dated prediction worded as a market question, and the outside markets linked to a page, as they were read
     EXCH.export(os.path.join(outdir, 'data'), c, PUBLIC, c.markets)
+    if c.issues: ISSUES.export(os.path.join(outdir, 'data'), [r for x in c.issues for r in x['markets']])
     with open(os.path.join(outdir, 'data', 'elsewhere.json'), 'w', encoding='utf-8') as fh:
         json.dump([dict(page=r['page'], **x) for r in c.elsewhere if r['page'] in c.tabs for x in ELSE.as_json([r])],
                   fh, indent=1, ensure_ascii=False)

@@ -1642,7 +1642,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         cells = re.findall(r'<td class="sc">([0-9.]+)&times;</td>', card)
         self.assertTrue(cells, 'the relied-on card prints no multiples')
         self.assertNotRegex(card, r'<td class="sc">[0-9.]+%</td>', 'a share is still printed as a percent on the card')
-        first = [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'][0]
+        first = RS.home_rows(self.c, [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'], 1)[0]
         self.assertEqual(RS.times_avg(self.c, self.c.rank.of(first)), cells[0] + '&times;')
         self.assertAlmostEqual(sum(self.c.rank.of(p) for p in self.c.specs), 1.0, places=6, msg='the shares do not add to 1, so 1x is not the average page')
 
@@ -4760,6 +4760,26 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         pair = TestNoTableIsWiderThanWhatHoldsIt._pair(sec_block(h, section), '')
         if not pair: return [[], []]
         return [re.findall(self.SCORED, half, re.S) for half in pair]
+
+    def test_the_ledger_shows_a_finding_once_and_names_each_place_it_bears_on(self):
+        """The same poll filed on a belief and under one of its reasons was two rows, so three polls read as five."""
+        both = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            sp, args = self.c.specs[pid], self.c.specs[pid]['args']
+            under = lambda sec, side: {e['id'] for d in args[side] if isinstance(d.get('id'), int) for e in self.c.specs[d['id']]['evid'][sec]
+                                       if isinstance(e.get('id'), int)}
+            for side, tables in enumerate(self._pair_tables(h, 'Evidence Ledger')):
+                rows = [x for t in tables for x in re.findall(r'<td class="t">(.*?)</td>', t, re.S)]
+                led = [re.search(r'href="([^"#]+)"', x).group(1) for x in rows]
+                self.assertEqual(sorted(led), sorted(set(led)), f'{self.c.key[pid]} shows a finding twice')
+                own = {e['id'] for e in sp['evid'][('for', 'against')[side]] if isinstance(e.get('id'), int)}
+                shared = own & (under(('for', 'against')[side], 'agree') | under(('against', 'for')[side], 'disagree'))
+                for f in shared:
+                    row = next(x for x in rows if f'href="{self.c.href(f)}"' in x)
+                    self.assertRegex(row, r'Bears on: this (?:belief|claim), and <a ', f'{self.c.key[f]} does not say that it is filed under a reason too')
+                    both += 1
+        self.assertGreater(both, 5, 'no finding filed both on a page and under one of its reasons was looked at')
 
     @staticmethod
     def _facts(line):

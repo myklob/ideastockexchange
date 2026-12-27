@@ -40,6 +40,12 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 - **Rule:** a belief's Score at the end of the last day recorded less its Score at the end of the day 30 days before it, the furthest first whichever way it went (`moved_most()` in `render_site.py`, `between()` in `history.py`). Both Scores come from the record behind each page's Score History, which counts every day by the rule in force now. When that rule changes both are worked out again, and how far apart they are can change, and with it the order. A belief first recorded inside the 30 days is measured from the first Score recorded for it and says so. One whose Score reads the same on both days is not listed.
 - **Each change opens** the Score History on the belief's own page, which names what moved it.
 
+### What should happen
+
+- **Lives at:** [should.html](https://myklob.github.io/ideastockexchange/beliefs/should.html); home card; [lists.html#should](https://myklob.github.io/ideastockexchange/beliefs/lists.html#should).
+- **Rule:** the issues of `content/issues.csv`, the one with the most dollars bet on it first. The dollars are added up over the markets listed for the issue, as read from Polymarket on the day given in the file (`ranked()` in `issues.py`). A market with no figure shows none. Each issue links the page that argues what should be done, whose Score is counted like any other.
+- **Below it:** the pages a market already asks about, with this site's Truth to set beside the market's price, and the predictions that did not come true.
+
 ### Hardest to resolve
 
 - **Lives at:** [hardest.html](https://myklob.github.io/ideastockexchange/beliefs/hardest.html); home card; [lists.html#hardest](https://myklob.github.io/ideastockexchange/beliefs/lists.html#hardest).
