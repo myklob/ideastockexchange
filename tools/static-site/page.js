@@ -66,10 +66,37 @@
     plot.addEventListener('pointerleave', function (e) { if (mark && e.pointerType !== 'touch') { plot.removeChild(mark); mark = null; } });
   }
 
+  /* what a linked market on Polymarket is trading at, in the card Polymarket makes for other websites. A page holds no
+     price and asks Polymarket for nothing until a reader presses the button, and the card is not told which page it is on. */
+  function price(span) {
+    var button = document.createElement('button'), card = null;
+    function says(open) {
+      button.textContent = open ? 'Hide its price' : 'Show its price';
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    button.type = 'button';
+    button.className = 'px';
+    says(false);
+    button.addEventListener('click', function () {
+      if (card) { card.remove(); card = null; says(false); return; }
+      card = document.createElement('iframe');
+      card.className = 'pxc';
+      card.title = 'What this market is trading at, from Polymarket';
+      card.referrerPolicy = 'no-referrer';
+      card.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+      card.src = '/*CARD*/' + encodeURIComponent(span.getAttribute('data-card')) + '&theme=' +
+        (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+      span.parentNode.appendChild(card);
+      says(true);
+    });
+    span.appendChild(button);
+  }
+
   each('table', label);
   each('.hp', trace);
   each('[data-t]', tip);
   each('a.n', named);
+  each('[data-card]', price);
   each('table.engine td.t', how);
   each('a.vote', function (a) {
     a.title += (/(^| )down( |$)/.test(a.className) && a.parentNode.className.indexOf('rel') >= 0 ? ' ' + TIPS.weak : '') + ' ' + TIPS.vote;
