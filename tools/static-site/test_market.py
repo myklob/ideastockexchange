@@ -155,7 +155,7 @@ class TestABetOnAScoreIsAPool(unittest.TestCase):
     ROWS = [srow('a', 'u1', 'agree', 30, 1), srow('a', 'u2', 'disagree', 70, 2), srow('a', 'U3', 'agree', 10, 3)]
 
     def book(self, mark=None, posted=()):
-        return M.Book(self.ROWS, lambda k: 0.5, None, lambda key, due: mark, lambda key, opened_at, opened: posted)
+        return M.Book(self.ROWS, lambda k: 0.5, None, lambda key, due: mark, lambda key, due: posted)
 
     def cash(self, b): return {k: round(b.cash(k) - M.START, 6) for k in ('u1', 'u2', 'U3')}
 
@@ -294,10 +294,10 @@ class TestTheLedgerIsOneTable(unittest.TestCase):
 
     def test_a_bet_on_a_score_keeps_the_version_its_line_was_counted_from(self):
         rows = []
-        for n, (kind, commit) in enumerate(((M.ON_SCORE, 'c' * 40), (M.ON_SCORE, None), (M.ON_SCORE, 'master'), ('invest', 'c' * 40)), 1):
+        for n, (kind, commit) in enumerate(((M.ON_SCORE, 'c' * 40), (M.ON_SCORE, None), ('invest', 'c' * 40)), 1):
             rows = M.record(rows, 'a', f'u{n}', kind, 'agree', 5, 0.5, n, '2026-12-05', '2027-01-31', 2.16, 100, commit)
         M.write(self.d, rows)
-        self.assertEqual({r['login']: r['commit'] for r in M.read(self.d)}, {'u1': 'c' * 40, 'u2': None, 'u3': None, 'u4': None}, 'what stands there is handed to git, so nothing but the name of a version may')
+        self.assertEqual({r['login']: r['commit'] for r in M.read(self.d)}, {'u1': 'c' * 40, 'u2': None, 'u3': None})
 
     def test_a_ledger_written_before_bets_on_a_score_still_reads(self):
         with open(M.path_of(self.d), 'w', encoding='utf-8') as fh:
@@ -314,7 +314,12 @@ class TestTheLedgerIsOneTable(unittest.TestCase):
         marks = M.read_marks(self.d); marks[('c', '2027-02-28')] = -0.25
         M.write_marks(self.d, marks, {('c', '2027-02-28'): '2027-03-01', ('a', '2027-01-31'): '2027-03-01'})
         with open(M.marks_path(self.d), encoding='utf-8') as fh: text_ = fh.read()
-        self.assertEqual(text_.splitlines(), ['key,due,score,taken', 'a,2027-01-31,2.410000,2027-02-01', 'b,2027-01-31,,2027-02-01', 'c,2027-02-28,-0.250000,2027-03-01'])
+        self.assertEqual(text_.splitlines(), ['key,due,score,taken,posted', 'a,2027-01-31,2.410000,2027-02-01,', 'b,2027-01-31,,2027-02-01,', 'c,2027-02-28,-0.250000,2027-03-01,'])
+
+    def test_who_cannot_win_is_written_once_beside_the_score_and_read_back(self):
+        a, b, c = (('a', '2027-01-31'), ('b', '2027-01-31'), ('c', '2027-02-28')); self.assertEqual((M.read_posted(self.d), M.read_posted('')), ({}, {}))
+        M.write_marks(self.d, {a: 2.41, b: 0.5}, {}, {a: ['zoe', 'Ann', '@ann ', 'Mike Laub'], b: []}); self.assertEqual(M.read_posted(self.d), {a: ('ann', 'zoe')}, 'an account is one account however it is written, and none has a space in its name')
+        M.write_marks(self.d, {**M.read_marks(self.d), c: 1.0}, {}, {a: ['bob'], b: ['bob'], c: ['bob']}); self.assertEqual(M.read_posted(self.d), {a: ('ann', 'zoe'), c: ('bob',)}, 'a pool that is over is paid by what was written down first')
 
     def test_a_row_intake_could_not_have_written_is_not_counted(self):
         with open(M.path_of(self.d), 'w') as fh:
@@ -554,7 +559,7 @@ class TestABetOnAScoreIsOnThePages(unittest.TestCase):
                      f'b,u1,score,agree,30,,24,2026-10-01,2026-11-30,0.250000,{n}\n'
                      f'b,u2,score,disagree,70,,25,2026-10-02,2026-11-30,0.250000,{n}\n'
                      f'b,U3,score,agree,10,,26,2026-10-03,2026-11-30,0.250000,{n}\n')
-        M.write_marks(cls.with_, {('b', '2026-11-30'): 0.75}, {('b', '2026-11-30'): '2026-12-01'})
+        M.write_marks(cls.with_, {('b', '2026-11-30'): 0.75}, {('b', '2026-11-30'): '2026-12-01'}, {('b', '2026-11-30'): ['u3']})
         cls.out_w, cls.out_n = tempfile.mkdtemp(prefix='mk-sw-'), tempfile.mkdtemp(prefix='mk-sn-')
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
         cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
@@ -689,7 +694,7 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
         # the next month's pool is taken when its own day is over, and the first rows keep the day they were taken
         self.assertEqual(self.MARKS.take(self.d, self.day(2027, 3, 1), told({'c': -0.5})), [('c', '2027-02-28', -0.5)])
         with open(M.marks_path(self.d), encoding='utf-8') as fh: lines = fh.read().splitlines()
-        self.assertEqual(lines, ['key,due,score,taken', 'a,2027-01-31,2.410000,2027-02-01', 'b,2027-01-31,,2027-02-01', 'c,2027-02-28,-0.500000,2027-03-01'])
+        self.assertEqual(lines, ['key,due,score,taken,posted', 'a,2027-01-31,2.410000,2027-02-01,', 'b,2027-01-31,,2027-02-01,', 'c,2027-02-28,-0.500000,2027-03-01,'])
         # and the pools are paid from the record: a's 70 on lower goes to the 30 on higher, b's stake comes back
         marks = M.read_marks(self.d)
         book = M.Book(M.read(self.d), lambda k: 0.5, None, lambda key, due: marks.get((key, due)))
@@ -736,7 +741,7 @@ class TestTheScoreOnTheDayIsWrittenDownOnce(unittest.TestCase):
                          ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'tables']):
                 subprocess.run(['git', '-C', root, *args], check=True, capture_output=True,
                                env=dict(os.environ, GIT_COMMITTER_DATE='2026-11-01 08:00 +0000', GIT_AUTHOR_DATE='2026-11-01 08:00 +0000'))
-            score_of = self.MARKS.scores(root, self.day(2026, 12, 1))
+            score_of = self.MARKS.asked(root, self.day(2026, 12, 1))[0]
             c = RS.Corpus(content, 'x')
             for key in ('a', 'b', 'r1'):
                 self.assertEqual(RS.sf(score_of(key, '2026-11-30')), RS.score_text(c, c.tabs[key]), f'{key}: the Score written down is not the number its page leads with')

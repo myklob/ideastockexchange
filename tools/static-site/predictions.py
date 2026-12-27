@@ -134,10 +134,10 @@ def _first(t, closing=False):
 
 
 def today_of(c):
-    """The build revision's date, or the clock when the copy is not a git checkout."""
+    """The build revision's date, or the clock's when the copy is not a git checkout. Both are UTC days, as every day on the site is."""
     d = ((getattr(c, 'prov', None) or {}).get('date') or '')[:10]
     try: return _dt.date.fromisoformat(d)
-    except ValueError: return _dt.date.today()
+    except ValueError: return _dt.datetime.now(_dt.timezone.utc).date()
 
 
 def tracker(c, today=None):

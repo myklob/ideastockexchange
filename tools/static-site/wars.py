@@ -68,7 +68,8 @@ def _num(v):
 
 def _wars():
     """What reads the lines of the table one after another: a war as a row with numbers for numbers, or None for a line intake could not have
-    written (no id, no page, no start day, a start that is not a number, an end day that is not after the start, an id used before)."""
+    written (no id, no page, no start day, a start, a count of entries or an issue that is not a number, an end day that is not after the
+    start, a version that is not the name of one, an id used before)."""
     seen = set()
     def one(d):
         r = {c: (d.get(c) or '').strip() for c in COLS}
@@ -76,9 +77,10 @@ def _wars():
         ends = _day(r['ends']) if r['ends'] else None
         if not (ID.fullmatch(r['war']) and r['page'] and started and start is not None) or r['war'] in seen: return None
         if r['ends'] and (ends is None or ends <= started): return None
+        if any(r[c] and not r[c].isdecimal() for c in ('entries', 'issue')) or r['commit'] and not COMMIT.fullmatch(r['commit']): return None
         seen.add(r['war'])
         r.update(started=started.isoformat(), ends=ends.isoformat() if ends else '', start=start,
-                 entries=int(r['entries']) if r['entries'].isdigit() else None, commit=r['commit'] if COMMIT.fullmatch(r['commit']) else '')
+                 entries=int(r['entries']) if r['entries'] else None)
         return r
     return one
 

@@ -1,6 +1,6 @@
 """The tables of wars and bets, whose lines the site writes and a person can edit (ledger.py). A line nobody can read counts for nothing, and it is
 somebody's bet or war all the same: once the next bet was placed, the line of an earlier one that a spreadsheet had written its own way was gone."""
-import ast, contextlib, io, os, re, sys, tempfile, unittest
+import ast, contextlib, csv, io, os, re, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -50,6 +50,21 @@ class TestALineNobodyCanRead(unittest.TestCase):
                 line = self.edited(name); self.assertEqual(H.unread(self.d), [f'{name}, line 2']); self.assertEqual(reads(self.d), left[:1])
                 for again in range(2): add(self.d); self.assertEqual(sorted(reads(self.d)), left); self.assertEqual(self.text(name).count(line + '\n'), 1, 'the line is lost, or is there twice'); self.assertEqual(self.text(name).count('\n'), 4)
                 self.assertEqual(H.unread(self.d), [f'{name}, line 4']); os.remove(os.path.join(self.d, name))
+
+    def test_one_cell_the_site_would_not_have_written_so_makes_the_whole_line_one(self):
+        """Read as empty, such a cell was gone once the next bet or war was written down. A war whose version was typed a letter short had
+        met no change from then on, and nothing said so."""
+        name_of_none = ('HEAD', V[:39], V.upper(), '--output=x'); day = ('9/2/2026', '2026-9-2', 'soon')
+        for name, column, wrong in (('stakes.csv', 'commit', name_of_none), ('stakes.csv', 'opened', day), ('stakes.csv', 'date', day), ('stakes.csv', 'due', day), ('stakes.csv', 'rows', ('3.0', '\u00b3', '')), ('stakes.csv', 'line', ('high', '')),
+                                    ('stakes.csv', 'issue', ('11a', '1.0')), ('stakes.csv', 'price', ('0.5',)), ('stakes.csv', 'kind', ('bet',)), ('wars.csv', 'issue', ('soon', '1.0')),
+                                    ('wars.csv', 'commit', name_of_none), ('wars.csv', 'entries', ('3.0', 'three', '\u00b3')), ('wars.csv', 'started', day), ('wars.csv', 'ends', day), ('marks.csv', 'due', day), ('marks.csv', 'score', ('high',))):
+            for said in wrong:
+                with self.subTest(f'{name} {column} {said}'):
+                    TABLES[name][0](self.d); path = os.path.join(self.d, name)
+                    with open(path, encoding='utf-8', newline='') as fh: head, first, *rest = csv.reader(fh)
+                    self.assertNotEqual(first[head.index(column)], said); first[head.index(column)] = said
+                    with open(path, 'w', encoding='utf-8', newline='') as fh: csv.writer(fh, lineterminator='\n').writerows([head, first, *rest])
+                    self.assertEqual((H.unread(self.d), len(TABLES[name][3](self.d))), ([f'{name}, line 2'], 1)); os.remove(path)
 
     def test_the_check_on_a_pull_request_names_every_one_and_passes_where_there_is_none(self):
         def check():

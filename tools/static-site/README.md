@@ -440,14 +440,15 @@ than it was when the betting opened (ledger kind `score`). Every bet placed on o
 settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
 shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
 `content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
-the tables by that day's own code (`history.at_end_of`), so neither what was filed nor what was changed in the code in the hours before the job ran is in the number. Tables that cannot
+the tables by that day's own code (`history.ended_with`), so neither what was filed nor what was changed in the code in the hours before the job ran is in the number. Tables that cannot
 be read are never published, so where a day's last version is one of those the version before it is read; where nothing near
 the day can be read, the bets that end on it wait, every other one is settled, and the job ends with an error. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
 the Score shows exactly the number to beat, the page is gone, or nobody who can be paid was right. An account that added anything
-to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
+to the page or a page beneath it between the opening of the pool and the end of its day wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
-that has already posted. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
+that has already posted. Who had posted by the end of the day is written down beside the Score (`posted` in `marks.csv`), read from the same
+tables by the same code (`history.posted`), so what is filed or folded into another page afterwards never changes who was paid. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
 
 **Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
@@ -466,7 +467,8 @@ given a page is not told as one taken off and another filed. The page shows it a
 `api/v1/history.json` gives every belief's Scores by day. `moved.html` and its home page card rank the beliefs by how far
 their Score went over the 30 days to the last day recorded (`render_site.moved_most`), both Scores read from the record.
 `python3 history.py --write` brings the record up to date by
-hand, `recounts.csv` with it; `--waiting` says whether there is anything to do without loading the tables.
+hand, `recounts.csv` with it, in a copy of the default branch, whose versions its lines name; `--waiting` says whether there is anything to do without
+loading the tables.
 
 **Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
 (their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
@@ -516,19 +518,22 @@ beliefs.
 
 **A change in how Scores are counted.** One change in the rule can move every Score with nobody having filed anything, and it
 must not decide a war or a bet on a Score. The repository holds every version of the tables and of the code, so each change in the
-code that a running war or an open pool has lived through is measured where it was put: `history.py` counts the tables that stood
-just before it by the code before it and by its own (`history.Chain`; each version's code runs in a process of its own and is asked for
+code that a running war or an open pool has lived through is measured where it was put: `history.py` counts the tables the pages last
+showed before it by the code before it and by its own (`history.Chain`; each version's code runs in a process of its own and is asked for
 `history.scores`, whose name, argument and answer therefore never change). The difference is what the change did, and it is left out of a
 war's Change and Player strength, and of the distance between a pool's line and the Score it is held to. A stock market index such as
-the S&P 500 does the same when one company in it is replaced by another. So what was filed before a change stays as it was counted then,
-and what is filed after it counts by the new rule. What is filed in the same version as the change counts by the new one too, except where the tables
-before it cannot be counted by both. Then the ones the change came with are counted, or the last ones it was in force for, or the last from before
-it that both can count. A version whose code cannot count its own tables was never published, and what it changed is met with the change after
-it. No war or pool meets a change made after its last day, because the Score it ends at is counted by the code of that day.
+the S&P 500 does the same when one company in it is replaced by another. So what was filed counts by the rule a page first showed it by: what was
+filed before a change stays as it was counted then, and what is filed with it or after it counts by the new rule. Where the new code cannot count the
+tables shown before it, the change is measured on the first a page showed by the new code, so what was filed with the change counts by the old one. Where
+the old code cannot count those either, it is measured on the nearest tables that both can count, the ones from before the change first. A page that was
+gone when the change came is read on the last version shown that had it. A version whose code cannot count its own tables was never published, and what
+it changed is met with the change after it. No war or pool meets a change made after its last day, and nothing filed after that day has a part in how
+one is measured, because the Score it ends at is counted from the tables and by the code of that day. `test_recount.py` holds the chain to the rule in
+these words on 5,000 made-up histories.
 
 `content/recounts.csv` has a line for each change that moved one of them (`of,key,due,began,code,day,tables,was,now`): the version that
 changed the code and its day, the version of the tables, and the Score on them before the change and after it. It has one for every belief
-too, for a game that keeps a number of its own: `steady_score` in `api/v1/history.json` is a belief's Score with every one of its lines left
+too, where changes made between two runs of the job are one line that names the newest of them, for a game that keeps a number of its own: `steady_score` in `api/v1/history.json` is a belief's Score with every one of its lines left
 out. A belief's line comes from the last day recorded, which the record has by the old rule and the run has just counted by the new, or
 from the newest recorded day the new code can read (`history.BothWays`). A pool is named by the version it opened from (`began`), because a
 bet corrected on its own day opens its pool again, and every bet in it carries the day it opened (`opened` in `stakes.csv`), because an
@@ -537,7 +542,10 @@ read from were put there (`intake.Git.day`), because a form can be read after mi
 
 Where what a change did to a war or a pool cannot be told, the job stops (`history.Stopped`): it writes nothing, says which one it is, and
 ends with an error every night until it can be told. Taking the version (`commit`) out of that one's row lets the rest go on, and what the change
-did to that one then stays in it. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
+did to that one then stays in it. One whose page has no Score now, because it was folded into another, holds nobody up: the job says so and goes on.
+While the newest code cannot count the tables it stands beside, nothing can be published, so then the job stops for any war or pool there is.
+A line about a war or a pool that names a version the default branch has not held was worked out on another branch, and the run that meets the change
+under the name it has here takes that line out. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
 change in the rule, a war or a bet that reaches the branch while it works is met by the next run. `marks.yml` runs when the site's code
 changes on the default branch as well as at night (`--pushed`, which leaves working every day out again to the night), with the history first,
 and `marks.py` holds back any war or pool that has met a change the table does not have yet (`history.waiting_for_a_change`). A line of

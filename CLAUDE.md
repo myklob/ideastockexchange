@@ -923,8 +923,8 @@ bet is paid once; what a change in the rule did to a pool while it was open is l
 tables by the code that stood there that day, so it is what the page showed when the day ended. The money on the side that was wrong is shared
 among the accounts on the side that was right; a Score that shows the same number, a page that is gone, or nobody who can be
 paid being right returns every stake. **Nobody wins by posting:** a Score counts every reason from the day it is posted, so
-a player could bet, post and collect. An account that added anything to the page or a page beneath it after the pool opened
-(`render_site.posted_since`) gets a winning stake back with no winnings, a losing stake is lost, and intake refuses a bet
+a player could bet, post and collect. An account that added anything to the page or a page beneath it between the opening of the pool and the end of its day
+(`render_site.posted_since`, read off that day's tables by that day's code and written beside the Score in `marks.csv`, so nothing filed or folded later changes who was paid) gets a winning stake back with no winnings, a losing stake is lost, and intake refuses a bet
 from an account that has posted since the pool opened. After the pool opened means an entry past the count the pool
 opened at, or one dated after the opening day: an entry the opening Score already counted bars nobody. **A stake of any
 kind is corrected only on the day it is made:** an edited stake form replaces its stake that day and is refused after it
@@ -1027,13 +1027,14 @@ filed anything. Counting both ends again by the new rule is not enough, because 
 fall over 33 days read 12.89 before December's linkage change and 5.97 after it. So this does what a stock market index does when
 one company in it is replaced by another: the same tables are counted both ways, and the difference is left out. It comes off a war's Change, and so off both
 sides' Player strength, and is added to the number a pool has to beat. **Each change is measured where it was put** (`history.Chain`): the
-tables that stood just before it, counted by the code before it and by its own, each version's code taken out of the repository and run in a
-process of its own (`Repo.count`). So what was filed before a change stays as it was counted then, and what is filed after it counts by
-the new rule. A war or a pool goes on from the version it began from (`commit` in `wars.csv` and `stakes.csv`), or from the one the last
+tables the pages last showed before it, counted by the code before it and by its own, each version's code taken out of the repository and run in a
+process of its own (`Repo.count`). So what was filed counts by the rule a page first showed it by: what was filed before a change stays as it was
+counted then, and what is filed after it counts by the new rule. A war or a pool goes on from the version it began from (`commit` in `wars.csv` and `stakes.csv`), or from the one the last
 run had in hand, which a run names in its commit (`Counted-from:`): never drop that line from the message. It meets no change made after its last
 day. A pool is named by the version it opened from (`began`), because a bet corrected on its own day opens its pool again. Each is dated by the
 day its form was sent, or the day the tables it was read from were put there where that is later (`intake.Git.day`). Where what a change
-did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`). A
+did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`), unless its page
+has no Score any more. Nothing filed after a last day has a part in what a change did to a war or a pool that ended on it. A
 belief's lines are for a game with a number of its own, and come from the last day recorded, by the record and by the new rule:
 `steady_score` in `api/v1/history.json` is its Score with every one of them left out, and the sample character on `api.html` keeps that.
 **A session that changes the rule has nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It

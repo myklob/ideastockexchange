@@ -49,7 +49,7 @@ ITS_OWN_FILE = [
               'statement, kind (reason, finding, prediction or interest), side (the side of the war it was filed for: for, against, or both when '
               'reasons on each side rest on the page it was filed on), '
               'listed_on (the key of the page it was filed on), total_score (what it counts for on that page, or null), and added_by and '
-              'added (the GitHub account that filed it and the day, each null where the tables hold none). Empty once the page the war is over is gone. '
+              'added (the GitHub account that filed it and the day, each null where the tables hold none). Empty once the page the war is over is gone or folded into another. '
               'In the war&rsquo;s own file only.'),
 ]
 INDEX_FIELDS = [
@@ -91,7 +91,7 @@ WAR_FIELDS = [
     ('belief', 'What the war is over: key, statement, kind (belief or claim), page and data. key never changes. When that page is folded into another that '
                'says the same, the other four are that one&rsquo;s, and when it is gone they are null.'),
     ('score_at_start', 'The page&rsquo;s Score on the day the war started.'),
-    ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day, or is gone while the war runs.'),
+    ('score', 'The Score the war is compared with: the page&rsquo;s Score as of built_on while the war runs, and its Score on the last day once the war has ended. null when the page was gone on that day, and while the war runs once the page is gone or folded into another.'),
     ('change', 'How far the Score has moved: score less score_at_start, both at two decimals, less what each of rule_changes did to it (its to less its from). What was '
                'filed before such a change stays as it was counted then, so this can differ from the distance between two days of history.json. null when score is.'),
     ('rule_changes', 'What each change in how Scores are counted did to the page&rsquo;s Score while the war ran, oldest first: day (the day the change was put there), and '

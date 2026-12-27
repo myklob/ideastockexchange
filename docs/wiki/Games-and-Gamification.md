@@ -98,7 +98,7 @@ For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann 
 - **A change in the rule.** When the way a Score is counted changes, the number to beat moves as far as the change moved the page's Score, so a bet is decided by what was filed.
 - **Refunds.** Every stake is returned if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.
 
-**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back with no winnings, and loses a losing one. A bet from an account that has already posted since the pool opened is refused.
+**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, between the opening of the pool and the end of its day gets a winning stake back with no winnings, and loses a losing one. Who had posted is written down with the Score, so nothing filed later takes back what was won. A bet from an account that has already posted since the pool opened is refused.
 
 For example, Ann and Cat each put 100 on higher, and Bob puts 300 on lower. The Score goes from 1.50 to 1.75, but Cat posted a reason after the pool opened. Ann is paid 400, Cat gets her 100 back, and Bob loses his 300. The rule has one known gap: it cannot tell when two accounts act together.
 

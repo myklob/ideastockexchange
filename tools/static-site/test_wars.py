@@ -5,7 +5,8 @@ of a strength reads it back from the two Scores. Everything goes one way: no sco
 number on any page. And what api.html says the files hold is what they hold, field for field, because a game is
 written against that page and never against this repository.
 """
-import ast, csv, json, os, re, shutil, sys, tempfile, unittest
+import ast, csv, datetime, json, os, re, shutil, sys, tempfile, time, types, unittest
+from unittest import mock
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wars as W
@@ -14,6 +15,7 @@ import market as MK
 import marks as MARKS
 import recount as RC
 import intake as K
+from test_history import Repository
 from test_views import corpus, text
 from test_intake import Runner, event, small_corpus
 from test_paging import follow
@@ -114,11 +116,11 @@ class TestTheTableOfWars(unittest.TestCase):
         got = W.read(self.d)
         self.assertEqual([(r['war'], r['start']) for r in got], [('7', 1.5)])
 
-    def test_a_version_that_is_not_the_name_of_one_is_read_as_none(self):
+    def test_nothing_but_the_name_of_a_version_or_nothing_stands_where_one_does(self):
         """What stands there is handed to git, so nothing but a version's own name may."""
-        for said, read in (('c' * 40, 'c' * 40), ('0' * 64, '0' * 64), ('HEAD', ''), ('c' * 39, ''), ('C' * 40, ''), ('--output=x', '')):
+        for said, read in (('c' * 40, ['c' * 40]), ('0' * 64, ['0' * 64]), ('', ['']), ('HEAD', []), ('c' * 39, []), ('C' * 40, []), ('--output=x', [])):
             W.write(self.d, W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'ann', 1, said))
-            self.assertEqual([r['commit'] for r in W.read(self.d)], [read], said)
+            self.assertEqual([r['commit'] for r in W.read(self.d)], read, said); os.remove(W.path(self.d))
 
     def test_the_same_war_and_an_accounts_wars_that_day_are_found(self):
         rows = W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'Ann')
@@ -188,6 +190,35 @@ class TestAWarRunsUntilItsLastDayIsWrittenDown(unittest.TestCase):
         got = W.ranked([w('1', W.ENDED, 9.0), w('2', W.RUNNING, 0.1), w('3', W.RUNNING, -0.5), w('4', W.RUNNING, 0.1, '2026-12-09'),
                         w('5', W.ENDED, None), w('6', W.RUNNING, 0.0), w('7', W.ENDED, -9.5)])
         self.assertEqual([x['war'] for x in got], ['3', '4', '2', '6', '7', '1', '5'])
+
+
+class TestABuildIsDatedByTheDayAWarEndsOn(unittest.TestCase):
+    """A war's last day and a pool's month are UTC days. Git's short date is the day where the committer was, and GitHub dates a merge by the clock of
+    whoever made it: a page built from one made late on an evening in California read a war that had ended as still running, and offered bets in the
+    pool of the month before."""
+
+    def test_a_merge_made_in_the_evening_west_of_utc_is_a_version_of_the_next_day(self):
+        import render_site as RS, predictions as PRED
+        r = Repository(); self.addCleanup(r.close); r.git('commit', '-q', '--allow-empty', '-m', 'merged', at='2026-12-31T22:30:00-07:00')
+        self.assertEqual(r.git('log', '-1', '--format=%cs'), '2026-12-31', 'git gives the UTC day, so this test shows nothing')
+        with mock.patch.object(RS, '__file__', os.path.join(r.root, 'tools', 'static-site', 'render_site.py')): c = types.SimpleNamespace(prov=RS.provenance())
+        self.assertEqual((c.prov['date'], c.prov['time']), ('2027-01-01', '2027-01-01T05:30Z'))
+        self.assertTrue(W.over(W.record([], 1, 'a', '2026-12-01', '2026-12-31', 1.0, 10, 'ann')[0], PRED.today_of(c)))
+        self.assertEqual(RS.bet_month(c), ('January 2027', '2027-02-28'))
+
+    def test_a_copy_that_is_no_checkout_goes_by_the_utc_day_as_well(self):
+        import predictions as PRED
+        utc = lambda: datetime.datetime.now(datetime.timezone.utc).date(); days = set(); zone = os.environ.get('TZ')
+        def put(name):
+            if name is None: os.environ.pop('TZ', None)
+            else: os.environ['TZ'] = name
+            time.tzset()
+        try:
+            for name in ('Etc/GMT+12', 'Etc/GMT-14'):             # at any hour, one of the two has another day than UTC
+                put(name); days.add(datetime.date.today()); before = utc()
+                self.assertIn(PRED.today_of(types.SimpleNamespace(prov={'date': ''})), (before, utc()), name); self.assertIn(K.today(), (str(before), str(utc())), name)
+        finally: put(zone)
+        self.assertGreater(len(days), 1)
 
 
 class TestTheDailyJobWritesDownAWarsLastDay(unittest.TestCase):
@@ -781,7 +812,8 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
 class TestAWarOutlivesItsPage(unittest.TestCase):
     """A page can be folded into the one that says the same words (content/moved.csv), and an address a game reads must go on answering.
     War 1 is over a page folded into belief a, 2 over one that is gone and named nowhere, 3 the same but over, with the Score of its last
-    day written down before the page went, 4 over belief b, which is a draft, 5 over the claim r1 and 6 over an interest, which no form can start."""
+    day written down before the page went, 4 over belief b, which is a draft, 5 over the claim r1 and 6 over an interest, which no form can start.
+    7 and 8 are over the folded page and have ended, 7 before it was folded and 8 after, and 9 is over r1, which had no Score on its last day."""
 
     @classmethod
     def setUpClass(cls):
@@ -792,8 +824,8 @@ class TestAWarOutlivesItsPage(unittest.TestCase):
                      edges + [dict(page='a', section='criterion', claim='y1')], src, topics=IT.read_topics(src))
         with open(os.path.join(src, 'moved.csv'), 'w', encoding='utf-8') as fh: fh.write('key,to\nold-a,older-a\nolder-a,a\n')
         rows = []
-        for n, (page, ends) in enumerate((('old-a', ''), ('gone', ''), ('gone', '2020-06-30'), ('b', ''), ('r1', ''), ('i1', '')), 1): rows = W.record(rows, n, page, f'2020-01-0{n}', ends, 1.0, 3, 'ann', n)
-        W.write(src, rows); MK.write_marks(src, {('gone', '2020-06-30'): 1.47}, {}); RC.write(src, {RC.war(w): [RC.Recount('a' * 40, '2020-02-01', '0' * 40, 1.0, 1.25)] for w in (1, 3)})
+        for n, (page, ends) in enumerate((('old-a', ''), ('gone', ''), ('gone', '2020-06-30'), ('b', ''), ('r1', ''), ('i1', ''), ('old-a', '2020-06-30'), ('old-a', '2020-07-31'), ('r1', '2020-07-31')), 1): rows = W.record(rows, n, page, f'2020-01-0{n}', ends, 1.0, 3, 'ann', n)
+        W.write(src, rows); MK.write_marks(src, {('gone', '2020-06-30'): 1.47, ('old-a', '2020-06-30'): 0.6, ('old-a', '2020-07-31'): MK.GONE, ('r1', '2020-07-31'): MK.GONE}, {}); RC.write(src, {RC.war(w): [RC.Recount('a' * 40, '2020-02-01', '0' * 40, 1.0, 1.25)] for w in (1, 3)})
         cls.built = {}
         for gate in (False, True):
             out = tempfile.mkdtemp(prefix='wars-gone-'); cls.addClassCleanup(shutil.rmtree, out, True); cls.built[gate] = (out, *RS.build(src, out, gate=gate))
@@ -805,7 +837,7 @@ class TestAWarOutlivesItsPage(unittest.TestCase):
         with open(os.path.join(self.built[gate][0], API.DIR, 'wars', f'{war}.json'), encoding='utf-8') as fh: return json.load(fh)
 
     def test_each_goes_on_having_its_page_and_its_file_and_only_a_drafts_war_is_left_out_with_the_draft(self):
-        for gate, wars in ((False, '123456'), (True, '12356')):
+        for gate, wars in ((False, '123456789'), (True, '12356789')):
             out, c, broken = self.built[gate]; self.assertEqual(broken, [])
             self.assertEqual(sorted(os.listdir(os.path.join(out, 'w'))), [f'{w}.html' for w in wars])
             self.assertEqual(sorted(os.listdir(os.path.join(out, API.DIR, 'wars'))), [f'{w}.json' for w in wars])
@@ -824,10 +856,20 @@ class TestAWarOutlivesItsPage(unittest.TestCase):
         self.assertEqual(self.data('5')['belief']['key'], 'r1'); self.assertIsNotNone(self.data('5')['score']); self.assertIn('take-part', self.page('5'))
 
     def test_one_that_was_over_before_its_page_went_keeps_every_number(self):
-        h, j = self.page('3'), self.data('3'); self.assertNotIn('nothing to compare', h)
+        h, j = self.page('3'), self.data('3'); self.assertNotIn('nothing to compare', h); self.assertIn('>The page this war began on is gone. The Scores here are the ones it had before.</p>', h)
         self.assertEqual(re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', h), [('Score at the start', '+1.00'), ('Score at the end', '+1.47'), ('Rule change', '+0.25, left out of Change'),
                                                                         ('Change', '+0.22'), ('Player strength', f'{W.BASE + 22:,} for and {W.BASE - 22:,} against')])
         self.assertEqual((j['state'], j['score'], j['change'], j['rule_changes']), ('ended', 1.47, 0.22, [{'day': '2020-02-01', 'from': 1.0, 'to': 1.25}]))
+
+    def test_one_that_ended_says_whose_scores_it_shows_under_the_title_of_another_page(self):
+        """It stood under the new page's title with the old page's Scores and no word of it, beside a link to a page with other numbers."""
+        title = '<h1><a href="../p/a.html">Cities should plant more trees.</a></h1>'
+        for war, score, said in (('7', 0.6, 'The page this war began on is now the one above. The Scores here are the ones it had before.'),
+                                 ('8', None, 'The page this war began on is now the one above and had no Score on the last day of the war, so there is nothing to compare.')):
+            h, j = self.page(war), self.data(war); self.assertIn(title, h); self.assertIn(f'<p class="facts">{said}</p>', h); self.assertNotIn('take-part', h); self.assertEqual((j['state'], j['score'], j['belief']['key']), ('ended', score, 'old-a'))
+        h = self.page('9'); self.assertIn('<p class="facts">The page this war is over had no Score on the last day of the war, so there is nothing to compare.</p>', h); self.assertIn('take-part', h); self.assertNotIn('nothing to compare', self.page('5'))
+        with open(os.path.join(self.built[False][0], 'wars.html'), encoding='utf-8') as fh: rows = {re.search(r'w/(\d+)\.html', r).group(1): r for r in re.findall(r'<tr><td class="rk">.*?</tr>', fh.read(), re.S)}
+        self.assertEqual((len(rows), {w for w, r in rows.items() if ' · Began on a page that is now this one</div>' in r}), (9, set('178')))
 
     def test_the_links_of_a_wars_page_are_checked_with_every_other_pages(self):
         import render_site as RS

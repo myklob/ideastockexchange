@@ -5,7 +5,7 @@ same Change, a pool is as far from the number it has to beat, and a belief's ste
 goes on counting as it was counted then, and what is filed after it counts as the new rule counts it. The repositories are made up,
 a few pages each, with commits dated by the test, and a change in the rule multiplies every Score by a number. One class at the end
 has the site's own code in place of that number (TestTheCodeOfAVersion)."""
-import ast, contextlib, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, types, unittest
+import ast, collections, contextlib, datetime, io, json, os, random, re, shutil, subprocess, sys, tempfile, types, unittest
 from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -96,7 +96,8 @@ class TheJob(unittest.TestCase):
             v = real(content)
             if refused in v.pages: raise KeyError('claim')
             return v._replace(pages={p: s._replace(score=s.score * times, entries={k: e._replace(weight=e.weight * times) for k, e in s.entries.items()}) for p, s in v.pages.items()})
-        def ask(repo, code, content, into):
+        def ask(repo, code, content, into, pools=None):
+            if pools is not None: return H.posted(content, pools)
             self.asked.append(code)
             rule = dict(re.findall(r'(?m)^(TIMES|REFUSED) = (.*)$', subprocess.run(['git', '-C', repo.root, 'show', f'{code}:{H.AT}tally.py'], capture_output=True, text=True).stdout))
             try: return {p: MK.shown(s.score) for p, s in by(content, float(rule.get('TIMES', 1)), rule.get('REFUSED', '')).pages.items()}
@@ -150,7 +151,7 @@ class TheJob(unittest.TestCase):
         self.said = said.getvalue()
         return done
 
-    def settle(self, today): return MARKS.take(self.content, datetime.date.fromisoformat(today), MARKS.scores(self.r.root, datetime.date.fromisoformat(today)))
+    def settle(self, today): return MARKS.take(self.content, datetime.date.fromisoformat(today), *MARKS.asked(self.r.root, datetime.date.fromisoformat(today)))
 
     def stopped(self, today):
         """What the job says as it stops, when it does stop and leaves every file as it was."""
@@ -171,7 +172,7 @@ class TheJob(unittest.TestCase):
     def pool(self, due='2026-10-31', page='b'):
         table, marks = self.table(), MK.read_marks(self.content)
         return MK.Book(MK.read(self.content), lambda k: 0.5, None, lambda k, d: marks.get((k, d)), None,
-                       lambda k, d, v: RC.left_out(table.get(RC.pool(k, d, v), ()))).line(page, due)
+                       lambda k, d, v: RC.left_out(table.get(RC.pool(k, d, v, table), ()))).line(page, due)
 
     def pool_b(self, due='2026-10-31'): return RC.pool('b', due, self.pool(due)['commit'])
 
@@ -325,6 +326,23 @@ class TestAWarGoesOnFromTheVersionItBeganFrom(TheJob):
         self.rule('2026-09-02 11:00', 1.7); self.night('2026-09-02', '11:05'); self.assertNotIn(RC.war(1), self.table(), 'nothing says when the war began, and it was counted past a change all the same')
         before = self.change(1); self.rule('2026-09-03 09:00', 0.4); self.night('2026-09-03', '09:05'); self.assertEqual(self.change(1), before); self.assertEqual(len(self.table()[RC.war(1)]), 1)
 
+    def test_one_nobody_can_read_is_passed_over_said_and_counted_from_its_own_version_once_it_is_put_right(self):
+        self.begin(1, '2026-09-02 08:00')(); self.begin('pool', '2026-09-02 08:10', '2026-10-31')(); self.begin(2, '2026-09-02 08:20', '2026-09-03', page='r1')()
+        paths = [W.path(self.content), MK.path_of(self.content)]; right = [H.open_text(p) for p in paths]
+        def put(at, texts):
+            for p, text in zip(paths, texts):
+                with open(p, 'w', encoding='utf-8', newline='') as fh: fh.write(text)
+            self.r.put(at, 'edited')
+        put('2026-09-02 09:00', [t.replace(',2026-09-02,', ',9/2/2026,', 1) for t in right]); named = 'wars.csv, line 2; stakes.csv, line 2'
+        self.assertEqual('; '.join(H.unread(self.content)), named); self.rule('2026-09-02 12:00', 1.7); self.assertIsNotNone(self.night('2026-09-02', '12:05')); self.assertEqual((self.change(2), {k[:2] for k in self.table()}), (0.0, {('belief', 'b'), RC.war(2)[:2]}))
+        def marks(*asked):
+            with contextlib.redirect_stdout(io.StringIO()) as said, mock.patch.object(K, 'ROOT', self.r.root): code = MARKS.main([*asked, '--content', self.content, '--today', '2026-09-04'])
+            return code, said.getvalue()
+        self.assertEqual(marks('--due'), (0, '3\n'), 'a night with such a line and nothing else to do says nothing')
+        code, said = marks('--record', '--dry-run'); self.assertEqual(code, 1); self.assertIn(f'::error::A war or a bet counts for nothing until its line has been put right: {named}\n', said); self.assertEqual(set(MK.read_marks(self.content)), {('r1', '2026-09-03')}, 'the rest have to wait for it')
+        put('2026-09-04 08:00', right); self.assertEqual((self.waiting('2026-09-04') > 0, marks('--due'), marks('--record', '--dry-run')), (True, (0, '0\n'), (0, '')))
+        self.night('2026-09-04', '08:05'); self.assertEqual((self.change(1), self.ahead(), self.change(2)), (0.0, 0.0, 0.0), 'nothing was filed, and a side is ahead')
+
     def test_a_version_typed_by_hand_that_is_in_no_history_stops_it_and_an_empty_one_lets_it_go_on(self):
         with_version = lambda version: W.write(self.content, W.record([], 1, 'b', '2026-09-02', None, 0.5, 3, 'ann', 1, version))
         with_version('0' * 40); self.r.put('2026-09-02 09:00', 'begun')
@@ -337,8 +355,39 @@ class TestAWarGoesOnFromTheVersionItBeganFrom(TheJob):
         with_version(''); self.r.put('2026-09-02 10:00', 'put right'); self.assertEqual(self.waiting('2026-09-02'), 0); self.assertIsNone(self.night('2026-09-02', '10:05'))
 
 
+class TestAChangeThatWasMetOnAnotherBranch(TheJob):
+    """The line about it names a version the default branch has never held, and the job meets the change again under the name it has there. Both once
+    stood in the table, so the change was left out twice and the side it had moved came out behind."""
+
+    def setUp(self):
+        super().setUp()
+        self.r.commit('2026-09-01 09:00', [FOR, FOUND, BENEATH], e1='rct'); self.rule('2026-09-01 10:00', 1.0); self.night('2026-09-02')
+        self.begin(1, '2026-09-02 08:00')(); self.begin('pool', '2026-09-02 08:10', '2026-10-31')(); self.night('2026-09-03'); self.steady_was = self.steady()
+
+    def names(self): return [[r.code for r in self.table()[which]] for which in (RC.war(1), self.pool_b())]
+
+    def left_out_once(self, by):
+        self.assertEqual(self.names(), [[by]] * 2); self.assertEqual((self.change(1), self.ahead(), self.steady()), (0.0, 0.0, self.steady_was), 'nothing was filed, and a side is ahead')
+
+    def test_a_record_brought_up_to_date_by_hand_on_a_branch_that_is_then_merged(self):
+        self.r.git('checkout', '-q', '-b', 'a-rule'); code = self.rule('2026-09-03 10:00', 1.7)
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(H.main(['--write', '--content', self.content, '--repo', self.r.root, '--today', '2026-09-03']), 0)
+        self.r.put('2026-09-03 10:05', 'by hand'); self.left_out_once(code)
+        self.r.git('checkout', '-q', 'master'); self.r.git('merge', '-q', '--no-ff', '-m', 'merged', 'a-rule', at='2026-09-03 11:00 +0000'); merged = self.head()
+        self.night('2026-09-03', '11:10'); self.left_out_once(merged)
+        self.rule('2026-09-03 12:00', 0.4); self.night('2026-09-03', '12:05'); self.assertEqual((self.change(1), self.ahead(), [len(n) for n in self.names()]), (0.0, 0.0, [2, 2]))
+
+    def test_a_merge_made_the_other_way_round(self):
+        """Somebody commits in a clone of the default branch and pulls, and what the branch held becomes the merge's second parent."""
+        self.r.git('checkout', '-q', '-b', 'clone'); self.r.git('checkout', '-q', 'master'); code = self.rule('2026-09-03 10:00', 1.7); self.night('2026-09-03', '10:20'); self.left_out_once(code)
+        self.r.git('checkout', '-q', 'clone')
+        with open(os.path.join(self.r.root, 'note.txt'), 'w', encoding='utf-8') as fh: fh.write('a file the site does not read\n')
+        self.r.put('2026-09-03 10:30', 'in a clone'); self.r.git('merge', '-q', '--no-ff', '-m', 'pulled', 'master', at='2026-09-03 10:31 +0000'); self.r.git('branch', '-f', 'master', 'clone'); self.r.git('checkout', '-q', 'master')
+        merged = self.head(); self.assertNotIn(code, {v.commit for v in self.r.repo().line()}); self.night('2026-09-03', '10:50'); self.left_out_once(merged)
+
+
 class TestWhichTablesAChangeIsCountedOn(TheJob):
-    """The tables as they stood just before a change, wherever both the code before it and its own can count them. Code changes together with
+    """The tables the pages last showed before a change, wherever both the code before it and its own can count them. Code changes together with
     the tables it needs, and some of it cannot read what stood before or never reads anything."""
 
     ROWS, N = [FOR, FOUND, BENEATH], ('n', 'argument', 'agree', 'r4')
@@ -393,6 +442,53 @@ class TestWhichTablesAChangeIsCountedOn(TheJob):
 
     def head_tables(self): return next(v.commit for v in reversed(self.r.repo().line()) if v.tables)
 
+    def test_code_a_war_was_begun_by_stood_whatever_it_cannot_count_before_and_after(self):
+        """The page it cannot read was there when it came and is back when it is changed. In between the site showed its Scores."""
+        self.tables('2026-09-02 08:00', [self.N]); self.rule('2026-09-02 09:00', 1.7, refused='n'); self.tables('2026-09-02 10:00'); self.begin(1, '2026-09-02 10:10')()
+        self.tables('2026-09-02 11:00', [self.N]); self.rule('2026-09-02 12:00', 0.4); self.night('2026-09-02', '12:05')
+        self.assertEqual((len(self.rows()), self.change(1)), (1, 0.0), 'nothing was filed, and what the code before it had done is left out as well')
+
+    def test_code_a_war_ended_by_did_too(self):
+        self.tables('2026-09-02 07:00'); self.tables('2026-09-02 08:00', [self.N]); self.begin(1, '2026-09-02 08:10', '2026-09-03')()
+        code = self.rule('2026-09-03 09:00', 1.7, refused='n'); self.tables('2026-09-03 10:00'); end = self.score()
+        self.tables('2026-09-04 00:05', [self.N]); self.rule('2026-09-04 00:10', 0.4); self.night('2026-09-04')
+        self.assertEqual((MK.read_marks(self.content), [r[0] for r in self.rows()], self.change(1)), ({('b', '2026-09-03'): end}, [code], 0.0), 'nothing was filed, and the rule decided a war')
+
+    def test_one_that_names_no_version_goes_on_past_a_change_that_cannot_be_told(self):
+        self.gone_and_back(lambda: (self.begin(1, '2026-09-02 08:10', page='n', commit=False)(), self.begin(2, '2026-09-02 08:20')(), self.night('2026-09-03'))); self.night('2026-09-03', '12:05')
+        self.assertEqual(self.said.count('::warning::What a change in the code did to war 1 cannot be told, and it names no version, so it goes on as if nothing had changed (no tables that have the page n can be counted'), 2)
+        self.assertEqual((RC.war(1) in self.table(), len(self.rows(RC.war(2)))), (False, 2))
+
+    def gone_and_back(self, begin):
+        """A claim that is there again by the code in force, after code that could not count any tables that have it."""
+        self.tables('2026-09-02 08:00', [self.N]); begin(); self.tables('2026-09-03 09:00'); self.rule('2026-09-03 10:00', 1.7, refused='n'); self.rule('2026-09-03 11:00', 0.4); self.tables('2026-09-03 12:00', [self.N, ('n', 'argument', 'agree', 'g1')])
+        self.assertTrue(self.score('n'))
+
+    def test_a_page_with_no_score_now_holds_nobody_up(self):
+        """A war with no last day over a claim that has been folded into another since. Code that reads none of the tables of that time stopped the
+        job every night, for every war and bet there was, over one that has no Score to compare."""
+        self.begin(1, '2026-09-02 08:00', page='r1')(); self.begin('pool', '2026-09-02 08:05', '2026-10-31', page='r1')(); self.begin(2, '2026-09-02 08:10', '2026-09-04')(); start = self.score()
+        self.r.commit('2026-09-02 09:00', [FOUND, MORE], e1='rct'); filed = self.score(); self.assertNotEqual(filed, start); self.night('2026-09-03')
+        code = self.rule('2026-09-03 09:00', 1.7, refused='x1'); self.night('2026-09-05')
+        self.assertEqual(re.findall(r'did to (\S+ \S+)(?: \S+)? cannot be told, and its page has no Score to compare, so it goes on', self.said), ['war 1', 'pool r1'])
+        self.assertEqual((MK.read_marks(self.content), self.change(2), self.rows(RC.war(2))[0][0], RC.war(1) in self.table()), ({('b', '2026-09-04'): self.score()}, MK.shown(filed - start), code, False))
+
+    def test_code_that_can_count_nothing_yet_stops_the_job_whether_the_page_has_a_score_or_not(self):
+        """Nothing can be published while it stands, so somebody has to put it right. Passed over, the change stayed in the Change of a war whose page came back."""
+        self.begin(1, '2026-09-02 08:00', page='r1')(); self.begin('pool', '2026-09-02 08:05', '2026-10-31', page='r1')(); self.night('2026-09-02', '08:10')
+        self.r.commit('2026-09-02 09:00', [FOUND, self.N], kinds=('n',), e1='rct'); code = self.rule('2026-09-02 10:00', 1.7, refused='n')
+        self.assertRegex(self.stopped('2026-09-02'), rf'cannot be told for war 1 \(the newest code \({code}\) cannot count the tables it stands beside: .*, pool r1 2026-10-31 \(')
+        self.r.commit('2026-09-02 11:00', [FOR, FOUND, BENEATH], e1='rct'); self.night('2026-09-02', '11:05')
+        self.assertEqual((self.change(1), self.ahead(page='r1'), [r[0] for r in self.rows()]), (0.0, 0.0, [code]), 'nothing was filed on the page, and the rule decides')
+
+    def test_a_page_that_is_a_belief_or_a_claim_no_more_is_read_on_the_last_tables_that_had_it_as_one(self):
+        """Its key is still in the table of pages, so the tables since were taken for ones that have it, and none of them gives it a Score."""
+        had = self.tables('2026-09-02 08:00', [('b', 'interest', 'agree', 'r4'), ('r4', 'argument', 'agree', 'g1')], kinds=()); self.begin(1, '2026-09-02 08:10', page='r4')()
+        path = os.path.join(self.content, 'pages.csv'); before = H.open_text(path); after = before.replace('r4,,claim', 'r4,,interest'); self.assertNotEqual(after, before)
+        with open(path, 'w', encoding='utf-8', newline='') as fh: fh.write(after)
+        self.r.put('2026-09-02 09:00', 'kind'); self.assertEqual([k in self.r.repo().pages(self.head()) for k in ('r4', 'r1')], [False, True])
+        code = self.rule('2026-09-02 10:00', 1.7); self.night('2026-09-03'); self.assertEqual(self.rows(), [(code, had, self.score('r4', had, 1.0), self.score('r4', had))])
+
     def test_a_page_that_goes_and_comes_back_has_met_the_change_that_came_in_between(self):
         rows = [FOR, FOUND, BENEATH, self.N]; without = [('b', 'evidence', 'agree', 'e1', dict(source='City survey, 2020'))]
         self.r.commit('2026-09-02 07:00', rows, kinds=('n',), e1='rct'); self.night('2026-09-02', '07:05')
@@ -407,14 +503,13 @@ class TestWhichTablesAChangeIsCountedOn(TheJob):
         self.assertEqual({k[0]: [r.tables for r in v] for k, v in self.table().items() if k[1] != 'b'}, {'belief': [had], 'war': [had], 'pool': [had]}, 'a page that was gone is counted on the last tables that had it')
 
     def test_a_page_that_no_tables_both_can_count_have_ever_had_stops_the_job_until_somebody_has_put_it_right(self):
-        """A war over a claim that stood in the tables only while nobody but the code before the change could read them. Passed over, it would be
-        settled with the change in it."""
-        self.r.commit('2026-09-02 08:00', [FOR, BENEATH, MORE, self.N], kinds=('n',)); self.begin(1, '2026-09-02 08:10', '2026-09-03', page='r3')()
-        self.r.commit('2026-09-02 09:00', [FOR, BENEATH]); self.rule('2026-09-02 11:00', 1.7, refused='n')
-        for today in ('2026-09-02', '2026-09-04'): self.assertRegex(self.stopped(today), r'cannot be told for war 1 \(no tables that have the page r3 can be counted both by the code at [0-9a-f]{40} and by the code before it\)')
+        """A war over a page that has a Score today, and that no tables the code in between could count have ever had. Passed over, it would be settled with
+        the change in it."""
+        self.gone_and_back(lambda: self.begin(1, '2026-09-02 08:10', '2026-09-03', page='n')()); end = self.score('n')
+        for today in ('2026-09-03', '2026-09-04'): self.assertRegex(self.stopped(today), r'cannot be told for war 1 \(no tables that have the page n can be counted both by the code at [0-9a-f]{40} and by the code before it\)')
         # a person takes the version out of the row, and the job goes on
         W.write(self.content, [dict(w, commit='') for w in W.read(self.content)]); self.r.put('2026-09-04 08:00', 'put right'); self.assertIsNotNone(self.night('2026-09-04', '09:05'))
-        self.assertEqual(MK.read_marks(self.content), {('r3', '2026-09-03'): MK.GONE})
+        self.assertEqual(MK.read_marks(self.content), {('n', '2026-09-03'): end})
 
 
 class TestAPoolIsTheOneItsFirstBetOpened(TheJob):
@@ -439,6 +534,18 @@ class TestAPoolIsTheOneItsFirstBetOpened(TheJob):
         self.join('2026-09-03 12:00', 905); self.assertEqual(self.pool()['people'], 2)
         for night in ('2026-09-03', '2026-09-04'):
             self.night(night, '13:00'); self.assertEqual((self.ahead(), self.table()[self.pool_b()]), (0.0, rows), night)
+
+
+    def test_one_whose_version_is_taken_out_keeps_what_had_been_left_out_of_it(self):
+        """That is how a person lets the job go on past a change it cannot tell. The pool went by another name from then on, so every change
+        that had been left out of it was back in, and the next one was left out of nothing."""
+        self.begin('pool', '2026-09-02 08:00', '2026-10-31')(); self.begin('pool', '2026-09-02 08:10', '2026-10-31', page='r1')(); self.rule('2026-09-02 09:00', 1.7); self.night('2026-09-02', '09:05')
+        ahead = lambda: (self.ahead(), self.ahead(page='r1')); table, moved = self.table(), self.pool()['line_now']; self.assertEqual(ahead(), (0.0, 0.0)); self.assertNotEqual(moved, self.pool()['line'])
+        MK.write(self.content, [dict(b, commit=None) for b in MK.read(self.content)]); self.r.put('2026-09-02 10:00', 'the versions are taken out'); self.assertIsNone(self.pool()['commit'])
+        for at, times, rows in (('2026-09-02 10:05', 1.7, 1), ('2026-09-03 09:00', 0.4, 2), ('2026-09-04 09:00', 2.3, 3)):
+            if rows > 1: self.rule(at, times)
+            self.night(at[:10], '09:05' if rows > 1 else '10:05'); self.assertEqual((ahead(), {len(v) for k, v in self.table().items() if k[0] == RC.POOL}), ((0.0, 0.0), {rows}), at)
+        self.assertEqual({k for k in self.table() if k[0] == RC.POOL}, {k for k in table if k[0] == RC.POOL}, 'a pool goes by two names')
 
 
 class TestWhatIsOver(TheJob):
@@ -480,6 +587,57 @@ class TestWhatIsOver(TheJob):
         self.r.commit('2026-09-03 08:00', rows, kinds=('n',), e1='rct'); end = self.score()
         self.r.commit('2026-09-04 00:10', rows[:3] + [MORE], e1='rct'); self.rule('2026-09-04 00:20', 1.7, refused='n'); self.night('2026-09-04')
         self.assertIn('The tables of 2026-09-03 cannot be read by the code in force now', self.said); self.assertEqual((MK.read_marks(self.content), self.change(1)), ({('b', '2026-09-03'): end}, MK.shown(end - start)))
+
+    def test_a_last_day_that_ends_with_versions_nobody_could_publish_is_settled_by_the_one_its_page_showed(self):
+        """A page the site cannot read is filed on a war's last day, and versions of the tables and of the code follow it, more than were once
+        looked through. The job stopped for that one war every night, with every other war and bet waiting behind it."""
+        good, n = [FOR, FOUND, BENEATH], ('n', 'argument', 'agree', 'r4'); self.rule('2026-09-02 07:00', 1.0, refused='n')
+        self.begin(1, '2026-09-02 08:00', '2026-09-03')(); self.begin(2, '2026-09-02 08:10', '2026-09-04', page='r1')(); self.begin('pool', '2026-09-02 08:20', '2026-10-31')(); self.night('2026-09-03')
+        tables, code = self.head_tables(), self.rule('2026-09-03 07:00', 1.7, refused='n')
+        for k in range(H.TRIES + 1): self.r.commit(f'2026-09-03 08:{k:02d}', good + [n] + [MORE] * (k % 2), kinds=('n',), e1='rct')
+        for k in range(H.TRIES + 1): self.rule(f'2026-09-03 09:{k:02d}', 2.3, refused='n')
+        self.r.commit('2026-09-04 08:00', [FOR, AGAINST, BENEATH], e1='rct'); self.rule('2026-09-04 09:00', 0.4, refused='n'); self.night('2026-09-05', '00:27')
+        self.assertIn('The last tables of 2026-09-03 cannot be counted by the code that stood there', self.said)
+        self.assertEqual(MK.read_marks(self.content), {('b', '2026-09-03'): self.score('b', tables, 1.7), ('r1', '2026-09-04'): self.score('r1')})
+        self.assertEqual((self.change(1), self.change(2), self.ahead()), (0.0,) * 3, 'nothing these rest on was filed where a page could show it, and a side is ahead')
+        self.assertEqual(self.table()[RC.war(1)], [RC.Recount(code, '2026-09-03', tables, self.score('b', tables, 1.0), self.score('b', tables, 1.7))])
+
+    def test_a_last_day_nothing_can_be_counted_for_holds_up_nobody_else(self):
+        """The machine the job runs on has moved to a Python that cannot run the code of that time."""
+        self.begin(1, '2026-09-02 08:00', '2026-09-03')(); self.rule('2026-09-03 09:00', 2.3); self.rule('2026-09-04 09:00', 1.7); self.begin(2, '2026-09-04 09:10', '2026-09-05')(); self.begin('pool', '2026-09-04 09:20', '2026-10-31')(); self.rule('2026-09-04 10:00', 0.4)
+        ask, line = H.Repo.ask, self.r.repo().line(); old = {v.commit for v in line if v.code and v.day < '2026-09-04'}; self.assertEqual(len(old), 2)
+        with mock.patch.object(H.Repo, 'ask', lambda repo, code, *more: 'SyntaxError: invalid syntax' if code in old else ask(repo, code, *more)):
+            self.assertIsNotNone(self.night('2026-09-06', '00:27', settle=False), 'the job stopped')
+            self.assertIn('::warning::Nothing by the last day of war 1 can be counted by its own code', self.said); self.assertNotIn('war 2', self.said); self.assertNotIn('pool', self.said)
+            with contextlib.redirect_stdout(io.StringIO()) as said: got = self.settle('2026-09-06')
+        self.assertEqual((got, MARKS.waiting(self.content, datetime.date(2026, 9, 6))), ([('b', '2026-09-05', self.score())], [('b', '2026-09-03')])); self.assertIn('::warning::No version by the end of 2026-09-03 can be counted by its own code (SyntaxError', said.getvalue())
+        self.assertEqual((self.change(2), self.ahead(), RC.war(1) in self.table()), (0.0, 0.0, False), 'nothing was filed, and a side is ahead')
+
+    def test_what_is_filed_on_the_day_after_has_no_part_in_what_a_change_did_on_the_last(self):
+        """The new code could not count the tables it was put beside, and the ones put right that evening it could. What it did was read from the last
+        tables it had stood beside when the job ran, so what somebody filed after midnight decided a war that was over."""
+        self.r.commit('2026-09-02 07:00', [FOR, FOUND, ('n', 'argument', 'agree', 'r4')], kinds=('n',), e1='rct'); self.begin(1, '2026-09-02 08:00', '2026-09-03')(); self.begin('pool', '2026-09-02 08:10', '2026-09-03')(); start = self.score(); self.night('2026-09-03')
+        code = self.rule('2026-09-03 10:00', 1.7, refused='n'); self.stopped('2026-09-03'); right = self.r.commit('2026-09-03 12:00', [FOR, FOUND, MORE], e1='rct'); was, end = self.score(times=1.0), self.score()
+        self.r.commit('2026-09-04 02:00', [FOUND, MORE, ('b', 'argument', 'agree', 'r4'), ('b', 'argument', 'agree', 'x2')], e1='rct'); self.night('2026-09-04', '05:00')
+        filed = MK.shown(was - start); self.assertTrue(filed); row = [RC.Recount(code, '2026-09-03', right, was, end)]
+        self.assertEqual((self.change(1), MK.shown(MK.read_marks(self.content)['b', '2026-09-03'] - self.pool('2026-09-03')['line_now'])), (filed, filed)); self.assertEqual((self.table()[RC.war(1)], self.table()[self.pool_b('2026-09-03')]), (row, row))
+
+    def test_a_run_in_the_minutes_after_midnight_goes_by_nothing_of_the_new_day(self):
+        """A run that starts within ten minutes of midnight works from the day before (marks.yml), and the branch may hold versions of the new one. The
+        code of the last evening never stood on that day, and was once counted, for a war of that day, on tables put right after it."""
+        self.r.commit('2026-09-02 07:00', [FOR, FOUND, BENEATH], e1='rct'); self.begin(1, '2026-09-02 08:00', '2026-09-03')(); self.begin('pool', '2026-09-02 08:10', '2026-09-03')(); start = self.score(); self.night('2026-09-03')
+        self.rule('2026-09-03 20:00', 1.7, refused='x1'); self.r.commit('2026-09-04 00:02', [FOR, FOUND], e1='rct'); self.rule('2026-09-04 00:05', 1.7)
+        self.night('2026-09-03', '23:59'); self.assertEqual((MK.read_marks(self.content), set(self.table()) - {BELIEF_B}), ({}, set())); self.night('2026-09-04', '00:40')
+        self.assertEqual((MK.read_marks(self.content), self.change(1), self.pool('2026-09-03')['line_now']), ({('b', '2026-09-03'): start}, 0.0, start), 'nothing was filed by the last day, and a side is ahead')
+
+    def head_tables(self): return next(v.commit for v in reversed(self.r.repo().line()) if v.tables)
+
+    def test_a_change_that_moved_nothing_holds_up_no_score(self):
+        """Such a change is not written down, and on a day with nothing filed the record has nothing to add either, so nothing the job writes says
+        that the war has met it."""
+        self.begin(1, '2026-09-02 08:00', '2026-09-03')(); self.night('2026-09-03'); self.rule('2026-09-03 09:00', 1.0)
+        with contextlib.redirect_stdout(io.StringIO()): self.assertIsNone(H.update(self.content, self.r.repo(), '2026-09-04')); got = self.settle('2026-09-04')
+        self.assertEqual((got, self.change(1), self.waiting('2026-09-04')), ([('b', '2026-09-03', self.score())], 0.0, 1))
 
     def test_no_score_is_written_down_until_the_change_has_been(self):
         """A Score is written down once. Taken before the job knows what the rule did, it would decide a bet by the change, and nothing could
@@ -523,6 +681,7 @@ class TestTheRecordBesideTheRuleInForce(TheJob):
         self.assertEqual(H.read_days(self.content)[-1][:2], ('2026-09-02', recorded)); self.rule('2026-09-03 09:00', 1.7); self.night('2026-09-03', '09:05')
         self.assertNotEqual(H.read_days(self.content)[-1][:2], ('2026-09-02', recorded), 'the day still reads from the same tables, so this test shows nothing')
         self.assertEqual([(r.tables, r.was, r.now) for r in self.table()[BELIEF_B]], [(recorded, was, self.score('b', recorded))])
+        self.assertEqual({key for of, key, *_ in self.table() if of == RC.BELIEF}, {'b'}, 'a belief only the later tables have was never recorded by the old rule, and is said to have been moved by the new one')
 
     def test_where_the_last_day_cannot_be_read_the_newest_day_before_it_says_what_the_rule_did(self):
         rows = [FOR, FOUND, BENEATH]; n = ('n', 'argument', 'agree', 'r4')
@@ -567,42 +726,98 @@ class TestOneVersionAfterAnother(unittest.TestCase):
     """Which code and which tables a change is counted by and on, with a branch in place of a repository: ct is a version that changed both, - one
     that changed neither."""
 
-    def did(self, versions, i, known=(), **kw):
-        chain = H.Chain(Branch(versions, **kw)); chain.known |= set(known); got = chain.did(i)
+    NOW = 99                                     # a war still running goes by everything there is
+
+    def did(self, versions, i, **kw):
+        got = H.Chain(Branch(versions, **kw)).did(i, self.NOW)
         return got and (got[0], got[2]['p'], got[3]['p'])
 
-    def test_a_change_is_counted_on_the_tables_just_before_it_by_the_code_before_it_and_by_its_own(self):
+    def test_a_change_is_counted_on_the_tables_the_pages_last_showed_before_it_by_the_code_before_it_and_by_its_own(self):
         self.assertEqual(self.did('ct t - c t', 3), (0, ('v0', 'v1'), ('v3', 'v1')))
         self.assertEqual(self.did('ct t c - c', 4), (2, ('v2', 'v1'), ('v4', 'v1')), 'the code before a change is the last that stood')
         self.assertEqual(self.did('ct t ct t', 2), (0, ('v0', 'v1'), ('v2', 'v1')), 'the tables that came with a change are not the ones before it')
+        # what is filed while the code cannot count it is first shown by the code put there after it, and counts by that one
+        self.assertEqual(self.did('ct t t t c', 4, cannot=[(0, 2), (0, 3)]), (0, ('v0', 'v1'), ('v4', 'v1')))
+        self.assertEqual(self.did('ct t c t c', 4, cannot=[(2, 1), (2, 3)]), (0, ('v0', 'v1'), ('v4', 'v1')), 'and so is what is filed beside code that never stood')
 
-    def test_where_one_of_the_two_cannot_count_those_the_next_that_both_can_are_taken(self):
+    def test_where_the_new_code_cannot_count_those_the_first_a_page_showed_by_it_are_taken(self):
         self.assertEqual(self.did('ct t ct t t c', 2, cannot=[(2, 1)]), (0, ('v0', 'v2'), ('v2', 'v2')), 'the ones it came with')
-        self.assertEqual(self.did('ct t c t t c', 2, cannot=[(2, 1)]), (0, ('v0', 'v4'), ('v2', 'v4')), 'the last ones it was in force for')
-        self.assertEqual(self.did('ct t t ct', 3, cannot=[(3, 2), (0, 3)]), (0, ('v0', 'v1'), ('v3', 'v1')), 'the last from before it that both can')
+        self.assertEqual(self.did('ct t c t t c', 2, cannot=[(2, 1)]), (0, ('v0', 'v3'), ('v2', 'v3')), 'or the first of a later day')
+
+    def test_where_neither_will_do_the_nearest_that_both_can_count_are_taken(self):
+        self.assertEqual(self.did('ct t t ct t', 3, cannot=[(3, 2), (0, 3)]), (0, ('v0', 'v1'), ('v3', 'v1')), 'from before the change')
+        self.assertEqual(self.did('ct t c t t t', 2, cannot=[(2, 0), (2, 1), (0, 3)]), (0, ('v0', 'v4'), ('v2', 'v4')), 'and from after it where there are none')
         with self.assertRaisesRegex(H.Untold, 'no tables can be counted both by the code at v2 and by the code before it'): self.did('ct t ct', 2, cannot=[(2, 0), (2, 1), (0, 2)])
 
     def test_code_that_never_stood_is_met_with_the_change_after_it(self):
         self.assertIsNone(self.did('ct t c c', 2, cannot=[(2, 1)])); self.assertEqual(self.did('ct t c c', 3, cannot=[(2, 1)]), (0, ('v0', 'v1'), ('v3', 'v1')))
         with self.assertRaisesRegex(H.Untold, r'the newest code \(v2\) cannot count the tables it stands beside: v2 cannot count v1'): self.did('ct t c', 2, cannot=[(2, 1)])
+        self.assertEqual(self.did('ct t c t c', 4, cannot=[(2, 3)]), (2, ('v2', 'v1'), ('v4', 'v1')), 'code that stood until tables came that it cannot count is taken for code that never did')
         with self.assertRaisesRegex(H.Untold, 'no code before v2 can count the tables it stood beside'): self.did('c t c', 2, cannot=[(0, 0), (0, 1)])
-        # code a war was begun by, or a run counted by, stood for all that neither its first tables nor its last can be counted by it
-        broken = dict(cannot=[(1, 1), (1, 3)]); self.assertIsNone(self.did('ct ct t t c', 1, **broken)); self.assertEqual(self.did('ct ct t t c', 1, [1], **broken), (0, ('v0', 'v0'), ('v1', 'v0')))
-        self.assertEqual((self.did('ct ct t t c', 4, **broken)[0], self.did('ct ct t t c', 4, [1], cannot=[(1, 1)])[0]), (0, 1))
+        # code stood for all that neither its first tables nor its last can be counted by it, where any in between can: the pages showed those
+        between = dict(cannot=[(1, 1), (1, 3)]); self.assertEqual(self.did('ct ct t t c', 1, **between), (0, ('v0', 'v0'), ('v1', 'v0'))); self.assertEqual(self.did('ct ct t t c', 4, **between)[0], 1)
+        self.assertEqual(self.did('ct ct t t c', 4, cannot=[(1, 1), (1, 2), (1, 3)])[0], 0)
+        n = 5 * H.TRIES; self.assertEqual(self.did('ct' + ' c' * n, n, cannot=[(k, 0) for k in range(1, n)])[0], 0, 'however many never did')
+
+    def test_what_is_over_goes_by_nothing_that_was_put_there_after_it(self):
+        """The new code cannot count the tables it was put beside, and can count the ones that came next. It was once counted on the last it had stood
+        beside when the job ran, so what was filed on the day after a war's last day said how far the change had moved its Score."""
+        on = lambda upto, *cannot: H.Chain(Branch('ct t c t t t', cannot=[(2, 1), *cannot])).did(2, upto)[1]
+        self.assertEqual([on(upto) for upto in (3, 4, 5, self.NOW)], [3] * 4)
+        nothing_by_then = (0, 3), (2, 0); self.assertEqual(on(5, *nothing_by_then), 4)
+        with self.assertRaisesRegex(H.Untold, 'no tables can be counted both by the code at v2'): on(3, *nothing_by_then)
 
     def test_the_pages_go_on_showing_the_version_before_one_its_own_code_cannot_count(self):
         published = lambda versions, i, **kw: H.Chain(Branch(versions, **kw)).published(i)
         self.assertEqual(published('ct t - c', 2), 2); self.assertEqual(published('ct t - c', 3, cannot=[(3, 1)]), 2); self.assertEqual(published('ct t t - ', 3, cannot=[(0, 2)]), 1)
         self.assertEqual(published('ct t c t', 3, cannot=[(2, 3), (2, 1)]), 1)
         with self.assertRaisesRegex(H.Unreadable, 'v0 cannot count v0'): published('ct', 0, cannot=[(0, 0)])
-        far = ' '.join(['ct'] * (H.TRIES + 2)); n = H.TRIES + 1; self.assertEqual(published(far, n, cannot=[(k, k) for k in range(3, n + 1)]), 2)
-        with self.assertRaises(H.Unreadable): published(far, n, cannot=[(k, k) for k in range(2, n + 1)])
+        # however many there are: twelve merges on top of a broken one once stopped the job for good
+        n = 5 * H.TRIES; self.assertEqual(published(' '.join(['ct'] * (n + 1)), n, cannot=[(k, k) for k in range(1, n + 1)]), 0)
+        with self.assertRaisesRegex(H.Unreadable, 'the repository holds none'): published('- t c', 1)
 
-    def test_a_page_that_was_gone_is_read_on_the_last_tables_that_had_it(self):
-        def did_to(versions, i, since, **kw): return H.Chain(Branch(versions, **kw)).did_to('p', i, since)
-        self.assertEqual(did_to('ct t t t c', 4, 0), (3, ('v0', 'v3'), ('v4', 'v3')))
-        for gone, on in (((3,), 2), ((2, 3), 1), ((1, 2, 3), 0)): self.assertEqual(did_to('ct t t t c', 4, 0, without=gone), (on, ('v0', f'v{on}'), ('v4', f'v{on}')), gone)
-        with self.assertRaisesRegex(H.Untold, 'no tables that have the page p can be counted both by the code at v4'): did_to('ct t t t c', 4, 0, without=[2, 3], cannot=[(4, 1)])
+    def test_a_page_that_was_gone_is_read_on_the_last_version_shown_that_had_it(self):
+        def did_to(versions, i, since=0, **kw): return H.Chain(Branch(versions, **kw)).did_to('p', i, since, self.NOW)
+        self.assertEqual(did_to('ct t t t c', 4), (3, ('v0', 'v3'), ('v4', 'v3')))
+        for gone, on in (((3,), 2), ((2, 3), 1), ((1, 2, 3), 0)): self.assertEqual(did_to('ct t t t c', 4, without=gone), (on, ('v0', f'v{on}'), ('v4', f'v{on}')), gone)
+        self.assertEqual(did_to('ct t t t c', 4, without=[2, 3], cannot=[(4, 1)]), (0, ('v0', 'v0'), ('v4', 'v0')), 'the last that have it and both can count')
+        self.assertEqual(did_to('ct t t c t', 3, without=[1, 2], cannot=[(3, 0)]), (4, ('v0', 'v4'), ('v3', 'v4')), 'or the first it is back on')
+        with self.assertRaisesRegex(H.Untold, 'no tables that have the page p can be counted both by the code at v4'): did_to('ct t t t c', 4, without=[2, 3], cannot=[(4, 1), (4, 0)])
+        # the last tables that had it can be ones no page showed, or ones the code that came after them was the first to show
+        self.assertEqual(did_to('ct t t t c', 4, without=[3], cannot=[(0, 2)]), (1, ('v0', 'v1'), ('v4', 'v1')))
+        self.assertEqual(did_to('ct t t c t c', 5, without=[4], cannot=[(0, 2)]), (3, ('v3', 'v2'), ('v5', 'v2')))
+        self.assertEqual(did_to('ct t t t t t c', 6, without=[1, 3, 5], cannot=[(0, 2), (0, 4)]), (0, ('v0', 'v0'), ('v6', 'v0')), 'it came back twice, and no page showed it')
+        with self.assertRaisesRegex(H.Untold, 'no tables that have the page p'): did_to('ct t c', 2, without=[0, 1])
+
+    def test_what_was_filed_counts_by_the_code_a_page_first_showed_it_by(self):
+        """Made-up histories, held to that sentence: the Score at the end less the one at the beginning less what every change did is what was filed, added up over
+        the versions the pages showed one after another. Some code cannot count some tables, and the page goes and comes back."""
+        seen = collections.Counter()
+        for seed in range(5000):
+            rng = random.Random(seed); n = 14; words = ['ct'] + rng.choices(['c', 't', 'ct', '-'], (3, 6, 1, 1), k=n - 1); some = rng.choice((0, 0.1, 0.25)); goes = rng.choice((0, 0.2))
+            cannot = {(c, t) for c in range(n) for t in range(n) if rng.random() < some}; without = {t for t in range(1, n) if rng.random() < goes}
+            times, filed = [rng.choice((1, 2, 3, 5)) for _ in range(n)], [rng.randrange(-9, 10) for _ in range(n)]
+            b = Branch(' '.join(words), cannot, without); chain = H.Chain(b); at = lambda v: int(v[1:]); score = lambda c, t: times[c] * filed[t]
+            can = lambda c, t: (c, t) not in cannot; has = lambda t: t not in without
+            here = [(H.last(chain.codes, i), H.last(chain.tables, i)) for i in range(n)]; shown = [i for i in range(n) if can(*here[i])]
+            began = next((i for i in shown if has(here[i][1])), None)
+            if began is None or began == shown[-1] or not has(here[shown[-1]][1]): continue
+            # the rule in words, with no use of the chain: the least and the most that can have been filed, and None where no tables will do
+            low = high = 0; (c, t), gone = here[began], []
+            for i in shown[shown.index(began) + 1:]:
+                c2, t2 = here[i]
+                if not has(t2): gone = (gone or [c]) + [c2]; continue
+                if gone: ways = [score(k, t2) - score(k, t) for k in gone + [c2]] if all(can(k, t) and can(k, t2) for k in gone + [c2]) else None
+                else: ways = next(([score(k, t2) - score(k, t)] for k in (c2, c) if can(k, t) and can(k, t2)), None)
+                if ways is None: low = None; break
+                low, high, c, t, gone = low + min(ways), high + max(ways), c2, t2, []
+            if low is None: seen['no tables will do'] += 1; continue
+            did = [chain.did_to('p', i, began, shown[-1]) for i in chain.codes if began < i <= shown[-1]]
+            moved = sum(score(at(now[0]), at(now[1])) - score(at(was[0]), at(was[1])) for _, was, now in filter(None, did))
+            told = score(*here[shown[-1]]) - score(*here[began]) - moved
+            self.assertTrue(low <= told <= high, f'history {seed}: {" ".join(words)}: {told} was filed as the chain has it, and between {low} and {high} as the rule has it')
+            seen['one answer' if low == high else 'a range'] += 1
+        self.assertGreater(min(seen[k] for k in ('one answer', 'a range', 'no tables will do')), 20, seen)
 
     def test_a_page_that_goes_more_than_once_is_read_on_the_tables_before_it_went_last(self):
         """Pages go when they are folded into another, and one can be filed again. The first time a page went was once taken for the only one."""
@@ -614,8 +829,8 @@ class TestOneVersionAfterAnother(unittest.TestCase):
 
     def test_what_one_change_needs_is_counted_ahead_and_nothing_else(self):
         """The counts are made side by side, so one that is missing here is made on its own and one too many costs as long as any."""
-        b = Branch('ct t c t c'); chain = H.Chain(b); chain.known.add(4); chain.ahead([2, 4]); ahead = list(b.asked); self.assertEqual(len(ahead), len(set(ahead)))
-        for i in (2, 4): chain.did(i)
+        b = Branch('ct t ct t c t'); chain = H.Chain(b); chain.ahead([2, 4]); ahead = list(b.asked); self.assertEqual(len(ahead), len(set(ahead)))
+        for i in (2, 4): chain.did(i, 5)
         self.assertEqual(set(b.asked), set(ahead))
 
 
@@ -698,6 +913,7 @@ class TestSomethingLandsWhileTheJobIsAtWork(TheJob):
         for said, named in ((at + 'c' * 40, was), ('Put a line right', was), (at + head, head), (f'Add a day about {at}{was}', head)):
             with open(os.path.join(self.content, H.DAYS), 'a', encoding='utf-8') as fh: fh.write('\n')
             self.r.put('2026-09-02 07:00', 'Add 2026-09-01 to the Score history\n\n' + said); self.assertEqual(self.r.repo().counted_from(), named, said)
+        self.r.put('2026-09-02 08:00', 'Put back what a night did\n\n' + at + was); self.assertEqual(self.r.repo().counted_from(), head, 'a commit that wrote nothing of the record is taken for a run')
 
 
 class TestTheCodeOfAVersion(unittest.TestCase):
@@ -745,6 +961,8 @@ class TestTheCodeOfAVersion(unittest.TestCase):
         self.assertRegex(self.repo.count(self.new, r.broken('2026-09-02 13:00')), r'^[A-Za-z]+: ')
         def version(name, text): self.keep(name, text); made = r.put('2026-09-02 13:10', 'code'); self.keep(name, now[name]); return made
         self.assertRegex(self.repo.count(version('tally.py', 'def broken(:\n'), self.new), '^SyntaxError: ')
+        os.remove(os.path.join(self.at, 'tally.py')); without = r.put('2026-09-02 13:10', 'code'); self.keep('tally.py', now['tally.py'])
+        with mock.patch.dict(os.environ, PYTHONPATH=HERE): self.assertRegex(self.repo.count(without, self.new), '^ModuleNotFoundError: ', 'a version that lacks a file is counted with the one of another')
         for text in ('raise MemoryError("no room")\n', 'raise OSError(28, "no space left")\n', 'import os; os._exit(0)\n'):
             with self.assertRaisesRegex(RuntimeError, 'ended without saying how it counts the tables'): self.repo.count(version('tally.py', text), self.new)
         # the versions of 26 and 27 December 2026 had no scores(), and measure() gives the same numbers
@@ -801,7 +1019,7 @@ class TestTheJobPutsItOnTheSite(TheJob):
 class TestThePagesLeaveItOut(unittest.TestCase):
     """The same tables built with and without what a change in the rule did. Wars: 31, which has met two changes; 32, over at
     a Score its day had; 33, which has met none. Pools: one on b settled the other way than it would have been had the change
-    counted, one on r1 that ends exactly at the line the change moved, and one on a still open. Beliefs: a has a record and has met
+    counted, one on r1 that ends exactly at the line the change moved, whose bets no longer name the version it opened from, and one on a still open. Beliefs: a has a record and has met
     a change, b has a record and has met none, and n was taken off the tables and filed again, so its record says gone."""
 
     @classmethod
@@ -819,7 +1037,7 @@ class TestThePagesLeaveItOut(unittest.TestCase):
         bets = lambda key, due, line, *who: [dict(key=key, login=l, kind=MK.ON_SCORE, side=s, amount=a, price=None, issue=str(i), date='2020-01-02', due=due, line=line, rows=n, commit=None)
                                              for i, (l, s, a) in enumerate(who, 40 if key == 'b' else 50 if key == 'r1' else 60)]
         cls.table = {RC.war(31): [line('2020-02-01', 1.00, 3.50), line('2020-03-01', 3.00, 2.50)], RC.war(32): [line('2020-02-01', 0.50, -0.13)],
-                     RC.pool('b', '2020-06-30', None): [line('2020-02-01', 0.25, 1.75)], RC.pool('r1', '2020-06-30', None): [line('2020-02-01', 0.25, 0.75)],
+                     RC.pool('b', '2020-06-30', None): [line('2020-02-01', 0.25, 1.75)], RC.pool('r1', '2020-06-30', 'e' * 40): [line('2020-02-01', 0.25, 0.75)],
                      RC.pool('a', '2099-12-31', None): [line('2020-02-01', 2.00, 1.40)], RC.belief('a'): [line('2020-02-01', 1.00, 1.75)]}
         record = [('2020-02-01', 'a', 1.75, []), ('2020-03-01', 'a', 2.0, [H.Part(0.25, 'added', 'r1', 'for')]), ('2020-02-01', 'b', -0.4, []), ('2020-02-01', 'n', 0.5, []), ('2020-03-01', 'n', None, [])]
         for d in (cls.with_, cls.without):
@@ -961,10 +1179,12 @@ class TestABetPlacedAfterAChange(unittest.TestCase):
         done, said, _ = self.bet(31, 'ann', 'higher', 'c' * 40); line = MK.read(self.content)[0]['line']
         self.assertIn(f'will be higher than {line:+.2f} on 2026-10-31', said)
         RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('a' * 40, '2026-09-30', 'c' * 40, line, line + 1.5)]})
-        done, said, message = self.bet(32, 'bob', 'lower', 'd' * 40)
-        self.assertEqual(done['did'], 'stake')
-        self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'That number is {line + 1.5:+.2f}, and a change in how Scores are counted moves it', said)
-        self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-10-31', message)
+        for number, login in ((32, 'bob'), (33, 'cat')):
+            done, said, message = self.bet(number, login, 'lower', 'd' * 40)
+            self.assertEqual(done['did'], 'stake')
+            self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'That number is {line + 1.5:+.2f}, and a change in how Scores are counted moves it', said)
+            self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-10-31', message)
+            MK.write(self.content, [dict(b, commit=None) for b in MK.read(self.content)])        # the version is taken out, so the job can go on
         self.assertEqual({b['line'] for b in MK.read(self.content)}, {line}, 'the ledger keeps the line the pool opened at, and what moved it stands in its own table')
 
 

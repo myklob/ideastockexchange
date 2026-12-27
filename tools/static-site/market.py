@@ -83,16 +83,20 @@ The Scores that settle those bets are a second table, content/marks.csv, one row
     due      the day the pool settles
     score    the page's Score as the tables stood when the day was over; empty when the page was gone
     taken    the day it was written down
+    posted   the accounts that had added something to the page, or to a page beneath it, after the pool opened and before that day
+             was over, which cannot win from it; empty for nobody, and for the end of a war. Read off the tables later it would
+             change: a winner who posted afterwards would lose what was won, and one barred be paid once the page was folded into another
 """
 import csv, datetime, os, re
 
 import ledger as LEDGER
 
 STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows', 'commit', 'opened']
-MARK_COLS = ['key', 'due', 'score', 'taken']
+MARK_COLS = ['key', 'due', 'score', 'taken', 'posted']
 KINDS = ('invest', 'sell', 'bet', 'score')
 PRICED = ('invest', 'sell')   # the kinds that happen at a price, which the ledger keeps beside the amount
 ON_SCORE = 'score'            # a bet on which way a Score moves, which carries its pool's day, line and row count
+OF_A_POOL = ('due', 'line', 'rows', 'commit', 'opened')      # the cells no other kind has anything in
 GONE = 'gone'                 # what a mark reads when the page was not there on the day: every stake goes back
 DUST = 0.005                  # less than half a cent of a holding left after a sale is sold with it
 SIDES = ('agree', 'disagree')
@@ -138,14 +142,14 @@ def _stake(d):
     r = {c: (d.get(c) or '').strip() for c in STAKE_COLS}
     amount, price = _num(r['amount']), _num(r['price'])
     if not (r['key'] and r['login'] and r['kind'] in KINDS and r['side'] in SIDES and amount and amount > 0): return None
-    if r['kind'] in PRICED and not (price and 0 < price < 1): return None
+    if r['kind'] in PRICED and not (price and 0 < price < 1) or _day(r['date']) is None or r['issue'] and not r['issue'].isdecimal(): return None
+    if any(r[c] for c in (() if r['kind'] in PRICED else ('price',)) + (() if r['kind'] == ON_SCORE else OF_A_POOL)): return None
     r['amount'] = amount; r['price'] = price if r['kind'] in PRICED else None
     if r['kind'] == ON_SCORE:
         due, line = _day(r['due']), _num(r['line'])
-        if due is None or line is None or not r['rows'].isdigit(): return None
+        if due is None or line is None or not r['rows'].isdecimal() or r['commit'] and not COMMIT.fullmatch(r['commit']) or r['opened'] and _day(r['opened']) is None: return None
         r['due'] = due.isoformat(); r['line'] = line; r['rows'] = int(r['rows'])
-        r['commit'] = r['commit'] if COMMIT.fullmatch(r['commit']) else None
-        r['opened'] = r['opened'] if _day(r['opened']) else r['date']
+        r['commit'] = r['commit'] or None; r['opened'] = r['opened'] or r['date']
     else:
         r['due'] = r['line'] = r['rows'] = r['commit'] = r['opened'] = None
     return r
@@ -153,34 +157,41 @@ def _stake(d):
 
 def read(content):
     """The ledger as rows with numbers for numbers. A row that names no page, no account, a kind or side the
-    ledger does not have, or an amount that is not a positive number is left out (ledger.py)."""
+    ledger does not have, or an amount that is not a positive number is left out (ledger.py), and so is one with a
+    cell intake would not have written so, a cell its kind has no use for among them."""
     return LEDGER.read(path_of(content), _stake) if content else []
 
 
 def _mark(d):
     key, due, score = (d.get('key') or '').strip(), _day(d.get('due') or ''), (d.get('score') or '').strip()
     if not key or due is None or score and _num(score) is None: return None
-    return (key, due.isoformat()), _num(score) if score else GONE
+    return (key, due.isoformat()), _num(score) if score else GONE, tuple((d.get('posted') or '').split())
 
 
 def read_marks(content):
     """{(key, due): the Score recorded for that day, or GONE}. A row with no page, no day, or a score that is not a
     number is left out."""
-    return dict(LEDGER.read(marks_path(content), _mark)) if content else {}
+    return {which: score for which, score, _ in LEDGER.read(marks_path(content), _mark)} if content else {}
 
 
-def write_marks(content, marks, taken):
-    """`marks` as read_marks gives them, `taken` {(key, due): the day it was written down}. Rows already in the file
-    keep the day they were taken."""
+def read_posted(content):
+    """{(key, due): the accounts written down beside that Score as unable to win from the pool}."""
+    return {which: who for which, _, who in LEDGER.read(marks_path(content), _mark) if who} if content else {}
+
+
+def write_marks(content, marks, taken, posted=None):
+    """`marks` as read_marks gives them, `taken` {(key, due): the day it was written down}, `posted` {(key, due): the accounts that
+    cannot win}. Rows already in the file keep both as they stand."""
     was, kept = {}, LEDGER.unread(marks_path(content), _mark)
     if os.path.exists(marks_path(content)):
         with open(marks_path(content), newline='', encoding='utf-8') as fh:
-            was = {((d.get('key') or '').strip(), (d.get('due') or '').strip()[:10]): (d.get('taken') or '').strip() for d in csv.DictReader(fh)}
+            was = {((d.get('key') or '').strip(), (d.get('due') or '').strip()[:10]): ((d.get('taken') or '').strip(), (d.get('posted') or '').strip()) for d in csv.DictReader(fh)}
     with open(marks_path(content), 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh, lineterminator='\n')
         w.writerow(MARK_COLS)
         for (key, due), v in sorted(marks.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-            w.writerow([key, due, '' if v == GONE else f'{float(v):.6f}', was.get((key, due)) or taken.get((key, due), '')])
+            when, who = was.get((key, due), ('', ' '.join(sorted({_who(x) for x in (posted or {}).get((key, due), ()) if not re.search(r'\s', x.strip())}))))
+            w.writerow([key, due, '' if v == GONE else f'{float(v):.6f}', when or taken.get((key, due), ''), who])
         fh.write(kept)
 
 
@@ -261,8 +272,8 @@ class Book:
     that has since been merged away is kept in the ledger and counted at what was paid, never dropped).
     settled_of(key) is 'agree' when a prediction came true, 'disagree' when it did not, and None while no
     outcome is recorded. mark_of(key, due) is the Score recorded for the day a pool on a Score settles (GONE when
-    the page was not there), or None while nothing is recorded. posted_of(key, opened_at, opened) is the set of
-    accounts that added anything to the page or to a page beneath it after a pool opened. left_out_of(key, due, commit) is
+    the page was not there), or None while nothing is recorded. posted_of(key, due) is the accounts written down beside
+    that Score as having added something after the pool opened. left_out_of(key, due, commit) is
     how far changes in how Scores are counted have moved the page's Score since the pool opened from that version (recount.py). All
     five are passed in so this file reads no tables and can be checked on its own."""
 
@@ -270,7 +281,7 @@ class Book:
         self.rows = list(rows)
         settled_of = settled_of or (lambda key: None)
         mark_of = mark_of or (lambda key, due: None)
-        posted_of = posted_of or (lambda key, opened_at, opened: ())
+        posted_of = posted_of or (lambda key, due: ())
         left_out_of = left_out_of or (lambda key, due, commit: 0.0)
         opening = opened_by(self.rows)
         self.holdings = {}      # key -> side -> {'paid', 'shares', 'worth', 'people'}: what is held now, sales taken out
@@ -335,7 +346,7 @@ class Book:
                 at, line = shown(mark), p['line_now']
                 won = 'agree' if at > line else 'disagree' if at < line else 'returned'
             if won in SIDES:
-                p['barred'] = {_who(x) for x in posted_of(key, p['opened_at'], p['opened'])} & {_who(r['login']) for r in p['stakes']}
+                p['barred'] = {_who(x) for x in posted_of(key, due)} & {_who(r['login']) for r in p['stakes']}
                 payable = sum(r['amount'] for r in p['stakes'] if r['side'] == won and _who(r['login']) not in p['barred'])
                 if payable <= 0: won = 'returned'      # nobody who can be paid was right, so there is nobody to pay
             p['settled'] = won

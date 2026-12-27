@@ -1279,7 +1279,7 @@ class TestTheOutlineForm(unittest.TestCase):
                 r = subprocess.run(list(a), cwd=cwd, capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, f'{a}: {r.stdout}{r.stderr}')
                 return r.stdout
-            me = ['-c', 'user.name=t', '-c', 'user.email=t@example.org']
+            me = ['-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false']
             sh('git', 'init', '-q', '--bare', '-b', 'master', f'{g}/origin.git')
             sh('git', 'clone', '-q', f'{g}/origin.git', f'{g}/seed')
             shutil.copytree(self.d, f'{g}/seed/content')

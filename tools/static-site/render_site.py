@@ -134,7 +134,7 @@ class Corpus:
         self.votes = {}         # key -> counts from content/votes.csv, set by build(); shown, never scored
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
-        self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
+        self.marks, self.posted = {}, {}         # the Score recorded for the day a bet on it settles, and who cannot win from it (content/marks.csv); shown, never scored
         self.recounts = {}      # what a change in how Scores are counted did (content/recounts.csv); shown, never scored
         self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, read by consensus.py, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
@@ -6377,12 +6377,13 @@ def rule_change(w):
     blank for a war none has moved, and for one with no Change."""
     return f'{sf(w["left_out"])}, left out of Change' if w['left_out'] and w['change'] is not None else ''
 
-def no_score(w):
-    """Why a war has no Score to compare with the one it started at; blank for one that has."""
-    if w['score'] is not None: return ''
-    return ('The page this war is over had no Score on the last day of the war' if w['state'] == WARS.ENDED else
-            'The page this war began on is now the one above, which has a Score of its own' if w['over'] is not None else
-            'The page this war began on is gone') + ', so there is nothing to compare.'
+def war_note(w):
+    """What a war says of its Scores when the page it began on is gone or is another one now, and when there is none to compare with the
+    one it started at; blank for any other."""
+    went = '' if not w['gone'] else 'The page this war began on is ' + ('gone' if w['over'] is None else 'now the one above')
+    if w['score'] is not None: return f'{went}. The Scores here are the ones it had before.' if went else ''
+    if w['state'] == WARS.ENDED: return (f'{went} and' if went else 'The page this war is over') + ' had no Score on the last day of the war, so there is nothing to compare.'
+    return went + ('' if w['over'] is None else ', which has a Score of its own') + ', so there is nothing to compare.'
 
 def war_dates(w):
     """The day a war started and, when it has a last day, the day it ends or ended."""
@@ -6498,7 +6499,7 @@ def render_war(c, w, title):
             ('Change', war_num(w['change'])),
             ('Player strength', strength_words(w))]
     o.append('<dl class="readout">' + ''.join(f'<dt>{esc(k)}</dt><dd>{v}</dd>' for k, v in read if v) + '</dl>'
-             + (f'<p class="facts">{no_score(w)}</p>' if no_score(w) else '')
+             + (f'<p class="facts">{war_note(w)}</p>' if war_note(w) else '')
              + f'<p class="blurb">{WAR_RULE} <a href="../method.html#wars">The rules</a>.</p>')
     go, noun = [], 'belief' if pid is not None and c.kind(pid) == 'belief' else 'claim'
     if not w['gone']:
@@ -6542,7 +6543,7 @@ def render_wars(c, title):
         for i, w in enumerate(rows, first):
             pid = w['over']; name = f'<a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>' if pid is not None else esc(w['page'])
             under = (f'<div class="src"><a href="w/{esc(w["war"])}.html">War {esc(w["war"])}</a> · {war_dates(w)}'
-                     + (f' · Rule change {rule_change(w)}' if rule_change(w) else '') + '</div>')
+                     + (f' · Rule change {rule_change(w)}' if rule_change(w) else '') + (' · Began on a page that is now this one' if w['gone'] and pid is not None else '') + '</div>')
             h.append(f'<tr><td class="rk">{i}</td><td class="t">{name}{under}</td>'
                      f'<td>{war_num(w["start"])}</td><td>{war_num(w["score"])}</td><td>{war_num(w["change"])}</td>'
                      f'<td class="sc">{strength_words(w)}</td></tr>')
@@ -6711,10 +6712,10 @@ def book_of(c):
         settled = {}
         for r in PRED.tracker(c)['resolved']:
             if r['outcome'] in ('came true', 'did not'): settled[c.key[r['page']]] = 'agree' if r['outcome'] == 'came true' else 'disagree'
-        marks, recounts = getattr(c, 'marks', {}), getattr(c, 'recounts', {})
+        marks, posted, recounts = getattr(c, 'marks', {}), getattr(c, 'posted', {}), getattr(c, 'recounts', {})
         c._book = MARKET.Book(getattr(c, 'stakes', []), truth_of, settled.get, lambda key, due: marks.get((key, due)),
-                              lambda key, opened_at, opened: posted_since(c, key, opened_at, opened),
-                              lambda key, due, commit: RECOUNT.left_out(recounts.get(RECOUNT.pool(key, due, commit), ())))
+                              lambda key, due: posted.get((key, due), ()),
+                              lambda key, due, commit: RECOUNT.left_out(recounts.get(RECOUNT.pool(key, due, commit, recounts), ())))
     return c._book
 
 def accounts_table(c, book):
@@ -8628,12 +8629,13 @@ def provenance(path=None):
             return subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, timeout=10).stdout.strip()
         except Exception:
             return ''
-    rev, when = git('rev-parse', '--short', 'HEAD'), git('log', '-1', '--format=%cs')
+    rev, stamp = git('rev-parse', '--short', 'HEAD'), git('log', '-1', '--format=%ct')
     dirty = bool(git('status', '--porcelain', '--untracked-files=no'))
-    out = {'rev': rev, 'date': when, 'dirty': dirty}
-    # the commit's time in UTC, which a printout's printed: line carries (%cs is the day where the committer was)
-    stamp = git('log', '-1', '--format=%ct')
-    if stamp.isdigit(): out['time'] = datetime.datetime.fromtimestamp(int(stamp), datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    # Every day on the site is a UTC day. Git's own short date is the day where the committer was, which for a merge made in the evening in
+    # the United States is the day before: a war that has ended would run again, and a bet would be offered in last month's pool
+    at = datetime.datetime.fromtimestamp(int(stamp), datetime.timezone.utc) if stamp.isdigit() else None
+    out = {'rev': rev, 'date': f'{at:%Y-%m-%d}' if at else '', 'dirty': dirty}
+    if at: out['time'] = f'{at:%Y-%m-%dT%H:%MZ}'
     return out
 
 
@@ -10058,7 +10060,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.votes, c.vote_latest, c.vote_rows, c.relevance = read_votes(content, detail=True) if os.path.isdir(content) else ({}, {}, [], {})
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
-    c.marks = MARKET.read_marks(content)
+    c.marks, c.posted = MARKET.read_marks(content), MARKET.read_posted(content)
     # what a change in how Scores are counted did to a belief, a war or a pool, which a war, a pool and a game leave out (recount.py)
     c.recounts = RECOUNT.read(content)
     # how each belief and claim page's Score has moved: shown on the page and in the files a game reads, and read by no score (history.py)

@@ -11,11 +11,11 @@ both ways, and the difference is left out. The job that keeps the record of past
 site's code has changed.
 
     a war or a pool   is counted at the moment the change was put there. The repository holds every version of the tables and of the
-                      code, so the tables as they stood just before the change are counted by the code before it and by the
-                      code after it. What was filed before the change stays as it was counted then, what is filed after it
-                      counts as it is counted since, and the change by itself moves nothing
+                      code, so the tables as the pages last showed them before the change are counted by the code before it and by
+                      the code after it. What was filed stays as it was counted when a page first showed it, and the change by
+                      itself moves nothing
     a belief          is counted on the last day recorded: the Score the record has for it by the old rule, and the one the same
-                      tables give it by the new
+                      tables give it by the new. Changes made between two runs of the job are one line, under the newest of them
     left out          of a war's Change, and so of each side's Player strength. A pool's line moves by it. For a game it is left
                       out of the Score a belief's record ends at, which the game's file gives as steady_score
     over              a war or a pool meets no change made after its last day. The Score it ends at is the one its page had then, by
@@ -29,13 +29,13 @@ content/recounts.csv has a row for each change that moved the Score of one of th
     began     the version of the tables the pool was opened from; empty for the others. The only bet in a pool can be edited
               on the day it was placed, which opens the pool again at the Score of that moment, and what the pool before it
               had met is not the new one's
-    code      the version that changed how Scores are counted, by its name in the repository
+    code      the version that changed how Scores are counted, by its name in the repository; for a belief the newest the run had
     day       the day it was put there
     tables    the version of the tables both Scores were counted from, so anybody can count them again
     was       the page's Score on them as it was counted before the change
     now       its Score on them as it is counted since
 
-A change that is taken back is a change of its own, and the two rows undo each other. The table sits behind the same wall as
+A change that is taken back is a change of its own, and with nothing filed in between the two rows undo each other. The table sits behind the same wall as
 marks.csv: Scores are read to write it, and no scorer reads it (test_recount.py)."""
 import collections, csv, os
 
@@ -59,7 +59,11 @@ def belief(key): return BELIEF, key, '', ''
 def war(number): return WAR, str(number), '', ''
 
 
-def pool(key, due, commit): return POOL, key, str(due), commit or ''
+def pool(key, due, commit, table=()):
+    """The pool on a page that settles on a day. One whose bets name no version, because somebody took it out so the job could go on, goes by
+    the name its lines in `table` have, so what was left out of it before stays left out."""
+    name = POOL, key, str(due), commit or ''
+    return name if commit else next((which for which in reversed(table) if which[:3] == name[:3]), name)
 
 
 def path(content):
@@ -107,7 +111,8 @@ def as_json(rows):
     return [{'day': r.day, 'from': r.was, 'to': r.now} for r in rows]
 
 
-def running(wars, stakes, marks):
-    """Every war and every pool whose Score has yet to be written down, as wars.read, market.read and market.read_marks give them."""
+def running(wars, stakes, marks, table=()):
+    """Every war and every pool whose Score has yet to be written down, as wars.read, market.read and market.read_marks give them. `table` is
+    what read() gives."""
     return ([Running(war(w['war']), w['page'], w.get('commit') or '', w['ends']) for w in wars if not (w['ends'] and (w['page'], w['ends']) in marks)]
-            + [Running(pool(key, due, r.get('commit')), key, r.get('commit') or '', due) for (key, due), r in MK.opened_by(stakes).items() if (key, due) not in marks])
+            + [Running(pool(key, due, r.get('commit'), table), key, r.get('commit') or '', due) for (key, due), r in MK.opened_by(stakes).items() if (key, due) not in marks])

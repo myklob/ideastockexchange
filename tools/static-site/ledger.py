@@ -7,7 +7,9 @@ simply decline to count. It is somebody's bet or war all the same, so it is neve
     a reader      leaves it out
     a writer      puts it back as it stands when it writes the table out again (unread)
     the check     on a pull request fails and names it (history.py --lines)
-    the nightly   job writes nothing down while a table it goes by has one (history.unread)
+    the nightly   job writes nothing down while marks.csv or recounts.csv has one, because that line may be the Score of a day already
+                  written down. One in stakes.csv or wars.csv is passed over, and the job ends in an error every night until it has been
+                  put right (marks.py), from when the war or the bet is counted as if nothing had been wrong with it
 
 Each table's own module says what its lines are. This one reads them, knows no rule and works out no number."""
 import csv, os, re

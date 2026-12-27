@@ -219,7 +219,7 @@ def submission(issue):
             'title': issue.get('title') or ''}
 
 
-def today(): return datetime.date.today().isoformat()
+def today(): return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
 # ------------------------------------------------------------------------------------------- the tables
@@ -1155,11 +1155,10 @@ def process_stake(sub, tables, git, matcher, content):
     path = MK.path_of(content)
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
-    marks = MK.read_marks(content)
-    posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
+    marks, posted = MK.read_marks(content), MK.read_posted(content)
     recounts = RC.read(content)
-    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of,
-                   lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v), ())))
+    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()),
+                   lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v, recounts), ())))
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     words = 'for' if side == 'agree' else 'against'
@@ -1173,7 +1172,7 @@ def process_stake(sub, tables, git, matcher, content):
         line, opened_at, opened, version = ((pool['line'], pool['opened_at'], pool['opened'], pool['commit']) if pool else
                                             (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), day, git.version()))
         asks = pool['line_now'] if pool else line        # a change in how Scores are counted moves a pool's line with it
-        if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
+        if MK._who(login) in {MK._who(x) for x in RS.posted_since(c, key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
     if kind == 'sell':

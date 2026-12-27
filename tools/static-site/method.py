@@ -489,9 +489,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'right, in proportion to what each put in. Every stake is returned if the Score shows exactly the number to beat, if '
              'the page is gone, or if nobody who can be paid was right. When the way a Score is counted changes while a pool is open, the number '
              'to beat moves as far as the change moved the page&rsquo;s Score (<a href="#recounts">how that is found</a>). <b>Nobody wins by posting.</b> A Score counts every reason from the '
-             'day it is posted, so an account that adds anything to the page, or to a page beneath it, after the pool opened is paid no '
+             'day it is posted, so an account that adds anything to the page, or to a page beneath it, between the opening of the pool and the end of its day is paid no '
              'winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a bet from an account that has '
-             'posted since the pool opened is refused. The rule stops one account doing both; it cannot tell when two accounts act '
+             'posted since the pool opened is refused. Who had posted is written down with the Score, from the same tables, so nothing filed later takes back what was won. The rule stops one account doing both; it cannot tell when two accounts act '
              'together. A share remains the way to gain by arguing, because its price is the truth score, which '
              'waits for evidence. No score reads the ledger or the record of Scores.</p>')
     import exchanges as EXCH
@@ -546,16 +546,16 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'move every Score with nobody having filed anything. That must not decide a war of ideas or a bet on a Score, so it is left out of both, the way '
              'a stock market index such as the S&amp;P 500 is worked out so that it reads the same just before and just after one company in it is replaced by another. Every version of the tables, and of the '
              'code that counts them, is kept. So when the code changes, the job that keeps the <a href="reading.html#history">Score History</a> counts the '
-             'tables that stood just before the change twice for every war still running and every pool still open: by the code before the change, and by the '
+             'tables the site last showed before the change twice for every war still running and every pool still open: by the code before the change, and by the '
              'code after it. Where the page&rsquo;s Score comes out different, the change did it, because the tables are the same. That difference is taken off a '
              'war&rsquo;s Change, shown on its page as Rule change, and added to the number a pool has to beat. So what was filed before the change stays as it '
-             'was counted then, and what is filed after it counts by the new rule. Where one of the two cannot read those tables, others close to the change '
-             'that both can read are counted. A war or a pool meets no change made after its last day, because the Score it ends at is counted by the rule of that day. A '
+             'was counted then, and what is filed after it counts by the new rule. Where the new code cannot read those tables, the first the site showed '
+             'after the change are counted, or else the nearest that both can read. A war or a pool meets no change made after its last day, and nothing filed after that day has a part in this, because the Score it ends at is counted from the tables and by the rule of that day. A '
              'game that keeps a belief&rsquo;s number of its own reads one with every such difference left out: <code>steady_score</code> '
              'in <a href="api.html#history">the file of every belief&rsquo;s Scores</a>. A belief&rsquo;s difference is found on the last day the Score History had '
              'recorded when the change came. Each difference is a line of '
              f'<a href="data/{RECOUNT.FILE}">data/{RECOUNT.FILE}</a>, with both Scores, the version that made the change and the version of the tables '
-             'they were counted from, so anybody can count them again. It is not left out of the rest of the play money: a share is priced at the truth score, and a bet on a dated '
+             'they were counted from, so anybody can count them again; a belief&rsquo;s line names the newest version the job had, and changes made between two of its runs are one line. It is not left out of the rest of the play money: a share is priced at the truth score, and a bet on a dated '
              'prediction is paid by how its recorded result reads. Both are worked out by the rule in force, so a change in how truth scores are counted can move either.</p></section>')
 
     # ---------------------------------------------------------------- a reader's own conclusions
