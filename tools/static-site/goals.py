@@ -106,13 +106,14 @@ GOALS = [
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
                'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page, with a button for its price where it is a single market on Polymarket. Both exchanges decide for themselves what they '
-               'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
-         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
+               'list. The pages that argue what should happen on the issues with the most money bet on them also word a question about their own Score. Neither exchange has listed one.',
+         where=[('should.html', 'What should happen'), ('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
                 ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
+                ('data/issues.csv', 'The issues with the most money bet on them, each with its markets and the page here that argues what should happen.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
-         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
+         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/issues.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
          argued=[],
          uses=['rank', 'truth']),
     dict(key='rank', name='Scoring an argument by the arguments beneath it',
@@ -201,8 +202,8 @@ LEFT = [
     ('Price a cost and a', 'costs party'),
     ('Give each cost and benefit', 'costs party'),
     ('Show how a political party', 'party'),
+    ('Bring the list of issues', 'markets'),
     ('Search Kalshi and Polymarket again for', 'markets'),
-    ('Decide whether a question about', 'markets'),
     ('Ask Kalshi whether what its', 'markets'),
     ('Keep a change in how', 'game markets'),
     ('Let a player save a', 'game'),

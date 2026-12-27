@@ -23,6 +23,7 @@ import argparse, datetime, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import issues as ISSUES
 import market as MK
 import wars as WARS
 
@@ -35,10 +36,11 @@ def today_utc():
 
 
 def waiting(content, today, marks=None):
-    """The pools and the wars whose day is over and whose Score nobody has written down, as [(page key, the day)],
-    oldest first. A pool and a war that settle on one page on one day share the one row."""
+    """The pools, the wars and the questions about a Score (issues.py) whose day is over and whose Score nobody has
+    written down, as [(page key, the day)], oldest first. Those that settle on one page on one day share the one row."""
     marks = MK.read_marks(content) if marks is None else marks
     both = set(MK.due_unmarked(MK.read(content), marks, today)) | set(WARS.due_unmarked(WARS.read(content), marks, today))
+    both |= set(ISSUES.due_unmarked(ISSUES.read(content), marks, today))
     return sorted(both, key=lambda kd: (kd[1], kd[0]))
 
 

@@ -470,10 +470,10 @@ a page's question is one row of `content/markets.csv` (page, exchange, address, 
 `.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
 its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
 the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
-only: no price or outcome on an exchange is fetched, shown or read by a score. A Score is not offered as a market
-question, because anyone can move a Score by posting and an outside exchange could not bar a poster from winning as
-the site's own pools do (a judgment, recorded on the method page as one). Not built: a linked market's price beside
-its link, and a search of both exchanges for markets that match the predictions.
+only: no price or outcome on an exchange is fetched, shown or read by a score. `content/issues.csv` groups
+the markets with the most money bet on them into issues and names, for each issue, the page that argues what should
+happen (`issues.py`, `should.html`). That page's Market Question asks whether its Score will be above zero on the last
+day of a half year, which `marks.py` writes down; the question says that anyone can move a Score by posting.
 
 **A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
 he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
