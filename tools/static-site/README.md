@@ -161,6 +161,8 @@ discount and is meant to be.
     market.py            play money: shares in a claim priced at its truth score, a pool on a dated prediction, and a
                          pool on whether a page's Score will be higher or lower on a set day; the ledger is
                          content/stakes.csv, and nothing that scores reads it
+    consensus.py         whether a belief has reached consensus: a Score that has settled and enough different people
+                         testing it, five tests with published bars; nothing that scores reads it
     history.py           each belief and claim page's Score at the end of each day it changed, and what moved it, worked
                          out from the versions of the tables the repository holds; a nightly job keeps
                          content/history.csv, every page's Score History shows it, and nothing that scores reads it
@@ -478,10 +480,12 @@ a page's question is one row of `content/markets.csv` (page, exchange, address, 
 `.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
 its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
 the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
-only: no price or outcome on an exchange is fetched, shown or read by a score. A Score is not offered as a market
-question, because anyone can move a Score by posting and an outside exchange could not bar a poster from winning as
-the site's own pools do (a judgment, recorded on the method page as one). Not built: a linked market's price beside
-its link, and a search of both exchanges for markets that match the predictions.
+only: the site fetches and keeps no price or outcome from an exchange, and no score reads one. Beside a link to a
+single market on Polymarket a button, Show its price, opens the card Polymarket makes for other websites
+(`exchanges.card`, `price()` in `page.js`); a Kalshi link has none, because Kalshi's developer agreement
+(`exchanges.TERMS`) keeps its prices for a member's own trading. A Score is not offered as a market question, because
+anyone can move a Score by posting and an outside exchange could not bar a poster from winning as the site's own
+pools do (a judgment, recorded on the method page as one).
 
 **A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
 he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
@@ -593,8 +597,8 @@ falsifiability test, costs and benefits, interests) is complete and comes first 
 only the complete beliefs and the pages beneath them, for a build that has to be finished work only.
 
 `.github/workflows/pages.yml` runs the test suite and then `render_site.py` on every push to `master` that touches
-this folder or the root `index.html`, then deploys: the root `index.html` becomes the site front page and the
-generated pages sit under `beliefs/`. The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
+this folder, then deploys: the generated pages sit under `beliefs/`, and `front.py` writes what stands above them (the
+home page again, and a page for an address that holds nothing). The repository's Pages source must be set to "GitHub Actions" (Settings, Pages,
 Build and deployment).
 
 To change the content, edit `ISE_Data_Entry.xlsx` (the how-to-use sheet inside it explains the columns), run

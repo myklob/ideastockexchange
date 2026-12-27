@@ -586,6 +586,26 @@ reads the same on every page is never written into a page**. It goes in `page.js
 `test_render.py::TestPeopleCanTakePart` holds the size of a bare claim page, and the publish fails above 900 MB
 (`SIZE_LIMIT`). The answer to that failure is to write a repeated part once, never to remove an entry.
 
+### Consensus (`consensus.py`)
+
+The owner's definition (December 2026): "Consensus is achieved when belief scores stabilize with a sufficient number and
+diversity of people verifying the validity of data and the soundness of arguments supporting the likelihood of
+cause-and-effect relationships. Consensus is improved with linkage scores and the quality and quantity of independent, blind
+scientific studies." A belief page's Consensus section is that sentence as five tests, all needed: the Score within a tenth of
+everything filed for 90 days, five people filing reasons, findings or predictions on the page or beneath, none of them filing more than half, nine in ten
+findings with the day their source was checked, three in four reasons with something filed on their own page. Linkages argued and
+independent studies (how many were blind) stand beside them with no bar. The bars are this site's judgment, on
+`method.html#consensus`. It never says people agree, counts no vote, and no scorer reads it (`test_consensus.py`). No belief
+passes the two tests about people while one account files everything: never lower a bar to make one pass.
+
+How long a Score has been steady is read from the Score History (`history.py`), the one record of past Scores: a second one was
+written the same week and taken out before it was published. A finding that is a study can carry `blind` (double, single, open, not
+reported), filed only from the study's own words or its registration.
+
+His second line, "We will use every available algorithm to quantify the validity of each argument, including allowing users to
+continually provide and evaluate evidence that an argument is a logical fallacy", is `method.html#every-check`: every check an
+argument goes through and which of them change a Score. A new check gets a line there.
+
 ### Engagement, and what the home page may show (`engagement.py`)
 
 A page's **Engagement** score is the number of entries filed on it and on every page beneath it, each counted once, plus the
@@ -877,7 +897,7 @@ best under every yardstick, and every work of the kind by title with all its num
 The home page's search box reads `scores_index.json` too, and the vocabulary page names a page from its own
 `p/<key>.json`, so no page loads the 4 MB `pages_index.json` or the 2 MB `claims_index.json` to show a line; both are
 still written, for the Android app and the duplicate check in the forms. `test_render.py::TestNoPageGrowsWithTheSite`
-is the backstop: no page outside `p/` but the three reference pages may hold more than a file and a half of rows or weigh
+is the backstop: no page outside `p/` but the four reference pages may hold more than a file and a half of rows or weigh
 more than 250 KB. A test of a list reads every file of it (`test_paging.follow`), never `stem.html` alone.
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
@@ -1157,6 +1177,14 @@ uniqueness) or a labelled constant when no such page exists yet.
   linkage as a ratio of counts). All three share the zoning argument tree as
   their example set; they must produce identical numbers on it.
 
+### The front page (`front.py`)
+
+The pages are published in the folder `beliefs/`, and `front.py` writes what stands above it in the publish: the site's
+own home page again, so the bare address opens the site, and `404.html`. A page written by hand used to stand at the
+bare address, with invented scores and counts long out of date; it is in `_archive/front-page/`. Never put a second front
+page there: nothing would keep it true. `front.py` reads the site's address from the build (`api/v1/index.json`), so it
+follows the address wherever the site is served.
+
 ### Similar efforts and inspirations (`similar.csv`, `similar.html`)
 
 The owner, December 2026: "a public page of all the similar efforts and inspirations including the book David's Sling",
@@ -1390,6 +1418,28 @@ first (`tasks.csv`). A game character with several abilities needs nothing store
 ability a belief, a side and the belief's `steady_score` on the day it was made and applies the rule of `wars.strength`, and `test_wars.py` runs
 that sample against a build's own files, so change the sample and the rule together.
 
+### The one list of algorithms (`algorithms.csv`, `algorithms.html`)
+
+The owner, December 2026: "I would like one complete list somewhere of all the the algorithms or processes we use to promote
+good ideas and punish bad ideas. The laws that agree / disagree, argument stability score, popularity, time on the page, # of
+contributions, other ways of measuring effort." `algorithms.csv`, beside the builder, is that list, one line for each
+algorithm or process: the part of the page, its name (the site's own name for the number), other names, what it looks at,
+what raises an idea, what lowers one, whether it is used (`scores` it changes a number an idea is scored by, and `moves` names
+the number; `site` it decides what is shown, ordered, let in or corrected; `app` only in the unpublished app; `design`,
+`replaced`, `refused`), a note, the address that explains it and the files that hold the rule. `render_algorithms` shows it
+and `test_algorithms.py` holds it. **It lists what is not used as well**, because a list of only what runs would leave out half
+of what he named; nothing he named is ever taken off it. A session that adds, changes, replaces or drops a rule, a check or a
+ranking changes its line in the same pull request, and one that builds a measure marked `design` changes `used`. One line for
+an algorithm, never one for each factor inside it: the first sweep of the code and his old pages came back as 2,182 notes,
+which nobody could have read, and the note of a line names its parts. The page shows a name, one sentence and whether it is
+used, and opening the sentence shows the rest, so that 200 entries can be scanned; it is one of the four reference pages,
+because its length moves with the file and not with what is filed on the site. The page says what each does and never that it
+is good. Before the list went up, four readers checked every line against the code and 60 fields were corrected, most of them a
+number a rule moves that the line had left out: `moves` names every score a rule changes, on the page and on the pages above.
+
+The nine goals on `goals.html` are some of his goals and not all of them ("those were just some of my goals. I have a bunch
+more"), and the page says so. Add each one he sends to `goals.GOALS` in his words.
+
 ## One belief first
 
 The owner, December 2026: finish one belief "until the kinks are worked out", with "all the stuff I have mentioned over the
@@ -1401,6 +1451,14 @@ task list. A person row with `earliest: <date>` in its `extra` is shown under **
 each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
+
+**Read the finished page the way a visitor does before calling it done** (December 2026): every entry had passed a second
+reader, and three fresh readers given the page's text and pictures still found an entry on the wrong side (Kennedy asking
+for a conflict-of-interest law, listed as disagreeing), a reason its own first finding contradicted, three trade lookup
+sites listed as works against the ban, and a vote cited without saying what else the bill did. A fault in the layout is
+fixed for every page. From that reading: Move in What Would Change the Answer is the distance between If false and If true
+(it had shown the distance from 0.50, against the rules doc); a column blank on every row, or a side with nothing on it,
+is not drawn; and a pair that is not for and against has grey headings (`two_sided(opposed=False)`).
 
 ## Remaining development tasks
 

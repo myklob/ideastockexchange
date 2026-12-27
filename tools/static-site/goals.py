@@ -217,6 +217,7 @@ LEFT = [
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
+    ('Find out whether each study', 'truth'),
     ('Fact-check the published entries that', 'truth'),
     ('Finish the draft beliefs.', 'conflict costs'),
     ("Choose between the app's two", 'rank'),

@@ -335,7 +335,7 @@ Logical form: [This belief] = [Part 1] AND [Part 2] AND ([Part 3] OR [Part 4])
 |---|---|---|---|---|---|
 |   | [Empirical / Causal / Definitional / Normative] | [Stated / Implied] | [Yes, if the belief does not survive this part being false] |   |   |
 
-Weakest load-bearing component [Weakest] · logical validity as argued [Validity_Argued], as counted [Validity] · truth score [Truth_Score] · product of load-bearing truths [Product], shown for comparison and read by nothing. Which components are load-bearing is typed by the author, not argued; the Necessity Score is not computed.
+Weakest load-bearing component [Weakest] · logical validity as argued [Validity_Argued], as counted [Validity] · truth score [Truth_Score]. Which components are load-bearing is typed by the author, not argued; the Necessity Score is not computed.
 
 ## Foundational Assumptions (`/algorithms/assumptions`)
 
@@ -366,7 +366,8 @@ Every cost and benefit is itself a debatable claim with its own argument tree, a
 > TOTALS FOR EACH CATEGORY, NET BY UNIT and WHO GAINS, WHO PAYS: built site. All three are
 >     computed from the two tables above and never typed. A row is filed under a category by the
 >     words of the unit it is counted in; a unit the list does not recognise is Other. Net by Unit
->     is shown only when something is priced, and Who Gains, Who Pays only when an interest below
+>     is shown only when something is priced and is left off where each unit belongs to one interest, and
+>     Who Gains, Who Pays is shown only when an interest below
 >     collects a priced benefit or pays a priced cost.
 
 ## Totals for Each Category
@@ -535,7 +536,7 @@ Equivalence is the truth score of an equivalence page: how close each version si
 
 | Wording | Characters | Equivalence | Verdict |
 |---|---|---|---|
-| [A wording of this claim, linked to its own page] | [N] |   | [Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
+| [A wording of this claim, linked to its own page] | [N] |   | [Not argued yet, or Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
 
 Equivalence is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.
 
@@ -575,6 +576,24 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 
 > **Builder notes**
 >
+> CONSENSUS: built site. A belief has reached consensus when it passes all five tests: its Score
+>     has settled and enough different people have tested it. Every cell is computed. Votes are not
+>     counted, no score reads it, and it never says that people agree or that the belief is true.
+
+## Consensus
+
+| Test | Now | Needed | Passed |
+|---|---|---|---|
+| Days the Score has been steady |   | 90 or more |   |
+| People who have tested it |   | 5 or more |   |
+| Largest share filed by one person |   | 50% or less |   |
+| Sources checked |   | 90% or more |   |
+| Reasons tested |   | 75% or more |   |
+
+Linkages argued: [N of N] · Independent studies cited: [N] ([N] randomized, [N] blind)
+
+> **Builder notes**
+>
 > WHAT THE NUMBERS ARE MADE OF: the readout, formerly the Scorecard. It sits here,
 >     after the arguments and after What This Page Needs Right Now, because no score or
 >     verdict is announced before the arguments; the single Score on the heading
@@ -587,7 +606,7 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 | Strongest pro / con | [Best pro argument] · [Best con argument] (auto-derived: the top-ranked row from each side of the Argument Trees) |
 | What would move this score most | [The single piece of evidence that would most change the verdict] (auto-derived: the top-scoring row of the Falsifiability Test above) |
 | How a row counts | sign × (2 × Truth − 1) × Confidence × Linkage × Importance × Uniqueness. A claim nobody has argued sits at Truth 0.50 and reads exactly 0, so no score here can be padded by listing more. Confidence is how much of the work behind the row’s page has been done; Linkage, Importance and Uniqueness each read a labelled constant until a page argues them. |
-| Kind of dispute | [Factual dispute / Linkage dispute / Values conflict / Mixed dispute] · evidence two-sidedness [X]% · linkage leaning against relevance [Y]% · value-ranking gap [Gap] · ease of resolution [Ease] (auto-derived: two-sidedness is the smaller of the evidence weight for and against over the larger; linkage leaning is the share of reasons whose linkage reads below 0.50; the gap is divided by 3 and capped at 1 for the comparison; whichever of the three leads both others by at least 0.1 names the kind, and otherwise it is a mixed dispute; ease is the best compromise’s score times one minus the average score of the obstacles listed, or one minus 0.50 when none is) |
+| Kind of dispute | [Factual dispute / Linkage dispute / Values conflict / Mixed dispute] · evidence on both sides [X]% · linkages argued down [Y]% · value-ranking gap [Gap] · ease of resolution [Ease] (auto-derived: evidence on both sides is the smaller of the evidence weight for and against over the larger; linkages argued down is the share of reasons whose linkage reads below 0.50; the gap is divided by 3 and capped at 1 for the comparison; whichever of the three leads both others by at least 0.1 names the kind, and otherwise it is a mixed dispute; ease is the best compromise’s score times one minus the average score of the obstacles listed, or one minus 0.50 when none is) |
 
 How to read this page: nothing here is placed by editorial choice. The heading line’s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the ReasonRank (`/algorithms/reason-rank`) performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for core values, Equivalence for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can’t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.
 

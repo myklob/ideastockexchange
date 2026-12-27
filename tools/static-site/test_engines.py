@@ -555,7 +555,7 @@ class TestTheThingsReviewFound(unittest.TestCase):
         c = render_site.Corpus(ENTRY, 'test')
         for pid in sorted(c.beliefs):
             for r in c.sens.of(pid)['inert']:
-                self.assertLessEqual(max(r['reach'], r['settled_reach']), INERT,
+                self.assertLessEqual(max(r['swing'], r['settled_swing']), INERT,
                                      f'page {pid} calls {r["page"]} inert while it moves once settled')
 
 

@@ -57,42 +57,62 @@ The amateur-versus-professor sentence is the owner's judgment about what the sys
 
 ## A worked example: the belief that policy should follow the data
 
-The corpus contains a belief that is this page's subject stated as a claim: [Public policy should be driven by data and measurable outcomes rather than by ideology](https://myklob.github.io/ideastockexchange/beliefs/p/public-policy-driven-data.html), filed under the topic [Evidence and process](https://myklob.github.io/ideastockexchange/beliefs/t/evidence-and-process.html). Here is what the engine makes of it at the current revision. The numbers below are my calculation, running `render_site.Corpus` over `content/` exactly as the build does; the live page prints the same quantities and will move as rows are added.
+The corpus contains a belief that is this page's subject stated as a claim: [Public policy should be driven by data and measurable outcomes rather than by ideology](https://myklob.github.io/ideastockexchange/beliefs/p/public-policy-driven-data.html), filed under the topic [Evidence and process](https://myklob.github.io/ideastockexchange/beliefs/t/evidence-and-process.html). Here is what the engine makes of it at revision `7ae213d` (27 December 2026). The numbers below are my calculation, running `render_site.Corpus` over `content/` exactly as the build does; the live page is worked out the same way and will move as rows are added.
 
-**What it lists.** Five reasons to agree, five to disagree, three findings for, two against, four predictions that should come true if it is right and three that should come true if it is wrong, and six interests on each side. Among the reasons:
+**What it lists.** Five reasons to agree, five to disagree, three findings for, two against, four predictions that should come true if it is right and three that should come true if it is wrong, three objective criteria, three benefits and three costs, and six interests on each side. Among the reasons:
 
 | Side | Reason (as written in the tables) |
 |---|---|
 | Agree | Policies with measurable outcomes can be corrected when they fail, and policies without them cannot. |
 | Agree | Voters can only hold officials accountable for outcomes they can measure. |
-| Agree | Good policy ideas come from all parts of the political spectrum, and filtering ideas by ideology discards them. |
-| Disagree | Most major policy disagreements are about values rather than facts, and data cannot resolve disputes about values. |
-| Disagree | Measurable outcomes create their own distortions, because when a measure becomes a target it ceases to be a good measure (Goodhart's Law). |
-| Disagree | Expert consensus has been wrong on important questions, sometimes systematically, so policy frameworks that defer excessively to it build in a systematic lag before correcting errors that independent political pressure might have caught sooner. |
+| Agree | Filtering policy ideas by ideology discards good policy ideas. |
+| Disagree | Most major policy disagreements are about values rather than facts. |
+| Disagree | Measurable outcomes create their own distortions through Goodhart's Law. |
+| Disagree | Expert consensus has been wrong on important questions, sometimes systematically. |
 
-The findings include, for: "The UK's National Institute for Health and Care Excellence, a standing body that reviews evidence and issues binding recommendations based on cost-effectiveness, is documented to save the NHS about 1.5 billion pounds a year compared with unevaluated adoption of new treatments, while improving patient outcomes," and "Education programs rated 'strong evidence' by the U.S. Department of Education's What Works Clearinghouse consistently outperform programs without evidence ratings." Against: "Cochrane Reviews and meta-analyses of pharmaceutical research consistently find that industry-funded studies produce favorable results at two to three times the rate of independent studies of the same treatments." Note what those sentences already contain ("documented," "meta-analyses," "two to three times") and what the tables do not: an `etype`, an `erq` or an `erp` on any of their pages.
+The findings include, for: "The UK's National Institute for Health and Care Excellence, a standing body that reviews evidence and issues binding recommendations based on cost-effectiveness, is documented to save the NHS about 1.5 billion pounds a year compared with unevaluated adoption of new treatments, while improving patient outcomes," and "Education programs rated 'strong evidence' by the U.S. Department of Education's What Works Clearinghouse consistently outperform programs without evidence ratings." Against: "Cochrane Reviews and meta-analyses of pharmaceutical research consistently find that industry-funded studies produce favorable results at two to three times the rate of independent studies of the same treatments," and "Measuring that a policy has failed does not by itself get the policy corrected: crime prevention programs such as D.A.R.E., Scared Straight and boot camps for juvenile offenders showed no effect or harmful effects in rigorous evaluations, yet kept running for decades on political popularity." Only that last one, the finding on failed programs, says what kind of source it rests on: its page has `etype` = `record`, an official record, with a tier weight (ESIW) of 0.90. The other four, the finding on police patrols included, have no `etype`, `erq` or `erp`, whatever their sentences say ("documented," "meta-analyses," "two to three times").
 
 **What it scores.**
 
 | Quantity | Value | Why |
 |---|---|---|
-| Truth (argued) | **0.50** | Every claim page beneath it has confidence 0.000, and no finding page declares an evidence type, so every row contributes exactly 0 |
-| Belief score (POS - NEG) | **0** | Same reason |
-| Owner's tally rule | **0.54** | Counts every reason from the moment it is posted (arithmetic below) |
-| Confidence | **0.36**, band "early" | two_sided 1.0, breadth 0.79, depth 0.25, sourcing 0.5, scrutiny 0, grounding 0, testability 0 |
-| Status | **Draft** | Missing objective criteria and costs and benefits from the publish bar |
-| Largest single swing if settled | **0.33** | The sensitivity sweep, with that input's confidence held at 1 |
+| Truth | **0.44** | The average of the next two, each weighted by what stands behind it: (1.0013 x 0.499 + 0.1361 x 0.008) / (1.0013 + 0.1361) |
+| Logical validity | **0.50** (0.499) | Nine of the ten reasons add exactly 0. The tenth, on Goodhart's Law, has a sourced finding on its own page and adds 0.0013 against |
+| Verification | **0.01** (0.008) | Two of the five findings and none of the seven predictions add anything: 0.1350 against and 0.0011 for |
+| Belief score (POS - NEG) | **-0.14** | 0.0011 - 0.1363 |
+| Score | **-0.08** | Counts every reason from the moment it is posted (arithmetic below). The number the page leads with |
+| Confidence | **0.38**, band "early" | two_sided 1.0, breadth 0.79, depth 0.40, sourcing 0.6, scrutiny 0, grounding 0.05, testability 0 |
+| Status | **Complete** | Every part of the publish bar has something filed. Objective criteria and costs and benefits were the last two |
+| Largest single swing if settled | **0.33** | The sensitivity sweep, with that input's confidence held at 1: the finding on failed programs held false puts Truth at 0.67, held true at 0.33 |
 
-The tally arithmetic, by hand. Under [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) every row weighs (Truth + Argument score) x Linkage x Importance x Uniqueness, and with nothing argued each factor reads its labelled default and the Argument score is 0: (0.5 + 0) x 1 x 0.5 x 1 = 0.25. A finding weighs the same times (1 + ESIW x ERQ x ERP/100), and with no source type named ESIW is 0, so a finding is also 0.25.
+The truth arithmetic, by hand. A row adds sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, so a claim at 0.50 or at confidence 0 adds nothing. Three rows of the 22 add something:
 
-- For: 5 reasons + 4 predictions + 3 findings = 12 rows x 0.25 = **3.0**
-- Against: 5 reasons + 3 predictions + 2 findings = 10 rows x 0.25 = **2.5**
-- Score = 3.0 - 2.5 = **+0.50**, the number the page leads with since December 2026
-- Share for = (3.0 + 1 x 0.5) / (3.0 + 2.5 + 1) = 3.5 / 6.5 = **0.538**, the reading that led the page until then, kept for comparison
+- The finding on failed programs, filed against: (2 x 0.95 - 1) x 0.30 x 1 x 0.5 x 1 = **0.1350** against. Its page starts at 0.5 + 0.5 x 0.90 = 0.95 because it names an official record, and nobody has filed anything on it.
+- The reason on Goodhart's Law, filed against: (2 x 0.5074 - 1) x 0.180 x 1 x 0.5 x 1 = **0.0013** against.
+- The Cochrane finding, filed against: (2 x 0.4926 - 1) x 0.149 x 1 x 0.5 x 1 = -0.0011. Its own page argues it slightly below 0.50, so it counts **0.0011** for the belief.
+- Truth = (POS + w x p0) / (POS + NEG + w) = (0.0011 + 1 x 0.5) / (0.0011 + 0.1363 + 1) = **0.44**
 
-And the confidence, by hand, with the weights from [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py): 0.30 x 0 + 0.20 x 1.0 + 0.20 x 0 + 0.15 x 0.786 + 0.05 x 0.25 + 0.05 x 0.5 + 0.05 x 0 = **0.355**. Breadth is 22 rows and predictions saturated at 6, 22/28 = 0.786; depth is one level saturated at 3, 1/4 = 0.25.
+The Score, by hand. Under [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) every row weighs (Truth + Argument score) x Linkage x Importance x Uniqueness, and with nothing argued each factor reads its labelled default and the Argument score is 0: (0.5 + 0) x 1 x 0.5 x 1 = 0.25. A finding weighs the same times (1 + ESIW x ERQ x ERP/100), and with no source type named ESIW is 0, so an unclassified finding is also 0.25. That is what 18 of the 22 rows weigh. The other four:
 
-**What this example teaches.** The belief that policy should follow the evidence currently cites five findings and none of them has been classified, so under the argued rule it is exactly as settled as a coin. That is not a bug; it is the arithmetic being honest that nobody has yet done the work. Five classifications (say NICE as `record`, the clearinghouse as `statistics`, the Cochrane finding as `meta`, each with a replication count) would start moving it. Under the count-every-reason rule it already reads +0.50 (a share of 0.54 for), purely because more rows were filed on that side, which is the property the owner wanted compared against the argued rule; since December 2026 it is the number the page leads with. Across the corpus, 179 of 196 beliefs read exactly 0.50 under the argued rule and 42 of 196 meet the publish bar (my count at the current revision).
+- The reason on filtering ideas by ideology, for: (0.5 + 0.25) x 1 x 0.5 x 1 = 0.375. One reason is filed for it on its own page.
+- The reason on Goodhart's Law, against: (0.5074 + 0.4225) x 1 x 0.5 x 1 = 0.465.
+- The Cochrane finding, against: (0.4926 - 0.325) x 1 x 0.5 x 1 = 0.084. A correction is filed against it on its own page.
+- The finding on failed programs, against: (0.95 + 0) x 1 x 0.5 x 1 x (1 + 0.90) = 0.9025.
+
+Added up:
+
+- For: 11 rows x 0.25 + 0.375 = **3.125**
+- Against: 7 rows x 0.25 + 0.465 + 0.084 + 0.9025 = **3.201**
+- Score = 3.125 - 3.201 = -0.076, shown as **-0.08**
+- Share for = (3.0 + 1 x 0.5) / (3.0 + 3.1525 + 1) = **0.489**, the same rows with the Argument scores left out. It led the page until December 2026 and is kept for comparison
+
+And the confidence, by hand, with the weights from [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py): 0.30 x 0.050 + 0.20 x 1.0 + 0.20 x 0 + 0.15 x 0.786 + 0.05 x 0.40 + 0.05 x 0.6 + 0.05 x 0 = **0.383**. Grounding is the mean confidence of the 15 reasons and findings, 0.050; breadth is 22 rows and predictions saturated at 6, 22/28 = 0.786; depth is two levels saturated at 3, 2/5 = 0.40; sourcing is 0.6 because all five findings cite a source and one says what kind it is.
+
+**What this example teaches.** One classified finding decides which way this page reads. The finding on failed programs supplies 0.1350 of the 0.1363 counted against the belief. Take its classification away and leave everything else, and Truth reads 0.50 again and the Score reads +0.58 (my calculation, on the same tables). It is also the only one of the 39 pages beneath this one that would carry Truth across 0.50 by itself at the confidence each has today: held false, it puts Truth at 0.56. Nobody has filed anything for or against it on its own page.
+
+Classifying the other four is not a matter of typing a label. A fact check of 14 November 2026 (its verdicts are in [`factcheck/judged.json`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/factcheck/judged.json)) found no source for the NICE saving or for the clearinghouse claim, marked the finding on police patrols disputed, and marked the Cochrane finding wrong as worded. The 2017 Cochrane review by Lundh et al. reported favorable efficacy results 1.27 times as often and favorable conclusions 1.34 times as often in industry-sponsored studies, not two to three times. That correction is the reason to disagree on the finding's page, and it is why a finding filed against the belief now counts slightly for it in Truth.
+
+Under the count-every-reason rule 12 entries are filed for the belief and 10 against, a lead worth 0.50 when every entry weighs 0.25. The classified finding weighs 0.65 more than an unclassified one, which is more than that lead. Volume counts from the day it is posted, and a sourced finding can outweigh it. Across the corpus, 139 of 332 beliefs read exactly 0.50 under the argued rule (181 show 0.50 at two decimals), and 100 of 332 meet the publish bar (my count at revision `7ae213d`).
 
 ---
 
@@ -157,7 +177,7 @@ The five labelled constants ([`score_reference.py`](https://github.com/myklob/id
 | `DEFIMP` | 0.5 | "An importance nobody has argued opens at 0.5, neither trivial nor decisive" |
 | `DEFUNIQ` | 1 | "A reason is presumed distinct until a uniqueness page shows the overlap" |
 
-How much those presumptions carry today: only 32 rows in the whole corpus name a linkage page, 50 an importance page and 2 a uniqueness page. In the worked example above, all 22 scored rows rest on all three defaults.
+How much those presumptions carry today: of the 11,749 reasons, findings and predictions in the whole corpus at revision `7ae213d`, 731 name a linkage page, 47 an importance page and 7 a uniqueness page. In the worked example above, two of the 22 scored rows name a linkage page and nobody has filed anything on either one, so all 22 still read all three defaults.
 
 #### The link to an assumption: a hold, not a weight
 
@@ -227,7 +247,7 @@ The 2025 promise:
   - **Uniqueness scores** (avoiding double-counting similar arguments)
 - Ensures that **well-supported policies** gain visibility and credibility.
 
-**Built, and the list is three factors short.** The site multiplies in everything on that list plus importance, confidence and an evidence starting point. A reader who takes the three-item list as the whole recipe cannot work out why nearly every belief reads 0.50. Here is the whole recipe.
+**Built, and the list is three factors short.** The site multiplies in everything on that list plus importance, confidence and an evidence starting point. A reader who takes the three-item list as the whole recipe cannot work out why so many beliefs still read 0.50. Here is the whole recipe.
 
 #### Two numbers per page, not one
 
@@ -295,7 +315,7 @@ Who sets the tier: an author, by typing `etype`, `erq` and `erp` into the tables
 
 A row contributes `(2 x Truth - 1)`, so a claim at 0.50 contributes nothing. A page with no rows reads 0.50, so its parent reads 0.50, and by induction **every page of an argument graph in which nothing is cited reads exactly 0.50 forever.** The code's own comment: "reasoning about reasoning never touches the world." [`test_engines.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py) `test_argument_alone_can_never_leave_the_neutral_point` pins it on chains of 2, 5 and 40 pages. If that test ever fails, something has been added that lets a score move without evidence.
 
-For an evidence-based-policy page this is the right property to have. It means you cannot argue a policy into a high score by stacking unsourced claims; you have to go and find out. It is also why the worked example above reads 0.50: five findings cited, zero classified.
+For an evidence-based-policy page this is the right property to have. It means you cannot argue a policy into a high score by stacking unsourced claims; you have to go and find out. It is also why the worked example above reads 0.44 and not 0.50: five findings cited and one of them classified, and that one supplies nearly all the weight that moved it.
 
 #### Linkage: relevance between evidence and conclusion
 
