@@ -579,7 +579,8 @@ def sections(min_voters=3):
             'where the reasons beneath a claim lead back to it, and a claim that assumes its own conclusion, where a '
             'load-bearing premise rests on the claim or is argued to be the same claim. Worth checking: the same page '
             'listed more than once, two reasons that may make the same point, a page resting only on authority or '
-            'experience, findings filed above the premise they bear on, and costs and benefits given as single figures. '
+            'experience, findings filed above the premise they bear on, an objection that holds up as well as the claim does '
+            '(all of them are on <a href="clash.html">Claims and objections that clash</a>), and costs and benefits given as single figures. '
             'A note: a belief with no testable prediction, criteria none of which fails, and nobody arguing the other '
             'side. Below them, reasons whose wording suggests a named fallacy, and claims that read the same as this one '
             'with an accusation filed against them. The section appears only when one of these fires.',

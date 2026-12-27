@@ -5,7 +5,7 @@ serious ones, so each check gets a synthetic case built to trip it and a case bu
 """
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from integrity import Integrity, SEVERITY, cycles_in_tables
+from integrity import CLASH, Integrity, SEVERITY, clashes, cycles_in_tables
 
 ENTRY = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ISE_Data_Entry.xlsx')
 
@@ -27,6 +27,7 @@ class Stub:
     def kind(self, pid): return self.kinds.get(pid, 'claim')
     def brief(self, pid): return (self.specs[pid].get('belief') or f'page {pid}', pid)
     def text(self, pid): return self.brief(pid)[0]
+    def link_shown(self, lid): return self._truths.get(lid, 1.0)
     def pairs(self): return self._pairs
 
     def by_parent(self):
@@ -57,6 +58,29 @@ class TestEachCheckFires(unittest.TestCase):
         c = Stub({1: page('one', agree=[2]), 2: page('two', agree=[3]), 3: page('three', agree=[4]),
                   4: page('four', agree=[1])})
         self.assertIn('Circular support', titles(Integrity(c).of(1)))
+
+    def _clash(self, claim, objection, link=None, side='disagree', kinds=None):
+        c = Stub({1: page('one', **{side: [2]}), 2: page('two')}, truths={1: claim, 2: objection, 3: link}, kinds=kinds)
+        if link is not None: c.specs[1]['args'][side][0]['link'] = 3
+        return CLASH in titles(Integrity(c).of(1))
+
+    def test_a_claim_and_an_objection_that_both_hold_up_are_flagged(self):
+        self.assertTrue(self._clash(0.84, 0.95))
+        self.assertTrue(self._clash(0.60, 0.60), 'the bar is reached at the number a page shows')
+
+    def test_a_pair_that_can_both_be_true_is_not_flagged(self):
+        self.assertFalse(self._clash(0.59, 0.95), 'the claim is not holding up')
+        self.assertFalse(self._clash(0.95, 0.59), 'the objection is not holding up')
+        self.assertFalse(self._clash(0.84, 0.95, link=0.2), 'the objection was argued to bear on the claim very little')
+        self.assertFalse(self._clash(0.75, 0.75, link=0.5), 'the three come to exactly 2, which can hold')
+        self.assertFalse(self._clash(0.84, 0.95, side='agree'), 'a reason for a claim never clashes with it')
+        self.assertFalse(self._clash(0.84, 0.95, kinds={1: 'linkage'}), 'only a belief or a claim is compared with what is filed against it')
+
+    def test_a_clash_ranks_by_its_sum_and_names_the_strongest(self):
+        c = Stub({1: page('one', disagree=[2, 3]), 2: page('weaker'), 3: page('stronger')}, truths={1: 0.8, 2: 0.7, 3: 0.9})
+        self.assertEqual([(d['id'], total) for d, _, _, total in clashes(c, 1)], [(3, 2.7), (2, 2.5)])
+        why = [w for _, t, w in Integrity(c).of(1) if t == CLASH]
+        self.assertEqual(len(why), 1); self.assertIn('stronger', why[0])
 
     def test_a_straight_chain_is_not_circular(self):
         c = Stub({1: page('one', agree=[2]), 2: page('two', agree=[3]), 3: page('three')})
