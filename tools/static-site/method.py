@@ -464,107 +464,112 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<p class="form"><span class="lab">A sale pays</span> the shares sold × that day&rsquo;s price; its gain is that minus the same share of what the holding cost</p>')
     o.append('<p class="form"><span class="lab">A bet pays</span> the stake × the whole pool ÷ the money on the side that was right</p>')
     o.append('<p class="form"><span class="lab">A bet on a Score pays</span> the stake + the stake × the money on the side that was wrong ÷ the money on the side that was right</p>')
-    o.append(f'<p class="blurb">Every account starts with {MARKET.START:,.0f} play dollars, and the smallest stake is {MARKET.MIN_STAKE:,.0f}. '
-             'An investment buys shares in a claim at that day&rsquo;s price, which is written in the ledger beside the amount. Money never moves '
-             'the price: a share for and a share against always cost one play dollar together and are always worth one together, so the only '
-             'gain is in the truth score moving. What is filed on the page or beneath it moves it, and so can a change in how truth scores are '
-             'counted, which is left out of a bet on a Score and not of a share. A bet is on a dated prediction. All '
-             'the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each '
-             'person put in; if nobody backed that side, every stake is returned. A prediction is settled exactly as the predictions page reads '
-             f'it: a report of what happened is filed, and came true means what is recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, did not means '
-             f'{PRED.SETTLED_AT:.2f} or more toward it did not (<a href="#outcome">how a record is weighed</a>). The pool says is the share of the money saying it will happen, shown only once the pool holds something. '
-             'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again. A stake form '
-             'that is edited and sent again replaces the stake it made, and only on the day the stake was made; after that the stake '
-             'stands, so nobody prices shares again at a later day&rsquo;s price or takes a bet back out of a pool. The ledger is '
-             f'<code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>; it holds '
-             f'{len(getattr(c, "stakes", []))} today.</p>')
-    o.append('<p class="blurb" id="score-bets"><b>A bet on a Score.</b> A belief or claim page takes bets on whether its Score will be higher or '
-             'lower on a set day than it was when the betting opened. Every bet placed on one page in one month is one pool, and the pool '
-             'settles on the last day of the month after, so the last bet into it still has a month to run. The first bet fixes the question: '
-             'the Score that day, to the two decimals a page shows, is the number to beat, and the ledger carries it beside every bet in the '
-             'pool. Once the pool&rsquo;s day is over, in UTC, a job that runs every night works out the Score the page had when that day '
-             'ended, from the tables as they stood then and by the rule in force then, writes it to <code>content/marks.csv</code>, one row per pool with the day it '
-             'was taken, and never rewrites it. Nothing filed after the day ended is in that number. The pool is paid from '
-             'that record: the money on the side that was wrong is shared among the accounts on the side that was '
-             'right, in proportion to what each put in. Every stake is returned if the Score shows exactly the number to beat, if '
-             'the page is gone, or if nobody who can be paid was right. When the way a Score is counted changes while a pool is open, the number '
-             'to beat moves as far as the change moved the page&rsquo;s Score (<a href="#recounts">how that is found</a>). <b>Nobody wins by posting.</b> A Score counts every reason from the '
-             'day it is posted, so an account that adds anything to the page, or to a page beneath it, between the opening of the pool and the end of its day is paid no '
-             'winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a bet from an account that has '
-             'posted since the pool opened is refused. Who had posted is written down with the Score, from the same tables, so nothing filed later takes back what was won. The rule stops one account doing both; it cannot tell when two accounts act '
-             'together. A share remains the way to gain by arguing, because its price is the truth score, which '
-             'waits for evidence. No score reads the ledger or the record of Scores.</p>')
+    def ruled(a, name, *points):
+        """A rule taken apart: a heading, and what each point of it says beside its name."""
+        return (f'<h3 class="sub" id="{a}">{name}</h3><dl class="readout">'
+                + ''.join(f'<dt>{point}</dt><dd>{says}</dd>' for point, says in points) + '</dl>')
+    o.append(ruled('shares', 'A share, and a bet on a prediction',
+        ('An account', f'Every account starts with {MARKET.START:,.0f} play dollars, and the smallest stake is {MARKET.MIN_STAKE:,.0f}.'),
+        ('A share', 'An investment buys shares in a claim at that day&rsquo;s price, which is written in the ledger beside the amount. Money never moves the price: a share for and a share '
+                    'against always cost one play dollar together and are always worth one together, so the only gain is in the truth score moving. What is filed on the page or beneath it '
+                    'moves it, and so can a change in how truth scores are counted, which is left out of a bet on a Score and not of a share.'),
+        ('A sale', 'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again.'),
+        ('A bet', 'It is on a dated prediction. All the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each person put '
+                  'in; if nobody backed that side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something.'),
+        ('When a bet is settled', 'Exactly as the predictions page reads the prediction: a report of what happened is filed, and came true means what is recorded weighs '
+                                  f'{PRED.SETTLED_AT:.2f} or more toward it happened, did not means {PRED.SETTLED_AT:.2f} or more toward it did not (<a href="#outcome">how a record is weighed</a>).'),
+        ('A form sent again', 'A stake form that is edited and sent again replaces the stake it made, and only on the day the stake was made. After that the stake stands, so nobody prices '
+                              'shares again at a later day&rsquo;s price or takes a bet back out of a pool.'),
+        ('The ledger', f'It is <code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>, and holds {len(getattr(c, "stakes", []))} today.')))
+    o.append(ruled('score-bets', 'A bet on a Score',
+        ('The question', 'Whether the Score of a belief or claim page will be higher or lower on a set day than it was when the betting opened. The first '
+                         'bet fixes the number to beat: the Score that day, to the two decimals a page shows. The ledger carries it beside every bet in the pool.'),
+        ('The pool', 'Every bet placed on one page in one month is one pool. It settles on the last day of the month after, so the last bet into it still has a month to run.'),
+        ('The Score it ends at', 'Once the pool&rsquo;s day is over, in UTC, a job that runs every night works out the Score the page had when that day ended, from the tables as they '
+                                 'stood then and by the rule in force then. It writes the Score to <code>content/marks.csv</code>, one row per pool with the day it was taken, and '
+                                 'never rewrites it. Nothing filed after the day ended is in that number.'),
+        ('Who is paid', 'The money on the side that was wrong is shared among the accounts on the side that was right, in proportion to what each put in. Every stake is returned '
+                        'if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.'),
+        ('Nobody wins by posting', 'A Score counts every reason from the day it is posted. So an account that adds anything to the page, or to a page beneath it, between the opening '
+                                   'of the pool and the end of its day is paid no winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a '
+                                   'bet from an account that has posted since the pool opened is refused. Who had posted is written down with the Score, from the same tables, so '
+                                   'nothing filed later takes back what was won. The rule stops one account doing both; it cannot tell when two accounts act together. A share remains '
+                                   'the way to gain by arguing, because its price is the truth score, which waits for evidence.'),
+        ('A change in how Scores are counted', 'The number to beat moves as far as the change moved the page&rsquo;s Score (<a href="#recounts">how that is found</a>).'),
+        ('One way only', 'No score reads the ledger or the record of Scores.')))
     import exchanges as EXCH
     K, P = EXCH.EXCHANGES['kalshi'], EXCH.EXCHANGES['polymarket']
     out_link = lambda href, words: f'<a href="{esc(href)}" target="_blank" rel="nofollow noopener">{esc(words)}</a>'
     issue = ('https://github.com/myklob/ideastockexchange/issues/new?template=market.yml&amp;labels=market&amp;title=Link%20a%20market')
-    o.append('<p class="blurb" id="exchanges"><b>Kalshi and Polymarket.</b> Neither exchange lets a site open a market. Both take '
-             f'suggestions from anyone and decide for themselves what to list. Kalshi asks for {K["asks"]}, sent {K["sent"]} '
-             f'({out_link(K["how"], "Kalshi on suggesting a market")}). Polymarket asks for {P["asks"]}, sent {P["sent"]} '
-             f'({out_link(P["how"], "Polymarket on how markets are made")}). Both pages were read on {EXCH.CHECKED}. A dated prediction '
-             'already holds what they ask for: its sentence is the title, the belief it tests is the case for asking, and the row that makes '
-             'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome '
-             'recorded and names a way of checking has a part headed Market Question, holding those cells as text to paste, with the way each '
-             f'exchange takes a suggestion. Nothing in it is written for the page. All {len(EXCH.questions(c))} are in one file, '
-             f'<a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>. <b>A market that already asks it</b> can be linked to its page '
-             f'(<a href="{issue}" target="_blank" rel="nofollow noopener">the form</a>, which takes the key of any belief, claim or '
-             'prediction page). A market is linked when its outcome, by its own rules, would settle the page&rsquo;s question one way or '
-             'the other; a market on the same subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own title and the day somebody '
-             'checked it, and is shown under the name of its exchange: among the page&rsquo;s numbers, and under the prediction wherever it is '
-             'listed. An address that is not on the exchange&rsquo;s own site is refused, and would stop the build if it reached the table. '
-             f'{len(getattr(c, "markets", []))} are linked. <b>One way only.</b> The site&rsquo;s questions go out; no price, volume or '
-             'outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page. Beside a link to a single market on '
-             f'Polymarket, Show its price opens {out_link(EXCH.CARD_HOW, "the card Polymarket makes for other websites")}, with the price as it '
-             'stands. No such card of Kalshi&rsquo;s was found on December 27, 2026, and its developer agreement, read that day, keeps its prices for a '
-             f'member&rsquo;s own trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi. <b>A question about '
-             'a Score</b> is worded for an exchange only on the pages that argue what should happen on the issues with the most money bet on them: '
-             'will the Score be above zero on the last day of the half year, which settles on the Score written down for that day. A Score counts '
-             'every reason from the day it is posted, so anyone can move it by posting, and the question says so. The site&rsquo;s own pools keep '
-             'an account from winning that way; an outside exchange would need a rule of its own, or real money on the number would pay people to '
-             'post junk. That is this site&rsquo;s judgment, not something either exchange has said.</p>')
+    o.append(ruled('exchanges', 'Kalshi and Polymarket',
+        ('Who decides', 'Neither exchange lets a site open a market. Both take suggestions from anyone and decide for themselves what to list. Kalshi asks for '
+                        f'{K["asks"]}, sent {K["sent"]} ({out_link(K["how"], "Kalshi on suggesting a market")}). Polymarket asks for {P["asks"]}, sent {P["sent"]} '
+                        f'({out_link(P["how"], "Polymarket on how markets are made")}). Both pages were read on {EXCH.CHECKED}.'),
+        ('Market Question', 'A dated prediction already holds what they ask for: its sentence is the title, the belief it tests is the case for asking, and the row that makes '
+                            'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome recorded and names a way '
+                            'of checking has a part of that name, holding those cells as text to paste, with the way each exchange takes a suggestion. Nothing in it is written for '
+                            f'the page. All {len(EXCH.questions(c))} are in one file, <a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>.'),
+        ('A market that already asks it', f'It can be linked to the page (<a href="{issue}" target="_blank" rel="nofollow noopener">the form</a> takes the key of any belief, claim or '
+                                          'prediction page) when its outcome, by its own rules, would settle the page&rsquo;s question one way or the other. A market on the same '
+                                          'subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own '
+                                          'title and the day somebody checked it, and is shown under the name of its exchange: among the page&rsquo;s numbers, and under the prediction '
+                                          'wherever it is listed. An address that is not on the exchange&rsquo;s own site is refused, and would stop the build if it reached the table. '
+                                          f'{len(getattr(c, "markets", []))} are linked.'),
+        ('Its price', f'Beside a link to a single market on Polymarket, Show its price opens {out_link(EXCH.CARD_HOW, "the card Polymarket makes for other websites")}, with the price as '
+                      'it stands. No such card of Kalshi&rsquo;s was found on December 27, 2026, and its developer agreement, read that day, keeps its prices for a member&rsquo;s own '
+                      f'trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi.'),
+        ('A question about a Score', 'One is worded for an exchange only on the pages that argue what should happen on the issues with the most money bet on them: will the Score be above '
+                                     'zero on the last day of the half year, which settles on the Score written down for that day. A Score counts every reason from the day it is posted, '
+                                     'so anyone can move it by posting, and the question says so. The site&rsquo;s own pools keep an account from winning that way; an outside exchange '
+                                     'would need a rule of its own, or real money on the number would pay people to post junk. That is this site&rsquo;s judgment, not something either '
+                                     'exchange has said.'),
+        ('One way only', 'The site&rsquo;s questions go out. No price, volume or outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page.')))
     import wars as WARS
-    o.append('<p class="blurb" id="wars"><b>A war of ideas.</b> A war is over one belief or claim, and anyone can start one from the link '
-             'among that page&rsquo;s numbers. The Score the page has that day is written down as the starting line, with the day. Both '
-             f'sides start with a Player strength of {WARS.BASE:,}. Change is how far the Score has risen or fallen since the start, less what any '
-             f'<a href="#recounts">change in how Scores are counted</a> did to it. The side for the belief gains {WARS.PER_POINT} for every point of a '
-             f'rise and loses {WARS.PER_POINT} for every point of a fall; the side against it gets the opposite; '
-             f'neither goes below {WARS.FLOOR}. Both Scores are taken at the two decimals a page shows, so a strength is a whole number and '
-             'moves one point for every hundredth of a point of Change. A belief that was already well argued gives no head start: '
-             'only what has changed since the war began counts. The two numbers are a judgment about what makes a game: one reason '
-             'added to a belief moves its Score by about 0.25 to 0.33 on these tables and one finding by about 0.8, so a reason is worth '
-             f'about 30 of a side&rsquo;s {WARS.BASE:,} and a finding about 80. <b>A last day.</b> A war may be given one. Once that day is over, the daily '
-             'job that records Scores for bets writes down the Score the page had on it, and the war reads that number from then on. '
-             '<b>Posting is how it is fought.</b> This is the opposite of a bet on a Score, where an account that posts cannot win. A '
-             'strength moves only with what is filed on the page or on a page beneath it, such as a reason, a finding or a prediction added, a source '
-             'named for one already there, or one taken off. What is added counts from the day it is posted and is argued down like anything else on the page, so a side raises its '
-             'strength by making its case where the other side can answer it. Where a result has been recorded, the part of the question it settles counts everything filed, on either side, for '
-             'the side it came out on (<a href="#outcome">how</a>), so once more than half is settled a reason filed for the other side lowers that '
-             'side&rsquo;s strength. The war&rsquo;s page lists what has been added for each side since it began, and who added it. <b>Limits.</b> An account can start '
-             f'{WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one. <b>For a game.</b> Every war is a '
-             'file a game or any other program can read, and once a day is enough: <a href="api.html">API</a> lists the addresses and fields. '
-             '<b>One way only.</b> Scores go out; nothing a game does comes back, and no score reads a war.</p>')
+    o.append(ruled('wars', 'A war of ideas',
+        ('The start', 'A war is over one belief or claim, and anyone can start one from the link among that page&rsquo;s numbers. The Score the page has that day is written down as the '
+                      f'starting line, with the day. Both sides start with a Player strength of {WARS.BASE:,}. A belief that was already well argued gives no head start: only what has '
+                      'changed since the war began counts.'),
+        ('Player strength', 'Change is how far the Score has risen or fallen since the start, less what any <a href="#recounts">change in how Scores are counted</a> did to it. The side for '
+                            f'the belief gains {WARS.PER_POINT} for every point of a rise and loses {WARS.PER_POINT} for every point of a fall; the side against it gets the opposite; '
+                            f'neither goes below {WARS.FLOOR}. Both Scores are taken at the two decimals a page shows, so a strength is a whole number and moves one point for every '
+                            'hundredth of a point of Change.'),
+        (f'Why {WARS.BASE:,} and {WARS.PER_POINT}', 'The two numbers are a judgment about what makes a game: one reason added to a belief moves its Score by about 0.25 to 0.33 on these tables and one finding '
+                         f'by about 0.8, so a reason is worth about 30 of a side&rsquo;s {WARS.BASE:,} and a finding about 80.'),
+        ('Posting is how it is fought', 'This is the opposite of a bet on a Score, where an account that posts cannot win. A strength moves only with what is filed on the page or on a page '
+                                        'beneath it, such as a reason, a finding or a prediction added, a source named for one already there, or one taken off. What is added counts from the '
+                                        'day it is posted and is argued down like anything else on the page, so a side raises its strength by making its case where the other side can answer '
+                                        'it. The war&rsquo;s page lists what has been added for each side since it began, and who added it.'),
+        ('A recorded result', 'The part of the question it settles counts everything filed, on either side, for the side it came out on (<a href="#outcome">how</a>). So once more than half is '
+                              'settled, a reason filed for the other side lowers that side&rsquo;s strength.'),
+        ('A last day', 'A war may be given one. Once that day is over, the daily job that records Scores for bets writes down the Score the page had on it, and the war reads that number '
+                       'from then on.'),
+        ('Limits', f'An account can start {WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one.'),
+        ('For a game', 'Every war is a file a game or any other program can read, and once a day is enough: <a href="api.html">API</a> lists the addresses and fields.'),
+        ('One way only', 'Scores go out; nothing a game does comes back, and no score reads a war.')))
     import recount as RECOUNT
-    o.append('<p class="blurb" id="recounts"><b>A change in how Scores are counted.</b> The rule for a Score is improved now and then, and one change can '
-             'move every Score with nobody having filed anything. That must not decide a war of ideas or a bet on a Score, so the same entries are counted '
-             'twice, by the old rule and by the new one, and the difference is left out. <b>An example.</b> A war starts at +1.00, and reasons filed since have '
-             'brought the page to +2.00. Then the rule is changed, and the same page reads +3.50. Rule change is +1.50, Change stays +1.00, and the side for the '
-             f'belief stands at {WARS.BASE + WARS.PER_POINT:,}, as it did the moment before. <b>Where the difference goes.</b> It is taken off a war&rsquo;s Change, shown on its page as '
-             'Rule change, and added to the number a pool has to beat. So what was filed before the change stays as it was counted then, and what is filed after '
-             'it counts by the new rule. A stock market index such as the S&amp;P 500 is kept the same way: it is worked out so that it reads the same just before and just '
-             'after one company in it is replaced by another. <b>Which entries are counted.</b> Every version of the tables, and of the code that counts them, is '
-             'kept. When the code changes, the job that keeps the <a href="reading.html#history">Score History</a> takes the tables the site last showed before the '
-             'change and counts them by the code before it and by the code after it, for every war still running and every pool still open. The tables are the same, so where the page&rsquo;s '
-             'Score comes out different, the change did it. Where the new code cannot read those tables, the first the site showed after the change are counted, or else the '
-             'nearest that both can read. <b>Once the last day is over.</b> A war or a pool meets no change made after its last day, and nothing filed after that day has a '
-             'part in this, because the Score it ends at is counted from the tables and by the rule of that day. <b>For a game.</b> A game that keeps a belief&rsquo;s '
-             'number of its own reads one with every such difference left out: <code>steady_score</code> in <a href="api.html#history">the file of every '
-             'belief&rsquo;s Scores</a>. A belief&rsquo;s difference is found on the last day the Score History had recorded when the change came. Two rare cases are missed: a belief '
-             'that stood as a plain claim when the change came, and one filed on that last day when the new code cannot read that day&rsquo;s tables. <b>Where each one is '
-             f'listed.</b> Each difference is a line of <a href="data/{RECOUNT.FILE}">data/{RECOUNT.FILE}</a>, with both Scores, the version that made the change and the version of the '
-             'tables they were counted from, so anybody can count them again. For a belief, the changes made between two runs of the job are one line, under the newest of '
-             'them. <b>What it is not left out of.</b> A share is priced at the truth score, and a bet on a dated prediction is paid by how its recorded result reads. Both are '
-             'worked out by the rule in force, so a change in how truth scores are counted can move either. A question about a Score worded for '
-             '<a href="#exchanges">Kalshi and Polymarket</a> settles on the Score as it was counted on its day, any change included, and says so.</p></section>')
+    o.append(ruled('recounts', 'A change in how Scores are counted',
+        ('What is left out', 'The rule for a Score is improved now and then, and one change can move every Score with nobody having filed anything. That must not decide a war of ideas or a bet '
+                             'on a Score, so the same entries are counted twice, by the old rule and by the new one, and the difference is left out.'),
+        ('An example', 'A war starts at +1.00, and reasons filed since have brought the page to +2.00. Then the rule is changed, and the same page reads +3.50. Rule change is +1.50, Change stays '
+                       f'+1.00, and the side for the belief stands at {WARS.BASE + WARS.PER_POINT:,}, as it did the moment before.'),
+        ('Where the difference goes', 'It is taken off a war&rsquo;s Change, shown on its page as Rule change, and added to the number a pool has to beat. So what was filed before the change stays as '
+                                      'it was counted then, and what is filed after it counts by the new rule. A stock market index such as the S&amp;P 500 is kept the same way: it is worked out '
+                                      'so that it reads the same just before and just after one company in it is replaced by another.'),
+        ('Which entries are counted', 'Every version of the tables, and of the code that counts them, is kept. When the code changes, the job that keeps the <a href="reading.html#history">Score '
+                                      'History</a> takes the tables the site last showed before the change and counts them by the code before it and by the code after it, for every war still '
+                                      'running and every pool still open. The tables are the same, so where the page&rsquo;s Score comes out different, the change did it. Where the new code cannot '
+                                      'read those tables, the first the site showed after the change are counted, or else the nearest that both can read.'),
+        ('Once the last day is over', 'A war or a pool meets no change made after its last day, and nothing filed after that day has a part in this, because the Score it ends at is counted from the '
+                                      'tables and by the rule of that day.'),
+        ('For a game', 'A game that keeps a belief&rsquo;s number of its own reads one with every such difference left out: <code>steady_score</code> in <a href="api.html#history">the file of every '
+                       'belief&rsquo;s Scores</a>. A belief&rsquo;s difference is found on the last day the Score History had recorded when the change came. Two rare cases are missed: a belief that '
+                       'stood as a plain claim when the change came, and one filed on that last day when the new code cannot read that day&rsquo;s tables.'),
+        ('Where each one is listed', f'Each difference is a line of <a href="data/{RECOUNT.FILE}">data/{RECOUNT.FILE}</a>, with both Scores, the version that made the change and the version of the tables they '
+                                     'were counted from, so anybody can count them again. For a belief, the changes made between two runs of the job are one line, under the newest of them.'),
+        ('What it is not left out of', 'A share is priced at the truth score, and a bet on a dated prediction is paid by how its recorded result reads. Both are worked out by the rule in force, so a '
+                                       'change in how truth scores are counted can move either. A question about a Score worded for <a href="#exchanges">Kalshi and Polymarket</a> settles on the '
+                                       'Score as it was counted on its day, any change included, and says so.')))
+    o.append('</section>')
 
     # ---------------------------------------------------------------- a reader's own conclusions
     import personal as PER
