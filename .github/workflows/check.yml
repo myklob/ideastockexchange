@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the pull request as it would be merged, and what it would be merged into, whose table is read below
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           # 3.12 runs everything; 3.11 is only compiled against, below.
@@ -43,8 +46,10 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxml2-utils
       - name: Check the workbook and the reviewable CSVs are in step
         run: python3 tools/static-site/sync_content.py --check
-      - name: Refuse a circular argument
-        run: python3 tools/static-site/integrity.py tools/static-site/content
+      - name: Refuse a circular argument, and an entry moved from its place in the table
+        run: |
+          git show HEAD^1:tools/static-site/content/edges.csv > "$RUNNER_TEMP/before.csv"
+          python3 tools/static-site/integrity.py tools/static-site/content "$RUNNER_TEMP/before.csv"
       - name: Run the test suite
         run: python3 tools/static-site/run_tests.py
       - name: Check the page templates are the current ones

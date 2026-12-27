@@ -238,7 +238,10 @@ See [[Pros and Cons on the Same Page]] for why the two columns belong on one pag
     row contribution    = sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
     page truth (argued) = (POS + w x p0) / (POS + NEG + w),  k = 1
-    page truth          = min(argued, weakest load-bearing component that has its own page)
+    logical validity    = the same share over the reasons alone, held at the weakest load-bearing
+                          component that has its own page and something behind it
+    verification        = the same share over the findings and predictions alone
+    page truth          = the average of the two, each weighted by what stands behind it
     belief score        = POS - NEG, open ended
 
 A multiplier with no page of its own reads a labelled constant: `CONSTS = {'K': 1, 'UNARG': 0.5, 'DEFLINK': 1, 'DEFIMP': 0.5, 'DEFUNIQ': 1}`, shown in grey on the page so a reader can see which factors nobody has argued yet ([method page, constants](https://myklob.github.io/ideastockexchange/beliefs/method.html#constants)). "Truth" is the reason's own page's truth score, so a reason rises when its own reasons get better and falls when they get knocked down, all the way down the tree. Full detail: [[Truth Score]], [[Argument Scores from Sub-Argument Scores]], [[ReasonRank]].

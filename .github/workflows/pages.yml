@@ -37,6 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Enable Pages if the repository has no site yet
+        id: pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -77,6 +78,10 @@ jobs:
         # visible in the build log, not only in the diff.
         run: python3 tools/static-site/conformance.py --print --check
       - name: Render the belief pages from the two tables
+        # The address GitHub serves the site at. Saving an address of the site's own in Settings, Pages changes it, and
+        # the next publish carries it on every page.
+        env:
+          ISE_ADDRESS: ${{ steps.pages.outputs.base_url }}
         run: |
           set -o pipefail
           python3 tools/static-site/render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs | tee render.log

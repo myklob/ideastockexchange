@@ -90,13 +90,13 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 | Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:83-86` |
 | Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:91-101` |
 
-**`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check (`check.yml:35-50`).
+**`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check. It also refuses one that moves an entry the edges table already held, because a bet on a Score and a war of ideas read an entry's place as when it arrived: keep the main branch's entries where they stand and put the new ones after them (`integrity.py content before.csv`). An entry reworded, put under another page, or folded into the page that says the same passes.
 
 **`assertions.yml`, "Check every assertion runs"** runs `check_assertions.py`, which fails if any assertion in the suite never executed. It took 55 to 85 minutes of every publish, so a merge usually landed before a publish finished and the live site fell hours behind master; it now runs on every push to `master` that changes a test or the checker, nightly, and on demand, and a red run there means a test stopped checking what it says. It runs when a pull request touches `tools/static-site/`, `templates/`, either template tool or `docs/wiki/` (`check.yml:6-14`). A reader's contribution arrives as a pull request opened by intake, and the owner's rule is to merge it when these checks pass (`check.yml:3-5`).
 
 **`intake.yml`** reads each issue opened from a form on the site and records a vote or opens a pull request ([[Taking Part]]). It needs `actions: write` so that a vote pushed to `master` can start the publish workflow; a push made with the workflow's own token starts no run on its own (`intake.yml:12-13`).
 
-**`marks.yml`, "Record Scores for bets and wars"** runs once a day. A play-money bet on a Score settles on the Score its page had on a set day, a war of ideas with a last day stops at the Score its page had on that day, and no later build can say what either was, so once the day is over this job writes the Score to `content/marks.csv`, pushes it to `master` and starts the publish (`marks.py`). On a day with no pool and no war waiting it stops after its first step, which reads three small files and installs nothing. It needs `contents: write` for the push and `actions: write` to start the publish, as intake does.
+**`marks.yml`, "Record Scores"** runs once a night and keeps two records, each worked out from the tables as they stood when the day in question ended. The first is the Score History every page shows: `history.py` adds each day on which a Score changed to `content/history.csv`, with what moved it, and works every day out again when the rule for a Score has changed. The second is the Score a play-money bet or a war of ideas is held to on its last day, which `marks.py` writes to `content/marks.csv` once and never rewrites. Tables that cannot be read are never published, so where a day's last version is one of those the version before it is read, and the job says so; where nothing near the day can be read, the bets and wars that end on it wait, the rest are settled, and the job ends with an error. A version that cannot be downloaded stops the job with nothing written. Each record is pushed to `master` and starts the publish. On a night with nothing to add the job stops after its first step, which loads no tables and installs nothing. It needs `contents: write` for the push and `actions: write` to start the publish, as intake does.
 
 **`wiki.yml`, "Publish wiki"** runs on a push to `master` that touches `docs/wiki/`. It checks the generated template pages, then copies `docs/wiki/*.md` into the wiki repository and pushes. Pages are added and updated, never deleted: a page removed from `docs/wiki/` stays on the wiki until someone removes it there (`wiki.yml:3-6`, `:29-43`).
 
@@ -112,7 +112,7 @@ Three settings live outside the repository's files, and each workflow fails with
 2. **Settings, Pages, Build and deployment: Source set to "GitHub Actions".** The workflow token can read but not change it, so the publish workflow stops with this instruction (`pages.yml:36-46`).
 3. **Settings, Environments, github-pages: the branch policy must allow `master`.** Otherwise the deploy job dies before its first step (`pages.yml:86-87`).
 
-Two things need no setting: intake creates the six labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
+Two things need no setting: intake creates the labels its forms use on every run (the "Make sure the labels exist" step of `intake.yml`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
 
 ## The page templates, and this wiki
 

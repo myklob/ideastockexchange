@@ -1,6 +1,6 @@
 """The prediction tracker (predictions.py): deadlines read as dates, predictions sorted by when they fall due, and an
 outcome recorded as a finding on the prediction's own page settling it by what the reports of what happened weigh."""
-import datetime as dt, os, shutil, sys, tempfile, unittest
+import datetime as dt, os, re, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -206,6 +206,59 @@ class TestTracker(unittest.TestCase):
         self.assertIn('page=b&amp;tag=test.came-true&amp;row=p2', h, 'the form posts a report that the prediction came true, about that row')
         self.assertIn('page=b&amp;tag=test.came-false&amp;row=p2', h)
 
+
+
+class TestWhatIsAtStakeIfAPredictionIsWrong(unittest.TestCase):
+    """Each prediction shows the interests its importance page lists, with the side of the belief that holds each."""
+
+    @classmethod
+    def setUpClass(cls):
+        want = lambda k, text: dict(key=k, kind='interest', text=text, parent='b')
+        pages = [dict(key='b', kind='belief', text='The city should plant more trees.', topic='t'),
+                 dict(key='p1', kind='claim', text='Streets with new trees will be cooler by 2030.', parent='b'),
+                 dict(key='p2', kind='claim', text='Water bills will rise by a tenth by 2030.', parent='b'),
+                 dict(key='p3', kind='claim', text='Half of the new trees will die by 2030.', parent='b'),
+                 want('shade', 'Walkers want shade in summer.'), want('bills', 'Residents want low water bills.'),
+                 want('calm', 'Neighbors want quiet streets.'), want('odd', 'Drivers want shaded parking.'), want('both', 'Everyone wants a budget that balances.'),
+                 dict(key='m1', kind='importance', parent='b', x='p1', y='b'), dict(key='m2', kind='importance', parent='b', x='p2', y='b')]
+        row = lambda page, section, side, claim, **kw: dict(page=page, section=section, side=side, claim=claim, **kw)
+        edges = [row('b', 'prediction', 'agree', 'p1', imp='m1', deadline='By December 31, 2030; the city heat map'),
+                 row('b', 'prediction', 'disagree', 'p2', imp='m2', deadline='By December 31, 2030; the utility report'),
+                 row('b', 'prediction', 'disagree', 'p3', deadline='By December 31, 2030; a street count'),
+                 row('b', 'interest', 'agree', 'shade'), row('b', 'interest', 'disagree', 'bills'),
+                 row('b', 'interest', 'agree', 'both'), row('b', 'interest', 'disagree', 'both')]
+        edges += [row('m1', 'interest_listing', '', k) for k in ('both', 'bills', 'shade', 'odd')] + [row('m2', 'interest_listing', '', 'calm')]
+        d = tempfile.mkdtemp(prefix='stake-')
+        IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
+        cls.c = c = RS.Corpus(d, 'x'); c.prov = {'rev': 'r', 'date': '2026-10-17', 'dirty': False}
+        shutil.rmtree(d, ignore_errors=True)
+        cls.b = c.tabs['b']
+        cls.row = {c.key[d['id']]: d for k in ('pred_true', 'pred_false') for d in c.specs[cls.b][k]}
+
+    def test_each_interest_carries_the_side_that_holds_it(self):
+        got = [(self.c.key[i], side) for i, side in RS.at_stake(self.c, self.b, self.row['p1'])]
+        self.assertEqual(got, [('odd', None), ('shade', 'agree'), ('bills', 'disagree'), ('both', 'both')])
+        self.assertEqual([(self.c.key[i], side) for i, side in RS.at_stake(self.c, self.b, self.row['p2'])], [('calm', None)],
+                         'an interest the belief does not list is nobody in particular\'s')
+
+    def test_the_belief_page_says_it_under_the_prediction_and_says_nothing_where_none_is_named(self):
+        h = RS.render_belief(self.c, self.b)
+        lines = re.findall(r'<div class="src">Interests? at stake: .*?</div>', h)
+        self.assertEqual(len(lines), 2, 'one line for each prediction whose importance page lists an interest')
+        both = next(x for x in lines if 'shade' in x)
+        self.assertRegex(both, r'^<div class="src">Interests at stake: <a href="[^"]+">Drivers want shaded parking</a>; for supporters, <a href="[^"]+">Walkers want shade in summer</a>; '
+                               r'for opponents, <a href="[^"]+">Residents want low water bills</a>; for both sides, <a href="[^"]+">Everyone wants')
+        self.assertTrue(next(x for x in lines if 'quiet' in x).startswith('<div class="src">Interest at stake: <a '))
+
+    def test_the_predictions_list_says_it_too_and_its_links_open(self):
+        h = ''.join(RS.render_predictions(self.c, 'x').values())
+        for href in re.findall(r'href="p/([^"#]+)"', h): self.assertIn(href, {self.c.href(p) for p in self.c.specs})
+        for page in (h, ''.join(RS.render_bets(self.c, 'x').values())): self.assertIn('; for supporters, <a href="p/' + self.c.href(self.c.tabs['shade']), page)
+
+    def test_the_pages_data_file_names_them_by_key(self):
+        e = {x['page']: x for x in RS.entries_json(self.c, self.b)}
+        self.assertEqual(e['p1']['interests_at_stake'], [{'page': 'odd', 'side': None}, {'page': 'shade', 'side': 'for'}, {'page': 'bills', 'side': 'against'}, {'page': 'both', 'side': 'both'}])
+        self.assertEqual(e['p3']['interests_at_stake'], [])
 
 
 class TestShareBox(unittest.TestCase):

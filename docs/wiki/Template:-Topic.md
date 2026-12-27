@@ -83,7 +83,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   finding's truth with its source type under it. The producer is printed once.
 >
 > SECTION ORDER:
->   Header (breadcrumb / Topic name / Definition + Scope + Dewey / Topic Metrics)
+>   Header (breadcrumb / Topic name / Definition + Scope / Topic Metrics)
 >   Continuum 1: Direction (Oppose <-> Support)
 >   Continuum 2: Claim Strength (Modest <-> Total)
 >   Continuum 3: General to Specific, with Branching Subcategories
@@ -98,14 +98,14 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >     "what this is" text)
 >   Related Topics
 >   Contribute
+>   Filing line (Dewey, only when the topic has one typed; small, grey, right-aligned)
 
 ## Home (`/`) › Topics (`/topics`) › [Parent Category, linked to its own topic page; a top-level topic leaves it and the arrow before it out]
 
 # Topic: [Topic Name]
 
 Definition: [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]  
-Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]  
-Dewey: [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
+Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]
 
 Topic Metrics  
 Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a source type named \| Controversy (`/algorithms/reason-rank`): [XX%] of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides) \| Importance (`/algorithms/importance-score`): [0.XX], from [the belief it comes from, linked]
@@ -252,5 +252,7 @@ Every table above that takes a row has a form under it that files a row in that 
 [Propose a belief form: one complete sentence someone could agree or disagree with, filed under this topic.]
 
 If you would rather use git, every cell here is a row in the [repository](https://github.com/myklob/ideastockexchange): a belief is a page row with this topic's key, and a cell on this page is an edges row with the topic's key as its page.
+
+Dewey [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
 
 Built from revision [revision], committed [date]. Every number above is computed from the tables in that revision.

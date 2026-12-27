@@ -4,7 +4,7 @@
 
 **Kind:** Page template  
 **Purpose:** What a law allows, requires or forbids: which law governs, what its text says, how courts and agencies have read it, whether the case fits, whether an exception applies, and whether the law itself is valid.  
-**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind on its meta line  
+**Rendered by:** tools/static-site/claim_types.py (writes this template); render_site.py names each claim page's kind at its foot  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/criminal-conflict-interest-statute.html  
 
 **Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
@@ -14,7 +14,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 ---
 > **Builder notes**
 >
-> ===== ISE LEGAL CLAIM TEMPLATE (2026-12-06, generated) =====
+> ===== ISE LEGAL CLAIM TEMPLATE (2026-12-25, generated) =====
 > The template for a legal claim. What it says: An act is lawful, required or forbidden under a named law in a named place.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
@@ -65,13 +65,13 @@ The questions include the critical questions of the argumentation schemes [rule]
 
 ## 1. Is it true?
 
-These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|
 | 1 | Which law governs, where, and as of when?<br>The same act can be lawful in one state and a felony in the next. | [Law] governs [act] in [jurisdiction] as of [date] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Legal Framework<br>[`source.law`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#source.law) |
-| 2 | What does the text say?<br>A summary of a law is a claim about the law; the text is the record. | [Section] of [law] says [words] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
-| 3 | How have courts or agencies read it?<br>Binding readings can narrow or widen a text well past its plain words. | [Court or agency] read [section] to mean [reading] in [case, year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | the Evidence Ledger, on this page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
+| 2 | What does the text say?<br>A summary of a law is a claim about the law; the text is the record. | [Section] of [law] says [words] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
+| 3 | How have courts or agencies read it?<br>Binding readings can narrow or widen a text well past its plain words. | [Court or agency] read [section] to mean [reading] in [case, year] | [Empirical](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html) | Is it verified? on a claim page, the Evidence Ledger on a belief page<br>[`evidence.record`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#evidence.record) |
 | 4 | Does this act fall under its terms?<br>Most legal disputes are about whether a case fits the words, not about what the words are. | [Act] is [a covered act] under [section] | [Definitional](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-definitional-template.html) | Reasons to agree, on this page<br>[`truth.reason-for`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.reason-for) |
 | 5 | Is there an exception, or a law that conflicts with it?<br>A rule read without its exceptions says more than the law does. | [Exception or other law] [exempts / overrides] [act] | [Legal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-legal-template.html) | Reasons to disagree, on this page<br>[`truth.exception`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.exception) |
 | 6 | Is the law itself within the power of whoever made it?<br>A statute beyond the power of the body that passed it binds nobody once a court says so. | [Law] is within [lawmaker]'s power under [higher law] | [Legal](https://github.com/myklob/ideastockexchange/blob/master/templates/claim-legal-template.html) | Reasons to agree, on this page<br>[`truth.reason-for`](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth.reason-for) |
@@ -112,4 +112,4 @@ The questions above are answered by claims of these kinds: [Definitional](https:
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Legal Claim template (2026-12-06), generated from claim_types.py · ~Myclob
+ISE Legal Claim template (2026-12-25), generated from claim_types.py · ~Myclob

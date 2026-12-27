@@ -43,16 +43,16 @@ def equiv_verdict_formula(ref='@TRUTH@'):
 
 def _defs_linkage():
     return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Linkage of X. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
-            'The Type field changes the question. Prediction asks "if it were observed" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the reason really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
+            'The Type field changes the question. Prediction asks "if this came true" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the reason really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
             'A relevance fallacy (straw man, whataboutism, ad hominem) is a reason to disagree on this page, scored like any other reason. An accusation with no support changes nothing.']
 
 KINDS = {
  'linkage': dict(
   label='Linkage', xlabel='Argument X', ylabel='Conclusion Y', ykey='y',
   fields=[('Type', 'typ', 'Argument,Evidence,Prediction,Interest,Media'), ('Direction', 'direction', 'Supports,Weakens')],
-  question=GUARD + f'IF($F$2="Media","The work: "&{QX}&{NL}&IF($I$2="Weakens","weakens","supports")&" the conclusion that: "&{QY},'
-                   f'IF($F$2="Interest","If it were true that: "&{QX}&","&{NL}&"it would matter to the interest: "&{QY},'
-                   f'"If it were "&IF($F$2="Prediction","observed","true")&" that: "&{QX}&","&{NL}&"it would significantly "&IF($I$2="Weakens","weaken","strengthen")&" the conclusion that: "&{QY})))',
+  question=GUARD + f'IF($F$2="Media","If this work were right ("&{QX}&"),"&{NL}&"it would necessarily "&IF($I$2="Weakens","weaken","strengthen")&" the belief that: "&{QY},'
+                   f'IF($F$2="Interest","If this were true ("&{QX}&"),"&{NL}&"it would matter to the interest: "&{QY},'
+                   f'IF($F$2="Prediction","If this came true (","If this were true (")&{QX}&"),"&{NL}&"it would necessarily "&IF($I$2="Weakens","weaken","strengthen")&" the belief that: "&{QY})))',
   readout='=IF($F$2="Interest","Bearing "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: how far the row X really speaks to the interest Y. X\'s importance page multiplies Y\'s validity by this number.","Linkage score "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 (wiki scale -1 to +1: "&TEXT(2*@TRUTH@-1,"+0.00;-0.00;0.00")&").   X passes truth "&TEXT($K$4,"0.00")&" x Link "&TEXT(@TRUTH@,"0.00")&" = "&TEXT($K$4*@TRUTH@,"0.00")&" to Y before Y\'s own Imp and Uniq.   1 = if X is true, Y must move; 0 = X can be true and Y does not budge.")',
   section='Linkage Arguments', wiki=('Linkage scores', WIKI['linkage']),
   blurb='Every reason here is about whether X bears on Y, never about whether X or Y is true (each has its own page for that). The small capitals over a reason name its shape; the four per side are starters, not fixed content.',

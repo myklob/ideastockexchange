@@ -31,7 +31,7 @@ body:
     id: address
     attributes:
       label: Market address
-      description: The market's own page on kalshi.com or polymarket.com, starting with https. An address anywhere else is refused.
+      description: The market's own page on kalshi.com or polymarket.com, starting with https. An address anywhere else is refused. On Polymarket, where a page lists several markets, open the one that asks the question and copy its address, so its price can be shown.
       placeholder: https://kalshi.com/markets/
     validations:
       required: true

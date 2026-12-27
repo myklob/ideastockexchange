@@ -178,6 +178,7 @@
     if (form === 'stake.yml') what = (STAKES[field(href, 'kind')] || {})[field(href, 'side')];
     if (form === 'war.yml') what = 'Start a war of ideas';
     if (form === 'market.yml') what = 'Link a market';
+    if (form === 'elsewhere.yml') what = 'Also argued elsewhere';
     if (what) return what + ': ' + clip(words, 110);
     if (form === 'outline.yml') return 'Reason Outline: ' + fileOf(document.location && document.location.pathname).replace(/\.html$/, '');
     if (form === 'contribute.yml') return link.textContent.replace(/\s+/g, ' ') + ': ';

@@ -173,7 +173,8 @@ class TestOnTheCorpus(unittest.TestCase):
         near = every_pair_near(self.s)
         self.assertGreater(len(near), len(self.s.pairs()) // 2, 'the sweep came back all but empty')
         full = {(a, b) for a, b in near if self.s.between(a, b) >= self.s.flag
-                and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)}
+                and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)
+                and not (self.s.between(a, b) < S.MERGE and self.s.reason_on(a, b))}
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
@@ -277,6 +278,39 @@ class TestADenialIsNotTheClaimItDenies(unittest.TestCase):
         self.assertGreater(S.ces('A hot dog is a sandwich.', 'A hot dog is not a sandwich.'), 0.7, 'the measure alone cannot tell them apart')
 
 
+class TestTheOtherWaysOfSayingAClaim(unittest.TestCase):
+    """What the page behind a Uniqueness figure lists: broader versions upstream, narrower ones downstream (the owner,
+    December 2026: "see upstream and downstream (less specific and more specific sub-categories of saying similar things)")."""
+
+    @classmethod
+    def setUpClass(cls):
+        c = TestItStaysReadableAtScale._corpus(60)
+        cls.said = {1: 'Officials should divest every individual stock.',
+                    2: 'Officials should divest every individual stock within ninety days of taking an elected office.',
+                    3: 'Officials should never divest every individual stock.',
+                    4: 'Every individual stock should be divested by officials.',
+                    5: 'Railways moved 44 tons of copper ore across the northern plateau.',
+                    6: 'Railways moved 97 tons of copper ore across the northern plateau.'}
+        for i, t in cls.said.items(): c.specs[i]['belief'] = t
+        cls.sim = S.Similarity(c)
+
+    def test_a_claim_that_says_less_is_upstream_and_the_other_way_round(self):
+        self.assertIn(1, [b for b, _ in self.sim.sayings(2)['general']])
+        self.assertIn(2, [b for b, _ in self.sim.sayings(1)['specific']])
+
+    def test_a_denial_and_another_reading_are_not_ways_of_saying_it(self):
+        for a, b in ((1, 3), (5, 6)):
+            self.assertGreater(self.sim.between(a, b), S.NEAR, 'the pair must be close enough to have been listed')
+            for x, y in ((a, b), (b, a)): self.assertNotIn(y, [p for rows in self.sim.sayings(x).values() for p, _ in rows], f'{self.said[x]} lists {self.said[y]}')
+
+    def test_every_claim_listed_lists_this_one_back(self):
+        turned, n = {'general': 'specific', 'specific': 'general', 'same': 'same', 'near': 'near'}, 0
+        for a in self.sim.texts:
+            for g, rows in self.sim.sayings(a).items():
+                for b, _ in rows: self.assertIn(a, [p for p, _ in self.sim.sayings(b)[turned[g]]]); n += 1
+        self.assertGreater(n, 3)
+
+
 class TestOnlyRowsThatCarryWeightCanPad(unittest.TestCase):
     """The flag "rows that may be the same point twice" says each row carries its full weight. That is only true of
     a reason, finding or prediction on the same side; two outcomes of a falsifiability test, or a prediction if true
@@ -330,6 +364,30 @@ class TestAClaimAndTheFindingUnderItAreNotAPair(unittest.TestCase):
             flagged.append({(c.key[r['a']], c.key[r['b']]) for r in S.Similarity(c).pairs()})
         self.assertEqual(flagged[0], set())
         self.assertEqual(flagged[1], {('x', 'y')})
+
+    def test_a_reason_is_flagged_against_the_claim_it_argues_only_when_it_says_the_claim_again(self):
+        import shutil, tempfile, ise_tables as IT, render_site as RS
+        belief = 'Cities should plant more trees along every street.'
+        claim = 'Street trees make summer afternoons safer for older residents.'
+        shares = 'Street trees make summer afternoons cooler for older residents who walk to the shops.'
+        again = 'Street trees make summer afternoons safer for the older residents.'
+        found = {}
+        for name, words, on in (('shares', shares, 'x'), ('again', again, 'x'), ('beside', shares, 'b')):
+            pages = [dict(key='b', kind='belief', text=belief, topic='t'), dict(key='x', kind='claim', text=claim, parent='b'),
+                     dict(key='y', kind='claim', text=words, parent=on)]
+            edges = [dict(page='b', section='argument', side='agree', claim='x'), dict(page=on, section='argument', side='agree', claim='y')]
+            d = tempfile.mkdtemp()
+            try:
+                IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+                c = RS.Corpus(d, 'x')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+            s = S.Similarity(c, flag=0.3)
+            found[name] = ({(c.key[r['a']], c.key[r['b']]) for r in s.pairs()}, s.report()['reasons'], s.between(c.tabs['x'], c.tabs['y']))
+        self.assertTrue(0.3 <= found['shares'][2] < S.MERGE <= found['again'][2], found)
+        self.assertEqual(found['shares'][:2], (set(), 1), 'a reason that shares its claim\'s subject is not a repeat of it, and the report says one was held back')
+        self.assertEqual(found['again'][:2], ({('x', 'y')}, 0), 'a reason that says its claim again is')
+        self.assertEqual(found['beside'][:2], ({('x', 'y')}, 0), 'two reasons weighed side by side are flagged as before')
 
 
 if __name__ == '__main__':
