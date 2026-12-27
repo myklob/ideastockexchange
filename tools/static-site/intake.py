@@ -158,6 +158,7 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
 PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
 PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
+SLIP = 'To correct this stake, edit this issue before the day ends in UTC. After that it stands.'
 # what the stake form's two dropdowns say, and what the ledger calls it
 STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree', 'higher': 'agree', 'lower': 'disagree'}
 
@@ -843,6 +844,10 @@ class Git:
             return self(*args, '--body-file', path, ok=ok)
         finally: shutil.rmtree(d, ignore_errors=True)
 
+    def body(self, n):
+        """What the form says now. A run that is started again is given the form as it was when that run first began."""
+        return self('gh', 'api', f'repos/{{owner}}/{{repo}}/issues/{n}', '--jq', '.body')[1]
+
     def comment(self, n, body): self.with_body(('gh', 'issue', 'comment', str(n)), body)
     def label(self, n, name): self('gh', 'issue', 'edit', str(n), '--add-label', name, ok=False)
     def close(self, n, reason='completed'): self('gh', 'issue', 'close', str(n), '--reason', reason)
@@ -1112,7 +1117,8 @@ def process_stake(sub, tables, git, matcher, content):
     words, way, outcome = ('for', 'higher', 'happens') if side == 'agree' else ('against', 'lower', 'does not happen')
 
     def refuse(why, code, again=True):
-        git.comment(n, f'{why} Nothing was recorded.' + (' Correct the form and submit it again.' if again else ''))
+        kept = 'Nothing was changed, so the stake this form recorded before still counts.' if earlier else 'Nothing was recorded.'
+        git.comment(n, f'{why} {kept}' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
 
@@ -1212,7 +1218,7 @@ def process_stake(sub, tables, git, matcher, content):
         gain = amount - paid
         git.push_master([path], f'Record a stake from #{n}: {login} sells {amount:g} of {words} {key}', apply)
         git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
-                       f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
+                       f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {SLIP} {PLAY}')
     elif kind == MK.ON_SCORE:
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
         asks = book_of(MK.read(content)).line(key, due)['line_now']         # as the ledger has it now that the bet is in it
@@ -1221,17 +1227,17 @@ def process_stake(sub, tables, git, matcher, content):
                        f'in proportion to what each person put in. If the Score reads exactly the number to beat, every stake is returned. That number is '
                        f'{asks:+.2f}, and a change in how Scores are counted moves it as far as it moves the Score. If this account adds anything '
                        f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
-                       f'{left:,.2f} play dollars left. It is play money and no score reads it.')
+                       f'{left:,.2f} play dollars left. {SLIP} It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
                        f'They are worth more when the truth score moves your way. A better reason or a finding, on the page or beneath it, is what you can '
-                       f'do about that: {page_link(key)}#take-part. A change in how truth scores are counted can move it too. You have {left:,.2f} play dollars left. {PLAY}')
+                       f'do about that: {page_link(key)}#take-part. A change in how truth scores are counted can move it too. You have {left:,.2f} play dollars left. {SLIP} {PLAY}')
     else:
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles once what is recorded on the '
                        f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way. '
-                       f'The whole pool then goes to the side that was right, in proportion to what each person put in. You have {left:,.2f} play dollars left. {PLAY}')
+                       f'The whole pool then goes to the side that was right, in proportion to what each person put in. You have {left:,.2f} play dollars left. {SLIP} {PLAY}')
     git.close(n)
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
 
@@ -1425,9 +1431,10 @@ def process_war(sub, tables, git, matcher, content):
     return {'did': 'war', 'war': str(n), 'key': key, 'start': start, 'ends': ends.isoformat() if ends else ''}
 
 
-def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
+def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK, again=False):
     """One issue in, and out: a vote recorded, a duplicate turned into a vote, rows added and a pull request
-    opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests."""
+    opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests. `again` is a run that
+    somebody has started again: it does nothing where the form has been corrected since, because it holds the form from before that."""
     issue = event.get('issue') or {}
     repo = (event.get('repository') or {}).get('html_url') or REPO
     branch = (event.get('repository') or {}).get('default_branch') or DEFAULT_BRANCH
@@ -1436,6 +1443,9 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     tables = Tables(content)
     votes_path = os.path.join(content, 'votes.csv')
     n, login = sub['number'], sub['login']
+    if again and parse_body(git.body(n)) != parse_body(issue.get('body')):
+        print(f'::notice::#{n} has been corrected since this run first began. The run of the correction reads it, and this one does nothing.')
+        return {'did': 'nothing', 'why': 'corrected since'}
 
     def vote_for(key, vote, why, on=''):
         def apply():
@@ -1590,7 +1600,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     with open(a.event, encoding='utf-8') as fh: event = json.load(fh)
     try:
-        done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner)
+        done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner,
+                       again=not a.dry_run and os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1')     # a dry run asks GitHub nothing
     except IntakeError as e:
         print(f'::error::{e}')
         tell_the_sender(event, e, dry_runner if a.dry_run else subprocess_runner)

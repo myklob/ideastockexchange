@@ -976,6 +976,12 @@ class TestTheStakeForm(unittest.TestCase):
         self.assertEqual(done['did'], 'stake', 'the edit was refused for money its own first version had spent')
         self.assertEqual([r['amount'] for r in M.read(self.content)], [9500.0])
 
+    def test_the_sender_is_told_how_a_stake_is_corrected_and_that_it_stands_where_the_correction_cannot_be_taken(self):
+        for n, ev in enumerate((stake(amount='100', number=61), stake(kind='sell', amount='30', number=62), stake(page='p1', kind='bet', amount='5', number=63), stake(kind='score', side='higher', amount='25', number=64))):
+            self.assertIn('edit this issue before the day ends in UTC', self.comment(self.run_(ev)[1])); before = M.read(self.content); self.assertEqual(len(before), n + 1)
+            ev['issue'].update(state='closed', body=re.sub(r'(?s)(### Amount\n\n).*', r'\1lots', ev['issue']['body'])); done, r = self.run_(ev)
+            self.assertEqual((done['did'], done['why'], M.read(self.content)), ('nothing', 'bad amount', before)); self.assertIn('the stake this form recorded before still counts', self.comment(r))
+
     def test_what_cannot_be_taken_is_answered_and_closed_not_failed(self):
         for kw, why in ((dict(page='nope'), 'unknown page'), (dict(kind='loan'), 'unknown kind'), (dict(side='maybe'), 'unknown side'),
                         (dict(amount='lots'), 'bad amount'), (dict(amount='0'), 'bad amount'), (dict(amount='-5'), 'bad amount')):

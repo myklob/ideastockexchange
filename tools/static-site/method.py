@@ -478,8 +478,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                   'in; if nobody backed that side, every stake is returned. The pool says is the share of the money saying it will happen, shown only once the pool holds something.'),
         ('When a bet is settled', 'Exactly as the predictions page reads the prediction: a report of what happened is filed, and came true means what is recorded weighs '
                                   f'{PRED.SETTLED_AT:.2f} or more toward it happened, did not means {PRED.SETTLED_AT:.2f} or more toward it did not (<a href="#outcome">how a record is weighed</a>).'),
-        ('A form sent again', 'A stake form that is edited and sent again replaces the stake it made, and only on the day the stake was made. After that the stake stands, so nobody prices '
-                              'shares again at a later day&rsquo;s price or takes a bet back out of a pool.'),
+        ('A correction', 'Editing the issue a stake was made with corrects the stake, until the day it was made is over (UTC). After that the stake stands, so nobody prices '
+                         'shares again at a later day&rsquo;s price or takes a bet back out of a pool.'),
         ('The ledger', f'It is <code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>, and holds {len(getattr(c, "stakes", []))} today.')))
     o.append(ruled('score-bets', 'A bet on a Score',
         ('The question', 'Whether the Score of a belief or claim page will be higher or lower on a set day than it was when the betting opened. The first '

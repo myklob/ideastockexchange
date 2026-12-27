@@ -544,8 +544,8 @@ read from were put there (`intake.Git.day`), because a form can be read after mi
 
 Where what a change did to a war or a pool cannot be told, the job stops (`history.Stopped`): it writes nothing, says which one it is, and
 ends with an error every night until it can be told. Where it never will be, because no tables that have the page can be counted by both codes, a
-person tells it with a line in `recounts.csv`, which the error gives in full: the Score before the change and the Score after it, or the same number
-twice to leave nothing out. A war or a pool whose line names no version of the tables (`commit`), or one the default branch has never held, stops the job as
+person tells it with a line in `recounts.csv`. The error gives the line, with BEFORE and AFTER where the two Scores go: put in the Score before the change
+and the Score after it, or the same number in both to leave nothing out. As the error gives it, the line cannot be read, so it is never added undecided. A war or a pool whose line names no version of the tables (`commit`), or one the default branch has never held, stops the job as
 well, because nothing says which changes it has met. Write in the version the branch held just before the commit that added the line.
 One whose page is gone, because it was folded into another, holds nobody up: what can be told of it is written down, and once the page is back it is asked
 again about every change since.
@@ -756,7 +756,7 @@ claim, a bet on a dated prediction that has not settled, and a bet on a Score on
 has added nothing to that page since the month's pool opened, that the account has the amount left of the 10,000 it
 started with, and for a sale that it holds that much on that side (the amount can be the word all); it computes the
 price from the tables as they stand, writes one row to `content/stakes.csv`, pushes it to the default branch the
-way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A form that says what is recorded of it already leaves the stake as it is: it was read before, by a run that failed afterwards and was started again. A first bet on a page that lands after somebody else's joins the pool that one opened, with its number. The runs for one issue wait for each other, so a form is never written down after its correction. A stake that cannot be taken is answered
+way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. The issue is closed once the stake is recorded, and an edit to it is read all the same (`intake.yml`). Edited on the day its stake was made, it replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A form that says what is recorded of it already leaves the stake as it is: it was read before, by a run that failed afterwards and was started again. A run of any form that is started again once the form has been corrected does nothing, because it is given the form as it was before (`process`, `again`). A first bet on a page that lands after somebody else's joins the pool that one opened, with its number. The runs for one issue wait for each other, so a form is never written down after its correction. A stake that cannot be taken is answered
 in a comment and closed, not failed. It touches no table a score is computed from, and `test_market.py` checks that.
 
 ## Reason Outline

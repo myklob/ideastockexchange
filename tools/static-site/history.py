@@ -769,11 +769,11 @@ def left_out(content, repo, today):
             except Untold as why:
                 if gone or any(r.code == chain.line[i].commit for r in told.get(t.which, ())): continue
                 lost.append(f'{name(t)} ({why})')
-                if chain.first(i, upto) is not None: say.append(','.join((*t.which, chain.line[i].commit, chain.line[i].day, '', '0.00', '0.00')))
+                if chain.first(i, upto) is not None: say.append(','.join((*t.which, chain.line[i].commit, chain.line[i].day, '', 'BEFORE', 'AFTER')))
                 continue
             if got: out.setdefault(t.which, []).append(RECOUNT.Recount(chain.line[i].commit, chain.line[i].day, chain.name(i, got[0])[1], *got[1:]))
     if lost: raise Stopped('What a change in how Scores are counted did cannot be told for ' + ', '.join(lost) + '. The record is left as it is, and nothing is settled until it can be told.'
-                           + (f' Where it never will be, a line in {RECOUNT.FILE} tells it, with the Score before the change and the Score after it, or the same number twice to leave nothing out: ' + ' and '.join(say) if say else ''))
+                           + (f' Where it never will be, a line in {RECOUNT.FILE} tells it, with the Score before the change in place of BEFORE and the Score after it in place of AFTER, or the same number in both to leave nothing out: ' + ' and '.join(say) if say else ''))
     return out
 
 

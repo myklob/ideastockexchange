@@ -934,7 +934,7 @@ from an account that has posted since the pool opened. After the pool opened mea
 opened at, or one dated after the opening day: an entry the opening Score already counted bars nobody. **A stake of any
 kind is corrected only on the day it is made:** an edited stake form replaces its stake that day and is refused after it
 (intake's `stake stands`), or a player could price shares again at a later day's price or take a bet back out of a pool
-once the Score had moved. A page is read long after it is built, so the bet line names the
+once the Score had moved. Its issue is closed as soon as the stake is recorded, so `intake.yml` reads an edit to a closed stake and to no other closed form. A page is read long after it is built, so the bet line names the
 month a pool takes bets in and never says "today" or "next month" (`bet_month`). No scorer reads the ledger or the record of
 Scores (`test_market.py` scans for both).
 

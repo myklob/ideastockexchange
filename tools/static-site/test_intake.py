@@ -5,6 +5,7 @@ asked and answers what the test needs (a push rejected once, a pull request refu
 exercised, including the parts that only happen when GitHub says no, without a token or a repository.
 """
 import contextlib, io, json, os, re, shutil, sys, tempfile, unittest
+from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ise_tables as IT
 import intake as K
@@ -958,9 +959,18 @@ class TestTheOutlineForm(unittest.TestCase):
         self.assertIn('gh label create outline', wf)
 
     def test_two_readings_of_one_form_wait_for_each_other_and_two_forms_do_not(self):
-        """Corrected seconds after it was sent, a form is read twice. Side by side, the slower run wrote the form as it was first sent over its correction."""
+        """Corrected seconds after it was sent, a form is read twice. Side by side, the slower run wrote the form as it was first sent over its correction.
+        A run that will read nothing is in no line with them, or it would cancel the correction that waits. The issue of a stake is closed once the stake
+        is recorded, and an edit to it was read by nobody, though the page says a stake can be corrected on the day it is made."""
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'intake.yml')) as fh: wf = fh.read()
-        self.assertEqual(re.findall(r'(?m)^ *concurrency:\n((?: .*\n)+)', wf), ['  group: intake-${{ github.event.issue.number }}\n  cancel-in-progress: false\n'])
+        rest = re.search(r'(?m)^concurrency:\n  group: intake-\$\{\{ github\.event\.issue\.number \}\}\$\{\{ (.+) \}\}\n  cancel-in-progress: false\n', wf)[1]
+        read = re.search(r'(?m)^    if: >-\n      (.+) && \(\n', wf)[1]
+        def comes_to(text, state, label):
+            text = text.replace("contains(github.event.issue.labels.*.name, 'stake')", str(label == 'stake')).replace('github.event.issue.state', repr(state))
+            self.assertNotIn('github.', text); return eval(re.sub(r'!(?!=)', ' not ', text).replace('&&', ' and ').replace('||', ' or '), {})
+        for state, label, is_read in (('open', 'stake', True), ('closed', 'stake', True), ('open', 'vote', True), ('closed', 'vote', False)):
+            self.assertIs(comes_to(read, state, label), is_read, (state, label))
+            self.assertEqual(comes_to(rest, state, label), '' if is_read else '-unread', (state, label))
 
     # ---------------------------------------------------------------- filed
     def test_an_outline_files_its_rows_in_one_pull_request_whose_body_is_the_reply(self):
@@ -1370,17 +1380,38 @@ class TestTheCommandLine(unittest.TestCase):
             K.subprocess.run = lambda *a, **k: calls.append(a) or real(*a, **k)
             out = io.StringIO()
             try:
-                with contextlib.redirect_stdout(out): code = K.main(['--event', path, '--dry-run', '--content', d])
+                with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, GITHUB_RUN_ATTEMPT='2'): code = K.main(['--event', path, '--dry-run', '--content', d])
             finally:
                 K.subprocess.run = real
             self.assertEqual(code, 0)
             self.assertEqual(calls, [], 'dry run must not start a process')
+            self.assertNotIn('gh api', out.getvalue(), 'a dry run in a job that was started again takes the form for one that has been corrected')
             text = out.getvalue()
             self.assertIn('would run: git push origin HEAD:master', text)
             self.assertIn('would run: gh issue close 7', text)
             self.assertIn('"did": "vote"', text)
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_run_started_again_does_nothing_once_its_form_has_been_corrected(self):
+        """GitHub gives a run that is started again the form as it was when that run first began. The first vote was put back over the one that corrected it."""
+        d = small_corpus(); self.addCleanup(shutil.rmtree, d, ignore_errors=True); path = os.path.join(d, 'event.json')
+        form = lambda vote: VOTE.format(page='a', vote=vote, why=NONE)
+        votes = lambda: [(v['login'], v['vote']) for v in K.read_votes(os.path.join(d, 'votes.csv'))]
+        def run(attempt, says, now):
+            with open(path, 'w') as fh: json.dump(event(form(says), 'vote'), fh)
+            r, out = Runner(say={('gh', 'api'): form(now) + '\n'}), io.StringIO()
+            with contextlib.redirect_stdout(out), mock.patch.object(K, 'subprocess_runner', r), mock.patch.dict(os.environ):
+                os.environ.pop('GITHUB_RUN_ATTEMPT', None)
+                if attempt: os.environ['GITHUB_RUN_ATTEMPT'] = attempt
+                self.assertEqual(K.main(['--event', path, '--content', d]), 0)
+            return r, out.getvalue()
+        for attempt in (None, '1'):
+            r, _ = run(attempt, 'disagree', 'disagree'); self.assertEqual((r.ran('gh', 'api'), votes()), ([], [('ann', 'disagree')]), 'a first run asks what it has just been told')
+        r, said = run('2', 'agree', 'disagree')
+        self.assertEqual(votes(), [('ann', 'disagree')]); self.assertEqual(r.log, [['gh', 'api', 'repos/{owner}/{repo}/issues/7', '--jq', '.body']])
+        self.assertIn('#7 has been corrected since this run first began', said); self.assertIn('"why": "corrected since"', said)
+        r, _ = run('2', 'agree', 'agree'); self.assertEqual(votes(), [('ann', 'agree')], 'a form nobody has corrected is not read by the run that was started again for it')
 
     def test_a_post_it_cannot_read_is_answered_on_the_issue(self):
         """Issue 252 came in labelled `contribution` with the claim and none of the form's fields. The run

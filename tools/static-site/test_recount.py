@@ -584,9 +584,11 @@ class TestWhichTablesAChangeIsCountedOn(TheJob):
         self.gone_and_back(lambda: (self.begin(1, '2026-09-02 08:10', '2026-09-03', page='n')(), self.begin('pool', '2026-09-02 08:20', '2026-09-03', page='n')(), self.begin(2, '2026-09-02 08:30')())); end, began = self.score('n'), W.read(self.content)[0]['start']
         for today in ('2026-09-03', '2026-09-04'):
             said = self.stopped(today); self.assertRegex(said, r'cannot be told for war 1 \(no tables that have the page n can be counted both by the code at [0-9a-f]{40} and by the code before it\), war 1 \(.*, pool n 2026-09-03 \(')
-        self.assertNotIn('war 2', said); lines = re.search(r'the same number twice to leave nothing out: (.*)\n', said)[1].split(' and '); self.assertEqual([line.split(',')[:3] for line in lines], [['war', '1', '']] * 2 + [['pool', 'n', '2026-09-03']] * 2)
-        first, second = (line.split(',')[4] for line in lines[:2]); lines = [line.replace('0.00,0.00', '0.50,0.75') if second in line else line for line in lines]
+        self.assertNotIn('war 2', said); lines = re.search(r'the same number in both to leave nothing out: (.*)\n', said)[1].split(' and '); self.assertEqual([line.split(',')[:3] for line in lines], [['war', '1', '']] * 2 + [['pool', 'n', '2026-09-03']] * 2)
+        first, second = (line.split(',')[4] for line in lines[:2]); was = H.open_text(RC.path(self.content))
         with open(RC.path(self.content), 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
+        self.assertEqual(len(H.unread(self.content)), 4, 'added as the error gives it, a line leaves the change in without anybody having decided that')
+        with open(RC.path(self.content), 'w', encoding='utf-8') as fh: fh.write(was + '\n'.join(line.replace('BEFORE,AFTER', '0.50,0.75' if second in line else '0.00,0.00') for line in lines) + '\n')
         self.r.put('2026-09-04 08:00', 'told'); self.assertEqual(H.unread(self.content), []); self.assertIsNotNone(self.night('2026-09-04', '09:05')); self.night('2026-09-05')
         self.assertEqual((MK.read_marks(self.content), self.change(1), self.ahead('2026-09-03', 'n')), ({('n', '2026-09-03'): end}, *[MK.shown(end - began - 0.25)] * 2)); self.assertEqual(self.rows(), [(first, '', 0.0, 0.0), (second, '', 0.5, 0.75)])
         row = next(w for w in W.read(self.content) if w['war'] == '1'); table = self.table()
