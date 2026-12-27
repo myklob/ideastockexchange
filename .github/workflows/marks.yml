@@ -9,11 +9,26 @@ name: Record Scores
 # The Score a bet or a war of ideas is held to (tools/static-site/marks.py): a pool settles on the Score its page had on
 # a set day, and a war with an end day stops there, in content/marks.csv, written once and never rewritten.
 #
-# On a night with nothing to add it stops after its first step, which reads a few small files and the list of versions
-# with the standard library and loads no tables. Two kinds of night go on all the same: one after the site's code has
-# changed, when the last day is worked out again to see whether the rule for a Score has, until a day is added; and a
-# Sunday, when every day is worked out again, for a change in the rule that the last day does not show.
+# On a night with nothing to do it stops once it has counted what is waiting, which reads a few small files and the list of
+# versions with the standard library and loads no tables. A night with nothing to add can still have something to look at: the
+# last day recorded, when the site's code has changed since the record was last written, to see whether the rule for a Score has; a
+# war or a bet that has not been counted past every change in the code since it began; and on the nights that begin a Sunday and a
+# Monday every day, for a change in the rule that the last one does not show. A run that a push started (--pushed) leaves that round
+# to the night's.
+#
+# What a change in the rule did is written down in content/recounts.csv (tools/static-site/recount.py): to a belief by the same look
+# at the last day, and to a war or a pool by counting the tables as they stood when the change was put there twice, by the
+# code before it and by its own. So it also runs when the site's code changes: a war that is running should not show the
+# jump for a day. The history comes first and the Scores bets and wars are held to are written down only after it has
+# worked, because they are written once and a change in the rule has to be left out of them. Where it cannot tell what a change did
+# it ends with an error, and nothing is written until somebody has put it right. While a line of the wars, the bets or the two tables it
+# writes cannot be read, no Score is written down for anybody, and it ends with an error that names the line.
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'tools/static-site/*.py'
+      - '!tools/static-site/test_*.py'
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
@@ -28,12 +43,20 @@ concurrency:
   group: marks
   cancel-in-progress: false
 
+env:
+  PUSHED: ${{ github.event_name == 'push' && '--pushed' || '' }}
+
 jobs:
   record:
     runs-on: ubuntu-latest
-    # one more day takes a minute. When the rule for a Score changes, and on Sundays, every day is, a few seconds each.
+    # one more day takes a minute. When the rule for a Score changes, and on two nights a week, every day is, a few seconds each.
     timeout-minutes: 90
     steps:
+      # the day every step below works from, as long as the run may take. It is settled before the checkout, so whatever reached the branch
+      # on a day that is over is in the checkout. A version can reach it some minutes after the time it carries, so a day is over ten
+      # minutes after midnight: the Score of a day is written down once, and has to be read from the last tables of it
+      - name: Settle which day it is
+        run: echo "TODAY=$(date -u -d '10 minutes ago' +%F)" >> "$GITHUB_ENV"
       # every version, and only the files a step asks for: a past day's tables are fetched when they are read. Always the
       # default branch, because what this job writes is pushed there with whatever the checkout holds beneath it
       - uses: actions/checkout@v4
@@ -44,8 +67,8 @@ jobs:
       - name: Count what is waiting to be written down
         id: due
         run: |
-          echo "marks=$(python3 tools/static-site/marks.py --due)" >> "$GITHUB_OUTPUT"
-          echo "history=$(python3 tools/static-site/history.py --waiting)" >> "$GITHUB_OUTPUT"
+          echo "marks=$(python3 tools/static-site/marks.py --due --today "$TODAY")" >> "$GITHUB_OUTPUT"
+          echo "history=$(python3 tools/static-site/history.py --waiting --today "$TODAY" $PUSHED)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.due.outputs.marks != '0' || steps.due.outputs.history != '0'
         with:
@@ -53,13 +76,13 @@ jobs:
       - name: Install what the tables need
         if: steps.due.outputs.marks != '0' || steps.due.outputs.history != '0'
         run: pip install -r tools/static-site/requirements.txt
+      - name: Bring the Score History up to date, and start the publish
+        if: steps.due.outputs.history != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/static-site/history.py --record --today "$TODAY" $PUSHED
       - name: Write down the Scores bets and wars are held to, and start the publish
         if: steps.due.outputs.marks != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/static-site/marks.py --record
-      - name: Bring the Score History up to date, and start the publish
-        if: ${{ !cancelled() && steps.due.outputs.history != '0' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/static-site/history.py --record
+        run: python3 tools/static-site/marks.py --record --today "$TODAY"

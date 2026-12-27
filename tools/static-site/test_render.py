@@ -269,6 +269,17 @@ class TestTheRenderedSite(unittest.TestCase):
                 for said in self.SAYS_EMPTY: self.assertNotIn(said, h, f'{where} says a part of it is empty')
         self.assertGreater(read, len(self.c.specs), 'the pages were not read')
 
+    def test_no_page_shows_the_code_for_a_character(self):
+        """The caption over a market question read "this page&rsquo;s Score", code and all, on the five pages that ask one about a Score."""
+        code, read = re.compile(r'&amp;(?:#\w+|[A-Za-z]{2,8});'), 0
+        for folder, _, names in os.walk(self.dir):
+            for fn in names:
+                if not fn.endswith('.html'): continue
+                with open(os.path.join(folder, fn), encoding='utf-8') as fh: h = fh.read()
+                read += 1
+                self.assertIsNone(code.search(h), f'{os.path.join(os.path.relpath(folder, self.dir), fn)} shows the code for a character')
+        self.assertGreater(read, len(self.c.specs), 'the pages were not read')
+
     def test_no_cost_or_benefit_unit_is_dropped_from_the_net(self):
         """The category list is typed and the rows are not, so a unit can appear on a row and not in the list.
         A summary that silently omits the largest cost is worse than no summary."""

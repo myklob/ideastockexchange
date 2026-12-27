@@ -169,6 +169,11 @@ discount and is meant to be.
     marks.py             the nightly job behind a bet on a Score and a war of ideas with a last day: once that day is
                          over it writes the Score the page had when it ended to content/marks.csv, once, and the pool
                          is paid, and the war fixed, from that record
+    recount.py           what a change in how Scores are counted did to a belief, a running war or an open pool on a Score, so
+                         that it decides neither of the two; history.py finds it, the table is content/recounts.csv, and nothing
+                         that scores reads it
+    ledger.py            how the tables of wars and bets are read: a line the site could not have written counts for nothing,
+                         is named with where it stands, and is kept as it stands when the table is written again
     exchanges.py         Kalshi and Polymarket: each open dated prediction worded as the market question both ask for
                          (title, case, settlement source, close date), from the prediction's own cells, and the table
                          of markets linked to a page, content/markets.csv; nothing that scores reads either
@@ -226,9 +231,11 @@ discount and is meant to be.
     content/proposals.csv  who proposed a belief and when, one row per belief (key, login, date, issue); written by
                          intake, counted on contributors.html as Beliefs started, named on the belief's page,
                          exported as the proposal table; never scored
-    content/stakes.csv   the play-money ledger, one row per stake (page key, login, invest or bet, side, amount, the
-                         price paid, issue, date); written by intake from the stake form, absent until the first
-                         stake, published as data/stakes.csv; shown on invest.html and bets.html, never scored
+    content/stakes.csv   the play-money ledger, one row per stake (page key, login, kind, side, amount, the price paid,
+                         issue, date, and for a bet on a Score the day its pool settles, the Score it opened at, how many
+                         rows and which version the tables then had, and the day it opened); written by intake from the
+                         stake form, absent until the first stake, published as data/stakes.csv; shown on invest.html
+                         and bets.html, never scored
     content/users.csv    who takes part: one row per GitHub login (name, role, a few sentences, maintainer Y), with
     content/user_links.csv  where to reach each one, grouped as on their own contact page; every login that proposes
                          a belief, adds a row or votes gets a page at u/<login>.html, listed on contributors.html;
@@ -419,8 +426,9 @@ about. A unit no rule recognises is Other, never a guess; today that is about on
 text, which is the thing to fix at the source. Counts always add. Expected values add only inside one unit.
 
 **Play money (`market.py`).** A share for a claim costs its truth score and a share against costs the rest of the
-dollar, so money never moves a price and the only way a holding gains is for the score to move, which only a row on
-the page can do. A bet is a pool on a dated prediction, paid to the side that was right when the outcome is recorded.
+dollar, so money never moves a price and the only way a holding gains is for the truth score to move. A row filed on the
+page or beneath it moves it, and so can a change in how truth scores are counted, which nothing leaves out of a share.
+A bet is a pool on a dated prediction, paid to the side that was right when the outcome is recorded.
 Any part of a holding can be sold back at the day's price; the ledger is read in the order the issues were opened,
 because a sale can only sell what was bought before it. Every account starts with 10,000 play dollars. The ledger is
 `content/stakes.csv`, written by intake from `.github/ISSUE_TEMPLATE/stake.yml`; it follows the firewall the app's
@@ -432,14 +440,15 @@ than it was when the betting opened (ledger kind `score`). Every bet placed on o
 settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
 shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
 `content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
-the tables (`history.at_end_of`), so what was filed in the hours before the job ran is not in the number. Tables that cannot
-be read are never published, so where a day's last version is one of those the version before it is read; where nothing near
-the day can be read, the bets that end on it wait, every other one is settled, and the job ends with an error. The
+the tables by that day's own code (`history.ended_with`), so neither what was filed nor what was changed in the code in the hours before the job ran is in the number. Tables that cannot
+be read are never published, so where a day's last version is one of those the version before it is read; where no version up to
+the end of that day can be read, the bets and wars that end on it wait, every other one is settled, and the job ends with an error. The
 money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
-the Score shows the same number, the page is gone, or nobody who can be paid was right. An account that added anything
-to the page or a page beneath it after the pool opened wins nothing from that pool, because a Score counts every reason
+the Score shows exactly the number to beat, the page is gone, or nobody who can be paid was right. An account that added anything
+to the page or a page beneath it between the opening of the pool and the end of its day wins nothing from that pool, because a Score counts every reason
 from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
-that has already posted.
+that has already posted. Who had posted by the end of the day is written down beside the Score (`posted` in `marks.csv`), read from the same
+tables by the same code (`history.posted`), so what is filed or folded into another page afterwards never changes who was paid. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
 
 **Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
@@ -448,8 +457,8 @@ from the last version the default branch held before the day ended (UTC), so it 
 history, and refuses a shallow one. A day whose last version cannot be read is worked out from the last one of that day that
 can, and says so; a version that cannot be fetched stops the run with nothing written, so a failed download never costs a day.
 Every day is counted by the rule in force now: a run first works out the last recorded
-day again, and where any Score differs it works out every day again, as it does every Sunday whatever that day says, so a
-line is always something filed. `moved` splits
+day again, and where any Score differs it works out every day again, as it does on the nights that begin a Sunday and a Monday
+whatever that day says, so a line is always something filed. `moved` splits
 the change into entries (`+0.42 changed for <page> truth 0.50 0.56 argument_score 0.25 1.65; -0.25 added against <page>;
 -6.67 result against <page> settled 0.00 0.45; +0.02 others 9`), whose amounts add up to it to the hundredth: every figure on
 an entry's line that changed, with its two values, and for a recorded result how much of the question it settles. An entry
@@ -457,8 +466,9 @@ is followed by the page it lists, and one with no page of its own by its place i
 given a page is not told as one taken off and another filed. The page shows it as Score History, `p/<key>.json` as `score_history`, and
 `api/v1/history.json` gives every belief's Scores by day. `moved.html` and its home page card rank the beliefs by how far
 their Score went over the 30 days to the last day recorded (`render_site.moved_most`), both Scores read from the record.
-`python3 history.py --write` brings the two files up to date by
-hand; `--waiting` says whether there is anything to do without loading the tables.
+`python3 history.py --write` brings the record up to date by
+hand, `recounts.csv` with it, in a copy of the default branch, whose versions its lines name; `--waiting` says whether there is anything to do without
+loading the tables.
 
 **Kalshi and Polymarket.** Neither exchange lets a site open a market; both take suggestions and decide what to list
 (their help pages, read on the day `exchanges.CHECKED` names, are linked from the method page). Kalshi asks for a title,
@@ -472,10 +482,13 @@ a page's question is one row of `content/markets.csv` (page, exchange, address, 
 `.github/ISSUE_TEMPLATE/market.yml` through a pull request so somebody reads the market first. The page shows it among
 its numbers as On Kalshi or On Polymarket, and under the prediction wherever it is listed. An address must be https on
 the exchange's own site (`exchanges.fault`); intake refuses any other and a bad row stops the build. It is one way
-only: no price or outcome on an exchange is fetched, shown or read by a score. `content/issues.csv` groups
-the markets with the most money bet on them into issues and names, for each issue, the page that argues what should
-happen (`issues.py`, `should.html`). That page's Market Question asks whether its Score will be above zero on the last
-day of a half year, which `marks.py` writes down; the question says that anyone can move a Score by posting.
+only: the site fetches and keeps no price or outcome from an exchange, and no score reads one. Beside a link to a single
+market on Polymarket a button, Show its price, opens the card Polymarket makes for other websites (`exchanges.card`,
+`price()` in `page.js`); a Kalshi link has none, because Kalshi's developer agreement (`exchanges.TERMS`) keeps its
+prices for a member's own trading. `content/issues.csv` groups the markets with the most money bet on them into issues
+and names, for each issue, the page that argues what should happen (`issues.py`, `should.html`). That page's Market
+Question asks whether its Score will be above zero on the last day of a half year, which `marks.py` writes down; the
+question says that anyone can move a Score by posting.
 
 **A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
 he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
@@ -486,11 +499,11 @@ nothing typed reaches a page (`process_war`). Both sides start with a Player str
 belief gains `wars.PER_POINT` for every point the Score has risen since and loses it for every point it has fallen,
 the side against it gets the opposite, and neither goes below `wars.FLOOR`. Scores are compared at the two decimals a
 page shows. A war with a last day is fixed at the Score `marks.py` writes down for that day. Unlike a bet on a Score,
-a war is fought by posting: the only thing that moves a Score is a reason, a finding or a prediction, each argued
-down like any other. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
+a war is fought by posting: a strength moves only with what is filed on the page or beneath it (such as a reason, a finding or a
+prediction added, a source named for one already there, or one taken off), and what is added is argued down like anything else. Each war has a page (`w/<number>.html`, one template for all), the list is `wars.html` (written
 once a war exists), and `site_api.py` writes what a program reads under `api/v1/`: `index.json`, `beliefs.json` (every
-belief with its Score, for a game that keeps its own starting line), `history.json` (every belief's Score on each day it
-changed), `wars.json` and `wars/<number>.json`. `api.html`
+belief with its Score), `history.json` (every belief's Score on each day it changed, and its `steady_score`, for a game
+that keeps its own starting line), `wars.json` and `wars/<number>.json`. `api.html`
 documents every address and field from the same lists the files are tested against, and v1 is a promise: nothing
 under it is removed, renamed or changed in meaning, and a breaking change goes under `api/v2/`. GitHub Pages serves
 the files to any origin, so a game in a browser reads them directly. It is one way only: no scorer reads a war
@@ -499,8 +512,59 @@ its belief, or on a page beneath it, while the war ran, with who filed it and wh
 on, each on the side of the war it was filed for (`render_site.added_since`; a reason against a reason to agree is against
 the belief, and an entry on an interest that reasons on both sides serve is on both). `wars.csv` keeps how many entries the tables held when a war began, and entries are only ever appended, so
 those past that count are the war's; a war that is over stops at the count `history_days.csv` gives for its last day. The
-war's own file carries the same list as `added`. Not built: joining a side under an account, and a tournament over several
+war's own file carries the same list as `added`. A war keeps its page and its file when the page it is over is folded into another
+(`content/moved.csv`) or gone, because a game has the address: it is then headed by the page that says the same now, or by the last part of the old address, and one still
+running has no Score to compare. Not built: joining a side under an account, and a tournament over several
 beliefs.
+
+**A change in how Scores are counted.** One change in the rule can move every Score with nobody having filed anything, and it
+must not decide a war or a bet on a Score. The repository holds every version of the tables and of the code, so each change in the
+code that a running war or an open pool has lived through is measured where it was put: `history.py` counts the tables the pages last
+showed before it by the code before it and by its own (`history.Chain`; each version's code runs in a process of its own and is asked for
+`history.scores`, whose name, argument and answer therefore never change). The difference is what the change did, and it is left out of a
+war's Change and Player strength, and of the distance between a pool's line and the Score it is held to. A stock market index such as
+the S&P 500 does the same when one company in it is replaced by another. So what was filed counts by the rule a page first showed it by: what was
+filed before a change stays as it was counted then, and what is filed with it or after it counts by the new rule. Where the new code cannot count the
+tables shown before it, the change is measured on the first a page showed by the new code, so what was filed with the change counts by the old one. Where
+the old code cannot count those either, it is measured on the nearest tables that both can count, the ones from before the change first. A page that was
+gone when the change came is read on the last version shown that had it. A version whose code cannot count its own tables was never published, and what
+it changed is met with the change after it. No war or pool meets a change made after its last day, and nothing filed after that day has a part in how
+one is measured, because the Score it ends at is counted from the tables and by the code of that day. `test_recount.py` holds the chain to the rule in
+these words on 5,000 made-up histories.
+
+`content/recounts.csv` has a line for each change that moved one of them (`of,key,due,began,code,day,tables,was,now`): the version that
+changed the code and its day, the version of the tables, and the Score on them before the change and after it. It has one for every belief
+too, where changes made between two runs of the job are one line that names the newest of them, for a game that keeps a number of its own: `steady_score` in `api/v1/history.json` is a belief's Score with every one of its lines left
+out. A belief's line comes from the last day recorded, or for a belief that has gone the last day it was there, which the record has by the old
+rule and the run has just counted by the new; where the new code cannot count that day's tables, from the newest recorded day before it that it
+can (`history.BothWays`). A pool is named by the version it opened from (`began`), because a
+bet corrected on its own day opens its pool again, and every bet in it carries the day it opened (`opened` in `stakes.csv`), because an
+older form can join it on a later day. Wars and pools are dated by the later of two days, the one the form was sent on and the one the tables it was
+read from were put there (`intake.Git.day`), because a form can be read after midnight, or days late when a run is started again.
+
+Where what a change did to a war or a pool cannot be told, the job stops (`history.Stopped`): it writes nothing, says which one it is, and
+ends with an error every night until it can be told. Where it never will be, because no tables that have the page can be counted by both codes, a
+person tells it with a line in `recounts.csv`. The error gives the line, with BEFORE and AFTER where the two Scores go: put in the Score before the change
+and the Score after it, or the same number in both to leave nothing out. As the error gives it, the line cannot be read, so it is never added undecided. A war or a pool whose line names no version of the tables (`commit`), or one the default branch has never held, stops the job as
+well, because nothing says which changes it has met. Write in the version the branch held just before the commit that added the line.
+One whose page is gone, because it was folded into another, holds nobody up: what can be told of it is written down, and once the page is back it is asked
+again about every change since.
+While the newest code cannot count the tables it stands beside, nothing can be published, so then the job stops for any war or pool whose page is there.
+A line the job wrote to `recounts.csv` and somebody has lost since, by taking the job's commit back or in a merge put right by hand, goes back in with the next
+run (`history.dropped`), so a wrong one is put right by its numbers and never by taking it out. A line about a war or a pool that names a version the
+default branch has not held was worked out on another branch, and the run that meets the change
+under the name it has here takes that line out. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
+change in the rule, a war or a bet that reaches the branch while it works is met by the next run. What the branch held before a merge is the merge's first
+parent, except where somebody committed in a clone, pulled and pushed: git then calls it a merge of the default branch, and the second parent is
+followed (`history.Repo.own`). `marks.yml` runs when the site's code
+changes on the default branch as well as at night (`--pushed`, which leaves working every day out again to the night), with the history first,
+and `marks.py` holds back any war or pool that has met a change the table does not have yet (`history.waiting_for_a_change`). A line of
+`wars.csv`, `stakes.csv`, `marks.csv` or `recounts.csv` that the site could not have written is named by `python3 history.py --lines`: a pull
+request with one is refused, and no Score is written down for anybody while there is one, because it may be a war or a bet that settles by the same
+Score as another. Not covered: a share, priced at the truth score,
+and a bet on a dated prediction, paid by how its recorded result reads at every build (`predictions.tracker`). A change in how truth scores
+are counted can move either. Nor is anything left out of a question about a Score worded for an outside exchange, which settles on the Score as it was
+counted on its day and says so (`issues.as_text`).
 
 **Contributors.** `contributors.html` and each `u/<login>.html` count what a person added by what it is (beliefs
 worked on, beliefs started, reasons, evidence, other additions), not rows. A belief counts as started by whoever
@@ -692,7 +756,7 @@ claim, a bet on a dated prediction that has not settled, and a bet on a Score on
 has added nothing to that page since the month's pool opened, that the account has the amount left of the 10,000 it
 started with, and for a sale that it holds that much on that side (the amount can be the word all); it computes the
 price from the tables as they stand, writes one row to `content/stakes.csv`, pushes it to the default branch the
-way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. An issue edited on the day its stake was made replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A stake that cannot be taken is answered
+way a vote is pushed, and answers with the shares bought or what the sale made, and what is left. The issue is closed once the stake is recorded, and an edit to it is read all the same (`intake.yml`). Edited on the day its stake was made, it replaces that stake; after that day the stake stands and the edit is refused, so nobody prices shares again at a later price or takes a bet back out of a pool. A form that says what is recorded of it already leaves the stake as it is: it was read before, by a run that failed afterwards and was started again. A run of any form that is started again once the form has been corrected does nothing, because it is given the form as it was before (`process`, `again`). A first bet on a page that lands after somebody else's joins the pool that one opened, with its number. The runs for one issue wait for each other, so a form is never written down after its correction. A stake that cannot be taken is answered
 in a comment and closed, not failed. It touches no table a score is computed from, and `test_market.py` checks that.
 
 ## Reason Outline

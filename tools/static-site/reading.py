@@ -456,8 +456,8 @@ def sections(min_voters=3):
         ('history', 'Score History', [
             'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
             'above it. A page whose Score has not moved since it was first recorded has no such part.',
-            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, each from the '
-            'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
+            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, usually within the hour and within a '
+            'week at the latest, each from the tables the site held on that day, so a move here is always something filed and never a change in how '
             'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
             'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
             'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
@@ -548,8 +548,9 @@ def sections(min_voters=3):
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
             'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
             'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
-            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page after '
-            'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
+            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page, or to a page beneath it, after '
+            'the pool opens gets a winning stake back and no winnings, and a change in how Scores are counted moves the number to beat '
+            'as far as it moved the Score (<a href="method.html#score-bets">the rules</a>). '
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
@@ -794,10 +795,15 @@ WAR_PAGE = [
     '<strong>Score at the start</strong> is the Score the page had on the day the war started, and it never changes. '
     '<strong>Score</strong> is the page&rsquo;s Score now; on a war that has ended it reads <strong>Score at the end</strong>, the '
     'Score the page had on the war&rsquo;s last day, written down once that day was over. <strong>Change</strong> is the second '
-    'less the first, both at the two decimals a page shows.',
+    'less the first, both at the two decimals a page shows, and less any <strong>Rule change</strong>: how far a change in the way Scores '
+    'are counted moved the page&rsquo;s Score while the war ran, with nobody having filed anything '
+    '(<a href="method.html#recounts">how that is found</a>). The line is there only on a war that has met one.',
+    'A war outlives the page it began on. When that page is folded into another that says the same, the war&rsquo;s title is the other '
+    'one, and when it is gone the title is the last part of its address. A war still running then has no Score to compare, and one that '
+    'was over keeps its numbers.',
     f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
-    'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
-    f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
+    'for the belief gains one point for every hundredth of a point that Change is above 0 and loses one for every '
+    f'hundredth it is below; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
     'argued gives no head start: only what has changed since the war began counts.',
     '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
     'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for: a '
@@ -807,9 +813,10 @@ WAR_PAGE = [
     'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
     'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
     'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
-    'moved its Score, day by day.',
-    'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
-    'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
+    'moved its Score, day by day. It counts every day by the rule in use now. A war does not: where that rule changed while it ran, what had '
+    'been filed before the change stays as it was counted then, so the two can differ.',
+    'A war is fought on the belief&rsquo;s own page. A strength moves only with what is filed there or on a page beneath it, such as a '
+    'reason, a finding or a prediction added, a source named for one already there, or one taken off. What is added can be answered and argued down like anything else on the page. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',
 ]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
