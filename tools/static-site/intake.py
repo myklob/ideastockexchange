@@ -1560,7 +1560,8 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if near and hit is None:
         comment.append('Some claims already on the site read alike; the pull request lists them so the maintainer can decide whether yours is one of them:')
         comment += [f'- {r["score"]:.2f} [{r["text"]}]({page_link(r["key"])})' for r in near]
-    comment += [x for x in notes if x.startswith((WORDING, DROPPED))]
+    comment += [x for x in notes if x.startswith(WORDING)]
+    comment += [x for x in notes if x.startswith(DROPPED)]
     git.comment(n, '\n'.join(comment))
     return {'did': 'placed' if hit is not None else 'pr', 'key': hit['key'] if hit else None, 'pages': pages, 'edges': edges, 'near': near, 'url': url, 'notes': notes}
 
