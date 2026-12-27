@@ -86,6 +86,8 @@ The Scores that settle those bets are a second table, content/marks.csv, one row
 """
 import csv, datetime, os, re
 
+import ledger as LEDGER
+
 STAKE_COLS = ['key', 'login', 'kind', 'side', 'amount', 'price', 'issue', 'date', 'due', 'line', 'rows', 'commit', 'opened']
 MARK_COLS = ['key', 'due', 'score', 'taken']
 KINDS = ('invest', 'sell', 'bet', 'score')
@@ -132,51 +134,45 @@ def _num(v):
     return x if x == x and x not in (float('inf'), float('-inf')) else None
 
 
+def _stake(d):
+    r = {c: (d.get(c) or '').strip() for c in STAKE_COLS}
+    amount, price = _num(r['amount']), _num(r['price'])
+    if not (r['key'] and r['login'] and r['kind'] in KINDS and r['side'] in SIDES and amount and amount > 0): return None
+    if r['kind'] in PRICED and not (price and 0 < price < 1): return None
+    r['amount'] = amount; r['price'] = price if r['kind'] in PRICED else None
+    if r['kind'] == ON_SCORE:
+        due, line = _day(r['due']), _num(r['line'])
+        if due is None or line is None or not r['rows'].isdigit(): return None
+        r['due'] = due.isoformat(); r['line'] = line; r['rows'] = int(r['rows'])
+        r['commit'] = r['commit'] if COMMIT.fullmatch(r['commit']) else None
+        r['opened'] = r['opened'] if _day(r['opened']) else r['date']
+    else:
+        r['due'] = r['line'] = r['rows'] = r['commit'] = r['opened'] = None
+    return r
+
+
 def read(content):
     """The ledger as rows with numbers for numbers. A row that names no page, no account, a kind or side the
-    ledger does not have, or an amount that is not a positive number is left out: it could not have been written
-    by intake, and a build should not fail on a hand edit it can simply decline to count."""
-    p = path_of(content) if content and os.path.isdir(content) else None
-    if not p or not os.path.exists(p): return []
-    out = []
-    with open(p, newline='', encoding='utf-8') as fh:
-        for d in csv.DictReader(fh):
-            r = {c: (d.get(c) or '').strip() for c in STAKE_COLS}
-            amount, price = _num(r['amount']), _num(r['price'])
-            if not (r['key'] and r['login'] and r['kind'] in KINDS and r['side'] in SIDES and amount and amount > 0): continue
-            if r['kind'] in PRICED and not (price and 0 < price < 1): continue
-            r['amount'] = amount; r['price'] = price if r['kind'] in PRICED else None
-            if r['kind'] == ON_SCORE:
-                due, line = _day(r['due']), _num(r['line'])
-                if due is None or line is None or not r['rows'].isdigit(): continue
-                r['due'] = due.isoformat(); r['line'] = line; r['rows'] = int(r['rows'])
-                r['commit'] = r['commit'] if COMMIT.fullmatch(r['commit']) else None
-                r['opened'] = r['opened'] if _day(r['opened']) else r['date']
-            else:
-                r['due'] = r['line'] = r['rows'] = r['commit'] = r['opened'] = None
-            out.append(r)
-    return out
+    ledger does not have, or an amount that is not a positive number is left out (ledger.py)."""
+    return LEDGER.read(path_of(content), _stake) if content else []
+
+
+def _mark(d):
+    key, due, score = (d.get('key') or '').strip(), _day(d.get('due') or ''), (d.get('score') or '').strip()
+    if not key or due is None or score and _num(score) is None: return None
+    return (key, due.isoformat()), _num(score) if score else GONE
 
 
 def read_marks(content):
     """{(key, due): the Score recorded for that day, or GONE}. A row with no page, no day, or a score that is not a
-    number is left out, as read() leaves out a stake intake could not have written."""
-    p = marks_path(content) if content and os.path.isdir(content) else None
-    if not p or not os.path.exists(p): return {}
-    out = {}
-    with open(p, newline='', encoding='utf-8') as fh:
-        for d in csv.DictReader(fh):
-            key, due, score = (d.get('key') or '').strip(), _day(d.get('due') or ''), (d.get('score') or '').strip()
-            if not key or due is None: continue
-            if score == '': out[(key, due.isoformat())] = GONE
-            elif _num(score) is not None: out[(key, due.isoformat())] = _num(score)
-    return out
+    number is left out."""
+    return dict(LEDGER.read(marks_path(content), _mark)) if content else {}
 
 
 def write_marks(content, marks, taken):
     """`marks` as read_marks gives them, `taken` {(key, due): the day it was written down}. Rows already in the file
     keep the day they were taken."""
-    was = {}
+    was, kept = {}, LEDGER.unread(marks_path(content), _mark)
     if os.path.exists(marks_path(content)):
         with open(marks_path(content), newline='', encoding='utf-8') as fh:
             was = {((d.get('key') or '').strip(), (d.get('due') or '').strip()[:10]): (d.get('taken') or '').strip() for d in csv.DictReader(fh)}
@@ -185,6 +181,7 @@ def write_marks(content, marks, taken):
         w.writerow(MARK_COLS)
         for (key, due), v in sorted(marks.items(), key=lambda kv: (kv[0][1], kv[0][0])):
             w.writerow([key, due, '' if v == GONE else f'{float(v):.6f}', was.get((key, due)) or taken.get((key, due), '')])
+        fh.write(kept)
 
 
 def due_unmarked(rows, marks, today):
@@ -209,6 +206,7 @@ def opened_by(rows):
 
 
 def write(content, rows):
+    kept = LEDGER.unread(path_of(content), _stake)
     with open(path_of(content), 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=STAKE_COLS, lineterminator='\n')
         w.writeheader()
@@ -217,6 +215,7 @@ def write(content, rows):
             row['amount'] = _plain(r['amount']); row['price'] = '' if r.get('price') in (None, '') else f'{float(r["price"]):.6f}'
             row['line'] = '' if r.get('line') in (None, '') else f'{float(r["line"]):.6f}'
             w.writerow(row)
+        fh.write(kept)
 
 
 def _issue_order(r):

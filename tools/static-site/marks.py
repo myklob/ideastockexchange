@@ -4,17 +4,17 @@ A bet on a Score (market.py) asks whether a page's Score will be higher on a set
 opened, and a war of ideas with an end day (wars.py) stops at the Score its page had on that day. A build cannot
 answer either afterwards: a Score moves whenever a reason is posted, so the Score "on the day" is gone by the next
 build unless something wrote it down. This is the one job that does. Once a day it finds every pool and every war
-whose day is over and has no Score recorded, counts each page's Score, by the rule in force now, from the tables as they
-stood at the end of that day, and adds a row to content/marks.csv. The repository keeps every version of the tables (history.py), so the
+whose day is over and has no Score recorded, counts each page's Score from the tables as they stood at the end of that day, by
+the code that stood there then, and adds a row to content/marks.csv. The repository keeps every version of both (history.py), so the
 number is the day's own however late the job runs: GitHub starts it up to six hours after midnight, and a Score taken
-from the tables as they stood by then would hold what was filed in those hours. A page that was gone that day is recorded
-with no Score, which returns every stake and leaves a war with no numbers. A day whose tables cannot be read holds up
-the pools and wars that settle on it and nothing else: the rest are written down, and the job ends in an error, so
+from what stood by then would hold what was filed, and any change in how Scores are counted, in those hours. A page that was gone
+that day is recorded with no Score, which returns every stake and leaves a war with no numbers. A day nothing can be counted for
+holds up the pools and wars that settle on it and nothing else: the rest are written down, and the job ends in an error, so
 somebody looks.
 
-A Score is written down by the rule in force, and what a change in the rule did to a pool or a war while it ran has to be known
-by then (recount.py), so the record of past Scores is brought up to date first: while its last day no longer reads as the
-record has it, nothing is written down here and everything goes on waiting.
+What a change in how Scores are counted did to a pool or a war while it ran has to be known before its Score is written down
+(recount.py). The job that keeps the record of past Scores finds it and runs first; one that has met a change recounts.csv does
+not hold goes on waiting.
 
     python3 marks.py --due                 how many are waiting, read from the ledger and the wars alone (no tables loaded)
     python3 marks.py --record              write them down, commit, push to the default branch, start the publish
@@ -61,34 +61,35 @@ def take(content, today, score_of):
     return new
 
 
-def scores(root, ref='HEAD'):
-    """(key, day) -> the Score its page led with at the end of that day, read from that day's tables in the repository at
-    `root`; None for a key with no belief or claim page then, and LATER for a day whose tables cannot be read. A day's
-    tables are loaded the first time they are asked for, which takes a while, so --due never gets here. A version git cannot
+def scores(root, today=None, ref='HEAD'):
+    """(key, day) -> the Score its page led with at the end of that day, counted from the tables and by the code that stood in the
+    repository at `root` then; None for a key with no belief or claim page then, and LATER for a day nothing can be counted for and for a
+    pool or a war that has met a change in how Scores are counted that is not written down yet. The versions are
+    counted the first time they are asked for, which takes a while, so --due never gets here. A version git cannot
     hand over stops the job, because what is written here is never rewritten and the next night's run works the same day
     out just as well."""
     import history as HISTORY
-    repo, days, ready = HISTORY.Repo(root, ref), {}, []
+    content, repo, days, behind = os.path.join(root, HISTORY.AT, 'content'), HISTORY.Repo(root, ref), {}, []
     def score_of(key, due):
-        if not ready:
-            ready.append(HISTORY.up_to_date(os.path.join(root, HISTORY.AT, 'content'), repo))
-            if not ready[0]: print('::warning::How Scores are counted has changed since the record of them was last written, so nothing is written down until it has been again (history.py --record)')
-        if not ready[0]: return LATER
+        if not behind:
+            behind.append(HISTORY.waiting_for_a_change(content, repo, (today or today_utc()).isoformat()))
+            if isinstance(behind[0], str): print(f'::warning::{behind[0]}')
+            elif behind[0]: print('::warning::How Scores are counted has changed, and what that did is not written down yet, so ' + ', '.join(f'{k} on {d}' for k, d in sorted(behind[0])) + ' goes on waiting (history.py --record)')
+        if isinstance(behind[0], str) or (key, due) in behind[0]: return LATER
         if due not in days:
             try: days[due] = HISTORY.at_end_of(repo, due)
-            except HISTORY.Unreadable: days[due] = None
-        if days[due] is None: return LATER
-        page = days[due].get(key)
-        return None if page is None else page.score
+            except HISTORY.Unreadable as why: print(f'::warning::No version around {due} can be counted by its own code ({why})'); days[due] = None
+        return LATER if days[due] is None else days[due].get(key)
     return score_of
 
 
 def record(content=CONTENT, today=None, run=None, root=None, score_of=None):
-    """Write down what is waiting and put it on the default branch. Returns what was written."""
-    import intake as IN
+    """Write down what is waiting and put it on the default branch. Returns what was written, which is nothing while a line of either
+    table it goes by cannot be read: that line may be the Score of a day already written down."""
+    import history as HISTORY, intake as IN
     today = today or today_utc()
-    if not waiting(content, today): return []
-    score_of = score_of or scores(root or IN.ROOT)
+    if not waiting(content, today) or HISTORY.unread(content, 'marks.csv', 'recounts.csv'): return []
+    score_of = score_of or scores(root or IN.ROOT, today)
     new = take(content, today, score_of)
     if not new: return []
     git = IN.Git(run or IN.subprocess_runner, root or IN.ROOT)
@@ -115,7 +116,9 @@ def main(argv=None):
     import intake as IN
     for key, due, v in record(a.content, today, IN.dry_runner if a.dry_run else IN.subprocess_runner):
         print(f'{key}\t{due}\t{"gone" if v == MK.GONE else format(v, "+.2f")}')
-    left = waiting(a.content, today)
+    import history as HISTORY
+    left, lost = waiting(a.content, today), HISTORY.unread(a.content, 'marks.csv', 'recounts.csv')
+    if lost: print('::error::Nothing is written down while a line cannot be read: ' + '; '.join(lost))
     if left: print('::error::No Score could be written down for ' + ', '.join(f'{k} on {d}' for k, d in left))
     return 1 if left else 0
 

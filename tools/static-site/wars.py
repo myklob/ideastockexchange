@@ -29,6 +29,8 @@ Nothing here is read by any scorer. Scores come in and nothing goes back (test_w
 and this module imports none of them: it is handed a page's Score by whoever calls it."""
 import csv, datetime, os, re
 
+import ledger as LEDGER
+
 FILE = 'wars.csv'
 COLS = ['war', 'page', 'started', 'ends', 'start', 'entries', 'added_by', 'issue', 'commit']
 # Measured on the live tables (December 2026): one reason added to a belief moves its Score by about 0.25 to 0.33 and one
@@ -61,28 +63,30 @@ def _num(v):
     return x if x == x and x not in (float('inf'), float('-inf')) else None
 
 
+def _wars():
+    """What reads the lines of the table one after another: a war as a row with numbers for numbers, or None for a line intake could not have
+    written (no id, no page, no start day, a start that is not a number, an end day that is not after the start, an id used before)."""
+    seen = set()
+    def one(d):
+        r = {c: (d.get(c) or '').strip() for c in COLS}
+        started, start = _day(r['started']), _num(r['start'])
+        ends = _day(r['ends']) if r['ends'] else None
+        if not (ID.fullmatch(r['war']) and r['page'] and started and start is not None) or r['war'] in seen: return None
+        if r['ends'] and (ends is None or ends <= started): return None
+        seen.add(r['war'])
+        r.update(started=started.isoformat(), ends=ends.isoformat() if ends else '', start=start,
+                 entries=int(r['entries']) if r['entries'].isdigit() else None, commit=r['commit'] if COMMIT.fullmatch(r['commit']) else '')
+        return r
+    return one
+
+
 def read(content):
-    """The wars as rows with numbers for numbers, in the order they were started. A row intake could not have written
-    (no id, no page, no start day, a start that is not a number, an end day that is not after the start, an id used
-    before) is left out: a build should not fail on a hand edit it can decline to count."""
-    p = path(content) if content and os.path.isdir(content) else None
-    if not p or not os.path.exists(p): return []
-    out, seen = [], set()
-    with open(p, newline='', encoding='utf-8') as fh:
-        for d in csv.DictReader(fh):
-            r = {c: (d.get(c) or '').strip() for c in COLS}
-            started, start = _day(r['started']), _num(r['start'])
-            ends = _day(r['ends']) if r['ends'] else None
-            if not (ID.fullmatch(r['war']) and r['page'] and started and start is not None) or r['war'] in seen: continue
-            if r['ends'] and (ends is None or ends <= started): continue
-            seen.add(r['war'])
-            r.update(started=started.isoformat(), ends=ends.isoformat() if ends else '', start=start,
-                     entries=int(r['entries']) if r['entries'].isdigit() else None, commit=r['commit'] if COMMIT.fullmatch(r['commit']) else '')
-            out.append(r)
-    return out
+    """The wars, in the order they were started. A line intake could not have written is left out (ledger.py)."""
+    return LEDGER.read(path(content), _wars()) if content else []
 
 
 def write(content, rows):
+    kept = LEDGER.unread(path(content), _wars())
     with open(path(content), 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=COLS, lineterminator='\n')
         w.writeheader()
@@ -90,6 +94,7 @@ def write(content, rows):
             row = {c: ('' if r.get(c) is None else r.get(c)) for c in COLS}
             row['start'] = f'{float(r["start"]):.6f}'
             w.writerow(row)
+        fh.write(kept)
 
 
 def record(rows, war, page, started, ends, start, entries, login, issue='', commit=''):

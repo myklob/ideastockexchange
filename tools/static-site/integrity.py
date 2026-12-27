@@ -37,6 +37,9 @@ already held, which moved up to 12,734 of them, so a pull request is checked aga
 
     python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place or is gone
 
+The tables of wars and bets are written by the site, and a line of them a person has edited into something the site cannot read is
+left out of every number (ledger.py), so the same check names one.
+
 A finding that says word for word what the reason above it says is folded into that reason (atomic/apply.py), and an entry the
 same change adds takes its place. That is not a loss, and a war or a bet running then reads the new entry as there from before.
 """
@@ -392,6 +395,12 @@ if __name__ == '__main__':
         sys.exit(1)
     print(f'no circular arguments in {where} ({len(pages)} pages, {len(edges)} rows)')
     if len(sys.argv) > 2:
+        import history as _H
+        unread = _H.unread(where)
+        if unread:
+            print(f'{"; ".join(unread)}: not a line the site could have written, so it counts for nothing. A day is written 2026-12-31, '
+                  f'and a number with no unit.')
+            sys.exit(1)
         def _read(path):      # an empty line a spreadsheet left behind takes up no place, as in ise_tables.read_csv
             with open(path, newline='', encoding='utf-8') as _fh:
                 rows = [{k: v for k, v in r.items() if k and v not in (None, '')} for r in csv.DictReader(_IT._joined(_fh))]
