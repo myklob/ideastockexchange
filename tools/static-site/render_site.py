@@ -4151,7 +4151,7 @@ def render_clash(c, title):
     def section(pg, i):
         if not pg['rows']: return '<section><p class="empty">No claim clashes with an objection.</p></section>'
         o = [H_section_plain('Ranked by the sum'), pager(pages, i),
-             '<table class="scored"><thead><tr><th class="rk">#</th><th>Claim</th><th>Truth</th><th>Filed against it</th><th>Truth</th><th>Linkage</th><th>Sum</th></tr></thead><tbody>']
+             '<table class="scored pair"><thead><tr><th class="rk">#</th><th>Claim</th><th>Truth</th><th>Filed against it</th><th>Truth</th><th>Linkage</th><th>Sum</th></tr></thead><tbody>']
         for n, (p, d, a, link, total) in enumerate(pg['rows'], pg['first']):
             noun = 'finding' if any(d is x for x in c.specs[p]['evid']['against']) else 'argument'
             at = listing_href(H, c, 'link', d, p, 'disagree', noun)
@@ -8187,6 +8187,9 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 .m{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:3px}
 [class^="side-"]{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-right:4px}.side-agree,.side-supporting,.side-if{color:var(--agree-ink)}.side-disagree,.side-weakening{color:var(--dis-ink)}.side-interest,.side-reason{color:var(--mute)}
 .tablewrap{overflow-x:auto}table.all td.t{font-size:13.5px}
+/* two claims on a row, side by side at the same width; on a phone the second says what it is */
+table.scored.pair td.t,table.scored.pair th:nth-child(4){width:50%}
+@media (max-width:640px){table.pair td.t~td.t::before{content:"Filed against it";display:block;margin-top:4px;font:600 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}}
 .find{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
 .g{color:var(--const)}
