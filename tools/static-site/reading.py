@@ -616,6 +616,9 @@ def sections(min_voters=3):
             'of post</a> is listed, grouped by the question it answers, with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
             'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
+            'On a phone, GitHub&rsquo;s app may open with an empty box in place of the form. The title then says where your '
+            'post goes, so leave its last words as they are and send it. Your whole post is also copied, so you can paste it '
+            'into the box, which keeps a source or anything else you typed.',
             'If you would rather use git, everything here is stored in the '
             '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
             'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '

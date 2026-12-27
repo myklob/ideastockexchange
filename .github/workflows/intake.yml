@@ -25,7 +25,8 @@ permissions:
 jobs:
   intake:
     # Only the eight forms. The label is what the form sets; the heading is the fallback for an issue whose
-    # label did not stick, which happens when the label does not exist in the repository yet.
+    # label did not stick, which happens when the label does not exist in the repository yet. A post from GitHub's
+    # phone app has no headings, and its title ends in where it goes, in square brackets.
     if: >-
       github.event.issue.state == 'open' && (
         contains(github.event.issue.labels.*.name, 'contribution') ||
@@ -43,7 +44,8 @@ jobs:
         contains(github.event.issue.body, '### Amount') ||
         contains(github.event.issue.body, '### Market address') ||
         contains(github.event.issue.body, '### Ends on') ||
-        contains(github.event.issue.body, '### Claim address')
+        contains(github.event.issue.body, '### Claim address') ||
+        endsWith(github.event.issue.title, ']')
       )
     runs-on: ubuntu-latest
     steps:

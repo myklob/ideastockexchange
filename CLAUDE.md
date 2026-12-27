@@ -683,6 +683,15 @@ is true. The research is argued as a belief (`site-scores-arguments-never-let`),
 filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
 that people sincerely give reasons that were not the real cause of what they did, in a few patients.
 
+### A post sent from a phone (`contribute.js` `phoneTitle`, `intake.py` `from_title`)
+
+GitHub's phone app opens the site's links to its forms, keeps the title and drops every field. Both posts the owner sent
+that way (November and December 2026) arrived as sixty letters of a claim with no page. So on a phone the title holds the whole claim and
+ends in where it goes, `[page section side =category tag row]` or `[belief topic]`, with a `+` when more was typed than a title
+carries, and intake reads it when the body has none of the form's headings. A claim too long for a title gets no ending, so a
+cut claim is never filed. What a link calls a post ends in the title's only colon, or the label would be filed as the claim. The
+whole post is also copied for the reader to paste. The ending and `PLACE` change together (`test_contribute.py` feeds one to the other).
+
 ### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
 
 The owner, December 2026: "I want to make money with adds on the side of the page." One advertisement can be shown beside

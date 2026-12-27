@@ -690,11 +690,75 @@ class TestALinkToGitHubGetsItsTitleAsItIsUsed(unittest.TestCase):
         self.assertEqual([parse_qs(urlsplit(x['after']).query).get('title', [None])[0] for x in self.notes], want)
         for x in self.notes: self.assertNotIn('title=', x['before'])
 
+    def test_on_a_phone_a_link_says_where_the_post_goes_and_intake_reads_it(self):
+        import intake as K
+        RS = self.RS
+        link = lambda title, **kw: RS.github_link([('template', 'contribute.yml'), ('page', 'home')] + list(kw.items()) + ([('title', title)] if title else []), 'An official record: a statute')
+        markup = ('<h1>Home.</h1><p>' + link('', section='evidence', side='agree', tag='evidence.record')
+                  + link('Reason to disagree: it is a straw man', section='argument', side='disagree', tag='', row='')
+                  + link('A helping argument: what has to be true', section='argument', side='agree', tag='link.needs', row='r-1') + '</p>')
+        script = TITLER.replace("global.document.location", "global.window.navigator = {userAgent: 'Android'};\nglobal.document.location", 1)
+        script = script.replace("process.stdout.write(JSON.stringify({", "body.innerHTML = job.foot + job.add; C = load(); body.innerHTML = job.foot + job.add; C.wire();\n"
+                                "body.querySelector('.addlink').fire('click'); body.querySelector('.addlink').fire('click');\n"
+                                "process.stdout.write(JSON.stringify({waiting: body.querySelectorAll('input[name=title]').map(function (n) { return n.getAttribute('value'); }), ", 1)
+        add = RS.add_form('../', 'argument', 'disagree', 'home')
+        got = run_node({'script': '../contribute.js', 'markup': markup, 'key': 'home', 'add': add, 'foot': RS.github_forms('home', add)}, script)
+        self.assertEqual(len(got['waiting']), 1, 'a link pressed before the forms arrive says nothing of where the post goes')
+        self.assertEqual(K.PLACE.search(got['waiting'][0]).group('page', 'section', 'side'), ('home', 'argument', 'disagree'))
+        got = got['links']
+        read = []
+        for x in got:
+            q = parse_qs(urlsplit(x['after']).query)
+            self.assertEqual((len(q['title']), q['labels']), (1, ['contribution']))
+            f = K.submission({'number': 1, 'title': q['title'][0], 'body': 'What was typed.', 'labels': []})['fields']
+            read.append((f['text'], f['page'], f['section'], f['side'], f['tag'], f['row']))
+        self.assertEqual(read, [('What was typed.', 'home', 'evidence', 'agree', 'evidence.record', ''), ('What was typed.', 'home', 'argument', 'disagree', '', ''),
+                                ('What was typed.', 'home', 'argument', 'agree', 'link.needs', 'r-1')])
+
     def test_nothing_else_about_the_link_changes_and_it_opens_in_a_new_tab(self):
         self.assertGreater(len(self.out), 20)
         for x in self.out:
             self.assertTrue(x['after'].startswith(x['before']), x); self.assertEqual(x['after'].count('title='), 1, 'a second use added a second title')
             self.assertEqual((x['target'], x['rel']), ('_blank', 'nofollow noopener'), x)
+
+
+PHONES = r"""
+var fs = require('fs'), job = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), C = require(process.argv[2]);
+process.stdout.write(JSON.stringify({
+  phones: job.agents.map(function (a) { return C.onPhone({userAgent: a[0], maxTouchPoints: a[1]}); }),
+  urls: job.posts.map(function (p) { return [true, false].map(function (phone) { return C.issueUrl(job.repo, p.section, p.side, p.page, p.fields, phone); }); })
+}));
+"""
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class TestAPhonesTitleCarriesTheWholePost(unittest.TestCase):
+    """GitHub's phone app keeps the title of an issue link and drops the form's fields."""
+
+    def test_what_the_script_writes_intake_reads(self):
+        import intake as K
+        claim = 'A message about saving enemies asks more of a person than one about saving a neighbor and friends.'
+        posts = [dict(section='argument', side='disagree', page='a-page', fields={'text': claim}),
+                 dict(section='evidence', side='agree', page='a-page', fields={'text': claim, 'source': 'GAO, 2024'}),
+                 dict(section='belief', side='agree', page='', fields={'text': claim, 'topic': 'Food + farming [US]'}),
+                 dict(section='argument', side='agree', page='a-page', fields={'text': claim * 3})]
+        agents = [['Mozilla/5.0 (Linux; Android 14; Pixel 8)', 5], ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)', 5],
+                  ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5], ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0],
+                  ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10]]
+        for p in posts: p['fields'].update(template='contribute.yml', labels='contribution')   # the hidden inputs every form carries
+        out = run_node(dict(repo=REPO, posts=posts, agents=agents), PHONES)
+        self.assertEqual(out['phones'], [True, True, True, False, False])
+        got = []
+        for post, (phone, desk) in zip(posts, out['urls']):
+            q, plain = parse_qs(urlsplit(phone).query), parse_qs(urlsplit(desk).query)
+            self.assertLessEqual(len(q['title'][0]), 256, "longer than GitHub's title")
+            self.assertTrue(plain['title'][0].endswith(': ' + post['fields']['text'][:60]))
+            self.assertEqual({k: v for k, v in q.items() if k != 'title'}, {k: v for k, v in plain.items() if k != 'title'})
+            got.append(K.submission({'number': 1, 'title': q['title'][0], 'body': None, 'labels': q['labels']}))
+        self.assertEqual([(g['fields'].get('page'), g['fields'].get('section'), g['fields'].get('side'), g['fields']['text'], g['dropped']) for g in got],
+                         [('a-page', 'argument', 'disagree', claim, False), ('a-page', 'evidence', 'agree', claim, True),
+                          (None, None, None, claim, False), ('', '', '', '', False)], 'a claim too long for a title must not be filed cut')
+        self.assertEqual(got[2]['fields']['topic'], 'Food + farming US')
 
 
 class TestItIsPlainScript(unittest.TestCase):
