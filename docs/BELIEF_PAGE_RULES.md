@@ -447,6 +447,15 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    number opens where such a reason is posted, on this page and on the linkage page alike, and
    showing that the step does not need a helping argument loosens its hold. A reason that needs
    none shows no line.
+   Under a reason that has them, a line reads `Similar arguments:` with the reasons on its side
+   that read nearly like it or that a uniqueness page compares with it (the uniqueness page says
+   how far the two make one point), each linked and followed by its `Total score` on this page, and ahead of it
+   `Better arguments:` with the ones whose Total score is higher than this reason's (the owner,
+   December 2026: "We can have separate arguments, but we should group similar arguments and link
+   to 'more important' or 'better questions' or 'better arguments.'"). Which argument is better
+   is read from the scores and never typed. On a claim's own page, Where This Page Is Used names
+   under each page that lists it as a reason up to three `Better arguments:` there, the reasons on
+   the same side with a higher Total score than it has.
 1b. **Contrast Class** *(only when the topic has a rival option set)*: the *external*
    denominator made visible: the mutually exclusive rivals this belief is priced against,
    each with its own argument-tree score `S` and an **opportunity-cost value**

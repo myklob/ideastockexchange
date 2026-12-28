@@ -264,6 +264,9 @@ def sections(min_voters=3):
             'helping arguments in turn, and the Linkage reads no higher than the weakest of them holds up. The Linkage after each one is its '
             'own: how far the reason needs it, 1 until somebody shows the reason bears on this page without it. A click on that number '
             'opens where to say so, and each reason filed there loosens the hold. The Respond link adds one. '
+            '<strong>Similar arguments</strong>, where a reason has them, are the reasons on its side that read nearly like it or that '
+            'a uniqueness page compares with it, each with its Total score here; Uniqueness says how far two of them make one point. Those with a higher '
+            'Total score than this reason come first, as <strong>Better arguments</strong>: which is better is read from the scores and never typed. '
             'Under each reason that has a page of its own, the Feels true thumbs ask whether its claim feels true to you and the Linkage thumbs whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
             'it matters much or little to that claim. The last two pairs are named for the score each is a vote about. The Linkage thumbs say this page when the reason is filed '
@@ -459,7 +462,9 @@ def sections(min_voters=3):
             'Every page that reads this one, which table it sits in, and as what: a reason, the linkage of a reason, its '
             'importance, and so on. One claim, one home, every use visible. Where the page is listed as a reason, a '
             'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
-            'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
+            'listing alone: does it bear on that page, how much does it matter there, and is it a new point there. Under a page '
+            'that lists this one as a reason, Better arguments names up to three reasons on the same side of that page with a higher '
+            'Total score there than this one has.',
         ], None),
         ('history', 'Score History', [
             'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '

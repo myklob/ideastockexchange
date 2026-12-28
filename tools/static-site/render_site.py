@@ -361,6 +361,23 @@ class Corpus:
             for i in open_:
                 if sizes[find(i)] > 1:
                     rows[sec][i]['said'] = sizes[find(i)]; rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / sizes[find(i)]
+            # which arguments on this side are shown as one group: the ones whose wording put them in one group above,
+            # and the two a uniqueness page is about where both are listed, whatever that page has come to say
+            same = {}
+            for i in open_:
+                for j in open_:
+                    if i != j and find(i) == find(j): same.setdefault(i, set()).add(j)
+            at = {}
+            for j, d in enumerate(ids[sec]):
+                if is_page(d.get('id')): at.setdefault(d['id'], j)
+            for i, d in enumerate(ids[sec]):
+                if not (is_page(d.get('id')) and is_page(d.get('uniq'))): continue
+                usp = self.specs[d['uniq']]
+                for other in (usp.get('x'), usp.get('z'), usp.get('y')):
+                    j = at.get(other) if is_page(other) else None
+                    if j is not None and ids[sec][j]['id'] != d['id']:
+                        same.setdefault(i, set()).add(j); same.setdefault(j, set()).add(i)
+            for i, js in same.items(): rows[sec][i]['same'] = sorted(js)
 
     # ---- everything a belief page's scorecard and engine show, mirroring the workbook's engine cells
     def stats(self, pid):
@@ -956,6 +973,53 @@ def recount_note(r):
             if not r.get('counted', True) else '')
 
 
+SIMILAR, BETTER = 'Similar arguments', 'Better arguments'
+SIMILAR_TIP = ('Arguments on this side that read nearly like this one, or that a uniqueness page compares with it. Each is followed '
+               'by its Total score on this page. Uniqueness says how far two of them make one point')
+BETTER_TIP = ('Arguments on this side that read nearly like this one, or that a uniqueness page compares with it, and have a higher '
+              'Total score on this page')
+BETTER_THERE_TIP = ('The arguments on the same side of that page with a higher Total score there than this one has, the three highest first')
+BETTER_SHOWN = 3
+
+def total_after(H, pid, r):
+    """A listed argument as a link, followed by its Total score where it is listed."""
+    return f'<span>{H.a(pid, H.c.standalone(pid))} <span class="nd"><abbr{tip_attr(TOTAL_TIP)}>{TOTAL}</abbr> <span class="n">{f2(counted_weight(r))}</span></span></span>'
+
+def similar_line(H, c, specs_rows, side_rows, i):
+    """Under an argument, the arguments on its side that read nearly like it or that a uniqueness page compares with it,
+    the strongest first, and ahead of them the ones with a higher Total score than this one has (the owner, December 2026: "we should group
+    similar arguments and link to ... 'better arguments'"). Which is better is read from the scores on the page and
+    never typed."""
+    js = side_rows[i].get('same') or ()
+    if not js: return ''
+    shown = lambda j: round(counted_weight(side_rows[j]), 2)
+    peers = sorted(js, key=lambda j: (-shown(j), j))
+    better = [j for j in peers if shown(j) > shown(i)]
+    rest = [j for j in peers if j not in better]
+    out = []
+    for label, tip, group in ((BETTER, BETTER_TIP, better), (SIMILAR, SIMILAR_TIP, rest)):
+        if group:
+            out.append(f'<div class="src alike"><span class="vl"><abbr{tip_attr(tip)}>{label}:</abbr></span> '
+                       + ' '.join(total_after(H, specs_rows[j]['id'], side_rows[j]) for j in group) + '</div>')
+    return ''.join(out)
+
+def better_there(H, c, on, pid):
+    """On an argument's own page, for a page that lists it: the arguments on the same side there with a higher Total
+    score than this one has there. An argument that reads weak is where a reader most needs the way to a better one."""
+    if c.kind(on) not in ('belief', 'claim'): return ''
+    s = c.stats(on)
+    for sec in ('agree', 'disagree'):
+        ds, rs = c.specs[on]['args'][sec], s['rows'][sec]
+        mine = [round(counted_weight(r), 2) for d, r in zip(ds, rs) if d.get('id') == pid]
+        if not mine: continue
+        top = sorted((n for n, (d, r) in enumerate(zip(ds, rs)) if is_page(d.get('id')) and d['id'] != pid and d['id'] in c.key
+                      and round(counted_weight(r), 2) > max(mine)), key=lambda n: (-round(counted_weight(rs[n]), 2), n))[:BETTER_SHOWN]
+        if top:
+            return (f'<div class="src alike"><span class="vl"><abbr{tip_attr(BETTER_THERE_TIP)}>{BETTER}:</abbr></span> '
+                    + ' '.join(total_after(H, ds[n]['id'], rs[n]) for n in top) + '</div>')
+    return ''
+
+
 def scored_table(H, c, side_rows, specs_rows, headers, key_label, votes=False, counting=False):
     """One side of a two-sided scored table: rank, then the claim with its five factors and its score on a line
     under it. Sorted by score. With `counting`, the four numbers it weighs by and its weight instead, sorted by
@@ -965,7 +1029,8 @@ def scored_table(H, c, side_rows, specs_rows, headers, key_label, votes=False, c
     out = ['<table class="scored flat"><tbody>']
     for rank, i in enumerate(order, 1):
         d, r = specs_rows[i], side_rows[i]
-        vl = row_votes(c, d['id'], d, H.pid) if votes and is_page(d.get('id')) else ''
+        vl = (row_votes(c, d['id'], d, H.pid, more=similar_line(H, c, specs_rows, side_rows, i) if counting else '')
+              if votes and is_page(d.get('id')) else '')
         line = (factor_line(H, c, d, r, weighs_fact(r), counting=True) if counting else
                 factor_line(H, c, d, r, score_fact(r['score'])))
         out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{recount_note(r) if counting else repeat_note(r)}'
@@ -2119,6 +2184,7 @@ def used_on(H, c, pid):
         # listed as a row, it is asked three more things about that listing alone, on the respond page
         noun = ('helping argument' if helps else RESPOND_NOUN.get(section)) if col == 'claim_id' else None
         act = respond_link(c, page_id, pid, noun) if noun and page_id in c.key else ''
+        if (section, col) == ('argument', 'claim_id') and page_id in c.key: dl += better_there(H, c, page_id, pid)
         rows.append((f'<tr><td class="t">{H.a(page_id)}{dl}</td><td class="u">{esc(table)}</td><td class="u">{role}</td>'
                     f'<td>{f2(c.truth(page_id))}</td>', act, c.truth(page_id)))
     rows = [(r, act) for r, act, t in sorted(rows, key=lambda x: -round(x[2], 2))]
@@ -3263,13 +3329,13 @@ def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it')
     return ''.join(out)
 
 
-def row_votes(c, pid, d, on, here=None, noun='argument'):
+def row_votes(c, pid, d, on, here=None, noun='argument', more=''):
     """A row's thumbs: on whether its claim `pid` is true and, under them, on the row as an argument. The first
     pair is labelled when the others follow it, so each pair says which question it answers. `noun` is what the row
     is, for the link that responds to it: an argument, a finding, a prediction or a work."""
     edge = edge_vote_links(c, d, on, on if here is None else here)
     respond = respond_link(c, on, pid, noun) if on is not None and pid != on and pid in c.key else ''
-    needs = helping_line(c, d)
+    needs = helping_line(c, d) + more
     return ('<div class="acts">' + vote_links(c, pid, lead='Feels true:' if edge or respond else None) + edge
             + (f'</div>{needs}<div class="acts">' if needs else '') + respond + '</div>')
 
@@ -8430,7 +8496,7 @@ dl.who{display:grid;grid-template-columns:minmax(9em,max-content) 1fr;gap:6px 16
 @media (max-width:640px){dl.who{grid-template-columns:1fr;gap:2px}dl.who dd{margin-bottom:8px}}
 .rankby{margin:6px 0;font:13px/1.4 var(--sans);color:var(--ink2)}.rankby button{background:var(--paper);color:var(--navy);margin:0 0 4px 6px;padding:4px 10px}.rankby button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
 ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
-.needs{margin-top:5px;color:var(--ink2)}.needs .nd{white-space:nowrap;color:var(--mute)}.needs .vl{color:var(--mute)}.needs>span+span+span{display:block;margin-top:2px}.votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
+.needs{margin-top:5px;color:var(--ink2)}.needs .nd{white-space:nowrap;color:var(--mute)}.needs .vl{color:var(--mute)}.alike{margin-top:5px;color:var(--ink2)}.alike .nd{white-space:nowrap;color:var(--mute)}.alike .vl{color:var(--mute)}.alike>span+span+span{display:block;margin-top:2px}.needs>span+span+span{display:block;margin-top:2px}.votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
 .votes{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .5em/1 var(--sans);white-space:normal}
 .votes .vote{display:inline-flex;align-items:center;min-height:24px;box-sizing:border-box;gap:.35em;padding:.3em .6em;margin-right:.2em;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);font-variant-numeric:tabular-nums}
 .votes .vote::before{content:"";width:1.2em;height:1.2em;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -10216,7 +10282,7 @@ def tips():
                     '0I': NO_PAGE['importance'], '0U': NO_PAGE['uniqueness'], '0F': NO_FACTOR_PAGE, '0C': 'Unargued: no page yet',
                     'E': EVS_TITLE, 'Rr': ROW_TOTAL_TIP, 'Rw': WORK_TOTAL_TIP, 'Lw': WORK_LINK_TIP, 'Ri': INTEREST_TOTAL_TIP,
                     'Rg': GROUP_TOTAL_TIP, 'Vg': VALIDITY_TIP, 'Dg': DRIVES_GROUP_TIP, 'Ds': DRIVES_SHARED_TIP,
-                    'Hl': HELPING_TIP, 'Hn': NEEDED_TIP})
+                    'Hl': HELPING_TIP, 'Hn': NEEDED_TIP, 'Sa': SIMILAR_TIP, 'Ba': BETTER_TIP, 'Bt': BETTER_THERE_TIP})
         out.update({f'i{i}': t for i, t in enumerate(GUIDE.INTEREST_COLUMNS.values())})
         out.update({f's{i}': t for i, t in enumerate(GUIDE.SWEEP_COLUMNS.values())})
         out.update({f'v{i}': t for i, t in enumerate(GUIDE.VERDICTS.values())})

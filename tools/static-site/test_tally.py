@@ -267,6 +267,64 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
+class TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed(unittest.TestCase):
+    """The owner, December 2026, of two pages that argue nearly the same thing: "We can have separate arguments, but we
+    should group similar arguments and link to 'more important' or 'better questions' or 'better arguments.'" Which is
+    better is read from the Total scores on the page and never typed."""
+
+    SAME = TestTheSamePointSaidTwiceCountsOnce.SAME
+    ALIKE = r'<div class="src alike"><span class="vl"><abbr[^>]*>([^<]*)</abbr></span>(.*?)</div>'
+
+    def build(self, texts, stronger=None, filed=None):
+        """A belief with these reasons to agree. `stronger` gives that reason a reason of its own, so it weighs more;
+        `filed` (a, b) opens a uniqueness page on reason a that names reason b."""
+        pages, edges = belief(*[('argument', 'agree')] * len(texts))
+        for i, t in enumerate(texts): pages[1 + i]['text'] = t
+        if stronger is not None:
+            pages.append(dict(key='w', kind='claim', text='Thermal cameras measured cooler pavement under canopy in forty cities.', parent=f'r{stronger}'))
+            edges.append(dict(page=f'r{stronger}', section='argument', side='agree', claim='w'))
+        if filed:
+            a, b = filed
+            pages.append(dict(key='u', kind='uniqueness', text='', parent='b', x=f'r{a}', y=f'r{b}'))
+            edges[a]['uniq'] = 'u'
+        return corpus(pages, edges)
+
+    def lines(self, c, key='b'):
+        """Each grouping line on a page, as (its label, the pages it links in order)."""
+        return [(label, re.findall(r'<a href="([^"]*)\.html"', rest)) for label, rest in re.findall(self.ALIKE, RS.render_belief(c, c.tabs[key]), re.S)]
+
+    def test_arguments_that_say_one_thing_are_named_under_each_other(self):
+        c = self.build(self.SAME[:2] + ['Tree roots crack sidewalks and raise repair bills for the city.'])
+        self.assertEqual(sorted(self.lines(c)), [('Similar arguments:', ['r0']), ('Similar arguments:', ['r1'])],
+                         'the two that read alike name each other, the third is in no group, and a tie makes neither the better one')
+
+    def test_the_one_with_the_higher_total_score_is_named_as_the_better_argument(self):
+        c = self.build(self.SAME[:2], stronger=1)
+        self.assertEqual(sorted(self.lines(c)), [('Better arguments:', ['r1']), ('Similar arguments:', ['r0'])],
+                         'under the weaker one the stronger is the better argument; under the stronger one the other is only similar')
+        page = RS.render_belief(c, c.tabs['b'])
+        self.assertRegex(page, r'<abbr[^>]*>Total score</abbr> <span class="n">0\.\d\d</span>', 'each one named is followed by its Total score here')
+
+    def test_two_that_somebody_filed_as_overlapping_are_grouped_whatever_their_wording(self):
+        apart = [self.SAME[0], 'Shade from street trees keeps pavement cooler in July.']
+        self.assertEqual(self.lines(self.build(apart)), [], 'their wording alone does not group them')
+        self.assertEqual(sorted(self.lines(self.build(apart, filed=(1, 0)))), [('Similar arguments:', ['r0']), ('Similar arguments:', ['r1'])])
+
+    def test_an_arguments_own_page_links_the_better_arguments_where_it_is_listed(self):
+        c = self.build([self.SAME[0], 'Tree roots crack sidewalks and raise repair bills for the city.', 'Street trees raise the price of nearby homes.'], stronger=1)
+        self.assertEqual(self.lines(c, 'r0'), [('Better arguments:', ['r1'])], 'only the argument that outweighs it there is named')
+        self.assertEqual(self.lines(c, 'r1'), [], 'the strongest argument on the page has none better')
+        for code in ('Sa', 'Ba', 'Bt'): self.assertIn(code, RS.tips())
+
+    def test_naming_a_group_changes_what_no_argument_counts_for(self):
+        apart = [self.SAME[0], 'Shade from street trees keeps pavement cooler in July.']
+        plain, filed = self.build(apart), self.build(apart, filed=(1, 0))
+        rows = filed.stats(filed.tabs['b'])['rows']['agree']
+        self.assertEqual([r.get('same') for r in rows], [[1], [0]])
+        self.assertEqual([r['weight'] for r in rows], [r['weight'] for r in plain.stats(plain.tabs['b'])['rows']['agree']])
+        self.assertEqual(filed.score(filed.tabs['b']), plain.score(plain.tabs['b']))
+
+
 class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
     """The owner's direction (December 2026), of a reason to disagree that answered a softer claim than the one it was
     filed under: the two "are talking past each other and have different subjects", so "the linkage score would be
