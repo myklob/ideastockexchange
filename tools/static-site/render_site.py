@@ -805,6 +805,12 @@ def weight_order(side_rows):
     """Rule 8 for a page whose Score counts every reason: heaviest first on each side, ties in the order filed."""
     return sorted(range(len(side_rows)), key=lambda i: -counted_weight(side_rows[i]))
 
+def truth_order(c, items, blank=False):
+    """Rule 8 for a table that shows the Truth of each claim beside it: the highest first at the two decimals shown, ties
+    in the order filed. With `blank`, a claim with no page shows no number, and those come last."""
+    def key(d): return 1.0 if blank and not is_page(d.get('id')) else -round(c.pg(d.get('id'), UNARG), 2)
+    return sorted(items, key=key)
+
 def conf_cell(H, c, d):
     """The confidence of the page a row reads. It is a factor in every score, so it has to be on the row: a
     reader who cannot multiply the row out cannot check it."""
@@ -1094,9 +1100,9 @@ def readings(d):
 def simple_rows(H, c, items, extra=None, votes=False, head='Claim', extra_head='', key=None, under=None):
     """id | text | truth, with an optional extra column function. With `votes`, a row that is a page carries
     its two vote links under its text. The header row names the columns, which is also what labels each cell
-    when a phone lays the table out one cell to a line. With `key`, the rows are put in that order first. `under` adds
-    what follows a row's vote links."""
-    if key: items = sorted(items, key=key)
+    when a phone lays the table out one cell to a line. The rows rank by the truth beside them, or by `key` where the
+    table goes by something else. `under` adds what follows a row's vote links."""
+    items = sorted(items, key=key) if key else truth_order(c, items)
     out = [f'<table class="plain"><thead><tr><th>{esc(head)}</th>' + (f'<th>{esc(extra_head)}</th>' if extra else '')
            + f'<th title="{TRUTH_COL_TIP}">Truth</th></tr></thead><tbody>']
     for d in items:
@@ -1503,7 +1509,7 @@ def render_belief(c, pid):
     if crit:
       o.append(H.section('Objective Criteria', 'Validity, Reliability, Linkage and Importance are typed by the author, not computed, and no score reads them; Validity or Linkage typed Low marks a criterion as failing.', GUIDE.link('criteria'), anchor='criteria'))
       o.append('<table class="plain"><thead><tr><th>Proposed criterion, and the reading each side predicts</th><th>Truth</th><th>Validity</th><th>Reliability</th><th>Linkage</th><th>Importance</th><th>Latest reading</th></tr></thead><tbody>')
-      for d in crit:
+      for d in truth_order(c, crit, blank=True):
         score = H.num(c.truth(d['id']), d['id']) if is_page(d.get('id')) else ''
         low = (d.get('validity') or '').lower() == 'low' or (d.get('linkage') or '').lower() == 'low'
         o.append(f'<tr{" class=lowc" if low else ""}><td class="t">{H.rowtext(d)}' + (f'<div class="src">How it is measured: {esc(d["method"])}</div>' if d.get('method') else '')
@@ -1614,8 +1620,10 @@ def render_belief(c, pid):
     if sp.get('values'):
         present.add('value')
         o.append('<h3 class="sub" id="values">Core Values Conflict</h3><table class="plain"><thead><tr><th>Value</th><th>Supporters rank</th><th>Opponents rank</th><th>Gap</th><th>Why the rankings differ</th></tr></thead><tbody>')
-        for v in sp['values']:
-            g = abs(v['srank'] - v['orank']) if isinstance(v.get('srank'), int) and isinstance(v.get('orank'), int) else ''
+        gap = lambda v: abs(v['srank'] - v['orank']) if isinstance(v.get('srank'), int) and isinstance(v.get('orank'), int) else ''
+        # Rule 8: the widest gap first, and a value with a rank nobody has typed last
+        for v in sorted(sp['values'], key=lambda v: 1 if gap(v) == '' else -gap(v)):
+            g = gap(v)
             o.append(f'<tr><td class="t">{esc(v.get("value"))}</td><td>{esc(v.get("srank"))}</td><td>{esc(v.get("orank"))}</td><td>{g}</td><td class="u">{esc(v.get("why"))}</td></tr>')
         shifts = [v for v in sp['values'] if (v.get('shift') or '').strip()]
         o.append('</tbody></table>'
@@ -1757,7 +1765,7 @@ def render_belief(c, pid):
             argue = (f' <a class="argue" href="../vocab.html?page={esc(key)}&amp;row={esc(c.key[d["id"]])}#uniq" rel="nofollow">'
                      'post whether it is the same claim</a>' if is_page(d.get('id')) and d['id'] in c.key else '')
             return argue
-        by_equiv = lambda d: -c.truth(d['equiv']) if is_page(d.get('equiv')) else 1
+        by_equiv = lambda d: (-c.truth(d['equiv']) if is_page(d.get('equiv')) else 1, -round(c.pg(d.get('id'), UNARG), 2))
         o.append(two_sided(H, c, 'More extreme', 'More moderate', simple_rows(H, c, sp.get('similar_extreme', []), extra=eq, votes=True, head='Wording', extra_head='Equivalence', key=by_equiv), simple_rows(H, c, sp.get('similar_moderate', []), extra=eq, votes=True, head='Wording', extra_head='Equivalence', key=by_equiv), opposed=False) + add_form(H.up, 'similar', 'agree', key) + '</section>')
     else: todo.append('Similar Beliefs')
     o.append(wordings(H, c, pid))
@@ -1768,7 +1776,7 @@ def render_belief(c, pid):
         # blank, not 0.50, for a definition no page argues (Rule 6)
         argued = any(is_page(d.get('id')) for d in sp['definitions'])
         dscore = lambda d: f'<td class="n1">{H.num(c.truth(d["id"]), d["id"]) if is_page(d.get("id")) else ""}</td>' if argued else ''
-        o.append('<table class="plain"><thead><tr><th>Term</th><th>What it means here</th>' + ('<th>Truth</th>' if argued else '') + '</tr></thead><tbody>' + ''.join(f'<tr><td class="t"><strong>{esc(d.get("term"))}</strong></td><td class="u">{esc(d.get("definition"))}</td>{dscore(d)}</tr>' for d in sp['definitions']) + '</tbody></table>' + add_form(H.up, 'definition', 'agree', key) + '</section>')
+        o.append('<table class="plain"><thead><tr><th>Term</th><th>What it means here</th>' + ('<th>Truth</th>' if argued else '') + '</tr></thead><tbody>' + ''.join(f'<tr><td class="t"><strong>{esc(d.get("term"))}</strong></td><td class="u">{esc(d.get("definition"))}</td>{dscore(d)}</tr>' for d in truth_order(c, sp['definitions'], blank=True)) + '</tbody></table>' + add_form(H.up, 'definition', 'agree', key) + '</section>')
     else: todo.append('Definitions')
     if sp.get('people_for') or sp.get('people_against'):
         o.append(H.section('People on the Record', 'Who holds a belief never changes its score.', GUIDE.link('people')))
@@ -2112,7 +2120,8 @@ def used_on(H, c, pid):
         noun = ('helping argument' if helps else RESPOND_NOUN.get(section)) if col == 'claim_id' else None
         act = respond_link(c, page_id, pid, noun) if noun and page_id in c.key else ''
         rows.append((f'<tr><td class="t">{H.a(page_id)}{dl}</td><td class="u">{esc(table)}</td><td class="u">{role}</td>'
-                    f'<td>{f2(c.truth(page_id))}</td>', act))
+                    f'<td>{f2(c.truth(page_id))}</td>', act, c.truth(page_id)))
+    rows = [(r, act) for r, act, t in sorted(rows, key=lambda x: -round(x[2], 2))]
     asks = any(act for _, act in rows)
     return (H.section('Where This Page Is Used', None, GUIDE.link('used')) + '<table class="plain"><thead><tr><th>Page</th><th>Table</th><th>As</th>'
             '<th title="The truth score of the page in the first column">Truth</th>' + ('<th>Respond</th>' if asks else '') + '</tr></thead><tbody>'
@@ -2372,8 +2381,8 @@ def helping_section(H, c, pid):
             if t['held_by'] else '')
     return (H.section(HELPING.title(), 'If one of these is false, the argument does not bear on the claim, so the linkage reads no higher '
                                        'than the weakest of them.', GUIDE.link('linkage-page'), anchor='helping')
-            + simple_rows(H, c, sorted(rows, key=lambda d: limit[id(d)]), lambda d: f2(limit[id(d)]), votes=True, head='Helping argument',
-                          extra_head='Holds Linkage to', under=lambda d: helping_acts(H, c, pid, d))
+            + simple_rows(H, c, rows, lambda d: f2(limit[id(d)]), votes=True, head='Helping argument',
+                          extra_head='Holds Linkage to', key=lambda d: limit[id(d)], under=lambda d: helping_acts(H, c, pid, d))
             + held + form + '</section>')
 
 
@@ -2646,6 +2655,7 @@ def render_media(c, pid):
         # the number that reason ends with on the belief's own page, so the two pages never give one reason two scores
         dd, r = max(pairs, key=lambda x: (counted_weight(x[1]), c.rank.of(x[0]['id']) if is_page(x[0].get('id')) else 0))
         case.append((u, side, dd, r))
+    case.sort(key=lambda x: -round(counted_weight(x[3]), 2))
     if case:
         o.append(H.section('The Strongest Case Against What It Carries', 'Read from each belief’s own page; whether the work answers it is for a reader to check.', GUIDE.link('work-strongest')))
         o.append('<table class="scored"><thead><tr><th>Strongest reason on the other side</th><th>Against</th><th title="What the reason adds to the Score of that belief, as that belief&apos;s own page shows it">Total score</th></tr></thead><tbody>')
@@ -3707,10 +3717,10 @@ def render_topic(c, tkey, title):
             if is_page_key(c, d.get('claim')): works.setdefault(c.tabs[d['claim']], {'sides': [], 'typed': {}})['typed'] = _extra(d)
         if if_any and not works: return
         opens('<h2 class="th">Best Media and Resources</h2>')
-        explains('Every work cited on a belief page in this topic, ranked by its influence; quality and influence are argued on the work\'s own page.')
+        explains('Every work cited on a belief page in this topic, ranked by its influence, then by its quality; both are argued on the work\'s own page.')
         if works:
             o.append('<table class="tpl ranked"><thead><tr><th style="width:28%">Title</th><th style="width:12%">Medium</th><th style="width:12%">Bias/Tone</th><th style="width:10%">Positivity</th><th style="width:10%">Claim Strength</th><th style="width:10%">Quality</th><th style="width:18%">Key Insight</th></tr></thead><tbody>')
-            for mp in sorted(works, key=lambda m: -((c.stats(m).get('impact') or 0))):
+            for mp in sorted(works, key=lambda m: (-round(c.stats(m).get('impact') or 0, 2), -round(c.truth(m), 2))):
                 x = works[mp]['typed']; sp = c.specs[mp]
                 insight = esc(x.get('insight') or sp.get('bridge') or '')
                 o.append(f'<tr><td>{H.a(mp)}</td><td>{esc(x.get("medium") or sp.get("typ") or "")}</td><td>{esc(x.get("tone", ""))}</td>'

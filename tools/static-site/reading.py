@@ -162,13 +162,16 @@ def sections(min_voters=3):
                     + '</tbody></table>')
     return [
         ('ranked', 'How every table is ranked', [
-            'Where a table is ranked, a number places what it holds, not a hand. Reasons, findings and predictions put the '
+            'A number places what a table holds, not a hand. Reasons, findings and predictions put the '
             'heaviest first on each side, by what each weighs, a tie keeping the order it was filed in. Interests, and books '
-            'and studies, put the strongest first by their Score, and costs and benefits rank by Expected value, with any '
-            'nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways of Saying the '
-            'Same Thing the shortest wording first. The other short tables, Objective Criteria and Logical Anatomy among '
-            'them, list what they hold in the order it was added, even where they show a Score or a truth beside each '
-            'entry.',
+            'and studies, put the strongest first by their Score. Costs and benefits rank by Expected value, with any '
+            'nobody has priced last, and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
+            'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. Every other table that shows '
+            'a Truth beside each claim puts the highest first: Objective Criteria, compromises, obstacles, laws and people on '
+            'the record among them.',
+            'Four keep an order of their own. Logical Anatomy follows the parts of the logical form above it, Earliest Found '
+            'puts the oldest first, Score History the latest day first, and a linkage page puts the weakest of its helping '
+            'arguments first, because that one limits the linkage.',
             'A table of more than five shows its top five and folds the rest under a Show all box, except '
             'the Scoring Engine, which is never folded. A factor with no page of its own reads, in grey, '
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '

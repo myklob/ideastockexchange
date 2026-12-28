@@ -67,7 +67,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   argued; blank when no belief here lists an interest. No other number reads it.
 > - Decided 2026-12-05 and kept as drawn here: the Abstraction Ladder (Continuum 3) comes
 >   before the Assumption Stack; Best Media ranks by how much each work moved the pages
->   (its score, Rule 8), not by positivity; the Evidence Ledger's score column is Truth,
+>   (its score, Rule 8), a tie going to its quality, not by positivity; the Evidence Ledger's score column is Truth,
 >   the finding page's truth, not "Quality".
 >
 > SCHEMA ALIGNMENT (matches the GitHub topic route):
@@ -226,7 +226,7 @@ Rows rank by Criteria Score, highest first, with unscored criteria last. Missing
 
 ## Best Media and Resources
 
-Every work cited on a belief page under this topic, sorted by how much it moved those pages. Quality and impact are argued on the work's own page.
+Every work cited on a belief page under this topic, sorted by how much it moved those pages, then by its quality. Both are argued on the work's own page.
 
 | Title | Medium | Bias/Tone | Positivity | Claim Strength | Quality | Key Insight |
 |---|---|---|---|---|---|---|
