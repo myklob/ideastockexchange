@@ -28,6 +28,7 @@ import outcome as OUTCOME
 MONTHS = {m: i for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
                                       'october', 'november', 'december'), 1)}
 SOON = 90          # days ahead that count as coming due
+LONG_AGO = _dt.date.min   # where a prediction with no day stands in a list with the latest day first
 SETTLED_AT = 0.50  # what is recorded weighs this much or more toward it happened: came true; toward it did not: did not
 _FULL = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.?\s+(\d{1,2}),?\s+(20\d\d)\b', re.I)
 _DAY_FIRST = re.compile(r'\b(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(20\d\d)\b', re.I)
@@ -168,7 +169,7 @@ def tracker(c, today=None):
                 elif (due - today).days <= SOON: out['soon'].append(row)
                 else: out['later'].append(row)
     for k in ('overdue', 'soon', 'later'): out[k].sort(key=lambda r: (r['due'], c.standalone(r['page'])))
-    out['resolved'].sort(key=lambda r: (r['outcome'] != 'came true', c.standalone(r['page'])))
+    out['resolved'].sort(key=lambda r: (-round(r['truth'], 2), c.standalone(r['page'])))   # by the number the lists show beside each
     return out
 
 

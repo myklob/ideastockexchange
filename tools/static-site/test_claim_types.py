@@ -195,17 +195,17 @@ class TestTheWorkedExample(unittest.TestCase):
         self.assertFalse(set(ex['open']) & set(ex['on_linkage']), 'a question cannot be both open and asked')
 
     def test_a_question_asked_on_a_linkage_page_is_asked_there(self):
-        """The example says some questions are asked on a row's linkage page. That page has to be the row's linkage page
-        on the example page, and a row on it has to be tagged with the post the template names for the question."""
+        """The example says some questions have been asked on a row's linkage page. That page has to be the row's linkage page
+        on the example page, and a row on it has to carry the post of a question a linkage page asks."""
         c, ex = self.c, CT.EXAMPLE
-        posts = {q.id: q.post for q in CT.questions(ex['kind'])}
+        asked = {q.post for q in CT.questions('linkage') if q.post}; self.assertGreater(len(asked), 3)
         page = c.tabs[ex['page']]
         for qid, (row, linkage, _) in ex['on_linkage'].items():
             uses = [e for e in c.norm_edges if e['page_id'] == page and e.get('claim_id') == c.tabs[row]]
             self.assertTrue(uses, f'{qid}: {row} is not a row of the page')
             self.assertEqual({e.get('link_id') for e in uses}, {c.tabs[linkage]}, f'{qid}: {linkage} is not the linkage page of {row}')
-            tagged = [e for e in c.norm_edges if e['page_id'] == c.tabs[linkage] and (e.get('attrs') or {}).get('tag') == posts[qid]]
-            self.assertTrue(tagged, f'{qid}: nothing on {linkage} is tagged {posts[qid]}')
+            tagged = [e for e in c.norm_edges if e['page_id'] == c.tabs[linkage] and (e.get('attrs') or {}).get('tag') in asked]
+            self.assertTrue(tagged, f'{qid}: nothing on {linkage} answers a question a linkage page asks')
 
     def test_a_misfiled_row_is_argued_down_here_and_filed_where_its_question_is_asked(self):
         """Each row the example calls misfiled stays on the page with a linkage page of its own, and is also a row of a

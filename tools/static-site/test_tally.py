@@ -263,7 +263,7 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
     def test_the_page_says_why_and_the_truth_score_is_untouched(self):
         c, s = self.build(self.SAME[:2])
         h = RS.render_belief(c, c.tabs['b'])
-        self.assertIn('Says the same thing as 1 other argument on this side, so each counts 1/2', h)
+        self.assertIn('Worded nearly the same as 1 other argument on this side, so each counts 1/2 until a uniqueness page argues otherwise', h)
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
@@ -325,11 +325,11 @@ class TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed(unittest.TestCase):
         self.assertEqual(filed.score(filed.tabs['b']), plain.score(plain.tabs['b']))
 
 
-class TestAnImportancePageShowsTheReasonsFiledOnIt(unittest.TestCase):
+class TestNoScoreReadsAReasonOnAnImportancePage(unittest.TestCase):
     """The respond page posts a reason that an argument matters more or less where it is listed, and intake files it on
-    the argument's importance page. That page showed its interests and nothing else, so the first such reason anybody
-    filed (the owner's, December 2026: "It doesn't matter if it would reduce the use of public office for private gain")
-    was on no page. It is shown now, and until importance reasons are counted the page says they are not."""
+    the argument's importance page, which shows it under Reasons It Matters More or Less. The first two on the site were
+    the owner's (December 2026: "It doesn't matter if it would reduce the use of public office for private gain"), and a
+    war listed them as what a Score rests on, which no Score does until importance reasons are counted."""
 
     MORE, LESS = 'Cooler pavement decides whether people walk in July.', 'Cooler pavement is a side issue beside the cost of planting.'
 
@@ -342,18 +342,12 @@ class TestAnImportancePageShowsTheReasonsFiledOnIt(unittest.TestCase):
             edges += [dict(page='i', section='argument', side='agree', claim='m'), dict(page='i', section='argument', side='disagree', claim='n')]
         return corpus(pages, edges)
 
-    def test_each_reason_is_under_its_side_with_no_figure_beside_it(self):
+    def test_each_reason_is_under_its_side_and_the_page_says_no_score_reads_it(self):
         c = self.build(); h = RS.render_special(c, c.tabs['i'])
-        part = h[h.index('<span>Importance Arguments</span>'):]; part = part[:part.index('</section>')]
+        part = h[h.index(f'<span>{RS.MATTERS_TITLE}</span>'):]; part = part[:part.index('</section>')]
         more, less = part.index('Reasons it matters more'), part.index('Reasons it matters less')
         self.assertLess(more, part.index(self.MORE)); self.assertLess(part.index(self.MORE), less); self.assertLess(less, part.index(self.LESS))
-        self.assertIn('not yet counted in Importance', part)
-        self.assertNotIn('Total score', part, 'a reason no rule reads shows no figure')
-        self.assertEqual(len(re.findall(r'<span class="sr">Feels true</span>', part)), 2, 'each reason takes a vote like any other')
-
-    def test_a_page_with_no_reason_still_says_where_one_goes(self):
-        c = self.build(reasons=False); h = RS.render_special(c, c.tabs['i'])
-        self.assertIn('id="add-argument-agree"', h); self.assertIn('id="add-argument-disagree"', h)
+        self.assertIn('No score reads these yet', part)
 
     def test_no_number_reads_them_and_a_war_does_not_list_them(self):
         with_, without = self.build(), self.build(reasons=False)

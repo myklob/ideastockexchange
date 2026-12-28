@@ -1309,7 +1309,7 @@
    {
     "need": 1,
     "tie": "shown",
-    "objection": "Lower confidence about paying the next rent shows financial strain among Renters but not a need for eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
+    "objection": "Lower confidence about paying the next rent shows financial strain among renters but not an interest in eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
     "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
    },
    {
@@ -1327,7 +1327,7 @@
    {
     "need": 4,
     "tie": "shown",
-    "objection": "A gap in median net worth between Renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most Renters need a way to buy.",
+    "objection": "A gap in median net worth between renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most renters want a way to buy.",
     "objection_url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
    },
    {
@@ -1357,7 +1357,7 @@
    {
     "need": 9,
     "tie": "shown",
-    "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as needing affordable care, and the only spending figure offered compares severely cost-burdened Renters with other Renters, not with homeowners.",
+    "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as wanting affordable care, and the only spending figure offered compares severely cost-burdened renters with other renters, not with homeowners.",
     "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
    },
    {
@@ -1508,7 +1508,7 @@
     {
      "need": 1,
      "tie": "shown",
-     "objection": "Lower confidence about paying the next rent shows financial strain among Renters but not a need for eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
+     "objection": "Lower confidence about paying the next rent shows financial strain among renters but not an interest in eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
      "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
     },
     {
@@ -1526,7 +1526,7 @@
     {
      "need": 4,
      "tie": "shown",
-     "objection": "A gap in median net worth between Renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most Renters need a way to buy.",
+     "objection": "A gap in median net worth between renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most renters want a way to buy.",
      "objection_url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
     },
     {
@@ -1622,7 +1622,7 @@
     {
      "need": 9,
      "tie": "shown",
-     "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as needing affordable care, and the only spending figure offered compares severely cost-burdened Renters with other Renters, not with homeowners.",
+     "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as wanting affordable care, and the only spending figure offered compares severely cost-burdened renters with other renters, not with homeowners.",
      "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
     },
     {

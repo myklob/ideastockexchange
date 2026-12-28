@@ -46,11 +46,11 @@ and the page's own claim "isn't a very good argument... It doesn't matter if it 
   incentive" (0.25) the similar one, the reverse of his view, because the first has findings under it and his three have nothing filed
   under them. Importance reads 0.50 on both: an importance page reads no reason. Counting importance and same-point reasons from the
   day they are posted is the second task line, and by the monthly rule it can go in on 2027-02-01 at the earliest.
-- A FAULT FOUND BY FILING THEM: an importance page showed its interests and nothing else, though the respond page posts reasons that an
-  argument matters more or less and intake files them there. His two were the first on the site; `test_render` (every reason on a factor
-  page takes a vote) and `test_wars` (a war looks only under pages a Score reads) both failed on them, so the first reader to post one
-  would have stopped the publish. The page now has Importance Arguments under its interests, with no figure beside a reason and a
-  caption that they are not yet counted, and `read_by_a_score` skips a reason on an importance page.
+- A FAULT FOUND BY FILING THEM: his two were the first reasons on any importance page. `test_render` (every reason on a factor page
+  takes a vote) failed because the page showed its interests and nothing else, and `test_wars` (a war looks only under pages a Score
+  reads) because `read_by_a_score` took every reason on every page as read. Another session's change, merged the same day, shows such
+  reasons under Reasons It Matters More or Less (`MATTERS_TITLE`); this branch built the same thing, dropped its copy in the merge, and
+  keeps the other half: `read_by_a_score` skips a reason on an importance page, with a test in `test_tally.py`.
 - A second reader judged the page's 16 helping arguments against the conclusion that the ban is good policy (the session gave that
   conclusion by mistake; it is the one a retitled page would have). Needed as written: that a ban would stop some trading disclosure
   leaves, that officials would not make up all the lost gain another way, that being elected does not make a ban unworkable, that a stake

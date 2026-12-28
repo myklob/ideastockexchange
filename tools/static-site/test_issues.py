@@ -95,7 +95,18 @@ class TestThePage(unittest.TestCase):
         self.assertIn('More &lt;b&gt;trees&lt;/b&gt; by 2031?', row, 'a market title is text and never markup')
         self.assertIn(self.RS.score_text(self.c, self.c.tabs['a']), row)
         self.assertRegex(h, r'id="prices"'); self.assertIn('href="p/p1.html"', h)
+        self.assertIn('the Truth furthest from 0.50 first', h[h.index('id="prices"'):], 'the list of prices does not say how it is ordered')
         self.assertIn('should.html#city-trees', self.page('index.html'))
+
+    def test_the_prices_list_opens_on_the_truth_furthest_from_the_middle(self):
+        d = table(with_predictions(corpus()), ROW); self.addCleanup(shutil.rmtree, d, True)
+        c = self.RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}; c.issues = I.ranked(I.read(d))
+        ends = ('b', 'p1', 'a', 'r1'); truths = {k: round(c.truth(c.tabs[k]), 2) for k in ends}
+        self.assertGreater(len(set(truths.values())), 2, 'these four pages no longer read differently')
+        c.markets = [dict(page=k, exchange='kalshi', address=KALSHI, title='x', checked='2026-12-01') for k in ends]
+        prices = self.RS.render_should(c, 'x')['should.html']; prices = prices[prices.index('id="prices"'):]
+        shown = [float(x) for x in re.findall(r'<td class="sc">([\d.]+)</td>', prices[:prices.index('</table>')])]
+        self.assertEqual(shown, sorted(truths.values(), key=lambda t: -abs(t - 0.5)))
 
     def test_a_question_about_a_score_waits_until_the_page_is_steady_enough_for_real_money(self):
         """The owner, December 2026: "For now, we will only allow play money until we reach a certain level of stability." """

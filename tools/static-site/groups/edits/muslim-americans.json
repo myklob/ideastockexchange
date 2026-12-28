@@ -438,7 +438,7 @@
    "path": "research.stories[4].rejected_by",
    "action": "reword",
    "from": "Not asked of U.S. adults in this source. Pew asked U.S. adults only whether they personally see Islam as part of mainstream American society: 43% said yes and 50% said no.",
-   "to": "No group was found that rejects the view that the American public does not see Islam as part of mainstream society; Pew asked U.S. adults only whether they personally see Islam as mainstream.",
+   "to": "No group was found that rejects the view that the American public does not see Islam as part of mainstream society.",
    "why": "The line sat under Mostly rejected by, but it named no one who rejects the story and its figure supported the story. It now says plainly that no rejecting group is on record, and why.",
    "check": "The from text matches. The line no longer sits under Mostly rejected by while carrying figures that support the story, and it says plainly that no rejecting group is on record and why. Nothing is lost, because edit 0 moves the 43%/50% figures into the finding. The 43% who personally see Islam as mainstream do not reject the story, which is about how the public sees Islam, so no narrower naming fits.",
    "round": 2

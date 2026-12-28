@@ -124,7 +124,7 @@
       "url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
      },
      {
-      "point": "Support for a larger child tax credit is broad among all U.S. adults: a June 2025 Washington Post-Ipsos poll, as reported by PBS NewsHour, found about 7 in 10 adults, and about 8 in 10 of both Republicans and Democrats, in favor of raising it, so the need may not set parents apart in opinion.",
+      "point": "Support for a larger child tax credit is broad among all U.S. adults: a June 2025 Washington Post-Ipsos poll, as reported by PBS NewsHour, found about 7 in 10 adults, and about 8 in 10 of both Republicans and Democrats, in favor of raising it, so wanting such cash support may not set parents apart in opinion.",
       "source_title": "Majority of U.S. adults say child care costs are major problem, half want government to help, AP-NORC poll finds",
       "url": "https://www.pbs.org/newshour/politics/majority-of-u-s-adults-say-child-care-costs-are-major-problem-half-want-government-to-help-ap-norc-poll-finds"
      }
@@ -1285,7 +1285,7 @@
    {
     "need": 1,
     "tie": "shown",
-    "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 need cash support more than other adults.",
+    "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 want cash support more than other adults do.",
     "objection_url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
    },
    {
@@ -1482,7 +1482,7 @@
     {
      "need": 1,
      "tie": "shown",
-     "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 need cash support more than other adults.",
+     "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 want cash support more than other adults do.",
      "objection_url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
     },
     {

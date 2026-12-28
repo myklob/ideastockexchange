@@ -1273,7 +1273,7 @@
    {
     "need": 2,
     "tie": "shown",
-    "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than a need of the owners going unmet.",
+    "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than an unmet interest of the owners in coverage they can afford to offer.",
     "objection_url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
    },
    {
@@ -1309,7 +1309,7 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater need for affordable or government-backed credit.",
+    "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater interest in affordable or government-backed credit.",
     "objection_url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms"
    }
   ]
@@ -1523,7 +1523,7 @@
     {
      "need": 2,
      "tie": "shown",
-     "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than a need of the owners going unmet.",
+     "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than an unmet interest of the owners in coverage they can afford to offer.",
      "objection_url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
     },
     {
@@ -1661,7 +1661,7 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater need for affordable or government-backed credit.",
+     "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater interest in affordable or government-backed credit.",
      "objection_url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms"
     }
    ]

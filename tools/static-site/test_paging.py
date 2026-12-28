@@ -110,6 +110,17 @@ class TestChain(unittest.TestCase):
         self.assertIn('<a href="motives.html" class="on">Interests</a>', part, 'a later file of a part of a view loses the line of parts')
 
 
+class TestOneWorkIsNamedInTheSingular(unittest.TestCase):
+    def test_a_kind_of_work_has_a_word_for_one_of_it(self):
+        """The list of images said "every images and cartoon, with its reading, is in the list by title" (December 2026)."""
+        import render_site as RS
+        got = {RS.plural_kind(h): RS.one_of(RS.plural_kind(h)) for _, h in RS.KINDS_OF_WORK}
+        odd = {'images and cartoons': 'image or cartoon', 'studies': 'study'}
+        for many, one in got.items(): self.assertEqual(one, odd.get(many, many[:-1]))
+        for many in odd: self.assertIn(many, got)
+        self.assertEqual(got['books'], 'book')
+
+
 class TestTheScoresListOnASmallSite(Small):
 
     def test_next_reaches_every_page_once_and_no_file_holds_more_than_per(self):

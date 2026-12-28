@@ -67,7 +67,7 @@
     ],
     "against": [
      {
-      "point": "Most Republicans also call health care affordability a very big problem, so the need is widely held even though the gap is 25 points.",
+      "point": "Most Republicans also call health care affordability a very big problem, so the interest in affordable health care is widely held even though the gap is 25 points.",
       "quote": "A smaller majority of Republicans and GOP leaners (60%) call this a very big problem, essentially unchanged from last year.",
       "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
@@ -167,7 +167,7 @@
     ],
     "against": [
      {
-      "point": "Democrats' mentions of the environment as a top problem fell from 36% in December 2024 to 22% in December 2025, so the need has lost ground to health care and immigration.",
+      "point": "Democrats' mentions of the environment as a top problem fell from 36% in December 2024 to 22% in December 2025, so the interest in slowing climate change has lost ground to health care and immigration.",
       "quote": "Though environmental concerns slipped in rankings of Democrats' top issues, it remains within the top five and Democrats are four times as likely to mention the environment as a top problem compared with Republicans (22% vs 5%).",
       "source_title": "2026: The Public's Priorities and Expectations",
       "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
@@ -459,7 +459,7 @@
     ],
     "against": [
      {
-      "point": "The share of Democratic-candidate voters who voted by mail fell from 58% in 2020, a pandemic year, to 43% in 2024, so the habit may reflect convenience more than a lasting need.",
+      "point": "The share of Democratic-candidate voters who voted by mail fell from 58% in 2020, a pandemic year, to 43% in 2024, so the habit may reflect convenience more than a lasting interest in voting by mail.",
       "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
      },
@@ -1436,7 +1436,7 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than a need that sets Democrats apart.",
+    "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than an interest that sets Democrats apart.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
    },
    {
@@ -1484,7 +1484,7 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting need.",
+    "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting interest in voting by mail.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
    },
    {
@@ -1502,13 +1502,13 @@
    {
     "need": 11,
     "tie": "shown",
-    "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic need for job and income protection.",
+    "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic interest in job and income protection.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
    },
    {
     "need": 12,
     "tie": "shown",
-    "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater need for the benefits.",
+    "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater interest in the benefits.",
     "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx"
    }
   ]
@@ -1646,7 +1646,7 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than a need that sets Democrats apart.",
+     "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than an interest that sets Democrats apart.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
     },
     {
@@ -1792,7 +1792,7 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting need.",
+     "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting interest in voting by mail.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
     },
     {
@@ -1810,13 +1810,13 @@
     {
      "need": 11,
      "tie": "shown",
-     "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic need for job and income protection.",
+     "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic interest in job and income protection.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
     },
     {
      "need": 12,
      "tie": "shown",
-     "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater need for the benefits.",
+     "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater interest in the benefits.",
      "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx"
     }
    ]

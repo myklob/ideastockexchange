@@ -258,9 +258,9 @@ Every linkage page carries a check table (code: `specific()` in `build_subpages.
 
 1. Exact wording of Y, read from its page.
 2. Exact wording of X, read from its page.
-3. How X bears on Y, in one sentence. If this sentence cannot be written cleanly, X probably does not bear on Y. (This is the `bridge` column in `pages.csv`.)
-4. Computed linkage score, never a hand estimate: "N from a reason(s) to agree and b to disagree" (`render_site.py:1460`). An empty page prints "1.00 from 0 reason(s) to agree and 0 to disagree". The unpublished Excel workbook words the empty case as "No reasons yet: the page reads the neutral start" and prints the page's score after it, which is 1.00 for a linkage page; "neutral start" is a stale label there (`build_subpages.py:287`).
-5. Flag if below 0.7, a working rule of thumb: "Flagged: the action is to find better evidence for Y, not to reach with X."
+3. How X bears on Y, in one sentence. If this sentence cannot be written cleanly, X probably does not bear on Y. (This is the `bridge` column in `pages.csv`; the step is shown once the sentence is typed.)
+4. Computed linkage score, never a hand estimate, such as "0.50 from 2 reasons to agree and 3 to disagree" (`render_special` in `render_site.py`). A page nobody has argued shows "1.00 from 0 reasons to agree and 0 to disagree". The unpublished Excel workbook words the empty case as "No reasons yet: the page reads the neutral start" and prints the page's score after it, which is 1.00 for a linkage page; "neutral start" is a stale label there (`build_subpages.py:287`).
+5. Flag if below 0.7, a working rule of thumb: "Flagged:", then what to do about it: name the helping argument X needs to bear on Y, argue the one that holds it down, or answer the reasons to disagree above, "or find a better argument for Y."
 
 The app's `LinkageFiveStepCheck` model stores the same five steps per argument (`parentWording`, `sourceWording`, `mechanismSentence`, `provisionalEstimate` with a `dominantFactor` of relevance, network strength, contextual fit or uniqueness, and `flagNote`). Its step 4 is "a placement-time bracket only": the **audit lock** on the linkage page says linkage scores are computed from sub-arguments, never assigned by hand, and if the score changes, the change traces to a specific edit in the linkage argument tree. The 0.7 threshold is the owner's judgment, labelled a rule of thumb in both places. Nothing is scored by it.
 

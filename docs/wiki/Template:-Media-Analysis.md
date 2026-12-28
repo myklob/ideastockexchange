@@ -6,7 +6,7 @@
 **Purpose:** One work (book, film, study, podcast): its scorecard, the beliefs it carries, quality arguments, influence arguments, the strongest case it leaves out, persuasion patterns, who gains if the audience believes it, whether it is a great work, the predictions it made, hidden assumptions.  
 **Rendered by:** tools/static-site/render_site.py (a media page); src/core/scoring/media-truth.ts and src/app/media/[id]  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -38,9 +38,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       [where]")
 >   The two questions, kept apart on purpose
 >   Scorecard (Quality Score, Influence Score, Reach, Media Truth Score,
->       Epistemic Impact, Bottom line) (built site: no score sits above the
+>       Epistemic Impact) (built site: no score sits above the
 >       arguments, so the same values are rows of the Scoring Engine at the
->       foot of the page, with the Bottom line just above it. Reach and
+>       foot of the page. Reach and
 >       Epistemic Impact are software only until a work carries a typed Reach
 >       with its source; until then the site leaves both rows off, never a guess.
 >       The site shows the Media Truth Score under that name.)
@@ -62,8 +62,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       retired quality template)
 >   Predictions the Work Made (from the owner's book analysis page)
 >   Hidden Assumptions and Bias Risks
->   Worked Examples and Definitions (built site: Definitions only; the worked
->       examples have no route there yet)
+>   Worked Examples and Definitions (software only; the built site keeps the
+>       definitions once, in its guide, reading.html#work-page, because they
+>       read the same on every work's page)
 >   Where This Page Is Used (built site: each page that lists the work, the
 >       table it is listed in and its truth there)
 >   Scoring Engine
@@ -103,8 +104,6 @@ Two questions, kept apart on purpose. Is it well made? That is craft, argued on 
 | Reach | [N people] | Typed, with its source: [admissions, copies sold, views or circulation; source and date] | People exposed. The one typed number on the page, and the only one that is a measurement rather than a score. |
 | Media Truth Score (`/algorithms/media-truth-score`) | [−1 to +1] | The Beliefs table below: each belief's truth, weighted by how central it is to the work | How true the work's message is, on balance. Negative means its central claims score false on their own pages. |
 | Epistemic Impact | [±N] | Media Truth Score × Reach | Net push on collective belief, in truth-weighted exposures: each exposure counted at the truth value of what was seen. Large and negative is the dangerous quadrant: well made, widely seen, wrong. |
-
-Bottom line: [One sentence scoped to what the tables below actually show. The only typed sentence in this box.]
 
 Brackets are placeholders until the tables below are filled; a placeholder is never presented as a computed value. Formulas are in the Scoring Engine section at the end.
 
@@ -190,7 +189,7 @@ Each belief the work carries serves somebody. Listing them is not an accusation 
 
 | Interest (linked to its page) | Belief above that serves it | How they gain, or what they pay, if the audience believes it |
 |---|---|---|
-| [Who] need [what]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
+| [Who] want [what]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
 
 ---
 
@@ -271,7 +270,7 @@ Examples live on their own pages so this template never carries a frozen number:
 
 ## 🧮 Scoring Engine
 
-Every value on this page is computed from the tables above or read from a linked page. Nothing is typed except Reach and the bottom line.
+Every value on this page is computed from the tables above or read from a linked page. Nothing is typed except Reach.
 
 | Quantity | How |
 |---|---|

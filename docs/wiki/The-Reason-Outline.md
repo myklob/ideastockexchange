@@ -31,7 +31,7 @@ Page: https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congr
 
 1. **A block starts at the left edge** with `Page:` and a page's address or `[key]`, or with `Belief:` and a new claim in one sentence. When a `Belief:` line's words are already a page, that page is used instead and the line counts as your vote to agree with it.
 2. **One claim per line, pushed in two spaces** under the line it is about. `+` is a reason to agree with the line above and `-` a reason to disagree; `Agree:`, `Disagree:`, `Pro:`, `Con:`, `For:` and `Against:` mean the same.
-3. **A label after the sign** says what kind of post the line is and so where it is filed: `Statistics:`, `Counterexample:`, `Prediction:`, `Cost:`, `Straw man:` and so on. Any of the 197 kinds on [[What a Post Can Be]] can be written by its label or by its id and a colon (`link.irrelevant:`), except a vote, written `Vote:`, and a new belief, written `Belief:`. **A label only says where the line is filed; it never changes a score.**
+3. **A label after the sign** says what kind of post the line is and so where it is filed: `Statistics:`, `Counterexample:`, `Prediction:`, `Cost:`, `Straw man:` and so on. Any of the 197 kinds on [[What a Post Can Be]] can be written by its label or by its id and a colon (`link.irrelevant:`), except a vote, written `Vote:`, and a new belief, written `Belief:`. A finding whose kind of source is not named is `Evidence:`, and `Finding:`, the pages' own word for it, is read the same. **A label only says where the line is filed; it never changes a score.**
 4. **Details go on lines of their own**, pushed in under the line they describe: `Source:`, `Address:`, `Checked:` (YYYY-MM-DD), `Settled by:` for a prediction, and `Estimate:`, `Low end:`, `High end:`, `Units:` and `Who:` for a cost or benefit.
 5. **Headings under a row argue that row's factors**: `Linkage:` (how strongly does it bear on the page? `Relevance:`, the word this heading was first written in, is still read), `Importance:` (how much does it matter? with `At stake:` lines naming the interests), and `Uniqueness vs [other]:` (is it a repeat of another row?). The lines under a heading are filed on that row's linkage, importance or uniqueness page, which is opened, empty, for the first line filed under it. Headings nest to any depth.
 
@@ -82,7 +82,7 @@ To print one yourself:
 python3 outline_print.py <key> [--depth N] [--cells words|all] [--content DIR]
 ```
 
-`--cells words` (the default) prints a page's rows and the cells people write (the hook, the question, the bottom line); `--cells all` prints every cell that is not empty, which is what a program needs for an exact round trip. `--depth` (default 1) is how many levels of claim and factor pages are followed below the page's own rows (`outline_print.py:379-384`).
+`--cells words` (the default) prints a page's rows and the cells people write (the full wording, the logical form, the one-sentence bridge, where a definition or a value comes from, an interest's measure and its readings); `--cells all` prints every cell that is not empty, which is what a program needs for an exact round trip. `--depth` (default 1) is how many levels of claim and factor pages are followed below the page's own rows (`outline_print.py:379-384`).
 
 ## Built on Argdown
 

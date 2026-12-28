@@ -185,8 +185,10 @@ class TestCostsAndBenefitsAreFiledByUnit(unittest.TestCase):
         self.assertEqual(V.category_of('years of Senate seniority'), 'Time')
 
     def test_a_unit_the_list_does_not_know_is_other_and_never_guessed(self):
-        for unit in ('', None, 'cracked slabs', 'screenings', 'diners surprised by a menu category'):
+        for unit in ('cracked slabs', 'screenings', 'diners surprised by a menu category'):
             self.assertEqual(V.category_of(unit), 'Other')
+        for unit in ('', '  ', None):
+            self.assertEqual(V.category_of(unit), '', 'a cost whose unit nobody typed is filed as if it had one')
 
     def test_every_rule_names_a_category_that_has_a_meaning(self):
         for name, when, words, where in V.RULES:
@@ -219,6 +221,13 @@ class TestTotalsAddOnlyWhatShares_A_Unit(Site):
         self.assertEqual(m['net'][0], 'dollars a year')
         self.assertAlmostEqual(m['net'][1], 4000 * 0.5 - 1000 * 0.5)
         self.assertEqual((tot['Lives']['benefits']['n'], tot['Lives']['costs']['n']), (1, 0))
+
+    def test_a_net_needs_an_estimate_on_both_sides(self):
+        row = lambda side, ev: dict(side=side, category='Money', unit='dollars a year', ev=ev, likelihood=0.5)
+        for rows, net in (([row('benefit', 10.0)], None), ([row('benefit', 10.0), row('cost', None)], None), ([row('benefit', None), row('cost', 4.0)], None),
+                          ([row('benefit', 10.0), row('benefit', None), row('cost', 4.0)], 6.0), ([row('benefit', None)], None)):
+            got = V.category_totals(rows)[0]['net']
+            self.assertEqual(got and got[1], net, rows)
 
     def test_two_units_in_one_category_print_no_total(self):
         rows = [dict(side='benefit', category='Money', unit='dollars a year', ev=10.0, likelihood=0.5),
@@ -365,8 +374,10 @@ class TestTheListPages(Site):
         self.assertIn('Verification test-based', heads)
         rows = [r for page in files for r in re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', page, re.S)]
         self.assertEqual(len(rows), len(self.c.specs), 'the list does not carry every page')
-        # each cell names its column for the phone layout; the comparisons below are on what the cells hold
-        by = {t: re.sub(r' data-l="[^"]*"', '', rest) for t, rest in rows}
+        # each cell names its column for the phone layout, and one no line of its file fills is hidden; the comparisons below
+        # are on what the cells hold
+        self.assertIn('<td hidden data-l="Importance"></td>', dict(rows)['Parks cost more to keep than pavement.'])
+        by = {t: re.sub(r' data-l="[^"]*"', '', re.sub(r'<td hidden\b', '<td', rest)) for t, rest in rows}
         tp = V.truth_parts(self.c, self.a)
         a = by['Cities should plant more trees.']
         self.assertIn(f'<td class="sc">{self.RS.score_text(self.c, self.a)}</td>', a,
@@ -422,8 +433,10 @@ class TestTheListPages(Site):
         cats = re.findall(r'<td class="t"><strong>([^<]+)</strong>', m.group(0))
         self.assertEqual(cats, ['Money', 'Lives', 'Other'])
         self.assertNotIn('mixed units', m.group(0), 'the site-wide totals print a column that can only ever say mixed units')
-        row = re.search(r'<td class="rk">1</td>.*?</tr>', h, re.S).group(0)
-        self.assertIn('mixed units', row, 'a belief priced in three units prints a single net')
+        # priced in three units it has no single net, and a column that could only say so on every line is not drawn
+        table = re.search(r'<table\b(?:(?!<table\b).)*?<td class="rk">1</td>.*?</table>', h, re.S).group(0)
+        self.assertEqual([text(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)], ['#', 'Belief', 'Benefits', 'Costs', 'Categories'])
+        self.assertNotIn('mixed units', table); self.assertNotIn('class="sc"', table, 'a belief priced in three units prints a single net')
 
     def test_the_belief_page_totals_its_own_rows_by_category(self):
         h = self.page('p/a.html')
@@ -441,7 +454,7 @@ class TestTheListPages(Site):
         self.assertIn('Residents and local communities', t); self.assertIn('Taxpayers', t)
         self.assertIn('Primary interest: Residents need cool streets in summer', t)
         self.assertIn('Primary interest: Taxpayers need city budgets that hold', t)
-        self.assertIn('1 belief where nobody has mapped who wants what yet', t)
+        self.assertIn('1 belief where neither side has an interest with a page of its own yet', t)
         self.assertIn('href="p/b.html#add-interest"', h, 'the belief nobody has mapped does not link the form that maps it')
 
     def test_mutual_gain_and_the_other_factors_print_what_the_page_holds(self):

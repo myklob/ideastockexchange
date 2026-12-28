@@ -449,7 +449,7 @@
    "path": "research.needs[0].against[2].point",
    "action": "reword",
    "from": "The 2025 tax law made the deduction permanent, so this need is largely met for now.",
-   "to": "The 2025 tax law made the 20% pass-through deduction permanent, so small business owners' need for a low and predictable federal tax on their pass-through business income is largely met for now.",
+   "to": "The 2025 tax law made the 20% pass-through deduction permanent, so small business owners' interest in a low and predictable federal tax on their pass-through business income is largely met for now.",
    "why": "'This need' pointed at a need the sentence did not name. The sentence now names the deduction and the need, and keeps the source and date.",
    "check": "The 'from' matches. The sentence now names the deduction and the need in place of 'this need', so it can stand on its own page. It keeps the 2025 law, and the quote supports that the deduction was made permanent. It passes the filer's word checks. It fixes fault 25.",
    "round": 1

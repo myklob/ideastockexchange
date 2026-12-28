@@ -365,7 +365,7 @@ class TestTheOtherWaysOfSayingAClaim(unittest.TestCase):
 
 
 class TestOnlyRowsThatCarryWeightCanPad(unittest.TestCase):
-    """The flag "rows that may be the same point twice" says each row carries its full weight. That is only true of
+    """The flag "Entries that may be the same point twice" is for entries that each carry weight. That is only true of
     a reason, finding or prediction on the same side; two outcomes of a falsifiability test, or a prediction if true
     beside a prediction if false, read alike on purpose and carry none."""
 

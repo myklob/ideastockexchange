@@ -59,7 +59,7 @@ This isn't how we solve hard problems. This is how we keep having the same stupi
 | Complaint | What the published site does |
 |---|---|
 | Arguments scatter across threads | One page per claim, built from two flat tables, `pages` and `edges` ([ise_tables.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/ise_tables.py)); see [[One Page per Debate Topic]] and [[Pros and Cons on the Same Page]] |
-| The same points repeated, each counting as new | A uniqueness factor on every row, plus a duplicate check as you type ([contribute.js](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/contribute.js)) that turns a repeat into a vote for the claim already there; see [[The Redundancy Problem]] |
+| The same points repeated, each counting as new | A uniqueness factor on every row, plus a duplicate check as you type ([contribute.js](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/contribute.js)) and on the issue ([intake.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/intake.py)), which turns a repeat into a vote for the claim already there; see [[The Redundancy Problem]] |
 | Debunked claims linger | A claim argued false scores below zero through `2 × Truth − 1` and counts *against* the side it was filed on, on every page that cites it |
 | Weak reasoning behind confident rhetoric | An unargued claim contributes exactly zero, however confidently it is worded |
 | Evidence buried under soundbites | Evidence is the only thing that sets where a claim starts ([evidence.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py)); a vote is shown and never scored |
