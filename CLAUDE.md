@@ -745,9 +745,22 @@ secret into Supabase himself, or uses the secure credential form).
 again: a reader reads and changes only their own votes, ratings and account; everyone else learns only what four functions
 give (`counts`, `tally`, `voters`, `voter`), each of which reads public votes alone; **a private vote is in no count and no
 list**, because a count that moves by one gives its owner away; `close_account` removes the sign-in and everything under it;
-an account is held to 60 changes a minute, and the database stamps every time. `test_signin.py` loads the file into a real
+an account is held to 60 changes a minute and 10,000 votes and 10,000 ratings, and the database stamps every time. `test_signin.py` loads the file into a real
 PostgreSQL that `signin_rig.py` starts and throws away, and holds each rule. Those tests are skipped on a machine with no
 PostgreSQL and fail on GitHub's runner if it has none, and a new function is closed to visitors until that file lists it.
+
+**A session is never taken from an address.** A second reader told to break the first version (December 2026) could not
+read or change another account's votes, and found that the page took any session written after the `#` of its address: a
+link somebody made could sign a reader in to that somebody's account, and the reader's votes from then on would be kept
+where the other person reads them. So a sign-in that leaves the page (the email's link, Google) comes back with a code, and
+the code is good only with a secret the same browser made when it asked (PKCE: `begin`, `finish`). A link opened in another
+browser signs nobody in and says so; the typed code works anywhere. Whatever the service, or anyone posing as it, wrote into
+an address is taken out before anything is fetched, and `account.html?on=` and `?who=` use only a page's address or an
+account's id. Never put back a path that reads a session from an address. **A name is one reader's**: plain Latin letters,
+digits and `. ' _ -`, and two names that differ only in capitals, accents, spaces or marks are one name (`name_key`), because
+a public vote is listed under it; names that read as the site, a moderator or the maintainer are kept back from readers
+(`named`), and the project's owner gives the maintainer his in the SQL editor. The nightly count keeps only addresses the
+site has a page or a listing at (`SIGNIN.known`, `real`), since anybody with an account can vote on any address shaped like one.
 
 **What a page does.** `contribute.js`, on every page, knows only a flag on its own script tag (`data-acct`) and fetches
 `account.js` for a reader who is signed in, has come back from signing in, or uses Sign in to count it, so a visitor's browser

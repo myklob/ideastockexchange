@@ -46,7 +46,7 @@ async function mail(to) {
   await note.locator('a.signin').click();
   await page.waitForSelector('dialog.acct[open]');
   await shot(page, '1-sign-in');
-  ok('the sign-in box offers Google and an email code', (await page.locator('dialog.acct a.provider').count()) === 1 && (await page.locator('#acct-email').count()) === 1);
+  ok('the sign-in box offers Google and an email code', (await page.locator('dialog.acct button.provider').count()) === 1 && (await page.locator('#acct-email').count()) === 1);
   await page.fill('#acct-email', WHO);
   await page.click('dialog.acct button[type=submit]');
   await page.waitForSelector('#acct-code');
@@ -147,8 +147,58 @@ async function mail(to) {
   for (let i = 0; i < 50 && m2.code === before; i++) { await new Promise(r => setTimeout(r, 100)); m2 = await mail(WHO); }
   await page.goto(m2.link);
   await page.waitForSelector('#votes');
-  ok('the link in the email signs in too, and lands on the page it was asked from', page.url().startsWith(P.site + 'account.html') && !/access_token/.test(page.url()), page.url());
+  ok('the link in the email signs in too, and lands on the page it was asked from', page.url() === P.site + 'account.html', page.url());
+  ok('by a code that is finished with this browser\'s own secret', asked.some(a => a.startsWith('POST /auth/v1/token?grant_type=pkce')) && asked.every(a => !/[?&#]access_token=/.test(a)));
+  ok('and the secret is used up', (await page.evaluate(() => localStorage.getItem('ise-asked'))) === null);
   ok('with the account as it was left', new RegExp(NAME).test(await page.locator('#me h2').textContent()));
+
+  // 8b. A session written into an address signs nobody in. This is Ann's own, live session, in a browser that is not hers:
+  //     the page that took it would have signed its reader in as Ann, which is what a link made by a stranger did before.
+  const hers = await page.evaluate(() => JSON.parse(localStorage.getItem('ise-session')));
+  const stranger = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  const strangerAsked = [];
+  stranger.on('request', r => { if (r.url().startsWith(P.api)) strangerAsked.push(r.method() + ' ' + r.url().slice(P.api.length)); });
+  stranger.on('pageerror', e => errors.push(String(e)));
+  await stranger.goto(P.site + 'p/street-trees.html#access_token=' + hers.access_token + '&refresh_token=' + hers.refresh_token + '&expires_in=3600&token_type=bearer');
+  await stranger.waitForLoadState('networkidle');
+  const took = await stranger.evaluate(() => ({ session: localStorage.getItem('ise-session'), signed: document.documentElement.hasAttribute('data-signed'), url: location.href }));
+  ok('a link with a session written into it signs nobody in', took.session === null && !took.signed, JSON.stringify(took).slice(0, 120));
+  ok('and the session is taken out of the address', took.url === P.site + 'p/street-trees.html', took.url.slice(0, 120));
+  ok('and nothing is asked of the account service', strangerAsked.length === 0, strangerAsked.join(', '));
+
+  // 8c. the link in an email, opened in a browser that did not ask for it, signs nobody in and says why
+  await other.goto(P.site + 'account.html');
+  await other.click('button[data-acct=signin]');
+  await other.fill('#acct-email', WHO);
+  await new Promise(r => setTimeout(r, 1200));
+  await other.click('dialog.acct button[type=submit]');
+  await other.waitForSelector('#acct-code');
+  let m3 = await mail(WHO);
+  for (let i = 0; i < 50 && m3.code === m2.code; i++) { await new Promise(r => setTimeout(r, 100)); m3 = await mail(WHO); }
+  await stranger.goto(m3.link);
+  await stranger.waitForSelector('dialog.acct[open]');
+  const told = await stranger.locator('dialog.acct .dup').textContent();
+  ok('a link opened in a browser that did not ask signs nobody in, and says why', /only in the browser that asked for it/.test(told) && (await stranger.evaluate(() => localStorage.getItem('ise-session'))) === null, told);
+  ok('its code is sent nowhere and leaves the address', strangerAsked.every(a => !/grant_type=pkce/.test(a)) && stranger.url() === P.site + 'account.html', stranger.url() + ' ' + strangerAsked.join(', '));
+  await shot(stranger, '6-not-asked-here');
+
+  // 8d. a reader who is signed in and follows a link with a code in it stays signed in, as themselves
+  const callsBefore = asked.length;
+  await page.goto(P.site + 'p/street-trees.html?code=11111111-2222-3333-4444-555555555555');
+  await page.waitForFunction(() => document.documentElement.hasAttribute('data-signed'));
+  const still = await page.evaluate(() => ({ id: JSON.parse(localStorage.getItem('ise-session')).user.id, url: location.href }));
+  ok('a code this browser did not ask for changes nothing for a signed-in reader', still.id === hers.user.id && still.url === P.site + 'p/street-trees.html' && asked.slice(callsBefore).every(a => !/grant_type=pkce/.test(a)), JSON.stringify(still));
+
+  // 8e. signing in with Google leaves the page with the hash of a new secret, and never the secret
+  await stranger.goto(P.site + 'account.html');
+  await stranger.click('button[data-acct=signin]');
+  const [toGoogle] = await Promise.all([stranger.waitForRequest(r => /\/auth\/v1\/authorize\?provider=google/.test(r.url())), stranger.click('dialog.acct button.provider')]);
+  const sent = new URL(toGoogle.url()).searchParams;
+  const kept = await stranger.evaluate(() => JSON.parse(localStorage.getItem('ise-asked') || 'null')).catch(() => null);
+  ok('Continue with Google sends the reader off with a challenge', /^[A-Za-z0-9_-]{43}$/.test(sent.get('code_challenge') || '') && sent.get('code_challenge_method') === 's256' && sent.get('redirect_to') === P.site + 'account.html', toGoogle.url().slice(0, 200));
+  ok('and the secret stays in the browser', !kept || toGoogle.url().indexOf(kept.v) < 0);
+  await page.goto(P.site + 'account.html');
+  await page.waitForSelector('#votes');
 
   // 9. delete the account
   page.once('dialog', d => d.accept());

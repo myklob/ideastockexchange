@@ -682,7 +682,7 @@
     document.addEventListener('click', used, true);
     wireVotes();
     if (ACCT) {
-      if (readKept('ise-session').access_token || /[#&?](access_token|error|error_description)=/.test(root.location.hash + root.location.search)) account();
+      if (readKept('ise-session').access_token || /[#&?](code|access_token|error|error_description)=/.test(root.location.hash + root.location.search)) account();
       document.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a.signin') : null;
         if (a && !root.ISEAccount) { ev.preventDefault(); account(a); }

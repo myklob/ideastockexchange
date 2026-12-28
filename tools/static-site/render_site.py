@@ -10342,7 +10342,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # the public votes readers' accounts held at the last nightly count join the ones recorded through GitHub. A count
     # is all the repository has of them: no name, and no vote its reader keeps private (signin.py)
     if SIGNIN.on(ACCT):
-        c.votes, c.relevance, c.vote_latest, c.vote_github = SIGNIN.merged(c.votes, c.relevance, c.vote_latest, SIGNIN.read_counts(content) if os.path.isdir(content) else [])
+        c.votes, c.relevance, c.vote_latest, c.vote_github = SIGNIN.merged(c.votes, c.relevance, c.vote_latest, SIGNIN.read_counts(content) if os.path.isdir(content) else [], set(c.tabs))
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
     c.marks = MARKET.read_marks(content)

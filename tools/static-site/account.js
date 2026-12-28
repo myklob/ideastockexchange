@@ -6,14 +6,20 @@
    session. This file speaks to both directly, with fetch, and holds no secret: the project's key in the page is
    the public one, and what a reader may read or change is decided in the database.
 
+   A session is never taken from an address. A sign-in that leaves the page (the link in an email, Google) comes
+   back with a code that is good once and only together with a secret this browser made when it asked (PKCE), so
+   a link somebody else made signs nobody in, and nothing left in the browser's history opens an account.
+
    Signed in, a thumb or a rating is kept in the account in place of the browser. Each one is public or private,
    the reader's choice: a public vote is counted beside its thumb and listed under the reader's name, a private one
    is in no count. No score reads any of it. Plain ES5 with promises; the first half loads under node for the tests. */
 (function (root) {
   'use strict';
-  var SESSION = 'ise-session', VOTES = 'ise-votes', RATINGS = 'ise-ratings', WANTED = 'ise-wanted';
+  var SESSION = 'ise-session', VOTES = 'ise-votes', RATINGS = 'ise-ratings', WANTED = 'ise-wanted', ASKED = 'ise-asked';
   var EARLY = 60;                      /* seconds before a session runs out at which it is renewed */
-  var KEY = /^[a-z0-9][a-z0-9-]{0,99}$/;
+  var KEY = /^[a-z0-9][a-z0-9-]{0,99}$/, ITEM = /^[a-z0-9][a-z0-9-]{0,99}( [a-z0-9][a-z0-9-]{0,99})?$/;
+  var WHO = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, CODE = /^[A-Za-z0-9._~-]{8,200}$/;
+  var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   /* browsers built into other apps, where Google refuses its sign-in (its error is disallowed_useragent) */
   var EMBEDDED = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|LinkedInApp|Snapchat|Pinterest|; wv\)/;
 
@@ -28,14 +34,30 @@
     return out;
   }
 
-  /* What the sign-in service put in the address when it sent the reader back: a session, a refusal, or nothing of its. */
+  /* What the sign-in service put in the address when it sent the reader back: a code to finish with, a refusal, or
+     nothing of its. A session written into an address is never taken: this page asks for none, so one that arrives
+     was put there by somebody else, and is only cleaned away. */
   function returned(hash, search) {
     var h = query(hash), q = query(search);
-    if (h.access_token && h.refresh_token) return {tokens: h};
+    if (q.code && CODE.test(q.code)) return {code: q.code};
     if (h.error_description || h.error || q.error_description || q.error) {
-      return {error: h.error_description || q.error_description || h.error || q.error, code: h.error_code || q.error_code || ''};
+      return {error: h.error_description || q.error_description || h.error || q.error, why: h.error_code || q.error_code || ''};
     }
+    if (h.access_token || h.refresh_token) return {refused: true};
     return null;
+  }
+  /* the address without what the sign-in service, or anyone posing as it, put there */
+  function cleaned(path, search, hash) {
+    var keep = [], parts = String(search || '').replace(/^\?/, '').split('&'), h = query(hash);
+    for (var i = 0; i < parts.length; i++) if (parts[i] && !/^(code|error|error_code|error_description)=/.test(parts[i])) keep.push(parts[i]);
+    var ours = h.access_token || h.refresh_token || h.error || h.error_description;
+    return path + (keep.length ? '?' + keep.join('&') : '') + (ours || !hash || hash === '#' ? '' : hash);
+  }
+  function base64url(bytes) {
+    var text = '', i;
+    for (i = 0; i < bytes.length; i++) text += String.fromCharCode(bytes[i]);
+    var b = root && root.btoa ? root.btoa(text) : Buffer.from(text, 'binary').toString('base64');
+    return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
   /* the claims in a token, read and not checked: the database checks it, the page only shows the address in it */
@@ -61,6 +83,9 @@
     if (!e) return '';
     if (e.code === 'P0001') return e.message;
     if (e.code === 'otp_expired' || e.code === 'invalid_credentials') return 'That code is wrong or has run out. Ask for a new one.';
+    if (e.code === 'not_asked_here') return 'That link works only in the browser that asked for it, and only once. Ask for a new email here, then type the code from it or open its link in this same browser.';
+    if (e.code === 'flow_state_not_found' || e.code === 'flow_state_expired' || e.code === 'bad_code_verifier') return 'That link has run out or was used already. Ask for a new one.';
+    if (e.code === 'no_secret') return 'This browser cannot make the secret a sign-in needs. Try another browser.';
     if (e.status === 429 || /rate_limit/.test(e.code)) return 'That was asked for too many times. Wait a minute and try again.';
     if (e.code === 'email_address_invalid' || e.code === 'validation_failed' || e.status === 422) return 'That does not look like an email address.';
     if (e.code === 'signup_disabled' || e.code === 'email_provider_disabled') return 'Signing in by email is switched off for now.';
@@ -101,7 +126,8 @@
   /* The account service for one reader. env is what a browser gives a page: fetch, a store that outlives the visit,
      a clock and, where there is one, the lock that keeps two tabs from renewing one session at once. */
   function client(cfg, env) {
-    var store = env.storage, clock = env.now || function () { return Date.now() / 1000; }, mem = null, flight = null;
+    var store = env.storage, clock = env.now || function () { return Date.now() / 1000; }, mem = null, flight = null, asked = null;
+    var rand = env.crypto;
 
     function read() {
       var raw = null;
@@ -171,21 +197,54 @@
         });
       });
     }
+    /* The secret a sign-in that leaves the page is finished with. The service is told only its hash, so the code it
+       sends back is of use to nobody but the browser that holds the secret. One sign-in is under way at a time. */
+    function secret() {
+      try { var kept = JSON.parse(store.getItem(ASKED) || 'null'); if (kept && kept.v) return kept.v; } catch (e) { /* this visit only */ }
+      return asked;
+    }
+    function keep(v) {
+      asked = v;
+      try { if (v) store.setItem(ASKED, JSON.stringify({v: v, at: Math.floor(clock())})); else store.removeItem(ASKED); } catch (e) { /* this visit only */ }
+    }
+    function begin() {
+      if (!rand || !rand.getRandomValues || !rand.subtle) return Promise.reject(fault(0, {message: 'no secret', code: 'no_secret'}));
+      var bytes = rand.getRandomValues(new Uint8Array(64)), v = '', i;
+      for (i = 0; i < bytes.length; i++) v += LETTERS.charAt(bytes[i] % 64);
+      var raw = new Uint8Array(v.length);
+      for (i = 0; i < v.length; i++) raw[i] = v.charCodeAt(i);
+      return rand.subtle.digest('SHA-256', raw).then(function (d) { keep(v); return {code_challenge: base64url(new Uint8Array(d)), code_challenge_method: 's256'}; });
+    }
     return {
       session: read,
       adopt: adopt,
       rpc: rpc,
       token: token,
       renew: renew,
-      /* an email with a code and a link; the link brings the reader back to the page they were on */
+      /* an email with a link and, where the project's email carries one, a code; the link brings the reader back to the page they were on */
       sendCode: function (email, back) {
-        return ask('POST', '/auth/v1/otp' + (back ? '?redirect_to=' + encodeURIComponent(back) : ''), {email: email, create_user: true});
+        return begin().then(function (c) {
+          return ask('POST', '/auth/v1/otp' + (back ? '?redirect_to=' + encodeURIComponent(back) : ''),
+            {email: email, create_user: true, code_challenge: c.code_challenge, code_challenge_method: c.code_challenge_method});
+        });
       },
+      /* the code typed from the email: the service answers with the session itself, to the page that asked */
       useCode: function (email, code) {
-        return ask('POST', '/auth/v1/verify', {type: 'email', email: email, token: String(code).replace(/\s+/g, '')}).then(adopt);
+        return ask('POST', '/auth/v1/verify', {type: 'email', email: email, token: String(code).replace(/\s+/g, '')}).then(function (t) { keep(null); return adopt(t); });
       },
-      providerUrl: function (provider, back) {
-        return cfg.project + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) + '&redirect_to=' + encodeURIComponent(back);
+      /* where to send the reader to sign in with another service */
+      provider: function (provider, back) {
+        return begin().then(function (c) {
+          return cfg.project + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) + '&redirect_to=' + encodeURIComponent(back) +
+            '&code_challenge=' + c.code_challenge + '&code_challenge_method=' + c.code_challenge_method;
+        });
+      },
+      /* The code the service sent the reader back with. Without the secret this browser made there is nothing to send,
+         and a code that fails leaves the secret, and any sign-in already here, as they were. */
+      finish: function (code) {
+        var v = secret();
+        if (!v) return Promise.reject(fault(0, {message: 'not asked here', code: 'not_asked_here'}));
+        return ask('POST', '/auth/v1/token?grant_type=pkce', {auth_code: code, code_verifier: v}).then(function (t) { keep(null); return adopt(t); });
       },
       /* an account that is gone has no sign-in left to end */
       forget: function () { write(null); },
@@ -198,8 +257,8 @@
     };
   }
 
-  var api = {client: client, returned: returned, claims: claims, said: said, embedded: embedded, parseVote: parseVote,
-    bringable: bringable, moved: moved, SESSION: SESSION};
+  var api = {client: client, returned: returned, cleaned: cleaned, claims: claims, said: said, embedded: embedded, parseVote: parseVote,
+    bringable: bringable, moved: moved, SESSION: SESSION, ASKED: ASKED, ITEM: ITEM, WHO: WHO};
   if (typeof module !== 'undefined') module.exports = api;
   if (!root || !root.document) return;
 
@@ -227,7 +286,7 @@
       return r.json();
     }).then(function (c) {
       cfg = c;
-      C = client(c, {fetch: root.fetch.bind(root), storage: root.localStorage, locks: root.navigator && root.navigator.locks});
+      C = client(c, {fetch: root.fetch.bind(root), storage: root.localStorage, locks: root.navigator && root.navigator.locks, crypto: root.crypto});
       return c;
     }));
   }
@@ -325,7 +384,7 @@
     if (box) return box;
     box = el('dialog', '', {'class': 'acct', 'aria-labelledby': 'acct-title'});
     doc.body.appendChild(box);
-    box.addEventListener('close', function () { wanted = null; });
+    box.addEventListener('close', function () { wanted = null; want(null); });      /* a box the reader shut asks for nothing later */
     return box;
   }
   function open(node) {
@@ -365,7 +424,7 @@
         add(f, el('p', 'Google refuses a sign-in from a browser built into another app. Use the email code here, or open this page in the browser of your phone.', {'class': 'fine'}));
         continue;
       }
-      add(f, el('a', 'Continue with ' + name, {'class': 'go provider', href: C.providerUrl(cfg.signin[i], here())}));
+      add(f, el('button', 'Continue with ' + name, {type: 'button', 'class': 'go provider', 'data-acct': 'provider', 'data-value': cfg.signin[i]}));
     }
     if (cfg.signin.indexOf('email') >= 0) {
       var email = field(f, 'Email address', {id: 'acct-email', type: 'email', autocomplete: 'email', required: ''});
@@ -386,7 +445,7 @@
   }
 
   function askForCode(email) {
-    var f = panel('Check your email', 'An email is on its way to ' + email + '. Open the link in it, or type the code from it here.');
+    var f = panel('Check your email', 'An email is on its way to ' + email + '. Type the code from it here, or open its link in this same browser.');
     var code = field(f, 'Code', {id: 'acct-code', inputmode: 'numeric', autocomplete: 'one-time-code', required: ''});
     add(f, el('button', 'Sign in', {type: 'submit', 'class': 'go'}), button('Use another address', 'signin'));
     var note = status(f);
@@ -450,7 +509,8 @@
       return settled();
     }, function (e) {
       if (!C.session()) return leave();
-      throw e;
+      /* the service could not be reached: what needs no sign-in (who voted, an account's public votes) is still shown */
+      return page().then(function () { throw e; });
     });
   }
   /* an account is there: the page as that reader left it, and whatever they were in the middle of */
@@ -498,6 +558,13 @@
     if (what === 'close') { shut(); return; }
     if (what === 'signin' || t.closest('a.signin')) { ev.preventDefault(); signIn(t.closest('a.signin') ? from(t.closest('a.signin')) : wanted); return; }
     if (what === 'signout') { shut(); C.signOut().then(leave); return; }
+    if (what === 'provider') {
+      var form = act.closest('form');
+      busy(form, true);
+      C.provider(act.getAttribute('data-value'), here()).then(function (to) { root.location.assign(to); },
+        function (e) { busy(form, false); status(form).textContent = said(e); });
+      return;
+    }
     if (what === 'shows') {
       var id = act.getAttribute('data-id'), has = mine.votes[id];
       if (has) cast({id: id, vote: has[0]}, has[1] === 'public' ? 'private' : 'public');
@@ -531,16 +598,17 @@
   });
 
   /* ------------------------------------------------------------------------------------------ the account page */
-  var titles = {};
+  var titles = Object.create(null);
   /* a page's own words, from the small file the site keeps for it; until it arrives the page's address stands in */
   function title(key, into) {
     into.textContent = key;
+    if (!KEY.test(key)) return into;
     (titles[key] || (titles[key] = root.fetch(UP + 'p/' + key + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(null, function () { return null; })))
       .then(function (d) { if (d && (d.standalone || d.text)) into.textContent = d.standalone || d.text; into.setAttribute('data-kind', (d && d.kind) || ''); });
     return into;
   }
   function claim(id) {
-    var parts = id.split(' '), cell = el('td', '', {'class': 't'}), a = title(parts[0], el('a', '', {href: UP + 'p/' + parts[0] + '.html'}));
+    var parts = ITEM.test(id) ? id.split(' ') : ['no-such-page'], cell = el('td', '', {'class': 't'}), a = title(parts[0], el('a', '', {href: UP + 'p/' + parts[0] + '.html'}));
     add(cell, a);
     if (parts[1]) add(cell, add(el('div', 'as an argument on ', {'class': 'src'}), title(parts[1], el('a', '', {href: UP + 'p/' + parts[1] + '.html'}))));
     return cell;
@@ -568,8 +636,9 @@
     if (!app) return Promise.resolve();
     var q = query(root.location.search);
     app.hidden = false;
-    if (q.who) return C.rpc('voter', {who: q.who}, true).then(function (v) { showVoter(app, v); }, function () { showVoter(app, null); });
-    if (q.on) return C.rpc('voters', {id: q.on}, true).then(function (v) { showVoters(app, q.on, v || []); }, function () { showVoters(app, q.on, []); });
+    /* an address anyone can write: only an account's id or a page's own address is used from it, and nothing else of it is shown */
+    if (q.who && WHO.test(q.who)) return C.rpc('voter', {who: q.who}, true).then(function (v) { showVoter(app, v); }, function () { showVoter(app, null); });
+    if (q.on && ITEM.test(q.on)) return C.rpc('voters', {id: q.on}, true).then(function (v) { showVoters(app, q.on, v || []); }, function () { showVoters(app, q.on, []); });
     if (!C.session() || !me) { showDoor(app); return Promise.resolve(); }
     return C.rpc('mine', {}).then(function (all) { showMine(app, all || {votes: {}, ratings: {}}); });
   }
@@ -591,7 +660,7 @@
     rows = [];
     for (i = 0; i < v.ratings.length; i++) rows.push(add(el('tr'), claim(v.ratings[i].page), cell(String(v.ratings[i].value)), cell(v.ratings[i].day, 'day')));
     if (rows.length) add(s, add(el('h3', 'Support, from 1 to 10', {'class': 'sub'})), table(['Claim', 'Support', 'Day'], rows));
-    add(s, el('p', 'A vote says what a person feels, and moves no score.', {'class': 'blurb'}));
+    add(s, el('p', (v.votes.length >= 500 || v.ratings.length >= 500 ? 'The latest 500 are listed. ' : '') + 'A vote says what a person feels, and moves no score.', {'class': 'blurb'}));
     app.appendChild(s);
   }
 
@@ -706,14 +775,23 @@
     return null;
   }
 
-  /* As the page opens: finish a sign-in the service sent back, or pick up the one this browser holds. */
+  /* As the page opens: finish a sign-in the service sent back, or pick up the one this browser holds. Whatever the
+     service, or anyone posing as it, wrote into the address is taken out of it first, before anything is fetched. */
   function start() {
+    var back = returned(root.location.hash, root.location.search);
+    if (back && root.history && root.history.replaceState) {
+      root.history.replaceState(null, '', cleaned(root.location.pathname, root.location.search, root.location.hash));
+    }
     return config().then(function () {
-      var back = returned(root.location.hash, root.location.search);
-      if (back) {
-        if (root.history && root.history.replaceState) root.history.replaceState(null, '', root.location.pathname + root.location.search.replace(/[?&]error[^&]*/g, '').replace(/^&/, '?'));
-        if (back.tokens) { C.adopt(back.tokens); wanted = wantedBefore(); return arrived(); }
-        return page().then(function () { askToSignIn(/expired|invalid/i.test(back.error) ? 'That link has run out or was used already. Ask for a new code.' : 'The sign-in did not finish. Try again.'); });
+      if (back && back.code) {
+        return C.finish(back.code).then(function () { wanted = wantedBefore(); return arrived(); }, function (e) {
+          want(null);
+          if (C.session()) return arrived();                 /* a reader already signed in stays signed in, as themselves */
+          return page().then(function () { askToSignIn(e.code === 'not_asked_here' ? said(e) : 'That link has run out or was used already. Ask for a new one.'); });
+        });
+      }
+      if (back && back.error && !C.session()) {
+        return page().then(function () { askToSignIn(/expired|invalid/i.test(back.error) ? 'That link has run out or was used already. Ask for a new one.' : 'The sign-in did not finish. Try again.'); });
       }
       if (C.session()) return arrived();
       return page();

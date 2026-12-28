@@ -123,6 +123,7 @@ class TestTheNightlyCount(unittest.TestCase):
             self.assertEqual(SIGNIN.main(['counts', d]), 0)
         self.assertEqual(asked, [])
         self.assertEqual(os.listdir(d), [])
+        self.tables(d)
         rows = [dict(self.ROWS[0])]
         with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: asked.append(cfg) or rows), mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['counts', d]), 0)
@@ -130,6 +131,50 @@ class TestTheNightlyCount(unittest.TestCase):
         self.assertEqual(SIGNIN.read_counts(d), rows)
         with mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['count']), 2, 'anything else is answered with how to use it')
+
+    def tables(self, d):
+        """The two tables of a site with two pages, one of them listed on the other."""
+        with open(os.path.join(d, 'pages.csv'), 'w', encoding='utf-8', newline='') as fh: fh.write('key,kind,text\r\na-page,belief,A page\r\na-reason,claim,A reason\r\n')
+        with open(os.path.join(d, 'edges.csv'), 'w', encoding='utf-8', newline='') as fh: fh.write('page,section,side,claim\r\na-page,argument,agree,a-reason\r\na-page,argument,agree,\r\n')
+
+    def test_a_vote_for_an_address_the_site_has_no_page_at_is_left_out(self):
+        """Anybody with an account can vote on any address shaped like a page's, so the database's answer can hold
+        addresses nobody ever published. The count the repository keeps is of the site's own pages and listings, which
+        also holds the file to the size of the site however many such votes there are."""
+        from unittest import mock
+        d = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, d, True)
+        self.tables(d)
+        pages, listed = SIGNIN.known(d)
+        self.assertEqual((pages, listed), ({'a-page', 'a-reason'}, {('a-reason', 'a-page')}))
+        junk = [{'key': 'no-such-page', 'on': '', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}, {'key': 'a-page', 'on': 'a-reason', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'},
+                {'key': 'a-reason', 'on': 'no-such-page', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}, {'key': 'a-page', 'on': 'a-page', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}]
+        self.assertEqual(SIGNIN.real(self.ROWS + junk, pages, listed), self.ROWS)
+        said = io.StringIO()
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: self.ROWS + junk), mock.patch('sys.stdout', said):
+            self.assertEqual(SIGNIN.main(['counts', d]), 0)
+        self.assertEqual(SIGNIN.read_counts(d), self.ROWS)
+        self.assertIn('4 left out', said.getvalue())
+        empty = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, empty, True)
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: self.ROWS), mock.patch('sys.stdout', io.StringIO()):
+            with self.assertRaises(OSError, msg='with no tables to hold the count to, none is written'): SIGNIN.main(['counts', empty])
+        self.assertEqual(os.listdir(empty), [])
+
+    def test_an_answer_too_long_to_be_the_sites_is_not_read(self):
+        from unittest import mock
+
+        class Answer(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        body = json.dumps([['a-page', '', 3, 1, '2026-12-27']] * 40).encode()
+        self.assertEqual(len(SIGNIN.tally(ON, lambda req, timeout=None: Answer(body))), 40)
+        with mock.patch.object(SIGNIN, 'MOST', len(body) - 1):
+            with self.assertRaisesRegex(ValueError, 'nothing was written'): SIGNIN.tally(ON, lambda req, timeout=None: Answer(body))
+        self.assertGreater(SIGNIN.MOST, 4 * 1024 * 1024)
+
+    def test_a_count_for_a_page_that_is_gone_is_not_shown(self):
+        rows = self.ROWS + [{'key': 'gone-page', 'on': '', 'agree': 1, 'disagree': 0, 'latest': '2026-12-01'}, {'key': 'a-reason', 'on': 'gone-page', 'agree': 1, 'disagree': 0, 'latest': '2026-12-01'}]
+        v, r, when, github = SIGNIN.merged({}, {}, {}, rows, {'a-page', 'a-reason'})
+        self.assertEqual((sorted(v), sorted(r)), (['a-page'], [('a-reason', 'a-page')]))
 
     def test_a_count_joins_the_votes_recorded_through_github(self):
         votes, rel, latest = {'a-page': {'agree': 1, 'disagree': 0}}, {('a-reason', 'a-page'): {'agree': 1, 'disagree': 0}}, {'a-page': ('2026-11-02', '17')}
@@ -275,7 +320,7 @@ class TestASiteWithAndWithoutAccounts(unittest.TestCase):
 
     def test_every_word_about_a_vote_says_what_a_reader_feels(self):
         """A vote says what feels true, never what is true, and the words the account script puts on a page keep to it."""
-        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        with open(JS, encoding='utf-8') as fh: src = re.sub(r'/\*.*?\*/', '', fh.read(), flags=re.S)       # an apostrophe in a comment opens no words
         said = ' '.join(re.findall(r"'((?:[^'\\]|\\.)*)'", src))
         for wrong in ('is true', 'is false', 'voted true', 'voted false', 'correct'):
             self.assertNotIn(wrong, said)
@@ -324,9 +369,122 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         return 'page-' + uuid.uuid4().hex[:12]
 
     def test_the_file_loads_twice(self):
-        """A project is brought up to date by running the whole file again."""
+        """A project is brought up to date by running the whole file again, as one change: there is no moment at which
+        a table stands without its rules or the trigger that holds it to them."""
         self.db.load()
         self.assertEqual(self.db.run("select count(*) from pg_policies where schemaname = 'public'"), [['3']])
+        self.assertEqual(self.db.run("select tgrelid::regclass::text, tgname from pg_trigger where not tgisinternal and tgrelid::regclass::text in ('account', 'vote', 'support') order by 1"),
+                         [['account', 'named'], ['support', 'kept'], ['vote', 'kept']])
+        with open(RIG.SQL, encoding='utf-8') as fh: sql = fh.read()
+        statements = [line for line in sql.splitlines() if line and not line.startswith('--')]
+        self.assertEqual((statements[0], statements[-1]), ('begin;', 'commit;'))
+        self.assertEqual(sql.count('\nbegin;\n'), 1)
+
+    def test_a_name_cannot_pass_for_another_readers(self):
+        """A public vote is listed under a name, so a name that looks like somebody else's is a vote put in their
+        mouth. A name is plain letters, and two that differ only in capitals, accents, spaces or marks are one name."""
+        ann, bob = self.reader(False), self.reader(False)
+        tail = uuid.uuid4().hex[:6]
+        name = 'Renee O-Brien ' + tail
+        self.assertEqual(self.ok('open_account', {'name': name, 'shows': 'public', 'of_age': True}, ann)['name'], name)
+        for alike in (name.lower(), name.replace('-', ' '), name.replace(' ', '.'), name.replace('Renee', 'Ren\u00e9e'), name.replace(' ', '_') + '.', name.replace('-', "'")):
+            self.refused('taken', 'open_account', {'name': alike, 'shows': 'public', 'of_age': True}, bob)
+        for unseen in ('Ann\u200b Lee', 'Ann\u00a0Lee', 'Ann\u202eeeL', 'Ann Le\u0435', 'Ann Lee\u0301', '\u0410nn Lee', 'Ann\tLee', 'Ann\nLee', 'Ann\u2028Lee',
+                       'Ann  Lee', ' ', '.Ann', '-Ann', 'Ann <b>', 'Ann & Lee', 'Ann "Lee"', 'A', 'Ann Lee \U0001F600', 'Ann/Lee', 'Ann@Lee'):
+            self.refused('2 to 40 letters', 'open_account', {'name': unseen, 'shows': 'public', 'of_age': True}, bob)
+        for theirs in ('Admin', 'admin.', 'Site Admin', 'The-Moderator', 'Moderator 7', 'Admin7', 'STAFF', 'Official', 'Support', 'Idea Stock Exchange', 'IdeaStockExchange.org',
+                       'Mike Laub', 'mike.laub', 'M\u00efke Laub', 'myklob', 'Sysadmin', 'Anonymous', 'Nobody', 'Deleted', 'You', 'Private'):
+            self.refused('kept back', 'open_account', {'name': theirs, 'shows': 'public', 'of_age': True}, bob)
+        for fine in ('Badminton Fan ' + tail, 'Stafford ' + tail, "D'Arcy_" + tail, 'Zo\u00eb ' + tail):
+            self.assertEqual(self.ok('set_account', {'name': fine}, ann)['name'], fine, 'a word that only holds one of those is nobody\'s')
+        self.refused('kept back', 'set_account', {'name': 'Moderator'}, ann)
+        # the maintainer is given his name by the project's owner, in the project's own editor, where no reader is
+        self.db.run(f"update public.account set name = 'Mike Laub' where id = '{ann}'")
+        self.assertEqual(self.ok('me', None, ann)['name'], 'Mike Laub')
+        self.assertEqual(self.ok('set_account', {'shows': 'private'}, ann)['name'], 'Mike Laub', 'and keeps it through a change to anything else')
+        self.db.run(f"update public.account set name = 'Was Ann {tail}' where id = '{ann}'")
+
+    def test_a_reader_sets_a_name_and_a_choice_and_nothing_else_of_an_account(self):
+        ann, bob = self.reader(), self.reader(False)
+        for column, value in (('since', "'2001-01-01'"), ('of_age', 'false'), ('id', f"'{bob}'")):
+            with self.assertRaises(RIG.Refused, msg=column) as no:
+                self.db.ask(f"update public.account set {column} = {value} where id = '{ann}'", ann)
+            self.assertEqual(no.exception.code, '42501', column)
+        with self.assertRaises(RIG.Refused) as no:
+            self.db.ask(f"insert into public.account (id, name, shows, of_age, since) values ('{bob}', 'Old Hand {bob[:6]}', 'public', true, '2001-01-01')", bob)
+        self.assertEqual(no.exception.code, '42501')
+        self.db.ask(f"insert into public.account (id, name, shows, of_age) values ('{bob}', 'New Hand {bob[:6]}', 'public', true)", bob)
+        self.assertEqual(self.db.run(f"select since > now() - interval '1 minute' from public.account where id = '{bob}'"), [['t']])
+        self.db.ask(f"update public.account set name = 'Newer Hand {bob[:6]}', shows = 'private' where id = '{bob}'", bob)
+        self.assertEqual(self.ok('me', None, bob)['shows'], 'private')
+
+    def test_a_change_of_name_counts_toward_the_pace(self):
+        """Or names could be tried by the hundred to learn which are taken."""
+        ann = self.reader()
+        for attempt in range(3):
+            self.db.run(f"insert into public.pace (account, minute, n) values ('{ann}', date_trunc('minute', now()), 59) "
+                        "on conflict (account) do update set minute = excluded.minute, n = 59, batches = 0")
+            sixtieth = self.call('set_account', {'name': 'Pace One ' + ann[:6]}, ann)
+            next_one = self.call('set_account', {'name': 'Pace Two ' + ann[:6]}, ann)
+            same = self.call('set_account', {'shows': 'private'}, ann)
+            if self.db.run(f"select minute = date_trunc('minute', now()) from public.pace where account = '{ann}'") == [['t']]: break
+        self.assertEqual(sixtieth[0], 200)
+        self.assertEqual((next_one[0], next_one[1]['code']), (400, 'P0001'))
+        self.assertRegex(next_one[1]['message'], '60 changes in a minute')
+        self.assertEqual(same[0], 200, 'who sees the votes is no change of name')
+
+    def test_an_account_holds_so_many_and_can_still_change_the_ones_it_has(self):
+        """At the limit a reader can still change a vote or take one back; only a new one is turned away. And a row
+        written for somebody else's account is refused before anything is counted, so the refusal says nothing about
+        how many that account holds."""
+        ann, bob = self.reader(), self.reader()
+        self.db.run(f"insert into public.vote (account, page, vote, shows) select '{ann}', 'full-' || g, 'agree', 'private' from generate_series(1, 10000) g")
+        self.refused('at most 10,000', 'cast_vote', {'id': self.page(), 'vote': 'agree'}, ann)
+        self.assertEqual(self.ok('cast_vote', {'id': 'full-1', 'vote': 'disagree'}, ann)['vote'], 'disagree', 'a vote already there is changed')
+        self.assertEqual(self.ok('cast_vote', {'id': 'full-2', 'vote': 'agree', 'shows': 'public'}, ann)['shows'], 'public')
+        self.refused('at most 10,000', 'bring', {'votes': {'full-3': 'disagree', self.page(): 'agree'}, 'ratings': {}, 'shows': 'private'}, ann)
+        self.assertEqual(self.ok('bring', {'votes': {'full-3': 'disagree', 'full-4': 'agree'}, 'ratings': {'full-5': 4}, 'shows': 'private'}, ann), {'votes': 0, 'ratings': 1},
+                         'what is there already is not counted against the limit, and is not written over')
+        self.assertIsNone(self.ok('cast_vote', {'id': 'full-9', 'vote': None}, ann)['vote'])
+        self.assertEqual(self.ok('cast_vote', {'id': self.page(), 'vote': 'agree'}, ann)['vote'], 'agree', 'with one taken back there is room for one')
+        with self.assertRaises(RIG.Refused) as no:
+            self.db.ask(f"insert into public.vote (account, page, vote, shows) values ('{ann}', '{self.page()}', 'agree', 'public')", bob)
+        self.assertEqual(no.exception.code, '42501', 'the same refusal as for an account with nothing in it')
+        self.assertNotIn('10,000', str(no.exception))
+        with self.assertRaises(RIG.Refused) as no:
+            self.db.ask(f"insert into public.support (account, page, value, shows) values ('{ann}', '{self.page()}', 5, 'public')", bob)
+        self.assertEqual(no.exception.code, '42501')
+
+    def test_changing_a_vote_counts_once_toward_the_pace(self):
+        ann, p = self.reader(), self.page()
+        n = lambda: int(self.db.run(f"select n from public.pace where account = '{ann}' and minute = date_trunc('minute', now())")[0][0])
+        for attempt in range(3):
+            self.ok('cast_vote', {'id': p, 'vote': 'agree'}, ann)
+            before = n()
+            self.ok('cast_vote', {'id': p, 'vote': 'disagree'}, ann)
+            self.ok('rate', {'page': p, 'value': 4}, ann)
+            self.ok('rate', {'page': p, 'value': 9}, ann)
+            try: after = n()
+            except IndexError: continue                                       # the minute turned over
+            if after > before: break
+        self.assertEqual(after - before, 3, 'a changed vote, a new rating and a changed rating')
+
+    def test_what_is_asked_for_at_once_has_a_limit(self):
+        ann = self.reader()
+        self.refused('5,000', 'mine', {'ids': [f'p-{i}' for i in range(5001)]}, ann)
+        self.assertEqual(self.ok('mine', {'ids': [f'p-{i}' for i in range(5000)]}, ann), {'votes': {}, 'ratings': {}})
+        self.refused('5,000', 'counts', {'ids': [f'p-{i}' for i in range(5001)]})
+        for fn in ('counts', 'mine'):
+            with self.assertRaises(RIG.Refused, msg='a list of lists is as long as everything in it') as no:
+                self.db.ask(f"select public.{fn}((select array_agg(array['p-' || g, 'q-' || g]) from generate_series(1, 2501) g))", ann)
+            self.assertEqual(no.exception.code, 'P0001')
+        # an account's public page lists its latest 500 of each
+        self.db.run(f"insert into public.vote (account, page, vote, shows, at) select '{ann}', 'many-' || g, 'agree', 'public', now() from generate_series(1, 520) g")
+        self.db.run(f"insert into public.support (account, page, value, shows) select '{ann}', 'many-' || g, 5, 'public' from generate_series(1, 520) g")
+        shown = self.ok('voter', {'who': ann})
+        self.assertEqual((len(shown['votes']), len(shown['ratings'])), (500, 500))
+        with open(RIG.SQL, encoding='utf-8') as fh: sql = fh.read()
+        self.assertIn('limit 50000) t', sql, 'the nightly count has a ceiling too')
 
     def test_a_private_vote_is_in_no_count_and_no_list(self):
         ann, bob, p = self.reader('Ann ' + uuid.uuid4().hex[:6]), self.reader(shows='private'), self.page()
@@ -398,8 +556,8 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         signed_in = sorted(r[0] for r in rows if r[2] == 't' and r[1] != 't')
         nobody = sorted(r[0] for r in rows if r[2] != 't' and r[1] != 't')
         self.assertEqual(open_to_all, ['counts', 'item', 'tally', 'voter', 'voters'])
-        self.assertEqual(signed_in, ['batch', 'bring', 'cast_vote', 'close_account', 'everything', 'me', 'mine', 'open_account', 'rate', 'reader', 'set_account', 'show_all', 'shown'])
-        self.assertEqual(nobody, ['kept'])
+        self.assertEqual(signed_in, ['batch', 'bring', 'cast_vote', 'close_account', 'everything', 'me', 'mine', 'name_key', 'name_plain', 'open_account', 'rate', 'reader', 'set_account', 'show_all', 'shown'])
+        self.assertEqual(nobody, ['kept', 'named', 'paced'])
 
     def test_no_public_answer_holds_an_email_address(self):
         ann, p = self.reader(), self.page()
@@ -540,6 +698,9 @@ const cfg = { project: 'https://proj.example', key: 'PUBLIC' };
 (async () => {
   out.exports = Object.keys(A).sort();
   out.returned = job.returned.map(r => A.returned(r[0], r[1]));
+  out.cleaned = job.cleaned.map(c => A.cleaned(c[0], c[1], c[2]));
+  const webcrypto = require('crypto').webcrypto;
+  const hashed = v => require('crypto').createHash('sha256').update(v).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   out.votes = job.hrefs.map(A.parseVote);
   out.same = job.hrefs.map(h => JSON.stringify(A.parseVote(h)) === JSON.stringify(require(job.contribute).parseVote(h)));
   out.bringable = A.bringable(job.kept.votes, job.kept.ratings);
@@ -585,18 +746,44 @@ const cfg = { project: 'https://proj.example', key: 'PUBLIC' };
   // signing in: the code is asked for and used, and the session is kept; signing out forgets it even if the service does not answer
   asked = [];
   const s6 = store({});
-  const c6 = A.client(cfg, { storage: s6, now: () => now, fetch: (url, o) => {
+  const c6 = A.client(cfg, { storage: s6, now: () => now, crypto: webcrypto, fetch: (url, o) => {
     asked.push([o.method, url.replace(cfg.project, ''), o.body || null]);
     if (/\/verify$/.test(url)) return reply(200, { access_token: job.token, refresh_token: 'r', expires_in: 3600, user: { id: 'u-1', email: 'ann@example.org' } });
     if (/\/logout/.test(url)) return Promise.reject(new TypeError('offline'));
     return reply(200, {});
   } });
   await c6.sendCode('ann@example.org', 'https://site.example/p/a.html?x=1');
+  const secret6 = JSON.parse(s6.all['ise-asked']).v;
+  out.secret = { letters: /^[A-Za-z0-9_-]{64}$/.test(secret6), hash: hashed(secret6), sent: JSON.parse(asked[0][2]).code_challenge, inBody: asked[0][2].indexOf(secret6) >= 0 };
   const got = await c6.useCode('ann@example.org', ' 123 456 ');
-  out.signedIn = { asked: asked.slice(), user: got.user, expires: got.expires_at, kept: !!s6.all['ise-session'] };
-  out.provider = c6.providerUrl('google', 'https://site.example/p/a.html');
+  out.signedIn = { asked: asked.slice(), user: got.user, expires: got.expires_at, kept: !!s6.all['ise-session'], secretLeft: 'ise-asked' in s6.all };
+  out.provider = await c6.provider('google', 'https://site.example/p/a.html');
+  const secret6b = JSON.parse(s6.all['ise-asked']).v;
+  out.providerSecret = { hash: hashed(secret6b), fresh: secret6b !== secret6, inAddress: out.provider.indexOf(secret6b) >= 0 };
   await c6.signOut();
   out.signedOutAfter = { kept: 'ise-session' in s6.all, last: asked[asked.length - 1].slice(0, 2) };
+
+  // A code in the address is finished only with the secret this browser made. With none, nothing is sent at all.
+  asked = [];
+  const s8 = store({});
+  const c8 = A.client(cfg, { storage: s8, now: () => now, crypto: webcrypto, fetch: (url, o) => { asked.push([o.method, url.replace(cfg.project, ''), o.body || null]); return reply(200, { access_token: job.token, refresh_token: 'theirs', expires_in: 3600 }); } });
+  out.notAsked = { error: await c8.finish('11111111-2222-3333-4444-555555555555').then(() => null, e => [e.code, A.said(e)]), asked: asked.slice(), session: c8.session() };
+  // with it, the code and the secret go to the service together, the session is kept and the secret is used up
+  asked = [];
+  const s9 = store({ 'ise-asked': JSON.stringify({ v: 'the-secret-this-browser-made', at: 1 }) });
+  const c9 = A.client(cfg, { storage: s9, now: () => now, crypto: webcrypto, fetch: (url, o) => { asked.push([o.method, url.replace(cfg.project, ''), o.body || null]); return reply(200, { access_token: job.token, refresh_token: 'mine', expires_in: 3600 }); } });
+  const fin = await c9.finish('11111111-2222-3333-4444-555555555555');
+  out.finished = { asked: asked.slice(), refresh: fin.refresh_token, kept: JSON.parse(s9.all['ise-session']).refresh_token, secretLeft: 'ise-asked' in s9.all };
+  // a code the service turns down changes nothing: a reader already signed in stays signed in, as themselves
+  const before = JSON.stringify({ access_token: 'own', refresh_token: 'own-r', expires_at: 9000, user: { id: 'me', email: 'me@example.org' } });
+  const s10 = store({ 'ise-session': before, 'ise-asked': JSON.stringify({ v: 'another-secret', at: 1 }) });
+  const c10 = A.client(cfg, { storage: s10, now: () => now, crypto: webcrypto, fetch: () => reply(400, { code: 400, error_code: 'bad_code_verifier', msg: 'code challenge does not match previously saved code verifier' }) });
+  out.turnedDown = { error: await c10.finish('99999999-2222-3333-4444-555555555555').then(() => null, e => [e.status, e.code, A.said(e)]), same: s10.all['ise-session'] === before, secretLeft: 'ise-asked' in s10.all };
+  // a browser that cannot make a secret asks the service for nothing
+  asked = [];
+  const c11 = A.client(cfg, { storage: store({}), now: () => now, fetch: (url, o) => { asked.push(url); return reply(200, {}); } });
+  out.noSecret = { email: await c11.sendCode('ann@example.org', 'https://site.example/').then(() => null, e => [e.code, A.said(e)]),
+    provider: await c11.provider('google', 'https://site.example/').then(() => null, e => e.code), asked: asked.slice() };
 
   // a browser that will not store anything keeps the session for the visit
   const c7 = A.client(cfg, { storage: { getItem: () => { throw new Error('denied'); }, setItem: () => { throw new Error('denied'); }, removeItem: () => {} }, now: () => now, fetch: () => reply(200, {}) });
@@ -655,7 +842,11 @@ class TestTheAccountScript(unittest.TestCase):
             'contribute': os.path.join(HERE, 'contribute.js'), 'token': cls.token,
             'returned': [['#access_token=a.b.c&refresh_token=r&expires_in=3600&token_type=bearer', ''], ['', ''], ['#add-argument-agree', '?page=x'],
                          ['#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired', ''],
-                         ['', '?error=server_error&error_description=Unable%20to%20exchange'], ['#access_token=only', '']],
+                         ['', '?error=server_error&error_description=Unable%20to%20exchange'], ['#access_token=only', ''],
+                         ['', '?code=3e0f2a6c-aaaa-bbbb-cccc-1234567890ab&on=a-page'], ['#access_token=a.b.c&refresh_token=r', '?code=3e0f2a6c-aaaa-bbbb-cccc-1234567890ab'],
+                         ['', '?code=%3Cscript%3E'], ['', '?code=x']],
+            'cleaned': [['/p/a.html', '?code=abc12345&on=x&error=1&error_code=y&error_description=z', '#top'], ['/p/a.html', '?code=abc12345', '#access_token=z&refresh_token=y'],
+                        ['/p/a.html', '', '#add-argument-agree'], ['/account.html', '?on=a-page', ''], ['/p/a.html', '?page=x&encode=1', '#error=denied'], ['/p/a.html', '', '']],
             'hrefs': [VOTE, VOTE.replace('agree', 'disagree') + '&on=other-page&title=x%20y', VOTE.replace('vote=agree', 'vote=perhaps'), 'https://example.org/', VOTE.replace('page=a-page&', '')],
             'kept': {'votes': {'a-page': 'agree', 'a-page other-page': 'disagree', 'Bad Id': 'agree', 'one two three': 'agree', 'b-page': 'yes', '__proto__': 'agree'},
                      'ratings': {'a-page': 7, 'b-page': 11, 'c-page': 0, 'd-page': 2.5, 'e-page': '3', 'Bad': 4}},
@@ -677,17 +868,75 @@ class TestTheAccountScript(unittest.TestCase):
             self.assertNotIn(token, src, f'{token!r} is not what the other scripts of the site are written in')
         for never in ('service_role', 'sb_secret', 'supabase.co', 'innerHTML', 'eval(', 'document.write'):
             self.assertNotIn(never, src)
-        self.assertEqual(self.out['exports'], ['SESSION', 'bringable', 'claims', 'client', 'embedded', 'moved', 'parseVote', 'returned', 'said'])
+        self.assertEqual(self.out['exports'], ['ASKED', 'ITEM', 'SESSION', 'WHO', 'bringable', 'claims', 'cleaned', 'client', 'embedded', 'moved', 'parseVote', 'returned', 'said'])
 
     def test_what_the_sign_in_service_sent_back(self):
         back = self.out['returned']
-        self.assertEqual(back[0]['tokens']['access_token'], 'a.b.c')
-        self.assertEqual(back[0]['tokens']['refresh_token'], 'r')
+        self.assertEqual(back[0], {'refused': True}, 'a session written into an address is never taken')
         self.assertIsNone(back[1])
         self.assertIsNone(back[2], 'a link to a part of the page is not a sign-in')
-        self.assertEqual(back[3], {'error': 'Email link is invalid or has expired', 'code': 'otp_expired'})
+        self.assertEqual(back[3], {'error': 'Email link is invalid or has expired', 'why': 'otp_expired'})
         self.assertEqual(back[4]['error'], 'Unable to exchange')
-        self.assertIsNone(back[5], 'half a session is none')
+        self.assertEqual(back[5], {'refused': True}, 'nor is half of one')
+        self.assertEqual(back[6], {'code': '3e0f2a6c-aaaa-bbbb-cccc-1234567890ab'})
+        self.assertEqual(back[7], {'code': '3e0f2a6c-aaaa-bbbb-cccc-1234567890ab'}, 'beside a code, a session in the address is still not read')
+        self.assertIsNone(back[8], 'a code is letters, digits and a few marks')
+        self.assertIsNone(back[9])
+
+    def test_a_session_in_an_address_signs_nobody_in(self):
+        """The serious fault an outside review found (December 2026): the page took any session written after the # of
+        its address, so a link somebody made could sign a reader in to that somebody's account, and the reader's votes
+        from then on would be kept where the other person reads them. Nothing in an address is a session now. A sign-in
+        that leaves the page comes back with a code, and the code is of use only with the secret this browser made."""
+        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        self.assertNotIn('back.tokens', src)
+        self.assertNotIn('adopt(back', src)
+        self.assertNotIn('adopt(h', src)
+        self.assertEqual(src.count('return adopt(t); }'), 2, 'a session is taken from an answer of the service to this page, in two places')
+        self.assertEqual(src.count('.then(adopt'), 1, 'and when one is renewed')
+        self.assertEqual(self.out['notAsked'], {'error': ['not_asked_here', self.out['notAsked']['error'][1]], 'asked': [], 'session': None})
+        self.assertIn('only in the browser that asked for it', self.out['notAsked']['error'][1])
+        done = self.out['finished']
+        self.assertEqual(done['asked'][0][:2], ['POST', '/auth/v1/token?grant_type=pkce'])
+        self.assertEqual(json.loads(done['asked'][0][2]), {'auth_code': '11111111-2222-3333-4444-555555555555', 'code_verifier': 'the-secret-this-browser-made'})
+        self.assertEqual((done['refresh'], done['kept'], done['secretLeft']), ('mine', 'mine', False), 'the secret is good once')
+        self.assertEqual(self.out['turnedDown']['error'][:2], [400, 'bad_code_verifier'])
+        self.assertIn('run out or was used already', self.out['turnedDown']['error'][2])
+        self.assertTrue(self.out['turnedDown']['same'], 'a reader already signed in stays signed in, as themselves')
+        self.assertEqual(self.out['noSecret'], {'email': ['no_secret', self.out['noSecret']['email'][1]], 'provider': 'no_secret', 'asked': []})
+
+    def test_the_service_is_told_the_hash_of_the_secret_and_never_the_secret(self):
+        secret = self.out['secret']
+        self.assertTrue(secret['letters'])
+        self.assertEqual(secret['sent'], secret['hash'])
+        self.assertFalse(secret['inBody'])
+        self.assertFalse(self.out['signedIn']['secretLeft'], 'a code typed in uses the secret up')
+        self.assertEqual(self.out['provider'], 'https://proj.example/auth/v1/authorize?provider=google&redirect_to=https%3A%2F%2Fsite.example%2Fp%2Fa.html'
+                         '&code_challenge=' + self.out['providerSecret']['hash'] + '&code_challenge_method=s256')
+        self.assertTrue(self.out['providerSecret']['fresh'], 'each sign-in has a secret of its own')
+        self.assertFalse(self.out['providerSecret']['inAddress'])
+
+    def test_what_the_service_put_in_the_address_is_taken_out_of_it(self):
+        self.assertEqual(self.out['cleaned'], ['/p/a.html?on=x#top', '/p/a.html', '/p/a.html#add-argument-agree', '/account.html?on=a-page', '/p/a.html?page=x&encode=1', '/p/a.html'])
+        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        start = src[src.index('  function start() {'):]
+        self.assertLess(start.index('replaceState'), start.index('config()'), 'before anything is fetched, so a file that fails to load leaves nothing in the address')
+
+    def test_an_address_anyone_can_write_is_checked_before_it_is_used(self):
+        """account.html?on= and ?who= are addresses a stranger can hand a reader. Only a page's own address or an
+        account's id is used from one, so no words of the stranger's are shown and no link leads off the site's pages."""
+        with open(JS, encoding='utf-8') as fh: src = fh.read()
+        self.assertIn('if (q.who && WHO.test(q.who))', src)
+        self.assertIn('if (q.on && ITEM.test(q.on))', src)
+        self.assertIn('var titles = Object.create(null);', src)
+        self.assertIn('if (!KEY.test(key)) return into;', src)
+        item, who = re.search(r"ITEM = /(.+?)/;", src).group(1), re.search(r"WHO = /(.+?)/i,", src).group(1)
+        for good in ('a-page', 'a-page other-page', '2026-budget'):
+            self.assertTrue(re.fullmatch(item.strip('^$'), good), good)
+        for bad in ('constructor', '__proto__', '../../x', 'a-page/../b', 'A-Page', 'a b c', 'a-page ', '<b>', 'a%20b', ''):
+            self.assertEqual(bool(re.fullmatch(item.strip('^$'), bad)), bad == 'constructor', bad)
+        self.assertTrue(re.fullmatch(who.strip('^$'), '11111111-2222-3333-4444-555555555555'))
+        self.assertFalse(re.fullmatch(who.strip('^$'), "11111111-2222-3333-4444-555555555555' or 1=1"))
 
     def test_a_thumb_is_named_as_the_page_script_names_it(self):
         """The two scripts must agree on what a thumb is about, or a vote kept in the browser could not be brought in."""
@@ -746,12 +995,11 @@ class TestTheAccountScript(unittest.TestCase):
     def test_signing_in_by_code_and_out_again(self):
         asked = self.out['signedIn']['asked']
         self.assertEqual(asked[0][:2], ['POST', '/auth/v1/otp?redirect_to=' + 'https%3A%2F%2Fsite.example%2Fp%2Fa.html%3Fx%3D1'])
-        self.assertEqual(json.loads(asked[0][2]), {'email': 'ann@example.org', 'create_user': True})
+        self.assertEqual(json.loads(asked[0][2]), {'email': 'ann@example.org', 'create_user': True, 'code_challenge': self.out['secret']['hash'], 'code_challenge_method': 's256'})
         self.assertEqual(asked[1][:2], ['POST', '/auth/v1/verify'])
         self.assertEqual(json.loads(asked[1][2]), {'type': 'email', 'email': 'ann@example.org', 'token': '123456'}, 'a code typed with spaces is the same code')
         self.assertEqual(self.out['signedIn']['user'], {'id': 'u-1', 'email': 'ann@example.org'})
         self.assertTrue(self.out['signedIn']['kept'])
-        self.assertEqual(self.out['provider'], 'https://proj.example/auth/v1/authorize?provider=google&redirect_to=https%3A%2F%2Fsite.example%2Fp%2Fa.html')
         self.assertEqual(self.out['signedOutAfter'], {'kept': False, 'last': ['POST', '/auth/v1/logout?scope=local']})
         self.assertTrue(self.out['unstored'])
 
@@ -791,7 +1039,7 @@ class TestThePageScriptLeavesAccountsToTheirOwn(unittest.TestCase):
         with open(os.path.join(HERE, 'contribute.js'), encoding='utf-8') as fh: src = fh.read()
         self.assertIn("SCRIPT.getAttribute('data-acct') != null", src)
         self.assertEqual(src.count("'account.js'"), 1)
-        self.assertRegex(src, r"if \(ACCT\) \{\n\s+if \(readKept\('ise-session'\)\.access_token \|\| /\[#&\?\]\(access_token\|error\|error_description\)=/", 'loaded for a kept sign-in or a return from one')
+        self.assertRegex(src, r"if \(ACCT\) \{\n\s+if \(readKept\('ise-session'\)\.access_token \|\| /\[#&\?\]\(code\|access_token\|error\|error_description\)=/", 'loaded for a kept sign-in or a return from one')
         self.assertIn("ACCT ? el('a', 'Sign in to count it', {'class': 'signin', href: UP + 'account.html'})", src)
         self.assertEqual(src.count('if (signed()) return;'), 2, 'the thumbs and the rating both step aside for a signed-in reader')
         with open(JS, encoding='utf-8') as fh: acct = fh.read()

@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'signin.csv')
 COUNTS = 'account_votes.csv'
 COUNT_FIELDS = ['key', 'on', 'agree', 'disagree', 'latest']
+MOST = 16 * 1024 * 1024               # bytes of a nightly count that will be read: the whole site's is under two million
 PAGE = 'account.html'
 TITLE = 'My account'
 SCRIPT = 'account.js'
@@ -98,8 +99,23 @@ def tally(cfg, opener=None):
     latest). Anyone may ask; the answer holds no name."""
     req = urllib.request.Request(cfg['project'] + '/rest/v1/rpc/tally', data=b'{}', method='POST',
                                  headers={'apikey': cfg['key'], 'Authorization': 'Bearer ' + cfg['key'], 'Content-Type': 'application/json'})
-    with (opener or urllib.request.urlopen)(req, timeout=60) as r: rows = json.loads(r.read().decode('utf-8') or '[]')
-    return clean(rows)
+    with (opener or urllib.request.urlopen)(req, timeout=60) as r: body = r.read(MOST + 1)
+    if len(body) > MOST: raise ValueError(f'the count is more than {MOST} bytes, far more than the site has pages for: nothing was written')
+    return clean(json.loads(body.decode('utf-8') or '[]'))
+
+
+def known(content):
+    """The addresses of the site's pages, and each (listed page, page it is listed on), read from the tables as plain
+    files. A vote can be cast for any address that is shaped like one, so the count is held to the ones that exist."""
+    def rows(name):
+        with open(os.path.join(content, name), newline='', encoding='utf-8') as fh: yield from csv.DictReader(fh)
+    pages = {r['key'] for r in rows('pages.csv') if r.get('key')}
+    return pages, {(r['claim'], r['page']) for r in rows('edges.csv') if r.get('claim') in pages and r.get('page') in pages}
+
+
+def real(rows, pages, listed):
+    """The rows that are about a page of the site, or about a page as it is listed on another."""
+    return [d for d in rows if d['key'] in pages and (not d['on'] or (d['key'], d['on']) in listed)]
 
 
 def clean(rows):
@@ -137,10 +153,12 @@ def write_counts(content, rows):
     return True
 
 
-def merged(votes, relevance, latest, rows):
+def merged(votes, relevance, latest, rows, pages=None):
     """The votes a page shows, with the public votes from accounts added to the ones recorded through GitHub. Returns
     (truth counts, relevance counts, latest, github): `github` is what each thumb had before the accounts were added,
-    keyed as a thumb is ('key' or 'key on'), which account.js needs to show a signed-in reader a count that is live."""
+    keyed as a thumb is ('key' or 'key on'), which account.js needs to show a signed-in reader a count that is live.
+    A count for a page the site no longer has (`pages`, the addresses it has) is left out."""
+    if pages is not None: rows = [d for d in rows if d['key'] in pages and (not d['on'] or d['on'] in pages)]
     votes = {k: dict(v) for k, v in votes.items()}
     relevance = {k: dict(v) for k, v in relevance.items()}
     latest = dict(latest)
@@ -166,7 +184,8 @@ def privacy(cfg):
         ('What an account keeps', 'An account is optional. It keeps the email address you signed in with, the name you chose, each thumb and each '
          'rating from 1 to 10 with the time you gave it, and whether each is public or private. It keeps no password, because there is none.', 'accounts'),
         ('Who sees a vote', 'You choose, for the account and for any one vote. A public vote is counted beside its thumb and listed under your name, '
-         'where anyone can see it. A private vote is shown to you alone and is in no count. Your email address is shown to nobody.'),
+         'where anyone can see it. A private vote is shown to you alone and is in no count. Your email address is shown to nobody. A name belongs to '
+         'one account: no second account can take a name that differs from yours only in capitals, accents, spaces or punctuation.'),
         ('Where it is kept', f'In a database run for this site by Supabase, at <span class="mono">{host(cfg)}</span>, which your browser talks to once you '
          'sign in or ask to. A page asks it for nothing before that. Your browser keeps the sign-in in its own storage so that you stay signed in.'),
         ('Removing it', f'<a href="{PAGE}">{TITLE}</a> lists everything kept for you. There you can make a vote private, remove it, download a copy '
@@ -190,7 +209,7 @@ CSS = (
     '.acct-form fieldset{border:1px solid var(--line);border-radius:4px;margin:0;padding:6px 11px 8px}.acct-form legend{font-weight:600;font-size:14px;padding:0 4px}'
     '.acct-form.inline{max-width:30rem;margin:10px 0}'
     '.go{font:600 15px/1.3 var(--sans);padding:8px 14px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--paper);cursor:pointer;text-align:center;display:inline-block}'
-    'a.go.provider{background:transparent;color:var(--navy)}.go[disabled]{opacity:.55;cursor:default}'
+    '.go.provider{background:transparent;color:var(--navy)}.go[disabled]{opacity:.55;cursor:default}'
     'button.lk{font:inherit;background:none;border:0;padding:0;color:var(--navy);cursor:pointer;text-decoration:underline}'
     'button.lk.danger{color:var(--dis-ink)}'
     '.acct-form button.x{position:absolute;top:0;right:0;font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;text-decoration:underline}'
@@ -207,8 +226,10 @@ def main(argv):
         if not on(cfg):
             print('accounts are off: nothing to count')
             return 0
-        rows = tally(cfg)
-        print(('written: ' if write_counts(argv[1], rows) else 'no change: ') + f'{len(rows)} items with a public vote')
+        answered = tally(cfg)
+        rows = real(answered, *known(argv[1]))
+        print(('written: ' if write_counts(argv[1], rows) else 'no change: ') + f'{len(rows)} items with a public vote'
+              + (f'; {len(answered) - len(rows)} left out, for addresses the site has no page at' if len(answered) != len(rows) else ''))
         return 0
     print(__doc__)
     return 2

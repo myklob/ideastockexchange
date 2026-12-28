@@ -5,8 +5,9 @@
 builds a three-page site with accounts on, starts the practice database, the data API and the real sign-in service
 behind it, and runs signin_trip.js: a thumb kept in the browser, signing in from its note with the code from the
 email, setting the account up, votes made public and private, a rating, the account page, what a stranger sees,
-signing out, signing in again by the link in an email, and deleting the account. It prints each step with PASS or
-FAIL and exits non-zero if any failed.
+signing out, signing in again by the link in an email, a link with a session written into it and a link opened in a
+browser that did not ask for it (neither signs anybody in), and deleting the account. It prints each step with PASS
+or FAIL and exits non-zero if any failed.
 
 It is run by hand, before anything about accounts is published, and is not part of the test suite: it needs two
 things the suite's runner does not have. Playwright (`require('playwright')` under node, with its Chromium), and the

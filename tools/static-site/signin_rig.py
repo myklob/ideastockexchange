@@ -143,7 +143,7 @@ class Postgres:
         if r.returncode:
             m = re.search(r'ERROR:\s+(\w{5}):\s+(.*)', r.stderr)
             raise Refused(m.group(1) if m else '', m.group(2) if m else r.stderr.strip())
-        return [line.split('\x1f') for line in r.stdout.splitlines() if line != '']
+        return [line.split('\x1f') for line in r.stdout.split('\n') if line != '']      # not splitlines: a name may hold a line separator
 
     def ask(self, sql, sub=None, role=None, claims=None):
         """One statement as the data API would run it for a caller: as the API's own login, switched to the caller's
@@ -266,7 +266,8 @@ class Api:
         except Refused as e:
             return status_of(e.code, 'sub' in claims), {'code': e.code, 'message': str(e), 'details': None, 'hint': None}
         text = rows[-1][0] if rows and rows[-1] else ''
-        return 200, json.loads(text) if text else None
+        try: return 200, json.loads(text) if text else None
+        except ValueError: return 200, text                     # a function that answers in plain text
 
     def stop(self):
         self.server.shutdown()
