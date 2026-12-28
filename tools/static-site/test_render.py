@@ -5941,7 +5941,7 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
             name = _plain(m.group(1)).strip(); block = self.h[m.end():nxt.start()]
             first = block.find('<table')
             above = block[:first] if first > -1 else ''
-            above = re.sub(r'<p class="cap"><strong>(?:Positive means|Core split):</strong>.*?</p>', '', above, flags=re.S)
+            above = re.sub(r'<(p|div) class="cap"><strong>(?:Positive means|Core split):</strong>.*?</\1>', '', above, flags=re.S)
             self.assertEqual(_plain(above).strip(), '', f'{name}: something is explained above the table')
             caps = [c.start() for c in re.finditer(r'<p class="cap below">', block)]
             if not caps: continue
@@ -6098,12 +6098,15 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         for fid, sec in (('add-assumption', 'assume'), ('add-bias', 'bias')):
             self.assertEqual(links[fid]['o'], {'sides': [x.lower() for x in RS.KINDS['equivalence'][sec]]}, f'{fid}: the sides are the belief page\'s')
 
-    def test_the_pattern_note_and_the_three_new_triggers(self):
-        from build_subpages import KINDS
-        for p_ in ('Different evidence', 'Different assumptions', 'Different policy implication'):
-            self.assertIn(p_, KINDS['equivalence']['patterns'][1])
-            self.assertIn(p_ + ':', self.t)
-        self.assertRegex(self.h, r'<p class="fine">Same truth conditions:')
+    def test_what_the_labels_mean_is_in_the_guide_and_not_on_the_page(self):
+        from build_subpages import KINDS, meanings
+        import reading as G
+        says, guide = meanings(KINDS['equivalence']['pattern_note']), str(next(p for p in G.other_pages() if p[0] == 'equivalence-page'))
+        for p_ in ('Same truth conditions', 'Different evidence', 'Different assumptions', 'Different policy implication'):
+            self.assertIn(p_, says)
+            self.assertIn(says[p_], guide)
+            self.assertNotIn(says[p_], self.t)
+        self.assertIn('reading.html#equivalence-page', self.h)
 
     def test_the_json_carries_the_pair_and_the_verdict(self):
         import render_site as RS
@@ -6196,6 +6199,19 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
         i = self.guide.find(f'<section id="{anchor}">')
         self.assertGreaterEqual(i, 0, f'the guide has no part {anchor!r}')
         return self.guide[i:self.guide.find('</section>', i)]
+
+    def test_the_guide_says_what_every_label_over_a_reason_means(self):
+        from build_subpages import KINDS, meanings
+        held = 0
+        for kind, K in KINDS.items():
+            part = self.part('work-page' if kind == 'media' else f'{kind}-page')
+            for labels, note in (('patterns', 'pattern_note'), ('patterns2', 'pattern_note2')):
+                says = meanings(K.get(note, ''))
+                self.assertEqual(sorted(says), sorted(w for side in K.get(labels, ()) for w in side), f'{kind}: each label is explained once')
+                for w, m in says.items():
+                    held += 1
+                    self.assertIn(f'<strong>{w}</strong>: {m}', part)
+        self.assertGreater(held, 50)
 
     def test_every_link_to_the_guide_lands_on_a_part_of_it(self):
         import reading as G

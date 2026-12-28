@@ -67,8 +67,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   risks.)
 >   1. Linkage Arguments (two stacked tables, "Reasons to agree/disagree that X
 >      bears on Y", each # / Reason (pattern), its Truth / Argument score / Linkage /
->      Importance / Uniqueness / Total score on a line under it; a Pattern note under them; four starter
->      patterns per side)
+>      Importance / Uniqueness / Total score on a line under it; four starter patterns per side, each
+>      explained in the guide)
 >   2. Equivalent Rephrasings (software only; X table + Y table: equivalency,
 >      linkage under phrasing, signed drift)
 >   3. Check Table (built from the pages above: exact Y, exact X, how X bears on
@@ -136,7 +136,7 @@ Every reason below is about whether X supports Y, not about whether X or Y is tr
 | 3 | Scope mismatch: X is about a different population, scale, or time than Y. Stretching it across that gap requires an assumption nobody has stated.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
 | 4 | Wrong parent: X really supports a different claim than Y: [name the claim it actually supports]. It sounds like it fits here, but it doesn't.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
 
-Pattern: the bold lead-in names the shape of each reason. Mechanism: X leads to Y through a named pathway with few steps. Necessity: no realistic way for X to be true without Y moving. Scope fit: same people, place and time. Monotonicity: more X means more Y across the whole range. Missing step: X reaches Y only if a hidden assumption holds. True but irrelevant: X can be true and Y does not budge. Scope mismatch: X is about a different population, scale or time. Wrong parent: X really supports a different claim than Y.
+What the bold words over a reason mean: [How to read this](https://myklob.github.io/ideastockexchange/beliefs/reading.html#linkage-page).
 
 *The Linkage Score is the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has argued yet, and every reason filed here counts from the day it is posted, by its Total score. So a linkage nobody has questioned reads 1.00, one objection nobody has answered halves it, and a reason filed for the link raises it. It reads no higher than the weakest of its necessary helping arguments holds up. A truth score reads this page’s truth instead, which counts a reason only once something stands behind it. See Argument Scores from Sub-Argument Scores (`/algorithms/reason-rank`).*
 

@@ -27,7 +27,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   The two beliefs (Belief X and Belief Y, each label linked to its page, with its truth score; their words are
 >      in the title, so the card does not repeat them)
 >   1. Equivalence Arguments (two stacked tables, # / Reason (pattern), its Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score on a line under it; a totals line; a Pattern note under it)
+>      Importance / Uniqueness / Score on a line under it; a totals line; what each pattern means is in the guide)
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
 >      bands, the scorecard rule printed for comparison and not used, how alike the two wordings read by spelling
 >      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
@@ -83,7 +83,7 @@ One page per belief. Reasons here are about whether the two claims have the same
 | 6 | Different assumptions: one rests on a premise the other does not need: [name the premise].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 | 7 | Different policy implication: holding one calls for a different action than holding the other: [name the two actions].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
-Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. Pattern: Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope, mechanism or magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.
+Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. What the bold words over a reason mean: [How to read this](https://myklob.github.io/ideastockexchange/beliefs/reading.html#equivalence-page).
 
 # ✅ Check Table
 

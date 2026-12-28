@@ -16,9 +16,10 @@ from evidence import FACTOR_START, REP_CAP
 from publish import CORE_BAR
 from similarity import MERGE as SAME_WORDS
 import html, re
+from itertools import zip_longest
 import wars as WARS
 
-from build_subpages import EQUIV_BANDS, KINDS
+from build_subpages import EQUIV_BANDS, KINDS, meanings
 
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
@@ -853,6 +854,16 @@ CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in orde
                'push it either way. Each is a claim with its own page, scored like any other.')
 
 
+def label_table(patterns, note):
+    """The words a kind of page sets over its reasons and what each says, for on the left and against on the right."""
+    says = meanings(note); cell = lambda w: f'<strong>{html.escape(w, quote=False)}</strong>: {html.escape(says[w], quote=False)}' if w else ''
+    return ['The words in small capitals over a reason say what kind of reason it is. A Reason Outline sets them with <code>Pattern:</code>, in '
+            'these words or others, and no score reads them.',
+            '<table class="plain"><thead><tr><th>Reasons to agree</th><th>Reasons to disagree</th></tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join(f'<td class="t" data-l="Reasons to {w}">{cell(x)}</td>' for w, x in zip(('agree', 'disagree'), pair)) + '</tr>'
+                      for pair in zip_longest(*patterns)) + '</tbody></table>']
+
+
 def exact_for(kind):
     "The method page's account of the rule a kind of page is scored by, as (words, site-relative target)."
     return EXACT_FOR.get(kind, FORMULA)
@@ -862,11 +873,13 @@ def other_pages():
     out = []
     for k, title in OTHER_TITLES.items():
         K = KINDS[k]
-        paras = [f'<strong>{html.escape(K["section"], quote=False)}.</strong> {html.escape(K["blurb"], quote=False)}', CHECK_TABLE] + OTHER_MORE.get(k, [])
+        paras = [f'<strong>{html.escape(K["section"], quote=False)}.</strong> {html.escape(K["blurb"], quote=False)}', *(label_table(K['patterns'], K['pattern_note']) if K.get('patterns') else ()), CHECK_TABLE] + OTHER_MORE.get(k, [])
         out.append((f'{k}-page', title, paras, exact_for(k)))
     work = []
     for a, t, text in WORK_PARTS:
         work += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
+        if a in ('work-quality', 'work-influence'):
+            n_ = '' if a == 'work-quality' else '2'; work += label_table(KINDS['media']['patterns' + n_], KINDS['media']['pattern_note' + n_])
     out.append(('work-page', 'A page for a book, study or other work', work, exact_for('media')))
     group = []
     for a, t, text in GROUP_PARTS:

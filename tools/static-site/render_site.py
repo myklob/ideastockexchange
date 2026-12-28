@@ -2684,8 +2684,7 @@ def render_special(c, pid):
                f'{f2(s["counted"]["listing"])} · {tot_name} {f2(s["counted"]["unheld"])}'
                + (f', held to {f2(s["score"])} by a necessary helping argument' if s['counted']['held_by'] else '') if counting else
                f'Total agree {f2(s["pro"])} · total disagree {f2(s["con"])} · {tot_name} {f2(s["truth"])}')
-        o.append((f'<p class="tot">{tot}</p>' if sp['args']['agree'] or sp['args']['disagree'] else '')
-                 + (f'<p class="fine">{esc(KD["pattern_note"])}</p>' if k == 'equivalence' and KD.get('pattern_note') else '') + '</section>')
+        o.append((f'<p class="tot">{tot}</p>' if sp['args']['agree'] or sp['args']['disagree'] else '') + '</section>')
         if k == 'media':
             o.append(H.section(KD['section2'], KD['blurb2']))
             o.append(two_sided(H, c, KD['agree2'], KD['disagree2'], pat_table(sp.get('iargs', {}).get('agree', []), s['rows']['iagree'], KD['patterns2'][0]), pat_table(sp.get('iargs', {}).get('disagree', []), s['rows']['idisagree'], KD['patterns2'][1])))

@@ -8,6 +8,8 @@
 #
 # Column grid (same as a belief page): A = the row's tab number, small and grey (the link; hidden on the web page),
 # B = Rank, C = Pattern, D = text, E..K = numbers; L..V the same for the right side; W and X hidden mirrors.
+import re
+
 from openpyxl.styles import Font
 from openpyxl.worksheet.datavalidation import DataValidation
 from build_pages import (basis_of, BASIS_OF, Page, CELL, PAGE, HL, TCELL, STRIP, is_page, CONSTS, MIRROR_TRUTH, COMPLETE_CELL, WIKI, IDFONT, IDLINK, kind_of, conf_ref, CONF_OF,
@@ -55,7 +57,7 @@ KINDS = {
                    f'IF($F$2="Prediction","If this came true (","If this were true (")&{QX}&"),"&{NL}&"it would necessarily "&IF($I$2="Weakens","weaken","strengthen")&" the belief that: "&{QY})))',
   readout='=IF($F$2="Interest","Bearing "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: how far the row X really speaks to the interest Y. X\'s importance page multiplies Y\'s validity by this number.","Linkage score "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 (wiki scale -1 to +1: "&TEXT(2*@TRUTH@-1,"+0.00;-0.00;0.00")&").   X passes truth "&TEXT($K$4,"0.00")&" x Link "&TEXT(@TRUTH@,"0.00")&" = "&TEXT($K$4*@TRUTH@,"0.00")&" to Y before Y\'s own Imp and Uniq.   1 = if X is true, Y must move; 0 = X can be true and Y does not budge.")',
   section='Linkage Arguments', wiki=('Linkage scores', WIKI['linkage']),
-  blurb='Every reason here is about whether X bears on Y, never about whether X or Y is true (each has its own page for that). The small capitals over a reason name its shape; the four per side are starters, not fixed content.',
+  blurb='Every reason here is about whether X bears on Y, never about whether X or Y is true (each has its own page for that).',
   agree='Reasons to agree that X bears on Y', disagree='Reasons to disagree that X bears on Y',
   patterns=(['Mechanism', 'Necessity', 'Scope fit', 'Monotonicity'], ['Missing step', 'True but irrelevant', 'Scope mismatch', 'Wrong parent']),
   pattern_note='Mechanism: X leads to Y through a named pathway with few steps. Necessity: no realistic way for X to be true without Y moving. Scope fit: same people, place and time. Monotonicity: more X means more Y across the whole range. Missing step: X reaches Y only if a hidden assumption holds. True but irrelevant: X can be true and Y does not budge. Scope mismatch: X is about a different population, scale or time. Wrong parent: X really supports a different claim than Y.',
@@ -110,7 +112,7 @@ KINDS = {
   blurb='One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true.',
   agree='Reasons to agree that X and Y are the same claim', disagree='Reasons to disagree (X and Y differ)',
   patterns=(['Same truth conditions', 'Same evidence settles both', 'Interchangeable in arguments', 'Same scope'], ['Different scope', 'Different mechanism', 'One-way implication', 'Different magnitude', 'Different evidence', 'Different assumptions', 'Different policy implication']),
-  pattern_note='Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope / mechanism / magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.',
+  pattern_note='Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope: other people, another place or another time. Different mechanism: the two work by different routes. Different magnitude: one says more of the same thing than the other. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.',
   assume=('Required for the two claims to be the same', 'Required for them to differ'),
   bias=('Biases toward merging', 'Biases toward splitting'),
   defs=['Equivalence score: this page\'s truth score. The Similar Beliefs table on X\'s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.']),
@@ -146,6 +148,11 @@ KINDS = {
   defs=['Quality: this page\'s truth score. Impact: the second score below. Y\'s page shows both on the work\'s row and multiplies them by Bears (a Type Media linkage page) and Imp (the work\'s importance page).',
         'Truth of what the work says is not scored here: each finding it reports gets its own page in the Evidence Ledger.']),
 }
+
+
+def meanings(note):
+    """A kind's `pattern_note` as {label over a reason: what it says}."""
+    return dict(re.findall(r'([A-Z][^:.]*): (.*?\.)(?= [A-Z][^:.]*: |$)', note))
 
 
 class SubPage(Page):
