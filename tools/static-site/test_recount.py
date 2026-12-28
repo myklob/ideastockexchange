@@ -106,11 +106,12 @@ class TheJob(unittest.TestCase):
             v = real(content)
             if refused in v.pages: raise KeyError('claim')
             return v._replace(pages={p: s._replace(score=s.score * times, entries={k: e._replace(weight=e.weight * times) for k, e in s.entries.items()}) for p, s in v.pages.items()})
-        def ask(repo, code, content, into, pools=None):
-            if pools is not None: return H.posted(content, pools)
+        def ask(repo, code, content, into, day=None):
             self.asked.append(code)
             rule = dict(re.findall(r'(?m)^(TIMES|REFUSED) = (.*)$', subprocess.run(['git', '-C', repo.root, 'show', f'{code}:{H.AT}tally.py'], capture_output=True, text=True).stdout))
-            try: return {p: MK.shown(s.score) for p, s in by(content, float(rule.get('TIMES', 1)), rule.get('REFUSED', '')).pages.items()}
+            try:
+                got = {p: MK.shown(s.score) for p, s in by(content, float(rule.get('TIMES', 1)), rule.get('REFUSED', '')).pages.items()}
+                return got          # nothing in these tables is dated, so the Score for a day is the page's own
             except Exception as e: return f'{type(e).__name__}: {e}'
         self.by = by
         for where, name, what in ((H, 'measure', lambda content: by(content, self.times, self.refused)), (H.Repo, 'ask', ask),
@@ -166,7 +167,7 @@ class TheJob(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as said, mock.patch.object(K, 'ROOT', self.r.root): code = MARKS.main([*asked, '--content', self.content, '--today', today])
         return code, said.getvalue()
 
-    def settle(self, today): return MARKS.take(self.content, datetime.date.fromisoformat(today), *MARKS.asked(self.r.root, datetime.date.fromisoformat(today)))
+    def settle(self, today): return MARKS.take(self.content, datetime.date.fromisoformat(today), MARKS.asked(self.r.root, datetime.date.fromisoformat(today)))
 
     def stopped(self, today):
         """What the job says as it stops, when it does stop and leaves every file as it was."""
@@ -186,7 +187,7 @@ class TheJob(unittest.TestCase):
 
     def pool(self, due='2026-10-31', page='b'):
         table, marks = self.table(), MK.read_marks(self.content)
-        return MK.Book(MK.read(self.content), lambda k: 0.5, None, lambda k, d: marks.get((k, d)), None,
+        return MK.Book(MK.read(self.content), lambda k: 0.5, None, lambda k, d: marks.get((k, d)),
                        lambda k, d, v: RC.left_out(table.get(RC.pool(k, d, v), ()))).line(page, due)
 
     def pool_b(self, due='2026-10-31'): return RC.pool('b', due, self.pool(due)['commit'])
@@ -361,13 +362,13 @@ class TestAWarGoesOnFromTheVersionItBeganFrom(TheJob):
         put('2026-09-02 09:00', [t.replace(',2026-09-02,', ',9/2/2026,', 1) for t in right]); named = 'wars.csv, line 2; stakes.csv, line 2'
         self.assertEqual('; '.join(H.unread(self.content)), named); before = self.rule('2026-09-02 12:00', 1.7); self.assertIsNotNone(self.night('2026-09-02', '12:05'), 'the record waits for a line that has no part in it')
         self.assertEqual((self.change(2), {k[:2] for k in self.table()}), (0.0, {('belief', 'b'), RC.war(2)[:2]}))
-        self.r.commit('2026-09-03 09:00', [FOR, AGAINST, BENEATH, (*MORE, dict(extra='added_by: ann | added: 2026-09-03'))], e1='rct'); filed = MK.shown(self.score() - self.score('b', before)); self.assertNotEqual(filed, 0.0)
+        self.r.commit('2026-09-03 09:00', [FOR, AGAINST, BENEATH, (*MORE, dict(extra='added_by: ann | added: 2026-08-25'))], e1='rct'); filed = MK.shown(self.score() - self.score('b', before)); self.assertNotEqual(filed, 0.0)
         marks = lambda *asked: self.marks('2026-09-04', *asked)
         self.assertEqual(marks('--due'), (0, '3\n'), 'one Score is waiting and two lines cannot be read'); code, said = marks('--record', '--dry-run')
         self.assertEqual((code, MK.read_marks(self.content)), (1, {})); self.assertIn(f'::error::No Score is written down while a line of these tables cannot be read, and a war or a bet counts for nothing until its line has been put right: {named}\n', said)
         put('2026-09-04 08:00', right); self.assertEqual((self.waiting('2026-09-04') > 0, marks('--due')), (True, (0, '1\n')))
         self.night('2026-09-04', '08:05'); self.assertEqual((self.change(1), self.change(2), self.ahead('2026-09-03')), (filed,) * 3, 'two begun at one Score on one page have come apart')
-        self.assertEqual((MK.read_marks(self.content), MK.read_posted(self.content)), ({('b', '2026-09-03'): self.score()}, {('b', '2026-09-03'): ('ann',)}))
+        self.assertEqual(MK.read_marks(self.content), {('b', '2026-09-03'): self.score()})
 
     def test_a_line_the_job_wrote_that_nobody_can_read_stops_it_until_it_is_put_right(self):
         """It may be the Score of a day that is over, or a change already left out. Passed over, the one would be worked out again on another
@@ -1449,30 +1450,30 @@ class TestABetPlacedAfterAChange(unittest.TestCase):
 
     def test_a_bet_put_right_the_same_day_opens_its_pool_again_and_leaves_what_the_first_had_met(self):
         self.bet(31, 'ann', 'higher', 'c' * 40); line = MK.read(self.content)[0]['line']
-        RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('a' * 40, '2026-09-29', 'c' * 40, line, line + 1.5)]})
+        RC.write(self.content, {RC.pool('a', '2026-09-30', 'c' * 40): [RC.Recount('a' * 40, '2026-09-09', 'c' * 40, line, line + 1.5)]})
         _, said, message = self.bet(31, 'ann', 'lower', 'd' * 40)
-        self.assertIn(f'will be lower than {line:+.2f} on 2026-10-31', said); self.assertIn(f'ends lower than {line:+.2f} on 2026-10-31', message)
+        self.assertIn(f'will be lower than {line:+.2f} on 2026-09-30', said); self.assertIn(f'ends lower than {line:+.2f} on 2026-09-30', message)
         self.assertEqual([(b['commit'], b['line']) for b in MK.read(self.content)], [('d' * 40, line)])
 
     def test_an_older_form_taken_a_day_later_joins_the_pool_as_it_opened(self):
         def on(day, **kw):
             import intake as K
-            form = stake(kind='score', **kw); form['issue'].update(created_at='2026-09-28T09:00:00Z', updated_at=f'{day}T10:00:00Z')
-            return K.process(form, content=self.content, run=Runner(say={('git', 'rev-parse', 'HEAD'): ('c' if day == '2026-09-28' else 'd') * 40 + '\n'}), root=self.root)
-        self.assertEqual(on('2026-09-28', number=31, login='ann', side='higher', amount='lots')['why'], 'bad amount')
-        self.assertEqual(on('2026-09-28', number=32, login='bob', side='lower')['did'], 'stake'); self.assertEqual(on('2026-09-29', number=31, login='ann', side='higher')['did'], 'stake')
-        bets = MK.read(self.content); self.assertEqual([(b['login'], b['date'], b['opened'], b['commit']) for b in bets], [('ann', '2026-09-29', '2026-09-28', 'c' * 40), ('bob', '2026-09-28', '2026-09-28', 'c' * 40)])
+            form = stake(kind='score', **kw); form['issue'].update(created_at='2026-09-08T09:00:00Z', updated_at=f'{day}T10:00:00Z')
+            return K.process(form, content=self.content, run=Runner(say={('git', 'rev-parse', 'HEAD'): ('c' if day == '2026-09-08' else 'd') * 40 + '\n'}), root=self.root)
+        self.assertEqual(on('2026-09-08', number=31, login='ann', side='higher', amount='lots')['why'], 'bad amount')
+        self.assertEqual(on('2026-09-08', number=32, login='bob', side='lower')['did'], 'stake'); self.assertEqual(on('2026-09-09', number=31, login='ann', side='higher')['did'], 'stake')
+        bets = MK.read(self.content); self.assertEqual([(b['login'], b['date'], b['opened'], b['commit']) for b in bets], [('ann', '2026-09-09', '2026-09-08', 'c' * 40), ('bob', '2026-09-08', '2026-09-08', 'c' * 40)])
         self.assertEqual([t.commit for t in RC.running([], bets, {})], ['c' * 40])
 
     def test_the_answer_names_the_number_the_pool_has_to_beat_now(self):
         done, said, _ = self.bet(31, 'ann', 'higher', 'c' * 40); line = MK.read(self.content)[0]['line']
-        self.assertIn(f'will be higher than {line:+.2f} on 2026-10-31', said)
-        RC.write(self.content, {RC.pool('a', '2026-10-31', 'c' * 40): [RC.Recount('a' * 40, '2026-09-30', 'c' * 40, line, line + 1.5)]})
+        self.assertIn(f'will be higher than {line:+.2f} on 2026-09-30', said)
+        RC.write(self.content, {RC.pool('a', '2026-09-30', 'c' * 40): [RC.Recount('a' * 40, '2026-09-12', 'c' * 40, line, line + 1.5)]})
         for number, login in ((32, 'bob'), (33, 'cat')):
             done, said, message = self.bet(number, login, 'lower', 'd' * 40)
             self.assertEqual(done['did'], 'stake')
-            self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-10-31', said); self.assertIn(f'That number is {line + 1.5:+.2f}, and a change in how Scores are counted moves it', said)
-            self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-10-31', message)
+            self.assertIn(f'will be lower than {line + 1.5:+.2f} on 2026-09-30', said); self.assertIn(f'{line + 1.5:+.2f} is where the Score began the month, as a change in how Scores are counted since then has moved it', said)
+            self.assertIn(f'ends lower than {line + 1.5:+.2f} on 2026-09-30', message)
         self.assertEqual({b['line'] for b in MK.read(self.content)}, {line}, 'the ledger keeps the line the pool opened at, and what moved it stands in its own table')
 
 
@@ -1489,11 +1490,15 @@ class TestTheDayAFormIsReadOn(unittest.TestCase):
         done = K.process(form, content=content, run=run, root=root)
         return done, content, ' '.join(a[a.index('--body') + 1] for a in run.ran('gh', 'issue', 'comment'))
 
-    def test_a_pool_opens_on_the_later_of_the_two(self):
-        for there, opened, due in (('2026-09-20 08:00', '2026-09-29', '2026-10-31'), ('2026-09-29 23:59', '2026-09-29', '2026-10-31'), ('', '2026-09-29', '2026-10-31'),
-                                   ('2026-09-30 00:01', '2026-09-30', '2026-10-31'), ('2026-10-01 00:01', '2026-10-01', '2026-10-31'), ('2026-10-31 08:00', '2026-10-31', '2026-11-30')):
+    def test_a_pool_opens_on_the_later_of_the_two_in_the_month_the_form_was_sent(self):
+        for there, opened in (('2026-09-05 08:00', '2026-09-09'), ('2026-09-09 23:59', '2026-09-09'), ('', '2026-09-09'),
+                              ('2026-09-10 00:01', '2026-09-10'), ('2026-09-20 00:01', '2026-09-20'), ('2026-09-30 23:00', '2026-09-30')):
             _, content, _ = self.read(stake(kind='score', side='higher', amount='25'), there); b = MK.read(content)[0]
-            self.assertEqual((b['opened'], b['date'], b['due']), (opened, '2026-09-29', due), f'the form was sent on 2026-09-29 and the tables were put there {there or "nobody knows when"}')
+            self.assertEqual((b['opened'], b['date'], b['due']), (opened, '2026-09-09', '2026-09-30'), f'the form was sent on 2026-09-09 and the tables were put there {there or "nobody knows when"}')
+        # read once its month is over, it is in no pool: that month's is closed, and the next month's was not the one it asked for
+        with mock.patch.object(K, 'today', lambda: '2026-10-02'):
+            done, content, said = self.read(stake(kind='score', side='higher', amount='25'), '2026-10-01 00:01')
+        self.assertEqual((done['did'], done['why'], MK.read(content)), ('nothing', 'bets closed', [])); self.assertIn('The next bets open on', said)
 
     def test_a_war_starts_on_the_later_of_the_two_and_not_after_its_last_day(self):
         for there, started in (('2026-09-20 08:00', '2026-09-29'), ('2026-09-30 00:01', '2026-09-30')):

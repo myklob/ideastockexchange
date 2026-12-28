@@ -13,8 +13,9 @@ holds up the pools and wars that settle on it and nothing else: the rest are wri
 somebody looks. While a line of one of the tables it goes by cannot be read nothing is written down at all (ledger.py): it may be a war or a bet
 that settles on the same row as another, or has to do with who cannot win.
 
-An account that added anything to a page, or to a page beneath it, while a pool on its Score was open cannot win from it, and who that is
-is written beside the Score, by the same tables and the same code. What is filed or folded into another page afterwards changes neither.
+The Score written down is the one a pool is paid on: everything filed by the end of the day, each entry counted by the days it has
+stood, a seventh a day and in full from the seventh (market.stood, history.settled). So an entry posted on the last day counts a
+seventh, and what decides a pool has been there long enough to be answered. A war that ends that day ends at the same number.
 
 What a change in how Scores are counted did to a pool or a war while it ran has to be known before its Score is written down
 (recount.py). The job that keeps the record of past Scores finds it and runs first; one that has met a change recounts.csv does
@@ -52,36 +53,32 @@ def waiting(content, today, marks=None):
     return sorted(both, key=lambda kd: (kd[1], kd[0]))
 
 
-def take(content, today, score_of, posted_of=lambda key, due: ()):
+def take(content, today, score_of):
     """Write down the Score for every pool and war that is waiting, to the two decimals a page shows.
-    score_of(key, day) is the page's Score at the end of that day, None when the page was not there or was not a belief
-    or claim, or LATER when the day cannot be worked out, which leaves the pool waiting. posted_of(key, day) is who cannot win from the
-    pool that settles on it that day, or LATER. Returns what was written, as [(key, the day, the Score or GONE)]."""
-    marks, new, posted = MK.read_marks(content), [], {}
+    score_of(key, day) is the Score the page is settled at for that day, None when the page was not there or was not a belief
+    or claim, or LATER when the day cannot be worked out, which leaves the pool waiting. Returns what was written, as
+    [(key, the day, the Score or GONE)]."""
+    marks, new = MK.read_marks(content), []
     for key, due in waiting(content, today, marks):
         v = score_of(key, due)
-        who = () if v is LATER or v is None else posted_of(key, due)
-        if v is LATER or who is LATER: continue
-        marks[(key, due)], posted[(key, due)] = MK.GONE if v is None else MK.shown(v), who
+        if v is LATER: continue
+        marks[(key, due)] = MK.GONE if v is None else MK.shown(v)
         new.append((key, due, marks[(key, due)]))
-    if new: MK.write_marks(content, marks, {(k, d): today.isoformat() for k, d, _ in new}, posted)
+    if new: MK.write_marks(content, marks, {(k, d): today.isoformat() for k, d, _ in new})
     return new
 
 
 def asked(root, today=None, ref='HEAD'):
-    """What take() asks of the days that are over, as (score_of, posted_of).
+    """What take() asks of the days that are over.
 
-    score_of(key, day) is the Score its page led with at the end of that day, counted from the tables and by the code that stood in the
-    repository at `root` then; None for a key with no belief or claim page then, and LATER for a day nothing can be counted for and for a
-    pool or a war that has met a change in how Scores are counted that is not written down yet. The versions are
+    score_of(key, day) is the Score its page is settled at for that day (history.settled), counted from the tables and by the code that
+    stood in the repository at `root` as the day ended; None for a key with no belief or claim page then, and LATER for a day nothing can
+    be counted for and for a pool or a war that has met a change in how Scores are counted that is not written down yet. The versions are
     counted the first time they are asked for, which takes a while, so --due never gets here. A version git cannot
     hand over stops the job, because what is written here is never rewritten and the next night's run works the same day
-    out just as well.
-
-    posted_of(key, day) is the accounts that had added anything to the page or to a page beneath it between the opening of the pool that
-    settles on it that day and the end of the day, by the same tables and the same code, and nobody where no pool does."""
+    out just as well."""
     import history as HISTORY
-    content, repo, days, who, behind = os.path.join(root, HISTORY.AT, 'content'), HISTORY.Repo(root, ref), {}, {}, []
+    content, repo, days, behind = os.path.join(root, HISTORY.AT, 'content'), HISTORY.Repo(root, ref), {}, []
     def score_of(key, due):
         if not behind:
             behind.append(HISTORY.waiting_for_a_change(content, repo, (today or today_utc()).isoformat()))
@@ -91,32 +88,25 @@ def asked(root, today=None, ref='HEAD'):
         if due not in days:
             try: days[due] = HISTORY.ended_with(repo, due)
             except HISTORY.Unreadable as why: print(f'::warning::No version by the end of {due} can be counted by its own code ({why})'); days[due] = None
-        return LATER if days[due] is None else repo.count(*days[due]).get(key)
-    def posted_of(key, due):
-        if due not in who:
-            pools = {k: [k, r['rows'], r['opened']] for (k, d), r in MK.opened_by(MK.read(content)).items() if d == due}
-            got = repo.posted(*days[due], list(pools.values())) if pools else []
-            if isinstance(got, str): print(f'::warning::Who had added to the pages bet on by the end of {due} cannot be told ({got})')
-            who[due] = None if isinstance(got, str) else dict(zip(pools, got))
-        return LATER if who[due] is None else who[due].get(key, ())
-    return score_of, posted_of
+        return LATER if days[due] is None else repo.count(*days[due], due).get(key)
+    return score_of
 
 
-def record(content=CONTENT, today=None, run=None, root=None, score_of=None, posted_of=lambda key, due: ()):
+def record(content=CONTENT, today=None, run=None, root=None, score_of=None):
     """Write down what is waiting and put it on the default branch. Returns what was written, which is nothing while a line of a
     table it goes by cannot be read."""
     import history as HISTORY, intake as IN
     today = today or today_utc()
     if not waiting(content, today) or HISTORY.unread(content): return []
-    if not score_of: score_of, posted_of = asked(root or IN.ROOT, today)
-    new = take(content, today, score_of, posted_of)
+    if not score_of: score_of = asked(root or IN.ROOT, today)
+    new = take(content, today, score_of)
     if not new: return []
     git = IN.Git(run or IN.subprocess_runner, root or IN.ROOT)
     git.identity()
     # a push that loses a race is redone on top of what is there: the rows already written are kept, and take() adds
     # only what is still missing
     git.push_master([MK.marks_path(content)], 'Record the Score for ' + ', '.join(f'{k} on {d}' for k, d, _ in new[:3])
-                    + (f' and {len(new) - 3} more' if len(new) > 3 else ''), lambda: take(content, today, score_of, posted_of))
+                    + (f' and {len(new) - 3} more' if len(new) > 3 else ''), lambda: take(content, today, score_of))
     return new
 
 

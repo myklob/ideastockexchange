@@ -23,8 +23,7 @@ left out of what the war reads (recount.py), so a side gains and loses only by w
 A page can be folded into the one that says the same (content/moved.csv), or taken off. A war over it keeps its own page and its
 file, because a game has the address. It has no Score to compare from then on, unless it was over before.
 
-A war is the opposite of a bet on a Score (market.py) in one respect. An account that bets on a Score cannot win by
-posting to the page. A war is fought by posting: a side's strength moves only with what is filed on the page or
+A war is like a bet on a Score (market.py) in this: whoever posts can win. A war is fought by posting: a side's strength moves only with what is filed on the page or
 beneath it (such as a reason, a finding or a prediction added, a source named for one already there, or one taken off), and what
 is added is argued down like anything else on the page.
 

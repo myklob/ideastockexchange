@@ -31,8 +31,8 @@ this file on the content first and it says the same thing in one line, before an
     python3 integrity.py content/        exits non-zero and names the loop
 
 The place an entry has in the edges table says when it arrived, because entries are only ever added at the end. A bet on a
-Score reads it to tell who posted after the bet was open, and a war of ideas to list what was added while it ran
-(render_site.posted_since, added_since). Three merges in December 2026 put a branch's entries above ones the main branch
+Score records how many there were when its pool opened, and a war of ideas reads the place to list what was added while it ran
+(render_site.added_since). Three merges in December 2026 put a branch's entries above ones the main branch
 already held, which moved up to 12,734 of them, so a pull request is checked against the table it is merged into:
 
     python3 integrity.py content/ before.csv     also exits non-zero when an entry of before.csv has changed its place or is gone

@@ -442,20 +442,26 @@ because a sale can only sell what was bought before it. Every account starts wit
 market layer runs under (`docs/MARKET_LAYER_SPEC.md`): scores go to the market and nothing comes back. Not built: the
 ledger in the SQL, SQLite and XML exports (it is published as `data/stakes.csv`).
 
-**A bet on a Score.** A belief or claim page also takes bets on whether its Score will be higher or lower on a set day
-than it was when the betting opened (ledger kind `score`). Every bet placed on one page in one month is one pool, which
-settles on the last day of the month after. The first bet fixes the Score to beat, compared at the two decimals a page
-shows, and every row of the pool carries it. Once the day is over `marks.py` writes the Score the page had when it ended to
-`content/marks.csv` (`.github/workflows/marks.yml` runs it nightly) and never rewrites it. It reads that day's own version of
-the tables by that day's own code (`history.ended_with`), so neither what was filed nor what was changed in the code in the hours before the job ran is in the number. Tables that cannot
-be read are never published, so where a day's last version is one of those the version before it is read; where no version up to
-the end of that day can be read, the bets and wars that end on it wait, every other one is settled, and the job ends with an error. The
-money on the side that was wrong is shared among the accounts on the side that was right; every stake is returned when
-the Score shows exactly the number to beat, the page is gone, or nobody who can be paid was right. An account that added anything
-to the page or a page beneath it between the opening of the pool and the end of its day wins nothing from that pool, because a Score counts every reason
-from the day it is posted: a stake that was right comes back with no winnings, and intake refuses a bet from an account
-that has already posted. Who had posted by the end of the day is written down beside the Score (`posted` in `marks.csv`), read from the same
-tables by the same code (`history.posted`), so what is filed or folded into another page afterwards never changes who was paid. A change in how Scores are counted moves the number to beat as far as it moved the Score (below).
+**A bet on a Score.** A belief or claim page also takes bets on whether its Score will end the calendar month higher or
+lower than it began it (ledger kind `score`, `market.py`). Every day is a UTC day. Every bet placed on one page in one
+month is one pool. Bets are taken from the 1st to the 15th (`market.LAST_BET`) and the pool settles on the last day of
+the month (`market.due_of`). The number to beat is the Score as the month began: everything filed before the 1st,
+counted when the pool's first bet is recorded (`market.filed_before`, `render_site.opening_of`) and carried on every row
+of the pool. Once the last day is over `marks.py` writes the Score the pool is paid on to `content/marks.csv`
+(`.github/workflows/marks.yml` runs it nightly) and never rewrites it. That Score counts each entry by the days it has
+stood, a seventh a day and in full from the seventh (`market.stood`, `history.settled`), so an entry posted on the last
+day counts a seventh. It is read from that day's own version of the tables by that day's own code
+(`history.ended_with`). Tables that cannot be read are never published, so where a day's last version is one of those
+the version before it is read; where no version up to the end of that day can be read, the bets and wars that end on it
+wait, every other one is settled, and the job ends with an error. The whole pool goes to the side that was right, in
+proportion: with H on higher and W on lower, a dollar on higher pays (H + W) / H. Every stake is returned when the Score
+shows exactly the number to beat, the page is gone, or nobody backed the side that was right. **Whoever posts can win**:
+an account that bets and then files the reason that moves the Score is paid like any other (the owner, December 2026:
+"Posters can win. That is the whole point."). How Scores are counted changes on the 1st of a month and at no other
+time; `next_rule.py` holds the change proposed for next month, and from the 15th every page shows its Score under it
+beside the Score it has. Should the count change inside a month all the same, the number to beat moves as far as the
+change moved the Score (below). The bets are play money, and a Score is worded as a question for an exchange that takes
+real money only once its page meets `market.READY`.
 
 **Score History.** `content/history.csv` has a line for each day on which a belief or claim page's Score came out different
 from the day before (`day,page,score,moved`), back to 2026-09-19, the first day of the tables, and
@@ -494,8 +500,8 @@ market on Polymarket a button, Show its price, opens the card Polymarket makes f
 `price()` in `page.js`); a Kalshi link has none, because Kalshi's developer agreement (`exchanges.TERMS`) keeps its
 prices for a member's own trading. `content/issues.csv` groups the markets with the most money bet on them into issues
 and names, for each issue, the page that argues what should happen (`issues.py`, `should.html`). That page's Market
-Question asks whether its Score will be above zero on the last day of a half year, which `marks.py` writes down; the
-question says that anyone can move a Score by posting.
+Question asks whether its Score will be above zero on the last day of next month, and is shown only once the page meets
+`market.READY`; `marks.py` writes the Score of every listed issue down at the end of every month.
 
 **A war of ideas, and the files a game reads.** The owner's idea, from an early note of his: a player picks the idea
 he thinks is best and his character's strength follows how that idea does, the game downloading the strengths about
