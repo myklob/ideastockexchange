@@ -298,10 +298,10 @@ in all four here, and four implementations of a rule is four chances to be wrong
   as a truth starting point of 1.40, which is not a probability. A port checked only against the data that
   happens to exist is not a port, it is a coincidence.
 - **Price with a range, not a point.** A cost or benefit row carries `magnitude`, and optionally `mag_low` and
-  `mag_high` in the same units. A row that states one figure and no range is marked as such on the page and in
-  the structural checks, because a decision cannot be checked against a point estimate: the reader cannot tell
-  whether the net survives the estimate being wrong, which is usually the whole question. None of the rows in
-  this corpus state a range yet, so every belief page says so.
+  `mag_high` in the same units. The rows that state one figure and no range are counted under the tables and in the
+  structural checks, because a decision cannot be checked against a point estimate: the reader cannot tell
+  whether the net survives the estimate being wrong, which is usually the whole question. A row nobody has priced
+  shows its Likelihood alone.
 - **Publish numbers two people can get the same answer for.** Nothing published carries more precision than
   the engine's own tolerance of 1e-9, and `test_render.py::TestThePublishedNumbersAreReproducible` fails the
   build if anything does. One field did: the confidence inside each page's verdict went out raw while every

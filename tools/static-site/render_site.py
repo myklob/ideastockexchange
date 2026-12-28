@@ -4150,9 +4150,9 @@ def render_topic(c, tkey, title):
              'can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts: '
              f'{scale("direction", "Direction", "direction")} (which way it runs), {scale("claim-strength", "Claim Strength", "strength")} '
              f'(how absolute), and {scale("specificity", "Specificity", "specificity")} (where it sits on the general-to-specific tree). The address '
-             'places a claim; it merges nothing by itself. Two claims worded nearly alike are flagged as a <a href="../grouping.html">possible '
-             'duplicate</a> for someone to argue. Filed as reasons on one side of a page, they share the worth of one in its Score from the '
-             'start; a truth score counts each in full until a uniqueness page is argued.</div>')
+             'places a claim; it merges nothing by itself. Two claims worded alike are flagged as a <a href="../grouping.html">possible '
+             'duplicate</a> for someone to argue. Reasons on one side of a page whose wording is nearly identical share the worth of one in '
+             'its Score from the start; a truth score counts each in full until a uniqueness page is argued.</div>')
     o.append(notes([
         ('Where the scores come from', 'Every score on this page is read from a belief filed under this topic, or from a page beneath one.'),
         *([('Importance', 'The highest importance among the beliefs here, each the validity of the most valid interest it lists. It is grey while '
@@ -4619,7 +4619,7 @@ EXPLAIN = [
      'method.html#tally'),
     ('scores', 'Scores',
      'Every belief on the site and everything argued beneath one, each with the Score its page leads with, its truth score, the argument-based score and the test-based score behind that, how much a belief matters, and, under a claim used as a reason, how strongly it bears on each page that uses it. Each kind of page has a list of its own, a hundred to a screen with the highest Score first (books, studies and other works by Truth), and the box above the list searches every one of them.',
-     'Score is the number a page leads with; which rule counts it depends on the kind of page. Truth is what a page passes up to the pages that use it as a reason. Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree, from an even start. Verification is the test-based score: it starts where the source the claim rests on puts it, and the claim\'s findings and predictions move it from there. Truth is the average of the two, each weighted by how much stands behind it, so it always lies between them and the lists show it last, as the Total. Logical validity reads no higher than the weakest premise the claim depends on. Importance is how valid the most valid need at stake in a belief is, taken from the interests the belief lists on its own page; it is blank until one is listed. Linkage and importance belong to a use and not to a claim: the same claim can bear strongly on one page and barely on another, so each use has a line of its own under the claim. A grey number is a starting value that nobody has argued or tested yet.',
+     'Score is the number a page leads with; which rule counts it depends on the kind of page. Truth is what a page passes up to the pages that use it as a reason. Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree, from an even start. Verification is the test-based score: it starts where the source the claim rests on puts it, and the claim\'s findings and predictions move it from there. Truth is the average of the two, each weighted by how much stands behind it, so it always lies between them and the lists show it last, as the Total. Logical validity reads no higher than the weakest premise the claim depends on. Importance is how valid the most valid interest at stake in a belief is, taken from the interests the belief lists on its own page; it is blank until one is listed. Linkage and importance belong to a use and not to a claim: the same claim can bear strongly on one page and barely on another, so each use has a line of its own under the claim. A grey number is a starting value that nobody has argued or tested yet.',
      'Because one number hides which kind of support a claim has. A claim can be well argued and never tested, or tested and badly argued, and those need different work. And a true claim that does not bear on the belief it is filed under, or does not matter to it, should count for little there however true it is.',
      'method.html#parts'),
     ('costs', 'Costs and benefits',
@@ -9531,7 +9531,7 @@ def render_vocab(c, title):
                                      'is fair. Each kind of claim has its own questions, and a post from this list answers each one.')],
         [('types.html', 'What each kind of claim has to show')], heading='About the kinds'))
     o.append('<section id="programs"><h2><span>For programs and AI assistants</span></h2>')
-    o.append('<p>The same list as data: <a href="data/vocab.json">data/vocab.json</a>. Every claim page carries its numbers and rows as '
+    o.append('<p>The same list as data: <a href="data/vocab.json">data/vocab.json</a>. Every claim page carries its numbers and entries as '
              'structured data in the page itself, in the schema.org vocabulary search engines read, with the terms schema.org has no word '
              'for defined in <a href="data/ise-context.jsonld">data/ise-context.jsonld</a>; the full numbers for a page are beside it at '
              '<code>p/&lt;key&gt;.json</code>, and the two tables behind everything are on the <a href="method.html#data">method page</a>. '

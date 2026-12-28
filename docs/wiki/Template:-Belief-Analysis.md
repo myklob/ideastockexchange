@@ -127,8 +127,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       the scored cost-benefit trees read sideways)
 >       a. Core Values Conflict (Value / Supporters Rank / Opponents Rank / Gap /
 >          Why; ranks typed; + what-would-shift row)
->       b. Interests and Motivations, the Supporters side (Interest, a need with
->          a subject, with Measured By and Prevalence under it / Validity /
+>       b. Interests and Motivations, the Supporters side (Interest, who wants
+>          what, with Measured By and Prevalence under it / Validity /
 >          Drives / Score / Value; Score = Validity x Drives; under the side, a
 >          Pretextual or low validity line naming each interest whose validity
 >          reads 0.20 or lower, only when the side has one)
@@ -303,7 +303,7 @@ These are the measurements that would settle this debate if both sides committed
 |---|---|---|---|---|---|---|
 | [Criterion]<br>How it is measured: [method]<br>A reading that would strengthen the belief: [reading]<br>A reading that would weaken it: [reading] |   | [High / Medium / Low] | [High / Medium / Low] | [High / Medium / Low] | [High / Medium / Low] |   |
 | *[Failing criterion: at least one criterion that does not work, scored low, with reasons. A page that lists only good criteria has not shown anyone where the line is.]*<br>[why it feels relevant and is not: both sides predict the same reading, or the reading tracks something other than the claim. Say which.] | [low] | Low |   | Low |   |   |
-| Validity, Reliability, Linkage and Importance are labels typed by the author, not computed, and no score reads them; Score is the criterion page’s own truth. The Latest Reading column is the open invitation. It stays blank until somebody fills it with a sourced number, and filling one does more for this page than a hundred people agreeing with it. Missing a criterion entirely? Propose one (`/contact`) with your reasons for its validity, reliability, linkage, and importance, and say what reading would cut against your own position. The community scores it. |   |   |   |   |   |   |
+| Validity, Reliability, Linkage and Importance are labels typed by the author, not computed, and no score reads them; Score is the criterion page’s own truth. Latest Reading is a sourced number somebody has found; its column is shown once one of the page’s criteria has one, and finding one does more for this page than a hundred people agreeing with it. Missing a criterion entirely? Propose one (`/contact`) with your reasons for its validity, reliability, linkage, and importance, and say what reading would cut against your own position. The community scores it. |   |   |   |   |   |   |
 
 # 🧪 Falsifiability Test
 
@@ -397,7 +397,7 @@ Counts always add. Expected values are added only when every priced row in the c
 |---|---|---|---|---|
 | [An interest from the tables below that collects a benefit or pays a cost] |   |   |   |   |
 
-Expected Value = Magnitude × Likelihood, where Likelihood is the truth score of the cost or benefit’s own page. Nets add only within one unit; a page priced in two units shows two nets and no single one. The band under a net takes every benefit at its low end and every cost at its high end. The estimate and its range are typed by the author; a row that states one figure and no range is marked, because a single number is not an estimate a decision can be checked against.
+Expected Value = Magnitude × Likelihood, where Likelihood is the truth score of the cost or benefit’s own page. Nets add only within one unit; a page priced in two units shows two nets and no single one. The band under a net takes every benefit at its low end and every cost at its high end. The estimate and its range are typed by the author. A row nobody has priced shows its Likelihood alone, and the readout counts the priced rows with no range, because a single number is not an estimate a decision can be checked against.
 
 ## 🎯 Short vs. Long-Term
 
@@ -422,21 +422,21 @@ Both sides hold these values. The disagreement is about priority order, not whet
 
 ## 💡 Interests and Motivations
 
-Each interest is a need with a subject (who needs what), argued two ways that never borrow from each other. Validity asks whether the need should be honored, and is settled on the interest’s own page by the mirror test: would the side accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, how many of them there are and how much power they have never count. Drives asks whether this need is really why the side holds its position, settled by the side’s record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Score = Validity × Drives, and the table ranks by it. Prevalence is typed by a person, not computed, so it carries its source in a parenthetical; a typed number without a source stays blank. A motive that is real and illegitimate stays in the table with its low validity, and the same suspicion applies to both sides. An interest shared by several beliefs has one page, built from the Interest Evaluation template, and every belief that lists it reads the same scores.
+Each interest is one sentence that says who wants what, argued two ways that never borrow from each other. Validity asks whether the interest should be honored, and is settled on the interest’s own page by the mirror test: would the side accept the same interest honored for its opponents, and what happens if everyone pursues it? Who holds the interest, how many of them there are and how much power they have never count. Drives asks whether this interest is really why the side holds its position, settled by the side’s record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Score = Validity × Drives, and the table ranks by it. Prevalence is typed by a person, not computed, so it carries its source in a parenthetical; a typed number without a source stays blank. A motive that is real and illegitimate stays in the table with its low validity, and the same suspicion applies to both sides. An interest shared by several beliefs has one page, built from the Interest Evaluation template, and every belief that lists it reads the same scores.
 
 **Supporters**
 
-| Interest (a need with a subject; its page argues validity) | Validity | Drives | Score | Value |
+| Interest (who wants what; its page argues validity) | Validity | Drives | Score | Value |
 |---|---|---|---|---|
-| [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
+| [Who] want [what].<br>Measured by: [what would show the interest is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
 Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
 **Opponents**
 
-| Interest (a need with a subject; its page argues validity) | Validity | Drives | Score | Value |
+| Interest (who wants what; its page argues validity) | Validity | Drives | Score | Value |
 |---|---|---|---|---|
-| [Who] need [what].<br>Measured by: [what would show the need is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
+| [Who] want [what].<br>Measured by: [what would show the interest is met] · Prevalence (typed, with source): [share] ([survey or record, year]) |   |   |   | [Fairness / Accountability / Liberty / Security / ...] |
 
 Pretextual or low validity: [each interest on this side whose validity reads 0.20 or lower, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]
 
@@ -446,7 +446,7 @@ Pretextual or low validity: [each interest on this side whose validity reads 0.2
 |---|---|---|---|
 |   |   |   |   |
 
-Primary conflict pair (computed: the interest with the highest Validity × Drives on each side) [Supporter interest] ([Validity] × [Drives]) against [Opponent interest] ([Validity] × [Drives]). [Share]% of the paired weight sits on the supporting side. This is the one disagreement actually driving the debate: the product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy need nobody is moved by. Validity and Drives are different numbers; conflating them is a scoring error. Never typed: the line is read off the two interest tables.
+Primary conflict pair (computed: the interest with the highest Validity × Drives on each side) [Supporter interest] ([Validity] × [Drives]) against [Opponent interest] ([Validity] × [Drives]). [Share]% of the paired weight sits on the supporting side. This is the one disagreement actually driving the debate: the product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy interest nobody is moved by. Validity and Drives are different numbers; conflating them is a scoring error. Never typed: the line is read off the two interest tables.
 
 ## 🎭 Advertised vs. Actual Motivations
 
@@ -656,7 +656,7 @@ Fallacy detection by pattern-matching the prose is not done: a score moved by a 
 |---|---|---|
 | Argument score / Evidence score / Prediction contribution / Belief score / Positive total / Negative total / Starting point / Weight of the starting point / Truth score, argued / Truth score / ReasonRank / Work value / Completeness |   | [One line each: the formula, with the numbers above filled in] |
 
-Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it: a position on the topic axis; the source type, replications and share agreeing on each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
+Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it, naming only what this page has: a position on the topic axis; the source type, replications and share agreeing for each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
 
 Cite this page: [Belief]. Idea Stock Exchange, belief page [Page_Key], truth [Truth_Score], confidence [Confidence]%, revision [Revision] of [Date].
 

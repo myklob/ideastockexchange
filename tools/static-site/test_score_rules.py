@@ -22,7 +22,7 @@ PAGES = [dict(key='b', kind='belief', text='Cities should plant more street tree
               etype='statistics', erq='1', erp='100'),
          dict(key='i', kind='importance', text='How much cooler pavement matters to whether cities should plant trees.', parent='b',
               x='r', y='b', rowkind='reason to agree'),
-         dict(key='n', kind='interest', text='City residents need relief from summer heat.', parent='b'),
+         dict(key='n', kind='interest', text='City residents want relief from summer heat.', parent='b'),
          dict(key='u', kind='uniqueness', text='Whether cooler pavement repeats another reason to plant trees.', parent='b', x='r', y='b')]
 EDGES = [dict(page='b', section='argument', side='agree', claim='r', link='l', imp='i', uniq='u'),
          dict(page='b', section='argument', side='disagree', claim='r2'),
@@ -196,10 +196,21 @@ class TestTheScore(unittest.TestCase):
         self.assertEqual(labelled(panel(self.html['l']), 'Truth score'), '', 'a page scored by its truth score prints it twice')
 
     def test_a_policy_points_to_what_acting_on_it_would_cost_and_gain(self):
-        b = self.c.tabs['b']
-        self.assertEqual(RS.debate_of(self.c, b)['id'], 'policy')
-        self.assertIn('href="#add-cba"', labelled(panel(self.html['b']), 'Costs and benefits'))
-        self.assertEqual(labelled(panel(self.html['r']), 'Costs and benefits'), '')
+        """Where somebody has filed a cost or a benefit; nothing is said of one nobody has filed, and nothing of a price nobody
+        has given (the owner, December 2026: "Just hide fields that don't have findings yet")."""
+        self.assertEqual(RS.debate_of(self.c, self.c.tabs['b'])['id'], 'policy')
+        self.assertEqual(labelled(panel(self.html['b']), 'Costs and benefits'), '')
+        gain = dict(page='b', section='cba', side='agree', text='Fewer people would be hurt.')
+        def line(*rows):
+            with tempfile.TemporaryDirectory() as d:
+                IT.write_csv([dict(p) for p in PAGES], [dict(e) for e in EDGES] + list(rows), d, topics=TOPIC)
+                c = RS.Corpus(d, 'x'); c.prov = self.c.prov
+                self.assertEqual(labelled(panel(RS.finish(RS.render_special(c, c.tabs['l']))), 'Costs and benefits'), '')
+                return labelled(panel(RS.finish(RS.render_belief(c, c.tabs['b']))), 'Costs and benefits')
+        listed = line(gain)
+        self.assertIn('href="#costs"', listed); self.assertRegex(words(listed), r'with a stake \( ?Cost-Benefit Analysis ?\)')
+        self.assertIn(': net expected value +', line(dict(gain, category='dollars a year', magnitude=500)))
+        self.assertIn('they make no single net', line(dict(gain, category='dollars a year', magnitude=500), dict(gain, text='Fewer visits.', category='visits a year', magnitude=5)))
 
     def test_every_link_in_the_panel_lands_on_something_that_exists(self):
         """The build's link check stops at the #, so a panel link to a section a page does not have would pass it."""
@@ -252,6 +263,11 @@ class TestTheScore(unittest.TestCase):
         for key in self.html:
             found = re.findall(r'[^.]{0,60}\brows?\b[^.]{0,60}', words(self.html[key]), re.I)
             self.assertEqual(found, [], key)
+        # and the guide and the list of kinds of post, which a reader opens to learn what a word on a page means
+        for name in ('reading.html', 'vocab.html'):
+            with open(os.path.join(self.out, name), encoding='utf-8') as fh: said = words(re.sub(r'<script\b.*?</script>', ' ', fh.read(), flags=re.S))
+            self.assertGreater(len(said), 5000, name)
+            self.assertEqual(re.findall(r'[^.]{0,60}\brows?\b[^.]{0,60}', said, re.I), [], name)
 
 
 if __name__ == '__main__':

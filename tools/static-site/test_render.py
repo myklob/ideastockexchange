@@ -260,7 +260,8 @@ class TestTheRenderedSite(unittest.TestCase):
                   'No deadline stated', 'inputs not filled in', 'Not mapped yet', 'None found.', 'No work here has one yet',
                   'no belief here lists an interest yet', '>not argued yet<', '>not recorded<', '>none yet<', '>none<', '>None.<',
                   'No reason on this side yet', 'has been added yet', 'nobody on record either way', '>unpriced<', '>not priced<', '>none stated<',
-                  '>not yet read<', 'no estimate typed, likelihood', 'Not answered until both', 'Measured: no figure')
+                  '>not yet read<', 'no estimate typed, likelihood', 'Not answered until both', 'Measured: no figure',
+                  'no cost or benefit is listed yet', 'costs and benefits is priced yet')
 
     def test_a_part_with_nothing_filed_is_not_shown_and_not_announced(self):
         """The owner, December 2026, of a line that read "Evidence Ledger: no findings cited yet": "Don't do this. Just
@@ -978,12 +979,64 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
             self.assertNotIn('nothing here is typed', t, f'{pid} says nothing is typed')
             self.assertNotIn('only typed numbers in the system', t, f'{pid} says the estimates are the only typed numbers')
 
-    def test_the_engine_footer_names_what_was_typed(self):
-        for b in list(self.c.beliefs)[:20]:
-            t = readable(self.html[b])
-            self.assertIn('because an author typed it', t)
-            self.assertIn('the load-bearing flag on each component', t)
-            self.assertNotIn('the bottom line', t)
+    def _typed(self, key):
+        """The words the last line of a page's Scoring Engine should hold, read off the tables and not off the page's own code."""
+        import ise_tables as IT
+        p, at = self.tables[0][key], self.tables[1].get(key, {})
+        cell = lambda row, *names: any((row.get(n) or '').strip() for n in names)
+        extra = lambda section, *names: any(cell(IT.parse_extra(e.get('extra')), *names) for e in at.get(section, []))
+        source = lambda rows, whose: ('' if not any(cell(r, 'etype', 'erq', 'erp') for r in rows) else 'the source type'
+                                      + (', replications and share agreeing' if any(cell(r, 'erq', 'erp') for r in rows) else '') + ' for ' + whose)
+        kind, topic = p['kind'], self.c.topics.get(self.c.topic_of(self.c.tabs[key]) or '')
+        if kind not in ('belief', 'claim'):
+            return [words for words, names in {
+                'media': (('the type of work', ('type',)), ('the line on what it shows', ('bridge',))),
+                'interest': (('what the interest is measured by', ('measured_by',)), ('the value it serves', ('value',)), ('the expected readings', ('if_true', 'if_false')), ('the latest reading', ('latest',))),
+                'linkage': (('the kind of thing it connects', ('type',)), ('the direction it pushes', ('direction',)), ('the one-sentence bridge', ('bridge',))),
+                'importance': (('the kind of entry it weighs', ('rowkind',)), ('the one-sentence bridge', ('bridge',))),
+                'driver': (('the side the interest drives', ('direction',)), ('the one-sentence bridge', ('bridge',))),
+            }.get(kind, (('the one-sentence bridge', ('bridge',)),)) if cell(p, *names)]
+        money = at.get('cba', [])
+        found = [self.tables[0][e['claim']] for e in at.get('evidence', []) if e.get('claim') in self.tables[0]]
+        return [w for w in (
+            'the position on the topic axis' if cell(p, 'positivity') and (not topic or cell(topic, 'axis')) else '',
+            source([p], 'this ' + kind), source(found, 'each finding'),
+            'the four labels on each objective criterion' if extra('criterion', 'validity', 'reliability', 'linkage', 'importance') else '',
+            "the supporters' and opponents' value rankings" if extra('value', 'srank', 'orank') else '',
+            'the load-bearing flag on each component' if extra('component', 'lb') else '',
+            'the cost and benefit estimates' + (' and their ranges' if any(cell(e, 'mag_low', 'mag_high') for e in money) else '') if any(cell(e, 'magnitude') for e in money) else '') if w]
+
+    def test_the_scoring_engine_names_what_was_typed_on_the_page_and_nothing_else(self):
+        """Every claim page said an author had typed its value rankings, criterion labels and cost estimates, none of which a
+        claim has, because one list was written for each kind of page (December 2026)."""
+        import ise_tables as IT
+        pages, edges = IT.read_csv(os.path.join(HERE, 'content'))
+        at = {}
+        for e in edges: at.setdefault(e['page'], {}).setdefault(e['section'], []).append(e)
+        type(self).tables = ({p['key']: p for p in pages}, at)
+        said, wrong = {}, []
+        for pid, h in self.html.items():
+            if isinstance(pid, str): continue
+            got = re.search(r'What it reads but does not compute, because an author typed it: (.*?)\.</', h, re.S)
+            want = self._typed(self.c.key[pid])
+            for w in want or ['nothing']: said.setdefault(w, set()).add(self.c.kind(pid))
+            if (readable(got.group(1)).split('; ') if got else []) != want: wrong.append((self.c.key[pid], got and got.group(1), want))
+        self.assertEqual(wrong[:5], [], f'{len(wrong)} pages name something nobody typed there, or leave out something somebody did')
+        for w in ('nothing', 'the load-bearing flag on each component', 'the four labels on each objective criterion', 'the one-sentence bridge', 'the source type for this claim'):
+            self.assertIn(w, said, 'no page was read that shows this case')
+
+    def test_an_interest_page_defines_only_what_it_has(self):
+        """630 interest pages explained the readings in a check table they did not have (December 2026)."""
+        seen = {}
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) != 'interest': continue
+            sp, defs = self.c.specs[pid], readable(h[h.index('<ul class="defs">'):h.index('</ul>', h.index('<ul class="defs">'))])
+            for words, cells in (('Measured by:', ('measured',)), ('The readings in the check table', ('if_true', 'if_false', 'latest'))):
+                there = any((sp.get(k) or '').strip() for k in cells)
+                seen[words, there] = seen.get((words, there), 0) + 1
+                self.assertEqual(words in defs, there, f'{self.c.key[pid]}: {words}')
+            if not any((sp.get(k) or '').strip() for k in ('if_true', 'if_false', 'latest')): self.assertNotIn('check table', readable(h).lower(), self.c.key[pid])
+        self.assertEqual(len(seen), 4, f'some case was never read: {seen}')
 
     def test_no_page_tells_the_reader_what_to_conclude(self):
         """The readout states numbers. It used to open with a generated sentence that named a verdict, said

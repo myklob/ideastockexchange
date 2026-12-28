@@ -188,7 +188,7 @@ Each belief the work carries serves somebody. Listing them is not an accusation 
 
 | Interest (linked to its page) | Belief above that serves it | How they gain, or what they pay, if the audience believes it |
 |---|---|---|
-| [Who] need [what]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
+| [Who] want [what]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
 
 ---
 

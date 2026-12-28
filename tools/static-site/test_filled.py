@@ -342,6 +342,59 @@ def left_out(rnd):
     return (pages, edges, topics, groups), f'with {entries:.0%} of the entries and {cells:.0%} of the cells left out'
 
 
+class TheSmallSiteWhole(unittest.TestCase):
+    """The site with an entry in every section, built once and read the way a visitor would: what each page says about itself is
+    true of that page. Its few sentences are typed here, so every other word on it is the site's own."""
+
+    @classmethod
+    def setUpClass(cls):
+        import contextlib, io
+        try: import render_site as RS
+        except ImportError as e: raise unittest.SkipTest(str(e))
+        cls.RS, src, cls.out = RS, tempfile.mkdtemp(), tempfile.mkdtemp()
+        pages, edges, topics, groups = everything(); IT.write_csv(pages, edges, src, topics=topics, groups=groups)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()): cls.c, cls.broken = RS.build(src, cls.out)
+        finally: shutil.rmtree(src, ignore_errors=True)
+        cls.html = {}
+        for folder, _, names in os.walk(cls.out):
+            if os.path.relpath(folder, cls.out) == 'data': continue
+            for fn in names:
+                if fn.endswith('.html'):
+                    at = os.path.join(folder, fn)
+                    with open(at, encoding='utf-8') as fh: cls.html[os.path.relpath(at, cls.out).replace(os.sep, '/')] = fh.read()
+
+    @classmethod
+    def tearDownClass(cls): shutil.rmtree(cls.out, ignore_errors=True)
+
+    def test_no_page_calls_an_interest_a_need(self):
+        """The owner, December 2026: "Just because a group is motivated by specific interests doesn't mean they are 'needs'."
+        Every interest page went on asking whether "this need is real and legitimate" after that was reported as done."""
+        a_need = re.compile(r"(?i)\b(?:this|the|an?|same|(?:most )?valid|worthy|real|each|every|their|its|shared|whose) needs?\b(?= (?:is|are|be|should|that|nobody|honou?red|at|both|somebody|with|really)\b|[,.;:?!)]|$)"
+                            r'|\bneeds? with a subject\b|\bwho needs? what\b|\bholds? the need\b')
+        for said in ('Reasons to agree that this need is real', 'how legitimate the need is', 'a worthy need nobody is moved by', 'the most valid need at stake', 'the same need honored', 'who needs what',
+                     'A need both sides have', 'Who holds the need'):
+            self.assertRegex(said, a_need)
+        for said in ('an account it needs', 'what a draft still needs', 'which needs a free account', 'the weakest one it needs is argued down'): self.assertNotRegex(said, a_need)
+        found = [(at, m.group(0)) for at, h in sorted(self.html.items())
+                 for m in a_need.finditer(words(re.sub(r'<script\b.*?</script>', ' ', h, flags=re.S)).replace('does not make it a need', ''))]
+        self.assertEqual(found, []); self.assertGreater(len(self.html), 100)
+        self.assertIn('Reasons to agree that this interest is real and legitimate', words(self.html['p/i1.html']))
+
+    def test_the_panel_the_score_opens_speaks_of_costs_only_where_there_are_some(self):
+        """757 pages said there that no cost or benefit was listed yet, or that none was priced (December 2026)."""
+        panel = lambda key: re.search(r'<div\b[^>]*\bpopover\b[^>]*\bclass="[^"]*pop[^"]*"[^>]*>.*?</div>', self.html[f'p/{key}.html'], re.S)
+        line = lambda key: next((words(p) for p in re.findall(r'<p\b[^>]*>.*?</p>', self.html[f'p/{key}.html'], re.S) if 'Whether acting on it is worth what it costs' in words(p)), '')
+        self.assertIn('they make no single net' if self.c.stats(self.c.tabs['b'])['mixed'] else 'net', line('b'))
+        self.assertRegex(line('b2'), r'across everyone with a stake \( ?Cost-Benefit Analysis ?\)\.$', 'the one benefit there has no price, so nothing is said of a net')
+        for key in ('b3', 'r1'): self.assertEqual(line(key), '', f'{key} has no cost or benefit')
+
+    def test_a_topic_explains_importance_only_where_it_shows_the_figure(self):
+        figure, note = re.compile(r'<div class="metrics">.*?\bImportance\b.*?</div>', re.S), 'The highest importance among the beliefs here'
+        shows = {k: (bool(figure.search(h)), note in words(h)) for k, h in self.html.items() if k.startswith('t/')}
+        self.assertEqual(shows, {'t/t.html': (True, True), 't/t2.html': (False, False), 't/t3.html': (False, False)})
+
+
 class WhateverIsLeftOut(unittest.TestCase):
     """Any part of a site can be missing: most pages hold a few entries, and most entries a few of their cells. So a site with an
     entry in every section is built whole and then again with entries and cells left out at random, and every page of every one
@@ -461,6 +514,10 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
                  dict(key='alone', kind='belief', text='A river needs a name.', topic='u'),
                  dict(key='r', kind='claim', text='Shade cools a street.', parent='b'),
                  dict(key='s', kind='claim', text='Paved lots flood.', parent='b2'),
+                 dict(key='n1', kind='claim', text='A nursery grows saplings for less than a store asks.', parent='b3'),
+                 dict(key='n2', kind='claim', text='Local seed takes to local soil.', parent='b3'),
+                 dict(key='k1', kind='claim', text='July street temperature is a fair yardstick.', parent='b'),
+                 dict(key='k2', kind='claim', text='Saplings sold each spring is a fair yardstick.', parent='b3'),
                  dict(key='g', kind='claim', text='Air conditioning bills would fall.', parent='b'),
                  dict(key='g2', kind='claim', text='Street trees would raise nearby home values.', parent='b'),
                  dict(key='g3', kind='claim', text='More people would walk to shops.', parent='b'),
@@ -474,6 +531,8 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
                  dict(key='l1', kind='linkage', text='', x='g', y='b', type='Argument', direction='supports', parent='b', bridge='A lower bill is a gain the city can count.')]
         edges = [dict(page='b', section='argument', side='agree', claim='r', link='l0'),
                  dict(page='b2', section='argument', side='agree', claim='s'),
+                 dict(page='b3', section='argument', side='agree', claim='n1'), dict(page='b3', section='argument', side='agree', claim='n2'),
+                 dict(page='b', section='criterion', claim='k1', extra='validity: High'), dict(page='b3', section='criterion', claim='k2', extra='method: Receipts'),
                  dict(page='b', section='cba', side='agree', claim='g', category='dollars a year', magnitude=1000, mag_low=500, mag_high=2000, link='l1'),
                  dict(page='b', section='cba', side='agree', claim='g3', category='walkers a day'),
                  dict(page='b', section='cba', side='agree', claim='g2', category='dollars a year', magnitude=9000),
@@ -578,13 +637,36 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         listed = lambda key: [words(x) for x in re.findall(r'<li\b[^>]*>(.*?)</li>', re.search(r'<ol class="sibs">(.*?)</ol>', self.part(self.page(key), 'Related Beliefs'), re.S).group(1), re.S)]
         c = self.c; order = self.RS.by_score(c, c.topic_beliefs('t'))
         self.assertEqual(len(order), 3)
-        self.assertGreater(len({self.RS.score_text(c, b) for b in order}), 1, 'every belief here has one Score, so no order was checked')
+        self.assertNotEqual(order, list(c.topic_beliefs('t')), 'the Scores stand in the order the beliefs were filed, so no order was checked')
+        self.assertEqual([c.key[b] for b in order], ['b3', 'b', 'b2'])
         for b in order:
             got = listed(c.key[b])
             self.assertEqual([x.split('.')[0] + '.' for x in got], [c.standalone(x) for x in order])
             for x, line in zip(order, got):
                 self.assertTrue(line.endswith(self.RS.score_text(c, x)), line)
                 self.assertEqual('(this page)' in line, x == b, line)
+
+    def test_the_line_over_the_criteria_speaks_of_typed_labels_only_where_one_is_typed(self):
+        labelled, bare = (words(self.part(self.page(k), '<span>Objective Criteria</span>')) for k in ('b', 'b3'))
+        self.assertIn('are typed by the author, not computed', labelled); self.assertIn('Validity', labelled)
+        self.assertNotRegex(bare, r'typed|Validity|Reliability|Linkage|Importance|Latest reading')
+        self.assertIn('How it is measured: Receipts', bare)
+
+    def test_the_scoring_engine_names_only_what_somebody_typed(self):
+        """One list was written for every page of a kind, so thousands of claims named value rankings nobody had typed."""
+        line = lambda key: (re.findall(r'because an author typed it: (.*?)\.</', self.page(key), re.S) or [''])[0]
+        self.assertEqual({k: words(line(k)) for k in ('r', 'b', 'b2', 'b3', 'alone', 'i0', 'i1', 'i2', 'l0', 'l1')}, {
+            'r': '', 'alone': '', 'b3': '', 'b2': 'the cost and benefit estimates', 'i0': 'the value it serves', 'i1': 'the expected readings',
+            'b': 'the position on the topic axis; the four labels on each objective criterion; the cost and benefit estimates and their ranges',
+            'i2': 'the expected readings; the latest reading', 'l0': 'the kind of thing it connects; the direction it pushes',
+            'l1': 'the kind of thing it connects; the direction it pushes; the one-sentence bridge'})
+        self.assertNotIn('because an author typed it', self.page('r'))
+
+    def test_an_interest_page_defines_only_what_it_has(self):
+        defs = lambda key: words(self.part(self.page(key), '<ul class="defs">', '</ul>'))
+        for key, readings in (('i0', False), ('i1', True), ('i2', True)):
+            self.assertIn('Validity', defs(key)); self.assertNotIn('Measured by:', defs(key), key)
+            self.assertEqual('The readings in the check table' in defs(key), readings, key)
 
     def test_a_belief_alone_under_its_topic_lists_no_related_beliefs(self):
         part = self.part(self.page('alone'), 'Related Beliefs')

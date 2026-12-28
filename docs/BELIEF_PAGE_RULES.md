@@ -24,7 +24,7 @@ Definitions, scoring concept explanations, and terminology glossaries live at th
 
 **Why:** The page is a navigation tool into a scored argument network, not a tutorial. Readers come to see the structured argument, not to be taught what a Linkage Score is. Anyone who needs a definition clicks the link to that concept's own page. Definitions at the top are friction; they push the scored content below the fold.
 
-**How to apply:** If a page has a Definitions section, Scoring Concepts section, or anything labeled "What this is": it goes AFTER arguments, evidence, values, interests, assumptions, CBA, resolution, and belief mapping. It is the last *analysis* section; only People on the Record (history, not analysis), What This Page Needs Right Now, What the numbers are made of (the readout), Add to This Page, the Contribute footer, and Related Topics may follow it. The published static site (`tools/static-site/`) names a few of these differently and adds three that are lists or derivations rather than analysis: Related Beliefs (the other beliefs filed under the same topic, its Related Topics), Not filled in yet (the parts nobody has filled, each with its first-row form), Structural Checks (faults the shape of the argument shows, none of which moves a score) and Scoring Engine (every computed value and how it was worked out). Those four may follow Definitions too; Ways of Saying the Same Thing and Where This Page Is Used come before it. Definitions are operational (how would you measure it?), not philosophical. The same holds on a topic page: its "What this page does" callout comes after the analysis, below Best Media and above Related Topics and Contribute, never between the metrics and the first continuum.
+**How to apply:** If a page has a Definitions section, Scoring Concepts section, or anything labeled "What this is": it goes AFTER arguments, evidence, values, interests, assumptions, CBA, resolution, and belief mapping. It is the last *analysis* section; only People on the Record (history, not analysis), What This Page Needs Right Now, What the numbers are made of (the readout), Add to This Page (the links that post a first entry to each part nobody has filled), the Contribute footer, and Related Topics may follow it. The published static site (`tools/static-site/`) names a few of these differently and adds three that are lists or derivations rather than analysis: Related Beliefs (the other beliefs filed under the same topic, its Related Topics), Structural Checks (faults the shape of the argument shows, none of which moves a score) and Scoring Engine (every computed value and how it was worked out). Those three may follow Definitions too; Ways of Saying the Same Thing and Where This Page Is Used come before it. Definitions are operational (how would you measure it?), not philosophical. The same holds on a topic page: its "What this page does" callout comes after the analysis, below Best Media and above Related Topics and Contribute, never between the metrics and the first continuum.
 
 The readout sits at the back for the same reason the definitions do. The single Score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
 
@@ -171,7 +171,7 @@ Do not assign scores (Truth, Linkage, Importance, argument score, net score) to 
 - Readout cells marked auto-derived (What the numbers are made of) are computed from the tables above them, never hand-picked.
 - A factor with a published starting value is not a placeholder score. On the built site an unargued Linkage reads 1, Importance 0.50 and Uniqueness 1, each printed grey and labelled as a starting point nobody has argued, and an unargued reason's contribution reads +0.00 because the row rule gives exactly 0 (Rule 4). That is the owner's direction (start trusting and argue down) made visible, so a reader can multiply a row out. Any other number with nothing behind it stays blank (decided 2026-12-05).
 - A typed number is not a score and is not exempt. Prevalence in the interest tables and the cost and benefit estimates are typed by a person, not computed; each carries its source in the cell or in a parenthetical (`[share] ([survey or record, year])`), and a typed number without a source stays blank. An estimate already typed without one is not deleted (nothing drafted is ever removed): it stays labelled as the author's estimate until a source is filed beside it (decided 2026-12-05).
-- Every typed input is labelled typed where it appears, and the page never says "nothing is typed". On a belief page the typed inputs are: the position on the topic axis, each finding's source type, replications and share agreeing, the four labels on each objective criterion, the supporters' and opponents' value ranks, the load-bearing flag on each component, and the cost and benefit estimates and their ranges. The Scoring Engine section lists them.
+- Every typed input is labelled typed where it appears, and the page never says "nothing is typed". On a belief page the typed inputs are: the position on the topic axis, each finding's source type, replications and share agreeing, the four labels on each objective criterion, the supporters' and opponents' value ranks, the load-bearing flag on each component, and the cost and benefit estimates and their ranges. The Scoring Engine section lists the ones the page has, and carries no such line on a page where nothing is typed.
 
 ---
 
@@ -213,8 +213,8 @@ anything, a row's position always traces to its score.
   rest (`TABLE_TOP_LIMIT` in `src/features/belief-analysis/lib/ranking.ts`).
 - Never hand-order rows to promote a favorite. If a row deserves to be higher, win
   its sub-debate.
-- The same goes for a topic page's tables: Best Media ranks by how much each work moved
-  the pages that cite it (its score), never by positivity, and the Evidence Ledger by the
+- The same goes for a topic page's tables: Best Media ranks by each work's influence, argued
+  on the work's own page, never by positivity, and the Evidence Ledger by the
   finding's score (decided 2026-12-05).
 - On the published static site a belief or claim page's reasons, findings and predictions
   rank by what each weighs in the Score the page leads with, the figure its line ends with,
@@ -255,8 +255,8 @@ anything, a row's position always traces to its score.
   what the layout cannot say for itself: a formula (what a reason weighs, Expected Value),
   a colour key (a grey number is a starting point), that a column is typed by an author, or
   a disclosure about what the section shows. Beside it a section keeps its totals
-  lines and the disclosures Rule 6 requires (the list of typed inputs and the starting
-  values under the Scoring Engine); those are not captions and stay. Anything longer, what
+  lines and the disclosures Rule 6 requires (the typed inputs the page has and the starting
+  values, under the Scoring Engine); those are not captions and stay. Anything longer, what
   a section is for, how to read each column, why a rule is what it is, goes on the guide
   page `reading.html` (`tools/static-site/reading.py`), one part per section in the order
   the page prints them after a part on how every table is ranked, and each section's
@@ -286,7 +286,7 @@ anything, a row's position always traces to its score.
   of thumbs each use the established name of the score they show or vote on: Truth,
   Argument score, Linkage, Importance, Uniqueness, Total score, Equivalence, Validity,
   Drives, Interest score, Media truth score. On a group's own page (`g/<key>.html`)
-  Drives is the truth score of the claim that ties a need to the group, so it keeps
+  Drives is the truth score of the claim that ties an interest to the group, so it keeps
   its name there too. No qualifier is glued onto the name (not "Its truth",
   "Linkage here", "Linkage to that conclusion"), no second word stands for the same number
   on another page (not "Bears" or "Centrality" for a work's Linkage, "Weighs" for a Total
@@ -626,10 +626,10 @@ are small, grey and right-aligned too, so the claims and their scores are what a
      and under the table a "Pretextual or low validity" line naming the interests argued down to
      0.20 or lower, the owner's band for an invalid interest, only when the side has one; a side
      with none has no such line. Until December 2026 the bar was 0.50, so one weak objection
-     printed a plain public interest under the word pretextual at 0.49). Each interest is a need with a subject ("renters
-     need housing they can afford"), with what it is measured by and its Prevalence under
+     printed a plain public interest under the word pretextual at 0.49). Each interest is one sentence that says who wants what ("renters
+     want housing they can afford"), with what it is measured by and its Prevalence under
      it. Validity is argued on the interest's own page by the mirror test; Drives is the
-     driver page, whether this need is really why the side holds its position (Linkage
+     driver page, whether this interest is really why the side holds its position (Linkage
      Accuracy in the interest scoring methodology); Score = Validity x Drives. Prevalence
      is typed by a person, not computed, so it carries its source in a parenthetical, and
      a typed number without a source stays blank (Rule 6). The published static site puts
@@ -844,8 +844,8 @@ topic. The rules above apply to it as written; these are the places where it nee
 
 - **Importance is computed, never typed** (Rule 6): the Topic Metrics line prints the highest importance among the
   beliefs filed under the topic, each read as the validity of the most valid interest the belief lists (the
-  importance-page rule). It is grey while nothing behind it is argued and blank, never a constant, when no belief
-  there lists an interest. No other number reads it.
+  importance-page rule). It is grey while nothing behind it is argued, and left off the line, never a constant, when no
+  belief there lists an interest. No other number reads it.
 - **Dewey** is shown on the filing line at the foot of the page, never under the title, and only when the topic's `dewey` column is typed.
 - **What this page does** comes after the analysis (Rule 1), after Best Media and before Related Topics.
 - **The Abstraction Ladder** (Continuum 3, general to specific) comes before the Assumption Stack.
@@ -853,7 +853,7 @@ topic. The rules above apply to it as written; these are the places where it nee
   of the Abstraction Ladder, a level of the Engagement Landscape. The ones shown keep the scale's order. Claim Strength
   shows all four bands, because each band's row also holds the words that give it away.
 - **Every cell that lists beliefs** lists them by Score, the highest first, with the draft mark a list carries.
-- **Best Media** ranks by each work's score, how much it moved the pages that cite it (Rule 8), not by positivity. A tie
+- **Best Media** ranks by each work's influence, argued on the work's own page (Rule 8), not by positivity. A tie
   goes to its Quality, the number the table shows (December 2026).
 - **The Evidence Ledger's score column is Truth**, the finding page's truth score. Calling it "Quality" would claim
   something the number does not measure.

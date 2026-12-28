@@ -82,7 +82,7 @@ To print one yourself:
 python3 outline_print.py <key> [--depth N] [--cells words|all] [--content DIR]
 ```
 
-`--cells words` (the default) prints a page's rows and the cells people write (the hook, the question, the bottom line); `--cells all` prints every cell that is not empty, which is what a program needs for an exact round trip. `--depth` (default 1) is how many levels of claim and factor pages are followed below the page's own rows (`outline_print.py:379-384`).
+`--cells words` (the default) prints a page's rows and the cells people write (the full wording, the logical form, the one-sentence bridge, where a definition or a value comes from, an interest's measure and its readings); `--cells all` prints every cell that is not empty, which is what a program needs for an exact round trip. `--depth` (default 1) is how many levels of claim and factor pages are followed below the page's own rows (`outline_print.py:379-384`).
 
 ## Built on Argdown
 

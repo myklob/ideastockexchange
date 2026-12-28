@@ -91,14 +91,14 @@ CATALOGUE = [
      'tools/static-site/claim_types.py (writes this template); similarity.py proposes the overlapping pairs',
      ''),
     ('interest-validity-debate-template.html', 'Interest Validity Debate', 'Page template',
-     'One interest, as a need with a subject: whether it is valid at all, more or less valid than other interests, and valid within a given '
+     'One interest, as who wants what: whether it is valid at all, more or less valid than other interests, and valid within a given '
      'conflict; the alibi test, the mirror test, the Maslow rungs where a score starts, and the rule that bad motives are scored, not deleted.',
      'tools/static-site/render_site.py (an interest page); the interests page of the built site',
      ''),
     ('stakeholder-profile.html', 'Stakeholder Profile', 'Page template',
-     'One group of people with a stake: who they are, what the group needs now and under named scenarios, common ground, where each need is '
-     'at stake, the stories, arguments and conclusions that set the group apart, what it did, how it divides, what could not be found, and '
-     'how the needs are scored (Validity, Drives, Interest score; the alibi and mirror tests). Groups are named the way a neutral survey names them.',
+     'One group of people with a stake: the interests that motivate it now, under named scenarios and shared with others, its interests conflict '
+     'by conflict, the stories, arguments and conclusions that set the group apart, what it did and how it divides. Each interest carries '
+     'Validity, Drives and Interest score. One form for every group, with nothing written for one. Groups are named the way a neutral survey names them.',
      'tools/static-site/render_site.py (render_group, a page per group in g/, from content/groups.csv); the Interests sections of a belief page',
      ''),
     ('belief-equivalence-scorecard-template.html', 'Belief Equivalence Scorecard', 'Special analysis',

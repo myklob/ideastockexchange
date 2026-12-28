@@ -180,7 +180,7 @@ Linkage, importance, interest, uniqueness, equivalence, driver and media pages e
 |---|---|---|
 | Linkage | Required for the linkage to hold | Required for the linkage to fail |
 | Importance | Required for this row to speak to the interests listed | Required for it to miss them |
-| Interest | Required for this need to be real and legitimate | Required for it to be invalid |
+| Interest | Required for this interest to be real and legitimate | Required for it to be invalid |
 | Uniqueness | Required for X to be distinct from Z | Required for X to be a restatement of Z |
 | Equivalence | Required for the two claims to be the same | Required for them to differ |
 | Driver | Required for X to drive the position | Required for X to be decorative |

@@ -262,7 +262,7 @@ function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | n
       {index === 1 && (
         <p className="text-xs text-[var(--muted-foreground)]">
           A near-reversal like this marks a compromise candidate: a small, achievable change to the
-          scenario facts would flip which interest wins without denying the underlying need.
+          scenario facts would flip which interest wins without denying either one.
         </p>
       )}
     </div>
@@ -283,15 +283,15 @@ function DebateBlock({ debate }: { debate: InterestValidityDebate }) {
             debate.interest
           ) : (
             <span className="text-[var(--muted-foreground)] italic">
-              [state it as a need, fear, or desire, e.g. &ldquo;I need to feel my neighborhood is safe&rdquo;]
+              [state it as who wants what, e.g. &ldquo;Parents want a neighborhood their children are safe in&rdquo;]
             </span>
           )}
         </p>
         <ul className="text-xs text-[var(--muted-foreground)] list-disc list-inside mt-2 space-y-1">
           <li><strong>Maslow sets the opening price; the arguments do the trading:</strong> the interest starts at its rung&apos;s band and the reasons below move it up or down.</li>
-          <li><strong>Both sides are rational:</strong> assume each side holds its interest for reasons tied to a real need.</li>
+          <li><strong>Both sides are rational:</strong> assume each side holds its interest for real reasons.</li>
           <li><strong>Arguments set the score:</strong> validity traces entirely to the scored reasons below, never to who holds the interest, how many of them there are, or how loudly they assert it.</li>
-          <li><strong>Feasibility is a different track:</strong> how hard the need is to satisfy multiplies into nothing here.</li>
+          <li><strong>Feasibility is a different track:</strong> how hard the interest is to satisfy multiplies into nothing here.</li>
         </ul>
       </div>
 

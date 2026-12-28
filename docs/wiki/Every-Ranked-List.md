@@ -103,7 +103,7 @@ Each view is a list page for one question, headed by the word its link uses and 
 ### Betting
 
 - **Lives at:** [bets.html](https://myklob.github.io/ideastockexchange/beliefs/bets.html); [lists.html#bets](https://myklob.github.io/ideastockexchange/beliefs/lists.html#bets).
-- **Rule:** every prediction can be bet on, for or against. All money on one prediction is one pool; when an outcome is recorded on the prediction's page (the same 0.55 and 0.45 lines the predictions page uses) the pool goes to the side that was right in proportion to stakes, and if nobody backed the right side every stake is returned (`payout_per_dollar()` in `market.py`). "The pool says" is the share of money on yes, printed only once the pool holds something; "the analysis says" is the truth score.
+- **Rule:** every prediction can be bet on, for or against. All money on one prediction is one pool; when an outcome is recorded on the prediction's page (read as the predictions page reads it: what the recorded results weigh together, 0.50 or more one way) the pool goes to the side that was right in proportion to stakes, and if nobody backed the right side every stake is returned (`payout_per_dollar()` in `market.py`). "The pool says" is the share of money on yes, printed only once the pool holds something; "the analysis says" is the truth score.
 - **Today:** 372 predictions, no bets, so no odds are printed: "an empty pool says nothing."
 
 ### Conflict resolution, and its three parts
@@ -119,7 +119,7 @@ Each view is a list page for one question, headed by the word its link uses and 
 ### Who has a stake
 
 - **Lives at:** [interests.html](https://myklob.github.io/ideastockexchange/beliefs/interests.html); home card; [lists.html#stake](https://myklob.github.io/ideastockexchange/beliefs/lists.html#stake).
-- **Rule:** every interest is written "who need what"; the group is read off the sentence (`STAKE` in `render_site.py`) and filed under the party it names, a role it leads with, the role after "members of", or a nationality (`PARTIES` and `party_of()` in `render_site.py`). Groups rank by how many beliefs list one of their interests, then by how many interests; under each group, needs rank by how valid each is argued to be on its own page. Validity is settled by the mirror test (would the group accept the same need honored for its opponents?), never by who holds the need or how many of them there are. A group that is only "supporters" or "opponents" is a side, not a party, and is listed last (`GENERIC` in `render_site.py`).
+- **Rule:** every interest is written "who want what"; the group is read off the sentence (`STAKE` in `render_site.py`) and filed under the party it names, a role it leads with, the role after "members of", or a nationality (`PARTIES` and `party_of()` in `render_site.py`). Groups rank by how many beliefs list one of their interests, then by how many interests; under each group, interests rank by how valid each is argued to be on its own page. Validity is settled by the mirror test (would the group accept the same interest honored for its opponents?), never by who holds the interest or how many of them there are. A group that is only "supporters" or "opponents" is a side, not a party, and is listed last (`GENERIC` in `render_site.py`).
 - **Today:** 204 groups. See [[Likely Interests of Those Who Agree and Disagree]].
 
 ### Best books, studies and reports, and its yardsticks

@@ -606,11 +606,18 @@ class TheFiler(unittest.TestCase):
         from groups import apply as A
         for v in ('', 'No survey was found.', 'Not measured among drivers in any survey found.', 'None documented; no poll was opened.',
                   'No group on the record; the survey did not ask other adults.', 'Not shown: the poll asked only riders, so no comparison is known.',
-                  'The source did not ask. No other poll was read.', 'nobody was found who does'):
+                  'The source did not ask. No other poll was read.', 'nobody was found who does', 'No group.', 'Nobody.', 'None', 'No one.', 'Unknown.', 'N/A',
+                  'Not reported.', 'The sources do not say.', 'It is not known who rejects it.', 'Pew did not ask.', "Pew's January 2025 survey did not ask other adults.",
+                  'The Cato 2022 poll does not say.', 'The survey read here asked only riders, so no figure for drivers.'):
             self.assertEqual(A.answered(v), '', v)
         for v in ('Most drivers', 'Drivers, though no survey found measures how many.', 'No group mostly rejects it; 41% of drivers do.',
                   'Drivers; no source found gives a figure.', 'Not all drivers: 30% agree with it.', '44% of riders; the source did not ask drivers.',
-                  'Nobody Rides Alone, a drivers\u2019 club', 'Notable drivers and their unions'):
+                  'Nobody Rides Alone, a drivers\u2019 club', 'Notable drivers and their unions',
+                  # a remark about a survey beside somebody named, a figure beside a remark, and names that open the way "nobody" does
+                  "Most drivers, though Pew's January 2025 survey did not ask riders.", "A minority of drivers, since Pew's January 2025 survey did not ask other adults.",
+                  'Drivers, who the survey did not ask.', 'No more than 9% of drivers in the survey read here said they would ride.',
+                  'Pew asked only drivers, 26% of whom disagreed, so no figure for other adults is published.', 'No survey, but 44% of drivers were found to disagree.',
+                  'One in three drivers; no other figure was found.', 'Nobody but the truckers\u2019 union was found to reject it.', 'No Labels was found to reject it.'):
             self.assertEqual(A.answered(v), v, 'an answer that names somebody or gives a figure is kept whole')
         self.assertEqual(A.answered('most drivers'), 'Most drivers')
 
@@ -629,6 +636,9 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(by['Many riders hold that the streets were built for cars.'].get('rejected_by'), 'Most drivers')
         self.assertNotIn('rejected_by', by['Many riders hold that the city counts cars and not people.'])
         self.assertNotIn('weighed_less_by', by['Crash counts outweigh anecdotes about traffic.'])
+        # what was not filed is said in the report the filer prints, so nobody's answer goes without a word
+        left = [d for d in done.report['riders']['dropped'] if d['why'] == 'an answer that names nobody']
+        self.assertEqual(sorted((d['what'], d['text']) for d in left), [('rejected_by', 'No survey was found.'), ('weighed_less_by', 'Not measured in any survey found.')])
 
     def test_a_name_that_repeats_one_already_listed_is_left_out(self):
         from groups import apply as A

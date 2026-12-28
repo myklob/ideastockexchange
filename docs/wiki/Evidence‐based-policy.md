@@ -550,7 +550,6 @@ The SQLite file carries analyst views: `page_uses`, `page_start`, `page_coverage
 | One-at-a-time sensitivity misses correlated failure | "The failure mode most likely to matter in a real decision" |
 | The duplicate detector reads words, not meaning | "It will miss a paraphrase that shares no vocabulary, which is the case that pads a score most effectively" |
 | Some inputs are typed, not computed | Magnitudes, evidence classifications, value rankings, criterion labels, the load-bearing flag, topic-axis positions |
-| The bottom line on a page is typed by the author | "Read it as a comment on the tables, not a result of them" |
 | The sensitivity sweep stops a fixed number of levels down | Each page says how deep it looked |
 | The revision page compares against the previous revision only | Drift across many revisions is invisible |
 | The duplicate detector has a work limit | What it could not examine is named |

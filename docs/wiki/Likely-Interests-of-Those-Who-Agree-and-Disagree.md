@@ -15,7 +15,7 @@ Two engines in this repository score interests, and they do not agree on the ari
 | | The published site | The Next.js app |
 |---|---|---|
 | Where | [`tools/static-site/`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/README.md), which builds [the live belief pages](https://myklob.github.io/ideastockexchange/beliefs/index.html) | [`src/core/scoring/conflict-resolution.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/conflict-resolution.ts), [`src/features/belief-analysis/lib/interests.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/features/belief-analysis/lib/interests.ts) and the `InterestEntry` model in [`prisma/schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma) |
-| What an interest is | A page of its own (kind `interest`), one sentence written "<who> need <what>", argued two ways | A row on a belief (`InterestEntry`) with typed numbers |
+| What an interest is | A page of its own (kind `interest`), one sentence written "<who> want <what>", argued two ways | A row on a belief (`InterestEntry`) with typed numbers |
 | The owner's "Linkage Accuracy" | **Drives**: the truth score of a separate *driver* page, 0 to 1. No driver page reads 0.5 | `linkageAccuracy`, 0 to 100, typed by an author |
 | The owner's "Interest Validity" | **Validity**: the interest page's own truth score, 0 to 1, computed from its reasons | `validityScore`, 0 to 100, typed by an author |
 | The combined number | `Score = Validity x Drives` | `driveScore = linkageAccuracy x validityScore / 100`, with validity read as 50 when blank |
@@ -32,11 +32,11 @@ Source for both columns: the code in the files linked, re-read 28 November 2026.
 
 **Status: built, under different names and on a different scale on the published site.** The two questions are kept exactly apart in the code, which is the important part. The published belief page's section is called "Interests, Not Positions", and the part of the guide page its heading links ([reading.html#interests](https://myklob.github.io/ideastockexchange/beliefs/reading.html#interests), code: [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py)) puts it this way:
 
-> Positions are what people say they want; interests are why. Each interest is a need with a subject (who needs what), and that one sentence is argued two ways that never borrow from each other. Validity asks whether the need should be honored, and is settled on the interest's own page by the mirror test: would the side accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, how many of them there are and how much power they have never count. Drives asks whether this need is really why the side holds its position, and is settled by the side's record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Score = Validity x Drives, and each side lists its interests strongest first by it.
+> A position is what a side demands; an interest is what it wants out of the demand. Each interest has a subject (who wants what), and that one sentence is argued two ways that never borrow from each other. Validity asks whether the interest should be honored, and is settled on the interest's own page by the mirror test: would the side accept the same interest honored for its opponents, and what happens if everyone pursues it? Who holds the interest, how many of them there are and how much power they have never count. Drives asks whether this interest is really why the side holds its position, and is settled by the side's record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Score = Validity x Drives, and each side lists its interests strongest first by it.
 
 So the owner's Linkage Accuracy is the site's **Drives**, and the owner's Interest Validity is the site's **Validity**. Both run from 0 to 1 on the site, because every score there is a page's truth score. To read the owner's 0-100 numbers against the site, divide by 100: a Linkage Accuracy of 85 is a Drives of 0.85.
 
-Why two numbers and not one? Because they fail in opposite ways. A cover story can be perfectly respectable and drive nobody ("we are only worried about traffic"). A real motive can drive everybody and deserve nothing ("we want them to lose"). Multiply the two and neither can lead a side on its own. The site's guide says exactly that about its computed conflict pair ([reading.html#interests](https://myklob.github.io/ideastockexchange/beliefs/reading.html#interests)): "the product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy need nobody is moved by."
+Why two numbers and not one? Because they fail in opposite ways. A cover story can be perfectly respectable and drive nobody ("we are only worried about traffic"). A real motive can drive everybody and deserve nothing ("we want them to lose"). Multiply the two and neither can lead a side on its own. The site's guide says exactly that about its computed conflict pair ([reading.html#interests](https://myklob.github.io/ideastockexchange/beliefs/reading.html#interests)): "the product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy interest nobody is moved by."
 
 ## What we build: the interest profile
 
@@ -71,17 +71,17 @@ Here is the one on the site's first belief, [Barring members of Congress and the
 
 | Side | Interest (each is its own page) | Validity | Drives | Score | Value it serves |
 |---|---|---|---|---|---|
-| Supporters | [Citizens need government decisions made on the merits rather than on what enriches the decider.](https://myklob.github.io/ideastockexchange/beliefs/p/citizens-need-government-decisions.html) | 0.49 | 0.50 | 0.25 | Fairness |
-| Supporters | Investors need markets where nobody trades on information the government has not released. | 0.50 | 0.51 | 0.25 | Free enterprise |
-| Supporters | Voters need enough information to judge whether an official is compromised. | 0.49 | 0.50 | 0.25 | Accountability |
-| Supporters | Officials need rules they can follow without a lawyer and without violating them by accident. | 0.50 | 0.50 | 0.25 | Security |
-| Opponents | [Officials and their families need the same property rights and privacy as other citizens.](https://myklob.github.io/ideastockexchange/beliefs/p/officials-families-need-same.html) | 0.49 | 0.49 | 0.24 | Liberty |
-| Opponents | [The country needs capable people of ordinary means willing to serve, not only the wealthy and the indifferent.](https://myklob.github.io/ideastockexchange/beliefs/p/country-needs-capable-people.html) | 0.50 | 0.50 | 0.25 | Opportunity |
+| Supporters | [Citizens want government decisions made on the merits rather than on what enriches the decider.](https://myklob.github.io/ideastockexchange/beliefs/p/citizens-need-government-decisions.html) | 0.49 | 0.50 | 0.25 | Fairness |
+| Supporters | Investors want markets where nobody trades on information the government has not released. | 0.50 | 0.51 | 0.25 | Free enterprise |
+| Supporters | Voters want enough information to judge whether an official is compromised. | 0.49 | 0.50 | 0.25 | Accountability |
+| Supporters | Officials want rules they can follow without a lawyer and without violating them by accident. | 0.50 | 0.50 | 0.25 | Security |
+| Opponents | [Officials and their families want the same property rights and privacy as other citizens.](https://myklob.github.io/ideastockexchange/beliefs/p/officials-families-need-same.html) | 0.49 | 0.49 | 0.24 | Liberty |
+| Opponents | [The country wants capable people of ordinary means willing to serve, not only the wealthy and the indifferent.](https://myklob.github.io/ideastockexchange/beliefs/p/country-needs-capable-people.html) | 0.50 | 0.50 | 0.25 | Opportunity |
 | Opponents | [Some officeholders want to keep using their position and their families to make money.](https://myklob.github.io/ideastockexchange/beliefs/p/some-officeholders-want-keep.html) | 0.50 | 0.49 | 0.25 | Status |
 
 Every cell sits within a hundredth of 0.50, and that is not a bug. It is the site's most important rule showing through. A row counts `sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq` (code: [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py)), so a reason nobody has argued sits at 0.5 and contributes exactly zero. The interest pages above do have reasons, but those reasons are themselves barely argued claims (the hundredths come from a few reasons a level further down), and none of the 625 interest pages cites a finding that would give it a starting point other than the coin flip. Argument about argument never touches the world: by induction, every page in a graph where nothing is cited reads 0.50 forever. The way out is evidence, filed on the page it is about.
 
-The site still names a **Primary conflict pair** for this belief ("computed: the interest with the highest Validity x Drives on each side"), and on the build of 28 November 2026 it is investors' need for markets nobody trades on government information (0.50 x 0.51) against the country's need for capable people of ordinary means willing to serve (0.50 x 0.50). Be honest about why: the products differ in the third decimal place, so the pair is decided by hundredths that nobody argued for, and where two products tie exactly the code keeps the first interest listed (a strict greater-than: `if best is None or v * dr > best[1]` in `int_table` inside `render_belief` in `tools/static-site/render_site.py` for the belief page, the same test in `primary_interest` in `tools/static-site/views.py` for the view). The same pair leads this belief on the site-wide [motives.html](https://myklob.github.io/ideastockexchange/beliefs/motives.html) view. The moment anyone argues one of these pages off 0.50, the pair starts meaning what it says. A worked example of that is under Score 1 below.
+The site still names a **Primary conflict pair** for this belief ("computed: the interest with the highest Validity x Drives on each side"), and on the build of 28 November 2026 it is investors' interest in markets nobody trades on government information (0.50 x 0.51) against the country's interest in capable people of ordinary means willing to serve (0.50 x 0.50). Be honest about why: the products differ in the third decimal place, so the pair is decided by hundredths that nobody argued for, and where two products tie exactly the code keeps the first interest listed (a strict greater-than: `if best is None or v * dr > best[1]` in `int_table` inside `render_belief` in `tools/static-site/render_site.py` for the belief page, the same test in `primary_interest` in `tools/static-site/views.py` for the view). The same pair leads this belief on the site-wide [motives.html](https://myklob.github.io/ideastockexchange/beliefs/motives.html) view. The moment anyone argues one of these pages off 0.50, the pair starts meaning what it says. A worked example of that is under Score 1 below.
 
 ## Score 1: Linkage Accuracy (stop strawman motives)
 
@@ -110,7 +110,7 @@ Scores update as users add [[arguments|Pros and Cons on the Same Page]] and [[ev
 
 See: [[Evidence-to-Conclusion Linkage Methodology|Linkage Scores]].
 
-The figures in the tax table are the owner's illustration, not data from the site. The site's [Taxes topic](https://myklob.github.io/ideastockexchange/beliefs/t/taxes.html) has its own beliefs and interests, written as needs, such as "Workers in every income category need to be treated fairly by the tax system."
+The figures in the tax table are the owner's illustration, not data from the site. The site's [Taxes topic](https://myklob.github.io/ideastockexchange/beliefs/t/taxes.html) has its own beliefs and interests, such as "Workers in every income category want to be treated fairly by the tax system."
 
 ### How Linkage Accuracy works on the published site: the driver page
 
@@ -118,9 +118,9 @@ The figures in the tax table are the owner's illustration, not data from the sit
 
 > The interest: X is what actually drives support for the belief that: Y
 
-(or "opposition to", when the driver page's `direction` is `Opposition`). The driver page is argued two ways like any other page, and its truth score is the Drives number. Its check table prints "Validity: should the need be honored, argued on its page and never by the power of who holds it", "Drives: is this need really why the side holds this position, settled by what the side does (this page)", "What would show the position is driven by something else", and finally "Interest score on Y's page = Validity x Drives" (on the belief page the same product ends the interest's line as Interest score).
+(or "opposition to", when the driver page's `direction` is `Opposition`). The driver page is argued two ways like any other page, and its truth score is the Drives number. Its check table prints "Validity: should the interest be honored, argued on its page and never by the power of who holds it", "Drives: is this interest really why the side holds this position, settled by what the side does (this page)", "What would show the position is driven by something else", and finally "Interest score on Y's page = Validity x Drives" (on the belief page the same product ends the interest's line as Interest score).
 
-A real one: [the driver page for citizens' need for decisions on the merits](https://myklob.github.io/ideastockexchange/beliefs/p/drives-citizens-need-government-barring-members.html). Its typed bridge reads "Support that tracked partisan control rather than institutional distrust would point to a different driver." That is the owner's "behavioral match" test, aimed at a specific behavior someone could go and look up. On the build of 28 November 2026 there are 9 driver pages, on 2 beliefs, and all read within a hundredth of 0.50 for the reason given above.
+A real one: [the driver page for citizens' interest in decisions on the merits](https://myklob.github.io/ideastockexchange/beliefs/p/drives-citizens-need-government-barring-members.html). Its typed bridge reads "Support that tracked partisan control rather than institutional distrust would point to a different driver." That is the owner's "behavioral match" test, aimed at a specific behavior someone could go and look up. On the build of 28 November 2026 there are 9 driver pages, on 2 beliefs, and all read within a hundredth of 0.50 for the reason given above.
 
 **With no driver page, Drives reads 0.5.** The table cell says so: "No driver page yet, reads 0.5" (the constant `UNARG`). Note that this is *not* the starting value the site uses for ordinary row linkage, which is `DEFLINK = 1` ("presumed relevant"). See the owner's direction near the end of this page; that difference is an open decision.
 
@@ -160,7 +160,7 @@ The page would then print the pair as a real finding rather than a tie broken by
 
 ### The alibi test (from the current template; the owner's page did not have it)
 
-The interest validity template keeps a short list of what raises and lowers Linkage Accuracy, built around one idea: the candidate motive that predicts the side's votes, spending and past positions with the fewest exceptions wins. Its example: a neighborhood letter says traffic; the same association backed a supermarket with more car trips and fought a townhouse project that came with a garage; "homeowners need to protect the value of their homes" predicts all three and "traffic" predicts one.
+The interest validity template keeps a short list of what raises and lowers Linkage Accuracy, built around one idea: the candidate motive that predicts the side's votes, spending and past positions with the fewest exceptions wins. Its example: a neighborhood letter says traffic; the same association backed a supermarket with more car trips and fought a townhouse project that came with a garage; "homeowners want to protect the value of their homes" predicts all three and "traffic" predicts one.
 
 | Raises Linkage Accuracy | Lowers Linkage Accuracy |
 |---|---|
@@ -216,7 +216,7 @@ See: [[Insisting on Objective Criteria|Automated Conflict Resolution Platform]].
 page truth = (POS + w x p0) / (POS + NEG + w)
 ```
 
-where POS and NEG are the weight of the reasons for and against, and `p0` and `w` come from the evidence the page declares (`0.5` and `k = 1` when it declares none). There is no Maslow field on the `pages` sheet, and nothing in `tools/static-site/` reads or prints a Maslow level. A need for food and a need for status both start at 0.50 and are moved only by their arguments. The interest's typed `value` column ("interest: the value it appeals to", in `ise_tables.py`) is the site's only classification, and it is a label.
+where POS and NEG are the weight of the reasons for and against, and `p0` and `w` come from the evidence the page declares (`0.5` and `k = 1` when it declares none). There is no Maslow field on the `pages` sheet, and nothing in `tools/static-site/` reads or prints a Maslow level. An interest in food and an interest in status both start at 0.50 and are moved only by their arguments. The interest's typed `value` column ("interest: the value it appeals to", in `ise_tables.py`) is the site's only classification, and it is a label.
 
 Each interest page also runs a check the owner's page did not describe, the **basic test**. The page records what its measure should show if the belief is true (`if_true`) and if it is false (`if_false`), and prints: "No: both sides expect the same reading, so this interest is not at stake in the belief" when the two are identical, or "Yes: the readings differ, so this interest is at stake in the belief." An interest page counts as complete only with at least one reason on each side and both readings filled (code: `render_site.py`). On the build of 28 November 2026, 9 of 625 interest pages are complete.
 
@@ -225,7 +225,7 @@ Each interest page also runs a check the owner's page did not describe, the **ba
 **Status: a typed number with a typed Maslow prior beside it.** `validityScore` is typed 0-100, described in the schema as "How legitimate the interest is, judged by objective criteria, never by who holds it or how much power they have (0-100). The Resolution Floor admits interests scoring >= 70." The Interest Validity Debate component ([`InterestValiditySection.tsx`](https://github.com/myklob/ideastockexchange/blob/master/src/features/belief-analysis/components/InterestValiditySection.tsx)) shows a free-text "Maslow prior (starting band)" per interest, such as "Safety 70-85", beside the current validity, under these ground rules:
 
 - "Default: treat the interest as valid until an argument lowers it. The burden is on the challenge."
-- "Both sides are rational: assume each side holds its interest for reasons tied to a real need."
+- "Both sides are rational: assume each side holds its interest for real reasons."
 - "Arguments set the score: validity traces entirely to the scored reasons below, never to who holds the interest or how loudly they assert it."
 - "Maslow is a prior, not a verdict: the reasons below can move the starting band up or down."
 
@@ -240,12 +240,12 @@ The interest validity template ([[Template: Interest Validity Debate]]) carries 
 | Physiological | 85 to 100 | Same band |
 | Safety | 70 to 85 | Same band; "Financial interests sit here" |
 | Belonging | 50 to 70 | Same band; "what the group does to outsiders is a separate interest, scored separately, and often below the floor" |
-| Esteem | 40 to 60 | Same band; "Status needs fail the mirror test: status is scarce by definition" |
+| Esteem | 40 to 60 | Same band; "Wanting status fails the mirror test: status is scarce by definition" |
 | Self-actualization | 30 to 50 | Same band; "Low prior, not low value" |
 | Curiosity and play | 30 to 50 | **New rung.** "To understand, to be entertained, to feel excitement" |
-| Below the floor | 0 to 20 | Was "Invalid". Now "Not a rung": domination, tribal winning, pretext, and manufactured needs that exist only if a false claim is true |
+| Below the floor | 0 to 20 | Was "Invalid". Now "Not a rung": domination, tribal winning, pretext, and manufactured interests that exist only if a false claim is true |
 
-Notice that the owner's bands overlap: Esteem (40-60) shares ground with both Belonging (50-70) and Self-Actualization (30-50). The template treats that as intended: "The band is a prior, not a verdict and not a lookup table: an esteem need finishes above a safety need when its arguments are stronger."
+Notice that the owner's bands overlap: Esteem (40-60) shares ground with both Belonging (50-70) and Self-Actualization (30-50). The template treats that as intended: "The band is a prior, not a verdict and not a lookup table: an esteem interest finishes above a safety interest when its arguments are stronger."
 
 ### The five within-level criteria, and the six that grew out of them
 
@@ -256,15 +256,15 @@ The template's **mirror test** keeps all five of the owner's criteria and adds t
 | Reciprocity | 5. Reciprocity | Would the side accept this interest honored for its opponents? |
 | Universal test | 4. Universal test | What happens if everyone pursues it? |
 | Asks no loss from others | (new) | Can it be met without someone else losing? |
-| Alternative satisfaction | 3. Alternative satisfaction | Can the underlying need be met another way? |
+| Alternative satisfaction | 3. Alternative satisfaction | Can what the side really wants be had another way? |
 | Scope and reversibility | 1. Impact scope and 2. Reversibility | How many people, how badly, and can it be undone? |
-| Unmet and shared | (new) | Is the need actually unmet, and does anyone outside the asking group recognize it? |
+| Unmet and shared | (new) | Is the interest actually unmet, and does anyone outside the asking group recognize it? |
 
-Its example is a good one: "I need the street in front of my house kept free of other people's cars." Real? Certainly. Valid? Would you accept the same rule enforced on you by your neighbor, and if everyone claimed the street in front of their house, where would anyone park? "I need to get to work in under an hour" passes both tests.
+Its example is a good one: "I want the street in front of my house kept free of other people's cars." Real? Certainly. Valid? Would you accept the same rule enforced on you by your neighbor, and if everyone claimed the street in front of their house, where would anyone park? "I want to get to work in under an hour" passes both tests.
 
 **Status: argued, never computed.** These criteria are what a reason on an interest page leans on. No code scores reciprocity or reversibility.
 
-One subtlety worth naming. The owner's first criterion asks "how many people", and the published site's guide to its interests section says "Who holds the need, how many of them there are and how much power they have never count." Both hold, at different levels (owner's judgment, as the template applies it). Headcount never enters as a multiplier, so a need does not become more valid because more people hold it. But "this harm reaches millions and cannot be undone" is a perfectly good *reason* on the interest's page, argued and scored like any other.
+One subtlety worth naming. The owner's first criterion asks "how many people", and the published site's guide to its interests section says "Who holds the interest, how many of them there are and how much power they have never count." Both hold, at different levels (owner's judgment, as the template applies it). Headcount never enters as a multiplier, so an interest does not become more valid because more people hold it. But "this harm reaches millions and cannot be undone" is a perfectly good *reason* on the interest's page, argued and scored like any other.
 
 ## "Ugly" interests don't get ignored. They get bad scores
 
@@ -295,7 +295,7 @@ How each ugly kind is handled today:
 | Domination interests | Argued down on the interest page by the universal test | Below the Resolution Floor of 70, it earns nothing in shared interests or solution scores |
 | Zero-sum tribal winning | Argued down by reciprocity; the "Values conflict" kind of dispute is the place real value clashes are named | Same floor |
 | Pretextual motives | Drives argued down on the driver page; the typed "Advertised vs. Actual Motivations" table | A `pretextual` flag on `InterestEntry` ("renders in the italic low-validity row"), and the hidden-motive candidates above |
-| Manufactured interests | The interest page cites the false claim it rests on; the template puts such a need "below the floor" | Same floor |
+| Manufactured interests | The interest page cites the false claim it rests on; the template puts such an interest "below the floor" | Same floor |
 
 ## Debating the scores
 
@@ -343,7 +343,7 @@ The healthcare table is the owner's illustration. The site's beliefs on the subj
 
 ### On the published site: typed, not computed
 
-**Status: typed rows, no overlap computed.** A belief page has a "Shared and Conflicting Interests" table whose rows are typed one sentence at a time ("A need both sides have, as one sentence"), each with "A direction both could take", and a "Best Compromise Solutions" table with "Rests on" and "Why difficult" (until December 2026 the two were headed "Shared interests" and "Best compromise"). On the tables at revision `3eb69f1` (28 November 2026) there are 72 shared-interest rows and 77 compromise rows across the corpus; the site-wide [gain.html](https://myklob.github.io/ideastockexchange/beliefs/gain.html) view lists them belief by belief. Each topic page pools them in a three-column Common Ground table (Shared Interests, Real Value Conflicts, Proposed Compromises), under a caption that admits the gap: "A compromise here is typed by its author; nothing on this site yet tests which disagreements a small change in likelihood would flip."
+**Status: typed rows, no overlap computed.** A belief page has a "Shared and Conflicting Interests" table whose rows are typed one sentence at a time ("An interest both sides hold, as one sentence"), each with "A direction both could take", and a "Best Compromise Solutions" table with "Rests on" and "Why difficult" (until December 2026 the two were headed "Shared interests" and "Best compromise"). On the tables at revision `3eb69f1` (28 November 2026) there are 72 shared-interest rows and 77 compromise rows across the corpus; the site-wide [gain.html](https://myklob.github.io/ideastockexchange/beliefs/gain.html) view lists them belief by belief. Each topic page pools them in a three-column Common Ground table (Shared Interests, Real Value Conflicts, Proposed Compromises), under a caption that admits the gap: "A compromise here is typed by its author; nothing on this site yet tests which disagreements a small change in likelihood would flip."
 
 Two computed numbers sit near this, both from [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py) and explained on the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#dispute):
 
@@ -375,7 +375,7 @@ opponentScore  = the same for opponents
 total          = 2 x S x O / (S + O)   (zero if either side gets nothing)
 ```
 
-Interests below the floor earn a solution nothing even when it satisfies them, and no interest counts extra because its holders are powerful. The template runs the orange through it, with each sister's need at validity 80 (calculation): half an orange each gives `S = O = 0.5 x 0.8 = 0.40`, so a total of 0.40. Peel to the baker and juice to the drinker satisfies both fully, `S = O = 0.80`, total 0.80. The whole orange to one sister gives zero, "because a solution that satisfies only one side has resolved nothing."
+Interests below the floor earn a solution nothing even when it satisfies them, and no interest counts extra because its holders are powerful. The template runs the orange through it, with each sister's interest at validity 80 (calculation): half an orange each gives `S = O = 0.5 x 0.8 = 0.40`, so a total of 0.40. Peel to the baker and juice to the drinker satisfies both fully, `S = O = 0.80`, total 0.80. The whole orange to one sister gives zero, "because a solution that satisfies only one side has resolved nothing."
 
 ## Automation: faster mapping, less duplication
 
@@ -395,7 +395,7 @@ Each item, with its real status:
 
 | Owner's item | Status | What exists |
 |---|---|---|
-| NLP extraction | **Not built in anything that runs** | Interests enter one sentence at a time through the "Add an interest" form ("A need somebody has, as one sentence"), which opens a GitHub issue that [`intake.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/intake.py) files as a new interest page under the belief. [`src/core/ai/analysis-generator.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/ai/analysis-generator.ts) has a `generateInterests` step that asks a language model for supporter, opponent, shared and conflicting interests; nothing imports it. Extracting a *sentence* for people to argue would fit the site's rules; a *score* a model asserted would not (see the owner's direction below) |
+| NLP extraction | **Not built in anything that runs** | Interests enter one sentence at a time through the "Add an interest" form ("Who wants what, as one sentence"), which opens a GitHub issue that [`intake.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/intake.py) files as a new interest page under the belief. [`src/core/ai/analysis-generator.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/ai/analysis-generator.ts) has a `generateInterests` step that asks a language model for supporter, opponent, shared and conflicting interests; nothing imports it. Extracting a *sentence* for people to argue would fit the site's rules; a *score* a model asserted would not (see the owner's direction below) |
 | Semantic clustering | **Built, lexically, and it changes no score** | [`similarity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/similarity.py) scores every pair of beliefs, claims and interests as `0.5 x weighted Jaccard over content words + 0.5 x cosine over character 4-grams`, both weighted by inverse document frequency. `FLAG = 0.45` ("worth a human reading the pair") and `MERGE = 0.70` ("the two pages are probably one page"). [`contribute.js`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/contribute.js) runs the same check as you type, and an interest form matches only interest pages (`INTEREST_SECTIONS = ['interest', 'interest_listing']`); at or above MERGE a submission becomes a vote for the interest already there. It merges nothing by itself. See [[The Redundancy Problem]] and [[Equivalency Score:]] |
 | Compatibility analysis | **Built in the Next.js app; partly on the site** | The app's pipeline: shared interests, the primary conflict pair, value conflicts (shared values the two sides rank at least `minGap = 2` apart), and compromise candidates (below). The site: the kind of dispute and ease of resolution above |
 | Visualizations | **Not built** | Tables only. The nearest thing to a matrix is "Who gains, who pays (by interest)", below. No heatmaps or trade-off curves exist |
@@ -440,9 +440,9 @@ importance page = max over listed interests of Validity x Linkage
 
 A row with no importance page reads `DEFIMP = 0.5`, which the method page describes as "the neutral start. Not a penalty; the absence of a claim either way." An importance page with nothing listed reads its own starting point, also 0.5. Why the maximum and not the sum? The [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#formula) answers: "because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important." The importance page's check table counts the interests "of 5".
 
-Real example: [the importance page for "Members regularly trade in the industries their own committees oversee"](https://myklob.github.io/ideastockexchange/beliefs/p/imp-members-regularly-trade-barring-members.html) lists two interests, citizens' need for decisions on the merits and investors' need for clean markets, each at 0.50 with no bearing page (Linkage presumed 1). So its importance is `max(0.50 x 1, 0.50 x 1) = 0.50` today. Argue the citizens' interest to 0.80 and that reason's weight on the belief rises by 60% (calculation: 0.80 / 0.50). On the build of 28 November 2026 there are 50 importance pages with 69 interest listings, 2 of which have a bearing page.
+Real example: [the importance page for "Members regularly trade in the industries their own committees oversee"](https://myklob.github.io/ideastockexchange/beliefs/p/imp-members-regularly-trade-barring-members.html) lists two interests, citizens' interest in decisions on the merits and investors' interest in clean markets, each at 0.50 with no bearing page (Linkage presumed 1). So its importance is `max(0.50 x 1, 0.50 x 1) = 0.50` today. Argue the citizens' interest to 0.80 and that reason's weight on the belief rises by 60% (calculation: 0.80 / 0.50). On the build of 28 November 2026 there are 50 importance pages with 69 interest listings, 2 of which have a bearing page.
 
-That is the deep reason this page matters (owner's judgment, as the template puts it): "A true fact that matters to nobody weighs nothing." A reason is important exactly in proportion to the most legitimate need it actually touches.
+That is the deep reason this page matters (owner's judgment, as the template puts it): "A true fact that matters to nobody weighs nothing." A reason is important exactly in proportion to the most legitimate interest it actually touches.
 
 ## Who gains, who pays (by interest)
 
@@ -450,7 +450,7 @@ That is the deep reason this page matters (owner's judgment, as the template put
 
 Media pages run the same idea in reverse, under "Who Gains if the Audience Believes It": for each belief a work backs, the interests listed on that belief's page for the side the work takes, each with its validity. "Listing them is not an accusation; it is how a reader checks whether a claim is carried because it is true or because it pays."
 
-**What is not built:** the by-interest table does not weight or filter by validity. A benefit to a below-the-floor interest counts in the net the same as a benefit to a survival need. The owner's direction for choices of action asks for exactly that weighting, "under different assumptions about which interests are valid" (see below).
+**What is not built:** the by-interest table does not weight or filter by validity. A benefit to a below-the-floor interest counts in the net the same as a benefit to one on the survival rung. The owner's direction for choices of action asks for exactly that weighting, "under different assumptions about which interests are valid" (see below).
 
 ## How to contribute
 
@@ -466,11 +466,11 @@ How each step works on the published site today:
 
 | Step | How | Status |
 |---|---|---|
-| 1. Suggest interests | "Add an interest" under "Interests and Motivations", with a choice of "of supporters" or "of opponents". Write it as "<who> need <what>": the site files each interest under the group its sentence names, on the "Who has a stake" list | Built |
+| 1. Suggest interests | "Add an interest" under "Interests and Motivations", with a choice of "of supporters" or "of opponents". Write it as "<who> want <what>": the site files each interest under the group its sentence names, on the "Who has a stake" list | Built |
 | 2. Estimate percentages | No form or column exists on the site. The Next.js app has a typed `prevalenceScore` | Not built on the site |
 | 3. Add evidence on the linkage | A reason on the interest's driver page, or a finding that sets where the driver page starts | Built (driver pages are created by the maintainer today; there is no form that opens one) |
 | 4. Argue validity | A reason to agree or disagree on the interest's own page; the mirror test's six criteria are what to lean on | Built |
-| 5. Flag shared interests | "Add a shared interest" ("A need both sides have, as one sentence", with "A direction both sides could take"), and "Add a compromise". On a topic page, "Add common ground" with a choice of shared interest, real value conflict or compromise candidate | Built |
+| 5. Flag shared interests | "Add a shared interest" ("An interest both sides hold, as one sentence", with "A direction both sides could take"), and "Add a compromise". On a topic page, "Add common ground" with a choice of shared interest, real value conflict or compromise candidate | Built |
 
 Every interest also carries Agree and Disagree vote links. **A vote never moves a score**: the counts are shown beside the score, and the gap between what is popular and what holds up is tracked as its own list. Every row added through the forms records who added it and when.
 
@@ -539,7 +539,7 @@ By automating the resolution of these small nodes:
 
 Where each stands:
 
-1. **Trust is built: the conditions are.** Every score links to the page that computed it, the formula is printed on the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#formula), and both sides' needs go through the same arithmetic. Whether users come to trust it is not something the code can measure.
+1. **Trust is built: the conditions are.** Every score links to the page that computed it, the formula is printed on the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#formula), and both sides' interests go through the same arithmetic. Whether users come to trust it is not something the code can measure.
 2. **Options are invented: partly, in the Next.js app.** Compromise candidates point at the cost or benefit whose likelihood is closest to flipping; they suggest *where* a deal is winnable, not *what* the deal is. The site's compromises are typed by people.
 3. **Consensus becomes default: the owner's aim, not something any code measures.**
 
@@ -560,9 +560,9 @@ Things the code does in this area that the owner's explanation does not describe
 - **Interests set the importance of every reason**: importance = max over listed interests of Validity x Linkage.
 - **The basic test** on each interest page: do the two sides expect different readings of its measure? If not, the interest is not at stake.
 - **Who gains, who pays (by interest)** on belief pages and **Who Gains if the Audience Believes It** on media pages.
-- **"Who has a stake"**: interests grouped by the people their sentences name, groups ranked by how many beliefs they have a stake in, needs ranked by validity ([lists](https://myklob.github.io/ideastockexchange/beliefs/lists.html#stake)).
+- **"Who has a stake"**: interests grouped by the people their sentences name, groups ranked by how many beliefs they have a stake in, interests ranked by validity ([lists](https://myklob.github.io/ideastockexchange/beliefs/lists.html#stake)).
 - **Kind of dispute** and **ease of resolution**, computed from each belief's own tables.
-- **A duplicate check that covers interests**, as you type and again on intake, turning a reworded need into a vote for the existing one.
+- **A duplicate check that covers interests**, as you type and again on intake, turning a reworded interest into a vote for the existing one.
 - **Completeness**: a belief needs interests on either side, among other things, to meet `publish.CORE_BAR` and come first in every ranking; every belief is published either way, with a draft mark saying what it still needs.
 - **Next.js app only**: hidden-motive candidates (`UnstatedInterestCandidate`), solution scoring with satisfaction fractions (`InterestSolution`, `InterestSatisfaction`), value conflicts at a rank gap of 2 or more, and compromise candidates at a likelihood shift of 0.15 or less.
 
@@ -571,7 +571,7 @@ Things the code does in this area that the owner's explanation does not describe
 The owner set the direction on scoring in October 2026 (recorded in `CLAUDE.md` and at the top of [`docs/WIKI_AUDIT.md`](https://github.com/myklob/ideastockexchange/blob/master/docs/WIKI_AUDIT.md)): a score should promote good ideas and demote bad ones in the real world, and a new rule should be published beside the current one and compared on real pages rather than swapped in unseen. Applied to interests:
 
 - **Volume.** For belief strength, count truly independent reasons, weigh pro against con, and count contributions from the moment they are posted. For **choices of action**, the question is cost and benefit across every stakeholder with a legitimate interest, the quantity and the quality of interests met, under different assumptions about which interests are valid. Today the site's "Who gains, who pays (by interest)" table has the stakeholders and the expected values but does not weight them by validity or try alternative validity assumptions; that is the gap. The count-every-reason rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py), "Counting every reason until it is argued down", [method](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)) multiplies each reason by its Importance, so interest validity reaches it through the importance pages; it deliberately leaves choices of action to the cost-benefit section.
-- **Votes.** Votes may decide what gets attention, never what is valid. Interest pages follow this: they carry vote links, and a vote changes nothing about Validity or Drives. This is also why "how many people hold the need" is never a multiplier.
+- **Votes.** Votes may decide what gets attention, never what is valid. Interest pages follow this: they carry vote links, and a vote changes nothing about Validity or Drives. This is also why "how many people hold the interest" is never a multiplier.
 - **Fallacies.** Software may flag, nothing is final, and a flag is argued like any claim and moves no score. Calling a motive a pretext is treated the same way: it is a claim on a driver page or in the advertised-versus-actual table, argued, never asserted by a detector.
 - **Linkage.** Start trusting, fall when argued down, rise when argued well. The site does this for ordinary linkage and for an interest's Linkage on an importance page (both default to 1). **Drives does not:** with no driver page it reads 0.5, not 1. Drives is the attribution question ("is this really why they hold the position?"), which the owner calls Linkage Accuracy, so by the owner's direction it would start trusting too. That is a rule change, not yet made. The Next.js component's "treat the interest as valid until an argument lowers it" is the same spirit applied to validity, and the template replaced it with the Maslow prior; the two are not yet reconciled.
 - **Evidence.** The owner prefers evidence weight with no ceiling; `tally.py` uses `ESIW x ERQ x ERP/100` uncapped. The argued rule caps the starting-point weight at twice k (`w = k x 2 x ERQ / (ERQ + 1)`). For interests the practical point is simpler: no interest or driver page cites any evidence yet, which is why every one reads 0.50.
@@ -597,7 +597,7 @@ These come from the wiki audit ([`docs/WIKI_AUDIT.md`](https://github.com/myklob
 - [[Evidence Verification Score (EVS)]]: the evidence tiers that set where an interest or driver page starts.
 - [[Likelihood of Costs and Benefits]]: who gains and who pays, and the likelihoods the compromise candidates move.
 - [[ReasonRank]] and [[Confidence Stability Scores]]: how much of the site relies on an interest, and how much work stands behind it.
-- [[The Redundancy Problem]] and [[Equivalency Score:]]: the duplicate check that catches a reworded need.
+- [[The Redundancy Problem]] and [[Equivalency Score:]]: the duplicate check that catches a reworded interest.
 - [[Assumptions]]: the other thing hiding under a position.
 - [[Electronic Democracy]] and [[Evidence‐based policy]]: where interest-weighted decisions are meant to end up.
 - Templates: [[Template: Interest Validity Debate]] (the mirror test and the Maslow rungs), [[Template: Stakeholder Profile]], [[Template: Stakeholder Index]], [[Template: Belief Analysis]] (the Interests, Not Positions section), [[Template: Conflict Analysis]], and the full list at [[Templates]].

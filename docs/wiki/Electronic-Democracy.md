@@ -234,7 +234,7 @@ Every belief page has a section headed **Cost-Benefit Analysis**, which its guid
 - Each row names **who** gains or pays (an interest page) and its **units**.
 - When more than one unit is priced, the net is withheld and the readout says "mixed units, no single net", listing each unit's net instead. Dollars do not add to lives, and pretending they do is how bad policy gets a respectable number.
 - A **benefit-to-cost ratio** is printed only when the units are not mixed and costs are not zero.
-- "A row that states one figure and no range is marked, because a single number is not an estimate a decision can be checked against."
+- A cost nobody has priced shows its Likelihood alone, and the readout under the tables counts the priced ones with no range, because a single number is not an estimate a decision can be checked against.
 - A **Short vs. Long-Term** sub-table, **Short-Term (0-2 years)** beside **Long-Term (5+ years)**, lists unpriced effects with their truth.
 
 A worked illustration: a benefit typed as $10 million, low $6 million, high $14 million, on a page reading 0.7, has expected value $7 million and range $4.2 million to $9.8 million.
@@ -315,7 +315,7 @@ Our party's process:
   - linkage leaning against relevance = the share of reasons whose linkage reads under 0.5
   - value gap = min(1, mean |supporter rank - opponent rank| / 3)
   - whichever beats both others by 0.1 names the dispute **Factual**, **Linkage** or **Values conflict**; otherwise it is **Mixed**. The [hardest-to-resolve list](https://myklob.github.io/ideastockexchange/beliefs/lists.html#hardest) puts values conflicts first, "because no measurement settles it".
-- **Interests, Not Positions.** Each interest is a need with a subject, argued two ways that never borrow from each other: **Validity** (should the need be honored? settled by the mirror test: would the side accept the same need honored for its opponents?) and **Drives** (is this really why the side holds its position? settled by its record, not its rhetoric). Score = Validity x Drives. The primary conflict pair is the highest-scoring interest on each side. 427 interest rows, 72 shared interests, 77 compromises.
+- **Interests, Not Positions.** Each interest is one sentence that says who wants what, argued two ways that never borrow from each other: **Validity** (should the interest be honored? settled by the mirror test: would the side accept the same interest honored for its opponents?) and **Drives** (is this really why the side holds its position? settled by its record, not its rhetoric). Score = Validity x Drives. The primary conflict pair is the highest-scoring interest on each side. 427 interest rows, 72 shared interests, 77 compromises.
 - **Ease of resolution** = max(compromise truth) x (1 - mean obstacle truth), with 0.5 standing in for the obstacles when none are listed.
 
 What does not exist is the 2025 promise itself: a rule that says, given these criteria, liberty outweighs security here and not there. That is **proposed**. Depth: [[Likely Interests of Those Who Agree and Disagree]], [[Automated Conflict Resolution Platform]], [[Template: Interest Validity Debate]], [[Template: Conflict Analysis]].

@@ -63,10 +63,11 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   and X and Y are a card under it, each label linked to its page
 >   with its truth beside it. Each section keeps one caption line, and its
 >   heading links its part of reading.html: linkage-page for the Linkage
->   Arguments, the Check Table and the hidden assumptions and bias risks.)
+>   Arguments, the Check Table, the necessary helping arguments and the bias
+>   risks.)
 >   1. Linkage Arguments (two stacked tables, "Reasons to agree/disagree that X
->      bears on Y", each # / Reason (pattern), its Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score on a line under it; a Pattern note under them; four starter
+>      bears on Y", each # / Reason (pattern), its Truth / Argument score / Linkage /
+>      Importance / Uniqueness / Total score on a line under it; a Pattern note under them; four starter
 >      patterns per side)
 >   2. Equivalent Rephrasings (software only; X table + Y table: equivalency,
 >      linkage under phrasing, signed drift)
@@ -78,7 +79,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   5. Where Else X and Y Are Used (software only; other Ys for this X; other
 >      Xs for this Y)
 >   6. Necessary Helping Arguments (built when it has rows, right after the
->      Check Table: Helping argument / Holds up / Truth. What has to be true
+>      Check Table: Helping argument / Holds Linkage to / Truth. What has to be true
 >      for X, if true, to bear on Y. Each is a claim with its own page, is
 >      shown under X wherever X is listed under Y, and the linkage score reads
 >      no higher than the weakest of them holds up)
@@ -108,36 +109,36 @@ That is the only question on this page. The Linkage Score is the answer, as a de
 Linkage Score: [0.00–1.00] \| Type: [Evidence-to-Conclusion (ECLS) / Argument-to-Conclusion (ACLS)] (`/algorithms/linkage-scores`) \| Direction: [Supports / Weakens]  
 Argument or Evidence X: [link to X's page once it exists], [X full statement]  
 Claim Y: [link to Y's page once it exists], [Y full statement]  
-Contribution to Y: [X argument score] × [linkage score] = [computed from sub-argument scores (`/algorithms/reason-rank`)]  
+Total score of X on Y’s page: ([X truth] + [X argument score]) × [linkage] × [importance] × [uniqueness] = [computed from sub-argument scores (`/algorithms/reason-rank`)]  
 Scope note: [Optional. Use only when this linkage is easily confused with a different one between similar X and Y.]
 
 A dedicated page like this exists because the connection is contested or load-bearing; routine linkages live as rows on the belief page, and every Linkage cell there links to its linkage page. Every bracketed number is a placeholder until ReasonRank (`/algorithms/reason-rank`) computes live scores; every table ranks by its score, and the software shows each table's top five rows and collapses the rest.
 
 # 🔗 Linkage Arguments
 
-Every reason below is about whether X supports Y, not about whether X or Y is true. A claim that X is false belongs on X's page; a claim that Y is false belongs on Y's page. Each cell must read as a complete statement that makes sense on its own. The four rows per side are starter patterns; rows enter and rank by their own scores. Each reason’s factors sit on a line under it, in the order the row rule multiplies them, with its Score at the end; each is blank until computed.
+Every reason below is about whether X supports Y, not about whether X or Y is true. A claim that X is false belongs on X's page; a claim that Y is false belongs on Y's page. Each cell must read as a complete statement that makes sense on its own. The four rows per side are starter patterns; rows enter and rank by their own scores. Each reason’s factors sit on a line under it, ending in its Total score, which is what it weighs in the Linkage Score; each is blank until computed.
 
 ### ✅ Reasons to agree that X [supports / weakens] Y
 
 | # | Reason to agree (pattern) |
 |---|---|
-| 1 | Mechanism: X leads to Y through a named pathway: [state the causal or logical mechanism in 1-3 sentences]. The bridge is direct, with few steps in between.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 2 | Necessity: There is no realistic way for X to be true without Y moving: [explain why every route from X ends at Y].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 3 | Scope fit: X and Y cover the same people, place, and time, so nothing has to be stretched: [show the match].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 4 | Monotonicity: More X consistently means more Y: [the relationship holds across the whole range and never flips].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 1 | Mechanism: X leads to Y through a named pathway: [state the causal or logical mechanism in 1-3 sentences]. The bridge is direct, with few steps in between.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 2 | Necessity: There is no realistic way for X to be true without Y moving: [explain why every route from X ends at Y].<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 3 | Scope fit: X and Y cover the same people, place, and time, so nothing has to be stretched: [show the match].<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 4 | Monotonicity: More X consistently means more Y: [the relationship holds across the whole range and never flips].<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
 
 ### ❌ Reasons to disagree that X [supports / weakens] Y
 
 | # | Reason to disagree (pattern) |
 |---|---|
-| 1 | Missing step: X only reaches Y if [hidden assumption] is also true. Without that step, X doesn't get there.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 2 | True but irrelevant: X can be completely true and Y doesn't budge: [why X has nothing to do with Y]. The most common linkage failure.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 3 | Scope mismatch: X is about a different population, scale, or time than Y. Stretching it across that gap requires an assumption nobody has stated.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
-| 4 | Wrong parent: X really supports a different claim than Y: [name the claim it actually supports]. It sounds like it fits here, but it doesn't.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 1 | Missing step: X only reaches Y if [hidden assumption] is also true. Without that step, X doesn't get there.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 2 | True but irrelevant: X can be completely true and Y doesn't budge: [why X has nothing to do with Y]. The most common linkage failure.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 3 | Scope mismatch: X is about a different population, scale, or time than Y. Stretching it across that gap requires an assumption nobody has stated.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
+| 4 | Wrong parent: X really supports a different claim than Y: [name the claim it actually supports]. It sounds like it fits here, but it doesn't.<br>Truth · Argument score · Linkage · Importance · Uniqueness · Total score |
 
 Pattern: the bold lead-in names the shape of each reason. Mechanism: X leads to Y through a named pathway with few steps. Necessity: no realistic way for X to be true without Y moving. Scope fit: same people, place and time. Monotonicity: more X means more Y across the whole range. Missing step: X reaches Y only if a hidden assumption holds. True but irrelevant: X can be true and Y does not budge. Scope mismatch: X is about a different population, scale or time. Wrong parent: X really supports a different claim than Y.
 
-*Linkage arguments are scored by the same recursive engine as belief arguments: a row contributes sign × (2 × Truth − 1) × Confidence × Linkage × Importance × Uniqueness, so a reason nobody has argued reads exactly 0. The Linkage Score is this page’s truth score: the agree share of the scored weight here, shrunk toward the 0.50 starting point by weight k. The wiki’s (Agree minus Disagree) / (Agree plus Disagree) form is 2 × this score − 1, once enough is argued here that the starting point no longer matters. See Argument Scores from Sub-Argument Scores (`/algorithms/reason-rank`).*
+*The Linkage Score is the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has argued yet, and every reason filed here counts from the day it is posted, by its Total score. So a linkage nobody has questioned reads 1.00, one objection nobody has answered halves it, and a reason filed for the link raises it. It reads no higher than the weakest of its necessary helping arguments holds up. A truth score reads this page’s truth instead, which counts a reason only once something stands behind it. See Argument Scores from Sub-Argument Scores (`/algorithms/reason-rank`).*
 
 # 📝 Equivalent Rephrasings (software only)
 
@@ -176,8 +177,8 @@ Every placement of evidence under a claim, or argument under a parent argument, 
 | 1 | Exact wording of Y, read from its page | [Verbatim. No paraphrase.] |
 | 2 | Exact wording of X, read from its page | [Verbatim. No paraphrase.] |
 | 3 | How X bears on Y, in one sentence (typed) | [If you cannot write this sentence cleanly, X probably doesn't bear on Y.] |
-| 4 | Computed linkage score | [Score] from [N] reason(s) to agree and [M] to disagree. Computed from the tables above, never typed (audit lock). In the software an author may first enter a bracketed placement-time estimate and its dominant factor; the computed score supersedes it. |
-| 5 | Flag if below 0.7 (a working rule of thumb) | [Flagged / Not flagged]. [If flagged: the action is to find better evidence for Y, not to reach with X.] |
+| 4 | Computed linkage score | [Score] from [N] reasons to agree and [M] to disagree. Computed from the tables above, never typed (audit lock). In the software an author may first enter a bracketed placement-time estimate and its dominant factor; the computed score supersedes it. |
+| 5 | Flag if below 0.7 (a working rule of thumb) | [Flagged / Not flagged]. [If flagged, one of three: name the helping argument X needs to bear on Y; argue the helping argument that holds it down; or answer the reasons to disagree above. Each ends: or find a better argument for Y.] |
 
 # 🔍 Failure Mode Worked Examples (software only)
 
@@ -219,10 +220,10 @@ A linkage is a single connection, but the graph it lives in matters. The tables 
 
 What has to be true for X, if true, to bear on Y. Each helping argument is a claim with its own page, and the linkage score reads no higher than the weakest of them holds up there. List only what the step cannot do without: suppose X true and the helping argument false, and if X would still move Y, it is a reason to agree and not a helping argument. See the Assumptions page (`/algorithms/assumptions`).
 
-| Required for the linkage to hold | Score | Required for the linkage to fail | Score |
-|---|---|---|---|
-|   |   |   |   |
-|   |   |   |   |
+| Helping argument | Holds Linkage to | Truth |
+|---|---|---|
+| [What has to be true for X, if true, to bear on Y, as one sentence that stands on its own.] |   |   |
+| [A second one, only where the step cannot do without it.] |   |   |
 
 # 🧠 Bias Risks Specific to This Linkage
 
@@ -237,15 +238,15 @@ Motivated reasoning expresses itself most clearly through linkage placement, not
 
 The linkage question: If X were true, would it necessarily support (or weaken) Y? Asked at full strength; answered by degree.
 
-Linkage Score: The degree to which the answer to the linkage question is yes: this page’s truth score, the agree share of the scored weight in the Linkage Arguments, shrunk toward the 0.50 starting point by weight k. The page Y reads it as the Linkage multiplier on X’s row. See Linkage Scores (`/algorithms/linkage-scores`).
+Linkage Score: The degree to which the answer to the linkage question is yes: the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has argued yet, and every reason filed here counts from the moment it is posted, so a link nobody has questioned counts in full. Y’s page shows it as the Linkage of X. See Linkage Scores (`/algorithms/linkage-scores`).
 
 The Type field changes the question. Prediction asks “if this came true” (how diagnostic it is: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.
 
-Relevance fallacies: a straw man, whataboutism or attack on the person is a reason to disagree on this page, scored like any other row. An accusation with no support changes nothing.
+A relevance fallacy (a different subject, a changed version of the claim, whataboutism, an attack on the person) is a reason to disagree on this page, weighed like any other reason: it counts from the moment it is posted, and it is argued up or down on its own page.
 
 Evidence-to-Conclusion (ECLS) vs. Argument-to-Conclusion (ACLS): Evidence-to-Conclusion Linkage connects a study or data point to a conclusion. Argument-to-Conclusion Linkage connects a logical claim to a conclusion. The check table applies to both.
 
-Contribution to parent: An argument's effect on its parent claim equals Truth Score × Linkage Score. A perfect argument with a 0.3 linkage contributes less than a moderate argument with a 0.9 linkage. See Argument scores from sub-argument scores (`/algorithms/reason-rank`).
+Total score: what an argument adds to the Score of the page it is listed on: (Truth + Argument score) × Linkage × Importance × Uniqueness. A strong argument with a 0.3 linkage adds less than a moderate one with a 0.9 linkage. See Argument scores from sub-argument scores (`/algorithms/reason-rank`).
 
 Equivalency Score: How similar two phrasings of the same statement are. Used in the rephrasings table to test linkage robustness. See the Belief Equivalency Engine (`/beliefs`).
 
@@ -269,9 +270,9 @@ Every page that reads this linkage. One claim, one home, every use visible.
 
 | Quantity | Value | How |
 |---|---|---|
-| Reasons to agree, total / Reasons to disagree, total / Linkage score / ReasonRank / Work value / Completeness |   | [One line each: the formula, with the numbers above filled in] |
+| Weight for / Weight against / Being listed / Weakest necessary helping argument / Linkage score / Argued reasons to agree, total / Argued reasons to disagree, total / Starting point / Weight of the starting point / Truth score’s reading / Relied on (ReasonRank) / Work value / Reasons on both sides |   | [One line each: the formula, with the numbers above filled in] |
 
-Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it: the kind of row it connects and the direction it pushes. Cite this page: [The linkage question]. Idea Stock Exchange, linkage page [Page_Key], truth [Linkage_Score], confidence [Confidence]%, revision [Revision] of [Date].
+Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it: what kind of thing it connects (a reason, a finding, a prediction, an interest or a work) and the direction it pushes. Cite this page: [The linkage question]. Idea Stock Exchange, linkage page [Page_Key], truth [Linkage_Score], confidence [Confidence]%, revision [Revision] of [Date].
 
 # 🔬 Contribute
 
