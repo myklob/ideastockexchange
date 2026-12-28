@@ -253,6 +253,14 @@ signpost prediction (a rate rise as a test of where rates will be a year later) 
 and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
 ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
+**A claim and an objection that both hold up are listed** (`integrity.clashes`, `clash.html`, Claims and objections that clash; the owner,
+December 2026: "Build the conflict check", after asking what could be used from Carroll Markets, an MIT-licensed project whose one rule is
+that a claim, an objection and "this objection defeats the claim" cannot all be true). A pair is listed when both truth scores are 0.60 or
+more and, with the linkage between them, come to more than 2. A linkage here says a reason bears on a claim, which is less than that it
+defeats it, so a pair is a question to argue and never a fault, and no scorer reads it. No code was copied, so no notice is owed. **An
+argument has a score and never a price** (the owner, of that project's priced arguments: "I think arguments will have scores but not
+necessarily prices"): do not carry its trading into how an argument is scored.
+
 **An argument lists the helping arguments it needs** (the owner, December 2026: "Arguments with lower linkage scores that
 need connecting arguments should list necessary assumptions", of "Die Hard is an R-rated film built around killing" filed
 against its being a Christmas movie, which "needs helper arguments to have a strong 'linkage score'"). A necessary helping
