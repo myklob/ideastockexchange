@@ -419,7 +419,22 @@ class TestAnArgumentListsTheHelpingArgumentsItNeeds(unittest.TestCase):
         self.assertAlmostEqual(self.link(c), 1 - 0.5 * 0.5)
         page = RS.render_special(c, c.tabs['l'])
         self.assertIn('as=helping" rel="nofollow">Respond to this helping argument</a>', page)
-        self.assertRegex(page, r'Linkage <a[^>]*href="n\.html"[^>]*>0\.50</a>')
+        self.assertRegex(page, r'<a class="nd" href="\.\./p/n\.html"><abbr[^>]*>Linkage</abbr> <span class="n">0\.50</span></a>')
+
+    def test_each_one_shows_how_far_the_argument_needs_it_wherever_it_is_listed(self):
+        """The owner, December 2026, of a claim listed as necessary that the argument did not need: "You would need linkage
+        scores for these 'necessary' arguments". Each has one, and it was shown only on a page a reader never lands on."""
+        needed = r'<a class="nd" href="([^"]*)"[^>]*><abbr[^>]*>Linkage</abbr> <span class="n[^"]*">([0-9.]+)</span></a>'
+        c = self.build(helpers=2, against=1)
+        line = re.search(r'<div class="src needs">.*?</div>', RS.render_belief(c, c.tabs['b']), re.S).group(0)
+        self.assertEqual(re.findall(needed, line), [('../respond.html?page=l&amp;row=h0&amp;as=helping', '1.00'),
+                                                     ('../respond.html?page=l&amp;row=h1&amp;as=helping', '1.00')],
+                         'nobody has argued either, so each reads 1.00 and opens where a reason that it is not needed is posted')
+        c = self.build(helpers=2, against=1, unneeded=True)
+        for page in (RS.render_belief(c, c.tabs['b']), RS.render_special(c, c.tabs['l'])):
+            self.assertIn(('../p/n.html', '0.50'), re.findall(needed, page), 'once argued, the number is that page\'s and opens it')
+        self.assertIn('(holds Linkage to 0.75)', RS.render_belief(c, c.tabs['b']))
+        for code in ('Hl', 'Hn'): self.assertIn(code, RS.tips())
 
     def test_every_one_that_ties_for_weakest_says_it_holds_the_linkage(self):
         c = self.build(helpers=2, against=1, second=True)
@@ -447,7 +462,7 @@ class TestAnArgumentListsTheHelpingArgumentsItNeeds(unittest.TestCase):
         cell = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r0.html"' in x)
         at = [cell.index(x) for x in ('Linkage:', 'Necessary helping arguments:', self.HELPERS[0], self.HELPERS[1], 'Respond to this argument')]
         self.assertEqual(at, sorted(at), 'the weakest first, after the thumbs and before the link')
-        self.assertRegex(cell, r'href="\.\./p/h0\.html">[^<]*</a> \(holds Linkage to 0\.50\)')
+        self.assertRegex(cell, r'href="\.\./p/h0\.html">[^<]*</a> <a class="nd"[^>]*>.*?</a> \(holds Linkage to 0\.50\)')
         self.assertEqual(cell.count('holds Linkage to'), 1)
         other = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r1.html"' in x)
         self.assertNotIn('Necessary helping', other, 'a reason that lists none shows no line')

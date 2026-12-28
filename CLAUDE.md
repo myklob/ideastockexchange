@@ -263,7 +263,10 @@ words and place, `Necessary helping arguments:` between the thumbs and the Respo
 higher than the weakest of them holds up (`tally.held`; `standing`, every reason on the helper's own page counted from a start
 of 1), so listing one moves nothing and one unanswered objection to it halves the linkage. Whether it is needed at all is argued on
 the helping row's own linkage page, from the Respond link beside it, and what is shown there loosens the hold (`tally.limit`:
-1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. No truth score reads any of it.
+1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. That Linkage is shown after each
+helping argument wherever it is listed and opens where a reason that it is not needed is posted (`needed_fact`): it had been on the linkage page
+alone, and the owner, reading a belief page (December 2026), could not tell a helping argument's necessity was scored at all ("You would need
+linkage scores for these 'necessary' arguments"). No truth score reads any of it.
 The test for necessary is to suppose the argument true and the helping argument false: if the argument would still move the
 page, it is a reason to agree and not a helping argument. Write it as weak as the step allows, or it is a straw man of the
 argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on

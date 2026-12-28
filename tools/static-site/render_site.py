@@ -2362,10 +2362,10 @@ HELPING_FORM = dict(label='Add a necessary helping argument',
                     sides=('the linkage needs it to be true', 'the linkage fails if it is true'))
 
 def helping_acts(H, c, pid, d):
-    """Under a helping argument on the linkage page that lists it: its own Linkage once that has a page, and the link
-    that says whether it is true or whether it is needed at all."""
+    """Under a helping argument on the linkage page that lists it: its own Linkage, how far the step needs it, and
+    the link that says whether it is true or whether it is needed at all."""
     if not is_page(d.get('id')): return ''
-    own = f'<div class="src">Linkage {H.num(c.link_shown(d["link"]), d["link"])}</div>' if is_page(d.get('link')) else ''
+    own = f'<div class="src">{needed_fact(c, pid, d, H.up)}</div>'
     return own + '<div class="acts">' + respond_link(c, pid, d['id'], 'helping argument') + '</div>'
 
 
@@ -3275,12 +3275,30 @@ def row_votes(c, pid, d, on, here=None, noun='argument'):
 
 
 HELPING = 'Necessary helping arguments'
+HELPING_TIP = ('What has to be true before this argument, if true, bears on the claim it is listed under. Each is argued on its own page, '
+               'and its Linkage says how far the argument needs it')
+NEEDED_TIP = ('How far the argument needs this claim, from 0 to 1. Suppose the argument true and this claim false: if the argument would '
+              'still bear on the claim it is listed under, it does not need this one. A reason that says so lowers this number and loosens the hold')
+
+def needed_fact(c, lid, h, up='../'):
+    """A helping argument's own Linkage, how far the step needs it, as a link to where that is argued: its linkage page
+    once somebody has argued it, and until then the page that takes a reason either way (the owner, December 2026, of a
+    claim listed as necessary that the argument did not need: "You would need linkage scores for these 'necessary'
+    arguments"). The number was always counted (tally.limit); it was shown only on the linkage page."""
+    if not is_page(h.get('id')): return ''
+    nl = h.get('link')
+    where = (f'{up}p/{c.href(nl)}"' if is_page(nl) else
+             f'{up}respond.html?page={esc(c.key[lid])}&amp;row={esc(c.key[h["id"]])}&amp;as=helping" rel="nofollow"')
+    return (f'<a class="nd" href="{where}><abbr{tip_attr(NEEDED_TIP)}>Linkage</abbr> '
+            f'<span class="n{"" if is_page(nl) else " c"}">{f2(c.link_shown(nl))}</span></a>')
+
 
 def helping_line(c, d, up='../'):
     """Under an argument, the claims it needs to be true before it bears on the page it is listed on, each linked to
     the page that argues it (the owner, December 2026: "Arguments with lower linkage scores that need connecting
     arguments should list necessary assumptions"). They are filed on the argument's linkage page, because they
-    belong to this one step and not to the argument. Each one holding the linkage down says so."""
+    belong to this one step and not to the argument. Each is followed by its own Linkage, how far the argument needs
+    it, and each one holding the linkage down says so."""
     lid = d.get('link'); rows = c.helping(lid)
     if not rows: return ''
     t = c.stats(lid)['counted']; by = t['held_by']
@@ -3289,9 +3307,10 @@ def helping_line(c, d, up='../'):
     said = []
     for h in rows:
         words = esc(c.rowtext(h))
-        said.append((f'<a href="{up}p/{c.href(h["id"])}">{words}</a>' if is_page(h.get('id')) else words)
+        said.append((f'<a href="{up}p/{c.href(h["id"])}">{words}</a> {needed_fact(c, lid, h, up)}' if is_page(h.get('id')) else words)
                     + (f' (holds Linkage to {f2(by[1])})' if by and f2(limit[id(h)]) == f2(by[1]) else ''))
-    return f'<div class="src needs"><span class="vl">{HELPING}:</span> ' + ' '.join(f'<span>{s}</span>' for s in said) + '</div>'
+    return (f'<div class="src needs"><span class="vl"><abbr{tip_attr(HELPING_TIP)}>{HELPING}:</abbr></span> '
+            + ' '.join(f'<span>{s}</span>' for s in said) + '</div>')
 
 
 def edge_vote_links(c, d, on=None, here=None):
@@ -8371,7 +8390,7 @@ dl.who{display:grid;grid-template-columns:minmax(9em,max-content) 1fr;gap:6px 16
 @media (max-width:640px){dl.who{grid-template-columns:1fr;gap:2px}dl.who dd{margin-bottom:8px}}
 .rankby{margin:6px 0;font:13px/1.4 var(--sans);color:var(--ink2)}.rankby button{background:var(--paper);color:var(--navy);margin:0 0 4px 6px;padding:4px 10px}.rankby button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
 ul.gaps{margin:6px 0;padding-left:20px;font-size:14px;color:var(--ink2)}
-.needs{margin-top:5px;color:var(--ink2)}.needs .vl{color:var(--mute)}.needs>span+span+span{display:block;margin-top:2px}.votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
+.needs{margin-top:5px;color:var(--ink2)}.needs .nd{white-space:nowrap;color:var(--mute)}.needs .vl{color:var(--mute)}.needs>span+span+span{display:block;margin-top:2px}.votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
 .votes{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .5em/1 var(--sans);white-space:normal}
 .votes .vote{display:inline-flex;align-items:center;min-height:24px;box-sizing:border-box;gap:.35em;padding:.3em .6em;margin-right:.2em;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);font-variant-numeric:tabular-nums}
 .votes .vote::before{content:"";width:1.2em;height:1.2em;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -8747,7 +8766,8 @@ def page_json(c, pid):
             out['counting_every_reason'] = dict(
                 weight_for=round(t['weight_for'], 6), weight_against=round(t['weight_against'], 6), being_listed=round(t['listing'], 6),
                 before_helping_arguments=round(t['unheld'], 6), linkage=round(t['value'], 6),
-                helping_arguments=[dict(page=c.key.get(d.get('id')), holds_linkage_to=round(v, 6)) for d, v in t['helping']])
+                helping_arguments=[dict(page=c.key.get(d.get('id')), holds_linkage_to=round(v, 6), linkage=round(c.link_shown(d.get('link')), 6),
+                                        linkage_page=c.key.get(d.get('link')) if is_page(d.get('link')) else None) for d, v in t['helping']])
         if s.get('impact') is not None: out['impact'] = round(s['impact'], 6)
     if a['n']:
         out['sensitivity'] = {
@@ -10150,7 +10170,8 @@ def tips():
         out.update({'0T': NO_PAGE['truth'], '0Tr': NO_PAGE['truth'] + ', which contributes 0', '0A': NO_PAGE['argument'], '0L': NO_PAGE['linkage'],
                     '0I': NO_PAGE['importance'], '0U': NO_PAGE['uniqueness'], '0F': NO_FACTOR_PAGE, '0C': 'Unargued: no page yet',
                     'E': EVS_TITLE, 'Rr': ROW_TOTAL_TIP, 'Rw': WORK_TOTAL_TIP, 'Lw': WORK_LINK_TIP, 'Ri': INTEREST_TOTAL_TIP,
-                    'Rg': GROUP_TOTAL_TIP, 'Vg': VALIDITY_TIP, 'Dg': DRIVES_GROUP_TIP, 'Ds': DRIVES_SHARED_TIP})
+                    'Rg': GROUP_TOTAL_TIP, 'Vg': VALIDITY_TIP, 'Dg': DRIVES_GROUP_TIP, 'Ds': DRIVES_SHARED_TIP,
+                    'Hl': HELPING_TIP, 'Hn': NEEDED_TIP})
         out.update({f'i{i}': t for i, t in enumerate(GUIDE.INTEREST_COLUMNS.values())})
         out.update({f's{i}': t for i, t in enumerate(GUIDE.SWEEP_COLUMNS.values())})
         out.update({f'v{i}': t for i, t in enumerate(GUIDE.VERDICTS.values())})
