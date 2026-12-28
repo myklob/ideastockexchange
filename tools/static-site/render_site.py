@@ -4165,7 +4165,7 @@ def render_topic(c, tkey, title):
     opens('<h2 class="th">Assumption Stack Behind Each Position</h2>')
     splits = [d for d in section_rows('stack', 'split') if d.get('text')]
     split = '; '.join(esc(d['text']) for d in splits)
-    if split: o.append(f'<p class="cap"><strong>Core split:</strong> {split}</p>' + ''.join(map(by, splits)))
+    if split: o.append(f'<div class="cap"><strong>Core split:</strong> {split}{"".join(map(by, splits))}</div>')
     lb = [(b, d) for b in beliefs for d in c.specs[b].get('components', []) if str(d.get('lb', '')).upper() == 'Y']
     # each with its truth beside it; its source and who added it are on the belief's own page
     parts_of = lambda ds: '; '.join((H.a(d['id']) + f' <span class="tn" title="Truth score">{f2(c.truth(d["id"]))}</span>') if is_page(d.get('id')) else
@@ -8767,7 +8767,7 @@ tr.lb td{background:color-mix(in srgb,var(--head) 60%,transparent)}
 .cite{font-size:12.5px;color:var(--ink2);margin:10px 0 0;padding:8px 10px;background:var(--tile);border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:10px 14px;border:2px solid var(--navy);border-radius:0 0 4px 0;z-index:10}
 .skip:focus{left:0}
-@media (max-width:640px){table thead{display:none}table tr{display:flex;flex-wrap:wrap;gap:3px 14px;padding:8px 6px;border-top:1px solid var(--line)}table td{border:0;padding:0;width:auto!important;white-space:normal!important;text-align:left!important}td.t,td.u,td.dl,td.ex,td.lab,.check td.lab,.conn td.lab{flex:1 1 100%;width:auto!important}td.t{overflow-wrap:anywhere}td.rk{display:none}td[data-l]::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}td.u[data-l]::before,td.dl[data-l]::before,td.ex[data-l]::before{display:inline;margin-right:6px}td:empty{display:none}table.engine td.t{flex:1 1 60%}table.engine td.sc{flex:0 0 auto}table.engine td[data-l]::before{display:none}tr.lb td{background:none}tr.lb{background:color-mix(in srgb,var(--head) 60%,transparent)}}
+@media (max-width:640px){table thead{display:none}table tr{display:flex;flex-wrap:wrap;gap:3px 14px;padding:8px 6px;border-top:1px solid var(--line)}table td{border:0;padding:0;width:auto!important;white-space:normal!important;text-align:left!important}td.t,td.u,td.dl,td.ex,td.lab,.check td.lab,.conn td.lab{flex:1 1 100%;width:auto!important}td.t{overflow-wrap:anywhere}td.rk{display:none}td[data-l]::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}table.tpl td{border:0}table.tpl td.band{padding:2px 6px}table.tpl td.branch::before{display:none}td.u[data-l]::before,td.dl[data-l]::before,td.ex[data-l]::before{display:inline;margin-right:6px}td:empty{display:none}table.engine td.t{flex:1 1 60%}table.engine td.sc{flex:0 0 auto}table.engine td[data-l]::before{display:none}tr.lb td{background:none}tr.lb{background:color-mix(in srgb,var(--head) 60%,transparent)}}
 main.index h1{font-size:clamp(24px,3vw,36px)}.lede{font-size:15px;color:var(--ink2)}
 .deck{font:italic 400 17px/1.4 var(--serif);color:var(--ink2);margin:0 0 12px}.deck .jump{font:600 13px/1.4 var(--sans);margin-left:8px;white-space:nowrap}
 .facts{font-size:13.5px;color:var(--ink2);margin:0 0 10px}.facts b{color:var(--ink);font-variant-numeric:tabular-nums}

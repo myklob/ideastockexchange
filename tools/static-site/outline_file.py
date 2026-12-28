@@ -1464,8 +1464,9 @@ class _Filer:
         by = {(x.field.store, x.field.col): x for x in rowl}
         val = lambda store, col: (by[(store, col)].value if (store, col) in by else None)
         if not topic and not IT.holds(pkind, section): return self.no_part(n, page, pkind, section, side)
-        if section == 'stack' and not any(x.field.col in LAYERS and x.value not in (None, '') for x in rowl):
-            self.stop(n, 'E-FIELD-VALUE', f'Line {n.line_no}: a Stack cell is its layers. Write Worldview:, Political:, Causal: or Specific: under it.')
+        if section == 'stack': words = words or val('edge', 'text') or ''   # a printout holds them on a Row text: line
+        if section == 'stack' and not words and not any(x.field.col in LAYERS and x.value not in (None, '') for x in rowl):
+            self.stop(n, 'E-FIELD-VALUE', f'Line {n.line_no}: a Stack cell is one sentence, or its layers. Write the sentence on the line, or Worldview:, Political:, Causal: or Specific: under it.')
             return
         bar = [(n.line_no, 'its words')] if '|' in words and section in EXTRA_WORDS else []
         if '|' in (n.term or '') and section == 'definition': bar.append((n.line_no, 'its term'))
@@ -1528,7 +1529,7 @@ class _Filer:
                 if fl.col in ('magnitude', 'mag_low', 'mag_high', 'who') and section == 'cba': continue
                 if fl.col == 'category' and (topic or section == 'cba'): continue
                 if fl.col == 'text':
-                    if section == 'dispute': continue
+                    if section in ('dispute', 'stack'): continue
                     if not claim:
                         self.stop(x.line, 'E-FIELD-PLACE', f'Line {x.line}: Row text: is for a row that has a page, and line {n.line_no} is only words.')
                         return

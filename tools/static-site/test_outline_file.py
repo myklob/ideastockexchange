@@ -901,6 +901,15 @@ class TestWhatAReviewFound(unittest.TestCase):
         _, f, _ = file('Page: [animals]\n  Stack (support):\n  Stack (support):\n')
         self.assertEqual([(m.line, m.code) for m in f.stops], [(3, 'E-FIELD-VALUE')])
 
+    def test_a_stack_cell_can_be_one_sentence_as_the_sites_own_form_files_it(self):
+        for text in ('Page: [animals]\n  Stack (split): Whether a fish feels pain the way a person does.\n',
+                     'Page: [animals]\n  Stack (split):\n    Row text: Whether a fish feels pain the way a person does.\n'):
+            tables = fresh(); _, f, _ = file(text, tables)
+            self.assertEqual((f.stops, f.edges), ([], [{'page': 'animals', 'section': 'stack', 'category': 'split', 'text': 'Whether a fish feels pain the way a person does.', 'extra': STAMP}]))
+            for again in (text, printout('animals', cells='all', tables=tables)):
+                _, f, _ = file(again, tables)
+                self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []))
+
     def test_a_new_line_never_takes_the_row_a_printed_line_matches(self):
         page = 'Page: [argu-members-regularly-trade-barring-members]\n'
         new, printed = '  + Same people, same decisions, same period, same committees.\n', '  + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n    Pattern: Scope fit\n    Own page: no\n'
