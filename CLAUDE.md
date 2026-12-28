@@ -344,6 +344,30 @@ the current one and comparing them on real pages over replacing a rule unseen.
 - **Evidence weight.** The owner prefers an evidence weight with no ceiling, so a body of replicated work can
   outweigh opinion by 15 or 200 times; `tally.py` uses ESIW x ERQ x ERP/100 uncapped for that reason.
 
+### A Score is a price, and the test for every rule (December 2026)
+
+The owner's test for any choice about scoring, to be asked before asking him anything: "What will result in the truth score that
+actually represents the objective value of the belief based on the relative value of the supporting and weakening evidence and
+arguments that the evidence are valid, relevant, or important, and if no evidence can or could be conducted, what would result in
+a belief score that is proportional to the strengthening or weakening arguments? ... what algorithm would most likely expose the
+true value of these different beliefs in a transparent way that others could follow."
+
+- **A belief's Score is never a percentage.** "I would like the score of a belief to closely estimate the price or market cap, and
+  to go up and down independently of percentage changes", built "similarly to PageRank". A session proposed a 0 to 1 share as the
+  belief's number the same day and he turned it down. Linkage has to be a percentage, a range around a finding could be, and an
+  argument that is both true and important has to count for more than one that is only true. `method.KINDS_OF_NUMBER` lists every
+  number, share or open ended, and why (`method.html#kinds-of-number`).
+- **One rule for every kind of argument, and no label in place of it.** Offered a label (tested, argued only, not yet examined), he
+  said no: the rule has to score by evidence where there is some and by the logical validity of the reasons beneath where there is none.
+- **A belief priced wrong is an opening.** Holes are to be filled, quoting whoever said a thing first when that can be shown, and
+  somebody who sees an under or over valued page should be able to invest against it and gain credit. `onesided.html` lists the beliefs
+  argued on one side only.
+- **Questions go to other people, on the site.** He is at work and does not answer rule questions. `questions.csv`, shown as
+  `questions.html`, is the list for anybody to answer: a session with a question about a rule measures what it can, adds a line and
+  goes on with what is clear.
+- `unexamined.py` is a Score with a limit on what unexamined reasons can add, shown on `compare.html` and read by no number. Passing
+  85 percent down the tree as PageRank does was measured the same day and hardly changed the order of the beliefs.
+
 ### Open decisions
 
 No decisions are open. All six that stood here were resolved in November 2026. Argument-level CBA

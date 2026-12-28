@@ -47,6 +47,7 @@ import aif as AIF
 import ameliorate as AMEL
 import argdown as ARGDOWN
 import reason_tracker as TRACKER
+import unexamined as UNEXAMINED
 import elsewhere as ELSE
 import datetime
 import consensus as CONS
@@ -208,6 +209,37 @@ class Corpus:
         way = lambda v: 0 if abs(v) < 0.005 else 1 if v > 0 else -1
         both = [(way(self.tracker(b)), way(self.score(b))) for b in self.beliefs if self.stats(b)['tally']['share'] is not None]
         return len(both), sum(1 for a, b in both if a * b > 0), sum(1 for a, b in both if a * b < 0)
+    def limited(self, pid, limit=True):
+        """A page's Score with a limit on what its unexamined reasons can add (unexamined.py), or, with `limit` False, the
+        same count without one, which is the Score before any recorded outcome. Shown on compare.html and the method
+        page and read by no number of a page's own."""
+        if getattr(self, '_limited', None) is None:
+            seen = {}
+            def entries(p):
+                if p in seen: return seen[p]
+                sp, st, out = self.specs[p], self.stats(p)['rows'], []
+                for part, specs_, side in (('agree', sp['args']['agree'], 1), ('pt', sp.get('pred_true', []), 1), ('for', sp['evid']['for'], 1),
+                                           ('disagree', sp['args']['disagree'], -1), ('pf', sp.get('pred_false', []), -1), ('against', sp['evid']['against'], -1)):
+                    finding = part in ('for', 'against')
+                    for i, (r, d) in enumerate(zip(st[part], specs_)):
+                        q = d['id'] if is_page(d.get('id')) and self.kind(d['id']) in ('belief', 'claim') else None
+                        rest = r['link'] * r['imp'] * r['uniq'] * (1.0 + (TALLY.finding_strength(self.specs.get(q)) if finding else 0.0))
+                        out.append((q if q is not None else (part, i), side, q, r['truth'], rest, not finding and self.unexamined(q)))
+                seen[p] = out
+                return out
+            self._limited = {True: UNEXAMINED.scores(entries), False: UNEXAMINED.scores(entries, limit=False)}
+        return self._limited[limit](pid)
+    def unexamined(self, pid):
+        """A reason with no source named and nothing filed on its own page."""
+        if pid is None: return True
+        sp = self.specs[pid]
+        return not EV.prior(sp)['classified'] and not any((sp['args']['agree'], sp['args']['disagree'], sp['evid']['for'], sp['evid']['against'],
+                                                           sp.get('pred_true'), sp.get('pred_false')))
+    def limit_moves(self):
+        """What that limit does over the beliefs with anything listed: (beliefs, how many cross to the other side of zero)."""
+        way = lambda v: 0 if abs(v) < 0.005 else 1 if v > 0 else -1
+        both = [(way(self.limited(b, False)), way(self.limited(b))) for b in self.beliefs if self.stats(b)['tally']['share'] is not None]
+        return len(both), sum(1 for a, b in both if a * b < 0)
     def topic_children(self, tkey):
         return sorted((k for k, t in self.topics.items() if (t.get('parent') or '') == tkey), key=lambda k: self.topics[k]['name'])
     def topic_descendants(self, tkey):
@@ -4409,6 +4441,44 @@ def render_clash(c, title):
     return list_files(c, pages, CLASH_TITLE, CLASH_TITLE,
                       deck('Claims that hold up on their own page beside an objection that also holds up on its own.'), section, about)
 
+ONESIDED_TITLE = 'Argued on one side only'
+
+def onesided_rows(c):
+    """[(belief, the side with nothing filed on it, how many entries the other side has)]: beliefs with reasons, findings or
+    predictions on one side and none on the other, the Score furthest from zero first."""
+    out = []
+    for b in c.beliefs:
+        sp = c.specs[b]
+        n_for = len(sp['args']['agree']) + len(sp['evid']['for']) + len(sp.get('pred_true', []))
+        n_against = len(sp['args']['disagree']) + len(sp['evid']['against']) + len(sp.get('pred_false', []))
+        if (n_for > 0) != (n_against > 0): out.append((b, 'disagree' if n_for else 'agree', n_for + n_against))
+    return sorted(out, key=lambda r: (-round(abs(c.score(r[0])), 2), -c.rank.of(r[0]), c.standalone(r[0])))
+
+def render_onesided(c, title):
+    """Beliefs nobody has argued the other side of, a hundred to a file: where a missing reason is likeliest to move a Score."""
+    open_ = MARKET.takes_bets(PRED.today_of(c))
+    pages = one_list('onesided', 'Beliefs', 'the Score furthest from zero first', onesided_rows(c))
+    about = about_list('onesided', [
+        ('Why they are listed', 'A Score weighs what has been filed. With nothing filed on the other side it says who has turned up, and not that the belief won.'),
+        ('How to gain by it', 'Bet that the Score will move toward the empty side, or buy shares on that side, then file the sourced reason or finding that is missing. Whoever argues can win. It is play money.'),
+        ('Credit', 'Every reason and finding carries the name of whoever added it, and is counted on their own page.'),
+        ('When bets are taken', f'From the 1st to the {MARKET.LAST_BET}th of each month, on where the Score will end that month. The links to bet are shown on those days.')],
+        [('invest.html', 'Investing'), ('method.html#score-bets', 'Bets on a Score'), ('contributors.html', 'Contributors')])
+    def section(pg, i):
+        if not pg['rows']: return '<section><p class="empty">Every belief with anything filed has something on both sides.</p></section>'
+        o = [H_section_plain('Ranked by how far the Score is from zero'), pager(pages, i),
+             '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Entries filed</th><th>Score</th></tr></thead><tbody>']
+        for n, (b, empty, filed) in enumerate(pg['rows'], pg['first']):
+            word = 'against' if empty == 'disagree' else 'for'
+            bet = ' · ' + stake_link(c, b, MARKET.ON_SCORE, empty, 'Bet the Score ends the month ' + ('lower' if empty == 'disagree' else 'higher')) if open_ else ''
+            under = (f'<div class="src">Nothing is filed {word} it. <a href="p/{c.href(b)}#add-argument-{empty}">Add a reason to {empty}</a> · '
+                     f'{stake_link(c, b, "invest", empty, "Buy shares " + word)}{bet}</div>')
+            o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
+                     f'<td>{filed}</td><td class="sc">{sf(c.score(b))}</td></tr>')
+        return ''.join(o) + '</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>'
+    return list_files(c, pages, ONESIDED_TITLE, ONESIDED_TITLE,
+                      deck('Beliefs nobody has argued the other side of yet, so their Scores are likely to be too high or too low.'), section, about)
+
 RELIED_SHOWN = 100
 
 def render_relied(c, title):
@@ -4619,6 +4689,11 @@ EXPLAIN = [
      'Take every reason and finding filed against a claim. Keep the pairs where the claim and the objection each have a truth score of 0.60 or more. Add the two truth scores and the linkage between them, and list the pair if they come to more than 2, the largest sum first. A claim, an objection to it and the statement that the objection defeats the claim cannot all be true, so their chances can add up to 2 at most. A linkage nobody has questioned reads 1. The list moves no score.',
      'Because a reader should not meet two well-supported claims that contradict each other with no word about it. Each pair needs a person to say which gives way: the claim, the objection, or the idea that one defeats the other. An objection can be true and leave the claim standing, so being listed is a question and not a fault.',
      'method.html#checks'),
+    ('onesided', 'Argued on one side only',
+     'Beliefs with something filed for them and nothing against, or something against and nothing for.',
+     'Take every belief with at least one reason, finding or prediction on one side and none on the other. Rank them by how far the Score is from zero, whichever way, compared at the two decimals a page shows, a tie going to the belief more of this site rests on. A belief leaves the list the day anything is filed on its empty side.',
+     'Because a Score weighs what has been filed, and a belief nobody has argued against can score highly for that reason alone. Each one is an opening: the first good reason on the empty side is likely to move the Score more than one more reason on the full side.',
+     None),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
      'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
@@ -4805,7 +4880,7 @@ def deck(text, jump='About this list'):
     return f'<p class="deck">{esc(text)}{j}</p>'
 
 # where each explained list is, so its explanation can lead back to it; a ranking shown only on the home page has no entry
-LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html', 'clash': 'clash.html',
+LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html', 'clash': 'clash.html', 'onesided': 'onesided.html',
              'hardest': 'hardest.html', 'relied': 'relied.html', 'next': 'next.html', 'predictions': 'predictions.html',
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
@@ -4978,13 +5053,13 @@ def site_map(c):
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
-        ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('clash.html', CLASH_TITLE), ('relied.html', 'Most relied on'),
+        ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('clash.html', CLASH_TITLE), ('onesided.html', ONESIDED_TITLE), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
         ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), ('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
-                         ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]),
+                         ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('questions.html', QUESTIONS_TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), (RANKING_PAGE, RANKING_TITLE), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
                           ('api.html', API_TITLE), (BUILDERS.PAGE, BUILDERS.TITLE), ('privacy.html', PRIVACY_TITLE), ('similar.html', SIMILAR_TITLE)]
@@ -5037,8 +5112,51 @@ def render_tasks(c, title):
         ('Size', 'Small is an hour or two of one working session, medium is a whole session and large is several.'),
         ('How the list is kept', 'A session that finishes a task takes it off the list, and a session that finds new work adds it. '
                                  'The list is one file in the site&rsquo;s repository, so every change to it is on record.')],
-        [(GOALS.PAGE, GOALS.TITLE), ('about.html#map', 'Where everything is'),
+        [(GOALS.PAGE, GOALS.TITLE), ('questions.html', QUESTIONS_TITLE), ('about.html#map', 'Where everything is'),
          (f'{REPO}/blob/master/tools/static-site/tasks.csv', 'The list as a file, with where each task starts')]))
+    o.append(stamp(c, help=False) + FOOT)
+    return ''.join(o)
+
+
+# Questions about how the site should score, for anybody to answer (the owner, December 2026: "make a list of questions for
+# someone else about things that need input"). One file, questions.csv beside this module, in the order they are asked.
+QUESTIONS_TITLE = 'Open questions'
+QUESTION_COLS = ('question', 'why', 'known', 'choices')
+
+def read_questions(path=None):
+    """questions.csv as rows. A line with an empty cell, or one that does not ask anything, stops the build."""
+    import csv
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'questions.csv')
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8-sig') as fh: rows = list(csv.DictReader(fh))
+    for i, r in enumerate(rows, 2):
+        if tuple(r) != QUESTION_COLS: raise ValueError(f'questions.csv has columns {tuple(r)}, not {QUESTION_COLS}')
+        if not all((r[k] or '').strip() for k in QUESTION_COLS): raise ValueError(f'questions.csv line {i} has an empty cell')
+        if not r['question'].endswith('?'): raise ValueError(f'questions.csv line {i} is not a question')
+    return rows
+
+def render_questions(c, title):
+    """The questions about scoring that need somebody else's answer: each with why it matters, what is known and the
+    answers it could have, and a link that opens a GitHub form headed with the question."""
+    o = [root_head(QUESTIONS_TITLE, [('Home', 'index.html'), (QUESTIONS_TITLE, '')], main_class='index')]
+    o.append(f'<h1>{QUESTIONS_TITLE}</h1>' + deck('Questions about how beliefs should be scored that need an answer from somebody else.'))
+    rows = read_questions()
+    o.append('<section><table class="scored"><thead><tr><th class="rk">#</th><th>Question</th></tr></thead><tbody>')
+    for i, r in enumerate(rows, 1):
+        href = f'{NEW_ISSUE}?' + _q([('title', 'Answer: ' + r['question'])])
+        o.append(f'<tr><td class="rk">{i}</td><td class="t">{esc(r["question"])}<div class="src">{esc(r["why"])}</div>'
+                 f'<div class="src"><b>What is known:</b> {esc(r["known"])}</div><div class="src"><b>Answers it could have:</b> {esc(r["choices"])}</div>'
+                 f'<div class="acts"><a class="argue" href="{esc(href)}"{LEAVES}>Answer this question</a></div></td></tr>')
+    o.append('</tbody></table></section>')
+    o.append(about_foot([
+        ('How an answer is judged', 'The best answer is the rule most likely to show what a belief is really worth, by steps anybody can follow. It weighs the '
+                                    'evidence for and against, and the arguments that the evidence is valid, relevant and important. Where no evidence '
+                                    'can be had, it weighs the arguments alone.'),
+        ('How to answer', 'Each link opens a form on GitHub headed with the question, which needs a free account. Say which answer you would choose and why, '
+                          'or give one that is not listed.'),
+        ('What happens next', 'A new rule is shown beside the one in use, on every belief, before either is chosen. How Scores are counted changes only on the 1st of a month.')],
+        [('method.html#kinds-of-number', 'Which numbers are shares and which have no ceiling'), ('compare.html', 'Where counting every reason and the truth score disagree'),
+         (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]))
     o.append(stamp(c, help=False) + FOOT)
     return ''.join(o)
 
@@ -7010,7 +7128,8 @@ def render_invest(c, title):
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. Nothing can be paid in or taken out, and no amount invested or bet moves a score.'),
         ('Buying and selling', GITHUB_FORM % 'Each for, against and sell link' + ' An account here is that GitHub login.'),
         ('What this is not', 'The price says what the argument on the page is worth, not what people expect. What people expect is on '
-                             '<a href="bets.html">Betting</a>, where the money sets the odds.')])
+                             '<a href="bets.html">Betting</a>, where the money sets the odds.')],
+        [('onesided.html', ONESIDED_TITLE)])
     return list_files(c, pages, 'Investing', 'Investing', deck(VIEW_ASKS['invest.html']), section, about, view=True, last_only=''.join(tail))
 
 # The owner, December 2026: Kalshi and Polymarket "just bet on what will happen. I want to have our site argue about what
@@ -7240,7 +7359,7 @@ def render_next(c, title):
         ('Work value', 'Relied on times the share of the work still undone.'),
         ('Beliefs above it', 'How many beliefs the claim sits beneath.'),
         ('Why beliefs are not listed', f'The {len(rr.seeds):,} beliefs themselves are left out, because &ldquo;argue the conclusion&rdquo; is not a plan.')],
-        [('clash.html', CLASH_TITLE)]))
+        [('onesided.html', ONESIDED_TITLE), ('clash.html', CLASH_TITLE)]))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -7273,20 +7392,22 @@ def render_compare(c, title):
                            'one does. It has no measure of a source, so a finding counts as a reason does.'),
         ('Reading that column', 'It runs from -1.00, against, to +1.00, for. A claim with nothing filed on it scores 1. A reason argued below 0 counts for '
                                 'the other side, so a belief with reasons against it can read +1.00. That site&rsquo;s full rule counts such a reason as '
-                                'nothing, unless it is marked as one that can flip.')],
+                                'nothing, unless it is marked as one that can flip.'),
+        ('Score, limited', 'The Score with the reasons nobody has examined held down: on each side, together, they never come to one full reason. '
+                           'It leaves out a recorded outcome, which the Score counts first.')],
         [('method.html#compared', 'How the two compare across the site')]
-        + ([('method.html#reason-tracker', "Another site's rule, run over the same entries")] if rows else []))
+        + ([('method.html#reason-tracker', "Another site's rule, run over the same entries"), ('method.html#unexamined', 'A limit on unexamined reasons')] if rows else []))
     def section(pg, i):
         o = ['<section><h2><span>Ranked by the gap between the two</span>'
              + '</h2>' + pager(pages, i) + '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Truth score</th><th title="Every reason counted from the moment it is posted, as a share of everything filed">Share for</th>'
-             '<th>Gap</th><th title="The average of the same entries by the simplified form of the rule Reason Tracker publishes, from -1.00, against, to +1.00, for">Reason Tracker</th></tr></thead><tbody>']
+             '<th>Gap</th><th title="The average of the same entries by the simplified form of the rule Reason Tracker publishes, from -1.00, against, to +1.00, for">Reason Tracker</th><th title="The number the belief page leads with">Score</th><th title="The Score if the reasons nobody has examined on each side could never add up to more than one full reason">Score, limited</th></tr></thead><tbody>']
         for n, (b, tr, sh, gap) in enumerate(pg['rows'], pg['first']):
             t = c.stats(b)['tally']
             nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
             under = (f'<div class="src">{nn(t["reasons_for"])} independent reasons for, {nn(t["reasons_against"])} against; findings weigh '
                      f'{f2(t["findings_for"])} for and {f2(t["findings_against"])} against</div>')
             o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
-                     f'<td>{f2(tr)}</td><td>{pct(sh)}</td><td class="sc">{sf(gap)}</td><td>{sf(c.tracker(b))}</td></tr>')
+                     f'<td>{f2(tr)}</td><td>{pct(sh)}</td><td class="sc">{sf(gap)}</td><td>{sf(c.tracker(b))}</td><td>{sf(c.score(b))}</td><td>{sf(c.limited(b))}</td></tr>')
         o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
         return ''.join(o)
     return list_files(c, pages, 'Where counting every reason and the truth score disagree', 'Where counting every reason and the truth score disagree',
@@ -10426,7 +10547,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('should', render_should), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('clash', render_clash), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('clash', render_clash), ('onesided', render_onesided), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('questions', render_questions), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
