@@ -139,7 +139,7 @@ body:
     id: reading
     attributes:
       label: Latest reading
-      description: Optional, for a criterion on a belief's or a work's page only. The latest reading taken by it, with its source.
+      description: Optional, for a criterion only. The latest reading taken by it, the figure first and then its source.
   - type: textarea
     id: why
     attributes:

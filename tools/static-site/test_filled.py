@@ -957,6 +957,18 @@ class WhatIsFiledIsShown(OneBelief, unittest.TestCase):
         h = self.RS.finish(self.RS.render_media(c, c.tabs['w']))
         self.assertEqual(('Every one reads the same' in h, 'Ranked by carried truth' in h), (False, True), 'two beliefs that read differently are not ranked')
 
+    def test_the_beliefs_a_work_carries_go_by_carried_truth_times_linkage(self):
+        """The guide said the belief the work bears on most comes first, which is the largest linkage alone."""
+        found = lambda k, at, **more: dict(key=k, kind='claim', text=f'A count of {k} found shaded streets cooler.', parent=at, etype='observational', **more)
+        for shaded, half in (('agree', 'agree'), ('disagree', 'agree'), ('agree', 'disagree')):
+            c = self.site([dict(section='media', side=shaded, claim='w', link='l'), dict(section='evidence', side='agree', claim='f'), dict(section='evidence', side='agree', claim='g'),
+                           dict(page='b1', section='media', side=half, claim='w'), dict(page='b1', section='evidence', side='agree', claim='h')],
+                          [dict(key='w', kind='media', text='Trees, a book', type='Book'), dict(key='b1', kind='belief', text='A shaded street is quieter.', topic='t'), dict(key='l', kind='linkage', x='w', y='b', parent='b', etype='observational', erq='4', erp='70'),
+                           found('f', 'b', erq='4', erp='100'), found('g', 'b', erq='4', erp='100'), found('h', 'b1', erq='1', erp='60')])
+            h = self.RS.finish(self.RS.render_media(c, c.tabs['w'])); part = h[h.index('Beliefs This Work Carries'):]; rows = [r for r in cells(part[:part.index('</table>')], 'td') if len(r) == 6]
+            self.assertEqual([r[0][0] for r in rows], ['1', '2']); one, two = ([float(r[i][0]) for i in (3, 5)] for r in rows)
+            self.assertTrue(rows[0][1][0].startswith('The city should plant'), 'the larger product is not first'); self.assertLess(one[0], two[0], 'the fixture has the largest linkage first already'); self.assertGreater(abs(one[1]), abs(two[1]))
+
 
 class WhatAFormTakesIsShown(unittest.TestCase):
     """Every Add link on a page of every kind, pressed, with every box its form shows filled in, and filed the way the intake
@@ -1337,12 +1349,20 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
                 ('example.org/a, https://example.org/b,https://example.org/c', ['https://example.org/a', 'https://example.org/b', 'https://example.org/c'], ''),
                 ('nber.org', ['https://nber.org'], ''), ('doi:10.1000/182', ['https://doi.org/10.1000/182'], ''), ('doi.org/10.1000/182', ['https://doi.org/10.1000/182'], ''),
                 ('https://en.wikipedia.org/wiki/Alien_(film)', ['https://en.wikipedia.org/wiki/Alien_(film)'], ''), ('https://example.org/Corp.', ['https://example.org/Corp.'], ''),
-                ('page 14', [], 'page 14'), ('report.pdf', [], 'report.pdf'), ('javascript:alert(1)', [], 'javascript:alert(1)'), ('and/or', [], 'and/or')):
+                ('\u201chttps://example.org/a\u201d', ['https://example.org/a'], ''), ("'https://example.org/a'", ['https://example.org/a'], ''), ('\u2018example.org/a\u2019', ['https://example.org/a'], ''),
+                ('\u00abhttps://example.org/a\u00bb', ['https://example.org/a'], ''), ('`https://example.org/a`', ['https://example.org/a'], ''), ('**https://example.org/a**', ['https://example.org/a'], ''),
+                ('https://example.org/a?', ['https://example.org/a'], ''), ('https://example.org/a:', ['https://example.org/a'], ''), ('https://example.org/a...', ['https://example.org/a'], ''),
+                ('https://example.org/a\u2026', ['https://example.org/a'], ''), ('\u201c10.1000/182\u201d', ['https://doi.org/10.1000/182'], ''),
+                ('see \u201chttps://example.org/a\u201d and \u2018https://example.org/b\u2019', ['https://example.org/a', 'https://example.org/b'], ''),
+                ("the study's page: https://example.org/a", ['https://example.org/a'], "the study's page:"), ('\u201cpage 14\u201d, https://example.org/a', ['https://example.org/a'], '\u201cpage 14\u201d'),
+                ('"Trees," \'Street Notes\' (2024), https://example.org/a.', ['https://example.org/a.'], '"Trees," \'Street Notes\' (2024)'), ('(\u201chttps://example.org/a\u201d)?', ['https://example.org/a'], ''),
+                ("https://en.wikipedia.org/wiki/Moore's_law", ["https://en.wikipedia.org/wiki/Moore's_law"], ''), ('https://en.wikipedia.org/wiki/Jeopardy!', ['https://en.wikipedia.org/wiki/Jeopardy!'], ''),
+                ('page 14', [], 'page 14'), ('at the library', [], 'at the library'), ('report.pdf', [], 'report.pdf'), ('javascript:alert(1)', [], 'javascript:alert(1)'), ('and/or', [], 'and/or')):
             with self.subTest(typed):
                 self.assertEqual(IT.web_addresses(typed), (links, beside)); kept = IT.tidy_address(typed)
                 self.assertEqual((IT.tidy_address(kept), IT.web_addresses(kept)[0]), (kept, links), 'what the tables keep reads as something else')
                 line = RS.provenance_line({'url': typed})
-                self.assertEqual(re.findall(r'href="([^"]+)"', line), links); self.assertIn(beside.lower(), words(line).lower())
+                self.assertEqual([htmlmod.unescape(u) for u in re.findall(r'href="([^"]+)"', line)], links); self.assertIn(beside.lower(), words(line).lower())
         for nothing in ('none', 'N/A', 'unknown', 'Not online.', 'no address', '-', ''): self.assertEqual(RS.provenance_line({'url': nothing}), '', nothing)
         # and no address typed in the tables is one a browser cannot open
         n = 0
@@ -1692,6 +1712,82 @@ class WhatAThirdReadFound(OneBelief, unittest.TestCase):
                 if f'{f.name} is n' in notes: told += 1
                 else: lost.append((kind, section, f.name))
         self.assertEqual(lost, []); self.assertGreater(n, 1200); self.assertGreater(told, 15)
+
+
+class WhatAFourthReadFound(OneBelief, unittest.TestCase):
+    """The last reader of the built pages (December 2026) put odd entries on small sites and read what each page then said of them."""
+
+    AT_STAKE = [dict(key='r', kind='claim', text='Shade cools a street.', parent='b'), dict(key='m', kind='importance', x='r', y='b', parent='b'), dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b')]
+
+    def test_an_importance_page_counts_every_interest_it_lists(self):
+        """One filed in words was in the table, over a line that said no interest was listed and a count of 0."""
+        in_words, paged = dict(page='m', section='interest_listing', text='Grocers want shade on the walk.'), dict(page='m', section='interest_listing', claim='i')
+        why = dict(page='m', section='argument', side='agree', text='Heat kills.')
+        for extra, n, starts in (([], 0, True), ([in_words], 1, True), ([paged], 1, False), ([in_words, paged], 2, False)):
+            with self.subTest(listed=n, starts=starts):
+                c = self.site([dict(section='argument', side='agree', claim='r', imp='m'), why, *extra], self.AT_STAKE); h = self.RS.finish(self.RS.render_special(c, c.tabs['m']))
+                line = {words(k): words(v) for k, v in re.findall(r'<td class="t">(Interests listed|At least one interest)</td><td class="sc">(.*?)</td>', h)}
+                self.assertEqual(line, {'Interests listed': str(n), 'At least one interest': 'yes' if n else 'no'})
+                h = words(h); self.assertEqual(f'Interests listed {n} of 5' in h, n > 0); self.assertNotIn('No interest is listed', h)
+                self.assertEqual(('until an interest with a page of its own is listed' in h, 'No interest with a page of its own is listed yet' in h, '1 interest with a page of its own is listed' in h), (starts, starts, not starts))
+
+    def test_the_lists_of_conflicts_count_an_interest_filed_in_words_or_on_no_side(self):
+        paged = [dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b')]
+        by_words, by_page = dict(section='interest', side='agree', text='Grocers want shade on the walk.'), dict(section='interest', side='agree', claim='i')
+        neither = dict(section='interest_listing', claim='i')
+        for entries, cell, mapped in (([by_words], '1 and 0', False), ([by_page], '1 and 0', True), ([neither], '1 with no side yet', False), ([by_words, neither], '1 and 0, 1 with no side yet', False),
+                                      ([by_page, dict(by_words, side='disagree')], '1 and 1', True)):
+            with self.subTest(cell, mapped=mapped):
+                c = self.site([*entries, dict(section='obstacle', side='agree', text='No crews.')], paged); resolve = self.RS.finish(''.join(self.RS.render_resolve(c, 'x').values()))
+                self.assertIn(cell, [w for row in cells(resolve, 'td') for w, _ in row])
+                h = words(''.join(self.RS.finish(x) for x in self.RS.render_motives(c, 'x').values()))
+                self.assertEqual('No belief has an interest with a page of its own on either side yet.' in h, not mapped); self.assertNotIn('nobody has mapped', h)
+                self.assertEqual('where neither side has an interest with a page of its own yet' in h, not mapped)
+
+    def readings(self, *typed, text='Share of readers who finish it'):
+        works = [dict(key=f'w{i}', kind='media', text=f'Book {i} of Streets', type='Book') for i, _ in enumerate(typed)]
+        return self.site([*(dict(section='media', side='agree', claim=w['key']) for w in works),
+                          *(dict(page=f'w{i}', section='criterion', text=t if isinstance(t, str) else t[0], extra=IT.fmt_extra(dict(latest=x))) for i, (t, x) in enumerate((v if isinstance(v, tuple) else (text, v)) for v in typed))], works)
+
+    def test_readings_are_put_in_order_only_where_they_are_figures_of_one_kind(self):
+        """A year in the source was read as the reading, 3 of 5 clubs came below 40 of 100 readers, and a share below a count of laughs."""
+        for typed, order in ((('40% (Library count, 2024)', '81% (Library count, 2023)'), [1, 0]), (('81 percent, Library count', '9%'), [0, 1]), (('1,200 copies', '900 copies (Press, 2024)'), [0, 1]),
+                             (('40%', 'Library count 2024: 81%'), None), (('Fewer than half (Library count, 2024)', '81%'), None), (('3 of 5 clubs', '40 of 100 readers'), None), (('2024, 81%', '2023, 90%'), None),
+                             ((('How many laughs an hour, as a measure of how entertaining it is', '4 laughs an hour'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None),
+                             ((('Audience score, as a measure of how entertaining it is', '40%'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None)):
+            with self.subTest(typed):
+                c = self.readings(*typed); rows = next(rows for _, rows in self.RS.work_criteria(c).values() if rows); self.assertEqual(len(rows), 2); h = self.RS.typed_table(c, rows)
+                self.assertEqual('class="rk"' in h, order is not None); self.assertEqual('Listed by title, because these are not all figures on one yardstick in one unit.' in words(h), order is None)
+                self.assertEqual([int(k) for k in re.findall(r'>Book (\d) of Streets', h)], order or [0, 1])
+
+    def test_every_typed_reading_of_a_work_is_under_its_title_on_the_full_list(self):
+        c = self.readings('81% (Library count)', ''); h = ''.join(self.RS.finish(x) for x in self.RS.render_media_index(c, 'x').values()); lines = [[w for w, _ in r] for r in cells(h, 'td')]
+        full = [r for r in lines if len(r) > 3 and 'of Streets' in ' '.join(r[:2])]; self.assertEqual(len(full), 2)
+        self.assertEqual([('Share of readers who finish it: 81% (Library count)' in ' '.join(r)) for r in sorted(full)], [True, False]); self.assertEqual('by title, with every reading' in words(h), True)
+
+    def test_an_outline_that_gives_the_source_of_a_share_and_no_share_is_told(self):
+        import intake as IN, outline_read as OR, outline_file as OF
+        self.site([dict(section='argument', side='agree', claim='r')], [dict(key='r', kind='claim', text='Shade cools a street.', parent='b')]); src = self.made[-1]
+        for typed, said in (('Prevalence source: City poll, 2024', True), ('Prevalence: 40% of renters\n    Prevalence source: City poll, 2024', False)):
+            post = OF.file(OR.read(f'Page: [b]\n\nIn interest agree: Renters want a cooler street.\n    {typed}\n', None), IN.Tables(src), IN.Matcher(src), login='ann', date='2026-11-03', issue=1)
+            self.assertEqual(post.stops, []); self.assertEqual('Prevalence source: is shown only beside the share it is for' in ' '.join(str(x) for v in post.notes.values() for x in v), said)
+
+    def test_a_box_an_entry_has_no_place_for_is_named_to_the_sender(self):
+        """GitHub's own form shows every box for every kind of entry, and what was typed in one the entry had no place for was lost without a word."""
+        import intake as IN
+        typed = dict(category='Moderate', magnitude='40', mag_low='30', mag_high='50', units='dollars a tree', who='Renters', reading='31% (city survey, 2024)')
+        names = dict(category='Category', magnitude='Estimate', mag_low='Low end', mag_high='High end', units='Units', who='Who gains or pays', reading='Latest reading')
+        self.site([dict(section='argument', side='agree', claim='r')], [dict(key='r', kind='claim', text='Shade cools a street.', parent='b')], [dict(key='t', name='Trees', axis='more trees')]); tables = IN.Tables(self.made[-1])
+        blank = {fid: '' for fid in IN.FIELDS['contribution'].values()}
+        for page, section, takes in (('b', 'argument', ()), ('b', 'evidence', ()), ('b', 'cba', ('magnitude', 'mag_low', 'mag_high', 'units', 'who')), ('b', 'criterion', ('reading',)), ('b', 'definition', ()),
+                                     ('t', 'strength', ('category',)), ('t', 'criteria', ('reading',)), ('t', 'topic_values', ())):
+            with self.subTest(section):
+                f = dict(blank, page=page, section=section, side='agree', text='A new sentence about shade on the walk.', source='City survey', **typed)
+                _, edges, notes = IN.rows_for(dict(form='contribution', fields=f, login='ann', date='2026-12-01', number=7), tables); said = ' '.join(n for n in notes if n.startswith(IN.LEFT_OUT)); kept = ' '.join(str(v) for v in edges[-1].values())
+                for fid, name in names.items():
+                    self.assertEqual(f'{name} ("{typed[fid]}")' in said, fid not in takes, fid); self.assertEqual(fid in takes, typed[fid] in kept or fid == 'who' and fid in takes, fid)
+                if section == 'criteria': self.assertEqual(IT.parse_extra(edges[-1]['extra'])['reading'], '31% (city survey, 2024), City survey')
+                bare = dict(f, **{k: '' for k in typed if k not in takes}); self.assertFalse(any(n.startswith(IN.LEFT_OUT) for n in IN.rows_for(dict(form='contribution', fields=bare, login='ann', date='2026-12-01', number=8), tables)[2]))
 
 
 class ASideNobodyPricedIsNotWorthNothing(OneBelief, unittest.TestCase):

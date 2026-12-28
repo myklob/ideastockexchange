@@ -74,7 +74,7 @@ Each yardstick is itself a claim: one that cannot tell a great work from a poor 
 | Most entertaining<br>Does it hold the people it reaches? | A measurement typed on a work's page, under Objective Criteria (`/algorithms/objective-criteria`), with its latest reading and source | [nobody has proposed a way to measure it yet / read for N works] |
 | Most cited here<br>How many beliefs on this site cite it? | A count of the belief pages that list it under Media Resources | [status] |
 | Net push on belief (software only)<br>How much is it moving what people believe, for better or worse? | Most accurate × Reach, once the work carries a typed Reach with its source | [blank until a work has a Reach] |
-| [A yardstick a reader proposed]<br>Proposed by a reader | Readings typed on each work's page; ranked only when every reading is a number | [read for N works] |
+| [A yardstick a reader proposed]<br>Proposed by a reader | Readings typed on each work's page; ranked only when every reading opens with a figure in the same unit | [read for N works] |
 
 ---
 

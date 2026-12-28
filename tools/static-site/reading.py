@@ -112,8 +112,8 @@ ENGINE_LINES = {
              'everything filed first. It is what the page brings, with its truth score, to any page that lists it as a reason',
     'Share for, counting every reason': 'The weights with nothing read from beneath them, as a share: (for + weight x starting point) / '
                                         '(for + against + weight). Kept to compare with the truth score, and read by no other number',
-    'Interests listed': 'Interest pages in the table above',
-    'Importance score': 'The largest Validity x Linkage above, or the neutral constant when no interest is listed',
+    'Interests listed': 'Interests in the table above',
+    'Importance score': 'The largest Validity x Linkage above, or the neutral constant when no interest with a page of its own is listed',
     'Weight for': 'The Total scores of the reasons to agree, added',
     'Weight against': 'The Total scores of the reasons to disagree, added',
     'Being listed': 'What one reason nobody has argued yet weighs: listing X under Y counts as one',
@@ -142,7 +142,7 @@ ENGINE_LINES = {
     'Complete': 'Whether the belief has all of these: ' + ', '.join(name for name, _ in CORE_BAR) + '. The line at the foot of a draft '
                 'says what it still needs',
     'Reasons on both sides': 'At least one reason on each side',
-    'At least one interest': 'At least one interest page listed',
+    'At least one interest': 'At least one interest listed',
     'Argued both ways, both readings filled': 'At least one reason on each side, and both readings filled',
 }
 
@@ -169,7 +169,8 @@ def sections(min_voters=3):
             'and studies, put the strongest first by their Score. Costs and benefits rank by Expected value, with any '
             'nobody has priced last (the likeliest first), and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
             'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. What Would Change the Answer puts '
-            'first the claim that could move the page the most, and Beliefs This Work Carries the belief the work bears on most. Every other table that shows a Truth beside each claim puts the '
+            'first the claim that could move the page the most, and Beliefs This Work Carries the belief whose carried truth times '
+            'Linkage is largest, whichever way it points. Every other table that shows a Truth beside each claim puts the '
             'highest first: Objective Criteria, compromises, obstacles, laws and people on the record among them.',
             'Four keep an order of their own. Logical Anatomy follows the parts of the logical form above it, Earliest Found '
             'puts the oldest first, Score History the latest day first, and a linkage page puts the weakest of its helping '

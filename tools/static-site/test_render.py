@@ -4005,7 +4005,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
             p = guide[guide.find(f'id="{a}"'):]; return p[:p.find('</section>')]
         self.assertIn('href="#ranked"', part('numbers'))
         for key in ('Score', 'Expected value', 'top five', 'blank', 'Ways of Saying the Same Thing the shortest wording first',
-                    'except the Scoring Engine'):
+                    'except the Scoring Engine', 'Beliefs This Work Carries the belief whose carried truth times Linkage is largest, whichever way it points'):
             self.assertIn(key, part('ranked'))
 
     def test_the_contribute_footer_names_a_person_to_contact(self):
@@ -4804,7 +4804,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
                                'added by <a href="../u/ann.html">@ann</a> on 2026-09-02')
         self.assertEqual(h.count('class="src prov"'), 1, 'a row with no provenance grew a line')
         import render_site as RS
-        self.assertEqual(RS.provenance_line({'url': 'javascript:alert(1)'}), '<div class="src prov">Read at javascript:alert(1)</div>', 'what is not a web address is words and never a link')
+        self.assertEqual(RS.provenance_line({'url': 'javascript:alert(1)'}), '<div class="src prov">Where to read it: javascript:alert(1)</div>', 'what is not a web address is words and never a link')
         self.assertEqual(RS.provenance_line({'added': '2026-01-02'}), '<div class="src prov">Added 2026-01-02</div>')
 
     def test_the_counts_sit_on_the_heading_line_and_are_called_votes_not_a_score(self):

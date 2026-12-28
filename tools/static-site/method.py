@@ -509,9 +509,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                         f'{K["asks"]}, sent {K["sent"]} ({out_link(K["how"], "Kalshi on suggesting a market")}). Polymarket asks for {P["asks"]}, sent {P["sent"]} '
                         f'({out_link(P["how"], "Polymarket on how markets are made")}). Both pages were read on {EXCH.CHECKED}.'),
         ('Market Question', 'A dated prediction already holds what they ask for: its sentence is the title, the belief it tests is the case for asking, and the row that makes '
-                            'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome recorded, names a way '
-                            'of checking and is not linked to a market on both exchanges already has a part of that name, holding those cells as text to paste, with the way each exchange takes a suggestion. Nothing in it is written for '
-                            f'the page. All {len(EXCH.questions(c))} are in one file, <a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>.'),
+                            'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome recorded and names a way '
+                            'of checking has a part of that name, holding those cells as text to paste, with the way each exchange takes a suggestion, until a market on both exchanges is linked to it. Nothing in it is written for '
+                            f'the page. All {len(EXCH.questions(c))} of these questions, the ones already linked included, are in one file, <a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>.'),
         ('A market that already asks it', f'It can be linked to the page (<a href="{issue}" target="_blank" rel="nofollow noopener">the form</a> takes the key of any belief, claim or '
                                           'prediction page) when its outcome, by its own rules, would settle the page&rsquo;s question one way or the other. A market on the same '
                                           'subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own '

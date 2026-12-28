@@ -585,10 +585,10 @@ def stacked(entries):
 def linked(text):
     """Typed words with each full web address among them a link."""
     out, at = '', 0
-    for m in re.finditer(r'https?://[^\s<>"]+', text):
+    for m in re.finditer(rf'https?://[^{IT.NEVER_IN_ADDRESS}]+', text):
         url = m.group(0)
         # the sentence's own punctuation is not part of the address, nor a bracket that was opened before it
-        while url[-1] in '.,;:!?])' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
+        while url[-1] in '.,;:!?])\'\u2019*\u2026' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
         out += esc(text[at:m.start()]) + f'<a href="{esc(url)}" rel="nofollow noopener">{esc(url)}</a>'; at = m.start() + len(url)
     return out + esc(text[at:])
 
@@ -603,7 +603,7 @@ def provenance_line(d, up='../'):
         which = ('', 'second ', 'third ', 'fourth ', 'fifth ')[i] if i < 5 else f'{i + 1}th '
         parts.append(f'<a href="{esc(url)}" rel="nofollow noopener">read the {which}source</a>')
     # words typed where an address goes ("page 14", "City library, second floor") say where in the source, or where it is
-    if beside: parts.append(esc(beside) if found else f'read at {esc(beside)}')
+    if beside: parts.append(esc(beside) if found else f'where to read it: {esc(beside)}')
     if d.get('checked'): parts.append(f'checked {esc(d["checked"])}')
     if d.get('blind') in CONS.BLIND: parts.append(CONS.BLIND[d['blind']])
     if d.get('added_by'):
@@ -2465,7 +2465,7 @@ def engine_table(H, c, pid):
         lab = 'Quality' if k == 'media' else 'Validity' if k == 'interest' else KINDNAME[k]
         filed = s['pro'] + s['con'] > 0 or s.get('nagree', 0) + s.get('ndis', 0) > 0
         if k == 'importance':
-            r('Interests listed', str(len(s.get('interests', []))))
+            r('Interests listed', str(len(interests_listed(sp))))
             r('Importance score', f2(s['truth']))
         elif c.link_counts(pid):
             # one number has one name: the linkage score is the one on the heading, and the truth score's reading of the
@@ -2488,7 +2488,8 @@ def engine_table(H, c, pid):
     r('Relied on (ReasonRank)', f'{c.rank.of(pid):.4f}, place {c.rank.place_of(pid):,} of {len(c.specs):,}')
     r('Work value', f'{c.rank.of(pid) * (1 - c.conf.of(pid)):.4f}')
     if k == 'belief': r('Complete', 'yes' if not PUBLISH.missing(sp) else 'no')
-    r({'importance': 'At least one interest', 'interest': 'Argued both ways, both readings filled'}.get(k, 'Reasons on both sides'), 'yes' if s['complete'] else 'no')
+    r({'importance': 'At least one interest', 'interest': 'Argued both ways, both readings filled'}.get(k, 'Reasons on both sides'),
+      'yes' if (interests_listed(sp) if k == 'importance' else s['complete']) else 'no')
     consts = ', '.join(f'{name} {CONST[k_]:g}' for name, k_ in (('Truth', 'UNARG'), ('Linkage', 'DEFLINK'), ('Importance', 'DEFIMP'), ('Uniqueness', 'DEFUNIQ')))
     typed = typed_inputs(c, pid)
     return (H.section('Scoring Engine', 'Computed at build time.', GUIDE.link('engine'), anchor='engine')
@@ -2496,6 +2497,11 @@ def engine_table(H, c, pid):
             + '</tbody></table>' + (f'<p class="tot">{esc(typed)}</p>' if typed else '') + cite(c, pid)
             + f'<p class="consts">This page&rsquo;s totals as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
               f'A factor nobody has argued reads its <a href="../method.html#constants">starting value</a>: {consts}.</p></section>')
+
+def interests_listed(sp):
+    """Every interest an importance page lists, one filed in words alone included. Only one with a page of its own has a Validity
+    for the page to read."""
+    return [d for d in sp.get('interests', []) if is_page(d.get('id')) or (d.get('text') or '').strip()]
 
 def work_beliefs(c, mp):
     """(belief page, side) for every belief page that cites a work, supports first."""
@@ -2674,7 +2680,7 @@ def render_special(c, pid):
         return ''.join(out) + '</tbody></table>'
     if k == 'importance':
         o.append(H.section(KD['section'], SPECIAL_CAP[k] if s['interests'] else None, GUIDE.link('importance-page')))
-        in_words = [d for d in sp.get('interests', []) if not is_page(d.get('id')) and (d.get('text') or '').strip()]
+        in_words = [d for d in interests_listed(sp) if not is_page(d.get('id'))]
         if s['interests'] or in_words: o.append('<table class="scored"><thead><tr><th class="rk">#</th><th>Interest</th><th>Validity</th><th title="How far the reason speaks to this interest: its linkage to the interest, argued on a linkage page of its own, and 1 until one exists">Linkage</th><th>Effective</th><th>Relative</th><th>Value</th></tr></thead><tbody>')
         tot = sum(e for _, _, _, e in s['interests']) or 1
         for rank, (d, v, b, e) in enumerate(sorted(s['interests'], key=lambda t_: -t_[3]), 1):
@@ -2689,7 +2695,7 @@ def render_special(c, pid):
         more, less = sp['args']['agree'], sp['args']['disagree']
         if more or less:
             o.append(H.section(MATTERS_TITLE, 'No score reads these yet: Importance is the largest Effective above.' if s['interests'] else
-                               'No score reads these yet: Importance keeps its starting value until an interest is listed.', GUIDE.link('importance-page')))
+                               'No score reads these yet: Importance keeps its starting value until an interest with a page of its own is listed.', GUIDE.link('importance-page')))
             o.append(two_sided(H, c, 'Reasons it matters more', 'Reasons it matters less', pat_table(more, s['rows']['agree'], ()) + weigh('agree', 'more', not more),
                                pat_table(less, s['rows']['disagree'], ()) + weigh('disagree', 'less', not less)) + '</section>')
     else:
@@ -2722,7 +2728,7 @@ def render_special(c, pid):
         top = max(s['interests'], key=lambda t_: t_[3]) if s['interests'] else None
         checks = [(f'The {sp.get("rowkind") or "reason"}, read from its page', esc(c.text(x)) if is_page(x) else ''), ('The belief, read from its page', esc(c.text(y)) if is_page(y) else ''),
                   (bridge_label(k), esc(sp.get('bridge') or '')), ('Most valid interest it really speaks to', (H.a(top[0]['id']) + f' (effective {f2(top[3])})') if top else ''),
-                  ('Interests listed', f'{len(s["interests"])} of 5' if top else '')]
+                  ('Interests listed', f'{len(interests_listed(sp))} of 5' if interests_listed(sp) else '')]
     elif k == 'interest':
         yes_, no_ = (sp.get('if_true') or '').strip(), (sp.get('if_false') or '').strip()
         test = ('' if not (yes_ and no_) else
@@ -3151,10 +3157,10 @@ def score_here(H, c, pid):
                 f'({f2(t["weight_for"])} + {f2(t["weight_against"])} + {f2(t["listing"])}) = {pct(t["unheld"])}.' + hold)
     if rule == 'importance':
         if not s.get('interests'):
-            return f'No interest is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
+            return f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
         top, v, bears, e = max(s['interests'], key=lambda x: x[3])
         n = len(s['interests'])
-        return (f'{n} interest{"" if n == 1 else "s"} listed. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
+        return (f'{n} interest{" with a page of its own is" if n == 1 else "s with pages of their own are"} listed. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
                 f'{f2(bears)} = {pct(e)}.')
     if s['pro'] + s['con'] <= 0:
         return f'Nothing argued here moves it yet, so its Score is where it starts, {pct(b["p0"])}: {start_why(sp)}.'
@@ -3293,7 +3299,7 @@ FORMS = {
     'prediction': _f('Add a prediction', 'What the world should show, as one sentence',
                      'By when, and how it gets settled (optional)', ('follows if the claim is true', 'follows if the claim is false')),
     'criterion': _f('Add a criterion', 'A measurement both sides would accept in advance', 'How it is measured (optional)',
-                    reading='The latest reading, with its source (optional)'),
+                    reading='The latest reading: the figure first, then its source (optional)'),
     'cba': _f('Add a cost or benefit', 'Who gains or pays what, as one sentence, including effects on people outside the deal (externalities)', 'How the estimate is known: title, producer, year (optional)',
               ('a benefit', 'a cost'), est=True),
     'interest': _f('Add an interest', 'Who wants what, as one sentence', 'Where it is on record (optional)',
@@ -3348,7 +3354,7 @@ FORMS = {
                      [('1', '1. Preference'), ('2', '2. Active advocacy'), ('3', '3. Principled non-compliance'), ('4', '4. Civil disobedience')]),
     'common': _f('Add common ground', 'A shared interest, a real value conflict or a compromise, as one sentence', None, None,
                  [('shared', 'A shared interest'), ('conflict', 'A real value conflict'), ('compromise', 'A compromise candidate')]),
-    'criteria': _f('Add a criterion for this topic', 'A measurement both sides would accept in advance', 'The latest reading, with its source (optional)'),
+    'criteria': _f('Add a criterion for this topic', 'A measurement both sides would accept in advance', 'The latest reading: the figure first, then its source (optional)'),
     'related': _f('Add a related topic', 'The name of the topic', None, None,
                   [('parent', 'A broader topic'), ('child', 'A sub-issue'), ('sibling', 'A related topic'), ('opposing', 'An opposing view')]),
 }
@@ -4883,7 +4889,7 @@ EXPLAIN = [
      'method.html#formula'),
     ('works-entertaining', 'Most entertaining (a yardstick for best works)',
      'Works ranked by a measurement of how well they hold the people they reach, once somebody proposes one.',
-     'Nothing on this site computes how entertaining a work is. A reader proposes a way to measure it on a work\'s own page, under Objective Criteria (for example, the share of people who finish it, or audience scores on a named site), with the latest reading and its source. Every work that carries such a reading is listed under this yardstick; the readings are put in order only when every one of them is a number, and otherwise the works are listed by title. Until somebody proposes a measurement, this yardstick is named and left empty rather than filled with a guess.',
+     'Nothing on this site computes how entertaining a work is. A reader proposes a way to measure it on a work\'s own page, under Objective Criteria (for example, the share of people who finish it, or audience scores on a named site), with the latest reading and its source. Every work that carries such a reading is listed under this yardstick; the readings are put in order only when every one opens with a figure on the same yardstick in the same unit, and otherwise the works are listed by title. Until somebody proposes a measurement, this yardstick is named and left empty rather than filled with a guess.',
      'Because for a film, a novel or a podcast, holding an audience is much of what best means, and leaving it out would make the lists read as if only accuracy counts.',
      None),
     ('works-cited', 'Most cited here (a yardstick for best works)',
@@ -4893,7 +4899,7 @@ EXPLAIN = [
      None),
     ('works-proposed', 'Yardsticks readers propose (for best works)',
      'Any other measure of a great work that a reader has proposed on a work\'s page, with the works that carry a reading for it.',
-     'A yardstick is filed on a work\'s own page, under Objective Criteria, as a measurement people who disagree would accept in advance, with how it is measured and the latest reading. The same yardstick proposed on two works is one yardstick, because the duplicate check sends the second to the page the first one made. Readings are put in order only when every one is a number; otherwise the works are listed by title.',
+     'A yardstick is filed on a work\'s own page, under Objective Criteria, as a measurement people who disagree would accept in advance, with how it is measured and the latest reading. The same yardstick proposed on two works is one yardstick, because the duplicate check sends the second to the page the first one made. Readings are put in order only when every one opens with a figure in the same unit; otherwise the works are listed by title.',
      'Because which yardstick should count is itself open to argument. A yardstick that cannot tell a great work from a poor one should lose to one that can, and the only way to find out is to let people propose them and read them.',
      None),
     ('votes', 'Votes vs the analysis',
@@ -6281,9 +6287,9 @@ def render_motives(c, title):
                          + side_cell(c, b, sd['supporters'], sd['lead_for']) + side_cell(c, b, sd['opponents'], sd['lead_against']) + '</tr>')
             o.append('</tbody></table>')
         else:
-            o.append('<p class="empty">No belief has an interest listed yet.</p>')
+            o.append('<p class="empty">No belief has an interest with a page of its own on either side yet.</p>')
         o.append(pager(pages, i, 'Pages of this list, at its foot'))
-        if i == len(pages) - 1: o.append(rest_list(c, rest, 'where nobody has mapped who wants what yet', '#add-interest'))
+        if i == len(pages) - 1: o.append(rest_list(c, rest, 'where neither side has an interest with a page of its own yet', '#add-interest'))
         return ''.join(o) + '</section>'
     about = about_list('motives', [
         ('Position and interest', 'A position is what somebody says they want. An interest is why they want it, and it is where a way through starts.'),
@@ -6405,7 +6411,7 @@ def render_resolve(c, title):
     def started(b):
         """Interests, mutual gain and the other factors: whether each has its first entry."""
         x = cf[b]
-        return (bool(x['interests']), bool(x['shared'] or x['compromises'] or any(x['alternatives'].values())),
+        return (any(x['interests'].values()), bool(x['shared'] or x['compromises'] or any(x['alternatives'].values())),
                 bool(x['dispute'] or x['disputes'] or x['values'] or x['obstacles'] or x['biases'] or x['criteria'] or x['motives']))
     have = sorted((b for b in c.beliefs if any(started(b))), key=lambda b: (-sum(started(b)), -(cf[b]['ease'] or 0.0), c.standalone(b).lower()))
     rest = [b for b in c.beliefs if not any(started(b))]
@@ -6422,9 +6428,9 @@ def render_resolve(c, title):
                     pair = (f'<div class="src">The disagreement driving it: {esc(strip_period(c.standalone(sd["lead_for"]["interest"])))} '
                             f'<em>against</em> {esc(strip_period(c.standalone(sd["lead_against"]["interest"])))}</div>')
                 kind = f'<a href="lists.html#hardest">{esc(x["dispute"])}</a>' if x['dispute'] else ''
-                ints = f'{len(sd["supporters"])} and {len(sd["opponents"])}' if sd['supporters'] or sd['opponents'] else ''
+                n = x['interests']; ints = [f'{n["agree"]} and {n["disagree"]}'] * bool(n['agree'] or n['disagree']) + [f'{n["no side"]} with no side yet'] * bool(n['no side'])
                 o.append(f'<tr><td class="rk">{k}</td><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{pair}</td>'
-                         f'<td>{ints}</td><td>{len(x["shared"]) or ""}</td><td>{len(x["compromises"]) or ""}</td>'
+                         f'<td>{", ".join(ints)}</td><td>{len(x["shared"]) or ""}</td><td>{len(x["compromises"]) or ""}</td>'
                          f'<td class="u">{kind}</td><td class="sc">{f2(x["ease"]) if x["ease"] is not None else ""}</td></tr>')
             o.append('</tbody></table>')
         else:
@@ -8365,9 +8371,18 @@ def work_value(c, mp, key):
     if key == 'cited': return len(work_beliefs(c, mp))
     return None
 
-def first_number(s):
-    m = re.search(r'-?\d+(?:\.\d+)?', str(s or '').replace(',', ''))
-    return float(m.group(0)) if m else None
+def reading_figure(typed):
+    """The figure a typed reading opens with, and what it counts, up to the source that follows it; None where it opens with
+    words, a label or a year ('2024: 81%', '2024, 81%'). Two readings can be put in order only where they count the same
+    thing: 81% and 40% do, and 3 of 5 clubs and 40 of 100 readers do not."""
+    m = re.match(r'\s*(-?)([$\u00a3\u20ac]?)(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d:])([^(,;:]*)', str(typed or ''))
+    unit = ' '.join(m.group(4).casefold().replace('per cent', '%').replace('percent', '%').split()) if m else ''
+    if not m or not unit and re.fullmatch(r'(?:19|20)\d\d', m.group(3)): return None
+    return float(m.group(1) + m.group(3).replace(',', '')), m.group(2) + ('%' if unit.startswith('%') else unit)
+
+def yardstick(c, d):
+    """What a criterion typed on a work's page measures by, in the words its page shows."""
+    return strip_period(c.rowtext(d) if is_page(d.get('id')) else (d.get('text') or '').strip())
 
 def work_criteria(c):
     """Every yardstick typed on a work's page, as an Objective Criteria row: {group: (name, [(work, row)])}. A
@@ -8378,12 +8393,12 @@ def work_criteria(c):
     for mp in c.specs:
         if c.kind(mp) != 'media': continue
         for d in c.specs[mp].get('criteria', []):
-            text = c.rowtext(d) if is_page(d.get('id')) else (d.get('text') or '')
-            if not text.strip(): continue
+            text = yardstick(c, d)
+            if not text: continue
             cat = str(d.get('category') or '').strip().lower()
             if cat in ('entertaining', 'most entertaining') or ENTERTAINING.search(text): g, name = 'entertaining', MEASURE['entertaining'][1]
-            elif is_page(d.get('id')): g, name = f'p{d["id"]}', strip_period(text)
-            else: g, name = 't-' + IT.slug(text, 8), strip_period(text)
+            elif is_page(d.get('id')): g, name = f'p{d["id"]}', text
+            else: g, name = 't-' + IT.slug(text, 8), text
             out.setdefault(g, (name, []))[1].append((mp, d))
     return out
 
@@ -8428,11 +8443,12 @@ def readings_of(rows):
     return [(mp, d) for mp, d in rows if (d.get('latest') or '').strip()]
 
 def typed_table(c, rows, prefix='p/'):
-    """The works carrying a typed yardstick, with each reading. Readings are ranked only when every one of them
-    is a number; words are listed by title, because two sentences cannot be put in order without someone
-    arguing which is higher."""
-    nums = [first_number(d.get('latest')) for _, d in rows]
-    ranked = bool(rows) and all(n is not None for n in nums)
+    """The works carrying a typed yardstick, with each reading. Readings are ranked only when every one of them opens
+    with a figure, all on one yardstick and in one unit; any others are listed by title, because two sentences cannot be
+    put in order without someone arguing which is higher, and neither can a share of readers and a count of laughs."""
+    figures = [reading_figure(d.get('latest')) for _, d in rows]
+    ranked = bool(rows) and None not in figures and len({unit for _, unit in figures}) == len({yardstick(c, d) for _, d in rows}) == 1
+    nums = [f[0] for f in figures] if ranked else []
     idx = sorted(range(len(rows)), key=lambda i: ((-nums[i]) if ranked else 0, c.standalone(rows[i][0]).lower()))
     ranks = comp_ranks([nums[i] for i in idx]) if ranked else None
     o = ['<table class="scored mini"><thead><tr>' + ('<th class="rk">#</th>' if ranked else '') + '<th>Work</th><th>Latest reading</th></tr></thead><tbody>']
@@ -8441,7 +8457,7 @@ def typed_table(c, rows, prefix='p/'):
         how = f'<div class="src">Measured by: {esc(d.get("method"))}</div>' if d.get('method') else ''
         reading = esc(d.get('latest') or '')
         o.append('<tr>' + (f'<td class="rk">{ranks[j]}</td>' if ranked else '') + f'<td class="t"><a href="{prefix}{c.href(mp)}">{esc(c.standalone(mp))}</a>{how}</td><td class="u">{reading}</td></tr>')
-    note = '' if ranked else '<p class="cap">Listed by title: the readings are words, not numbers, so nothing puts them in order yet.</p>'
+    note = '' if ranked else '<p class="cap">Listed by title, because these are not all figures on one yardstick in one unit.</p>'
     return ''.join(o) + '</tbody></table>' + note
 
 def plural_kind(heading):
@@ -8462,15 +8478,17 @@ def kind_pages(c, k, heading, ps):
     return pages
 
 def by_title_table(c, ps):
-    """Every work given, by title, with all its numbers; under each what it shows and the belief it bears on most."""
+    """Every work given, by title, with all its numbers; under each what it shows, the belief it bears on most, and the
+    reading of every yardstick somebody typed on its page."""
     heads = ''.join(f'<th><a href="lists.html#works-{key}">{esc(col)}</a></th>' for key, name, col, how, *_ in WORK_MEASURES if how != 'typed')
     o = [f'<table class="scored whole"><thead><tr><th>Work</th>{heads}</tr></thead><tbody>']
     for mp in ps:
         shows = f'<div class="src">What it shows: {esc(strip_period(c.specs[mp]["bridge"]))}.</div>' if c.specs[mp].get('bridge') else ''
         on = bears_line(c, mp)
         on = f'<div class="src">{on[0].upper() + on[1:]}</div>' if on else ''
+        typed = ''.join(f'<div class="src">{esc(yardstick(c, d))}: {esc(d["latest"].strip())}</div>' for d in c.specs[mp].get('criteria', []) if yardstick(c, d) and (d.get('latest') or '').strip())
         cells = ''.join(f'<td>{measure_cell(key, work_value(c, mp, key))}</td>' for key, name, col, how, *_ in WORK_MEASURES if how != 'typed')
-        o.append(f'<tr><td class="t"><a href="p/{c.href(mp)}">{esc(c.standalone(mp))}</a>{shows}{on}</td>{cells}</tr>')
+        o.append(f'<tr><td class="t"><a href="p/{c.href(mp)}">{esc(c.standalone(mp))}</a>{shows}{on}{typed}</td>{cells}</tr>')
     return ''.join(o) + '</tbody></table>'
 
 def tells_apart(c, ps, key):
@@ -8640,7 +8658,7 @@ def render_media_index(c, title):
         forms.append(add_form('', 'criterion', 'agree', None, choose=[(c.key[mp], c.short(mp, 70)) for mp in sorted(allw, key=lambda m: c.standalone(m).lower())],
                               choose_label='The work to read it on first',
                               override={'label': 'Propose a yardstick for best', 'hint': 'What makes a work best, as a measurement people who disagree would accept in advance',
-                                        'reading': 'The latest reading for this work, with its source (optional)'}))
+                                        'reading': 'The latest reading for this work: the figure first, then its source (optional)'}))
     bs = sorted(c.beliefs, key=lambda b: c.standalone(b).lower())
     if bs:
         forms.append(add_form('', 'media', 'agree', None, choose=[(c.key[b], c.short(b, 70)) for b in bs], choose_label='The belief it bears on',

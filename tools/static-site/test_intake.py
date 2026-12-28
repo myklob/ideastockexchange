@@ -334,6 +334,28 @@ class TestTheFlow(unittest.TestCase):
         self.assertIn('never moves a score', comment)
         self.assertFalse(self.run.ran('gh', 'pr', 'create'))
 
+    def test_what_was_typed_in_a_box_the_entry_has_no_place_for_is_named_in_the_reply(self):
+        """GitHub's own form shows every box for every kind of entry. What an entry has no place for is not filed, so the sender
+        and the maintainer are told, in words that notify nobody and close no other issue."""
+        typed = dict(category='Fixes #12', estimate=dict(magnitude='40', who='@bob'))
+        self.go(contribute(text='Street trees drop limbs on parked cars every storm.', why='It resolves #3.', **typed))
+        reply = self.run.ran('gh', 'issue', 'comment', '7')[-1][-1]; body = self.run.ran('gh', 'pr', 'create')[-1]; body = body[body.index('--body') + 1]
+        for text in (reply, body):
+            self.assertIn('Not filed: Category ("Fixes \uff0312"). A category is where an entry stands on a topic page', text)
+            self.assertIn('Not filed: Estimate ("40"), Who gains or pays ("\uff20bob"). An estimate, its units, and who gains or pays go with a cost or a benefit.', text)
+            self.assertNotRegex(text, r'#(?:12|3)\b|@bob')
+        self.assertIn('It resolves \uff033.', body); self.assertIn('Closes #7', body)
+        # the claim is on the page already, so nothing else of the form is filed
+        done = self.go(contribute(text='Trees cool the streets beneath them.', source='City survey', why='See\nthe map. ' + 'x' * 900, number=8, **typed)); self.assertEqual(done['did'], 'duplicate')
+        reply = self.run.ran('gh', 'issue', 'comment', '8')[-1][-1]
+        self.assertIn('Not filed: Category ("Fixes \uff0312"), Source ("City survey"), Estimate ("40"), Who gains or pays ("\uff20bob"), Why it bears on the page ("See the map. xxx', reply)
+        self.assertIn('p/r1.html#take-part', reply); self.assertLess(len(reply), 1500)
+        # and it is on the site but not on this page: what the new entry takes is filed, and the rest is named
+        done = self.go(contribute(page='b', text='Trees cool the streets beneath them.', number=9, **typed)); self.assertEqual(done['did'], 'placed')
+        self.assertIn('Not filed: Category', self.run.ran('gh', 'issue', 'comment', '9')[-1][-1])
+        # a form with no such box filled in is told nothing of the kind
+        self.go(contribute(text='Street trees lift the sidewalk beside them.', source='City survey', number=10)); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', '10')[-1][-1])
+
     def test_a_denial_of_a_claim_is_never_counted_as_agreeing_with_it(self):
         """'Not' is a stop word to the measure, so a denial reads almost exactly like the claim it denies. It used to
         be recorded as an agree vote for that claim and the issue closed; it is filed as its own claim instead."""

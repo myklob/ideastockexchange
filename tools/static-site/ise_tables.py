@@ -179,16 +179,22 @@ PROVENANCE = ['url', 'checked', 'added_by', 'added']
 # what kind of post a row is, by its id in vocab.py ("link.irrelevant", "fallacy.straw-man"); never scored
 TAGS = ['tag']
 
-_WHOLE = re.compile(r'https?://(?=[\w-]+(?:\.[\w-]+)+)(?:(?![,;]+https?://)[^\s<>"])+', re.I)
-_SHORT = re.compile(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{2,24})(?::\d+)?([/?#][^\s<>"]*)?', re.I)
-_DOI = re.compile(r'(?:doi:)?(10\.\d{4,9}/[^\s<>"]+)', re.I)
+# what is never inside an address: a space, an angle bracket, a double quote straight or curly, a code mark
+NEVER_IN_ADDRESS = '\\s<>"\u201c\u201d\u201e\u00ab\u00bb`'
+_WHOLE = re.compile(rf'https?://(?=[\w-]+(?:\.[\w-]+)+)(?:(?![,;]+https?://)[^{NEVER_IN_ADDRESS}])+', re.I)
+_SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#][^{NEVER_IN_ADDRESS}]*)?', re.I)
+_DOI = re.compile(rf'(?:doi:)?(10\.\d{{4,9}}/[^{NEVER_IN_ADDRESS}]+)', re.I)
+_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|\*+\s{4,}\*+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
 _FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'png', 'jpg', 'gif', 'json', 'xml', 'php'}
 
 def _trimmed(url):
-    """An address without what it was typed in: a list's comma, or a bracket that was opened before it."""
+    """An address without what it was typed in: a list's comma, a closing quote or star, or a bracket that was opened before
+    it. A full stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!)."""
     loose = lambda u: any(u.endswith(b) and u.count(a) < u.count(b) for a, b in ('()', '[]', '{}'))
-    while url[-1:] in (',', ';') or loose(url) or (url.endswith('.') and loose(url[:-1])): url = url[:-1]
-    return url
+    while True:
+        was, url = url, re.sub(r"(?:\.{3,}|[,;:?'\u2019*\u2026]\.?)$", '', url)
+        if loose(url) or url.endswith('.') and loose(url[:-1]): url = url[:-1]
+        if url == was: return url
 
 def web_addresses(typed):
     """What somebody typed where a web address goes, read as ([each address, whole], what else was typed there). An address
@@ -200,23 +206,24 @@ def web_addresses(typed):
         found.append((m.start(), re.sub(r'^https?', lambda s: s.group().lower(), url, flags=re.I)))
         return ' ' * len(url) + m.group()[len(url):]
     rest = _WHOLE.sub(whole, typed)
-    alone = rest.strip(' <>"\'()[]{}.,;')
+    alone = rest.strip(' <>"\'()[]{}.,;*\u2018\u2019\u201c\u201d\u201e\u00ab\u00bb`')
     def short(m):
-        word = _trimmed(m.group().lstrip("'([{").rstrip("'"))
+        word = _trimmed(m.group().lstrip("'\u2018*([{."))
         if word == alone + '.': word = alone
         doi, name = _DOI.fullmatch(word), _SHORT.fullmatch(word)
         if doi: found.append((m.start(), 'https://doi.org/' + doi.group(1)))
         elif name and (word.lower().startswith('www.') or name.group(2) or (word == alone and name.group(1).lower() not in _FILE)): found.append((m.start(), 'https://' + word))
         else: return m.group()
         return m.group().replace(word, ' ' * len(word))
-    beside = re.sub(r'[^\s,;<>"]+', short, rest)
+    beside = re.sub(rf'[^,;{NEVER_IN_ADDRESS}]+', short, rest)
     if found:
-        # what an address was typed in, and the word that led to it, say nothing once it is a link
-        for _ in range(3): beside = re.sub(r'\(\s*\)|\[\s*\]|<\s*>|"\s*"', ' ', beside)
+        # what an address was typed in, and the word that led to it, say nothing once it is a link. Only the place of one
+        # taken out is four spaces wide, so a mark around anybody's words is left where it is
+        for _ in range(3): beside = _EMPTY.sub(lambda m: ' ' * len(m.group()), beside)
         beside = re.sub(r'[\[\]]', '', beside)
         beside = re.sub(r'\s+(?=[,;.)])', '', ' '.join(beside.split())).strip(' ,;.')
         beside = re.sub(r'^\(([^()]*)\)$', r'\1', beside).strip(' ,;.')
-        if re.fullmatch(r'(?:see|source|at|from|via|link|doi|url|here|and)?:?', beside, re.I): beside = ''
+        if re.fullmatch(r'(?:(?:see|source|at|from|via|link|doi|url|here|and|or|also)\b[\s:,;.]*)*', beside, re.I): beside = ''
         name = _SHORT.fullmatch(beside)
         if name and name.group(1).lower() not in _FILE: found.append((len(typed), 'https://' + beside)); beside = ''
     else: beside = '' if re.fullmatch(r'(?:none|n/?a|no|unknown|not online|no (?:web )?(?:address|link|url|site))\.?', typed, re.I) else typed.strip(' ,;')
