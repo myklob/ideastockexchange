@@ -666,8 +666,9 @@ page needs to have a high engagement score"). It measures attention and never wo
 (`test_engagement.py::test_no_scorer_reads_it`). Every home page card takes the first pages of its own order that clear the
 bar (`render_index`'s `add`, `engaged()`): the top quarter of pages of the same kind and never fewer than `HOME_FLOOR`
 entries. A card none of whose pages clears it is left off; the full list it links stays whole. Each page shows its own score
-among its numbers, and `lists.html#engagement` explains it. Visits are not counted, because the site is static files with no
-visitor counter; counting them would take an outside service that records visits.
+among its numbers once something is filed on it or beneath it, or somebody has voted on it, and `lists.html#engagement` explains it.
+Visits are not counted, because the site is static files with no visitor counter; counting them would take an outside service that
+records visits.
 
 **The home page lists no claim that is losing its own argument** (the owner, December 2026, of a reason with one reason for
 it and two sourced reasons against it that stood first under "Short reasons that carry weight": "We can't have stupid

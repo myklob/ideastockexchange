@@ -1600,7 +1600,7 @@ def render_belief(c, pid):
                      f'({im["listed"]} listed, <a href="../method.html#importance">how</a>)'))
     if kv > 0 or s['nrows']: read.append(('Confidence', pct(kv) + '. Weakest parts: ' + ' · '.join(f'{k.replace("_"," ")} {pct(v)}' for k, v in weak_first)))
     read.append(('Relied on', rank_note(c, pid)))
-    read.append(('Engagement', engagement_note(c, pid)))
+    if c.engaged.of(pid): read.append(('Engagement', engagement_note(c, pid)))
     if k == 'belief' and s['nrows']:
         cn = consensus_of(c, pid)
         read.append(('Consensus', f'{"Reached" if cn["reached"] else "Not reached"}, {cn["met"]} of {len(cn["tests"])} <a href="#consensus">tests</a> passed.'))
@@ -2292,7 +2292,7 @@ def engagement_note(c, pid):
     """A page's Engagement score with what it counts, and whether that clears the home page's bar."""
     n, v = c.engaged.entries(pid), c.engaged.votes(pid)
     bar = c.engaged.bar(c.kind(pid))
-    parts = [f'{n:,} {"entry" if n == 1 else "entries"} filed on this page and beneath it']
+    parts = [f'{n:,} {"entry" if n == 1 else "entries"} filed on this page and beneath it'] if n else []
     if v: parts.append(f'{v:,} vote{"s" if v != 1 else ""}')
     return (f'{c.engaged.of(pid):,}: ' + ' and '.join(parts) + f'. The home page shows a {KINDNAME[c.kind(pid)].lower()} page at {bar:,} or more '
             '(<a href="../lists.html#engagement">what it counts</a>).')
@@ -3228,6 +3228,12 @@ def start_why(sp):
     if not b['grounded']: return 'a coin flip, because no source is recorded for it'
     return f'because of what it rests on ({esc(b["meaning"][:1].lower() + b["meaning"][1:])})'
 
+def reasons_counted(t):
+    """How many independent reasons a tally counts on each side, in words, and nothing where it counts none."""
+    nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
+    if not (t['reasons_for'] or t['reasons_against']): return ''
+    return f'{nn(t["reasons_for"])} independent reason{"" if t["reasons_for"] == 1 else "s"} for and {nn(t["reasons_against"])} against'
+
 def score_here(H, c, pid):
     """The rule worked through with this page's own numbers, so the Score can be checked without the method page."""
     d = debate_of(c, pid); rule = rule_of(c, pid)['id']; s = c.stats(pid); sp = c.specs[pid]
@@ -3236,11 +3242,9 @@ def score_here(H, c, pid):
         t = s['tally']
         if not s['nrows']:
             return f'Nothing is filed for or against it yet, so its Score is {sf(0.0)}.'
-        nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
-        reasons = (f'{nn(t["reasons_for"])} independent reason{"" if t["reasons_for"] == 1 else "s"} for and '
-                   f'{nn(t["reasons_against"])} against. ')
+        said = reasons_counted(t)
         found = lambda f: f' (findings {f2(f)} of it)' if abs(f) > 0.005 else ''
-        return (reasons + f'Everything for weighs {f2(t["weight_for"])}{found(t["findings_for"])}, everything against '
+        return ((said + '. ' if said else '') + f'Everything for weighs {f2(t["weight_for"])}{found(t["findings_for"])}, everything against '
                 f'{f2(t["weight_against"])}{found(t["findings_against"])}, each the sum of the Total scores shown under the reasons, '
                 f'findings and predictions filed on it: {f2(t["weight_for"])} − {f2(t["weight_against"])} = {sf(t["net"])}.'
                 + outcome_step(H, c, pid))
@@ -7730,10 +7734,10 @@ def render_compare(c, title):
              + '</h2>' + pager(pages, i) + '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Truth score</th><th title="Every reason counted from the moment it is posted, as a share of everything filed">Share for</th>'
              '<th>Gap</th><th title="The average of the same entries by the simplified form of the rule Reason Tracker publishes, from -1.00, against, to +1.00, for">Reason Tracker</th><th title="The number the belief page leads with">Score</th><th title="The Score if the reasons nobody has examined on each side could never add up to more than one full reason">Score, limited</th></tr></thead><tbody>']
         for n, (b, tr, sh, gap) in enumerate(pg['rows'], pg['first']):
-            t = c.stats(b)['tally']
-            nn = lambda v: f'{v:g}' if v == int(v) else f'{v:.2f}'
-            under = (f'<div class="src">{nn(t["reasons_for"])} independent reasons for, {nn(t["reasons_against"])} against; findings weigh '
-                     f'{f2(t["findings_for"])} for and {f2(t["findings_against"])} against</div>')
+            t, found = c.stats(b)['tally'], c.specs[b]['evid']
+            under = '; '.join(filter(None, (reasons_counted(t), found['for'] + found['against'] and
+                                            f'findings weigh {f2(t["findings_for"])} for and {f2(t["findings_against"])} against')))
+            under = f'<div class="src">{under}</div>' if under else ''
             o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
                      f'<td>{f2(tr)}</td><td>{pct(sh)}</td><td class="sc">{sf(gap)}</td><td>{sf(c.tracker(b))}</td><td>{sf(c.score(b))}</td><td>{sf(c.limited(b))}</td></tr>')
         o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
