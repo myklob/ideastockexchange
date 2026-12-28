@@ -1680,12 +1680,17 @@ def render_belief(c, pid):
                     + ('No one kind leads the others by 0.1, so none is marked. ' if s['dispute'] == 'Mixed dispute' else ''))
                  + 'A definitional dispute is not computed.</p>' + add_form(H.up, 'dispute', 'agree', key))
     # the owner's Resolution (his template of 2026-03-30): compromise, obstacles and biases together under one heading,
-    # the one the line of links opens, with each part's own heading below it
-    if any(sp.get(k_) for k_ in ('compromise', 'obst_sup', 'obst_opp', 'bias_sup', 'bias_opp')):
+    # the one the line of links opens, with each part's own heading below it. What each side does with no agreement comes
+    # right after the compromises, because a compromise is held against it
+    if any(sp.get(k_) for k_ in ('compromise', 'alt_sup', 'alt_opp', 'obst_sup', 'obst_opp', 'bias_sup', 'bias_opp')):
         o.append('<h3 class="sub" id="resolution">Resolution</h3>')
     if sp.get('compromise'):
         present.add('compromise')
         o.append('<h4 class="sub">Best Compromise Solutions</h4>' + simple_rows(H, c, sp['compromise'], extra=lambda d: esc(d.get('premise') or '') + (f'<div><span class="lab nb">Why difficult</span> {esc(d["difficult"])}</div>' if d.get('difficult') else ''), votes=True, head='Compromise', extra_head='What it rests on') + add_form(H.up, 'compromise', 'agree', key))
+    if sp.get('alt_sup') or sp.get('alt_opp'):
+        present.add('alternative')
+        o.append('<h4 class="sub">Best Alternative to a Negotiated Agreement</h4>' + two_sided(H, c, 'Supporters', 'Opponents', simple_rows(H, c, sp.get('alt_sup', []), votes=True), simple_rows(H, c, sp.get('alt_opp', []), votes=True), level=5)
+                 + '<p class="tot">What each side would do if nothing is agreed. A compromise holds only if it beats both.</p>' + add_form(H.up, 'alternative', 'agree', key))
     if sp.get('obst_sup') or sp.get('obst_opp'):
         present.add('obstacle')
         o.append('<h4 class="sub">Primary Obstacles to Resolution</h4>' + two_sided(H, c, 'For supporters', 'For opponents', simple_rows(H, c, sp.get('obst_sup', []), votes=True), simple_rows(H, c, sp.get('obst_opp', []), votes=True), level=5) + add_form(H.up, 'obstacle', 'agree', key))
@@ -2072,7 +2077,7 @@ SECTION_NAME = {'argument': 'reasons', 'evidence': 'evidence', 'prediction': 'pr
                 'short_term': 'short term', 'long_term': 'long term', 'component': 'logical anatomy',
                 'assumption': 'assumptions', 'interest': 'interests', 'interest_listing': 'interests listed',
                 'shared_interest': 'shared interests', 'compromise': 'compromises', 'motive': 'motivations',
-                'obstacle': 'obstacles', 'bias': 'cognitive biases', 'media': 'media', 'law': 'legal framework',
+                'alternative': 'best alternatives', 'obstacle': 'obstacles', 'bias': 'cognitive biases', 'media': 'media', 'law': 'legal framework',
                 'upstream': 'upstream beliefs', 'downstream': 'downstream beliefs', 'similar': 'similar beliefs',
                 'person': 'people on the record', 'value': 'values', 'definition': 'definitions',
                 'impact': 'influence arguments', 'related': 'related pages', 'dispute': 'dispute types', 'category': 'units'}
@@ -3065,6 +3070,7 @@ FORMS = {
     'value': _f('Add a value', 'A value both sides hold but rank differently, in a few words', 'Why the two sides rank it differently (optional)'),
     'shared_interest': _f('Add a shared interest', 'An interest both sides hold, as one sentence', 'A direction both sides could take (optional)'),
     'compromise': _f('Add a compromise', 'A deal both sides could live with, as one sentence', 'What it rests on (optional)'),
+    'alternative': _f('Add a best alternative', 'What this side would do if nothing is agreed, as one sentence that names who', None, ('of supporters', 'of opponents')),
     'motive': _f('Add a motive', 'The advertised reason, as one sentence', 'What the record suggests the actual reason is (optional)',
                  ('of supporters', 'of opponents')),
     'dispute': _f('Add a point of dispute', 'What exactly is disputed, as one sentence', 'What would move it (optional)'),
@@ -3113,14 +3119,14 @@ ADD_PARTS = 'Add to this page'
 FORM_SECTIONS = {'Evidence Ledger': ('evidence',), 'Falsifiability Test': ('falsify',), 'Testable Predictions': ('prediction',),
                  'Objective Criteria': ('criterion',), 'Cost-Benefit Analysis': ('cba', 'short_term', 'long_term'),
                  'Logical Anatomy': ('component', 'assumption'),
-                 'Interests, Not Positions': ('interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias'),
+                 'Interests, Not Positions': ('interest', 'value', 'shared_interest', 'compromise', 'alternative', 'motive', 'dispute', 'obstacle', 'bias'),
                  'Media Resources': ('media',), 'Legal Framework': ('law',), 'General to Specific Belief Mapping': ('upstream', 'downstream'),
                  'Similar Beliefs': ('similar',), 'Definitions': ('definition',), 'People on the Record': ('person',)}
 # the sections whose form takes a reader to a GitHub issue: everything but a vote, and these are the tables a
 # belief page carries, in the page's own order
 BELIEF_FORMS = ('argument', 'evidence', 'criterion', 'falsify', 'prediction', 'component', 'assumption', 'cba', 'short_term', 'long_term',
-                'value', 'interest', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias', 'media', 'law', 'upstream',
-                'downstream', 'similar', 'definition', 'person')
+                'value', 'interest', 'shared_interest', 'compromise', 'alternative', 'motive', 'dispute', 'obstacle', 'bias', 'media', 'law',
+                'upstream', 'downstream', 'similar', 'definition', 'person')
 
 
 def _q(params):
@@ -3133,7 +3139,7 @@ TITLES = {'argument': {'agree': 'Reason to agree', 'disagree': 'Reason to disagr
           'prediction': 'Prediction', 'criterion': 'Criterion', 'cba': 'Cost or benefit', 'interest': 'Interest',
           'belief': 'Belief', 'falsify': 'Would move it', 'assumption': 'Assumption', 'component': 'Component',
           'short_term': 'Short-term effect', 'long_term': 'Long-term effect', 'value': 'Value', 'shared_interest': 'Shared interest',
-          'compromise': 'Compromise', 'motive': 'Motive', 'dispute': 'Dispute', 'obstacle': 'Obstacle', 'bias': 'Bias',
+          'compromise': 'Compromise', 'alternative': 'Best alternative', 'motive': 'Motive', 'dispute': 'Dispute', 'obstacle': 'Obstacle', 'bias': 'Bias',
           'media': 'Work', 'law': 'Law', 'upstream': 'Broader belief', 'downstream': 'Narrower belief', 'similar': 'Similar belief',
           'definition': 'Definition', 'person': 'On the record', 'impact': 'Influence', 'interest_listing': 'Interest at stake',
           'direction': 'Position', 'strength': 'Claim strength', 'rung': 'Rung', 'stack': 'Assumption behind a position',
@@ -5986,6 +5992,10 @@ def render_gain(c, title):
                     rests = f' Rests on: {esc(d["premise"])}' if d.get('premise') else ''
                     hard = f' Why it is difficult: {esc(d["difficult"])}' if d.get('difficult') else ''
                     under.append(f'<div class="src">Best compromise: {row_link(c, d)} · truth {grey(t, is_page(d.get("id")))}.{rests}{hard}</div>')
+                for side, who in (('agree', 'supporters'), ('disagree', 'opponents')):
+                    if x['alternatives'][side]:
+                        d, t = x['alternatives'][side]
+                        under.append(f'<div class="src">Best alternative of {who}: {row_link(c, d)} · truth {grey(t, is_page(d.get("id")))}.</div>')
                 o.append(f'<tr><td class="rk">{k}</td><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{"".join(under)}</td>'
                          f'<td>{len(x["shared"])}</td><td>{len(x["compromises"])}</td><td class="sc">{f2(x["ease"]) if x["ease"] is not None else ""}</td></tr>')
             o.append('</tbody></table>')
@@ -5997,6 +6007,7 @@ def render_gain(c, title):
     about = about_list('gain', [
         ('Why look for it', 'Most fights are argued as if one side has to lose.'),
         ('The number beside a compromise', 'A compromise is a claim with its own page, so the number is that page&rsquo;s truth score: how well the case that it would work has held up.'),
+        ('Best alternative', 'What a side would do if nothing is agreed. A compromise holds only if it beats the best alternative of each side, which is argued on the compromise&rsquo;s own page.'),
         ('Ease of resolution', 'The best compromise&rsquo;s truth score times one minus the average truth score of the obstacles listed, or one minus 0.50 when none is.')]) + take_part_foot(
         'a shared interest or a compromise is added on the belief&rsquo;s page, under Interests, Not Positions.')
     return list_files(c, pages, 'Mutual gain', 'Mutual gain',
@@ -9142,7 +9153,8 @@ VOCAB_TABLE = {'argument': 'Reasons', 'evidence': 'Evidence', 'prediction': 'Pre
                'criterion': 'Objective criteria', 'cba': 'Costs and benefits', 'short_term': 'Short-term effects',
                'long_term': 'Long-term effects', 'component': 'Components', 'assumption': 'Assumptions', 'interest': 'Interests',
                'interest_listing': 'Interests at stake', 'value': 'Shared values', 'shared_interest': 'Shared interests',
-               'compromise': 'Compromises', 'motive': 'Motives', 'dispute': 'Core disputes', 'obstacle': 'Obstacles', 'bias': 'Biases',
+               'compromise': 'Compromises', 'alternative': 'Best alternatives', 'motive': 'Motives', 'dispute': 'Core disputes',
+               'obstacle': 'Obstacles', 'bias': 'Biases',
                'media': 'Media', 'law': 'Laws', 'upstream': 'Broader beliefs', 'downstream': 'Narrower beliefs',
                'similar': 'Similar beliefs', 'definition': 'Definitions', 'person': 'People on the record', 'impact': 'Influence'}
 VOCAB_SIDE = {'agree': ', for', 'disagree': ', against', 'either': ', for or against', '': ''}

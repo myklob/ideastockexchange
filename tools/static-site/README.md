@@ -557,10 +557,12 @@ well, because nothing says which changes it has met. Write in the version the br
 One whose page is gone, because it was folded into another, holds nobody up: what can be told of it is written down, and once the page is back it is asked
 again about every change since.
 While the newest code cannot count the tables it stands beside, nothing can be published, so then the job stops for any war or pool whose page is there.
-A line the job wrote to `recounts.csv` and somebody has lost since, by taking the job's commit back or in a merge put right by hand, goes back in with the next
-run (`history.dropped`), so a wrong one is put right by its numbers and never by taking it out. A line about a war or a pool that names a version the
-default branch has not held was worked out on another branch, and the run that meets the change
-under the name it has here takes that line out. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
+Each run goes on from what the last one left in `history.csv`, `history_days.csv` and `recounts.csv`, whatever anybody has done to them since
+(`history.taken_up`). What was lost, because somebody took the job's commit back or in a merge put right by hand, is there again after the next run, and
+where the first two are not as the last run left them every day is worked out again. So a wrong line of `recounts.csv` is never taken out: put its two numbers
+right and empty its `tables`. A line that names no version of the tables is a person's, and the job writes over none of those. One that names a version
+and that no run of the job left there was worked out on another branch, and goes: the run meets the change under the name it has here. So does any line
+whose change (`code`) the default branch has not held, while its war or bet is open, and the job says so. What a run writes names the version the run began with, in its commit (`Counted-from:`), so a
 change in the rule, a war or a bet that reaches the branch while it works is met by the next run. What the branch held before a merge is the merge's first
 parent, except where somebody committed in a clone, pulled and pushed: git then calls it a merge of the default branch, and the second parent is
 followed (`history.Repo.own`). `marks.yml` runs when the site's code
@@ -637,9 +639,9 @@ numbers, so nothing renumbers. To ground a claim in evidence, fill its `etype` o
 ## How people take part
 
 There is no server, so GitHub is the backend. Every belief and claim page carries a form under every table it
-has (`render_site.BELIEF_FORMS` lists the twenty-five: reasons by side, findings, what would move it, predictions,
+has (`render_site.BELIEF_FORMS` lists the twenty-six: reasons by side, findings, what would move it, predictions,
 criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared
-interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
+interests, compromises, best alternatives, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
 beliefs, definitions, people on the record) and a propose-a-belief form under Related Beliefs; a part of the
 template nobody has filled in is left off the page and gets a form for its first row, under "Add to this page". Linkage, importance,
 uniqueness, interest, equivalence and media pages carry forms under their argued tables (an importance page for an

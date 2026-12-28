@@ -102,7 +102,7 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
   for (const c of p.objectiveCriteria) own(c.id, 'crit', 'criterion')
   for (const b of p.costBenefit.benefits) own(b.id, 'cba-b', 'benefit')
   for (const c of p.costBenefit.costs) own(c.id, 'cba-c', 'cost')
-  for (const r of [...p.resolution.compromises, ...p.resolution.obstacles]) own(r.id, 'res', 'resolution item')
+  for (const r of [...p.resolution.compromises, ...p.resolution.obstacles, ...p.resolution.alternatives]) own(r.id, 'res', 'resolution item')
   for (const b of [...p.biases.supporters, ...p.biases.opponents]) own(b.id, 'bias', 'bias')
   for (const d of p.disputes) own(d.id, 'disp', 'dispute')
   for (const [list, prefix, what] of [

@@ -411,7 +411,10 @@ def sections(min_voters=3):
             'holds it; Drives is whether the interest is really why this side holds its position, settled by what the side '
             'does. They are different numbers.',
             'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
-            'Solutions, Primary Obstacles to Resolution and Biases are each listed with their truth beside them. Dispute types says what '
+            'Solutions, Best Alternative to a Negotiated Agreement, Primary Obstacles to Resolution and Biases are each listed with '
+            'their truth beside them. A best alternative is what a side would do if nothing is agreed: go to court, wait for the next '
+            'election, or live with things as they are. A compromise holds only if each side does better under it than that, and '
+            'whether it does is argued as a reason on the compromise&rsquo;s own page. No score reads it. Dispute types says what '
             'exactly is disputed and what would move it; the kind leading here is computed from the tables (evidence '
             'on both sides, linkages argued down, the value-ranking gap) and marked in the table, or named '
             'under it when no row it marks leads, and a definitional dispute is not computed.',

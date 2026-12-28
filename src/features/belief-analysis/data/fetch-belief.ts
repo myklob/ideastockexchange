@@ -128,6 +128,7 @@ const BELIEF_INCLUDE = {
   impactAnalysis: true,
   compromises: { orderBy: SCORE_RANKED_BY_ID },
   obstacles: { orderBy: SCORE_RANKED_BY_ID },
+  alternatives: { orderBy: SCORE_RANKED_BY_ID },
   biases: { orderBy: SCORE_RANKED_BY_ID },
   mediaResources: {
     include: {

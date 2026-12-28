@@ -242,6 +242,8 @@ _T = [
      'Electricity customers in hot regions pay it.'),
     ('cba.obstacle', 'cba', 'An obstacle to acting on the belief', 'page', 'obstacle', 'either', '', 'I', '', 'Claim',
      'The change needs approval from two agencies that disagree.'),
+    ('cba.alternative', 'cba', 'What a side would do if nothing is agreed', 'page', 'alternative', 'either', '', 'I', '', 'Claim',
+     'Without a deal, opponents of the arena can put the subsidy to the city\'s voters.'),
     ('cba.compromise', 'cba', 'A compromise both sides could accept', 'page', 'compromise', '', '', 'I', '', 'Claim',
      'Require a blind trust for five years, then review the results.'),
 
@@ -535,6 +537,7 @@ GROUPS = [
     ('cba', 'Is a cost or benefit as large as claimed?', ('cba.larger', 'cba.smaller')),
     ('cba', 'When does an effect come?', ('cba.short-term', 'cba.long-term')),
     ('cba', 'What stands in the way, and what would both sides accept?', ('cba.obstacle', 'cba.compromise')),
+    ('cba', 'What does each side do if nothing is agreed?', ('cba.alternative',)),
     ('interest', 'Who has something at stake?', ('interest.served', 'interest.harmed', 'interest.at-stake', 'interest.shared')),
     ('interest', 'Is an interest legitimate?', ('interest.valid', 'interest.not-valid')),
     ('interest', 'Which values, motives and biases are in play?', ('interest.value', 'interest.motive', 'interest.bias')),

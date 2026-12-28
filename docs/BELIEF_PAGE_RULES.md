@@ -589,9 +589,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    Conflicting Interests (7d), Advertised vs. Actual Motivations (7f), Dispute types (7g), and
    then **Resolution**, the heading the owner's template of 2026-03-30 gives compromise,
    obstacles and biases together, carrying `id="resolution"` (the target of the Resolution
-   link in the line of links) and shown only when one of its three parts has a row: Best
-   Compromise Solutions (7e), Primary Obstacles to Resolution (7h) and Biases (7i), each under
-   its own heading below it. Until then the built site called them "Interests of each side",
+   link in the line of links) and shown only when one of its four parts has a row: Best
+   Compromise Solutions (7e), Best Alternative to a Negotiated Agreement (7j), Primary
+   Obstacles to Resolution (7h) and Biases (7i), each under its own heading below it. Until then the built site called them "Interests of each side",
    "Shared interests", "Best compromise", "Advertised versus actual motivations", "Obstacles
    to resolution" and "Cognitive biases", with no Resolution heading.
    - 7a. Core Values Conflict, the owner's heading for it (`Value / Supporters Rank / Opponents Rank /
@@ -639,9 +639,15 @@ are small, grey and right-aligned too, so the claims and their scores are what a
      the others by 0.1, so none is marked. The link to how the kind is worked out
      (`method.html#dispute`) is on the readout's Kind of dispute entry, not in the footnote.
      The built site's sub-heading is Dispute types.
-   - Resolution (the owner's heading over the next three; `id="resolution"` on the built site):
+   - Resolution (the owner's heading over the next four; `id="resolution"` on the built site):
      - 7e. Best Compromise Solutions (`Shared Premise / Proposed Synthesis / Why This Is
        Difficult / Score (interests satisfied)`)
+     - 7j. Best Alternative to a Negotiated Agreement (`Supporters / Truth / Opponents / Truth`):
+       what each side would do if nothing is agreed, each entry a claim with a page of its own.
+       The name and the test are the owner's: "A resolution only holds if it beats every
+       party's walk-away." Whether a compromise beats a side's best alternative is argued on
+       the compromise's own page, as a reason. No score reads this part, ease of resolution
+       included, and nothing works out which side has the better alternative.
      - 7h. Primary Obstacles to Resolution (`For Supporters / Score / For Opponents / Score`;
        the heading already says obstacles, so the sides do not repeat it)
      - 7i. Biases (`Affecting Supporters / Score / Affecting Opponents / Score`)

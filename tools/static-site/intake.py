@@ -98,8 +98,8 @@ BOT = ('github-actions[bot]', '41898282+github-actions[bot]@users.noreply.github
 # every table a page carries that takes a row from a form, in the page's own order, then the cells of a topic
 # page; the shapes are copied from the rows already in content/edges.csv (see rows_for)
 PAGE_SECTIONS = ('argument', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term', 'component',
-                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias',
-                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
+                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'alternative',
+                 'bias', 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
 TOPIC_SECTIONS = tuple(k for k in IT.TOPIC_SECTIONS if k != 'topic_media')   # a media cell needs a media page, which a form cannot make
 SECTIONS = PAGE_SECTIONS + TOPIC_SECTIONS
 SIDES = ('agree', 'disagree')
@@ -150,7 +150,7 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
          'shared_interest': 'shared interest', 'compromise': 'compromise', 'motive': 'motive', 'dispute': 'dispute',
-         'obstacle': 'obstacle', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
+         'obstacle': 'obstacle', 'alternative': 'best alternative', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
          'downstream': 'narrower belief', 'similar': 'similar belief', 'definition': 'definition', 'person': 'person on the record',
          'impact': 'reason about influence', 'interest_listing': 'interest at stake', 'direction': 'position', 'strength': 'claim strength',
          'rung': 'rung', 'stack': 'assumption behind a position', 'topic_values': 'value', 'engagement': 'engagement',
@@ -801,9 +801,10 @@ class Git:
         self('git', 'add', '--', *paths); self('git', 'commit', '-m', message)
 
     def push_master(self, paths, message, reapply, tries=3):
-        """Straight to the default branch, and again after a rebase when another vote got there first, until
-        it lands or the tries run out. If a rebase itself cannot finish, the vote is applied again on top of
-        what is there, because latest wins makes that the same answer. A push made with the workflow's own
+        """Straight to the default branch, and again after a rebase when something else got there first, until
+        it lands or the tries run out. Where that changed one of these files too, the vote is applied again on top of
+        what is there, whether git could join the two or not: what a run writes is worked out from the whole file, and latest wins
+        makes it the same answer. A push made with the workflow's own
         token starts no push-triggered run, so the publish workflow is started by hand once the vote is in."""
         if self.start is None: self.start = self.version()
         self.commit(paths, message)
@@ -812,10 +813,14 @@ class Git:
             if code == 0: break
             self.rebased = True
             code, _ = self('git', 'pull', '--rebase', 'origin', self.base, ok=False)
-            if code != 0:
-                self('git', 'rebase', '--abort', ok=False)
+            if code != 0: self('git', 'rebase', '--abort', ok=False)
+            if code != 0 or self('git', 'diff', '--quiet', self.start, f'origin/{self.base}', '--', *paths, ok=False)[0] != 0:
                 self('git', 'reset', '--hard', f'origin/{self.base}')
-                reapply(); self.commit(paths, message)
+                reapply()
+                try: self.commit(paths, message)
+                except IntakeError:
+                    if self('git', 'diff', '--cached', '--quiet', ok=False)[0] != 0: raise
+                    break       # what landed is the very thing this run was about to write
         code, out = self('gh', 'workflow', 'run', 'pages.yml', '--ref', self.base, ok=False)
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '

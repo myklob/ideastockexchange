@@ -780,49 +780,55 @@ def left_out(content, repo, today):
 def waiting_for_a_change(content, repo, today):
     """The wars and the pools on a Score that have met a change recounts.csv does not hold yet, as {(page, last day)}, or in words why that cannot be
     told. The Score one ends at is written down once, so it waits until what the change did has been (marks.py)."""
-    table = RECOUNT.read(content)
+    table = RECOUNT.read(content); after = {which: list(rows) for which, rows in table.items()}
     try: met = left_out(content, repo, today)
     except Stopped as why: return str(why)
     import market as MK, wars as WARS
-    behind = {which for which, rows in met.items() if any(r.was != r.now and r not in table.get(which, ()) for r in rows)}
+    for which, rows in met.items():
+        for r in rows:
+            if r.was != r.now: RECOUNT.met(after, which, r)
+    behind = {which for which in met if after.get(which) != table.get(which)}
     return {(t.page, t.ends) for t in RECOUNT.running(WARS.read(content), MK.read(content), {}) if t.which in behind and t.ends}
 
 
-def recounted(content, repo, both, today, by=None):
-    """recounts.csv as this run leaves it (recount.py): how far the change in the rule that this run met moved each belief, as `both` has it
-    (BothWays.at, empty when the last day recorded reads as the record has it), by the code of the version `by`, and what every change
-    in the code did to the wars still running and the pools still open. A line that the job wrote and somebody has lost since goes back in. One about a war
+def taken_up(content, repo):
+    """(read(), read_days() and recount.read()) as a run goes on from them, which is as the last run of the job left them, whatever anybody has done to the
+    files since. They are the job's alone, and somebody can take back what it wrote or lose some of it in a merge. No war, no bet and no belief is
+    asked about a change twice, so what was lost would count for good. Of recounts.csv, a row the last run left is taken as the file has it now, when
+    it is still there, and so is a row a person has added. What a run left is read by the code of a later day, so a column can be added to the
+    three files and none renamed."""
+    now, ran = RECOUNT.read(content), repo.runs()
+    if not ran: return read(content), read_days(content), now
+    with tempfile.TemporaryDirectory(prefix='history-') as d:
+        repo.beside(ran[0][0], (FILE, DAYS, RECOUNT.FILE), d); pages, days, left = read(d), read_days(d), RECOUNT.read(d)
+    here = {(which, r.code): r for which, rows in now.items() for r in rows}
+    table = {which: [here.pop((which, r.code), r) for r in rows] for which, rows in left.items()}
+    for (which, _), r in here.items():
+        if not r.tables: RECOUNT.met(table, which, r)
+    return pages, days, table
+
+
+def recounted(content, repo, table, both, today, by=None):
+    """recounts.csv as this run leaves it (recount.py), from the `table` it goes on from (taken_up): how far the change in the rule that this run met
+    moved each belief, as `both` has it (BothWays.at, empty when the last day recorded reads as the record has it), by the code of the version `by`, and
+    what every change in the code did to the wars still running and the pools still open. A line about a war
     or a pool that names a version the default branch has not held was worked out on another branch. The change is met again under the name
     it has here, so that line would leave it out twice, and goes."""
     import market as MK, wars as WARS
-    table, line = RECOUNT.read(content), repo.line()
+    line, had = repo.line(), RECOUNT.read(content); held = {v.commit for v in line}
     upto = next((i for i, v in enumerate(line) if v.commit == by), len(line) - 1)
-    code = next((v for v in reversed(line[:upto + 1]) if v.code), line[upto])
-    for which, rows in dropped(content, repo).items():
-        print(f'::warning::{RECOUNT.FILE} had lost what the job wrote of {" ".join(filter(None, which[:3]))}, and it is put back')
-        for r in rows: RECOUNT.met(table, which, r)
+    code = next((v for v in reversed(line[:upto + 1]) if v.code), line[upto]); named = lambda which: ' '.join(filter(None, which[:3]))
+    for which, rows in table.items():
+        if any(r not in had.get(which, ()) for r in rows): print(f'::warning::{RECOUNT.FILE} had lost what the job wrote of {named(which)}, and it is put back')
     for page, (_, tables, was, now, kind) in both.items():
         if kind == 'belief' and was != now: RECOUNT.met(table, RECOUNT.belief(page), RECOUNT.Recount(code.commit, code.day, tables, was, now))
-    held = {v.commit for v in line}
     for t in RECOUNT.running(WARS.read(content), MK.read(content), MK.read_marks(content)):
         rows = table.get(t.which, [])
-        if any(r.code not in held for r in rows): table[t.which] = [r for r in rows if r.code in held]
+        if any(r.code not in held for r in rows):
+            print(f'::warning::{RECOUNT.FILE} has a line of {named(t.which)} for a version the default branch has not held, and it goes'); table[t.which] = [r for r in rows if r.code in held]
     for which, rows in left_out(content, repo, today).items():
         for r in rows: RECOUNT.met(table, which, r)
     return table
-
-
-def dropped(content, repo):
-    """{a belief, a war or a pool: [recount.Recount, ...]}: what the last run that wrote the record left in recounts.csv and is there no more, because
-    somebody took back what the run had written or lost it in a merge. No war and no bet is asked about a change twice, so what
-    is lost there would count for good. A belief is, when the record was taken back with it, and then its line is not missed."""
-    ran, table = repo.runs(), RECOUNT.read(content)
-    if not ran: return {}
-    with tempfile.TemporaryDirectory(prefix='history-') as d:
-        repo.beside(ran[0][0], (RECOUNT.FILE, FILE), d)
-        left, stands = RECOUNT.read(d), open_text(os.path.join(d, FILE)) == open_text(os.path.join(content, FILE))
-    gone = {which: [r for r in rows if all(r.code != has.code for has in table.get(which, ()))] for which, rows in left.items() if stands or which[0] != RECOUNT.BELIEF}
-    return {which: rows for which, rows in gone.items() if rows}
 
 
 def every_day_again(today, pushed=False):
@@ -843,10 +849,12 @@ def update(content, repo, today, every=False, by=None):
     lost = unread(content, 'marks.csv', RECOUNT.FILE)
     if lost: raise Stopped(f'What wars and bets have met cannot be read ({"; ".join(lost)}), so the record is left as it is until that is put right.')
     versions = repo.versions(today)
-    held, pages = read_days(content), read(content)
+    pages, held, table = taken_up(content, repo); had = read_days(content)
+    touched = (pages, held) != (read(content), had)
+    if touched: print(f'::warning::{FILE} or {DAYS} is not as the last run left it, so every day is worked out again')
     lines = [(l.day, p, l.score, l.moved) for p, ls in pages.items() for l in ls]
     last = {p: ls[-1].score for p, ls in pages.items()}
-    a, days, again, both = {}, list(held), every or not held or off_the_branch(held, versions), BothWays(pages, held)
+    a, days, again, both = {}, list(held), every or touched or not held or off_the_branch(held, versions), BothWays(pages, held)
     if not again:
         got = next(states(repo, [v for v in versions if v[0] == held[-1][0]]))
         again = isinstance(got, str) or (got[0], got[1].entries) != held[-1][1:] or not agrees(got[1].pages, last)
@@ -871,13 +879,13 @@ def update(content, repo, today, every=False, by=None):
         if not both.at and any(repo.holds(commit) for _, commit in both.days):
             raise Stopped(f'None of the days recorded can be counted by the code in force now ({why}), so what it changed cannot be told from what was filed. The record is left as it is.')
         print(f'::warning::The last day recorded cannot be counted again, so what a change in the rule did is read from the newest day before it that can be ({why})')
-    table = recounted(content, repo, both.at, today, by)
+    table = recounted(content, repo, table, both.at, today, by)
     texts = lambda: [open_text(os.path.join(content, f)) or '' for f in (FILE, DAYS)]
     before, met = texts(), RECOUNT.read(content); write(content, lines, days); RECOUNT.write(content, table); after = texts()
     recounts = RECOUNT.read(content) != met
     if before == after and not recounts: return None
     # a day added goes under the ones already there, so whatever else has changed was written out again
-    return dict(days=[d[0] for d in days if d not in held], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts)
+    return dict(days=[d[0] for d in days if d not in had], again=not all(b.startswith(a) for a, b in zip(before, after)), recounts=recounts)
 
 
 def open_text(path):
@@ -922,10 +930,11 @@ def main(argv=None):
         return 1 if lost else 0
     repo, today = Repo(a.repo, a.ref), a.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     if not (a.record or a.write):
-        days, versions = read_days(a.content), repo.versions(today)
+        (pages, days, table), versions = taken_up(a.content, repo), repo.versions(today)
+        lost = (pages, days, table) != (read(a.content), read_days(a.content), RECOUNT.read(a.content))
         # a day left out is not tried every night, and one that gained a version after it was recorded is
         new = [v for v in versions if not days or v[0] >= days[-1][0] and (v[0], v[1][0]) != days[-1][:2]]
-        print(len(new) + off_the_branch(days, versions) + bool(every_day_again(today, a.pushed) or repo.code_changed() or dropped(a.content, repo) or to_meet(a.content, repo, Chain(repo), today)))
+        print(len(new) + off_the_branch(days, versions) + bool(lost or every_day_again(today, a.pushed) or repo.code_changed() or to_meet(a.content, repo, Chain(repo), today)))
         return 0
     try: done = record(a.content, repo, today, pushed=a.pushed) if a.record else update(a.content, repo, today, a.all)
     except Stopped as why: print(f'::error::{why}'); return 1

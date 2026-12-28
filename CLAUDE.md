@@ -844,7 +844,8 @@ headed by the site's name, not a slogan; and a heading the owner's template name
 2026-03-30 where it names them: Foundational Assumptions (sides Required to Accept This Belief / Required to Reject This
 Belief), Cost-Benefit Analysis (Potential Benefits / Potential Costs), Short vs. Long-Term (Short-Term (0-2 years) /
 Long-Term (5+ years)), Core Values Conflict, Interests and Motivations, Shared and Conflicting Interests, Resolution
-(his grouping of Best Compromise Solutions, Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting
+(his grouping of Best Compromise Solutions, Best Alternative to a Negotiated Agreement (added December 2026: what each side
+does if nothing is agreed, read by no score), Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting
 Opponents), which follow it a level down and come after Advertised vs. Actual Motivations and Dispute types; the two
 sides of a pair under one of those are a level below it again, `two_sided(level=5)`), Supporting
 Laws / Contradicting Laws, and General to Specific Belief Mapping (Upstream (More General) / Downstream (More Specific)).
@@ -1053,8 +1054,9 @@ run that counted it had in hand, which a run names in its commit (`Counted-from:
 day. A pool is named by the version it opened from (`began`), because a bet corrected on its own day opens its pool again. Each is dated by the
 day its form was sent, or the day the tables it was read from were put there where that is later (`intake.Git.day`). Where what a change
 did to one of them cannot be told, the job writes nothing, settles nothing and ends with an error that names it (`history.Stopped`) and gives the line of
-`recounts.csv` a person can tell it with. One whose line names no version stops it too, and one whose page is gone holds nobody up until the page is back. A line
-that is lost from `recounts.csv` comes back with the next run, so put a wrong one right by its numbers and never by taking it out. Nothing filed after a last day has a part in what a change did to a war or a pool that ended on it. A
+`recounts.csv` a person can tell it with. One whose line names no version stops it too, and one whose page is gone holds nobody up until the page is back. Each
+run goes on from what the last one left in the job's three files, whatever anybody has done to them since (`history.taken_up`), so a line lost from `recounts.csv`
+comes back. Never take a wrong one out: put its two numbers right and empty its `tables`, which makes it a person's, and the job writes over none of those. Nothing filed after a last day has a part in what a change did to a war or a pool that ended on it. A
 belief's lines are for a game with a number of its own, and come from the last day recorded, by the record and by the new rule:
 `steady_score` in `api/v1/history.json` is its Score with every one of them left out, and the sample character on `api.html` keeps that.
 **A session that changes the rule has nothing to do here**: `marks.yml` runs when the site's code changes on `master` as well as at night. It

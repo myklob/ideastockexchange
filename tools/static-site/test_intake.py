@@ -490,6 +490,7 @@ class TestTheFlow(unittest.TestCase):
             'compromise': ({'page': 'a', 'section': 'compromise', 'claim': '?', 'extra': 'premise: Plant where both agree'}, 'claim'),
             'motive': ({'page': 'a', 'section': 'motive', 'side': 'disagree', 'claim': '?', 'extra': 'advertised: TEXT | actual: Plant where both agree'}, 'claim'),
             'obstacle': ({'page': 'a', 'section': 'obstacle', 'side': 'agree', 'claim': '?'}, 'claim'),
+            'alternative': ({'page': 'a', 'section': 'alternative', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'bias': ({'page': 'a', 'section': 'bias', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'media': ({'page': 'a', 'section': 'media', 'side': 'agree', 'claim': '?'}, 'media'),
             'law': ({'page': 'a', 'section': 'law', 'side': 'agree', 'claim': '?', 'source': 'Plant where both agree'}, 'claim'),
@@ -811,6 +812,24 @@ class TestTheFlow(unittest.TestCase):
         self.assertEqual(len(run.ran('git', 'pull', '--rebase', 'origin', 'master')), 1)
         kinds = [a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull')]
         self.assertEqual(kinds, ['push', 'pull', 'push'])
+        self.assertFalse(run.ran('git', 'reset'), 'what landed changed none of the files the vote is in, and it is applied twice')
+
+    def test_a_vote_is_applied_again_where_what_landed_changed_the_same_file_whether_or_not_git_could_join_the_two(self):
+        """Git joins two changes to different lines. What a run writes is worked out from the whole file, so lines taken out of it meanwhile are lines it has read."""
+        run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'diff', '--quiet'): 1}, say={('git', 'rev-parse', 'HEAD'): 'a' * 40})
+        self.go(event(VOTE.format(page='a', vote='agree', why=NONE), 'vote'), run=run); votes = os.path.join(self.d, 'votes.csv')
+        self.assertEqual(run.ran('git', 'diff', '--quiet'), [['git', 'diff', '--quiet', 'a' * 40, 'origin/master', '--', votes]])
+        self.assertEqual([a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull', 'rebase', 'reset', 'commit')], ['commit', 'push', 'pull', 'reset', 'commit', 'push'])
+        self.assertEqual([v['vote'] for v in K.read_votes(votes)], ['agree'])
+
+    def test_a_commit_that_fails_on_top_of_what_landed_is_an_error_unless_nothing_was_left_to_write(self):
+        """What landed can be the very thing the run was about to write, and git has nothing to commit then. A commit that fails for any other reason has put a vote nowhere."""
+        for left in (0, 1):
+            run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'pull', '--rebase'): 1, ('git', 'diff', '--cached'): left})
+            again = lambda args, cwd=None: (1, 'no') if args[:2] == ['git', 'commit'] and run(args, cwd) and len(run.ran('git', 'commit')) == 2 else run(args, cwd) if args[:2] != ['git', 'commit'] else (0, '')
+            with self.assertRaises(K.IntakeError) if left else contextlib.nullcontext(): self.go(event(VOTE.format(page='a', vote='agree', why=NONE), 'vote'), run=again)
+            self.assertEqual([a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull', 'reset', 'commit', 'diff')], ['commit', 'push', 'pull', 'reset', 'commit', 'diff'])
+            self.assertEqual(len(run.ran('gh', 'workflow', 'run')), 1 - left, 'the site is not published with what landed' if not left else 'the run goes on as if the vote were in')
 
     def test_a_rebase_that_cannot_finish_reapplies_the_vote_on_top_of_master(self):
         run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'pull', '--rebase'): 1})
