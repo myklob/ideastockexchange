@@ -236,12 +236,11 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  '<a href="compare.html">Where counting every reason and the truth score disagree</a>. '
                  'No number here reads it.</p>')
     n, crossed = c.limit_moves()
-    if n:
-        o.append('<p class="blurb" id="unexamined"><b>A limit on unexamined reasons.</b> A reason counts from the day it is posted, so a handful of bare '
-                 'sentences can carry a belief a long way. The column headed Score, limited, on the same list holds them down: the reasons on a side with no '
-                 'source and nothing filed on their own page come to B / (1 + B) together, where B is what they weigh now, which is always less than one full '
-                 f'reason. Everything else counts as it does in a Score. Over the {n} beliefs with anything listed, that puts {crossed} on the other side of zero. '
-                 'No number here reads it.</p>')
+    o.append('<p class="blurb" id="unexamined"><b>A limit on unexamined reasons.</b> A reason counts from the day it is posted, so a handful of bare '
+             'sentences can carry a belief a long way. The column headed Score, limited, on the same list holds them down: the reasons on a side with no '
+             'source and nothing filed on their own page come to B / (1 + B) together, where B is what they weigh now, which is always less than one full '
+             'reason. Everything else counts as it does in a Score. '
+             + (f'Over the {n} beliefs with anything listed, that puts {crossed} on the other side of zero. ' if n else '') + 'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
     fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)

@@ -4361,21 +4361,23 @@ def onesided_rows(c):
 
 def render_onesided(c, title):
     """Beliefs nobody has argued the other side of, a hundred to a file: where a missing reason is likeliest to move a Score."""
+    open_ = MARKET.takes_bets(PRED.today_of(c))
     pages = one_list('onesided', 'Beliefs', 'the Score furthest from zero first', onesided_rows(c))
     about = about_list('onesided', [
         ('Why they are listed', 'A Score weighs what has been filed. With nothing filed on the other side it says who has turned up, and not that the belief won.'),
-        ('How to gain by it', 'Buy shares on the empty side, then file the sourced finding that is missing. If it holds up, the truth score moves and so does what the shares are worth. It is play money.'),
+        ('How to gain by it', 'Bet that the Score will move toward the empty side, or buy shares on that side, then file the sourced reason or finding that is missing. Whoever argues can win. It is play money.'),
         ('Credit', 'Every reason and finding carries the name of whoever added it, and is counted on their own page.'),
-        ('A bet is different', 'A bet on which way a Score will go cannot be won by an account that adds to the page after the betting opens.')],
-        [('invest.html', 'Investing'), ('contributors.html', 'Contributors')])
+        ('When bets are taken', f'From the 1st to the {MARKET.LAST_BET}th of each month, on where the Score will end that month. The links to bet are shown on those days.')],
+        [('invest.html', 'Investing'), ('method.html#score-bets', 'Bets on a Score'), ('contributors.html', 'Contributors')])
     def section(pg, i):
         if not pg['rows']: return '<section><p class="empty">Every belief with anything filed has something on both sides.</p></section>'
         o = [H_section_plain('Ranked by how far the Score is from zero'), pager(pages, i),
              '<table class="scored"><thead><tr><th class="rk">#</th><th>Belief</th><th>Entries filed</th><th>Score</th></tr></thead><tbody>']
         for n, (b, empty, filed) in enumerate(pg['rows'], pg['first']):
             word = 'against' if empty == 'disagree' else 'for'
+            bet = ' · ' + stake_link(c, b, MARKET.ON_SCORE, empty, 'Bet the Score ends the month ' + ('lower' if empty == 'disagree' else 'higher')) if open_ else ''
             under = (f'<div class="src">Nothing is filed {word} it. <a href="p/{c.href(b)}#add-argument-{empty}">Add a reason to {empty}</a> · '
-                     f'{stake_link(c, b, "invest", empty, "Buy shares " + word)}</div>')
+                     f'{stake_link(c, b, "invest", empty, "Buy shares " + word)}{bet}</div>')
             o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
                      f'<td>{filed}</td><td class="sc">{sf(c.score(b))}</td></tr>')
         return ''.join(o) + '</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>'
@@ -5057,7 +5059,7 @@ def render_questions(c, title):
                                     'can be had, it weighs the arguments alone.'),
         ('How to answer', 'Each link opens a form on GitHub headed with the question, which needs a free account. Say which answer you would choose and why, '
                           'or give one that is not listed.'),
-        ('What happens next', 'A new rule is shown beside the one in use, on every belief, before either is chosen.')],
+        ('What happens next', 'A new rule is shown beside the one in use, on every belief, before either is chosen. How Scores are counted changes only on the 1st of a month.')],
         [('method.html#kinds-of-number', 'Which numbers are shares and which have no ceiling'), ('compare.html', 'Where counting every reason and the truth score disagree'),
          (GOALS.PAGE, GOALS.TITLE), ('tasks.html', TASKS_TITLE)]))
     o.append(stamp(c, help=False) + FOOT)

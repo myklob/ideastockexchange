@@ -121,6 +121,11 @@ class ThePages(unittest.TestCase):
         self.assertIn('Nothing is filed against it.', rows[0]); self.assertIn('p/one.html#add-argument-disagree', rows[0])
         self.assertRegex(rows[0], r'side=disagree[^>]*>Buy shares against<|>Buy shares against<')
 
+    def test_the_bet_toward_the_empty_side_is_offered_only_while_bets_are_taken(self):
+        for taken in (True, False):
+            with mock.patch.object(RS.MARKET, 'takes_bets', lambda d: taken): page = RS.render_onesided(self.c, 't')['onesided.html']
+            self.assertEqual('Bet the Score ends the month lower</a>' in page, taken)
+
     def test_a_site_with_none_draws_no_table(self):
         with mock.patch.object(RS, 'onesided_rows', lambda c: []): page = RS.render_onesided(self.c, 't')['onesided.html']
         self.assertNotIn('<table', page)
