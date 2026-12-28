@@ -28,6 +28,28 @@ import score_rules as SR
 NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
 
+# which numbers are shares of a whole and which are open ended, and why (the owner, December 2026)
+SHARE, OPEN = 'A share, 0 to 1', 'No ceiling, no floor'
+KINDS_OF_NUMBER = [
+    ('Score, of a belief or claim', OPEN, 'It is the price of the belief: everything for it less everything against it. A new reason moves it by what that reason is worth, however much is filed already.'),
+    ('Argument score', OPEN, 'It is the listed claim&rsquo;s own Score, read from its own page. This is how worth passes up from page to page, as it does in PageRank.'),
+    ('Total score, of a reason or finding', OPEN, 'What one entry adds to the page: Truth and Argument score added together, times linkage, importance and uniqueness, and more for a finding with a strong source.'),
+    ('Truth', SHARE, 'How far a claim has been shown to be true. Nothing can be more than wholly true. It is one part of what a reason weighs, and never the price of a belief.'),
+    ('Logical validity and verification', SHARE, 'The two parts Truth is the average of: the reasons, and the tests.'),
+    ('Linkage', SHARE, 'How much of a reason&rsquo;s worth reaches the page it is listed on. A reason cannot pass on more than all of it.'),
+    ('Importance', SHARE, 'How much the point matters. It multiplies, so a reason that is both true and important counts for more than one that is only true.'),
+    ('Uniqueness', SHARE, 'How much of the point is not already made by another reason. A point made twice counts about once.'),
+    ('Evidence strength', 'From 0 up, no ceiling', 'It grows with each independent study that agrees, so work repeated many times can outweigh any number of opinions.'),
+    ('Studies that agreed', 'A percent', 'Of the studies that tried to repeat a finding, how many got the same result.'),
+    ('Likelihood of a cost or benefit', SHARE, 'It is the Truth of the claim that the cost or benefit will happen.'),
+    ('Size of a cost or benefit', 'Its own unit', 'Dollars, lives or hours. Different units are never added together.'),
+    ('Confidence', 'A percent', 'How much of the work on a page has been done. It is not a range around a result, and no page shows such a range yet.'),
+    ('Relied on', 'A percent of the site', 'How much of everything on the site rests on a claim. It is worked out by the walk PageRank uses, and all the shares add up to 100 percent.'),
+    ('Engagement, and counts of votes', 'A count', 'How much people have put into a page or felt about it. No Score reads either.'),
+    ('Price of a share, in play money', SHARE, 'It is the truth score today. Whether it should follow the Score is the first of the <a href="questions.html">Open questions</a>.'),
+]
+
+
 def count_words(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else f'{n:,}'
 
@@ -64,6 +86,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'it is listed. '
              'A page about a book, study or film leads with no score: what it is worth is argued in its quality and influence '
              'tables, and whether what it backs is true is read from the pages of the beliefs it backs.</p></section>')
+
+    # ---------------------------------------------------------------- which numbers are shares
+    o.append(sec('Which numbers are shares and which have no ceiling', 'A belief’s Score works like a price: it can go as high or as low as the argument '
+                 'takes it. The numbers it is worked out from are mostly shares, from 0.00 to 1.00, which is 0 to 100 percent.', a='kinds-of-number'))
+    o.append('<table class="plain"><thead><tr><th>Number</th><th>Counted as</th><th>Why</th></tr></thead><tbody>')
+    for name, how, why in KINDS_OF_NUMBER:
+        o.append(f'<tr><td class="t"><strong>{name}</strong></td><td class="u">{how}</td><td class="u">{why}</td></tr>')
+    o.append('</tbody></table></section>')
 
     # ---------------------------------------------------------------- the row
     o.append(sec('The one formula', 'Every scored row on every page, whether it is an argument, a cited finding or a prediction, contributes this and nothing else.', a='formula'))
@@ -161,8 +191,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'Linkage, importance and uniqueness are raised to their weights, and the weights of logical validity and verification set '
              'how much each counts inside Truth. Every weight is 1 today, which leaves every factor as it stands, and each belief page shows the weights for its kind of question under its reasons. '
              'Uniqueness is automatic until somebody argues it: reasons on one side whose wording is nearly identical share the worth of one, '
-             f'so the same point said two ways counts half each and three ways a third each (the bar is a <a href="#equivalency">wording similarity</a> of {MERGE:.2f}, '
-             'the one that marks two pages as probably one), and a uniqueness page, once argued, replaces that. '
+             f'so two of them count half each and three a third each (the bar is a <a href="#equivalency">wording similarity</a> of {MERGE:.2f}, '
+             'the one that marks two pages as probably one), and a uniqueness page, once argued, replaces that. The same point in '
+             'different words counts in full each time until somebody argues the overlap. '
              'On the page a row reads Truth, Argument score, Linkage, Importance and Uniqueness, ending in its Total score; linkage and '
              'importance belong to that one use of the argument, so the same argument has separate ones on every belief that lists it. A claim '
              'argued far enough below 0 counts against the side it was filed on. With nothing filed a page reads 0.</p>')
@@ -205,6 +236,12 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  f'{apart}; on the rest, one or both read zero. Its number for each belief is beside the truth score and the share for, in '
                  '<a href="compare.html">Where counting every reason and the truth score disagree</a>. '
                  'No number here reads it.</p>')
+    n, crossed = c.limit_moves()
+    o.append('<p class="blurb" id="unexamined"><b>A limit on unexamined reasons.</b> A reason counts from the day it is posted, so a handful of bare '
+             'sentences can carry a belief a long way. The column headed Score, limited, on the same list holds them down: the reasons on a side with no '
+             'source and nothing filed on their own page come to B / (1 + B) together, where B is what they weigh now, which is always less than one full '
+             'reason. Everything else counts as it does in a Score. '
+             + (f'Over the {n} beliefs with anything listed, that puts {crossed} on the other side of zero. ' if n else '') + 'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
     fell = sum(1 for p in counted if c.stats(p)['truth'] - c.stats(p)['score'] > 0.005)
@@ -269,13 +306,13 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<p class="form"><span class="lab">Importance of a belief</span> the highest validity among the interests listed on its page, on either side</p>')
     o.append('<p class="blurb">A row&rsquo;s importance page scores the most valid interest the row speaks to. A belief is given the same '
              'reading from the interests listed on its own page, for supporters and for opponents alike, because an interest is at stake whichever '
-             'side holds it. It is left blank when no interest is listed, and shown in grey while the leading interest&rsquo;s own page has '
+             'side holds it. It is left blank when no interest with a page of its own is listed, and shown in grey while the leading interest&rsquo;s own page has '
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
-             f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
+             f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest with a page of its own, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
              'page it is used on, and the Scores list shows them use by use. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
              'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '
-             'blank when none of those beliefs lists an interest; no other number reads it.</p></section>')
+             'left off the line when none of those beliefs lists an interest; no other number reads it.</p></section>')
 
     # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
     readings = [c.stats(b).get('outcome') for b in c.beliefs]
@@ -424,18 +461,19 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append(sec('Costs and benefits', 'What the cost-benefit table on a belief page computes from what is typed into it.', a='cba'))
     o.append('<p class="form"><span class="lab">Expected value of a row</span> the typed estimate × Likelihood, where Likelihood is the truth score of the cost or benefit&rsquo;s own page</p>')
     o.append('<p class="form"><span class="lab">Net</span> the expected values of the benefits minus those of the costs, added up within each unit of measure</p>')
-    o.append('<p class="blurb">The estimate is typed in the row&rsquo;s own units (dollars, lives, hours) with, where the author gives one, a low and a high end; each end is multiplied by the same Likelihood. The band under a net takes every benefit at its low end and every cost at its high end for the bottom, and the reverse for the top, and a row with no range adds its single figure at both ends, which is why the page counts how many rows state one. Net by unit adds the rows within each unit and never across units, so a page priced in two units shows two nets and no single one; benefit to cost is given only when everything is in one unit. Who gains, who pays adds the same expected values by the interest each row names as the one that collects or pays it.</p>')
+    o.append('<p class="blurb">The estimate is typed in the row&rsquo;s own units (dollars, lives, hours) with, where the author gives one, a low and a high end; each end is multiplied by the same Likelihood. An estimate with no unit has no expected value and enters no net. Net by unit adds the rows within each unit and never across units, so a page priced in more than one unit has no single net; benefit to cost is given only beside a single net. Who gains, who pays adds the same expected values by the interest each row names as the one that collects or pays it.</p>')
+    o.append('<p class="blurb"><strong>What a net leaves out.</strong> A net needs an estimate on both sides in the same unit, because a side nobody has priced is not worth 0, and a total with no estimate behind it is blank. Where only some of a side has an estimate, the total covers those, and the net says how many rows it leaves out, those with no estimate apart from those whose estimate has no unit. The band under a net takes every benefit at its low end and every cost at its high end for the bottom, and the reverse for the top, and a row with no range adds its single figure at both ends, which is why the page counts how many rows state one.</p>')
     o.append('<p class="blurb"><strong>Not computed.</strong> The wiki&rsquo;s likelihood (<code>docs/wiki/Likelihood_Of_Cost_And_Benefits.md</code>, <code>docs/ALGORITHMS.md</code> section 11) is a winning estimate among several competing ones, each argued, with a status and a confidence interval. Here there is one estimate per row, and its likelihood is simply its page&rsquo;s truth score: a cost nobody has argued is taken at 0.50.</p></section>')
 
     # ---------------------------------------------------------------- objective criteria
     o.append(sec('Objective criteria', 'The yardsticks on a belief page: measurements both sides agree to in advance, named before anyone reads them.', a='criteria'))
     o.append('<p class="form"><span class="lab">Score of a criterion</span> the truth score of the criterion&rsquo;s own page, argued like any other claim</p>')
-    o.append('<p class="blurb">Validity (does it measure what is claimed), Reliability (would two observers get the same reading), Linkage (how directly the reading bears on the belief) and Importance (how much the conclusion moves once the reading is in) are labels typed by the author. Nothing reads them, and no criterion row is counted in the belief&rsquo;s truth score. The Latest reading column stays blank until somebody fills it with a sourced number. A good criterion is one where the reading that would strengthen the belief and the reading that would weaken it differ: one both sides expect to come out the same way tests nothing.</p>')
+    o.append('<p class="blurb">Validity (does it measure what is claimed), Reliability (would two observers get the same reading), Linkage (how directly the reading bears on the belief) and Importance (how much the conclusion moves once the reading is in) are labels typed by the author. Nothing reads them, and no criterion row is counted in the belief&rsquo;s truth score. Latest reading is a sourced number somebody has found, and its column is shown once a criterion on the page has one. A good criterion is one where the reading that would strengthen the belief and the reading that would weaken it differ: one both sides expect to come out the same way tests nothing.</p>')
     o.append('<p class="form"><span class="lab">A criterion that fails</span> its Validity or Linkage typed Low, or its own page argued below 0.50; a Low Reliability does not count</p>')
     o.append('<p class="blurb">Every page should name at least one, because a list of yardsticks the belief passes, with no example it fails, does not show a reader where the line is. A page with criteria and none that fails is asked for one under What this page needs right now and noted in its structural checks. Neither moves a score.</p></section>')
 
     # ---------------------------------------------------------------- categories of cost and benefit
-    crow = [r for b in c.beliefs for r in VW.cba_rows(c, b)]
+    crow = [r for b in c.beliefs for r in VW.cba_rows(c, b) if r['unit']]
     per = {n: sum(1 for r in crow if r['category'] == n) for n in VW.CATEGORY_NAMES}
     o.append(sec('Categories of cost and benefit', 'Every cost and benefit is filed under a category by the unit it is counted in, and by nothing else.', a='categories'))
     o.append('<table class="plain"><thead><tr><th class="rk">#</th><th>Category</th><th>Filed here when</th><th>Words looked for in the unit</th></tr></thead><tbody>')
@@ -449,7 +487,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'lives, a stretch of time), because a dollar figure about schools still adds only to other dollar figures; what the row is about '
              'comes after. A word ending in a hyphen matches anything that starts with it. A unit no rule recognises is filed under Other rather '
              'than guessed at, and the fix for a row filed wrongly is a clearer unit or a word added to this list, both of which anyone can '
-             'propose. In this build: ' + ', '.join(f'{esc(n)} {per[n]}' for n in VW.CATEGORY_NAMES if per[n]) + f', of {len(crow)} rows.</p>')
+             'propose. In this build: ' + ', '.join(f'{esc(n)} {per[n]}' for n in VW.CATEGORY_NAMES if per[n]) + f', of {len(crow)} rows with a unit. A row with none is in no category.</p>')
     o.append('<p class="form"><span class="lab">Totals for a category</span> the number of benefits and of costs; expected values added only among rows that share a unit</p>')
     o.append('<p class="blurb">Counts always add. Expected values do not add across units, so a category whose rows are priced in more than one '
              'unit has no total, and the page says how many units it holds. The most likely benefit and the most likely cost of a belief are the rows '
@@ -530,8 +568,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                         f'({out_link(P["how"], "Polymarket on how markets are made")}). Both pages were read on {EXCH.CHECKED}.'),
         ('Market Question', 'A dated prediction already holds what they ask for: its sentence is the title, the belief it tests is the case for asking, and the row that makes '
                             'it says how it is checked and when it falls due. So the page of every dated prediction that has not come due, has no outcome recorded and names a way '
-                            'of checking has a part of that name, holding those cells as text to paste, with the way each exchange takes a suggestion. Nothing in it is written for '
-                            f'the page. All {len(EXCH.questions(c))} are in one file, <a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>.'),
+                            'of checking has a part of that name, holding those cells as text to paste, with the way each exchange takes a suggestion, until a market on both exchanges is linked to it. Nothing in it is written for '
+                            f'the page. All {len(EXCH.questions(c))} of these questions, the ones already linked included, are in one file, <a href="data/{EXCH.Q_FILE}">data/{EXCH.Q_FILE}</a>.'),
         ('A market that already asks it', f'It can be linked to the page (<a href="{issue}" target="_blank" rel="nofollow noopener">the form</a> takes the key of any belief, claim or '
                                           'prediction page) when its outcome, by its own rules, would settle the page&rsquo;s question one way or the other. A market on the same '
                                           'subject with another deadline or another threshold is not. The link is kept in <code>content/markets.csv</code> with the market&rsquo;s own '
@@ -728,13 +766,13 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     deep = [p for p in swept if c.sens.of(p)['n'] and c.sens.of(p)['deeper'] > 0]
     deep_note = (f'In this build {len(deep)} of the {len(swept)} belief and claim pages have inputs below the sweep.' if deep
                  else f'In this build none of the {len(swept)} belief and claim pages has an input below the sweep.')
-    priced = [d for b in c.specs for d in c.specs[b].get('benefits', []) + c.specs[b].get('costs', []) if isinstance(d.get('magnitude'), (int, float))]
+    priced = [d for b in c.specs for d in c.specs[b].get('benefits', []) + c.specs[b].get('costs', []) if VW.priced(d)]
     banded = [d for d in priced if isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float))]
-    ranged_note = (f'Of the {len(priced)} priced costs and benefits, {len(banded)} state a range; every other net is a band built partly out of points.'
-                   if banded else f'None of the {len(priced)} priced costs and benefits states a range, so every net here is a band built out of points.')
+    ranged_note = (f'Of the {len(priced)} priced costs and benefits, {len(banded)} state a range; the others are single figures.'
+                   if banded else f'None of the {len(priced)} priced costs and benefits states a range; each is a single figure.')
     o.append(sec('What this cannot do', a='limits'))
     lim = [
-        ('Votes are counted and shown, and never scored.', 'A vote says a claim feels true or feels false to the person voting. A thumb is kept in the reader’s own browser; one sent to GitHub is counted for everyone, and only an account’s latest vote counts. The counts sit on the claim’s heading line next to the truth score, and a home card ranks the gap between the two once three or more people have voted on a claim. A reason, finding, prediction or work can also be voted on as an argument: strong or weak on its linkage to the page it is filed on, counted apart from the votes on whether it is true. No vote enters any number here: every score comes from the structure of the argument and from what pages cite, so the wiki’s behavioural half of confidence carries zero weight, and a score is not a measure of what anyone believes.'),
+        ('Votes are counted and shown, and never scored.', 'A vote says a claim feels true or feels false to the person voting. A thumb is kept in the reader’s own browser; one sent to GitHub is counted for everyone, and only an account’s latest vote counts. The counts sit on the claim’s heading line next to its Score, and a home card ranks the gap between the votes and the truth score once three or more people have voted on a claim. A reason, finding, prediction or work can also be voted on as an argument: strong or weak on its linkage to the page it is filed on, counted apart from the votes on whether it is true. No vote enters any number here: every score comes from the structure of the argument and from what pages cite, so the wiki’s behavioural half of confidence carries zero weight, and a score is not a measure of what anyone believes.'),
         ('The evidence classifications are a judgement call.', 'Somebody decided that a newspaper’s tally of public filings is a published statistic rather than a news report, and that decision moves the claim from 0.65 to 0.95. The wiki says the category should itself be argued in pro and con form. Here it is typed, and a wrong call is not visible as a disagreement.'),
         ('One-at-a-time sensitivity misses correlated failure.', 'Named above, repeated here because it is the failure mode most likely to matter in a real decision.'),
         ('The duplicate detector reads words, not meaning.', 'It has no language model. It will miss a paraphrase that shares no vocabulary, which is the case that pads a score most effectively.'),
@@ -742,7 +780,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         ('The sensitivity sweep stops a fixed number of levels down.', 'Each page says how deep it looked and how many pages sit below that. ' + deep_note + ' On a deeper graph a claim below the line can still be the thing the conclusion rests on, and the sweep will not have touched it.'),
         ('The duplicate detector has a work limit.', 'A word is skipped only when it carries no weight in the score, which is when almost every claim has it, so how common a word is cannot on its own hide a duplicate. What remains is a limit on how many candidate pairs are held at once and a bar on how little two claims may share before the expensive half of the score is computed for them. Both are stated, and whatever the limit stopped it from examining is named rather than left out.'),
         ('The price of a share is the truth score, not a market price.', 'Shares and bets are play money. A share is bought and sold at what the argument on the page is worth that day, so its price says nothing about what people expect and no amount of buying moves it. What people expect is the pool on a prediction, which is empty until somebody bets. No score reads either.'),
-        ('Cost and benefit categories are read off the words of a unit.', f'A row is filed under Money, Lives or Time by what its unit says it counts, and under the other categories by a short list of words. A unit the list does not recognise is filed under Other, which today holds {per[VW.OTHER]} of {len(crow)} rows, and a unit can be filed under a category a reader would not have chosen. Nothing is added across units, so a wrong category moves a row between lines of a table and changes no total that mixes units.'),
+        ('Cost and benefit categories are read off the words of a unit.', f'A row is filed under Money, Lives or Time by what its unit says it counts, and under the other categories by a short list of words. A unit the list does not recognise is filed under Other, which today holds {per[VW.OTHER]} of the {len(crow)} rows that have a unit, and a unit can be filed under a category a reader would not have chosen. Nothing is added across units, so a wrong category moves a row between lines of a table and changes no total that mixes units.'),
         ('A truth score is not a probability.', 'It is a share of argued weight around a starting point. It has the shape of a probability and does not have the calibration of one. Nothing here has been checked against outcomes.'),
         ('The corpus is small.', f'{len(c.specs)} pages, {len(c.beliefs)} of them beliefs, filed under {len(filed)} topics and written by very few people. A rule that behaves well here has not been shown to behave well at scale or on a topic where the evidence is worse.'),
     ]

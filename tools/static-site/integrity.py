@@ -41,7 +41,10 @@ A finding that says word for word what the reason above it says is folded into t
 same change adds takes its place. That is not a loss, and a war or a bet running then reads the new entry as there from before.
 """
 import os, re, sys
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import views as VW
+from similarity import MERGE as SAME_WORDS
 
 SEVERITY = ('serious', 'worth checking', 'a note')
 CLASH = 'An objection it may not be able to stand beside'
@@ -52,11 +55,11 @@ CHECKS = (
     ('serious', 'Circular support', 'Following the reasons beneath a claim leads back to the claim itself.'),
     ('serious', 'Assumes its own conclusion', 'A load-bearing premise rests on the claim, or is argued to be the same claim (equivalence 0.90 or more).'),
     ('worth checking', 'The same page listed more than once', 'Two or more reasons or findings on one page read the same claim page. The scorer counts it once, at its strongest reading.'),
-    ('worth checking', 'Reasons that may be the same point twice', 'Two reasons on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
+    ('worth checking', 'Entries that may be the same point twice', 'Two reasons, findings or predictions on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
     ('worth checking', 'Rests only on authority or experience', 'Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch.'),
     ('worth checking', 'Evidence filed above the premise it bears on', 'The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing.'),
     ('worth checking', CLASH, 'The claim and a reason or finding filed against it each have a truth score of 0.60 or more, and with the linkage between them the three add up to more than 2.'),
-    ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit states one number and no range.'),
+    ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit has no range.'),
     ('a note', 'Nothing stated would show it false', 'A belief lists no testable prediction.'),
     ('a note', 'No criterion that fails', 'The page names objective criteria and none of them fails: none has its validity or linkage typed Low, and none is argued below 0.50.'),
     ('a note', 'Nobody has argued the other side', 'Every reason and finding on the page is on one side.'),
@@ -221,9 +224,15 @@ class Integrity:
 
         alike = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
         if alike:
-            pairs = 'One pair of reasons here reads' if len(alike) == 1 else f'{len(alike)} pairs of reasons here read'
-            out.append(('worth checking', 'Reasons that may be the same point twice',
-                        f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'))
+            # a finding may read like a reason, and only reasons on one side share a point's worth in a Score
+            reasons = {d.get('id') for d, side in rows if side in ('agree', 'disagree')}
+            what = 'reasons' if all({r['a'], r['b']} <= reasons for r in alike) else 'entries'
+            pairs = f'One pair of {what} here reads' if len(alike) == 1 else f'{len(alike)} pairs of {what} here read'
+            shared = c.kind(pid) in ('belief', 'claim') or c.link_counts(pid)
+            shared = shared and any(r.get('said') for side in ('agree', 'disagree') for r in c.stats(pid)['rows'][side])
+            out.append(('worth checking', 'Entries that may be the same point twice',
+                        f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'
+                        + (f' Reasons on one side {SAME_WORDS:.2f} alike or more already share one reason’s worth in the Score.' if shared else '')))
 
         kids = self.claims_of(pid)
         if kids:
@@ -264,12 +273,12 @@ class Integrity:
                         f'{c.brief(d["id"])[0]} That is filed against this claim, has a truth score of {a:.2f} beside this claim\u2019s '
                         f'{c.truth(pid):.2f}, and has a linkage of {link:.2f}.{more} If it defeats this claim, the two cannot both be true.'))
 
-        priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if isinstance(d.get('magnitude'), (int, float))]
+        priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if VW.priced(d)]
         noband = [d for d in priced if not (isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float)))]
         if priced and noband:
             out.append(('worth checking', 'Costs and benefits given as single figures',
-                        f'{len(noband)} of {len(priced)} priced costs and benefits state one number and no range. A decision '
-                        f'cannot be checked against a point estimate: the reader cannot tell whether the net '
+                        f'{len(noband)} of {len(priced)} priced costs and benefits have no range. A decision '
+                        f'cannot be checked against a point estimate: the reader cannot tell whether the answer '
                         f'survives the estimate being wrong, which is usually the whole question.'))
 
         npred = len(sp.get('pred_true', [])) + len(sp.get('pred_false', []))
@@ -333,6 +342,20 @@ def helping_argument(kind, e):
     return kind == 'linkage' and e.get('section') == 'assumption' and e.get('side') == 'agree'
 
 
+# the cells of an entry that its page's numbers are worked out from, by kind of page (score_reference.Model._reads), so the
+# pages it rests on: the scorer refuses a loop through any of them, a linkage, importance or uniqueness page's included
+_ARGUED = ('claim', 'link', 'imp', 'uniq')
+READ_THROUGH = {'importance': {'interest_listing': ('claim', 'bearing')}, 'media': {'argument': _ARGUED, 'impact': _ARGUED},
+                **{k: {'argument': _ARGUED} for k in ('linkage', 'uniqueness', 'equivalence', 'interest', 'driver')}}
+READ_ON_A_CLAIM = {'argument': _ARGUED, 'evidence': _ARGUED, 'prediction': _ARGUED, 'component': ('claim',)}
+
+
+def read_through(kind, e):
+    """The keys of the pages that a page of this kind rests on through the entry e. A Score also reads an entry's linkage page,
+    and through it the entry's necessary helping arguments and theirs."""
+    return [e[c] for c in (('claim', 'link') if helping_argument(kind, e) else READ_THROUGH.get(kind, READ_ON_A_CLAIM).get(e.get('section'), ())) if e.get(c)]
+
+
 def cycles_in_tables(pages, edges):
     """Loops in the claim graph, found from the two tables alone. The scorer cannot be asked this: it refuses a
     cyclic corpus before it can answer anything, and so does everything built on it. A pre-publish check has to
@@ -344,14 +367,8 @@ def cycles_in_tables(pages, edges):
     keys = {p['key'] for p in pages if p.get('key')}
     kinds = {p['key']: p.get('kind') for p in pages if p.get('key')}
     for e in edges:
-        src, dst = e.get('page'), e.get('claim')
-        if src not in keys: continue
-        if dst in keys and (e.get('section') in ('argument', 'evidence', 'prediction', 'component', 'interest_listing')
-                            or helping_argument(kinds.get(src), e)):
-            claims.setdefault(src, []).append(dst)
-        # a Score reads a row's linkage page, and through it the row's necessary helping arguments and theirs
-        if e.get('link') in keys and (e.get('section') in ('argument', 'evidence', 'prediction') or helping_argument(kinds.get(src), e)):
-            claims.setdefault(src, []).append(e['link'])
+        src = e.get('page')
+        if src in keys: claims.setdefault(src, []).extend(k for k in read_through(kinds[src], e) if k in keys)
     comp = sccs_of(sorted(keys), lambda k: claims.get(k, ()))
     members = {}
     for k, c in comp.items(): members.setdefault(c, []).append(k)

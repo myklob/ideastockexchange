@@ -86,7 +86,7 @@
       "url": "https://iop.harvard.edu/press-releases/harvard-youth-poll-reveals-mounting-strain-young-americans-financial-institutional"
      },
      {
-      "point": "Homeownership rises with age in every year of the Census series, so part of the gap reflects life stage rather than a need felt more strongly by the young.",
+      "point": "Homeownership rises with age in every year of the Census series, so part of the gap reflects life stage rather than a stronger interest in affordable homes among the young.",
       "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
       "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
      }
@@ -532,7 +532,7 @@
     ],
     "against": [
      {
-      "point": "The two readings use different questions, and the Fed found adults 18 to 29 less likely than any older group to be doing at least okay financially (63% against 73% of all adults), so the need may be stronger in the group rather than shared.",
+      "point": "The two readings use different questions, and the Fed found adults 18 to 29 less likely than any older group to be doing at least okay financially (63% against 73% of all adults), so the interest in pay that keeps pace with prices may be stronger in the group rather than shared.",
       "quote": "63 percent of adults ages 18 to 29 reported doing okay or living comfortably",
       "source_title": "Economic Well-Being of U.S. Households in 2025: Overall Financial Well-Being",
       "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-overall-financial-well-being.htm"
@@ -724,7 +724,7 @@
      "group_reading": "68%",
      "question": "Agree: elected officials seem to be motivated by selfish reasons"
     },
-    "rejected_by": "No older comparison was read, so who mostly rejects it is not documented; about one in three young adults did not agree."
+    "rejected_by": "About one in three young adults did not agree; no figure for older adults was read."
    },
    {
     "story": "Many adults under 30 hold that both major parties put elites ahead of people like them.",
@@ -1597,13 +1597,13 @@
    {
     "need": 7,
     "tie": "shown",
-    "objection": "Sympathizing more with the Palestinians is not the same as needing a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves Adults under 30 more than older adults.",
+    "objection": "Sympathizing more with the Palestinians is not the same as wanting a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves adults under 30 more than older adults.",
     "objection_url": "https://circle.tufts.edu/2024-election"
    },
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that the need for a real say moves Adults under 30 more than older adults.",
+    "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that wanting a real say moves adults under 30 more than older adults.",
     "objection_url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx"
    },
    {
@@ -1961,13 +1961,13 @@
     {
      "need": 7,
      "tie": "shown",
-     "objection": "Sympathizing more with the Palestinians is not the same as needing a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves Adults under 30 more than older adults.",
+     "objection": "Sympathizing more with the Palestinians is not the same as wanting a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves adults under 30 more than older adults.",
      "objection_url": "https://circle.tufts.edu/2024-election"
     },
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that the need for a real say moves Adults under 30 more than older adults.",
+     "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that wanting a real say moves adults under 30 more than older adults.",
      "objection_url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx"
     },
     {

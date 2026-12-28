@@ -901,11 +901,28 @@ class TestRepairs(unittest.TestCase):
         for typed, want in (('The study found it, see https://example.org/a', 'The study found it.'),
                             ('The study found it (via: www.example.org/a).', 'The study found it.'),
                             ('Source: https://example.org/a The study found it', 'The study found it.'),
-                            ('Read https://example.org/a. It is long', 'Read. It is long.')):
+                            ('Read https://example.org/a. It is long', 'Read. It is long.'),
+                            ('The study found it, https://example.org/a, page 4', 'The study found it, page 4.'), ('The study found it (City survey, https://example.org/a).', 'The study found it (City survey).'),
+                            ('The study found it (https://example.org/a, page 4).', 'The study found it (page 4).'), ('The study found it. https://example.org/a.', 'The study found it.'),
+                            ('The study found it. https://example.org/a, page 4', 'The study found it. page 4.'), ('The study found it: https://example.org/a!', 'The study found it!'),
+                            *((f'The study found it. {a}https://example.org/a{b}{c}', 'The study found it.') for a, b in ('()', '[]', '<>', '""', "''", '**', '__', '``', '\u201c\u201d', '\u2018\u2019', '\u00ab\u00bb', ('**', '**'), ('("', '")'), ('( ', ' )')) for c in ('', '.')),
+                            ('The study found it [(see https://example.org/a)].', 'The study found it.'), ('A 5 * https://example.org/a * 3 grid', 'A 5 * * 3 grid.'),
+                            ('Calling f() twice is slow, see https://example.org/a', 'Calling f() twice is slow.'),
+                            # written as the words of a link, the words stay
+                            ('The study found it, see [the City survey](https://example.org/a).', 'The study found it, see the City survey.'), ('The study found it ([City survey](https://example.org/a), page 4).', 'The study found it (City survey, page 4).')):
             n, p = self.row(typed)
             self.assertEqual(n.words, want, typed)
-            self.assertTrue(n.fields['address'].value.startswith(('https://example.org/a', 'www.example.org/a')), typed)
+            self.assertIn(n.fields['address'].value, ('https://example.org/a', 'www.example.org/a'), typed)
             self.assertEqual(codes(p, kind='notices')[-1], 'N-ADDRESS', typed)
+
+    def test_an_address_in_a_line_is_whole_and_leaves_nothing_behind(self):
+        """One that ends in a bracket of its own was cut there, and the bracket stayed in the claim, which is the heading of its page."""
+        for typed, a in (('https://en.wikipedia.org/wiki/Alien_(film)', None), ('(https://en.wikipedia.org/wiki/Alien_(film)).', 'https://en.wikipedia.org/wiki/Alien_(film)'), ('doi: https://doi.org/10.1000/182.', 'https://doi.org/10.1000/182'),
+                         ('https://trends.google.com/trends/explore?q=amazon.com,ebay.com', None), ('https://www.time.com/0,9171,993985,00.html', None)):
+            n, p = self.row(f'The study found it. {typed}')
+            self.assertEqual((n.words, n.fields['address'].value, p.stops), ('The study found it.', a or typed, []), typed)
+        for typed in ('It is on english.www.gov.cn now.', 'Write to john.smith@example.org about it.'):
+            n, p = self.row(typed); self.assertEqual((n.words, n.fields, codes(p, kind='notices')), (typed, {}, []), typed)
 
     def test_an_address_and_an_address_line(self):
         p = read(f'Page: [{KEY}]\n  + Statistics: It was found, see https://example.org/a\n    Address: https://example.org/b')
@@ -1206,7 +1223,7 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
 
     def test_a_line_of_many_addresses_reads_in_one_pass_and_stops_once(self):
         t = time.time()
-        for words in ('www.a ' * 10000, 'http://a ' * 7111, 'see http://a ' * 4615, '(http://a) ' * 6000,
+        for words in ('www.a ' * 10000, 'http://a.b ' * 5800, 'see http://a.b ' * 4250, '(http://a.b) ' * 4900, '"http://a.b", ' * 4500, '((((((((http://a.b)))))))) ' * 2300,
                       f'{SITE}p/{KEY}.html ' * 1000):
             p = read('Belief: Zebras should vote.\n  + ' + words)
             self.assertLessEqual(len(p.stops), 1)
@@ -1215,9 +1232,10 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
         self.assertEqual(codes(p), ['E-TWO-ADDRESSES'])
 
     def test_taking_an_address_out_never_moves_another_one_left_of_it(self):
-        # the empty brackets were taken out of the whole line at each address, which moved the ones left of it
+        # the empty brackets were taken out of the whole line at each address, which moved the ones left of it. A pair
+        # somebody typed is theirs and stays
         p = read('Belief: Zebras should vote.\n  + words www.b.com ()www.b.com www.b.com\n')
-        self.assertEqual(p.nodes[1].words, 'words.')
+        self.assertEqual(p.nodes[1].words, 'words ().')
         p = read('Belief: Zebras should vote.\n  + Zebras pay tax (see http://a.org/x).\n')
         self.assertEqual((p.nodes[1].words, p.nodes[1].moved_address), ('Zebras pay tax.', 'http://a.org/x'))
 

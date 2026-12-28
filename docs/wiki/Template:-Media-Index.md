@@ -6,7 +6,7 @@
 **Purpose:** The list of works for a kind of media (best books, best films): what "best" can mean, the ranked works, and how to propose a yardstick or a work.  
 **Rendered by:** tools/static-site/render_site.py (the works-cited page); src/app/media  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -74,7 +74,7 @@ Each yardstick is itself a claim: one that cannot tell a great work from a poor 
 | Most entertaining<br>Does it hold the people it reaches? | A measurement typed on a work's page, under Objective Criteria (`/algorithms/objective-criteria`), with its latest reading and source | [nobody has proposed a way to measure it yet / read for N works] |
 | Most cited here<br>How many beliefs on this site cite it? | A count of the belief pages that list it under Media Resources | [status] |
 | Net push on belief (software only)<br>How much is it moving what people believe, for better or worse? | Most accurate × Reach, once the work carries a typed Reach with its source | [blank until a work has a Reach] |
-| [A yardstick a reader proposed]<br>Proposed by a reader | Readings typed on each work's page; ranked only when every reading is a number | [read for N works] |
+| [A yardstick a reader proposed]<br>Proposed by a reader | Readings typed on each work's page; ranked only when every reading opens with a figure in the same unit | [read for N works] |
 
 ---
 

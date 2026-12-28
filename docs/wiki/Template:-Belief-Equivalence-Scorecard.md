@@ -6,7 +6,7 @@
 **Purpose:** Two wordings of what may be one claim: the equivalence arguments, the check table, hidden assumptions and bias risks, definitions. The page whose truth score decides whether two pages merge.  
 **Rendered by:** tools/static-site/similarity.py (the computed duplicate detector that proposes pairs); render_site.py equivalents and EQUIV_MERGE  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -27,18 +27,18 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   The two beliefs (Belief X and Belief Y, each label linked to its page, with its truth score; their words are
 >      in the title, so the card does not repeat them)
 >   1. Equivalence Arguments (two stacked tables, # / Reason (pattern), its Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score on a line under it; a totals line; a Pattern note under it)
+>      Importance / Uniqueness / Score on a line under it; a totals line; what each pattern means is in the guide)
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
 >      bands, the scorecard rule printed for comparison and not used, how alike the two wordings read by spelling
 >      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
->      or more, the bottom line (typed))
+>      or more; a step nothing answers yet is left off)
 >   3. Hidden assumptions and bias risks (when either has rows: required for the two to be the same / to
 >      differ; biases toward merging / splitting). With no row in any of the four, the part is left off and
 >      the Add links for its first rows sit under Add to this page.
 >   4. Where the Two Sit Among the Other Pages (Layer / Belief X / Belief Y / Shared for the pages that read
 >      each, the pages each reads and the findings each cites; then Shared / Only on X / Only on Y for their
 >      reasons and findings). Counted from the tables; moves no score.
->   5. Definitions, Where This Page Is Used, Scoring Engine, Contribute
+>   5. Where This Page Is Used, Scoring Engine, Contribute (what the score means is in the guide, reading.html#equivalence-page)
 > The per-page JSON carries x, y (the two page keys), verdict, and scorecard_rule (its value, null while any
 > input is missing, and the inputs not filled in) beside the score.
 >
@@ -83,7 +83,7 @@ One page per belief. Reasons here are about whether the two claims have the same
 | 6 | Different assumptions: one rests on a premise the other does not need: [name the premise].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 | 7 | Different policy implication: holding one calls for a different action than holding the other: [name the two actions].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
-Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. Pattern: Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope, mechanism or magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.
+Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. What the bold words over a reason mean: [How to read this](https://myklob.github.io/ideastockexchange/beliefs/reading.html#equivalence-page).
 
 # ✅ Check Table
 
@@ -97,9 +97,8 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value. This row is shown only once every input is in the tables.] |
 | 7 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
 | 8 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
-| 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence. Where every row on the page scores 0, the page says so beside it.] |
 
-The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
+The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one sentence naming what separates them is typed; everything else is read from the pages it names.
 
 ## Hidden Assumptions and Bias Risks
 
@@ -124,10 +123,6 @@ Counted from the tables: two claims that are read by the same pages, read the sa
 | Shared | Only on X | Only on Y |
 |---|---|---|
 | [Reasons and findings both pages carry, each linked] | [Only on X] | [Only on Y] |
-
-## Definitions
-
-Equivalence score: this page’s truth score. The Similar Beliefs table on X’s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.
 
 ---
 

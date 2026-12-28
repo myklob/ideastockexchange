@@ -180,7 +180,7 @@ Linkage, importance, interest, uniqueness, equivalence, driver and media pages e
 |---|---|---|
 | Linkage | Required for the linkage to hold | Required for the linkage to fail |
 | Importance | Required for this row to speak to the interests listed | Required for it to miss them |
-| Interest | Required for this need to be real and legitimate | Required for it to be invalid |
+| Interest | Required for this interest to be real and legitimate | Required for it to be invalid |
 | Uniqueness | Required for X to be distinct from Z | Required for X to be a restatement of Z |
 | Equivalence | Required for the two claims to be the same | Required for them to differ |
 | Driver | Required for X to drive the position | Required for X to be decorative |
@@ -276,7 +276,7 @@ To automate the intake of data, we need "Logic Templates" that force users to th
 |---|---|---|
 | Belief Template (Subject, Predicate, Context) | Proposed, not built as three fields | The propose-a-belief form takes one sentence. The structure is enforced by rule instead: Rule 3 of [`docs/BELIEF_PAGE_RULES.md`](https://github.com/myklob/ideastockexchange/blob/master/docs/BELIEF_PAGE_RULES.md) requires every argument to be a complete, atomic proposition, and a belief can state its logical form ("[This belief] = [Part 1] AND [Part 2] AND ([Part 3] OR [Part 4])"). |
 | Assumption Form (If-Then) | Built as a column, not as a form prompt | The prompt is the load-bearing column on the belief page in both engines. The contribution form does not ask it; the maintainer answers it. The linkage page asks the parallel question for every reason: "If it were true that X, it would necessarily strengthen Y" (see [[Template: Linkage Evaluation]]). |
-| Automated Classifier (NLP) | Not built | Topics are filed by a person. What software does instead is catch duplicates: [`similarity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/similarity.py) scores every pair of claims by IDF-weighted word overlap and character 4-gram cosine, flags pairs at 0.45 and calls 0.70 "probably one page," and [`contribute.js`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/contribute.js) runs the same rule as you type. It reads wording, not meaning, and it changes no score. Embedding-based similarity exists in `src/core/ai/` and is wired to nothing. |
+| Automated Classifier (NLP) | Not built | Topics are filed by a person. What software does instead is catch duplicates: [`similarity.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/similarity.py) scores every pair of claims by IDF-weighted word overlap and character 4-gram cosine, flags pairs at 0.45 and calls 0.70 "probably one page," and [`contribute.js`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/contribute.js) runs the same measure as you type and shows what reads alike. It reads wording, not meaning, and it changes no score. Embedding-based similarity exists in `src/core/ai/` and is wired to nothing. |
 
 ### C. The ranking algorithm
 

@@ -13,6 +13,8 @@ a judgement call:
             labels must not come back, and engagement is a section rather than a continuum, because a
             continuum describes the belief and engagement describes the believer
     any     no em dashes, no empty anchors, no address that looks like an email
+    any     no line for a verdict an author types ("Bottom line"): no page carries a sentence written for it
+    any     what a side or a group wants is an interest, "[who] want [what]", never written as a need
 
 One string is protected: "Argument Scores from Sub-Argument Scores" is the title of a real wiki page and is
 used as link text. Renaming it would make the link lie about where it goes.
@@ -26,6 +28,10 @@ TEMPLATES = os.path.join(HERE, 'templates')
 
 RETIRED_COLUMNS = ('Argument Score', 'Evidence Score')
 RETIRED_BANDS = ('Weak (', 'Extreme (')
+# a label or a cell that opens with the words, not a rule that says there is none
+TYPED_VERDICT = re.compile(r'>\s*Bottom line\b', re.I)
+# the owner, December 2026: "Just because a group is motivated by specific interests doesn't mean they are 'needs'"
+INTEREST_AS_NEED = re.compile(r'\bneed with a subject\b|\bwho needs what\b|\bneeds? \[(?:what|something)\b', re.I)
 ENGAGEMENT_AS_CONTINUUM = ('Civic Engagement Level',)
 # The band as it appears in the table cell, not merely somewhere on the page. Two looser versions of this
 # let a renamed band through, because "Total" occurs in ordinary prose and the Key insight line mentions
@@ -57,6 +63,8 @@ def stale(fn, src):
             if need not in live: found.append(f'missing canonical band "{need}"')
         if 'not a matching axis' not in live:
             found.append('engagement section does not say it is not a matching axis')
+    if TYPED_VERDICT.search(live): found.append('a line for a typed verdict ("Bottom line")')
+    if INTEREST_AS_NEED.search(live): found.append('an interest written as a need')
     if '&mdash;' in src or '—' in src: found.append('em dash')
     if 'href="#"' in live: found.append('empty anchor')
     if re.search(r'[\w.]+@[\w.]+\.\w+', live): found.append('what looks like an email address')

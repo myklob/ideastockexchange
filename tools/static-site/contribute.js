@@ -1,14 +1,16 @@
 /* Participation on the static site. As a reader types a claim, the page scores it against every claim already
-   in the tables (published or draft) with the same rule similarity.py uses, so a duplicate turns into a vote
-   for the existing claim instead of a second page: when the duplicate is already a row on this page the button
-   opens its page to vote there; when it is elsewhere on the site, submitting files it here as a row too.
-   Submitting opens a prefilled GitHub issue; the intake Action re-checks with the Python engine. Copy as text
+   in the tables (published or draft) with the measure similarity.py uses and shows the ones that read alike.
+   Words the site has already are a claim it has: when this page lists it the button opens its page to vote
+   there, and when it is elsewhere on the site, submitting lists it here too. Words that only read alike are
+   sent as typed, because one word put for another turns a claim round as often as not ("misses", "reaches"),
+   and the intake Action, which can tell, counts a duplicate as a vote for the claim already there.
+   Submitting opens a prefilled GitHub issue; the Action re-checks with the Python engine. Copy as text
    puts the same submission on the clipboard for a reader without an account. A page carries a link under each
    table and the forms are in data/forms.html, built into the page when a link is used. Plain ES5, no
    dependencies; loads under node for the tests. */
 (function (root) {
   'use strict';
-  var FLAG = 0.45, MERGE = 0.70, NGRAM = 4, QUERY_MAX = 6000, DEBOUNCE = 150;
+  var FLAG = 0.45, NGRAM = 4, QUERY_MAX = 6000, DEBOUNCE = 150;
   var STOP = ('the a an of to in on and or that is are be been being would should could for from it its they ' +
     'their them not no by with as at this these those was were has have had but than then so if when what ' +
     'which who whom whose there here about into over under more most less least any all each other such can ' +
@@ -21,18 +23,19 @@
   /* The kinds of claim a section's duplicate check looks at: an interest form matches interests, every other
      form matches beliefs and claims, so an interest is never offered as a duplicate of a reason. */
   var INTEREST_SECTIONS = ['interest', 'interest_listing'];
+  /* parts whose entries are not a claim's page, so words there that read like a claim are still an entry: a variant of the
+     claim, a work, and what is only words (intake.CELLS_ONLY) */
+  var NOT_A_CLAIM = ['similar', 'media', 'value', 'dispute', 'definition', 'topic_values', 'stack'];
   /* Field ids -> the labels GitHub renders them under, for Copy as text: the copied text is the issue as the
      intake Action reads it, so it can be pasted into an issue, an email or a message and still parse. */
   var LABELS = {page: 'Page', section: 'Section', side: 'Side', text: 'The claim', source: 'Source', url: 'URL',
     date: 'Date checked', magnitude: 'Estimate', mag_low: 'Low end', mag_high: 'High end', units: 'Units',
-    who: 'Who gains or pays', category: 'Category', why: 'Why it bears on the page', tag: 'Kind of post', row: 'Argument listed on the page'};
+    who: 'Who gains or pays', reading: 'Latest reading', category: 'Category', why: 'Why it bears on the page', tag: 'Kind of post', row: 'Argument listed on the page'};
   var BELIEF_LABELS = {text: 'The belief', topic: 'Topic', agree: 'A reason to agree', disagree: 'A reason to disagree', source: 'Source'};
 
   function words(text) {
     var out = [], parts = String(text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ');
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i] && STOP.indexOf(parts[i]) < 0) out.push(parts[i]);
-    }
+    for (var i = 0; i < parts.length; i++) if (parts[i] && STOP.indexOf(parts[i]) < 0) out.push(parts[i]);
     return out;
   }
 
@@ -95,10 +98,10 @@
     return model;
   }
 
-  /* a claim and its denial read alike (the negating words are stop words) but are never one claim; same rule as
-     similarity.negated */
-  var NEGATION = /\b(?:not|no|never|none|nobody|nothing|neither|nor|cannot)\b|n['\u2019]t\b/g;
-  function negated(t) { return (((t || '').toLowerCase().match(NEGATION) || []).length % 2) === 1; }
+  /* intake._fold: words as they are compared, in small letters, with straight quotes, one space between them and no full stop at the end */
+  function fold(t) {
+    return String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').replace(/^[ .]+|[ .]+$/g, '');
+  }
 
   function nearest(text, model, k, kinds) {
     var q = vec(text, model), out = [];
@@ -106,7 +109,7 @@
     for (var i = 0; i < model.claims.length; i++) {
       if (kinds && kinds.indexOf(model.claims[i].kind) < 0) continue;
       var s = score(q, model.vecs[i], model);
-      if (s >= FLAG) out.push({claim: model.claims[i], score: s, opposite: negated(text) !== negated(model.claims[i].text)});
+      if (s >= FLAG) out.push({claim: model.claims[i], score: s, same: fold(text) === fold(model.claims[i].text)});
     }
     out.sort(function (p, r) { return r.score - p.score || (p.claim.key < r.claim.key ? -1 : 1); });
     return out.slice(0, k || 5);
@@ -115,9 +118,7 @@
   /* ---------------------------------------------------------------- GitHub issue URLs (section C) */
   function query(params) {
     var parts = [];
-    for (var i = 0; i < params.length; i++) {
-      if (params[i][1]) parts.push(params[i][0] + '=' + encodeURIComponent(params[i][1]));
-    }
+    for (var i = 0; i < params.length; i++) if (params[i][1]) parts.push(params[i][0] + '=' + encodeURIComponent(params[i][1]));
     return parts.join('&');
   }
 
@@ -203,11 +204,10 @@
     if (title) link.setAttribute('href', href + '&title=' + encodeURIComponent(title));
   }
 
-  /* GitHub's phone app takes over a link to one of its forms and keeps the title, but none of the fields: two posts
-     arrived with sixty letters of the claim and no page to file it on. So on a phone the title holds the whole claim
-     and ends in where it goes, [page section side =category] or [belief topic], which intake.from_title reads back when the
-     fields are missing. A + says more was typed than a title carries. A claim too long for GitHub's title gets no
-     ending, so a cut claim is never filed as if it were whole. */
+  /* GitHub's phone app takes over a link to one of its forms and keeps the title, but none of the fields. So on a phone
+     the title holds the whole claim and ends in where it goes, [page section side =category] or [belief topic], which
+     intake.from_title reads back when the fields are missing. A + says more was typed than a title carries. A claim too
+     long for GitHub's title gets no ending, so a cut claim is never filed as if it were whole. */
   var TITLE_MAX = 250;
   function onPhone(nav) {
     return !!nav && (/Android|iPhone|iPad|iPod/.test(nav.userAgent || '') || (/Macintosh/.test(nav.userAgent || '') && nav.maxTouchPoints > 1));
@@ -240,7 +240,7 @@
        ['source', source], ['url', (fields.url || '').slice(0, 500)], ['date', (fields.date || '').slice(0, 10)],
        ['magnitude', (fields.magnitude || '').slice(0, 30)], ['mag_low', (fields.mag_low || '').slice(0, 30)],
        ['mag_high', (fields.mag_high || '').slice(0, 30)], ['units', (fields.units || '').slice(0, 200)],
-       ['who', (fields.who || '').slice(0, 300)]]);
+       ['who', (fields.who || '').slice(0, 300)], ['reading', (fields.reading || '').slice(0, 500)]]);
     var free = [['text', text], ['why', fields.why], ['agree', fields.agree], ['disagree', fields.disagree]], q, before;
     while (true) {
       q = fixed + '&' + query(free);
@@ -263,11 +263,10 @@
     var xhr = new XMLHttpRequest();
     xhr.open('GET', path, true);
     xhr.onload = function () {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        index.model = build(JSON.parse(xhr.responseText).claims);
-        var w = index.waiting; index.waiting = [];
-        for (var i = 0; i < w.length; i++) w[i](index.model);
-      }
+      if (xhr.status < 200 || xhr.status >= 300) return;
+      index.model = build(JSON.parse(xhr.responseText).claims);
+      var w = index.waiting; index.waiting = [];
+      for (var i = 0; i < w.length; i++) w[i](index.model);
     };
     xhr.send();
   }
@@ -279,11 +278,18 @@
     return node;
   }
 
-  /* Is the matched claim already a row on the page the reader is on? Every row that is a page links it, so
-     the page itself is the record; nothing else has to be stored. */
-  function onThisPage(key) {
-    if (typeof document === 'undefined' || !document.querySelector) return false;
-    return !!document.querySelector('a[href$="/' + key + '.html"], a[href="' + key + '.html"]');
+  /* Does the page being read list the claim? An entry is the link its line opens with, in a part that takes entries,
+     so the page itself is the record. A claim the page only names (a related belief, what a reason rests on, a page
+     it is used on) can still be added to it. A topic's tables show what the beliefs beneath it hold in the same
+     cells as what is filed there, so there the answer is always no, and intake says what the topic has already. */
+  function listedHere(key) {
+    var links = document.querySelectorAll('a[href="' + key + '.html"]'), i, cell, part;
+    for (i = 0; i < links.length; i++) {
+      cell = links[i].parentNode;
+      part = cell.matches('td.t') && cell.closest('section');
+      if (part && part.querySelector(ADD)) return true;
+    }
+    return false;
   }
 
   /* The text a reader typed is the issue as GitHub renders a filled-in form: one "### Label" heading per
@@ -302,10 +308,10 @@
   }
 
   function copyText(form, status, told) {
+    while (status.firstChild) status.removeChild(status.firstChild);
     var text = issueText(form), done = function () { status.textContent = told || 'Copied. Paste it into an email or message to the maintainer, or into a new issue on GitHub.'; };
-    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-      root.navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-    } else fallback();
+    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
     function fallback() {
       var ta = el('textarea', text, {'aria-label': 'Your submission as text', readonly: 'readonly', rows: '6'});
       status.textContent = 'Copy this text and send it to the maintainer:';
@@ -390,8 +396,7 @@
      figure beside a thumb stays the count everyone sees, so the note says where this vote is and links the filled-in
      GitHub form, the thumb's own address, for a reader who wants it counted there. With scripts off, or with a key
      held, the thumb is that link. */
-  var VOTES = 'ise-votes';
-  var RATINGS = 'ise-ratings';         /* page key -> 1 to 10, how much this reader supports it */
+  var VOTES = 'ise-votes', RATINGS = 'ise-ratings';         /* RATINGS: page key -> 1 to 10, how much this reader supports it */
   var held = {};                       /* what this visit chose, for a browser that will not store it */
   function parseVote(href) {
     var q = {}, parts = String(href || '').replace(/^[^?]*\??/, '').split('&');
@@ -469,6 +474,19 @@
     showVotes(document);
   }
 
+  /* Whether anything is typed beside the claim itself: a source, a reading, an estimate. The topic a belief is proposed
+     for is nothing new about a belief the site has. */
+  function typedBeside(form) {
+    var inputs = form.querySelectorAll('input[name]');
+    for (var i = 0; i < inputs.length; i++) if (inputs[i].getAttribute('type') !== 'hidden' && inputs[i].name !== 'topic' && inputs[i].value.trim()) return true;
+    return false;
+  }
+  /* The claim is listed on this page already: the button opens its own page, where the thumbs are, unless there is
+     something new about it to send. */
+  function sayHere(form) {
+    if (form.openPage) form.querySelector('button[type=submit]').textContent = typedBeside(form) ? 'Already here: send what is new about it' : 'This is already here: open it and vote';
+  }
+
   function showMatches(form, matches) {
     var dup = form.querySelector('.dup'), button = form.querySelector('button[type=submit]');
     var repo = form.getAttribute('data-repo'), site = (form.getAttribute('data-index') || '').replace(/data\/[^\/]*$/, '');
@@ -476,17 +494,12 @@
     form.openPage = null;
     button.textContent = button.getAttribute('data-label') || button.textContent;
     if (!matches.length) return;
-    /* a variant typed into Similar Beliefs is meant to read alike, and a denial is not the claim it denies */
-    var merged = matches[0].score >= MERGE && !matches[0].opposite && form.getAttribute('data-section') !== 'similar';
-    var top = matches[0].claim, here = merged && onThisPage(top.key);
-    if (here) {
-      /* already a row here: the button opens the claim's own page, where the thumbs up and down are on the heading line */
-      form.openPage = top.page ? site + top.page : null;
-      button.textContent = 'This is already here: open it and vote';
-    } else if (merged) {
-      /* on the site, but not on this page: submitting places the claim already here as a row on this page */
-      button.textContent = 'Already on the site; add it here as well';
-    }
+    /* a proposed belief has one place on the site; any other claim can be listed on one page more */
+    var section = form.getAttribute('data-section'), merged = matches[0].same && NOT_A_CLAIM.indexOf(section) < 0;
+    var top = matches[0].claim, here = merged && (section === 'belief' || listedHere(top.key));
+    if (here) { form.openPage = top.page ? site + top.page : null; sayHere(form); }
+    /* on the site, but not on this page: submitting places the claim already here as a row on this page */
+    else if (merged) button.textContent = 'Already on the site; add it here as well';
     dup.appendChild(el('span', merged ? 'Already on the site: ' : 'Is it one of these? '));
     var list = el('ul');
     for (var i = 0; i < matches.length; i++) {
@@ -516,7 +529,7 @@
     /* no account needed: the whole submission as text, on the clipboard */
     var status = el('span', '', {'class': 'copied', role: 'status'});
     var copy = el('button', 'Copy as text', {type: 'button', 'class': 'copy', title: 'Put this submission on the clipboard as text, to send without a GitHub account'});
-    copy.addEventListener('click', function () { while (status.firstChild) status.removeChild(status.firstChild); copyText(form, status); });
+    copy.addEventListener('click', function () { copyText(form, status); });
     button.parentNode.insertBefore(copy, button.nextSibling);
     copy.parentNode.insertBefore(status, copy.nextSibling);
     var wording = el('p', '', {'class': 'lean', role: 'status'});
@@ -530,16 +543,14 @@
         });
       }, DEBOUNCE);
     });
+    form.addEventListener('input', function () { sayHere(form); });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (form.openPage) { window.location.href = form.openPage; return; }
+      if (form.openPage && !typedBeside(form)) { window.location.href = form.openPage; return; }
       var fields = {}, inputs = form.querySelectorAll('[name]');
       for (var i = 0; i < inputs.length; i++) fields[inputs[i].name] = inputs[i].value.trim();
       var url = issueUrl(form.getAttribute('data-repo'), section, form.getAttribute('data-side'), form.getAttribute('data-page'), fields, onPhone(root.navigator));
-      if (onPhone(root.navigator)) {
-        while (status.firstChild) status.removeChild(status.firstChild);
-        copyText(form, status, 'If GitHub opens with an empty box, paste into it: your whole post is copied.');
-      }
+      if (onPhone(root.navigator)) copyText(form, status, 'If GitHub opens with an empty box, paste into it: your whole post is copied.');
       window.open(url, '_blank', 'noopener');
     });
   }
@@ -594,9 +605,8 @@
 
   /* On a phone, a press the forms have not arrived for goes to GitHub with its title saying where the post goes. */
   function placed(link) {
-    var foot = document.getElementById(link.getAttribute('form')), title;
+    var foot = document.getElementById(link.getAttribute('form')), title = foot && foot.querySelector('input[name=title]');
     if (!foot || !onPhone(root.navigator)) return;
-    title = foot.querySelector('input[name=title]');
     if (!title) { title = el('input', '', {type: 'hidden', name: 'title'}); foot.appendChild(title); }
     title.setAttribute('value', lead(link.textContent.replace(/\s+/g, ' ')) + '[' + [said(link, 'page'), link.getAttribute('value'), said(link, 'side') || 'agree'].join(' ') + ']');
   }
@@ -721,9 +731,9 @@
     document.addEventListener('keydown', elsewhere);
   }
 
-  var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
+  var api = {FLAG: FLAG, words: words, grams: grams, idf: idf, score: score, build: build, fold: fold,
     nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, onPhone: onPhone, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
-    pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, showKept: showKept};
+    listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM, showKept: showKept};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

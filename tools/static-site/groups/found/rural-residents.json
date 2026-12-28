@@ -124,7 +124,7 @@
     ],
     "against": [
      {
-      "point": "The FCC expects the federal BEAD program and state programs to narrow the rural gap in the coming years, so the need may shrink.",
+      "point": "The FCC expects the federal BEAD program and state programs to narrow the rural gap in the coming years, so rural residents' interest in fast home internet may go unmet less often.",
       "quote": "While we expect the Broadband Equity, Access, and Deployment (BEAD) Program and other federal and state programs will narrow these divides in the coming years",
       "source_title": "2024 Section 706 Report (FCC 24-27)",
       "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
@@ -1458,7 +1458,7 @@
    {
     "need": 6,
     "tie": "shown",
-    "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether Rural residents need transit for neighbors who cannot drive, and the reading is now eight years old.",
+    "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether rural residents want transit for neighbors who cannot drive, and the reading is now eight years old.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
    },
    {
@@ -1786,7 +1786,7 @@
     {
      "need": 6,
      "tie": "shown",
-     "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether Rural residents need transit for neighbors who cannot drive, and the reading is now eight years old.",
+     "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether rural residents want transit for neighbors who cannot drive, and the reading is now eight years old.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
     },
     {

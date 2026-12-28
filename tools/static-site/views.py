@@ -182,11 +182,18 @@ _RULES = [(name, _matcher(words, where)) for name, _, words, where in RULES]
 
 
 def category_of(unit):
-    """The category a cost or benefit is filed under, from the words of the unit it is measured in."""
+    """The category a cost or benefit is filed under, from the words of the unit it is measured in. One with no unit
+    typed is in none: Other is for a unit the list does not know, and nobody has said what this one counts."""
     u = (unit or '').strip()
     for name, rx in _RULES:
         if u and rx.search(u): return name
-    return OTHER
+    return OTHER if u else ''
+
+
+def priced(row):
+    """Whether a cost or benefit has an estimate in a unit. One with no unit says a number of what nobody can tell, and it
+    adds to nothing, so it has no expected value until the unit is typed (intake says so to whoever files it)."""
+    return isinstance(row.get('magnitude'), (int, float)) and bool((row.get('category') or '').strip())
 
 
 def cba_rows(c, pid):
@@ -210,10 +217,10 @@ def most_likely(rows, side):
 
 
 def category_totals(rows):
-    """Totals for each category that has a row, in the published order. A count and an expected count always add
+    """Totals for each category that has a row, in the published order; a row with no unit is in none. A count and an expected count always add
     (the expected count is the sum of the likelihoods: how many of the rows are expected to hold). Expected values
     add only inside one unit, so each side carries its values by unit, and `net` is filled only when every priced
-    row in the category shares one unit."""
+    row in the category shares one unit and each side has one: a side nobody has priced is not worth 0."""
     out = []
     for name in CATEGORY_NAMES:
         mine = [r for r in rows if r['category'] == name]
@@ -227,8 +234,8 @@ def category_totals(rows):
         ben, cos = side('benefit'), side('cost')
         units = set(ben['by_unit']) | set(cos['by_unit'])
         net = None
-        if len(units) == 1:
-            u = next(iter(units)); net = (u, ben['by_unit'].get(u, 0.0) - cos['by_unit'].get(u, 0.0))
+        if len(units) == 1 and ben['priced'] and cos['priced']:
+            u = next(iter(units)); net = (u, ben['by_unit'][u] - cos['by_unit'][u])
         out.append(dict(category=name, benefits=ben, costs=cos, units=sorted(units), net=net))
     return out
 
@@ -278,9 +285,11 @@ def conflict(c, pid, UNARG=0.5):
     def best(rows):
         """The first of the highest truth score, as (row, truth), or None when nothing is listed."""
         return max(((d, c.pg(d.get('id'), UNARG)) for d in rows), key=lambda x: x[1], default=None)
-    return dict(sides=sides(c, pid), shared=shared, compromises=comp, best_compromise=best(comp),
+    # every interest listed, one filed in words alone or on neither side yet included; `sides` holds the ones with a page
+    interests = {where: len(_listed(sp.get(at))) for where, at in (('agree', 'int_sup'), ('disagree', 'int_opp'), ('no side', 'interests'))}
+    return dict(sides=sides(c, pid), shared=shared, compromises=comp, best_compromise=best(comp), interests=interests,
                 alternatives={side: best(_listed(sp.get(at))) for side, at in (('agree', 'alt_sup'), ('disagree', 'alt_opp'))},
-                dispute=s.get('dispute') or '', value_gap=s.get('valgap'), ease=s.get('ease'),
+                dispute=s.get('dispute') or '', disputes=len(sp.get('disputes') or []), value_gap=s.get('valgap'), ease=s.get('ease'),
                 values=len(sp.get('values') or []),
                 obstacles=len(_listed(sp.get('obst_sup')) + _listed(sp.get('obst_opp'))),
                 biases=len(_listed(sp.get('bias_sup')) + _listed(sp.get('bias_opp'))),

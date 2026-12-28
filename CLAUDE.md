@@ -341,6 +341,30 @@ the current one and comparing them on real pages over replacing a rule unseen.
 - **Evidence weight.** The owner prefers an evidence weight with no ceiling, so a body of replicated work can
   outweigh opinion by 15 or 200 times; `tally.py` uses ESIW x ERQ x ERP/100 uncapped for that reason.
 
+### A Score is a price, and the test for every rule (December 2026)
+
+The owner's test for any choice about scoring, to be asked before asking him anything: "What will result in the truth score that
+actually represents the objective value of the belief based on the relative value of the supporting and weakening evidence and
+arguments that the evidence are valid, relevant, or important, and if no evidence can or could be conducted, what would result in
+a belief score that is proportional to the strengthening or weakening arguments? ... what algorithm would most likely expose the
+true value of these different beliefs in a transparent way that others could follow."
+
+- **A belief's Score is never a percentage.** "I would like the score of a belief to closely estimate the price or market cap, and
+  to go up and down independently of percentage changes", built "similarly to PageRank". A session proposed a 0 to 1 share as the
+  belief's number the same day and he turned it down. Linkage has to be a percentage, a range around a finding could be, and an
+  argument that is both true and important has to count for more than one that is only true. `method.KINDS_OF_NUMBER` lists every
+  number, share or open ended, and why (`method.html#kinds-of-number`).
+- **One rule for every kind of argument, and no label in place of it.** Offered a label (tested, argued only, not yet examined), he
+  said no: the rule has to score by evidence where there is some and by the logical validity of the reasons beneath where there is none.
+- **A belief priced wrong is an opening.** Holes are to be filled, quoting whoever said a thing first when that can be shown, and
+  somebody who sees an under or over valued page should be able to invest against it and gain credit. `onesided.html` lists the beliefs
+  argued on one side only.
+- **Questions go to other people, on the site.** He is at work and does not answer rule questions. `questions.csv`, shown as
+  `questions.html`, is the list for anybody to answer: a session with a question about a rule measures what it can, adds a line and
+  goes on with what is clear.
+- `unexamined.py` is a Score with a limit on what unexamined reasons can add, shown on `compare.html` and read by no number. Passing
+  85 percent down the tree as PageRank does was measured the same day and hardly changed the order of the beliefs.
+
 ### Open decisions
 
 No decisions are open. All six that stood here were resolved in November 2026. Argument-level CBA
@@ -387,7 +411,7 @@ on the right; a family holds only what its heading asks (the owner, December 202
 with the other versions of a claim, their `truth.` ids unchanged because rows already carry them.
 `score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
 uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
-need at stake); it chooses the heading's number and nothing else, and no scorer imports it.
+interest at stake); it chooses the heading's number and nothing else, and no scorer imports it.
 `claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
@@ -420,17 +444,17 @@ reachable from the main page, where only the site map on `about.html` had linked
 `research.js` (one
 researcher, then a second reader in three parts), `collect.py` (rebuilds `found/` from run journals) and `apply.py` (files
 only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it. `audit.js` has three
-readers judge whether each tie, if true, would show the need moves the group more than its comparison group; a tie two of
+readers judge whether each tie, if true, would show the interest moves the group more than its comparison group; a tie two of
 them find unfit (it says who favors the group, points the other way, is about something else, compares the group with
 itself or with no one, is about an institution and not its members, or is true by the way its people were picked) is recorded in `audit.json` and on its row
-(`unfit`, `unfit_why`), and the page shows that need's Drives and Interest score as "not shown" and lists it last with
-the reason. The need and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
+(`unfit`, `unfit_why`), and the page shows that interest's Drives and Interest score as "not shown" and lists it last with
+the reason. The interest and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
 it: `review.js` has a reader list faults on a trial build and a second reader keep the real ones, `edit.js` has an editor
 rewrite the research's words for each and a third reader try to break each rewrite, and `collect.py --page-text`,
 `--review` and `--edits` carry each step to the next (a second review of the page as edited gets a second round,
 `--edits --round 2`, kept after the first); `apply.py` applies `edits/<key>.json` to a copy of the research
-(an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, an
-unlink takes one wrong need off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
+(an edit whose words are no longer there is refused, a drop marks and never removes, a whole interest is never dropped, an
+unlink takes one wrong interest off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
 takes none, except that a group filed before its page was read, whose edits file says `filed_after_round`, takes the
 later rounds into its published sentences where they stand, every page keeping its address and every row its place, a
 drop refused, and a cell a person has changed since left alone: `restate_edits`). A fault in the layout is fixed in
@@ -439,7 +463,7 @@ already published (a story the group is not shown to tell, a division that is ab
 dropped or moved, so `groups/misfit.json` records it with the reason, `apply.mark_misfits` puts the reason on the row
 (`misfit` in its `extra`), and the page lists it last under its heading with "Why it may not belong under this heading".
 What no edit could reach (the line under a title, a name in Also called, a tie reader's reason, a record entry linked to
-a need it does not bear on) is changed by hand, in the wave file and `audit.json` as well as the tables, so a later
+an interest it does not bear on) is changed by hand, in the wave file and `audit.json` as well as the tables, so a later
 filing agrees with the page.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
@@ -541,8 +565,9 @@ scripts off it still opens GitHub's issue form with the page, section and side f
 propose-a-belief form and the two forms on `media.html` that pick their page from a list stay whole on the page. Never
 put a form back on every page; a new kind of form goes in `FORMS` and is built on demand like the rest. Each form is a
 plain GET to a prefilled GitHub issue form, and
-`contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
-included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
+`contribute.js` shows what reads like the typed claim from `data/claims_index.json` (written by `build()` from the full tables, drafts
+included) and stops a post only where the words are the very ones of a claim the page lists: which of two claims that read alike is
+the other turned round takes `intake.py`, which checks the issue and makes a duplicate a vote for the claim already there (what is new in it, such as a newer reading, stays on the open issue for the maintainer), and
 records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
 heading line after the score badge, and a home card ranks the gap between the vote share and the truth score only once
 anyone has voted. Reader-facing pages use plain words;
@@ -572,7 +597,8 @@ and Not Found; the box of a hook, a question and an ask under a belief's heading
 a check table and a work's page; the sentence of commentary after a typed logical form. The cells that held them are
 retired: `ise_tables.RETIRED` names them, and nothing read from the workbook or the CSVs or written to either carries
 one, whoever typed it and by whatever route (the Reason Outline still reads `Hook:`, `Question:`, `Ask:` and `Bottom
-line:`, and files nothing). What they held on 2026-12-22 is in `_archive/removed-page-commentary/`. `groups/research.js`
+line:`, and files nothing). The sentence of commentary on the labels of a topic's criterion is retired the same way
+(`RETIRED_DETAILS`). What they held, by the day it was taken out, is in `_archive/removed-page-commentary/`. `groups/research.js`
 no longer asks for them. What a page may say in sentences is its template's: one caption line a section, the same on
 every page of that kind, linking the guide. So that the order is the scores' too, every table that shows a score beside
 each entry ranks by it (`truth_order`, `test_ranked.py`), except Logical Anatomy, Earliest Found, Score History and a
@@ -595,6 +621,9 @@ reads the same on every page is never written into a page**. It goes in `page.js
 - **The Scoring Engine** shows Quantity and Value. How each is worked out is one table in the guide
   (`reading.ENGINE_LINES`) and the hover text of the line's name; a new line needs a line there
   (`test_render.py` holds the two to each other).
+- **What a score on one of the other kinds of page means** (linkage, interest, media and the rest), and what each label over a
+  reason there says, is in that kind's part of the guide, which every section's heading links. Those pages have no Definitions
+  part: 3,860 of them once ended with the same 31 to 237 words. A belief or claim page keeps its own, whose terms are typed for it.
 - **A link to a GitHub form** on a page holds the form and the fields intake reads, and not the claim in words where the
   page has them beside the link: `contribute.js` writes the issue's title and the new tab as the link is used (`finish()`, `titleFor()`), from the heading
   and the row it stands in. A vote on a factor page, or on a pair of claims the page does not lead with, keeps its title in
@@ -649,7 +678,7 @@ those by Score (`short_reasons()`), shortest first. Every bar is compared at the
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). **Every list of beliefs shows and ranks by the
 Score the belief's own page leads with** (`by_score()`: the Highest scoring beliefs card and list, Short and strong beliefs,
-the Scores list, every position on a topic page; a complete belief before a draft, a tie to the page more of the site rests
+the Scores list, Related Beliefs, every position and every cell of a topic page that lists beliefs; a complete belief before a draft, a tie to the page more of the site rests
 on). They once ranked by the belief score, the net of argued weight a page shows under Scoring Engine, which had the
 opposite sign on 41 of 332 beliefs. Never rank or label a list of beliefs by it again. The Highest scoring beliefs card
 also leaves out a belief that is behind (`behind()`), because it is filled from the few beliefs over the engagement bar. **A belief below zero stays on the cards that say how much is argued, what kind of dispute it is or
@@ -783,6 +812,7 @@ ends in where it goes, `[page section side =category tag row]` or `[belief topic
 carries, and intake reads it when the body has none of the form's headings. A claim too long for a title gets no ending, so a
 cut claim is never filed. What a link calls a post ends in the title's only colon, or the label would be filed as the claim. The
 whole post is also copied for the reader to paste. The ending and `PLACE` change together (`test_contribute.py` feeds one to the other).
+A post that says more was typed stays open, even for a claim the site has already, so what was typed can still be pasted in.
 
 ### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
 
@@ -956,7 +986,7 @@ carry goes through a helper that asks first (`at_interests()`), and `test_gates.
 **The Scores list is a hundred pages to a file** (the owner, December 2026: "the page has so much stuff it would take too
 long to load", "bring in the top pages and have you push next"). As one table of 7,144 pages `all.html` was 6 MB and
 115,000 elements, and a mid-range phone took 12 seconds to lay it out; a file of a hundred takes half a second. Each kind
-of page has a list of its own, the highest Score first, ties going to the page more of the site rests on, complete
+of page has a list of its own, the highest Score first (books, studies and other works by Truth, the number their column shows), ties going to the page more of the site rests on, complete
 beliefs before drafts (`scores_order`). The list opens on `all.html` and runs on through `all-2.html`, `all-claim.html`,
 `all-claim-2.html` and so on (`scores_pages`); Next runs from the end of one kind into the next, so a reader without
 scripts still reaches every page. The box above the list cannot search what is not on the screen, so it reads
@@ -984,7 +1014,9 @@ more than 250 KB. A test of a list reads every file of it (`test_paging.follow`)
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
-mixed units by converting; the conversion rate is a claim somebody has to argue.
+mixed units by converting; the conversion rate is a claim somebody has to argue. **A net needs an estimate
+on both sides, in the same unit**, and a total with nothing priced behind it is blank, never 0 (`estimated`): in December
+2026 all 11 nets given for a whole belief were one estimate less nothing, on pages listing costs or benefits nobody had priced.
 
 `market.py` is play money and sits behind the same firewall as the app's market layer: scores go to it and nothing
 comes back. A share costs the truth score, so money never moves a price; a bet is a pool on a dated prediction. The
@@ -1086,8 +1118,8 @@ show there as every belief moving. No scorer reads any of it.
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
 to list (their own help pages, read 2026-12-22 and linked from the method page). Kalshi asks for a title, the case for it, a
 settlement source and a close date; Polymarket for a title, a resolution source and evidence of demand. A dated prediction
-already holds all of that, so the page of every prediction that has a day, has not come due, has no outcome recorded and
-says how it is checked has a part headed Market Question (`market_question()`): those cells as text to copy, a link to
+already holds all of that, so the page of every prediction that has a day, has not come due, has no outcome recorded,
+says how it is checked and is not linked to a market on both exchanges already has a part headed Market Question (`market_question()`): those cells as text to copy, a link to
 Kalshi's instructions (its form needs a signed-in account and takes no filled-in link), a post on X that tags Polymarket,
 and a form that links a market. Nothing in it is written for the page, and every one is in `data/market_questions.csv`. A
 market that already asks a page's question is a row of `content/markets.csv`, added by the `market` issue form through a
@@ -1221,8 +1253,27 @@ its answer is filed and a link that posts one (`kind_questions()`). A part nothi
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
 its kind asks (`kind_sections()`). That holds on every kind of page and for every line that only says something is empty:
 a side of a pair with nothing filed draws no table, a part of a list with nothing in it is on no file and has no link
-(`flow_parts`), a column that would be blank on every row is not drawn (the money columns on the Investing and Betting
-lists until somebody stakes), and a cell with nothing to show is blank.
+(`flow_parts`), and a cell with nothing to show is blank.
+**A column with nothing under its heading is taken out of every table by the last step of every page** (`finish()`, `filled()`
+in `render_site.py`), so a writer gives the heading and the cells as if the column were always there, and it comes back with the
+first row that has something in it. The Scores lists (`id="all"`) keep such cells marked `hidden`, because the search box puts rows of
+other lists into the same table and `fit()` in its script shows the columns those rows fill. **A line names nothing it has no value for:** a
+cost nobody priced shows its Likelihood alone (never "unpriced", "not priced" or "none stated"), a check nothing answers is off the
+Check table, a position on a topic page's scale with nothing filed at it is left out (Claim Strength keeps its four bands, whose rows hold
+the words that give each away), and a group's answer that names nobody ("no survey was found") is filed as no answer
+(`answered` in `groups/apply.py`). **A caption or a note names only the columns and parts its page shows** (`headings()` reads them off the
+table), and one entry filed alone in any part puts that part on the page (`test_filled.ANoteGoesWithItsColumn`, `WhatIsFiledIsShown`):
+readers of the change that took the blanks out found captions describing columns it had just removed. **Which parts each kind of page
+shows is one list, `ise_tables.HOLDS`**: an entry filed on a page with no part for it would be on no page of the site (three disputes and five
+sentences on criteria were), so the forms and the Reason Outline refuse one and say where it goes, and `test_filled` files an entry in
+every section of every kind of page to hold that list to the pages. A part added to a kind of page goes in the list. `ise_tables.no_place`
+is the same for one detail of an entry (a reason's category, an interest's measure typed on the belief's line): an outline can name any
+detail on any entry, so one its page would not show is answered with where it goes and not filed, and a detail added to the outline has
+to be drawn or listed there. This rule was reported finished once
+while 306 pages held a column with nothing in it and 2,700 a label with nothing after it, because the test read for the old sentences and
+not for the blanks:
+`test_render.py::TestNothingIsShownWhereNothingIsFiled` reads every table and every labelled line on the built site, and
+`test_filled.py` builds small sites with entries and cells left out at random, which finds the blanks no published page shows yet.
 `test_render.py::test_a_part_with_nothing_filed_is_not_shown_and_not_announced` reads every belief, claim, topic and group
 page for a table with no rows, a note of class `empty`, or one of the old sentences. Two things stay on purpose: the working
 in a Score's panel ("Nothing is filed for or against it yet, so its Score is +0.00"), which explains a number, and the
@@ -1250,15 +1301,15 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
-  It counts an assertion as run when its line is reached, so one written on the line of its own `if` or `for` counts
-  even when it is skipped: give an assertion a line of its own. An assertion in a branch only a few live rows reach
+  It looks for the assertion's own call, so one on the line of its own `if` or `for` is named too when it is skipped.
+  An assertion in a branch only a few live rows reach
   passes until those rows' numbers move, and then fails the nightly check on content alone: state the rule as a
   function, hold every row to it with one assertion, and show each branch on numbers built to reach it
   (`test_engines.narrowed`), or build a small site that reaches it (`test_builders`, `test_similar`).
 - A helper inside a folder (`atomic/`, `factcheck/`, `groups/`, `kialo/`) is imported by the folder's name,
-  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and the nightly check runs
-  every test in one process, where the second test file to ask gets the first one's helper. 59 tests failed there that
-  passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
+  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and where every test runs
+  in one process (`unittest discover`) the second test file to ask gets the first one's helper. 59 tests failed that way
+  that passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
@@ -1268,9 +1319,10 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   site borrows `TestTheRenderedSite` and must not write into its folder. The full comparison of every pair of claims in
   `test_similarity` is done as matrix products with scipy (30 seconds, 20 minutes without scipy), and its own test holds it to
   `Similarity.between`. Never answer a slow suite by checking a sample: both of these still check everything.
-  `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
-  in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
-  demand. Locally, run it in the background with a long timeout.
+  `check_assertions.py` runs the same suite with every assertion call written down and takes about as long, so before
+  merging a change to the tests it can stand in for the last run of `run_tests.py`. It is no publish step and no check of
+  a pull request, because content alone can stop an assertion from being reached: it runs in
+  `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on demand.
 - Recording what happened (December 2026): a result is a finding on the prediction's own page tagged `test.came-true` or
   `test.came-false`, read from the source its deadline names and never from an exchange. An official record or a published
   figure settles 0.90 of the belief's question and a news report 0.30, and the belief's Score moves by about that share of

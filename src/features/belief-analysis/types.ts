@@ -604,7 +604,7 @@ export interface InterestsAnalysisData {
  * cells render blank until grounded in real sub-arguments (Rule 6).
  */
 export interface InterestValidityDebate {
-  /** The interest stated as a need, fear, or desire. */
+  /** The interest, stated as who wants what. */
   interest: string
   /** Maslow band this interest starts from, a prior, not a verdict. e.g. "Safety 70-85". */
   maslowPrior?: string | null

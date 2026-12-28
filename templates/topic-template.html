@@ -12,10 +12,11 @@
   quality, linked to the claims it supports or undermines, and updated when new
   data arrives. Every belief gets one fixed address with three parts, one per
   continuum below: Direction (which way it runs), Claim Strength (how absolute
-  it is), and Specificity (where it sits on the general-to-specific tree). Two
-  beliefs at the same address are duplicates, so they merge; nearly the same
-  address is flagged as a possible duplicate for someone to argue. Nothing
-  discounts it until a uniqueness page says it should.
+  it is), and Specificity (where it sits on the general-to-specific tree). The
+  address places a claim and merges nothing. Two claims worded alike are flagged
+  as a possible duplicate for someone to argue. Reasons on one side of a page
+  whose wording is nearly identical share the worth of one in its Score from
+  the start.
 
   AUTHORING RULES:
   - Every argument cell is a complete proposition whose pro or con direction is
@@ -35,6 +36,12 @@
     any renderer it is pasted into. Table header rows are #f0f3f6.
   - A section with no rows at all is left off the built page, and the link that adds
     its first row sits under Add to this page. A table of empty cells is not a finding.
+    The same holds inside a table: a position with nothing filed at it (a band of
+    Direction or of the Assumption Stack, a rung of Continuum 3, an engagement level)
+    and a column with nothing under its heading are left off, and the positions shown
+    keep the scale's order. Claim Strength shows all four bands, because each band's
+    row also holds the words that give it away. Fill in only the positions you have.
+  - A cell that lists beliefs lists them by Score, the highest first.
   - Headings are words. No pictures in front of them and no "Key insight" boxes:
     a box that reads the same on every topic says nothing about this one.
   - The built site (tools/static-site/render_site.py, render_topic) follows this
@@ -45,17 +52,17 @@
     and Best Media; a fixed-band or tree table has no rank to fold by), and the
     revision the page was built from.
   - The "See:" line under four tables points at this site's own explainer sections.
-    The Media column of Direction holds the work that moved the band's beliefs most.
+    The Media column of Direction holds the most influential work cited on the band's beliefs.
   - A rung row above the branches (Political/Ethical Philosophy, This Topic) prints
     only when it has a cell; an arrow row marks each step down.
   - Topic Metrics carries Importance, computed and never typed: the highest importance
     among the beliefs filed under the topic, each read as the validity of the most valid
     interest the belief lists (the importance-page rule). Grey while nothing behind it is
-    argued; blank when no belief here lists an interest. No other number reads it.
+    argued; left off when no belief here lists an interest. No other number reads it.
   - Decided 2026-12-05 and kept as drawn here: the Abstraction Ladder (Continuum 3) comes
-    before the Assumption Stack; Best Media ranks by how much each work moved the pages
-    (its score, Rule 8), a tie going to its quality, not by positivity; the Evidence Ledger's score column is Truth,
-    the finding page's truth, not "Quality".
+    before the Assumption Stack; Best Media ranks by each work's influence, argued on the
+    work's own page (Rule 8), a tie going to its quality, not by positivity; the Evidence
+    Ledger's score column is Truth, the finding page's truth, not "Quality".
 
   SCHEMA ALIGNMENT (matches the GitHub topic route):
   - Continuum 3 rows carry a rungType of general (the worldview row),
@@ -110,35 +117,35 @@
 <td style="background-color: #ffcccc; text-align: center;"><strong>-100%</strong><br />(Strongly Oppose)</td>
 <td>[The strongest statement of the anti-topic position.]</td>
 <td>[The argument that carries the most weight beneath it.]</td>
-<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
+<td>[The most influential work cited on these beliefs, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #d32f2f; font-weight: bold;">[-XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ffe6e6; text-align: center;"><strong>-50%</strong><br />(Skeptical)</td>
 <td>[The hedged version of the anti-topic position.]</td>
 <td>[Its strongest supporting argument.]</td>
-<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
+<td>[The most influential work cited on these beliefs, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #d32f2f; font-weight: bold;">[-XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ffffcc; text-align: center;"><strong>0%</strong><br />(Neutral/Nuanced)</td>
 <td>[The position that holds the answer depends on the case.]</td>
 <td>[What that position rests on.]</td>
-<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
+<td>[The most influential work cited on these beliefs, linked to its own page; blank when none is cited.]</td>
 <td align="center"><strong>[0]</strong></td>
 </tr>
 <tr>
 <td style="background-color: #e6ffe6; text-align: center;"><strong>+50%</strong><br />(Supportive)</td>
 <td>[The hedged version of the pro-topic position.]</td>
 <td>[Its strongest supporting argument.]</td>
-<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
+<td>[The most influential work cited on these beliefs, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #2e7d32; font-weight: bold;">[+XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ccffcc; text-align: center;"><strong>+100%</strong><br />(Strongly Support)</td>
 <td>[The strongest statement of the pro-topic position.]</td>
 <td>[The argument that carries the most weight beneath it.]</td>
-<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
+<td>[The most influential work cited on these beliefs, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #2e7d32; font-weight: bold;">[+XX]</span></td>
 </tr>
 </tbody>
@@ -180,7 +187,7 @@
 </tbody>
 </table>
 <h2 id="specificity" style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Continuum 3: General to Specific, with Branching Subcategories (General &harr; Specific)</h2>
-<p style="font-size: 13px;">The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief <strong>branches</strong> into subcategories, and each subcategory holds the specific beliefs beneath it. A belief only merges with another that shares its branch <em>and</em> its rung, so a worldview never gets double-counted with the policy it implies. A subcategory that outgrows a row graduates to its own child page (see <a href="#related">Related Topics</a>).</p>
+<p style="font-size: 13px;">The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief <strong>branches</strong> into subcategories, and each subcategory holds the specific beliefs beneath it. A worldview and the policy it implies sit on different rungs, so a reader can see which is which; nothing here merges them. A subcategory that outgrows a row graduates to its own child page (see <a href="#related">Related Topics</a>).</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -392,7 +399,7 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 85%; font-style: italic; color: #555;">Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.</p>
+<p style="font-size: 85%; font-style: italic; color: #555;">Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with its latest reading if there is one.</p>
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Best Media and Resources</h2>
 <p style="font-size: 13px;">Every work cited on a belief page under this topic, sorted by how much it moved those pages, then by its quality. Both are argued on the work's own page.</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
@@ -423,7 +430,7 @@
 </tbody>
 </table>
 <p style="font-size: 12px; text-align: right; color: #666;">See: <a href="/method#media">Media Framework</a></p>
-<div style="border-left: 5px solid #0055a4; padding: 10px 14px; background-color: #f4f9ff; margin: 15px 0; font-size: 13px;"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one per table above: <a href="#direction">Direction</a> (which way it runs), <a href="#claim-strength">Claim Strength</a> (how absolute), and <a href="#specificity">Specificity</a> (where it sits on the general-to-specific tree). Same address means the same claim, so it merges; nearly the same address is flagged as a possible duplicate for someone to argue. Full logic lives on <a href="/topics">One Page Per Topic</a>.</div>
+<div style="border-left: 5px solid #0055a4; padding: 10px 14px; background-color: #f4f9ff; margin: 15px 0; font-size: 13px;"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts: <a href="#direction">Direction</a> (which way it runs), <a href="#claim-strength">Claim Strength</a> (how absolute), and <a href="#specificity">Specificity</a> (where it sits on the general-to-specific tree). The address places a claim; it merges nothing by itself. Two claims worded alike are flagged as a possible duplicate for someone to argue. Reasons on one side of a page whose wording is nearly identical share the worth of one in its Score from the start; a truth score counts each in full until a uniqueness page is argued. Full logic lives on <a href="/topics">One Page Per Topic</a>.</div>
 <h2 id="related" style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Related Topics</h2>
 <p style="font-size: 13px;">The <strong>Children</strong> column is where full subcategories from Continuum 3 go once they outgrow a row and earn their own page.</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="10">

@@ -47,7 +47,8 @@ Decisions, where the spec left a choice or where it and the code or the stored d
 - Pattern: applies to argument and impact rows. The stored data has it on interest, driver, linkage, uniqueness,
   equivalence and media pages, wider than the spec's "relevance, uniqueness, sameness or driver page".
 - Page fields apply to every kind of page except where the spec or the data narrows them (Where to find it: on works;
-  Appeals to:, Measured by:, If true:, If false: and Latest reading: on interests; Type: on works and linkage pages;
+  Appeals to:, Measured by:, If true:, If false: and Latest reading: on interests (under a yardstick, where the pages
+  call its newest figure that too, outline_read reads it as the yardstick's own); Type: on works and linkage pages;
   What it covers:, Scope: and Positive means: on topics; Parent: on both). Type: on a linkage page is written by
   intake, so the filer compares it rather than applying it.
 - C6's near-miss distance counts two letters swapped side by side as one edit (distance), where Levenshtein's counts
@@ -165,7 +166,7 @@ HOLDS_PAGES = tuple(s for s in PAGE_SECTIONS if s not in WORDS_ONLY)
 # a row's main words (identity, STORED ROWS), as (store, column) cells; every other section's are its text
 MAIN_WORDS = {'definition': (('extra', 'term'), ('extra', 'definition')), 'value': (('extra', 'value'),),
               'dispute': (('edge', 'text'), ('extra', 'what')), 'topic_values': (('extra', 'advertised'),),
-              'stack': tuple(('extra', n) for n in ('worldview', 'political', 'causal', 'specific', 'action'))}
+              'stack': (('edge', 'text'), *(('extra', n) for n in ('worldview', 'political', 'causal', 'specific', 'action')))}
 # where a line's own words go when its row has no page; a stack cell has no words of its own
 WORDS_CELL = {'definition': ('extra', 'definition'), 'value': ('extra', 'value'), 'dispute': ('extra', 'what'),
               'topic_values': ('extra', 'advertised'), 'stack': None}
@@ -356,6 +357,8 @@ _HEADS = [Head('Linkage', 'link', 'linkage', 'link', HOLDS_PAGES, False),
 # written in are still read, so a post or a printout written before the names changed reads back to the same rows;
 # the printer writes the name.
 HEAD_ALSO = {'Relevance': 'Linkage', 'Sameness': 'Equivalence'}
+# every page calls one a finding, so a line written with that word is read as one, and the printer writes the table's name
+LABEL_ALSO = {'Finding': 'Evidence'}
 FACTOR_KIND = {h.target: h.kind for h in _HEADS}
 WORDS = ('Belief', 'Page', 'Vote')
 Vote = namedtuple('Vote', 'vote on_row')
@@ -445,9 +448,11 @@ def _field_list():
     f('Topic', 'page', 'topic', _PAGES)
     # Hook, Question, Ask and Bottom line are still read, because a stored format cannot drop a word people have already
     # written, and what follows them is filed nowhere: ise_tables.RETIRED
-    for n, col in (('Full wording', 'standalone'), ('Hook', 'hook'), ('Question', 'question'), ('Ask', 'ask'),
-                   ('Logical form', 'form'), ('Bridge', 'bridge'), ('Bottom line', 'bottom_line')):
-        f(n, 'page', col, _PAGES)
+    # each on the kinds of page that show it: a claim in full is the heading of these four, and the others are headed by a question
+    f('Full wording', 'page', 'standalone', ('belief', 'claim', 'interest', 'media'))
+    f('Logical form', 'page', 'form', ('belief', 'claim'))
+    f('Bridge', 'page', 'bridge', ('linkage', 'importance', 'uniqueness', 'equivalence', 'driver', 'media'))
+    for n, col in (('Hook', 'hook'), ('Question', 'question'), ('Ask', 'ask'), ('Bottom line', 'bottom_line')): f(n, 'page', col, _PAGES)
     f('Type', 'page', 'type', ('media', 'linkage'))
     f('Where to find it', 'page', 'where_found', ('media',))
     for n, col in (('Appeals to', 'value'), ('Measured by', 'measured_by'), ('If true', 'if_true'), ('If false', 'if_false'),
@@ -500,14 +505,15 @@ def check_names(names, either=(), terms=()):
 
 NAMES = check_names([(n, 'signword') for n, _ in _SIGNWORDS] + [(h.name, 'heading') for h in _HEADS] + [(a, 'heading') for a in HEAD_ALSO]
                     + [(fl.name, 'field') for fl in _FIELDS] + [(w, 'word') for w in WORDS]
-                    + [(rec.name, 'label') for rec in _LABELS],
-                    either=[rec.name for rec in _LABELS if rec.detail != 'term'],
+                    + [(rec.name, 'label') for rec in _LABELS] + [(a, 'label') for a in LABEL_ALSO],
+                    either=[rec.name for rec in _LABELS if rec.detail != 'term'] + list(LABEL_ALSO),
                     terms=[rec.name for rec in _LABELS if rec.detail == 'term'])
 SIGNWORDS = {fold(n): side for n, side in _SIGNWORDS}
 HEADS = {fold(h.name): h for h in _HEADS}
 HEADS.update({fold(a): HEADS[fold(n)] for a, n in HEAD_ALSO.items()})
 FIELDS = {fold(fl.name): fl for fl in _FIELDS}
 LABELS = {fold(rec.name): rec for rec in _LABELS}
+LABELS.update({fold(a): LABELS[fold(n)] for a, n in LABEL_ALSO.items()})
 LABELS_BY_ID = {}
 for _rec in _LABELS:
     for _i in _rec.ids: LABELS_BY_ID.setdefault(_i, ()); LABELS_BY_ID[_i] += (_rec,)

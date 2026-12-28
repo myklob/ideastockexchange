@@ -263,7 +263,7 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
     def test_the_page_says_why_and_the_truth_score_is_untouched(self):
         c, s = self.build(self.SAME[:2])
         h = RS.render_belief(c, c.tabs['b'])
-        self.assertIn('Says the same thing as 1 other argument on this side, so each counts 1/2', h)
+        self.assertIn('Worded nearly the same as 1 other argument on this side, so each counts 1/2 until a uniqueness page argues otherwise', h)
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 

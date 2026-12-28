@@ -8,9 +8,11 @@
   var TIPS = {/*TIPS*/};
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
-  /* a phone lays a table out one cell to a line, each with its column's heading in front (ise.css reads data-l) */
+  /* a phone lays a table out one cell to a line, each with its column's heading in front (ise.css reads data-l): the
+     heading's first line, because a second one only explains it */
+  function first(th) { for (var t = '', x = th.firstChild; x && x.nodeName !== 'BR'; x = x.nextSibling) t += x.textContent; return t.trim(); }
   function label(table) {
-    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), first);
     if (!heads.length) return;
     Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
       Array.prototype.forEach.call(row.children, function (cell, i) {

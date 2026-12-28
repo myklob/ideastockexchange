@@ -31,7 +31,7 @@ SCORE_RULES = {
                        'been observed and recorded, what happened takes the settled part of everything filed, and the reasons count '
                        'for the part of the question it leaves open.',
                   short='Every reason, finding and prediction filed for or against it counts from the moment it is posted, and is argued down '
-                        'from there. Reasons that say the same thing share the worth of one.',
+                        'from there. Reasons worded nearly alike share the worth of one.',
                   formula='Score = weight for − weight against, each the sum of (Truth + Argument score) × Linkage × Importance × Uniqueness'),
     'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
                    says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '

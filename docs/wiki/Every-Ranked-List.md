@@ -64,6 +64,11 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 - **Lives at:** [clash.html](https://myklob.github.io/ideastockexchange/beliefs/clash.html); [lists.html#clash](https://myklob.github.io/ideastockexchange/beliefs/lists.html#clash).
 - **Rule:** every reason or finding filed against a belief or claim where both have a truth score of 0.60 or more and the two truth scores and the linkage between them add up to more than 2, the largest sum first (`clashes()` in `integrity.py`). A claim, an objection to it and "this objection defeats the claim" cannot all be true. An objection can bear on a claim without defeating it, so a pair is a question to argue. It moves no score, and the claim's own page names its strongest pair under Structural Checks.
 
+### Argued on one side only
+
+- **Lives at:** [onesided.html](https://myklob.github.io/ideastockexchange/beliefs/onesided.html); [lists.html#onesided](https://myklob.github.io/ideastockexchange/beliefs/lists.html#onesided).
+- **Rule:** every belief with a reason, finding or prediction on one side and none on the other, the Score furthest from zero first (`onesided_rows()` in `render_site.py`). A Score weighs what has been filed, so these are the beliefs most likely to be priced too high or too low. Each line links the way to add to the empty side and to buy shares on it. It moves no score.
+
 ### What to argue next
 
 - **Lives at:** [next.html](https://myklob.github.io/ideastockexchange/beliefs/next.html); home card; [lists.html#next](https://myklob.github.io/ideastockexchange/beliefs/lists.html#next).
@@ -96,7 +101,7 @@ Each view is a list page for one question, headed by the word its link uses and 
 ### Costs and benefits
 
 - **Lives at:** [costs.html](https://myklob.github.io/ideastockexchange/beliefs/costs.html); [lists.html#costs](https://myklob.github.io/ideastockexchange/beliefs/lists.html#costs).
-- **Rule:** every cost and benefit is a claim with its own page; its likelihood is that page's truth score and its predicted value is the typed estimate times that likelihood, in the row's own unit. A row is filed under a category by the words of its unit against a published list (`RULES` in `views.py`: a currency is Money, deaths or lives are Lives, a unit that starts with hours or years is Time, and so on through Environment, Health, Freedom, Trust, Innovation, Security, Education, Government, Culture and sport); a unit the list does not know is Other, never guessed. Counts always add; predicted values add only within one unit, so a category priced in several units prints no total and says so (`category_totals()` in `views.py`). Do not "fix" a mixed column by converting; the conversion rate is a claim somebody has to argue.
+- **Rule:** every cost and benefit is a claim with its own page; its likelihood is that page's truth score and its predicted value is the typed estimate times that likelihood, in the row's own unit. A row is filed under a category by the words of its unit against a published list (`RULES` in `views.py`: a currency is Money, deaths or lives are Lives, a unit that starts with hours or years is Time, and so on through Environment, Health, Freedom, Trust, Innovation, Security, Education, Government, Culture and sport); a unit the list does not know is Other, never guessed. Counts always add; predicted values add only within one unit, so a category priced in several units prints no total and says so (`category_totals()` in `views.py`), and a net needs an estimate on both sides. Do not "fix" a mixed column by converting; the conversion rate is a claim somebody has to argue.
 - **Today** (25 December 2026): 101 of 332 beliefs list a cost or benefit, 486 rows, 162 with an estimate. Two estimates carry a low and a high end (`mag_low`, `mag_high`); a range is filled only where a row's own sentence states one, and every other estimate is a single figure.
 
 ### Investing
@@ -108,7 +113,7 @@ Each view is a list page for one question, headed by the word its link uses and 
 ### Betting
 
 - **Lives at:** [bets.html](https://myklob.github.io/ideastockexchange/beliefs/bets.html); [lists.html#bets](https://myklob.github.io/ideastockexchange/beliefs/lists.html#bets).
-- **Rule:** every prediction can be bet on, for or against. All money on one prediction is one pool; when an outcome is recorded on the prediction's page (the same 0.55 and 0.45 lines the predictions page uses) the pool goes to the side that was right in proportion to stakes, and if nobody backed the right side every stake is returned (`payout_per_dollar()` in `market.py`). "The pool says" is the share of money on yes, printed only once the pool holds something; "the analysis says" is the truth score.
+- **Rule:** every prediction can be bet on, for or against. All money on one prediction is one pool; when an outcome is recorded on the prediction's page (read as the predictions page reads it: what the recorded results weigh together, 0.50 or more one way) the pool goes to the side that was right in proportion to stakes, and if nobody backed the right side every stake is returned (`payout_per_dollar()` in `market.py`). "The pool says" is the share of money on yes, printed only once the pool holds something; "the analysis says" is the truth score.
 - **Today:** 372 predictions, no bets, so no odds are printed: "an empty pool says nothing."
 
 ### Conflict resolution, and its three parts
@@ -124,7 +129,7 @@ Each view is a list page for one question, headed by the word its link uses and 
 ### Who has a stake
 
 - **Lives at:** [interests.html](https://myklob.github.io/ideastockexchange/beliefs/interests.html); home card; [lists.html#stake](https://myklob.github.io/ideastockexchange/beliefs/lists.html#stake).
-- **Rule:** every interest is written "who need what"; the group is read off the sentence (`STAKE` in `render_site.py`) and filed under the party it names, a role it leads with, the role after "members of", or a nationality (`PARTIES` and `party_of()` in `render_site.py`). Groups rank by how many beliefs list one of their interests, then by how many interests; under each group, needs rank by how valid each is argued to be on its own page. Validity is settled by the mirror test (would the group accept the same need honored for its opponents?), never by who holds the need or how many of them there are. A group that is only "supporters" or "opponents" is a side, not a party, and is listed last (`GENERIC` in `render_site.py`).
+- **Rule:** every interest is written "who want what"; the group is read off the sentence (`STAKE` in `render_site.py`) and filed under the party it names, a role it leads with, the role after "members of", or a nationality (`PARTIES` and `party_of()` in `render_site.py`). Groups rank by how many beliefs list one of their interests, then by how many interests; under each group, interests rank by how valid each is argued to be on its own page. Validity is settled by the mirror test (would the group accept the same interest honored for its opponents?), never by who holds the interest or how many of them there are. A group that is only "supporters" or "opponents" is a side, not a party, and is listed last (`GENERIC` in `render_site.py`).
 - **Today:** 204 groups. See [[Likely Interests of Those Who Agree and Disagree]].
 
 ### Best books, studies and reports, and its yardsticks

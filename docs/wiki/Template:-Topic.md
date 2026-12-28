@@ -7,7 +7,7 @@
 **Rendered by:** tools/static-site/render_site.py (render_topic); src/app/debate-topics/[slug]/page.tsx  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/t/taxes.html  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -25,10 +25,11 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > quality, linked to the claims it supports or undermines, and updated when new
 > data arrives. Every belief gets one fixed address with three parts, one per
 > continuum below: Direction (which way it runs), Claim Strength (how absolute
-> it is), and Specificity (where it sits on the general-to-specific tree). Two
-> beliefs at the same address are duplicates, so they merge; nearly the same
-> address is flagged as a possible duplicate for someone to argue. Nothing
-> discounts it until a uniqueness page says it should.
+> it is), and Specificity (where it sits on the general-to-specific tree). The
+> address places a claim and merges nothing. Two claims worded alike are flagged
+> as a possible duplicate for someone to argue. Reasons on one side of a page
+> whose wording is nearly identical share the worth of one in its Score from
+> the start.
 >
 > AUTHORING RULES:
 > - Every argument cell is a complete proposition whose pro or con direction is
@@ -48,6 +49,12 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   any renderer it is pasted into. Table header rows are #f0f3f6.
 > - A section with no rows at all is left off the built page, and the link that adds
 >   its first row sits under Add to this page. A table of empty cells is not a finding.
+>   The same holds inside a table: a position with nothing filed at it (a band of
+>   Direction or of the Assumption Stack, a rung of Continuum 3, an engagement level)
+>   and a column with nothing under its heading are left off, and the positions shown
+>   keep the scale's order. Claim Strength shows all four bands, because each band's
+>   row also holds the words that give it away. Fill in only the positions you have.
+> - A cell that lists beliefs lists them by Score, the highest first.
 > - Headings are words. No pictures in front of them and no "Key insight" boxes:
 >   a box that reads the same on every topic says nothing about this one.
 > - The built site (tools/static-site/render_site.py, render_topic) follows this
@@ -58,17 +65,17 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   and Best Media; a fixed-band or tree table has no rank to fold by), and the
 >   revision the page was built from.
 > - The "See:" line under four tables points at this site's own explainer sections.
->   The Media column of Direction holds the work that moved the band's beliefs most.
+>   The Media column of Direction holds the most influential work cited on the band's beliefs.
 > - A rung row above the branches (Political/Ethical Philosophy, This Topic) prints
 >   only when it has a cell; an arrow row marks each step down.
 > - Topic Metrics carries Importance, computed and never typed: the highest importance
 >   among the beliefs filed under the topic, each read as the validity of the most valid
 >   interest the belief lists (the importance-page rule). Grey while nothing behind it is
->   argued; blank when no belief here lists an interest. No other number reads it.
+>   argued; left off when no belief here lists an interest. No other number reads it.
 > - Decided 2026-12-05 and kept as drawn here: the Abstraction Ladder (Continuum 3) comes
->   before the Assumption Stack; Best Media ranks by how much each work moved the pages
->   (its score, Rule 8), a tie going to its quality, not by positivity; the Evidence Ledger's score column is Truth,
->   the finding page's truth, not "Quality".
+>   before the Assumption Stack; Best Media ranks by each work's influence, argued on the
+>   work's own page (Rule 8), a tie going to its quality, not by positivity; the Evidence
+>   Ledger's score column is Truth, the finding page's truth, not "Quality".
 >
 > SCHEMA ALIGNMENT (matches the GitHub topic route):
 > - Continuum 3 rows carry a rungType of general (the worldview row),
@@ -124,11 +131,11 @@ Positive means: [What a positive position on this topic is for, and what a negat
 
 | Position | Core Belief / Claim | Top Underlying Argument | Media | Score |
 |---|---|---|---|---|
-| -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
-| -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
-| 0%<br>(Neutral/Nuanced) | [The position that holds the answer depends on the case.] | [What that position rests on.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [0] |
-| +50%<br>(Supportive) | [The hedged version of the pro-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [+XX] |
-| +100%<br>(Strongly Support) | [The strongest statement of the pro-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [+XX] |
+| -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [The most influential work cited on these beliefs, linked to its own page; blank when none is cited.] | [-XX] |
+| -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [The most influential work cited on these beliefs, linked to its own page; blank when none is cited.] | [-XX] |
+| 0%<br>(Neutral/Nuanced) | [The position that holds the answer depends on the case.] | [What that position rests on.] | [The most influential work cited on these beliefs, linked to its own page; blank when none is cited.] | [0] |
+| +50%<br>(Supportive) | [The hedged version of the pro-topic position.] | [Its strongest supporting argument.] | [The most influential work cited on these beliefs, linked to its own page; blank when none is cited.] | [+XX] |
+| +100%<br>(Strongly Support) | [The strongest statement of the pro-topic position.] | [The argument that carries the most weight beneath it.] | [The most influential work cited on these beliefs, linked to its own page; blank when none is cited.] | [+XX] |
 
 See: Full Positivity Framework (`/grouping#direction`)
 
@@ -145,7 +152,7 @@ How absolute the claim is, from a hedged "sometimes" to a flat "always," indepen
 
 ## Continuum 3: General to Specific, with Branching Subcategories (General ↔ Specific)
 
-The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief branches into subcategories, and each subcategory holds the specific beliefs beneath it. A belief only merges with another that shares its branch *and* its rung, so a worldview never gets double-counted with the policy it implies. A subcategory that outgrows a row graduates to its own child page (see [Related Topics](#related)).
+The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief branches into subcategories, and each subcategory holds the specific beliefs beneath it. A worldview and the policy it implies sit on different rungs, so a reader can see which is which; nothing here merges them. A subcategory that outgrows a row graduates to its own child page (see [Related Topics](#related)).
 
 | Rung / Branch | Pro-Topic Belief | Anti-Topic Belief |
 |---|---|---|
@@ -222,7 +229,7 @@ Agree on the yardstick before measuring. Each proposed criterion is a belief wit
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
 
-Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.
+Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with its latest reading if there is one.
 
 ## Best Media and Resources
 
@@ -235,7 +242,7 @@ Every work cited on a belief page under this topic, sorted by how much it moved 
 
 See: Media Framework (`/method#media`)
 
-What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one per table above: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). Same address means the same claim, so it merges; nearly the same address is flagged as a possible duplicate for someone to argue. Full logic lives on One Page Per Topic (`/topics`).
+What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). The address places a claim; it merges nothing by itself. Two claims worded alike are flagged as a possible duplicate for someone to argue. Reasons on one side of a page whose wording is nearly identical share the worth of one in its Score from the start; a truth score counts each in full until a uniqueness page is argued. Full logic lives on One Page Per Topic (`/topics`).
 
 ## Related Topics
 

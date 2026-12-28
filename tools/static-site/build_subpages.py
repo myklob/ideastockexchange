@@ -8,6 +8,8 @@
 #
 # Column grid (same as a belief page): A = the row's tab number, small and grey (the link; hidden on the web page),
 # B = Rank, C = Pattern, D = text, E..K = numbers; L..V the same for the right side; W and X hidden mirrors.
+import re
+
 from openpyxl.styles import Font
 from openpyxl.worksheet.datavalidation import DataValidation
 from build_pages import (basis_of, BASIS_OF, Page, CELL, PAGE, HL, TCELL, STRIP, is_page, CONSTS, MIRROR_TRUTH, COMPLETE_CELL, WIKI, IDFONT, IDLINK, kind_of, conf_ref, CONF_OF,
@@ -55,7 +57,7 @@ KINDS = {
                    f'IF($F$2="Prediction","If this came true (","If this were true (")&{QX}&"),"&{NL}&"it would necessarily "&IF($I$2="Weakens","weaken","strengthen")&" the belief that: "&{QY})))',
   readout='=IF($F$2="Interest","Bearing "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: how far the row X really speaks to the interest Y. X\'s importance page multiplies Y\'s validity by this number.","Linkage score "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 (wiki scale -1 to +1: "&TEXT(2*@TRUTH@-1,"+0.00;-0.00;0.00")&").   X passes truth "&TEXT($K$4,"0.00")&" x Link "&TEXT(@TRUTH@,"0.00")&" = "&TEXT($K$4*@TRUTH@,"0.00")&" to Y before Y\'s own Imp and Uniq.   1 = if X is true, Y must move; 0 = X can be true and Y does not budge.")',
   section='Linkage Arguments', wiki=('Linkage scores', WIKI['linkage']),
-  blurb='Every reason here is about whether X bears on Y, never about whether X or Y is true (each has its own page for that). The small capitals over a reason name its shape; the four per side are starters, not fixed content.',
+  blurb='Every reason here is about whether X bears on Y, never about whether X or Y is true (each has its own page for that).',
   agree='Reasons to agree that X bears on Y', disagree='Reasons to disagree that X bears on Y',
   patterns=(['Mechanism', 'Necessity', 'Scope fit', 'Monotonicity'], ['Missing step', 'True but irrelevant', 'Scope mismatch', 'Wrong parent']),
   pattern_note='Mechanism: X leads to Y through a named pathway with few steps. Necessity: no realistic way for X to be true without Y moving. Scope fit: same people, place and time. Monotonicity: more X means more Y across the whole range. Missing step: X reaches Y only if a hidden assumption holds. True but irrelevant: X can be true and Y does not budge. Scope mismatch: X is about a different population, scale or time. Wrong parent: X really supports a different claim than Y.',
@@ -72,20 +74,21 @@ KINDS = {
   assume=('Required for this reason to speak to the interests listed', 'Required for it to miss them'),
   bias=('Biases that inflate this reason\'s importance', 'Biases that deflate this reason\'s importance'),
   defs=['Importance asks: if this reason is true, how much rides on it? It is answered through the interests it speaks to, so one interest page serves every reason that speaks to it and nobody argues importance twice.',
-        'To dispute a reason\'s importance: argue on the interest page (is this need really that valid?), or open a bearing page for the listing (does the reason really speak to that interest?). Both are argued pages; neither is a typed number.']),
+        'To dispute a reason\'s importance: argue on the interest page (is that interest really so valid?), or open a bearing page for the listing (does the reason really speak to that interest?). Both are argued pages; neither is a typed number.']),
  'interest': dict(
   label='Interest', xlabel='Measured by', ylabel='Belief Y', ykey='y', typed_x='measured',
   fields=[('Value', 'value', VALUES)], question=None,
-  readout='="Validity "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: how real and legitimate this need is, decided by the reasons below and never by who holds it or how much power they have. Y\'s page multiplies it by Drives for the interest score; every importance page that lists this interest reads it."',
+  readout='="Validity "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: how real and legitimate this interest is, decided by the reasons below and never by who holds it or how much power they have. Y\'s page multiplies it by Drives for the interest score; every importance page that lists this interest reads it."',
   section='Validity Arguments', wiki=('Interest scoring', WIKI['interest_scoring']),
-  blurb='An interest is a need, stated so it can be argued: "[who] need [what]". Reasons here are about whether the need is real and legitimate, never about whether the belief is true and never about how many people hold it.',
-  agree='Reasons to agree that this need is real and legitimate', disagree='Reasons to disagree',
+  blurb='An interest is what somebody wants, stated so it can be argued: "[who] want [what]". Reasons here are about whether the interest is real and legitimate, never about whether the belief is true and never about how many people hold it.',
+  agree='Reasons to agree that this interest is real and legitimate', disagree='Reasons to disagree',
   patterns=(['Basic need', 'Asks no transfer from others', 'Widely held', 'Recognized in law'], ['Claim on others\' property or choices', 'Held by few', 'Pretext for another aim', 'Already met']),
-  pattern_note='Basic need: shelter, safety, health, a place in the community. Asks no transfer from others: can be met without taking from anyone. Widely held: many people share it. Recognized in law: statutes or courts already protect it. Claim on others\' property or choices: can only be met by controlling what others do with theirs. Held by few: a narrow group\'s preference. Pretext for another aim: stated to cover a less presentable interest. Already met: the need is satisfied and the demand is for more.',
-  assume=('Required for this need to be real and legitimate', 'Required for it to be invalid'),
+  pattern_note='Basic need: shelter, safety, health, a place in the community. Asks no transfer from others: can be met without taking from anyone. Widely held: many people share it. Recognized in law: statutes or courts already protect it. Claim on others\' property or choices: can only be met by controlling what others do with theirs. Held by few: a narrow group\'s preference. Pretext for another aim: stated to cover a less presentable interest. Already met: the interest is satisfied and the demand is for more.',
+  assume=('Required for this interest to be real and legitimate', 'Required for it to be invalid'),
   bias=('Biases that inflate this interest\'s validity', 'Biases that deflate it'),
-  defs=['Validity: this page\'s truth score. It says how legitimate the need is in general, on its own. How much it drives a position is a different number (the Driver page), and how negotiable it is belongs on the feasibility track. Power never weights validity.',
-        'Measured by is what a reading of this interest looks like; the readings in the check table say what each side expects to see if the belief is true or false. Content, not scores.']),
+  defs=['Validity: this page\'s truth score. It says how legitimate the interest is in general, on its own. How much it drives a position is a different number (the Driver page), and how negotiable it is belongs on the feasibility track. Power never weights validity.',
+        'Measured by: what a reading of this interest looks like. It is typed, and no score reads it.',
+        'The readings in the check table say what each side expects the measure to show if the belief is true or false. They are typed, and no score reads them.']),
  'uniqueness': dict(
   label='Uniqueness', xlabel='Reason X', ylabel='Other reason Z', ykey='z', fields=[],
   question=GUARD + f'"The reason: "&{QX}&{NL}&"makes a different point from: "&{QY})',
@@ -107,7 +110,7 @@ KINDS = {
   blurb='One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true.',
   agree='Reasons to agree that X and Y are the same claim', disagree='Reasons to disagree (X and Y differ)',
   patterns=(['Same truth conditions', 'Same evidence settles both', 'Interchangeable in arguments', 'Same scope'], ['Different scope', 'Different mechanism', 'One-way implication', 'Different magnitude', 'Different evidence', 'Different assumptions', 'Different policy implication']),
-  pattern_note='Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope / mechanism / magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.',
+  pattern_note='Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope: other people, another place or another time. Different mechanism: the two work by different routes. Different magnitude: one says more of the same thing than the other. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.',
   assume=('Required for the two claims to be the same', 'Required for them to differ'),
   bias=('Biases toward merging', 'Biases toward splitting'),
   defs=['Equivalence score: this page\'s truth score. The Similar Beliefs table on X\'s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.']),
@@ -145,6 +148,11 @@ KINDS = {
 }
 
 
+def meanings(note):
+    """A kind's `pattern_note` as {label over a reason: what it says}."""
+    return dict(re.findall(r'([A-Z][^:.]*): (.*?\.)(?= [A-Z][^:.]*: |$)', note))
+
+
 class SubPage(Page):
     def __init__(self, ws, spec=None):
         super().__init__(ws, spec)
@@ -161,7 +169,7 @@ class SubPage(Page):
             self.note('C1', 'The one question this page answers, assembled by formula from the two pages named in rows 4 and 5 (and the field in row 2 where there is one). Nobody rewords anything: the text is read from those pages by tab number.')
         else:
             c = self.inp('C1', sp.get('claim'), merge_to=f'{END}1'); c.font = Font(bold=True, size=14)
-            self.note('C1', 'An interest, stated as a need ("[who] need [what]"); its validity is argued below.' if self.kind == 'interest' else 'The work: author, title, year. Its quality and impact are argued below; whether it bears on a belief is a linkage page of Type Media.')
+            self.note('C1', 'An interest, stated as what somebody wants ("[who] want [what]"); its validity is argued below.' if self.kind == 'interest' else 'The work: author, title, year. Its quality and impact are argued below; whether it bears on a belief is a linkage page of Type Media.')
         self.put('A2', 'Topic', font=Font(bold=True, size=9), fill=GREY, merge_to='B2'); self.inp('C2', sp.get('topic'), merge_to='D2')
         for i, (lab, key, opts) in enumerate(K['fields']):
             lc, vc, vc2 = ('E', 'F', 'G') if i == 0 else ('H', 'I', 'J')
@@ -173,7 +181,12 @@ class SubPage(Page):
         else: self.inp('L2', None, merge_to=f'{END}2')
         self.f('W1', '=@TRUTH@', fmt='0.0000'); self.f('X1', '=@BELIEF@', fmt='0.00'); self.f('W2', '=@COMPLETE@', fmt='0'); self.f('W3', '=@CONF@', fmt='0.0000')
         self.connected()
-        if self.kind == 'importance': self.interests()
+        if self.kind == 'importance':
+            self.interests(); n = self.room('matters')
+            if n:
+                self.subtitle('Reasons It Matters More or Less (no score reads these yet: importance is the largest Effective above)')
+                self.sides('Matters more', 'Matters less')
+                self.id_text_truth('matters', n, 'Reason', 'Reason', *((sp.get('args') or {}).get(side, []) for side in ('agree', 'disagree')))
         elif self.kind == 'media':
             self.arguments('args', K['section'], K['blurb'], K['agree'], K['disagree'], K['patterns'], K['pattern_note'], 'Quality')
             self.arguments('iargs', K['section2'], K['blurb2'], K['agree2'], K['disagree2'], K['patterns2'], K['pattern_note2'], 'Impact', spec_key='iargs')
@@ -210,7 +223,7 @@ class SubPage(Page):
         self.title(K['section'], K['blurb'], link=K['wiki'])
         hr = self.heads([('B', 'Rank'), ('C', 'Interest (read from its page)'), ('F', 'Validity'), ('G', 'Bears'), ('H', 'Effective'), ('I', 'Relative'), ('J', 'Bearing page'), ('L', 'Measured by (from the interest page)'), ('S', 'Value')],
                         merges=[('C', 'E'), ('J', 'K'), ('L', 'R'), ('S', END)])
-        self.note(f'F{hr}', 'Validity: the truth score of the interest\'s page, where "[who] need [what]" is argued pro and con.')
+        self.note(f'F{hr}', 'Validity: the truth score of the interest\'s page, where "[who] want [what]" is argued pro and con.')
         self.note(f'G{hr}', 'Bears: how far this row really speaks to the interest. Read from a bearing page (copy Template Linkage, set Type = Interest, X = this row, Y = the interest) whose tab number goes in the Bearing page column; presumed 1 until one exists, the same burden-on-the-challenger rule as linkage.')
         self.note(f'H{hr}', 'Effective = Validity x Bears. The row\'s importance is the largest Effective in this table.')
         rows = [self.nxt(32) for _ in range(5)]; self.rows['interests'] = rows
@@ -339,7 +352,7 @@ class SubPage(Page):
         elif k == 'driver':
             self.check_table('Validity and claim strength, kept apart', [
                 ('The interest, read from its page', '=IF($D$4="","",$D$4)', None),
-                ('Validity: how legitimate the need is in general (X\'s page)', '=TEXT($K$4,"0.00")', None),
+                ('Validity: how legitimate the interest is in general (X\'s page)', '=TEXT($K$4,"0.00")', None),
                 ('Claim strength here: how much it actually drives this position (this page)', '=TEXT(@TRUTH@,"0.00")', None),
                 ('What would show the position is driven by something else', None, sp.get('bridge')),
                 ('Interest score on Y\'s page = Validity x Drives', '=TEXT($K$4*@TRUTH@,"0.00")', None)])

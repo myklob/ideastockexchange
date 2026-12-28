@@ -156,7 +156,7 @@
    "path": "verdicts.ties[0].objection",
    "action": "reword",
    "from": "Most U.S. adults also favor nondiscrimination protections (56% in Pew's February 2025 survey, and 72% for LGBTQ people in PRRI's 2025 American Values Atlas), and the Pew question asked only about protecting transgender people, so the gap between LGBTQ adults and U.S. adults is one of degree on a narrower question than the need states.",
-   "to": "Most U.S. adults favor nondiscrimination protections for LGBTQ people (72% in PRRI's 2025 American Values Atlas), so the gap between LGBT and non-LGBT adults in discrimination reported may not mean a like gap in the need for legal protection from discrimination.",
+   "to": "Most U.S. adults favor nondiscrimination protections for LGBTQ people (72% in PRRI's 2025 American Values Atlas), so the gap between LGBT and non-LGBT adults in discrimination reported may not mean a like gap in wanting legal protection from discrimination.",
    "why": "The objection argued against the Pew tie on protecting transgender people, which is no longer the tie; it now argues against the KFF tie from the same PRRI source.",
    "check": "The path is the tie objection, which may be reworded, and the from text matches. Without the change the objection would argue against a Pew question that is no longer the tie. The PRRI 72% is confirmed (n0.a0). 'Also' leans on a figure for LGBT adults that the tie page no longer shows, so it is dropped.",
    "round": 1
@@ -613,7 +613,7 @@
    "path": "research.needs[7].against[1].point",
    "action": "reword",
    "from": "Federal law already bars firing workers for being gay or transgender, since the Supreme Court's 2020 Bostock ruling, so part of this need is met in law.",
-   "to": "Federal law has barred employers from firing workers for being gay or transgender since the Supreme Court's 2020 Bostock ruling, so part of the need of LGBTQ adults for steady work without unfair treatment by employers is already met in law.",
+   "to": "Federal law has barred employers from firing workers for being gay or transgender since the Supreme Court's 2020 Bostock ruling, so part of the interest of LGBTQ adults in steady work without unfair treatment by employers is already met in law.",
    "why": "'This need' pointed at the need above; the sentence now names it.",
    "check": "The from text matches. The Bostock holding is confirmed (n7.a1), and 'this need' now names the need, so the sentence stands on its own. It passes the standalone check.",
    "round": 1

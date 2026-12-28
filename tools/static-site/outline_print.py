@@ -4,9 +4,9 @@ deletes nothing; a line edited in it becomes a correction request.
 
     python3 outline_print.py <key> [--depth N] [--cells words|all] [--content DIR]
 
-cells='words' is what a person gets from a page: its rows and the cells people write (the hook, the question, the
-bottom line). cells='all' is what a program or an export gets: every cell that is not empty, so the round trip is
-exact. depth is how many levels of claim pages and factor pages are followed below the page's own rows; a page
+cells='words' is what a person gets from a page: its rows and the cells people write (WORD_CELLS: the full wording, the
+logical form, the one-sentence bridge, a measure and its readings). cells='all' is what a program or an export gets:
+every cell that is not empty, so the round trip is exact. depth is how many levels of claim pages and factor pages are followed below the page's own rows; a page
 already printed in this printout is printed again only as its line, with '// its lines are printed above', which is
 also what stops a loop.
 
