@@ -844,7 +844,8 @@ headed by the site's name, not a slogan; and a heading the owner's template name
 2026-03-30 where it names them: Foundational Assumptions (sides Required to Accept This Belief / Required to Reject This
 Belief), Cost-Benefit Analysis (Potential Benefits / Potential Costs), Short vs. Long-Term (Short-Term (0-2 years) /
 Long-Term (5+ years)), Core Values Conflict, Interests and Motivations, Shared and Conflicting Interests, Resolution
-(his grouping of Best Compromise Solutions, Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting
+(his grouping of Best Compromise Solutions, Best Alternative to a Negotiated Agreement (added December 2026: what each side
+does if nothing is agreed, read by no score), Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting
 Opponents), which follow it a level down and come after Advertised vs. Actual Motivations and Dispute types; the two
 sides of a pair under one of those are a level below it again, `two_sided(level=5)`), Supporting
 Laws / Contradicting Laws, and General to Specific Belief Mapping (Upstream (More General) / Downstream (More Specific)).

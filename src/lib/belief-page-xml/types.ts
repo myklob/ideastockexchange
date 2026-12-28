@@ -91,6 +91,11 @@ export interface Labelled {
   label: string
 }
 
+/** What one side would do if nothing is agreed. */
+export interface Alternative extends Labelled {
+  side: Side
+}
+
 export interface Criterion extends Labelled {
   currentStatus: string
   threshold: string
@@ -164,7 +169,7 @@ export interface BeliefPage {
     longTerm: ClaimRow[]
     units: string[]
   }
-  resolution: { compromises: Labelled[]; obstacles: Labelled[] }
+  resolution: { compromises: Labelled[]; obstacles: Labelled[]; alternatives: Alternative[] }
   biases: { supporters: Labelled[]; opponents: Labelled[] }
   mapping: { upstream: RelatedBelief[]; downstream: RelatedBelief[]; similar: RelatedBelief[] }
   definitions: Definition[]
@@ -199,7 +204,7 @@ export function emptyBeliefPage(id: string, statement: string, topicCategory = '
     assumptions: { toAccept: [], toReject: [] },
     objectiveCriteria: [],
     costBenefit: { benefits: [], costs: [], shortTerm: [], longTerm: [], units: [] },
-    resolution: { compromises: [], obstacles: [] },
+    resolution: { compromises: [], obstacles: [], alternatives: [] },
     biases: { supporters: [], opponents: [] },
     mapping: { upstream: [], downstream: [], similar: [] },
     definitions: [],

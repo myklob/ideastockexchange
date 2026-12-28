@@ -262,6 +262,7 @@ model Belief {
   impactAnalysis    ImpactAnalysis?
   compromises       Compromise[]
   obstacles         Obstacle[]
+  alternatives      BestAlternative[]
   biases            BiasEntry[]
   mediaResources    MediaResource[]
   legalEntries      LegalEntry[]
@@ -1384,6 +1385,20 @@ model Obstacle {
   side        String // "supporter" or "opposition"
   description String
   /// Row score: performance of this obstacle's pro/con sub-debate. Sorts descending.
+  score       Float?
+  createdAt   DateTime @default(now())
+}
+
+/// Best Alternative to a Negotiated Agreement: what one side would do if nothing is
+/// agreed. A compromise holds only if it beats the best alternative of each side.
+model BestAlternative {
+  id       Int    @id @default(autoincrement())
+  beliefId Int
+  belief   Belief @relation(fields: [beliefId], references: [id])
+
+  side        String // "supporter" or "opposition"
+  description String
+  /// Row score: performance of this alternative's pro/con sub-debate. Sorts descending.
   score       Float?
   createdAt   DateTime @default(now())
 }

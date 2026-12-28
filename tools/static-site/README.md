@@ -637,9 +637,9 @@ numbers, so nothing renumbers. To ground a claim in evidence, fill its `etype` o
 ## How people take part
 
 There is no server, so GitHub is the backend. Every belief and claim page carries a form under every table it
-has (`render_site.BELIEF_FORMS` lists the twenty-five: reasons by side, findings, what would move it, predictions,
+has (`render_site.BELIEF_FORMS` lists the twenty-six: reasons by side, findings, what would move it, predictions,
 criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared
-interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
+interests, compromises, best alternatives, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar
 beliefs, definitions, people on the record) and a propose-a-belief form under Related Beliefs; a part of the
 template nobody has filled in is left off the page and gets a form for its first row, under "Add to this page". Linkage, importance,
 uniqueness, interest, equivalence and media pages carry forms under their argued tables (an importance page for an

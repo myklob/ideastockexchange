@@ -98,8 +98,8 @@ BOT = ('github-actions[bot]', '41898282+github-actions[bot]@users.noreply.github
 # every table a page carries that takes a row from a form, in the page's own order, then the cells of a topic
 # page; the shapes are copied from the rows already in content/edges.csv (see rows_for)
 PAGE_SECTIONS = ('argument', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term', 'component',
-                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias',
-                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
+                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'alternative',
+                 'bias', 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
 TOPIC_SECTIONS = tuple(k for k in IT.TOPIC_SECTIONS if k != 'topic_media')   # a media cell needs a media page, which a form cannot make
 SECTIONS = PAGE_SECTIONS + TOPIC_SECTIONS
 SIDES = ('agree', 'disagree')
@@ -150,7 +150,7 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
          'shared_interest': 'shared interest', 'compromise': 'compromise', 'motive': 'motive', 'dispute': 'dispute',
-         'obstacle': 'obstacle', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
+         'obstacle': 'obstacle', 'alternative': 'best alternative', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
          'downstream': 'narrower belief', 'similar': 'similar belief', 'definition': 'definition', 'person': 'person on the record',
          'impact': 'reason about influence', 'interest_listing': 'interest at stake', 'direction': 'position', 'strength': 'claim strength',
          'rung': 'rung', 'stack': 'assumption behind a position', 'topic_values': 'value', 'engagement': 'engagement',

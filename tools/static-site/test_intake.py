@@ -490,6 +490,7 @@ class TestTheFlow(unittest.TestCase):
             'compromise': ({'page': 'a', 'section': 'compromise', 'claim': '?', 'extra': 'premise: Plant where both agree'}, 'claim'),
             'motive': ({'page': 'a', 'section': 'motive', 'side': 'disagree', 'claim': '?', 'extra': 'advertised: TEXT | actual: Plant where both agree'}, 'claim'),
             'obstacle': ({'page': 'a', 'section': 'obstacle', 'side': 'agree', 'claim': '?'}, 'claim'),
+            'alternative': ({'page': 'a', 'section': 'alternative', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'bias': ({'page': 'a', 'section': 'bias', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'media': ({'page': 'a', 'section': 'media', 'side': 'agree', 'claim': '?'}, 'media'),
             'law': ({'page': 'a', 'section': 'law', 'side': 'agree', 'claim': '?', 'source': 'Plant where both agree'}, 'claim'),

@@ -2932,6 +2932,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         'cba': (re.escape('<span>Cost-Benefit Analysis</span>'), 'Potential Benefits', 'Potential Costs'),
         'interest': (r'<h3\b[^>]*>Interests and Motivations</h3>', 'Supporters', 'Opponents'),
         'motive': (r'<h3\b[^>]*>Advertised vs\. Actual Motivations</h3>', 'Supporters', 'Opponents'),
+        'alternative': (r'<h4\b[^>]*>Best Alternative to a Negotiated Agreement</h4>', 'Supporters', 'Opponents'),
         'obstacle': (r'<h4\b[^>]*>Primary Obstacles to Resolution</h4>', 'For supporters', 'For opponents'),
         'bias': (r'<h4\b[^>]*>Biases</h4>', 'Affecting Supporters', 'Affecting Opponents'),
         'media': (re.escape('<span>Media Resources</span>'), 'Supporting', 'Weakening'),
@@ -3773,7 +3774,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
 
     # every table a belief page carries, as the form ids: the arguments by side, then one per section
     SECTIONS = ('argument-agree', 'argument-disagree', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term',
-                'component', 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias',
+                'component', 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'alternative', 'motive', 'dispute', 'obstacle', 'bias',
                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person')
     CONTRIBUTE_FIELDS = {'template', 'labels', 'title', 'page', 'section', 'side', 'text', 'source', 'why', 'url', 'date', 'category',
                          'magnitude', 'mag_low', 'mag_high', 'units', 'who'}

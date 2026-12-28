@@ -508,6 +508,21 @@
           </xs:sequence>
         </xs:complexType>
       </xs:element>
+
+      <!-- What each side would do if nothing is agreed. A compromise holds only if it beats both. -->
+      <xs:element name="best-alternatives" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="alternative" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+                <xs:attribute name="side" type="sideType" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
     </xs:sequence>
   </xs:complexType>
 

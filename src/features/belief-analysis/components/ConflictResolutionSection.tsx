@@ -7,6 +7,7 @@ import type {
   SharedInterestItem,
   DisputeTypeItem,
   ObstacleItem,
+  AlternativeItem,
   CompromiseItem,
   BiasItem,
 } from '../types'
@@ -25,6 +26,8 @@ interface ConflictResolutionSectionProps {
   /** Best Compromise Solutions sub-section (canonical home per the July 2026
    *  template). Optional so reuse sites keep working without it. */
   compromises?: CompromiseItem[]
+  /** What each side would do if nothing is agreed. Drawn once one is listed. */
+  alternatives?: AlternativeItem[]
   /** Biases sub-section, last inside the framework (July 2026 template).
    *  Optional so reuse sites keep working without it. */
   biases?: BiasItem[]
@@ -320,8 +323,8 @@ function DisputeTypesTable({ rows }: { rows: DisputeTypeItem[] }) {
   )
 }
 
-/* ── Primary Obstacles to Resolution ────────────────────────────────────── */
-function ObstaclePairRow({ sup, opp }: { sup: ObstacleItem | null; opp: ObstacleItem | null }) {
+/* ── Best alternatives and obstacles, a side each ───────────────────────── */
+function SidesPairRow({ sup, opp }: { sup: ObstacleItem | null; opp: ObstacleItem | null }) {
   return (
     <tr>
       <td className={TD}>{sup?.description ?? <span>&nbsp;</span>}</td>
@@ -332,9 +335,9 @@ function ObstaclePairRow({ sup, opp }: { sup: ObstacleItem | null; opp: Obstacle
   )
 }
 
-function ObstaclesTable({ obstacles }: { obstacles: ObstacleItem[] }) {
-  const sup = [...obstacles.filter(o => o.side === 'supporter')].sort(byScoreDesc(o => o.score))
-  const opp = [...obstacles.filter(o => o.side === 'opposition')].sort(byScoreDesc(o => o.score))
+function SidesTable({ rows: listed, heads }: { rows: ObstacleItem[]; heads: [string, string] }) {
+  const sup = [...listed.filter(o => o.side === 'supporter')].sort(byScoreDesc(o => o.score))
+  const opp = [...listed.filter(o => o.side === 'opposition')].sort(byScoreDesc(o => o.score))
   const n = Math.max(sup.length, opp.length, 1)
   const rows = Array.from({ length: n }, (_, i) => i)
   const top = rows.slice(0, TABLE_TOP_LIMIT)
@@ -344,19 +347,19 @@ function ObstaclesTable({ obstacles }: { obstacles: ObstacleItem[] }) {
       <table className="w-full border-collapse border border-gray-300 text-sm">
         <thead>
           <tr className="bg-gray-100">
-            <th className={`${TH} w-[42%]`}>For Supporters</th>
+            <th className={`${TH} w-[42%]`}>{heads[0]}</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
-            <th className={`${TH} w-[42%]`}>For Opponents</th>
+            <th className={`${TH} w-[42%]`}>{heads[1]}</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
           </tr>
         </thead>
         <tbody>
           {top.map(i => (
-            <ObstaclePairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
+            <SidesPairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
           ))}
           <ExpandableRows moreCount={rest.length} colSpan={4}>
             {rest.map(i => (
-              <ObstaclePairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
+              <SidesPairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
             ))}
           </ExpandableRows>
         </tbody>
@@ -560,6 +563,7 @@ export default function ConflictResolutionSection({
   disputeTypes,
   obstacles,
   compromises,
+  alternatives,
   biases,
   interestsDashboardHref,
   readout,
@@ -659,10 +663,21 @@ export default function ConflictResolutionSection({
             <CompromisesTable compromises={compromises} />
           </>
         )}
+        {alternatives && alternatives.length > 0 && (
+          <>
+            <h4 className="text-sm font-semibold mt-4 mb-1 flex items-center gap-2">
+              <span>&#128682;</span> Best Alternative to a Negotiated Agreement
+            </h4>
+            <SidesTable rows={alternatives} heads={['Supporters', 'Opponents']} />
+            <p className="text-xs text-[var(--muted-foreground)] italic mt-1">
+              What each side would do if nothing is agreed. A compromise holds only if it beats both.
+            </p>
+          </>
+        )}
         <h4 className="text-sm font-semibold mt-4 mb-1 flex items-center gap-2">
           <span>&#128683;</span> Primary Obstacles to Resolution
         </h4>
-        <ObstaclesTable obstacles={obstacles} />
+        <SidesTable rows={obstacles} heads={['For Supporters', 'For Opponents']} />
         {biases && (
           <>
             <h4 className="text-sm font-semibold mt-4 mb-1 flex items-center gap-2">

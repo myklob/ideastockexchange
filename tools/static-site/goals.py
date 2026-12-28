@@ -41,14 +41,14 @@ GOALS = [
     dict(key='conflict', name='Automated conflict resolution',
          goal='Automating conflict resolution.',
          standing=PART,
-         built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed and '
-               'the obstacles to them. From those the site works out the kind of dispute, the primary interest on each side and '
+         built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed, '
+               'what each side would do if nothing is agreed, and the obstacles. From those the site works out the kind of dispute, the primary interest on each side and '
                'how easy a settlement looks. A prediction can show which interest each side has at stake in how it comes out. The site '
                'works out no compromise itself: each one is written in, as a claim to argue.',
          where=[('resolve.html', 'Conflict resolution'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'),
                 ('hardest.html', 'Hardest to resolve'), ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                 ('method.html#dispute', 'Kind of dispute')],
-         reads=[('data/ise.json', 'Every interest, shared interest, compromise and obstacle, as an entry of the belief it is listed on.')],
+         reads=[('data/ise.json', 'Every interest, shared interest, compromise, fallback if no deal is made and obstacle, as an entry of the belief it is listed on.')],
          code=['tools/static-site/render_site.py', 'tools/static-site/views.py', 'tools/static-site/groups/'],
          argued=['{topic:interests-not-positions}'],
          uses=['truth']),
@@ -223,7 +223,6 @@ LEFT = [
     ('Finish the draft beliefs.', 'conflict costs'),
     ("Choose between the app's two", 'rank'),
     ('Argue the reasons under the', 'party'),
-    ('Give each side its best', 'conflict'),
 ]
 
 

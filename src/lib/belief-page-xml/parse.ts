@@ -37,6 +37,7 @@ const LIST_ELEMENTS = new Set([
   'cost',
   'compromise',
   'obstacle',
+  'alternative',
   'bias',
   'related-belief',
   'definition',
@@ -289,6 +290,14 @@ export function parseBeliefPageXml(xml: string): BeliefPage {
     resolution: {
       compromises: labelled(child(resolution, 'compromises'), 'compromise'),
       obstacles: labelled(child(resolution, 'obstacles'), 'obstacle'),
+      alternatives: items(child(resolution, 'best-alternatives'), 'alternative').map((x, i) => {
+        const where = `<alternative> #${i + 1}`
+        return {
+          id: required(x, 'id', where),
+          label: required(x, 'label', where),
+          side: oneOf(SIDES, required(x, 'side', where), `${where} side`),
+        }
+      }),
     },
     biases: {
       supporters: labelled(child(biases, 'affecting-supporters'), 'bias'),
