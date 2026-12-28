@@ -139,7 +139,7 @@ Kinds of argument that carry weight with this group, each with who weighs it les
 |---|---|
 | [a conclusion that could headline a page as a claim]<br>What shows it: [the finding, e.g. 70% of [group] against 35% of U.S. adults]<br>[source, with a link]; checked [date] | [a conclusion]<br>What shows it: [the finding]<br>[source, with a link]; checked [date] |
 
-Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way. [How to read this](https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-conclusions)
+Conclusions where this group leans one way and the comparison group the other. [How to read this](https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-conclusions)
 
 ---
 

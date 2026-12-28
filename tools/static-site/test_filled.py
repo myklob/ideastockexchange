@@ -1628,14 +1628,17 @@ class WhatAThirdReadFound(OneBelief, unittest.TestCase):
         self.assertNotRegex(h, r'</div>\s*<br', 'an entry that ends in a line of its own is followed by a blank one')
 
     def test_a_group_page_says_what_its_interests_and_its_ties_each_take(self):
-        """Every group page said an interest page takes findings, which it refuses, and eight named a half of the conclusions they do not have."""
+        """Every group page said an interest page takes findings, which it refuses, and eight named a half of the conclusions they do not
+        have. The line under a heading is the same on every group page, so it has to be true of a page with one half as well."""
         pages, edges, topics, groups = everything()
-        for keep, said, not_said in ((('accepts', 'rejects'), 'accepts than rejects, or the reverse, where', ''), (('accepts',), 'this group accepts than rejects, where', 'rejects than accepts'), (('rejects',), 'this group rejects than accepts, where', 'accepts than rejects')):
+        halves = {'accepts': 'More of the group accepts than rejects', 'rejects': 'More of the group rejects than accepts'}
+        for keep in (('accepts', 'rejects'), ('accepts',), ('rejects',)):
             d = tempfile.mkdtemp(prefix='filled-one-'); self.made.append(d)
             IT.write_csv(pages, [e for e in edges if e['section'] != 'group_conclusion' or e['side'] in keep], d, topics=topics, groups=groups)
             c = self.RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}; h = words(self.RS.finish(self.RS.render_group(c, 'g', 'x')))
-            part = h[h.index('Conclusions Others Do Not Share'):]; self.assertIn(said, part)
-            if not_said: self.assertNotIn(not_said, part)
+            part = h[h.index('Conclusions Others Do Not Share'):]; self.assertIn('Conclusions where this group leans one way and the comparison group the other.', part)
+            for side, head in halves.items(): self.assertEqual(head in part, side in keep, f'{head}: {keep}')
+            self.assertNotRegex(part.replace(halves['accepts'], '').replace(halves['rejects'], ''), 'accepts than rejects|rejects than accepts', 'a line speaks of a half the page may not have')
             foot = h[h.rindex('motivates this group'):]; self.assertIn('the page of the claim that ties it to them, which takes reasons and findings', foot)
             self.assertEqual((IT.holds('interest', 'evidence'), IT.holds('claim', 'evidence')), (False, True), 'the page says which of the two takes findings')
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ise_tables.py'), encoding='utf-8') as fh: self.assertNotIn("a group's needs", fh.read())

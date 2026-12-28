@@ -8130,9 +8130,7 @@ def render_group(c, gkey, title):
         o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
         o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Who weighs it less')) + '</section>')
     if has['conclusions']:
-        sides = {(e.get('side') or 'accepts') for e in by['group_conclusion']}
-        which = ('accepts than rejects, or the reverse' if len(sides) > 1 else 'accepts than rejects' if 'accepts' in sides else 'rejects than accepts')
-        o.append(H.section(GROUP_PART['conclusions'], f'Conclusions more of this group {which}, where the comparison group leans the other way.', GUIDE.link('group-conclusions'), anchor='conclusions'))
+        o.append(H.section(GROUP_PART['conclusions'], 'Conclusions where this group leans one way and the comparison group the other.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
             # the finding above a conclusion already sets the group against its comparison; a reading that shares a
             # figure with it is the same measure said twice, and only a reading the finding gives none of adds one

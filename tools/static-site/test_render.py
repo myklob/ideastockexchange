@@ -4090,8 +4090,9 @@ class TestPeopleCanTakePart(unittest.TestCase):
     SECTIONS = ('argument-agree', 'argument-disagree', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term',
                 'component', 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'alternative', 'motive', 'dispute', 'obstacle', 'bias',
                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person')
-    CONTRIBUTE_FIELDS = {'template', 'labels', 'title', 'page', 'section', 'side', 'text', 'source', 'why', 'url', 'date', 'category',
-                         'magnitude', 'mag_low', 'mag_high', 'units', 'who'}
+    # what GitHub fills in from an address: the boxes the issue form itself declares, and the three every form of GitHub's takes
+    with open(os.path.join(HERE, '..', '..', '.github', 'ISSUE_TEMPLATE', 'contribute.yml'), encoding='utf-8') as fh:
+        CONTRIBUTE_FIELDS = {'template', 'labels', 'title'} | set(re.findall(r'^\s+id: (\w+)$', fh.read(), re.M))
     BELIEF_FIELDS = {'template', 'labels', 'title', 'text', 'topic', 'agree', 'disagree', 'source'}
 
     @classmethod
@@ -4803,7 +4804,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
                                'added by <a href="../u/ann.html">@ann</a> on 2026-09-02')
         self.assertEqual(h.count('class="src prov"'), 1, 'a row with no provenance grew a line')
         import render_site as RS
-        self.assertEqual(RS.provenance_line({'url': 'javascript:alert(1)'}), '', 'an address that is not a web address is linked')
+        self.assertEqual(RS.provenance_line({'url': 'javascript:alert(1)'}), '<div class="src prov">Read at javascript:alert(1)</div>', 'what is not a web address is words and never a link')
         self.assertEqual(RS.provenance_line({'added': '2026-01-02'}), '<div class="src prov">Added 2026-01-02</div>')
 
     def test_the_counts_sit_on_the_heading_line_and_are_called_votes_not_a_score(self):

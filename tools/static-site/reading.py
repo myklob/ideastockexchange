@@ -826,8 +826,8 @@ GROUP_PARTS = [
      'experience, to market outcomes, to peer-reviewed data. Where a source shows who weighs one less, the page names them. '
      'Knowing them says which reasons can reach the group.'),
     ('group-conclusions', 'Conclusions Others Do Not Share',
-     'Conclusions more of the group accepts than rejects, on the left, or rejects than accepts, on the right, where the '
-     'comparison group leans the other way, with the readings that show the gap.'),
+     'Conclusions where the group leans one way and the comparison group the other, with the readings that show the gap. What '
+     'more of the group accepts than rejects is on the left, and what more of it rejects than accepts is on the right.'),
     ('group-record', 'What They Did',
      'Votes, spending, ballot measures, lawsuits and decisions, each beside the interests it fits and the interests it cuts against. '
      'A record that cuts against an interest is a reason to doubt the interest motivates the group, and belongs on the page of its tie.'),
