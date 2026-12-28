@@ -1,0 +1,53 @@
+name: Count public votes from accounts
+
+# Readers' accounts live in a database outside this repository (tools/static-site/signin.py), and a page shows a visitor
+# who is not signed in the count of public votes as it was last written here. Each night this asks the database how many
+# public votes each claim has and writes the answer to content/account_votes.csv: counts only, with no name and no
+# account in them, so a vote its reader makes private or deletes is out of the next count and nothing in the
+# repository's history says whose it was. The database's own function gives the counts to anyone who asks with the
+# project's public key, so this job holds no secret.
+#
+# While tools/static-site/signin.csv names no project the site has no accounts, and this stops after one line.
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  workflow_dispatch:
+
+# contents: write pushes the count to the default branch. actions: write starts the publish workflow, because a push
+# made with the workflow's own token starts no push-triggered run.
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: signin-count
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Ask the accounts how many public votes each claim has
+        run: python3 tools/static-site/signin.py counts tools/static-site/content
+      - name: Write the count down if it changed, and start the publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          file=tools/static-site/content/account_votes.csv
+          if [ -z "$(git status --porcelain -- "$file")" ]; then echo "The count is as it was."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "Count the public votes held in readers' accounts"
+          # something else may have reached the branch since the checkout: the count is one file nobody else writes
+          for try in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then gh workflow run pages.yml --ref "$BRANCH"; exit 0; fi
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "The count could not be pushed." >&2
+          exit 1

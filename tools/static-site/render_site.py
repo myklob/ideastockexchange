@@ -41,6 +41,7 @@ import wars as WARS, site_api as API
 import history as HISTORY
 import recount as RECOUNT
 import ads as ADS
+import signin as SIGNIN
 import builders as BUILDERS
 import goals as GOALS
 import aif as AIF
@@ -3543,11 +3544,34 @@ GITHUB_FORM = '%s opens a filled-in form on GitHub, which needs a free account.'
 LEAVES = ' target="_blank" rel="nofollow noopener"'
 
 
-def thumb(url, vote, word, tip, count):
+# Reader accounts (signin.py), as this build was told of them. Off unless build() is handed a project, and read by
+# nothing that scores a page: it decides whether a page says Sign in, and how a thumb's count is written.
+ACCT = dict(SIGNIN.OFF)
+
+
+def thumb(url, vote, word, tip, count, github=None):
     """One thumb: the icon, the count beside it, and the word a screen reader says in place of the icon. Its hover text
-    ends with VOTE_GO, and a weak linkage's with WEAK_TIP before it, which page.js adds because every thumb says the same."""
+    ends with VOTE_GO, and a weak linkage's with WEAK_TIP before it, which page.js adds because every thumb says the same.
+    Where readers have accounts, `github` is how many of the count came through GitHub's form: account.js shows a
+    signed-in reader that many and the public votes the accounts hold now, so the count they see is the one they move."""
+    g = f' data-g="{github}"' if github else ''
     return (f'<a class="vote {"up" if vote == "agree" else "down"}" title="{esc(f"{tip} ({count} counted so far).")}" '
-            f'href="{esc(url)}" rel="nofollow"><span class="sr">{esc(word)}</span><span class="vc">{count}</span></a>')
+            f'href="{esc(url)}" rel="nofollow"{g}><span class="sr">{esc(word)}</span><span class="vc">{count}</span></a>')
+
+
+def github_votes(c, item):
+    """The votes on a thumb's item ('key', or 'key on' for a linkage) that came through GitHub's form, where the count
+    beside the thumb also holds votes from accounts; None where it holds nothing else."""
+    return getattr(c, 'vote_github', {}).get(item, {'agree': 0, 'disagree': 0}) if SIGNIN.on(ACCT) else None
+
+
+def who_voted(c, item, key):
+    """The link to who voted on an item: the site's own list where readers have accounts, GitHub's list of the issues
+    that recorded each vote where they do not."""
+    if SIGNIN.on(ACCT):
+        from urllib.parse import quote
+        return f'<a class="vn" href="../{SIGNIN.PAGE}?on={quote(item)}">see who voted</a>'
+    return f'<a class="vn" href="{esc(votes_search(key))}" rel="nofollow">see who voted</a>'
 
 
 def vote_links(c, pid, words=('Feels true', 'Feels false'), lead=None, detail=False,
@@ -3561,11 +3585,12 @@ def vote_links(c, pid, words=('Feels true', 'Feels false'), lead=None, detail=Fa
     said = None if c.kind(pid) in ('belief', 'claim', 'interest', 'media') else c.standalone(pid)
     if lead is None and words[0] == 'Feels true': lead = 'Feels true:'
     out = ['<span class="votes">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
+    g = github_votes(c, key)
     for v, w, t in zip(('agree', 'disagree'), words, tips):
-        out.append(thumb(vote_url(key, v, text=said), v, w, t, n[v]) + ' ')
+        out.append(thumb(vote_url(key, v, text=said), v, w, t, n[v], g and g[v]) + ' ')
     total = n['agree'] + n['disagree']
     if detail and total:
-        out.append(f'<a class="vn" href="{esc(votes_search(key))}" rel="nofollow">see who voted</a> ')
+        out.append(who_voted(c, key, key) + ' ')
         # the share and its gap from the analysis wait for MIN_VOTERS, as the ranked list does: one vote is 100%
         if total >= MIN_VOTERS:
             share = n['agree'] / total
@@ -3594,10 +3619,11 @@ def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it')
     said = () if y == here and c.kind(y) in ('belief', 'claim', 'interest', 'media') else (c.standalone(x), c.standalone(y))
     to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
+    g = github_votes(c, f'{kx} {ky}')
     for v, w, t in (('agree', 'strong', f'Strong: {who} bears on {to}'), ('disagree', 'weak', f'Weak: {who} bears little on {to}')):
-        out.append(thumb(vote_url(kx, v, ky, *said), v, w, t, n[v]) + ' ')
+        out.append(thumb(vote_url(kx, v, ky, *said), v, w, t, n[v], g and g[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
-        out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">see who voted</a>')
+        out.append(who_voted(c, f'{kx} {ky}', kx))
     out.append('</span>')
     return ''.join(out)
 
@@ -3839,7 +3865,7 @@ def outline_link(key, up, belief=False):
 def contribute_script(up, page=None, parts=()):
     """The script behind a page's forms, thumbs and links to GitHub and, for a page with Add links (`page` its key,
     `parts` its markup so far), the forms those links are buttons of."""
-    return (github_forms(page, ''.join(parts)) if page else '') + f'<script src="{up}contribute.js" defer></script>'
+    return (github_forms(page, ''.join(parts)) if page else '') + f'<script src="{up}contribute.js" defer{" data-acct" if SIGNIN.on(ACCT) else ""}></script>'
 
 
 def read_votes(content, detail=False):
@@ -5351,7 +5377,7 @@ def site_map(c):
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
-        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), ('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
+        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE)] + ([(SIGNIN.PAGE, SIGNIN.TITLE)] if SIGNIN.on(ACCT) else []) + [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('questions.html', QUESTIONS_TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), (RANKING_PAGE, RANKING_TITLE), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
@@ -5793,6 +5819,23 @@ def ad_notes(cfg):
             ('Where it is shown', drawn + 'Google&rsquo;s script runs only on pages a person has read, and an entry added since may not have been read yet. There, '
                                   'this site&rsquo;s AdSense settings decide whether Google places advertisements of its own, which can be inside the content.')]
 
+def render_account(c, title):
+    """The page a signed-in reader's account lives on, and where anyone sees who voted in public on a claim or what one
+    account made public. It is the same file for every reader: account.js fills it from the account service, so nothing
+    of anybody's is written into the site."""
+    o = [root_head(SIGNIN.TITLE, [('Home', 'index.html'), (SIGNIN.TITLE, '')], main_class='index')]
+    o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{SIGNIN.TITLE}</h1>')
+    o.append(deck('Your votes, who sees each one, and everything kept for you.', ''))
+    o.append('<div id="account-app" hidden></div>'
+             '<noscript><p>An account needs scripts switched on. Without one, every page reads the same.</p></noscript>')
+    o.append(about_foot([('What an account is for', 'A thumb or a rating kept in an account can be counted, where one kept in a browser is seen by nobody else. '
+                          'You choose, for each one, whether it is public or private.'),
+                         ('What a vote does', 'A vote says what you feel, and moves no score. What is popular and what is strong are tracked apart.')],
+                        [(f'{GUIDE.PAGE}#votes', 'What a vote says'), ('privacy.html#accounts', 'What an account keeps')], 'About an account'))
+    o.append(stamp(c) + FOOT.replace('</main>', f'<script src="{SIGNIN.SCRIPT}" defer></script></main>', 1))
+    return ''.join(o)
+
+
 def render_privacy(c, title):
     """What a visit to the site tells anyone, and how advertising is kept apart from the pages: one template of short
     notes, with the advertising notes saying what runs today and who places it (ad_notes). An ad network asks for
@@ -5822,11 +5865,18 @@ def render_privacy(c, title):
         runs.append(('Some advertising here' if google else 'Advertising here') + ' is sold directly to the advertiser named under each '
                     'advertisement. It is plain words and one link, with no cookie and no tracking from this site.')
     runs = ' '.join(runs) or 'No advertising runs on this site today.'
+    acct = SIGNIN.on(ACCT)
+    # with accounts the site does keep something, for a reader who signs in and for nobody else
+    cookies = 'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.'
+    if acct:
+        records = ('Nothing, unless you sign in. The pages are a set of files, and the site '
+                   + ('keeps no counter of visits and sets no cookies itself. ' + cookies if google else 'sets no cookies and keeps no counter of visits.'))
+    else:
+        records = ('Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
+                   'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. ' + cookies)
     o.append('<section>' + notes([
-        ('What this site records', ('Nothing. The site is a set of files, with no accounts of its own, no cookies of its own and no counter of visits.' if not google else
-                                   'Nothing. The site is a set of files, with no accounts of its own and no counter of visits, and it sets no cookies itself. '
-                                   'Google&rsquo;s advertising does, and a browser keeps some of those under this site&rsquo;s address.')
-                                   + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you choose to have it counted on GitHub.'),
+        ('What this site records', records + ' A thumb you click, or a number from 1 to 10 you choose, is kept in your own browser&rsquo;s storage and sent nowhere, unless you '
+                                   + ('sign in, which keeps it in your account instead.' if acct else 'choose to have it counted on GitHub.')),
         ('My answers', f'What you answer on <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> is kept by your own browser, on your own device. It is sent '
                        'nowhere and no score reads it. Clear every answer on that page removes it.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
@@ -5834,16 +5884,16 @@ def render_privacy(c, title):
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
         ('Prices on Polymarket', 'Show its price, beside a linked market, opens a card that comes from Polymarket, which then learns your IP address and '
                                  'may keep data in your browser. Nothing is asked of Polymarket until you press it.'),
-        ('Taking part', 'Adding a reason or a bet, or having a vote counted for everyone, opens an issue on GitHub under your GitHub account. What you add is public, with '
+        ('Taking part', ('Adding a reason or a bet' if acct else 'Adding a reason or a bet, or having a vote counted for everyone,') + ' opens an issue on GitHub under your GitHub account. What you add is public, with '
                         'your account name on it, and stays in the site&rsquo;s public history.'),
-        ('What runs today', runs, 'ads')] + google + ad_notes(cfg)) + '</section>')
+        ('What runs today', runs, 'ads')] + google + ad_notes(cfg) + (SIGNIN.privacy(ACCT) if acct else [])) + '</section>')
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
 
 def render_reading(c, title):
     """How to read a belief page (reading.py): every explanation the belief page links to from its section headings."""
-    return GUIDE.render(c, root_head, lambda c: stamp(c) + FOOT, MIN_VOTERS)
+    return GUIDE.render(c, root_head, lambda c: stamp(c) + FOOT, MIN_VOTERS, SIGNIN.on(ACCT))
 
 
 # What the home page leaves out by Score, in the words its foot uses. A belief is named apart from a claim page: the
@@ -10893,7 +10943,7 @@ def page_js():
     return js.replace(hole, json.dumps(shared, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
 
 
-def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False, advertise=False):
+def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False, advertise=False, signin=None):
     """Render the site: every belief in the tables, however far along, because an argument somebody started is
     never thrown away. A belief that meets publish.CORE_BAR is complete and comes first in every ranking; the
     rest are drafts, marked as such, each saying what it still needs, and listed in data/drafts.json. With
@@ -10902,7 +10952,13 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     With advertise, the advertising the owner's file names is added to the finished pages. Only the build that
     publishes asks for it (the command line, below). Every test but test_ads.py builds without it, so a sponsor's words are
     on no page another test reads: the tests that hold the site's own wording would otherwise read an advertiser's sentence as
-    the site's and stop a publish over a word no rule forbids an advertiser."""
+    the site's and stop a publish over a word no rule forbids an advertiser.
+
+    With signin (signin.py's reading of signin.csv, once it names a project), readers can sign in: pages say so,
+    account.js and the account page are written, and the public votes the accounts held at the last nightly count are
+    added to the count beside each thumb. Without it the site has no accounts and no page mentions one."""
+    global ACCT
+    ACCT = dict(signin) if SIGNIN.on(signin) else dict(SIGNIN.OFF)
     source, drafts = (PUBLISH.staged(entry) if gate else (entry, None))
     if drafts is not None and not any(not m for m in drafts.values()):
         raise SystemExit('No belief meets the publish bar (publish.CORE_BAR), so there is nothing to publish. '
@@ -10913,6 +10969,10 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.prov = provenance(entry)
     content = entry if os.path.isdir(entry) else os.path.join(os.path.dirname(os.path.abspath(entry)), 'content')
     c.votes, c.vote_latest, c.vote_rows, c.relevance = read_votes(content, detail=True) if os.path.isdir(content) else ({}, {}, [], {})
+    # the public votes readers' accounts held at the last nightly count join the ones recorded through GitHub. A count
+    # is all the repository has of them: no name, and no vote its reader keeps private (signin.py)
+    if SIGNIN.on(ACCT):
+        c.votes, c.relevance, c.vote_latest, c.vote_github = SIGNIN.merged(c.votes, c.relevance, c.vote_latest, SIGNIN.read_counts(content) if os.path.isdir(content) else [], set(c.tabs))
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
     c.marks = MARKET.read_marks(content)
@@ -10993,7 +11053,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'method.html'), 'w') as fh:
         c.steady = any(ready_of(c, p)[0] for p in c.beliefs)
         fh.write(finish(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, page_script(), help_line())))
-    _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS)
+    _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS + (SIGNIN.CSS if SIGNIN.on(ACCT) else ''))
     _write(os.path.join(outdir, 'page.js'), page_js())
     _write(os.path.join(outdir, '.nojekyll'), '')
     # taking part: the duplicate check on the page reads every claim in the FULL tables, drafts included,
@@ -11037,6 +11097,13 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
             json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
     _write(os.path.join(outdir, PERSONAL.PAGE), finish(render_mine(c, title)))
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'personal.js'), os.path.join(outdir, 'personal.js'))
+    # reader accounts, only once a project is named: the page, the script a page loads for a reader who signs in, and
+    # what that script is told. All of it is public; the project's secret key is never in the repository
+    if SIGNIN.on(ACCT):
+        _write(os.path.join(outdir, SIGNIN.PAGE), finish(render_account(c, title)))
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), SIGNIN.SCRIPT), os.path.join(outdir, SIGNIN.SCRIPT))
+        with open(os.path.join(outdir, 'data', SIGNIN.DATA), 'w', encoding='utf-8') as fh:
+            json.dump(dict(SIGNIN.for_page(ACCT), github=f'{REPO}/issues?q='), fh, separators=(',', ':'))
     # every war of ideas on a page of its own, the list of them, and the files a game reads (site_api.py)
     if wars_of(c):
         os.makedirs(os.path.join(outdir, 'w'))
@@ -11158,7 +11225,7 @@ if __name__ == '__main__':
     argv = [a for a in sys.argv[1:] if not a.startswith('--')]
     entry = argv[0] if len(argv) > 0 else os.path.join(HERE, 'ISE_Data_Entry.xlsx')
     out = argv[1] if len(argv) > 1 else os.path.join(HERE, 'site')
-    c, broken = build(entry, out, gate='--complete-only' in sys.argv, advertise=True)
+    c, broken = build(entry, out, gate='--complete-only' in sys.argv, advertise=True, signin=SIGNIN.read())
     n = len(c.specs); size = site_size(out)
     print(f'{n} pages -> {out}  ({size / 1e6:.1f} MB)  broken internal links: {len(broken)} {broken[:5]}')
     if SIM.outgrown(len(c.sim.texts)): print(SIM.outgrown(len(c.sim.texts)))

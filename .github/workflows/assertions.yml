@@ -39,5 +39,7 @@ jobs:
       - run: pip install -r tools/static-site/requirements.txt
       - name: Install xmllint so the XML schema test runs instead of skipping
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxml2-utils
+      - name: Make sure PostgreSQL is here, so the rules that keep a private vote private are tested
+        run: ls /usr/lib/postgresql/*/bin/initdb || sudo apt-get install -y --no-install-recommends postgresql
       - name: Check the suite actually checked something
         run: python3 tools/static-site/check_assertions.py

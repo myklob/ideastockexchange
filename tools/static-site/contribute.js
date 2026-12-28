@@ -419,6 +419,7 @@
   }
   /* every thumb in a part of the page drawn as this reader left it; kept is false when the browser would not store the vote */
   function showVotes(scope, kept) {
+    if (signed()) return;
     var votes = readKept(VOTES), thumbs = scope.querySelectorAll('a.vote');
     for (var i = 0; i < thumbs.length; i++) {
       var a = thumbs[i], v = parseVote(a.getAttribute('href')), on = !!v && votes[v.id] === v.vote, box = a.parentNode;
@@ -431,12 +432,14 @@
       var sr = a.querySelector('.sr'), word = (sr || a).textContent.replace(/^feels /i, '');
       var note = el('span', 'Feels ' + word + ' to you. ' + (kept === false ? 'This browser will not save it. ' : 'Saved in this browser only. '),
         {'class': 'vn mine', 'data-vote': v.vote, role: 'status'});
-      note.appendChild(el('a', 'Count it for everyone (GitHub account)', {href: a.getAttribute('href'), target: '_blank', rel: 'nofollow noopener'}));
+      note.appendChild(ACCT ? el('a', 'Sign in to count it', {'class': 'signin', href: UP + 'account.html'}) :
+        el('a', 'Count it for everyone (GitHub account)', {href: a.getAttribute('href'), target: '_blank', rel: 'nofollow noopener'}));
       box.appendChild(note);
     }
   }
   /* On a claim's own page: how much the reader supports it, 1 to 10. The same number again takes it back. */
   function showRating(box, kept) {
+    if (signed()) return;
     var got = readKept(RATINGS)[box.getAttribute('data-rate')], buttons = box.querySelectorAll('button');
     for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(got === i + 1));
     box.querySelector('.said').textContent = !got ? '1 is not at all, 10 is completely.' :
@@ -560,6 +563,19 @@
   /* how this page reaches the site root, read from the address the page loaded this script by */
   var UP = ((SCRIPT && SCRIPT.getAttribute('src')) || '').replace(/[^\/]*$/, '');
   var lazy = {forms: null, started: false, pending: null};
+  /* Reader accounts (account.js) load only where the build switched them on (data-acct on this script's tag) and the reader
+     is signed in, has come back from signing in, or asks to. Signed in, that script keeps and draws the thumbs. */
+  var ACCT = !!SCRIPT && SCRIPT.getAttribute('data-acct') != null, acct = null;
+  function signed() { return !!(root && root.ISEAccount && root.ISEAccount.on()); }
+  function account(again) {
+    if (!acct) { acct = el('script', '', {src: UP + 'account.js'}); document.head.appendChild(acct); }
+    if (again) acct.addEventListener('load', function () { again.click(); });
+  }
+  function showKept() {
+    var scales = document.querySelectorAll('.rate[data-rate]');
+    for (var i = 0; i < scales.length; i++) showRating(scales[i]);
+    showVotes(document);
+  }
 
   function useForms(markup) {
     var box = document.createElement('div'), found, i;
@@ -675,6 +691,13 @@
     document.addEventListener('pointerdown', used, true);
     document.addEventListener('click', used, true);
     wireVotes();
+    if (ACCT) {
+      if (readKept('ise-session').access_token || /[#&?](code|access_token|error|error_description)=/.test(root.location.hash + root.location.search)) account();
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a.signin') : null;
+        if (a && !root.ISEAccount) { ev.preventDefault(); account(a); }
+      });
+    }
     /* A link whose form is open closes it, as a button that opens a popover does. The browser has already closed
        the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
     var closing = null;
@@ -710,7 +733,7 @@
 
   var api = {FLAG: FLAG, words: words, grams: grams, idf: idf, score: score, build: build, fold: fold,
     nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, onPhone: onPhone, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
-    listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM};
+    listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM, showKept: showKept};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

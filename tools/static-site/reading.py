@@ -150,7 +150,7 @@ ENGINE_LINES = {
 WORDS = ('no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten')
 
 
-def sections(min_voters=3):
+def sections(min_voters=3, signin=False):
     """(anchor, the heading it explains, paragraphs of HTML, (words, method-page link) or None), in page order.
     `min_voters` is render_site.MIN_VOTERS, the number of voters before a share of them is printed."""
     C = dict(CONSTS)
@@ -221,9 +221,14 @@ def sections(min_voters=3):
             'to you; the number says how strongly you stand behind the claim once you have read the reasons for it and against it. '
             'It moves no score. Whether a thumb or a number is the better question is argued on '
             '<a href="p/site-scores-arguments-ask-readers.html">its own page</a>.',
-            'Your thumbs and your numbers are kept in your own browser and nobody else sees them, because the site is a set of files with no server to '
-            'send them to. The link that appears after a vote sends that one vote to GitHub, which takes a free account, and it is '
-            'then counted for everyone. The figure beside a thumb is the votes counted that way. Once '
+            # where a reader can sign in (signin.py), a vote is counted by signing in, and the reader says who sees it
+            ('Your thumbs and your numbers are kept in your own browser and nobody else sees them, unless you sign in. An account takes an email '
+             'address and no password, and keeps them for you in place of the browser. Each one is public or private, as you choose: a public '
+             'vote is counted and listed under the name you chose, and a private vote is in no count. The figure beside a thumb is the public '
+             'votes, with those sent earlier through GitHub. Once ' if signin else
+             'Your thumbs and your numbers are kept in your own browser and nobody else sees them, because the site is a set of files with no server to '
+             'send them to. The link that appears after a vote sends that one vote to GitHub, which takes a free account, and it is '
+             'then counted for everyone. The figure beside a thumb is the votes counted that way. Once ') +
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share saying the claim feels true beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument. What is popular and what is strong are tracked apart, and '
@@ -928,9 +933,9 @@ def other_pages():
 ANCHORS = {a for a, *_ in sections()}
 
 
-def render(c, root_head, foot, min_voters=3):
+def render(c, root_head, foot, min_voters=3, signin=False):
     """The whole page. `root_head` and `foot` are render_site's, so the page wears the site's head and footer."""
-    S = sections(min_voters)
+    S = sections(min_voters, signin)
     o = [root_head('How to read a belief page', [('Home', 'index.html'), ('How to read a belief page', '')], main_class='index')]
     o.append('<p class="kind">Idea Stock Exchange</p><h1>How to read a belief page</h1>')
     o.append('<p class="lede">Every belief and claim page follows the same order; a section with nothing in it is left out, '
