@@ -375,7 +375,7 @@ class TestTheFlow(unittest.TestCase):
         """A newer reading of a yardstick, another source or a new figure, sent with the words of an entry the page has. A post
         changes no entry, so the issue used to close as a duplicate and the reading went with it."""
         pages, edges = IT.read_csv(self.d)
-        pages.append(dict(key='w1', kind='media', text='Street Notes', where_found='https://example.org/notes')); edges.append(dict(page='a', section='media', side='agree', claim='w1'))
+        pages.append(dict(key='w1', kind='media', text='Street Notes', where_found='City Press, 2024, https://example.org/notes')); edges.append(dict(page='a', section='media', side='agree', claim='w1'))
         for e in edges:
             if e['claim'] == 'e1': e['extra'] = 'url: https://example.org/survey'
             if e['claim'] == 'k1': e['who'] = 'i1'
@@ -397,7 +397,7 @@ class TestTheFlow(unittest.TestCase):
                 contribute(section='prediction', text='Planted blocks will read cooler within five years.', source='By 2031; the city heat map', number=9),
                 contribute(section='cba', text='Cooler streets reduce heat illness.', estimate=dict(magnitude='10.0', units='Cases'), number=10),
                 contribute(section='evidence', text='Shaded streets measure cooler than bare ones.', url='example.org/survey', number=12),
-                contribute(section='media', text='Street Notes', url='https://example.org/notes', number=13),
+                contribute(section='media', text='Street Notes', url='https://example.org/notes', number=13), contribute(section='media', text='Street Notes', source='City Press', number=15),
                 contribute(section='cba', text='Cooler streets reduce heat illness.', estimate=dict(who='residents need cool streets in summer'), number=14)]
         for ev in same:
             n = str(ev['issue']['number'])
@@ -477,30 +477,45 @@ class TestTheFlow(unittest.TestCase):
         for i, (section, more) in enumerate([('topic_values', {'side': 'disagree'}), ('stack', {'category': 'oppose'}), ('engagement', {'side': 'disagree', 'category': '2'})]):
             text = f'What nobody\u2019s part {dict(topic_values=3, stack=4, engagement=8)[section]} holds'
             with self.subTest(section=section, whose='the other side'): self.assertEqual(self.go(contribute(page='t', section=section, text=text, number=300 + i, **more))['did'], 'pr')
+        # a topic's yardstick holds its reading and where that comes from in one cell
+        read = lambda n, **kw: (lambda ev: (ev['issue'].update(body=ev['issue']['body'] + f'\n\n### Latest reading\n\n{kw.pop("reading", NONE)}'), ev)[1])(contribute(page='t', section='criteria', text='Shade over the walk at noon', number=n, source=kw.pop('source', NONE)))
+        self.assertEqual(self.go(read(306, reading='31 percent of blocks', source='City heat map, 2026'))['did'], 'pr')
+        for n, kw in ((307, dict(source='city heat map')), (308, dict(reading='31 percent of blocks')), (309, dict(reading='31 percent of blocks', source='City heat map, 2026'))): self.assertEqual(self.go(read(n, **kw))['did'], 'duplicate', kw)
+        self.assertEqual(self.go(read(304, reading='40 percent of blocks'))['asks'], ['Latest reading ("40 percent of blocks")'])
+        # the same words in another part are another entry
+        self.assertEqual(self.go(contribute(page='a', section='dispute', text='What nobody\u2019s part 0 holds', number=305))['did'], 'pr')
         # one of several values in one cell, and a belief at another place on the scale, which somebody has to decide
         pages, edges = IT.read_csv(self.d); edges.append(dict(page='t', section='topic_values', side='agree', extra='advertised: fairness; public health')); IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d))
-        self.assertEqual(self.go(contribute(page='t', section='topic_values', text='Public health', number=310))['did'], 'duplicate')
+        for i, typed in enumerate(('Public health', 'Fairness; public health', 'public health ; Fairness.')): self.assertEqual(self.go(contribute(page='t', section='topic_values', text=typed, number=310 + 20 * i))['did'], 'duplicate', typed)
+        self.assertEqual(self.go(contribute(page='t', section='topic_values', text='Fairness; quiet streets', number=370))['did'], 'pr')
+        # a claim is on one place of a topic's page as well as another, and what is new beside it is asked for
+        self.assertEqual(self.go(contribute(page='t', section='strength', category='Strong', text='Trees cool the streets beneath them.', number=371))['did'], 'placed')
+        self.assertEqual(self.go(contribute(page='t', section='rung', category='A.1', text='Trees cool the streets beneath them.', number=372))['did'], 'placed'); before = self.tables()
+        done = self.go(contribute(page='t', section='rung', category='A.1', text='Trees cool the streets beneath them.', source='City heat map, 2026', number=373))
+        self.assertEqual((done['did'], done['asks'], self.tables()), ('request', ['Source ("City heat map, 2026")'], before)); self.assertIn('This is already listed on that page, so it is counted as your vote', self.told('373'))
         done = self.go(contribute(page='t', section='direction', category='-50', text='What nobody\u2019s part 5 holds', number=311)); self.assertEqual((done['did'], done['asks']), ('request', ['Category ("-50")']))
-        self.assertFalse(self.run.ran('gh', 'issue', 'close', '311')); self.assertFalse(self.votes())
+        self.assertFalse(self.run.ran('gh', 'issue', 'close', '311')); self.assertEqual([(v['key'], v['issue']) for v in self.votes()], [('r1', '373')])
 
     def test_what_is_typed_beside_a_listed_claim_is_compared_with_the_cell_it_goes_in(self):
         """An estimate of 500 beside a range that ends at 500, a day checked that was the day the entry was added, and the word that what was
         forecast has happened were each taken for something the entry says already."""
         pages, edges = IT.read_csv(self.d); pages.append(dict(key='f1', kind='claim', text='The 2031 heat map shows planted blocks two degrees cooler.', parent='p1'))
-        edges.append(dict(page='p1', section='evidence', side='agree', claim='f1', source='City heat map', extra='url: https://example.org/map | added: 2026-12-10'))
+        edges.append(dict(page='p1', section='evidence', side='agree', claim='f1', source='City heat map', extra='url: https://example.org/map ; https://example.org/map2 | added: 2026-12-10'))
         for e in edges:
             if e['claim'] == 'k1': e.update(mag_low='300', mag_high='500')
         IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); self.matcher = K.Matcher(self.d); before = self.tables()
         cost, finding = dict(section='cba', text='Cooler streets reduce heat illness.'), dict(page='p1', section='evidence', text='The 2031 heat map shows planted blocks two degrees cooler.')
         cases = [(dict(cost, estimate=dict(magnitude='500')), '', ['Estimate ("500")']), (dict(cost, estimate=dict(mag_high='500', mag_low='300.0')), '', []), (dict(finding, date='2026-12-10'), '', ['Date checked ("2026-12-10")']),
                  (finding, 'test.came-true', ['Kind of post ("test.came-true")']), (dict(finding, source='city heat map', url='www.example.org/map'), '', ['URL ("www.example.org/map")']),
-                 (dict(finding, url='example.org/map.'), '', []), (dict(section='cba', text='Trees cool the streets beneath them.', estimate=dict(magnitude='40')), '', ['Estimate ("40")'])]
+                 (dict(finding, url='example.org/map.'), '', []), (dict(finding, url='https://example.org/map ; https://example.org/map2'), '', []),
+                 (dict(finding, url='https://example.org/map https://example.org/map3'), '', ['URL ("https://example.org/map https://example.org/map3")']), (dict(finding, url='https://example.org/map, page 4'), '', ['URL ("https://example.org/map, page 4")']),
+                 (dict(section='cba', text='Trees cool the streets beneath them.', estimate=dict(magnitude='40')), '', ['Estimate ("40")'])]
         for i, (typed, kind, asks) in enumerate(cases):
             ev = contribute(number=20 + i, **typed)
             if kind: ev['issue']['body'] += f'\n\n### Kind of post\n\n{kind}'
             with self.subTest(case=i):
                 done = self.go(ev); self.assertEqual((done['did'], done.get('asks', [])), ('request' if asks else 'duplicate', asks)); self.assertEqual(self.tables(), before)
-        self.assertIn('already listed on that page as a reason to agree, and a page lists a claim once', self.told('26'))
+        self.assertIn('already listed on that page as a reason to agree, and a page lists a claim once', self.told(str(19 + len(cases))))
         # the kind a part's own form sends is the kind every entry there is
         ev = contribute(text='Trees cool the streets beneath them.', number=40); ev['issue']['body'] += '\n\n### Kind of post\n\ntruth.reason-for'; self.assertEqual(self.go(ev)['did'], 'duplicate')
         # and a belief that is there already keeps its topic

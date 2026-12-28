@@ -425,9 +425,10 @@ def there_already(f, tables, key=None):
     if mine: return mine
     text, new, whose = _fold(f['text']), cells_typed(f, tables), WHOSE.get(f['section'])
     cell = next((c for c, v in new.items() if _fold(v) == text), 'text')
-    # the values a side of a topic advertises stand in one cell, "fairness; player safety"
-    says = lambda held: text in map(_fold, str(held or '').split(';') if f['section'] == 'topic_values' else [held])
-    return [e for e in part if not e.get('claim') and (have := cells(e)) and says(have.get(cell)) and (not whose or have.get(whose) == new.get(whose))]
+    # the values a side of a topic advertises stand in one cell, "fairness; player safety", and can be typed one or several at a time
+    each = lambda v: set(map(_fold, str(v or '').split(';') if f['section'] == 'topic_values' else [v])) - {''}
+    typed = each(f['text'])
+    return [e for e in part if not e.get('claim') and typed and (have := cells(e)) and typed <= each(have.get(cell)) and (not whose or have.get(whose) == new.get(whose))]
 
 
 def not_there_yet(f, tables, mine):
@@ -447,8 +448,8 @@ def not_there_yet(f, tables, mine):
         a, b = _number(held), _number(v)
         return a == b if a is not None and b is not None else _fold(held) == _fold(v)
     def there(fid):
-        v = f[fid]
-        if fid == 'url' and IT.tidy_address(v) in addresses or fid == 'tag' and v in plain or fid in ('source', 'date') and within(v, found): return True
+        v = f[fid]; links, beside = IT.web_addresses(v) if fid == 'url' else ([], '')
+        if links and not beside and addresses.issuperset(links) or fid == 'tag' and v in plain or fid in ('source', 'date') and within(v, found): return True
         rest = cells_typed({**f, fid: ''}, tables, key)
         its = {c: x for c, x in typed.items() if rest.get(c) != x}
         if section == 'criteria' and fid in ('source', 'reading'): return any(within(v, h.get('extra reading')) for h in have)
