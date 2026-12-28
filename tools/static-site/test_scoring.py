@@ -251,6 +251,19 @@ class TestWorkbookFormulasMatchTheEngine(unittest.TestCase):
             for r in rows:
                 self.assertEqual(ws[f'{value}{r}'].value.split(',"",')[0], f'=IF(OR(${words}{r}="",${unit}{r}="",${size}{r}="")')
 
+    def test_a_unit_nothing_is_priced_in_is_not_one_that_does_not_add(self):
+        """The site calls a page mixed only when costs and benefits are priced in more than one unit. The workbook counted every
+        unit typed, so on 13 of 107 beliefs it withheld a net the site shows (December 2026)."""
+        ws, pg = self._build({'benefits': [{'text': 'Bills would fall.', 'category': 'dollars', 'magnitude': 100.0}, {'text': 'More people would walk.', 'category': 'walkers'}],
+                              'catnet': ['dollars', 'walkers']})
+        rows, engine = pg.rows['catnet'], pg.rows['engine']
+        for r in rows:
+            self.assertIn(f'ISNUMBER($H${pg.rows["cba"][0]}:$H${pg.rows["cba"][-1]})', ws[f'H{r}'].value, 'a unit has a net whether or not anything is priced in it')
+        nets = f'COUNT($H${rows[0]}:$H${rows[-1]})'
+        self.assertEqual(ws[f'D{engine["MIXED"]}'].value, f'={nets}>1')
+        self.assertIn(nets, ws[f'D{engine["UNITSHORT"]}'].value)
+        self.assertNotIn('$C$', ws[f'D{engine["CATTEXT"]}'].value.split('=""')[0], 'a unit with no net is in the list of nets')
+
     def test_every_page_exposes_a_confidence_mirror(self):
         for kind in (None, 'linkage', 'importance', 'media'):
             ws, _ = self._build({'args': {'agree': [], 'disagree': []}}, kind=kind)

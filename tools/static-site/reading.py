@@ -547,7 +547,7 @@ def sections(min_voters=3):
             '<strong>Prediction with the most at stake</strong> is the prediction with no outcome recorded whose own Truth '
             'could still move the truth score most, either way. '
             '<strong>Net expected value</strong> is the expected value of the benefits less that of the costs, within each '
-            'unit, with how many priced costs and benefits state a single figure and no range. <strong>Kind of '
+            'unit, with how many priced costs and benefits have no range. <strong>Kind of '
             'dispute</strong> is computed from the tables (<a href="method.html#dispute">the rule</a>). '
             '<strong>Coverage</strong> counts the reasons, findings and predictions that have no linkage, importance or '
             'uniqueness page yet (one whose page exists but has nothing argued on it still reads its starting value and is '

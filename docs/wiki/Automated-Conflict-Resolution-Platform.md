@@ -229,12 +229,12 @@ The flags sit in the **Structural Checks** panel beside ten graph-shape checks t
 | worth checking | Rows that may be the same point twice | Two rows on one page read alike to the duplicate detector and no uniqueness page argues the overlap. |
 | worth checking | Rests only on authority or experience | Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch. |
 | worth checking | Evidence filed above the premise it bears on | The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing. |
-| worth checking | Costs and benefits given as single figures | A priced cost or benefit states one number and no range. |
+| worth checking | Costs and benefits given as single figures | A priced cost or benefit has no range. |
 | a note | Nothing stated would show it false | A belief lists no testable prediction. |
 | a note | No criterion that fails | The page names objective criteria and none of them fails: none has its validity or linkage typed Low, and none is argued below 0.50. "A list of yardsticks with no failing example does not show where the line is." |
 | a note | Nobody has argued the other side | Every reason and finding on the page is on one side. |
 
-On the example belief the panel shows two of these today: "Costs and benefits given as single figures" (7 of 7 priced rows state one number and no range) and "No criterion that fails". None changes a score. The two serious ones are also refused outright before publishing, because "a loop can hold any value at all and stay consistent, so there is no number to publish."
+On the example belief the panel shows two of these today: "Costs and benefits given as single figures" (7 of 7 priced rows have no range) and "No criterion that fails". None changes a score. The two serious ones are also refused outright before publishing, because "a loop can hold any value at all and stay consistent, so there is no number to publish."
 
 **The app does it differently.** Its regex detector ([`fallacy-detector.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/agent-ingest/fallacy-detector.ts)) drafts a counter-argument and "deliberately returns NO numeric fields". But a fallacy claim that reaches 60% weighted agreement with at least 3 votes (`CONSENSUS_THRESHOLD = 0.6`, `CONSENSUS_QUORUM = 3`, [`consensus.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/consensus.ts)) publishes a counter-argument at strength 0.8 (major) or 0.5 (minor) into the linkage debate ([`claims.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/fallacy/claims.ts)), so there a vote is what moves the number.
 

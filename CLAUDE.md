@@ -1116,8 +1116,11 @@ other lists into the same table and `fit()` in its script shows the columns thos
 cost nobody priced shows its Likelihood alone (never "unpriced", "not priced" or "none stated"), a check nothing answers is off the
 Check table, a position on a topic page's scale with nothing filed at it is left out (Claim Strength keeps its four bands, whose rows hold
 the words that give each away), and a group's answer that names nobody ("no survey was found") is filed as no answer
-(`answered` in `groups/apply.py`). This rule was reported finished once while 306 pages held a column with nothing in it and 2,700
-a label with nothing after it, because the test read for the old sentences and not for the blanks:
+(`answered` in `groups/apply.py`). **A caption or a note names only the columns and parts its page shows** (`headings()` reads them off the
+table), and one entry filed alone in any part puts that part on the page (`test_filled.ANoteGoesWithItsColumn`, `WhatIsFiledIsShown`):
+readers of the change that took the blanks out found captions describing columns it had just removed. This rule was reported finished once
+while 306 pages held a column with nothing in it and 2,700 a label with nothing after it, because the test read for the old sentences and
+not for the blanks:
 `test_render.py::TestNothingIsShownWhereNothingIsFiled` reads every table and every labelled line on the built site, and
 `test_filled.py` builds small sites with entries and cells left out at random, which finds the blanks no published page shows yet.
 `test_render.py::test_a_part_with_nothing_filed_is_not_shown_and_not_announced` reads every belief, claim, topic and group

@@ -325,7 +325,8 @@ class Page:
             self.inp(f'C{r}', cats[i] if i < len(cats) else None)
             self.f(f'D{r}', f'=IF($C{r}="","",SUMIF({bcat},$C{r},{bev}))', fmt='#,##0', merge_to=f'E{r}')
             self.f(f'F{r}', f'=IF($C{r}="","",SUMIF({ccat},$C{r},{cev}))', fmt='#,##0', merge_to=f'G{r}')
-            self.f(f'H{r}', f'=IF($C{r}="","",$D{r}-$F{r})', fmt='+#,##0;-#,##0;0', merge_to=f'I{r}')
+            self.f(f'H{r}', f'=IF(OR($C{r}="",SUMPRODUCT(({bcat}=$C{r})*ISNUMBER({bev}))+SUMPRODUCT(({ccat}=$C{r})*ISNUMBER({cev}))=0),"",$D{r}-$F{r})', fmt='+#,##0;-#,##0;0', merge_to=f'I{r}',
+                   note='Blank until something is priced in this unit, so a unit with no estimate does not count as one of the units that do not add.' if i == 0 else None)
         self.line('=IF(@MIXED@,"Mixed units, so no single net or ratio. Nets by category: "&@CATTEXT@,"Benefit EV "&TEXT(@BENEV@,"#,##0.00")&"   |   Cost EV "&TEXT(@COSTEV@,"#,##0.00")&"   |   Net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00")&"   |   Benefit / cost ratio "&IF(@BCR@="","(no costs scored)",TEXT(@BCR@,"0.00")))')
         self.cba_rows = rows   # the who-gains table is built after the interests table exists (it reads the interest names from there)
         self.subtitle('Short vs. Long-Term')
@@ -691,9 +692,10 @@ class Page:
         eng('FALSIF', 'Falsifiability index', f'=IF(@NPRED@=0,"",(COUNTIFS({predC},"<>",{predEL},">=0.5",{predIL},"<>")+COUNTIFS({predN},"<>",{predER},">=0.5",{predIR},"<>"))/@NPRED@)', 'Share of listed predictions that are diagnostic (Link at least 0.5) and dated. Blank with no predictions.', fmt='0%')
         eng('BENEV', 'Benefit expected value, total', f'=$H${T["cbatot"]}', 'The total under the benefits (all units mixed).', fmt='#,##0')
         eng('COSTEV', 'Cost expected value, total', f'=$S${T["cbatot"]}', 'The total under the costs (all units mixed).', fmt='#,##0')
-        eng('UNITSHORT', 'Units (short)', f'=IF(COUNTIF({rg("C", CN)},"<>")=0,"None netted",IF(COUNTIF({rg("C", CN)},"<>")=1,"One unit","Mixed"))', 'Short form of the units check for the topic-page readout.', fmt='@')
-        eng('MIXED', 'Mixed units?', f'=COUNTIF({rg("C", CN)},"<>")>1', 'TRUE when the net-by-category table holds more than one unit, in which case the one-number net and ratio are suppressed.', fmt='@')
-        eng('CATTEXT', 'Nets by category (text)', '=' + '&'.join(f'IF($C${r}="","",$C${r}&": "&TEXT($H${r},"+#,##0.00;-#,##0.00;0.00")&";  ")' for r in CN), 'Each category\'s benefit EV minus cost EV, in its own units.', fmt='@')
+        # a unit nothing is priced in has no net, so it is not one of the units that do not add
+        eng('UNITSHORT', 'Units (short)', f'=IF(COUNT({rg("H", CN)})=0,"None netted",IF(COUNT({rg("H", CN)})=1,"One unit","Mixed"))', 'Short form of the units check for the topic-page readout.', fmt='@')
+        eng('MIXED', 'Mixed units?', f'=COUNT({rg("H", CN)})>1', 'TRUE when the net-by-category table nets more than one unit, in which case the one-number net and ratio are suppressed.', fmt='@')
+        eng('CATTEXT', 'Nets by category (text)', '=' + '&'.join(f'IF($H${r}="","",$C${r}&": "&TEXT($H${r},"+#,##0.00;-#,##0.00;0.00")&";  ")' for r in CN), 'Each category\'s benefit EV minus cost EV, in its own units.', fmt='@')
         eng('NETEV', 'Net expected value', '=IF(@MIXED@,"",@BENEV@-@COSTEV@)', 'Benefits minus costs. Blank when units are mixed; read the per-category nets instead.', fmt='+#,##0;-#,##0;0')
         eng('BCR', 'Benefit / cost ratio', '=IF(OR(@MIXED@,@COSTEV@=0),"",@BENEV@/@COSTEV@)', 'Benefit EV divided by cost EV. Blank when no cost is scored or units are mixed.', fmt='0.00')
         compB = rg('A', CP)

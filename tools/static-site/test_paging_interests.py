@@ -245,7 +245,12 @@ class TestAGroupIsNamedInFull(unittest.TestCase):
                            ('Residents of districts whose economies depend on federal bases want them kept open.', 'Residents of districts whose economies depend on federal bases'),
                            ('Car makers that rely on imported chips want supply that does not stop.', 'Car makers that rely on imported chips'),
                            ('Renters and owners who benefit from a flood wall, and people who need it, want it repaired.', 'Renters and owners who benefit from a flood wall, and people who need it,'),
-                           ('Parents want shaded playgrounds.', 'Parents'), ('Every city benefits from shade.', 'Every city'), ('Parents need schools that want them.', 'Parents')):
+                           ('Families who no longer need daycare want a refund.', 'Families who no longer need daycare'),
+                           ('Buyers who do not want a car want buses.', 'Buyers who do not want a car'),
+                           ('Voters who would benefit most want a ballot by mail.', 'Voters who would benefit most'),
+                           ('Towns whose only employer depends on coal want new jobs first.', 'Towns whose only employer depends on coal'),
+                           ('Parents want shaded playgrounds.', 'Parents'), ('Every city benefits from shade.', 'Every city'), ('Parents need schools that want them.', 'Parents'),
+                           ('Parents whose children walk to school want crossings.', 'Parents whose children walk to school')):
             self.assertEqual(self.name(text), name)
 
     def test_no_group_on_the_live_site_is_named_by_half_a_phrase(self):

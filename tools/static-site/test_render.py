@@ -498,7 +498,7 @@ class TestTheCaveatsReachThePage(unittest.TestCase):
         for pid in priced:
             rg = self.c.stats(pid)['ev_range']
             h = self.html[pid]
-            want = ('state a single figure with no range' if rg['no_range'] else 'Every priced cost and benefit states a range')
+            want = ('priced costs and benefits have no range' if rg['no_range'] else 'Every priced cost and benefit states a range')
             self.assertIn(want, h, f'{self.c.key[pid]} does not disclose its range coverage')
             if rg['no_range']:
                 self.assertIn(f'{rg["no_range"]} of the {rg["priced"]} priced costs and benefits', h)
@@ -5552,6 +5552,11 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
         table cell that could not wrap them they pushed the whole page 284 pixels past a phone's screen."""
         self.assertRegex(self.read('ise.css'), r'td code\{[^}]*overflow-wrap:anywhere')
         self.assertRegex(self.read('method.html'), r'<td class="u"><code>', 'the Method page no longer has the table this rule is for')
+
+    def test_no_word_in_a_table_is_cut_while_the_table_has_room(self):
+        """A cell that may break a word anywhere counts one letter as its narrowest width, so a table handed the room to its other
+        columns and cut words in half in the first one, on some 66 belief pages at the width of a laptop (December 2026)."""
+        self.assertRegex(self.read('ise.css'), r'td\.t\{[^}]*overflow-wrap:break-word')
 
     def test_a_printouts_first_lines_are_explained(self):
         post = self.page[self.page.index('id="post"'):self.page.index('id="reply"')]

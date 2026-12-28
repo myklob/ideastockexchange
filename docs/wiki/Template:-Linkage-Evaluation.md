@@ -238,7 +238,7 @@ Motivated reasoning expresses itself most clearly through linkage placement, not
 
 The linkage question: If X were true, would it necessarily support (or weaken) Y? Asked at full strength; answered by degree.
 
-Linkage Score: The degree to which the answer to the linkage question is yes: the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has argued yet, and every reason filed here counts from the moment it is posted, so a link nobody has questioned counts in full. Y’s page shows it as the Linkage of X. See Linkage Scores (`/algorithms/linkage-scores`).
+Linkage Score: The degree to which the answer to the linkage question is yes: the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has argued yet, and every reason filed here counts from the moment it is posted, so a link nobody has questioned counts in full. Y’s page shows it as the Linkage of X. A link to an interest, or from a work to a belief, enters no Score, and there a reason counts once it is argued. See Linkage Scores (`/algorithms/linkage-scores`).
 
 The Type field changes the question. Prediction asks “if this came true” (how diagnostic it is: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.
 

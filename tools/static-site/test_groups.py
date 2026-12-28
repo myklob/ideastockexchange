@@ -431,6 +431,27 @@ class ThePages(unittest.TestCase):
                 self.assertNotIn(w, body, (name, w))
 
 
+class ThePeopleAnInterestIsFiledUnder(unittest.TestCase):
+    def test_a_group_that_lists_an_interest_names_it_whatever_its_sentence_opens_with(self):
+        """The people were read off the sentence alone, so a Republican group's interest stood under Political camps, and a
+        list named people under one heading while the page it links to filed them under another (December 2026)."""
+        import render_site as RS
+        p, e, g = tables()
+        next(x for x in p if x['key'] == 'n2')['text'] = 'Parents without a garage want secure places to lock a bike.'
+        e.append(dict(page='b', section='interest', side='agree', claim='n2'))
+        with tempfile.TemporaryDirectory() as d:
+            content, out = os.path.join(d, 'content'), os.path.join(d, 'site')
+            IT.write_csv(p, e, content, topics=[dict(key='t', name='Cities')], groups=g)
+            RS.build(content, out)
+            with open(os.path.join(out, 'interests.html'), encoding='utf-8') as f: stake = f.read()
+            with open(os.path.join(out, 'motives.html'), encoding='utf-8') as f: motives = f.read()
+        under = stake[:stake.index('p/n2.html')]
+        self.assertEqual(re.findall(r'<h2 id="(g-[^"]+)"', under)[-1], 'g-denver-cyclists')
+        self.assertNotIn('g-parents', stake)
+        self.assertIn('interests.html#g-denver-cyclists', motives)
+        self.assertNotIn('g-parents', motives)
+
+
 class TheLiveTables(unittest.TestCase):
     """What the published tables hold, whatever it is: every need a group names is an interest page, every tie a page,
     every group key unique against the pages and topics."""

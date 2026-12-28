@@ -55,7 +55,7 @@ CHECKS = (
     ('worth checking', 'Reasons that may be the same point twice', 'Two reasons on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
     ('worth checking', 'Rests only on authority or experience', 'Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch.'),
     ('worth checking', 'Evidence filed above the premise it bears on', 'The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing.'),
-    ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit states one number and no range.'),
+    ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit has no range.'),
     ('a note', 'Nothing stated would show it false', 'A belief lists no testable prediction.'),
     ('a note', 'No criterion that fails', 'The page names objective criteria and none of them fails: none has its validity or linkage typed Low, and none is argued below 0.50.'),
     ('a note', 'Nobody has argued the other side', 'Every reason and finding on the page is on one side.'),
@@ -236,7 +236,7 @@ class Integrity:
         noband = [d for d in priced if not (isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float)))]
         if priced and noband:
             out.append(('worth checking', 'Costs and benefits given as single figures',
-                        f'{len(noband)} of {len(priced)} priced costs and benefits state one number and no range. A decision '
+                        f'{len(noband)} of {len(priced)} priced costs and benefits have no range. A decision '
                         f'cannot be checked against a point estimate: the reader cannot tell whether the net '
                         f'survives the estimate being wrong, which is usually the whole question.'))
 
