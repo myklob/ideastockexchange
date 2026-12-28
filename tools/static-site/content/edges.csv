@@ -25403,3 +25403,14 @@ evid-about-twice-median-congress-already,argument,disagree,well-below-261-300-ce
 evid-about-twice-median-congress-already,argument,agree,,"A congressional salary is one person's pay, while the median household income counts everyone in the household.",,,,,,,,,,,,,,,tag: link.relevant
 argu-executive-branch-appointees-executive-branch,argument,disagree,federal-law-lets-officials-put,,26 U.S.C. 1043,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/1043 | checked: 2026-12-27 | tag: link.weaker-only
 argu-executive-branch-appointees-executive-branch,argument,agree,congress-could-extend-26-u,,,,,,,,,,,,,,,,tag: link.relevant
+members-congress-president-barred,argument,agree,barring-members-congress-president-owning,,,argu-barring-members-congress-members-congress-2,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-barring-members-congress-members-congress-2,argument,agree,rule-rewards-officials-wrong-thing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,software-designer-fixes-bug-rewards,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,arguing-over-whether-members-congress,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,whether-official-used-public-office,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,rules-government-designed-produce-best,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-barring-members-congress-members-congress-2,argument,agree,rules-keep-elected-officials-using,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rules-keep-elected-officials-using,argument,agree,united-states-has-long-history,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+members-congress-president-barred,argument,agree,chance-own-trade-individual-stocks,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+members-congress-president-barred,argument,agree,owning-individual-stocks-unnecessary-temptation,,,,,uniq-owning-individual-stocks-barring-members,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+uniq-owning-individual-stocks-barring-members,argument,disagree,temptation-use-public-office-private,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28 | tag: uniq.overlap

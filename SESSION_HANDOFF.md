@@ -3,6 +3,36 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-28: the owner's objections to the stock-ban page (branch `claude/busy-lovelace-sln780`)
+
+The owner read the page ("The page reads right") and then objected twice. A helping argument listed as necessary under "A ban on officials
+holding individual stocks removes the conflict of interest itself..." was not, he said ("We can't prove that and don't have to prove that"),
+and the page's own claim "isn't a very good argument... It doesn't matter if it would reduce the use of public office for private gain."
+
+- For the claim as the page words it (the ban **would reduce** the use of public office for private gain) that helping argument is needed:
+  if owning stocks never leads to misuse there is nothing to reduce. His arguments are for the policy (officials **should** be barred), which
+  is the draft `members-congress-president-barred`. A second reader, given his words and the drafted entries, said the same before being told.
+- His arguments are filed there in his words: the ban removes an incentive, with "a rule that rewards officials for the wrong thing should
+  be fixed without waiting for proof" (his software-bug analogy, the delay tactic, that misuse can rarely be proved, what the rules of
+  government are for) and no "just trust me" (with the history of abuse) as reasons on its linkage page, so one argument counts once;
+  the honey trap; the unnecessary temptation, marked as overlapping the first. The second reader reworded five of nine. "Honey trap" is kept
+  with what it draws said in the sentence, because alone it reads as a sting. Nothing was filed against them; the reader's objections were
+  given to the owner in the reply.
+- Every helping argument now shows its own Linkage under the argument (`needed_fact`), which opens where a reason that it is not needed
+  is posted. None of the 2,342 on the site has such a reason yet.
+- Marking two reasons as one point (`Repeats`, `Overlaps`) moves no Score until that reason has evidence behind it. A task line says to
+  count it from the day it is posted, as linkage is.
+- ASKED the owner whether the finished page's headline should become the "should be barred" claim. The first task line has the steps.
+- A second reader judged the page's 16 helping arguments against the conclusion that the ban is good policy (the session gave that
+  conclusion by mistake; it is the one a retitled page would have). Needed as written: that a ban would stop some trading disclosure
+  leaves, that officials would not make up all the lost gain another way, that being elected does not make a ban unworkable, that a stake
+  in the whole market can lead to misuse. Not needed: "sometimes leads a federal official to use public office for private gain" under the
+  conflict-itself and the president's-gap arguments, "much of the gain would move" under the real-estate argument, "the people kept out
+  are less likely to misuse office" under both cost arguments, "courts might strike it down" under the lawful-activity argument. Stronger
+  than the step needs: "sometimes leads" under the committee-trading and disclosure arguments (enough: the stake could sway the work or
+  appear to), "some trade on what they learn in office" (enough: they learn what they could profit from), "one of the main ways" under the
+  returns argument, "many members would keep trading" (enough: some), "most would choose blind trusts" (enough: a trust could be required).
+
 ## 2026-12-27: the 33 faults on eight popular belief pages (branch `claude/cool-curie-ia75ub`)
 
 The owner answered "Fix the other pages" to "Have you read the stock-ban page, so I can start fixing the other belief pages?". That was

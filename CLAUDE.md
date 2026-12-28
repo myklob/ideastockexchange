@@ -1484,6 +1484,15 @@ each read at its source. A work that bears only partly is filed with the objecti
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
 
+**Read the page's own sentence before judging what is under it** (December 2026). The stock-ban page claims the ban *would reduce* the
+use of public office for private gain; that officials *should* be barred is another page, a draft beneath it. The owner read the first as the
+case for the ban and objected that a helping argument was not needed ("We can't prove that and don't have to prove that") and that its
+claim "isn't a very good argument... It doesn't matter if it would reduce". For a claim about what would happen the helping argument is
+needed; for a claim about what should be done it is not, and a second reader found 12 of the page's 16 helping arguments unneeded or too
+strong once the conclusion is "should". Costs, rights and "fix a wrong incentive without waiting for proof" are reasons about a "should"
+claim: file them there, and never bolt a helping argument onto one to make it bear on a "would" claim. His arguments are on the "should"
+page in his words. Whether the finished page takes that headline was asked on 2026-12-28 and waits for his answer (first task line).
+
 **A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
 the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on
 the linkage page it now bears on); a finding about something else gets a linkage page with the reason on it; a finding that
