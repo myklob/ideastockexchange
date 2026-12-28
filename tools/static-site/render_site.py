@@ -2403,6 +2403,8 @@ def reasons_n(n): return f'{n} reason{"" if n == 1 else "s"}'
 
 # The one line a special page keeps under its argued table; the rest of its kind's account is on reading.html, which the
 # heading links. Equivalence keeps its own line, which is short enough already.
+IMP_REASONS, IMP_SIDES = 'Importance Arguments', ('Reasons it matters more', 'Reasons it matters less')
+IMP_REASONS_CAP = 'Reasons here are about how much X matters to Y, never about whether either is true. They are shown and not yet counted in Importance.'
 SPECIAL_CAP = {
     'linkage': 'Every reason here is about whether X bears on Y, never about whether X or Y is true.',
     'importance': 'Effective = Validity x Linkage; the reason’s importance is the largest Effective.',
@@ -2504,16 +2506,17 @@ def render_special(c, pid):
     # the argued table(s)
     # a linkage a Score multiplies by counts every reason filed on it, so its reasons show what they weigh in that count
     counting = rule_of(c, pid)['id'] == 'linkage'
-    def pat_table(specs_rows, side_rows, pats):
+    def pat_table(specs_rows, side_rows, pats, figures=True):
         order = weight_order(side_rows) if counting else side_order(side_rows)
         out = ['<table class="scored flat"><tbody>']
         for rank, i in enumerate(order, 1):
             d, r = specs_rows[i], side_rows[i]
             pat = f'<span class="patl">{esc(d["pattern"])}</span>' if d.get('pattern') else ''
             vl = row_votes(c, d['id'], d, H.pid) if is_page(d.get('id')) else ''
-            out.append(f'<tr><td class="rk">{rank}</td><td class="t">{pat}{H.rowtext(d)}{repeat_note(r)}'
-                       + (factor_line(H, c, d, r, weighs_fact(r, question=True), counting=True, question=True) if counting else
-                          factor_line(H, c, d, r, score_fact(r["score"]))) + f'{vl}</td></tr>')
+            # a reason no rule reads yet shows no figure: a number nothing counts would be a number that does not exist
+            line = ('' if not figures else factor_line(H, c, d, r, weighs_fact(r, question=True), counting=True, question=True) if counting else
+                    factor_line(H, c, d, r, score_fact(r["score"])))
+            out.append(f'<tr><td class="rk">{rank}</td><td class="t">{pat}{H.rowtext(d)}{repeat_note(r) if figures else ""}{line}{vl}</td></tr>')
         if not specs_rows: return ''
         return ''.join(out) + '</tbody></table>'
     if k == 'importance':
@@ -2525,6 +2528,13 @@ def render_special(c, pid):
             mb = f'<div class="src">Measured by: {esc(isp["measured"])}</div>' if isp.get('measured') else ''
             o.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.a(d["id"])}{mb}{vote_links(c, d["id"])}</td><td>{H.num(v, d["id"])}</td><td>{H.num(b, d.get("addresses"), const_label="No linkage page yet: presumed 1")}</td><td class="sc">{f2(e)}</td><td>{pct(e / tot)}</td><td class="u">{esc(isp.get("value") or "")}</td></tr>')
         o.append(('</tbody></table>' if s['interests'] else '') + add_form(H.up, 'interest_listing', 'agree', key, first=not s['interests']) + '</section>')
+        # the reasons that it matters more or less here, which the importance template asks for (how big, how many, how
+        # lasting, central or a side issue) and the respond page posts. Importance does not read them yet, and the page says so.
+        o.append(H.section(IMP_REASONS, IMP_REASONS_CAP, GUIDE.link('importance-page')))
+        o.append(two_sided(H, c, IMP_SIDES[0], IMP_SIDES[1],
+                           pat_table(sp['args']['agree'], s['rows']['agree'], None, figures=False) + add_form(H.up, 'argument', 'agree', key),
+                           pat_table(sp['args']['disagree'], s['rows']['disagree'], None, figures=False) + add_form(H.up, 'argument', 'disagree', key)))
+        o.append('</section>')
     else:
         o.append(H.section(KD['section'], SPECIAL_CAP.get(k, KD['blurb']), GUIDE.link(f'{k}-page')))
         o.append(two_sided(H, c, KD['agree'], KD['disagree'],
@@ -6638,6 +6648,8 @@ def read_by_a_score(c):
         c._read, n = {}, collections.Counter()
         for i, e in enumerate(c.rows[1]):
             part = READ_BY_A_SCORE.get((e.get('section'), e.get('side') or ''))
+            # an importance page is worked out from the interests it lists, and a reason filed on it is read by no Score yet
+            if part and e.get('section') == 'argument' and e['page'] in c.tabs and c.kind(c.tabs[e['page']]) == 'importance': part = None
             if part:
                 line, kind, way = part
                 c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1

@@ -1551,7 +1551,24 @@ claim "isn't a very good argument... It doesn't matter if it would reduce". For 
 needed; for a claim about what should be done it is not, and a second reader found 12 of the page's 16 helping arguments unneeded or too
 strong once the conclusion is "should". Costs, rights and "fix a wrong incentive without waiting for proof" are reasons about a "should"
 claim: file them there, and never bolt a helping argument onto one to make it bear on a "would" claim. His arguments are on the "should"
-page in his words. Whether the finished page takes that headline was asked on 2026-12-28 and waits for his answer (first task line).
+page in his words. Asked on 2026-12-28 whether the finished page should take that headline, he said no: "We can have separate arguments, but we should
+group similar arguments and link to 'more important' or 'better questions' or 'better arguments.'" So the two claims keep their pages.
+
+**Similar arguments are grouped under each other, and the better one is named by its score** (`similar_line`, `better_there`; that answer).
+Under an argument on a belief or claim page, `Similar arguments:` lists the arguments on its side that read nearly like it (the groups a
+Score already shares worth among, `same` on a row of `Corpus._counting`) or that a uniqueness page compares with it, each followed by its
+Total score there, and `Better arguments:` the ones that score higher at the two decimals a page shows. On a claim's own page, Where This
+Page Is Used names up to three better arguments under each page that lists it as a reason. It moves no number
+(`test_tally.py::TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed`). **Which argument is better is read from the Total scores and never
+typed**: the day it went in, "would reduce" (0.62) stood as the better argument over the owner's own "removes an incentive" (0.25), because
+one has findings under it and the other nothing yet. Never reorder or relabel that by hand, and say so to the owner in plain words; what
+changes it is something filed for the argument, or against the other. His reasons that one argument is a side issue and another central
+are on their importance pages and move nothing until importance reasons are counted, which is a change to how Scores are counted and so
+goes in on the 1st of a month (task list). **An importance page shows the reasons filed on it** (Importance Arguments, `IMP_SIDES`: matters
+more on the left, matters less on the right, no figure beside a reason, and a caption that says they are not yet counted). The respond
+page had always posted such reasons and the page had shown only its interests; his were the first two ever filed, and a test of every
+kind of page failed on them, which would have stopped the publish for whoever posted one. `read_by_a_score` leaves them out, so a war
+does not list one as having moved a Score. On the "should" page "would reduce" is now one reason to agree and not a premise.
 
 **A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
 the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on

@@ -4255,9 +4255,9 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{"Feels true" if v == "agree" else "Feels false"}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
             links = add_links(h)
             if k == 'importance': self.assertIn('add-interest_listing', links, f'{key} has no link to add an interest at stake')
-            else:
-                self.assertIn('add-argument-agree', links, f'{key} ({k}) has no link to add a reason to agree'); self.assertIn('add-argument-disagree', links)
-                for a in (links['add-argument-agree'], links['add-argument-disagree']): self.assertEqual(a['q']['page'], [key], f'{key}: a reason would be filed somewhere else')
+            # an importance page takes reasons too, that it matters more or less here: the respond page posts them, so the page shows them
+            self.assertIn('add-argument-agree', links, f'{key} ({k}) has no link to add a reason to agree'); self.assertIn('add-argument-disagree', links)
+            for a in (links['add-argument-agree'], links['add-argument-disagree']): self.assertEqual(a['q']['page'], [key], f'{key}: a reason would be filed somewhere else')
             if k == 'media': self.assertIn('add-impact', links, f'{key} has no link to add a reason about its reach')
             self.assertIn('<span>Contribute</span>', h, f'{key} ({k}) has no Contribute section')
             self.assertIn('href="https://github.com/myklob/ideastockexchange"', h, f'{key} does not link the repository')

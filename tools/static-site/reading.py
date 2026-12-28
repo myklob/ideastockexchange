@@ -695,7 +695,11 @@ OTHER_MORE = {
                 'files a reason that it does not, a half with one such reason nobody has answered. The Respond link under it takes that reason, which loosens its hold. A helping argument can rest on reasons that need helping '
                 'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
-                   'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.'],
+                   'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it. '
+                   'Under the interests at stake, <strong>Importance Arguments</strong> lists the reasons filed that it matters more here '
+                   '(the effect is large, reaches many people, lasts, or goes to the heart of the question) and that it matters less '
+                   '(the effect is small, reaches few, is easily undone, or is a side issue). Those reasons are shown and not yet counted: '
+                   'Importance is still the largest Effective among the interests listed.'],
     'uniqueness': ['<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
                    'A click on Uniqueness under a reason opens the claims that say much the same thing, sorted by how much they '
                    'cover. <strong>Upstream</strong> claims are more general: they say less, so they are true in more cases. '

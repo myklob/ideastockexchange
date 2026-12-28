@@ -30,7 +30,27 @@ and the page's own claim "isn't a very good argument... It doesn't matter if it 
   no Score reads the list. A pair weighed side by side on some page is still flagged.
 - Marking two reasons as one point (`Repeats`, `Overlaps`) moves no Score until that reason has evidence behind it. A task line says to
   count it from the day it is posted, as linkage is.
-- ASKED the owner whether the finished page's headline should become the "should be barred" claim. The first task line has the steps.
+- ASKED the owner whether the finished page's headline should become the "should be barred" claim. HE SAID NO: "We can have separate
+  arguments, but we should group similar arguments and link to 'more important' or 'better questions' or 'better arguments.'"
+- Built for that answer: under an argument, `Similar arguments:` and `Better arguments:` (`similar_line`), the arguments on its side that
+  read nearly like it or that a uniqueness page compares with it, each with its Total score, the higher-scoring ones named as better; and
+  on an argument's own page, up to three better arguments under each page that lists it (`better_there`, in Where This Page Is Used).
+  It reads scores and moves none. "Better questions" has no display of its own: nothing on the site scores one question against another.
+- On the "should" page, "would reduce" was a premise and is now one reason to agree (the same entry, refiled where it stood, because a
+  claim is listed once on a page). His "It doesn't matter if it would reduce..." is a Side issue reason on that listing's importance page,
+  worded as a second reader advised ("The case for barring ... does not depend on showing that the bar would reduce ..."): his target is
+  the demand for proof, and "does not matter" would not survive the objection that an incentive is worth removing only for the conduct it
+  produces. A Central reason in his words sits on the importance page of "removes an incentive", and a Different from reason keeps the two
+  from sharing worth by wording (they read 0.78 alike; without it each counted half). The should page's Score went from +1.69 to +2.31.
+- WHAT THE OWNER MAY NOT LIKE, said to him plainly: by today's scores "would reduce" (0.62) is the better argument and "removes an
+  incentive" (0.25) the similar one, the reverse of his view, because the first has findings under it and his three have nothing filed
+  under them. Importance reads 0.50 on both: an importance page reads no reason. Counting importance and same-point reasons from the
+  day they are posted is the second task line, and by the monthly rule it can go in on 2027-02-01 at the earliest.
+- A FAULT FOUND BY FILING THEM: an importance page showed its interests and nothing else, though the respond page posts reasons that an
+  argument matters more or less and intake files them there. His two were the first on the site; `test_render` (every reason on a factor
+  page takes a vote) and `test_wars` (a war looks only under pages a Score reads) both failed on them, so the first reader to post one
+  would have stopped the publish. The page now has Importance Arguments under its interests, with no figure beside a reason and a
+  caption that they are not yet counted, and `read_by_a_score` skips a reason on an importance page.
 - A second reader judged the page's 16 helping arguments against the conclusion that the ban is good policy (the session gave that
   conclusion by mistake; it is the one a retitled page would have). Needed as written: that a ban would stop some trading disclosure
   leaves, that officials would not make up all the lost gain another way, that being elected does not make a ban unworkable, that a stake

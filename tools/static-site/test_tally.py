@@ -325,6 +325,44 @@ class TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed(unittest.TestCase):
         self.assertEqual(filed.score(filed.tabs['b']), plain.score(plain.tabs['b']))
 
 
+class TestAnImportancePageShowsTheReasonsFiledOnIt(unittest.TestCase):
+    """The respond page posts a reason that an argument matters more or less where it is listed, and intake files it on
+    the argument's importance page. That page showed its interests and nothing else, so the first such reason anybody
+    filed (the owner's, December 2026: "It doesn't matter if it would reduce the use of public office for private gain")
+    was on no page. It is shown now, and until importance reasons are counted the page says they are not."""
+
+    MORE, LESS = 'Cooler pavement decides whether people walk in July.', 'Cooler pavement is a side issue beside the cost of planting.'
+
+    def build(self, reasons=True):
+        pages, edges = belief(('argument', 'agree'))
+        pages.append(dict(key='i', kind='importance', text='', parent='b', x='r0', y='b', rowkind='reason to agree'))
+        edges[0]['imp'] = 'i'
+        if reasons:
+            pages += [dict(key='m', kind='claim', text=self.MORE, parent='i'), dict(key='n', kind='claim', text=self.LESS, parent='i')]
+            edges += [dict(page='i', section='argument', side='agree', claim='m'), dict(page='i', section='argument', side='disagree', claim='n')]
+        return corpus(pages, edges)
+
+    def test_each_reason_is_under_its_side_with_no_figure_beside_it(self):
+        c = self.build(); h = RS.render_special(c, c.tabs['i'])
+        part = h[h.index('<span>Importance Arguments</span>'):]; part = part[:part.index('</section>')]
+        more, less = part.index('Reasons it matters more'), part.index('Reasons it matters less')
+        self.assertLess(more, part.index(self.MORE)); self.assertLess(part.index(self.MORE), less); self.assertLess(less, part.index(self.LESS))
+        self.assertIn('not yet counted in Importance', part)
+        self.assertNotIn('Total score', part, 'a reason no rule reads shows no figure')
+        self.assertEqual(len(re.findall(r'<span class="sr">Feels true</span>', part)), 2, 'each reason takes a vote like any other')
+
+    def test_a_page_with_no_reason_still_says_where_one_goes(self):
+        c = self.build(reasons=False); h = RS.render_special(c, c.tabs['i'])
+        self.assertIn('id="add-argument-agree"', h); self.assertIn('id="add-argument-disagree"', h)
+
+    def test_no_number_reads_them_and_a_war_does_not_list_them(self):
+        with_, without = self.build(), self.build(reasons=False)
+        for c in (with_, without): self.assertEqual(c.stats(c.tabs['b'])['rows']['agree'][0]['imp'], RS.DEFIMP)
+        self.assertEqual(with_.score(with_.tabs['b']), without.score(without.tabs['b']))
+        self.assertEqual(with_.truth(with_.tabs['b']), without.truth(without.tabs['b']))
+        self.assertEqual(set(RS.rests_on(with_, 'b')), set(RS.rests_on(without, 'b')), 'a reason no Score reads is not what a Score rests on')
+
+
 class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
     """The owner's direction (December 2026), of a reason to disagree that answered a softer claim than the one it was
     filed under: the two "are talking past each other and have different subjects", so "the linkage score would be
