@@ -452,7 +452,7 @@
     ],
     "against": [
      {
-      "point": "The comparison is between two rider groups, not between car-free and car-owning households; households across the district were far less likely to feel secure (43% in 2024), so the need may weigh more on people who do not ride.",
+      "point": "The comparison is between two rider groups, not between car-free and car-owning households; households across the district were far less likely to feel secure (43% in 2024), so the interest in feeling safe on buses and trains may be stronger among people who do not ride.",
       "quote": "I feel personally secure while using RTD services | 46% | 43% | 40% | 55% | +3%",
       "source_title": "2025 Customer and Community Survey Results",
       "url": "https://www.rtd-denver.com/2025survey"
@@ -1428,7 +1428,7 @@
    {
     "need": 5,
     "tie": "shown",
-    "objection": "Householder age is a loose stand-in for paratransit need, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
+    "objection": "Householder age is a loose stand-in for who wants paratransit, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
     "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000"
    },
    {
@@ -1446,7 +1446,7 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share the need with most people, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
+    "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share with most people an interest in feeling safe on transit, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
     "objection_url": "https://www.rtd-denver.com/2025survey"
    },
    {
@@ -1458,7 +1458,7 @@
    {
     "need": 10,
     "tie": "shown",
-    "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars need voters' approval more than other residents do.",
+    "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars want voters to approve new transit revenue more than other residents do.",
     "objection_url": "https://www.rtd-denver.com/2025survey"
    },
    {
@@ -1654,7 +1654,7 @@
     {
      "need": 5,
      "tie": "shown",
-     "objection": "Householder age is a loose stand-in for paratransit need, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
+     "objection": "Householder age is a loose stand-in for who wants paratransit, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
      "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000"
     }
    ]
@@ -1790,7 +1790,7 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share the need with most people, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
+     "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share with most people an interest in feeling safe on transit, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
      "objection_url": "https://www.rtd-denver.com/2025survey"
     },
     {
@@ -1802,7 +1802,7 @@
     {
      "need": 10,
      "tie": "shown",
-     "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars need voters' approval more than other residents do.",
+     "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars want voters to approve new transit revenue more than other residents do.",
      "objection_url": "https://www.rtd-denver.com/2025survey"
     },
     {

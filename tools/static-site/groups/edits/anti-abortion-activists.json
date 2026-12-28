@@ -419,7 +419,7 @@
    "path": "research.stories[1].rejected_by",
    "action": "reword",
    "from": "Most U.S. adults: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024).",
-   "to": "No survey of how safe U.S. adults judge abortion pills taken without an in-person visit was found; most U.S. adults favour access to the pills: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024).",
+   "to": "Most U.S. adults favour access to the pills, though no survey found asked how safe they judge them without an in-person visit: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024).",
    "why": "Both figures measure support for access, not a judgment on safety or the in-person visit, so the line now says only what they show and that no measure of the story itself was found.",
    "check": "Both figures measure support for access, not a judgment on safety, so the line now says only that. The renderer heads a line that opens with 'No' as 'Outside the group' (NAMES_NO_ONE), so the label no longer claims a rejecter. Figures, months and sources are unchanged.",
    "round": 1

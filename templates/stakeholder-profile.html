@@ -1,254 +1,152 @@
 <!-- page=Group Profile Template -->
 <!-- content-type=text/html -->
 <!--
-  ===== ISE GROUP PROFILE TEMPLATE (2026-12-19, GitHub form) =====
+  ===== ISE GROUP PROFILE TEMPLATE (2026-12-28, GitHub form) =====
   One page per group of people with a stake: Forward Party members, Latter-day
   Saints, adults under 30, Denver residents without cars. The file keeps its
   old name so links do not break; the word "stakeholder" does not appear on the
   page a reader sees. The published site builds this page for every row of
   content/groups.csv (tools/static-site/render_site.py, render_group, one file
-  per group in g/), from the group's rows in edges.csv.
+  per group in g/), from the group's rows in edges.csv, and every group page has
+  this one form: nothing is written for one group, and what rises to the top of
+  a page is what its scores put there.
 
-  Brought to the built page on 2026-12-19, at the owner's request for "a
-  better page for interest groups, with an analysis of their current and
-  likely interests across different scenarios and conflicts", sortable "by
-  the confidence that the interest is particularly associated with that
-  group, and by how important or valid that interest is". What changed:
-    - The numbers take the names the rest of the site uses. Linkage Accuracy
-      in the Interest Scoring Methodology is Drives, the truth score of a
-      claim page that says the need moves this group more than the group it
-      is compared with, with the sourced findings filed beneath it. Interest
-      Validity is Validity, the need's own page. The product, called Drive
-      here before, is Interest score = Validity x Drives, as on a belief page.
-      All three run 0 to 1.
-    - New parts: Likely Needs, If Things Change (a need under a named
-      scenario); Common Ground (needs held at about the rate most people hold
-      them); Where Each Need Is at Stake (one conflict per need, joined to the
-      Conflicts list of every group's needs); Stories They Tell; Arguments That
-      Carry Weight With Them; Conclusions Others Do Not Share; Divisions Inside
-      the Group; Looked For and Not Found.
-    - The alibi test's record table is What They Did. Beliefs This Group Has a
-      Stake In is a line under each need naming the beliefs that list it.
-    - The explanations (the three scores, the alibi and mirror tests, the
-      Maslow rungs, bad motives, where the scores go) come after the parts
-      that show the group. The built page carries them once, in the guide
-      (reading.html#group-page), and links each heading to its part.
+  Brought to the built page on 2026-12-28:
+    - What a group wants is an interest, never a need (the owner, December 2026:
+      "Just because a group is motivated by specific interests doesn't mean they
+      are 'needs'"). An interest reads "[who] want [what]".
+    - Gone, and not to come back: Who They Are, Looked For and Not Found, and
+      the pages of explanation at the foot (the three scores, the alibi and
+      mirror tests, the Maslow rungs, bad motives, where the scores go). The
+      owner: "I don't want essays written for each page." Each heading keeps one
+      line under it and links its part of the guide (reading.html#group-page),
+      which holds the full account once for every group. The two tests and the
+      rungs, with the worked examples, are in the Interest Validity Debate
+      template.
+    - A part with nothing filed is left off the page, and so is a line with
+      nothing after its label.
 
   The authoring rules readers never see are in the hidden paragraph at the
-  top of the markup. Links point at this site's own routes; a page that has
-  no route yet is named in plain text.
+  top of the markup. Links point at the published site; a page that has no
+  address yet is named in plain text.
 
-  SECTION ORDER:
+  SECTION ORDER (GROUP_PARTS in render_site.py):
     Breadcrumb
     Title, other names, the group it is compared with, a line of links to the parts
-    Who they are (size with source, how organised, who speaks for them, how well the record speaks for all of them)
-    What this group needs (ranked by Interest score; re-ranked by Drives or Validity)
-    Likely needs, if things change
-    Common ground
-    Where each need is at stake
-    Stories they tell
-    Arguments that carry weight with them
-    Conclusions others do not share (accepts left, rejects right)
-    What they did
-    Divisions inside the group
-    Looked for and not found
-    How the needs are scored (the three scores, the alibi test, the mirror test, the Maslow rungs, bad motives, where the scores go)
+    Interests and Motivations (ranked by Interest score; re-ranked by Drives or Validity)
+    Likely Interests, If Things Change
+    Shared Interests
+    Interests by Conflict
+    Stories They Tell
+    Arguments That Carry Weight With Them
+    Conclusions Others Do Not Share (accepts left, rejects right)
+    What They Did
+    Divisions Inside the Group
     Contribute
     Version line
 -->
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
-<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). This page is one group of people and every need filed for it. 1. Name the group the way a neutral survey would, with the names people also use (including a nickname) on the line under the title. 2. The group is the subject of its needs. Write every need as a complete sentence, who needs what: "Latter-day Saints need the freedom to run their congregations, schools and charities by the teachings of their faith", never "religious liberty". A position ("ban X", "pass Y") is not a need; write the need behind it. A need written at a different rung is a different need with its own page. 3. Each need carries three numbers and they never borrow from each other. Validity asks whether the need should be honored and is argued on the need's own page. Drives asks whether the need moves this group more than the group it is compared with, and is the truth score of a claim page that says so ("A larger share of Latter-day Saints than of U.S. adults say ..."), with the findings that show it filed beneath it and the strongest objection filed against it. Interest score = Validity x Drives is computed and typed nowhere. 4. Validity is never set by who holds the need, how many of them there are, how much power they have, or how loudly they assert it. 5. A share of the group and a measured gap are readings from a source, shown with the source; they are not scores and multiply into nothing. 6. Scores stay [bracketed] until the engine reads them from the tables. Never fill a score cell for an empty row, never freeze a live score into prose, and no step on this page asks anyone to type a score. 7. A need that is real and fails the mirror test stays in the table with its low validity. It is scored, not deleted, and the same move is made against the groups you favour or the page is propaganda. 8. A story, an argument, a conclusion, a record and a division are each typed with the source that shows the group holds or did it; one nobody could source goes under Looked For and Not Found, never in its own table. 9. Every table ranks by its score column, never by editorial placement. 10. No em dashes. No empty anchors and no links to pages that do not exist: link this site's own routes and use plain text until a target exists. Contact routes to /contact or the GitHub repository, never an email address. 11. Inline styles only, no scripts, so the markup survives any renderer it is pasted into. Table header rows are #f0f3f6.</p>
+<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). This page is one group of people and every interest filed for it. 1. Name the group the way a neutral survey would, with the names people also use (including a nickname) on the line under the title. 2. The group is the subject of its interests. Write every interest as a complete sentence, who wants what: "Latter-day Saints want the freedom to run their congregations, schools and charities by the teachings of their faith", never "religious liberty". Being motivated by an interest does not make it a need, so never write need for one. A position ("ban X", "pass Y") is not an interest; write the interest behind it. 3. Each interest carries three numbers and they never borrow from each other. Validity asks whether the interest should be honored and is argued on the interest's own page. Drives asks whether the interest motivates this group more than the group it is compared with, and is the truth score of a claim page that says so ("A larger share of Latter-day Saints than of U.S. adults say ..."), with the findings that show it filed beneath it and the strongest objection filed against it. Interest score = Validity x Drives is computed and typed nowhere. 4. Validity is never set by who holds the interest, how many of them there are, how much power they have, or how loudly they assert it. 5. A share of the group and a measured gap are readings from a source, shown with the source; they are not scores and multiply into nothing. 6. Scores stay [bracketed] until the engine reads them from the tables. Never fill a score cell for an empty row, never freeze a live score into prose, and no step on this page asks anyone to type a score. 7. An interest that is real and fails the mirror test stays in the table with its low validity. It is scored, not deleted, and the same move is made against the groups you favour or the page is propaganda. 8. A story, an argument, a conclusion, a record and a division are each typed with the source that shows the group holds or did it; one nobody could source is not filed. 9. A part of the page with nothing filed is left off it, heading and all, and so is a line with nothing after its label. No sentence is written for one group: no introduction, no summary of who they are, no account of what was looked for. 10. Every table of interests ranks by its score, never by editorial placement. No interest is marked as opposed to another: the page says which conflict an interest is in, not which interests cannot both be met. 11. No em dashes. No empty anchors and no links to pages that do not exist. Contact routes to /contact or the GitHub repository, never an email address. 12. Inline styles only, no scripts, so the markup survives any renderer it is pasted into. Table header rows are #f0f3f6.</p>
 <p style="text-align: right; font-size: .9em; color: #666;"><em><a href="https://myklob.github.io/ideastockexchange/beliefs/index.html">Home</a> &rsaquo; <a href="https://myklob.github.io/ideastockexchange/beliefs/groups.html">Groups</a></em></p>
 <p style="margin: 0; font-size: .85em; color: #666;">Group</p>
 <h1 style="margin-top: 0;">[Group name, as a neutral survey would name it]</h1>
-<p style="color: #555;">Also called [other names people use]. Compared with [the group its needs are measured against, e.g. U.S. adults].</p>
-<p style="font-size: .9em;">Who They Are &middot; What This Group Needs &middot; Likely Needs, If Things Change &middot; Common Ground &middot; Where Each Need Is at Stake &middot; Stories They Tell &middot; Arguments That Carry Weight With Them &middot; Conclusions Others Do Not Share &middot; What They Did &middot; Divisions Inside the Group &middot; Looked For and Not Found</p>
+<p style="color: #555;">Also called [other names people use]. Compared with [the group its interests are measured against, e.g. U.S. adults].</p>
+<p style="font-size: .9em;">Interests and Motivations &middot; Likely Interests, If Things Change &middot; Shared Interests &middot; Interests by Conflict &middot; Stories They Tell &middot; Arguments That Carry Weight With Them &middot; Conclusions Others Do Not Share &middot; What They Did &middot; Divisions Inside the Group</p>
 <hr />
-<h2 style="font-size: 20px;">Who They Are</h2>
-<p>[Two to four sentences: who this group is, how it is organised, and what distinguishes it from groups it is easily confused with. "Forward Party members" and "political independents" are different groups and can need different things.]</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<tbody>
-<tr><td style="width: 28%; background-color: #f0f3f6;"><strong>How many</strong></td><td>[e.g. about 6 million U.S. adults in 2024 (the survey or agency, with a link to the source)]</td></tr>
-<tr><td style="background-color: #f0f3f6;"><strong>How they are organised</strong></td><td>[e.g. a church with a single hierarchy; a party with state affiliates; no organisation at all]</td></tr>
-<tr><td style="background-color: #f0f3f6;"><strong>Who speaks for them</strong></td><td>[the organisations, officials and surveys whose words stand for the group on the record]</td></tr>
-<tr><td style="background-color: #f0f3f6;"><strong>How well the record speaks for all of them</strong></td><td>[a note, not a number: e.g. "the only probability survey of the group is from 2017; the newer evidence is the party's platform and its candidates' records." Where the people who speak are not the people with the stake, say so.]</td></tr>
-</tbody>
-</table>
-<hr />
-<h2 style="font-size: 20px;">What This Group Needs</h2>
-<p style="font-size: .9em; color: #555;">Drives is how sure the site is that a need moves this group more than other people; Validity, whether the need should be honored.</p>
+<h2 style="font-size: 20px;">Interests and Motivations</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Need</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
+<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Interest</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
 </thead>
 <tbody>
-<tr><td>[Group] need [what], as a complete sentence<br /><span style="font-size: .85em; color: #666;">At stake in: [one conflict] &middot; Value it serves: [e.g. security] &middot; Kind of need: [Maslow rung]<br />Share of the group (typed): [e.g. 62%] ([source]) &middot; Measured (typed): [e.g. 72% of [group] against 51% of U.S. adults, or "Favor a ban: 43% of [group] against 77% of U.S. adults" where both count the same answer] ([source])<br />Tied to this group by: [the claim, e.g. "A larger share of [group] than of U.S. adults say ..."]<br />Listed on: [the beliefs that list this need, if any]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
-<tr><td>[need]<br /><span style="font-size: .85em; color: #666;">At stake in: [conflict] &middot; Tied to this group by: [claim]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
-<tr style="background-color: #fff5f5;"><td>[a need that is real and fails the mirror test, written as plainly as the others]<br /><span style="font-size: .85em; color: #666;">Kind of need: Asks others to lose &middot; Tied to this group by: [claim]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
+<tr><td>[Group] want [what], as a complete sentence<br /><span style="font-size: .85em; color: #666;">Conflict: [the one conflict it is most at stake in]<br />Value it serves: [e.g. security]<br />Core interest: [physical survival, safety, belonging, esteem, or growth and purpose; left off where the value already says it]<br />Share of the group (typed): [e.g. 62%] ([source])<br />Measured (typed): [e.g. 72% of [group] against 51% of U.S. adults, or "Favor a ban: 43% of [group] against 77% of U.S. adults" where both count the same answer] ([source])<br />Tied to this group by: [the claim, e.g. "A larger share of [group] than of U.S. adults say ..."]<br />Listed on: [the beliefs that list this interest]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
+<tr><td>[interest]<br /><span style="font-size: .85em; color: #666;">Conflict: [conflict]<br />Tied to this group by: [claim]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
+<tr style="background-color: #fff5f5;"><td>[an interest that is real and fails the mirror test, written as plainly as the others]<br /><span style="font-size: .85em; color: #666;">Core interest: None; it asks others to lose<br />Tied to this group by: [claim]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
 </tbody>
 </table>
-<p style="font-size: .9em; color: #555;">Ranked by Interest score, the lower rung first where two tie. The built page can re-rank the table by Drives or by Validity. A need nobody has argued reads 0.50 for Validity, and a tie nothing stands behind reads 0.50 for Drives.</p>
+<p style="font-size: .9em; color: #555; text-align: right;">Validity is whether an interest should be honored; Drives, how sure the site is that it motivates this group more than the people it is compared with; Interest score, the two multiplied. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-interests">How to read this</a></p>
 <hr />
-<h2 style="font-size: 20px;">Likely Needs, If Things Change</h2>
-<p style="font-size: .9em; color: #555;">What this group would need under a named scenario, read from what it needs now.</p>
+<h2 style="font-size: 20px;">Likely Interests, If Things Change</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Need</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
+<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Interest</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
 </thead>
 <tbody>
-<tr><td>[Group] need [what]<br /><span style="font-size: .85em; color: #666;">Scenario: [If ..., one sentence] &middot; Why the need would follow (typed): [one or two sentences from documented facts] &middot; What would show it: [the observation]<br />Tied to this group by: [claim]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
+<tr><td>[Group] want [what]<br /><span style="font-size: .85em; color: #666;">Conflict: [conflict]<br />Scenario: [If ..., one sentence]<br />Tied to this group by: [claim]<br />Why the interest would follow: [one or two sentences from documented facts]<br />What would show it: [the observation]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">What this group would likely want under a named scenario, read from the interests it holds now. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-likely">How to read this</a></p>
 <hr />
-<h2 style="font-size: 20px;">Common Ground</h2>
-<p style="font-size: .9em; color: #555;">Needs this group holds at about the rate most people do: ground a compromise can be built on. Here Drives is the truth score of the claim that the group and the comparison group hold the need about equally.</p>
+<h2 style="font-size: 20px;">Shared Interests</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Need</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
+<tr style="background-color: #f0f3f6;"><th style="width: 64%;">Interest</th><th style="width: 12%;">Validity</th><th style="width: 12%;">Drives</th><th style="width: 12%;">Interest score</th></tr>
 </thead>
 <tbody>
-<tr><td>[Group] need [what most people also need]<br /><span style="font-size: .85em; color: #666;">Tied to this group by: [e.g. "[Group] and U.S. adults rank X about equally"]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
+<tr><td>[Group] want [what most people also want]<br /><span style="font-size: .85em; color: #666;">Conflict: [conflict]<br />Tied to this group by: [e.g. "About the same share of [group] as of U.S. adults say ..."]</span></td><td>[Score]</td><td>[Score]</td><td>[Score]</td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">Interests this group holds about as much as the people it is compared with: where a compromise can start. Here Drives is how sure the site is of that. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-shared">How to read this</a></p>
 <hr />
-<h2 style="font-size: 20px;">Where Each Need Is at Stake</h2>
-<p style="font-size: .9em; color: #555;">Each conflict links to the needs every group has at stake in it, on the <a href="https://myklob.github.io/ideastockexchange/beliefs/conflicts.html">Conflicts</a> list.</p>
+<h2 style="font-size: 20px;">Interests by Conflict</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 30%;">Conflict</th><th style="width: 70%;">Needs of this group</th></tr>
+<tr style="background-color: #f0f3f6;"><th style="width: 30%;">Conflict</th><th style="width: 70%;">Interests of this group</th></tr>
 </thead>
 <tbody>
-<tr><td>[e.g. Election rules and democracy reform]</td><td>[need]; [need]</td></tr>
+<tr><td>[e.g. Election rules and democracy reform]</td><td>[interest]<br />[interest] (if things change)<br />[interest] (shared interest)<br /><span style="font-size: .85em; color: #666;">Other groups with interests in this conflict: [group]; [group]</span></td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">The interests of this group in each conflict, and the other groups with interests in it. The <a href="https://myklob.github.io/ideastockexchange/beliefs/conflicts.html">Conflicts</a> list shows all of them, side by side. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-conflicts">How to read this</a></p>
 <hr />
 <h2 style="font-size: 20px;">Stories They Tell</h2>
-<p style="font-size: .9em; color: #555;">Accounts of what went wrong, or how the world works, that this group widely tells. A story is not endorsed by being listed.</p>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead><tr style="background-color: #f0f3f6;"><th>Story</th></tr></thead>
 <tbody>
-<tr><td>[Many [group] hold that ..., attributed and written the way the group would say it]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding] &middot; Mostly rejected by: [group] &middot; [source, with a link]</span></td></tr>
+<tr><td>[Many [group] hold that ..., attributed and written the way the group would say it]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding]<br />[source, with a link]; checked [date]<br />Who rejects it: [the group a source names, with its figure]</span></td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">Accounts of what went wrong, or how the world works, that this group widely tells. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-stories">How to read this</a></p>
 <hr />
 <h2 style="font-size: 20px;">Arguments That Carry Weight With Them</h2>
-<p style="font-size: .9em; color: #555;">Kinds of argument this group weighs more heavily than others do.</p>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead><tr style="background-color: #f0f3f6;"><th>Argument</th></tr></thead>
 <tbody>
-<tr><td>[e.g. an appeal to scripture, to founders' intent, to lived experience, to market outcomes, to peer-reviewed data]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding] &middot; Weighed less by: [group] &middot; [source]</span></td></tr>
+<tr><td>[e.g. an appeal to scripture, to founders' intent, to lived experience, to market outcomes, to peer-reviewed data]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding]<br />[source, with a link]; checked [date]<br />Who weighs it less: [the group a source names, with its figure]</span></td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-premises">How to read this</a></p>
 <hr />
 <h2 style="font-size: 20px;">Conclusions Others Do Not Share</h2>
-<p style="font-size: .9em; color: #555;">Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way.</p>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead><tr style="background-color: #f0f3f6;"><th style="width: 50%;">More of the group accepts than rejects</th><th style="width: 50%;">More of the group rejects than accepts</th></tr></thead>
 <tbody>
-<tr><td>[a conclusion that could headline a page as a claim]<br /><span style="font-size: .85em; color: #666;">Measured: [e.g. 70% of [group] against 35% of U.S. adults] &middot; [source]</span></td><td>[a conclusion]<br /><span style="font-size: .85em; color: #666;">Measured: [reading] &middot; [source]</span></td></tr>
+<tr><td>[a conclusion that could headline a page as a claim]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding, e.g. 70% of [group] against 35% of U.S. adults]<br />[source, with a link]; checked [date]</span></td><td>[a conclusion]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding]<br />[source, with a link]; checked [date]</span></td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">Conclusions where this group leans one way and the comparison group the other. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-conclusions">How to read this</a></p>
 <hr />
 <h2 style="font-size: 20px;">What They Did</h2>
-<p style="font-size: .9em; color: #555;">What the group did, beside the needs it fits and the needs it cuts against. A record that cuts against a need is a reason to doubt that the need moves the group, and belongs on the page of its tie.</p>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead><tr style="background-color: #f0f3f6;"><th>What they did</th></tr></thead>
 <tbody>
-<tr><td>[a vote share, a ballot measure result, a donation pattern, a turnout figure, a lawsuit, a decision, with its year]<br /><span style="font-size: .85em; color: #666;">Fits: [need] &middot; Cuts against: [need] &middot; [source]</span></td></tr>
+<tr><td>[a vote share, a ballot measure result, a donation pattern, a turnout figure, a lawsuit, a decision, with its year]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding]<br />[source, with a link]; checked [date]<br />Fits: [interest]<br />Cuts against: [interest]</span></td></tr>
 </tbody>
 </table>
+<p style="font-size: .9em; color: #555; text-align: right;">What the group did, beside the interests it fits, and any it cuts against. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-record">How to read this</a></p>
 <hr />
 <h2 style="font-size: 20px;">Divisions Inside the Group</h2>
-<p style="font-size: .9em; color: #555;">Documented divisions to know before treating the group as one bloc.</p>
 <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
 <thead><tr style="background-color: #f0f3f6;"><th>Division</th></tr></thead>
 <tbody>
-<tr><td>[e.g. weekly churchgoers and the rest; the young and the old; the organisation and its members]<br /><span style="font-size: .85em; color: #666;">What shows it: [finding] &middot; [source]</span></td></tr>
+<tr><td>[e.g. weekly churchgoers and the rest; the young and the old; the organisation and its members]<br /><span style="font-size: .85em; color: #666;">What shows it: [the finding]<br />[source, with a link]; checked [date]</span></td></tr>
 </tbody>
 </table>
-<hr />
-<h2 style="font-size: 20px;">Looked For and Not Found</h2>
-<p style="font-size: .9em; color: #555;">What was looked for and could not be sourced. A gap is reported, never filled in.</p>
-<ul>
-<li>[e.g. No probability survey of the group's members was found.]</li>
-</ul>
-<hr />
-<h2 style="font-size: 20px;">How the Needs Are Scored</h2>
-<h3 style="font-size: 17px;">The Three Scores Every Need Carries</h3>
-<p>One sentence, two questions with different evidence, and a third number computed from the two. The questions are never allowed to borrow from each other: a need can be the real reason a group acts and still not deserve to be honored, or deserve to be honored and move nobody.</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 22%;">Score</th><th style="width: 33%;">The question</th><th style="width: 45%;">What settles it</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>Drives</strong> (0 to 1)<br /><span style="font-size: .85em; color: #666;">Linkage Accuracy, in the Interest Scoring Methodology</span></td><td>Is this really what moves the group, more than it moves other people, or a cover story?</td><td>The truth score of the claim that says so, argued pro and con on its own page: surveys of the group beside the group it is compared with, and its record (votes, spending, donations, turnout, lawsuits).</td></tr>
-<tr><td><strong>Validity</strong> (0 to 1)</td><td>Even if it is real, should it be honored, and how far?</td><td>Objective criteria (reciprocity, the universal test, and the rest of the mirror test below), argued pro and con on the need's own page. Never the holder's power.</td></tr>
-<tr><td><strong>Interest score</strong> (0 to 1)</td><td>How much does this need weigh for this group?</td><td>Validity x Drives. Computed, never typed. The needs are ranked by it.</td></tr>
-</tbody>
-</table>
-<h3 style="font-size: 17px;">The Alibi Test: Does the Record Bear Out Each Need?</h3>
-<p>A neighbourhood association opposes a 60-unit apartment building. Its letter says traffic. Check the record. Last year it supported a supermarket that generates more car trips than the apartments would. Two years ago it opposed a townhouse project that came with a parking garage. "Traffic" predicts one of those three positions. "Current homeowners need to protect the value of their homes" predicts all three, and wins, not because anyone read the members' minds but because it explains the behavior with fewer exceptions. Run the same test on the group's opponents. Neither finding is an insult; a prediction that fails is a motive misread. The debate under each need's tie is about this group's behavior:</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 50%;">Raises Drives</th><th style="width: 50%;">Lowers Drives</th></tr>
-</thead>
-<tbody>
-<tr><td>Votes, spending, donations and effort go where this need says they should</td><td>The group acts against what this need would predict</td></tr>
-<tr><td>Members name it themselves, in surveys and on the record, more often than the comparison group does</td><td>A rival need predicts the same record with fewer exceptions</td></tr>
-<tr><td>The same group takes the same side in other debates where only this need is at stake</td><td>The gap disappears once party, age or income is held constant</td></tr>
-<tr><td>Analysts with no stake in the outcome find the same pattern</td><td>The attribution rests on an organisation's platform or on rhetoric alone, with no record of the members either way</td></tr>
-</tbody>
-</table>
-<h3 style="font-size: 17px;">The Mirror Test: Six Criteria</h3>
-<p>"I need the street in front of my house kept free of other people's cars." Real? Certainly. Valid? Hold it up to a mirror. Would you accept the same rule enforced on you by your neighbor? And if everyone claimed the street in front of their house, where would anyone park? The need is real and fails anyway. "I need to get to work in under an hour" passes both tests. Only one of these is a need a resolution should be built around, and it is not the louder one. Each need's own page argues it against these six, and never against the size or power of the group.</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 22%;">Criterion</th><th style="width: 36%;">The question</th><th style="width: 42%;">A need fails it when</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>Reciprocity</strong></td><td>Would the group accept this need honored for its opponents?</td><td>It wants a rule for others it would reject for itself</td></tr>
-<tr><td><strong>Universal test</strong></td><td>What happens if everyone pursues it?</td><td>Universal pursuit makes it impossible for anyone, or guarantees perpetual conflict</td></tr>
-<tr><td><strong>Asks no loss from others</strong></td><td>Can it be met without someone else losing?</td><td>It is satisfied only at another party's expense, or it is a claim on other people's property or choices</td></tr>
-<tr><td><strong>Alternative satisfaction</strong></td><td>Can the underlying need be met another way?</td><td>Substitutes exist and the group rejects them, which usually means the stated need is not the real one</td></tr>
-<tr><td><strong>Scope and reversibility</strong></td><td>How many people, how badly, and can it be undone?</td><td>Ignoring it costs little, spreads thin, or is easily reversed</td></tr>
-<tr><td><strong>Unmet and shared</strong></td><td>Is the need actually unmet, and does anyone outside the asking group recognize it?</td><td>The status quo already satisfies it, or it is held by few and recognized nowhere else</td></tr>
-</tbody>
-</table>
-<p style="font-size: .9em; color: #555;">Validity never absorbs feasibility either: how hard a need is to satisfy, and what the group can do without a deal, are read on their own track. Cross either line and the engine rebuilds "might makes right" inside the machine built to replace it.</p>
-<h3 style="font-size: 17px;">Where a Need Starts: the Maslow Rungs</h3>
-<p>Maslow names the kind of need; the arguments set its validity. The rung is a label on each need that breaks a tie in the ranking and moves no number. The same need can appear on several rungs depending on how it is written: "my family needs to eat" is physiological; "my family needs to eat at the restaurant our neighbors cannot afford" is esteem, and the mirror test treats them very differently.</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 22%;">Rung</th><th style="width: 78%;">Needs written as needs</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>Physical survival</strong></td><td>People need food, water, shelter, sleep and medical care. Workers need wages that cover them. Patients need treatment they can reach.</td></tr>
-<tr><td><strong>Safety</strong></td><td>Protection from violence, crime and war; an income they can count on, savings that hold their value, a legal order that applies tomorrow the way it did today. Financial needs sit here: "homeowners need to protect the value of their homes", "renters need a lease that cannot be cancelled on a whim".</td></tr>
-<tr><td><strong>Belonging</strong></td><td>A family, a community, a congregation, a country and a team to belong to. Every form of group solidarity. The need to belong is valid; what the group does to outsiders is a separate need, scored separately, and often below the floor.</td></tr>
-<tr><td><strong>Esteem</strong></td><td>To be respected, heard and credited. Officials need to be seen as honest; voters need to be answered; workers need their effort recognized. Status needs fail the mirror test: status is scarce by definition.</td></tr>
-<tr><td><strong>Growth and purpose</strong> (Maslow's self-actualization)</td><td>To grow, create, learn, worship and choose for themselves. These lose to survival when the two collide and win on their own arguments when they do not.</td></tr>
-<tr style="background-color: #fff5f5;"><td><strong>Asks others to lose</strong></td><td>Not a rung. Needs that fail the criteria outright: domination (our group needs the other group kept down), tribal winning (we need them to lose), pretext (a belonging need worn as a disguise), and manufactured needs that exist only if a false claim is true. Listed only where the record documents them.</td></tr>
-</tbody>
-</table>
-<h3 style="font-size: 17px;">Bad Motives Are Scored, Not Deleted</h3>
-<div style="border-left: 5px solid #c62828; padding: 10px 14px; background-color: #fff5f5; margin: 15px 0; font-size: 13px;">The most useful row in any table of needs is the one that is real and illegitimate. In the government-ethics beliefs the opponents' list includes "some officeholders want to keep using their position and their families to make money." It ranks high as an explanation of behavior and last as something a resolution should honor. That is the information, and it is why this page keeps every need filed for the group, including the ones the group would rather not see written down. The same move must be made against the groups you favour, or the page is propaganda: "our side needs to win the next election" belongs on the page of every partisan group, with the same low validity on each.</div>
-<h3 style="font-size: 17px;">Where the Scores Go</h3>
-<p>Two sisters want the same orange; the parent cuts it in half; one needed juice, the other peel. Positions collided; needs never did. The scores on this page are what that arithmetic reads, on every belief page that lists one of this group's needs.</p>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<thead>
-<tr style="background-color: #f0f3f6;"><th style="width: 24%;">Output</th><th style="width: 76%;">How the scores set it</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>Common ground</strong></td><td>Needs two groups both hold, at about the same rate, with validity high on both sides. Compromise is built here first.</td></tr>
-<tr><td><strong>Primary Conflict Pair</strong></td><td>On a belief page, the highest-scoring need on each side that is not shared, staged head to head: the one disagreement actually driving the debate. The score uses validity on purpose: a pretext cannot be the primary conflict, and neither can a saintly need nobody is moved by.</td></tr>
-<tr><td><strong>Argument importance</strong></td><td>Every reason on a belief page speaks to one or more needs, and its <a href="https://myklob.github.io/ideastockexchange/beliefs/method.html">importance</a> is set by the most valid need it genuinely bears on. A true fact that matters to nobody weighs nothing.</td></tr>
-<tr><td><strong>Who gains, who pays</strong></td><td>Every cost and benefit on a belief page names the need that collects it or pays it. A cost always has an address, and this page is where the address resolves to people.</td></tr>
-</tbody>
-</table>
+<p style="font-size: .9em; color: #555; text-align: right;">Documented divisions to know before treating the group as one bloc. <a href="https://myklob.github.io/ideastockexchange/beliefs/reading.html#group-splits">How to read this</a></p>
 <hr />
 <div style="border: 1px solid #ccc; padding: 10px 14px; background-color: #f9f9f9;">
 <h3 style="margin-top: 0;">Contribute</h3>
-<p>Each need is a page of its own: argue there whether it should be honored, and on the page of the claim that ties it to this group whether it really moves them. Every one of those pages takes reasons and findings. Propose a need for this group, written as who needs what, with the same suspicion for the groups you favour as for the others, or a story, argument, conclusion, record or division with the source that shows it. No step asks you to type a score. New pages and corrections: <a href="/contact">Contact</a>, or open an issue or pull request on <a href="https://github.com/myklob/ideastockexchange">the GitHub repository</a>.</p>
+<p>Each interest is a page of its own, which takes reasons for and against honoring it. Whether it really motivates this group is argued on the page of the claim that ties it to them, which takes reasons and findings. Anything this page is missing (an interest, story, argument, conclusion, action or division) goes in a <a href="https://github.com/myklob/ideastockexchange/issues">GitHub issue</a>. No step asks you to type a score.</p>
 </div>
-<p style="font-size: .85em; color: #666; text-align: right;">ISE Group Profile template (2026-12-19), GitHub form &middot; <a href="https://myklob.github.io/ideastockexchange/beliefs/groups.html">Groups</a> &middot; ~Myclob</p>
+<p style="font-size: .85em; color: #666; text-align: right;">ISE Group Profile template (2026-12-28), GitHub form &middot; <a href="https://myklob.github.io/ideastockexchange/beliefs/groups.html">Groups</a> &middot; ~Myclob</p>
 </div>

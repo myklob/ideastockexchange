@@ -764,7 +764,7 @@ class TestCells(unittest.TestCase):
         self.assertEqual((cost['magnitude'], 'category' in cost), (300, False))
         self.assertEqual((benefit['magnitude'], benefit['category'], 'mag_low' in benefit, 'who' in benefit), (12000, 'trades', False, False))
         said = [m.text for m in f.notices if m.code == 'N-ESTIMATE']
-        for part in ('-300 was typed as negative', 'typed with no units', 'is above the high end', 'No interest page says exactly that'):
+        for part in ('-300 was typed as negative', 'typed with no units', 'is above the high end', 'No interest on the site says exactly that'):
             self.assertTrue(any(part in m for m in said), part)
 
     def test_cells_intake_writes_are_not_applied(self):
@@ -821,13 +821,11 @@ class TestWhatAReviewFound(unittest.TestCase):
         return F.file(post, t, matcher(), login=LOGIN, date=DATE, issue=ISSUE)
 
     def test_a_row_in_a_section_with_no_side_is_filed_with_none_and_reads_back(self):
-        for text, key, section in ((HEAD + '  Filed under: Ethics in office\n', BARRING, 'category'),
-                                   (f'Page: [{TOPIC}]\n  Topic work: [justice-undone-clemency-decisions]\n    Tone: Academic\n', TOPIC, 'topic_media')):
-            _, f, t = file(text, mode='strict')
-            self.assertEqual([(e['section'], e.get('side')) for e in f.edges], [(section, None)])
-            for mode in ('strict', 'loose'):
-                g = self.back(key, t, mode)
-                self.assertEqual((g.stops, g.pages, g.edges, g.corrections, g.votes), ([], [], [], [], []), (section, mode))
+        _, f, t = file(f'Page: [{TOPIC}]\n  Topic work: [justice-undone-clemency-decisions]\n    Tone: Academic\n', mode='strict')
+        self.assertEqual([(e['section'], e.get('side')) for e in f.edges], [('topic_media', None)])
+        for mode in ('strict', 'loose'):
+            g = self.back(TOPIC, t, mode)
+            self.assertEqual((g.stops, g.pages, g.edges, g.corrections, g.votes), ([], [], [], [], []), mode)
 
     def test_a_long_dash_in_words_already_stored_does_not_stop_a_strict_post(self):
         work = "ETF approval for bitcoin \u2013 the naked emperor's new clothes, Ulrich Bindseil and J\u00fcrgen Schaaf, 2024"
@@ -900,8 +898,27 @@ class TestWhatAReviewFound(unittest.TestCase):
             self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []), name)
         _, f, _ = file(text.replace('not by feeling or understanding', 'not by feeling or understanding, in most cases'))
         self.assertEqual((f.edges, [c['cell'] for c in f.corrections]), ([], ['Specific']))
-        _, f, _ = file('Page: [animals]\n  Stack (support):\n  Stack (support):\n')
+        # what a topic nobody takes a side on holds already is read back, and nothing is added to a scale it does not have
+        _, f, _ = file(text + '  Stack (split): Whether a fish feels pain the way a person does.\n')
+        self.assertEqual([(m.line, m.code) for m in f.stops], [(7, 'E-WRONG-PAGE')])
+        _, f, _ = file('Page: [zq-groves]\n  Stack (support):\n  Stack (support):\n', self.groves(support='Groves matter'))
         self.assertEqual([(m.line, m.code) for m in f.stops], [(3, 'E-FIELD-VALUE')])
+
+    @staticmethod
+    def groves(**cells):
+        """The tables with a made-up topic people take a side on, holding these Stack cells."""
+        t = fresh(); t.topics.append(dict(key='zq-groves', name='Zq groves', axis='favors more groves')); t.keys.add('zq-groves')
+        t.edges += [dict(page='zq-groves', section='stack', category=k, extra=f'worldview: {v}') for k, v in cells.items()]
+        return t
+
+    def test_a_stack_cell_can_be_one_sentence_as_the_sites_own_form_files_it(self):
+        for text in ('Page: [zq-groves]\n  Stack (split): Whether a grove can be owned.\n',
+                     'Page: [zq-groves]\n  Stack (split):\n    Row text: Whether a grove can be owned.\n'):
+            tables = self.groves(); _, f, _ = file(text, tables)
+            self.assertEqual((f.stops, f.edges), ([], [{'page': 'zq-groves', 'section': 'stack', 'category': 'split', 'text': 'Whether a grove can be owned.', 'extra': STAMP}]))
+            for again in (text, printout('zq-groves', cells='all', tables=tables)):
+                _, f, _ = file(again, tables)
+                self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []))
 
     def test_a_new_line_never_takes_the_row_a_printed_line_matches(self):
         page = 'Page: [argu-members-regularly-trade-barring-members]\n'
@@ -1031,17 +1048,36 @@ class TestWhatASecondReviewFound(unittest.TestCase):
                 self.assertEqual([m.code for m in f.stops], ['E-LOOP'])
                 self.assertFalse(f.filed)
 
-    def test_related_linkage_names_another_linkage_page_and_only_on_a_linkage_page(self):
+    def test_a_label_no_page_shows_is_read_and_refused_with_where_its_words_belong(self):
+        """Two labels are still read, because somebody may have written one, and no page has a part for either."""
         page = 'argu-members-regularly-trade-barring-members'
-        _, f, t = file(f'Page: [{page}]\n  Related linkage (x): [argu-disclosure-has-failed-barring-members]\n')
-        self.assertEqual(f.stops, [])
-        self.assertEqual([(e['section'], e['side'], e['claim']) for e in f.edges], [('related', 'x', 'argu-disclosure-has-failed-barring-members')])
-        self.assertEqual(file(OP.print_page(t, page, 1, 'words', now=NOW), tables=t, mode='strict')[1].edges, [])
-        _, f, _ = file(HEAD + '  Related linkage (x): Members trade in their committees sectors every year.\n')
-        self.assertEqual([m.code for m in f.stops], ['E-WRONG-PAGE'])
-        _, f, _ = file(f'Page: [{page}]\n  Related linkage (y): [members-regularly-trade-industries]\n')
-        self.assertEqual([(m.code, m.text) for m in f.stops], [('E-KIND', 'Line 2: a Related linkage row points at another linkage page, and '
-                                                                         '[members-regularly-trade-industries] is a claim.')])
+        for text, said in ((f'Page: [{page}]\n  Related linkage (x): [argu-disclosure-has-failed-barring-members]\n',
+                            f'Line 2: [{page}] is a linkage page, which has no part for a Related linkage line. Where This Page Is Used lists those pages already, with nothing filed.'),
+                           (HEAD + '  Filed under: Ethics in office\n',
+                            f'Line 2: [{BARRING}] is a belief page, which has no part for a Filed under line. The page reads its units from its costs and benefits.')):
+            _, f, _ = file(text)
+            self.assertEqual([(m.code, m.text) for m in f.stops], [('E-WRONG-PAGE', said)]); self.assertFalse(f.filed)
+
+    def test_a_detail_no_page_shows_is_read_filed_nowhere_and_said_to_be(self):
+        """A comment on a topic's criterion and a rating of how far a work goes, 1 to 6, had a label and no place on any page (December 2026)."""
+        work = next(e['claim'] for e in base().edges if e['section'] == 'topic_media' and e['page'] == 'public-office-private-gain')
+        _, f, _ = file(f'Page: [public-office-private-gain]\n  Topic measure: Canopy over the street\n    Reading: 14%\n    Why: It is what shade is\n  Topic work: [{work}]\n    Escalation: 2\n')
+        self.assertEqual((f.stops, [IT.parse_extra(e['extra']).get('why') for e in f.edges], len(f.changed)), ([], [None], 0))
+        self.assertEqual(f.notes[4], ["Why is no longer filed: a reason for a criterion is posted on the criterion's own page"])
+        self.assertEqual(f.notes[6], ['Escalation is no longer filed: how far people go on a topic is posted under its Engagement Landscape'])
+
+    def test_an_entry_goes_only_where_its_page_has_a_part_for_it(self):
+        """Findings, predictions, works and costs written under Linkage: or Importance: were filed on those pages, which show none of
+        them, so they were on no page of the site (December 2026)."""
+        said = '[members-regularly-trade-industries]'
+        for heading in ('Linkage', 'Importance'):
+            for line, thing in (('+ Finding: A 2024 study found it.', 'a finding (for)'), ('- Prediction: Trades will fall by 2030.', 'a prediction (against)'), ('+ Benefit: Trust would rise.', 'a benefit')):
+                with self.subTest(heading=heading, line=line):
+                    _, f, _ = file(HEAD + f'  + {said}\n    {heading}:\n      {line}\n')
+                    self.assertEqual([m.code for m in f.stops], ['E-WRONG-PAGE'], [m.text for m in f.stops])
+                    self.assertIn(f'which has no part for {thing}. It goes on the page of the belief or claim it is about', f.stops[0].text)
+            _, f, _ = file(HEAD + f'  + {said}\n    {heading}:\n      + Every one of those trades was reported.\n')
+            self.assertEqual(f.stops, [], 'a reason belongs there')
 
     def test_a_site_address_in_the_words_is_no_part_of_them(self):
         post, f, _ = file('Page: [public-office-usable-private]\n  + Disclosure is too slow, see '
@@ -1301,10 +1337,19 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
         self.assertEqual(problems(f), {})
 
     def test_an_edited_category_line_asks_for_one_correction(self):
-        text = printout('core-principles')
-        self.assertIn('    Category: disagree', text)
-        _, f, _ = file(text.replace('    Category: disagree', '    Category: agree', 1), mode='strict')
-        self.assertEqual([(c['cell'], c['stored'], c['typed']) for c in f.corrections], [('Category', 'disagree', 'agree')])
+        def tables():
+            t = TestWhatAReviewFound.groves()
+            t.pages.append(dict(key='zq-work', kind='media', text='Zq Groves, by A. Zq, 1901', type='Book')); t.by_key['zq-work'] = t.pages[-1]; t.keys.add('zq-work')
+            t.edges += [dict(page='zq-work', section='criterion', text='Laughs an hour.', category='Entertaining'), dict(page='zq-groves', section='topic_values', side='disagree', category='disagree', extra='advertised: Shade')]
+            return t
+        text = printout('zq-work', tables=tables()); self.assertIn('    Category: Entertaining', text)
+        _, f, _ = file(text.replace('    Category: Entertaining', '    Category: Most entertaining'), tables=tables(), mode='strict')
+        self.assertEqual((f.edges, [(c['cell'], c['stored'], c['typed']) for c in f.corrections]), ([], [('Category', 'Entertaining', 'Most entertaining')]))
+        # one stored where no page shows it reads back as it is, and an edit of it is answered
+        text = printout('zq-groves', cells='all', tables=tables()); self.assertIn('    Category: disagree', text)
+        for typed, notes in (('disagree', 0), ('agree', 1)):
+            _, f, _ = file(text.replace('    Category: disagree', f'    Category: {typed}'), tables=tables(), mode='strict')
+            self.assertEqual((f.stops, f.edges, f.corrections, str(f.notes).count('Category is not filed')), ([], [], [], notes))
 
     def test_words_typed_on_a_printed_stack_line_ask_for_a_correction(self):
         _, f, _ = file('Page: [animals]\n  Stack (mixed): A middle view that nobody stored.\n    Worldview: Minds come in degrees, and different '
@@ -1390,23 +1435,22 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
         _, f, _ = file(EX9)
         self.assertEqual([v['key'] for v in f.votes], ['members-regularly-trade-industries'])
 
-    def test_a_dispute_of_a_kind_the_page_has_is_numbered_so_none_is_hidden(self):
+    def test_a_dispute_of_a_kind_the_page_has_is_filed_beside_it_and_none_is_hidden(self):
         def shown(t):
             specs, _ = IT.tables_to_specs(t.pages, t.edges)
             text = t.by_key[BARRING]['text']
-            return next(sp for sp in specs.values() if sp.get('belief') == text)['disputes']
+            return [(d.get('kind'), d['what']) for d in next(sp for sp in specs.values() if sp.get('belief') == text)['disputes']]
         t = fresh()
         before = shown(t)
-        self.assertIn('Empirical', before)
+        self.assertIn('Empirical', [kind for kind, _ in before])
         post, f, _ = file(HEAD + '  Dispute (Empirical): Whether the cited survey asked the same question in each year.\n'
                                  '  Dispute: Whether the second survey did.\n    Dispute kind: Empirical\n', tables=t)
-        self.assertEqual((f.stops, [e['text'] for e in f.edges]), ([], ['Empirical 2', 'Empirical 3']))
-        after = shown(t)
-        self.assertEqual({k: v for k, v in after.items() if k in before}, before, 'every stored dispute is still shown')
-        self.assertEqual(len(after), len(before) + 2)
+        self.assertEqual((f.stops, [e['text'] for e in f.edges]), ([], ['Empirical', 'Empirical']))
+        self.assertEqual(shown(t), before + [('Empirical', 'Whether the cited survey asked the same question in each year.'), ('Empirical', 'Whether the second survey did.')],
+                         'every stored dispute is still there, and both new ones')
         reply = F.reply(post, f)
-        self.assertIn('  Dispute (Empirical 2): Whether the cited survey asked the same question in each year.\n', reply)
-        self.assertIn('    Dispute kind: Empirical 3\n', reply)
+        self.assertIn('  Dispute (Empirical): Whether the cited survey asked the same question in each year.\n', reply)
+        self.assertIn('    Dispute kind: Empirical\n', reply)
         _, g, _ = file(reply, tables=t)
         self.assertEqual(problems(g), {})
 
@@ -1445,6 +1489,130 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
         _, f, _ = file(HEAD + ''.join(f'  + Reason number {i} about zebra {i * 7} trading.\n' for i in range(400)))
         self.assertEqual((len(f.edges), f.stops), (400, []))
         self.assertLess(time.time() - t, 10)
+
+
+class TestWhatAFilingReaderFound(unittest.TestCase):
+    """Posts in the outline form that lost something typed or were answered with something untrue (December 2026)."""
+
+    @staticmethod
+    def cited():
+        """The tables with a claim whose own words give a web address, listed with a source at another one."""
+        t = fresh()
+        t.pages += [dict(key='zq-home', kind='belief', text='Zq figures should be public.'),
+                    dict(key='zq-cited', kind='claim', text='The zq figure stands at https://example.org/zq-one for all of 2024.', parent='zq-home')]
+        t.by_key.update((p['key'], p) for p in t.pages[-2:]); t.keys.update(('zq-home', 'zq-cited'))
+        t.edges.append(dict(page='zq-home', section='evidence', side='agree', claim='zq-cited', source='Zq office, 2024', extra='url: https://example.org/zq-two'))
+        return t
+
+    def test_an_address_in_a_claims_own_words_is_part_of_the_claim(self):
+        """Two published printouts were refused when sent back unchanged: 'Keep one'."""
+        t, words = self.cited(), 'The zq figure stands at https://example.org/zq-one for all of 2024.'
+        printed = printout('zq-home', tables=t); self.assertIn(words, printed); self.assertIn('https://example.org/zq-two', printed)
+        typed = f'Page: [zq-home]\n  + Evidence: {words}\n'
+        for text in (printed, printed.replace('    Address: https://example.org/zq-two\n', ''), typed, typed + '    Address: https://example.org/zq-two\n'):
+            for mode in (None, 'strict'):
+                with self.subTest(text=text, mode=mode):
+                    _, f, _ = file(text, tables=self.cited(), mode=mode)
+                    self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []))
+                    self.assertNotIn('N-ADDRESS', [m.code for m in f.notices])
+        # words no page has are still read as words and a source
+        new = 'Page: [zq-home]\n  + Evidence: The zq figure stands at https://example.org/zq-one for all of 2025.\n'
+        _, f, _ = file(new, tables=self.cited())
+        self.assertEqual(([p['text'] for p in f.pages], [IT.parse_extra(e['extra'])['url'] for e in f.edges]), (['The zq figure stands for all of 2025.'], ['https://example.org/zq-one']))
+        _, f, _ = file(new + '    Address: https://example.org/zq-two\n', tables=self.cited())
+        self.assertEqual([m.code for m in f.stops], ['E-TWO-ADDRESSES'])
+
+    def test_a_claim_with_two_addresses_in_its_words_keeps_its_side_and_what_stands_under_it(self):
+        """The line was read as one with two sources and stopped before its side was read. The stop was then taken back and the side
+        was not, so the entry was filed for neither side and the whole site could not be built."""
+        words = 'The zq counts of 2023 at https://example.org/zq-three and of 2024 at www.example.org/zq-four agree.'
+        def tables():
+            t = self.cited(); t.pages += [dict(key='zq-counts', kind='claim', text=words, parent='zq-home'), dict(key='zq-other', kind='belief', text='Zq counts settle nothing.')]
+            t.by_key.update((p['key'], p) for p in t.pages[-2:]); t.keys.update(('zq-counts', 'zq-other'))
+            t.edges.append(dict(page='zq-home', section='argument', side='agree', claim='zq-counts')); return t
+        for typed, section in ((f'  - {words}', 'argument'), (f'  - Evidence: {words}', 'evidence'), (f'  In argument disagree: {words}', 'argument')):
+            t = tables(); _, f, _ = file(f'Page: [zq-other]\n{typed}\n    + Two offices counted them apart.\n      Source: Zq office, 2025\n', tables=t)
+            self.assertEqual((f.stops, [(e['page'], e['section'], e['side'], e.get('claim')) for e in f.edges[:1]]), ([], [('zq-other', section, 'disagree', 'zq-counts')]), typed)
+            self.assertEqual([(e['page'], e['side'], e.get('source')) for e in f.edges[1:]], [('zq-counts', 'agree', 'Zq office, 2025')], typed)
+        for depth in (1, 2):
+            t = tables(); _, f, _ = file(printout('zq-home', depth=depth, cells='all', tables=t), tables=t); self.assertEqual(problems(f), {})
+        # words no page has still have to be told which of the two is their source
+        _, f, _ = file(f'Page: [zq-other]\n  - {words.replace("2023", "2022")}\n', tables=tables()); self.assertEqual([m.code for m in f.stops], ['E-TWO-ADDRESSES'])
+
+    def test_an_address_in_a_claims_own_words_is_the_claims_with_no_https_in_front_and_in_a_strict_post(self):
+        words = 'The zq register at www.example.org/zq-list is out of date.'
+        def tables():
+            t = self.cited(); t.pages.append(dict(key='zq-register', kind='claim', text=words, parent='zq-home')); t.by_key['zq-register'] = t.pages[-1]; t.keys.add('zq-register'); return t
+        t = tables(); post, f, _ = file(f'Page: [zq-home]\n  - {words}\n', tables=t); self.assertEqual((f.stops, [(e['claim'], e.get('extra', '').count('url:')) for e in f.edges]), ([], [('zq-register', 0)])); self.assertFalse(post.strict)
+        # a program that asks for the strict reading is still stopped at what the loose one mends
+        typed = f'Page: [zq-home]\n  - {words}\n\t+ A claim behind a tab.\n'; codes = lambda mode: [m.code for m in file(typed, tables=tables(), mode=mode)[1].stops]
+        self.assertIn('E-TAB', codes('strict')); self.assertNotIn('E-TAB', codes(None))
+
+    def test_a_branchs_name_is_corrected_on_an_entry_that_holds_it(self):
+        def tables():
+            t = TestWhatAReviewFound.groves()
+            t.edges += [dict(page='zq-groves', section='rung', side='agree', category='A.1', text='A grove cools the street beside it.', extra='branch: Shade'),
+                        dict(page='zq-groves', section='rung', side='agree', category='A.2', text='A grove keeps a house cool in August.')]
+            return t
+        printed = printout('zq-groves', cells='all', tables=tables()); self.assertEqual(printed.count('Branch: Shade'), 1)
+        _, f, _ = file(printed.replace('Branch: Shade', 'Branch: Cooling'), tables=tables())
+        self.assertEqual(([(c['cell'], c['stored'], c['typed']) for c in f.corrections], f.edges, f.stops), ([('Branch', 'Shade', 'Cooling')], [], []))
+        self.assertNotIn('already named', str(f.notes)); self.assertNotIn('each has to change', f.corrections[0]['text'])
+        # a name that stands on both sides' entries is shown until it is changed on both, so the request says so
+        both = tables(); both.edges.append(dict(page='zq-groves', section='rung', side='disagree', category='A', text='Groves drop fruit on the walk.', extra='branch: Shade'))
+        _, f, _ = file(printout('zq-groves', cells='all', tables=both).replace('Branch: Shade', 'Branch: Cooling', 1), tables=both)
+        self.assertEqual(len(f.corrections), 1); self.assertIn('The name stands on 2 entries of branch A, and each has to change.', f.corrections[0]['text'])
+        # on a leaf that does not hold the name, another one is no name of the branch
+        _, f, _ = file(printed.replace('house cool in August.\n', 'house cool in August.\n    Branch: Cooling\n'), tables=tables())
+        self.assertEqual((f.corrections, f.edges), ([], [])); self.assertIn("branch A is already named 'Shade'", str(f.notes))
+
+    def test_an_address_typed_another_way_is_the_address_the_entry_has(self):
+        post = 'Page: [zq-home]\n  Evidence: A zq survey of ten streets was published.\n    Address: {}\n'
+        t = self.cited(); _, f, _ = file(post.format('www.example.org/zq'), tables=t)
+        self.assertEqual((f.stops, [IT.parse_extra(e['extra'])['url'] for e in f.edges]), ([], ['https://www.example.org/zq']))
+        for again in ('www.example.org/zq', '<https://www.example.org/zq>', '(www.example.org/zq)', 'https://www.example.org/zq'):
+            _, f, _ = file(post.format(again), tables=t); self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []), again)
+        _, f, _ = file(post.format('www.example.org/another'), tables=t); self.assertEqual([c['cell'] for c in f.corrections], ['Address'])
+
+    def test_a_new_assumption_behind_a_position_is_filed_beside_the_ones_there(self):
+        """It was answered 'already on the page' whenever the position held any other, on more than half the topics."""
+        said, post = 'Whoever owns a grove may fell it.', 'Page: [zq-groves]\n  Stack (support): Whoever owns a grove may fell it.\n'
+        t = TestWhatAReviewFound.groves(support='Groves matter'); _, f, _ = file(post, tables=t)
+        self.assertEqual((f.stops, [(e['category'], e['text']) for e in f.edges], f.corrections), ([], [('support', said)], []))
+        for text in (post, 'Page: [zq-groves]\n  Stack (support):\n    Worldview: Groves matter\n'):
+            _, f, _ = file(text, tables=t); self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []), text)
+        printed = printout('zq-groves', cells='all', tables=t); self.assertIn(said, printed); self.assertIn('Groves matter', printed)
+        for mode in (None, 'strict'):
+            _, f, _ = file(printed, tables=t, mode=mode); self.assertEqual(problems(f), {}, mode)
+            _, f, _ = file(printed.replace('may fell it', 'may cut it'), tables=t, mode=mode); self.assertEqual((f.stops, f.edges, len(f.corrections)), ([], [], 1), mode)
+
+    def test_a_step_typed_under_a_core_split_is_named_and_the_split_is_filed_once(self):
+        t, post = TestWhatAReviewFound.groves(), 'Page: [zq-groves]\n  Stack (split): Whether a grove can be owned.\n    Worldview: Nature is nobody\'s\n'
+        _, f, _ = file(post, tables=t); self.assertEqual((f.stops, [e['text'] for e in f.edges]), ([], ['Whether a grove can be owned.'])); self.assertIn('Worldview is not filed', str(f.notes))
+        _, f, _ = file(post, tables=t); self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []), 'sent again, it is filed again'); self.assertIn('Worldview is not filed', str(f.notes))
+
+    def test_a_detail_no_page_shows_there_is_named(self):
+        t = TestWhatAReviewFound.groves()
+        _, f, _ = file('Page: [zq-groves]\n  Topic measure: Trees to the block\n    Category: support\n  + Topic values: Shade\n    Category: support\n', tables=t)
+        self.assertEqual((f.stops, [e.get('category') for e in f.edges]), ([], [None, None])); self.assertEqual(str(f.notes).count('Category is not filed'), 2)
+        for line, what, kept in (('+ Work: Zq Groves, by A. Zq, 1901.', 'a work', None), ('+ Interest: Zq owners want groves left alone.', 'an interest', None), ('+ Zq groves are few.', '', TOPIC)):
+            _, f, _ = file(f'Page: [zq-home]\n  {line}\n    Topic: {TOPIC}\n', tables=self.cited())
+            self.assertEqual((f.stops, [p.get('topic') for p in f.pages]), ([], [kept]), line)
+            self.assertEqual(f'Topic is not filed, because a topic page lists beliefs, and {what} is found through the belief it is under' in str(f.notes), not kept, line)
+
+    def test_a_yardsticks_latest_reading_is_read_by_the_name_the_pages_give_it(self):
+        for name in ('Latest reading', 'Latest result'):
+            for indent in ('    ', '  '):
+                _, f, _ = file(f'Page: [zq-home]\n  Measure: Zq trees counted by the block.\n{indent}{name}: 41, Zq office, 2025\n', tables=self.cited())
+                self.assertEqual((f.stops, [IT.parse_extra(e['extra']).get('latest') for e in f.edges]), ([], ['41, Zq office, 2025']), (name, indent))
+        for name in ('Latest reading', 'Reading'):
+            _, f, _ = file(f'Page: [zq-groves]\n  Topic measure: Trees to the block\n    {name}: 41, Zq office, 2025\n', tables=TestWhatAReviewFound.groves())
+            self.assertEqual((f.stops, [IT.parse_extra(e['extra']).get('reading') for e in f.edges]), ([], ['41, Zq office, 2025']), name)
+        # on an interest it is still the interest's own, and one yardstick has one
+        _, f, _ = file('Page: [zq-home]\n  + Interest: Zq owners want groves left alone.\n    Latest reading: 7 in 10, Zq poll, 2025\n', tables=self.cited())
+        self.assertEqual((f.stops, [p.get('latest') for p in f.pages]), ([], ['7 in 10, Zq poll, 2025']))
+        _, f, _ = file('Page: [zq-home]\n  Measure: Zq trees counted by the block.\n    Latest reading: 41\n    Latest result: 42\n', tables=self.cited())
+        self.assertEqual([m.code for m in f.stops], ['E-FIELD-AGAIN'])
 
 
 EX1 = r"""Belief: Cities should let people build apartments near train stations.

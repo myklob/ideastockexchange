@@ -64,7 +64,7 @@
     ],
     "against": [
      {
-      "point": "On softer wording the need is near-consensus: in KFF's February 2024 poll 80% of U.S. adults said women with their health care providers, not lawmakers, should decide on abortion, so the gap depends on the word 'solely'.",
+      "point": "On softer wording the interest in letting the pregnant woman decide is near-consensus: in KFF's February 2024 poll 80% of U.S. adults said women with their health care providers, not lawmakers, should decide on abortion, so the gap depends on the word 'solely'.",
       "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
       "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
      },
@@ -115,7 +115,7 @@
     ],
     "against": [
      {
-      "point": "Even among Democrats, easier access is not a majority view: 40% said access should stay about what it is now (Pew 2024), so the need is strongest in the active core, which no survey measures directly.",
+      "point": "Even among Democrats, easier access is not a majority view: 40% said access should stay about what it is now (Pew 2024), so the interest in abortion care that patients can reach is strongest in the active core, which no survey measures directly.",
       "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
      },
@@ -1414,7 +1414,7 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from the need.",
+    "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from wanting the pregnant woman to decide.",
     "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
    },
    {
@@ -1614,7 +1614,7 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from the need.",
+     "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from wanting the pregnant woman to decide.",
      "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
     },
     {

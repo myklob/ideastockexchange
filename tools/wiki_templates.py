@@ -52,7 +52,7 @@ CATALOGUE = [
      'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind at its foot',
      SITE + 'p/coda-best-picture-winner.html'),
     ('claim-value-template.html', 'Value Claim', 'Page template',
-     'Something is good, bad, fair or worth its cost. Its questions ask whose needs it serves and harms, whether it actually meets each need, whether each need should be honoured (the mirror test), and what it gives up that someone ranks higher.',
+     'Something is good, bad, fair or worth its cost. Its questions ask whose interests it serves and harms, whether it actually meets each one, whether each should be honored (the mirror test), and what it gives up that someone ranks higher.',
      'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind at its foot',
      SITE + 'p/reducing-conflicts-worth-narrower.html'),
     ('claim-policy-template.html', 'Policy Claim', 'Page template',
@@ -80,9 +80,9 @@ CATALOGUE = [
      'tools/static-site/build_pages.py (the linkage page a row opens); src/app/arguments/[id]/linkage',
      ''),
     ('importance-evaluation-template.html', 'Importance Evaluation', 'Page template',
-     'One importance page: how much a row matters to the claim above it, read as the most valid need the row bears on (Validity x Linkage), '
-     'each need argued on its own page and each bearing on another. Lists the further questions (size, reach, how long it lasts, how '
-     'central it is) and says plainly that the engine reads only the listed needs today.',
+     'One importance page: how much a row matters to the claim above it, read as the most valid interest the row bears on (Validity x Linkage), '
+     'each interest argued on its own page and each bearing on another. Lists the further questions (size, reach, how long it lasts, how '
+     'central it is) and says plainly that the engine reads only the listed interests today.',
      'tools/static-site/claim_types.py (writes this template); score_reference.py scores the page from its interest rows',
      ''),
     ('uniqueness-evaluation-template.html', 'Uniqueness Evaluation', 'Page template',
@@ -91,14 +91,14 @@ CATALOGUE = [
      'tools/static-site/claim_types.py (writes this template); similarity.py proposes the overlapping pairs',
      ''),
     ('interest-validity-debate-template.html', 'Interest Validity Debate', 'Page template',
-     'One interest, as a need with a subject: whether it is valid at all, more or less valid than other interests, and valid within a given '
+     'One interest, as who wants what: whether it is valid at all, more or less valid than other interests, and valid within a given '
      'conflict; the alibi test, the mirror test, the Maslow rungs where a score starts, and the rule that bad motives are scored, not deleted.',
      'tools/static-site/render_site.py (an interest page); the interests page of the built site',
      ''),
     ('stakeholder-profile.html', 'Stakeholder Profile', 'Page template',
-     'One group of people with a stake: who they are, what the group needs now and under named scenarios, common ground, where each need is '
-     'at stake, the stories, arguments and conclusions that set the group apart, what it did, how it divides, what could not be found, and '
-     'how the needs are scored (Validity, Drives, Interest score; the alibi and mirror tests). Groups are named the way a neutral survey names them.',
+     'One group of people with a stake: the interests that motivate it now, under named scenarios and shared with others, its interests conflict '
+     'by conflict, the stories, arguments and conclusions that set the group apart, what it did and how it divides. Each interest carries '
+     'Validity, Drives and Interest score. One form for every group, with nothing written for one. Groups are named the way a neutral survey names them.',
      'tools/static-site/render_site.py (render_group, a page per group in g/, from content/groups.csv); the Interests sections of a belief page',
      ''),
     ('belief-equivalence-scorecard-template.html', 'Belief Equivalence Scorecard', 'Special analysis',
@@ -179,6 +179,7 @@ WIKI_PAGES = [
 CURRENCY = ('`tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current '
             'names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template '
             'must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. '
+            'It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. '
             'CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.')
 
 

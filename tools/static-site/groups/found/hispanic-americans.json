@@ -630,7 +630,7 @@
     ],
     "against": [
      {
-      "point": "Most Latino adults (82% in 2023) have full legal status, and only 35% of Hispanic Republicans worried in 2025 that they or someone close could be deported, so the need may be concentrated in immigrant and Democratic-leaning households.",
+      "point": "Most Latino adults (82% in 2023) have full legal status, and only 35% of Hispanic Republicans worried in 2025 that they or someone close could be deported, so the interest in protection from deportation may be concentrated in immigrant and Democratic-leaning households.",
       "source_title": "Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
      }
@@ -1565,31 +1565,31 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than a need for protection.",
+    "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than an interest in protection from deportation.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
    },
    {
     "need": 1,
     "tie": "shown",
-    "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than a need particular to Hispanic adults.",
+    "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than an interest particular to Hispanic adults.",
     "objection_url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/"
    },
    {
     "need": 2,
     "tie": "shown",
-    "objection": "Hispanic adults' greater difficulty affording health care shows the need is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
+    "objection": "Hispanic adults' greater difficulty affording health care shows their interest in affordable care is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
    },
    {
     "need": 3,
     "tie": "shown",
-    "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the need goes unmet more often, not that Hispanic adults want homes more than other householders do.",
+    "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the interest in owning a home goes unmet more often, not that Hispanic adults want homes more than other householders do.",
     "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
    },
    {
     "need": 4,
     "tie": "shown",
-    "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as the need for affordable food, housing and gasoline that the need names.",
+    "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as an interest in affordable food, housing and gasoline.",
     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
    },
    {
@@ -1601,7 +1601,7 @@
    {
     "need": 6,
     "tie": "shown",
-    "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing need.",
+    "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing interest.",
     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
    },
    {
@@ -1613,13 +1613,13 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on the system the need describes.",
+    "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on a system with an orderly border and a legal way to stay.",
     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
    },
    {
     "need": 9,
     "tie": "weak",
-    "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than a need that moves Hispanic households more.",
+    "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than an interest that moves Hispanic households more.",
     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
    },
    {
@@ -1805,31 +1805,31 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than a need for protection.",
+     "objection": "Hispanic adults' greater opposition to the pace of deportations is a policy opinion that tracks party: Hispanic Republicans split 47% to 42% between too much and the right amount, and 68% of Hispanic adults say at least some immigrants in the country illegally should be deported, so the gap with U.S. adults may reflect the partisan makeup of Hispanic adults more than an interest in protection from deportation.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/11/RE_2025.11.24_Latinos-and-Trump-Policies_REPORT.pdf"
     },
     {
      "need": 1,
      "tie": "shown",
-     "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than a need particular to Hispanic adults.",
+     "objection": "Hispanic adults' opposition to status checks during traffic stops (63%) is shared by majorities of Black and Asian adults (54% each), so the gap with White adults may reflect views of policing common to several minority groups rather than an interest particular to Hispanic adults.",
      "objection_url": "https://www.pewresearch.org/short-reads/2025/04/30/latinos-worry-more-than-other-us-adults-about-deportations/"
     },
     {
      "need": 2,
      "tie": "shown",
-     "objection": "Hispanic adults' greater difficulty affording health care shows the need is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
+     "objection": "Hispanic adults' greater difficulty affording health care shows their interest in affordable care is met less often, much of it through an 18.4% uninsured rate among Hispanic people under 65 that reflects income and legal status, and does not show that health care weighs more on Hispanic adults than on White adults.",
      "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
     },
     {
      "need": 3,
      "tie": "shown",
-     "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the need goes unmet more often, not that Hispanic adults want homes more than other householders do.",
+     "objection": "The lower homeownership rate among Hispanic householders partly reflects age, since only 36.6% of U.S. householders under 35 owned their homes in the third quarter of 2026 and the Hispanic population is young, so the gap shows the interest in owning a home goes unmet more often, not that Hispanic adults want homes more than other householders do.",
      "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
     },
     {
      "need": 4,
      "tie": "shown",
-     "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as the need for affordable food, housing and gasoline that the need names.",
+     "objection": "Latino registered voters' near match with all registered voters on the economy (85% against 81%) hides a gap among Harris supporters, 80% of Latino Harris supporters against 68% of all Harris supporters, and a 2024 vote priority on 'the economy' is not the same as an interest in affordable food, housing and gasoline.",
      "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
     },
     {
@@ -1952,7 +1952,7 @@
     {
      "need": 6,
      "tie": "shown",
-     "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing need.",
+     "objection": "Hispanic adults are slightly less likely than U.S. adults overall to say abortion should be legal in all or most cases (56% vs. 60% in January 2026), and only 49% of Latino registered voters called abortion very important to their 2024 vote, tied for second-lowest of ten issues, so the shared view is lukewarm rather than a pressing interest.",
      "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
     },
     {
@@ -1964,13 +1964,13 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on the system the need describes.",
+     "objection": "Latino registered voters split sharply on immigration by candidate in 2024 (71% of Latino Trump supporters versus 51% of Latino Harris supporters called it very important), and rating immigration important does not show support for a legal way to stay, so the 59% versus 61% match shows shared salience, not shared ground on a system with an orderly border and a legal way to stay.",
      "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/RE_2024.09.24_Latino-Voters_REPORT.pdf"
     },
     {
      "need": 9,
      "tie": "weak",
-     "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than a need that moves Hispanic households more.",
+     "objection": "Pew's 2025 reading that 36% of Hispanic adults struggled to pay utility bills comes with no reading for U.S. adults, and Latino voters' concern about gas and energy prices rose from 48% to 80% within 2026 alone, which points to a price shock felt by every household rather than an interest that moves Hispanic households more.",
      "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2026/10/16/the-economy-is-the-top-issue-for-latino-voters-in-the-2026-midterms/"
     },
     {

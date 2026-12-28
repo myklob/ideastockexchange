@@ -95,6 +95,27 @@ def cap(s):
     return s[:1].upper() + s[1:] if s else s
 
 
+# Who rejects a story and who weighs an argument less are asked of every entry, and a researcher who found nobody says so.
+# An answer every part of which says only that is no answer: none is filed, and the page has no such line (the owner,
+# December 2026: "Just hide fields that don't have findings yet."). One that names somebody or gives a figure is filed whole,
+# and one that is not filed is listed in the report, so a true answer cannot go missing without a word.
+ASKERS = (r"(?:(?:(?:the|this|that|a) )?(?:[\w.'’&-]+ ){0,6}(?:sources?|questions?|surveys?|polls?|stud(?:y|ies)|reports?)(?: read(?: here)?| opened)?"
+          r'|Pew|Gallup|KFF|PRRI|YouGov|Cato|AP-NORC)')
+NOT_FOUND = re.compile(r'^(?!no labels\b)(?:no|not|none|nobody)\b.*\b(?:found|shown|documented|known|measured|asked|read|published|opened|reported|on (?:the )?record)\b'
+                       rf'|^{ASKERS}\b[^,;]*\b(?:no figure|not asked|(?:did|do|does) not (?:ask|say|show|report))\b'
+                       rf'|^{ASKERS} asked only [^,;]*, so no\b[^,;]*$'
+                       r'|^(?:no (?:group|one)|nobody|none|n/?a|(?:it is )?(?:unknown|unclear|not (?:known|clear|stated|given)))(?: who\b[^,;]*)?$', re.I)
+# a figure, or a word that turns the sentence to somebody after all: a part with either one says more than that nobody was found
+SAYS_MORE = re.compile(r'\d\s*(?:%|percent\b|per cent\b)|\b(?:\d+|one|two|three|four) (?:in|of|out of) (?:every )?(?:\d|two\b|three\b|four\b|five\b|ten\b)'
+                       r'|\b(?:but|except|though|although|while|whereas|however|besides|other than|apart from)\b', re.I)
+
+
+def answered(s):
+    s = cap(s)
+    parts = [p.strip().rstrip('.') for p in re.split(r'[;:]\s+|\.\s+(?=[A-Z])', s) if p.strip()]
+    return '' if parts and all(NOT_FOUND.search(p) and not SAYS_MORE.search(p) for p in parts) else s
+
+
 def conflict(name):
     n = clean(name).lower().rstrip('.')
     for c in CONFLICTS:
@@ -516,8 +537,15 @@ class Filer:
                 x = {'finding': cap(ev.get('finding')), 'url': ev['url'], 'checked': self.today}
                 if more: x.update(more(it, ev))
                 self.row(page=key, section=section, side=side(it) if side else None, text=text, source=source_of(ev, ev['_moved']), extra=extra(x))
-        said('group_story', r.get('stories'), 's', 'story', lambda it, ev: {'rejected_by': cap(it.get('rejected_by'))})
-        said('group_premise', r.get('arguments'), 'a', 'premise', lambda it, ev: {'weighed_less_by': cap(it.get('weighed_less_by'))})
+
+        def who(field):
+            def ask(it, ev):
+                got = answered(it.get(field))
+                if not got and clean(it.get(field)): rep['dropped'].append({'what': field, 'text': cap(it[field]), 'why': 'an answer that names nobody'})
+                return {field: got}
+            return ask
+        said('group_story', r.get('stories'), 's', 'story', who('rejected_by'))
+        said('group_premise', r.get('arguments'), 'a', 'premise', who('weighed_less_by'))
 
         def reading(it, ev):
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))

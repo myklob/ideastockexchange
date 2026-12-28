@@ -19,17 +19,18 @@ REPO = 'https://github.com/myklob/ideastockexchange'
 RUNNER = r"""
 var C = require(process.argv[2]), fs = require('fs');
 var job = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), model = C.build(job.claims), out = {};
-out.constants = {FLAG: C.FLAG, MERGE: C.MERGE};
+out.constants = {FLAG: C.FLAG};
+out.folded = job.folds.map(C.fold);
 out.words = job.claims.map(function (c) { return C.words(c.text); });
 out.widf = model.widf;
 out.scores = job.pairs.map(function (p) { return C.score(job.claims[p[0]].text, job.claims[p[1]].text, model); });
 out.nearest = job.queries.map(function (q) {
-  return C.nearest(q, model, 5).map(function (m) { return {key: m.claim.key, score: m.score}; });
+  return C.nearest(q, model, 5).map(function (m) { return {key: m.claim.key, score: m.score, same: m.same}; });
 });
 out.kinds = job.kinds.map(function (q) {
   return C.nearest(q.text, model, 5, q.kinds).map(function (m) { return {key: m.claim.key, kind: m.claim.kind, score: m.score}; });
 });
-out.interestSections = C.INTEREST_SECTIONS;
+out.interestSections = C.INTEREST_SECTIONS; out.notAClaim = C.NOT_A_CLAIM;
 out.urls = job.urls.map(function (u) { return C.issueUrl(REPO, u.section, u.side, u.page, u.fields); });
 out.vote = C.voteUrl(REPO, 'some-key', 'disagree');
 out.voteOn = C.voteUrl(REPO, 'some-key', 'agree', 'some-page');
@@ -101,8 +102,9 @@ class TestTheScoringPort(unittest.TestCase):
         cls.titles = [['some-key', 'agree', None, None, None], ['some-key', 'disagree', None, long_claim, None],
                       ['r1', 'agree', 'a', 'A short reason.', long_claim], ['r1', 'disagree', 'a', long_claim, 'A short page.'],
                       ['k', 'agree', None, '  spaced   out\nclaim  ', None]]
+        cls.folds = [' Trees  cool\nthe streets. ', '\u201cShade\u201d isn\u2019t \u2018free\u2019', 'Up 5% ...', 'Up -5%', '\u041c\u043e\u0441\u043a\u0432\u0430 2020', '', '...', 'A\u00a0tree.', *(x['text'] for x in cls.claims[::50])]
         cls.out = run_node({'claims': cls.claims, 'pairs': cls.pairs, 'queries': cls.queries, 'kinds': cls.kinds, 'urls': cls.urls,
-                            'titles': cls.titles})
+                            'titles': cls.titles, 'folds': cls.folds})
 
     def python_score(self, i, j):
         """Similarity.between() over the Matcher's weights: the same rule, the weights the page has."""
@@ -110,7 +112,13 @@ class TestTheScoringPort(unittest.TestCase):
         return 0.5 * S.wjaccard(m._w[i], m._w[j], m.widf) + 0.5 * sum(v * m._gv[j].get(k, 0.0) for k, v in m._gv[i].items())
 
     def test_the_constants_are_the_engines(self):
-        self.assertEqual(self.out['constants'], {'FLAG': S.FLAG, 'MERGE': S.MERGE})
+        self.assertEqual(self.out['constants'], {'FLAG': S.FLAG})
+
+    def test_words_are_the_same_words_to_the_page_and_to_the_action(self):
+        import intake
+        self.assertEqual(self.out['folded'], [intake._fold(x) for x in self.folds]); self.assertGreater(len(self.folds), 100)
+        self.assertEqual([[m['same'] for m in near] for near in self.out['nearest'][:2]], [[i == 0 for i in range(len(near))] if n == 0 else [False] * len(near) for n, near in enumerate(self.out['nearest'][:2])],
+                         'the words of a claim are not known for it, or words in another order are')
 
     def test_words_and_weights_match_python(self):
         for i, x in enumerate(self.claims):
@@ -127,6 +135,7 @@ class TestTheScoringPort(unittest.TestCase):
         need is never offered as a duplicate of a reason. The Action filters the same way."""
         import intake
         self.assertEqual(self.out['interestSections'], list(intake.INTEREST_SECTIONS))
+        self.assertEqual(set(self.out['notAClaim']), {'similar', 'media', *intake.CELLS_ONLY}, 'the page would promise a vote for words intake files, or the other way round')
         as_interest, as_claim, exact_claim, exact_interest = self.out['kinds']
         self.assertTrue(as_interest); self.assertEqual(as_interest[0]['kind'], 'interest'); self.assertGreaterEqual(as_interest[0]['score'], S.MERGE)
         self.assertTrue(all(m['kind'] == 'interest' for m in as_interest))
@@ -600,6 +609,144 @@ class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
             self.assertFalse(r['open'], f'{how}: the script claimed a link it could not serve'); self.assertEqual(r['forms'], 0, how)
 
 
+LISTED = PAGE + r"""
+var out = {steps: []}, C = load();
+global.setTimeout = function (fn) { fn(); return 1; };
+C.useForms(job.forms);
+put(job.page);
+function type(form, name, words) { var n = form.querySelector('[name=' + name + ']'); n.value = words; n.fire('input'); }
+job.steps.forEach(function (s) {
+  var host = new Node('div'), form;
+  body.querySelector(s.at).appendChild(host); host.innerHTML = s.link; global.window.location.href = '';
+  if (host.querySelector('form.add')) { C.wire(host); form = host.querySelector('form.add'); } else form = C.formFor(host.firstChild);
+  s.typed.forEach(function (t) { type(form, t[0], t[1]); });
+  if (asked.length && !asked[0].done) { asked[0].done = true; arrive(asked[0], 200, JSON.stringify({claims: job.claims})); s.typed.forEach(function (t) { type(form, t[0], t[1]); }); }
+  var r = {button: form.querySelector('button[type=submit]').textContent, says: form.querySelector('.dup').textContent, before: opened.length};
+  form.fire('submit'); r.went = global.window.location.href; r.url = opened.length > r.before ? opened.pop() : null;
+  if (s.typed.length > 1) { type(form, s.typed[1][0], ''); r.cleared = form.querySelector('button[type=submit]').textContent; }
+  out.steps.push(r);
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+class TestWhatThePageHasAlready(unittest.TestCase):
+    """The page stops a post in one case: the words are a claim's own and the page lists that claim. Its button then opens the
+    claim's page, or sends the form where something new is typed beside the claim. Two readers (December 2026) found it
+    stopping three posts intake files: a reason with one word turned round ("reaches" for "misses"), a claim the page only
+    names, and a newer reading of a claim it lists."""
+
+    HELD, AWAY = 'Summer street temperature is a fair yardstick for tree planting.', 'Trees cool the streets beneath them.'
+    PLACED = 'Every street in the city must be shaded.'
+    NAMED = {'beneath': 'A reason beneath this one is no entry of the page.', 'used': 'A page that uses this claim is no entry of it.', 'related': 'A belief under the same topic is no entry here.'}
+    HERE, ELSEWHERE, OPENS = 'This is already here: open it and vote', 'Already on the site; add it here as well', '../p/held.html'
+
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
+        import render_site as RS
+        import intake
+        cls.words_only = list(intake.CELLS_ONLY)
+        entry = lambda key, text, more='': f'<table class="scored"><tbody><tr><td class="rk">1</td><td class="t"><a href="{key}.html">{text}</a>{more}</td></tr></tbody></table>'
+        page = ('<main><section id="criteria"><h2>Objective Criteria</h2>' + entry('held', cls.HELD, f'<div class="src">Bears on: <a href="beneath.html">{cls.NAMED["beneath"]}</a></div>') + '</section>'
+                '<section id="used"><h2>Where This Page Is Used</h2>' + entry('used', cls.NAMED['used']) + '</section>'
+                f'<section id="numbers"><ol class="sibs"><li><a href="related.html">{cls.NAMED["related"]}</a></li></ol></section></main>'
+                f'<div class="topic"><h2>Continuum 3</h2><table><tbody><tr><td><a href="../p/placed.html">{cls.PLACED}</a></td></tr></tbody></table></div>')
+        cls.steps = {}
+        def step(name, section, *typed, at='section', side='agree'):
+            cls.steps[name] = {'link': RS.add_form('../', section, side, None if section == 'belief' else 'home'), 'at': at, 'typed': [list(t) for t in typed]}
+        step('listed', 'criterion', ('text', cls.HELD)); step('a newer reading', 'criterion', ('text', cls.HELD), ('reading', '31 C, City survey, 2026'))
+        step('in other capitals', 'argument', ('text', ' summer street  TEMPERATURE is a fair yardstick for tree planting'))
+        step('elsewhere', 'criterion', ('text', cls.AWAY))
+        for key, text in cls.NAMED.items(): step(key, 'upstream', ('text', text))
+        step('turned round', 'argument', ('text', cls.HELD.replace('fair', 'poor')), side='disagree'); step('denied', 'argument', ('text', cls.HELD.replace('is a', 'is not a')), side='disagree')
+        step('reworded', 'criterion', ('text', cls.HELD.replace('Summer', 'The summer')))
+        for section in ('similar', 'media', *cls.words_only): step(section, section, ('text', cls.HELD))
+        step('on a topic', 'rung', ('text', cls.PLACED), ('category', 'A.1'), at='.topic')
+        step('proposed', 'belief', ('text', cls.AWAY)); step('proposed under a topic', 'belief', ('text', cls.AWAY), ('topic', 'Trees')); step('a new belief', 'belief', ('text', 'Rainfall in the Cascades peaks in November.'), ('topic', 'Rain'))
+        claims = [{'key': k, 'kind': 'claim', 'text': t, 'page': f'p/{k}.html'} for k, t in {'held': cls.HELD, 'away': cls.AWAY, 'placed': cls.PLACED, **cls.NAMED}.items()]
+        got = run_node({'script': '../contribute.js', 'foot': RS.github_forms('home'), 'forms': RS.forms_fragment(), 'page': page, 'claims': claims, 'steps': list(cls.steps.values())}, LISTED)['steps']
+        cls.out = dict(zip(cls.steps, got))
+
+    def sent(self, name, **fields):
+        """The form of that step opened GitHub's, with these fields filled in."""
+        r = self.out[name]; self.assertEqual(r['went'], '', name); self.assertTrue(r['url'], f'{name}: nothing was sent')
+        q = parse_qs(urlsplit(r['url']).query); self.assertEqual({k: q.get(k) for k in fields}, {k: [v] for k, v in fields.items()}, name)
+        return r
+
+    def test_the_words_of_a_claim_the_page_lists_open_its_page(self):
+        for name in ('listed', 'in other capitals'):
+            r = self.out[name]; self.assertEqual((r['button'], r['went'], r['url']), (self.HERE, self.OPENS, None), name); self.assertTrue(r['says'].startswith('Already on the site: '), name)
+
+    def test_with_something_new_beside_them_the_form_is_sent(self):
+        r = self.sent('a newer reading', page='home', section='criterion', text=self.HELD, reading='31 C, City survey, 2026')
+        self.assertEqual(r['button'], 'Already here: send what is new about it')
+        self.assertEqual(r['cleared'], self.HERE, 'the button still offers to send what was taken out again')
+
+    def test_a_claim_the_page_does_not_list_can_be_added_to_it(self):
+        """23 pages the Die Hard page only names could not be added to it as a broader belief: its form opened their pages instead."""
+        for name in ('elsewhere', *self.NAMED): self.assertEqual(self.sent(name, page='home')['button'], self.ELSEWHERE, name)
+
+    def test_a_claim_turned_round_or_reworded_is_sent_as_typed_with_the_near_one_shown(self):
+        """One word put for another is the commonest shape of a reason to disagree, and only intake can tell it from a repeat."""
+        for name in ('turned round', 'denied', 'reworded'):
+            r = self.sent(name, text=self.steps[name]['typed'][0][1]); self.assertEqual(r['button'], 'Add it', name)
+            self.assertTrue(r['says'].startswith('Is it one of these? ' + self.HELD), f'{name}: the claim it reads like is not shown')
+
+    def test_a_topics_part_always_takes_a_belief(self):
+        """A topic shows what the beliefs beneath it hold in the same cells as what is filed there, so only intake knows what it lists."""
+        self.assertEqual(self.sent('on a topic', section='rung', text=self.PLACED, category='A.1')['button'], self.ELSEWHERE)
+
+    def test_a_belief_the_site_has_is_opened_and_not_proposed_again(self):
+        for name in ('proposed', 'proposed under a topic'):
+            r = self.out[name]; self.assertEqual((r['button'], r['went'], r['url']), (self.HERE, '../p/away.html', None), name)
+        self.assertEqual(self.sent('a new belief', template='belief.yml', topic='Rain')['says'], '')
+
+    def test_a_part_whose_entries_are_only_words_takes_a_sentence_a_claim_has(self):
+        self.assertGreaterEqual(len(self.words_only), 5)
+        for section in ('similar', 'media', *self.words_only):
+            with self.subTest(section=section):
+                r = self.sent(section, section=section); self.assertEqual(r['button'], 'Add it'); self.assertTrue(r['says'].startswith('Is it one of these?'), r['says'])
+
+
+FINDER = PAGE + r"""
+var C = load(), out = {};
+job.pages.forEach(function (p) { body.childNodes = []; put(p.main); out[p.key] = p.named.filter(C.listedHere); });
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+class TestWhatAPageListsIsFoundOnIt(unittest.TestCase):
+    """What a page lists is read off the page itself, so every kind of page has to show an entry where the script looks. On a
+    site with an entry in every part of every kind of page, the script finds each claim a page lists and no other, but for
+    what a page shows from the pages it rests on: the findings under its reasons, and the interests a work's beliefs name."""
+
+    def test_every_entry_is_found_and_nothing_a_page_only_names(self):
+        if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
+        import contextlib, io
+        import render_site as RS, test_filled, ise_tables as IT
+        src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+        try:
+            pages, edges, topics, groups = test_filled.everything(); IT.write_csv(pages, edges, src, topics=topics, groups=groups)
+            with contextlib.redirect_stdout(io.StringIO()): RS.build(src, out)
+            job, links = [], {}
+            for p in pages:
+                with open(os.path.join(out, 'p', p['key'] + '.html'), encoding='utf-8') as fh: main = re.search(r'<main\b.*?</main>', fh.read(), re.S).group(0)
+                links[p['key']] = sorted(set(re.findall(r'href="([\w-]+)\.html"', main)))
+                job.append({'key': p['key'], 'named': links[p['key']], 'main': main})
+            found = run_node({'script': '../contribute.js', 'pages': job}, FINDER)
+        finally:
+            shutil.rmtree(src, ignore_errors=True); shutil.rmtree(out, ignore_errors=True)
+        at = lambda key, *sections: {e['claim'] for e in edges if e['page'] == key and e.get('claim') and (not sections or e['section'] in sections)}
+        entries = only_named = 0
+        for p in pages:
+            filed, got = at(p['key']), set(found[p['key']])
+            shown = set().union(*(at(r, 'evidence') for r in at(p['key'], 'argument')), at(p.get('y'), 'interest') if p['kind'] == 'media' else set())
+            self.assertEqual(filed - got, set(), f'{p["key"]}: an entry the script does not find'); self.assertEqual(got - filed - shown, set(), f'{p["key"]}: a page it names is taken for an entry')
+            entries += len(filed); only_named += len(set(links[p['key']]) - got)
+        self.assertGreater(entries, 40); self.assertGreater(only_named, 40, 'no page names one it does not list, so nothing was told apart')
+
+
 class TestTheIssueFormsLoad(unittest.TestCase):
 
     # what YAML 1.1, which GitHub reads issue forms with, takes for a boolean or for nothing rather than a word
@@ -626,6 +773,15 @@ class TestTheIssueFormsLoad(unittest.TestCase):
                                  f'{os.path.basename(path)} line {i}: {value!r} is read as a boolean or null; quote it')
                 checked += 1
         self.assertGreater(checked, 50, 'the forms were not read')
+
+
+    def test_the_form_says_how_many_of_its_parts_are_a_topics(self):
+        import intake
+        with open(os.path.join(os.path.dirname(os.path.dirname(HERE)), '.github', 'ISSUE_TEMPLATE', 'contribute.yml'), encoding='utf-8') as fh: form = fh.read()
+        box = form[form.index('id: section'):form.index('id: side')]; parts = re.findall(r'^        - (\w+)$', box, re.M)
+        self.assertEqual(sorted(parts), sorted(intake.SECTIONS)); n = len(intake.TOPIC_SECTIONS); self.assertEqual(set(parts[-n:]), set(intake.TOPIC_SECTIONS))
+        said = re.search(r'The last (\w+) are the cells of a topic page\.', box).group(1)
+        self.assertEqual('one two three four five six seven eight nine ten eleven twelve'.split().index(said) + 1, n)
 
 
 TITLER = PAGE + r"""

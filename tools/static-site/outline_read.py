@@ -211,7 +211,7 @@ _TAB_AFTER = re.compile(r'(<\+|<-|<_|\+|-|_|\*|\u2022|\u00b7|\d+[.)])\t[ \t]*')
 _SITE = ADDRESS.PAGE + r'([pt])/([A-Za-z0-9_-]{1,60})\.(?:html|txt)(?:[#?][^\s\]]+)?'
 _SITE_AT = re.compile(_SITE + r':?(?= |$)', re.I)
 _SITE_ONLY = re.compile(_SITE + r'$', re.I)
-_ADDRESS = re.compile(r'(?:https?://|www\.)\S+', re.I)
+_PAIRS = {'(': ')', '[': ']', '<': '>', '"': '"', "'": "'", '`': '`', '*': '*', '_': '_', '\u2018': '\u2019', '\u201c': '\u201d', '\u201e': '\u201c\u201d', '\u00ab': '\u00bb'}
 _HANDLE = re.compile(r'(@?)\[([^\[\]]*)\](:?)(?: (.*))?$')
 _REF_ONLY = re.compile(r'@?\[([^\[\]]*)\]$')
 _NAME = re.compile(r'[\w-][\w -]{0,59}$')
@@ -219,7 +219,7 @@ _IDISH = re.compile(r'(?:%s)\.[a-z0-9-]+$' % '|'.join(f[0] for f in V.FAMILIES))
 _HASHES = re.compile(r'#{1,6} +')
 _EMPH = re.compile(r'((?:(?:<\+|<-|<_|\+|-|_) )*)(\*\*|__|\*|_)([^*_\s][^*_]{0,39}?)(:?)\2(:?)(?= |$)')
 _DATE = re.compile(r'\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$')
-_LEAD = re.compile(r'(?:^|(?<=[\s(\[]))((?:see|source|at|from|via):?)\s*$', re.I)
+_LEAD = re.compile(r'(?:^|(?<=[\s(\[]))((?:see|source|at|from|via|doi|url):?)\s*$', re.I)
 _NO_REPAIR = {('extra', 'url'), ('extra', 'checked'), ('extra', 'tag')}
 _UNDERMINE = {f'fallacy.{k}' for k, _, _, a in V.FALLACIES if a == 'undermine'}
 _CANON = {}
@@ -271,8 +271,9 @@ class Post:
     not read, as (line, text); dropped, the plain lines that stopped and are in no tree (E-WRAP, E-NOT-A-HEADER),
     which the reply still prints; notices and stops, Messages sorted by line."""
 
-    def __init__(self, mode='loose'):
+    def __init__(self, mode='loose', text='', own=()):
         self.mode, self.version, self.frontmatter = mode, N.VERSION, {}
+        self.text, self.own = text, frozenset(own)
         self.blocks, self.orphans, self.nodes = [], [], []
         self.notes, self.loose_text, self.notices, self.stops, self.dropped = [], [], [], [], []
         self._tabbed, self.note_depth = set(), {}
@@ -792,6 +793,10 @@ def _fits(x, n):
     return section in x.sections
 
 
+# the pages and the forms call a yardstick's newest figure its latest reading, which is also the name of a detail of an interest's page
+_NAMED_HERE = {('Latest reading', 'criterion'): N.FIELDS[N.fold('Latest result')], ('Latest reading', 'criteria'): N.FIELDS[N.fold('Reading')]}
+
+
 def _tree(lines, post):
     """D and E: every line placed under its parent, with an explicit stack, so a post nested five hundred deep reads
     like a flat one."""
@@ -854,6 +859,9 @@ def _tree(lines, post):
         k = bisect_left(depths, d)
         parent = stack[k - 1] if k else None
         by_exception = False
+        if n.field is not None:
+            at = beside if beside is not None and beside.depth == d and not n.brk else parent
+            if at is not None and at.shape == 'entry': n.field = _NAMED_HERE.get((n.field.name, _section_of(at)), n.field)
         if n.shape in ('field', 'vote') and beside is not None and beside.depth == d and not n.brk:
             x = n.field if n.shape == 'field' else n.vote
             if x is not None and _fits(x, beside) and not _fits(x, parent):
@@ -930,14 +938,27 @@ def _long_dash(s):
     return bool(re.search(r'[\u2014\u2015]| \u2013 ', s))
 
 
+def _apart(before, after):
+    """The words on each side of a web address that is taken out, without the marks it stood in: (https://...), "https://..."."""
+    i, j = len(before), 0
+    while True:
+        p, q = i, j
+        while p and before[p - 1] == ' ': p -= 1
+        while q < len(after) and after[q] == ' ': q += 1
+        mark = before[p - 1] if p else ''
+        # a quote or a star belongs to the address only where it touches it
+        if not mark or q == len(after) or after[q] not in _PAIRS.get(mark, '') or mark not in '([<' and (p, q) != (i, j): break
+        i, j = p - 1, q + 1
+    return before[:i], after[j:]
+
+
 def _addresses(n, s, post):
     """G2: the words with every web address taken out of them: a site address names the line's page, any other moves
     to its Address. Returns the words, or None when there was no address."""
     found = []
-    for m in _ADDRESS.finditer(s):
-        a = m.group().rstrip('.,;:!?)]')
-        site = bool(a) and bool(_SITE_ONLY.match(a))
-        if a and (site or n.shape != 'header'): found.append((m.start(), m.start() + len(a), a, site))
+    for start, a in K.IT.addresses_in(s):
+        site = bool(_SITE_ONLY.match(a))
+        if site or n.shape != 'header': found.append((start, start + len(a), a, site))
     sites = [x for x in found if x[3]]
     if len(sites) == 1:
         # one site address that the words go on past, or one inside a new belief's words, cites that page: naming it
@@ -954,18 +975,21 @@ def _addresses(n, s, post):
     if not found: return None
     no, out, said, stopped = n.line_no, s, [], set()
     # the words left of an address are never changed before it is taken out, so a lead word is looked for only in the
-    # last few letters before it, and an empty bracket only where the two sides meet, once each, and in the whole line
-    # once at the end: looking over the whole line for each address took time quadratic in a line of many addresses
+    # last few letters before it, and the marks it stood in only where the two sides meet, once each: looking over the
+    # whole line for each address took time quadratic in a line of many addresses
     for start, end, a, site in reversed(found):
-        before, after = out[:start], out[end:]
+        before, after = _apart(out[:start], out[end:])
+        # of a link written as [words](address), the words stay without their brackets
+        at = before.rfind('[', max(0, len(before) - 300)) if before.endswith(']') and out[start - 1:start] == '(' else -1
+        if at >= 0: before = before[:at] + before[at + 1:-1]
         m = _LEAD.search(before, max(0, len(before.rstrip()) - 8))
         dropped = None
-        if m: dropped, before = m.group(1), before[:m.start(1)]
+        if m: dropped = m.group(1); before, after = _apart(before[:m.start(1)], after)
         before, after = before.rstrip(), after.lstrip()
-        meet = len(before)
-        out = before + ('' if before.endswith(('(', '[')) or after.startswith((')', ']', ',', '.', ';', ':', '!', '?')) else ' ') + after
-        lo = max(0, meet - 2)
-        out = (out[:lo] + re.sub(r' ?(\(\)|\[\])', '', out[lo:meet + 2]) + out[meet + 2:]).strip()
+        # of two marks with nothing left between them, one: "in July, https://..., page 4", "(City survey, https://...)"
+        if before.endswith(('(', '[', '.', '!', '?')): after = after.lstrip(' .,;:') if after[:1] in tuple('.,;:') else after
+        elif after.startswith((')', ']', ',', '.', ';', ':', '!', '?')): before = before.rstrip(' ,;:')
+        out = (before + ('' if before.endswith(('(', '[')) or after.startswith((')', ']', ',', '.', ';', ':', '!', '?')) else ' ') + after).strip()
         if site:
             r = _ref(a)
             if n.ref and n.ref['value'] != r['value'] and 'E-TWO-PAGES' not in stopped:
@@ -979,7 +1003,6 @@ def _addresses(n, s, post):
                 n.bad = True; stopped.add('E-TWO-ADDRESSES')
             n.moved_address = a
             said.append(f'moved {a} to Address:' + (f" and dropped '{dropped}'" if dropped else ''))
-    out = re.sub(r' ?(\(\)|\[\])', '', out)
     out = ' '.join(out.split()).rstrip(' ,:;')
     if out and out[-1] not in '.?!': out += '.'
     msg = Message(no, 'N-ADDRESS', f'Line {no} ' + '; '.join(reversed(said)) + '.')
@@ -989,6 +1012,9 @@ def _addresses(n, s, post):
 
 def _repair_words(n, post):
     s = n.typed
+    if s in post.own:
+        n.words = s
+        return
     if post.strict:
         if _long_dash(s):
             n.repairs.append(Message(n.line_no, 'E-DASH', f'Line {n.line_no} has a long dash, or a dash with a space on each side. In '
@@ -1333,11 +1359,12 @@ def _finish(post):
 
 
 # ------------------------------------------------------------------------------------------- the whole post
-def read(text, mode=None):
+def read(text, mode=None, own=()):
     """The post as a tree (Post), every stop and notice found at once. mode 'strict' makes the post strict; None and
-    'loose' leave it to the post, which is loose unless its frontmatter or its first line says strict."""
+    'loose' leave it to the post, which is loose unless its frontmatter or its first line says strict. own holds the sentences,
+    as typed, that are words of a page already on the site: an address in one of those is the page's, and stays in it."""
     if mode not in (None, 'loose', 'strict'): raise ValueError(f'mode is loose or strict, not {mode!r}')
-    post = Post()
+    post = Post(text=text, own=own)
     lines = _prepass(text, mode, post)
     _tree([_line(no, s, brk, post) for no, s, brk in lines], post)
     _finish(post)

@@ -148,10 +148,10 @@ CREATE TABLE IF NOT EXISTS topic_row (
   attrs        TEXT                    -- JSON: the named extras (branch, argument, advertised, critics, validity, ...)
 );
 
--- A group of people with a stake scores nothing either: it is who a need belongs to. A group's cells (the needs it
+-- A group of people with a stake scores nothing either: it is who an interest belongs to. A group's cells (the interests it
 -- is tied to, its record, the stories and conclusions it accepts, its divisions) are rows in stake_group_row, keyed
--- by the group's text key. What carries a number is what a row points at: claim_id is the need (an interest page)
--- and drives_id the claim page that argues the need moves this group more than it moves other people.
+-- by the group's text key. What carries a number is what a row points at: claim_id is the interest (its page)
+-- and drives_id the claim page that argues the interest moves this group more than it moves other people.
 CREATE TABLE IF NOT EXISTS stake_group (
   key          VARCHAR(64) PRIMARY KEY,
   name         TEXT NOT NULL,
@@ -171,10 +171,10 @@ CREATE TABLE IF NOT EXISTS stake_group_row (
   id           INTEGER PRIMARY KEY,
   group_key    VARCHAR(64) NOT NULL REFERENCES stake_group(key),
   section      VARCHAR(24) NOT NULL,   -- group_need, group_story, group_premise, group_conclusion, group_record, group_split, group_gap
-  side         VARCHAR(8),             -- current or likely (a need); accepts or rejects (a conclusion)
-  category     TEXT,                   -- a need: the conflict it is most at stake in
-  claim_id     INTEGER REFERENCES page(id),   -- the need, or the belief a conclusion is about
-  drives_id    INTEGER REFERENCES page(id),   -- a need: the page that argues the tie to this group
+  side         VARCHAR(8),             -- current or likely (an interest); accepts or rejects (a conclusion)
+  category     TEXT,                   -- an interest: the conflict it is most at stake in
+  claim_id     INTEGER REFERENCES page(id),   -- the interest, or the belief a conclusion is about
+  drives_id    INTEGER REFERENCES page(id),   -- an interest: the page that argues the tie to this group
   text         TEXT,
   source       TEXT,
   attrs        TEXT                    -- JSON: the named extras (rung, prevalence, finding, fits, cuts, url, checked, ...)

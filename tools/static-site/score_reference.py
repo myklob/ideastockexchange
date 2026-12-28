@@ -162,13 +162,10 @@ def normalize(specs, beliefs=None):
                 if attrs: e.setdefault('attrs', {}).update(attrs)
                 edges.append(e)
         for key, label in (('disputes', 'dispute'), ('catnet', 'category')):
-            v = sp.get(key)
-            if isinstance(v, dict):
-                for i, (t, d) in enumerate(v.items()):
-                    edges.append({'id': len(edges) + 1, 'page_id': pid, 'section': label, 'side': None, 'position': i + 1, 'text': t, 'attrs': {k: x for k, x in d.items() if x}})
-            elif isinstance(v, list):
-                for i, t in enumerate(v):
-                    if t: edges.append({'id': len(edges) + 1, 'page_id': pid, 'section': label, 'side': None, 'position': i + 1, 'text': t})
+            for i, t in enumerate(sp.get(key) or []):
+                e = {'id': len(edges) + 1, 'page_id': pid, 'section': label, 'side': None, 'position': i + 1}
+                if isinstance(t, dict): edges.append({**e, 'text': t.get('kind'), 'attrs': {k: x for k, x in t.items() if x and k != 'kind'}})
+                elif t: edges.append({**e, 'text': t})
     return pages, edges
 
 # ---------------------------------------------------------------------------------------------------------------- model

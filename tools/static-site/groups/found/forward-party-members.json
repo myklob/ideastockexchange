@@ -611,7 +611,7 @@
      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
      "quote": "Drath, the Forward Party CEO, said around 70% of downballot races go uncontested."
     },
-    "rejected_by": "No source found that disputes the figure; it rests on the CEO's own statement and was not checked against election data here."
+    "rejected_by": "No source was found that disputes the figure."
    }
   ],
   "arguments": [
@@ -1389,7 +1389,7 @@
    {
     "need": 2,
     "tie": "weak",
-    "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members need from ballot access rules.",
+    "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members want from ballot access rules.",
     "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
    },
    {
@@ -1628,7 +1628,7 @@
     {
      "need": 2,
      "tie": "weak",
-     "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members need from ballot access rules.",
+     "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members want from ballot access rules.",
      "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
     },
     {

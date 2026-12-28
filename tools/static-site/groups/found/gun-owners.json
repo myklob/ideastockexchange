@@ -74,7 +74,7 @@
     ],
     "against": [
      {
-      "point": "Democratic gun owners are less likely than Republican gun owners to say owning a gun makes them feel safe, so the need is weaker on one side of the group.",
+      "point": "Democratic gun owners are less likely than Republican gun owners to say owning a gun makes them feel safe, so the interest in self-defense with a gun is weaker on one side of the group.",
       "quote": "Republican gun owners are more likely than Democratic gun owners to say owning a gun gives them feelings of safety",
       "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
       "url": "https://www.pewresearch.org/politics/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/"
@@ -1355,13 +1355,13 @@
    {
     "need": 3,
     "tie": "shown",
-    "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not hold a need to keep those weapons and magazines legal.",
+    "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not want to keep those weapons and magazines legal.",
     "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
    },
    {
     "need": 4,
     "tie": "weak",
-    "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the need was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
+    "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the interest in keeping sales out of such a database was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
     "objection_url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/"
    },
    {
@@ -1373,7 +1373,7 @@
    {
     "need": 6,
     "tie": "shown",
-    "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold the need, even though more of them held it than non-gun owners.",
+    "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold an interest in such laws, even though more of them held it than non-gun owners.",
     "objection_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851"
    },
    {
@@ -1551,13 +1551,13 @@
     {
      "need": 3,
      "tie": "shown",
-     "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not hold a need to keep those weapons and magazines legal.",
+     "objection": "Pew's June 2023 survey found 43% of gun owners favor banning assault-style weapons and 45% favor banning high-capacity magazines, with 73% of Democratic gun owners backing the magazine ban, so close to half of gun owners do not want to keep those weapons and magazines legal.",
      "objection_url": "https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/"
     },
     {
      "need": 4,
      "tie": "weak",
-     "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the need was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
+     "objection": "Gun owners were split on a federal database to track gun sales, with 54% in favor in 2017 and 46% in Pew's April 2021 survey against 77% of non-owners, so the interest in keeping sales out of such a database was surveyed after 2017, and a sales database is not the same thing as a government list of who owns which guns.",
      "objection_url": "https://www.pewresearch.org/short-reads/2021/08/04/wide-differences-on-most-gun-policies-between-gun-owners-and-non-owners-but-also-some-agreement/"
     },
     {
@@ -1650,7 +1650,7 @@
     {
      "need": 6,
      "tie": "shown",
-     "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold the need, even though more of them held it than non-gun owners.",
+     "objection": "Only 40% of gun owners favored stand-your-ground laws in the 2019 Johns Hopkins survey, so most gun owners did not hold an interest in such laws, even though more of them held it than non-gun owners.",
      "objection_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040851"
     },
     {

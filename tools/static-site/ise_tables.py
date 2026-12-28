@@ -59,6 +59,31 @@ SPLIT = {'assumption': {'belief': {'agree': 'assume_accept', 'disagree': 'assume
          'bias': {'belief': {'agree': 'bias_sup', 'disagree': 'bias_opp'},
                   'other': {'agree': 'bias_up', 'disagree': 'bias_down'}}}
 SPECIAL = ('linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'driver', 'media')
+# The sections each kind of page shows. An entry filed in any other section of a page is on no page of the site, so
+# neither a form nor a Reason Outline files one there (holds); an entry already in the tables is read as it stands.
+# test_filled files an entry in every section of every kind of page and holds this list to what the pages show.
+_ARGUED = ('argument', 'assumption', 'bias')
+HOLDS = {**{k: _ARGUED for k in SPECIAL},
+         **{k: tuple(s for s in (*SECTIONS, *SPLIT) if s not in ('impact', 'related', 'category')) for k in ('belief', 'claim')},
+         'importance': _ARGUED + ('interest_listing',),
+         'media': _ARGUED + ('criterion', 'evidence', 'impact', 'interest', 'prediction')}
+
+def holds(kind, section):
+    """Whether a page of this kind has a part that shows an entry of this section."""
+    return section in HOLDS.get(kind, ())
+
+def no_part(kind, thing, section):
+    """What to tell somebody who files an entry on a kind of page that has no part for it: that, and where it goes."""
+    if kind == 'subject':
+        return (f'a topic nobody is for or against, so its page has no scale and no part for {thing}. It goes on the page of the belief '
+                'it is about, or on a topic people take a side on.')
+    page = 'the page of a work' if kind == 'media' else f'{"an" if kind[0] in "aei" else "a"} {kind} page'
+    return f'{page}, which has no part for {thing}. ' + {
+        'impact': 'It goes on the page of the work it is about.',
+        'interest_listing': 'It goes on the page of the belief it is at stake in, or on an importance page.',
+        'related': 'Where This Page Is Used lists those pages already, with nothing filed.',
+        'category': 'The page reads its units from its costs and benefits.'}.get(
+        section, 'It goes on the page of the belief or claim it is about, which can be one of the reasons listed there.')
 # A topic's cells are rows too, in `edges` with `page` set to the topic's key. The section names are distinct
 # from every page section so a row's home can be told from its section alone; `category` carries the band,
 # rung or level the cell sits in; `side` is agree (for the topic) or disagree (against it) where a cell has a
@@ -67,14 +92,50 @@ TOPIC_SECTIONS = {
     'direction':    'category = -100, -50, 0, +50 or +100; side unused',
     'strength':     'category = Modest, Moderate, Strong or Total; side = agree (pro) or disagree (anti)',
     'rung':         'category = general, political or topic for the rungs above the branches, or a branch letter (A, B) for a subcategory with extra "branch: name", or A.1 for a specific leaf; side = agree or disagree',
-    'stack':        'category = oppose, skeptical, mixed, supportive or support; extra = "worldview: ... | political: ... | causal: ... | specific: ... | action: ..." (action only on the two outer bands); or category = split with text = the one assumption the sides differ on',
+    'stack':        'category = oppose, skeptical, mixed, supportive or support; extra = "worldview: ... | political: ... | causal: ... | specific: ... | action: ..."; or category = split with text = the one assumption the sides differ on',
     'topic_values': 'side = agree or disagree; extra = "advertised: a; b | critics: c; d"',
     'engagement':   'category = 1, 2, 3 or 4; side = agree or disagree; text = what it looks like; extra = "example: label"',
     'common':       'category = shared, conflict or compromise; text or claim',
     'criteria':     'text = criterion; claim = its page if one exists; extra = "reading: ... | validity: High | reliability: Med | linkage: High | importance: Med"',
-    'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | escalation: 2 | insight: ..."',
+    'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | insight: ..."',
     'related':      'category = parent, child, sibling or opposing; text = the topic name, or a topic key once that topic has a page (the first parent comes from the topics table, any further one is a parent row)',
 }
+# a topic people take a side on shows every cell; one nobody is for or against (no axis typed) has no scale to place any on
+HOLDS.update(topic=tuple(TOPIC_SECTIONS), subject=('topic_media', 'related'))
+
+def topic_kind(row):
+    """Which of the two a topic is, for `holds`: 'topic' where its axis says what a position means, else 'subject'."""
+    return 'topic' if (row.get('axis') or '').strip() else 'subject'
+
+# what a person must accept to hold a position on a topic, from the most general to the most specific
+STACK_STEPS = ('worldview', 'political', 'causal', 'specific', 'action')
+
+def no_place(kind, section, col, paged=False, category=''):
+    """Where a detail goes that no page shows on an entry like this one, or '' where its page shows it. A Reason Outline names the
+    detail for the entries that do show it, so a post can give it to one that does not; it is then read, answered and not filed."""
+    if (section, kind, col) == ('criterion', 'media', 'category'):
+        return '' if str(category or '').strip().lower() in ('entertaining', 'most entertaining') else 'the one category of a yardstick is Entertaining, and any other yardstick goes by its own words'
+    if col == 'category' and kind not in ('topic', 'subject') and section != 'cba':
+        return 'a category is the unit of a cost or benefit, or where an entry stands on a topic page'
+    if col == 'category' and section in ('criteria', 'topic_values', 'topic_media'):
+        return 'a category is where an entry stands on the page, and this part has no places'
+    if col == 'text' and paged and section != 'stack':
+        return "an entry that has a page shows the page's own words"
+    if (section, col) == ('argument', 'pattern') and kind in ('belief', 'claim'):
+        return 'a flaw in a reason is posted from the Respond link beside it'
+    if section == 'interest' and col in ('value', 'measured'):
+        return {'value': 'what an interest appeals to is typed on its own page, as Appeals to:', 'measured': 'how an interest is measured is typed on its own page, as Measured by:'}[col]
+    if section == 'interest' and col.startswith('prevalence') and kind == 'media':
+        return 'how many people share an interest is shown where a belief lists it'
+    if (section, col) == ('media', 'type'): return "what kind of work it is is typed on the work's own page, as Type:"
+    if (section, col) == ('rung', 'branch') and not re.match(r'[A-Z](?:\.|$)', str(category or '')):
+        return 'only a lettered branch has a name'
+    if section == 'stack' and col in STACK_STEPS and category == 'split':
+        return 'the core split is one sentence, and the steps from worldview to action belong to a position'
+    if (section, col) == ('direction', 'argument') and paged:
+        return "the belief has a page, which lists its reasons by their scores, so it is posted there as a reason"
+    return ''
+
 PAGE_COLS = ['key', 'tab', 'kind', 'text', 'standalone', 'topic', 'parent', 'x', 'y', 'type', 'direction', 'rowkind', 'value',
              'measured_by', 'where_found', 'etype', 'erq', 'erp', 'if_true', 'if_false', 'latest', 'bridge',
              'bottom_line', 'hook', 'question', 'ask', 'positivity', 'strength', 'form']
@@ -82,15 +143,15 @@ TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis', 'dewey']
 # The fourth table: one row per group of people with a stake. A group is not a claim, so it is not a page: it
 # gets no truth score and no place on the Scores list. Its cells are rows of `edges` whose page is the group's key
 # and whose section is one of these, exactly as a topic's are, and the scorer never sees them (tables_to_specs skips
-# them). What is scored is what a row points at: the need is an interest page, and the claim that the need moves
-# this group more than it moves other people is a claim page argued like any other. Any row but a need or a gap can
+# them). What is scored is what a row points at: an interest has a page of its own, and the claim that it moves
+# this group more than it moves other people is a claim page argued like any other. Any row but an interest or a gap can
 # carry extra: misfit, the reason two page readers gave for finding it filed under the wrong heading; the row stays.
 GROUP_SECTIONS = {
- 'group_need':       'A need the group is tied to. claim = the need (an interest page). drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely need, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
+ 'group_need':       'An interest the group is tied to. claim = the interest page. drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely interest, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
  'group_story':      'An account of what went wrong or how the world works that the group widely tells. text = the story. source. extra: finding (what shows the group holds it), rejected_by.',
  'group_premise':    'A kind of argument that carries more weight with the group than with others. text. source. extra: finding, weighed_less_by.',
  'group_conclusion': 'A conclusion most of the group accepts and most of the comparison group does not (side = accepts), or the reverse (side = rejects). text; claim = the belief page when the site has one. source. extra: finding, reading, compare.',
- 'group_record':     'Something the group did. text = what it did. source. extra: fits (keys of the needs that predict it), cuts (keys of the needs that predict the opposite).',
+ 'group_record':     'Something the group did. text = what it did. source. extra: fits (keys of the interests that predict it), cuts (keys of the interests that predict the opposite).',
  'group_split':      'A division inside the group. text. source. extra: finding.',
  'group_gap':        'Something that was looked for and could not be sourced. text.',
 }
@@ -119,6 +180,111 @@ EXTRA = {'evidence': ['blind'], 'component': ['type', 'stated', 'lb', 'assumes']
 PROVENANCE = ['url', 'checked', 'added_by', 'added']
 # what kind of post a row is, by its id in vocab.py ("link.irrelevant", "fallacy.straw-man"); never scored
 TAGS = ['tag']
+
+# what is never inside an address: a space, an angle bracket, a double quote straight or curly, a code mark
+NEVER_IN_ADDRESS = '\\s<>"\u201c\u201d\u201e\u00ab\u00bb`'
+# how the name of a site ends when it is typed with neither https:// nor www. ("example.org"), so that a person (J.D.Vance), a place
+# (St.Louis) and a file (slides.pptx) are words: the endings in common use, then each country's but al, md, py and sh (et.al, notes.md)
+SITE_ENDINGS = set('com org net edu gov mil int info biz name pro mobi app dev io ai blog news site online tech xyz wiki law press report media live world today '
+                   'cern google youtube realtor vision basketball museum foundation institute university academy science health network agency church charity ngo ong eco africa nyc '
+                   'ac ad ae af ag am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx '
+                   'cy cz de dj dk dm do dz ec ee eg er es et eu fi fj fk fm fo fr ga gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu id ie il im in iq '
+                   'ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na '
+                   'nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc '
+                   'td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw'.split())
+_IN = f'[^{NEVER_IN_ADDRESS}]'
+# an address goes on past a comma unless another begins there (one typed whole, a DOI or the name of a site) or a place in what it
+# opens does (",page 4"), and ends where a link written as [words](address) turns from one to the other
+_NEXT = r'https?://|www\.|(?:pages?|pp?|tables?|figures?|chapters?|sections?)\.? \d'
+_ON = rf'(?![,;]{{1,3}}(?:{_NEXT}|(?:doi:)?10\.\d{{4,9}}/|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
+# past its question mark a comma stands between two answers (q=amazon.com,ebay.com), and only one typed whole begins another
+_ASKED = rf'(?![,;]{{1,3}}(?:{_NEXT})|\]\()'
+# a DOI given out before 2000 can hold angle brackets: 10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2
+_DOI = rf'10\.\d{{4,9}}/(?:{_ON}(?:{_IN}|<{_IN}+>(?={_IN})))+'
+# the name of a site, which holds no comma, and what may follow it
+_PLACE = rf'[\w-]+(?:\.[\w-]+)+(?::\d+)?(?:(?=[/?#])(?:{_ON}(?!\?){_IN})*(?:\?(?:{_ASKED}{_IN})*)?)?'
+_WHOLE = rf'https?://(?:(?:dx\.)?doi\.org/{_DOI}|{_PLACE})'
+WHOLE_ADDRESS = re.compile(_WHOLE, re.I)
+_IN_WORDS = re.compile(rf'{_WHOLE}|(?<![\w.@/-])(?=www\.){_PLACE}', re.I)
+_TYPED = re.compile(rf'(?:doi:)?{_DOI}|{_PLACE}|(?:{_ON}{_IN})+', re.I)
+_SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#]{_IN}*)?', re.I)
+_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|(?<!\*)\*+\s{4,}\*+|(?<!_)_+\s{4,}_+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
+_FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'png', 'jpg', 'jpeg', 'gif', 'json', 'xml', 'php'}
+
+def _trimmed(url, before='', said=False):
+    """An address without what it was typed in: a list's comma, a closing quote, or a bracket that was opened before it. A full
+    stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!), but a DOI ends in
+    no full stop, and in a sentence (`said`) either is the sentence's own. An apostrophe, a star or an underscore stays unless
+    the same mark stands right before the address (the words `before` it)."""
+    around = ''.join(q for q in "'*_" if q in re.search(r'[^\w\s]*_*$', before[-9:]).group())
+    ends = '.!' if said else '.' if re.search(r'(?:^|[/:])10\.\d{4,9}/', url) else ''
+    end, n = len(url), {c: url.count(c) for c in '()[]{}'}
+    def off(k):
+        nonlocal end
+        for c in url[end - k:end]:
+            if c in n: n[c] -= 1
+        end -= k
+    loose = lambda last: any(last == b and n[a] < n[b] for a, b in ('()', '[]', '{}'))
+    while end:
+        was, dots = end, 0
+        while dots < end and url[end - 1 - dots] == '.': dots += 1
+        if dots >= 3: off(dots)
+        elif dots < 2 and url[max(0, end - 1 - dots):end - dots] in tuple(',;:?\u2019\u2026'): off(1 + dots)
+        elif url[end - 1] in ends: off(1)
+        if end and (url[end - 1] in around or end > 1 and url[end - 1] == '.' and url[end - 2] in around): off(1)
+        if end and (loose(url[end - 1]) or end > 1 and url[end - 1] == '.' and loose(url[end - 2])): off(1)
+        if end == was: break
+    return url[:end]
+
+def addresses_in(text):
+    """Each web address among somebody's words, one typed whole or one that starts with www.: where it starts, and the address
+    without the marks it stands in or the punctuation of the sentence around it."""
+    return [(m.start(), _trimmed(m.group(), text[max(0, m.start() - 9):m.start()], said=True)) for m in _IN_WORDS.finditer(text)]
+
+def web_addresses(typed):
+    """What somebody typed where a web address goes, read as ([each address, whole], what else was typed there). An address
+    is taken out of the brackets it stands in, and one typed without https:// is given it: one that starts with www., one
+    with a path, a DOI, or a name that is all there is and ends as the names of sites do."""
+    typed, found = ' '.join(str(typed or '').split()), []
+    def whole(m):
+        url = _trimmed(m.group(), typed[max(0, m.start() - 9):m.start()])
+        found.append((m.start(), re.sub(r'^https?', lambda s: s.group().lower(), url, flags=re.I)))
+        return ' ' * len(url) + m.group()[len(url):]
+    rest = WHOLE_ADDRESS.sub(whole, typed)
+    alone = rest.strip(' <>"\'()[]{}.,;*\u2018\u2019\u201c\u201d\u201e\u00ab\u00bb`')
+    def short(m):
+        word = m.group().lstrip("'\u2018*_([{.,;"); word = _trimmed(word, m.group()[:len(m.group()) - len(word)])
+        if word == alone + '.': word = alone
+        doi = re.fullmatch(rf'(?:doi:)?({_DOI})', word, re.I)
+        # a comma can stand in a path and never in the name of a site, which ends in a letter
+        if not doi: word = re.match(r'[^,;/?#]+(?=[,;])|.*', word).group()
+        if not doi and not re.search(r'[/?#]', word): word = re.sub(r'\W+$', '', word)
+        name = _SHORT.fullmatch(word); end = name.group(1).lower() if name else ''
+        if doi: found.append((m.start(), 'https://doi.org/' + doi.group(1)))
+        elif name and (word.lower().startswith('www.') or ((name.group(2) or '').startswith('/') and end not in _FILE) or (end in SITE_ENDINGS and (word == alone or name.group(2)))): found.append((m.start(), 'https://' + word))
+        else: return m.group()
+        return m.group().replace(word, ' ' * len(word), 1)
+    beside = _TYPED.sub(short, rest)
+    if found:
+        # what an address was typed in, and the word that led to it, say nothing once it is a link. Only the place of one
+        # taken out is four spaces wide, so a mark around anybody's words is left where it is
+        for _ in range(3): beside = _EMPTY.sub(lambda m: ' ' * len(m.group()), beside)
+        beside = re.sub(r'(?:^|(?<=[\s([]))(?:see|source|at|from|via|doi|url):?(?=\s{4})', ' ', beside, flags=re.I)
+        # and of two marks with nothing left between them, one: "City survey, https://..., page 4"
+        beside = re.sub(r'\(\s{4,}[,;:.]*\s*', '(', re.sub(r'[,;:](?=\s{4,}[,;:.)])|\.(?=\s{4,}\.)', ' ', beside))
+        beside = re.sub(r'[\[\]]', '', beside)
+        beside = re.sub(r'\s+(?=[,;.)])', '', ' '.join(beside.split())).strip(' ,;.')
+        beside = re.sub(r'^\(([^()]*)\)$', r'\1', beside).strip(' ,;.')
+        if re.fullmatch(r'(?:(?:see|source|at|from|via|link|doi|url|here|and|or|also)\b[\s:,;.]*)*', beside, re.I): beside = ''
+        name = _SHORT.fullmatch(beside)
+        if name and name.group(1).lower() in SITE_ENDINGS: found.append((len(typed), 'https://' + beside)); beside = ''
+    else: beside = '' if re.fullmatch(r'(?:none|n/?a|no|unknown|not online|no (?:web )?(?:address|link|url|site))\.?', typed, re.I) else typed.strip(' ,;')
+    return list(dict.fromkeys(url for _, url in sorted(found))), beside if re.search(r'\w', beside) else ''
+
+def tidy_address(typed):
+    """A typed web address as the tables keep it: each address whole, then what else was typed there."""
+    found, beside = web_addresses(typed)
+    return ' '.join(found + [beside] * bool(beside))
 STOP = {'the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'that', 'is', 'are', 'be', 'would', 'should',
         'for', 'from', 'it', 'they', 'their', 'not', 'by', 'with', 'as', 'at', 'this'}
 
@@ -178,9 +344,9 @@ def specs_to_tables(specs, beliefs=None):
                 items = sp.get(key[0], {}).get(key[1], []) if isinstance(key, tuple) else sp.get(key)
                 if not items: continue
                 if section == 'dispute':
-                    for name, d in items.items():
-                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': name,
-                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2})})
+                    for d in items:
+                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': d.get('kind'), 'source': d.get('source'),
+                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2 and k2 not in ('kind', 'source')})})
                     continue
                 if section == 'category':
                     for t in items:
@@ -212,7 +378,8 @@ def specs_to_tables(specs, beliefs=None):
     return pages, edges
 
 def fmt_extra(d):
-    return ' | '.join(f'{k}: {v}' for k, v in d.items())
+    # a bar is what parts one detail from the next, so one inside a detail is kept as a slash
+    return ' | '.join(f'{k}: {str(v).replace("|", "/")}' for k, v in d.items())
 def parse_extra(s):
     out = {}
     for part in str(s or '').split('|'):
@@ -221,11 +388,18 @@ def parse_extra(s):
     return out
 
 # ------------------------------------------------------------------ tables -> specs
+# the cells of a topic page that stand in one of two columns, for the topic or against it
+TOPIC_SIDED = ('strength', 'rung', 'topic_values', 'engagement')
+
 def topic_rows(edges, topic_keys):
-    """The rows that belong to topic pages, keyed by topic, in sheet order."""
+    """The rows that belong to topic pages, keyed by topic, in sheet order. One with no side where the page has a column
+    for each would be on neither, so it stops the read, as a page's entry with no side does."""
     out = {k: [] for k in topic_keys}
-    for e in edges:
-        if e.get('page') in out and e.get('section') in TOPIC_SECTIONS: out[e['page']].append(e)
+    for n, e in enumerate(edges, 2):
+        if e.get('page') not in out or e.get('section') not in TOPIC_SECTIONS: continue
+        if e['section'] in TOPIC_SIDED and e.get('side') not in ('agree', 'disagree'):
+            raise ValueError(f'edges, line {n}: the {e["section"]} cell on topic {e["page"]!r} has no side, and it stands for the topic (agree) or against it (disagree)')
+        out[e['page']].append(e)
     return out
 
 
@@ -281,7 +455,8 @@ def tables_to_specs(pages, edges):
         pid = tabs[e['page']]; sp = specs[pid]; kind = sp.get('kind') or ('belief' if pid in beliefs else 'claim')
         section, side = e['section'], (e.get('side') or None)
         if section == 'dispute':
-            sp.setdefault('disputes', {})[e['text']] = parse_extra(e.get('extra'))
+            # a list and not a dict by kind: two factual disputes on one page are two points, and a dict kept the second
+            sp.setdefault('disputes', []).append({'kind': e.get('text') or '', **parse_extra(e.get('extra')), **({'source': e['source']} if e.get('source') else {})})
             continue
         if section == 'category':
             sp.setdefault('catnet', []).append(e['text']); continue
@@ -381,7 +556,7 @@ def write_entry(pages, edges, path, topics=None, groups=None):
             'measured_by': 50, 'if_true': 40, 'if_false': 40, 'latest': 50, 'form': 60, 'where_found': 40,
             'category': 40, 'deadline': 40, 'source': 50, 'parent': 26, 'x': 26, 'y': 26, 'link': 26, 'imp': 26,
             'uniq': 26, 'drives': 26, 'equiv': 26, 'who': 26, 'bearing': 26, 'pattern': 22, 'rowkind': 26}
-    sheets = [('pages', PAGE_COLS, _live('pages', pages)), ('edges', EDGE_COLS, edges)]
+    sheets = [('pages', PAGE_COLS, _live('pages', pages)), ('edges', EDGE_COLS, _live('edges', edges))]
     if topics is not None: sheets.append(('topics', TOPIC_COLS, topics))
     if groups is not None: sheets.append(('groups', GROUP_COLS, _live('groups', groups)))
     for name, cols, rows in sheets:
@@ -413,7 +588,7 @@ def write_entry(pages, edges, path, topics=None, groups=None):
         '',
         'Three sheets. One row in "pages" per page. One row in "edges" per row of every table on every page.',
         'One row in "topics" per topic page; a belief names its topic in the "topic" column of "pages".',
-        'One row in "groups" per group of people with a stake; a group\'s needs and record are rows of "edges" that name its key.',
+        'One row in "groups" per group of people with a stake; a group\'s interests and record are rows of "edges" that name its key.',
         'Pages point at each other by key, never by tab number, so nothing has to be renumbered when content is added.',
         '',
         'To add a reason to a belief: add a row to "pages" (kind = claim, key, text), then a row to "edges" with',
@@ -446,13 +621,35 @@ CSV_NAMES = {'pages': PAGE_COLS, 'edges': EDGE_COLS, 'topics': TOPIC_COLS, 'grou
 # all similar pages share with no differences between any page except what rises to the top of a specific page based on
 # score results... remember never to put them back"). The columns stay, so a workbook or a file written before still
 # reads, and they are empty: nothing read from either surface or written to it carries one, whoever typed it and by
-# whatever route. What they held on 2026-12-22 is kept in _archive/removed-page-commentary/.
+# whatever route. What they held, by the day it was taken out, is kept in _archive/removed-page-commentary/.
 RETIRED = {'pages': ('bottom_line', 'hook', 'question', 'ask'), 'groups': ('definition', 'organised', 'speaks_for', 'record')}
+# A detail of a row that was of the same kind: the sentence of commentary on the labels of a topic's criterion, which one
+# topic of the site had and no page showed. A reason for a criterion is argued on the criterion's own page. The other is a
+# rating of how far a work goes, 1 to 6, from the media table of an older template: no page has a column for it.
+RETIRED_DETAILS = {'criteria': ('why',), 'topic_media': ('escalation',)}
 
 
 def _live(name, rows):
+    if name == 'edges':
+        def row(r):
+            gone = RETIRED_DETAILS.get(r.get('section'), ())
+            ex = parse_extra(r.get('extra')) if gone else {}
+            return {**r, 'extra': fmt_extra({k: v for k, v in ex.items() if k not in gone})} if any(k in ex for k in gone) else r
+        return [row(r) for r in rows]
     gone = RETIRED.get(name)
     return [{k: v for k, v in r.items() if k not in gone} for r in rows] if gone else rows
+
+
+def _filled(v):
+    """Whether a cell holds anything: one of spaces only looks empty in a spreadsheet, and is read as empty."""
+    return v is not None and str(v).strip() != ''
+
+
+def _as_csv(col, v):
+    """A cell of the workbook as the same cell of a CSV is read. A spreadsheet keeps 31 typed where words go as a number and a day
+    as a date, and a page that looks for an address in it, or drops its closing full stop, stops the build."""
+    if col in CSV_NUMERIC or isinstance(v, str): return v
+    return str(v)[:-9] if str(v).endswith(' 00:00:00') else str(v)
 
 
 def _csvnum(v):
@@ -509,7 +706,7 @@ def read_csv(indir):
             for d in csv.DictReader(_joined(fh)):
                 row = {}
                 for k, v in d.items():
-                    if not k or v in (None, ''): continue
+                    if not k or not _filled(v): continue
                     row[k] = _csvnum(v) if k in CSV_NUMERIC else v
                 if row: rows.append(row)
         out.append(_live(name, rows))
@@ -528,14 +725,15 @@ def _read_table(path, name):
         fn = os.path.join(path, name + '.csv')
         if not os.path.exists(fn): return []
         with open(fn, newline='', encoding='utf-8') as fh:
-            return _live(name, [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(_joined(fh)) if any(d.values())])
+            rows = [{k: v for k, v in d.items() if k and _filled(v)} for d in csv.DictReader(_joined(fh))]
+            return _live(name, [r for r in rows if r])
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True)
     if name not in wb.sheetnames: return []
     ws = wb[name]; head = [c.value for c in ws[1]]
     rows = []
     for r in ws.iter_rows(min_row=2, values_only=True):
-        d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
+        d = {h: _as_csv(h, v) for h, v in zip(head, r) if h and _filled(v)}
         if d: rows.append(d)
     return _live(name, rows)
 
@@ -620,7 +818,7 @@ def read_entry(path):
         head = [c.value for c in ws[1]]
         rows = []
         for r in ws.iter_rows(min_row=2, values_only=True):
-            d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
+            d = {h: _as_csv(h, v) for h, v in zip(head, r) if h and _filled(v)}
             if d: rows.append(d)
         out.append(_live(name, rows))
     return out[0], out[1]

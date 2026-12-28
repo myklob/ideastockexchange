@@ -359,7 +359,10 @@ class TestThePagesShowTheQuestionAndTheMarket(unittest.TestCase):
         self.assertIn('More city trees &lt;b&gt;by&lt;/b&gt; 2031?', a['On Polymarket']); self.assertNotIn('<b>by</b>', a['On Polymarket'])
         for key in ('a', 'b', 'p1', 'p7'):
             for name in self.numbers(self.out_n, key): self.assertNotRegex(name, r'^On (Kalshi|Polymarket)$', f'{key}: no market is linked in this build')
-        self.assertIn('id="exchanges"', self.page(self.out_w, 'method.html'))
+        method = re.sub(r'<[^>]+>', '', self.page(self.out_w, 'method.html')); self.assertIn('id="exchanges"', self.page(self.out_w, 'method.html'))
+        # p1 has the part and p7, linked on both exchanges, does not, and both questions are in the file
+        self.assertEqual([bool(self.part(self.out_w, key)) for key in ('p1', 'p7')], [True, False])
+        self.assertIn('All 2 of these questions, the ones already linked included, are in one file', method); self.assertIn('until a market on both exchanges is linked to it', method)
 
     def test_only_a_single_market_on_polymarket_has_a_place_for_its_card_and_no_page_holds_the_card(self):
         self.assertIn('One market among several?</a>, checked 2026-12-05<span data-card="trees-by-2031"></span>', self.numbers(self.out_w, 'b')['On Polymarket'])

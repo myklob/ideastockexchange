@@ -410,7 +410,7 @@
       "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
      },
      {
-      "point": "The measure is support for a specific detention policy, which may reflect party loyalty more than a need for order. PRRI did not report the gap with party held constant.",
+      "point": "The measure is support for a specific detention policy, which may reflect party loyalty more than an interest in order. PRRI did not report the gap with party held constant.",
       "source_title": "The New Immigration Crackdown: Where Americans Stand",
       "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
      }
@@ -634,7 +634,7 @@
     ],
     "against": [
      {
-      "point": "The sameness is recent. Seniors' support rose 13 points while young adults' fell 10 over a decade, so the convergence may not last. The question also measures a policy view, not a need older adults have for themselves.",
+      "point": "The sameness is recent. Seniors' support rose 13 points while young adults' fell 10 over a decade, so the convergence may not last. The question also measures a policy view, not something older adults want for themselves.",
       "source_title": "Mapping Support for LGBTQ Rights Across the 50 States",
       "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
      }
@@ -1232,7 +1232,7 @@
    {
     "id": "n5.a0",
     "verdict": "corrected",
-    "finding": "Lower use may reflect choice rather than need: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
+    "finding": "Lower use may reflect choice rather than an interest in reaching services without AI: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
     "group_reading": "",
     "comparison_reading": "",
     "quote": "Other uses of AI include idea generation (40%)",
@@ -1518,7 +1518,7 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than less need for it.",
+    "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than wanting it less.",
     "objection_url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx"
    },
    {
@@ -1554,25 +1554,25 @@
    {
     "need": 6,
     "tie": "shown",
-    "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than a need for orderly entry.",
+    "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than an interest in orderly entry.",
     "objection_url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
    },
    {
     "need": 7,
     "tie": "shown",
-    "objection": "Gallup's age figures cover adults 55 and older, not Adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that Adults 65 and older need United States policy to keep its support for Israel.",
+    "objection": "Gallup's age figures cover adults 55 and older, not adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that adults 65 and older want United States policy to keep its support for Israel.",
     "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
    },
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater need for full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
+    "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater interest in full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
     "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
    },
    {
     "need": 9,
     "tie": "shown",
-    "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million Adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of Adults 65 and older stayed home, not that most Adults 65 and older need new ways to vote by mail or early.",
+    "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of adults 65 and older stayed home, not that most adults 65 and older want new ways to vote by mail or early.",
     "objection_url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf"
    },
    {
@@ -1732,7 +1732,7 @@
     {
      "id": "n5.a0",
      "verdict": "corrected",
-     "finding": "Lower use may reflect choice rather than need: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
+     "finding": "Lower use may reflect choice rather than an interest in reaching services without AI: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
      "group_reading": "",
      "comparison_reading": "",
      "quote": "Other uses of AI include idea generation (40%)",
@@ -1780,7 +1780,7 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than less need for it.",
+     "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than wanting it less.",
      "objection_url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx"
     },
     {
@@ -1816,7 +1816,7 @@
     {
      "need": 6,
      "tie": "shown",
-     "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than a need for orderly entry.",
+     "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than an interest in orderly entry.",
      "objection_url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
     }
    ]
@@ -1930,19 +1930,19 @@
     {
      "need": 7,
      "tie": "shown",
-     "objection": "Gallup's age figures cover adults 55 and older, not Adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that Adults 65 and older need United States policy to keep its support for Israel.",
+     "objection": "Gallup's age figures cover adults 55 and older, not adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that adults 65 and older want United States policy to keep its support for Israel.",
      "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
     },
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater need for full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
+     "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater interest in full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
      "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
     },
     {
      "need": 9,
      "tie": "shown",
-     "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million Adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of Adults 65 and older stayed home, not that most Adults 65 and older need new ways to vote by mail or early.",
+     "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of adults 65 and older stayed home, not that most adults 65 and older want new ways to vote by mail or early.",
      "objection_url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf"
     },
     {

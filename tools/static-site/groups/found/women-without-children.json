@@ -514,7 +514,7 @@
     ],
     "against": [
      {
-      "point": "Women without children report more strain with friends who have children than men do, which may make the need more distinctive than the shared loneliness figure suggests.",
+      "point": "Women without children report more strain with friends who have children than men do, which may make the interest in close friends and family ties more distinctive than the shared loneliness figure suggests.",
       "quote": "In contrast, women are more likely than men to say not having children has made it harder for them to maintain relationships with friends who have kids (30% vs. 24% among those who don’t indicate this doesn’t apply to them).",
       "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
       "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
@@ -1615,13 +1615,13 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women need birth control access more than men or mothers do.",
+    "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women want birth control access more than men or mothers do.",
     "objection_url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
    },
    {
     "need": 1,
     "tie": "shown",
-    "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an unmet need, since men without children earn less than fathers ($4,392 against $5,292).",
+    "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an interest that goes unmet, since men without children earn less than fathers ($4,392 against $5,292).",
     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
    },
    {
@@ -1657,7 +1657,7 @@
    {
     "need": 7,
     "tie": "shown",
-    "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than a need women without children have themselves.",
+    "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than an interest women without children have themselves.",
     "objection_url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study"
    },
    {
@@ -1897,13 +1897,13 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women need birth control access more than men or mothers do.",
+     "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women want birth control access more than men or mothers do.",
      "objection_url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
     },
     {
      "need": 1,
      "tie": "shown",
-     "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an unmet need, since men without children earn less than fathers ($4,392 against $5,292).",
+     "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an interest that goes unmet, since men without children earn less than fathers ($4,392 against $5,292).",
      "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
     },
     {
@@ -2045,7 +2045,7 @@
     {
      "need": 7,
      "tie": "shown",
-     "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than a need women without children have themselves.",
+     "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than an interest women without children have themselves.",
      "objection_url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study"
     },
     {

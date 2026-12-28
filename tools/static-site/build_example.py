@@ -25,6 +25,7 @@ ez = _Ez(); ez.PAGES = SPECS
 
 OUT = os.path.join(HERE, 'ISE_Government_Ethics_Example.xlsx')
 bp.KIND_OF.clear(); bp.KIND_OF.update({pid: sp.get('kind', 'belief') for pid, sp in ez.PAGES.items()})
+bp.make_room(ez.PAGES.values())
 
 # Confidence is the one quantity the workbook does not compute itself: it needs the whole tree, so confidence.py
 # computes it and every page carries its own value in a labelled cell, mirrored at W3 for parent rows to read.

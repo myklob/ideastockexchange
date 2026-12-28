@@ -34,4 +34,4 @@ body:
     id: source
     attributes:
       label: Source
-      description: Optional. Where the belief or its reasons can be checked.
+      description: Optional. Where the belief or its reasons can be checked. The maintainer reads it, because it does not say which of the three it is for. To have a source on the page, add a finding there.

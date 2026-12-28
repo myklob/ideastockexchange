@@ -130,7 +130,7 @@ def classify(row):
     if key in ESIW:
         esiw, rank, meaning = ESIW[key]
     else:
-        key, esiw, rank, meaning = None, NOSOURCE, None, 'No evidence type named yet, so no pull either way'
+        key, esiw, rank, meaning = None, NOSOURCE, None, 'No source type named yet, so no pull either way'
         na.append('etype')
     erq = _num(row.get('erq'), None)
     if erq is None or erq < 1:
@@ -165,6 +165,17 @@ def evs(row, ecrs):
     return c['esiw'] * float(ecrs) * c['erq'] * (c['erp'] / 100.0)
 
 
+def rests(page):
+    """What a page rests on, for a line that cites it: the kind of source, and its replications where any are recorded."""
+    c = prior(page or {})
+    return c['meaning'] + ('' if 'erq' in c['na'] else f", {replicated(c)}")
+
+
+def replicated(c):
+    n = c['erq']
+    return f"{int(n) if n == int(n) else format(n, 'g')} independent replication{'' if n == 1 else 's'}, {c['erp']:.0f}% consistent"
+
+
 def label(page, k=1.0):
     """One line describing what a page rests on, for the page itself and for any row that cites it, ending with
     the tier weight and both formulas with this page's own numbers filled in, so the starting point printed beside
@@ -175,11 +186,7 @@ def label(page, k=1.0):
     if not c['grounded']:
         return 'Nothing observed: no source type recorded, so this claim starts at a coin flip'
     bits = [c['meaning']]
-    if 'erq' in c['na']: bits.append('no independent replication recorded')
-    else:
-        n = c['erq']
-        shown = str(int(n)) if n == int(n) else f'{n:g}'
-        bits.append(f"{shown} independent replication{'' if n == 1 else 's'}, {c['erp']:.0f}% consistent")
+    bits.append('no independent replication recorded' if 'erq' in c['na'] else replicated(c))
     bits.append(f"starts at {c['p0']:.2f} with weight {c['weight']:.2f}")
     return ', '.join(bits) + ' (' + working(c, k) + ')'
 

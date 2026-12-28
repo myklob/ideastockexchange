@@ -604,7 +604,7 @@
    "path": "research.needs[1].against[1].point",
    "action": "reword",
    "from": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind this need is weaker in the group than the tie implies.",
-   "to": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind older adults' need to keep Social Security retirement benefits at full scheduled levels is weaker than the gap in opposition to benefit cuts between adults over 45 and adults under 45 implies.",
+   "to": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind older adults' interest in keeping Social Security retirement benefits at full scheduled levels is weaker than the gap in opposition to benefit cuts between adults over 45 and adults under 45 implies.",
    "why": "Names the need and the tie that \"this need\" and \"the tie\" pointed at, so the objection stands on its own and can be shown.",
    "check": "The edit rightly names the need and the tie, but 'the greater opposition to benefit cuts among adults over 45' never says whom it is greater than, so the tie's comparison is lost. Corrected words name both sides and keep the objection standing on its own.",
    "round": 2

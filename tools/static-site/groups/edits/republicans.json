@@ -320,7 +320,7 @@
    "path": "verdicts.ties[3].objection",
    "action": "reword",
    "from": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from violent crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
-   "to": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
+   "to": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from crime is an interest Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
    "why": "The same mismatch in a second place: the objection on the need's tie named the need as protection from violent crime while citing the general crime-reduction figure. It now names the need as reworded. The figure and everything else are unchanged.",
    "check": "verdicts.ties[3].objection is a place apply.py lets an editor reword (a tie's objection is the second reader's own sentence), and the from text matches it exactly. The objection made the same mismatch as fault 13: it called the need protection from violent crime while citing the general crime-reduction figure (47%). Rewording it to 'protection from crime' keeps it consistent with edit 2. Every figure and everything else is unchanged.",
    "round": 2

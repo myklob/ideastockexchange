@@ -85,6 +85,30 @@ def conf_ref(pid):
 KIND_OF = {}
 LAYOUTS = {}
 def kind_of(pid): return KIND_OF.get(pid, 'belief')
+
+# Another sheet reads a page's truth from a fixed row, so a table that needs more lines than the template on one page
+# has to have them on every page of the book. make_room() takes the longest list of each before any page is built.
+ROOM = {}
+DISPUTES = (('Empirical', 'Empirical (the facts)'), ('Definitional', 'Definitional (the words)'), ('Values', 'Values (the rankings)'),
+            ('Linkage', 'Linkage (both accept the facts, dispute whether they bear on this belief)'))
+def units_of(sp):
+    """The units of a page's costs and benefits, in the order of its typed list and then of the lines, as the site has them."""
+    return list(dict.fromkeys([u for u in sp.get('catnet', []) if u] + [d['category'] for d in sp.get('benefits', []) + sp.get('costs', []) if d.get('category')]))
+def disputes_of(sp):
+    """A page's disputes: the first of each kind the table has a line for, then every other one in the order filed."""
+    left, first = list(sp.get('disputes', [])), {}
+    for kind, _ in DISPUTES:
+        first[kind] = next((d for d in left if d.get('kind') == kind), None)
+        left = [d for d in left if d is not first[kind]]
+    return first, left
+def needs(sp):
+    reasons = [len((sp.get('args') or {}).get(side, [])) for side in ('agree', 'disagree')] if sp.get('kind') == 'importance' else [0]
+    return {'cba': max(len(sp.get('benefits', [])), len(sp.get('costs', []))), 'units': len(units_of(sp)), 'disputes': len(disputes_of(sp)[1]), 'matters': max(reasons)}
+def make_room(specs):
+    """The number of lines each of these tables has on every page of a book of these pages."""
+    LAYOUTS.clear(); ROOM.clear()
+    for sp in specs:
+        for table, n in needs(sp).items(): ROOM[table] = max(n, ROOM.get(table, 0))
 def layout(kind):
     if kind not in LAYOUTS:
         from openpyxl import Workbook
@@ -124,6 +148,10 @@ class Page:
         self.deferred.append((ref, formula, fmt, align, fill, note, size, font, merge_to))
     def note(self, ref, text, w=440, h=200):
         cm = Comment(text, 'ISE'); cm.width = w; cm.height = h; self.ws[ref].comment = cm
+    def lines(self, table, template, h):
+        """A table's rows: the template's number, or as many as the fullest page of the book needs."""
+        return [self.nxt(h) for _ in range(self.room(table, template))]
+    def room(self, table, template=0): return max(template, ROOM.get(table, 0), needs(self.spec)[table])
     def nxt(self, h=None):
         r = self.R; self.R += 1
         if h: self.ws.row_dimensions[r].height = h
@@ -300,14 +328,14 @@ class Page:
                          ('N', 'Cost or risk (a claim that this happens)'), ('O', 'Category (units)'), ('Q', 'Magn.'), ('R', 'Likelih.'), ('S', 'Exp. value'), ('T', 'Swing'), ('U', 'Who pays')], merges=[('D', 'E'), ('J', 'K'), ('O', 'P'), ('U', 'V')])
         self.note(f'I{hr}', 'Swing = |Magnitude| x (1 - |2 x Likelihood - 1|): the expected value still up for grabs on this row, in its own units. Large where the stakes are high and the likelihood is near 0.5.')
         self.note(f'J{hr}', 'Who: the interest (from the Interests table) that gains this benefit or pays this cost, read from that interest\'s page. The Who gains, who pays table below totals by interest.')
-        rows = [self.nxt(32) for _ in range(5)]; self.rows['cba'] = rows
+        rows = self.lines('cba', 5, 32); self.rows['cba'] = rows
         for i, r in enumerate(rows):
             for s, items in ((LS, sp.get('benefits', [])), (RS, sp.get('costs', []))):
                 d = items[i] if i < len(items) else {}
                 self.id_cell(s, r, d); self.text_cell(s, r, d)
                 self.inp(f'{s["c1"]}{r}', self.val(d, 'category'), merge_to=f'{s["c2"]}{r}'); self.inp(f'{s["c3"]}{r}', self.val(d, 'magnitude'), align=CENTER)
                 self.truth_cell(f'{s["c4"]}{r}', s, r, d, note='Likelihood = the truth score of this row\'s own page. Never a typed probability.' if i == 0 else None)
-                self.f(f'{s["c5"]}{r}', f'=IF(OR({CELL(s, "text", r)}="",{CELL(s, "c3", r)}=""),"",{CELL(s, "c3", r)}*{CELL(s, "c4", r)})', fmt='#,##0', note='Expected value = Magnitude x Likelihood, the two cells to the left.' if i == 0 else None)
+                self.f(f'{s["c5"]}{r}', f'=IF(OR({CELL(s, "text", r)}="",{CELL(s, "c1", r)}="",{CELL(s, "c3", r)}=""),"",{CELL(s, "c3", r)}*{CELL(s, "c4", r)})', fmt='#,##0', note='Expected value = Magnitude x Likelihood, the two cells to the left. Blank until the unit is typed: a number of nobody knows what adds to nothing.' if i == 0 else None)
                 self.f(f'{s["c6"]}{r}', f'=IF({CELL(s, "c5", r)}="","",ABS({CELL(s, "c3", r)})*(1-ABS(2*{CELL(s, "c4", r)}-1)))', fmt='#,##0')
                 who = self.val(d, 'who')
                 if is_page(who): self.children.add(who)
@@ -317,16 +345,20 @@ class Page:
         self.put(f'M{r}', 'Total cost expected value (all units mixed)', font=Font(bold=True, size=9), fill=RED, merge_to=f'R{r}'); self.f(f'S{r}', f'=SUM({self.rng("S", rows)})', fmt='#,##0', fill=RED, font=Font(bold=True))
         self.rows['swing'] = self.line(f'="Most swing among benefits: "&IF(COUNT({self.rng("I", rows)})=0,"(none scored)",INDEX({self.rng("C", rows)},MATCH(MAX({self.rng("I", rows)}),{self.rng("I", rows)},0))&" ("&TEXT(MAX({self.rng("I", rows)}),"#,##0.00")&" in its units)")&"   |   among costs: "&IF(COUNT({self.rng("T", rows)})=0,"(none scored)",INDEX({self.rng("N", rows)},MATCH(MAX({self.rng("T", rows)}),{self.rng("T", rows)},0))&" ("&TEXT(MAX({self.rng("T", rows)}),"#,##0.00")&" in its units)")&".   These are the rows a compromise has to move: high stakes, likelihood still near the middle."')
         self.subtitle('Net by category (type each unit once; the sums find their rows)')
-        self.heads([('C', 'Category (units)'), ('D', 'Benefit EV'), ('F', 'Cost EV'), ('H', 'Net')], merges=[('D', 'E'), ('F', 'G'), ('H', 'I')])
-        crows = [self.nxt(22) for _ in range(6)]; self.rows['catnet'] = crows
+        self.heads([('C', 'Category (units)'), ('D', 'Benefit EV'), ('F', 'Cost EV'), ('H', 'Net'), ('J', 'With an estimate')], merges=[('D', 'E'), ('F', 'G'), ('H', 'I'), ('J', 'K')])
+        cats = units_of(sp); crows = self.lines('units', 6, 22); self.rows['catnet'] = crows
         bcat, bev, ccat, cev = self.rng('D', rows), self.rng('H', rows), self.rng('O', rows), self.rng('S', rows)
-        cats = sp.get('catnet', [])
         for i, r in enumerate(crows):
             self.inp(f'C{r}', cats[i] if i < len(cats) else None)
-            self.f(f'D{r}', f'=IF($C{r}="","",SUMIF({bcat},$C{r},{bev}))', fmt='#,##0', merge_to=f'E{r}')
-            self.f(f'F{r}', f'=IF($C{r}="","",SUMIF({ccat},$C{r},{cev}))', fmt='#,##0', merge_to=f'G{r}')
-            self.f(f'H{r}', f'=IF($C{r}="","",$D{r}-$F{r})', fmt='+#,##0;-#,##0;0', merge_to=f'I{r}')
-        self.line('=IF(@MIXED@,"Mixed units, so no single net or ratio. Nets by category: "&@CATTEXT@,"Benefit EV "&TEXT(@BENEV@,"#,##0.00")&"   |   Cost EV "&TEXT(@COSTEV@,"#,##0.00")&"   |   Net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00")&"   |   Benefit / cost ratio "&IF(@BCR@="","(no costs scored)",TEXT(@BCR@,"0.00")))')
+            pb, pc = (f'SUMPRODUCT(({unit}=$C{r})*ISNUMBER({value}))' for unit, value in ((bcat, bev), (ccat, cev)))
+            self.f(f'D{r}', f'=IF(OR($C{r}="",{pb}=0),"",SUMIF({bcat},$C{r},{bev}))', fmt='#,##0', merge_to=f'E{r}')
+            self.f(f'F{r}', f'=IF(OR($C{r}="",{pc}=0),"",SUMIF({ccat},$C{r},{cev}))', fmt='#,##0', merge_to=f'G{r}')
+            self.f(f'H{r}', f'=IF(OR($D{r}="",$F{r}=""),"",$D{r}-$F{r})', fmt='+#,##0;-#,##0;0', merge_to=f'I{r}',
+                   note='Blank until both sides have an estimate in this unit: a side nobody has priced is not worth 0.' if i == 0 else None)
+            self.f(f'J{r}', f'=IF($C{r}="","",{pb}+{pc})', fmt='0', merge_to=f'K{r}',
+                   note='How many of the costs and benefits in this unit have an estimate. Units with none are not among the units that do not add.' if i == 0 else None)
+        self.line('=IF(@MIXED@,"Mixed units, so no single net or ratio."&IF(@CATTEXT@="",""," Nets by category: "&@CATTEXT@),IF(@BPRICED@=0,"","Benefit EV "&TEXT(@BENEV@,"#,##0.00")&"   ")&IF(@CPRICED@=0,"","Cost EV "&TEXT(@COSTEV@,"#,##0.00")&"   ")'
+                  '&IF(@NETEV@="","","Net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00"))&IF(@BCR@="","","   Benefit / cost ratio "&TEXT(@BCR@,"0.00")))')
         self.cba_rows = rows   # the who-gains table is built after the interests table exists (it reads the interest names from there)
         self.subtitle('Short vs. Long-Term')
         self.sides('Short-Term (0-2 years)', 'Long-Term (5+ years)', GREY, GREY)
@@ -337,7 +369,7 @@ class Page:
         rows, IR = self.cba_rows, self.rows['int']
         self.subtitle('Who gains, who pays (by interest, read from the tables above)')
         hr = self.heads([('C', 'Interest'), ('F', 'Benefit EV'), ('G', 'Cost EV'), ('H', 'Net'), ('I', 'Units'), ('J', 'Rows')], merges=[('C', 'E'), ('J', 'K')])
-        self.note(f'H{hr}', 'Net = benefit EV minus cost EV naming this interest, shown only when every row naming it shares one unit; otherwise the two totals stand and Units says mixed.')
+        self.note(f'H{hr}', 'Net = benefit EV minus cost EV naming this interest, blank until both sides have an estimate and every estimate shares one unit, because two units do not add.')
         wrows = []
         whoB, whoC, evB, evC, catB, catC = self.rng('J', rows), self.rng('U', rows), self.rng('H', rows), self.rng('S', rows), self.rng('D', rows), self.rng('O', rows)
         for side_col in ('C', 'N'):
@@ -345,13 +377,15 @@ class Page:
                 r = self.nxt(24); wrows.append(r)
                 name = f'${side_col}${ir}'
                 self.f(f'C{r}', f'=IF({name}="","",{name})', align=WRAP, merge_to=f'E{r}')
-                self.f(f'F{r}', f'=IF($C{r}="","",SUMIF({whoB},$C{r},{evB}))', fmt='#,##0')
-                self.f(f'G{r}', f'=IF($C{r}="","",SUMIF({whoC},$C{r},{evC}))', fmt='#,##0')
                 nrows = f'(COUNTIF({whoB},$C{r})+COUNTIF({whoC},$C{r}))'
-                first = f'IF(COUNTIF({whoB},$C{r})>0,INDEX({catB},MATCH($C{r},{whoB},0)),INDEX({catC},MATCH($C{r},{whoC},0)))'
-                same = f'(COUNTIFS({whoB},$C{r},{catB},{first})+COUNTIFS({whoC},$C{r},{catC},{first}))'
-                self.f(f'I{r}', f'=IF(OR($C{r}="",{nrows}=0),"",IF({same}={nrows},{first},"mixed"))', align=WRAP)
-                self.f(f'H{r}', f'=IF(OR($C{r}="",{nrows}=0,$I{r}="mixed"),"",$F{r}-$G{r})', fmt='+#,##0;-#,##0;0')
+                # only a line with an estimate says what this interest gains or pays, and in which unit: one nobody has
+                # priced made ten interests read mixed where the site gives one unit
+                gains, pays = (f'({who}=$C{r})*ISNUMBER({ev})' for who, ev in ((whoB, evB), (whoC, evC)))
+                first = f'IF(SUMPRODUCT({gains})>0,LOOKUP(2,1/({gains}),{catB}),LOOKUP(2,1/({pays}),{catC}))'
+                for col, side, who, ev, cat in (('F', gains, whoB, evB, catB), ('G', pays, whoC, evC, catC)):
+                    self.f(f'{col}{r}', f'=IF(OR($C{r}="",SUMPRODUCT({side})=0),"",IF(SUMPRODUCT({side}*({cat}<>LOOKUP(2,1/({side}),{cat})))=0,SUMIF({who},$C{r},{ev}),"in several units"))', fmt='#,##0')
+                self.f(f'I{r}', f'=IF(AND($F{r}="",$G{r}=""),"",IF(SUMPRODUCT({gains}*({catB}<>{first}))+SUMPRODUCT({pays}*({catC}<>{first}))=0,{first},"mixed"))', align=WRAP)
+                self.f(f'H{r}', f'=IF(OR($F{r}="",$G{r}="",$I{r}="mixed"),"",$F{r}-$G{r})', fmt='+#,##0;-#,##0;0')
                 self.f(f'J{r}', f'=IF($C{r}="","",{nrows})', fmt='0', merge_to=f'K{r}')
         self.rows['who'] = wrows
 
@@ -394,9 +428,9 @@ class Page:
         self.note(f'D{rows[0]-1}', 'Each side\'s priority order (1 = ranks it highest). A description of the two positions, not a score; the gap feeds the dispute-type readout at the bottom.')
         self.subtitle('Interests and Motivations (the registry every importance page draws on)')
         self.sides('Supporters', 'Opponents')
-        hr = self.heads([('C', 'Interest (stated as a need; its page argues validity)'), ('D', 'Validity'), ('E', 'Drives'), ('F', 'Score'), ('G', 'Measured by'), ('I', 'Value'),
-                         ('N', 'Interest (stated as a need; its page argues validity)'), ('O', 'Validity'), ('P', 'Drives'), ('Q', 'Score'), ('R', 'Measured by'), ('T', 'Value')], merges=[('G', 'H'), ('I', 'K'), ('R', 'S'), ('T', 'V')])
-        self.note(f'D{hr}', 'Validity: the truth score of the interest\'s own page, where the interest is stated as a need ("[who] need [what]") and whether that need is real and legitimate is argued, never weighted by power.')
+        hr = self.heads([('C', 'Interest (what somebody wants; its page argues validity)'), ('D', 'Validity'), ('E', 'Drives'), ('F', 'Score'), ('G', 'Measured by'), ('I', 'Value'),
+                         ('N', 'Interest (what somebody wants; its page argues validity)'), ('O', 'Validity'), ('P', 'Drives'), ('Q', 'Score'), ('R', 'Measured by'), ('T', 'Value')], merges=[('G', 'H'), ('I', 'K'), ('R', 'S'), ('T', 'V')])
+        self.note(f'D{hr}', 'Validity: the truth score of the interest\'s own page, where the interest is stated as what somebody wants ("[who] want [what]") and whether it is real and legitimate is argued, never weighted by power.')
         self.note(f'E{hr}', 'Drives: the truth score of the driver page ("That [interest] is what actually drives support for / opposition to the belief that [belief]"). Grey = no driver page yet.')
         self.note(f'G{hr}', 'Measured by: what reading would show this interest served or harmed, read from the interest\'s page. This is what evidence and predictions on this page are readings of.')
         rows = [self.nxt(34) for _ in range(4)]; self.rows['int'] = rows
@@ -433,7 +467,7 @@ class Page:
                 self.ws[f'M{r}'].fill = GREEN if i == 0 else RED
             else:
                 a, b = rows[0], rows[1]
-                self.f(f'M{r}', f'=IF(OR($O${a}="",$O${b}=""),"Standalone validity is how legitimate the interest is in general; claim strength is how much it actually drives this position. Conflating them is a scoring error.","Head to head: the supporting anchor scores "&TEXT($O${a}*$P${a},"0.00")&" (validity x drives) against "&TEXT($O${b}*$P${b},"0.00")&" for the opposing anchor, so "&TEXT($O${a}*$P${a}/($O${a}*$P${a}+$O${b}*$P${b}),"0%")&" of the paired weight sits on the supporting side. Standalone validity is how legitimate the interest is in general; claim strength is how much it drives this position.")', align=WRAP, fill=GREY, font=Font(size=9, color='444444'), merge_to=f'{END}{r}')
+                self.f(f'M{r}', f'=IF(OR($O${a}="",$O${b}="",N($O${a})*N($P${a})+N($O${b})*N($P${b})=0),"Standalone validity is how legitimate the interest is in general; claim strength is how much it actually drives this position. Conflating them is a scoring error.","Head to head: the supporting anchor scores "&TEXT($O${a}*$P${a},"0.00")&" (validity x drives) against "&TEXT($O${b}*$P${b},"0.00")&" for the opposing anchor, so "&TEXT($O${a}*$P${a}/($O${a}*$P${a}+$O${b}*$P${b}),"0%")&" of the paired weight sits on the supporting side. Standalone validity is how legitimate the interest is in general; claim strength is how much it drives this position.")', align=WRAP, fill=GREY, font=Font(size=9, color='444444'), merge_to=f'{END}{r}')
         self.subtitle('Best Compromise Solutions')
         self.heads([('C', 'Proposed synthesis'), ('D', 'Truth'), ('E', 'Shared premise it rests on'), ('M', 'Why this is difficult')], merges=[('E', 'K'), ('M', END)])
         rows = [self.nxt(32) for _ in range(3)]; self.rows['compromise'] = rows
@@ -454,10 +488,14 @@ class Page:
                 self.inp(f'{s["c2"]}{r}', self.val(d, 'actual'), merge_to=f'{s["c8"]}{r}')
         self.subtitle('Dispute types')
         self.heads([('C', 'Type'), ('D', 'What exactly is disputed'), ('M', 'What would move it')], merges=[('D', 'K'), ('M', END)])
-        drows = []; disputes = sp.get('disputes', {})
-        for key, label in (('Empirical', 'Empirical (the facts)'), ('Definitional', 'Definitional (the words)'), ('Values', 'Values (the rankings)'), ('Linkage', 'Linkage (both accept the facts, dispute whether they bear on this belief)')):
-            r = self.nxt(30); drows.append(r); d = disputes.get(key, {})
+        # each kind's first dispute sits on that kind's own line; a second of a kind, or one of another kind, follows below
+        drows = []; first, others = disputes_of(sp)
+        for key, label in DISPUTES:
+            r = self.nxt(30); drows.append(r); d = first[key] or {}
             self.put(f'C{r}', label, fill=GREY, font=Font(bold=True, size=9)); self.inp(f'D{r}', self.val(d, 'what'), merge_to=f'K{r}'); self.inp(f'M{r}', self.val(d, 'move'), merge_to=f'{END}{r}')
+        for i, r in enumerate(self.lines('disputes', 0, 30)):
+            d = others[i] if i < len(others) else {}
+            self.put(f'C{r}', (d.get('kind') or 'Open question') if d else None, fill=GREY, font=Font(bold=True, size=9)); self.inp(f'D{r}', self.val(d, 'what'), merge_to=f'K{r}'); self.inp(f'M{r}', self.val(d, 'move'), merge_to=f'{END}{r}')
         self.rows['disputes'] = drows
         self.subtitle('Primary Obstacles to Resolution')
         self.sides('For supporters', 'For opponents')
@@ -576,8 +614,9 @@ class Page:
              'Belief score = argument score (under the Argument Trees) + evidence score (under the Evidence Ledger) + prediction contribution (under the predictions). Each is a sum of positive scores minus a sum of negative scores.'),
             ('Arguments', '=@NAGREE@&IF(@NAGREE@=1," reason"," reasons")&" to agree scoring "&TEXT(@PRO@,"0.00")&" against "&@NDIS@&IF(@NDIS@=1," reason"," reasons")&" to disagree scoring "&TEXT(@CON@,"0.00")&".   Argument score "&TEXT(@ARGSCORE@,"+0.00;-0.00;0.00")&".   Each reason: Truth x Link x Imp x Uniq, every factor read from a page."', None),
             ('Evidence', '=@NSUPP@&IF(@NSUPP@=1," supporting finding"," supporting findings")&" scoring "&TEXT(@SUPP@,"0.00")&" against "&@NWEAK@&IF(@NWEAK@=1," weakening finding"," weakening findings")&" scoring "&TEXT(@WEAK@,"0.00")&", plus "&@NPRED@&" predictions contributing "&TEXT(@PREDSCORE@,"+0.00;-0.00;0.00")&".   Evidence score "&TEXT(@EVSCORE@+@PREDSCORE@,"+0.00;-0.00;0.00")&"."', None),
-            ('Cost-benefit', '=IF(@MIXED@,"Mixed units, so no single net or ratio.   Nets by category: "&@CATTEXT@,"Benefit EV "&TEXT(@BENEV@,"#,##0.00")&" against cost EV "&TEXT(@COSTEV@,"#,##0.00")&": net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00")&", benefit / cost ratio "&IF(@BCR@="","(no costs scored)",TEXT(@BCR@,"0.00"))&".")&"   Likelihoods are page truths; magnitudes are typed estimates in each category\'s units."',
-             'Net EV = benefit expected value minus cost expected value; the ratio divides them. Only meaningful when every row shares a unit. Per-unit nets are in the category table.'),
+            ('Cost-benefit', '=IF(@MIXED@,"Mixed units, so no single net or ratio."&IF(@CATTEXT@="","","   Nets by category: "&@CATTEXT@),IF(@BPRICED@=0,"","Benefit EV "&TEXT(@BENEV@,"#,##0.00")&".   ")&IF(@CPRICED@=0,"","Cost EV "&TEXT(@COSTEV@,"#,##0.00")&".   ")'
+                             '&IF(@NETEV@="","","Net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00")&IF(@BCR@="","",", benefit / cost ratio "&TEXT(@BCR@,"0.00"))&"."))&"   Likelihoods are page truths; magnitudes are typed estimates in each category\'s units."',
+             'Net EV = benefit expected value minus cost expected value; the ratio divides them. Only given when every row shares a unit and each side has an estimate. Per-unit nets are in the category table.'),
             ('Truth score', '="Truth score "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: "&IF(@SHARE@="","nothing scored yet, so the neutral start; ",TEXT(@SHARE@,"0%")&" of scored weight is on the agree side"&IF(@TRUTH@<@RAWTRUTH@,", which argues to "&TEXT(@RAWTRUTH@,"0.00")&", but the weakest load-bearing component holds logical validity at "&TEXT(@WEAKEST@,"0.00")&"; ","; "))&"this is the number a parent page reads when this claim is one of its rows. The belief score is the headline; this is the exchange rate."',
              'Truth score = (Positive total + k x 0.5) / (Positive total + Negative total + k), computed in the engine below from the visible totals. It is the average of logical validity (the reasons) and verification (the findings and predictions), each weighted by what stands behind it, and logical validity is held at the weakest argued or sourced load-bearing component in the Logical Anatomy (an argument is no sounder than its weakest necessary part). An unargued page reads 0.5; a page with one weak reason and nothing against it moves a little, not to certainty.'),
             ('Strongest pro | con', '=IF(@TOPPRO@="","(no scored reason to agree yet)",@TOPPRO@)&"   |   "&IF(@TOPCON@="","(no scored reason to disagree yet)",@TOPCON@)', None),
@@ -613,7 +652,7 @@ class Page:
             ('Evidence rows (supporting / weakening)', '=@NSUPP@&" / "&@NWEAK@', '@', 'Same, for evidence.'),
             ('Positivity toward topic', '=IF($G$2="","",$G$2)', '+0;-0;0', 'Where the belief sits on the topic\'s spectrum of positions, -100 to +100.'),
             ('Net expected value', '=@NETEV@', '+#,##0.00;-#,##0.00;0.00', 'Ranks proposals by payoff, when the units match.'),
-            ('Benefit / cost ratio', '=@BCR@', '0.00', 'Ranks proposals by return per unit of cost. Blank when no cost is scored or units are mixed.'),
+            ('Benefit / cost ratio', '=@BCR@', '0.00', 'Ranks proposals by return per unit of cost. Blank when no cost is scored, units are mixed or a side has no estimate.'),
             ('Units', '=@UNITSHORT@', '@', 'Whether the one-number net and ratio can be read as one number. Mixed means read the per-category nets in the cost-benefit section instead.'),
             ('Ease of resolution (0 to 1)', '=@EASE@', '0.00', 'Strongest compromise truth x (1 - average obstacle truth). Beliefs with a high value are the ones a topic page should push toward a decision first.'),
             ('Dispute type', '=@DISPUTE@', '@', 'Factual disputes want more data; linkage disputes want the linkage pages settled; values conflicts want compromise design, not another study.'),
@@ -691,11 +730,16 @@ class Page:
         eng('FALSIF', 'Falsifiability index', f'=IF(@NPRED@=0,"",(COUNTIFS({predC},"<>",{predEL},">=0.5",{predIL},"<>")+COUNTIFS({predN},"<>",{predER},">=0.5",{predIR},"<>"))/@NPRED@)', 'Share of listed predictions that are diagnostic (Link at least 0.5) and dated. Blank with no predictions.', fmt='0%')
         eng('BENEV', 'Benefit expected value, total', f'=$H${T["cbatot"]}', 'The total under the benefits (all units mixed).', fmt='#,##0')
         eng('COSTEV', 'Cost expected value, total', f'=$S${T["cbatot"]}', 'The total under the costs (all units mixed).', fmt='#,##0')
-        eng('UNITSHORT', 'Units (short)', f'=IF(COUNTIF({rg("C", CN)},"<>")=0,"None netted",IF(COUNTIF({rg("C", CN)},"<>")=1,"One unit","Mixed"))', 'Short form of the units check for the topic-page readout.', fmt='@')
-        eng('MIXED', 'Mixed units?', f'=COUNTIF({rg("C", CN)},"<>")>1', 'TRUE when the net-by-category table holds more than one unit, in which case the one-number net and ratio are suppressed.', fmt='@')
-        eng('CATTEXT', 'Nets by category (text)', '=' + '&'.join(f'IF($C${r}="","",$C${r}&": "&TEXT($H${r},"+#,##0.00;-#,##0.00;0.00")&";  ")' for r in CN), 'Each category\'s benefit EV minus cost EV, in its own units.', fmt='@')
-        eng('NETEV', 'Net expected value', '=IF(@MIXED@,"",@BENEV@-@COSTEV@)', 'Benefits minus costs. Blank when units are mixed; read the per-category nets instead.', fmt='+#,##0;-#,##0;0')
-        eng('BCR', 'Benefit / cost ratio', '=IF(OR(@MIXED@,@COSTEV@=0),"",@BENEV@/@COSTEV@)', 'Benefit EV divided by cost EV. Blank when no cost is scored or units are mixed.', fmt='0.00')
+        eng('BPRICED', 'Benefits with an estimate (count)', f'=COUNT({rg("H", R["cba"])})', 'Benefits with a size, a unit and a likelihood.', fmt='0')
+        eng('CPRICED', 'Costs with an estimate (count)', f'=COUNT({rg("S", R["cba"])})', 'Costs with a size, a unit and a likelihood.', fmt='0')
+        # a unit nothing is priced in is not one of the units that do not add
+        units = f'COUNTIF({rg("J", CN)},">0")'
+        eng('UNITSHORT', 'Units (short)', f'=IF({units}=0,"None priced",IF({units}=1,"One unit","Mixed"))', 'Short form of the units check for the topic-page readout.', fmt='@')
+        eng('MIXED', 'Mixed units?', f'={units}>1', 'TRUE when something is priced in more than one unit, in which case the one-number net and ratio are suppressed.', fmt='@')
+        eng('CATTEXT', 'Nets by category (text)', '=' + '&'.join(f'IF($H${r}="","",$C${r}&": "&TEXT($H${r},"+#,##0.00;-#,##0.00;0.00")&";  ")' for r in CN), 'Each category\'s benefit EV minus cost EV, in its own units.', fmt='@')
+        eng('NETEV', 'Net expected value', '=IF(OR(@MIXED@,@BPRICED@=0,@CPRICED@=0),"",@BENEV@-@COSTEV@)',
+            'Benefits minus costs. Blank when units are mixed (read the per-category nets instead) and until both sides have an estimate, because a side nobody has priced is not worth 0.', fmt='+#,##0;-#,##0;0')
+        eng('BCR', 'Benefit / cost ratio', '=IF(OR(@NETEV@="",@COSTEV@=0),"",@BENEV@/@COSTEV@)', 'Benefit EV divided by cost EV. Blank when no cost is scored or there is no single net.', fmt='0.00')
         compB = rg('A', CP)
         eng('WEAKEST', 'Weakest load-bearing component', f'=IF(COUNTIFS({compF},"Y",{compC},"<>",{compB},"<>")=0,"",MIN({compH}))', 'The lowest truth among components marked load-bearing that have their own page (column LB truth). An argument is no sounder than its weakest necessary part; it holds logical validity above. Components without a page hold nothing down: 0.5 there means unargued, not refuted.')
         eng('CONJ', 'Product of load-bearing truths', f'=IF(COUNTIFS({compF},"Y",{compC},"<>",{compB},"<>")=0,"",PRODUCT({compH}))', 'The conjunction: if the belief needs all load-bearing parts to be true and they are independent, this is how true the whole can be. Reported, not applied: the cap uses the weakest part, which does not assume independence.')
@@ -760,7 +804,7 @@ class Page:
 
 HOWTO = [
  'One claim, one tab, navigable like a web page. The small grey number at the left of a row is its tab (the link to its page; hidden on the web page). Every number in a row is a link to the page it was read from. Ctrl+[ on any cell walks to the cells that produced it; Ctrl+] brings you back. "Used on" at the top of a page links back up; the label in A1 opens the Contents tab.',
- 'Nothing typed is a score. Truth is read from the row\'s page. Link, Imp and Uniq are read from specialized pages, each built from its own template tab: a Linkage page ("If this were true ([reason]), it would necessarily strengthen the belief that: [belief]"), an Importance page for the row ("This reason to agree: [reason] matters to the most valid interest at stake in the belief: [belief]", which lists the interests the row bears on and takes the most valid one it actually bears on), a Uniqueness page ("[reason] makes a different point from [other reason]"), an Interest page ("[who] need [what]", argued for validity, with what we would measure to see it served), an Equivalence page, a Driver page and a Media page. Each specialized page assembles its question by formula from the pages it connects. Grey numbers are the starting constants for multipliers that have no page yet.',
+ 'Nothing typed is a score. Truth is read from the row\'s page. Link, Imp and Uniq are read from specialized pages, each built from its own template tab: a Linkage page ("If this were true ([reason]), it would necessarily strengthen the belief that: [belief]"), an Importance page for the row ("This reason to agree: [reason] matters to the most valid interest at stake in the belief: [belief]", which lists the interests the row bears on and takes the most valid one it actually bears on), a Uniqueness page ("[reason] makes a different point from [other reason]"), an Interest page ("[who] want [what]", argued for validity, with what we would measure to see it served), an Equivalence page, a Driver page and a Media page. Each specialized page assembles its question by formula from the pages it connects. Grey numbers are the starting constants for multipliers that have no page yet.',
  'To give a row its own page: copy the Template tab of the right kind, rename the copy to the next free whole number (tab names are numbers with nothing else), and on the new tab type the tab numbers of the pages it connects in the ID cells of rows 4 and 5 (or the claim itself in C1 on a claim, interest or media page). On the parent row type the new tab number in the small ID cell at the left. A blank template row reads the ID through INDIRECT until you make the link direct: put =HYPERLINK("#\'NN\'!A1",\'NN\'!$D$T) in the number cell, where T is the row of the Truth score in that page\'s engine ({T} on a claim page; each specialized template prints its own row at the bottom), and =HYPERLINK("#\'NN\'!A1",\'NN\'!$C$1) in the text cell.',
  'Truth vs. belief score. A page has two outputs. The belief score is the open-ended sum: positive scores minus negative scores. The truth score is the 0 to 1 share of that scored weight on the agree side, with k neutral votes mixed in, its logical validity held at the weakest argued or sourced load-bearing component; it is the number other pages read. Both are computed; neither is typed.',
  'What a fallacy accusation does: nothing by itself. "This is a straw man" is a reason to disagree on the argument\'s linkage page; "this study cherry-picks" is a reason to disagree on the finding\'s page. The accusation is scored like any other claim and moves the number only as far as its own support carries it.',

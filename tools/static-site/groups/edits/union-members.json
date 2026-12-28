@@ -505,7 +505,7 @@
    "path": "research.needs[10].against[0].point",
    "action": "reword",
    "from": "The 1.8 million covered workers who have not joined show that some workers a union represents do not share this need.",
-   "to": "The 1.8 million workers covered by a union contract who have not joined show that some workers a union represents do not share union members' need for unions able to collect a share of their costs from every worker their contracts cover.",
+   "to": "The 1.8 million workers covered by a union contract who have not joined show that some workers a union represents do not share union members' interest in unions able to collect a share of their costs from every worker their contracts cover.",
    "why": "The sentence said this need, which it does not name, so it was held back from the page.",
    "check": "The from-text matches. The sentence now names the need in that need's own words, so it no longer points at 'this need'. The 1.8 million figure and the BLS source are kept, the point's reasoning is unchanged, and the filer's checks pass the sentence.",
    "round": 1
