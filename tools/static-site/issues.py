@@ -8,10 +8,12 @@ address and title there, the day it closes, and how many dollars had been bet on
 issues are ranked by those dollars added up, so which ones are the main ones is a sum a reader can check and nobody's
 choice. No line is ever read by a score, and no price is kept.
 
-An issue's page also carries a question an exchange could list: will its Score be above zero on the last day of a half
-year (day_for)? marks.py writes that Score down when the day is over, the way it does for a bet, so the question has a
-settlement source that is never rewritten. An issue is never taken off the list while a day it was offered for is still
-to come, or that question could not be settled.
+An issue's page has a question an exchange could list: will its Score be above zero on the last day of next month
+(day_for)? That is which side is ahead when the month ends, on the calendar the site's own play-money pools keep
+(market.py). marks.py writes the Score of every listed issue down at the end of every month, the way it does for a bet,
+so the question has a settlement source that is never rewritten and each issue has a record of which side led, month by
+month. The question is shown only once the page is steady enough for real money (market.READY); until then the bets
+are play money. An issue is never taken off the list, or a question offered about it could not be settled.
 
 This file imports nothing that scores, and no scorer imports it (test_issues.py)."""
 import csv, datetime, os, re
@@ -20,7 +22,6 @@ import exchanges as EXCH
 
 FILE = 'issues.csv'
 COLS = ['issue', 'page', 'since', 'exchange', 'address', 'title', 'closes', 'volume', 'read']
-AHEAD = 90      # the fewest days a question about a Score runs, so that a market on it has time to be listed
 _DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 
@@ -33,10 +34,15 @@ def slug(name): return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 def _date(d): return d if isinstance(d, datetime.date) else datetime.date.fromisoformat(d)
 
 
+def month_end(d):
+    """The last day of the month `d` is in."""
+    return (_date(d).replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1)
+
+
 def day_for(today):
-    """The day a question about a Score asked on `today` settles: the first June 30 or December 31 at least AHEAD days on."""
-    first = _date(today) + datetime.timedelta(days=AHEAD)
-    return next(d for d in (datetime.date(first.year, 6, 30), datetime.date(first.year, 12, 31)) if d >= first)
+    """The day a question about a Score asked on `today` settles: the last day of the month after, so the question is about
+    one whole month and an exchange has the rest of this one to list it."""
+    return month_end(month_end(today) + datetime.timedelta(days=1))
 
 
 def read(content):
@@ -71,28 +77,30 @@ def ranked(rows):
 
 
 def due_unmarked(rows, marks, today):
-    """The (page, day) pairs of questions that were offered, whose day is over and whose Score nobody has written down."""
+    """The (page, day) pairs of month ends since an issue was listed that are over and whose Score nobody has written down."""
     out, today = set(), _date(today)
     for r in rows:
-        d = day_for(r['since'])
+        d = month_end(r['since'])
         while d < today:
             if (r['page'], d.isoformat()) not in marks: out.add((r['page'], d.isoformat()))
-            d = datetime.date(d.year, 12, 31) if d.month == 6 else datetime.date(d.year + 1, 6, 30)
+            d = month_end(d + datetime.timedelta(days=1))
     return sorted(out, key=lambda pd: (pd[1], pd[0]))
 
 
 def question(statement, address, day, site):
     """A Score as the cells an exchange asks for. Above zero is the side with more argued for it than against it."""
-    return dict(title=f'Will the Idea Stock Exchange Score of "{statement.rstrip(".")}" be above zero at the end of {day}?',
+    return dict(title=f'Will the Idea Stock Exchange Score of "{statement.rstrip(".")}" be above zero at the end of {_date(day):%B %Y}?',
                 case=f'A Score above zero means more has been argued for the belief than against it. The reasons on both sides are at {address}',
-                source=f'The Score recorded for that day (UTC) in {site}data/marks.csv, written once and never changed. A Score of 0.00 settles No',
+                source=f'The Score recorded for {day} (UTC) in {site}data/marks.csv, written once and never changed: everything filed by the end of that day, '
+                       'an entry counted a seventh for each day it has stood and in full from the seventh. A Score of 0.00 settles No',
                 close=str(day), address=address, changes=f'{site}data/recounts.csv')
 
 
 def as_text(q):
     return (f'Title: {q["title"]}\nThe case for it: {q["case"]}\nSettlement source: {q["source"]}\nClose date: {q["close"]}\n'
-            'To know before listing it: anyone can add a reason to the page, and each one shows the account that added it. How a Score is '
-            f'counted can change too, and what each change did to this one is in {q["changes"]}')
+            'To know before listing it: anyone can add a reason to the page, which is how the argument is meant to be won, and each one shows '
+            'the account that added it. How a Score is counted changes on the 1st of a month and at no other time, and what a change did '
+            f'to this one is in {q["changes"]}')
 
 
 def export(data, rows):
