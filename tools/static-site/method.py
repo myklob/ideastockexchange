@@ -28,6 +28,28 @@ import score_rules as SR
 NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
 
+# which numbers are shares of a whole and which are open ended, and why (the owner, December 2026)
+SHARE, OPEN = 'A share, 0 to 1', 'No ceiling, no floor'
+KINDS_OF_NUMBER = [
+    ('Score, of a belief or claim', OPEN, 'It is the price of the belief: everything for it less everything against it. A new reason moves it by what that reason is worth, however much is filed already.'),
+    ('Argument score', OPEN, 'It is the listed claim&rsquo;s own Score, read from its own page. This is how worth passes up from page to page, as it does in PageRank.'),
+    ('Total score, of a reason or finding', OPEN, 'What one entry adds to the page: Truth and Argument score added together, times linkage, importance and uniqueness, and more for a finding with a strong source.'),
+    ('Truth', SHARE, 'How far a claim has been shown to be true. Nothing can be more than wholly true. It is one part of what a reason weighs, and never the price of a belief.'),
+    ('Logical validity and verification', SHARE, 'The two parts Truth is the average of: the reasons, and the tests.'),
+    ('Linkage', SHARE, 'How much of a reason&rsquo;s worth reaches the page it is listed on. A reason cannot pass on more than all of it.'),
+    ('Importance', SHARE, 'How much the point matters. It multiplies, so a reason that is both true and important counts for more than one that is only true.'),
+    ('Uniqueness', SHARE, 'How much of the point is not already made by another reason. A point made twice counts about once.'),
+    ('Evidence strength', 'From 0 up, no ceiling', 'It grows with each independent study that agrees, so work repeated many times can outweigh any number of opinions.'),
+    ('Studies that agreed', 'A percent', 'Of the studies that tried to repeat a finding, how many got the same result.'),
+    ('Likelihood of a cost or benefit', SHARE, 'It is the Truth of the claim that the cost or benefit will happen.'),
+    ('Size of a cost or benefit', 'Its own unit', 'Dollars, lives or hours. Different units are never added together.'),
+    ('Confidence', 'A percent', 'How much of the work on a page has been done. It is not a range around a result, and no page shows such a range yet.'),
+    ('Relied on', 'A percent of the site', 'How much of everything on the site rests on a claim. It is worked out by the walk PageRank uses, and all the shares add up to 100 percent.'),
+    ('Engagement, and counts of votes', 'A count', 'How much people have put into a page or felt about it. No Score reads either.'),
+    ('Price of a share, in play money', SHARE, 'It is the truth score today. Whether it should follow the Score is the first of the <a href="questions.html">Open questions</a>.'),
+]
+
+
 def count_words(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else f'{n:,}'
 
@@ -64,6 +86,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'it is listed. '
              'A page about a book, study or film leads with no score: what it is worth is argued in its quality and influence '
              'tables, and whether what it backs is true is read from the pages of the beliefs it backs.</p></section>')
+
+    # ---------------------------------------------------------------- which numbers are shares
+    o.append(sec('Which numbers are shares and which have no ceiling', 'A belief’s Score works like a price: it can go as high or as low as the argument '
+                 'takes it. The numbers it is worked out from are mostly shares, from 0.00 to 1.00, which is 0 to 100 percent.', a='kinds-of-number'))
+    o.append('<table class="plain"><thead><tr><th>Number</th><th>Counted as</th><th>Why</th></tr></thead><tbody>')
+    for name, how, why in KINDS_OF_NUMBER:
+        o.append(f'<tr><td class="t"><strong>{name}</strong></td><td class="u">{how}</td><td class="u">{why}</td></tr>')
+    o.append('</tbody></table></section>')
 
     # ---------------------------------------------------------------- the row
     o.append(sec('The one formula', 'Every scored row on every page, whether it is an argument, a cited finding or a prediction, contributes this and nothing else.', a='formula'))
@@ -204,6 +234,13 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  f'Over the {n} beliefs with anything listed it comes out on the same side as the Score on {alike} and on the opposite side on '
                  f'{apart}; on the rest, one or both read zero. Its number for each belief is beside the truth score and the share for, in '
                  '<a href="compare.html">Where counting every reason and the truth score disagree</a>. '
+                 'No number here reads it.</p>')
+    n, crossed = c.limit_moves()
+    if n:
+        o.append('<p class="blurb" id="unexamined"><b>A limit on unexamined reasons.</b> A reason counts from the day it is posted, so a handful of bare '
+                 'sentences can carry a belief a long way. The column headed Score, limited, on the same list holds them down: the reasons on a side with no '
+                 'source and nothing filed on their own page come to B / (1 + B) together, where B is what they weigh now, which is always less than one full '
+                 f'reason. Everything else counts as it does in a Score. Over the {n} beliefs with anything listed, that puts {crossed} on the other side of zero. '
                  'No number here reads it.</p>')
     # the linkage a Score multiplies by: counted, beside the linkage page's own truth
     counted = [p for p in c.specs if c.link_counts(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]

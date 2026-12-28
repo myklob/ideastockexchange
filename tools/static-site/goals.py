@@ -206,6 +206,7 @@ LEFT = [
     ('Search Kalshi and Polymarket again for', 'markets'),
     ('Ask Kalshi whether what its', 'markets'),
     ('Fix the outcome of a', 'markets'),
+    ('Let the price of a share follow', 'markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),
