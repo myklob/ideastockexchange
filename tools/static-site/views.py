@@ -286,8 +286,9 @@ def conflict(c, pid, UNARG=0.5):
         """The first of the highest truth score, as (row, truth), or None when nothing is listed."""
         return max(((d, c.pg(d.get('id'), UNARG)) for d in rows), key=lambda x: x[1], default=None)
     return dict(sides=sides(c, pid), shared=shared, compromises=comp, best_compromise=best(comp),
+                interests=len(_listed(sp.get('int_sup')) + _listed(sp.get('int_opp')) + _listed(sp.get('interests'))),
                 alternatives={side: best(_listed(sp.get(at))) for side, at in (('agree', 'alt_sup'), ('disagree', 'alt_opp'))},
-                dispute=s.get('dispute') or '', value_gap=s.get('valgap'), ease=s.get('ease'),
+                dispute=s.get('dispute') or '', disputes=len(sp.get('disputes') or []), value_gap=s.get('valgap'), ease=s.get('ease'),
                 values=len(sp.get('values') or []),
                 obstacles=len(_listed(sp.get('obst_sup')) + _listed(sp.get('obst_opp'))),
                 biases=len(_listed(sp.get('bias_sup')) + _listed(sp.get('bias_opp'))),

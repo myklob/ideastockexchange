@@ -25,7 +25,7 @@
      intake Action reads it, so it can be pasted into an issue, an email or a message and still parse. */
   var LABELS = {page: 'Page', section: 'Section', side: 'Side', text: 'The claim', source: 'Source', url: 'URL',
     date: 'Date checked', magnitude: 'Estimate', mag_low: 'Low end', mag_high: 'High end', units: 'Units',
-    who: 'Who gains or pays', category: 'Category', why: 'Why it bears on the page', tag: 'Kind of post', row: 'Argument listed on the page'};
+    who: 'Who gains or pays', reading: 'Latest reading', category: 'Category', why: 'Why it bears on the page', tag: 'Kind of post', row: 'Argument listed on the page'};
   var BELIEF_LABELS = {text: 'The belief', topic: 'Topic', agree: 'A reason to agree', disagree: 'A reason to disagree', source: 'Source'};
 
   function words(text) {
@@ -209,7 +209,7 @@
        ['source', source], ['url', (fields.url || '').slice(0, 500)], ['date', (fields.date || '').slice(0, 10)],
        ['magnitude', (fields.magnitude || '').slice(0, 30)], ['mag_low', (fields.mag_low || '').slice(0, 30)],
        ['mag_high', (fields.mag_high || '').slice(0, 30)], ['units', (fields.units || '').slice(0, 200)],
-       ['who', (fields.who || '').slice(0, 300)]]);
+       ['who', (fields.who || '').slice(0, 300)], ['reading', (fields.reading || '').slice(0, 500)]]);
     var free = [['text', text], ['why', fields.why], ['agree', fields.agree], ['disagree', fields.disagree]], q, before;
     while (true) {
       q = fixed + '&' + query(free);

@@ -820,8 +820,8 @@ def example_data(link):
 
 
 # Said once under the misfiled rows, in the template and on the published page alike.
-LINKAGE_NOTE = ('Those linkage arguments, and the two asked on the jurisdiction prediction above, are written as text rather than as '
-                'claims with pages of their own, so each row&apos;s Linkage still reads 1 until one of them is given a page and argued.')
+LINKAGE_NOTE = ('A Linkage counts every reason on its page from the day it is posted, so those linkage arguments, and the two asked on the '
+                'jurisdiction prediction above, each lower the Linkage of the row they are about.')
 
 # The opening of the index template and of the published page: one claim, three questions, three pages.
 THREE = ('Take &ldquo;Barring members of Congress and the president from owning or trading individual stocks would reduce the use of '

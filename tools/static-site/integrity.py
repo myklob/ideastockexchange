@@ -53,7 +53,7 @@ CHECKS = (
     ('serious', 'Circular support', 'Following the reasons beneath a claim leads back to the claim itself.'),
     ('serious', 'Assumes its own conclusion', 'A load-bearing premise rests on the claim, or is argued to be the same claim (equivalence 0.90 or more).'),
     ('worth checking', 'The same page listed more than once', 'Two or more reasons or findings on one page read the same claim page. The scorer counts it once, at its strongest reading.'),
-    ('worth checking', 'Reasons that may be the same point twice', 'Two reasons on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
+    ('worth checking', 'Entries that may be the same point twice', 'Two reasons, findings or predictions on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
     ('worth checking', 'Rests only on authority or experience', 'Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch.'),
     ('worth checking', 'Evidence filed above the premise it bears on', 'The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing.'),
     ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit has no range.'),
@@ -198,11 +198,15 @@ class Integrity:
 
         alike = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
         if alike:
-            pairs = 'One pair of reasons here reads' if len(alike) == 1 else f'{len(alike)} pairs of reasons here read'
-            out.append(('worth checking', 'Reasons that may be the same point twice',
+            # a finding may read like a reason, and only reasons on one side share a point's worth in a Score
+            reasons = {d.get('id') for d, side in rows if side in ('agree', 'disagree')}
+            what = 'reasons' if all({r['a'], r['b']} <= reasons for r in alike) else 'entries'
+            pairs = f'One pair of {what} here reads' if len(alike) == 1 else f'{len(alike)} pairs of {what} here read'
+            shared = c.kind(pid) in ('belief', 'claim') or c.link_counts(pid)
+            shared = shared and any(r.get('said') for side in ('agree', 'disagree') for r in c.stats(pid)['rows'][side])
+            out.append(('worth checking', 'Entries that may be the same point twice',
                         f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'
-                        + (f' Reasons on one side {SAME_WORDS:.2f} alike or more already share one reason’s worth in the Score.'
-                           if any(r['ces'] >= SAME_WORDS for r in alike) and (c.kind(pid) in ('belief', 'claim') or c.link_counts(pid)) else '')))
+                        + (f' Reasons on one side {SAME_WORDS:.2f} alike or more already share one reason’s worth in the Score.' if shared else '')))
 
         kids = self.claims_of(pid)
         if kids:

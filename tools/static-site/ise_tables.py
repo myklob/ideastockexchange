@@ -74,6 +74,9 @@ def holds(kind, section):
 
 def no_part(kind, thing, section):
     """What to tell somebody who files an entry on a kind of page that has no part for it: that, and where it goes."""
+    if kind == 'subject':
+        return (f'a topic nobody is for or against, so its page has no scale and no part for {thing}. It goes on the page of the belief '
+                'it is about, or on a topic people take a side on.')
     page = 'the page of a work' if kind == 'media' else f'{"an" if kind[0] in "aei" else "a"} {kind} page'
     return f'{page}, which has no part for {thing}. ' + {
         'impact': 'It goes on the page of the work it is about.',
@@ -97,6 +100,40 @@ TOPIC_SECTIONS = {
     'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | insight: ..."',
     'related':      'category = parent, child, sibling or opposing; text = the topic name, or a topic key once that topic has a page (the first parent comes from the topics table, any further one is a parent row)',
 }
+# a topic people take a side on shows every cell; one nobody is for or against (no axis typed) has no scale to place any on
+HOLDS.update(topic=tuple(TOPIC_SECTIONS), subject=('topic_media', 'related'))
+
+def topic_kind(row):
+    """Which of the two a topic is, for `holds`: 'topic' where its axis says what a position means, else 'subject'."""
+    return 'topic' if (row.get('axis') or '').strip() else 'subject'
+
+# what a person must accept to hold a position on a topic, from the most general to the most specific
+STACK_STEPS = ('worldview', 'political', 'causal', 'specific', 'action')
+
+def no_place(kind, section, col, paged=False, category=''):
+    """Where a detail goes that no page shows on an entry like this one, or '' where its page shows it. A Reason Outline names the
+    detail for the entries that do show it, so a post can give it to one that does not; it is then read, answered and not filed."""
+    if (section, kind, col) == ('criterion', 'media', 'category'):
+        return '' if str(category or '').strip().lower() == 'entertaining' else 'the one category of a yardstick is Entertaining, and any other yardstick goes by its own words'
+    if col == 'category' and kind not in ('topic', 'subject') and section != 'cba':
+        return 'a category is the unit of a cost or benefit, or where an entry stands on a topic page'
+    if col == 'text' and paged and section != 'stack':
+        return "an entry that has a page shows the page's own words"
+    if (section, col) == ('argument', 'pattern') and kind in ('belief', 'claim'):
+        return 'a flaw in a reason is posted from the Respond link beside it'
+    if section == 'interest' and col in ('value', 'measured'):
+        return {'value': 'what an interest appeals to is typed on its own page, as Appeals to:', 'measured': 'how an interest is measured is typed on its own page, as Measured by:'}[col]
+    if section == 'interest' and col.startswith('prevalence') and kind == 'media':
+        return 'how many people share an interest is shown where a belief lists it'
+    if (section, col) == ('media', 'type'): return "what kind of work it is is typed on the work's own page, as Type:"
+    if (section, col) == ('rung', 'branch') and not re.match(r'[A-Z](?:\.|$)', str(category or '')):
+        return 'only a lettered branch has a name'
+    if section == 'stack' and col in STACK_STEPS and category == 'split':
+        return 'the core split is one sentence, and the steps from worldview to action belong to a position'
+    if (section, col) == ('direction', 'argument') and paged:
+        return "the belief has a page, which lists its reasons by their scores, so it is posted there as a reason"
+    return ''
+
 PAGE_COLS = ['key', 'tab', 'kind', 'text', 'standalone', 'topic', 'parent', 'x', 'y', 'type', 'direction', 'rowkind', 'value',
              'measured_by', 'where_found', 'etype', 'erq', 'erp', 'if_true', 'if_false', 'latest', 'bridge',
              'bottom_line', 'hook', 'question', 'ask', 'positivity', 'strength', 'form']
@@ -141,6 +178,54 @@ EXTRA = {'evidence': ['blind'], 'component': ['type', 'stated', 'lb', 'assumes']
 PROVENANCE = ['url', 'checked', 'added_by', 'added']
 # what kind of post a row is, by its id in vocab.py ("link.irrelevant", "fallacy.straw-man"); never scored
 TAGS = ['tag']
+
+_WHOLE = re.compile(r'https?://(?=[\w-]+(?:\.[\w-]+)+)(?:(?![,;]+https?://)[^\s<>"])+', re.I)
+_SHORT = re.compile(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{2,24})(?::\d+)?([/?#][^\s<>"]*)?', re.I)
+_DOI = re.compile(r'(?:doi:)?(10\.\d{4,9}/[^\s<>"]+)', re.I)
+_FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'png', 'jpg', 'gif', 'json', 'xml', 'php'}
+
+def _trimmed(url):
+    """An address without what it was typed in: a list's comma, or a bracket that was opened before it."""
+    loose = lambda u: any(u.endswith(b) and u.count(a) < u.count(b) for a, b in ('()', '[]', '{}'))
+    while url[-1:] in (',', ';') or loose(url) or (url.endswith('.') and loose(url[:-1])): url = url[:-1]
+    return url
+
+def web_addresses(typed):
+    """What somebody typed where a web address goes, read as ([each address, whole], what else was typed there). An address
+    is taken out of the brackets it stands in, and one typed without https:// is given it: one that starts with www., one
+    with a path, a DOI, or a name that is all there is."""
+    typed, found = ' '.join(str(typed or '').split()), []
+    def whole(m):
+        url = _trimmed(m.group())
+        found.append((m.start(), re.sub(r'^https?', lambda s: s.group().lower(), url, flags=re.I)))
+        return ' ' * len(url) + m.group()[len(url):]
+    rest = _WHOLE.sub(whole, typed)
+    alone = rest.strip(' <>"\'()[]{}.,;')
+    def short(m):
+        word = _trimmed(m.group().lstrip("'([{").rstrip("'"))
+        if word == alone + '.': word = alone
+        doi, name = _DOI.fullmatch(word), _SHORT.fullmatch(word)
+        if doi: found.append((m.start(), 'https://doi.org/' + doi.group(1)))
+        elif name and (word.lower().startswith('www.') or name.group(2) or (word == alone and name.group(1).lower() not in _FILE)): found.append((m.start(), 'https://' + word))
+        else: return m.group()
+        return m.group().replace(word, ' ' * len(word))
+    beside = re.sub(r'[^\s,;<>"]+', short, rest)
+    if found:
+        # what an address was typed in, and the word that led to it, say nothing once it is a link
+        for _ in range(3): beside = re.sub(r'\(\s*\)|\[\s*\]|<\s*>|"\s*"', ' ', beside)
+        beside = re.sub(r'[\[\]]', '', beside)
+        beside = re.sub(r'\s+(?=[,;.)])', '', ' '.join(beside.split())).strip(' ,;.')
+        beside = re.sub(r'^\(([^()]*)\)$', r'\1', beside).strip(' ,;.')
+        if re.fullmatch(r'(?:see|source|at|from|via|link|doi|url|here|and)?:?', beside, re.I): beside = ''
+        name = _SHORT.fullmatch(beside)
+        if name and name.group(1).lower() not in _FILE: found.append((len(typed), 'https://' + beside)); beside = ''
+    else: beside = '' if re.fullmatch(r'(?:none|n/?a|no|unknown|not online|no (?:web )?(?:address|link|url|site))\.?', typed, re.I) else typed.strip(' ,;')
+    return [url for _, url in sorted(found)], beside if re.search(r'\w', beside) else ''
+
+def tidy_address(typed):
+    """A typed web address as the tables keep it: each address whole, then what else was typed there."""
+    found, beside = web_addresses(typed)
+    return ' '.join(found + [beside] * bool(beside))
 STOP = {'the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'that', 'is', 'are', 'be', 'would', 'should',
         'for', 'from', 'it', 'they', 'their', 'not', 'by', 'with', 'as', 'at', 'this'}
 
@@ -201,8 +286,8 @@ def specs_to_tables(specs, beliefs=None):
                 if not items: continue
                 if section == 'dispute':
                     for d in items:
-                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': d.get('kind'),
-                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2 and k2 != 'kind'})})
+                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': d.get('kind'), 'source': d.get('source'),
+                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2 and k2 not in ('kind', 'source')})})
                     continue
                 if section == 'category':
                     for t in items:
@@ -311,7 +396,7 @@ def tables_to_specs(pages, edges):
         section, side = e['section'], (e.get('side') or None)
         if section == 'dispute':
             # a list and not a dict by kind: two factual disputes on one page are two points, and a dict kept the second
-            sp.setdefault('disputes', []).append({'kind': e.get('text') or '', **parse_extra(e.get('extra'))})
+            sp.setdefault('disputes', []).append({'kind': e.get('text') or '', **parse_extra(e.get('extra')), **({'source': e['source']} if e.get('source') else {})})
             continue
         if section == 'category':
             sp.setdefault('catnet', []).append(e['text']); continue
@@ -443,7 +528,7 @@ def write_entry(pages, edges, path, topics=None, groups=None):
         '',
         'Three sheets. One row in "pages" per page. One row in "edges" per row of every table on every page.',
         'One row in "topics" per topic page; a belief names its topic in the "topic" column of "pages".',
-        'One row in "groups" per group of people with a stake; a group\'s needs and record are rows of "edges" that name its key.',
+        'One row in "groups" per group of people with a stake; a group\'s interests and record are rows of "edges" that name its key.',
         'Pages point at each other by key, never by tab number, so nothing has to be renumbered when content is added.',
         '',
         'To add a reason to a belief: add a row to "pages" (kind = claim, key, text), then a row to "edges" with',

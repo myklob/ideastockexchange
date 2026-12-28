@@ -1089,8 +1089,8 @@ class _Filer:
                                          f'the rest); this line goes on a belief page.' if topic else
                       f'Line {n.line_no}: {n.label_text}: is a cell of a topic page, so it goes directly under a topic\'s Page: line.')
             return
-        if not topic and not IT.holds(pkind, section) and not any((self.t.edges[i].get('section') or '') == section for i in self.rows_on(page)):
-            return self.no_part(n, page, pkind, section, side)
+        if not IT.holds(self.t.kind(page), section) and not any((self.t.edges[i].get('section') or '') == section for i in self.rows_on(page)):
+            return self.no_part(n, page, section, side)
         lines = self.field_lines(n)
         rowl = [x for x in lines if x.field.store != 'page']
         pagel = [x for x in lines if x.field.store == 'page']
@@ -1210,10 +1210,10 @@ class _Filer:
         """The kinds of page a line's words are compared with (W4): a topic cell's are beliefs and claims."""
         return ('belief', 'claim') if topic and section != 'topic_media' else _points_at(section)
 
-    def no_part(self, n, page, pkind, section, side):
+    def no_part(self, n, page, section, side):
         """A line on a kind of page with no part that shows it: filed there, it would be on no page of the site."""
         what = {'related': 'a Related linkage line', 'category': 'a Filed under line'}.get(section) or self.thing(section, side)
-        self.stop(n, 'E-WRONG-PAGE', f'Line {n.line_no}: [{page}] is ' + IT.no_part(pkind, what, section))
+        self.stop(n, 'E-WRONG-PAGE', f'Line {n.line_no}: [{page}] is ' + IT.no_part(self.t.kind(page), what, section))
 
     @staticmethod
     def thing(section, side):
@@ -1412,18 +1412,18 @@ class _Filer:
                 self.correction(n, row_about, 'the category in its brackets', e.get('category') or '', category)
             if (e.get('side') or '') != side: self.correction(n, row_about, 'the side', e.get('side') or '', side)
         bracket = n.place.category if n.place and pkind != 'topic' else ''
-        if bracket and not _same(e.get('category'), bracket):
+        if bracket and not _same(e.get('category'), bracket) and not self.bracket_gone(n, bracket, section, page):
             self.correction(n, row_about, N.field_name('edge', 'category', section) or 'Category', e.get('category') or '', bracket)
         for x in rowl:
             fl = x.field
             if x.node is not None: self.drop.update(x.node.repairs)
             if (fl.store, fl.col) == ('extra', 'tag') or x.node is None: continue
-            if self.gone(n, x, section): continue
+            stored = e.get(fl.col) if fl.store == 'edge' else ex.get(fl.col)
+            val = x.ref if fl.ref and x.ref else x.typed
+            if not (stored and _same(stored, val, fl.col)) and self.gone(n, x, section, page, claim, e.get('category')): continue
             if fl.store == 'row':
                 if claim: self.correction(x.node, row_about, 'Own page', 'yes', 'no')
                 continue
-            stored = e.get(fl.col) if fl.store == 'edge' else ex.get(fl.col)
-            val = x.ref if fl.ref and x.ref else x.typed
             if fl.col == 'who' and val and not x.ref: val = self.who(val) or val
             if not _same(stored, val, fl.col): self.correction(x.node, row_about, fl.name, stored, val, maintainer=fl.use == 'request')
         tag, kline = self.tag_of(n, rowl, kid, pkind, section, side, page, claim, ctx)
@@ -1441,12 +1441,27 @@ class _Filer:
                                                    (edited if edited is not None and section != 'stack' else typed))
         self.children(n, Ctx(claim, self.kind_of(claim) if claim else None, _Row(idx, n, idx in self.words_new), 'row'))
 
-    def gone(self, n, x, section):
-        """Whether a detail line is one that is read, because people have posted it, and filed nowhere."""
-        if x.field.store != 'extra' or x.field.col not in IT.RETIRED_DETAILS.get(section, ()): return False
-        where = {'why': "a reason for a criterion is posted on the criterion's own page", 'escalation': 'how far people go on a topic is posted under its Engagement Landscape'}
-        self.note(x.node or n, f'{x.field.name} is no longer filed: {where[x.field.col]}')
-        return True
+    def bracket_gone(self, n, typed, section, page):
+        """The same for a category typed in brackets on the line itself."""
+        where = IT.no_place(self.t.kind(page), section, 'category', category=typed)
+        if where: self.note(n, f'{typed!r} in its brackets is not filed, because the page would not show it here: {where}')
+        return bool(where)
+
+    def gone(self, n, x, section, page, claim, category=''):
+        """Whether a detail line is one that is read, because people have posted it or other entries show it, and filed nowhere."""
+        if x.field.store != 'extra' and x.field.col not in ('pattern', 'category', 'text'): return False
+        if x.field.store == 'extra' and x.field.col in IT.RETIRED_DETAILS.get(section, ()):
+            where = {'why': "a reason for a criterion is posted on the criterion's own page", 'escalation': 'how far people go on a topic is posted under its Engagement Landscape'}[x.field.col]
+            self.note(x.node or n, f'{x.field.name} is no longer filed: {where}')
+            return True
+        where = IT.no_place(self.t.kind(page), section, x.field.col, bool(claim), category if x.field.col != 'category' else x.value)
+        if (section, x.field.col) == ('rung', 'branch') and not where:
+            # one branch has one name, the first typed for it
+            named = next((IT.parse_extra(e.get('extra')).get('branch') for e in map(self.t.edges.__getitem__, self.rows_on(page)) if e.get('section') == 'rung'
+                          and str(e.get('category') or '')[:1] == str(category)[:1] and IT.parse_extra(e.get('extra')).get('branch')), None)
+            if named and not _same(named, x.value): where = f'branch {str(category)[:1]} is already named {named!r}'
+        if where: self.note(x.node or n, f'{x.field.name} is not filed, because the page would not show it here: {where}')
+        return bool(where)
 
     def row_pages(self, n, claim, pagel):
         """The claim page's cells written under a row: set on a page this post made, compared on one already there."""
@@ -1463,7 +1478,10 @@ class _Filer:
         """A row the post adds, in the shape intake gives the rows of that section, with its details as cells."""
         by = {(x.field.store, x.field.col): x for x in rowl}
         val = lambda store, col: (by[(store, col)].value if (store, col) in by else None)
-        if not topic and not IT.holds(pkind, section): return self.no_part(n, page, pkind, section, side)
+        if not IT.holds(self.t.kind(page), section): return self.no_part(n, page, section, side)
+        if section == 'topic_media' and not claim:
+            self.stop(n, 'E-NEEDS-REF', f'Line {n.line_no}: a work on a topic page needs the [key] of a work already on the site. Add the work to a belief page first, then point at it here.')
+            return
         if section == 'stack': words = words or val('edge', 'text') or ''   # a printout holds them on a Row text: line
         if section == 'stack' and not words and not any(x.field.col in LAYERS and x.value not in (None, '') for x in rowl):
             self.stop(n, 'E-FIELD-VALUE', f'Line {n.line_no}: a Stack cell is one sentence, or its layers. Write the sentence on the line, or Worldview:, Political:, Causal: or Specific: under it.')
@@ -1498,7 +1516,7 @@ class _Filer:
                 if wx is not None: f['who'] = wx.ref or wx.value or ''
             e = K.page_row(f, self.t, claim)
             if section == 'related' and side in ('x', 'y'): e['side'] = side
-            if bracket and section != 'cba': e['category'] = bracket
+            if bracket and section != 'cba' and not self.bracket_gone(n, bracket, section, page): e['category'] = bracket
             if section == 'definition': e['extra'] = IT.fmt_extra({'term': K._cell(term), 'definition': K._cell(words)})
             if section == 'dispute':
                 kind = n.detail or val('edge', 'text')
@@ -1519,7 +1537,7 @@ class _Filer:
         ex = IT.parse_extra(e.get('extra'))
         for x in rowl:
             fl = x.field
-            if x.value in (None, '') or self.gone(n, x, section): continue
+            if x.value in (None, '') or self.gone(n, x, section, page, claim, category): continue
             if fl.use == 'request':
                 self.correction(x.node or n, claim or page, fl.name, '', x.value, maintainer=True); continue
             if fl.use == 'compare':
@@ -1574,6 +1592,8 @@ class _Filer:
             self.notice(n, 'N-SECTION', f'Line {no}: {K.NOTES["dispute"]}')
         elif section == 'media' and claim in self.new_keys and not (cp or {}).get('type'):
             self.notice(n, 'N-SECTION', f'Line {no}: {K.NOTES["media"]}')
+        elif section == 'interest' and any((x.field.col, bool(x.value)) == ('prevalence', True) for x in rowl) and not any((x.field.col, bool(x.value)) == ('prevalence_source', True) for x in rowl):
+            self.notice(n, 'N-SECTION', f'Line {no}: Prevalence: is shown only beside its source; add Prevalence source: under it.')
         elif section == 'value' and not any(x.field.col in ('srank', 'orank') for x in rowl):
             self.notice(n, 'N-SECTION', f'Line {no}: {K.NOTES["value"]}')
         elif section in ('component', 'similar', 'upstream', 'downstream', 'motive') and section in K.NOTES:

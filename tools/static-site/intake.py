@@ -118,7 +118,7 @@ KEY_ROOM = 60       # the longest key a post can name ([key] or the page's addre
 FIELDS = {
     'contribution': {'Page': 'page', 'Section': 'section', 'Side': 'side', 'The claim': 'text', 'Category': 'category',
                      'Source': 'source', 'URL': 'url', 'Date checked': 'date', 'Estimate': 'magnitude', 'Low end': 'mag_low',
-                     'High end': 'mag_high', 'Units': 'units', 'Who gains or pays': 'who', 'Why it bears on the page': 'why',
+                     'High end': 'mag_high', 'Units': 'units', 'Who gains or pays': 'who', 'Latest reading': 'reading', 'Why it bears on the page': 'why',
                      'Kind of post': 'tag', 'Argument listed on the page': 'row'},
     'belief': {'The belief': 'text', 'Topic': 'topic', 'A reason to agree': 'agree',
                'A reason to disagree': 'disagree', 'Source': 'source'},
@@ -139,7 +139,7 @@ RENDERED = {'The outline'}
 # the headings a form renders even when left empty; a form read back by its headings alone need not carry them
 OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the page', 'Topic', 'A reason to agree',
             'A reason to disagree', 'Why', 'On page', 'Estimate', 'Low end', 'High end', 'Units', 'Who gains or pays',
-            'Kind of post', 'Argument listed on the page', 'Note', 'Ends on'}
+            'Latest reading', 'Kind of post', 'Argument listed on the page', 'Note', 'Ends on'}
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
@@ -248,6 +248,11 @@ class Tables:
 
     def is_topic(self, key): return any(t.get('key') == key for t in self.topics)
 
+    def kind(self, key):
+        """The kind of a page as ise_tables.HOLDS names them, which for a topic says whether people take a side on it."""
+        topic = next((t for t in self.topics if t.get('key') == key), None)
+        return IT.topic_kind(topic) if topic is not None else (self.by_key.get(key) or {}).get('kind') or 'claim'
+
     def on_page(self, page, claim, section=None):
         """Is this claim already a row on this page (in this section, for a topic cell)?"""
         return any(e.get('page') == page and e.get('claim') == claim and (section is None or e.get('section') == section)
@@ -309,7 +314,7 @@ def source_text(f):
     """The source as one line, for the one place that has no structured fields to put the address in: a new
     work's "where to find it" on its own page, as "title, producer, year, URL (checked date)". A row keeps the
     three apart (see provenance)."""
-    parts = [x for x in (f.get('source', ''), f.get('url', '')) if x]
+    parts = [x for x in (f.get('source', ''), IT.tidy_address(f.get('url'))) if x]
     out = ', '.join(parts)
     if f.get('date'): out = (out + ' ' if out else '') + f'(checked {f["date"]})'
     return out
@@ -325,7 +330,7 @@ def provenance(sub):
     row's extra cell, so they ride along in every export and the page can show them under the row."""
     f = sub['fields']
     out = {}
-    if f.get('url'): out['url'] = _cell(f['url'])
+    if IT.tidy_address(f.get('url')): out['url'] = _cell(IT.tidy_address(f['url']))
     if f.get('date'): out['checked'] = _cell(f['date'])
     out['added_by'] = _cell(sub['login'])
     out['added'] = sub['date']
@@ -503,9 +508,8 @@ def check_contribution(f, tables):
         raise IntakeError(f'{page!r} is a topic, and a topic cell is one of {", ".join(TOPIC_SECTIONS)}, not {section!r}')
     if not topic and section not in PAGE_SECTIONS:
         raise IntakeError(f'{section!r} is a cell of a topic page, and {page!r} is a page, not a topic')
-    kind = 'topic' if topic else tables.by_key[page].get('kind') or 'claim'
-    if not topic and not IT.holds(kind, section):
-        raise IntakeError(f'`{page}` is ' + IT.no_part(kind, one_thing(section), section))
+    if not IT.holds(tables.kind(page), section):
+        raise IntakeError(f'`{page}` is ' + IT.no_part(tables.kind(page), one_thing(section), section))
     if section not in NO_SIDE and side not in SIDES: raise IntakeError(f'side must be agree or disagree, not {side!r}')
     if section in CATEGORIES and f.get('category') not in CATEGORIES[section]:
         raise IntakeError(f'for {section} the category must be one of {", ".join(CATEGORIES[section])}, not {f.get("category")!r}')
@@ -550,7 +554,7 @@ def page_row(f, tables, claim=None):
         if source: e['source'] = source
         e.update(estimate(f, tables)[0])
     elif section == 'prediction' and source: e['deadline'] = source
-    elif section == 'criterion' and source: e['extra'] = IT.fmt_extra({'method': source})
+    elif section == 'criterion': e['extra'] = IT.fmt_extra({k: v for k, v in (('method', source), ('latest', f.get('reading', ''))) if v})
     elif section == 'shared_interest' and source: e['extra'] = IT.fmt_extra({'direction': source})
     elif section == 'compromise' and source: e['extra'] = IT.fmt_extra({'premise': source})
     elif section == 'motive': e['extra'] = IT.fmt_extra({k: v for k, v in (('advertised', text), ('actual', source)) if v})

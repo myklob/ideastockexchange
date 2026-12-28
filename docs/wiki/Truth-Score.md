@@ -431,7 +431,7 @@ What the two tables *can* show is structural, and a structural fault is not a ma
 | Circular support | serious | Following the reasons beneath a claim leads back to the claim itself |
 | Assumes its own conclusion | serious | A load-bearing premise rests on the claim, or is argued to be the same claim (equivalence 0.90 or more) |
 | The same page listed more than once | worth checking | Two or more reason or evidence rows on one page read the same claim page |
-| Rows that may be the same point twice | worth checking | Two rows on one page read alike to the duplicate detector and no uniqueness page argues the overlap |
+| Entries that may be the same point twice | worth checking | Two reasons, findings or predictions on one page read alike to the duplicate detector and no uniqueness page argues the overlap |
 | Rests only on authority or experience | worth checking | Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch |
 | Evidence filed above the premise it bears on | worth checking | The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing |
 | Costs and benefits given as single figures | worth checking | A priced cost or benefit has no range |

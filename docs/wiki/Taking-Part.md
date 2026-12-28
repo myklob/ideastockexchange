@@ -24,7 +24,7 @@ Every form on the site opens one of the GitHub issue forms in `.github/ISSUE_TEM
 
 | Form | Label | What it takes |
 |---|---|---|
-| `contribute.yml` | contribution | A row on a page or a topic cell: Page, Section, Side, Kind of post, Row, The claim, Category, Source, URL, Date checked, Estimate, Low end, High end, Units, Who gains or pays, Why it bears on the page |
+| `contribute.yml` | contribution | A row on a page or a topic cell: Page, Section, Side, Kind of post, Row, The claim, Category, Source, URL, Date checked, Estimate, Low end, High end, Units, Who gains or pays, Latest reading, Why it bears on the page |
 | `belief.yml` | belief | A new belief: The belief, Topic, a reason to agree, a reason to disagree, Source |
 | `vote.yml` | vote | Page, Vote, On page, Why. Nothing needs filling in; the thumb fills it |
 | `outline.yml` | outline | Any number of rows as plain text ([[The Reason Outline]]) and a Note |

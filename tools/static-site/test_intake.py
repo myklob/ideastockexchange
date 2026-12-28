@@ -108,7 +108,7 @@ class TestReadingTheForm(unittest.TestCase):
         self.assertEqual(sub['fields'], {'page': 'a', 'section': 'argument', 'side': 'agree',
                                          'text': 'Street trees drop limbs on parked cars.', 'category': '',
                                          'source': 'City works log, 2025', 'url': 'https://city.example/works', 'date': '2026-09-28',
-                                         'magnitude': '', 'mag_low': '', 'mag_high': '', 'units': '', 'who': '',
+                                         'magnitude': '', 'mag_low': '', 'mag_high': '', 'units': '', 'who': '', 'reading': '',
                                          'why': 'It is a cost of planting.', 'tag': '', 'row': ''})
         self.assertEqual((sub['number'], sub['login'], sub['date']), (7, 'ann', '2026-09-29'))
 

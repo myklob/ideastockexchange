@@ -1247,7 +1247,7 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
         self.assertNotIn('class="dm"', row, 'the finished belief is marked as a draft')
         line = lambda k, cls: re.search(rf'<p class="{cls}"[^>]*>.*?</p>', self.f[k], re.S).group(0)
         self.assertIn('<a href="#filed"><span class="dm">draft</span></a>', line('b', 'meta'))
-        self.assertIn('Still needs: reasons to disagree, evidence, objective criteria', line('b', 'filed'))
+        self.assertIn('Still needs: reasons to disagree, findings of its own, objective criteria', line('b', 'filed'))
         top = self.f['a'][self.f['a'].find('</h1>'):self.f['a'].find('<section')]
         self.assertGreater(len(top), 0); self.assertNotIn('class="dm"', top, 'the finished belief is marked as a draft on its own page')
         self.assertNotIn('Still needs', line('a', 'filed'))

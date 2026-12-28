@@ -249,7 +249,8 @@ discount and is meant to be.
                          never scored
     ise_tables.py        the table format: pages, edges, topics and groups; specs_to_tables / tables_to_specs, and both read surfaces;
                          HOLDS is the one list of which parts each kind of page shows, and the forms and the Reason Outline
-                         refuse an entry filed where a page has no part for it, saying where it goes
+                         refuse an entry filed where a page has no part for it, saying where it goes; no_place() is the same
+                         for one detail of an entry, which is read, answered and not filed
     export_db.py         SQL schema and data, a loaded SQLite database, JSON and XML, plus the analyst views
     build_pages.py       the Excel belief-page renderer (also supplies the constants and wiki link map to the site). Every
                          sheet of a kind keeps the same number of lines, because the other sheets read its truth from a

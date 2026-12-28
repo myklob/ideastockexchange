@@ -145,7 +145,7 @@ On the page of a dated prediction that has not come due, has no outcome recorded
 
 ## Structural Checks
 
-Faults the shape of the argument shows without reading a word of it (`checks_section` in `render_site.py`; engine `integrity.py`): circular support, a page that assumes its own conclusion, the same page listed more than once, reasons that may be the same point twice, resting only on authority or experience, evidence filed above the premise it bears on, costs and benefits given as single figures, nothing stated that would show it false, no criterion that fails, and nobody having argued the other side. Below those, reasons whose wording matches one of nine published fallacy patterns (`fallacy.py`), each with "It is" and "It is not" links that open a form on the flagged claim's own page. **None of these changes a score.** A flag is a question, not a verdict. The section appears only when something fires.
+Faults the shape of the argument shows without reading a word of it (`checks_section` in `render_site.py`; engine `integrity.py`): circular support, a page that assumes its own conclusion, the same page listed more than once, entries that may be the same point twice, resting only on authority or experience, evidence filed above the premise it bears on, costs and benefits given as single figures, nothing stated that would show it false, no criterion that fails, and nobody having argued the other side. Below those, reasons whose wording matches one of nine published fallacy patterns (`fallacy.py`), each with "It is" and "It is not" links that open a form on the flagged claim's own page. **None of these changes a score.** A flag is a question, not a verdict. The section appears only when something fires.
 
 ## Scoring Engine and Cite this page
 

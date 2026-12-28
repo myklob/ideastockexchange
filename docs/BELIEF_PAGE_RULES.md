@@ -593,7 +593,7 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    estimate on both sides, because a side nobody has priced is not worth 0, and a total with no
    estimate behind it is blank. The readout, What the numbers are made of, carries a Net expected
    value line only where some unit has a net, and says how many costs and benefits it leaves out
-   for want of an estimate. Then
+   for want of an estimate, and how many for want of a unit. Then
    **Short vs. Long-Term** (`Short-Term (0-2 years) / Score / Long-Term (5+ years) /
    Score`; the owner's own words, which the template had lengthened to "Short vs. Long-Term
    Impacts" and a plain-words pass on the built site had made "Short-term against long-term", and

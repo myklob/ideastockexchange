@@ -168,9 +168,9 @@ def sections(min_voters=3):
             'heaviest first on each side, by what each weighs, a tie keeping the order it was filed in. Interests, and books '
             'and studies, put the strongest first by their Score. Costs and benefits rank by Expected value, with any '
             'nobody has priced last (the likeliest first), and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
-            'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. Every other table that shows '
-            'a Truth beside each claim puts the highest first: Objective Criteria, compromises, obstacles, laws and people on '
-            'the record among them.',
+            'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. What Would Change the Answer puts '
+            'first the claim that could move the page the most, and Beliefs This Work Carries the belief the work bears on most. Every other table that shows a Truth beside each claim puts the '
+            'highest first: Objective Criteria, compromises, obstacles, laws and people on the record among them.',
             'Four keep an order of their own. Logical Anatomy follows the parts of the logical form above it, Earliest Found '
             'puts the oldest first, Score History the latest day first, and a linkage page puts the weakest of its helping '
             'arguments first, because that one limits the linkage.',
@@ -554,7 +554,7 @@ def sections(min_voters=3):
             '<strong>Prediction with the most at stake</strong> is the prediction with no outcome recorded whose own Truth '
             'could still move the truth score most, either way. '
             '<strong>Net expected value</strong> is the expected value of the benefits less that of the costs, within each '
-            'unit, with how many costs and benefits it leaves out for want of an estimate and how many of the priced ones '
+            'unit, with how many costs and benefits it leaves out for want of an estimate or of a unit and how many of the priced ones '
             'have no range. It is there once some unit has an '
             'estimate on both sides. <strong>Kind of dispute</strong> is computed from the tables (<a href="method.html#dispute">the rule</a>). '
             '<strong>Coverage</strong> counts the reasons, findings and predictions that have no linkage, importance or '

@@ -226,7 +226,7 @@ The flags sit in the **Structural Checks** panel beside ten graph-shape checks t
 | serious | Circular support | Following the reasons beneath a claim leads back to the claim itself. |
 | serious | Assumes its own conclusion | A load-bearing premise rests on the claim, or is argued to be the same claim (equivalence 0.90 or more). |
 | worth checking | The same page listed more than once | Two or more reason or evidence rows on one page read the same claim page. |
-| worth checking | Rows that may be the same point twice | Two rows on one page read alike to the duplicate detector and no uniqueness page argues the overlap. |
+| worth checking | Entries that may be the same point twice | Two reasons, findings or predictions on one page read alike to the duplicate detector and no uniqueness page argues the overlap. |
 | worth checking | Rests only on authority or experience | Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch. |
 | worth checking | Evidence filed above the premise it bears on | The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing. |
 | worth checking | Costs and benefits given as single figures | A priced cost or benefit has no range. |

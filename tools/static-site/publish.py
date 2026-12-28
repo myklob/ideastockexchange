@@ -13,7 +13,7 @@ import ise_tables as IT
 CORE_BAR = (
     ('reasons to agree', lambda s: s['args']['agree']),
     ('reasons to disagree', lambda s: s['args']['disagree']),
-    ('evidence', lambda s: s['evid']['for'] or s['evid']['against']),
+    ('findings of its own', lambda s: s['evid']['for'] or s['evid']['against']),
     ('objective criteria', lambda s: s.get('criteria')),
     ('testable predictions or a falsifiability test', lambda s: s.get('pred_true') or s.get('pred_false') or s.get('falsify_for') or s.get('falsify_against')),
     ('costs and benefits', lambda s: s.get('benefits') or s.get('costs')),

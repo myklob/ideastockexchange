@@ -165,6 +165,6 @@ Documented divisions to know before treating the group as one bloc. [How to read
 
 ### Contribute
 
-Each interest is a page of its own: argue there whether it should be honored, and on the page of the claim that ties it to this group whether it really motivates them. Every one of those pages takes reasons and findings. Anything this page is missing (an interest, story, argument, conclusion, action or division) goes in a [GitHub issue](https://github.com/myklob/ideastockexchange/issues). No step asks you to type a score.
+Each interest is a page of its own, which takes reasons for and against honoring it. Whether it really motivates this group is argued on the page of the claim that ties it to them, which takes reasons and findings. Anything this page is missing (an interest, story, argument, conclusion, action or division) goes in a [GitHub issue](https://github.com/myklob/ideastockexchange/issues). No step asks you to type a score.
 
 ISE Group Profile template (2026-12-28), GitHub form · [Groups](https://myklob.github.io/ideastockexchange/beliefs/groups.html) · ~Myclob

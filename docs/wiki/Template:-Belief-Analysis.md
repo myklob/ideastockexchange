@@ -641,7 +641,7 @@ The forms a built page carries, one per table: a reason to agree and a reason to
 
 | Finding | How serious | What it means |
 |---|---|---|
-| [Circular support / Assumes its own conclusion / The same page listed more than once / Rows that may be the same point twice / Rests only on authority or experience / Evidence filed above the premise it bears on / Costs and benefits given as single figures / Nothing stated would show it false / No criterion that fails / Nobody has argued the other side] | [serious / worth checking / a note] |   |
+| [Circular support / Assumes its own conclusion / The same page listed more than once / Entries that may be the same point twice / Rests only on authority or experience / Evidence filed above the premise it bears on / Costs and benefits given as single figures / Nothing stated would show it false / No criterion that fails / Nobody has argued the other side] | [serious / worth checking / a note] |   |
 
 Fallacy detection by pattern-matching the prose is not done: a score moved by a pattern match has no page to appeal to. A fallacy is argued as a reason to disagree on the linkage page of the row it infects.
 

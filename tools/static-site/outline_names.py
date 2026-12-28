@@ -447,9 +447,11 @@ def _field_list():
     f('Topic', 'page', 'topic', _PAGES)
     # Hook, Question, Ask and Bottom line are still read, because a stored format cannot drop a word people have already
     # written, and what follows them is filed nowhere: ise_tables.RETIRED
-    for n, col in (('Full wording', 'standalone'), ('Hook', 'hook'), ('Question', 'question'), ('Ask', 'ask'),
-                   ('Logical form', 'form'), ('Bridge', 'bridge'), ('Bottom line', 'bottom_line')):
-        f(n, 'page', col, _PAGES)
+    # each on the kinds of page that show it: a claim in full is the heading of these four, and the others are headed by a question
+    f('Full wording', 'page', 'standalone', ('belief', 'claim', 'interest', 'media'))
+    f('Logical form', 'page', 'form', ('belief', 'claim'))
+    f('Bridge', 'page', 'bridge', ('linkage', 'importance', 'uniqueness', 'equivalence', 'driver', 'media'))
+    for n, col in (('Hook', 'hook'), ('Question', 'question'), ('Ask', 'ask'), ('Bottom line', 'bottom_line')): f(n, 'page', col, _PAGES)
     f('Type', 'page', 'type', ('media', 'linkage'))
     f('Where to find it', 'page', 'where_found', ('media',))
     for n, col in (('Appeals to', 'value'), ('Measured by', 'measured_by'), ('If true', 'if_true'), ('If false', 'if_false'),

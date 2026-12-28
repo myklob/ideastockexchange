@@ -979,8 +979,8 @@ show there as every belief moving. No scorer reads any of it.
 for "kalshi or polymarket integration"). Neither exchange lets a site open a market: both take suggestions and decide what
 to list (their own help pages, read 2026-12-22 and linked from the method page). Kalshi asks for a title, the case for it, a
 settlement source and a close date; Polymarket for a title, a resolution source and evidence of demand. A dated prediction
-already holds all of that, so the page of every prediction that has a day, has not come due, has no outcome recorded and
-says how it is checked has a part headed Market Question (`market_question()`): those cells as text to copy, a link to
+already holds all of that, so the page of every prediction that has a day, has not come due, has no outcome recorded,
+says how it is checked and is not linked to a market on both exchanges already has a part headed Market Question (`market_question()`): those cells as text to copy, a link to
 Kalshi's instructions (its form needs a signed-in account and takes no filled-in link), a post on X that tags Polymarket,
 and a form that links a market. Nothing in it is written for the page, and every one is in `data/market_questions.csv`. A
 market that already asks a page's question is a row of `content/markets.csv`, added by the `market` issue form through a
@@ -1127,7 +1127,10 @@ table), and one entry filed alone in any part puts that part on the page (`test_
 readers of the change that took the blanks out found captions describing columns it had just removed. **Which parts each kind of page
 shows is one list, `ise_tables.HOLDS`**: an entry filed on a page with no part for it would be on no page of the site (three disputes and five
 sentences on criteria were), so the forms and the Reason Outline refuse one and say where it goes, and `test_filled` files an entry in
-every section of every kind of page to hold that list to the pages. A part added to a kind of page goes in the list. This rule was reported finished once
+every section of every kind of page to hold that list to the pages. A part added to a kind of page goes in the list. `ise_tables.no_place`
+is the same for one detail of an entry (a reason's category, an interest's measure typed on the belief's line): an outline can name any
+detail on any entry, so one its page would not show is answered with where it goes and not filed, and a detail added to the outline has
+to be drawn or listed there. This rule was reported finished once
 while 306 pages held a column with nothing in it and 2,700 a label with nothing after it, because the test read for the old sentences and
 not for the blanks:
 `test_render.py::TestNothingIsShownWhereNothingIsFiled` reads every table and every labelled line on the built site, and
