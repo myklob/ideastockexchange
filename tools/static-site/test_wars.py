@@ -5,14 +5,17 @@ of a strength reads it back from the two Scores. Everything goes one way: no sco
 number on any page. And what api.html says the files hold is what they hold, field for field, because a game is
 written against that page and never against this repository.
 """
-import ast, csv, json, os, re, shutil, sys, tempfile, unittest
+import ast, csv, datetime, json, os, re, shutil, sys, tempfile, time, types, unittest
+from unittest import mock
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wars as W
 import site_api as API
 import market as MK
 import marks as MARKS
+import recount as RC
 import intake as K
+from test_history import Repository
 from test_views import corpus, text
 from test_intake import Runner, event, small_corpus
 from test_paging import follow
@@ -75,6 +78,10 @@ class TestBothSidesStartLevelAndFollowTheScore(unittest.TestCase):
         for a, b in ((2.164, 2.416), (-0.37, 0.38), (10.005, 9.995), (0.125, 0.135)):
             self.assertEqual(W.strength(a, b)['change'], round(MK.shown(b) - MK.shown(a), 2), (a, b))
 
+    def test_what_a_change_in_how_scores_are_counted_did_is_left_out(self):
+        self.assertEqual(W.strength(1.0, 3.5, 2.0), W.strength(1.0, 1.5)); self.assertEqual(W.strength(1.0, 3.5, 2.5), {'change': 0.0, 'for': W.BASE, 'against': W.BASE})
+        self.assertEqual(W.strength(0.0, 0.0, -0.30000000000000004)['change'], 0.3, 'nothing is left over from adding hundredths up')
+
     def test_a_war_with_a_score_missing_has_no_strength(self):
         self.assertIsNone(W.strength(1.0, None)); self.assertIsNone(W.strength(None, 1.0))
 
@@ -88,12 +95,12 @@ class TestTheTableOfWars(unittest.TestCase):
         self.assertEqual(W.read(self.d), []); self.assertEqual(W.read(os.path.join(self.d, 'nowhere')), []); self.assertEqual(W.read(''), [])
 
     def test_a_war_reads_back_as_it_was_recorded(self):
-        rows = W.record([], 41, 'a', '2026-12-22', '', 2.156686, 17257, 'ann', 41)
+        rows = W.record([], 41, 'a', '2026-12-22', '', 2.156686, 17257, 'ann', 41, 'c' * 40)
         rows = W.record(rows, 42, 'b', '2026-12-23', '2027-03-31', -0.25, None, '', '')
         W.write(self.d, rows)
         self.assertEqual(W.read(self.d), [
-            {'war': '41', 'page': 'a', 'started': '2026-12-22', 'ends': '', 'start': 2.156686, 'entries': 17257, 'added_by': 'ann', 'issue': '41'},
-            {'war': '42', 'page': 'b', 'started': '2026-12-23', 'ends': '2027-03-31', 'start': -0.25, 'entries': None, 'added_by': '', 'issue': ''}])
+            {'war': '41', 'page': 'a', 'started': '2026-12-22', 'ends': '', 'start': 2.156686, 'entries': 17257, 'added_by': 'ann', 'issue': '41', 'commit': 'c' * 40},
+            {'war': '42', 'page': 'b', 'started': '2026-12-23', 'ends': '2027-03-31', 'start': -0.25, 'entries': None, 'added_by': '', 'issue': '', 'commit': ''}])
         with open(W.path(self.d), newline='', encoding='utf-8') as fh: self.assertEqual(next(csv.reader(fh)), W.COLS)
         W.write(self.d, W.read(self.d))
         self.assertEqual(len(W.read(self.d)), 2, 'what was read can be written and read again')
@@ -108,6 +115,12 @@ class TestTheTableOfWars(unittest.TestCase):
             w = csv.DictWriter(fh, fieldnames=W.COLS); w.writeheader(); w.writerows([good] + bad)
         got = W.read(self.d)
         self.assertEqual([(r['war'], r['start']) for r in got], [('7', 1.5)])
+
+    def test_nothing_but_the_name_of_a_version_or_nothing_stands_where_one_does(self):
+        """What stands there is handed to git, so nothing but a version's own name may."""
+        for said, read in (('c' * 40, ['c' * 40]), ('0' * 64, ['0' * 64]), ('', ['']), ('HEAD', []), ('c' * 39, []), ('C' * 40, []), ('--output=x', [])):
+            W.write(self.d, W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'ann', 1, said))
+            self.assertEqual([r['commit'] for r in W.read(self.d)], read, said); os.remove(W.path(self.d))
 
     def test_the_same_war_and_an_accounts_wars_that_day_are_found(self):
         rows = W.record([], 1, 'a', '2026-12-22', '', 1, 5, 'Ann')
@@ -179,6 +192,35 @@ class TestAWarRunsUntilItsLastDayIsWrittenDown(unittest.TestCase):
         self.assertEqual([x['war'] for x in got], ['3', '4', '2', '6', '7', '1', '5'])
 
 
+class TestABuildIsDatedByTheDayAWarEndsOn(unittest.TestCase):
+    """A war's last day and a pool's month are UTC days. Git's short date is the day where the committer was, and GitHub dates a merge by the clock of
+    whoever made it: a page built from one made late on an evening in California read a war that had ended as still running, and offered bets in the
+    pool of the month before."""
+
+    def test_a_merge_made_in_the_evening_west_of_utc_is_a_version_of_the_next_day(self):
+        import render_site as RS, predictions as PRED
+        r = Repository(); self.addCleanup(r.close); r.git('commit', '-q', '--allow-empty', '-m', 'merged', at='2026-12-31T22:30:00-07:00')
+        self.assertEqual(r.git('log', '-1', '--format=%cs'), '2026-12-31', 'git gives the UTC day, so this test shows nothing')
+        with mock.patch.object(RS, '__file__', os.path.join(r.root, 'tools', 'static-site', 'render_site.py')): c = types.SimpleNamespace(prov=RS.provenance())
+        self.assertEqual((c.prov['date'], c.prov['time']), ('2027-01-01', '2027-01-01T05:30Z'))
+        self.assertTrue(W.over(W.record([], 1, 'a', '2026-12-01', '2026-12-31', 1.0, 10, 'ann')[0], PRED.today_of(c)))
+        self.assertEqual(RS.bet_month(c), ('January 2027', '2027-02-28'))
+
+    def test_a_copy_that_is_no_checkout_goes_by_the_utc_day_as_well(self):
+        import predictions as PRED
+        utc = lambda: datetime.datetime.now(datetime.timezone.utc).date(); days = set(); zone = os.environ.get('TZ')
+        def put(name):
+            if name is None: os.environ.pop('TZ', None)
+            else: os.environ['TZ'] = name
+            time.tzset()
+        try:
+            for name in ('Etc/GMT+12', 'Etc/GMT-14'):             # at any hour, one of the two has another day than UTC
+                put(name); days.add(datetime.date.today()); before = utc()
+                self.assertIn(PRED.today_of(types.SimpleNamespace(prov={'date': ''})), (before, utc()), name); self.assertIn(K.today(), (str(before), str(utc())), name)
+        finally: put(zone)
+        self.assertGreater(len(days), 1)
+
+
 class TestTheDailyJobWritesDownAWarsLastDay(unittest.TestCase):
 
     def setUp(self):
@@ -230,7 +272,7 @@ class TestNoScoreReadsAWar(unittest.TestCase):
                                 f'{name}.py reads the wars of ideas')
 
     def test_the_rule_and_the_files_score_nothing_and_fetch_nothing(self):
-        for name, may in (('wars', {'csv', 'datetime', 'os', 're'}), ('site_api', {'wars'})):
+        for name, may in (('wars', {'csv', 'datetime', 'os', 're', 'ledger'}), ('ledger', {'csv', 'os', 're'}), ('site_api', {'wars'})):
             with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
             got = set()
             for node in ast.walk(ast.parse(src)):
@@ -292,11 +334,11 @@ class TestTheFormThatStartsAWar(unittest.TestCase):
 
     def test_a_war_starts_at_the_score_the_page_has_that_day_and_goes_straight_in(self):
         score, entries = self.score('b')
-        done, r = self.run_(start(page='b', number=41, login='ann'))
+        done, r = self.run_(start(page='b', number=41, login='ann'), say={('git', 'rev-parse', 'HEAD'): 'c' * 40 + '\n'})
         self.assertEqual((done['did'], done['war'], done['key'], done['ends']), ('war', '41', 'b', ''))
         self.assertEqual(done['start'], score)
         self.assertEqual(W.read(self.content), [{'war': '41', 'page': 'b', 'started': '2026-09-29', 'ends': '', 'start': round(score, 6),
-                                                 'entries': entries, 'added_by': 'ann', 'issue': '41'}])
+                                                 'entries': entries, 'added_by': 'ann', 'issue': '41', 'commit': 'c' * 40}])
         added = [a for add in r.ran('git', 'add') for a in add[2:] if not a.startswith('-')]
         self.assertEqual(added, [W.path(self.content)], 'the commit holds the table of wars and nothing a score reads')
         self.assertEqual(r.ran('git', 'push')[0], ['git', 'push', 'origin', 'HEAD:master'])
@@ -399,12 +441,11 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
     """One set of tables built twice, with wars and with none. The wars: three running over belief a that have moved
     different ways (11, 12 and 15, the last far enough to put a side on the floor), one over belief b that ended at a
     Score written down for its last day (13), one over a claim that has not moved (14), one whose page was gone on its
-    last day (16), one past its last day with no Score written down yet (19), and two over pages a war cannot be over
-    (17 on a page that is not there, 18 on an interest)."""
+    last day (16) and one past its last day with no Score written down yet (19)."""
 
     @classmethod
     def setUpClass(cls):
-        import render_site as RS
+        import history as HISTORY, render_site as RS
         cls.RS = RS
         cls.with_, cls.without = corpus(), corpus()
         c0 = RS.Corpus(cls.with_, 'wars')
@@ -416,12 +457,14 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         rows = W.record(rows, 14, 'r1', '2020-04-04', '', cls.sr, n, '', 14)
         rows = W.record(rows, 15, 'a', '2020-05-05', '', cls.sa + 20, n, 'ann', 15)
         rows = W.record(rows, 16, 'a', '2020-06-06', '2020-07-07', 1.0, n, 'ann', 16)
-        rows = W.record(rows, 17, 'nope', '2020-07-07', '', 1.0, n, 'ann', 17)
-        rows = W.record(rows, 18, 'i1', '2020-07-08', '', 1.0, n, 'ann', 18)
         rows = W.record(rows, 19, 'a', '2020-08-08', '2020-09-09', cls.sa - 0.10, n, 'ann', 19)
         W.write(cls.with_, rows)
         MK.write_marks(cls.with_, {('b', '2020-06-30'): 1.47, ('a', '2020-07-07'): MK.GONE},
                        {('b', '2020-06-30'): '2020-07-01', ('a', '2020-07-07'): '2020-07-08'})
+        # a character reads the record of a belief's Score, which holds belief a here, and belief a has met a change in the rule
+        for d in (cls.with_, cls.without):
+            HISTORY.write(d, [('2020-01-01', 'a', 2.5, [])], [('2020-01-01', '0' * 40, n)])
+            RC.write(d, {RC.belief('a'): [RC.Recount('a' * 40, '2020-01-01', '0' * 40, 1.0, 1.75)]})
         cls.out_w, cls.out_n, cls.out_2 = (tempfile.mkdtemp(prefix=p) for p in ('wars-w-', 'wars-n-', 'wars-2-'))
         cls.cw, cls.broken_w = RS.build(cls.with_, cls.out_w)
         cls.cn, cls.broken_n = RS.build(cls.without, cls.out_n)
@@ -448,7 +491,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
 
     def test_both_builds_are_whole(self):
         self.assertEqual((self.broken_w, self.broken_n), ([], []))
-        self.assertEqual(len(self.cw.wars), 9); self.assertEqual(self.cn.wars, [])
+        self.assertEqual(len(self.cw.wars), 7); self.assertEqual(self.cn.wars, [])
         self.assertEqual([w['war'] for w in self.RS.wars_of(self.cw)], self.shown)
         self.assertNotEqual(MK.shown(self.sb), 1.47, 'the ended war would read the same from the page as from the Score written down')
 
@@ -512,6 +555,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertEqual((got['Score at the start'], got[second], got['Change'], got['Player strength']), (at_start, score, change, strength), war)
         # a war whose page was gone on its last day has a start and nothing to compare it with
         self.assertEqual(self.numbers(self.out_w, 'w/16.html'), {'Score at the start': '+1.00'})
+        self.assertIn('>The page this war is over had no Score on the last day of the war, so there is nothing to compare.</p>', self.page(self.out_w, 'w/16.html'))
 
     def test_a_wars_page_is_the_same_template_for_every_war(self):
         def shape(war):
@@ -535,10 +579,7 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         self.assertIn(f'id="take-part"', self.page(self.out_w, 'p/a.html')); self.assertIn('id="take-part"', self.page(self.out_w, 'p/r1.html'))
         self.assertIn('id="war-page"', self.page(self.out_w, self.RS.GUIDE.PAGE)); self.assertIn('id="wars"', self.page(self.out_w, 'method.html'))
 
-    def test_a_war_over_a_page_that_is_not_a_belief_or_claim_of_this_build_is_left_out(self):
-        for war in ('17', '18'):
-            self.assertFalse(os.path.exists(os.path.join(self.out_w, 'w', f'{war}.html')))
-            self.assertFalse(os.path.exists(os.path.join(self.out_w, API.DIR, 'wars', f'{war}.json')))
+    def test_every_war_has_a_page_and_a_file_and_an_interest_page_names_none(self):
         self.assertEqual(sorted(os.listdir(os.path.join(self.out_w, 'w'))), sorted(f'{w}.html' for w in self.shown))
         self.assertEqual(sorted(os.listdir(os.path.join(self.out_w, API.DIR, 'wars'))), sorted(f'{w}.json' for w in self.shown))
         self.assertNotIn('War of ideas', self.page(self.out_w, 'p/i1.html'))
@@ -623,23 +664,66 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
         sec = re.search(r'<section\b[^>]*id="character".*?</section>', h, re.S).group(0)
         samples = [H.unescape(x) for x in re.findall(r'<pre class="brief"><code>(.*?)</code></pre>', sec, re.S)]
         self.assertEqual(len(samples), 2)
-        listed = self.data(self.out_w, 'beliefs.json')['beliefs']
-        key, score = listed[0]['key'], listed[0]['score']
+        listed = {b['key']: b['steady_score'] for b in self.data(self.out_w, 'history.json')['beliefs']}
+        key, score = 'a', listed['a']
+        self.assertEqual((score, listed['b']), (1.75, None), 'the last Score recorded for a, less the 0.75 a change in the rule put it up by, and b, which nothing is recorded for')
         py = samples[1].replace("('KEY1', 'for', 0.00)", repr((key, 'for', round(score - 1.23, 2)))).replace("('KEY2', 'against', 0.00)", repr((key, 'against', round(score - 1.23, 2))))
         self.assertEqual(py.count(f'({key!r}, '), 2, 'the sample no longer holds the places a key goes')
         asked = []
+        def run(sample):
+            got = {}; asked.clear()
+            with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(sample, 'the sample on api.html', 'exec'), got)
+            return got['character']
         def answer(url):
             self.assertTrue(url.startswith(self.RS.PUBLIC), url); asked.append(url)
             with open(os.path.join(self.out_w, url[len(self.RS.PUBLIC):]), 'rb') as fh: return io.BytesIO(fh.read())
-        got = {}
-        with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(py, 'the sample on api.html', 'exec'), got)
         want = W.strength(round(score - 1.23, 2), score)
-        self.assertEqual(got['character'], {'strength': want['for'], 'speed': want['against'], 'recovery': None}, 'KEY3 is no belief, so recovery is None')
+        self.assertEqual(run(py), {'strength': want['for'], 'speed': want['against'], 'recovery': None}, 'KEY3 is no belief, so recovery is None')
+        self.assertEqual(run(py.replace('KEY3', 'b')), run(py), 'an ability whose belief has nothing recorded yet has a number')
         self.assertEqual((want['for'], want['against']), (W.BASE + 123, W.BASE - 123))
         self.assertEqual(len(asked), 2)
         self.assertIn('href="api.html"', self.page(self.out_w, 'about.html')); self.assertIn('href="api.html"', self.page(self.out_w, 'method.html'))
         self.assertEqual(self.data(self.out_w, 'index.json')['strength_rule'], W.rule_json())
         self.assertEqual(self.data(self.out_w, 'wars.json')['strength_rule'], W.rule_json())
+
+    def test_the_samples_in_javascript_and_the_ones_that_read_a_war_run_as_they_stand_too(self):
+        """Somebody copies these into a game. Each is run with its web addresses answered from the files the build wrote."""
+        import html as H, io, shutil, subprocess, urllib.request
+        from unittest import mock
+        h = self.page(self.out_w, 'api.html')
+        def samples(part):
+            sec = re.search(rf'<section\b[^>]*id="{part}".*?</section>', h, re.S).group(0)
+            return [H.unescape(x) for x in re.findall(r'<pre class="brief"><code>(.*?)</code></pre>', sec, re.S)]
+        (war_js, war_py), (character_js, character_py) = samples('reading'), samples('character')
+        def in_python(sample, name):
+            got = {}
+            def answer(url):
+                with open(os.path.join(self.out_w, url[len(self.RS.PUBLIC):]), 'rb') as fh: return io.BytesIO(fh.read())
+            with mock.patch.object(urllib.request, 'urlopen', answer): exec(compile(sample, 'a sample on api.html', 'exec'), got)
+            return got[name]
+        def in_javascript(sample, name):
+            with tempfile.TemporaryDirectory(prefix='sample-') as d:
+                run = os.path.join(d, 'sample.mjs')
+                with open(run, 'w', encoding='utf-8') as fh:
+                    fh.write("import {readFileSync} from 'node:fs';\n"
+                             f"globalThis.fetch = async url => ({{json: async () => JSON.parse(readFileSync({json.dumps(self.out_w + os.sep)} + url.slice({len(self.RS.PUBLIC)}), 'utf8'))}});\n"
+                             f"{sample}\nconsole.log(JSON.stringify({name}));\n")
+                r = subprocess.run(['node', run], capture_output=True, text=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr); return json.loads(r.stdout)
+        def filled(sample, was, now):
+            self.assertIn(was, sample, 'the sample no longer holds the place something goes'); return sample.replace(was, now)
+        strengths = {w: (self.data(self.out_w, f'wars/{w}.json')['player_strength'] or {}).get('for') for w in self.shown}
+        self.assertIn(None, strengths.values(), 'no war here is without numbers'); self.assertGreater(len(set(strengths.values())), 2)
+        self.assertEqual({w: in_python(filled(war_py, 'WAR.json', f'{w}.json'), 'mine') for w in self.shown}, strengths)
+        if not shutil.which('node'): self.skipTest('node is not on PATH')
+        self.assertEqual({w: in_javascript(filled(war_js, 'WAR.json', f'{w}.json'), 'mine') for w in self.shown}, strengths)
+        # 'b' is a belief the record holds nothing for yet, and KEY3 is no belief at all
+        for score, second in ((0.52, 'b'), (3.0, 'a'), (-20.0, 'a')):
+            put = lambda s, one, two: filled(filled(s, one[0], one[1]), two[0], two[1])
+            js = put(character_js, ("['KEY1', 'for', 0.00]", f"['a', 'for', {score}]"), ("['KEY2', 'against', 0.00]", f"['{second}', 'against', {score}]"))
+            py = put(character_py, ("('KEY1', 'for', 0.00)", f"('a', 'for', {score})"), ("('KEY2', 'against', 0.00)", f"('{second}', 'against', {score})"))
+            got = in_javascript(js, 'character'); self.assertEqual(got, in_python(py, 'character'))
+            self.assertEqual((got['strength'], got['recovery']), (W.strength(score, 1.75)['for'], None))
 
     def test_a_wars_numbers_are_the_same_in_its_file_as_on_its_page(self):
         sf = self.RS.sf
@@ -723,6 +807,77 @@ class TestThePagesAndTheFilesShowAWar(unittest.TestCase):
             self.assertIn(v, m)
         self.assertIn(f'Both sides start with {W.BASE:,}', g)
         self.assertIn('no score reads a war', m)
+
+
+class TestAWarOutlivesItsPage(unittest.TestCase):
+    """A page can be folded into the one that says the same words (content/moved.csv), and an address a game reads must go on answering.
+    War 1 is over a page folded into belief a, 2 over one that is gone and named nowhere, 3 the same but over, with the Score of its last
+    day written down before the page went, 4 over belief b, which is a draft, 5 over the claim r1 and 6 over an interest, which no form can start.
+    7 and 8 are over the folded page and have ended, 7 before it was folded and 8 after, and 9 is over r1, which had no Score on its last day."""
+
+    @classmethod
+    def setUpClass(cls):
+        import ise_tables as IT, render_site as RS
+        cls.RS, src = RS, corpus(); cls.addClassCleanup(shutil.rmtree, src, True); pages, edges = IT.read_csv(src)[:2]
+        # belief a is given the one part it lacks, so the build that leaves drafts out has a belief to publish
+        IT.write_csv(pages + [dict(key='y1', kind='claim', text='Summer street temperature is a fair yardstick for tree planting.', parent='a')],
+                     edges + [dict(page='a', section='criterion', claim='y1')], src, topics=IT.read_topics(src))
+        with open(os.path.join(src, 'moved.csv'), 'w', encoding='utf-8') as fh: fh.write('key,to\nold-a,older-a\nolder-a,a\n')
+        rows = []
+        for n, (page, ends) in enumerate((('old-a', ''), ('gone', ''), ('gone', '2020-06-30'), ('b', ''), ('r1', ''), ('i1', ''), ('old-a', '2020-06-30'), ('old-a', '2020-07-31'), ('r1', '2020-07-31')), 1): rows = W.record(rows, n, page, f'2020-01-0{n}', ends, 1.0, 3, 'ann', n)
+        W.write(src, rows); MK.write_marks(src, {('gone', '2020-06-30'): 1.47, ('old-a', '2020-06-30'): 0.6, ('old-a', '2020-07-31'): MK.GONE, ('r1', '2020-07-31'): MK.GONE}, {}); RC.write(src, {RC.war(w): [RC.Recount('a' * 40, '2020-02-01', '0' * 40, 1.0, 1.25)] for w in (1, 3)})
+        cls.built = {}
+        for gate in (False, True):
+            out = tempfile.mkdtemp(prefix='wars-gone-'); cls.addClassCleanup(shutil.rmtree, out, True); cls.built[gate] = (out, *RS.build(src, out, gate=gate))
+
+    def page(self, war, gate=False):
+        with open(os.path.join(self.built[gate][0], 'w', f'{war}.html'), encoding='utf-8') as fh: return fh.read()
+
+    def data(self, war, gate=False):
+        with open(os.path.join(self.built[gate][0], API.DIR, 'wars', f'{war}.json'), encoding='utf-8') as fh: return json.load(fh)
+
+    def test_each_goes_on_having_its_page_and_its_file_and_only_a_drafts_war_is_left_out_with_the_draft(self):
+        for gate, wars in ((False, '123456789'), (True, '12356789')):
+            out, c, broken = self.built[gate]; self.assertEqual(broken, [])
+            self.assertEqual(sorted(os.listdir(os.path.join(out, 'w'))), [f'{w}.html' for w in wars])
+            self.assertEqual(sorted(os.listdir(os.path.join(out, API.DIR, 'wars'))), [f'{w}.json' for w in wars])
+            with open(os.path.join(out, API.DIR, 'wars.json'), encoding='utf-8') as fh: self.assertEqual(sorted(w['war'] for w in json.load(fh)['wars']), list(wars))
+            with open(os.path.join(out, 'wars.html'), encoding='utf-8') as fh: self.assertEqual(sorted(re.findall(r'href="w/(\d+)\.html"', fh.read())), list(wars))
+
+    def test_a_running_war_has_no_numbers_once_its_page_is_gone_and_names_the_page_that_says_the_same_now(self):
+        said = 'which has a Score of its own, so there is nothing to compare.</p>'
+        for war, title, why in (('1', '<h1><a href="../p/a.html">Cities should plant more trees.</a></h1>', f'>The page this war began on is now the one above, {said}'),
+                                ('2', '<h1>gone</h1>', '>The page this war began on is gone, so there is nothing to compare.</p>'), ('6', '<h1>i1</h1>', '>The page this war began on is gone, so there is nothing to compare.</p>')):
+            h = self.page(war); self.assertIn(title, h); self.assertIn(why, h); self.assertEqual(re.findall(r'<dt>(.*?)</dt>', h), ['Score at the start'], war)
+            self.assertNotIn('take-part', h); self.assertNotIn('Added Since the War Began', h); self.assertIn('This war as data', h)
+            j = self.data(war); self.assertEqual((j['state'], j['score_at_start'], j['score'], j['change'], j['player_strength'], j['added']), ('running', 1.0, None, None, None, []))
+        self.assertEqual(self.data('1')['belief'], dict(key='old-a', statement='Cities should plant more trees.', kind='belief', page=self.RS.PUBLIC + 'p/a.html', data=self.RS.PUBLIC + 'p/a.json'))
+        self.assertEqual(self.data('2')['belief'], dict(key='gone', statement=None, kind=None, page=None, data=None))
+        self.assertEqual(self.data('5')['belief']['key'], 'r1'); self.assertIsNotNone(self.data('5')['score']); self.assertIn('take-part', self.page('5'))
+
+    def test_one_that_was_over_before_its_page_went_keeps_every_number(self):
+        h, j = self.page('3'), self.data('3'); self.assertNotIn('nothing to compare', h); self.assertIn('>The page this war began on is gone. The Scores here are the ones it had before.</p>', h)
+        self.assertEqual(re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', h), [('Score at the start', '+1.00'), ('Score at the end', '+1.47'), ('Rule change', '+0.25, left out of Change'),
+                                                                        ('Change', '+0.22'), ('Player strength', f'{W.BASE + 22:,} for and {W.BASE - 22:,} against')])
+        self.assertEqual((j['state'], j['score'], j['change'], j['rule_changes']), ('ended', 1.47, 0.22, [{'day': '2020-02-01', 'from': 1.0, 'to': 1.25}]))
+
+    def test_one_that_ended_says_whose_scores_it_shows_under_the_title_of_another_page(self):
+        """It stood under the new page's title with the old page's Scores and no word of it, beside a link to a page with other numbers."""
+        title = '<h1><a href="../p/a.html">Cities should plant more trees.</a></h1>'
+        for war, score, said in (('7', 0.6, 'The page this war began on is now the one above. The Scores here are the ones it had before.'),
+                                 ('8', None, 'The page this war began on is now the one above and had no Score on the last day of the war, so there is nothing to compare.')):
+            h, j = self.page(war), self.data(war); self.assertIn(title, h); self.assertIn(f'<p class="facts">{said}</p>', h); self.assertNotIn('take-part', h); self.assertEqual((j['state'], j['score'], j['belief']['key']), ('ended', score, 'old-a'))
+        h = self.page('9'); self.assertIn('<p class="facts">The page this war is over had no Score on the last day of the war, so there is nothing to compare.</p>', h); self.assertIn('take-part', h); self.assertNotIn('nothing to compare', self.page('5'))
+        with open(os.path.join(self.built[False][0], 'wars.html'), encoding='utf-8') as fh: rows = {re.search(r'w/(\d+)\.html', r).group(1): r for r in re.findall(r'<tr><td class="rk">.*?</tr>', fh.read(), re.S)}
+        self.assertEqual((len(rows), {w for w, r in rows.items() if ' · Began on a page that is now this one</div>' in r}), (9, set('178')))
+
+    def test_the_links_of_a_wars_page_are_checked_with_every_other_pages(self):
+        import render_site as RS
+        real = RS.render_war; RS.render_war = lambda c, w, title: real(c, w, title).replace('</main>', '<a href="../p/never-written.html">x</a></main>')
+        out = tempfile.mkdtemp(prefix='wars-gone-'); self.addCleanup(shutil.rmtree, out, True); src = corpus(); self.addCleanup(shutil.rmtree, src, True)
+        try: W.write(src, W.record([], 1, 'a', '2020-01-01', '', 1.0, 3, 'ann', 1)); broken = RS.build(src, out)[1]
+        finally: RS.render_war = real
+        self.assertEqual(broken, [('../w/1.html', '../p/never-written.html')])
 
 
 class TestWhatWasAddedWhileAWarRan(unittest.TestCase):

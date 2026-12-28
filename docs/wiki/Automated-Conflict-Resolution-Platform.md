@@ -443,6 +443,7 @@ The software does not invent anything. People do. What the software does is rank
 |---|---|---|
 | **Shared and Conflicting Interests** | Shared interest / A direction both could take | Each row is a page, by the ordinary truth rule |
 | **Best Compromise Solutions** (under the heading Resolution) | Compromise / What it rests on ("Rests on" premise and "Why difficult") | Each row is a page, by the ordinary truth rule |
+| **Best Alternative to a Negotiated Agreement** (under Resolution) | Supporters / Opponents: what each would do if nothing is agreed | Each row is a page; no score reads it. Whether a compromise beats it is argued on the compromise's own page |
 | **Primary Obstacles to Resolution** (under Resolution) | For supporters / For opponents | Each row is a page |
 
 One number is derived from them, **ease of resolution** ([the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#dispute)):
@@ -515,6 +516,7 @@ This matters for conflict resolution because the cure depends on the disease. A 
 Each of these is mirrored for both sides (Rule 7), and each row is a page:
 
 - **Advertised vs. Actual Motivations** (Advertised / Actual, for supporters and for opponents).
+- **Best Alternative to a Negotiated Agreement** (Supporters / Opponents): Fisher and Ury's BATNA, what a side does if there is no deal. A compromise holds only if each side does better under it than that.
 - **Primary Obstacles to Resolution** (For supporters / For opponents).
 - **Biases** (Affecting Supporters / Affecting Opponents).
 - **Dispute types** (Type / What exactly is disputed / What would move it), with the computed kind marked "leading here".

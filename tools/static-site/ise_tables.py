@@ -40,6 +40,7 @@ SECTIONS = {
     'shared_interest': {None: 'shared'}, 'compromise': {None: 'compromise'},
     'motive': {'agree': 'motives_sup', 'disagree': 'motives_opp'},
     'obstacle': {'agree': 'obst_sup', 'disagree': 'obst_opp'},
+    'alternative': {'agree': 'alt_sup', 'disagree': 'alt_opp'},
     'media': {'agree': 'media_for', 'disagree': 'media_against'},
     'law': {'agree': 'law_for', 'disagree': 'law_against'},
     'upstream': {'agree': 'up_for', 'disagree': 'up_against'},

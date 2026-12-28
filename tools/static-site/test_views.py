@@ -17,8 +17,8 @@ def text(h):
 
 def corpus():
     """Two beliefs. `a` has everything a view reads: a sourced reason, a sourced finding, a prediction with a date,
-    costs and benefits in three units, an interest on each side, a shared interest, a compromise and a ranked
-    value. `b` has one unsourced reason and nothing else, so every view has a belief it has nothing for."""
+    costs and benefits in three units, an interest on each side, a shared interest, a compromise, what each side
+    would do with no agreement and a ranked value. `b` has one unsourced reason and nothing else, so every view has a belief it has nothing for."""
     pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
              dict(key='b', kind='belief', text='Cities should pave their parks.', topic='t'),
              dict(key='r1', kind='claim', text='Trees cool the streets beneath them.', parent='a', etype='statistics', erq='3', erp='100'),
@@ -33,6 +33,9 @@ def corpus():
              dict(key='i2', kind='interest', text='Taxpayers need city budgets that hold.', parent='a'),
              dict(key='sh', kind='claim', text='Both sides want streets people can walk in July.', parent='a'),
              dict(key='cp', kind='claim', text='Plant only where the city already waters.', parent='a'),
+             dict(key='ba', kind='claim', text='Residents can plant their own yards if the city will not pay.', parent='a'),
+             dict(key='bd', kind='claim', text='Taxpayers can vote the tree budget down.', parent='a'),
+             dict(key='be', kind='claim', text='Taxpayers can move to a town with lower taxes.', parent='a', etype='statistics', erq='3', erp='0'),
              dict(key='s1', kind='claim', text='Parks cost more to keep than pavement.', parent='b')]
     edges = [dict(page='a', section='argument', side='agree', claim='r1'), dict(page='a', section='argument', side='disagree', claim='r2'),
              dict(page='a', section='evidence', side='agree', claim='e1', source='City survey, 2020'),
@@ -45,6 +48,8 @@ def corpus():
              dict(page='a', section='shared_interest', claim='sh', extra='direction: Start with the hottest blocks.'),
              dict(page='a', section='compromise', claim='cp', extra='premise: Watering is the cost. | difficult: It leaves out the poorest blocks.'),
              dict(page='a', section='value', extra='value: Thrift | srank: 3 | orank: 1 | why: Opponents count the upkeep first.'),
+             dict(page='a', section='alternative', side='disagree', claim='be'), dict(page='a', section='alternative', side='disagree', claim='bd'),
+             dict(page='a', section='alternative', side='agree', claim='ba'),
              dict(page='b', section='argument', side='agree', claim='s1'),
              # the same reason, used a second time on another belief: its linkage belongs to each use
              dict(page='b', section='argument', side='disagree', claim='r1')]
@@ -246,6 +251,38 @@ class TestTheConflictView(Site):
         sd = V.sides(self.c, self.b)
         self.assertIsNone(sd['lead_for']); self.assertIsNone(sd['lead_against']); self.assertIsNone(sd['share'])
 
+    def test_a_compromise_is_read_beside_the_best_alternative_of_each_side(self):
+        """Of the two things opponents could do with no agreement, the one its own source says does not happen is not their best."""
+        best = V.conflict(self.c, self.a)['alternatives']
+        self.assertEqual({side: self.c.key[d['id']] for side, (d, t) in best.items()}, {'agree': 'ba', 'disagree': 'bd'})
+        self.assertLess(self.c.truth(self.c.tabs['be']), self.c.truth(self.c.tabs['bd']))
+        self.assertEqual(V.conflict(self.c, self.b)['alternatives'], {'agree': None, 'disagree': None})
+
+    def test_the_belief_page_shows_them_after_the_compromises_supporters_on_the_left(self):
+        head = r'<h4\b[^>]*>Best Alternative to a Negotiated Agreement</h4>'
+        h = self.page('p/a.html'); part = h[re.search(head, h).start():]
+        self.assertLess(re.search(r'<h4\b[^>]*>Best Compromise Solutions</h4>', h).start(), re.search(head, h).start())
+        left, right = part.index('>Supporters</h5>'), part.index('>Opponents</h5>')
+        ends = part.index('A compromise holds only if it beats both.')
+        self.assertLess(left, right)
+        self.assertIn('Residents can plant their own yards', part[left:right])
+        self.assertIn('Taxpayers can vote the tree budget down', part[right:ends])
+        self.assertNotRegex(self.page('p/b.html'), head, 'a page nobody has listed one on announces the empty part')
+        self.assertIn('id="add-alternative"', self.page('p/b.html'), 'a page nobody has listed one on has no way to list the first')
+
+    def test_no_score_reads_them(self):
+        """The same tables with the three entries taken off: every Score and truth score is what it was."""
+        d = tempfile.mkdtemp(prefix='views-without-')
+        try:
+            pages, edges = IT.read_csv(self.src)
+            IT.write_csv(pages, [e for e in edges if e.get('section') != 'alternative'], d, topics=IT.read_topics(self.src))
+            was = self.RS.Corpus(d, 'without'); read = 0
+            for key, pid in self.c.tabs.items():
+                if self.c.kind(pid) not in ('belief', 'claim'): continue
+                self.assertEqual(self.c.score(pid), was.score(was.tabs[key]), key); self.assertEqual(self.c.truth(pid), was.truth(was.tabs[key]), key); read += 1
+            self.assertGreater(read, 10)
+        finally: shutil.rmtree(d, ignore_errors=True)
+
     def test_the_three_parts_are_read_off_the_belief_page(self):
         x = V.conflict(self.c, self.a)
         self.assertEqual((len(x['shared']), len(x['compromises']), x['values']), (1, 1, 1))
@@ -413,6 +450,8 @@ class TestTheListPages(Site):
         self.assertIn('A direction both could take: Start with the hottest blocks.', g)
         self.assertIn('Best compromise: Plant only where the city already waters', g)
         self.assertIn('Rests on: Watering is the cost.', g)
+        self.assertIn('Best alternative of supporters: Residents can plant their own yards if the city will not pay', g)
+        self.assertIn('Best alternative of opponents: Taxpayers can vote the tree budget down', g)
         f = self.page('factors.html')
         self.assertRegex(f, r'<th\b[^>]*>Value gap</th>')
         self.assertIn('<td>2.00</td>', f)

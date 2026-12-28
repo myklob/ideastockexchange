@@ -20,8 +20,8 @@ Tables
              One row per row of every table on a page. claim_id is the row's own page (its Truth); text is used only
              when the row has no page yet. The *_id columns are the multipliers: each is a page whose truth score is
              read, or NULL for the labelled constant. section values: argument, evidence, prediction, cba, short_term,
-             long_term, component, assumption, interest, shared_interest, compromise, motive, obstacle, bias, media,
-             law, upstream, downstream, similar, person, value, definition, used, dispute, category, impact,
+             long_term, component, assumption, interest, shared_interest, compromise, motive, obstacle, alternative, bias,
+             media, law, upstream, downstream, similar, person, value, definition, used, dispute, category, impact,
              interest_listing, related.
   vote       key, on_page, login, vote, issue, date         what people said, from content/votes.csv; read by nothing that scores
   proposal   key, login, date, issue                        who proposed a belief, from content/proposals.csv; read by nothing that scores

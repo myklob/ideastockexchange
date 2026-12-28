@@ -225,6 +225,15 @@ describe('renderBeliefHtml', () => {
     expect(positions).toEqual(sorted)
   })
 
+  it('shows what each side would do if nothing is agreed once one side has something listed', () => {
+    const resolution = { compromises: ['pilot locally'], obstacles: ['incumbents'] }
+    const heading = 'Best Alternative to a Negotiated Agreement'
+    expect(renderBeliefHtml({ ...base, resolution })).not.toContain(heading)
+    const full = renderBeliefHtml({ ...base, resolution: { ...resolution, opponentAlternatives: ['put it to the voters'] } })
+    expect(full).toContain(heading)
+    expect(full).toContain('put it to the voters')
+  })
+
   it('mirrors Supporters and Opponents structure in symmetric sections (Rule 7)', () => {
     const full = renderBeliefHtml({
       ...base,

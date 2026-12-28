@@ -21,7 +21,7 @@ body:
     id: kind
     attributes:
       label: Kind
-      description: Filled in from the link you clicked. Invest buys shares at today's price, the page's truth score, and has no end date. Sell sells shares you hold back at today's price. Bet puts money in the pool on a dated prediction, and is paid out when what happened is recorded. Score puts money in the pool on whether the page's Score will be higher or lower on the last day of next month than on the day the pool opened; an account that adds anything to that page or the pages beneath it after the pool opens gets its stake back if it was right, and no winnings.
+      description: Filled in from the link you clicked. Invest buys shares at today's price, the page's truth score, and has no end date. Sell sells shares you hold back at today's price. Bet puts money in the pool on a dated prediction, and is paid out when what happened is recorded. Score puts money in the pool on whether the page's Score will be higher or lower on the last day of next month than on the day the pool opened, with any change in how Scores are counted left out; an account that adds anything to that page or the pages beneath it after the pool opens gets its stake back if it was right, and no winnings.
       options:
         - invest
         - sell

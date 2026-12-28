@@ -4,12 +4,13 @@ The owner, December 2026, set nine goals that "could be developed independently 
 the larger Collaborative Reasoning Tech project". The page is what somebody needs to pick up one part: each goal in the
 owner's words, whether it is built, where it is, what a program reads, the code, what it depends on and what is left.
 """
-import ast, html, os, re, shutil, sys, tempfile, unittest
+import ast, csv, html, os, re, shutil, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ise_tables as IT
 import render_site as RS
 import goals as G
+import issues as ISSUES
 from test_engagement import tables
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -74,6 +75,10 @@ class ThePage(unittest.TestCase):
         cls.src = tempfile.mkdtemp(prefix='goals-src-')
         pages, edges = tables()
         IT.write_csv(pages, edges, cls.src, topics=[])
+        with open(ISSUES.path(cls.src), 'w', newline='', encoding='utf-8') as fh:
+            w = csv.DictWriter(fh, ISSUES.COLS); w.writeheader()
+            w.writerow(dict(issue='City trees', page=next(p['key'] for p in pages if p['kind'] == 'belief'), since='2026-12-01', exchange='polymarket',
+                            address='https://polymarket.com/event/trees', title='More trees?', closes='2031-01-01', volume='2500000', read='2026-12-02'))
         cls.out = tempfile.mkdtemp(prefix='goals-out-')
         cls.site = os.path.join(cls.out, 's')
         cls.c, cls.broken = RS.build(cls.src, cls.site)

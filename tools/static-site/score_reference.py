@@ -104,6 +104,7 @@ TWO_SIDED = [
     ('shared', 'shared_interest', None), ('compromise', 'compromise', None),
     ('motives_sup', 'motive', 'agree'), ('motives_opp', 'motive', 'disagree'),
     ('obst_sup', 'obstacle', 'agree'), ('obst_opp', 'obstacle', 'disagree'),
+    ('alt_sup', 'alternative', 'agree'), ('alt_opp', 'alternative', 'disagree'),
     ('bias_sup', 'bias', 'agree'), ('bias_opp', 'bias', 'disagree'),
     ('media_for', 'media', 'agree'), ('media_against', 'media', 'disagree'),
     ('law_for', 'law', 'agree'), ('law_against', 'law', 'disagree'),
