@@ -287,8 +287,9 @@ Build the page only when the connection is contested or load-bearing; a routine 
    5. Flag if below 0.7 (a working rule of thumb): "Flagged:", then one of three things to do: name the helping argument X needs to bear on Y, argue the helping argument that holds it down, or answer the reasons to disagree above; each ends "or find a better argument for Y." The 0.7 is the owner's judgment; nothing is scored by it.
 5. **Necessary Helping Arguments**: what has to be true for X, if true, to bear on Y, each with how far it holds up. The linkage reads no higher than the weakest of them.
 6. **Bias risks**: biases that inflate this linkage score, and biases that deflate it.
-7. **Definitions**, including: "A relevance fallacy (a different subject, a changed version of the claim, whataboutism, ad hominem) is a reason to disagree on this page, weighed like any other reason: it counts from the moment it is posted, and it is argued up or down on its own page."
-8. **Forms under every table**, each a prefilled GitHub issue, because the site has no server.
+7. **Forms under every table**, each a prefilled GitHub issue, because the site has no server.
+
+What each word on the page means is in [the guide's part on linkage pages](https://myklob.github.io/ideastockexchange/beliefs/reading.html#linkage-page), which each section's heading links, because it reads the same on every linkage page. It says there that "a relevance fallacy (a different subject, a changed version of the claim, whataboutism, an attack on the person) is a reason to disagree on the linkage page, weighed like any other reason: it counts from the moment it is posted, and it is argued up or down on its own page".
 
 The app's version of the same page lives at `/arguments/[id]/linkage` and adds Equivalent Rephrasings of X and of Y (with a signed **drift**: the linkage under a rephrasing minus the canonical linkage; if a linkage holds only under one phrasing, it is rhetoric), Failure Mode Worked Examples, and Where Else X and Y Are Used, because one argument can have a 90% linkage to one conclusion and 15% to another, and those are separate edges stored separately (code: models `LinkageRephrasing`, `LinkageFailureExample`, `LinkageFiveStepCheck` in `schema.prisma`).
 

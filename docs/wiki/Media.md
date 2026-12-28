@@ -388,7 +388,7 @@ Each work on the site gets one page, laid out in the order of [`templates/media-
 7. **Is It a Great Work? Evidence and Objective Criteria**: findings about quality (awards, critical consensus, documented errors, staying power) and proposed yardsticks with their latest reading. Shown, not counted; a finding moves Quality only through a reason that cites it.
 8. **Predictions the Work Made**: borne out so far, and not borne out. A failed prediction counts against the work once somebody files it as a reason to disagree under Quality Arguments.
 9. **Hidden Assumptions and Bias Risks**: what must hold for the scores to hold, and biases inflating or deflating them. See [[Assumptions]].
-10. **Definitions**, then the **Scoring Engine** (Quality score, Influence score, Media truth score, Beliefs citing it, Reach "not recorded", ReasonRank and Work value), then **Contribute**.
+10. The **Scoring Engine** (Quality score, Influence score, Media truth score, Beliefs citing it, Reach "not recorded", ReasonRank and Work value), then **Contribute**.
 
 ## Mechanisms the 2025 page never named
 

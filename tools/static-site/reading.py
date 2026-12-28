@@ -685,6 +685,13 @@ OTHER_MORE = {
                 'the working, with the linkage a truth score reads beside it: that one counts a reason only once something stands '
                 'behind it. A work&rsquo;s linkage to a belief and a reason&rsquo;s linkage to an interest are multiplied into no '
                 'Score, so those two kinds of linkage page count a reason once it is argued.',
+                'What is asked depends on what is listed. A reason or a finding is asked whether the claim would have to move if it were '
+                'true. A prediction is asked whether the claim would have to move if it came true, and a result both sides expect should '
+                'score low. A reason listed for an interest is asked whether it really speaks to that interest, and a work whether it '
+                'supports the claim at all.',
+                'A relevance fallacy (a different subject, a changed version of the claim, whataboutism, an attack on the person) is a '
+                'reason to disagree on the linkage page, weighed like any other reason: it counts from the moment it is posted, and it is '
+                'argued up or down on its own page.',
                 'A click on Linkage under a reason opens its linkage page. Where nobody has argued one yet, it opens the same '
                 'question with both claims filled in, and each kind of answer there is a link that posts it.',
                 'One sentence saying why the reason would or would not move the claim can be typed, and then stands in the Check '
@@ -701,13 +708,22 @@ OTHER_MORE = {
                    'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.',
                    'Interests at stake sets the number: each interest it lists has a Validity, argued on the interest&rsquo;s own page, and a Linkage, '
                    'how far the reason speaks to it. Reasons It Matters More or Less holds what readers say of its size: how many people it '
-                   'touches, how long it lasts, whether it can be undone, whether it goes to the heart of the question. No score reads those yet.'],
-    'interest': ['Five things about an interest are typed: the value it serves and how it would be measured, which stand at the top of '
-                 'the page, and the reading each side expects and the latest reading, which stand in the Check table. One nobody has typed is '
+                   'touches, how long it lasts, whether it can be undone, whether it goes to the heart of the question. No score reads those yet.',
+                   'One interest page serves every reason that speaks to it, so nobody argues importance twice. To dispute an importance, argue '
+                   'on the interest&rsquo;s own page that it is less valid, or on the listing&rsquo;s linkage page that the reason does not '
+                   'speak to it.'],
+    'interest': ['Validity is the page&rsquo;s truth score: how legitimate the interest is in general, on its own, whoever holds it and '
+                 'however much power they have. How much it drives a position is a different number, argued on a driver page.',
+                 'Five things about an interest are typed, and no score reads them: the value it serves and how it would be measured, which '
+                 'stand at the top of the page, and what each side expects the measure to show if the belief is true and if it is false, and '
+                 'the latest reading, which stand in the Check table. One nobody has typed is '
                  'left out, and a page with no reading typed has no Check table. A Reason Outline sets them with '
                  '<code>Appeals to:</code>, <code>Measured by:</code>, <code>If true:</code>, <code>If false:</code> and <code>Latest reading:</code> '
                  '(<a href="outline.html">how to write one</a>).'],
-    'uniqueness': ['<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
+    'uniqueness': ['The page that lists X multiplies what X adds by this score, and Z keeps all of its own, so the discount falls on the later '
+                   'of the two. If X and Z are about 90 percent the same, X adds about 10 percent of what it would add alone. The reasons on '
+                   'this page decide that percentage.',
+                   '<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
                    'A click on Uniqueness under a reason opens the claims that say much the same thing, sorted by how much they '
                    'cover. <strong>Upstream</strong> claims are more general: they say less, so they are true in more cases. '
                    '<strong>Downstream</strong> claims are more specific: they say the same and then something narrower. Between '
@@ -719,9 +735,13 @@ OTHER_MORE = {
                    'words of the two overlap, from 0 to 1. It compares words and not meaning, so it is a list to check: it can miss '
                    'the same point in other words, and it moves no truth score. The other arguments on the same side of the page '
                    'follow, because those are the ones it could be repeating.'],
-    'equivalence': ['<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
+    'equivalence': ['The Similar Beliefs table on X&rsquo;s page shows this score as Equivalence. Near 1, the two belong on one page.',
+                    '<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
                     'Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same '
                     'findings behave as one claim. Shown, not counted: none of it moves a score.'],
+    'driver': ['Y&rsquo;s page shows this score as Drives on the interest, and multiplies it by the interest&rsquo;s Validity to rank the '
+               'interests on each side. Validity is decided on the interest&rsquo;s own page, by argument and never by power. Whether the '
+               'position could bend is a separate question, which this page does not answer.'],
 }
 # A work page keeps one line under each section and links that section's account here.
 WORK_PARTS = [
@@ -729,7 +749,8 @@ WORK_PARTS = [
      'Each is a belief page that cites this work, and which way the work bears on it. Linkage is how much of the work '
      'rides on that belief: the truth score of the linkage page that argues it, or the grey constant until '
      'somebody argues one. Carried truth is the belief&rsquo;s truth on its own page, from -1 to +1, turned around when '
-     'the work argues against the belief. They rank by carried truth times linkage, largest either way first.'),
+     'the work argues against the belief. They rank by carried truth times linkage, largest either way first. The Media truth score '
+     'is their average, with linkage as the weight: how well what the work backs holds up, which is not its Quality.'),
     ('work-quality', 'Quality Arguments',
      'Craft only: is the work accurate in its checkable facts, well reasoned, well made, built on primary sources? Reasons '
      'here are about the work itself, never about whether the beliefs it backs are true; that is argued on their pages. '
@@ -875,7 +896,10 @@ def other_pages():
         K = KINDS[k]
         paras = [f'<strong>{html.escape(K["section"], quote=False)}.</strong> {html.escape(K["blurb"], quote=False)}', *(label_table(K['patterns'], K['pattern_note']) if K.get('patterns') else ()), CHECK_TABLE] + OTHER_MORE.get(k, [])
         out.append((f'{k}-page', title, paras, exact_for(k)))
-    work = []
+    work = ['Three questions are kept apart. Is it well made? That is its Quality, argued on the page with reasons about the work itself. Is what '
+            'it backs true? That is argued on the belief pages that cite it, and the page only reads their scores. Did it change anything? '
+            'That is its Influence, argued on the page with reasons about its effect. What each yardstick for a best work means, and how it is '
+            'worked out: <a href="lists.html#works">Best books, studies and reports</a>.']
     for a, t, text in WORK_PARTS:
         work += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
         if a in ('work-quality', 'work-influence'):

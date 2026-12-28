@@ -588,6 +588,9 @@ reads the same on every page is never written into a page**. It goes in `page.js
 - **The Scoring Engine** shows Quantity and Value. How each is worked out is one table in the guide
   (`reading.ENGINE_LINES`) and the hover text of the line's name; a new line needs a line there
   (`test_render.py` holds the two to each other).
+- **What a score on one of the other kinds of page means** (linkage, interest, media and the rest), and what each label over a
+  reason there says, is in that kind's part of the guide, which every section's heading links. Those pages have no Definitions
+  part: 3,860 of them once ended with the same 31 to 237 words. A belief or claim page keeps its own, whose terms are typed for it.
 - **A link to a GitHub form** on a page holds the form and the fields intake reads, and not the claim in words where the
   page has them beside the link: `contribute.js` writes the issue's title and the new tab as the link is used (`finish()`, `titleFor()`), from the heading
   and the row it stands in. A vote on a factor page, or on a pair of claims the page does not lead with, keeps its title in

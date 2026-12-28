@@ -62,8 +62,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       retired quality template)
 >   Predictions the Work Made (from the owner's book analysis page)
 >   Hidden Assumptions and Bias Risks
->   Worked Examples and Definitions (built site: Definitions only; the worked
->       examples have no route there yet)
+>   Worked Examples and Definitions (software only; the built site keeps the
+>       definitions once, in its guide, reading.html#work-page, because they
+>       read the same on every work's page)
 >   Where This Page Is Used (built site: each page that lists the work, the
 >       table it is listed in and its truth there)
 >   Scoring Engine

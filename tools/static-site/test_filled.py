@@ -771,11 +771,9 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         line = re.search(r'Most likely benefit: [^\n]*?A paved lot costs less to keep\.?</a>(.*?)</div>', costs, re.S).group(1)
         self.assertEqual(words(line), '\u00b7 likelihood 0.50', 'a cost in no unit is given a category')
 
-    def test_an_interest_page_defines_only_what_it_has(self):
-        defs = lambda key: words(self.part(self.page(key), '<ul class="defs">', '</ul>'))
+    def test_an_interest_page_has_a_check_table_only_where_a_reading_is_typed(self):
         for key, readings in (('i0', False), ('i1', True), ('i2', True)):
-            self.assertIn('Validity', defs(key)); self.assertNotIn('Measured by:', defs(key), key)
-            self.assertEqual('The readings in the check table' in defs(key), readings, key)
+            self.assertEqual('Check table' in words(self.page(key)), readings, key)
 
     def test_two_beliefs_under_one_topic_list_each_other(self):
         c = self.c; two = [c.tabs['b'], c.tabs['b2']]; was = c.topic_beliefs

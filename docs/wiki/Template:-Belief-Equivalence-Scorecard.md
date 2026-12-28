@@ -38,7 +38,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   4. Where the Two Sit Among the Other Pages (Layer / Belief X / Belief Y / Shared for the pages that read
 >      each, the pages each reads and the findings each cites; then Shared / Only on X / Only on Y for their
 >      reasons and findings). Counted from the tables; moves no score.
->   5. Definitions, Where This Page Is Used, Scoring Engine, Contribute
+>   5. Where This Page Is Used, Scoring Engine, Contribute (what the score means is in the guide, reading.html#equivalence-page)
 > The per-page JSON carries x, y (the two page keys), verdict, and scorecard_rule (its value, null while any
 > input is missing, and the inputs not filled in) beside the score.
 >
@@ -123,10 +123,6 @@ Counted from the tables: two claims that are read by the same pages, read the sa
 | Shared | Only on X | Only on Y |
 |---|---|---|
 | [Reasons and findings both pages carry, each linked] | [Only on X] | [Only on Y] |
-
-## Definitions
-
-Equivalence score: this page’s truth score. The Similar Beliefs table on X’s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.
 
 ---
 

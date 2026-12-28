@@ -1081,18 +1081,24 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
         for w in ('nothing', 'the load-bearing flag on each component', 'the four labels on each objective criterion', 'how X bears on Y, in one sentence', 'the source type for this claim'):
             self.assertIn(w, said, 'no page was read that shows this case')
 
-    def test_an_interest_page_defines_only_what_it_has(self):
+    def test_an_interest_page_has_a_check_table_only_where_a_reading_is_typed(self):
         """630 interest pages explained the readings in a check table they did not have (December 2026)."""
-        seen = {}
+        seen = set()
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) != 'interest': continue
-            sp, defs = self.c.specs[pid], readable(h[h.index('<ul class="defs">'):h.index('</ul>', h.index('<ul class="defs">'))])
-            for words, cells in (('Measured by:', ('measured',)), ('The readings in the check table', ('if_true', 'if_false', 'latest'))):
-                there = any((sp.get(k) or '').strip() for k in cells)
-                seen[words, there] = seen.get((words, there), 0) + 1
-                self.assertEqual(words in defs, there, f'{self.c.key[pid]}: {words}')
-            if not any((sp.get(k) or '').strip() for k in ('if_true', 'if_false', 'latest')): self.assertNotIn('check table', readable(h).lower(), self.c.key[pid])
-        self.assertEqual(len(seen), 4, f'some case was never read: {seen}')
+            typed = any((self.c.specs[pid].get(k) or '').strip() for k in ('if_true', 'if_false', 'latest')); seen.add(typed)
+            self.assertEqual('check table' in readable(h).lower(), typed, self.c.key[pid])
+        self.assertEqual(seen, {True, False}, 'some case was never read')
+
+    def test_a_page_of_another_kind_does_not_repeat_the_guide(self):
+        """3,860 linkage, interest, media, importance, uniqueness, equivalence and driver pages each ended with the same
+        definitions as every other page of their kind, up to 234 words of them (December 2026). The guide holds them."""
+        read = {}
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) in ('belief', 'claim'): continue
+            read[self.c.kind(pid)] = read.get(self.c.kind(pid), 0) + 1
+            self.assertNotIn('Definitions', re.findall(r'<h2><span>([^<]+)</span>', h), self.c.key[pid])
+        self.assertGreaterEqual(len(read), 5, f'too few kinds of page were read: {read}')
 
     def test_no_page_tells_the_reader_what_to_conclude(self):
         """The readout states numbers. It used to open with a generated sentence that named a verdict, said
@@ -2105,7 +2111,6 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         mp = groups[0][2][0]
         with open(os.path.join(self.parent.dir, 'p', self.corpus.href(mp))) as fh: w = fh.read()
         self.assertGreater(w.find('<span>Beliefs This Work Carries</span>'), 0, 'the work page does not say which beliefs it carries')
-        self.assertLess(w.find('<span>Beliefs This Work Carries</span>'), w.find('<span>Definitions</span>'), 'the work page defines its words before saying what the work bears on')
         self.assertIn('What it shows:', w)
         seen = 0
         for p in (q for q in self.corpus.specs if self.corpus.kind(q) == 'media'):
@@ -2377,9 +2382,9 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
 
     WORK_ORDER = ('Beliefs This Work Carries', 'Quality Arguments', 'Influence Arguments', 'The Strongest Case Against What It Carries',
                   'Persuasion Patterns', 'Who Gains if the Audience Believes It', 'Is It a Great Work? Evidence and Objective Criteria',
-                  'Predictions the Work Made', 'Hidden Assumptions and Bias Risks', 'Add to this page', 'Definitions', 'Scoring Engine', 'Contribute')
+                  'Predictions the Work Made', 'Hidden Assumptions and Bias Risks', 'Add to this page', 'Scoring Engine', 'Contribute')
     # the foot of the page; every other part, the two tables a work is argued in among them, is shown once something is filed in it
-    WORK_ALWAYS = ('Definitions', 'Scoring Engine', 'Contribute')
+    WORK_ALWAYS = ('Scoring Engine', 'Contribute')
     WORK_SAYS_EMPTY = ('No finding about how good this work', 'Nobody has proposed a measurement', 'No reason on this side yet', 'Starter patterns',
                        'Nothing here yet', 'none yet', 'not yet</span>')
 
@@ -6072,8 +6077,8 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
     def test_the_network_readout_counts_three_layers_and_moves_nothing(self):
         import render_site as RS
         def block(h):
-            t = _plain(h); i = t.find('Where the Two Sit Among the Other Pages')
-            return t[i:t.index('Definitions', i)] if i >= 0 else ''
+            i = h.find('Where the Two Sit Among the Other Pages')
+            return _plain(h[i:h.index('</section>', i)]) if i >= 0 else ''
         here = block(RS.finish(self.h))
         self.assertIn('Layer Belief X Belief Y Shared Pages it reads 4 0 0% Findings it cites 1 0 0% Reasons and findings Only on X A study found lower obesity', here)
         self.assertIn('none of it moves a score', here)
@@ -6278,23 +6283,33 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
         """The same direction on the pages that are not beliefs or claims: linkage, importance, interest, uniqueness,
         equivalence and driver pages, and the page for a book, study or other work. Each keeps one caption line under a
         section and links its heading to the guide, which has a part for each kind (`<kind>-page`) and a sub-part for
-        each section of a work page (`work-*`); Definitions links the rule the page is scored by, on the method page."""
+        each section of a work page (`work-*`)."""
         ids = set(re.findall(r'<(?:section|h3)\b[^>]*\bid="([\w-]+)"', self.guide))
         kinds, checked = set(), 0
         for pid in self.c.specs:
             k = self.c.kind(pid)
             if k in ('belief', 'claim'): continue
             for title, rest in re.findall(r'<h2><span>([^<]+)</span>(.*?)</h2>', self.html[pid]):
-                m = re.search(r'href="\.\./(reading|method)\.html#([\w-]+)"', rest)
-                self.assertIsNotNone(m, f'{self.c.key[pid]} ({k}): {title} links neither the guide nor the method page')
-                if m.group(1) == 'reading':
-                    self.assertIn(m.group(2), ids, f'{self.c.key[pid]}: {title} links reading.html#{m.group(2)}, which the guide does not have')
-                else:
-                    self.assertEqual(title, 'Definitions', f'{self.c.key[pid]}: {title} links the method page, not its part of the guide')
+                m = re.search(r'href="\.\./reading\.html#([\w-]+)"', rest)
+                self.assertIsNotNone(m, f'{self.c.key[pid]} ({k}): {title} does not link its part of the guide')
+                self.assertIn(m.group(1), ids, f'{self.c.key[pid]}: {title} links reading.html#{m.group(1)}, which the guide does not have')
                 checked += 1
             kinds.add(k)
         self.assertGreaterEqual(len(kinds), 5, 'the headings were checked on too few kinds of page')
         self.assertGreater(checked, len(kinds) * 4)
+
+    def test_the_guide_says_what_each_kind_of_page_once_defined(self):
+        for kind, said in (
+            ('linkage', ('Being listed under the claim counts as one reason', 'the linkage reads no higher than the weakest of them', 'came true, and a result both sides expect should score low',
+                         'really speaks to that interest', 'A relevance fallacy')),
+            ('importance', ('nobody argues importance twice', 'To dispute an importance')),
+            ('interest', ('how legitimate the interest is in general', 'argued on a driver page', 'what each side expects the measure to show', 'no score reads them')),
+            ('uniqueness', ('Z keeps all of its own', 'X adds about 10 percent')), ('equivalence', ('shows this score as Equivalence', 'belong on one page')),
+            ('driver', ('shows this score as Drives', 'by argument and never by power')),
+            ('work', ('That is its Quality', 'the page only reads their scores', 'That is its Influence', 'with linkage as the weight', 'a large audience that already agreed is not influence'))):
+            part = readable(self.part(f'{kind}-page'))
+            for x in said: self.assertIn(x, part, f'{kind}: the guide no longer says this, and no page does')
+        self.assertIn('is a container for reasons rather than a reason', readable(self.guide))
 
     def test_a_caption_on_another_kind_of_page_is_one_line(self):
         checked = 0

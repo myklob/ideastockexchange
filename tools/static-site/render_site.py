@@ -2555,21 +2555,6 @@ SPECIAL_CAP = {
               'is legitimate.',
 }
 
-def LINKAGE_DEFS(defs):
-    """A linkage page's definitions where its Score counts every reason filed on it: the workbook's first and last
-    definitions describe the rule that waits for an argument, which is the truth score's reading here."""
-    return ['Linkage score: the share of everything filed here that is for the link. Being listed under Y counts as one reason nobody has '
-            'argued yet, and every reason filed here counts from the moment it is posted, so a link nobody has questioned counts in '
-            'full. Y\'s page shows it as the Linkage of X. A truth score reads this page\'s truth instead, which counts a reason only '
-            'once something stands behind it; the Score on the heading opens both.',
-            'Necessary helping argument: a claim that has to be true for X, if true, to bear on Y. Each has a page of its own, and the '
-            'linkage score is no higher than the weakest of them holds up there: in full until somebody questions it, half with one '
-            'objection nobody has answered.',
-            *defs[1:-1],
-            'A relevance fallacy (a different subject, a changed version of the claim, whataboutism, ad hominem) is a reason to '
-            'disagree on this page, weighed like any other reason: it counts from the moment it is posted, and it is argued up or '
-            'down on its own page.']
-
 HELPING_FORM = dict(label='Add a necessary helping argument',
                     hint='What else has to be true for this argument to bear on the claim, as one sentence that stands on its own',
                     sides=('the linkage needs it to be true', 'the linkage fails if it is true'))
@@ -2751,10 +2736,6 @@ def render_special(c, pid):
                  + add_form(H.up, 'bias', 'agree', key, first=True, override={'sides': tuple(b_.lower() for b_ in KD['bias'])}) + '</div></section>')
     if k == 'equivalence': o.append(network_overlap(H, c, x, y))
     if k == 'uniqueness' and is_page(x): o.append(sayings_section(H, c, x))
-    # a definition of something the page does not have is left off it
-    need = KD.get('defs_need') or (None,) * len(KD['defs'])
-    defs = LINKAGE_DEFS(KD['defs']) if counting else [d for d, cells in zip(KD['defs'], need) if not cells or any((sp.get(x) or '').strip() for x in cells)]
-    o.append(H.section('Definitions', None, GUIDE.exact_for(k)) + '<ul class="defs">' + ''.join(f'<li>{esc(d)}</li>' for d in defs) + '</ul></section>')
     o.append(wordings(H, c, pid))
     o.append(used_on(H, c, pid))
     o.append(checks_section(H, c, pid))
@@ -2781,13 +2762,6 @@ PERSUASION = [
      'How central the claim is to the work, on the linkage page that says how strongly the work bears on the belief. Not a defect by itself: a true claim can be carried this way too.'),
     ('Selected outcomes', 'The audience sees the cases where the behavior worked, never how often it does.',
      'One-sided, a reason against its quality. How often it works belongs on the belief page as evidence.'),
-]
-MEDIA_DEFS = [
-    'Quality: how well the work makes its case (accurate in its checkable facts, well reasoned, well made, built on primary sources), argued on this page.',
-    'Influence: whether the work changed what people think, say or do, argued on this page. How many people it reached is a separate, typed number, and a large audience that already agreed is not influence.',
-    'Linkage: how strongly the work bears on a belief, read from its linkage page, or the labelled constant until somebody argues one.',
-    'Media truth score: how well what the work backs holds up. Each belief\'s truth on its own page, from -1 to +1 and turned around where the work argues against the belief, averaged with linkage as the weight. It is not the work\'s Quality.',
-    'A work listed on a belief page is shown and not counted: the belief\'s score is its reasons, findings and predictions, because a book is a container for reasons rather than a reason.',
 ]
 
 def media_pat_table(H, c, specs_rows, side_rows):
@@ -2971,13 +2945,7 @@ def render_media(c, pid):
     if hidden: o.append('</section>')
     # the Add link of every part this page does not show yet, so anything can still be started
     if spare: o.append(H.section(ADD_PARTS, None, GUIDE.link('todo')) + '<div class="forms">' + ''.join(spare) + '</div></section>')
-    # ---- definitions, then the derivation
-    o.append(H.section('Definitions', None, GUIDE.exact_for('media')) + notes([
-        ('Is it well made?', 'That is its Quality, argued on this page with reasons about the work itself.'),
-        ('Is what it backs true?', 'Argued on the belief pages that cite it. This page only reads their scores.'),
-        ('Did it change anything?', 'That is its Influence, argued on this page with reasons about its effect.')])
-             + '<ul class="defs">' + ''.join(f'<li>{esc(d)}</li>' for d in MEDIA_DEFS)
-             + '<li>What each yardstick for a best work means, and how it is worked out: <a href="../lists.html#works">Best books, studies and reports</a>.</li></ul></section>')
+    # ---- the derivation
     o.append(wordings(H, c, pid))
     o.append(used_on(H, c, pid))
     o.append(checks_section(H, c, pid))
@@ -8761,7 +8729,6 @@ dl.readout{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 1
 p.wording{margin:0 0 14px;font-size:13px;color:var(--mute);font-family:var(--serif);text-align:right;text-wrap:balance}
 .conn td.lab{width:11em;vertical-align:middle}.check td.lab{width:26em;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink2);font-weight:600}
 tr.lb td{background:color-mix(in srgb,var(--head) 60%,transparent)}
-.defs{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}.defs li{margin:4px 0}
 .consts{font-size:12px;color:var(--mute);margin:8px 0 0}
 .cite{font-size:12.5px;color:var(--ink2);margin:10px 0 0;padding:8px 10px;background:var(--tile);border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:10px 14px;border:2px solid var(--navy);border-radius:0 0 4px 0;z-index:10}
@@ -8771,7 +8738,7 @@ main.index h1{font-size:clamp(24px,3vw,36px)}.lede{font-size:15px;color:var(--in
 .deck{font:italic 400 17px/1.4 var(--serif);color:var(--ink2);margin:0 0 12px}.deck .jump{font:600 13px/1.4 var(--sans);margin-left:8px;white-space:nowrap}
 .facts{font-size:13.5px;color:var(--ink2);margin:0 0 10px}.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
 .notes{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 0}.note{flex:1 1 250px;min-width:0}.notes.c3 .note{flex-basis:300px}
-.note h3{background:none;padding:0;margin:0 0 2px;font:600 13px/1.4 var(--sans);color:var(--ink)}.note p{margin:0;font-size:13px;color:var(--ink2)}.notes+.defs{margin-top:12px}
+.note h3{background:none;padding:0;margin:0 0 2px;font:600 13px/1.4 var(--sans);color:var(--ink)}.note p{margin:0;font-size:13px;color:var(--ink2)}
 .hc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;margin:18px 0 14px;font:500 12px/1.2 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
 .hy{position:relative;width:3.4em}.hy span{position:absolute;right:0;transform:translateY(-50%)}.hy:nth-of-type(3) span{right:auto;left:0;font-weight:700;color:var(--ink)}
 .hp{position:relative;height:120px;touch-action:pan-y}.hp svg{display:block;width:100%;height:100%;overflow:visible}.hp path{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hp path.z{stroke:var(--line);stroke-width:1}

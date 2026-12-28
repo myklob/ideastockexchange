@@ -88,9 +88,7 @@ KINDS = {
   bias=('Biases that inflate this interest\'s validity', 'Biases that deflate it'),
   defs=['Validity: this page\'s truth score. It says how legitimate the interest is in general, on its own. How much it drives a position is a different number (the Driver page), and how negotiable it is belongs on the feasibility track. Power never weights validity.',
         'Measured by: what a reading of this interest looks like. It is typed, and no score reads it.',
-        'The readings in the check table say what each side expects the measure to show if the belief is true or false. They are typed, and no score reads them.'],
-  # the cells that have to be filled before a page shows the second and the third definition: a word nothing on the page uses is not defined there
-  defs_need=(None, ('measured',), ('if_true', 'if_false', 'latest'))),
+        'The readings in the check table say what each side expects the measure to show if the belief is true or false. They are typed, and no score reads them.']),
  'uniqueness': dict(
   label='Uniqueness', xlabel='Reason X', ylabel='Other reason Z', ykey='z', fields=[],
   question=GUARD + f'"The reason: "&{QX}&{NL}&"makes a different point from: "&{QY})',
