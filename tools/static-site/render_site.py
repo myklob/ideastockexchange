@@ -4275,6 +4275,40 @@ def render_moved(c, title):
     return list_files(c, pages, MOVED_TITLE, MOVED_TITLE,
                       deck(f'Beliefs by how far their Score rose or fell over {MOVED_DAYS} days, the furthest first.'), section, about)
 
+# The pairs integrity.clashes finds, across the site: a claim and an objection to it that both hold up on their own pages.
+CLASH_TITLE = 'Claims and objections that clash'
+
+def clash_rows(c):
+    """[(claim, the row filed against it, its truth, its linkage, the sum)], the largest sum first, a tie to the claim
+    more of the site rests on. Made once."""
+    if getattr(c, '_clash', None) is None:
+        c._clash = sorted(((p, *x) for p in c.specs for x in INTEGRITY.clashes(c, p)), key=lambda r: (-r[4], -c.rank.of(r[0]), r[0], r[1]['id']))
+    return c._clash
+
+def render_clash(c, title):
+    """Every pair of a claim and an objection that may not both be true, a hundred to a file."""
+    H = Html(c, 'p/', '')
+    pages = one_list('clash', 'Pairs', 'the largest sum first', clash_rows(c))
+    about = about_list('clash', [
+        ('Why a pair is listed', 'If an objection is true and it defeats the claim, the claim is false. So a claim, an objection and a full linkage between them cannot all hold.'),
+        ('Sum', 'The two truth scores and the linkage added together. Above 2.00, at least one of the three is too high, if the objection defeats the claim.'),
+        ('A question, not a verdict', 'An objection can bear on a claim without defeating it. Then both can be true, and its linkage is what to argue about.'),
+        ('How to settle one', 'Post a reason against the claim, against the objection, or against its linkage. The pair leaves the list once the three fit together.'),
+        ('Where the rule comes from', f'<a href="https://github.com/connormcmk/carroll-markets"{LEAVES}>Carroll Markets</a>, an open project, is built on the same rule.')])
+    def section(pg, i):
+        if not pg['rows']: return '<section><p class="empty">No claim clashes with an objection.</p></section>'
+        o = [H_section_plain('Ranked by the sum'), pager(pages, i),
+             '<table class="scored pair"><thead><tr><th class="rk">#</th><th>Claim</th><th>Truth</th><th>Filed against it</th><th>Truth</th><th>Linkage</th><th>Sum</th></tr></thead><tbody>']
+        for n, (p, d, a, link, total) in enumerate(pg['rows'], pg['first']):
+            noun = 'finding' if any(d is x for x in c.specs[p]['evid']['against']) else 'argument'
+            at = listing_href(H, c, 'link', d, p, 'disagree', noun)
+            o.append(f'<tr><td class="rk">{n}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a></td><td>{H.num(c.truth(p), p)}</td>'
+                     f'<td class="t"><a href="p/{c.href(d["id"])}">{esc(c.standalone(d["id"]))}</a><div class="acts">{respond_link(c, p, d["id"], noun, "")}</div></td>'
+                     f'<td>{H.num(a, d["id"])}</td><td><a class="n" href="{at}">{f2(link)}</a></td><td class="sc">{f2(total)}</td></tr>')
+        return ''.join(o) + '</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>'
+    return list_files(c, pages, CLASH_TITLE, CLASH_TITLE,
+                      deck('Claims that hold up on their own page beside an objection that also holds up on its own.'), section, about)
+
 RELIED_SHOWN = 100
 
 def render_relied(c, title):
@@ -4480,6 +4514,11 @@ EXPLAIN = [
      'Each belief is classified from its own tables. A factual dispute: both sides have real weight in the evidence, so the fight is over what is true. A linkage dispute: most of the reasons are argued to be beside the point, so the fight is over whether the facts bear on the belief at all. A values conflict: supporters and opponents rank the same values in a different order (the gap in their rankings is the largest signal). A mixed dispute: no one of those three leads the others by at least 0.1. The two value-rank columns are typed by the author; they are the only typed input to this classification. The order on the list (values, mixed, linkage, factual) is a judgment about which is hardest to settle, not a computed number.',
      'Because the kind of dispute says what kind of work would move it. A factual dispute needs a measurement both sides accept in advance. A linkage dispute needs an argument about relevance. A values conflict needs a trade both sides can live with, because no new data will change which value somebody ranks first.',
      'method.html#dispute'),
+    ('clash', 'Claims and objections that clash',
+     'Claims with a high truth score beside a reason or finding filed against them that has a high truth score too.',
+     'Take every reason and finding filed against a claim. Keep the pairs where the claim and the objection each have a truth score of 0.60 or more. Add the two truth scores and the linkage between them, and list the pair if they come to more than 2, the largest sum first. A claim, an objection to it and the statement that the objection defeats the claim cannot all be true, so their chances can add up to 2 at most. A linkage nobody has questioned reads 1. The list moves no score.',
+     'Because a reader should not meet two well-supported claims that contradict each other with no word about it. Each pair needs a person to say which gives way: the claim, the objection, or the idea that one defeats the other. An objection can be true and leave the claim standing, so being listed is a question and not a fault.',
+     'method.html#checks'),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
      'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
@@ -4666,7 +4705,7 @@ def deck(text, jump='About this list'):
     return f'<p class="deck">{esc(text)}{j}</p>'
 
 # where each explained list is, so its explanation can lead back to it; a ranking shown only on the home page has no entry
-LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html',
+LIST_PAGE = {'best': 'best.html', 'short': 'short.html#beliefs', 'shortreasons': 'short.html#reasons', 'argued': 'contested.html', 'moved': 'moved.html', 'clash': 'clash.html',
              'hardest': 'hardest.html', 'relied': 'relied.html', 'next': 'next.html', 'predictions': 'predictions.html',
              'compare': 'compare.html', 'scores': 'all.html', 'costs': 'costs.html', 'invest': 'invest.html', 'bets': 'bets.html',
              'resolve': 'resolve.html', 'motives': 'motives.html', 'gain': 'gain.html', 'factors': 'factors.html',
@@ -4839,7 +4878,7 @@ def site_map(c):
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
                    ('short.html', 'Short and strong')]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
-        ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
+        ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('clash.html', CLASH_TITLE), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
@@ -7066,7 +7105,8 @@ def render_next(c, title):
         ('Relied on', 'How much of this site rests on the claim.'),
         ('Work value', 'Relied on times the share of the work still undone.'),
         ('Beliefs above it', 'How many beliefs the claim sits beneath.'),
-        ('Why beliefs are not listed', f'The {len(rr.seeds):,} beliefs themselves are left out, because &ldquo;argue the conclusion&rdquo; is not a plan.')]))
+        ('Why beliefs are not listed', f'The {len(rr.seeds):,} beliefs themselves are left out, because &ldquo;argue the conclusion&rdquo; is not a plan.')],
+        [('clash.html', CLASH_TITLE)]))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -8454,6 +8494,9 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 .m{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:3px}
 [class^="side-"]{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-right:4px}.side-agree,.side-supporting,.side-if{color:var(--agree-ink)}.side-disagree,.side-weakening{color:var(--dis-ink)}.side-interest,.side-reason{color:var(--mute)}
 .tablewrap{overflow-x:auto}table.all td.t{font-size:13.5px}
+/* two claims on a row, side by side at the same width; on a phone the second says what it is */
+table.scored.pair td.t,table.scored.pair th:nth-child(4){width:50%}
+@media (max-width:640px){table.pair td.t~td.t::before{content:"Filed against it";display:block;margin-top:4px;font:600 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}}
 .find{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
 .g{color:var(--const)}
@@ -10247,7 +10290,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('should', render_should), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('clash', render_clash), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
