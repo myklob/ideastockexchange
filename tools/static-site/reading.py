@@ -690,8 +690,7 @@ OTHER_MORE = {
                 'score low. A reason listed for an interest is asked whether it really speaks to that interest, and a work whether it '
                 'supports the claim at all.',
                 'A relevance fallacy (a different subject, a changed version of the claim, whataboutism, an attack on the person) is a '
-                'reason to disagree on the linkage page, weighed like any other reason: it counts from the moment it is posted, and it is '
-                'argued up or down on its own page.',
+                'reason to disagree on the linkage page. It is weighed as every other reason there is, and argued up or down on its own page.',
                 'A click on Linkage under a reason opens its linkage page. Where nobody has argued one yet, it opens the same '
                 'question with both claims filled in, and each kind of answer there is a link that posts it.',
                 'One sentence saying why the reason would or would not move the claim can be typed, and then stands in the Check '
