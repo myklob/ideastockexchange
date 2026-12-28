@@ -2829,6 +2829,51 @@ class TestAClaimHasTwoWordings(unittest.TestCase):
             self.assertEqual(d['standalone'], self.c.standalone(pid), f'{self.c.key[pid]}.json lost its standalone wording')
 
 
+class TestATableIsInTheOrderOfTheNumberItShows(unittest.TestCase):
+    """Rule 8 on the live pages: a table that shows a Truth beside each claim has the highest first, and one that shows a Gap the widest, with
+    what shows no number last. test_ranked.py files the lowest first in every table and holds each of them to it."""
+    # what heads a table with an order of its own: the parts of the logical form as typed, the oldest record first, the helping argument that
+    # limits the linkage first, the wording argued the same or reading most alike first, what a work moves, and what would change the answer
+    OWN = {'Component claim', 'When', 'Holds Linkage to', 'Equivalence', 'Alike', 'Carried truth', 'Move'}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c = cls.parent.html, cls.parent.c
+
+    @classmethod
+    def ranks(cls, table):
+        """The numbers a table goes by, one a line and None where the line shows none, or None for a table that goes by neither."""
+        heads = [readable(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)]
+        by = [x for x in ('Truth', 'Gap') if x in heads]
+        if not by or cls.OWN & set(heads): return None
+        lines = [re.findall(r'<td\b[^>]*>(.*?)</td>', x, re.S) for x in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, re.S)]
+        said = [readable(x[heads.index(by[0])]).strip() for x in lines if x]
+        return [float(x) if x else None for x in said]
+
+    def test_every_table_puts_what_shows_no_number_last_and_the_highest_first(self):
+        looked, varied, off = 0, 0, []
+        for pid, h in self.html.items():
+            if isinstance(pid, str): continue
+            for table in re.findall(r'<table\b.*?</table>', h, re.S):
+                got = self.ranks(table)
+                if not got or len(got) < 2: continue
+                looked += 1; varied += len(set(got)) > 1
+                want = sorted((x for x in got if x is not None), reverse=True) + [x for x in got if x is None]
+                if got != want: off.append((self.c.key[pid], got))
+        self.assertEqual(off, [])
+        self.assertGreater(looked, 500, 'hardly a table was looked at')
+        self.assertGreater(varied, 10, 'no table shows two different numbers, so nothing here is tested')
+
+    def test_the_reading_of_a_table_sees_one_that_is_out_of_order(self):
+        table = ('<table><thead><tr><th scope="col">Claim</th><th scope="col" title="x">Truth</th></tr></thead><tbody><tr><td class="t">One</td><td class="n1">'
+                 '<a href="a.html">0.05</a></td></tr><tr><td class="t">Two</td><td class="n1"></td></tr><tr><td>Three</td><td>0.95</td></tr></tbody></table>')
+        self.assertEqual(self.ranks(table), [0.05, None, 0.95])
+        self.assertIsNone(self.ranks(table.replace('Claim', 'Component claim')))
+        self.assertIsNone(self.ranks(table.replace('Truth', 'Words')))
+
+
 class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
     """A table in a `.sides` grid gets half the page. The Interests table had three free-flowing columns in
     that half, the interest itself plus Measured-by plus Value, and scrolled sideways: two of its columns sat

@@ -220,6 +220,12 @@ anything, a row's position always traces to its score.
   rank by what each weighs in the Score the page leads with, the figure its line ends with,
   heaviest first and ties in the order filed (December 2026), so the order of a table and
   the Score above it are worked out by the same rule.
+- Every other table there that shows a Truth beside each claim ranks by it, the highest
+  first, ties in the order filed, and a claim whose cell is blank last (December 2026; the
+  short tables had kept the order filed until then). Logical Anatomy is exempt, because its
+  components follow the parts of the logical form above them; Earliest Found goes oldest
+  first; and a linkage page puts its weakest helping argument first, the one that limits the
+  linkage.
 
 ### Presentation conventions (Rule 8 corollary)
 
@@ -696,7 +702,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     reason somewhere)*: what-links-here, every parent debate using this belief
     as a reason (`Used as a reason in / Side / Impact`), ranked by impact
     magnitude (Rule 8), impact 0 rendering blank (Rule 6). One argument, one
-    home, every use visible.
+    home, every use visible. The published static site shows the Truth of each page
+    that lists it, and ranks by that.
 11c. **Score History** *(renders only when score events exist)*: the
     accumulation ledger: every engine-computed movement of this belief's score
     (`When / Score / Change / What moved it`), latest first, written exclusively
@@ -828,7 +835,8 @@ topic. The rules above apply to it as written; these are the places where it nee
 - **Dewey** is shown on the filing line at the foot of the page, never under the title, and only when the topic's `dewey` column is typed.
 - **What this page does** comes after the analysis (Rule 1), after Best Media and before Related Topics.
 - **The Abstraction Ladder** (Continuum 3, general to specific) comes before the Assumption Stack.
-- **Best Media** ranks by each work's score, how much it moved the pages that cite it (Rule 8), not by positivity.
+- **Best Media** ranks by each work's score, how much it moved the pages that cite it (Rule 8), not by positivity. A tie
+  goes to its Quality, the number the table shows (December 2026).
 - **The Evidence Ledger's score column is Truth**, the finding page's truth score. Calling it "Quality" would claim
   something the number does not measure.
 

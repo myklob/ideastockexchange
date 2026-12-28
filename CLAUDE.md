@@ -559,16 +559,19 @@ remember never to put them back. Only short explanations with links to longer ex
 for each similar instance (i.e., group)."
 
 So pages of one kind share one template and differ only in their scored entries. Gone, and never to come back: a group
-page's Who They Are (definition, how organized, who speaks for them, how well the record speaks for them) and Looked For and
-Not Found; the box of a hook, a question and an ask under a belief's heading; the typed bottom line on a scorecard, a check
-table and a work's page; the sentence of commentary after a typed logical form. The cells that held them are retired:
-`ise_tables.RETIRED` names them, and nothing read from the workbook or the CSVs or written to either carries one, whoever
-typed it and by whatever route (the Reason Outline still reads `Hook:`, `Question:`, `Ask:` and `Bottom line:`, and files
-nothing). What they held on 2026-12-22 is in `_archive/removed-page-commentary/`. `groups/research.js` no longer asks for
-them. What a page may say in sentences is its template's: one caption line a section, the same on every page of that kind,
-linking the guide. A structured field a template names (a topic's definition and scope, a linkage page's one-sentence
-bridge, an interest's measure and readings) is a cell of the form, not an essay, and stays one sentence.
-`test_render.py::TestNoPageCarriesAParagraphWrittenForIt` and `test_groups.py` hold it.
+page's Who They Are (definition, how organized, who speaks for them, how well the record speaks for them) and Looked For
+and Not Found; the box of a hook, a question and an ask under a belief's heading; the typed bottom line on a scorecard,
+a check table and a work's page; the sentence of commentary after a typed logical form. The cells that held them are
+retired: `ise_tables.RETIRED` names them, and nothing read from the workbook or the CSVs or written to either carries
+one, whoever typed it and by whatever route (the Reason Outline still reads `Hook:`, `Question:`, `Ask:` and `Bottom
+line:`, and files nothing). What they held on 2026-12-22 is in `_archive/removed-page-commentary/`. `groups/research.js`
+no longer asks for them. What a page may say in sentences is its template's: one caption line a section, the same on
+every page of that kind, linking the guide. So that the order is the scores' too, every table that shows a score beside
+each entry ranks by it (`truth_order`, `test_ranked.py`), except Logical Anatomy, Earliest Found, Score History and a
+linkage page's helping arguments, whose orders the guide gives. A structured field a template names (a topic's
+definition and scope, a linkage page's one-sentence bridge, an interest's measure and readings) is a cell of the form,
+not an essay, and stays one sentence. `test_render.py::TestNoPageCarriesAParagraphWrittenForIt` and `test_groups.py`
+hold it.
 
 ### What every page shares is written once (`page.js`)
 

@@ -149,7 +149,7 @@ do not parse (`py_compile`: `'(' was never closed`; `IndentationError ... servic
 ## Still open
 
 - [x] **Reconcile Rule 6 with the static site's grey constants** (decided 2026-12-05). Rule 6 now says a factor with a published starting value prints it grey and labelled, and an unargued reason reads +0.00 by the row rule; any other number with nothing behind it stays blank. Implemented in the rules doc; no code change. The rules doc says blank, never +0; the static site prints labelled constants and +0.00 on purpose (`render_site.py:41`); the app blanks them.
-- [ ] **Sort Objective Criteria and Where Used rows** (work). Both keep filing order (`render_site.py:882-886`, `:1229-1237`); 10 built tables are out of order.
+- [x] **Sort Objective Criteria and Where Used rows** (done 2026-12-28). Both rank by the truth beside them, as every short table now does (`truth_order` in `render_site.py`, `test_ranked.py`); Rule 8 exempts Logical Anatomy, which follows the logical form.
 - [ ] **Reword the two-sided item for the stacked Evidence Ledger** (work). Argument Trees sit side by side, the Evidence Ledger halves are stacked.
 - [ ] **Give app evidence rows a linkage page, or retire auto-generate** (work). The app linkage route covers argument edges only.
 - [ ] **Check Objective Criteria readings** (work). Fail a criterion whose strengthen and weaken readings match, and name "no deliberately failing criterion" as a gap.
