@@ -37,7 +37,9 @@ Pick a belief. Write down its Score today. Two sides start level, and from then 
 - **The start.** Both sides get a **Player strength** of 1,000 (`BASE`), whatever the Score is that day. A belief that was already well argued gives no head start.
 - **The rule.** The side for the belief gains 100 (`PER_POINT`) for each point the Score rises and loses 100 for each point it falls. The side against gets the opposite. Neither goes below 0 (`FLOOR`).
 - **Rounding.** Scores are compared at the two decimals a page shows, so a strength is always a whole number. A move nobody can see on the page is no move.
+- **A change in the rule.** When the way a Score is counted changes, every Score can move with nobody having filed anything. How far the change moved the page's Score is left out of the war's Change and shown on its page as Rule change (`recount.py`).
 - **The end.** A war may have a last day. Once that day is over, a daily job writes down the Score the page had, and the war reads that number from then on. A war with no last day keeps running.
+- **A page that goes.** When the page is folded into another that says the same, or taken off, the war keeps its page and its file. A war still running then has no Score to compare, and one that was over keeps its numbers.
 - **What was added.** The war's page lists what was filed on the belief, or on a page beneath it, while the war ran: who filed it, what it counts for where it was filed, and the side of the war it was filed for. A reason against a reason to agree is on the side against the belief (`added_since` in `render_site.py`).
 - **Limits.** One account can start three wars a day (`A_DAY`). A second war over the same page, started the same day with the same last day, is the first one. Editing the form does not move the starting line.
 
@@ -53,13 +55,13 @@ The 1,000 and the 100 are a judgment about what makes a good game. `wars.py` giv
 
 ### Building a game on it
 
-The site has no server, so its API is a set of files rewritten at every build, which a game on any website can read. A game can fetch a war once a day and set its player's strength from it.
+The site has no server, so its API is a set of files rewritten at every build, which a game on any website can read. A game can fetch a war once a day, which is enough, and set its player's strength from it.
 
 | File under `api/v1/` | What it holds |
 |---|---|
 | [`index.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/index.json) | Every address, the strength rule with its numbers, and the form that starts a war |
-| [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score, for a game that keeps its own starting line |
-| [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, for a game that starts a character on a past day |
+| [`beliefs.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/beliefs.json) | Every belief with its Score |
+| [`history.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/history.json) | Every belief with its Score on each day it changed, back to September 19, 2026, and its `steady_score`, which a change in how Scores are counted does not move, for a game that keeps its own starting line |
 | [`wars.json`](https://myklob.github.io/ideastockexchange/beliefs/api/v1/wars.json) | Every war with its numbers, running wars first |
 | `wars/<number>.json` | One war, with what was added while it ran, on which side and by whom |
 
@@ -78,7 +80,7 @@ On most exchanges a rich fool can push a price up. Here the price is the truth s
 - A holding is worth its shares times today's price, and any part of it can be sold back at that price.
 - One of each always costs one play dollar and is always worth one, so holding both gains nothing.
 
-The only way to gain is for the truth score to move your way, and a truth score waits for evidence. That makes a share the one game here that pays you for arguing well about something you have money on.
+The only way to gain is for the truth score to move your way, and a truth score waits for evidence. (A change in how truth scores are counted can move it too. That is left out of a bet on a Score, and not of a share.) That makes a share the one game here that pays you for arguing well about something you have money on.
 
 ### Bets on a prediction
 
@@ -93,9 +95,10 @@ For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann 
 - **The day.** It settles on the last day of the month after. A bet placed on 24 December 2026 settles on 31 January 2027.
 - **The record.** Once the day is over, `marks.py` writes the Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
 - **The payout.** The money on the wrong side is shared among the accounts on the right side, in proportion to their stakes.
-- **Refunds.** Every stake is returned if the Score shows the same number, if the page is gone, or if nobody who can be paid was right.
+- **A change in the rule.** When the way a Score is counted changes, the number to beat moves as far as the change moved the page's Score, so a bet is decided by what was filed.
+- **Refunds.** Every stake is returned if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.
 
-**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, after the pool opened gets a winning stake back with no winnings, and loses a losing one. A bet from an account that has already posted since the pool opened is refused.
+**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, between the opening of the pool and the end of its day gets a winning stake back with no winnings, and loses a losing one. Who had posted is written down with the Score, so nothing filed later takes back what was won. A bet from an account that has already posted since the pool opened is refused.
 
 For example, Ann and Cat each put 100 on higher, and Bob puts 300 on lower. The Score goes from 1.50 to 1.75, but Cat posted a reason after the pool opened. Ann is paid 400, Cat gets her 100 back, and Bob loses his 300. The rule has one known gap: it cannot tell when two accounts act together.
 

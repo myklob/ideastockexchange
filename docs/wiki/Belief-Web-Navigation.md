@@ -150,7 +150,7 @@ In the worked example above, the upstream table holds two rows: [Public office s
 
 **How much of this exists yet (a calculation).** Across the whole corpus (7,123 pages, 245 beliefs, 8,473 edge rows at revision `3eb69f1`) there are **5 upstream rows and 8 downstream rows**. The General to Specific Belief Mapping section is rendered only when a page has at least one; otherwise the page lists it at the end as work to do ("not linked to broader or narrower beliefs"). Every belief page carries an "Add a broader belief" form ("A broader principle this inherits from, as one sentence") and an "Add a narrower belief" form, each with a supports-or-opposes choice.
 
-**A gap against Rule 8.** On the site the upstream and downstream tables are drawn by `simple_rows`, which keeps the order the rows were filed in. They are not sorted by score, and when one passes five rows the collapse hides rows six onward by position, not by rank. The rules say every table ranks by its score. No table has reached five rows yet, so nobody has seen it bite.
+**Ranked by the number beside each claim.** On the site the upstream and downstream tables are drawn by `simple_rows`, which puts the highest Truth first and keeps a tie in the order it was filed (Rule 8). So when a table passes five rows, the ones the collapse hides are the lowest. Until December 2026 these tables kept the order filed.
 
 ### What the Next.js app does where it differs (the code)
 

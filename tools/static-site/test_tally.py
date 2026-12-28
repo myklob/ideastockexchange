@@ -17,12 +17,17 @@ def corpus(pages, edges):
     return c
 
 
+def word(i):
+    """A made-up word for each number, so that no two reasons here read as one said twice (similarity.MERGE)."""
+    return ''.join('bdfgklmnprst'[i // 12 ** n % 12] + 'aeiou'[(i + n) % 5] for n in range(3))
+
+
 def belief(*rows, extra_pages=()):
     pages = [dict(key='b', kind='belief', text='Cities should plant more trees.', topic='t')] + list(extra_pages)
     edges = []
     for i, (section, side) in enumerate(rows):
         k = f'r{i}'
-        pages.append(dict(key=k, kind='claim', text=f'Claim number {i} about city trees and shade.', parent='b'))
+        pages.append(dict(key=k, kind='claim', text=f'The {word(i)} {word(i + 200)} {word(i + 400)} is one reason to plant a tree.', parent='b'))
         edges.append(dict(page='b', section=section, side=side, claim=k))
     return pages, edges
 
@@ -121,7 +126,7 @@ class TestTheComparisonPage(unittest.TestCase):
         edges = []
         for k, n in (('b', 3), ('c', 1)):
             for i in range(n):
-                pages.append(dict(key=f'{k}{i}', kind='claim', text=f'Reason {i} on page {k} about trees and parks.', parent=k))
+                pages.append(dict(key=f'{k}{i}', kind='claim', text=f'The {word(i)} {word(i + 200)} {word(i + 400)} is one reason to plant a tree.', parent=k))
                 edges.append(dict(page=k, section='argument', side='agree', claim=f'{k}{i}'))
         c = corpus(pages, edges)
         rows = RS.rule_gaps(c)
@@ -182,7 +187,7 @@ class TestTheScoreIsASignedSum(unittest.TestCase):
     def test_a_reason_argued_below_zero_counts_against_the_side_it_was_filed_on(self):
         pages, edges = belief(('argument', 'agree'))
         for i in range(4):
-            pages.append(dict(key=f's{i}', kind='claim', text=f'Objection number {i} about tree roots.', parent='r0'))
+            pages.append(dict(key=f's{i}', kind='claim', text=f'A {word(i + 20)} {word(i + 220)} {word(i + 420)} stands in the way of a tree.', parent='r0'))
             edges.append(dict(page='r0', section='argument', side='disagree', claim=f's{i}'))
         c = corpus(pages, edges)
         self.assertLess(c.score(c.tabs['r0']), 0)

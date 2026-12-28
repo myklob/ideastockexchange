@@ -283,7 +283,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
           {/* 7. Conflict Resolution Framework: the scored cost-benefit trees
               read sideways: values rankings, interests, shared/conflicting,
-              compromises, advertised vs. actual, dispute types, obstacles,
+              compromises, best alternatives, advertised vs. actual, dispute types, obstacles,
               biases. */}
           <ConflictResolutionSection
             values={belief.valuesAnalysis}
@@ -294,6 +294,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             disputeTypes={belief.disputeTypes}
             obstacles={belief.obstacles}
             compromises={belief.compromises}
+            alternatives={belief.alternatives}
             biases={belief.biases}
             interestsDashboardHref={`/beliefs/${belief.slug}/interests`}
             readout={conflictReadout}

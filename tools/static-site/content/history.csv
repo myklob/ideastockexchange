@@ -4578,3 +4578,106 @@ day,page,score,moved
 2026-12-26,yearly-gain-us-median,0.00,-0.42 removed for yearly-gain-us-median-existing
 2026-12-26,young-child-cannot-weigh,0.01,+0.44 removed against brain-damage-repeated-head-hits; +0.01 added for brain-damage-tackle-football-will
 2026-12-26,youth-leagues-offer-tackle,0.09,+0.24 changed for young-child-cannot-weigh truth 0.46 0.50 argument_score -0.44 0.01; -0.12 changed against parents-already-weigh-serious argument_score 0.00 0.25
+2026-12-27,2021-study-major-financial-votes-2,-0.25,
+2026-12-27,2023-colorado-bill-have,0.00,+0.47 removed against version-sb23-213-senate-passed
+2026-12-27,2025-experiment-506-united-states,-0.25,
+2026-12-27,ai-written-novels-will,0.70,+0.21 changed for most-readers-cannot-reliably truth 0.88 0.54 argument_score 0.00 0.77
+2026-12-27,ban-individual-stocks-still-allows,0.55,
+2026-12-27,ban-official-leaves-conflict,1.37,+0.90 added for most-bills-119th-congress-restrict; +0.26 added for president-donald-trump-s-financial-2; +0.25 added for -
+2026-12-27,barring-members-congress-president,0.45,-0.55 added against ban-individual-stocks-still-allows; -0.44 changed for trades-placed-before-legislative truth 0.50 0.77 argument_score -0.25 -1.15; +0.38 added for 2021-study-major-financial-votes; -0.64 others 10
+2026-12-27,beatles-overrated,-0.87,-0.76 removed for same-2015-study-found; -0.59 changed for beatles-widely-repeated-sales linkage 1.00 0.34; +0.40 changed for rise-hip-hop-changed truth 0.50 0.54 argument_score 0.00 0.77; +0.04 changed for several-innovations-popularly-credited argument_score 0.92 1.00
+2026-12-27,bettors-could-move-score-argument,0.90,
+2026-12-27,china-cannot-rely-waiting-bring,0.39,
+2026-12-27,china-has-duty-use-force,0.90,
+2026-12-27,china-invade-taiwan,3.05,+0.73 added for chinese-invasion-taiwan-break-rule; +0.61 added for chinese-invasion-taiwan-do-severe; -0.73 added against china-has-duty-use-force; +0.00 others 11
+2026-12-27,china-recovering-its-own-territory,0.90,
+2026-12-27,chinese-invasion-taiwan-break-rule,0.90,
+2026-12-27,chinese-invasion-taiwan-do-severe,0.68,
+2026-12-27,chinese-invasion-taiwan-kill-thousands,0.68,
+2026-12-27,chinese-invasion-taiwan-probably-fail,0.68,
+2026-12-27,colorado-override-local-zoning,-0.69,-0.48 changed for least-three-communities-covered truth 0.56 0.50 argument_score 0.90 0.00; -0.48 changed against colorado-s-constitution-gives truth 0.51 0.57 argument_score 0.42 1.32; +0.19 changed for colorado-s-2024-transit truth 0.44 0.56 argument_score -0.23 1.15 linkage 1.00 0.34; -0.49 others 2
+2026-12-27,colorado-s-2024-transit,1.15,+0.90 added for hb24-1313-says-transit-oriented; +0.48 removed against hb24-1313-says-transit-oriented
+2026-12-27,colorado-s-constitution-gives,1.32,+0.90 added for six-colorado-cities-sued-state
+2026-12-27,congress-will-enforce-ban,0.26,+0.26 added for south-korean-civic-group-reported
+2026-12-27,december-9-2026-united-states,-0.25,
+2026-12-27,donald-trump-brought-republican-party,0.39,
+2026-12-27,donald-trump-republicans-who-say,1.80,
+2026-12-27,donald-trump-s-attempt-stay,0.42,
+2026-12-27,donald-trump-s-unpopularity-general,0.39,
+2026-12-27,election-often-comes-too-soon,0.77,
+2026-12-27,fear-losing-next-election-what,0.77,
+2026-12-27,federal-law-lets-officials-put,-0.25,
+2026-12-27,federal-reserve-barred-its,0.86,-0.96 changed for federal-reserve-barred-its-own truth 0.95 0.84 argument_score 0.00 -0.90; +0.42 added for two-regional-federal-reserve-presidents
+2026-12-27,federal-reserve-barred-its-own,-0.90,-0.90 added against federal-reserve-s-press-release
+2026-12-27,first-month-florida-district,0.00,+0.44 removed against large-florida-district-s-whole
+2026-12-27,forced-divestiture-imposes-real,0.83,+0.67 added for federal-law-lets-officials-put; +0.66 added for representative-morgan-griffith-virginia-told
+2026-12-27,french-voters-deserve-referendum-immigration,0.39,
+2026-12-27,french-voters-elect-national-rally,0.37,
+2026-12-27,global-recorded-music-revenue-has,0.90,+0.90 added for recorded-music-brought-31-7
+2026-12-27,holdings-ban-can-enacted,-0.09,-0.66 added against december-9-2026-united-states; -0.42 added against united-states-house-voted-232; +0.26 changed against senate-has-voted-stock-act truth 0.44 0.40 argument_score -0.47 -0.95; +0.23 added for may-2023-university-maryland-survey
+2026-12-27,holdings-ban-removes-conflict,1.06,+0.55 added for study-stock-trades-united-states; +0.26 added for wall-street-journal-review-found
+2026-12-27,invasion-removed-islamic-republic-could,0.42,
+2026-12-27,italians-whose-country-gave,0.39,-0.42 removed for italians-ranked-pineapple-pizza-among; +0.39 added for 2022-yougov-survey-across
+2026-12-27,keeping-remaining-united-states-sanctions,-0.14,
+2026-12-27,largest-recent-u-s,0.77,+0.35 changed for largest-recent-u-s-study truth 0.65 0.88 strength 0.30 0.75
+2026-12-27,least-three-communities-covered,0.00,-0.90 removed for colorado-s-hb24-1313-requires
+2026-12-27,lebron-james-has-had,-1.50,+0.48 changed for lebron-james-has-produced truth 0.51 0.56 argument_score 0.42 1.33; +0.15 changed for lebron-james-has-averaged truth 0.65 0.95; -0.27 changed against michael-jordan-s-career truth 0.51 0.56 argument_score 0.42 0.90; -0.27 changed against michael-jordan-was-better truth 0.51 0.56 argument_score 0.42 0.90
+2026-12-27,lebron-james-has-produced,1.33,+1.33 added for lebron-james-closed-2025; -0.42 removed for lebron-james-has-43-440
+2026-12-27,lifting-all-united-states-sanctions,0.64,
+2026-12-27,may-2023-university-maryland-survey,-0.25,
+2026-12-27,measures-trading-returns-belief-also,-0.09,-0.42 added against insider-s-conflicted-congress-project
+2026-12-27,michael-jordan-s-career,0.90,+0.48 changed for michael-jordan-s-career-totals truth 0.65 0.95 strength 0.30 0.90
+2026-12-27,michael-jordan-was-better,0.90,+0.48 changed for michael-jordan-had-nine-all truth 0.65 0.95 strength 0.30 0.90
+2026-12-27,more-american-adults-disliked,0.29,-0.42 removed for more-american-adults-disliked-pineapple; +0.29 added for yougov-poll-6-168
+2026-12-27,most-americans-march-2023,0.80,+0.41 added for yougov-poll-1-000; +0.39 added for october-2025-yougov-poll-1; -0.42 removed for most-americans-march-2023-yougov
+2026-12-27,most-new-american-films,0.90,+0.48 changed for most-new-american-films-still truth 0.65 0.95 strength 0.30 0.90
+2026-12-27,most-readers-cannot-reliably,0.77,+0.77 added for two-2026-experiments-905-u
+2026-12-27,national-rally-president-set-france,0.42,
+2026-12-27,national-rally-president-weaken-europe,0.42,
+2026-12-27,national-rally-s-plan-reserve,0.90,
+2026-12-27,national-rally-s-tax-cuts,0.26,
+2026-12-27,only-ground-forces-inside-iran,1.32,
+2026-12-27,opponents-cannot-point-benefit,-0.25,-0.25 added against member-congress-who-holds-shares
+2026-12-27,parties-have-governed-france-lost,0.90,
+2026-12-27,party-officials-who-cast-out,0.03,
+2026-12-27,people-taiwan-have-right-decide,0.39,
+2026-12-27,pineapple-belongs-pizza,1.98,+0.21 changed for pizza-has-always-changed argument_score 0.42 0.84; +0.19 changed for most-americans-march-2023 argument_score 0.42 0.80; +0.07 changed against more-american-adults-disliked truth 0.51 0.50 argument_score 0.42 0.29; +0.02 changed against italians-whose-country-gave argument_score 0.42 0.39
+2026-12-27,pizza-has-always-changed,0.84,+0.42 added for tomato-now-standard-pizza-reached
+2026-12-27,political-party-democracy-do-what,-0.64,
+2026-12-27,political-party-has-win-office,0.77,
+2026-12-27,political-party-seen-put-its,0.39,
+2026-12-27,prediction-markets-let-people-bet,-0.48,
+2026-12-27,president-donald-trump-s-financial,-0.25,
+2026-12-27,president-donald-trump-s-financial-2,-0.25,
+2026-12-27,pro-rata-payout-system,0.64,+0.64 added for most-big-music-streaming-platforms
+2026-12-27,public-trust-congress-five,0.25,+0.63 added for 2025-experiment-506-united-states
+2026-12-27,representative-morgan-griffith-virginia-told,-0.25,
+2026-12-27,republican-nominees-who-deny-2020,0.77,
+2026-12-27,republican-party-disassociate-itself-donald,0.88,
+2026-12-27,republican-party-respect-verdict-voters,0.90,
+2026-12-27,republican-party-split-if-cast,0.39,
+2026-12-27,rise-hip-hop-changed,0.77,+0.77 added for same-2015-study-found
+2026-12-27,rule-becomes-unremarkable-judicial,-0.90,-0.90 added against code-conduct-united-states-judges
+2026-12-27,schools-ban-phones-during,-0.12,-0.19 changed against largest-recent-u-s truth 0.51 0.54 argument_score 0.42 0.77; -0.07 changed against first-month-florida-district truth 0.80 0.88 argument_score -0.44 0.00 linkage 1.00 0.50
+2026-12-27,senate-has-voted-stock-act,-0.95,-0.90 added against united-states-senate-voted-73; +0.42 added for bill-united-states-senate-declined
+2026-12-27,sequels-now-take-far,0.90,+0.90 added for sequels-took-11-7; -0.42 removed for sequels-now-take-far-larger
+2026-12-27,several-innovations-popularly-credited,1.00,+0.42 added for woody-guthrie-s-1940-album; +0.08 changed for frank-sinatra-s-1955-album-2 truth 0.50 0.65; -0.42 removed for frank-sinatra-s-1955-album
+2026-12-27,south-korean-civic-group-reported,-0.25,
+2026-12-27,spotify-s-2024-rule,0.90,+0.90 added for since-2024-spotify-has; -0.42 removed for spotify-adopted-rule-2024-track
+2026-12-27,streaming-ended-piracy-driven,0.90,+0.90 added for worldwide-recorded-music-revenue-fell; -0.42 removed for global-recorded-music-revenue-has
+2026-12-27,streaming-has-made-harder,0.33,-0.41 changed against global-recorded-music-revenue-has truth 0.65 0.56 argument_score 0.00 0.90; -0.27 changed against streaming-ended-piracy-driven truth 0.51 0.56 argument_score 0.42 0.90; +0.27 changed for spotify-s-2024-rule truth 0.51 0.56 argument_score 0.42 0.90; +0.26 changed for pro-rata-payout-system truth 0.65 0.53 argument_score 0.00 0.64
+2026-12-27,study-stock-trades-united-states,-0.25,
+2026-12-27,trades-placed-before-legislative,-1.15,-0.90 added against published-summary-2025-study-inside
+2026-12-27,united-states-ground-forces-holding,0.42,
+2026-12-27,united-states-invade-iran,0.10,
+2026-12-27,united-states-invasion-iran-probably,0.68,
+2026-12-27,united-states-lift-its-remaining,1.43,
+2026-12-27,united-states-president-order-invasion,0.90,
+2026-12-27,united-states-sanctions-venezuela-s,0.68,
+2026-12-27,united-states-treasury-licenses-can,0.90,
+2026-12-27,use-force-china-against-taiwan,-0.04,
+2026-12-27,venezuela-needs-relief-united-states,0.64,
+2026-12-27,venezuela-s-ruling-party-has,0.90,
+2026-12-27,wall-street-journal-review-found,-0.25,
+2026-12-27,what-political-party-do-means,0.13,
+2026-12-27,white-house-says-president-donald,-0.25,

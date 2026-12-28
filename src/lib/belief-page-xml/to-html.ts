@@ -130,6 +130,8 @@ export function beliefPageToHtmlInput(p: BeliefPage, opts: ToHtmlOptions = {}): 
     resolution: {
       compromises: p.resolution.compromises.map((c) => c.label),
       obstacles: p.resolution.obstacles.map((o) => o.label),
+      supporterAlternatives: p.resolution.alternatives.filter((a) => a.side === 'supporters').map((a) => a.label),
+      opponentAlternatives: p.resolution.alternatives.filter((a) => a.side === 'opponents').map((a) => a.label),
       supporterBiases: p.biases.supporters.map((b) => b.label),
       opponentBiases: p.biases.opponents.map((b) => b.label),
     },

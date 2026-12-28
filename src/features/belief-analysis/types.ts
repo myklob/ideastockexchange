@@ -193,6 +193,7 @@ export interface BeliefWithRelations {
   impactAnalysis: ImpactData | null
   compromises: CompromiseItem[]
   obstacles: ObstacleItem[]
+  alternatives: AlternativeItem[]
   biases: BiasItem[]
   mediaResources: MediaItem[]
   legalEntries: LegalItem[]
@@ -758,6 +759,9 @@ export interface ObstacleItem {
   description: string
   score?: number | null
 }
+
+/** What one side would do if nothing is agreed. */
+export type AlternativeItem = ObstacleItem
 
 export interface BiasItem {
   id: number

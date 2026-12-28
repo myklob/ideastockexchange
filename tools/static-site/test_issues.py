@@ -96,6 +96,8 @@ class TestThePage(unittest.TestCase):
         box = re.search(r'<section\b[^>]*id="market-question".*?</section>', self.page('p/a.html'), re.S).group(0)
         self.assertIn('be above zero at the end of', box); self.assertIn('anyone can add a reason', box)
         self.assertIn('data/marks.csv', box); self.assertTrue(os.path.exists(os.path.join(self.out, 'data', 'marks.csv')))
+        self.assertIn('counted can change too', box, 'nothing leaves a change in how Scores are counted out of this number, so the question says it can come')
+        self.assertIn('data/recounts.csv', box); self.assertTrue(os.path.exists(os.path.join(self.out, 'data', 'recounts.csv')))
         self.assertNotIn('be above zero', self.page('p/p1.html')); self.assertNotIn('id="market-question"', self.page('p/b.html'))
 
     def test_an_issue_with_no_page_stops_the_build(self):

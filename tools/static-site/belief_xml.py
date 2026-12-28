@@ -35,7 +35,7 @@ TIER = {
 }
 
 CARRIED = {'argument', 'evidence', 'value', 'interest', 'shared_interest', 'motive', 'assumption', 'criterion',
-           'cba', 'compromise', 'obstacle', 'bias', 'upstream', 'downstream', 'similar', 'definition',
+           'cba', 'compromise', 'obstacle', 'alternative', 'bias', 'upstream', 'downstream', 'similar', 'definition',
            'short_term', 'long_term', 'category', 'component', 'falsify', 'prediction', 'dispute', 'law', 'media',
            'person'}
 STANCE = {'agree': 'supports', 'disagree': 'weakens'}
@@ -209,6 +209,9 @@ class Converter:
             if x.get('term'):
                 definitions.append(_el('definition', [('term', x['term']), ('value', x.get('definition', ''))], 2))
 
+        alternatives = [_el('alternative', [('id', nid('res', 'b')), ('label', self.text(r)), ('side', who)], 3)
+                        for side, who in (('agree', 'supporters'), ('disagree', 'opponents')) for r in by[('alternative', side)] if self.text(r)]
+
         category, subcategory = self.topics.get(p.get('topic', ''), ('', ''))
         body = [
             _el('argument-trees', [], 1, [
@@ -247,7 +250,7 @@ class Converter:
                 _el('compromises', [], 2, labelled('compromise', '', 'compromise', 'res')),
                 _el('obstacles', [], 2, labelled('obstacle', 'agree', 'obstacle', 'res', 'o')
                     + labelled('obstacle', 'disagree', 'obstacle', 'res', 'o')),
-            ]),
+            ] + ([_el('best-alternatives', [], 2, alternatives)] if alternatives else [])),
             _el('biases', [], 1, [
                 _el('affecting-supporters', [], 2, labelled('bias', 'agree', 'bias', 'bias', 's')),
                 _el('affecting-opponents', [], 2, labelled('bias', 'disagree', 'bias', 'bias', 'o')),

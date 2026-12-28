@@ -14,20 +14,29 @@ on:
 
 # actions: write is what lets intake.py start the publish workflow after a vote lands on master; a push made
 # with the workflow's own token starts no push-triggered run on its own, so without it the counts never show.
-# There is no concurrency group: a group holds one pending run and cancels the rest, and a cancelled vote is a
-# vote lost. Two votes at once race on votes.csv instead, and intake.py rebases and retries until they converge.
 permissions:
   contents: write
   issues: write
   pull-requests: write
   actions: write
 
+# One run at a time for one issue, so a form as it was first sent is never written down after its correction. A group holds one
+# pending run and cancels the rest, which for one issue drops only an older reading of the same form. A run that will read
+# nothing, because its issue is closed, has a group of its own, or it would cancel a correction still waiting to be read. Two
+# issues share no group, because a cancelled vote is a vote lost: two votes at once race on votes.csv instead, and intake.py
+# rebases and retries until they converge.
+concurrency:
+  group: intake-${{ github.event.issue.number }}${{ github.event.issue.state != 'open' && !contains(github.event.issue.labels.*.name, 'stake') && '-unread' || '' }}
+  cancel-in-progress: false
+
 jobs:
   intake:
-    # Only the eight forms. The label is what the form sets; the heading is the fallback for an issue whose
-    # label did not stick, which happens when the label does not exist in the repository yet.
+    # Only the eight forms, and only while the issue is open. A stake's issue is closed as soon as the stake is recorded, and
+    # the stake can be corrected until its day is over, so an edit to that one is read all the same. The label is what the form
+    # sets; the heading is the fallback for an issue whose label did not stick, which happens when the label does not exist in
+    # the repository yet.
     if: >-
-      github.event.issue.state == 'open' && (
+      (github.event.issue.state == 'open' || contains(github.event.issue.labels.*.name, 'stake')) && (
         contains(github.event.issue.labels.*.name, 'contribution') ||
         contains(github.event.issue.labels.*.name, 'belief') ||
         contains(github.event.issue.labels.*.name, 'vote') ||
@@ -46,6 +55,8 @@ jobs:
         contains(github.event.issue.body, '### Claim address')
       )
     runs-on: ubuntu-latest
+    # A run takes a minute or two. One that is stuck would hold every later correction of its form behind it.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:

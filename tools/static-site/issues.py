@@ -86,12 +86,13 @@ def question(statement, address, day, site):
     return dict(title=f'Will the Idea Stock Exchange Score of "{statement.rstrip(".")}" be above zero at the end of {day}?',
                 case=f'A Score above zero means more has been argued for the belief than against it. The reasons on both sides are at {address}',
                 source=f'The Score recorded for that day (UTC) in {site}data/marks.csv, written once and never changed. A Score of 0.00 settles No',
-                close=str(day), address=address)
+                close=str(day), address=address, changes=f'{site}data/recounts.csv')
 
 
 def as_text(q):
     return (f'Title: {q["title"]}\nThe case for it: {q["case"]}\nSettlement source: {q["source"]}\nClose date: {q["close"]}\n'
-            'To know before listing it: anyone can add a reason to the page, and each one shows the account that added it.')
+            'To know before listing it: anyone can add a reason to the page, and each one shows the account that added it. How a Score is '
+            f'counted can change too, and what each change did to this one is in {q["changes"]}')
 
 
 def export(data, rows):

@@ -114,6 +114,36 @@ describe('what the published site needs from the format', () => {
   })
 })
 
+describe('what each side would do if nothing is agreed', () => {
+  const page = () => {
+    const p = emptyBeliefPage('bel-arena', 'The city should pay for a new arena.', 'City budgets')
+    p.resolution.alternatives.push(
+      { id: 'res-arena-b01', label: 'Without a deal, the team can stay in the arena it has.', side: 'supporters' },
+      { id: 'res-arena-b02', label: "Without a deal, opponents can put the subsidy to the city's voters.", side: 'opponents' },
+    )
+    return p
+  }
+
+  it('is kept with its side, and reaches the generated page under its own heading', () => {
+    const p = page()
+    expect(checkBeliefPage(p)).toEqual([])
+    expect(parseBeliefPageXml(serializeBeliefPage(p))).toEqual(p)
+    const { resolution } = beliefPageToHtmlInput(p)
+    expect(resolution?.supporterAlternatives).toEqual(['Without a deal, the team can stay in the arena it has.'])
+    expect(resolution?.opponentAlternatives).toEqual(["Without a deal, opponents can put the subsidy to the city's voters."])
+  })
+
+  it('is left out of a file that has none, and refused without a side', () => {
+    expect(serializeBeliefPage(emptyBeliefPage('bel-a', 'A.'))).not.toContain('best-alternatives')
+    expect(() => parseBeliefPageXml(serializeBeliefPage(page()).replace(' side="supporters"', ''))).toThrow(/side/)
+  })
+
+  it.runIf(hasXmllint)('and the XSD accepts it with a side and refuses it without one', () => {
+    expect(xsdValid(serializeBeliefPage(page()))).toBe(true)
+    expect(xsdValid(serializeBeliefPage(page()).replace(' side="supporters"', ''))).toBe(false)
+  })
+})
+
 describe('parseBeliefPageXml rejects what the schema forbids', () => {
   const bad = (from: string, to: string) => () => parseBeliefPageXml(EXAMPLE.replace(from, to))
 

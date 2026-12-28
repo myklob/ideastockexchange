@@ -611,6 +611,7 @@ DEFAULT_WHY = 'the kind a claim is taken to be when nothing in its wording says 
 USED_AS = (('prediction', 'predictive', 'a prediction'), ('falsify', 'predictive', 'a result that would strengthen or weaken a belief'),
            ('evidence', 'empirical', 'a finding'), ('law', 'legal', 'a law or ruling'), ('definition', 'definitional', 'a definition'),
            ('criterion', 'definitional', 'a yardstick'), ('compromise', 'policy', 'a compromise'),
+           ('alternative', 'predictive', 'what a side would do if nothing is agreed'),
            ('cba', 'causal', 'a cost or benefit of acting'), ('short_term', 'causal', 'a short-term effect'),
            ('long_term', 'causal', 'a long-term effect'))
 TYPED = {'empirical': 'empirical', 'causal': 'causal', 'definitional': 'definitional', 'legal': 'legal', 'normative': None}
