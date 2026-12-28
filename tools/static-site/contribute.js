@@ -21,6 +21,9 @@
   /* The kinds of claim a section's duplicate check looks at: an interest form matches interests, every other
      form matches beliefs and claims, so an interest is never offered as a duplicate of a reason. */
   var INTEREST_SECTIONS = ['interest', 'interest_listing'];
+  /* parts whose entries are not a claim's page, so words there that read like a claim are still an entry: a variant of the
+     claim, a work, and what is only words (intake.CELLS_ONLY) */
+  var NOT_A_CLAIM = ['similar', 'media', 'value', 'dispute', 'definition', 'topic_values', 'stack'];
   /* Field ids -> the labels GitHub renders them under, for Copy as text: the copied text is the issue as the
      intake Action reads it, so it can be pasted into an issue, an email or a message and still parse. */
   var LABELS = {page: 'Page', section: 'Section', side: 'Side', text: 'The claim', source: 'Source', url: 'URL',
@@ -435,6 +438,18 @@
     showVotes(document);
   }
 
+  /* Whether anything is typed beside the claim itself: a source, a reading, an estimate. */
+  function typedBeside(form) {
+    var inputs = form.querySelectorAll('input[name]');
+    for (var i = 0; i < inputs.length; i++) if (inputs[i].getAttribute('type') !== 'hidden' && inputs[i].name !== 'category' && inputs[i].value.trim()) return true;
+    return false;
+  }
+  /* The claim is listed on this page already: the button opens its own page, where the thumbs are, unless there is
+     something new about it to send. */
+  function sayHere(form) {
+    if (form.openPage) form.querySelector('button[type=submit]').textContent = typedBeside(form) ? 'Already here: send what is new about it' : 'This is already here: open it and vote';
+  }
+
   function showMatches(form, matches) {
     var dup = form.querySelector('.dup'), button = form.querySelector('button[type=submit]');
     var repo = form.getAttribute('data-repo'), site = (form.getAttribute('data-index') || '').replace(/data\/[^\/]*$/, '');
@@ -442,13 +457,12 @@
     form.openPage = null;
     button.textContent = button.getAttribute('data-label') || button.textContent;
     if (!matches.length) return;
-    /* a variant typed into Similar Beliefs is meant to read alike, and a denial is not the claim it denies */
-    var merged = matches[0].score >= MERGE && !matches[0].opposite && form.getAttribute('data-section') !== 'similar';
+    /* a variant typed into Similar Beliefs is meant to read alike, a denial is not the claim it denies, and what is only words is no claim's page */
+    var merged = matches[0].score >= MERGE && !matches[0].opposite && NOT_A_CLAIM.indexOf(form.getAttribute('data-section')) < 0;
     var top = matches[0].claim, here = merged && onThisPage(top.key);
     if (here) {
-      /* already a row here: the button opens the claim's own page, where the thumbs up and down are on the heading line */
       form.openPage = top.page ? site + top.page : null;
-      button.textContent = 'This is already here: open it and vote';
+      sayHere(form);
     } else if (merged) {
       /* on the site, but not on this page: submitting places the claim already here as a row on this page */
       button.textContent = 'Already on the site; add it here as well';
@@ -496,9 +510,10 @@
         });
       }, DEBOUNCE);
     });
+    form.addEventListener('input', function () { sayHere(form); });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (form.openPage) { window.location.href = form.openPage; return; }
+      if (form.openPage && !typedBeside(form)) { window.location.href = form.openPage; return; }
       var fields = {}, inputs = form.querySelectorAll('[name]');
       for (var i = 0; i < inputs.length; i++) fields[inputs[i].name] = inputs[i].value.trim();
       var url = issueUrl(form.getAttribute('data-repo'), section, form.getAttribute('data-side'), form.getAttribute('data-page'), fields);
@@ -656,7 +671,7 @@
 
   var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
     nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
-    pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
+    pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

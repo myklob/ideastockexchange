@@ -15,7 +15,10 @@ The second job is the one the owner asked for: a claim that is already on the si
 The page checks as the reader types, with a port of the same measure, and this checks again with the real one
 (similarity.py, over the full tables, drafts included). At or above MERGE the submission is the existing claim
 and is counted as the submitter's vote for it; if that claim is not yet a row on the page it was submitted to,
-a pull request adds just that row, so the placement the reader proposed is kept. Between FLAG and MERGE the rows
+a pull request adds just that row, so the placement the reader proposed is kept. If it is a row there and the form
+holds something the row does not (a newer reading, another source), the vote is counted and the issue stays open for
+the maintainer, because no post changes a stored row (not_there_yet). A work is matched by its title and never with a
+claim, and words for a cell that is only words (CELLS_ONLY) are matched with nothing. Between FLAG and MERGE the rows
 are added and the maintainer is shown the near matches to decide. A vote never moves a score; it is recorded in
 content/votes.csv, one row per (page, on, login), latest wins, and the site shows it next to the analysis as what
 people think. `on` is empty for a vote on whether a claim is true, and is the page a row sits on for a vote on
@@ -106,6 +109,7 @@ SIDES = ('agree', 'disagree')
 NO_SIDE = ('criterion', 'component', 'short_term', 'long_term', 'value', 'shared_interest', 'compromise', 'dispute', 'definition',
            'interest_listing', 'direction', 'stack', 'common', 'criteria', 'related')
 TEXT_ONLY = ('value', 'dispute', 'definition')          # a row with no page of its own, only words
+CELLS_ONLY = TEXT_ONLY + ('topic_values', 'stack')      # with the cells of a topic page that are only words: what is typed is never a claim's page
 INTEREST_SECTIONS = ('interest', 'interest_listing')     # rows that point at an interest page
 # the fixed categories of a topic cell, where the cell has them; rung is typed and checked by RUNG
 CATEGORIES = {'direction': ('-100', '-50', '0', '+50', '+100'), 'strength': ('Modest', 'Moderate', 'Strong', 'Total'),
@@ -218,7 +222,8 @@ def submission(issue):
     labels = {(l.get('name') if isinstance(l, dict) else l) for l in issue.get('labels') or []}
     form = form_of(labels, parsed)
     if form is None: raise IntakeError("this issue did not come from one of the site's forms; nothing to do")
-    fields = {fid: (parsed.get(label) or '').strip() for label, fid in FIELDS[form].items()}
+    # a sentence, a source or a figure is one line in the tables however its box was typed; an outline, and a note to the maintainer, are as typed
+    fields = {fid: v.strip() if form == 'outline' or fid == 'why' else ' '.join(v.split()) for fid, v in ((fid, parsed.get(label) or '') for label, fid in FIELDS[form].items())}
     when = (issue.get('updated_at') or issue.get('created_at') or '')[:10]
     return {'form': form, 'fields': fields, 'number': int(issue.get('number') or 0),
             'login': (issue.get('user') or {}).get('login') or 'anonymous',
@@ -386,6 +391,22 @@ def left_out(f):
     return out + [f'{LEFT_OUT}{x}. The Respond link beside an argument fills in that box and the Kind of post that goes with it.' for x in boxes(f, unused_row(f))]
 
 
+def not_there_yet(f, tables, key):
+    """The filled-in boxes an entry of this kind takes and whose words are nowhere on the entry this claim already has on the
+    page: a newer reading, another source. None where the claim is not listed on that page."""
+    mine = [e for e in tables.edges if e.get('page') == f.get('page') and e.get('claim') == key]
+    mine = [e for e in mine if e.get('section') == f.get('section')] or mine
+    if not mine: return None
+    fold, page = _fold, tables.by_key.get(key) or {}
+    held = [page.get('where_found')]           # where a work is found is on the work's own page
+    for e in mine: held += [*(e.get(c) for c in IT.EDGE_COLS if c != 'extra'), *IT.parse_extra(e.get('extra')).values(), (tables.by_key.get(e.get('who')) or {}).get('text')]
+    held = {fold(v) for v in held} - {''}
+    figures = {_number(v) for v in held} - {None}
+    known = lambda v: not fold(v) or fold(v) in held or fold(_cell(IT.tidy_address(v))) in held or _number(v) in figures
+    other = {fid for ids, sections, _ in ONLY_FOR if f.get('section') not in sections for fid in ids}.union(('page', 'section', 'side', 'text', 'tag', 'row'))
+    return boxes(f, [fid for fid in FIELDS['contribution'].values() if fid not in other and not known(f.get(fid))])
+
+
 def typed_notes(f, tables):
     """What the pull request says of the boxes that are not on the entry in the words they were typed in."""
     notes = []
@@ -398,6 +419,11 @@ def typed_notes(f, tables):
     return notes + left_out(f)
 
 
+def _fold(v):
+    """Typed words as they are compared: in small letters, with one space between them and no full stop at the end."""
+    return ' '.join(str(v or '').lower().split()).strip(' .')
+
+
 def _number(v):
     try: x = float(str(v).replace(',', '').strip())
     except ValueError: return None
@@ -407,29 +433,31 @@ def _number(v):
 def estimate(f, tables):
     """A cost or benefit's estimate as the reader typed it: ({column: value}, notes). A number is copied onto the
     row only when it is one; the units become the row's category, the column the page reads them from; who
-    gains or pays becomes the row's interest when it names an interest page by key or by its exact words."""
+    gains or pays becomes the row's interest when it names an interest page by key or by its words. A note on
+    what was typed and not copied starts with LEFT_OUT, so the sender is told as well as the maintainer."""
     cols, notes = {}, []
     for fid, col in ESTIMATE:
         raw = (f.get(fid) or '').strip()
         if not raw: continue
         x = _number(raw)
-        if x is None: notes.append(f'The {col.replace("mag_", "").replace("magnitude", "estimate")} typed, {raw!r}, is not a number, so it was not copied.'); continue
+        if x is None:
+            alone = ' Write the number alone, and what it counts (dollars, for one) in Units.' if _number(re.sub(r'[^\d.,-]', '', raw)) is not None else ''
+            notes.append(f'{LEFT_OUT}{boxes(f, (fid,))[0]}. It is not a number.{alone}'); continue
         if x < 0: notes.append(f'{raw} was typed as negative; magnitudes are written positive and the side says whether it is a cost.')
         x = abs(x)
         cols[col] = int(x) if x == int(x) else x
     lo, hi, mid = cols.get('mag_low'), cols.get('mag_high'), cols.get('magnitude')
     if lo is not None and hi is not None and lo > hi:
-        notes.append(f'The low end ({lo}) is above the high end ({hi}), so the range was not copied.')
+        notes.append(f'{LEFT_OUT}{", ".join(boxes(f, ("mag_low", "mag_high")))}. The low end is above the high end.')
         cols.pop('mag_low'); cols.pop('mag_high')
     elif mid is not None and ((lo is not None and mid < lo) or (hi is not None and mid > hi)):
         notes.append('The estimate falls outside the range typed with it; check which is meant before merging.')
     if f.get('units'): cols['category'] = f['units'].strip()
     who = (f.get('who') or '').strip()
     if who:
-        hit = next((p['key'] for p in tables.pages if p.get('kind') == 'interest'
-                    and (p['key'] == who or (p.get('text') or '').strip().lower() == who.lower())), None)
+        hit = next((p['key'] for p in tables.pages if p.get('kind') == 'interest' and (p['key'] == who or _fold(p.get('text')) == _fold(who))), None)
         if hit: cols['who'] = hit
-        else: notes.append(f'Who gains or pays, in the submitter\'s words: {who}. No interest page says exactly that, so the row names none yet.')
+        else: notes.append(f'{LEFT_OUT}{boxes(f, ("who",))[0]}. No interest on the site says exactly that. Add it as an interest on the belief\'s page first, and a cost or benefit can then name it.')
     if cols.get('magnitude') is not None and not f.get('units'):
         notes.append('An estimate was typed with no units, so it cannot be priced until the units are filled in.')
     return cols, notes
@@ -699,7 +727,6 @@ def place_existing(sub, tables, hit):
     if sub['form'] != 'contribution': return None
     f = sub['fields']; section, page = f['section'], f['page']
     topic = check_contribution(f, tables)
-    if section in TEXT_ONLY or section == 'topic_values': return None
     want = 'interest' if section in INTEREST_SECTIONS else ('media' if section == 'media' else 'claim')
     have = 'claim' if hit['kind'] in ('belief', 'claim') else hit['kind']
     if want != have or hit['key'] == page: return None
@@ -1547,30 +1574,42 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     kinds = None
     if sub['form'] == 'contribution':
         kinds = ('interest',) if sub['fields']['section'] in INTEREST_SECTIONS else ('belief', 'claim')
-    near = matcher.nearest(text, kinds=kinds)
+    if sub['form'] == 'contribution' and sub['fields']['section'] == 'media':
+        # a work is known by its title, and one that reads like a claim is still a work
+        near = [dict(p, score=1.0, opposite=False) for p in tables.pages if p.get('kind') == 'media' and _fold(p.get('text')) == _fold(text)][:1]
+    else: near = matcher.nearest(text, kinds=kinds)
     pages, edges, notes = [], [], []
     hit = None
     # a denial of a claim is not that claim, and a variant filed under Similar Beliefs is meant to read alike
     # reads alike and says the same: not a denial, not turned round, not one word swapped ('expand' for 'reduce')
     same = near and near[0]['score'] >= MERGE and not near[0]['opposite'] and not reverses(text, near[0]['text']) \
         and not substitutes(text, near[0]['text'])
-    if same and sub['fields'].get('section') != 'similar':
-        hit = near[0]
+    if same and sub['fields'].get('section') not in ('similar', *CELLS_ONLY):
+        hit = near[0]; thing = {'media': 'work', 'interest': 'interest'}.get(hit['kind'], 'claim')
         placed = place_existing(sub, tables, hit)
+        new = not_there_yet(sub['fields'], tables, hit['key']) if placed is None and sub['form'] == 'contribution' else None
+        if new:
+            # listed there already, with something typed beside it that the entry does not hold: a post changes no entry, so somebody reads it
+            vote_for(hit['key'], 'agree', f'This is already listed on that page, so it is counted as your vote to agree with it, and nothing was added. What you typed '
+                                          f'beside it is not on the entry yet: {inert(", ".join(new))}. A post changes no entry already there, so this is left on this issue '
+                                          f'for the maintainer, and the issue stays open.' + ''.join(f' {inert(x)}' for x in left_out(sub['fields'])))
+            if git.has_branch(n):
+                git.close_pr(n, f'#{n} was edited and now matches a{"n" * (thing[0] == "i")} {thing} already on that page, so it was counted as a vote for that {thing} and this pull request is closed.')
+            return {'did': 'request', 'key': hit['key'], 'score': hit['score'], 'asks': new}
         # a claim that stands there already takes nothing else from the form, so what else was typed is named, with where it goes
-        rest = boxes(sub['fields'], [fid for fid in FIELDS[sub['form']].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(sub['fields']))) if placed is None else []
+        rest = boxes(sub['fields'], [fid for fid in FIELDS[sub['form']].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(sub['fields']))) if placed is None and new is None else []
+        rest = [f'{LEFT_OUT}{", ".join(rest)}. What you typed can be added on the page of the {thing}: {page_link(hit["key"])}#take-part.'] if rest else left_out(sub['fields']) if new is not None else []
         vote_for(hit['key'], 'agree', f'This is already on the site, so it is counted as your vote to agree with it '
-                                       f'(you put it forward as true). Matched at {hit["score"]:.2f}.'
-                                       + (f' {LEFT_OUT}{inert(", ".join(rest))}. What you typed can be added on the page of the claim: {page_link(hit["key"])}#take-part.' if rest else ''))
+                                       f'(you put it forward as true). Matched at {hit["score"]:.2f}.' + ''.join(f' {inert(x)}' for x in rest))
         git.label(n, 'duplicate')
         if placed is None:
             if git.has_branch(n):
-                git.close_pr(n, f'#{n} was edited and now matches a claim already on the site, so it was counted as a vote for that claim and this pull request is closed.')
+                git.close_pr(n, f'#{n} was edited and now matches a{"n" * (thing[0] == "i")} {thing} already on the site, so it was counted as a vote for that {thing} and this pull request is closed.')
             git.close(n)
             return {'did': 'duplicate', 'key': hit['key'], 'score': hit['score']}
         # on the site, but not on this page: the row the reader proposed is kept, pointing at the existing claim
         edges = [placed]
-        notes = ['The claim already has a page, so no page is added; this row files it where the submitter put it.'] + typed_notes(sub['fields'], tables)
+        notes = [f'The {thing} already has a page, so no page is added; this row files it where the submitter put it.'] + typed_notes(sub['fields'], tables)
     else:
         pages, edges, notes = rows_for(sub, tables)
     notes = aimed + notes
@@ -1608,7 +1647,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if existed:
         comment = [f'Updated: the pull request now carries the rows as you edited them: {url}.']
     elif hit is not None:
-        comment = [f'That claim is already on the site, so your submission counts as a vote for it, and a pull request now files it as a row '
+        comment = [f'That {thing} is already on the site, so your submission counts as a vote for it, and a pull request now files it as a row '
                    f'where you put it: {url}. The maintainer merges it and the site rebuilds. {NO_MOVE}']
     else:
         comment = [f'Thank you. A pull request now carries your rows: {url}. The maintainer merges it and the site rebuilds.']

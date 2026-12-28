@@ -639,7 +639,8 @@ def sections(min_voters=3):
             'a short form; a few take none, among them What Would Change the Answer and the Scoring Engine, which the site '
             'works out for itself. Submitting a form opens a prefilled GitHub issue; you '
             'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
-            'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
+            'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here. '
+            'Anything new typed with it, such as a newer reading or another source, waits for the maintainer to add.',
             'To answer a reason, finding, prediction or work that has a page of its own (whether it is true, its linkage '
             'to this claim, its importance, whether it repeats another, or a mistake in its reasoning), use the '
             '<em>Respond to this argument</em> link under it (finding, prediction or work, for those): it opens a page that '

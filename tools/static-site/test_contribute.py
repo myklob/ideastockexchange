@@ -29,7 +29,7 @@ out.nearest = job.queries.map(function (q) {
 out.kinds = job.kinds.map(function (q) {
   return C.nearest(q.text, model, 5, q.kinds).map(function (m) { return {key: m.claim.key, kind: m.claim.kind, score: m.score}; });
 });
-out.interestSections = C.INTEREST_SECTIONS;
+out.interestSections = C.INTEREST_SECTIONS; out.notAClaim = C.NOT_A_CLAIM;
 out.urls = job.urls.map(function (u) { return C.issueUrl(REPO, u.section, u.side, u.page, u.fields); });
 out.vote = C.voteUrl(REPO, 'some-key', 'disagree');
 out.voteOn = C.voteUrl(REPO, 'some-key', 'agree', 'some-page');
@@ -127,6 +127,7 @@ class TestTheScoringPort(unittest.TestCase):
         need is never offered as a duplicate of a reason. The Action filters the same way."""
         import intake
         self.assertEqual(self.out['interestSections'], list(intake.INTEREST_SECTIONS))
+        self.assertEqual(set(self.out['notAClaim']), {'similar', 'media', *intake.CELLS_ONLY}, 'the page would promise a vote for words intake files, or the other way round')
         as_interest, as_claim, exact_claim, exact_interest = self.out['kinds']
         self.assertTrue(as_interest); self.assertEqual(as_interest[0]['kind'], 'interest'); self.assertGreaterEqual(as_interest[0]['score'], S.MERGE)
         self.assertTrue(all(m['kind'] == 'interest' for m in as_interest))
@@ -600,6 +601,65 @@ class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
             self.assertFalse(r['open'], f'{how}: the script claimed a link it could not serve'); self.assertEqual(r['forms'], 0, how)
 
 
+LISTED = PAGE + r"""
+var out = {steps: []}, C = load();
+global.setTimeout = function (fn) { fn(); return 1; };
+C.useForms(job.forms);
+put('<table><tbody><tr><td><a href="held.html">' + job.held + '</a></td></tr></tbody></table>');
+function type(form, name, words) { var n = form.querySelector('[name=' + name + ']'); n.value = words; n.fire('input'); }
+job.steps.forEach(function (s) {
+  var form = C.formFor(put(s.link)); global.window.location.href = '';
+  s.typed.forEach(function (t) { type(form, t[0], t[1]); });
+  if (asked.length && !asked[0].done) { asked[0].done = true; arrive(asked[0], 200, JSON.stringify({claims: job.claims})); s.typed.forEach(function (t) { type(form, t[0], t[1]); }); }
+  var r = {button: form.querySelector('button[type=submit]').textContent, says: form.querySelector('.dup').textContent, before: opened.length};
+  form.fire('submit'); r.went = global.window.location.href; r.url = opened.length > r.before ? opened.pop() : null;
+  if (s.typed.length > 1) { type(form, s.typed[1][0], ''); r.cleared = form.querySelector('button[type=submit]').textContent; }
+  out.steps.push(r);
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+class TestWhatIsNewAboutAListedClaimCanBeSent(unittest.TestCase):
+    """Words the page lists already turned the form's button into a link to that claim's page, so a newer reading typed
+    beside them went nowhere. The button sends the form where something else is filled in, and intake keeps the issue
+    open for the maintainer. In a part whose entries are only words, a claim that reads the same is not the entry."""
+
+    HELD, AWAY = 'Summer street temperature is a fair yardstick for tree planting.', 'Trees cool the streets beneath them.'
+
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
+        import render_site as RS
+        import intake
+        cls.intake = intake
+        cls.words_only = [s for s in intake.CELLS_ONLY]
+        link = lambda section: RS.add_form('../', section, 'agree', 'home')
+        steps = [('criterion', [('text', cls.HELD)]), ('criterion', [('text', cls.HELD), ('reading', '31 C, City survey, 2026')]), ('criterion', [('text', cls.AWAY)])]
+        steps += [(s, [('text', cls.HELD)]) for s in ('similar', 'media', *cls.words_only)] + [('rung', [('text', cls.HELD), ('category', 'A.1')])]
+        claims = [{'key': k, 'kind': 'claim', 'text': t, 'page': f'p/{k}.html'} for k, t in (('held', cls.HELD), ('away', cls.AWAY))]
+        cls.out = run_node({'script': '../contribute.js', 'foot': RS.github_forms('home'), 'forms': RS.forms_fragment(), 'held': cls.HELD, 'claims': claims,
+                            'steps': [{'link': link(s), 'typed': t} for s, t in steps]}, LISTED)['steps']
+
+    def test_the_claim_alone_opens_its_page_and_with_something_beside_it_the_form_is_sent(self):
+        alone, beside, away = self.out[:3]
+        self.assertEqual((alone['button'], alone['went'], alone['url']), ('This is already here: open it and vote', '../p/held.html', None))
+        self.assertEqual((beside['button'], beside['went']), ('Already here: send what is new about it', ''))
+        sent = parse_qs(urlsplit(beside['url']).query)
+        self.assertEqual((sent['page'], sent['section'], sent['text'], sent['reading']), (['home'], ['criterion'], [self.HELD], ['31 C, City survey, 2026']))
+        self.assertEqual(beside['cleared'], 'This is already here: open it and vote', 'the button still offers to send what was taken out again')
+        self.assertEqual((away['button'], away['went']), ('Already on the site; add it here as well', '')); self.assertIn('section=criterion', away['url'])
+
+    def test_the_place_a_topic_page_asks_for_is_nothing_new(self):
+        placed = self.out[-1]; self.assertEqual((placed['button'], placed['went'], placed['url']), ('This is already here: open it and vote', '../p/held.html', None))
+
+    def test_a_part_whose_entries_are_only_words_takes_a_sentence_a_claim_has(self):
+        rest = self.out[3:-1]; self.assertEqual(len(rest), 2 + len(self.words_only)); self.assertGreaterEqual(len(self.words_only), 5)
+        for section, r in zip(('similar', 'media', *self.words_only), rest):
+            with self.subTest(section=section):
+                self.assertEqual((r['button'], r['went']), ('Add it', '')); self.assertIn(f'section={section}', r['url']); self.assertTrue(r['says'].startswith('Is it one of these?'), r['says'])
+
+
 class TestTheIssueFormsLoad(unittest.TestCase):
 
     # what YAML 1.1, which GitHub reads issue forms with, takes for a boolean or for nothing rather than a word
@@ -626,6 +686,15 @@ class TestTheIssueFormsLoad(unittest.TestCase):
                                  f'{os.path.basename(path)} line {i}: {value!r} is read as a boolean or null; quote it')
                 checked += 1
         self.assertGreater(checked, 50, 'the forms were not read')
+
+
+    def test_the_form_says_how_many_of_its_parts_are_a_topics(self):
+        import intake
+        with open(os.path.join(os.path.dirname(os.path.dirname(HERE)), '.github', 'ISSUE_TEMPLATE', 'contribute.yml'), encoding='utf-8') as fh: form = fh.read()
+        box = form[form.index('id: section'):form.index('id: side')]; parts = re.findall(r'^        - (\w+)$', box, re.M)
+        self.assertEqual(sorted(parts), sorted(intake.SECTIONS)); n = len(intake.TOPIC_SECTIONS); self.assertEqual(set(parts[-n:]), set(intake.TOPIC_SECTIONS))
+        said = re.search(r'The last (\w+) are the cells of a topic page\.', box).group(1)
+        self.assertEqual('one two three four five six seven eight nine ten eleven twelve'.split().index(said) + 1, n)
 
 
 TITLER = PAGE + r"""

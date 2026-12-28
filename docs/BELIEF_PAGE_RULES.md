@@ -802,7 +802,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
     carries Feels true and Feels false thumbs after the score badge, with their counts,
     zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
-    a vote for the claim already here. A thumb is one click, kept in the
+    a vote for the claim already here (with something new typed beside it, such as
+    a newer reading, into sending that to the maintainer). A thumb is one click, kept in the
     reader's own browser, with a link that has it counted for everyone on GitHub. Under the
     heading's meta line the page asks how much the reader supports the belief, 1 to 10, kept the same way. A vote is shown as what a person feels,
     next to what the analysis says, and never moves a score. On the built site the

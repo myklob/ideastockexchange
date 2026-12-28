@@ -345,11 +345,16 @@ class TestTheFlow(unittest.TestCase):
             self.assertIn('Not filed: Estimate ("40"), Who gains or pays ("\uff20bob"). An estimate, its units, and who gains or pays go with a cost or a benefit.', text)
             self.assertNotRegex(text, r'#(?:12|3)\b|@bob')
         self.assertIn('It resolves \uff033.', body); self.assertIn('Closes #7', body)
-        # the claim is on the page already, so nothing else of the form is filed
-        done = self.go(contribute(text='Trees cool the streets beneath them.', source='City survey', why='See\nthe map. ' + 'x' * 900, number=8, **typed)); self.assertEqual(done['did'], 'duplicate')
+        # the claim is on the page already: what its entry has a place for is left for somebody to read, and the rest is named
+        done = self.go(contribute(text='Trees cool the streets beneath them.', source='City survey', why='See\nthe map. ' + 'x' * 900, number=8, **typed)); self.assertEqual(done['did'], 'request')
         reply = self.run.ran('gh', 'issue', 'comment', '8')[-1][-1]
-        self.assertIn('Not filed: Category ("Fixes \uff0312"), Source ("City survey"), Estimate ("40"), Who gains or pays ("\uff20bob"), Why it bears on the page ("See the map. xxx', reply)
-        self.assertIn('p/r1.html#take-part', reply); self.assertLess(len(reply), 1500)
+        self.assertIn('is not on the entry yet: Source ("City survey"), Why it bears on the page ("See the map. xxx', reply)
+        self.assertIn('Not filed: Category ("Fixes \uff0312"). A category is where', reply); self.assertIn('Not filed: Estimate ("40"), Who gains or pays ("\uff20bob"). An estimate', reply); self.assertLess(len(reply), 1500)
+        done = self.go(contribute(text='Trees cool the streets beneath them.', number=13, **typed)); self.assertEqual(done['did'], 'duplicate')
+        reply = self.run.ran('gh', 'issue', 'comment', '13')[-1][-1]; self.assertEqual(reply.count('Not filed: '), 2); self.assertIn('Not filed: Category ("Fixes \uff0312"). A category is where', reply)
+        # a claim typed on its own page has no entry there: everything typed beside it is named, with the page it can be added on
+        done = self.go(contribute(page='r1', text='Trees cool the streets beneath them.', source='City survey', number=14)); self.assertEqual(done['did'], 'duplicate')
+        reply = self.run.ran('gh', 'issue', 'comment', '14')[-1][-1]; self.assertIn('Not filed: Source ("City survey"). What you typed can be added on the page of the claim: ', reply); self.assertIn('p/r1.html#take-part', reply)
         # and it is on the site but not on this page: what the new entry takes is filed, and the rest is named
         done = self.go(contribute(page='b', text='Trees cool the streets beneath them.', number=9, **typed)); self.assertEqual(done['did'], 'placed')
         self.assertIn('Not filed: Category', self.run.ran('gh', 'issue', 'comment', '9')[-1][-1])
@@ -359,6 +364,71 @@ class TestTheFlow(unittest.TestCase):
         self.tagged('link.irrelevant', text='A cool street in one summer says nothing of the next.', number=12); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', '12')[-1][-1])
         # a form with no such box filled in is told nothing of the kind
         self.go(contribute(text='Street trees lift the sidewalk beside them.', source='City survey', number=10)); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', '10')[-1][-1])
+
+    def test_something_new_about_a_claim_the_page_lists_is_left_open_for_the_maintainer(self):
+        """A newer reading of a yardstick, another source or a new figure, sent with the words of an entry the page has. A post
+        changes no entry, so the issue used to close as a duplicate and the reading went with it."""
+        pages, edges = IT.read_csv(self.d)
+        pages.append(dict(key='w1', kind='media', text='Street Notes', where_found='https://example.org/notes')); edges.append(dict(page='a', section='media', side='agree', claim='w1'))
+        for e in edges:
+            if e['claim'] == 'e1': e['extra'] = 'url: https://example.org/survey'
+            if e['claim'] == 'k1': e['who'] = 'i1'
+        IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); self.matcher = K.Matcher(self.d)
+        before = self.tables()
+        with_reading = lambda text, **kw: (lambda ev: (ev['issue'].update(body=ev['issue']['body'] + f'\n\n### Latest reading\n\n{text}'), ev)[1])(
+            contribute(section='criterion', text='Summer street temperature is a fair yardstick for tree planting.', **kw))
+        run = Runner(say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-7\n'})
+        done = self.go(with_reading('31 C, City survey, 2026; see #4'), run=run)
+        self.assertEqual((done['did'], done['key']), ('request', 'c1'))
+        self.assertEqual(self.tables(), before, 'a post changed an entry already there')
+        self.assertEqual([(v['key'], v['vote']) for v in K.read_votes(os.path.join(self.d, 'votes.csv'))], [('c1', 'agree')])
+        reply = run.ran('gh', 'issue', 'comment', '7')[-1][-1]
+        self.assertIn('Latest reading ("31 C, City survey, 2026; see \uff034")', reply); self.assertIn('for the maintainer', reply); self.assertIn('stays open', reply)
+        self.assertFalse(run.ran('gh', 'issue', 'close')); self.assertFalse(run.ran('gh', 'issue', 'edit')); self.assertFalse(run.ran('gh', 'pr', 'create'))
+        self.assertEqual(len(run.ran('gh', 'pr', 'close')), 1, 'the pull request of the version before the edit is left open')
+        # what the entry says already is nothing new, however it is typed
+        same = [contribute(section='evidence', text='Shaded streets measure cooler than bare ones.', source='city survey,  2020.', number=8),
+                contribute(section='prediction', text='Planted blocks will read cooler within five years.', source='By 2031; the city heat map', number=9),
+                contribute(section='cba', text='Cooler streets reduce heat illness.', estimate=dict(magnitude='10.0', units='Cases'), number=10),
+                contribute(section='evidence', text='Shaded streets measure cooler than bare ones.', url='example.org/survey', number=12),
+                contribute(section='media', text='Street Notes', url='https://example.org/notes', number=13),
+                contribute(section='cba', text='Cooler streets reduce heat illness.', estimate=dict(who='residents need cool streets in summer'), number=14)]
+        for ev in same:
+            n = str(ev['issue']['number'])
+            with self.subTest(issue=n):
+                self.assertEqual(self.go(ev)['did'], 'duplicate'); self.assertTrue(self.run.ran('gh', 'issue', 'close', n)); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', n)[-1][-1])
+        # and a new figure is
+        done = self.go(contribute(section='cba', text='Cooler streets reduce heat illness.', estimate=dict(magnitude='12', units='cases'), number=11))
+        self.assertEqual(done['did'], 'request'); self.assertEqual(done['asks'], ['Estimate ("12")']); self.assertFalse(self.run.ran('gh', 'issue', 'close', '11'))
+
+    def test_a_work_is_known_by_its_title_and_never_taken_for_a_claim(self):
+        """A work posted a second time was given a second page, and one whose title a claim says was counted as a vote for the claim."""
+        pages, edges = IT.read_csv(self.d)
+        pages.append(dict(key='w1', kind='media', text='Street Notes', where_found='https://example.org/notes')); edges.append(dict(page='a', section='media', side='agree', claim='w1'))
+        IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); self.matcher = K.Matcher(self.d)
+        done = self.go(contribute(page='b', section='media', side='disagree', text='street notes', url='https://example.org/second-edition'))
+        self.assertEqual((done['did'], done['key'], done['pages']), ('placed', 'w1', []))
+        added = self.tables()[1][-1]; self.assertEqual({k: added.get(k) for k in ('page', 'section', 'side', 'claim')}, {'page': 'b', 'section': 'media', 'side': 'disagree', 'claim': 'w1'})
+        self.assertEqual(IT.parse_extra(added['extra'])['url'], 'https://example.org/second-edition')
+        self.assertTrue(self.run.ran('gh', 'issue', 'comment', '7')[-1][-1].startswith('That work is already on the site')); body = self.run.ran('gh', 'pr', 'create')[-1]; self.assertIn('The work already has a page', body[body.index('--body') + 1])
+        votes = K.read_votes(os.path.join(self.d, 'votes.csv')); self.assertEqual([v['key'] for v in votes], ['w1'])
+        # a title that is a claim's sentence is a work all the same
+        done = self.go(contribute(section='media', text='Trees cool the streets beneath them.', number=8)); self.assertEqual((done['did'], done['near']), ('pr', []))
+        self.assertEqual([(p['kind'], p['text']) for p in done['pages']], [('media', 'Trees cool the streets beneath them.')])
+        self.assertEqual(K.read_votes(os.path.join(self.d, 'votes.csv')), votes)
+
+    def test_a_sentence_typed_where_only_words_go_is_filed_there_though_a_claim_reads_the_same(self):
+        """A dispute, a value, a definition and an assumption behind a position are words on the page they are typed for and never
+        a claim's page. One that read like a claim was closed as a vote for the claim, or filed by a key no page shows."""
+        text = 'Trees cool the streets beneath them.'
+        cases = [('a', 'dispute', {}), ('a', 'value', {}), ('a', 'definition', {'source': 'Street tree'}), ('t', 'stack', {'category': 'support'}), ('t', 'topic_values', {})]
+        for i, (page, section, more) in enumerate(cases):
+            with self.subTest(section=section):
+                done = self.go(contribute(page=page, section=section, text=text, number=20 + i, **more)); self.assertEqual(done['did'], 'pr')
+                e = self.tables()[1][-1]; self.assertEqual((e['page'], e['section'], e.get('claim') or ''), (page, section, ''))
+                self.assertIn(text, (e.get('text'), *IT.parse_extra(e.get('extra')).values()))
+        self.assertFalse(os.path.exists(os.path.join(self.d, 'votes.csv')) and K.read_votes(os.path.join(self.d, 'votes.csv')))
+        self.assertEqual({s for _, s, _ in cases}, set(K.CELLS_ONLY))
 
     def test_a_denial_of_a_claim_is_never_counted_as_agreeing_with_it(self):
         """'Not' is a stop word to the measure, so a denial reads almost exactly like the claim it denies. It used to
@@ -444,13 +514,33 @@ class TestTheFlow(unittest.TestCase):
                                   estimate={'magnitude': 'a lot', 'mag_low': '9', 'mag_high': '3', 'who': 'Older residents'}))
         _, edges = self.tables()
         for col in ('magnitude', 'mag_low', 'mag_high', 'who', 'category'): self.assertNotIn(col, edges[-1], col)
-        notes = ' '.join(done['notes'])
-        self.assertIn("'a lot', is not a number", notes); self.assertIn('the range was not copied', notes)
-        self.assertIn('in the submitter\'s words: Older residents', notes)
+        # the maintainer is told in the pull request and the sender in the reply
+        told = self.run.ran('gh', 'issue', 'comment')[-1][-1]
+        for said in ('Not filed: Estimate ("a lot"). It is not a number.', 'Not filed: Low end ("9"), High end ("3"). The low end is above the high end.',
+                     'Not filed: Who gains or pays ("Older residents"). No interest on the site says exactly that.'):
+            self.assertIn(said, ' '.join(done['notes'])); self.assertIn(said, told)
         cols, said = K.estimate({'magnitude': '-5', 'units': 'cases'}, K.Tables(self.d))
         self.assertEqual(cols, {'magnitude': 5, 'category': 'cases'}); self.assertTrue(any('positive' in n for n in said))
         cols, said = K.estimate({'magnitude': '5'}, K.Tables(self.d))
         self.assertTrue(any('no units' in n for n in said))
+        cols, said = K.estimate({'magnitude': '12,000 dollars', 'units': 'dollars'}, K.Tables(self.d))
+        self.assertEqual((cols, 'Write the number alone' in said[0]), ({'category': 'dollars'}, True))
+        # an interest is found by its words, whatever the letters and however it ends
+        i = next(p for p in K.Tables(self.d).pages if p['kind'] == 'interest')
+        for typed in (i['key'], i['text'], i['text'].upper().rstrip('.')): self.assertEqual(K.estimate({'who': typed}, K.Tables(self.d))[0], {'who': i['key']}, typed)
+
+    def test_words_that_point_outside_a_claim_are_named_in_the_reply_to_either_form(self):
+        for ev, words in ((contribute(text='These zorblat rules cost quixotic money.'), 'These zorblat'),
+                          (event(BELIEF.format(text='Those wombat fees cost quixotic money.', topic=NONE, agree=NONE, disagree=NONE, source=NONE), 'belief'), 'Those wombat')):
+            with self.subTest(ev['issue']['labels'][0]['name']):
+                done = self.go(ev); said = self.run.ran('gh', 'issue', 'comment')[-1][-1]
+                self.assertEqual(len([n for n in done['notes'] if n.startswith(K.WORDING)]), 1); self.assertIn(f'"{words}" points', said)
+
+    def test_a_sentence_typed_over_two_lines_is_stored_on_one(self):
+        done = self.go(contribute(text='Fewer people die of heat\non planted\tblocks.', source='City survey,\n\n2026', why='First.\nSecond.'))
+        pages, edges = self.tables()
+        self.assertEqual((pages[edges[-1]['claim']]['text'], edges[-1]['source']), ('Fewer people die of heat on planted blocks.', 'City survey, 2026'))
+        self.assertTrue(any('First.\nSecond.' in n for n in done['notes']), 'a note keeps its lines')
 
     def test_an_interest_adds_an_interest_page_under_the_belief(self):
         self.go(contribute(page='r1', section='interest', side='disagree', text='Drivers need parking that trees do not shade with sap.'))

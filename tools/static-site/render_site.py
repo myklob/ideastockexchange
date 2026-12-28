@@ -585,7 +585,7 @@ def stacked(entries):
 def linked(text):
     """Typed words with each full web address among them a link."""
     out, at = '', 0
-    for m in re.finditer(rf'https?://[^{IT.NEVER_IN_ADDRESS}]+', text):
+    for m in IT.WHOLE_ADDRESS.finditer(text):
         url = m.group(0)
         # the sentence's own punctuation is not part of the address, nor a bracket that was opened before it
         while url[-1] in '.,;:!?])\u2019\u2026' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
@@ -1659,11 +1659,11 @@ def render_belief(c, pid):
       for d in truth_order(c, crit, blank=True):
         score = H.num(c.truth(d['id']), d['id']) if is_page(d.get('id')) else ''
         low = (d.get('validity') or '').lower() == 'low' or (d.get('linkage') or '').lower() == 'low'
-        o.append(f'<tr{" class=lowc" if low else ""}><td class="t">{H.rowtext(d)}' + (f'<div class="src">How it is measured: {esc(d["method"])}</div>' if d.get('method') else '')
+        o.append(f'<tr{" class=lowc" if low else ""}><td class="t">{H.rowtext(d)}' + (f'<div class="src">How it is measured: {linked(d["method"])}</div>' if d.get('method') else '')
                  + (vote_links(c, d['id']) if is_page(d.get('id')) else '')
                  + readings(d) + f'</td><td>{score}</td>'
                  + ''.join(f'<td>{esc(d.get(k) or "")}</td>' for k in RATED)
-                 + f'<td class="u">{esc(d.get("latest") or "")}</td></tr>')
+                 + f'<td class="u">{linked(d.get("latest") or "")}</td></tr>')
       o.append('</tbody></table>' + add_form(H.up, 'criterion', 'agree', key) + '</section>')
     else: todo.append('Objective Criteria')
     # ---- predictions
@@ -2735,7 +2735,7 @@ def render_special(c, pid):
                 'No: both sides expect the same reading, so this interest is not at stake in the belief.' if yes_ == no_ else
                 'Yes: the readings differ, so this interest is at stake in the belief.')
         checks = [('If the belief is true, the measure should show', esc(yes_)), ('If the belief is false, the measure should show', esc(no_)),
-                  ('Latest reading (with source)', esc(sp.get('latest') or '')), ('Basic test: do the two sides expect different readings?', test),
+                  ('Latest reading (with source)', linked(sp.get('latest') or '')), ('Basic test: do the two sides expect different readings?', test),
                   ('Computed validity', f'{f2(t)} from {reasons_n(s["nagree"])} to agree and {s["ndis"]} to disagree')]
     elif k == 'uniqueness':
         checks = [('Exact wording of X', esc(c.text(x)) if is_page(x) else ''), ('Exact wording of Z', esc(c.text(y)) if is_page(y) else ''), (bridge_label(k), esc(sp.get('bridge') or '')),
@@ -2954,8 +2954,8 @@ def render_media(c, pid):
         o.append('<table class="scored"><thead><tr><th>Criterion</th><th>How it is measured</th>' + ''.join(f'<th>{k.capitalize()}</th>' for k in RATED) + '<th>Latest reading</th></tr></thead><tbody>')
         for d in crit:
             st = ''.join(f'<div class="src">{lab}: {esc(d[k_])}</div>' for lab, k_ in (('Would strengthen', 'strengthen'), ('Would weaken', 'weaken')) if d.get(k_))
-            o.append(f'<tr><td class="t">{H.rowtext(d)}{st}</td><td class="u">{esc(d.get("method") or "")}</td>' + ''.join(f'<td>{esc(d.get(k) or "")}</td>' for k in RATED)
-                     + f'<td class="u">{esc(d.get("latest") or "")}</td></tr>')
+            o.append(f'<tr><td class="t">{H.rowtext(d)}{st}</td><td class="u">{linked(d.get("method") or "")}</td>' + ''.join(f'<td>{esc(d.get(k) or "")}</td>' for k in RATED)
+                     + f'<td class="u">{linked(d.get("latest") or "")}</td></tr>')
         said = rated_by_hand(crit)
         o.append('</tbody></table><p class="cap">Every yardstick here is also listed on <a href="../media.html#yardsticks">the best works page</a>, with every work that carries a reading for it.'
                  + (f' {said}.' if said else '') + '</p>')
@@ -4310,7 +4310,7 @@ def render_topic(c, tkey, title):
     for d in crit:
         x = _extra(d)
         score = f'<strong>{f2(c.truth(c.tabs[d["claim"]]))}</strong>' if is_page_key(c, d.get('claim')) else ''
-        o.append(f'<tr><td>{said(d)}' + (f'<br><span class="sub">{esc(x["reading"])}</span>' if x.get('reading') else '') + f'{by(d)}</td><td class="num">{score}</td>'
+        o.append(f'<tr><td>{said(d)}' + (f'<br><span class="sub">{linked(x["reading"])}</span>' if x.get('reading') else '') + f'{by(d)}</td><td class="num">{score}</td>'
                  + ''.join(f'<td class="num">{esc(x.get(k, ""))}</td>' for k in ('validity', 'reliability', 'linkage', 'importance')) + '</tr>')
     if crit:
         o.append('</tbody></table><p class="fine">Missing a criterion? Propose one below, with its latest reading if there is one.</p>')
@@ -5109,7 +5109,8 @@ def faq(c):
          'With <a href="index.html#add-belief">Propose a belief</a>, on the home page, the <a href="topics.html">topics</a> list and every topic '
          'page. Write one sentence somebody could agree or disagree with. It opens a filled-in issue on GitHub, as a reason does.'),
         ('What if what I post is already here?',
-         'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy. '
+         'A check runs for a claim that already says the same thing. If there is one, your post counts as a vote for it, not as a second copy, '
+         'and anything new in it, such as another source, waits for the maintainer to add. '
          '<a href="grouping.html#duplicates">How the check works</a>.'),
         ('What happens to what I post?',
          'A vote sent to GitHub counts at once. A reason, a finding or anything else is checked against the claims already here, then waits until the '
@@ -8454,8 +8455,8 @@ def typed_table(c, rows, prefix='p/'):
     o = ['<table class="scored mini"><thead><tr>' + ('<th class="rk">#</th>' if ranked else '') + '<th>Work</th><th>Latest reading</th></tr></thead><tbody>']
     for j, i in enumerate(idx):
         mp, d = rows[i]
-        how = f'<div class="src">Measured by: {esc(d.get("method"))}</div>' if d.get('method') else ''
-        reading = esc(d.get('latest') or '')
+        how = f'<div class="src">Measured by: {linked(d["method"])}</div>' if d.get('method') else ''
+        reading = linked(d.get('latest') or '')
         o.append('<tr>' + (f'<td class="rk">{ranks[j]}</td>' if ranked else '') + f'<td class="t"><a href="{prefix}{c.href(mp)}">{esc(c.standalone(mp))}</a>{how}</td><td class="u">{reading}</td></tr>')
     note = '' if ranked else '<p class="cap">Listed by title, because these are not all figures on one yardstick in one unit.</p>'
     return ''.join(o) + '</tbody></table>' + note
@@ -8486,7 +8487,7 @@ def by_title_table(c, ps):
         shows = f'<div class="src">What it shows: {esc(strip_period(c.specs[mp]["bridge"]))}.</div>' if c.specs[mp].get('bridge') else ''
         on = bears_line(c, mp)
         on = f'<div class="src">{on[0].upper() + on[1:]}</div>' if on else ''
-        typed = ''.join(f'<div class="src">{esc(yardstick(c, d))}: {esc(d["latest"].strip())}</div>' for d in c.specs[mp].get('criteria', []) if yardstick(c, d) and (d.get('latest') or '').strip())
+        typed = ''.join(f'<div class="src">{esc(yardstick(c, d))}: {linked(d["latest"].strip())}</div>' for d in c.specs[mp].get('criteria', []) if yardstick(c, d) and (d.get('latest') or '').strip())
         cells = ''.join(f'<td>{measure_cell(key, work_value(c, mp, key))}</td>' for key, name, col, how, *_ in WORK_MEASURES if how != 'typed')
         o.append(f'<tr><td class="t"><a href="p/{c.href(mp)}">{esc(c.standalone(mp))}</a>{shows}{on}{typed}</td>{cells}</tr>')
     return ''.join(o) + '</tbody></table>'
@@ -8770,7 +8771,7 @@ td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(
 @media print{.add,.addlink,.rate,.votes,a.argue,.acts,.how{display:none}}
 .b-gen{background:#eef3f8;color:#1b2130}.b-sub{background:#f4f9ff;color:#1b2130}.e-1{background:#e8f5e9;color:#0f3a14}.e-2{background:#c8e6c9;color:#0f3a14}.e-3{background:#fff9c4;color:#3a3410}.e-4{background:#ffe082;color:#3a2a10}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}th{background:var(--head);color:var(--ink2);font-weight:600;text-align:left;padding:6px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}td.t{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:break-word}td.u{color:var(--ink2);font-size:13px}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}td.t{font-family:var(--serif);font-size:14.5px;line-height:1.35;overflow-wrap:break-word}td.u{color:var(--ink2);font-size:13px}td a[rel~=noopener]{overflow-wrap:anywhere}
 table.scored td.t,table.all td.t{width:100%}table.all td.t{overflow-wrap:anywhere}table.scored td:not(.t):not(.rk),table.scored th:not(:nth-child(2)){width:1%;white-space:nowrap}.scored td.u:not(.t):not(.rk),.scored td.dl:not(.t):not(.rk),.scored td.pat:not(.t):not(.rk){white-space:normal;width:auto;min-width:11em;max-width:18em}.scored td.t{min-width:14em}
 td.t .src a{border-bottom-color:color-mix(in srgb,var(--navy) 22%,transparent)}td.t a:hover,td.t a:focus-visible{border-bottom-color:var(--navy)}
 .scored td:not(.t):not(.u):not(.pat):not(.dl){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:3.7em;padding-inline:5px}.scored th{padding-inline:5px}.scored th:first-child,.scored td:first-child{padding-left:8px}.scored td.rk,.plain td.rk{width:1.8em;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
@@ -9417,12 +9418,15 @@ def render_grouping(c, title):
              f'rare it is, so a phrase on every page counts for almost nothing. Two claims that read {SIM.FLAG:.2f} alike or more are shown '
              f'as possible matches. At {SIM.MERGE:.2f} or more the new text is treated as the claim already here: the submitter&apos;s '
              f'agreement is recorded as a vote for it, and if it was offered on a page where that claim is not yet listed, it is listed there, '
-             f'pointing at the existing page. A vote never moves a score.</p>')
+             f'pointing at the existing page. Where it is listed there already, anything new in the submission, such as a newer reading or '
+             f'another source, waits for the maintainer to add. A vote never moves a score.</p>')
     deny_a, deny_b = 'Officials should trade stocks.', 'Officials should not trade stocks.'
-    o.append(f'<p>Two exceptions keep the check honest. A denial is never the claim it denies, however alike they read: "{deny_a}" and '
+    o.append(f'<p>Some things are never merged. A denial is never the claim it denies, however alike they read: "{deny_a}" and '
              f'"{deny_b}" share every informative word and read {SIM.ces(deny_a, deny_b):.2f} alike, because words like not and no carry '
-             f'no weight in the measure, so the site counts the negating words and never merges two claims whose counts disagree. And a '
-             f'variant filed under Similar Beliefs is meant to read alike, so it is never merged with the belief it varies.</p>')
+             f'no weight in the measure, so the site counts the negating words and never merges two claims whose counts disagree. A '
+             f'variant filed under Similar Beliefs is meant to read alike, so it is never merged with the belief it varies. A book, a study '
+             f'or another work is known by its title and never taken for a claim. And a value, a definition or a point of dispute is words '
+             f'on the page it was typed for, whatever claim reads like it.</p>')
     ex = next((r for r in pairs if not r['opposite'] and r['scored_parent']), None)
     if ex:
         on = ex['scored_parent'][0]
@@ -10181,7 +10185,7 @@ OUTLINE_LABELS = [
     (('Prediction',), 'Prediction: (with + or -)', 'Something that will happen if the belief is true (+) or false (-). Settled by: under it '
      'says when and how it is settled.'),
     (('Would confirm', 'Would refute'), 'Would confirm: / Would refute:', 'Something that would strongly confirm the belief, or refute it.'),
-    (('Measure',), 'Measure:', 'A measure that would settle the question.'),
+    (('Measure',), 'Measure:', 'A measure that would settle the question. Method: and Latest reading: (the figure first, then its source) go under it.'),
     (('Benefit', 'Cost'), 'Benefit: / Cost:', 'A benefit or a cost if the belief is true and acted on. Estimate:, Low end:, High end:, Units: '
      'and Who: go under it.'),
     (('Interest',), 'Interest: (with + or -)', 'A group whose interest is served (+) or harmed (-) if the belief is true. New words make an '

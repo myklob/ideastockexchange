@@ -1333,6 +1333,14 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
         back = IT.specs_to_tables(c.specs)[1]
         self.assertEqual([((e.get('text') or ''), IT.parse_extra(e['extra'])['what']) for e in back if e['section'] == 'dispute'], said)
 
+    def test_a_box_stuffed_with_marks_is_read_at_once(self):
+        """A post can hold 65,536 characters. An address with 6,000 commas after it once took five seconds to read and 60,000 many minutes."""
+        import time
+        for name, mark in (('commas', ','), ('question marks', '?'), ('brackets', ')'), ('dots', 'a.'), ('semicolons and dots', ';.'), ('angle brackets', '<a>'), ('comma words', ',a.b'), ('turned brackets', '](')):
+            for start in ('https://example.org/a', '10.1000/182', ''):
+                began = time.perf_counter(); IT.tidy_address(start + mark * (20000 // len(mark)))
+                self.assertLess(time.perf_counter() - began, 10, f'{name} after {start!r}')
+
     def test_each_address_of_a_source_is_a_link_of_its_own(self):
         """Five links on three pages held two or three addresses run together, and opened nothing."""
         RS = self.RS
@@ -1358,7 +1366,16 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
                 ("the study's page: https://example.org/a", ['https://example.org/a'], "the study's page:"), ('\u201cpage 14\u201d, https://example.org/a', ['https://example.org/a'], '\u201cpage 14\u201d'),
                 ('"Trees," \'Street Notes\' (2024), https://example.org/a.', ['https://example.org/a.'], '"Trees," \'Street Notes\' (2024)'), ('(\u201chttps://example.org/a\u201d)?', ['https://example.org/a'], ''),
                 ("https://en.wikipedia.org/wiki/Moore's_law", ["https://en.wikipedia.org/wiki/Moore's_law"], ''), ('https://en.wikipedia.org/wiki/Jeopardy!', ['https://en.wikipedia.org/wiki/Jeopardy!'], ''),
-                ('page 14', [], 'page 14'), ('at the library', [], 'at the library'), ('report.pdf', [], 'report.pdf'), ('javascript:alert(1)', [], 'javascript:alert(1)'), ('and/or', [], 'and/or')):
+                ('page 14', [], 'page 14'), ('at the library', [], 'at the library'), ('report.pdf', [], 'report.pdf'), ('javascript:alert(1)', [], 'javascript:alert(1)'), ('and/or', [], 'and/or'),
+                # a person, a place, an abbreviation or a file with a dot in it is no website
+                ('J.D.Vance', [], 'J.D.Vance'), ('St.Louis', [], 'St.Louis'), ('U.S.Census', [], 'U.S.Census'), ('Node.js', [], 'Node.js'), ('slides.pptx', [], 'slides.pptx'), ('report.pdf#page=3', [], 'report.pdf#page=3'),
+                ('Smith et.al', [], 'Smith et.al'), ('https://example.org/a, vol.II', ['https://example.org/a'], 'vol.II'), ('https://example.org/a J.Smith', ['https://example.org/a'], 'J.Smith'),
+                # a comma, a bracket or an older DOI's angle brackets inside an address, and one written as the words of its own link
+                ('www.time.com/time/magazine/article/0,9171,993985,00.html', ['https://www.time.com/time/magazine/article/0,9171,993985,00.html'], ''), ('www.example.org, page 4', ['https://www.example.org'], 'page 4'), ('www.example.org,see page 4', ['https://www.example.org'], 'see page 4'),
+                ('https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2', ['https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2'], ''),
+                ('10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2', ['https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2'], ''),
+                ('<https://doi.org/10.1000/182>', ['https://doi.org/10.1000/182'], ''), ('[https://example.org/a](https://example.org/a)', ['https://example.org/a'], ''), ('example.org/a,example.com/b', ['https://example.org/a', 'https://example.com/b'], ''),
+                ("www.example.org'", ['https://www.example.org'], ''), ('bbc.co.uk', ['https://bbc.co.uk'], ''), ('home.cern', ['https://home.cern'], '')):
             with self.subTest(typed):
                 self.assertEqual(IT.web_addresses(typed), (links, beside)); kept = IT.tidy_address(typed)
                 self.assertEqual((IT.tidy_address(kept), IT.web_addresses(kept)[0]), (kept, links), 'what the tables keep reads as something else')
@@ -1780,15 +1797,49 @@ class WhatAFourthReadFound(OneBelief, unittest.TestCase):
         names = dict(category='Category', magnitude='Estimate', mag_low='Low end', mag_high='High end', units='Units', who='Who gains or pays', reading='Latest reading')
         self.site([dict(section='argument', side='agree', claim='r')], [dict(key='r', kind='claim', text='Shade cools a street.', parent='b')], [dict(key='t', name='Trees', axis='more trees')]); tables = IN.Tables(self.made[-1])
         blank = {fid: '' for fid in IN.FIELDS['contribution'].values()}
-        for page, section, takes in (('b', 'argument', ()), ('b', 'evidence', ()), ('b', 'cba', ('magnitude', 'mag_low', 'mag_high', 'units', 'who')), ('b', 'criterion', ('reading',)), ('b', 'definition', ()),
+        for page, section, takes in (('b', 'argument', ()), ('b', 'evidence', ()), ('b', 'cba', ('magnitude', 'mag_low', 'mag_high', 'units')), ('b', 'criterion', ('reading',)), ('b', 'definition', ()),
                                      ('t', 'strength', ('category',)), ('t', 'criteria', ('reading',)), ('t', 'topic_values', ())):
             with self.subTest(section):
                 f = dict(blank, page=page, section=section, side='agree', text='A new sentence about shade on the walk.', source='City survey', **typed)
                 _, edges, notes = IN.rows_for(dict(form='contribution', fields=f, login='ann', date='2026-12-01', number=7), tables); said = ' '.join(n for n in notes if n.startswith(IN.LEFT_OUT)); kept = ' '.join(str(v) for v in edges[-1].values())
                 for fid, name in names.items():
-                    self.assertEqual(f'{name} ("{typed[fid]}")' in said, fid not in takes, fid); self.assertEqual(fid in takes, typed[fid] in kept or fid == 'who' and fid in takes, fid)
+                    self.assertEqual(f'{name} ("{typed[fid]}")' in said, fid not in takes, fid); self.assertEqual(fid in takes, typed[fid] in kept, fid)
                 if section == 'criteria': self.assertEqual(IT.parse_extra(edges[-1]['extra'])['reading'], '31% (city survey, 2024), City survey')
                 bare = dict(f, **{k: '' for k in typed if k not in takes}); self.assertFalse(any(n.startswith(IN.LEFT_OUT) for n in IN.rows_for(dict(form='contribution', fields=bare, login='ann', date='2026-12-01', number=8), tables)[2]))
+
+
+class WhatAFilingReaderFound(OneBelief, unittest.TestCase):
+    """The reader of what people file (December 2026) posted odd words into every box and read what each page kept of them."""
+
+    def test_a_bar_typed_in_a_detail_cuts_nothing_off(self):
+        """The details of an entry are kept in one cell with a bar between them, so everything after a bar somebody typed was lost."""
+        typed = {'method': 'By the block | by the street', 'latest': '31 C | City survey, 2026'}; kept = IT.parse_extra(IT.fmt_extra(typed))
+        self.assertEqual(kept, {k: v.replace('|', '/') for k, v in typed.items()}); self.assertEqual(IT.parse_extra(IT.fmt_extra(kept)), kept)
+        import intake as IN
+        self.site([dict(section='argument', side='agree', text='Shade cools a street.')]); tables, bar, blank = IN.Tables(self.made[-1]), 0, {fid: '' for fid in IN.FIELDS['contribution'].values()}
+        for section in ('criterion', 'shared_interest', 'compromise', 'motive', 'value', 'definition', 'dispute'):
+            f = dict(blank, page='b', section=section, side='agree', text='A new sentence | about shade.', source='The first half | the second half', reading='31 C | City survey' if section == 'criterion' else '')
+            _, edges, _ = IN.rows_for(dict(form='contribution', fields=f, login='ann', date='2026-12-01', number=7), tables); held = IT.parse_extra(edges[-1]['extra']).values()
+            self.assertIn('The first half / the second half', held, section); bar += 1
+            if f['reading']: self.assertIn('31 C / City survey', held)
+        self.assertEqual(bar, 7)
+
+    def test_an_address_in_a_reading_or_in_how_it_is_measured_opens(self):
+        """The forms ask for a reading and its source in one box, and an address typed there was plain text."""
+        at = 'https://example.org/heat/2026?street=1&side=2'; found = 0
+        reading, method = f'31 C, {at}.', f'By the block ({at})'
+        c = self.site([dict(section='criterion', text='Street temperature at noon.', extra=IT.fmt_extra(dict(method=method, latest=reading))), dict(section='media', side='agree', claim='w'),
+                       dict(page='w', section='criterion', text='Share of readers who finish it', extra=IT.fmt_extra(dict(method=method, latest=reading))), dict(section='interest', side='agree', claim='i'),
+                       dict(page='t', section='criteria', text='Shade over the walk at noon.', extra=IT.fmt_extra(dict(reading=reading)))],
+                      [dict(key='w', kind='media', text='Book of Streets', type='Book'), dict(key='i', kind='interest', text='Renters want a cooler street.', latest=reading)], topics=[dict(key='t', name='Trees', axis='more trees')])
+        pages = {'belief': self.belief(c), 'work': self.RS.finish(self.RS.render_special(c, c.tabs['w'])), 'interest': self.RS.finish(self.RS.render_special(c, c.tabs['i'])), 'topic': self.topic(c),
+                 'list': ''.join(self.RS.finish(x) for x in self.RS.render_media_index(c, 'x').values())}
+        for name, h in pages.items():
+            with self.subTest(name):
+                shown = [htmlmod.unescape(u) for u in re.findall(r'<a href="([^"]+)" rel="nofollow noopener">[^<]*</a>', h)]; self.assertEqual(set(shown) & {at}, {at})
+                self.assertGreaterEqual(shown.count(at), {'belief': 2, 'work': 2, 'interest': 1, 'topic': 1, 'list': 2}[name]); found += shown.count(at)
+                self.assertNotIn(at, re.sub(r'<a [^>]*>[^<]*</a>|<[^>]*>', ' ', htmlmod.unescape(h)), 'an address is there as plain words')
+        self.assertGreaterEqual(found, 8)
 
 
 class ASideNobodyPricedIsNotWorthNothing(OneBelief, unittest.TestCase):

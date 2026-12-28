@@ -35,7 +35,7 @@ Every form on the site opens one of the GitHub issue forms in `.github/ISSUE_TEM
 
 Intake accepts thirty-six sections in all: twenty-seven a page can take and nine topic cells (`PAGE_SECTIONS` and `TOPIC_SECTIONS`, `intake.py:97-101`). A topic cell with fixed categories takes only those, for example the four strength bands Modest, Moderate, Strong and Total, or shared, conflict and compromise for common ground (`CATEGORIES`, `intake.py:108-110`).
 
-On the cost and benefit form, Estimate, Low end and High end are copied onto the row only when each is a number, the units go into the row's category, and who gains or pays goes into its `who` field when it names an interest page (`estimate`, `intake.py:342`).
+On the cost and benefit form, Estimate, Low end and High end are copied onto the row only when each is a number, the units go into the row's category, and who gains or pays goes into its `who` field when it names an interest page (`estimate`, `intake.py:342`). Whatever is typed and not copied is named in the answer on your issue, with the reason.
 
 **Kind of post** and **Argument listed on the page** let a post say what it is and which argument it is about: "this reason does not bear on the claim" (`link.irrelevant`) or "this is a straw man" (`fallacy.straw-man`). The kind decides where it lands: the page, the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the row has none (`aim`, `intake.py:423`). Every reason, finding, prediction and work row has a "Respond to this argument" link (finding, prediction, work) that opens a page of the questions a reader can ask of it and fills both in. The list of kinds is on [[What a Post Can Be]].
 
@@ -45,11 +45,11 @@ The owner's rule is that a claim already on the site must not be added twice.
 
 **As you type**, `contribute.js` compares what you write with every claim in `data/claims_index.json`, which the build writes from the full tables, drafts included. It uses a port of the site's similarity measure with the same two thresholds (`FLAG = 0.45, MERGE = 0.70`, `contribute.js:10`; `similarity.py:48,52`):
 
-- A near-identical claim (0.70 or more) that is already a row on this page turns the button into "open it and vote".
+- A near-identical claim (0.70 or more) that is already a row on this page turns the button into "open it and vote", or, once you have typed something beside it such as a newer reading or a source, into "send what is new about it".
 - A near-identical claim elsewhere on the site turns it into "add it here as well".
 - A close one (0.45 or more) is shown with an agree and a disagree link, and the button stays.
 
-**When the issue arrives**, intake checks again with the real engine over the full tables (`process`, `intake.py:1138`). A match at 0.70 or more that is not a denial of the claim, not the claim turned round and not one word swapped ("expand" for "reduce") is counted as your vote to agree with the claim already there. If that claim is not yet a row on the page you submitted it to, a pull request files it there anyway, so the placement you proposed is kept. Anything less than that is added as new rows, and the pull request lists the near matches so the maintainer can decide. A row that would make a circular argument is refused by name.
+**When the issue arrives**, intake checks again with the real engine over the full tables (`process`, `intake.py:1138`). A match at 0.70 or more that is not a denial of the claim, not the claim turned round and not one word swapped ("expand" for "reduce") is counted as your vote to agree with the claim already there. If that claim is not yet a row on the page you submitted it to, a pull request files it there anyway, so the placement you proposed is kept. If the page lists it already and your form holds something the row does not, such as a newer reading or another source, the vote is counted and the issue stays open for the maintainer, because no post changes a row already on the site (`not_there_yet`). Anything less than that is added as new rows, and the pull request lists the near matches so the maintainer can decide. A row that would make a circular argument is refused by name.
 
 A computed similarity never moves a score. It decides only whether a submission is a new claim or a vote for an old one, and the maintainer sees the near matches ([[The Redundancy Problem]]).
 

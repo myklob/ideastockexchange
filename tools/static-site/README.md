@@ -708,12 +708,13 @@ Under its Contribute heading, at the foot, a page says once what a form does and
 they type against every claim in `data/claims_index.json`, which `build()` writes from the FULL tables, drafts
 included, beliefs, claims and interests each with its kind (an interest form matches interests only). A
 near-identical claim (`similarity.MERGE`) that is already a row on the page turns the button into "open it and
-vote"; one that is elsewhere on the site turns it into "add it here as well"; a close one (`similarity.FLAG`) is
+vote", or into "send what is new about it" once something is typed beside the claim; one that is elsewhere on the site turns it into "add it here as well"; a close one (`similarity.FLAG`) is
 shown with an agree and a disagree link while the button stays. "Copy as text" puts the submission on the
 clipboard, in the shape the intake parses, for a reader without an account. The intake Action (`intake.py`, on
 issue open or edit) re-checks with the Python engine and either records a vote in `content/votes.csv`, converts a
 duplicate into a vote (and, when the claim is not yet a row on the page it was filed on, opens a pull request
-adding just that row), or opens a pull request with the new rows. An edited issue brings its pull request up to
+adding just that row; when it is and the form holds something the row does not, the issue stays open for the
+maintainer), or opens a pull request with the new rows. An edited issue brings its pull request up to
 date rather than opening a second; an issue edited into a duplicate closes the one its first version opened.
 `.github/workflows/check.yml` runs the test suite, the templates check, the contract and a full render on every
 pull request that touches the site, so "merge when its checks pass" has a check to mean.

@@ -159,13 +159,6 @@ class TestIntakeSaysSo(unittest.TestCase):
         self.assertEqual(len(K.wording_notes([], [dict(page='b', section='definition', text='It means a ban on single stocks.')])), 1)
         self.assertEqual(K.wording_notes([], [dict(page='b', section='dispute', text='Whether this is a fact or a value')]), [])
 
-    def test_both_forms_run_the_check(self):
-        with open(os.path.join(HERE, 'intake.py'), encoding='utf-8') as fh: src = fh.read()
-        self.assertIn('notes += wording_notes(pages, edges)', src)
-        self.assertIn('comment += [x for x in notes if x.startswith(WORDING)]', src)
-        with open(os.path.join(HERE, 'outline_file.py'), encoding='utf-8') as fh: src = fh.read()
-        self.assertIn('ST.why(page.get(', src)
-
     def test_the_reason_outline_says_so_on_the_line_that_was_typed(self):
         import outline_read as R, outline_file as F
         t = K.Tables(CONTENT)

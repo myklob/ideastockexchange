@@ -297,6 +297,42 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         self.assertTrue(self.ig.cycles_in_tables(on, [listed, dict(needs, claim='c', link='n'), back]))
         self.assertEqual(self.ig.cycles_in_tables(on, [listed, dict(needs, claim='c'), back]), [])
 
+    def test_it_finds_every_loop_the_scorer_refuses(self):
+        """A belief filed as a reason on the importance or uniqueness page of one of its own reasons passed this check, and the
+        whole site then stopped at the build."""
+        import tempfile, shutil
+        import ise_tables as IT, render_site as RS, score_reference as SR
+        base = [dict(key='a', kind='belief', text='The city should plant street trees.'), dict(key='b', kind='claim', text='Shade cools a street.', parent='a'),
+                dict(key='l', kind='linkage', x='b', y='a', parent='a'), dict(key='m', kind='importance', x='b', y='a', parent='a'), dict(key='u', kind='uniqueness', x='b', y='a', parent='a'),
+                dict(key='i', kind='interest', text='Renters want a cooler street.', parent='a'), dict(key='n', kind='linkage', x='b', y='i', parent='a')]
+        listed = dict(page='a', section='argument', side='agree', claim='b', link='l', imp='m', uniq='u'); at_stake = dict(page='m', section='interest_listing', claim='i', bearing='n')
+        reads = lambda key, section='argument': dict(page=key, section=section, side='agree', claim='a')
+        for back, loop in ((reads('b'), True), (reads('b', 'evidence'), True), (reads('b', 'prediction'), True), (reads('l'), True), (reads('m'), False), (reads('u'), True), (reads('i'), True), (reads('n'), True),
+                           (dict(page='b', section='component', claim='a', extra='lb: Y'), True), (reads('i', 'evidence'), False), (reads('b', 'falsify'), False)):
+            with self.subTest(back['page'], section=back['section']):
+                edges, folder = [listed, at_stake, back], tempfile.mkdtemp()
+                try:
+                    IT.write_csv(base, edges, folder); refused = False
+                    try:
+                        c = RS.Corpus(folder, 'x')
+                        for pid in c.specs: c.truth(pid)
+                    except SR.CircularSupport: refused = True
+                finally: shutil.rmtree(folder, ignore_errors=True)
+                self.assertEqual(refused, loop, 'the scorer'); self.assertEqual(bool(self.ig.cycles_in_tables(base, edges)), loop, 'the check over the tables')
+
+    def test_the_check_follows_what_the_scorer_reads_on_every_published_page(self):
+        import ise_tables as IT, render_site as RS
+        content = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content'); pages, edges = IT.read_csv(content); keys, on = {p['key'] for p in pages}, {}
+        for e in edges: on.setdefault(e['page'], []).append(e)
+        c = RS.Corpus(content, 'x'); model, checked = c.model, 0
+        for p in pages:
+            # a component is followed whether or not it is typed as load-bearing, and only one that is holds its page down
+            follows = {k for e in on.get(p['key'], ()) for k in self.ig.read_through(p['kind'], e) if k in keys}
+            spare = {e['claim'] for e in on.get(p['key'], ()) if e['section'] in ('component', 'assumption') and e.get('claim')} | {e['link'] for e in on.get(p['key'], ()) if e['section'] == 'assumption' and e.get('link')}
+            reads = {c.key[k] for k in model._reads(c.tabs[p['key']])}
+            self.assertLessEqual(reads, follows, p['key']); self.assertLessEqual(follows - reads, spare, p['key']); checked += bool(reads)
+        self.assertGreater(checked, 1000)
+
     def test_a_row_pointing_at_a_page_that_does_not_exist_is_not_a_loop(self):
         pages = [{'key': 'a', 'kind': 'claim', 'text': 'a'}]
         edges = [{'page': 'a', 'section': 'argument', 'side': 'agree', 'claim': 'nowhere'}]

@@ -136,9 +136,9 @@ Decisions, where the spec left a choice or where it and the code or the stored d
 - A heading's [key] must be the row's own factor page (E-ATTACH otherwise), and a key that is no page at all is
   E-UNKNOWN-KEY. A Uniqueness label directly under a uniqueness page header must name that page's other row.
 - Loops: the filer looks for a path from each new row back to the page it sits on, rather than rerunning a check
-  over every row for every post. A step is a claim in the sections integrity.cycles_in_tables reads, or a factor page
-  the scorer reads for the row (a linkage, importance or uniqueness page, and an At stake row's linkage page,
-  READS), since score_reference refuses a loop through either and integrity's check follows only claims. Every new row
+  over every row for every post. A step is a page integrity.read_through gives, which that check follows too: a claim, or
+  a factor page the scorer reads for the row (a linkage, importance or uniqueness page, and an At stake row's linkage
+  page), since score_reference refuses a loop through either. Every new row
   that closes a loop is a stop of its own, and loops already in the tables are not this post's.
 - DEPTH WITHOUT LIMIT holds for the tables as well as the language: the scorer scores a chain of pages of any length,
   deepest first with a stack of its own (score_reference.Model._warm), so a post is never stopped for how long a chain
@@ -214,7 +214,7 @@ import outline_print as OP
 import standalone as ST
 import outline_read as R
 import vocab as V
-from integrity import helping_argument
+from integrity import read_through
 from similarity import FLAG, MERGE, STOP as _STOP, NEGATION, opposite, reverses as _reverses, substitutes as _substitutes, words as _words, grams as _grams, wjaccard
 
 Message = R.Message
@@ -257,11 +257,6 @@ _GREEK_CYRILLIC = re.compile('[Ͱ-ϿЀ-ԯ]')
 # a row's factor cell, named as the messages name its page
 CELL_NAME = {'link': 'linkage', 'bearing': 'linkage', 'imp': 'importance', 'uniq': 'uniqueness', 'equiv': 'equivalence',
              'drives': 'driver'}
-LOOP_SECTIONS = ('argument', 'evidence', 'prediction', 'component', 'interest_listing')
-# the cells of a row that its page's score reads (score_reference._contrib and evaluate), so the pages it rests on: a
-# loop through any of them, a factor page's included, is one the scorer refuses (CircularSupport)
-READS = {s: ('claim', 'link', 'imp', 'uniq') for s in ('argument', 'evidence', 'prediction', 'impact')}
-READS.update(component=('claim',), interest_listing=('claim', 'bearing'))
 # how alike, letter for letter, a line on the page its printout came from must read to a stored row with no page to be
 # that row edited (W6): an edit of a word or two in a sentence reads 0.87 and up, a new sentence beside a printed one
 # taken out 0.70 to 0.81; a cell of one to three words edited reads 0.75 and up ('Prudent' for 'Prudence', 0.80)
@@ -287,6 +282,7 @@ def _same(stored, typed, col=None):
     if col in IT.CSV_NUMERIC:
         a, b = K._number(stored) if stored not in (None, '') else None, K._number(typed) if typed not in (None, '') else None
         if a is not None and b is not None: return a == b
+    if col == 'url' and _norm(stored) == _norm(K._cell(IT.tidy_address(typed))): return True
     return _norm(stored) == _norm(typed)
 
 
@@ -623,7 +619,25 @@ class _Filer:
                     else: self.unknown(n, r, where)
 
     # ----------------------------------------------------------------------------------------- the walk
+    def own_addresses(self):
+        """A web address inside a page's own words, on a line that carries those words, is the page's. The reader has no
+        tables, so it took the address for the line's source, and stopped where the line gives a source besides."""
+        moved = [n for n in self.post.nodes if n.moved_address]
+        if not moved: return
+        pages = {_wf(p.get('text')) for p in self.t.pages if '://' in str(p.get('text')) or 'www.' in str(p.get('text'))}
+        for n in moved:
+            if _wf(n.typed) not in pages: continue
+            n.words, n.moved_address = n.typed, None
+            if 'address' in n.fields and n.fields['address'].line == n.line_no: del n.fields['address']
+            ours = lambda m: m.line == n.line_no and m.code in ('E-TWO-ADDRESSES', 'N-ADDRESS')
+            if any(ours(m) for m in self.post.stops):
+                self.post.stops[:] = [m for m in self.post.stops if not ours(m)]
+                n.bad = any(m.line == n.line_no for m in self.post.stops)
+            self.post.notices[:] = [m for m in self.post.notices if not ours(m)]
+            n.repairs[:] = [m for m in n.repairs if not ours(m)]
+
     def run(self):
+        self.own_addresses()
         self.names()
         for n in self.post.orphans:
             if n.label is not None and n.label.id == 'house.new-topic' and not n.bad: self.request(n, None)
@@ -785,6 +799,9 @@ class _Filer:
                     self.notice(x.line, 'N-IGNORED', f'Line {x.line}: {fl.name}: is written by intake, so {typed!r} was not applied.')
                 continue
             if typed in (None, ''): continue
+            if col == 'topic' and kind not in ('belief', 'claim'):
+                self.note(x.node or n, f'Topic is not filed, because a topic page lists beliefs, and {"a work" if kind == "media" else _a(kind) + ("" if kind == "interest" else " page")} is found through the belief it is under')
+                continue
             if col == 'topic':
                 t = self.t.topic_key(typed)
                 if t: page['topic'] = t
@@ -1044,7 +1061,11 @@ class _Filer:
         if section == 'dispute':
             kind = n.detail or by.get(('edge', 'text'))
             return (_wf(kind) if kind else None, w)
-        if section == 'stack': return tuple(_wf(by[('extra', c)]) if ('extra', c) in by else None for c in LAYERS)
+        if section == 'stack':
+            # the steps typed under a core split are filed nowhere (ise_tables.no_place), so it is found by its sentence alone
+            steps = () if self.category_of(n, lines) == 'split' else LAYERS
+            return (w or (_wf(by[('edge', 'text')]) if ('edge', 'text') in by else None),
+                    *(_wf(by[('extra', c)]) if c in steps and ('extra', c) in by else None for c in LAYERS))
         return (w,)
 
     @staticmethod
@@ -1107,7 +1128,11 @@ class _Filer:
         typed, words = (n.typed or '').strip(), (n.words if n.words is not None else n.typed or '').strip()
         idx, claim, vote, score = None, None, False, None
         if n.ref is None:
-            free = [i for i in self.candidates(page, section, side, category, topic, main=self.main_of(n, section, lines)) if i not in self.used]
+            main = self.main_of(n, section, lines)
+            free = [i for i in self.candidates(page, section, side, category, topic, main=main) if i not in self.used]
+            # the steps of a stored position with other words beside them are that position, and the words a correction of it
+            if not free and section == 'stack' and any(main[1:]):
+                free = [i for i in self.candidates(page, section, side, category, topic, main=(None, *main[1:])) if i not in self.used]
             if free: idx = free[0]
             elif own is not None and section in N.HOLDS_PAGES:
                 # a printout taken before another post gave this words-only row a page of its own prints it with Own
@@ -1120,7 +1145,7 @@ class _Filer:
             elif topic:
                 # a topic cell is printed with no Own page: no line, so an edited one is found among the stored cells
                 # (W6) before its words are looked for among the pages (W1 and W4)
-                said = words if section != 'stack' else ' '.join(OP.one_line(x.typed) for x in lines if x.field.col in LAYERS and x.typed)
+                said = words if section != 'stack' else ' '.join([words] * bool(words) + [OP.one_line(x.typed) for x in lines if x.field.col in ('text', *LAYERS) and x.typed])
                 w6 = self.w6(page, section, said, _wf(typed), self.main_of(n, section, lines, words)) if said else None
                 if w6 is not None:
                     return self.matched_row(n, ctx, w6, page, pkind, section, side, kid, rowl, pagel, typed, False, edited=said, category=category)
@@ -1420,12 +1445,18 @@ class _Filer:
             if (fl.store, fl.col) == ('extra', 'tag') or x.node is None: continue
             stored = e.get(fl.col) if fl.store == 'edge' else ex.get(fl.col)
             val = x.ref if fl.ref and x.ref else x.typed
-            if not (stored and _same(stored, val, fl.col)) and self.gone(n, x, section, page, claim, e.get('category')): continue
+            if not (stored and _same(stored, val, fl.col)) and self.gone(n, x, section, page, claim, e.get('category'), stored): continue
             if fl.store == 'row':
                 if claim: self.correction(x.node, row_about, 'Own page', 'yes', 'no')
                 continue
             if fl.col == 'who' and val and not x.ref: val = self.who(val) or val
-            if not _same(stored, val, fl.col): self.correction(x.node, row_about, fl.name, stored, val, maintainer=fl.use == 'request')
+            if _same(stored, val, fl.col): continue
+            self.correction(x.node, row_about, fl.name, stored, val, maintainer=fl.use == 'request')
+            if (section, fl.col) == ('rung', 'branch') and stored:
+                letter = str(e.get('category') or '')[:1]
+                holds = sum(r.get('section') == 'rung' and str(r.get('category') or '')[:1] == letter and _same(IT.parse_extra(r.get('extra')).get('branch'), stored)
+                            for r in map(self.t.edges.__getitem__, self.rows_on(page)))
+                if holds > 1: self.out.corrections[-1]['text'] += f' The name stands on {holds} entries of branch {letter}, and each has to change.'
         tag, kline = self.tag_of(n, rowl, kid, pkind, section, side, page, claim, ctx)
         # a stored tag the label cannot carry is printed on a Kind: line, and a line taken out asks for nothing
         lt, wt = self.place_types(pkind, section, page, claim)
@@ -1447,8 +1478,9 @@ class _Filer:
         if where: self.note(n, f'{typed!r} in its brackets is not filed, because the page would not show it here: {where}')
         return bool(where)
 
-    def gone(self, n, x, section, page, claim, category=''):
-        """Whether a detail line is one that is read, because people have posted it or other entries show it, and filed nowhere."""
+    def gone(self, n, x, section, page, claim, category='', stored=None):
+        """Whether a detail line is one that is read, because people have posted it or other entries show it, and filed nowhere.
+        stored is what the entry already holds there, when the line is one the page lists."""
         if x.field.store != 'extra' and x.field.col not in ('pattern', 'category', 'text'): return False
         if x.field.store == 'extra' and x.field.col in IT.RETIRED_DETAILS.get(section, ()):
             where = {'why': "a reason for a criterion is posted on the criterion's own page", 'escalation': 'how far people go on a topic is posted under its Engagement Landscape'}[x.field.col]
@@ -1459,7 +1491,7 @@ class _Filer:
             # one branch has one name, the first typed for it
             named = next((IT.parse_extra(e.get('extra')).get('branch') for e in map(self.t.edges.__getitem__, self.rows_on(page)) if e.get('section') == 'rung'
                           and str(e.get('category') or '')[:1] == str(category)[:1] and IT.parse_extra(e.get('extra')).get('branch')), None)
-            if named and not _same(named, x.value): where = f'branch {str(category)[:1]} is already named {named!r}'
+            if named and not _same(named, x.value) and not _same(named, stored): where = f'branch {str(category)[:1]} is already named {named!r}'
         if where: self.note(x.node or n, f'{x.field.name} is not filed, because the page would not show it here: {where}')
         return bool(where)
 
@@ -1523,11 +1555,7 @@ class _Filer:
                 if kind: e['text'] = kind
             if section == 'cba':
                 cols, said = K.estimate(f, self.t)
-                for m in said:
-                    raw = next((str(val('edge', c)) for c in ('magnitude', 'mag_low', 'mag_high') if f"{val('edge', c)!r}," in m), None)
-                    if raw is not None and K._number(re.sub(r'[^\d.,-]', '', raw)) is not None:
-                        m += ' Write the number alone, and what it counts (dollars, for one) in Units:.'
-                    self.notice(n, 'N-ESTIMATE', f'Line {n.line_no}: ' + m.replace('.. ', '. '))
+                for m in said: self.notice(n, 'N-ESTIMATE', f'Line {n.line_no}: ' + m)
                 if 'magnitude' in cols:
                     self.notice(n, 'N-ESTIMATE', f'Line {n.line_no}: the estimate is the submitter\'s, in the units they gave; check it before '
                                                  f'merging, because it is the one typed number the page multiplies.')
@@ -1603,12 +1631,8 @@ class _Filer:
 
     # ----------------------------------------------------------------------------------------- loops and the end
     def reads(self, e):
-        """The pages a row's page rests on through it: its claim in the sections integrity.cycles_in_tables reads (a
-        linkage page's necessary helping arguments among them), and the factor pages the scorer reads for it (READS)."""
-        section = e.get('section')
-        helps = helping_argument((self.t.by_key.get(e.get('page')) or {}).get('kind'), e)
-        out = [e['claim']] if (section in LOOP_SECTIONS or helps) and e.get('claim') else []
-        return out + [e[c] for c in (('link',) if helps else READS.get(section, ())) if c != 'claim' and e.get(c)]
+        """The pages a row's page rests on through it."""
+        return read_through((self.t.by_key.get(e.get('page')) or {}).get('kind'), e)
 
     def loops(self):
         """THE PAGE ITSELF: a new row whose claim, or a factor page it reads, already leads back row by row to the page it

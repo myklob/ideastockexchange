@@ -117,6 +117,8 @@ def no_place(kind, section, col, paged=False, category=''):
         return '' if str(category or '').strip().lower() in ('entertaining', 'most entertaining') else 'the one category of a yardstick is Entertaining, and any other yardstick goes by its own words'
     if col == 'category' and kind not in ('topic', 'subject') and section != 'cba':
         return 'a category is the unit of a cost or benefit, or where an entry stands on a topic page'
+    if col == 'category' and section in ('criteria', 'topic_values', 'topic_media'):
+        return 'a category is where an entry stands on the page, and this part has no places'
     if col == 'text' and paged and section != 'stack':
         return "an entry that has a page shows the page's own words"
     if (section, col) == ('argument', 'pattern') and kind in ('belief', 'claim'):
@@ -181,44 +183,72 @@ TAGS = ['tag']
 
 # what is never inside an address: a space, an angle bracket, a double quote straight or curly, a code mark
 NEVER_IN_ADDRESS = '\\s<>"\u201c\u201d\u201e\u00ab\u00bb`'
-_WHOLE = re.compile(rf'https?://(?=[\w-]+(?:\.[\w-]+)+)(?:(?![,;]+https?://)[^{NEVER_IN_ADDRESS}])+', re.I)
-_SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#][^{NEVER_IN_ADDRESS}]*)?', re.I)
-_DOI = re.compile(rf'(?:doi:)?(10\.\d{{4,9}}/[^{NEVER_IN_ADDRESS}]+)', re.I)
+# how the name of a site ends when it is typed with neither https:// nor www. ("example.org"), so that a person (J.D.Vance), a place
+# (St.Louis) and a file (slides.pptx) are words: the endings in common use, then each country's but al, md, py and sh (et.al, notes.md)
+SITE_ENDINGS = set('com org net edu gov mil int info biz name pro mobi app dev io ai blog news site online tech xyz wiki law press report media live world today '
+                   'cern google youtube realtor vision basketball museum foundation institute university academy science health network agency church charity ngo ong eco africa nyc '
+                   'ac ad ae af ag am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx '
+                   'cy cz de dj dk dm do dz ec ee eg er es et eu fi fj fk fm fo fr ga gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu id ie il im in iq '
+                   'ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na '
+                   'nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc '
+                   'td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw'.split())
+_IN = f'[^{NEVER_IN_ADDRESS}]'
+# an address goes on past a comma unless another begins there, and ends where a link written as [words](address) turns from one to the other
+_ON = rf'(?![,;]{{1,3}}(?:https?://|www\.|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
+# a DOI given out before 2000 can hold angle brackets: 10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2
+_DOI = rf'10\.\d{{4,9}}/(?:{_ON}(?:{_IN}|<{_IN}+>(?={_IN})))+'
+WHOLE_ADDRESS = re.compile(rf'https?://(?:(?:dx\.)?doi\.org/{_DOI}|(?=[\w-]+(?:\.[\w-]+)+)(?:{_ON}{_IN})+)', re.I)
+_TYPED = re.compile(rf'(?:doi:)?{_DOI}|(?:{_ON}{_IN})+', re.I)
+_SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#]{_IN}*)?', re.I)
 _EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|\*+\s{4,}\*+|_+\s{4,}_+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
-_FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'png', 'jpg', 'gif', 'json', 'xml', 'php'}
+_FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'png', 'jpg', 'jpeg', 'gif', 'json', 'xml', 'php'}
 
 def _trimmed(url, before=''):
     """An address without what it was typed in: a list's comma, a closing quote, or a bracket that was opened before it. A full
     stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!), and so does an
     apostrophe, a star or an underscore unless the same mark stands right before the address (the words `before` it)."""
-    around = ''.join(q for q in "'*_" if q in re.search(rf'[^\w\s]*_*$', before).group())
-    loose = lambda u: any(u.endswith(b) and u.count(a) < u.count(b) for a, b in ('()', '[]', '{}'))
-    while True:
-        was, url = url, re.sub(r'(?:\.{3,}|[,;:?\u2019\u2026]\.?)$', '', url)
-        if url[-1:] and url[-1] in around: url = url[:-1]
-        if loose(url) or url.endswith('.') and loose(url[:-1]): url = url[:-1]
-        if url == was: return url
+    around = ''.join(q for q in "'*_" if q in re.search(r'[^\w\s]*_*$', before[-9:]).group())
+    end, n = len(url), {c: url.count(c) for c in '()[]{}'}
+    def off(k):
+        nonlocal end
+        for c in url[end - k:end]:
+            if c in n: n[c] -= 1
+        end -= k
+    loose = lambda last: any(last == b and n[a] < n[b] for a, b in ('()', '[]', '{}'))
+    while end:
+        was, dots = end, 0
+        while dots < end and url[end - 1 - dots] == '.': dots += 1
+        if dots >= 3: off(dots)
+        elif dots < 2 and url[max(0, end - 1 - dots):end - dots] in tuple(',;:?\u2019\u2026'): off(1 + dots)
+        if end and url[end - 1] in around: off(1)
+        if end and (loose(url[end - 1]) or end > 1 and url[end - 1] == '.' and loose(url[end - 2])): off(1)
+        if end == was: break
+    return url[:end]
 
 def web_addresses(typed):
     """What somebody typed where a web address goes, read as ([each address, whole], what else was typed there). An address
     is taken out of the brackets it stands in, and one typed without https:// is given it: one that starts with www., one
-    with a path, a DOI, or a name that is all there is."""
+    with a path, a DOI, or a name that is all there is and ends as the names of sites do."""
     typed, found = ' '.join(str(typed or '').split()), []
     def whole(m):
-        url = _trimmed(m.group(), typed[:m.start()])
+        url = _trimmed(m.group(), typed[max(0, m.start() - 9):m.start()])
         found.append((m.start(), re.sub(r'^https?', lambda s: s.group().lower(), url, flags=re.I)))
         return ' ' * len(url) + m.group()[len(url):]
-    rest = _WHOLE.sub(whole, typed)
+    rest = WHOLE_ADDRESS.sub(whole, typed)
     alone = rest.strip(' <>"\'()[]{}.,;*\u2018\u2019\u201c\u201d\u201e\u00ab\u00bb`')
     def short(m):
-        word = m.group().lstrip("'\u2018*_([{."); word = _trimmed(word, m.group()[:len(m.group()) - len(word)])
+        word = m.group().lstrip("'\u2018*_([{.,;"); word = _trimmed(word, m.group()[:len(m.group()) - len(word)])
         if word == alone + '.': word = alone
-        doi, name = _DOI.fullmatch(word), _SHORT.fullmatch(word)
+        doi = re.fullmatch(rf'(?:doi:)?({_DOI})', word, re.I)
+        # a comma can stand in a path and never in the name of a site, which ends in a letter
+        if not doi: word = re.match(r'[^,;/?#]+(?=[,;])|.*', word).group()
+        if not doi and not re.search(r'[/?#]', word): word = re.sub(r'\W+$', '', word)
+        name = _SHORT.fullmatch(word); end = name.group(1).lower() if name else ''
         if doi: found.append((m.start(), 'https://doi.org/' + doi.group(1)))
-        elif name and (word.lower().startswith('www.') or name.group(2) or (word == alone and name.group(1).lower() not in _FILE)): found.append((m.start(), 'https://' + word))
+        elif name and (word.lower().startswith('www.') or ((name.group(2) or '').startswith('/') and end not in _FILE) or (end in SITE_ENDINGS and (word == alone or name.group(2)))): found.append((m.start(), 'https://' + word))
         else: return m.group()
-        return m.group().replace(word, ' ' * len(word))
-    beside = re.sub(rf'[^,;{NEVER_IN_ADDRESS}]+', short, rest)
+        return m.group().replace(word, ' ' * len(word), 1)
+    beside = _TYPED.sub(short, rest)
     if found:
         # what an address was typed in, and the word that led to it, say nothing once it is a link. Only the place of one
         # taken out is four spaces wide, so a mark around anybody's words is left where it is
@@ -228,9 +258,9 @@ def web_addresses(typed):
         beside = re.sub(r'^\(([^()]*)\)$', r'\1', beside).strip(' ,;.')
         if re.fullmatch(r'(?:(?:see|source|at|from|via|link|doi|url|here|and|or|also)\b[\s:,;.]*)*', beside, re.I): beside = ''
         name = _SHORT.fullmatch(beside)
-        if name and name.group(1).lower() not in _FILE: found.append((len(typed), 'https://' + beside)); beside = ''
+        if name and name.group(1).lower() in SITE_ENDINGS: found.append((len(typed), 'https://' + beside)); beside = ''
     else: beside = '' if re.fullmatch(r'(?:none|n/?a|no|unknown|not online|no (?:web )?(?:address|link|url|site))\.?', typed, re.I) else typed.strip(' ,;')
-    return [url for _, url in sorted(found)], beside if re.search(r'\w', beside) else ''
+    return list(dict.fromkeys(url for _, url in sorted(found))), beside if re.search(r'\w', beside) else ''
 
 def tidy_address(typed):
     """A typed web address as the tables keep it: each address whole, then what else was typed there."""
@@ -329,7 +359,8 @@ def specs_to_tables(specs, beliefs=None):
     return pages, edges
 
 def fmt_extra(d):
-    return ' | '.join(f'{k}: {v}' for k, v in d.items())
+    # a bar is what parts one detail from the next, so one inside a detail is kept as a slash
+    return ' | '.join(f'{k}: {str(v).replace("|", "/")}' for k, v in d.items())
 def parse_extra(s):
     out = {}
     for part in str(s or '').split('|'):

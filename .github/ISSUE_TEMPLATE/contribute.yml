@@ -1,5 +1,5 @@
 name: Add to a page
-description: Add to any table on a page (a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, an assumption, a work, a law, a definition and so on) or a cell on a topic page. What happens next, in one sentence, is that a check runs for duplicates and then either counts this as your vote for the claim already on the site (and files it here too, if it is not here yet) or opens a pull request that adds your post for the maintainer to merge.
+description: Add to any table on a page (a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, an assumption, a work, a law, a definition and so on) or a cell on a topic page. What happens next, in one sentence, is that a check runs for duplicates and then either counts this as your vote for the claim already on the site (filing it here too if it is not here yet, and leaving anything new you typed about it for the maintainer if it is) or opens a pull request that adds your post for the maintainer to merge.
 title: "Reason to agree: "
 labels: [contribution]
 body:
@@ -19,7 +19,7 @@ body:
     id: section
     attributes:
       label: Section
-      description: Which table on the page it goes in. A cost or benefit is cba; agree means a benefit and disagree means a cost. The last ten are the cells of a topic page.
+      description: Which table on the page it goes in. A cost or benefit is cba; agree means a benefit and disagree means a cost. The last nine are the cells of a topic page.
       options:
         - argument
         - evidence

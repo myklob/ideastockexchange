@@ -534,7 +534,7 @@ propose-a-belief form and the two forms on `media.html` that pick their page fro
 put a form back on every page; a new kind of form goes in `FORMS` and is built on demand like the rest. Each form is a
 plain GET to a prefilled GitHub issue form, and
 `contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
-included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
+included) so a duplicate becomes a vote for the claim already there (what is new in it, such as a newer reading, stays on the open issue for the maintainer); `intake.py` does the same check on the issue and
 records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
 heading line after the score badge, and a home card ranks the gap between the vote share and the truth score only once
 anyone has voted. Reader-facing pages use plain words;

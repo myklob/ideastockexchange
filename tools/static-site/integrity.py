@@ -308,6 +308,20 @@ def helping_argument(kind, e):
     return kind == 'linkage' and e.get('section') == 'assumption' and e.get('side') == 'agree'
 
 
+# the cells of an entry that its page's numbers are worked out from, by kind of page (score_reference.Model._reads), so the
+# pages it rests on: the scorer refuses a loop through any of them, a linkage, importance or uniqueness page's included
+_ARGUED = ('claim', 'link', 'imp', 'uniq')
+READ_THROUGH = {'importance': {'interest_listing': ('claim', 'bearing')}, 'media': {'argument': _ARGUED, 'impact': _ARGUED},
+                **{k: {'argument': _ARGUED} for k in ('linkage', 'uniqueness', 'equivalence', 'interest', 'driver')}}
+READ_ON_A_CLAIM = {'argument': _ARGUED, 'evidence': _ARGUED, 'prediction': _ARGUED, 'component': ('claim',)}
+
+
+def read_through(kind, e):
+    """The keys of the pages that a page of this kind rests on through the entry e. A Score also reads an entry's linkage page,
+    and through it the entry's necessary helping arguments and theirs."""
+    return [e[c] for c in (('claim', 'link') if helping_argument(kind, e) else READ_THROUGH.get(kind, READ_ON_A_CLAIM).get(e.get('section'), ())) if e.get(c)]
+
+
 def cycles_in_tables(pages, edges):
     """Loops in the claim graph, found from the two tables alone. The scorer cannot be asked this: it refuses a
     cyclic corpus before it can answer anything, and so does everything built on it. A pre-publish check has to
@@ -319,14 +333,8 @@ def cycles_in_tables(pages, edges):
     keys = {p['key'] for p in pages if p.get('key')}
     kinds = {p['key']: p.get('kind') for p in pages if p.get('key')}
     for e in edges:
-        src, dst = e.get('page'), e.get('claim')
-        if src not in keys: continue
-        if dst in keys and (e.get('section') in ('argument', 'evidence', 'prediction', 'component', 'interest_listing')
-                            or helping_argument(kinds.get(src), e)):
-            claims.setdefault(src, []).append(dst)
-        # a Score reads a row's linkage page, and through it the row's necessary helping arguments and theirs
-        if e.get('link') in keys and (e.get('section') in ('argument', 'evidence', 'prediction') or helping_argument(kinds.get(src), e)):
-            claims.setdefault(src, []).append(e['link'])
+        src = e.get('page')
+        if src in keys: claims.setdefault(src, []).extend(k for k in read_through(kinds[src], e) if k in keys)
     comp = sccs_of(sorted(keys), lambda k: claims.get(k, ()))
     members = {}
     for k, c in comp.items(): members.setdefault(c, []).append(k)

@@ -792,6 +792,10 @@ def _fits(x, n):
     return section in x.sections
 
 
+# the pages and the forms call a yardstick's newest figure its latest reading, which is also the name of a detail of an interest's page
+_NAMED_HERE = {('Latest reading', 'criterion'): N.FIELDS[N.fold('Latest result')], ('Latest reading', 'criteria'): N.FIELDS[N.fold('Reading')]}
+
+
 def _tree(lines, post):
     """D and E: every line placed under its parent, with an explicit stack, so a post nested five hundred deep reads
     like a flat one."""
@@ -854,6 +858,9 @@ def _tree(lines, post):
         k = bisect_left(depths, d)
         parent = stack[k - 1] if k else None
         by_exception = False
+        if n.field is not None:
+            at = beside if beside is not None and beside.depth == d and not n.brk else parent
+            if at is not None and at.shape == 'entry': n.field = _NAMED_HERE.get((n.field.name, _section_of(at)), n.field)
         if n.shape in ('field', 'vote') and beside is not None and beside.depth == d and not n.brk:
             x = n.field if n.shape == 'field' else n.vote
             if x is not None and _fits(x, beside) and not _fits(x, parent):

@@ -47,7 +47,8 @@ Decisions, where the spec left a choice or where it and the code or the stored d
 - Pattern: applies to argument and impact rows. The stored data has it on interest, driver, linkage, uniqueness,
   equivalence and media pages, wider than the spec's "relevance, uniqueness, sameness or driver page".
 - Page fields apply to every kind of page except where the spec or the data narrows them (Where to find it: on works;
-  Appeals to:, Measured by:, If true:, If false: and Latest reading: on interests; Type: on works and linkage pages;
+  Appeals to:, Measured by:, If true:, If false: and Latest reading: on interests (under a yardstick, where the pages
+  call its newest figure that too, outline_read reads it as the yardstick's own); Type: on works and linkage pages;
   What it covers:, Scope: and Positive means: on topics; Parent: on both). Type: on a linkage page is written by
   intake, so the filer compares it rather than applying it.
 - C6's near-miss distance counts two letters swapped side by side as one edit (distance), where Levenshtein's counts
@@ -165,7 +166,7 @@ HOLDS_PAGES = tuple(s for s in PAGE_SECTIONS if s not in WORDS_ONLY)
 # a row's main words (identity, STORED ROWS), as (store, column) cells; every other section's are its text
 MAIN_WORDS = {'definition': (('extra', 'term'), ('extra', 'definition')), 'value': (('extra', 'value'),),
               'dispute': (('edge', 'text'), ('extra', 'what')), 'topic_values': (('extra', 'advertised'),),
-              'stack': tuple(('extra', n) for n in ('worldview', 'political', 'causal', 'specific', 'action'))}
+              'stack': (('edge', 'text'), *(('extra', n) for n in ('worldview', 'political', 'causal', 'specific', 'action')))}
 # where a line's own words go when its row has no page; a stack cell has no words of its own
 WORDS_CELL = {'definition': ('extra', 'definition'), 'value': ('extra', 'value'), 'dispute': ('extra', 'what'),
               'topic_values': ('extra', 'advertised'), 'stack': None}
