@@ -6275,8 +6275,13 @@ def opening_scores(c):
     build (market.filed_before). It is the line a pool opened this month asks about, so a page can show it before
     anybody has bet. The tables are read a second time for it, and no number of a page's own reads it."""
     if getattr(c, '_opening', None) is None:
-        c._opening = opening_of(c.entry_path, MARKET.first_of(PRED.today_of(c)))
+        # tables read from a folder that is gone since (a test's) cannot be read again: a page then shows the Score it has
+        c._opening = opening_of(c.entry_path, MARKET.first_of(PRED.today_of(c))) if os.path.exists(c.entry_path) else {}
     return c._opening
+
+def began_at(c, key):
+    """The Score a page began the build's month at, to show."""
+    return opening_scores(c).get(key, MARKET.shown(score_value(c, c.tabs[key])))
 
 def opening_of(content, first, key=None):
     """The Scores the tables at `content` give for what was filed before `first`, or the one page's where `key` is given."""
@@ -6290,7 +6295,7 @@ def beta_scores(c):
     if getattr(c, '_beta', None) is None:
         c._beta = {}
         proposed = NEXT.shown(PRED.today_of(c))
-        if proposed:
+        if proposed and os.path.exists(c.entry_path):
             with NEXT.trial(proposed):
                 o = Corpus(c.entry_path, 'beta')
                 c._beta = {o.key[p]: MARKET.shown(score_value(o, p)) for p in o.specs if o.kind(p) in ('belief', 'claim')}
@@ -6312,7 +6317,7 @@ def score_bets(c, pid):
     yet to be paid."""
     book = book_of(c); key = c.key[pid]; month, due = bet_month(c); last, opens = bet_days(c)
     now = book.line(key, due)
-    line = pool_line(now) if now else sf(opening_scores(c).get(key, 0.0))
+    line = pool_line(now) if now else sf(began_at(c, key))
     if MARKET.takes_bets(PRED.today_of(c)):
         out = (f'Bets for {month}: will this Score end the month higher or lower than {line}, where it began? Bet {score_bet_links(c, pid, here=True)}. '
                f'Bets are taken to {last} and settle on {due}.')
@@ -6914,7 +6919,7 @@ def render_should(c, title):
             best = strongest_line(c, pid, side)
             if best: under.append(f'{name}: {best}')
         now = book_of(c).line(x['page'], bet_month(c)[1])
-        began = pool_line(now) if now else sf(opening_scores(c).get(x['page'], 0.0))
+        began = pool_line(now) if now else sf(began_at(c, x['page']))
         bet = (f'Bet that this Score ends {bet_month(c)[0]} {score_bet_links(c, pid)} than {began}, where it began' if MARKET.takes_bets(today) else
                f'Bets for {bet_month(c)[0]} are closed, and the next open on {bet_days(c)[1]}')
         under.append(bet + (f' · <a href="p/{c.href(pid)}#market-question">Market Question</a>' if ready_of(c, pid)[0] else ''))

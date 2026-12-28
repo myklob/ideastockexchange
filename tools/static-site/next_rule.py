@@ -19,7 +19,7 @@ what a page shows as its Score under the proposal is what it would show on the 1
 number is tried on a branch and described here by its sentence, with nothing shown beside a Score.
 
 No scorer imports this file, and a build with nothing proposed never calls trial()."""
-import contextlib, datetime, importlib
+import contextlib, datetime, sys
 
 BETA = 15       # the day of a month from which the proposal for the next one is shown
 LOCK = 25       # the day after which it is not changed
@@ -49,8 +49,8 @@ def fault(p):
     if set(p) != set(COLS): return f'a proposal has {sorted(COLS)}, and this one has {sorted(p)}'
     try: datetime.date.fromisoformat(p['month'] + '-01')
     except ValueError: return f'{p["month"]!r} is not a month, written 2027-02'
-    try: m = importlib.import_module(p['module'])
-    except ImportError: return f'there is no module {p["module"]}'
+    m = sys.modules.get(p['module'])
+    if m is None: return f'no module {p["module"]} is loaded where the site is built'
     if not hasattr(m, p['name']): return f'{p["module"]} has no {p["name"]}'
     if not str(p['says']).strip() or str(p['says']).strip().count('. ') > 0: return 'what it does is said in one sentence'
     return None
@@ -63,7 +63,7 @@ def trial(proposed):
     was = []
     try:
         for p in proposed:
-            m = importlib.import_module(p['module'])
+            m = sys.modules[p['module']]         # a module the build has loaded: nothing is imported by a name worked out here
             was.append((m, p['name'], getattr(m, p['name'])))
             setattr(m, p['name'], p['value'])
         yield
