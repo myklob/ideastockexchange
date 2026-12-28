@@ -226,7 +226,7 @@ The owner's page stops at the expected value of one row. The published site does
 |---|---|
 | **Expected value of a row** | the typed estimate × Likelihood, where Likelihood is the truth score of the row's own page |
 | **The row's band** | if the author typed a low end (`mag_low`) and a high end (`mag_high`), each end × the same Likelihood. The band is the lowest and highest of whatever endpoints the row states, the central estimate included |
-| **Ranking** | Potential Benefits and Potential Costs are two tables (headed "Benefits" and "Costs and risks" until December 2026), each ranked by expected value, highest first; a row with no estimate shows "not priced" and goes last (Rule 8 of [the belief page rules](https://github.com/myklob/ideastockexchange/blob/master/docs/BELIEF_PAGE_RULES.md)) |
+| **Ranking** | Potential Benefits and Potential Costs are two tables (headed "Benefits" and "Costs and risks" until December 2026), each ranked by expected value, highest first; a row with no estimate shows its Likelihood alone and goes last (Rule 8 of [the belief page rules](https://github.com/myklob/ideastockexchange/blob/master/docs/BELIEF_PAGE_RULES.md)) |
 | **Net expected value** | benefit expected values minus cost expected values, added up **within each unit of measure, never across units** |
 | **Net band** | bottom: every benefit at its low end and every cost at its high end; top: the reverse. A row with no range adds its single figure at both ends, and the page counts how many rows did |
 | **Benefit to cost** | benefit EV / cost EV, printed only when everything is in one unit and costs are not zero |

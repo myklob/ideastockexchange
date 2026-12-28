@@ -52,7 +52,7 @@ def tables(with_group=True):
                        extra='rung: safety | confirm: Riders testify at the budget hearing on snow removal.'),
                   dict(page='cyclists', section='group_story', text='Many Denver cyclists hold that the streets were built for cars and nobody else.',
                        source='Bike advocacy group, 2024', extra='finding: The group says so on its own page. | rejected_by: Most drivers | url: https://example.org/story'),
-                  dict(page='cyclists', section='group_premise', text='Crash counts outweigh anecdotes about traffic.', extra='weighed_less_by: Not measured among drivers in any survey found.'),
+                  dict(page='cyclists', section='group_premise', text='Crash counts outweigh anecdotes about traffic.', extra='weighed_less_by: Drivers, 40% of whom want the counts first (City of Denver, 2023)'),
                   dict(page='cyclists', section='group_conclusion', side='accepts', text='Protected lanes make streets safer for everyone.', extra='reading: 80% of cyclists, 40% of other adults'),
                   dict(page='cyclists', section='group_conclusion', side='rejects', text='Bike lanes slow emergency vehicles.',
                        extra='reading: 10% against 45%, 30% unsure (other adults) | finding: In 2023, 10% of cyclists and 45% of other adults said lanes slow ambulances.'),
@@ -219,7 +219,7 @@ class ThePages(unittest.TestCase):
     def test_who_rejects_a_story_is_asked_and_not_answered_by_its_label(self):
         said = text(self.page.split('id="stories"')[1].split('id="conclusions"')[0])
         self.assertIn('Who rejects it: Most drivers', said)
-        self.assertIn('Who weighs it less: Not measured among drivers in any survey found.', said)
+        self.assertIn('Who weighs it less: Drivers, 40% of whom want the counts first (City of Denver, 2023)', said)
         self.assertNotIn('Mostly rejected by', said, 'a label that says "mostly" is wrong under a line that names a split or no one')
         row = said[said.index('streets were built for cars'):]
         self.assertLess(row.index('What shows it'), row.index('Bike advocacy group, 2024'))
@@ -287,10 +287,9 @@ class ThePages(unittest.TestCase):
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
-        self.assertNotIn('Measured: no figure', street)
         lock = next(t for t in cells if 'lock a bike' in t)
-        self.assertIn('Measured: no figure sets this group against its comparison Tied to this group by:', lock,
-                      'a need with no figure says so, and nothing is filed under its tie')
+        self.assertIn('Tied to this group by:', lock)
+        self.assertNotIn('Measured', lock, 'an interest nobody has a figure for names no figure and says nothing about it')
         self.assertIn('Anything this page is missing (an interest, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
 
     def test_the_build_stamp_says_what_it_promises_in_plain_words(self):
@@ -380,6 +379,12 @@ class ThePages(unittest.TestCase):
         stake = self.read('interests.html')
         self.assertRegex(stake, r'<h2 id="g-denver-cyclists"><span>Denver cyclists</span><a class="wiki" href="g/cyclists.html">')
 
+    def test_the_interests_list_counts_the_group_pages_that_hold_an_interest(self):
+        """It read 0 pages beside an interest two group pages list."""
+        lines = {m.group(1): text(m.group(0)) for m in re.finditer(r'<tr><td class="t"><a href="p/(n\d)\.html">.*?</tr>', self.read('interests.html'), re.S)}
+        self.assertIn(' 2 pages ', lines['n1'], 'a belief and a group list it'); self.assertIn(' 1 page', lines['n2'], 'one group lists it and no belief does')
+        self.assertNotIn(' 0 pages', self.read('interests.html'))
+
     def test_the_lists_of_groups_and_conflicts(self):
         groups = self.read('groups.html')
         self.assertIn('<a href="g/cyclists.html">Denver cyclists</a>', groups)
@@ -450,6 +455,15 @@ class TheLiveTables(unittest.TestCase):
                 self.assertIn(e.get('side'), ('current', 'likely'), e)
             if e['section'] == 'group_conclusion': self.assertIn(e.get('side'), ('accepts', 'rejects'), e)
         self.assertEqual(bool(rows), bool(self.groups))
+
+    def test_every_answer_to_who_rejects_a_story_or_weighs_an_argument_less_names_somebody(self):
+        """What nobody has found is not shown and not announced (the owner, December 2026: "Just hide fields that
+        don't have findings yet."), so an answer that only says nobody was found is no answer."""
+        from groups import apply as A
+        said = [(e['page'], v) for e in self.edges if e.get('section') in ('group_story', 'group_premise')
+                for f, v in IT.parse_extra(e.get('extra')).items() if f in ('rejected_by', 'weighed_less_by')]
+        self.assertTrue(said, 'no group says who rejects a story or weighs an argument less, so nothing was read')
+        self.assertEqual([x for x in said if not A.answered(x[1])], [])
 
 
 
@@ -587,6 +601,34 @@ class TheFiler(unittest.TestCase):
         from groups import apply as A
         self.assertTrue(A.SAME.search('MAGA Republicans approve of releasing the files at the same rate as U.S. adults.'))
         self.assertFalse(A.SAME.search('A larger share of MAGA Republicans than of U.S. adults favor tariffs.'))
+
+    def test_an_answer_that_names_nobody_is_no_answer(self):
+        from groups import apply as A
+        for v in ('', 'No survey was found.', 'Not measured among drivers in any survey found.', 'None documented; no poll was opened.',
+                  'No group on the record; the survey did not ask other adults.', 'Not shown: the poll asked only riders, so no comparison is known.',
+                  'The source did not ask. No other poll was read.', 'nobody was found who does'):
+            self.assertEqual(A.answered(v), '', v)
+        for v in ('Most drivers', 'Drivers, though no survey found measures how many.', 'No group mostly rejects it; 41% of drivers do.',
+                  'Drivers; no source found gives a figure.', 'Not all drivers: 30% agree with it.', '44% of riders; the source did not ask drivers.',
+                  'Nobody Rides Alone, a drivers\u2019 club', 'Notable drivers and their unions'):
+            self.assertEqual(A.answered(v), v, 'an answer that names somebody or gives a figure is kept whole')
+        self.assertEqual(A.answered('most drivers'), 'Most drivers')
+
+    def test_a_filed_story_carries_only_an_answer_that_names_somebody(self):
+        from groups import apply as A
+        story = lambda who: {'story': 'Many riders hold that the streets were built for cars.', 'rejected_by': who, 'evidence': FOUND['research']['stories'][0]['evidence']}
+        found = json.loads(json.dumps(FOUND))
+        found['research']['stories'] = [story('Most drivers'), story('No survey was found.')]
+        found['research']['stories'][1]['story'] = 'Many riders hold that the city counts cars and not people.'
+        found['research']['arguments'][0]['weighed_less_by'] = 'Not measured in any survey found.'
+        found['verdicts']['items'] = [dict(v, verdict='confirmed') if v['id'] == 's1' else v for v in found['verdicts']['items']]
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        done = A.trial(write(d, with_group=False), WAVE, found, AUDIT.get('riders'), '2026-12-19')
+        by = {e['text']: IT.parse_extra(e.get('extra')) for e in done.edges if e['section'] in ('group_story', 'group_premise')}
+        self.assertEqual(by['Many riders hold that the streets were built for cars.'].get('rejected_by'), 'Most drivers')
+        self.assertNotIn('rejected_by', by['Many riders hold that the city counts cars and not people.'])
+        self.assertNotIn('weighed_less_by', by['Crash counts outweigh anecdotes about traffic.'])
 
     def test_a_name_that_repeats_one_already_listed_is_left_out(self):
         from groups import apply as A

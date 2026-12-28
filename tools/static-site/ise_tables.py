@@ -82,15 +82,15 @@ TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis', 'dewey']
 # The fourth table: one row per group of people with a stake. A group is not a claim, so it is not a page: it
 # gets no truth score and no place on the Scores list. Its cells are rows of `edges` whose page is the group's key
 # and whose section is one of these, exactly as a topic's are, and the scorer never sees them (tables_to_specs skips
-# them). What is scored is what a row points at: the need is an interest page, and the claim that the need moves
-# this group more than it moves other people is a claim page argued like any other. Any row but a need or a gap can
+# them). What is scored is what a row points at: an interest has a page of its own, and the claim that it moves
+# this group more than it moves other people is a claim page argued like any other. Any row but an interest or a gap can
 # carry extra: misfit, the reason two page readers gave for finding it filed under the wrong heading; the row stays.
 GROUP_SECTIONS = {
- 'group_need':       'A need the group is tied to. claim = the need (an interest page). drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely need, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
+ 'group_need':       'An interest the group is tied to. claim = the interest page. drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely interest, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
  'group_story':      'An account of what went wrong or how the world works that the group widely tells. text = the story. source. extra: finding (what shows the group holds it), rejected_by.',
  'group_premise':    'A kind of argument that carries more weight with the group than with others. text. source. extra: finding, weighed_less_by.',
  'group_conclusion': 'A conclusion most of the group accepts and most of the comparison group does not (side = accepts), or the reverse (side = rejects). text; claim = the belief page when the site has one. source. extra: finding, reading, compare.',
- 'group_record':     'Something the group did. text = what it did. source. extra: fits (keys of the needs that predict it), cuts (keys of the needs that predict the opposite).',
+ 'group_record':     'Something the group did. text = what it did. source. extra: fits (keys of the interests that predict it), cuts (keys of the interests that predict the opposite).',
  'group_split':      'A division inside the group. text. source. extra: finding.',
  'group_gap':        'Something that was looked for and could not be sourced. text.',
 }

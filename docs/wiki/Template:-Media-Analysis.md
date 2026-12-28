@@ -38,9 +38,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       [where]")
 >   The two questions, kept apart on purpose
 >   Scorecard (Quality Score, Influence Score, Reach, Media Truth Score,
->       Epistemic Impact, Bottom line) (built site: no score sits above the
+>       Epistemic Impact) (built site: no score sits above the
 >       arguments, so the same values are rows of the Scoring Engine at the
->       foot of the page, with the Bottom line just above it. Reach and
+>       foot of the page. Reach and
 >       Epistemic Impact are software only until a work carries a typed Reach
 >       with its source; until then the site leaves both rows off, never a guess.
 >       The site shows the Media Truth Score under that name.)
@@ -103,8 +103,6 @@ Two questions, kept apart on purpose. Is it well made? That is craft, argued on 
 | Reach | [N people] | Typed, with its source: [admissions, copies sold, views or circulation; source and date] | People exposed. The one typed number on the page, and the only one that is a measurement rather than a score. |
 | Media Truth Score (`/algorithms/media-truth-score`) | [−1 to +1] | The Beliefs table below: each belief's truth, weighted by how central it is to the work | How true the work's message is, on balance. Negative means its central claims score false on their own pages. |
 | Epistemic Impact | [±N] | Media Truth Score × Reach | Net push on collective belief, in truth-weighted exposures: each exposure counted at the truth value of what was seen. Large and negative is the dangerous quadrant: well made, widely seen, wrong. |
-
-Bottom line: [One sentence scoped to what the tables below actually show. The only typed sentence in this box.]
 
 Brackets are placeholders until the tables below are filled; a placeholder is never presented as a computed value. Formulas are in the Scoring Engine section at the end.
 
@@ -271,7 +269,7 @@ Examples live on their own pages so this template never carries a frozen number:
 
 ## 🧮 Scoring Engine
 
-Every value on this page is computed from the tables above or read from a linked page. Nothing is typed except Reach and the bottom line.
+Every value on this page is computed from the tables above or read from a linked page. Nothing is typed except Reach.
 
 | Quantity | How |
 |---|---|

@@ -137,7 +137,7 @@ ENGINE_LINES = {
     'Relied on (ReasonRank)': 'How much of the site depends on the page: its share of a walk that starts at the beliefs and steps to the '
                               'pages they read, and its place among all pages by that share',
     'Work value': 'ReasonRank x (1 - confidence): how much settling the page would be worth to everything above it',
-    'Complete': 'Whether the belief has all of these: ' + ', '.join(name for name, _ in CORE_BAR) + '. A draft\'s line under the heading '
+    'Complete': 'Whether the belief has all of these: ' + ', '.join(name for name, _ in CORE_BAR) + '. The line at the foot of a draft '
                 'says what it still needs',
     'Reasons on both sides': 'At least one reason on each side',
     'At least one interest': 'At least one interest page listed',
@@ -177,8 +177,8 @@ def sections(min_voters=3):
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
             'it is worked out from the kind of source the finding names, and reads in black once it names one); one '
             'whose page exists but has nothing argued on it reads where '
-            'that page starts, as a link. A cell nobody has typed stays blank or says what is missing (not yet read, '
-            'unpriced, none stated).',
+            'that page starts, as a link. Nothing is said about what nobody has filed: a cell with nothing in it is blank, '
+            'and a column, a figure on a line, a side or a whole table with nothing in it is not shown until something is filed for it.',
         ], None),
         ('heading', 'The heading', [
             'The claim is the page&rsquo;s heading, and its <strong>Score</strong>, on the same line, is the number the '
@@ -335,8 +335,8 @@ def sections(min_voters=3):
             'directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading '
             'is in? These four labels are typed by the author, not computed, and no score reads them; a Validity or Linkage '
             'typed Low marks the criterion as failing, which Structural Checks and What this page needs right now report. '
-            'Truth is the criterion page&rsquo;s own truth score. The Latest reading column is the open invitation: it reads not yet read until somebody '
-            'fills it with a sourced number.',
+            'Truth is the criterion page&rsquo;s own truth score. Latest reading is a sourced number somebody has found; the '
+            'column is shown once one of the page&rsquo;s criteria has one.',
         ], ('objective criteria', 'method.html#criteria')),
         ('falsify', 'Falsifiability Test', [
             'Evidence rarely proves or disproves anything outright; it strengthens or weakens. These are the strongest '
@@ -371,10 +371,10 @@ def sections(min_voters=3):
             'The logical validity of a page cannot exceed the weakest load-bearing component that has its own page and '
             'has been argued or sourced: an argument is no sounder than something it needs. Which components are '
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
-            'Score is not computed. The line under the table gives the weakest of the load-bearing components that can '
-            'hold it down (those with a page of their own that has been argued or sourced), logical validity as the reasons '
-            'argue it and as counted, and the truth score that results. A load-bearing component nobody has argued or '
-            'sourced holds nothing down.',
+            'Score is not computed. The line under the table gives logical validity as the reasons argue it and as counted, '
+            'and the truth score that results, after the weakest of the load-bearing components that can hold it down (those '
+            'with a page of their own that has been argued or sourced) where there is one. A load-bearing component nobody has '
+            'argued or sourced holds nothing down.',
             'Foundational Assumptions lists, under Required to Accept This Belief and Required to Reject This Belief, the '
             'assumptions each side needs, each with its truth beside it.',
         ], ('the conclusion cannot outrun its premises', 'method.html#premises')),
@@ -382,8 +382,10 @@ def sections(min_voters=3):
             'Not the cost of the belief being true, but of doing what it implies: who gains, who pays, in what units, and '
             'how likely. Every cost and benefit is a claim with its own page, so Likelihood is that page&rsquo;s truth '
             'score, and Expected value is the estimate times Likelihood. The estimate and its range are typed by the author, '
-            'in its own units; one that states a single figure and no range is marked, because a single number is not an '
-            'estimate a decision can be checked against.',
+            'in its own units. One nobody has priced shows its Likelihood alone, and an estimate with no unit has no Expected '
+            'value until the unit is typed. A range is shown where one is typed; a single '
+            'number is not an estimate a decision can be checked against, so Net expected value, in What the numbers are made of, '
+            'says how many priced costs and benefits have none.',
             'Each is filed under a category by the unit it is counted in (<a href="method.html#categories">the list of '
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
             'two units gives no total. Net by unit adds up the costs and benefits within each unit, and is left off where '
@@ -420,7 +422,7 @@ def sections(min_voters=3):
             'whether it does is argued as a reason on the compromise&rsquo;s own page. No score reads it. Dispute types says what '
             'exactly is disputed and what would move it; the kind leading here is computed from the tables (evidence '
             'on both sides, linkages argued down, the value-ranking gap) and marked in the table, or named '
-            'under it when no row it marks leads, and a definitional dispute is not computed.',
+            'under it when no kind in the table leads, and a definitional dispute is not computed.',
         ], ('kind of dispute', 'method.html#dispute')),
         ('media', 'Media Resources', [
             'Each work has its own page where its quality and its influence are argued separately; how strongly it bears on this '
@@ -478,7 +480,7 @@ def sections(min_voters=3):
         ], None),
         ('definitions', 'Definitions', [
             'Terms the debate turns on, defined operationally (how would you measure it?), not philosophically. A '
-            'definition with a page of its own has a Score; one without stays blank.',
+            'definition with a page of its own shows its Truth.',
         ], None),
         ('people', 'People on the Record', [
             'Who holds a belief never changes its score. These names carry history, not weight. Each listing is itself a '
@@ -582,8 +584,8 @@ def sections(min_voters=3):
             'On the page of a dated prediction that has not come due. Kalshi and Polymarket both take suggestions for new markets '
             'and decide for themselves what to list; neither lets a site open one. Kalshi asks for a title, the case for it, a '
             'settlement source and a close date, and Polymarket for a title, a resolution source and evidence of demand. The box '
-            'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
-            'row says it is checked, and the day it falls due. Nothing in the box is written for the page. A belief that argues what '
+            'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how it '
+            'is to be checked, and the day it falls due. Nothing in the box is written for the page. A belief that argues what '
             'should happen on an issue those exchanges take many bets on has the same part, asking whether its Score will be above zero '
             'on the last day of the half year.',
             '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
@@ -610,7 +612,7 @@ def sections(min_voters=3):
             'Every value in the Scoring Engine table is computed at build time: the scores, totals, weights and parts from the '
             'tables above it, and how much of the site relies on the page, with what settling it would be worth, from the whole '
             'site. A page shows the lines its kind has, and leaves out the totals of what is filed while nothing is. What it '
-            'reads but does not compute, because an author typed it, is listed with the table.',
+            'reads but does not compute, because an author typed it, is listed under the table where the page has any.',
             engine_table,
             'Cite this page names the revision the numbers came from. The revision is what makes them quotable: the numbers '
             'move as the argument is worked on, and rebuilding that revision reproduces them exactly. The page&rsquo;s own '
@@ -631,7 +633,7 @@ def sections(min_voters=3):
             'To answer a reason, finding, prediction or work that has a page of its own (whether it is true, its linkage '
             'to this claim, its importance, whether it repeats another, or a mistake in its reasoning), use the '
             '<em>Respond to this argument</em> link under it (finding, prediction or work, for those): it opens a page that '
-            'asks those questions about that one row, with a form for and a form against each. <a href="vocab.html">Every kind '
+            'asks those questions about that one entry, with a form for and a form against each. <a href="vocab.html">Every kind '
             'of post</a> is listed, grouped by the question it answers, with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
             'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
@@ -648,8 +650,9 @@ def sections(min_voters=3):
             'Contribute opens with the one note on taking part, which <a href="#take-part">Taking part</a> gives in full, '
             'then names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
             'full code and its documentation are on GitHub, for anyone who wants to check how a number is worked out, help '
-            'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
-            'filed under the same topic, each with its Score, and this page listed unlinked. The line after it says how the page '
+            'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the beliefs filed under '
+            'the same topic, the highest Score first and drafts after complete beliefs, with this page in its own place, '
+            'unlinked. The line after it says how the page '
             'is filed (<a href="#heading">The heading</a> explains each part), what a draft still needs, and who proposed the belief.',
         ], None),
     ] + other_pages()
@@ -675,6 +678,8 @@ OTHER_MORE = {
                 'Score, so those two kinds of linkage page count a reason once it is argued.',
                 'A click on Linkage under a reason opens its linkage page. Where nobody has argued one yet, it opens the same '
                 'question with both claims filled in, and each kind of answer there is a link that posts it.',
+                'One sentence saying why the reason would or would not move the claim can be typed, and then stands in the Check '
+                'table after the wording of the two claims. A Reason Outline sets it with <code>Bridge:</code> (<a href="outline.html">how to write one</a>).',
                 '<h3 class="sub" id="helping">Necessary Helping Arguments</h3>',
                 'Many reasons bear on a claim only if something else is true that nobody has said. Each such claim is listed here with a '
                 'page of its own and is shown under the reason wherever the reason is listed on that page. If it is false, the reason can be true '
@@ -685,6 +690,11 @@ OTHER_MORE = {
                 'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
                    'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.'],
+    'interest': ['Five things about an interest are typed: the value it serves and how it would be measured, which stand at the top of '
+                 'the page, and the reading each side expects and the latest reading, which stand in the Check table. One nobody has typed is '
+                 'left out, and a page with no reading typed has no Check table. A Reason Outline sets them with '
+                 '<code>Appeals to:</code>, <code>Measured by:</code>, <code>If true:</code>, <code>If false:</code> and <code>Latest reading:</code> '
+                 '(<a href="outline.html">how to write one</a>).'],
     'uniqueness': ['<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
                    'A click on Uniqueness under a reason opens the claims that say much the same thing, sorted by how much they '
                    'cover. <strong>Upstream</strong> claims are more general: they say less, so they are true in more cases. '
@@ -760,7 +770,7 @@ GROUP_PARTS = [
      'score read <em>not shown</em>, so the interest is listed last. A share of the group and a measured gap are typed '
      'from a source and shown only with it, with the question the source asked in quotation marks, or, where only a '
      'name for what it measured was recorded, that name as the measure. Where both figures count the same answer, the answer '
-     'is said once, before them. An interest with no figure typed says so.'),
+     'is said once, before them.'),
     ('group-likely', 'Likely Interests, If Things Change',
      'Interests the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
      'what it wants now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
@@ -778,11 +788,11 @@ GROUP_PARTS = [
      'it follows a scenario, where it is shared, and where its tie does not show it.'),
     ('group-stories', 'Stories They Tell',
      'Accounts of what went wrong or how the world works that the group widely tells, attributed to it, with what shows that '
-     'it holds them and who mostly does not. A story is not endorsed by being listed.'),
+     'it holds them and, where a source shows it, who mostly does not. A story is not endorsed by being listed.'),
     ('group-premises', 'Arguments That Carry Weight With Them',
      'Kinds of argument that carry weight with the group: an appeal to scripture, to founders&rsquo; intent, to lived '
-     'experience, to market outcomes, to peer-reviewed data. Where a source shows who weighs one less, the page names them; '
-     'where none was read, the line says so. Knowing them says which reasons can reach the group.'),
+     'experience, to market outcomes, to peer-reviewed data. Where a source shows who weighs one less, the page names them. '
+     'Knowing them says which reasons can reach the group.'),
     ('group-conclusions', 'Conclusions Others Do Not Share',
      'Conclusions more of the group accepts than rejects, on the left, or rejects than accepts, on the right, where the '
      'comparison group leans the other way, with the readings that show the gap.'),
@@ -827,7 +837,7 @@ WAR_PAGE = [
 ]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
 CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
-               'the line under it says which answers an author typed. <strong>Hidden assumptions and bias risks</strong>, '
+               'the line under it says which answers an author typed, and a question nothing answers yet is not listed. <strong>Hidden assumptions and bias risks</strong>, '
                'where a page has them: what has to be true for the answer to hold, and the habits of thought that could '
                'push it either way. Each is a claim with its own page, scored like any other.')
 

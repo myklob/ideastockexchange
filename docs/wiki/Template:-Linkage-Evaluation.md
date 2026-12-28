@@ -72,7 +72,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      linkage under phrasing, signed drift)
 >   3. Check Table (built from the pages above: exact Y, exact X, how X bears on
 >      Y in one sentence (typed), the computed linkage score, Flagged / Not
->      flagged below 0.7, the bottom line (typed))
+>      flagged below 0.7; a step nothing answers yet is left off)
 >   4. Failure Mode Worked Examples (software only; generic pattern rows; real
 >      examples live on the Linkage Scores hub)
 >   5. Where Else X and Y Are Used (software only; other Ys for this X; other
@@ -169,7 +169,7 @@ Drift is signed and computed by the engine: the linkage score under the rephrase
 
 # ✅ Check Table
 
-Every placement of evidence under a claim, or argument under a parent argument, passes through these steps, answered from the pages above. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names. A linkage score is only as defensible as the check that produced it.
+Every placement of evidence under a claim, or argument under a parent argument, passes through these steps, answered from the pages above. Only the one-sentence bridge is typed; everything else is read from the pages it names. A linkage score is only as defensible as the check that produced it.
 
 | Step | Question | Answer for this placement |
 |---|---|---|
@@ -178,7 +178,6 @@ Every placement of evidence under a claim, or argument under a parent argument, 
 | 3 | How X bears on Y, in one sentence (typed) | [If you cannot write this sentence cleanly, X probably doesn't bear on Y.] |
 | 4 | Computed linkage score | [Score] from [N] reason(s) to agree and [M] to disagree. Computed from the tables above, never typed (audit lock). In the software an author may first enter a bracketed placement-time estimate and its dominant factor; the computed score supersedes it. |
 | 5 | Flag if below 0.7 (a working rule of thumb) | [Flagged / Not flagged]. [If flagged: the action is to find better evidence for Y, not to reach with X.] |
-| 6 | Bottom line, typed by the author after the tables above | [Optional. One sentence; the one cell here that is a judgement rather than a reading. Where every row on the page scores 0, the page says so beside it.] |
 
 # 🔍 Failure Mode Worked Examples (software only)
 

@@ -130,6 +130,13 @@ class TestATableIsInTheOrderOfTheNumberItShows(unittest.TestCase):
     def test_a_topics_works_go_by_influence_and_then_by_the_quality_shown(self):
         self.assertEqual(self.part('t', 'Best Media and Resources', folder='t'), ['The Loud Street.', 'The Wide Street.', 'The Shaded Street.'])
 
+    def test_the_list_of_works_goes_by_the_truth_it_shows(self):
+        """A work leads with no Score, so its list goes by the number its column shows."""
+        with open(os.path.join(self.out, 'all-media.html'), encoding='utf-8') as fh: h = fh.read()
+        lines = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.findall(r'<tr>(?=<td).*?</tr>', h[h.index('id="all"'):], re.S)]
+        self.assertEqual([next(w for w in ('Wide', 'Loud', 'Shaded') if w in x) for x in lines], ['Wide', 'Loud', 'Shaded'], lines)
+        self.assertIn('highest Truth first', re.sub(r'<[^>]+>', '', h))
+
     def test_four_keep_an_order_of_their_own(self):
         """A wording with its equivalence argued stands before two that read truer; the oldest record first; the parts of the logical form as typed; and
         on a linkage page the helping argument that limits the linkage."""
@@ -148,6 +155,117 @@ class TestATableIsInTheOrderOfTheNumberItShows(unittest.TestCase):
             self.assertEqual([d.get('id') for d in self.RS.truth_order(c, was)], ['z', 'x', 'y', None])
             self.assertEqual([d.get('id') for d in self.RS.truth_order(c, was[2:3] + was[:2] + was[3:], blank=True)], ['z', 'x', 'y', None])
         finally: self.RS.is_page = page
+
+
+class TestATopicPageGoesByScore(unittest.TestCase):
+    """Every list of beliefs on a topic page shows and goes by the Score the belief's own page leads with, and each belief is
+    in it once. The beliefs here are filed lowest first."""
+    # key: (its parent, its position, how strongly it claims, reasons for less reasons against)
+    BELIEFS = {'low': ('', 80, 'Strong', -1), 'top': ('', 90, 'Strong', 2), 'unplaced': ('top', None, 'Strong', 1), 'deep': ('unplaced', 60, 'Strong', 0),
+               'near': ('top', 60, 'Strong', 3), 'against': ('', -80, 'Strong', 1), 'lost': ('', None, '', 0), 'kept': ('lost', 30, 'Modest', 1)}
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        cls.RS, cls.src = RS, tempfile.mkdtemp(prefix='ranked-t-')
+        cls.addClassCleanup(shutil.rmtree, cls.src, True)
+        pages, edges = [], [dict(page='t', section='strength', side='agree', claim='low', category='Strong'),
+                            dict(page='t', section='strength', side='agree', text='Trees always pay for themselves.', category='Strong')]
+        for key, (parent, at, strength, net) in cls.BELIEFS.items():
+            pages.append(dict(key=key, kind='belief', text=f'Trees are the {key} answer.', topic='t', parent=parent, strength=strength, **({'positivity': at} if at is not None else {})))
+            for i in range(abs(net)):
+                pages.append(dict(key=f'{key}{i}', kind='claim', parent=key, text=('Shade cools the sidewalk.', 'Roots hold a riverbank together.', 'Songbirds nest above the gate.')[i]))
+                edges.append(dict(page=key, section='argument', side='agree' if net > 0 else 'disagree', claim=f'{key}{i}'))
+        IT.write_csv(pages, edges, cls.src, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
+        cls.c = RS.Corpus(cls.src, 'x'); cls.c.prov = {'rev': None, 'date': None, 'dirty': False}
+        cls.page = RS.finish(RS.render_topic(cls.c, 't', 'x'))
+
+    def part(self, anchor):
+        i = self.page.index(f'id="{anchor}"')
+        return re.findall(r'<tr\b[^>]*>(?=<td)(.*?)</tr>', self.page[i:self.page.index('</table>', i)], re.S)
+
+    @staticmethod
+    def keys(markup): return re.findall(r'href="\.\./p/([a-z]+)\.html"', markup)
+
+    def score(self, key): return self.c.score(self.c.tabs[key])
+
+    def test_the_beliefs_have_different_scores_or_no_order_is_tested(self):
+        self.assertEqual(sorted(self.BELIEFS, key=self.score, reverse=True)[:2], ['near', 'top'])
+        self.assertLess(self.score('low'), 0)
+
+    def test_general_to_specific_lists_each_placed_belief_once_however_deep_it_is_filed(self):
+        lines = self.part('specificity')
+        cells = [[re.sub(r'<[^>]+>', '', x) for x in re.findall(r'<td\b[^>]*>(.*?)</td>', line, re.S)] for line in lines]
+        self.assertTrue(cells[0][0].startswith('Most General'), cells[0]); self.assertIn('branches into the specific beliefs beneath', cells[1][0])
+        self.assertEqual([self.keys(x) for x in lines], [['top', 'low', 'against'], [], ['near'], ['deep'], ['kept']],
+                         'a belief under one nobody has placed is left out, or listed twice, or out of order')
+        for line in lines:
+            for key in self.keys(line): self.assertIn(self.RS.score_text(self.c, self.c.tabs[key]), line)
+
+    def test_claim_strength_lists_each_belief_once_the_highest_score_first(self):
+        strong = next(x for x in self.part('claim-strength') if '<strong>Strong' in x)
+        pro, con = re.findall(r'<td>(.*?)</td>', strong, re.S)[:2]
+        self.assertEqual(self.keys(pro), ['near', 'top', 'deep', 'low'], 'low is typed at Strong on the topic and filed there on its own page, and is one belief')
+        self.assertTrue(re.sub(r'<[^>]+>', '', pro).endswith('Trees always pay for themselves.'), 'words with no page have no Score, so they come last')
+        self.assertEqual(self.keys(con), ['against'])
+        i = self.page.index('id="claim-strength"'); said = self.page[i:self.page.index('id="specificity"', i)]
+        self.assertEqual(self.keys(said[said.index('No position typed yet'):]), ['unplaced', 'lost'])
+
+    def test_direction_goes_by_score_at_each_position_with_the_unplaced_last(self):
+        at = [(re.sub(r'<[^>]+>', '', re.search(r'<td\b[^>]*>(.*?)</td>', x, re.S).group(1)).split('(')[0].strip(), self.keys(re.findall(r'<td\b[^>]*>(.*?)</td>', x, re.S)[1])) for x in self.part('direction')]
+        self.assertEqual([(where, k[0]) for where, k in at if k], [('-100%', 'against'), ('+50%', 'near'), ('+50%', 'kept'), ('+50%', 'deep'), ('+100%', 'top'), ('+100%', 'low'),
+                                                                   ('Not labelled yet', 'unplaced'), ('Not labelled yet', 'lost')])
+
+    def test_a_draft_says_so_beside_its_name(self):
+        for part in ('direction', 'claim-strength', 'specificity'):
+            for line in self.part(part): self.assertEqual(line.count('class="dm"'), len(self.keys(line)), f'{part}: a draft is listed with no mark, or something else with one')
+
+
+class TestSettledPredictionsGoByTheNumberBesideThem(unittest.TestCase):
+    """Settled predictions show a Truth, so the highest is first; the ones that missed show the day they were due, the latest first."""
+
+    @classmethod
+    def setUpClass(cls):
+        import csv, issues as ISSUES, render_site as RS
+        from test_exchanges import POLY
+        cls.RS, cls.src, cls.out = RS, tempfile.mkdtemp(prefix='ranked-p-'), tempfile.mkdtemp(prefix='ranked-q-')
+        for d in (cls.src, cls.out): cls.addClassCleanup(shutil.rmtree, d, True)
+        pages, edges = [dict(key='b', kind='belief', text='The city should plant ten thousand trees.', topic='t')], []
+        # (key, when it was due, what happened, whether a forecast is filed against what happened)
+        for key, due, came, forecast in (('early', 'By June 30, 2024; the city report', False, False), ('undated', '', False, True),
+                                         ('late', 'By December 31, 2025; the city report', False, True), ('met', 'By March 31, 2025; the city report', True, False)):
+            pages += [dict(key=key, kind='claim', text=f'The {key} trees will survive.', parent='b'),
+                      dict(key=f'{key}o', kind='claim', text=f'The city counted the {key} trees.', parent=key, etype='record', erq='3', erp='100')]
+            edges += [dict(page='b', section='prediction', side='agree', claim=key, **({'deadline': due} if due else {})),
+                      dict(page=key, section='evidence', side='agree' if came else 'disagree', claim=f'{key}o', source='City report', extra=f'tag: test.came-{"true" if came else "false"}')]
+            if forecast:
+                pages.append(dict(key=f'{key}f', kind='claim', text=f'A forester expected the {key} trees to live.', parent=key, etype='record', erq='3', erp='100'))
+                edges.append(dict(page=key, section='evidence', side='agree', claim=f'{key}f', source='Forester, 2023'))
+        IT.write_csv(pages, edges, cls.src, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
+        with open(ISSUES.path(cls.src), 'w', newline='', encoding='utf-8') as fh:
+            w = csv.DictWriter(fh, ISSUES.COLS); w.writeheader()
+            w.writerow(dict(issue='City trees', page='b', since='2025-12-01', exchange='polymarket', address=POLY, title='More trees by 2031?', closes='2031-01-01', volume='2500000', read='2025-12-02'))
+        with contextlib.redirect_stdout(io.StringIO()): cls.c, cls.broken = RS.build(cls.src, cls.out)
+
+    def lines(self, name, anchor):
+        with open(os.path.join(self.out, name), encoding='utf-8') as fh: h = fh.read()
+        part = h[h.index(f'id="{anchor}"'):]; part = part[:part.index('</section>')]
+        return part, [(re.search(r'p/([a-z]+)\.html', x).group(1), [html.unescape(re.sub(r'<[^>]+>', '', y)).strip() for y in re.findall(r'<td\b[^>]*>(.*?)</td>', x, re.S)]) for x in re.findall(r'<tr\b[^>]*>(?=<td)(.*?)</tr>', part, re.S)]
+
+    def test_settled_predictions_go_by_truth(self):
+        self.assertEqual(self.broken, [])
+        truth = {k: round(self.c.truth(self.c.tabs[k]), 2) for k in ('early', 'undated', 'late', 'met')}
+        self.assertGreater(truth['met'], truth['late']); self.assertGreater(truth['late'], truth['early']); self.assertEqual(truth['late'], truth['undated'])
+        for name, anchor in (('predictions.html', 'resolved'), ('bets.html', 'settled')):
+            _, got = self.lines(name, anchor)
+            self.assertEqual([k for k, _ in got], ['met', 'late', 'undated', 'early'], name)
+            for k, cells in got: self.assertIn(f'{truth[k]:.2f}', ' '.join(cells), f'{name}: {k} stands without the number it is ranked by')
+
+    def test_the_ones_that_missed_go_by_the_day_they_were_due(self):
+        part, got = self.lines('should.html', 'missed')
+        self.assertEqual([(k, cells[-1]) for k, cells in got], [('late', '2025-12-31'), ('early', '2024-06-30'), ('undated', '')])
+        self.assertIn('The latest due first.', part)
+        self.assertEqual(re.findall(r'<th\b[^>]*>(.*?)</th>', part), ['Prediction', 'Due'])
 
 
 if __name__ == '__main__': unittest.main()

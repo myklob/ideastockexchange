@@ -258,7 +258,7 @@ Every linkage page carries a check table (code: `specific()` in `build_subpages.
 
 1. Exact wording of Y, read from its page.
 2. Exact wording of X, read from its page.
-3. How X bears on Y, in one sentence. If this sentence cannot be written cleanly, X probably does not bear on Y. (This is the `bridge` column in `pages.csv`.)
+3. How X bears on Y, in one sentence. If this sentence cannot be written cleanly, X probably does not bear on Y. (This is the `bridge` column in `pages.csv`; the step is shown once the sentence is typed.)
 4. Computed linkage score, never a hand estimate: "N from a reason(s) to agree and b to disagree" (`render_site.py:1460`). An empty page prints "1.00 from 0 reason(s) to agree and 0 to disagree". The unpublished Excel workbook words the empty case as "No reasons yet: the page reads the neutral start" and prints the page's score after it, which is 1.00 for a linkage page; "neutral start" is a stale label there (`build_subpages.py:287`).
 5. Flag if below 0.7, a working rule of thumb: "Flagged: the action is to find better evidence for Y, not to reach with X."
 

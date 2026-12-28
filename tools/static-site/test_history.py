@@ -878,7 +878,11 @@ class TestTheListOfScoresThatMovedMost(unittest.TestCase):
     def test_a_long_list_is_cut_and_its_places_run_on(self):
         out = self.site(per=3)
         self.assertEqual([(n, k) for n, k, *_ in self.rows(self.read('moved.html', out))], [(1, 'd'), (2, 'c'), (3, 'a')])
-        self.assertEqual([(n, k) for n, k, *_ in self.rows(self.read('moved-2.html', out))], [(4, 'f')])
+        second = self.read('moved-2.html', out)
+        self.assertEqual(re.findall(r'<td class="rk">(\d+)</td><td class="t"><a href="p/(\w)\.html">', second), [('4', 'f')])
+        # f was not on the site on the earlier day, and nothing else on this file was either, so the file has no column for it
+        self.assertEqual(re.findall(r'<th\b[^>]*>([^<]*)</th>', second), ['#', 'Belief', 'Score, 2026-02-28', 'Change'])
+        self.assertRegex(second, r'at \+0\.25</div></td><td>\+0\.75</td><td class="sc"><a href="p/f\.html#history">\+0\.50</a></td></tr>')
         self.assertIn('<a rel="next" href="moved-2.html">', self.read('moved.html', out))
 
     def test_with_no_record_the_page_says_so_and_the_home_page_has_no_card(self):

@@ -479,7 +479,7 @@
    "path": "research.stories[4].evidence.finding",
    "action": "reword",
    "from": "Forward CEO Lindsey Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested.",
-   "to": "Forward CEO Lindsey Williams Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested.",
+   "to": "Forward CEO Lindsey Williams Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested, a figure not checked here against election data.",
    "why": "The CEO is Lindsey Williams Drath everywhere else in the research, so one person now has one name.",
    "check": "The from text matches. This is the same person: the research's own source title and the second reader's corrected s0 finding give her full name, Lindsey Williams Drath. Using it fixes the one-thing-one-name fault without changing who is meant.",
    "round": 2

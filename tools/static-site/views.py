@@ -189,6 +189,12 @@ def category_of(unit):
     return OTHER
 
 
+def priced(row):
+    """Whether a cost or benefit has an estimate in a unit. One with no unit says a number of what nobody can tell, and it
+    adds to nothing, so it has no expected value until the unit is typed (intake says so to whoever files it)."""
+    return isinstance(row.get('magnitude'), (int, float)) and bool((row.get('category') or '').strip())
+
+
 def cba_rows(c, pid):
     """Every cost and benefit on a page as one list: side, the row, its likelihood (the truth score of the row's
     own page), its expected value in the row's own unit (None when no estimate is typed), unit and category."""

@@ -365,8 +365,10 @@ class TestTheListPages(Site):
         self.assertIn('Verification test-based', heads)
         rows = [r for page in files for r in re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', page, re.S)]
         self.assertEqual(len(rows), len(self.c.specs), 'the list does not carry every page')
-        # each cell names its column for the phone layout; the comparisons below are on what the cells hold
-        by = {t: re.sub(r' data-l="[^"]*"', '', rest) for t, rest in rows}
+        # each cell names its column for the phone layout, and one no line of its file fills is hidden; the comparisons below
+        # are on what the cells hold
+        self.assertIn('<td hidden data-l="Importance"></td>', dict(rows)['Parks cost more to keep than pavement.'])
+        by = {t: re.sub(r' data-l="[^"]*"', '', re.sub(r'<td hidden\b', '<td', rest)) for t, rest in rows}
         tp = V.truth_parts(self.c, self.a)
         a = by['Cities should plant more trees.']
         self.assertIn(f'<td class="sc">{self.RS.score_text(self.c, self.a)}</td>', a,
@@ -422,8 +424,10 @@ class TestTheListPages(Site):
         cats = re.findall(r'<td class="t"><strong>([^<]+)</strong>', m.group(0))
         self.assertEqual(cats, ['Money', 'Lives', 'Other'])
         self.assertNotIn('mixed units', m.group(0), 'the site-wide totals print a column that can only ever say mixed units')
-        row = re.search(r'<td class="rk">1</td>.*?</tr>', h, re.S).group(0)
-        self.assertIn('mixed units', row, 'a belief priced in three units prints a single net')
+        # priced in three units it has no single net, and a column that could only say so on every line is not drawn
+        table = re.search(r'<table\b(?:(?!<table\b).)*?<td class="rk">1</td>.*?</table>', h, re.S).group(0)
+        self.assertEqual([text(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)], ['#', 'Belief', 'Benefits', 'Costs', 'Categories'])
+        self.assertNotIn('mixed units', table); self.assertNotIn('class="sc"', table, 'a belief priced in three units prints a single net')
 
     def test_the_belief_page_totals_its_own_rows_by_category(self):
         h = self.page('p/a.html')

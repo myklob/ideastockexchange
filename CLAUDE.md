@@ -641,7 +641,7 @@ those by Score (`short_reasons()`), shortest first. Every bar is compared at the
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). **Every list of beliefs shows and ranks by the
 Score the belief's own page leads with** (`by_score()`: the Highest scoring beliefs card and list, Short and strong beliefs,
-the Scores list, every position on a topic page; a complete belief before a draft, a tie to the page more of the site rests
+the Scores list, Related Beliefs, every position and every cell of a topic page that lists beliefs; a complete belief before a draft, a tie to the page more of the site rests
 on). They once ranked by the belief score, the net of argued weight a page shows under Scoring Engine, which had the
 opposite sign on 41 of 332 beliefs. Never rank or label a list of beliefs by it again. The Highest scoring beliefs card
 also leaves out a belief that is behind (`behind()`), because it is filled from the few beliefs over the engagement bar. **A belief below zero stays on the cards that say how much is argued, what kind of dispute it is or
@@ -886,7 +886,7 @@ carry goes through a helper that asks first (`at_interests()`), and `test_gates.
 **The Scores list is a hundred pages to a file** (the owner, December 2026: "the page has so much stuff it would take too
 long to load", "bring in the top pages and have you push next"). As one table of 7,144 pages `all.html` was 6 MB and
 115,000 elements, and a mid-range phone took 12 seconds to lay it out; a file of a hundred takes half a second. Each kind
-of page has a list of its own, the highest Score first, ties going to the page more of the site rests on, complete
+of page has a list of its own, the highest Score first (books, studies and other works by Truth, the number their column shows), ties going to the page more of the site rests on, complete
 beliefs before drafts (`scores_order`). The list opens on `all.html` and runs on through `all-2.html`, `all-claim.html`,
 `all-claim-2.html` and so on (`scores_pages`); Next runs from the end of one kind into the next, so a reader without
 scripts still reaches every page. The box above the list cannot search what is not on the screen, so it reads
@@ -1108,8 +1108,18 @@ its answer is filed and a link that posts one (`kind_questions()`). A part nothi
 part keeps its Add link under Add to this page (`ADD_PARTS`), and What a claim of its kind has to show lists the questions
 its kind asks (`kind_sections()`). That holds on every kind of page and for every line that only says something is empty:
 a side of a pair with nothing filed draws no table, a part of a list with nothing in it is on no file and has no link
-(`flow_parts`), a column that would be blank on every row is not drawn (the money columns on the Investing and Betting
-lists until somebody stakes), and a cell with nothing to show is blank.
+(`flow_parts`), and a cell with nothing to show is blank.
+**A column with nothing under its heading is taken out of every table by the last step of every page** (`finish()`, `filled()`
+in `render_site.py`), so a writer gives the heading and the cells as if the column were always there, and it comes back with the
+first row that has something in it. The Scores lists (`id="all"`) keep such cells marked `hidden`, because the search box puts rows of
+other lists into the same table and `fit()` in its script shows the columns those rows fill. **A line names nothing it has no value for:** a
+cost nobody priced shows its Likelihood alone (never "unpriced", "not priced" or "none stated"), a check nothing answers is off the
+Check table, a position on a topic page's scale with nothing filed at it is left out (Claim Strength keeps its four bands, whose rows hold
+the words that give each away), and a group's answer that names nobody ("no survey was found") is filed as no answer
+(`answered` in `groups/apply.py`). This rule was reported finished once while 306 pages held a column with nothing in it and 2,700
+a label with nothing after it, because the test read for the old sentences and not for the blanks:
+`test_render.py::TestNothingIsShownWhereNothingIsFiled` reads every table and every labelled line on the built site, and
+`test_filled.py` builds small sites with entries and cells left out at random, which finds the blanks no published page shows yet.
 `test_render.py::test_a_part_with_nothing_filed_is_not_shown_and_not_announced` reads every belief, claim, topic and group
 page for a table with no rows, a note of class `empty`, or one of the old sentences. Two things stay on purpose: the working
 in a Score's panel ("Nothing is filed for or against it yet, so its Score is +0.00"), which explains a number, and the

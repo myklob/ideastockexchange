@@ -70,7 +70,7 @@ Below the tables: what the findings filed on this belief weigh for and against, 
 
 ## Objective Criteria
 
-Yardsticks both sides should accept before the reading is in: Proposed criterion, and the reading each side predicts / Truth / Validity / Reliability / Linkage / Importance / Latest reading, with how it is measured and the reading each side predicts printed under the criterion. Truth is the criterion page's own truth score. The four labels are typed by the author and nothing reads them; the section says so. Latest reading stays blank until somebody fills it with a sourced number. A page whose criteria include none that fails gets a note in Structural Checks and a gap in What This Page Needs Right Now.
+Yardsticks both sides should accept before the reading is in: Proposed criterion, and the reading each side predicts / Truth / Validity / Reliability / Linkage / Importance / Latest reading, with how it is measured and the reading each side predicts printed under the criterion. Truth is the criterion page's own truth score. The four labels are typed by the author and nothing reads them; the section says so. Latest reading is a sourced number somebody has found, and its column is shown once one of the page's criteria has one. A page whose criteria include none that fails gets a note in Structural Checks and a gap in What This Page Needs Right Now.
 
 ## Falsifiability Test and Testable Predictions
 
@@ -157,7 +157,7 @@ Every value on the page computed at build time, as Quantity / Value (`engine_tab
 
 **Contribute** opens with the one note on taking part (what a form does, the free account it needs, and a link to the guide for the rest; `take_part` in `render_site.py`), then the closing contact line: the maintainer, a link to open an issue for anything the Add links do not take, and the repository (`contribute_footer`). How the forms work is on [[Taking Part]].
 
-**Related Beliefs** comes last: the other beliefs filed under the same topic, each with its truth score, this one listed unlinked, and the propose-a-belief form.
+**Related Beliefs** comes last: the beliefs filed under the same topic, the highest Score first and drafts after complete beliefs, with this one in its own place, unlinked, and the propose-a-belief form.
 
 ## Forms under every table
 

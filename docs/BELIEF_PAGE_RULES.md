@@ -305,6 +305,16 @@ anything, a row's position always traces to its score.
   any section that would ship with nothing but blank cells; a short correct page
   beats a long blank one. (The software equivalent: sections like People on the
   Record and Related Topics render only when they have rows.)
+- **What nobody has filed is not shown, and nothing says that it is missing** (the owner,
+  December 2026: "Just hide fields that don't have findings yet."). The published static
+  site takes a column whose heading has nothing under it out of the table, as the last
+  step for every table it writes; the column comes back by itself with the first row that
+  has something in it. In the same way it leaves off a figure nobody typed (an estimate, a
+  range, a reading), a check nothing answers yet, a position on a topic page's scale with
+  nothing filed at it, and a section or a side with no rows. A cell in a column other rows
+  fill is blank, and says nothing. Words such as unpriced, none stated or not yet read are
+  never printed in place of a number. The link that adds a first row stays, under Add to
+  this page.
 - **Migrations preserve content.** When migrating an old page, keep its filled
   content somewhere on the new page (People lists → People on the Record;
   equivalent phrasings → Similar Beliefs prose) rather than deleting it.
@@ -530,8 +540,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    scored low with its reasons, because a rubric with no failing example does not show readers where the
    line is. A criterion fails when its Validity or Linkage is typed Low or its own page argues below 0.50
    (a Low Reliability does not count); a page whose criteria include none is asked for one in What This
-   Page Needs Right Now and noted in Structural Checks, and neither moves a score. The Latest Reading column is the open invitation; it stays blank until somebody fills it with
-   a sourced number. These four labels are the criteria's columns; the older export's Independence
+   Page Needs Right Now and noted in Structural Checks, and neither moves a score. Latest Reading is a sourced
+   number somebody has found; its column is shown once one of the page's criteria has one. These four labels are the criteria's columns; the older export's Independence
    Score and Criteria Type are not used (decided 2026-12-05).
 4. **Falsifiability Test** (`Evidence That Would Strengthen / Score / Evidence That
    Would Weaken / Score`, each row a realistic, bet-specific score-mover) +
@@ -547,8 +557,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    Assumptions became the sub-heading below): the belief's logical form
    (ANDs/ORs), the Component Claims table (`Component Claim / Type / Stated? /
    Load Bearing (typed) / Truth / What it silently assumes`), whose heading marks the
-   load-bearing flag as typed, not argued, and whose footnote gives the weakest load-bearing
-   component and logical validity as argued and as counted; then **Foundational Assumptions**, the owner's
+   load-bearing flag as typed, not argued, and whose footnote gives logical validity as argued and
+   as counted, after the weakest load-bearing component where one has been argued or sourced; then **Foundational Assumptions**, the owner's
    heading, two-sided: `Required to Accept This Belief / Score / Required to Reject This
    Belief / Score`, his words for the two sides, each claim with its Score (the built site's
    narrow Truth column). On the built site
@@ -562,11 +572,13 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    `Claim (links to its own page; who gains or pays under it) / Category (Units) /
    Magnitude / Range / Likelihood / Expected Value`, ranked by Expected Value with
    subtotals only within a category. Magnitude and Range are typed; Likelihood is the
-   claim page's truth; a row with no range is marked. The published static site puts
+   claim page's truth. A row nobody has priced shows its Likelihood alone, and the readout
+   counts the priced rows with no range. The published static site puts
    Potential Benefits on the left and Potential Costs on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
-   `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
-   value` at its end. On the built site **Totals for each category** (`Category /
+   `Estimate` (the magnitude) and `Range`, each where it is typed, and `Likelihood`, with
+   `Expected value` at its end where there is an estimate in a unit (one with no unit is added to
+   nothing until the unit is typed). On the built site **Totals for each category** (`Category /
    Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
    unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit something is priced in;
    left off where each unit belongs to one interest the page lists, because Who gains, who pays
@@ -819,7 +831,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
 16. **Related Topics** *(renders only when the belief has category siblings)*:
     the category cluster: a link to the topic hub (the category-filtered belief
     index) and the sibling beliefs in this cluster, each linked, with the current
-    page appearing as plain text, unlinked.
+    page appearing as plain text, unlinked. The published static site calls it Related
+    Beliefs and lists them by Score, the highest first and drafts after complete beliefs,
+    each with the Score its own page leads with and this page in its own place.
 
 ---
 
@@ -835,6 +849,10 @@ topic. The rules above apply to it as written; these are the places where it nee
 - **Dewey** is shown on the filing line at the foot of the page, never under the title, and only when the topic's `dewey` column is typed.
 - **What this page does** comes after the analysis (Rule 1), after Best Media and before Related Topics.
 - **The Abstraction Ladder** (Continuum 3, general to specific) comes before the Assumption Stack.
+- **A position with nothing filed at it is left out** (December 2026): a band of Direction or of the Assumption Stack, a rung
+  of the Abstraction Ladder, a level of the Engagement Landscape. The ones shown keep the scale's order. Claim Strength
+  shows all four bands, because each band's row also holds the words that give it away.
+- **Every cell that lists beliefs** lists them by Score, the highest first, with the draft mark a list carries.
 - **Best Media** ranks by each work's score, how much it moved the pages that cite it (Rule 8), not by positivity. A tie
   goes to its Quality, the number the table shows (December 2026).
 - **The Evidence Ledger's score column is Truth**, the finding page's truth score. Calling it "Quality" would claim
@@ -876,6 +894,7 @@ Before outputting any ISE belief page, verify:
 - [ ] Where This Belief Is Used, Score History, People on the Record, and Related Topics render only when they have rows; sections that would ship all-blank are deleted (wiki) or self-suppressed (software)
 - [ ] People on the Record carries a Source column (the bill, floor statement, column or interview, with date) beside each name
 - [ ] Prevalence and the cost and benefit estimates, the typed numbers, carry a source or stay blank, and every typed input is labelled typed
+- [ ] No column, figure, check or side is shown with nothing in it, and no words stand where a number is missing
 - [ ] Similar Beliefs puts paraphrases scoring 0.90 or more in prose as merge candidates, not in the table, and every equivalence verdict uses the four bands (0.90 / 0.75 / 0.50)
 - [ ] Every link points to a page that exists OR is plain text
 - [ ] No `href="#"` anchors anywhere

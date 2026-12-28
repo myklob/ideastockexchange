@@ -251,7 +251,7 @@ How do we determine the score? Users are asked specific diagnostic questions:
 |---|---|---|
 | Necessity | **Runs as a pattern.** "Necessity: no realistic way for X to be true without Y moving" is a starter pattern for reasons to agree on every linkage page. The separately argued Necessity Score the wiki describes for assumptions is **not computed**; a typed load-bearing flag decides which premise can cap a belief ([method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun)). | The explainer asks it ("If this argument were proven false, would the conclusion suffer significantly?"). The wizard does not. `generateLinkageSubClaim` can phrase a debate as `"X" is a necessary condition for "Y"`, and nothing calls it. |
 | Sufficiency | **Not a pattern.** The closest wording is the workbook readout's "1 = if X is true, Y must move". | The explainer asks it. The wizard's `proof` answer (1.0, `DEDUCTIVE_PROOF`) is the sufficient case. `generateLinkageSubClaim` has `is sufficient to prove`, also called by nothing. |
-| Directness | **Runs as a pattern and a check.** "Mechanism: X leads to Y through a named pathway with few steps" is a starter pattern, and step 3 of every linkage page's check table asks for "How X bears on Y, in one sentence" (the `bridge` column). If the sentence cannot be written cleanly, X probably does not bear on Y. | Depth attenuation (above), display only. |
+| Directness | **Runs as a pattern and a check.** "Mechanism: X leads to Y through a named pathway with few steps" is a starter pattern, and the check table of a linkage page gives "How X bears on Y, in one sentence" once somebody has typed it (the `bridge` column). If the sentence cannot be written cleanly, X probably does not bear on Y. | Depth attenuation (above), display only. |
 
 The app's protocol demo asks a different three: **Direction** (support or oppose), the **"Blue Sky" filter** ("if 100% true, does it force a change of mind?"; a no gives 0.0 and `NON_SEQUITUR`), and **Strength** (proof 1.0, strong 0.8, context 0.5, weak 0.2) (code: `LinkageDiagnostic` in [`schlicht.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/types/schlicht.ts); `calculateLinkageFromDiagnostic`). The code comment gives the reason for asking questions rather than offering a slider: it "prevents 'Gish Galloping' by requiring justification for relevance." The explainer lists four, Direction, Relevance, Necessity and Sufficiency, and adds two automated checks: "True but Irrelevant" and the missing-assumption prompt, both covered above.
 
@@ -282,7 +282,7 @@ Build the page only when the connection is contested or load-bearing; a routine 
 4. **The check table**, one numbered step per row:
    1. Exact wording of Y, read from its page.
    2. Exact wording of X, read from its page.
-   3. How X bears on Y, in one sentence.
+   3. How X bears on Y, in one sentence, once somebody has typed it.
    4. Computed linkage score, "N from a reason(s) to agree and b to disagree". Never a hand estimate.
    5. Flag if below 0.7 (a working rule of thumb): "Flagged: the action is to find better evidence for Y, not to reach with X." The 0.7 is the owner's judgment; nothing is scored by it.
 5. **Hidden assumptions** required for the linkage to hold, and to fail.

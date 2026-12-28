@@ -299,9 +299,9 @@ Pick the ruler before you measure. If two sides agree in advance that "median re
 | Reliability (would two observers get the same reading?) | Typed label |
 | Linkage (how directly does the reading bear on this belief?) | Typed label; a Low validity or Low linkage greys the row |
 | Importance (how much does the conclusion move once the reading is in?) | Typed label |
-| Latest reading | Prints "not yet read" until somebody fills it with a sourced number (`render_site.py:907`) |
+| Latest reading | A sourced number somebody has found; the column is shown once one of the page's criteria has one |
 
-Under each row the page prints how it is measured and what would strengthen or weaken it (the `method`, `strengthen` and `weaken` fields). An empty Latest Reading is deliberate: it is "the open invitation".
+Under each row the page prints how it is measured and what would strengthen or weaken it (the `method`, `strengthen` and `weaken` fields). What nobody has filled in is left off the page, and nothing says that it is missing.
 
 **In the app** ([`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts)), the four factors are different and they are averaged:
 
@@ -374,7 +374,7 @@ Each number above is read off a page of its own kind, and each kind has a fixed 
 
 | Page kind | How many in the November 2026 build | What it argues | What its Check table prints (`render_site.py:1422-1441`) |
 |---|---|---|---|
-| **Interest** (`u/<who> need <what>`) | 625, listed on 119 beliefs; 9 complete; none declares evidence | **Validity Arguments**: "Reasons to agree that this need is real and legitimate" against "Reasons to disagree" | If the belief is true, the measure should show; if false, it should show; latest reading (with source); the **basic test** ("do the two sides expect different readings?", which prints "No: both sides expect the same reading, so this interest is not at stake in the belief" when the two readings are identical); computed validity from N reasons to agree and M to disagree; and a typed bottom line |
+| **Interest** (`u/<who> need <what>`) | 625, listed on 119 beliefs; 9 complete; none declares evidence | **Validity Arguments**: "Reasons to agree that this need is real and legitimate" against "Reasons to disagree" | If the belief is true, the measure should show; if false, it should show; latest reading (with source); the **basic test** ("do the two sides expect different readings?", which prints "No: both sides expect the same reading, so this interest is not at stake in the belief" when the two readings are identical); computed validity from N reasons to agree and M to disagree. A check nothing answers yet is left off, and an interest with no reading typed has no Check table |
 | **Driver** ("The interest: X is what actually drives support for the belief that: Y", built by formula at `render_site.py:171`) | 9, all on the example belief and one other; 9 of 645 interest rows point at one | **Driver Arguments**: "Reasons to agree that X drives the position" against "Reasons to disagree that X drives the position" | The interest's wording; Validity ("argued on its page and never by the power of who holds it"); Drives ("settled by what the side does (this page)"); what would show the position is driven by something else; "Interest score on Y's page = Validity x Drives" |
 | **Importance** ("This reason addresses the most important interest at stake") | 50, with 69 interest listings, 2 of which have a bearing page | **Interests at stake in this row**: Interest, Validity, Linkage, Effective (Validity x Linkage), Relative | The row; the belief; who is affected by what the row says; "Most valid interest it really speaks to" with its effective value; "Interests listed N of 5" |
 

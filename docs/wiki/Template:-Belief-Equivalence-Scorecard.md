@@ -31,7 +31,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
 >      bands, the scorecard rule printed for comparison and not used, how alike the two wordings read by spelling
 >      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
->      or more, the bottom line (typed))
+>      or more; a step nothing answers yet is left off)
 >   3. Hidden assumptions and bias risks (when either has rows: required for the two to be the same / to
 >      differ; biases toward merging / splitting). With no row in any of the four, the part is left off and
 >      the Add links for its first rows sit under Add to this page.
@@ -97,9 +97,8 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value. This row is shown only once every input is in the tables.] |
 | 7 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
 | 8 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
-| 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence. Where every row on the page scores 0, the page says so beside it.] |
 
-The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
+The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one sentence naming what separates them is typed; everything else is read from the pages it names.
 
 ## Hidden Assumptions and Bias Risks
 

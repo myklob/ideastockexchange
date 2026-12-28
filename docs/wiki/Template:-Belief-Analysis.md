@@ -48,6 +48,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      is labelled typed where it appears (position on the topic axis, criteria
 >      labels, value ranks, the load-bearing flag). No sentence written for one
 >      page goes on it: no hook, question, ask, bottom line or commentary.
+>      What nobody has filed is not shown and nothing says that it is missing: a
+>      column, a figure, a side or a table with nothing in it is left off until
+>      something is filed for it.
 >   7. Supporters and Opponents get symmetric structure everywhere.
 >   8. Every table sorts by its rank key, descending. Rows enter and rank only by
 >      the performance of their pro/con sub-arguments, never by editorial
@@ -355,14 +358,14 @@ Every cost and benefit is itself a debatable claim with its own argument tree, a
 
 | Benefit Claim (links to its own page; who gains under it) | Category (Units) | Magnitude | Range | Likelihood | Expected Value |
 |---|---|---|---|---|---|
-|   | [dollars / life-years / hours / freedom] |   | [Low] to [High], or none stated |   |   |
+|   | [dollars / life-years / hours / freedom] |   | [Low] to [High], or blank |   |   |
 | Subtotal (within each category only): |   |   |   |   |   |
 
 **❌ Potential Costs**
 
 | Cost Claim (links to its own page; who pays under it) | Category (Units) | Magnitude | Range | Likelihood | Expected Value |
 |---|---|---|---|---|---|
-|   | [dollars / life-years / hours / freedom] |   | [Low] to [High], or none stated |   |   |
+|   | [dollars / life-years / hours / freedom] |   | [Low] to [High], or blank |   |   |
 | Subtotal (within each category only): |   |   |   |   |   |
 
 > **Builder notes**
@@ -670,10 +673,10 @@ Posted by ~Myclob. Contact me (`/contact`) to contribute to the Idea Stock Excha
 
 ## 🔗 Related Topics
 
-[Topic hub link] / related beliefs (list the sibling beliefs in this cluster; the current page appears as plain text, unlinked):
+[Topic hub link] / related beliefs (list the beliefs in this cluster by Score, the highest first and drafts after complete beliefs; the current page appears in its own place as plain text, unlinked):
 
-1. [Sibling belief 1]
+1. [Sibling belief 1] [Its_Score]
 
-2. [Sibling belief 2]
+2. [Sibling belief 2] [Its_Score]
 
 Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] · Position on the topic axis (typed, not scored): [-100 to +100]

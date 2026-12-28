@@ -655,7 +655,7 @@ def wording_notes(pages, edges):
 def place_existing(sub, tables, hit):
     """When what was typed is a claim already on the site: the row that would put that claim where the reader
     filed it, or None when it is already there, the form was a proposed belief, or the match is the wrong kind
-    of page for the section (a need is not a reason)."""
+    of page for the section (an interest is not a reason)."""
     if sub['form'] != 'contribution': return None
     f = sub['fields']; section, page = f['section'], f['page']
     topic = check_contribution(f, tables)

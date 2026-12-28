@@ -48,6 +48,12 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   any renderer it is pasted into. Table header rows are #f0f3f6.
 > - A section with no rows at all is left off the built page, and the link that adds
 >   its first row sits under Add to this page. A table of empty cells is not a finding.
+>   The same holds inside a table: a position with nothing filed at it (a band of
+>   Direction or of the Assumption Stack, a rung of Continuum 3, an engagement level)
+>   and a column with nothing under its heading are left off, and the positions shown
+>   keep the scale's order. Claim Strength shows all four bands, because each band's
+>   row also holds the words that give it away. Fill in only the positions you have.
+> - A cell that lists beliefs lists them by Score, the highest first.
 > - Headings are words. No pictures in front of them and no "Key insight" boxes:
 >   a box that reads the same on every topic says nothing about this one.
 > - The built site (tools/static-site/render_site.py, render_topic) follows this
@@ -235,7 +241,7 @@ Every work cited on a belief page under this topic, sorted by how much it moved 
 
 See: Media Framework (`/method#media`)
 
-What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one per table above: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). Same address means the same claim, so it merges; nearly the same address is flagged as a possible duplicate for someone to argue. Full logic lives on One Page Per Topic (`/topics`).
+What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). The address places a claim; it merges nothing by itself. Two claims worded nearly alike are flagged as a possible duplicate for someone to argue, and only an argued uniqueness or equivalence page changes how they count. Full logic lives on One Page Per Topic (`/topics`).
 
 ## Related Topics
 

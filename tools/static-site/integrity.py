@@ -41,7 +41,9 @@ A finding that says word for word what the reason above it says is folded into t
 same change adds takes its place. That is not a loss, and a war or a bet running then reads the new entry as there from before.
 """
 import os, re, sys
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import views as VW
 
 SEVERITY = ('serious', 'worth checking', 'a note')
 # Every check Integrity.of can report, with the shape that sets it off, for the method page. A title reported
@@ -230,7 +232,7 @@ class Integrity:
                                 f'argued than a premise it needs, so evidence placed here cannot lift that hold. '
                                 f'Put each finding on the premise it is a finding about.'))
 
-        priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if isinstance(d.get('magnitude'), (int, float))]
+        priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if VW.priced(d)]
         noband = [d for d in priced if not (isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float)))]
         if priced and noband:
             out.append(('worth checking', 'Costs and benefits given as single figures',
