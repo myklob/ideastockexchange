@@ -176,7 +176,12 @@ class SubPage(Page):
         else: self.inp('L2', None, merge_to=f'{END}2')
         self.f('W1', '=@TRUTH@', fmt='0.0000'); self.f('X1', '=@BELIEF@', fmt='0.00'); self.f('W2', '=@COMPLETE@', fmt='0'); self.f('W3', '=@CONF@', fmt='0.0000')
         self.connected()
-        if self.kind == 'importance': self.interests()
+        if self.kind == 'importance':
+            self.interests(); n = self.room('matters')
+            if n:
+                self.subtitle('Reasons It Matters More or Less (no score reads these yet: importance is the largest Effective above)')
+                self.sides('Matters more', 'Matters less')
+                self.id_text_truth('matters', n, 'Reason', 'Reason', *((sp.get('args') or {}).get(side, []) for side in ('agree', 'disagree')))
         elif self.kind == 'media':
             self.arguments('args', K['section'], K['blurb'], K['agree'], K['disagree'], K['patterns'], K['pattern_note'], 'Quality')
             self.arguments('iargs', K['section2'], K['blurb2'], K['agree2'], K['disagree2'], K['patterns2'], K['pattern_note2'], 'Impact', spec_key='iargs')

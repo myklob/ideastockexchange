@@ -379,7 +379,7 @@ on the right; a family holds only what its heading asks (the owner, December 202
 with the other versions of a claim, their `truth.` ids unchanged because rows already carry them.
 `score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
 uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
-need at stake); it chooses the heading's number and nothing else, and no scorer imports it.
+interest at stake); it chooses the heading's number and nothing else, and no scorer imports it.
 `claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
@@ -412,17 +412,17 @@ reachable from the main page, where only the site map on `about.html` had linked
 `research.js` (one
 researcher, then a second reader in three parts), `collect.py` (rebuilds `found/` from run journals) and `apply.py` (files
 only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it. `audit.js` has three
-readers judge whether each tie, if true, would show the need moves the group more than its comparison group; a tie two of
+readers judge whether each tie, if true, would show the interest moves the group more than its comparison group; a tie two of
 them find unfit (it says who favors the group, points the other way, is about something else, compares the group with
 itself or with no one, is about an institution and not its members, or is true by the way its people were picked) is recorded in `audit.json` and on its row
-(`unfit`, `unfit_why`), and the page shows that need's Drives and Interest score as "not shown" and lists it last with
-the reason. The need and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
+(`unfit`, `unfit_why`), and the page shows that interest's Drives and Interest score as "not shown" and lists it last with
+the reason. The interest and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
 it: `review.js` has a reader list faults on a trial build and a second reader keep the real ones, `edit.js` has an editor
 rewrite the research's words for each and a third reader try to break each rewrite, and `collect.py --page-text`,
 `--review` and `--edits` carry each step to the next (a second review of the page as edited gets a second round,
 `--edits --round 2`, kept after the first); `apply.py` applies `edits/<key>.json` to a copy of the research
-(an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, an
-unlink takes one wrong need off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
+(an edit whose words are no longer there is refused, a drop marks and never removes, a whole interest is never dropped, an
+unlink takes one wrong interest off a record entry's Fits or Cuts against line and keeps the entry, a group already filed
 takes none, except that a group filed before its page was read, whose edits file says `filed_after_round`, takes the
 later rounds into its published sentences where they stand, every page keeping its address and every row its place, a
 drop refused, and a cell a person has changed since left alone: `restate_edits`). A fault in the layout is fixed in
@@ -431,7 +431,7 @@ already published (a story the group is not shown to tell, a division that is ab
 dropped or moved, so `groups/misfit.json` records it with the reason, `apply.mark_misfits` puts the reason on the row
 (`misfit` in its `extra`), and the page lists it last under its heading with "Why it may not belong under this heading".
 What no edit could reach (the line under a title, a name in Also called, a tie reader's reason, a record entry linked to
-a need it does not bear on) is changed by hand, in the wave file and `audit.json` as well as the tables, so a later
+an interest it does not bear on) is changed by hand, in the wave file and `audit.json` as well as the tables, so a later
 filing agrees with the page.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
@@ -564,7 +564,8 @@ and Not Found; the box of a hook, a question and an ask under a belief's heading
 a check table and a work's page; the sentence of commentary after a typed logical form. The cells that held them are
 retired: `ise_tables.RETIRED` names them, and nothing read from the workbook or the CSVs or written to either carries
 one, whoever typed it and by whatever route (the Reason Outline still reads `Hook:`, `Question:`, `Ask:` and `Bottom
-line:`, and files nothing). What they held on 2026-12-22 is in `_archive/removed-page-commentary/`. `groups/research.js`
+line:`, and files nothing). The sentence of commentary on the labels of a topic's criterion is retired the same way
+(`RETIRED_DETAILS`). What they held, by the day it was taken out, is in `_archive/removed-page-commentary/`. `groups/research.js`
 no longer asks for them. What a page may say in sentences is its template's: one caption line a section, the same on
 every page of that kind, linking the guide. So that the order is the scores' too, every table that shows a score beside
 each entry ranks by it (`truth_order`, `test_ranked.py`), except Logical Anatomy, Earliest Found, Score History and a
@@ -914,7 +915,9 @@ more than 250 KB. A test of a list reads every file of it (`test_paging.follow`)
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
-mixed units by converting; the conversion rate is a claim somebody has to argue.
+mixed units by converting; the conversion rate is a claim somebody has to argue. **A net needs an estimate
+on both sides, in the same unit**, and a total with nothing priced behind it is blank, never 0 (`estimated`): in December
+2026 all 11 nets given for a whole belief were one estimate less nothing, on pages listing costs or benefits nobody had priced.
 
 `market.py` is play money and sits behind the same firewall as the app's market layer: scores go to it and nothing
 comes back. A share costs the truth score, so money never moves a price; a bet is a pool on a dated prediction. The
@@ -1118,7 +1121,10 @@ Check table, a position on a topic page's scale with nothing filed at it is left
 the words that give each away), and a group's answer that names nobody ("no survey was found") is filed as no answer
 (`answered` in `groups/apply.py`). **A caption or a note names only the columns and parts its page shows** (`headings()` reads them off the
 table), and one entry filed alone in any part puts that part on the page (`test_filled.ANoteGoesWithItsColumn`, `WhatIsFiledIsShown`):
-readers of the change that took the blanks out found captions describing columns it had just removed. This rule was reported finished once
+readers of the change that took the blanks out found captions describing columns it had just removed. **Which parts each kind of page
+shows is one list, `ise_tables.HOLDS`**: an entry filed on a page with no part for it would be on no page of the site (three disputes and five
+sentences on criteria were), so the forms and the Reason Outline refuse one and say where it goes, and `test_filled` files an entry in
+every section of every kind of page to hold that list to the pages. A part added to a kind of page goes in the list. This rule was reported finished once
 while 306 pages held a column with nothing in it and 2,700 a label with nothing after it, because the test read for the old sentences and
 not for the blanks:
 `test_render.py::TestNothingIsShownWhereNothingIsFiled` reads every table and every labelled line on the built site, and

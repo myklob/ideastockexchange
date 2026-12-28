@@ -59,6 +59,28 @@ SPLIT = {'assumption': {'belief': {'agree': 'assume_accept', 'disagree': 'assume
          'bias': {'belief': {'agree': 'bias_sup', 'disagree': 'bias_opp'},
                   'other': {'agree': 'bias_up', 'disagree': 'bias_down'}}}
 SPECIAL = ('linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'driver', 'media')
+# The sections each kind of page shows. An entry filed in any other section of a page is on no page of the site, so
+# neither a form nor a Reason Outline files one there (holds); an entry already in the tables is read as it stands.
+# test_filled files an entry in every section of every kind of page and holds this list to what the pages show.
+_ARGUED = ('argument', 'assumption', 'bias')
+HOLDS = {**{k: _ARGUED for k in SPECIAL},
+         **{k: tuple(s for s in (*SECTIONS, *SPLIT) if s not in ('impact', 'related', 'category')) for k in ('belief', 'claim')},
+         'importance': _ARGUED + ('interest_listing',),
+         'media': _ARGUED + ('criterion', 'evidence', 'impact', 'interest', 'prediction')}
+
+def holds(kind, section):
+    """Whether a page of this kind has a part that shows an entry of this section."""
+    return section in HOLDS.get(kind, ())
+
+def no_part(kind, thing, section):
+    """What to tell somebody who files an entry on a kind of page that has no part for it: that, and where it goes."""
+    page = 'the page of a work' if kind == 'media' else f'{"an" if kind[0] in "aei" else "a"} {kind} page'
+    return f'{page}, which has no part for {thing}. ' + {
+        'impact': 'It goes on the page of the work it is about.',
+        'interest_listing': 'It goes on the page of the belief it is at stake in, or on an importance page.',
+        'related': 'Where This Page Is Used lists those pages already, with nothing filed.',
+        'category': 'The page reads its units from its costs and benefits.'}.get(
+        section, 'It goes on the page of the belief or claim it is about, which can be one of the reasons listed there.')
 # A topic's cells are rows too, in `edges` with `page` set to the topic's key. The section names are distinct
 # from every page section so a row's home can be told from its section alone; `category` carries the band,
 # rung or level the cell sits in; `side` is agree (for the topic) or disagree (against it) where a cell has a
@@ -67,12 +89,12 @@ TOPIC_SECTIONS = {
     'direction':    'category = -100, -50, 0, +50 or +100; side unused',
     'strength':     'category = Modest, Moderate, Strong or Total; side = agree (pro) or disagree (anti)',
     'rung':         'category = general, political or topic for the rungs above the branches, or a branch letter (A, B) for a subcategory with extra "branch: name", or A.1 for a specific leaf; side = agree or disagree',
-    'stack':        'category = oppose, skeptical, mixed, supportive or support; extra = "worldview: ... | political: ... | causal: ... | specific: ... | action: ..." (action only on the two outer bands); or category = split with text = the one assumption the sides differ on',
+    'stack':        'category = oppose, skeptical, mixed, supportive or support; extra = "worldview: ... | political: ... | causal: ... | specific: ... | action: ..."; or category = split with text = the one assumption the sides differ on',
     'topic_values': 'side = agree or disagree; extra = "advertised: a; b | critics: c; d"',
     'engagement':   'category = 1, 2, 3 or 4; side = agree or disagree; text = what it looks like; extra = "example: label"',
     'common':       'category = shared, conflict or compromise; text or claim',
     'criteria':     'text = criterion; claim = its page if one exists; extra = "reading: ... | validity: High | reliability: Med | linkage: High | importance: Med"',
-    'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | escalation: 2 | insight: ..."',
+    'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | insight: ..."',
     'related':      'category = parent, child, sibling or opposing; text = the topic name, or a topic key once that topic has a page (the first parent comes from the topics table, any further one is a parent row)',
 }
 PAGE_COLS = ['key', 'tab', 'kind', 'text', 'standalone', 'topic', 'parent', 'x', 'y', 'type', 'direction', 'rowkind', 'value',
@@ -178,9 +200,9 @@ def specs_to_tables(specs, beliefs=None):
                 items = sp.get(key[0], {}).get(key[1], []) if isinstance(key, tuple) else sp.get(key)
                 if not items: continue
                 if section == 'dispute':
-                    for name, d in items.items():
-                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': name,
-                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2})})
+                    for d in items:
+                        edges.append({'page': keys[pid], 'section': section, 'side': None, 'text': d.get('kind'),
+                                      'extra': fmt_extra({k2: v2 for k2, v2 in d.items() if v2 and k2 != 'kind'})})
                     continue
                 if section == 'category':
                     for t in items:
@@ -221,11 +243,18 @@ def parse_extra(s):
     return out
 
 # ------------------------------------------------------------------ tables -> specs
+# the cells of a topic page that stand in one of two columns, for the topic or against it
+TOPIC_SIDED = ('strength', 'rung', 'topic_values', 'engagement')
+
 def topic_rows(edges, topic_keys):
-    """The rows that belong to topic pages, keyed by topic, in sheet order."""
+    """The rows that belong to topic pages, keyed by topic, in sheet order. One with no side where the page has a column
+    for each would be on neither, so it stops the read, as a page's entry with no side does."""
     out = {k: [] for k in topic_keys}
-    for e in edges:
-        if e.get('page') in out and e.get('section') in TOPIC_SECTIONS: out[e['page']].append(e)
+    for n, e in enumerate(edges, 2):
+        if e.get('page') not in out or e.get('section') not in TOPIC_SECTIONS: continue
+        if e['section'] in TOPIC_SIDED and e.get('side') not in ('agree', 'disagree'):
+            raise ValueError(f'edges, line {n}: the {e["section"]} cell on topic {e["page"]!r} has no side, and it stands for the topic (agree) or against it (disagree)')
+        out[e['page']].append(e)
     return out
 
 
@@ -281,7 +310,8 @@ def tables_to_specs(pages, edges):
         pid = tabs[e['page']]; sp = specs[pid]; kind = sp.get('kind') or ('belief' if pid in beliefs else 'claim')
         section, side = e['section'], (e.get('side') or None)
         if section == 'dispute':
-            sp.setdefault('disputes', {})[e['text']] = parse_extra(e.get('extra'))
+            # a list and not a dict by kind: two factual disputes on one page are two points, and a dict kept the second
+            sp.setdefault('disputes', []).append({'kind': e.get('text') or '', **parse_extra(e.get('extra'))})
             continue
         if section == 'category':
             sp.setdefault('catnet', []).append(e['text']); continue
@@ -381,7 +411,7 @@ def write_entry(pages, edges, path, topics=None, groups=None):
             'measured_by': 50, 'if_true': 40, 'if_false': 40, 'latest': 50, 'form': 60, 'where_found': 40,
             'category': 40, 'deadline': 40, 'source': 50, 'parent': 26, 'x': 26, 'y': 26, 'link': 26, 'imp': 26,
             'uniq': 26, 'drives': 26, 'equiv': 26, 'who': 26, 'bearing': 26, 'pattern': 22, 'rowkind': 26}
-    sheets = [('pages', PAGE_COLS, _live('pages', pages)), ('edges', EDGE_COLS, edges)]
+    sheets = [('pages', PAGE_COLS, _live('pages', pages)), ('edges', EDGE_COLS, _live('edges', edges))]
     if topics is not None: sheets.append(('topics', TOPIC_COLS, topics))
     if groups is not None: sheets.append(('groups', GROUP_COLS, _live('groups', groups)))
     for name, cols, rows in sheets:
@@ -446,13 +476,28 @@ CSV_NAMES = {'pages': PAGE_COLS, 'edges': EDGE_COLS, 'topics': TOPIC_COLS, 'grou
 # all similar pages share with no differences between any page except what rises to the top of a specific page based on
 # score results... remember never to put them back"). The columns stay, so a workbook or a file written before still
 # reads, and they are empty: nothing read from either surface or written to it carries one, whoever typed it and by
-# whatever route. What they held on 2026-12-22 is kept in _archive/removed-page-commentary/.
+# whatever route. What they held, by the day it was taken out, is kept in _archive/removed-page-commentary/.
 RETIRED = {'pages': ('bottom_line', 'hook', 'question', 'ask'), 'groups': ('definition', 'organised', 'speaks_for', 'record')}
+# A detail of a row that was of the same kind: the sentence of commentary on the labels of a topic's criterion, which one
+# topic of the site had and no page showed. A reason for a criterion is argued on the criterion's own page. The other is a
+# rating of how far a work goes, 1 to 6, from the media table of an older template: no page has a column for it.
+RETIRED_DETAILS = {'criteria': ('why',), 'topic_media': ('escalation',)}
 
 
 def _live(name, rows):
+    if name == 'edges':
+        def row(r):
+            gone = RETIRED_DETAILS.get(r.get('section'), ())
+            ex = parse_extra(r.get('extra')) if gone else {}
+            return {**r, 'extra': fmt_extra({k: v for k, v in ex.items() if k not in gone})} if any(k in ex for k in gone) else r
+        return [row(r) for r in rows]
     gone = RETIRED.get(name)
     return [{k: v for k, v in r.items() if k not in gone} for r in rows] if gone else rows
+
+
+def _filled(v):
+    """Whether a cell holds anything: one of spaces only looks empty in a spreadsheet, and is read as empty."""
+    return v is not None and str(v).strip() != ''
 
 
 def _csvnum(v):
@@ -509,7 +554,7 @@ def read_csv(indir):
             for d in csv.DictReader(_joined(fh)):
                 row = {}
                 for k, v in d.items():
-                    if not k or v in (None, ''): continue
+                    if not k or not _filled(v): continue
                     row[k] = _csvnum(v) if k in CSV_NUMERIC else v
                 if row: rows.append(row)
         out.append(_live(name, rows))
@@ -528,14 +573,15 @@ def _read_table(path, name):
         fn = os.path.join(path, name + '.csv')
         if not os.path.exists(fn): return []
         with open(fn, newline='', encoding='utf-8') as fh:
-            return _live(name, [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(_joined(fh)) if any(d.values())])
+            rows = [{k: v for k, v in d.items() if k and _filled(v)} for d in csv.DictReader(_joined(fh))]
+            return _live(name, [r for r in rows if r])
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True)
     if name not in wb.sheetnames: return []
     ws = wb[name]; head = [c.value for c in ws[1]]
     rows = []
     for r in ws.iter_rows(min_row=2, values_only=True):
-        d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
+        d = {h: v for h, v in zip(head, r) if h and _filled(v)}
         if d: rows.append(d)
     return _live(name, rows)
 
@@ -620,7 +666,7 @@ def read_entry(path):
         head = [c.value for c in ws[1]]
         rows = []
         for r in ws.iter_rows(min_row=2, values_only=True):
-            d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
+            d = {h: v for h, v in zip(head, r) if h and _filled(v)}
             if d: rows.append(d)
         out.append(_live(name, rows))
     return out[0], out[1]

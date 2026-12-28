@@ -821,13 +821,11 @@ class TestWhatAReviewFound(unittest.TestCase):
         return F.file(post, t, matcher(), login=LOGIN, date=DATE, issue=ISSUE)
 
     def test_a_row_in_a_section_with_no_side_is_filed_with_none_and_reads_back(self):
-        for text, key, section in ((HEAD + '  Filed under: Ethics in office\n', BARRING, 'category'),
-                                   (f'Page: [{TOPIC}]\n  Topic work: [justice-undone-clemency-decisions]\n    Tone: Academic\n', TOPIC, 'topic_media')):
-            _, f, t = file(text, mode='strict')
-            self.assertEqual([(e['section'], e.get('side')) for e in f.edges], [(section, None)])
-            for mode in ('strict', 'loose'):
-                g = self.back(key, t, mode)
-                self.assertEqual((g.stops, g.pages, g.edges, g.corrections, g.votes), ([], [], [], [], []), (section, mode))
+        _, f, t = file(f'Page: [{TOPIC}]\n  Topic work: [justice-undone-clemency-decisions]\n    Tone: Academic\n', mode='strict')
+        self.assertEqual([(e['section'], e.get('side')) for e in f.edges], [('topic_media', None)])
+        for mode in ('strict', 'loose'):
+            g = self.back(TOPIC, t, mode)
+            self.assertEqual((g.stops, g.pages, g.edges, g.corrections, g.votes), ([], [], [], [], []), mode)
 
     def test_a_long_dash_in_words_already_stored_does_not_stop_a_strict_post(self):
         work = "ETF approval for bitcoin \u2013 the naked emperor's new clothes, Ulrich Bindseil and J\u00fcrgen Schaaf, 2024"
@@ -1031,17 +1029,36 @@ class TestWhatASecondReviewFound(unittest.TestCase):
                 self.assertEqual([m.code for m in f.stops], ['E-LOOP'])
                 self.assertFalse(f.filed)
 
-    def test_related_linkage_names_another_linkage_page_and_only_on_a_linkage_page(self):
+    def test_a_label_no_page_shows_is_read_and_refused_with_where_its_words_belong(self):
+        """Two labels are still read, because somebody may have written one, and no page has a part for either."""
         page = 'argu-members-regularly-trade-barring-members'
-        _, f, t = file(f'Page: [{page}]\n  Related linkage (x): [argu-disclosure-has-failed-barring-members]\n')
-        self.assertEqual(f.stops, [])
-        self.assertEqual([(e['section'], e['side'], e['claim']) for e in f.edges], [('related', 'x', 'argu-disclosure-has-failed-barring-members')])
-        self.assertEqual(file(OP.print_page(t, page, 1, 'words', now=NOW), tables=t, mode='strict')[1].edges, [])
-        _, f, _ = file(HEAD + '  Related linkage (x): Members trade in their committees sectors every year.\n')
-        self.assertEqual([m.code for m in f.stops], ['E-WRONG-PAGE'])
-        _, f, _ = file(f'Page: [{page}]\n  Related linkage (y): [members-regularly-trade-industries]\n')
-        self.assertEqual([(m.code, m.text) for m in f.stops], [('E-KIND', 'Line 2: a Related linkage row points at another linkage page, and '
-                                                                         '[members-regularly-trade-industries] is a claim.')])
+        for text, said in ((f'Page: [{page}]\n  Related linkage (x): [argu-disclosure-has-failed-barring-members]\n',
+                            f'Line 2: [{page}] is a linkage page, which has no part for a Related linkage line. Where This Page Is Used lists those pages already, with nothing filed.'),
+                           (HEAD + '  Filed under: Ethics in office\n',
+                            f'Line 2: [{BARRING}] is a belief page, which has no part for a Filed under line. The page reads its units from its costs and benefits.')):
+            _, f, _ = file(text)
+            self.assertEqual([(m.code, m.text) for m in f.stops], [('E-WRONG-PAGE', said)]); self.assertFalse(f.filed)
+
+    def test_a_detail_no_page_shows_is_read_filed_nowhere_and_said_to_be(self):
+        """A comment on a topic's criterion and a rating of how far a work goes, 1 to 6, had a label and no place on any page (December 2026)."""
+        work = next(e['claim'] for e in base().edges if e['section'] == 'topic_media' and e['page'] == 'public-office-private-gain')
+        _, f, _ = file(f'Page: [public-office-private-gain]\n  Topic measure: Canopy over the street\n    Reading: 14%\n    Why: It is what shade is\n  Topic work: [{work}]\n    Escalation: 2\n')
+        self.assertEqual((f.stops, [IT.parse_extra(e['extra']).get('why') for e in f.edges], len(f.changed)), ([], [None], 0))
+        self.assertEqual(f.notes[4], ["Why is no longer filed: a reason for a criterion is posted on the criterion's own page"])
+        self.assertEqual(f.notes[6], ['Escalation is no longer filed: how far people go on a topic is posted under its Engagement Landscape'])
+
+    def test_an_entry_goes_only_where_its_page_has_a_part_for_it(self):
+        """Findings, predictions, works and costs written under Linkage: or Importance: were filed on those pages, which show none of
+        them, so they were on no page of the site (December 2026)."""
+        said = '[members-regularly-trade-industries]'
+        for heading in ('Linkage', 'Importance'):
+            for line, thing in (('+ Finding: A 2024 study found it.', 'a finding (for)'), ('- Prediction: Trades will fall by 2030.', 'a prediction (against)'), ('+ Benefit: Trust would rise.', 'a benefit')):
+                with self.subTest(heading=heading, line=line):
+                    _, f, _ = file(HEAD + f'  + {said}\n    {heading}:\n      {line}\n')
+                    self.assertEqual([m.code for m in f.stops], ['E-WRONG-PAGE'], [m.text for m in f.stops])
+                    self.assertIn(f'which has no part for {thing}. It goes on the page of the belief or claim it is about', f.stops[0].text)
+            _, f, _ = file(HEAD + f'  + {said}\n    {heading}:\n      + Every one of those trades was reported.\n')
+            self.assertEqual(f.stops, [], 'a reason belongs there')
 
     def test_a_site_address_in_the_words_is_no_part_of_them(self):
         post, f, _ = file('Page: [public-office-usable-private]\n  + Disclosure is too slow, see '
@@ -1390,23 +1407,22 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
         _, f, _ = file(EX9)
         self.assertEqual([v['key'] for v in f.votes], ['members-regularly-trade-industries'])
 
-    def test_a_dispute_of_a_kind_the_page_has_is_numbered_so_none_is_hidden(self):
+    def test_a_dispute_of_a_kind_the_page_has_is_filed_beside_it_and_none_is_hidden(self):
         def shown(t):
             specs, _ = IT.tables_to_specs(t.pages, t.edges)
             text = t.by_key[BARRING]['text']
-            return next(sp for sp in specs.values() if sp.get('belief') == text)['disputes']
+            return [(d.get('kind'), d['what']) for d in next(sp for sp in specs.values() if sp.get('belief') == text)['disputes']]
         t = fresh()
         before = shown(t)
-        self.assertIn('Empirical', before)
+        self.assertIn('Empirical', [kind for kind, _ in before])
         post, f, _ = file(HEAD + '  Dispute (Empirical): Whether the cited survey asked the same question in each year.\n'
                                  '  Dispute: Whether the second survey did.\n    Dispute kind: Empirical\n', tables=t)
-        self.assertEqual((f.stops, [e['text'] for e in f.edges]), ([], ['Empirical 2', 'Empirical 3']))
-        after = shown(t)
-        self.assertEqual({k: v for k, v in after.items() if k in before}, before, 'every stored dispute is still shown')
-        self.assertEqual(len(after), len(before) + 2)
+        self.assertEqual((f.stops, [e['text'] for e in f.edges]), ([], ['Empirical', 'Empirical']))
+        self.assertEqual(shown(t), before + [('Empirical', 'Whether the cited survey asked the same question in each year.'), ('Empirical', 'Whether the second survey did.')],
+                         'every stored dispute is still there, and both new ones')
         reply = F.reply(post, f)
-        self.assertIn('  Dispute (Empirical 2): Whether the cited survey asked the same question in each year.\n', reply)
-        self.assertIn('    Dispute kind: Empirical 3\n', reply)
+        self.assertIn('  Dispute (Empirical): Whether the cited survey asked the same question in each year.\n', reply)
+        self.assertIn('    Dispute kind: Empirical\n', reply)
         _, g, _ = file(reply, tables=t)
         self.assertEqual(problems(g), {})
 

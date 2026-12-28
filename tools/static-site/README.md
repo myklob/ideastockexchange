@@ -148,17 +148,17 @@ discount and is meant to be.
                          source and the two become one page, the old address forwarding (content/moved.csv). Nothing
                          argued is deleted; judged.json records every reason judged, in the words it was judged in
     groups/              a page for each group of people with a stake (g/<key>.html, groups.html, conflicts.html):
-                         research.js has one researcher per group find sourced needs, stories, arguments, conclusions,
+                         research.js has one researcher per group find sourced interests, stories, arguments, conclusions,
                          record and divisions, then a second reader open every source in three parts; collect.py
                          rebuilds found/<key>.json from the run journals; audit.js has three readers judge whether each
-                         tie bears on its need, and collect.py --audit keeps their verdicts in audit.json; apply.py files
-                         only what the second reader confirmed, and marks a tie two readers found unfit, whose need the
+                         tie bears on its interest, and collect.py --audit keeps their verdicts in audit.json; apply.py files
+                         only what the second reader confirmed, and marks a tie two readers found unfit, whose interest the
                          page lists last with its Drives "not shown". Before a new group is filed, review.js has a
                          reader list faults on a trial build of its page, edit.js has an editor rewrite the research's
                          words to fix them and a third reader try to break each rewrite, and apply.py applies the
                          rewrites that stand (edits/<key>.json) to a copy of the research.
                          A group is a row of content/groups.csv and its cells are edge rows in
-                         ise_tables.GROUP_SECTIONS, which no scorer reads. A need is an interest page (its truth is
+                         ise_tables.GROUP_SECTIONS, which no scorer reads. What a group wants is an interest page (its truth is
                          Validity); the claim tying it to the group is a claim page with the findings beneath it (its
                          truth is Drives); Interest score = Validity x Drives
     views.py             what each view of the beliefs reads off the tables: the two parts of a truth score (logical
@@ -227,7 +227,7 @@ discount and is meant to be.
                          typed on its component row, else how a row uses it, else its wording); nothing that scores reads it
     score_rules.py       which rule scores each kind of debate, for the one number every heading leads with (Score) and the
                          panel it opens: counting every reason for a belief or claim of any kind, counting a reason once it
-                         is argued for a linkage, uniqueness, equivalence, driver or interest page, the most valid need at
+                         is argued for a linkage, uniqueness, equivalence, driver or interest page, the most valid interest at
                          stake for an importance page; what a page passes up is still its truth score, and no scorer reads it
     outline_names.py     the Reason Outline's closed lists: the labels (each naming a kind from vocab.py or a place), the
                          sign words, the factor headings and the details; data/outline-spec.json is these lists as data
@@ -247,9 +247,13 @@ discount and is meant to be.
     content/user_links.csv  where to reach each one, grouped as on their own contact page; every login that proposes
                          a belief, adds a row or votes gets a page at u/<login>.html, listed on contributors.html;
                          never scored
-    ise_tables.py        the table format: pages, edges, topics and groups; specs_to_tables / tables_to_specs, and both read surfaces
+    ise_tables.py        the table format: pages, edges, topics and groups; specs_to_tables / tables_to_specs, and both read surfaces;
+                         HOLDS is the one list of which parts each kind of page shows, and the forms and the Reason Outline
+                         refuse an entry filed where a page has no part for it, saying where it goes
     export_db.py         SQL schema and data, a loaded SQLite database, JSON and XML, plus the analyst views
-    build_pages.py       the Excel belief-page renderer (also supplies the constants and wiki link map to the site)
+    build_pages.py       the Excel belief-page renderer (also supplies the constants and wiki link map to the site). Every
+                         sheet of a kind keeps the same number of lines, because the other sheets read its truth from a
+                         fixed one, so make_room() sizes the tables that grow once for the whole book
     build_subpages.py    the Excel renderer for linkage, importance, interest, uniqueness, equivalence, driver, media
     build_example.py     builds the workbook, recalculates it and checks every engine cell against score_reference
     test_scoring.py      the scoring rules, the confidence rules and the workbook formula strings
@@ -298,9 +302,9 @@ in all four here, and four implementations of a rule is four chances to be wrong
   as a truth starting point of 1.40, which is not a probability. A port checked only against the data that
   happens to exist is not a port, it is a coincidence.
 - **Price with a range, not a point.** A cost or benefit row carries `magnitude`, and optionally `mag_low` and
-  `mag_high` in the same units. The rows that state one figure and no range are counted under the tables and in the
-  structural checks, because a decision cannot be checked against a point estimate: the reader cannot tell
-  whether the net survives the estimate being wrong, which is usually the whole question. A row nobody has priced
+  `mag_high` in the same units. The rows that state one figure and no range are counted in the structural checks,
+  and beside the net where a page has one, because a decision cannot be checked against a point estimate: the reader cannot tell
+  whether the answer survives the estimate being wrong, which is usually the whole question. A row nobody has priced
   shows its Likelihood alone.
 - **Publish numbers two people can get the same answer for.** Nothing published carries more precision than
   the engine's own tolerance of 1e-9, and `test_render.py::TestThePublishedNumbersAreReproducible` fails the
@@ -430,7 +434,7 @@ four rows in ten sat under Other, nearly all of them counted in the same few thi
 territory), Government (votes, seats, laws), Education, and Culture and sport (audiences, works, results). The order
 of the rules is the argument: what the number counts (a currency, lives, a stretch of time) outranks what the row is
 about. A unit no rule recognises is Other, never a guess; today that is about one row in seven. The units are free
-text, which is the thing to fix at the source. Counts always add. Expected values add only inside one unit.
+text, which is the thing to fix at the source. Counts always add. Expected values add only inside one unit, and a net needs an estimate on both sides: a side nobody has priced is not worth 0.
 
 **Play money (`market.py`).** A share for a claim costs its truth score and a share against costs the rest of the
 dollar, so money never moves a price and the only way a holding gains is for the truth score to move. A row filed on the

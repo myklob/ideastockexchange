@@ -11,8 +11,8 @@ is published next to the argued truth score, and the two can be compared on real
     a reason or a prediction weighs   (Truth + Argument score) x Linkage x Importance x Uniqueness, Argument score
                                       being the listed claim's own Score, its net, below
     a finding weighs                  the same, x (1 + ESIW x ERQ x ERP/100), its uncapped evidence strength
-    independent reasons on a side     the sum of Uniqueness over its reasons: two reasons that say the same thing
-                                      count as one once a uniqueness page says so
+    independent reasons on a side     the sum of Uniqueness over its reasons: two reasons worded nearly alike count
+                                      as one, and so do two a uniqueness page shows say the same thing
     net                               weight for - weight against: the Score of a belief or claim. Signed and open
                                       ended, the owner's rule (December 2026): "Truth (logical validity * verification)
                                       * importance * unique * linkage * weight for each. Pro-con." Truth is the

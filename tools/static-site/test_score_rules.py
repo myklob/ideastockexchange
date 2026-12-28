@@ -209,8 +209,10 @@ class TestTheScore(unittest.TestCase):
                 return labelled(panel(RS.finish(RS.render_belief(c, c.tabs['b']))), 'Costs and benefits')
         listed = line(gain)
         self.assertIn('href="#costs"', listed); self.assertRegex(words(listed), r'with a stake \( ?Cost-Benefit Analysis ?\)')
-        self.assertIn(': net expected value +', line(dict(gain, category='dollars a year', magnitude=500)))
-        self.assertIn('they make no single net', line(dict(gain, category='dollars a year', magnitude=500), dict(gain, text='Fewer visits.', category='visits a year', magnitude=5)))
+        priced = dict(gain, category='dollars a year', magnitude=500); cost = dict(gain, side='disagree', text='Crews would prune.')
+        self.assertIn(': net expected value +200.00', line(priced, dict(cost, category='dollars a year', magnitude=100)))
+        for no_net in ([priced], [priced, cost], [priced, dict(cost, category='hours a year', magnitude=5)]):
+            self.assertEqual(words(line(*no_net)), words(listed), 'the panel names a net nobody can work out')
 
     def test_every_link_in_the_panel_lands_on_something_that_exists(self):
         """The build's link check stops at the #, so a panel link to a section a page does not have would pass it."""

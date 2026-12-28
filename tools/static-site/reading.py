@@ -14,6 +14,7 @@ from score_reference import CONSTS
 from sensitivity import INERT, FLIP
 from evidence import FACTOR_START, REP_CAP
 from publish import CORE_BAR
+from similarity import MERGE as SAME_WORDS
 import html, re
 import wars as WARS
 
@@ -165,7 +166,7 @@ def sections(min_voters=3):
             'A number places what a table holds, not a hand. Reasons, findings and predictions put the '
             'heaviest first on each side, by what each weighs, a tie keeping the order it was filed in. Interests, and books '
             'and studies, put the strongest first by their Score. Costs and benefits rank by Expected value, with any '
-            'nobody has priced last, and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
+            'nobody has priced last (the likeliest first), and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
             'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. Every other table that shows '
             'a Truth beside each claim puts the highest first: Objective Criteria, compromises, obstacles, laws and people on '
             'the record among them.',
@@ -255,8 +256,9 @@ def sections(min_voters=3):
             'ways of saying the same thing, with the broader and the narrower versions.',
             'Linkage is the argument-to-conclusion linkage, how far the reason bears on this belief, and Importance is how '
             'much it matters to it. Both belong to this page alone: the same reason has separate ones on every other belief that lists it, so a low linkage '
-            'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
-            'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
+            'says only that it bears little on this question. Reasons on one side worded nearly alike share '
+            'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. Reasons that '
+            'make one point in different words each count in full until somebody argues that overlap. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
             '<strong>Necessary helping arguments</strong>, where a reason has them, are the claims that have to be true before the reason '
             'bears on this page: that a film is built around killing counts against its being a Christmas movie only if a Christmas '
@@ -268,7 +270,8 @@ def sections(min_voters=3):
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
-            'flag for somebody to argue on a uniqueness page, and it moves nothing until they do.',
+            f'flag for somebody to argue on a uniqueness page. Two reasons {SAME_WORDS:.2f} alike or more share one reason&rsquo;s worth already; '
+            'nothing else named there moves a score until somebody argues it.',
             '<strong>On a claim page</strong> this section is headed Is it true?, because that is the one thing a claim '
             'page asks, and it has two halves. <strong>Is it logically valid?</strong> holds the reasons to agree and to disagree. '
             '<strong>Is it verified?</strong> holds the findings, supporting and weakening, and the predictions. The line under '
@@ -276,7 +279,7 @@ def sections(min_voters=3):
             'weighted that way. Below that it lists '
             'the questions a claim of its kind has to answer (an empirical claim: who observed it, and does what was '
             'counted match the words; a causal claim: did the cause come first, and what else could explain it), each '
-            'with where its answer is filed and a link that posts one. A no to any of them is a reason to disagree. '
+            'with where its answer is filed and a link that posts one. An answer that counts against the claim is a reason to disagree. '
             'Whether the claim bears on a page that lists it, how much it matters there and whether it makes a new '
             'point there are asked about that listing, not about the claim, so they are answered from the Respond link '
             'beside each listing under Where This Page Is Used.',
@@ -384,11 +387,12 @@ def sections(min_voters=3):
             'score, and Expected value is the estimate times Likelihood. The estimate and its range are typed by the author, '
             'in its own units. One nobody has priced shows its Likelihood alone, and an estimate with no unit has no Expected '
             'value until the unit is typed. A range is shown where one is typed; a single '
-            'number is not an estimate a decision can be checked against, so Net expected value, in What the numbers are made of, '
-            'says how many priced costs and benefits have none.',
+            'number is not an estimate a decision can be checked against, so Structural Checks counts the priced costs and '
+            'benefits that have none.',
             'Each is filed under a category by the unit it is counted in (<a href="method.html#categories">the list of '
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
-            'two units gives no total. Net by unit adds up the costs and benefits within each unit, and is left off where '
+            'two units gives no total. A total covers what has an estimate and is blank where nothing has. A net needs an '
+            'estimate on both sides, because a side nobody has priced is not worth 0. Net by unit lists each unit that has one, and is left off where '
             'each unit belongs to one interest, because Who gains, who pays then shows the same figures. Who gains, who '
             'pays adds them by the interest each names, and says how many units they are in where an interest&rsquo;s are '
             'counted in more than one. Short vs. Long-Term lists the effects expected '
@@ -415,6 +419,8 @@ def sections(min_voters=3):
             'moved by. Validity is whether the interest should be honored, argued on its own page and never by the power of who '
             'holds it; Drives is whether the interest is really why this side holds its position, settled by what the side '
             'does. They are different numbers.',
+            'Interests with No Side Yet are ones a reader filed as at stake without saying who holds them. They have a Validity '
+            'and no Interest score until somebody files them under Supporters or Opponents.',
             'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
             'Solutions, Best Alternative to a Negotiated Agreement, Primary Obstacles to Resolution and Biases are each listed with '
             'their truth beside them. A best alternative is what a side would do if nothing is agreed: go to court, wait for the next '
@@ -522,8 +528,8 @@ def sections(min_voters=3):
             'how many independent replications it has and how many of them agreed, all typed by the author, and the '
             'starting point and weight they give the page (<a href="method.html#starts">the rule</a>).',
             '<strong>Score</strong> is the number on the heading, by the rule for this kind of debate, worked through with '
-            'this page&rsquo;s own numbers: the independent reasons for and against (two that a uniqueness page shows say '
-            'the same thing count as one), what everything for and against weighs, findings included, and where the page '
+            'this page&rsquo;s own numbers: the independent reasons for and against (two worded nearly alike count as '
+            'one, and so do two that a uniqueness page shows say the same thing), what everything for and against weighs, findings included, and where the page '
             'starts and with what weight. <strong>Truth score</strong> is what this page passes up to any page that lists '
             'it as a reason; it counts a reason only once something stands behind it, an argument on its page or a source '
             'its page names, so a reason with neither adds nothing to it (<a href="method.html#compared">how the two '
@@ -543,12 +549,13 @@ def sections(min_voters=3):
             'beliefs to the pages they read (<a href="method.html#reasonrank">the rule</a>).',
             '<strong>Strongest reason for</strong> and <strong>against</strong> are the reasons each side of the Argument '
             'Trees puts first, with what each weighs. <strong>What would move this most</strong> is the top input of What '
-            'Would Change the Answer. '
+            'Would Change the Answer: the truth score with it held false and held true or, where it moves nothing yet, how far it could. '
             '<strong>Prediction with the most at stake</strong> is the prediction with no outcome recorded whose own Truth '
             'could still move the truth score most, either way. '
             '<strong>Net expected value</strong> is the expected value of the benefits less that of the costs, within each '
-            'unit, with how many priced costs and benefits have no range. <strong>Kind of '
-            'dispute</strong> is computed from the tables (<a href="method.html#dispute">the rule</a>). '
+            'unit, with how many costs and benefits it leaves out for want of an estimate and how many of the priced ones '
+            'have no range. It is there once some unit has an '
+            'estimate on both sides. <strong>Kind of dispute</strong> is computed from the tables (<a href="method.html#dispute">the rule</a>). '
             '<strong>Coverage</strong> counts the reasons, findings and predictions that have no linkage, importance or '
             'uniqueness page yet (one whose page exists but has nothing argued on it still reads its starting value and is '
             'not counted), and names the pages beneath this one that are one-sided or empty.',
@@ -604,7 +611,8 @@ def sections(min_voters=3):
             'A note: a belief with no testable prediction, criteria none of which fails, and nobody arguing the other '
             'side. Below them, reasons whose wording suggests a named fallacy, and claims that read the same as this one '
             'with an accusation filed against them. The section appears only when one of these fires.',
-            'None of these changes a score. A flag is a question, not a verdict: the same words that mark a personal attack '
+            f'None of these changes a score. (Reasons {SAME_WORDS:.2f} alike or more share one reason&rsquo;s worth in the Score whether or '
+            'not they are named here.) A flag is a question, not a verdict: the same words that mark a personal attack '
             'also open an honest argument about a conflict of interest, so each flag says which words set it off and opens '
             'a form on the flagged claim&rsquo;s own page to argue that it is, or is not, the fallacy.',
         ], ('structural checks', 'method.html#checks')),
@@ -689,7 +697,10 @@ OTHER_MORE = {
                 'one that merely adds support is a reason to agree. The Respond link under it takes a reason that it is not needed, which loosens its hold. A helping argument can rest on reasons that need helping '
                 'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
-                   'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.'],
+                   'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.',
+                   'Interests at stake sets the number: each interest it lists has a Validity, argued on the interest&rsquo;s own page, and a Linkage, '
+                   'how far the reason speaks to it. Reasons It Matters More or Less holds what readers say of its size: how many people it '
+                   'touches, how long it lasts, whether it can be undone, whether it goes to the heart of the question. No score reads those yet.'],
     'interest': ['Five things about an interest are typed: the value it serves and how it would be measured, which stand at the top of '
                  'the page, and the reading each side expects and the latest reading, which stand in the Check table. One nobody has typed is '
                  'left out, and a page with no reading typed has no Check table. A Reason Outline sets them with '

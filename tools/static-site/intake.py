@@ -156,6 +156,12 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
          'rung': 'rung', 'stack': 'assumption behind a position', 'topic_values': 'value', 'engagement': 'engagement',
          'common': 'common ground', 'criteria': 'criterion', 'related': 'related topic'}
 PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
+
+def one_thing(section):
+    """One entry of this section in plain words, for a message: a reason, an interest, evidence that would move it."""
+    what = THING.get(section, section.replace('_', ' '))
+    return what if section in ('falsify', 'common', 'engagement') else ('an ' if what[0] in 'aeiou' else 'a ') + what
+
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
 PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
 SLIP = 'To correct this stake, edit this issue before the day ends in UTC. After that it stands.'
@@ -497,6 +503,9 @@ def check_contribution(f, tables):
         raise IntakeError(f'{page!r} is a topic, and a topic cell is one of {", ".join(TOPIC_SECTIONS)}, not {section!r}')
     if not topic and section not in PAGE_SECTIONS:
         raise IntakeError(f'{section!r} is a cell of a topic page, and {page!r} is a page, not a topic')
+    kind = 'topic' if topic else tables.by_key[page].get('kind') or 'claim'
+    if not topic and not IT.holds(kind, section):
+        raise IntakeError(f'`{page}` is ' + IT.no_part(kind, one_thing(section), section))
     if section not in NO_SIDE and side not in SIDES: raise IntakeError(f'side must be agree or disagree, not {side!r}')
     if section in CATEGORIES and f.get('category') not in CATEGORIES[section]:
         raise IntakeError(f'for {section} the category must be one of {", ".join(CATEGORIES[section])}, not {f.get("category")!r}')
@@ -539,10 +548,7 @@ def page_row(f, tables, claim=None):
     if section == 'value': e['extra'] = IT.fmt_extra({k: v for k, v in (('value', text), ('why', source)) if v})
     elif section == 'definition': e['extra'] = IT.fmt_extra({'term': source, 'definition': text})
     elif section == 'dispute':
-        taken = {x.get('text') for x in tables.edges if x.get('page') == f['page'] and x.get('section') == 'dispute'}
-        kind, n = 'Open question', 1
-        while kind in taken: n += 1; kind = f'Open question {n}'
-        e['text'] = kind
+        e['text'] = 'Open question'
         e['extra'] = IT.fmt_extra({k: v for k, v in (('what', text), ('move', source)) if v})
     elif section in ('evidence', 'law', 'person', 'falsify', 'media') and source: e['source'] = source
     elif section == 'cba':
@@ -576,7 +582,7 @@ NOTES = {
     'component': 'Type, whether it is stated, and whether it is load-bearing are left for the maintainer to mark.',
     'dispute': 'The kind of dispute (Empirical, Definitional, Causal, Values) is left for the maintainer; it is filed as an open question.',
     'media': 'The kind of work (Book, Study, Report, Article, Film, Song, Poem) is left for the maintainer to type on the new page.',
-    'similar': 'No equivalence page yet: the Equivalence column says not argued yet until one argues how alike the two are.',
+    'similar': 'No equivalence page yet: until somebody argues how alike the two are, the entry has a link to post whether it is the same claim.',
     'upstream': 'Filed as a claim under this page; a broader belief that already has a page should point at that page instead.',
     'downstream': 'Filed as a claim under this page; a narrower belief that already has a page should point at that page instead.',
     'value': 'Neither side\'s ranking is filled in; both are typed by a person.',

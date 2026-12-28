@@ -57,8 +57,8 @@ GOALS = [
          standing=PART,
          built='Every cost and benefit is a claim with a page of its own. Its likelihood is that page&rsquo;s truth score, and its '
                'predicted value is the typed estimate times that likelihood. Predicted values add only inside one unit, so dollars are '
-               'never added to lives. Most beliefs price their costs in one unit and their benefits in another, so the site can seldom say '
-               'which outweighs the other, and nearly every estimate is one figure with no range. A decision worked out in Ameliorate comes in '
+               'never added to lives. Most beliefs price their costs in one unit and their benefits in another, or price one side only, so '
+               'the site can seldom say which outweighs the other, and nearly every estimate is one figure with no range. A decision worked out in Ameliorate comes in '
                'with its costs and benefits, as an outline to edit and post.',
          where=[('costs.html', 'Costs and benefits'), ('reading.html#costs', 'Cost-Benefit Analysis'), ('outline.html#ameliorate', 'Ameliorate'),
                 ('method.html#categories', 'Categories of cost and benefit')],
@@ -216,6 +216,7 @@ LEFT = [
     ('Propose compromises from the interests', 'conflict'),
     ('List the necessary helping arguments', 'linkage'),
     ('Argue how much each reason', 'rank'),
+    ('Let the reasons that an argument', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
     ('Find out whether each study', 'truth'),

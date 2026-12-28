@@ -257,12 +257,42 @@ class TestWorkbookFormulasMatchTheEngine(unittest.TestCase):
         ws, pg = self._build({'benefits': [{'text': 'Bills would fall.', 'category': 'dollars', 'magnitude': 100.0}, {'text': 'More people would walk.', 'category': 'walkers'}],
                               'catnet': ['dollars', 'walkers']})
         rows, engine = pg.rows['catnet'], pg.rows['engine']
+        first, last = pg.rows['cba'][0], pg.rows['cba'][-1]
         for r in rows:
-            self.assertIn(f'ISNUMBER($H${pg.rows["cba"][0]}:$H${pg.rows["cba"][-1]})', ws[f'H{r}'].value, 'a unit has a net whether or not anything is priced in it')
-        nets = f'COUNT($H${rows[0]}:$H${rows[-1]})'
-        self.assertEqual(ws[f'D{engine["MIXED"]}'].value, f'={nets}>1')
-        self.assertIn(nets, ws[f'D{engine["UNITSHORT"]}'].value)
+            for side in 'HS': self.assertIn(f'ISNUMBER(${side}${first}:${side}${last})', ws[f'J{r}'].value, 'a unit is counted among those priced whether or not anything is priced in it, or only where a benefit is')
+        units = f'COUNTIF($J${rows[0]}:$J${rows[-1]},">0")'
+        self.assertEqual(ws[f'D{engine["MIXED"]}'].value, f'={units}>1')
+        self.assertIn(units, ws[f'D{engine["UNITSHORT"]}'].value)
         self.assertNotIn('$C$', ws[f'D{engine["CATTEXT"]}'].value.split('=""')[0], 'a unit with no net is in the list of nets')
+
+    def test_a_side_with_no_estimate_leaves_no_net(self):
+        """The workbook and the site say the same of a side nobody has priced: its total is blank and there is no net. The two were recalculated and compared on thirteen pages in December 2026; what is held here is that each cell
+        still asks how much of its side has an estimate."""
+        ws, pg = self._build({'benefits': [{'text': 'Bills would fall.', 'category': 'dollars', 'magnitude': 100.0}], 'costs': [{'text': 'Crews would prune.', 'category': 'dollars'}],
+                              'catnet': ['dollars']})
+        rows, engine, (first, last) = pg.rows['catnet'], pg.rows['engine'], (pg.rows['cba'][0], pg.rows['cba'][-1])
+        for r in rows:
+            for total, unit, value in (('D', 'D', 'H'), ('F', 'O', 'S')):
+                self.assertTrue(ws[f'{total}{r}'].value.startswith(f'=IF(OR($C{r}="",SUMPRODUCT((${unit}${first}:${unit}${last}=$C{r})*ISNUMBER(${value}${first}:${value}${last}))=0),"",'), ws[f'{total}{r}'].value)
+            self.assertEqual(ws[f'H{r}'].value, f'=IF(OR($D{r}="",$F{r}=""),"",$D{r}-$F{r})', 'a unit with a blank total still has a net')
+        self.assertTrue(ws[f'D{engine["NETEV"]}'].value.startswith(f'=IF(OR($D${engine["MIXED"]},$D${engine["BPRICED"]}=0,$D${engine["CPRICED"]}=0),"",'))
+        self.assertEqual((ws[f'D{engine["BPRICED"]}'].value, ws[f'D{engine["CPRICED"]}'].value), (f'=COUNT($H${first}:$H${last})', f'=COUNT($S${first}:$S${last})'))
+        self.assertTrue(ws[f'D{engine["BCR"]}'].value.startswith(f'=IF(OR($D${engine["NETEV"]}="",'))
+
+    def test_every_sheet_of_a_kind_keeps_its_truth_on_one_line_and_leaves_nothing_out(self):
+        """Another sheet reads a page's truth from the line its kind of page has it on, so a page with more units, disputes, costs or
+        reasons than the template has lines for gives every page of its kind those lines. Until December 2026 it left them out."""
+        costs = [{'text': f'Gain number {i}.', 'category': f'unit number {i}', 'magnitude': 1.0} for i in range(9)]
+        full = {None: {'benefits': costs, 'disputes': [{'kind': 'Empirical', 'what': f'Whether count {i} is right.'} for i in range(4)]},
+                'importance': {'args': {'agree': [{'text': f'Reason number {i}.'} for i in range(15)], 'disagree': []}}}
+        self.addCleanup(self.bp.make_room, [])
+        self.bp.make_room([dict(sp, kind=kind) for kind in full for sp in ({}, full[kind])])
+        for kind, sp in full.items():
+            built = [self._build(x, kind) for x in ({}, sp)]
+            self.assertEqual({pg.rows['engine']['TRUTH'] for _, pg in built}, {self.bp.layout(kind or 'belief')['truth']}, kind)
+            words = [str(cell.value) for row in built[1][0].iter_rows() for cell in row if cell.value is not None]
+            for said in [d[k] for key in ('benefits', 'disputes') for d in sp.get(key, []) for k in ('text', 'category', 'what') if k in d] + [d['text'] for d in sp.get('args', {}).get('agree', [])]:
+                self.assertTrue(any(said in w for w in words), f'{kind or "belief"} sheet leaves out {said}')
 
     def test_every_page_exposes_a_confidence_mirror(self):
         for kind in (None, 'linkage', 'importance', 'media'):

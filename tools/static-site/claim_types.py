@@ -164,9 +164,9 @@ KINDS = [
                'The heart of every causal claim is "compared with what?" A trial, a natural experiment, or a comparable place that '
                'did not get X answers it; a before-and-after alone does not.'),
              Q('third', 'Could something else cause both X and the change in Y?', '[Z] explains the change in [Y]', 'causal',
-               'linkage', 'link.other-explanation',
+               'disagree', 'truth.reason-against',
                'The places that adopt a rule are often already different from the places that do not.'),
-             Q('direction', 'Could Y be causing X instead?', '[Y] brings about [X]', 'causal', 'linkage', 'link.other-explanation',
+             Q('direction', 'Could Y be causing X instead?', '[Y] brings about [X]', 'causal', 'disagree', 'truth.reason-against',
                'Two things that move together say nothing about which one pushes.'),
              Q('moves', 'Does X remove Y, or move it somewhere the measure does not look?',
                'Under [X], [Y] moves to [a channel the measure does not cover]', 'causal', 'disagree', 'truth.reason-against',
@@ -286,8 +286,8 @@ KINDS = [
                'Good is always good for someone. Name the people and the interest.'),
              Q('harms', 'Whose interests does it harm?', '[Group] wants [what]', 'interest', 'interests', 'interest.harmed',
                'A value claim that lists only the people it helps has argued half of itself.'),
-             Q('delivers', 'Does it actually meet each interest?', '[State of affairs] meets [the interest]', 'causal', 'bearing',
-               'link.interest-bears',
+             Q('delivers', 'Does it actually meet each interest?', '[State of affairs] meets [the interest]', 'causal', 'agree',
+               'truth.reason-for',
                'A value claim leans on a causal claim: it is good because it does something for someone, and that is checked like '
                'any other cause.'),
              Q('honoured', 'Should each interest be honoured?', '[The interest] passes [a mirror-test criterion]', 'interest', 'interest',
@@ -705,7 +705,8 @@ EXAMPLE = dict(
          'A right the ban restricts, filed as a reason a ban would not reduce the use of office for private gain.',
          ('a reason to disagree', 'members-congress-president-barred')),
     ],
-    # Questions asked on a row's linkage page rather than by a row of the page: (the row, its linkage page, what is asked).
+    # Questions asked of one listed row, on that row's linkage page, and answered by no row of the page yet: (the row, its
+    # linkage page, what is asked).
     on_linkage={
         'third': ('jurisdiction-adopts-holdings-ban', 'pred-jurisdiction-adopts-holdings-barring-members',
                   'whether a scandal that brings a ban brings other reforms with it, so that the comparison would credit the ban '
@@ -782,8 +783,8 @@ def lead_text(kid):
     k = BY_ID[kid]
     lead = ('A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and '
             'predictions. A belief page has Argument Trees and an Evidence Ledger for the same. '
-            'These questions move this page&apos;s truth score. A no to any of them is a reason to disagree, filed where the last '
-            'column says; a yes is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
+            'These questions move this page&apos;s truth score. An answer that counts against the claim is a reason to disagree, filed '
+            'where the last column says; one that counts for it is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
             f'These questions are argued on this page, and what they settle moves one factor of one row: {MOVES[k["moves"]]}.')
     if kid == 'importance':
         lead += (' In the published engine the number is the strongest Validity x Linkage among the interests listed (questions 1 to 3). '
@@ -803,7 +804,7 @@ def example_data(link):
         cell = '<br />'.join(link(r) for r in rows)
         if x.id in EXAMPLE['on_linkage']:
             row, page, what = EXAMPLE['on_linkage'][x.id]
-            cell += ('<br />' if rows else '') + f'Asked on {link(page, "the linkage page")} of {link(row)}: {what}'
+            cell += ('<br />' if rows else '') + f'Asked of one row alone so far, on {link(page, "the linkage page")} of {link(row)}: {what}'
         elif x.id in EXAMPLE['open'] or not rows:
             cell += ('<br />' if rows else '') + f'<em>{"Still open" if rows else "Open"}.</em> {EXAMPLE["open"].get(x.id, "No row answers it yet.")}'
         qs.append((x.ask, cell))

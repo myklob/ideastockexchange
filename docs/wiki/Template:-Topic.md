@@ -229,7 +229,7 @@ Agree on the yardstick before measuring. Each proposed criterion is a belief wit
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
 
-Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.
+Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with its latest reading if there is one.
 
 ## Best Media and Resources
 

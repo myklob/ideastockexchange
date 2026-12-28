@@ -125,7 +125,7 @@
     ],
     "against": [
      {
-      "point": "The group pressing hardest for a complete rebuild is 68% White. Black Democrats are concentrated among Democratic Mainstays, only 38% of whom want a complete rebuild, so the need as worded is not the main view of the Black Democrats it concerns most.",
+      "point": "The group pressing hardest for a complete rebuild is 68% White. Black Democrats are concentrated among Democratic Mainstays, only 38% of whom want a complete rebuild, so rebuilding laws and institutions from the ground up is not the main view of the Black Democrats it concerns most.",
       "quote": "Black Democrats are particularly concentrated in this group: 40% of Black Democrats are Democratic Mainstays.",
       "source_title": "Beyond Red vs. Blue: The Political Typology",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
@@ -289,7 +289,7 @@
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
      },
      {
-      "point": "Members of the group are themselves better off than most U.S. adults, which some read as weakening the claim that the need is about their own economic standing.",
+      "point": "Members of the group are themselves better off than most U.S. adults, which some read as weakening the claim that progressive activists' interest in an economy that billionaires cannot dominate is about their own economic standing.",
       "quote": "the highest levels of education and socioeconomic status",
       "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
       "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
@@ -442,7 +442,7 @@
     ],
     "against": [
      {
-      "point": "Democrats broadly share the need. The gap on voting as a right is about 8 to 12 points, and the data are from 2021.",
+      "point": "Democrats broadly share the interest in voting without restriction. The gap on voting as a right is about 8 to 12 points, and the data are from 2021.",
       "quote": "The coalition is largely united on key issues related to voting rights and access.",
       "source_title": "Beyond Red vs. Blue: The Political Typology",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
@@ -1543,13 +1543,13 @@
    {
     "need": 0,
     "tie": "shown",
-    "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in treating a livable climate as a need.",
+    "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in wanting a livable climate.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
     "need": 1,
     "tie": "shown",
-    "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than a need felt most by those who face racial bias.",
+    "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than an interest felt most by those who face racial bias.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
@@ -1561,13 +1561,13 @@
    {
     "need": 3,
     "tie": "shown",
-    "objection": "On health coverage, the part of the need Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
+    "objection": "On health coverage, the part of the interest in guaranteed basic services that Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
     "need": 4,
     "tie": "shown",
-    "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power the need also names.",
+    "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power progressive activists also want curbed.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
@@ -1591,13 +1591,13 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive need to defeat them at the ballot box.",
+    "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive interest in defeating them at the ballot box.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
     "need": 9,
     "tie": "weak",
-    "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today need membership to rest on freedom and equality.",
+    "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today want American membership to rest on freedom and equality.",
     "objection_url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
    },
    {
@@ -1609,7 +1609,7 @@
    {
     "need": 11,
     "tie": "shown",
-    "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left needs affordable rental housing more than Democratic Mainstays do.",
+    "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left wants affordable rental housing more than Democratic Mainstays do.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
    },
    {
@@ -1770,13 +1770,13 @@
     {
      "need": 0,
      "tie": "shown",
-     "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in treating a livable climate as a need.",
+     "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in wanting a livable climate.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {
      "need": 1,
      "tie": "shown",
-     "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than a need felt most by those who face racial bias.",
+     "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than an interest felt most by those who face racial bias.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {
@@ -1788,13 +1788,13 @@
     {
      "need": 3,
      "tie": "shown",
-     "objection": "On health coverage, the part of the need Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
+     "objection": "On health coverage, the part of the interest in guaranteed basic services that Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {
      "need": 4,
      "tie": "shown",
-     "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power the need also names.",
+     "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power progressive activists also want curbed.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {
@@ -1927,13 +1927,13 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive need to defeat them at the ballot box.",
+     "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive interest in defeating them at the ballot box.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {
      "need": 9,
      "tie": "weak",
-     "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today need membership to rest on freedom and equality.",
+     "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today want American membership to rest on freedom and equality.",
      "objection_url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
     },
     {
@@ -1945,7 +1945,7 @@
     {
      "need": 11,
      "tie": "shown",
-     "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left needs affordable rental housing more than Democratic Mainstays do.",
+     "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left wants affordable rental housing more than Democratic Mainstays do.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
     },
     {

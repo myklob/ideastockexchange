@@ -66,7 +66,7 @@ The questions include the critical questions of the argumentation schemes [pract
 
 ## 1. Is it true?
 
-A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. A no to any of them is a reason to disagree, filed where the last column says; a yes is a row on the agree side or a load-bearing component.
+A claim page asks this in two halves: Is it logically valid? holds the reasons, and Is it verified? the findings and predictions. A belief page has Argument Trees and an Evidence Ledger for the same. These questions move this page's truth score. An answer that counts against the claim is a reason to disagree, filed where the last column says; one that counts for it is a row on the agree side or a load-bearing component.
 
 | # | Question, and why it is asked | The claim that answers it (fill the brackets) | Its kind | Where it goes, and the post that files it |
 |---|---|---|---|---|

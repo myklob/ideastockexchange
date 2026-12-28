@@ -271,7 +271,7 @@
       "point": "The survey figures are from 2021, and no newer national comparison was found, so support may have moved since."
      },
      {
-      "point": "The wealth gap measures outcomes, not how strongly Black adults hold the need, and most Black supporters said in 2021 that repayment is not at all likely in their lifetime.",
+      "point": "The wealth gap measures outcomes, not how strongly Black adults want redress for slavery, and most Black supporters said in 2021 that repayment is not at all likely in their lifetime.",
       "quote": "a majority of Black adults who support reparations (63%) say repayment for slavery is not at all likely to happen in their lifetime",
       "source_title": "Black Americans' views on reparations for slavery",
       "url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
@@ -1487,7 +1487,7 @@
    {
     "need": 1,
     "tie": "shown",
-    "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady need of Black Americans.",
+    "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady interest of Black Americans in equal rights.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf"
    },
    {
@@ -1499,13 +1499,13 @@
    {
     "need": 3,
     "tie": "shown",
-    "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than a housing need, and Hispanic Americans (58%) are more worried still.",
+    "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than an interest in affordable housing, and Hispanic Americans (58%) are more worried still.",
     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
    },
    {
     "need": 4,
     "tie": "shown",
-    "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than a need they expect to press today.",
+    "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than an interest they expect to press today.",
     "objection_url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
    },
    {
@@ -1547,7 +1547,7 @@
    {
     "need": 11,
     "tie": "shown",
-    "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans need.",
+    "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans want.",
     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
    },
    {
@@ -1718,7 +1718,7 @@
     {
      "need": 1,
      "tie": "shown",
-     "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady need of Black Americans.",
+     "objection": "The share of Black adults saying the country has not gone far enough on equal rights fell from 88% in October 2020 to 82% in February 2025, so part of the gap with all U.S. adults may reflect the peak of attention to race after 2020 rather than a steady interest of Black Americans in equal rights.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/ST_2025.05.07_George-Floyd_topline.pdf"
     },
     {
@@ -1730,13 +1730,13 @@
     {
      "need": 3,
      "tie": "shown",
-     "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than a housing need, and Hispanic Americans (58%) are more worried still.",
+     "objection": "PRRI's question asks about paying for housing and basic living expenses together, so the 52% of Black Americans who are very concerned may be voicing a general cost-of-living worry rather than an interest in affordable housing, and Hispanic Americans (58%) are more worried still.",
      "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
     },
     {
      "need": 4,
      "tie": "shown",
-     "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than a need they expect to press today.",
+     "objection": "Pew's reparations figures come from an October 2021 survey, and 63% of Black adults who supported repayment said then that it was not at all likely in their lifetime, so the 77% may record a principle Black Americans endorse more than an interest they expect to press today.",
      "objection_url": "https://www.pewresearch.org/race-ethnicity/2022/08/30/black-americans-views-on-reparations-for-slavery/embed/"
     },
     {
@@ -1875,7 +1875,7 @@
     {
      "need": 11,
      "tie": "shown",
-     "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans need.",
+     "objection": "KFF says higher uninsured rates are driven by lower rates of private coverage, so the gap between Black Americans and White Americans under 65 (10.1% against 6.8%) could be closed by job-based coverage as well as by Medicaid and the ACA Marketplaces, and a gap in coverage does not show which source of coverage Black Americans want.",
      "objection_url": "https://www.kff.org/racial-equity-and-health-policy/issue-brief/health-coverage-by-race-and-ethnicity/"
     },
     {

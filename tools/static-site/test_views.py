@@ -222,6 +222,13 @@ class TestTotalsAddOnlyWhatShares_A_Unit(Site):
         self.assertAlmostEqual(m['net'][1], 4000 * 0.5 - 1000 * 0.5)
         self.assertEqual((tot['Lives']['benefits']['n'], tot['Lives']['costs']['n']), (1, 0))
 
+    def test_a_net_needs_an_estimate_on_both_sides(self):
+        row = lambda side, ev: dict(side=side, category='Money', unit='dollars a year', ev=ev, likelihood=0.5)
+        for rows, net in (([row('benefit', 10.0)], None), ([row('benefit', 10.0), row('cost', None)], None), ([row('benefit', None), row('cost', 4.0)], None),
+                          ([row('benefit', 10.0), row('benefit', None), row('cost', 4.0)], 6.0), ([row('benefit', None)], None)):
+            got = V.category_totals(rows)[0]['net']
+            self.assertEqual(got and got[1], net, rows)
+
     def test_two_units_in_one_category_print_no_total(self):
         rows = [dict(side='benefit', category='Money', unit='dollars a year', ev=10.0, likelihood=0.5),
                 dict(side='cost', category='Money', unit='euros a year', ev=4.0, likelihood=0.5),

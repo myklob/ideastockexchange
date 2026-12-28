@@ -237,30 +237,46 @@ class TestAGroupIsNamedInFull(unittest.TestCase):
 
     def name(self, text):
         import render_site as RS
-        m = RS.STAKE.match(text)
-        return m and m.group(1)
+        return RS.who_wants(text)
 
     def test_the_name_ends_at_what_the_group_wants_and_not_inside_it(self):
         for text, name in (('Moviegoers who want new stories want studios to take risks.', 'Moviegoers who want new stories'),
                            ('Residents of districts whose economies depend on federal bases want them kept open.', 'Residents of districts whose economies depend on federal bases'),
                            ('Car makers that rely on imported chips want supply that does not stop.', 'Car makers that rely on imported chips'),
-                           ('Renters and owners who benefit from a flood wall, and people who need it, want it repaired.', 'Renters and owners who benefit from a flood wall, and people who need it,'),
+                           ('Renters and owners who benefit from a flood wall, and people who need it, want it repaired.', 'Renters and owners who benefit from a flood wall, and people who need it'),
                            ('Families who no longer need daycare want a refund.', 'Families who no longer need daycare'),
                            ('Buyers who do not want a car want buses.', 'Buyers who do not want a car'),
                            ('Voters who would benefit most want a ballot by mail.', 'Voters who would benefit most'),
                            ('Towns whose only employer depends on coal want new jobs first.', 'Towns whose only employer depends on coal'),
                            ('Parents want shaded playgrounds.', 'Parents'), ('Every city benefits from shade.', 'Every city'), ('Parents need schools that want them.', 'Parents'),
-                           ('Parents whose children walk to school want crossings.', 'Parents whose children walk to school')):
+                           ('Parents whose children walk to school want crossings.', 'Parents whose children walk to school'),
+                           ('Residents whose homes flood want a wall.', 'Residents whose homes flood'),
+                           ('Employers who say they need workers actually want visas.', 'Employers who say they need workers')):
             self.assertEqual(self.name(text), name)
+
+    def test_a_need_or_a_benefit_that_is_a_thing_is_part_of_the_name(self):
+        """Need and benefits are things as often as verbs, and the first one in a sentence was taken for the verb."""
+        for text, name in (('Families whose need is greatest want help first.', 'Families whose need is greatest'),
+                           ('Families in need want food assistance that lasts.', 'Families in need'),
+                           ('Families in need need food assistance that lasts.', 'Families in need'),
+                           ('Veterans whose benefits were denied want an appeal they can win.', 'Veterans whose benefits were denied'),
+                           ('Workers who lost benefits want them back.', 'Workers who lost benefits'), ('Workers who lost benefits need them back.', 'Workers who lost benefits'),
+                           ('Parents of special needs children want teachers trained for them.', 'Parents of special needs children'),
+                           ('People who rely on it want it repaired.', 'People who rely on it'),
+                           ('Buyers who don\u2019t want a car want buses.', 'Buyers who don\u2019t want a car'),
+                           ('Moviegoers who want new stories need studios to take risks.', 'Moviegoers who want new stories'),
+                           ('Parents need the schools they want to stay open.', 'Parents'), ('Parents need what children want.', 'Parents'),
+                           ('Patients want needs assessed quickly.', 'Patients'), ('Cities and counties need and want more money.', 'Cities and counties'),
+                           ('A sentence about something else.', '')):
+            self.assertEqual(self.name(text), name, text)
 
     def test_no_group_on_the_live_site_is_named_by_half_a_phrase(self):
         import render_site as RS
         here = os.path.dirname(os.path.abspath(__file__)); n = 0
         for p in IT.read_csv(os.path.join(here, 'content'))[0]:
-            m = RS.STAKE.match(p.get('text') or '') if p.get('kind') == 'interest' else None
-            if not m: continue
-            n += 1
-            self.assertNotRegex(m.group(1), r'(?i)\b(?:who|whom|whose|that|which|and|or|of|the|who still)$', p['key'])
+            who = RS.who_wants(p.get('text') or '') if p.get('kind') == 'interest' else ''
+            n += bool(who)
+            self.assertNotRegex(who, r'(?i)\b(?:who|whom|whose|that|which|and|or|of|the|who still)$', p['key'])
         self.assertGreater(n, 100, 'too few interests were read for this to have checked anything')
 
 

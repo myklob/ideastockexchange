@@ -702,7 +702,7 @@
     ],
     "against": [
      {
-      "point": "Gay or lesbian adults (60%) and bisexual adults (56%) favor coverage far less than transgender adults (87%), and 25% of LGBTQ adults neither favor nor oppose it, so the need is held most strongly by a small part of the group.",
+      "point": "Gay or lesbian adults (60%) and bisexual adults (56%) favor coverage far less than transgender adults (87%), and 25% of LGBTQ adults neither favor nor oppose it, so the interest in coverage of gender transition care is held most strongly by a small part of the group.",
       "source_title": "Survey of Lesbian, Gay, Bisexual, Transgender and Queer Adults, January 2025, questions and results",
       "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
      },
@@ -1603,7 +1603,7 @@
    {
     "need": 6,
     "tie": "shown",
-    "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than a need that pregnancy decisions press on LGBT adults more than on others.",
+    "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than an interest that pregnancy decisions press on LGBT adults more than on others.",
     "objection_url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
    },
    {
@@ -1615,7 +1615,7 @@
    {
     "need": 8,
     "tie": "shown",
-    "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of a need among LGBTQ adults to be open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
+    "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of an interest among LGBTQ adults in being open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
     "objection_url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/"
    },
    {
@@ -1639,7 +1639,7 @@
    {
     "need": 12,
     "tie": "shown",
-    "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the need belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
+    "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the interest in that coverage belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
    }
   ]
@@ -1838,7 +1838,7 @@
     {
      "need": 6,
      "tie": "shown",
-     "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than a need that pregnancy decisions press on LGBT adults more than on others.",
+     "objection": "LGBT adults are far more liberal than non-LGBT adults (62.4% against 29.0% among Gen Z respondents in a 2026 Williams Institute survey), so the abortion gap among LGBT voters may reflect ideology rather than an interest that pregnancy decisions press on LGBT adults more than on others.",
      "objection_url": "https://williamsinstitute.law.ucla.edu/publications/gen-z-2026-midterms/"
     }
    ]
@@ -1989,7 +1989,7 @@
     {
      "need": 8,
      "tie": "shown",
-     "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of a need among LGBTQ adults to be open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
+     "objection": "Having attended a Pride Month event even once in a lifetime is a weak measure of an interest among LGBTQ adults in being open in public without fear, and Pew took the figures for LGBTQ adults (January 2025) and non-LGBTQ adults (February 2025) from two separate surveys.",
      "objection_url": "https://www.pewresearch.org/short-reads/2025/05/29/about-two-thirds-of-lgbtq-adults-have-participated-in-pride-month-events/"
     },
     {
@@ -2013,7 +2013,7 @@
     {
      "need": 12,
      "tie": "shown",
-     "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the need belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
+     "objection": "Support among LGBTQ adults for requiring insurers to cover gender transition care rests heavily on transgender adults (87% in favor), while only 60% of gay or lesbian adults and 56% of bisexual adults favor it and 25% of all LGBTQ adults are neutral, so the interest in that coverage belongs most clearly to transgender adults rather than to LGBTQ adults as a whole.",
      "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_25.02.13_lgbtq-political-climate_topline.pdf"
     }
    ]

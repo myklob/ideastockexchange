@@ -220,7 +220,7 @@ def category_totals(rows):
     """Totals for each category that has a row, in the published order; a row with no unit is in none. A count and an expected count always add
     (the expected count is the sum of the likelihoods: how many of the rows are expected to hold). Expected values
     add only inside one unit, so each side carries its values by unit, and `net` is filled only when every priced
-    row in the category shares one unit."""
+    row in the category shares one unit and each side has one: a side nobody has priced is not worth 0."""
     out = []
     for name in CATEGORY_NAMES:
         mine = [r for r in rows if r['category'] == name]
@@ -234,8 +234,8 @@ def category_totals(rows):
         ben, cos = side('benefit'), side('cost')
         units = set(ben['by_unit']) | set(cos['by_unit'])
         net = None
-        if len(units) == 1:
-            u = next(iter(units)); net = (u, ben['by_unit'].get(u, 0.0) - cos['by_unit'].get(u, 0.0))
+        if len(units) == 1 and ben['priced'] and cos['priced']:
+            u = next(iter(units)); net = (u, ben['by_unit'][u] - cos['by_unit'][u])
         out.append(dict(category=name, benefits=ben, costs=cos, units=sorted(units), net=net))
     return out
 

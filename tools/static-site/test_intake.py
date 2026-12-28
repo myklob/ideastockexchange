@@ -498,28 +498,47 @@ class TestTheFlow(unittest.TestCase):
             'downstream': ({'page': 'a', 'section': 'downstream', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'similar': ({'page': 'a', 'section': 'similar', 'side': 'moderate', 'claim': '?'}, 'claim'),
             'person': ({'page': 'a', 'section': 'person', 'side': 'agree', 'claim': '?', 'source': 'Plant where both agree'}, 'claim'),
-            'impact': ({'page': 'a', 'section': 'impact', 'side': 'agree', 'claim': '?'}, 'claim'),
+            'impact': ({'page': 'WORK', 'section': 'impact', 'side': 'agree', 'claim': '?'}, 'claim'),
             'interest_listing': ({'page': 'a', 'section': 'interest_listing', 'claim': '?'}, 'interest'),
         }
         self.assertEqual(set(shapes) | {'argument', 'evidence', 'prediction', 'criterion', 'cba', 'interest', 'value', 'dispute', 'definition'}, set(K.PAGE_SECTIONS))
         texts = {s: f'A fresh {s.replace("_", " ")} nobody has typed about frogs {i}.' for i, s in enumerate(shapes)}
+        work = None
         for section, (want, kind) in shapes.items():
-            side = want.get('side', 'agree')
+            side, on = want.get('side', 'agree'), work if want['page'] == 'WORK' else 'a'
             if section == 'similar': side = 'disagree'
             source = 'Plant where both agree' if 'extra' in want or 'source' in want else NONE
-            done = self.go(contribute(section=section, side=side, text=texts[section], source=source))
+            done = self.go(contribute(page=on, section=section, side=side, text=texts[section], source=source))
             self.assertEqual(done['did'], 'pr', section)
             pages, edges = self.tables()
             e = edges[-1]; key = e['claim']
-            want = dict(want); want['claim'] = key
+            want = dict(want, page=on, claim=key)
+            if section == 'media': work = key
             if 'extra' in want: want['extra'] = want['extra'].replace('TEXT', texts[section])
             self.assertEqual(bare(e), want, section)
             self.assertEqual(pages[key]['kind'], kind, section); self.assertEqual(pages[key]['text'], texts[section])
-            self.assertEqual(pages[key]['parent'], 'a', section)
+            self.assertEqual(pages[key]['parent'], on, section)
             for typed in ('link', 'imp', 'uniq', 'equiv', 'magnitude', 'etype'): self.assertNotIn(typed, e, f'{section}: the engine typed {typed}')
         import render_site
         c = render_site.Corpus(self.d, 'after')
         self.assertEqual(len(c.specs), 10 + len(shapes), 'a row was added that the site cannot read back')
+
+    def test_an_entry_is_refused_where_the_page_has_no_part_for_it_and_told_where_it_goes(self):
+        """A finding or a cost filed on a linkage page, or a reason about a work's influence on a belief, was filed and was on no page of
+        the site (December 2026)."""
+        tables = K.Tables(self.d); taken = n = 0
+        for key, p in tables.by_key.items():
+            for section in K.PAGE_SECTIONS:
+                f = dict(page=key, section=section, side='agree', text='Shade is worth a watering bill.', source='A term', category='')
+                if IT.holds(p['kind'], section): K.check_contribution(f, tables); taken += 1; continue
+                with self.assertRaises(K.IntakeError) as no: K.check_contribution(f, tables)
+                n += 1
+                self.assertRegex(str(no.exception), rf'^`{key}` is .*, which has no part for (?:an? )?{re.escape(K.THING[section])}\. (?:It goes on the page of |Where This Page Is Used|The page reads)')
+                self.assertNotRegex(str(no.exception), r'\ban (?:evidence|uniqueness)\b|\ba (?:interest|importance|equivalence|assumption|obstacle)\b')
+        self.assertGreater(min(n, taken), 20, 'the small site no longer has pages of both sorts')
+        before = self.tables()
+        with self.assertRaisesRegex(K.IntakeError, 'It goes on the page of the work it is about'): self.go(contribute(section='impact', text='Three councils cite it.'))
+        self.assertEqual(self.tables(), before)
 
     def test_the_text_only_sections_add_a_row_and_no_page(self):
         n0 = len(self.tables()[0])
@@ -534,13 +553,14 @@ class TestTheFlow(unittest.TestCase):
         pages, edges = self.tables()
         self.assertEqual(bare(edges[-2]), {'page': 'a', 'section': 'dispute', 'text': 'Open question',
                                      'extra': 'what: Whether shade measured at noon is the right reading. | move: A reading at 4 pm as well.'})
-        self.assertEqual(edges[-1]['text'], 'Open question 2', 'two open disputes collide on one key')
+        self.assertEqual(edges[-1]['text'], 'Open question', 'a second dispute of one kind is filed as the first is')
         self.assertEqual(len(pages), n0, 'a text-only row grew a page')
         with self.assertRaises(K.IntakeError): self.go(contribute(section='definition', text='A tree in the right of way.'))
         import render_site
         c = render_site.Corpus(self.d, 'after')
         sp = c.specs[c.tabs['a']]
-        self.assertEqual(len(sp['disputes']), 2); self.assertEqual(sp['values'][-1]['value'], 'Shade'); self.assertEqual(sp['definitions'][-1]['term'], 'Street tree')
+        self.assertEqual([d['what'] for d in sp['disputes']], ['Whether shade measured at noon is the right reading.', 'Whether maintenance costs are counted at all.'], 'both are on the page')
+        self.assertEqual(sp['values'][-1]['value'], 'Shade'); self.assertEqual(sp['definitions'][-1]['term'], 'Street tree')
 
     def test_a_finding_keeps_its_address_and_the_day_it_was_checked_as_fields_of_their_own(self):
         self.go(contribute(section='evidence', text='Shaded blocks were 3 degrees cooler in the 2024 heat survey.', source='City heat survey, 2024',

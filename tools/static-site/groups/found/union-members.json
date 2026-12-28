@@ -171,7 +171,7 @@
     ],
     "against": [
      {
-      "point": "Union plans cost workers less: in March 2026 union employees in private industry paid 16% of the single-coverage premium against 21% for nonunion employees, so higher enrollment may reflect a cheaper plan more than a greater need.",
+      "point": "Union plans cost workers less: in March 2026 union employees in private industry paid 16% of the single-coverage premium against 21% for nonunion employees, so higher enrollment may reflect a cheaper plan more than a greater interest in coverage.",
       "quote": "Table 3. Medical plans: Share of premiums paid by employer and employee for single coverage, March 2026",
       "source_title": "Employee Benefits in the United States, March 2026, Table 3",
       "url": "https://www.bls.gov/news.release/ebs2.t03.htm"
@@ -246,7 +246,7 @@
     ],
     "against": [
      {
-      "point": "In private industry the need looks distinctive: 93% of union workers offered a retirement plan enroll, against 70% of nonunion workers, and 91% of union workers have access against 70%.",
+      "point": "In private industry union workers' interest in a retirement plan looks distinctive: 93% of union workers offered one enroll, against 70% of nonunion workers, and 91% of union workers have access against 70%.",
       "source_title": "Employee Benefits in the United States, March 2026, Table 1",
       "url": "https://www.bls.gov/news.release/ebs2.t01.htm"
      },
@@ -1297,13 +1297,13 @@
    {
     "need": 2,
     "tie": "shown",
-    "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater need for it.",
+    "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater interest in it.",
     "objection_url": "https://www.bls.gov/news.release/ebs2.t03.htm"
    },
    {
     "need": 3,
     "tie": "shown",
-    "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared need.",
+    "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared interest in coverage.",
     "objection_url": "https://www.bls.gov/news.release/ebs2.t02.htm"
    },
    {
@@ -1493,13 +1493,13 @@
     {
      "need": 2,
      "tie": "shown",
-     "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater need for it.",
+     "objection": "Union members in private industry pay a smaller share of the single-coverage premium than nonunion private-industry workers (16% against 21% in March 2026) and are more often offered a plan (92% against 69%), so higher enrollment by union members may reflect cheaper and more available coverage rather than a greater interest in it.",
      "objection_url": "https://www.bls.gov/news.release/ebs2.t03.htm"
     },
     {
      "need": 3,
      "tie": "shown",
-     "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared need.",
+     "objection": "Union members in state and local government were offered medical coverage far more often than nonunion workers there (95% against 84% in March 2026) yet took it up less often (73% against 77%), so similar enrollment rests on two gaps cancelling out rather than on a shared interest in coverage.",
      "objection_url": "https://www.bls.gov/news.release/ebs2.t02.htm"
     },
     {

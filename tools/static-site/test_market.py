@@ -441,6 +441,7 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         h = self.page(self.out_n, 'invest.html')
         self.assertNotIn('Nobody has invested yet', h)
         self.assertNotIn('<section id="accounts">', h)
+        for column in self.MONEY: self.assertNotIn(column, h, f'the page explains {column}, a column it does not have')
         t = self.cn.truth(self.cn.tabs['a'])
         self.assertIn(f'<td class="sc">{t:.2f}</td><td>{1 - t:.2f}</td></tr>', h)
         for col in self.MONEY: self.assertNotRegex(h, r'<th\b[^>]*>' + col + '</th>')

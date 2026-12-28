@@ -173,7 +173,7 @@ class TestEachCheckFires(unittest.TestCase):
 
     def test_a_priced_row_with_a_range_is_not_noted(self):
         specs = {1: page('conclusion'), 2: page('a cost')}
-        specs[1]['benefits'] = [{'id': 2, 'magnitude': 1000.0, 'mag_low': 500.0, 'mag_high': 2000.0}]
+        specs[1]['benefits'] = [{'id': 2, 'category': 'dollars', 'magnitude': 1000.0, 'mag_low': 500.0, 'mag_high': 2000.0}]
         specs[1]['costs'] = []
         c = Stub(specs)
         self.assertNotIn('Costs and benefits given as single figures', titles(Integrity(c).of(1)))

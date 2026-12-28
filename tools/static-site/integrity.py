@@ -44,6 +44,7 @@ import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import views as VW
+from similarity import MERGE as SAME_WORDS
 
 SEVERITY = ('serious', 'worth checking', 'a note')
 # Every check Integrity.of can report, with the shape that sets it off, for the method page. A title reported
@@ -199,7 +200,9 @@ class Integrity:
         if alike:
             pairs = 'One pair of reasons here reads' if len(alike) == 1 else f'{len(alike)} pairs of reasons here read'
             out.append(('worth checking', 'Reasons that may be the same point twice',
-                        f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'))
+                        f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'
+                        + (f' Reasons on one side {SAME_WORDS:.2f} alike or more already share one reason’s worth in the Score.'
+                           if any(r['ces'] >= SAME_WORDS for r in alike) and (c.kind(pid) in ('belief', 'claim') or c.link_counts(pid)) else '')))
 
         kids = self.claims_of(pid)
         if kids:
@@ -237,7 +240,7 @@ class Integrity:
         if priced and noband:
             out.append(('worth checking', 'Costs and benefits given as single figures',
                         f'{len(noband)} of {len(priced)} priced costs and benefits have no range. A decision '
-                        f'cannot be checked against a point estimate: the reader cannot tell whether the net '
+                        f'cannot be checked against a point estimate: the reader cannot tell whether the answer '
                         f'survives the estimate being wrong, which is usually the whole question.'))
 
         npred = len(sp.get('pred_true', [])) + len(sp.get('pred_false', []))

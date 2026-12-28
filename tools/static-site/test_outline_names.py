@@ -378,7 +378,8 @@ class TestNamesCannotBeConfused(unittest.TestCase):
         """Linkage: and Equivalence: are the names every page of the site uses for those two scores. Relevance: and
         Sameness:, the words the headings were first written in, read as the same headings, so an old post or printout
         still reads back; the heading's own name, which the printer writes, is the score's."""
-        self.assertEqual(N.HEAD_ALSO, {'Relevance': 'Linkage', 'Sameness': 'Equivalence'})
+        self.assertEqual(N.HEAD_ALSO, {'Relevance': 'Linkage', 'Sameness': 'Equivalence'}); self.assertEqual(N.LABEL_ALSO, {'Finding': 'Evidence'})
+        for old, new in N.LABEL_ALSO.items(): self.assertIs(N.LABELS[N.fold(old)], N.LABELS[N.fold(new)])
         for old, new in N.HEAD_ALSO.items():
             self.assertIs(N.read_head(old)[0], N.read_head(new)[0])
             self.assertEqual(N.read_head(old)[0].name, new)

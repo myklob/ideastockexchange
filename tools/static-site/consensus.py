@@ -86,7 +86,7 @@ def names(url, source):
     for text in (str(url or ''), str(source or '')):
         for kind, pattern in _IDS:
             for m in re.finditer(pattern, text, re.I): out.add(f'{kind}:{m.group(1).lower().rstrip(".")}')
-    if url: out.add(re.sub(r'^https?://(www\.)?', '', str(url).strip().lower()).rstrip('/'))
+    for u in re.findall(r'https?://\S+', str(url or '')): out.add(re.sub(r'^https?://(www\.)?', '', u.strip(',;').lower()).rstrip('/'))
     if source: out.add(' '.join(re.findall(r'\w+', str(source).lower())))
     return out
 

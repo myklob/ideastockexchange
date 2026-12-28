@@ -233,8 +233,9 @@ Every belief page has a section headed **Cost-Benefit Analysis**, which its guid
 - The **worst case** takes every benefit at its low end and every cost at its high end.
 - Each row names **who** gains or pays (an interest page) and its **units**.
 - When more than one unit is priced, the net is withheld and the readout says "mixed units, no single net", listing each unit's net instead. Dollars do not add to lives, and pretending they do is how bad policy gets a respectable number.
+- A net needs an estimate on both sides. A side nobody has priced has a blank total, because it is not worth 0.
 - A **benefit-to-cost ratio** is printed only when the units are not mixed and costs are not zero.
-- A cost nobody has priced shows its Likelihood alone, and the readout under the tables counts the priced ones with no range, because a single number is not an estimate a decision can be checked against.
+- A cost nobody has priced shows its Likelihood alone, and the page's Structural Checks count the priced ones with no range, because a single number is not an estimate a decision can be checked against.
 - A **Short vs. Long-Term** sub-table, **Short-Term (0-2 years)** beside **Long-Term (5+ years)**, lists unpriced effects with their truth.
 
 A worked illustration: a benefit typed as $10 million, low $6 million, high $14 million, on a page reading 0.7, has expected value $7 million and range $4.2 million to $9.8 million.

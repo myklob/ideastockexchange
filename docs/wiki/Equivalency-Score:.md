@@ -12,7 +12,7 @@ The site's own page on this, [How claims are grouped and placed](https://myklob.
 
 | Mechanism | Moves a score? | Where this lives |
 |---|---|---|
-| How alike two claims read (the computed similarity, CES) | No. It flags pairs at 0.45 and calls them "probably one page" at 0.70, for a person to read | `FLAG`, `MERGE`: `tools/static-site/similarity.py:48,52`; `test_it_changes_no_score` in `tools/static-site/test_similarity.py` |
+| How alike two claims read (the computed similarity, CES) | No truth score. It flags pairs at 0.45 and calls them "probably one page" at 0.70, for a person to read. One Score reads it: reasons filed on the same side of a page that read alike at 0.70 or more share the worth of one, until a uniqueness page argues otherwise | `FLAG`, `MERGE`: `tools/static-site/similarity.py`; `Corpus._counting` in `tools/static-site/render_site.py`; `test_it_changes_no_score` in `test_similarity.py` holds the truth scores and `test_tally.py` the shares |
 | The duplicate check on every form | No. A match at 0.70 or more becomes the submitter's agree vote for the claim already there, and a vote is shown, never scored | `tools/static-site/contribute.js:243`, `tools/static-site/intake.py:1207-1208` |
 | An equivalence page ("this makes the same claim as that"), argued like any page | No. At 0.90 or more the shortest wording stands in for the page where space is short | `EQUIV_MERGE = 0.9`: `tools/static-site/render_site.py:42` |
 | The same claim listed twice on one page | Yes. It counts once, at its strongest reading; the extra rows print +0.00 with a note | `tools/static-site/render_site.py:214-218` |

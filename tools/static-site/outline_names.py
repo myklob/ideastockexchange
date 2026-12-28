@@ -356,6 +356,8 @@ _HEADS = [Head('Linkage', 'link', 'linkage', 'link', HOLDS_PAGES, False),
 # written in are still read, so a post or a printout written before the names changed reads back to the same rows;
 # the printer writes the name.
 HEAD_ALSO = {'Relevance': 'Linkage', 'Sameness': 'Equivalence'}
+# every page calls one a finding, so a line written with that word is read as one, and the printer writes the table's name
+LABEL_ALSO = {'Finding': 'Evidence'}
 FACTOR_KIND = {h.target: h.kind for h in _HEADS}
 WORDS = ('Belief', 'Page', 'Vote')
 Vote = namedtuple('Vote', 'vote on_row')
@@ -500,14 +502,15 @@ def check_names(names, either=(), terms=()):
 
 NAMES = check_names([(n, 'signword') for n, _ in _SIGNWORDS] + [(h.name, 'heading') for h in _HEADS] + [(a, 'heading') for a in HEAD_ALSO]
                     + [(fl.name, 'field') for fl in _FIELDS] + [(w, 'word') for w in WORDS]
-                    + [(rec.name, 'label') for rec in _LABELS],
-                    either=[rec.name for rec in _LABELS if rec.detail != 'term'],
+                    + [(rec.name, 'label') for rec in _LABELS] + [(a, 'label') for a in LABEL_ALSO],
+                    either=[rec.name for rec in _LABELS if rec.detail != 'term'] + list(LABEL_ALSO),
                     terms=[rec.name for rec in _LABELS if rec.detail == 'term'])
 SIGNWORDS = {fold(n): side for n, side in _SIGNWORDS}
 HEADS = {fold(h.name): h for h in _HEADS}
 HEADS.update({fold(a): HEADS[fold(n)] for a, n in HEAD_ALSO.items()})
 FIELDS = {fold(fl.name): fl for fl in _FIELDS}
 LABELS = {fold(rec.name): rec for rec in _LABELS}
+LABELS.update({fold(a): LABELS[fold(n)] for a, n in LABEL_ALSO.items()})
 LABELS_BY_ID = {}
 for _rec in _LABELS:
     for _i in _rec.ids: LABELS_BY_ID.setdefault(_i, ()); LABELS_BY_ID[_i] += (_rec,)

@@ -574,8 +574,8 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    `Claim (links to its own page; who gains or pays under it) / Category (Units) /
    Magnitude / Range / Likelihood / Expected Value`, ranked by Expected Value with
    subtotals only within a category. Magnitude and Range are typed; Likelihood is the
-   claim page's truth. A row nobody has priced shows its Likelihood alone, and the readout
-   counts the priced rows with no range. The published static site puts
+   claim page's truth. A row nobody has priced shows its Likelihood alone and goes last, the
+   likeliest first among those, and the Structural Checks count the priced rows with no range. The published static site puts
    Potential Benefits on the left and Potential Costs on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
    `Estimate` (the magnitude) and `Range` (`Low end` or `High end` where only one is typed), each
@@ -584,13 +584,16 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    nothing until the unit is typed). On the built site **Totals for each category** (`Category /
    Benefits / Costs / Benefits, expected value / Costs, expected value / Net`; an entry with no
    unit is in no category), **Net by
-   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit something is priced in;
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit with an estimate on both sides;
    left off where each unit belongs to one interest the page lists, because Who gains, who pays
    then shows the same figures) and **Who gains, who pays (by interest)** (`Interest / Benefits,
    expected value / Costs, expected value / Net`, shown only when it has rows: an interest the
    page lists that gains or pays something priced; a side priced in more than one unit says in how
-   many and gives no net) follow, all computed. The readout, What the
-   numbers are made of, carries a Net expected value line only when something is priced. Then
+   many and gives no net) follow, all computed. In every one of them a net needs an
+   estimate on both sides, because a side nobody has priced is not worth 0, and a total with no
+   estimate behind it is blank. The readout, What the numbers are made of, carries a Net expected
+   value line only where some unit has a net, and says how many costs and benefits it leaves out
+   for want of an estimate. Then
    **Short vs. Long-Term** (`Short-Term (0-2 years) / Score / Long-Term (5+ years) /
    Score`; the owner's own words, which the template had lengthened to "Short vs. Long-Term
    Impacts" and a plain-words pass on the built site had made "Short-term against long-term", and
@@ -643,7 +646,9 @@ are small, grey and right-aligned too, so the claims and their scores are what a
      strongest first by Validity x Drives, prints the value under the interest as "Value it
      serves", and prints `Validity` and `Drives` as a line under it, with `Interest score` (their
      product) at its end: not Score, because a page's one Score is the number on its heading.
-   - 7c. Interests and Motivations, the Opponents side (same columns, symmetric)
+   - 7c. Interests and Motivations, the Opponents side (same columns, symmetric). An interest filed as at
+     stake with no side stands under the two, headed Interests with No Side Yet, with its Validity
+     alone, until somebody files it on one
    - 7d. Shared and Conflicting Interests (the built site's sub-heading too): Shared Interests
      table (`Shared Interest / Validity / Compromise direction / Score`) + the **Primary
      Conflict Pair** line, computed, never typed: the interest with the highest Validity x

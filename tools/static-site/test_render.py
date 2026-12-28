@@ -255,6 +255,40 @@ class TestTheRenderedSite(unittest.TestCase):
                 m = re.search(pat, h)
                 self.assertIsNone(m, f'{name} leaks {m.group(0) if m else ""}')
 
+    @staticmethod
+    def folded(words): return ' '.join(htmlmod.unescape(words).lower().split()).rstrip('.\u2026')
+
+    @classmethod
+    def filed(cls):
+        """What people typed into the tables, a cell at a time and each part of a cell that is a list, with what matters to the two
+        checks below kept: the cells that end in a colon, and the ones that hold words the site may not say of a part of its own."""
+        if not hasattr(TestTheRenderedSite, 'colons'):
+            import ise_tables as IT
+            folder = os.path.join(HERE, 'content')
+            rows = [r for table in IT.read_csv(folder)[:2] for r in table] + [*IT.read_topics(folder), *IT.read_groups(folder)]
+            TestTheRenderedSite.keep({str(x) for r in rows for x in (*r.values(), *IT.parse_extra(r.get('extra')).values()) if x})
+        return cls.colons, cls.said_so
+
+    @classmethod
+    def keep(cls, cells):
+        cells = {cls.folded(part) for x in cells for part in (x, *x.split(';'))}; own = [cls.folded(w.strip('<>')) for w in cls.SAYS_EMPTY]
+        TestTheRenderedSite.colons = [x for x in cells if x.endswith(':')]
+        TestTheRenderedSite.said_so = [x for x in cells if any(w in x for w in own)]
+
+    @classmethod
+    def ends_in_theirs(cls, label):
+        """Whether a label with nothing after it is a colon somebody typed at the end of a cell ("Tree:", a term), and not one of the site's."""
+        return any(cls.folded(label + ':').endswith(x) for x in cls.filed()[0])
+
+    @classmethod
+    def announced(cls, h, said):
+        """Whether a page says these words itself, and not somebody who filed them ("None found." in a finding)."""
+        for m in re.finditer(re.escape(said), h):
+            i = m.start() + 1 if said[0] == '>' else max(h.rfind('>', 0, m.start()), h.rfind('"', 0, m.start())) + 1  # words, or a tag's own words
+            run, own = cls.folded(re.match('[^<"]*', h[i:]).group(0)), cls.folded(said.strip('<>'))
+            if not any(own in x and (x in run or len(run) > 20 and run in x) for x in cls.filed()[1]): return True
+        return False
+
     # what a page once said where a part of it had nothing filed; none of it may come back
     SAYS_EMPTY = ('Nothing here yet', 'no findings cited yet', 'none cited yet', 'Nobody has said yet', 'No deadline or method stated',
                   'No deadline stated', 'inputs not filled in', 'Not mapped yet', 'None found.', 'No work here has one yet',
@@ -278,8 +312,20 @@ class TestTheRenderedSite(unittest.TestCase):
                 where = f'{sub}/{fn}'
                 self.assertNotRegex(h, r'<tbody>\s*</tbody>', f'{where} draws a table with no rows')
                 self.assertNotRegex(h, r'<\w+\b[^>]*\bclass="(?:[^"]* )?empty(?: [^"]*)?"', f'{where} carries a note that a part of it is empty')
-                for said in self.SAYS_EMPTY: self.assertNotIn(said, h, f'{where} says a part of it is empty')
+                for said in self.SAYS_EMPTY: self.assertFalse(self.announced(h, said), f'{where} says a part of it is empty: {said}')
         self.assertGreater(read, len(self.c.specs), 'the pages were not read')
+
+    def test_words_somebody_filed_are_told_from_a_note_of_the_sites(self):
+        """A term typed "Tree:" and a finding that says "None found." each stopped a copy of the site from publishing (December 2026)."""
+        kept = self.filed(); told = 'The city looked for a count of its trees. None found. It began one in May.'
+        try:
+            self.keep({told, 'Tree:', 'Health; Beauty:', 'none yet'})
+            for theirs in (f'<p>{told}</p>', f'<p>Shown by: {told[0].lower()}{told[1:-1]} (City, 2025)</p>'): self.assertFalse(self.announced(theirs, 'None found.'), theirs)
+            self.assertTrue(self.announced(f'<p>{told}</p><p>None found.</p>', 'None found.'))
+            self.assertFalse(self.announced(f'<a href="x" title="{told}">a count</a>', 'None found.')); self.assertTrue(self.announced('<a href="x" title="None found.">a count</a>', 'None found.'))
+            self.assertFalse(self.announced('<td>none yet</td>', '>none yet<')); self.assertTrue(self.announced('<td>none</td>', '>none<'))
+            for label, theirs in (('Tree', True), ('2. Beauty', True), ('Core split', False), ('Health', False)): self.assertEqual(self.ends_in_theirs(label), theirs, label)
+        finally: TestTheRenderedSite.colons, TestTheRenderedSite.said_so = kept
 
     def test_no_page_shows_the_code_for_a_character(self):
         """The caption over a market question read "this page&rsquo;s Score", code and all, on the five pages that ask one about a Score."""
@@ -491,23 +537,21 @@ class TestTheCaveatsReachThePage(unittest.TestCase):
 
     def test_a_priced_page_says_how_many_of_its_rows_state_no_range(self):
         """The string was built into a local called `note` and never concatenated into anything, so the
-        readout the whole range feature exists for ended at the benefit-to-cost ratio. No row in this corpus
-        states a range, so every priced page has to say so."""
+        readout the whole range feature exists for ended at the benefit-to-cost ratio. A page says it beside its net where
+        it has one and in its structural checks wherever a priced row has no range."""
         priced = [p for p in self.c.specs if (self.c.stats(p).get('ev_range') or {}).get('priced')]
         self.assertTrue(priced, 'no page in the corpus prices anything')
         for pid in priced:
-            rg = self.c.stats(pid)['ev_range']
+            s = self.c.stats(pid); rg = s['ev_range']
             h = self.html[pid]
-            want = ('priced costs and benefits have no range' if rg['no_range'] else 'Every priced cost and benefit states a range')
-            self.assertIn(want, h, f'{self.c.key[pid]} does not disclose its range coverage')
+            self.assertEqual('Every priced cost and benefit states a range' in h, bool(s['unit_nets']) and not rg['no_range'], self.c.key[pid])
             if rg['no_range']:
-                self.assertIn(f'{rg["no_range"]} of the {rg["priced"]} priced costs and benefits', h)
+                self.assertRegex(h, rf'\b{rg["no_range"]} of (?:the )?{rg["priced"]} priced costs and benefits have no range', f'{self.c.key[pid]} does not disclose its range coverage')
 
     def test_no_page_presents_a_band_that_runs_backwards(self):
-        for pid in self.c.specs:
-            s = self.c.stats(pid)
-            if s.get('netev_low') is None: continue
-            self.assertLessEqual(s['netev_low'], s['netev_high'] + 1e-9, self.c.key[pid])
+        nets = [(c.key[pid], c.stats(pid)) for c in (self.c, self._priced_with_ranges()) for pid in c.specs if c.stats(pid).get('netev') is not None]
+        self.assertTrue(nets, 'no page has a net')
+        for key, s in nets: self.assertLessEqual(s['netev_low'], s['netev_high'] + 1e-9, key)
 
     def test_the_range_readout_and_the_structural_check_agree(self):
         """One said "2 of 2 priced rows state one number and no range" while the other presented a band as the
@@ -984,28 +1028,39 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
         import ise_tables as IT
         p, at = self.tables[0][key], self.tables[1].get(key, {})
         cell = lambda row, *names: any(str('' if row.get(n) is None else row[n]).strip() for n in names)
-        extra = lambda section, *names: any(cell(IT.parse_extra(e.get('extra')), *names) for e in at.get(section, []))
-        source = lambda rows, whose: ('' if not any(cell(r, 'etype', 'erq', 'erp') for r in rows) else 'the source type'
-                                      + (', replications and share agreeing' if any(cell(r, 'erq', 'erp') for r in rows) else '') + ' for ' + whose)
+        extras = lambda section: [IT.parse_extra(e.get('extra')) for e in at.get(section, [])]
+        def listed(names): return ', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else ''.join(names)
+        def spread(rows, names, on_each, on_some):
+            """What every one of these rows has typed, then what only some of them have, each said once."""
+            got = {n: sum(cell(r, x) for r in rows) for n, x in names}
+            every, few = [n for n, k in got.items() if k and k == len(rows)], [n for n, k in got.items() if 0 < k < len(rows)]
+            return ([on_each(every)] if every else []) + ([on_some(few)] if few else [])
+        figures = (('source type', 'etype'), ('replications', 'erq'), ('share agreeing', 'erp'))
         kind, topic = p['kind'], self.c.topics.get(self.c.topic_of(self.c.tabs[key]) or '')
         if kind not in ('belief', 'claim'):
             return [words for words, names in {
                 'media': (('the type of work', ('type',)), ('the line on what it shows', ('bridge',))),
-                'interest': (('what the interest is measured by', ('measured_by',)), ('the value it serves', ('value',)), ('the expected readings', ('if_true', 'if_false')), ('the latest reading', ('latest',))),
+                'interest': (('what the interest is measured by', ('measured_by',)), ('the value it serves', ('value',)),
+                             ('the expected readings' if cell(p, 'if_true') and cell(p, 'if_false') else 'the expected reading', ('if_true', 'if_false')), ('the latest reading', ('latest',))),
                 'linkage': (('the kind of thing it connects', ('type',)), ('the direction it pushes', ('direction',)), ('how X bears on Y, in one sentence', ('bridge',))),
                 'importance': (('the kind of entry it weighs', ('rowkind',)), ('who is affected by what it says', ('bridge',))),
                 'driver': (('the side the interest drives', ('direction',)), ('what would show the position is driven by something else', ('bridge',))),
                 'uniqueness': (('what X says that Z does not', ('bridge',)),), 'equivalence': (('what separates them', ('bridge',)),),
             }[kind] if cell(p, *names)]
-        money = at.get('cba', [])
+        priced = [e for e in at.get('cba', []) if cell(e, 'magnitude')]
+        whole = [e for e in priced if cell(e, 'mag_low') and cell(e, 'mag_high')]
         found = [self.tables[0][e['claim']] for e in at.get('evidence', []) if e.get('claim') in self.tables[0]]
+        ranked = [who for who, x in (("supporters'", 'srank'), ("opponents'", 'orank')) if any(cell(v, x) for v in extras('value'))]
+        of = lambda names: 'the four labels' if len(names) == 4 else f'the {listed(names)} label' + 's' * (len(names) > 1)
         return [w for w in (
             'the position on the topic axis' if cell(p, 'positivity') and (not topic or cell(topic, 'axis')) else '',
-            source([p], 'this ' + kind), source(found, 'each finding'),
-            'the four labels on each objective criterion' if extra('criterion', 'validity', 'reliability', 'linkage', 'importance') else '',
-            "the supporters' and opponents' value rankings" if extra('value', 'srank', 'orank') else '',
-            'the load-bearing flag on each component' if extra('component', 'lb') else '',
-            'the cost and benefit estimates' + (' and their ranges' if any(cell(e, 'mag_low', 'mag_high') for e in money) else '') if any(cell(e, 'magnitude') for e in money) else '') if w]
+            *spread([p], figures, lambda n: f'the {listed(n)} for this {kind}', None),
+            *spread(found, figures, lambda n: f'the {listed(n)} for each finding', lambda n: f'the {listed(n)} for some findings'),
+            *spread(extras('criterion'), [(n, n.lower()) for n in ('Validity', 'Reliability', 'Linkage', 'Importance')],
+                    lambda n: of(n) + ' on each objective criterion', lambda n: of(n) + ' on some objective criteria'),
+            f'the {listed(ranked)} value rankings' if ranked else '',
+            *spread(extras('component'), (('flag', 'lb'),), lambda n: 'the load-bearing flag on each component', lambda n: 'the load-bearing flag on some components'),
+            'the cost and benefit estimates' + ('' if not whole else ' and their ranges' if len(whole) == len(priced) else ', some with a range') if priced else '') if w]
 
     def test_the_scoring_engine_names_what_was_typed_on_the_page_and_nothing_else(self):
         """Every claim page said an author had typed its value rankings, criterion labels and cost estimates, none of which a
@@ -2050,12 +2105,14 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         mp = groups[0][2][0]
         with open(os.path.join(self.parent.dir, 'p', self.corpus.href(mp))) as fh: w = fh.read()
         self.assertGreater(w.find('<span>Beliefs This Work Carries</span>'), 0, 'the work page does not say which beliefs it carries')
-        self.assertLess(w.find('<span>Beliefs This Work Carries</span>'), w.find('<span>Quality Arguments</span>'), 'the work page argues quality before saying what the work bears on')
+        self.assertLess(w.find('<span>Beliefs This Work Carries</span>'), w.find('<span>Definitions</span>'), 'the work page defines its words before saying what the work bears on')
         self.assertIn('What it shows:', w)
         seen = 0
         for p in (q for q in self.corpus.specs if self.corpus.kind(q) == 'media'):
             with open(os.path.join(self.parent.dir, 'p', self.corpus.href(p))) as fh: wp = fh.read()
-            sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
+            at = wp.find('<span>Beliefs This Work Carries</span>'); sec = wp[at:wp.find('</section>', at)] if at > 0 else ''
+            argued = wp.find('<span>Quality Arguments</span>')
+            if argued > 0: self.assertLess(at, argued, f'{self.corpus.key[p]} argues quality before saying what the work bears on')
             if 'class="votes rel"' not in sec: continue
             # each row asks whether the work is relevant to the belief on that row, which is not the page being read
             self.assertIn('<span class="vl">Linkage:</span>', sec)
@@ -2196,8 +2253,10 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
 
     def test_a_yardstick_that_ties_is_named_not_numbered(self):
         """The old list numbered fifteen works 1 to 15 while every one of them read 0.50. A yardstick on which
-        every work of a kind scores the same gets a sentence saying so, and no numbered list."""
+        every work of a kind scores the same gets a sentence saying so, and no numbered list. The only work of its kind
+        reads the same as nothing: it is listed with its numbers, and nothing is said about a tie."""
         RS = self.RS
+        self.assertEqual({len(ps) > 1 for k, ps, sec in self._sections().values()}, {True, False}, 'no kind holds one work, or every kind does')
         for a, (k, ps, sec) in self._sections().items():
             for key, name, col, how, *_ in RS.WORK_MEASURES:
                 if how == 'typed': continue
@@ -2207,7 +2266,8 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
                     self.assertIn(card, sec, f'{a}: {name} tells these works apart and has no list')
                 else:
                     self.assertNotIn(card, sec, f'{a}: {name} is numbered although every work reads the same')
-                    if vals: self.assertIn(f'>{name.lower()}</a> (all ', sec, f'{a}: the tie on {name} is not named')
+                    said = f'>{name.lower()}</a> (all ' in sec
+                    self.assertEqual(said, bool(vals) and len(ps) > 1, f'{a}: the tie on {name} is not named, or one is named where nothing ties')
             # the list by title is not a ranking, carries no rank column, and is a hundred works to a file of its own
             from test_paging import follow
             self.assertIn(f'href="media-{a}.html"', sec, f'{a}: the section does not lead to the list by title')
@@ -2318,8 +2378,8 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
     WORK_ORDER = ('Beliefs This Work Carries', 'Quality Arguments', 'Influence Arguments', 'The Strongest Case Against What It Carries',
                   'Persuasion Patterns', 'Who Gains if the Audience Believes It', 'Is It a Great Work? Evidence and Objective Criteria',
                   'Predictions the Work Made', 'Hidden Assumptions and Bias Risks', 'Add to this page', 'Definitions', 'Scoring Engine', 'Contribute')
-    # the two tables every work is argued in and the foot of the page; every other part is shown once something is filed in it
-    WORK_ALWAYS = ('Quality Arguments', 'Influence Arguments', 'Definitions', 'Scoring Engine', 'Contribute')
+    # the foot of the page; every other part, the two tables a work is argued in among them, is shown once something is filed in it
+    WORK_ALWAYS = ('Definitions', 'Scoring Engine', 'Contribute')
     WORK_SAYS_EMPTY = ('No finding about how good this work', 'Nobody has proposed a measurement', 'No reason on this side yet', 'Starter patterns',
                        'Nothing here yet', 'none yet', 'not yet</span>')
 
@@ -2351,11 +2411,13 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
                  dict(key='wc', kind='claim', text='Citations per chapter of The Rain Book.', parent='w'),
                  dict(key='wp', kind='claim', text='The Rain Book said wheat yields would rise by 2030.', parent='w'),
                  dict(key='wa', kind='claim', text='Readers of The Rain Book farm in wet regions.', parent='w'),
-                 dict(key='wb', kind='claim', text='The Rain Book samples only good harvests.', parent='w')]
+                 dict(key='wb', kind='claim', text='The Rain Book samples only good harvests.', parent='w'),
+                 dict(key='wi', kind='claim', text='Three farm bills quote The Rain Book.', parent='w')]
         edges = [dict(page='b', section='argument', side='agree', claim='r'), dict(page='b', section='argument', side='disagree', claim='x'),
                  dict(page='b', section='interest', side='agree', claim='g'),
                  dict(page='b', section='media', side='agree', claim='w'),
                  dict(page='w', section='argument', side='agree', claim='wq', pattern=self.RS.PERSUASION[0][0]),
+                 dict(page='w', section='impact', side='agree', claim='wi'),
                  dict(page='w', section='evidence', side='agree', claim='wf', source='Review board'),
                  dict(page='w', section='criterion', claim='wc', extra='method: Count them.'),
                  dict(page='w', section='prediction', side='agree', claim='wp', deadline='By 2030; county records'),
@@ -2373,10 +2435,10 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
         h = self.RS.render_media(bare, bare.tabs['w'])
         names = [n for _, n in self._shown(h)]
         for s in self.WORK_ALWAYS + ('Beliefs This Work Carries', 'Add to this page'): self.assertIn(s, names)
-        for s in ('Persuasion Patterns', 'Is It a Great Work? Evidence and Objective Criteria', 'Predictions the Work Made', 'Hidden Assumptions and Bias Risks'):
+        for s in ('Quality Arguments', 'Influence Arguments', 'Persuasion Patterns', 'Is It a Great Work? Evidence and Objective Criteria', 'Predictions the Work Made', 'Hidden Assumptions and Bias Risks'):
             self.assertNotIn(s, names, f'{s} is shown with nothing filed in it')
         i = h.find('<span>Add to this page</span>'); spare = add_links(h[i:h.find('</section>', i)], h)
-        for f in ('evidence', 'criterion', 'prediction', 'assumption', 'bias'): self.assertIn('add-' + f, spare, f'the link that files the first {f} is gone')
+        for f in ('argument-agree', 'argument-disagree', 'impact', 'evidence', 'criterion', 'prediction', 'assumption', 'bias'): self.assertIn('add-' + f, spare, f'the link that files the first {f} is gone')
         for said in self.WORK_SAYS_EMPTY: self.assertNotIn(said, h)
 
     def test_a_work_page_is_reached_from_the_list_of_works(self):
@@ -2512,7 +2574,9 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
     def _direction(self, h):
         """The rows of a topic page's Direction table, each as position, claim, argument, media and Score, read by the
         table's own headings: a column no row fills is not drawn."""
-        i = h.index('id="direction"'); table = h[h.index('<table', i):h.index('</table>', i)]
+        i = h.find('id="direction"')
+        if i < 0: return []  # nothing is filed at any position
+        table = h[h.index('<table', i):h.index('</table>', i)]
         heads = re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)
         rows = [re.findall(r'<td\b[^>]*>(.*?)</td>', r, re.S) for r in re.findall(r'<tr>.*?</tr>', table, re.S) if '<td' in r]
         for r in rows: self.assertEqual(len(r), len(heads), 'a row of the Direction table does not match its headings')
@@ -2651,7 +2715,7 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
                 with open(os.path.join(self.parent.dir, 'p', self.corpus.href(b))) as fh:
                     self.assertNotIn('Position on', fh.read(), f'{self.corpus.key[b]} is placed on an axis {k} does not have')
         for k in self._filled():
-            self.assertIn('Positive means:', self._text(self.pages[k]))
+            self.assertEqual(self._text(self.pages[k]).count('Positive means:'), 1, f'topic {k} says which way is positive twice, or not at all')
 
     def test_an_empty_topic_is_a_directory_page_not_a_blank_template(self):
         """Twelve empty tables are not a finding. A topic with nothing filed lists its sub-topics, says nothing is
@@ -2714,18 +2778,26 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
             h = self.pages[k]
             beliefs = self.corpus.topic_beliefs(k)
             n = sum(len(self.corpus.specs[b]['evid']['for']) + len(self.corpus.specs[b]['evid']['against']) for b in beliefs)
-            m = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
-            self.assertIn(f'{n} finding{"" if n == 1 else "s"} listed', self._text(m), f'topic {k}: Evidence Depth disagrees with its ledger')
-            ti = RS.topic_importance(self.corpus, beliefs)
-            shown = re.search(r'<a href="\.\./method\.html#importance">Importance</a>: (.*?)</p>', m, re.S)
-            if ti:
-                self.assertIsNotNone(shown, f'topic {k}: no Importance on the metrics line')
-                self.assertTrue(shown.group(1).startswith(f'<strong>{RS.grey(ti[0], ti[1])}</strong>'), f'topic {k}: Importance is not the one computed')
-                with_importance += 1
-            else: self.assertIsNone(shown, f'topic {k}: an Importance nothing stands behind is shown')
+            m = re.search(r'<div class="metrics">.*?</div>', h, re.S)
+            self.assertEqual(bool(m), bool(beliefs), f'topic {k}: metrics of no belief, or beliefs with no metrics')
+            if not m: continue
+            m = m.group(0)
+            said = f'{n} finding{"" if n == 1 else "s"} listed' if n else 'Evidence Depth'
+            self.assertEqual(said in self._text(m), n > 0, f'topic {k}: Evidence Depth disagrees with its ledger')
+            sourced = sum(bool((self.corpus.specs[d['id']].get('etype') or '').strip()) for b in beliefs for side in ('for', 'against') for d in self.corpus.specs[b]['evid'][side] if RS.is_page(d.get('id')))
+            named = re.search(r'listed\s*, (\d+) with a source type named', self._text(m))
+            self.assertEqual(int(named.group(1)) if named else 0, sourced, f'topic {k}: the findings with a source type are miscounted')
+            both = sum(bool(self.corpus.specs[b]['args']['agree']) and bool(self.corpus.specs[b]['args']['disagree']) for b in beliefs)
+            self.assertIn(f'({both} of {len(beliefs)} have reasons listed on both sides)', self._text(m), f'topic {k}: the beliefs argued both ways are miscounted')
             self.assertNotIn('method.html#formula', m)
             self.assertIn('lists.html#topics', m)
             checked += 1
+            ti = RS.topic_importance(self.corpus, beliefs)
+            shown = re.search(r'<a href="\.\./method\.html#importance">Importance</a>: (.*?)</p>', m, re.S)
+            self.assertEqual(bool(shown), bool(ti), f'topic {k}: an Importance nothing stands behind, or none where a belief lists an interest')
+            if not ti: continue
+            self.assertTrue(shown.group(1).startswith(f'<strong>{RS.grey(ti[0], ti[1])}</strong>'), f'topic {k}: Importance is not the one computed')
+            with_importance += 1
         self.assertGreater(checked, 0)
         self.assertGreater(with_importance, 0, 'no topic shows an Importance, so the computed one is not checked')
 
@@ -2967,10 +3039,9 @@ class TestNothingIsShownWhereNothingIsFiled(unittest.TestCase):
     # line of any other table is an entry, and what nobody has filed for it stays blank in its cell.
     LABELLED = re.compile(r'class="[^"]*\b(?:check|conn)\b|<th\b[^>]*>(?:Position|To Hold Position|Claim Strength|Engagement Level|Rung / Branch)</th>')
     # a label, a figure's name or a fact's name with nothing between it and the end of what holds it
-    NOTHING_AFTER = (re.compile(r'<(strong|b|em)\b[^>]*>([^<]{2,60}):</\1>\s*</(?:p|td|div|li|dd)>'),
-                     re.compile(r"<(div|p|li|td)\b[^>]*>([^<:\u00b7]{2,60}):\s*</\1>"),
-                     re.compile(r'<span class="(f)"[^>]*><span class="w"[^>]*>([^<]*)</span>\s*</span>'),
-                     re.compile(r'(\u00b7) ([^<\u00b7:]{2,40}):\s*(?:\u00b7|</)'))
+    NOTHING_AFTER = (re.compile(r'>([^<>:\u00b7]{2,60}):\s*(?:</(?:strong|b|em|i|span|small|abbr)>\s*)*</(?:p|td|div|li|dd)>'),
+                     re.compile(r'<span class="f"[^>]*><span class="w"[^>]*>([^<]*)</span>\s*</span>'),
+                     re.compile(r'\u00b7 ([^<\u00b7:]{2,40}):\s*(?:\u00b7|</)'))
     HEADS_THE_LINKS = 'Not here yet, and each takes a first entry'  # the Add links stand under it
 
     @classmethod
@@ -2990,7 +3061,7 @@ class TestNothingIsShownWhereNothingIsFiled(unittest.TestCase):
                     cls.columns += [(where, k) for k in cls.empty_columns(table)]
                     if cls.LABELLED.search(table):
                         cls.labelled += 1; cls.lines += [(where, k) for k in cls.bare_lines(table)]
-                cls.labels += [(where, k) for k in cls.bare_labels(h)]
+                cls.labels += [(where, k) for k in cls.bare_labels(h) if not cls.parent.ends_in_theirs(k)]
 
     @staticmethod
     def said(cell): return readable(cell).strip() or ('a picture' if re.search(r'<(?:img|svg|input|button|select)\b', cell) else '')
@@ -3034,7 +3105,7 @@ class TestNothingIsShownWhereNothingIsFiled(unittest.TestCase):
         return out
 
     @classmethod
-    def bare_labels(cls, h): return [w for pattern in cls.NOTHING_AFTER for _, w in pattern.findall(h) if w != cls.HEADS_THE_LINKS]
+    def bare_labels(cls, h): return [w.strip() for pattern in cls.NOTHING_AFTER for w in pattern.findall(h) if w != cls.HEADS_THE_LINKS]
 
     def test_no_column_has_a_heading_and_nothing_under_it(self):
         self.assertGreater(self.read, len(self.c.specs), 'the pages were not read')
@@ -3065,10 +3136,11 @@ class TestNothingIsShownWhereNothingIsFiled(unittest.TestCase):
         self.assertTrue(self.LABELLED.search(scale)); self.assertEqual(self.bare_lines(scale), ['+100%'])
         self.assertIsNone(self.LABELLED.search(table(['Claim', 'Truth'], ['Bids', ''])))
         for blank in ('<p><strong>Core split:</strong></p>', '<div class="src">Core split: </div>', '<span class="f"><span class="w">Core split</span> </span>',
-                      '<div>Law \u00b7 Core split: \u00b7 2026</div>', '<div>Law \u00b7 Core split:</div>'):
+                      '<div>Law \u00b7 Core split: \u00b7 2026</div>', '<div>Law \u00b7 Core split:</div>', '<td>Canopy<br><span class="sub">Core split:</span></td>',
+                      '<td>Canopy<br>Core split: </td>'):
             self.assertEqual(self.bare_labels(blank), ['Core split'], blank)
         for full in ('<p><strong>Core split:</strong> who pays</p>', '<div>Core split: <a href="x">who pays</a></div>', '<span class="f"><span class="w">Truth</span> <b>0.50</b></span>',
-                     f'<p class="fine">{self.HEADS_THE_LINKS}:</p>'):
+                     '<td><strong>Core split:</strong><br>1. who pays</td>', f'<p class="fine">{self.HEADS_THE_LINKS}:</p>'):
             self.assertEqual(self.bare_labels(full), [], full)
 
 
@@ -3467,9 +3539,12 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
             self.assertTrue(1 <= len(rows) <= 3)
             # a form, or Contribute, whose issue link takes what no form does (a criterion's reading)
             wheres = re.findall(r'<td class="u"><a href="#(add-[a-z-]+|contribute)">([^<]*)</a></td>', block)
+            headings = {readable(x).split(' (')[0] for x in re.findall(r'<h[1-6]\b[^>]*>(?:<span>)?(.*?)(?:</span>.*?)?</h[1-6]>', h, re.S)}
             self.assertEqual(len(wheres), len(rows), f'{self.c.key[b]}: a gap does not link the form it goes in')
             for anchor, where in wheres:
                 self.assertTrue(where.strip(), 'a gap has no place to go')
+                place = readable(where)
+                self.assertTrue(any(place == x or place.startswith(x + ', ') for x in headings), f'{self.c.key[b]}: a gap is said to go under {place}, which is no heading of the page')
                 if anchor == 'contribute': self.assertEqual(where, 'Contribute', f'{self.c.key[b]}: a gap links Contribute in other words')
                 self.assertIn(f'id="{anchor}"', h, f'{self.c.key[b]}: the gap points at #{anchor}, which is not on the page')
         self.assertGreater(read, len(self.beliefs) // 2, 'too few beliefs name a gap for this to have read the table')
@@ -3862,6 +3937,8 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for sel in underlined:
             # a link, or the "+ Add" button, which opens a form the way a link opens a page
             self.assertRegex(sel.strip(), r'^(a|\.addlink:hover)$', f'{sel.strip()} is underlined and is not a link')
+        for hover in ('', ':hover'):  # a claim's link looks the same with a tag over it as without one
+            self.assertRegex(css, rf'td\.t>a:first-child{hover},td\.t>\.patl\+a{hover},[^{{}}]*\{{border-bottom-color:')
         line = RS.fact('Truth', '0.50', None, 'How true the argument has been shown to be')
         self.assertRegex(line, r'<abbr title="[^"]+">Truth</abbr>', 'the factor word lost the hover text that says what it measures')
 
@@ -5174,7 +5251,9 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             reach = [f(*x) for x in product(*[(v - half(v), v + half(v)) for v in ins])]
             return min(reach) - half(got) <= got <= max(reach) + half(got)
         LINES = {
-            'Cost-Benefit Analysis': (tuple([*typed, 'Likelihood', *comes] for typed in ([], ['Estimate'], ['Estimate', 'Range']) for comes in ([], ['Expected value']) if typed or not comes),
+            # an estimate, a range, one end of a range, or an estimate with either, and Expected value only where there is an estimate
+            'Cost-Benefit Analysis': (tuple([*one, *ends, 'Likelihood', *comes] for one in ([], ['Estimate']) for ends in ([], ['Range'], ['Low end'], ['High end'])
+                                            for comes in ([], ['Expected value']) if one or not comes),
                                                         lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
             'Interests, Not Positions': ((['Validity', 'Drives', 'Interest score'],),
                                          lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Interest score'])),
@@ -5312,8 +5391,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         self.assertGreater(checked, 0, 'no gap on the agreeing side was read, so its wording was not checked')
 
     def test_a_finding_with_no_source_type_does_not_repeat_it_on_every_row(self):
+        import evidence as EV
+        said = 'Rests on: ' + EV.rests({})
         for b in self.beliefs:
-            self.assertNotIn('Rests on: Nothing observed', self.html[b], f'{self.c.key[b]}: the unclassified sentence repeats on every row')
+            self.assertNotIn(said, self.html[b], f'{self.c.key[b]}: the unclassified sentence repeats on every row')
 
     def test_the_foot_of_a_belief_page_speaks_plainly(self):
         drawn = {'with': 0, 'without': 0}
@@ -5669,6 +5750,8 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         for i in range(6):
             pages.append(dict(key=f'm{i}', kind='media', text=f'Book number {i} about rain', parent='b'))
             edges.append(dict(page='b', section='media', side='agree', claim=f'm{i}'))
+        pages.append(dict(key='mi', kind='claim', text='Three county plans quote Book number 3.', parent='m3', etype='record', erq='2', erp='100'))
+        edges.append(dict(page='m3', section='impact', side='agree', claim='mi'))
         # typed the strongest position first, so an order read off the page is the scale's and not the order of filing
         edges += [dict(page='t', section='stack', category='support', text='Water is what limits yield nearly everywhere.'),
                   dict(page='t', section='stack', category='skeptical', text='Rain is overrated for most crops.'),
@@ -5749,7 +5832,7 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         table = self.h[i:j]
         self.assertRegex(table, r'<th\b[^>]*>Media</th>')
         row = re.search(r'<tr><td class="band b-p100">.*?</tr>', table, re.S).group(0)
-        self.assertRegex(row, r'<a href="\.\./p/[^"]+">Book number \d about rain</a>')
+        self.assertEqual(re.findall(r'<a href="\.\./p/[^"]+">(Book number \d about rain)</a>', row), ['Book number 3 about rain'])
         typed = re.search(r'<tr><td class="band b-n100">.*?</tr>', table, re.S).group(0)
         self.assertIn('Rain ruins farms.', typed)
         self.assertNotIn('Book number', typed)
@@ -6301,7 +6384,12 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
         """One row for each question claim_types.py asks of that kind of claim, in its order, each saying where the
         answer goes. A belief page carries no such table: its sections are the questions."""
         import render_site as RS, claim_types as CT
-        kinds = set()
+        kinds, left_off = set(), 0
+        # one question is about the listing that makes a claim a prediction, so only a claim some page lists as one is asked it
+        tests = {self.c.key[d['id']] for sp in self.c.specs.values() for side in ('pred_true', 'pred_false') for d in sp.get(side, []) if RS.is_page(d.get('id'))}
+        self.assertGreater(len(tests), 100)
+        about_a_listing = {q.ask for k in CT.KINDS for q in k['truth'] if q.files == 'linkage'}
+        self.assertEqual(len(about_a_listing), 1)
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
             table = re.search(r'<table\b[^>]*class="plain kindq"[^>]*>(.*?)</table>', h, re.S)
@@ -6310,10 +6398,15 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
             ck = CT.BY_ID[RS.claim_kind(self.c, pid)[0]]
             self.assertIsNotNone(table, f'{self.c.key[pid]} does not list what a {ck["name"].lower()} claim has to show')
             asked = [htmlmod.unescape(m) for m in re.findall(r'<td class="t">([^<]*)</td>', table.group(1))]
-            self.assertEqual(asked, [q.ask for q in ck['truth']], f'{self.c.key[pid]}: the questions are not its kind\'s')
+            here = [q.ask for q in ck['truth'] if q.ask not in about_a_listing or self.c.key[pid] in tests]
+            self.assertEqual(asked, here, f'{self.c.key[pid]}: the questions are not its kind\'s')
+            left_off += len(here) < len(ck['truth'])
+            # a line that sends a reader to a Respond link is on a page that has one
+            self.assertTrue('the Respond link beside' not in table.group(1) or 'Respond to this' in h[h.index('Where This Page Is Used'):], self.c.key[pid])
             self.assertIn(f'<a href="../types.html#{ck["id"]}">Why each is asked</a>', h, f'{self.c.key[pid]} does not link why each is asked')
             kinds.add(ck['id'])
         self.assertGreaterEqual(len(kinds), 4, 'too few kinds of claim were read for this check to mean much')
+        self.assertGreater(left_off, 0, 'no claim was read that no page lists as a prediction')
 
     def test_a_claim_page_lists_no_part_as_missing_and_keeps_a_link_for_each(self):
         """No belief or claim page names an empty part as missing. Add to this page is on every one of them: the links for

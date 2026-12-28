@@ -93,6 +93,16 @@ class TestThePage(unittest.TestCase):
         self.assertIn('the Truth furthest from 0.50 first', h[h.index('id="prices"'):], 'the list of prices does not say how it is ordered')
         self.assertIn('should.html#city-trees', self.page('index.html'))
 
+    def test_the_prices_list_opens_on_the_truth_furthest_from_the_middle(self):
+        d = table(with_predictions(corpus()), ROW); self.addCleanup(shutil.rmtree, d, True)
+        c = self.RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}; c.issues = I.ranked(I.read(d))
+        ends = ('b', 'p1', 'a', 'r1'); truths = {k: round(c.truth(c.tabs[k]), 2) for k in ends}
+        self.assertGreater(len(set(truths.values())), 2, 'these four pages no longer read differently')
+        c.markets = [dict(page=k, exchange='kalshi', address=KALSHI, title='x', checked='2026-12-01') for k in ends]
+        prices = self.RS.render_should(c, 'x')['should.html']; prices = prices[prices.index('id="prices"'):]
+        shown = [float(x) for x in re.findall(r'<td class="sc">([\d.]+)</td>', prices[:prices.index('</table>')])]
+        self.assertEqual(shown, sorted(truths.values(), key=lambda t: -abs(t - 0.5)))
+
     def test_only_an_issues_page_words_a_question_about_its_score(self):
         box = re.search(r'<section\b[^>]*id="market-question".*?</section>', self.page('p/a.html'), re.S).group(0)
         self.assertIn('be above zero at the end of', box); self.assertIn('anyone can add a reason', box)

@@ -92,7 +92,7 @@
    "path": "research.needs[8].against[0].point",
    "action": "reword",
    "from": "These figures describe children's coverage, not what parents say they need, and private coverage of children rose in the same year that public coverage fell, so some children moved to private plans rather than losing coverage.",
-   "to": "Census Bureau figures for 2024 describe children's health coverage, not what parents say they need, and children's private coverage rose in the same year that their public coverage fell, so some children may have moved to private plans rather than losing coverage.",
+   "to": "Census Bureau figures for 2024 describe children's health coverage, not what parents say they want, and children's private coverage rose in the same year that their public coverage fell, so some children may have moved to private plans rather than losing coverage.",
    "why": "Opened with \"These figures\", which names nothing on its own page; now names the Census Bureau figures, and the move to private plans is the row's own inference, so \"may have\".",
    "check": "The from text matches. The row now names the Census Bureau 2024 figures in place of \"These figures\" (fault 25). n8.a0 confirms private coverage rose from 61.2% to 63.0% while public coverage fell. The second reader calls the move to private plans the row's own inference, so \"may have\" is narrower. The filer's standalone check passes.",
    "round": 1

@@ -61,10 +61,12 @@ Decisions, where the spec left a choice or where it and the code or the stored d
 - A topic cell's bracket may instead be given as a Category: line (metadata); the reader checks it the same way.
 - A Related topic line that names a topic by [key] is stored, as ise_tables says, with that key as its words (the
   topic page links it), and it matches a stored cell whose words are that key or the topic's name, so sending it again
-  adds nothing. A Related linkage row lists where else a linkage page's X and Y are used (build_subpages): on a linkage
-  page it names another linkage page, on a uniqueness page an x row is another reason and a y row that reason's
-  uniqueness page, and on any other page it stops (E-WRONG-PAGE). The spec's catch-all ('every other section points
-  at a belief or claim page') is followed only for the x row on a uniqueness page.
+  adds nothing.
+- A new line on a kind of page with no part for it (ise_tables.HOLDS), such as a finding on a linkage page, stops
+  (E-WRONG-PAGE) and says where it goes: filed there, it would be on no page of the site. That takes in two labels the
+  workbook alone shows: a Related linkage line, which says where else a linkage page's X and Y are used, as Where This
+  Page Is Used does by itself, and a Filed under line, which names a unit the page reads from its costs and benefits. One
+  already in the tables still reads back as the entry it is.
 - '[name]: words' with a name that is no key, at the place of a stored row with no page of its own and with its
   words, is that row (W2), and the name is the page a line under it gives it. This is how the reply prints such a row
   once the post gives it a page, so the reply sent back before the pull request is merged files the same page again,
@@ -83,10 +85,8 @@ Decisions, where the spec left a choice or where it and the code or the stored d
 - A Stack cell's main words are the layers it is given: a layer line left out is not compared, so a printout with a
   line taken out matches its cell and adds nothing, and a Stack line with no layer that matches no cell stops
   (E-FIELD-VALUE). An edited layer is found by W6 over the layers' words.
-- A new dispute whose kind the page already has (or an earlier line of the post gave it) is filed as that kind with
-  the next free number ('Empirical 2'), with a notice, as intake.page_row numbers an open question: ise_tables keeps
-  a page's disputes by kind, so a second one of a kind would hide the first on the page and in every export. The
-  reply prints the numbered kind, so it reads back as the row it made.
+- A new dispute is filed under the kind its line gives it, whether or not the page has one of that kind: a page lists
+  every dispute filed on it (ise_tables), so two factual disputes stand side by side.
 - A row in a section with no side (category, topic_media, and the others intake.NO_SIDE names) is stored with none,
   as every stored one is, so its printout reads back.
 - '|' separates the cells of a row's extra cell, so words or a detail bound for it that hold one stop the post
@@ -1089,10 +1089,8 @@ class _Filer:
                                          f'the rest); this line goes on a belief page.' if topic else
                       f'Line {n.line_no}: {n.label_text}: is a cell of a topic page, so it goes directly under a topic\'s Page: line.')
             return
-        if section == 'related' and side in ('x', 'y') and pkind not in ('linkage', 'uniqueness'):
-            self.stop(n, 'E-WRONG-PAGE', f'Line {n.line_no}: Related linkage: lists where else a linkage page\'s X or Y is used, so it goes directly '
-                                         f'under a linkage page or a uniqueness page, and [{page}] is {_a(pkind if pkind != "claim" else "claim")} page.')
-            return
+        if not topic and not IT.holds(pkind, section) and not any((self.t.edges[i].get('section') or '') == section for i in self.rows_on(page)):
+            return self.no_part(n, page, pkind, section, side)
         lines = self.field_lines(n)
         rowl = [x for x in lines if x.field.store != 'page']
         pagel = [x for x in lines if x.field.store == 'page']
@@ -1212,6 +1210,11 @@ class _Filer:
         """The kinds of page a line's words are compared with (W4): a topic cell's are beliefs and claims."""
         return ('belief', 'claim') if topic and section != 'topic_media' else _points_at(section)
 
+    def no_part(self, n, page, pkind, section, side):
+        """A line on a kind of page with no part that shows it: filed there, it would be on no page of the site."""
+        what = {'related': 'a Related linkage line', 'category': 'a Filed under line'}.get(section) or self.thing(section, side)
+        self.stop(n, 'E-WRONG-PAGE', f'Line {n.line_no}: [{page}] is ' + IT.no_part(pkind, what, section))
+
     @staticmethod
     def thing(section, side):
         """A row in this section and on this side, in plain words, for a message."""
@@ -1220,9 +1223,7 @@ class _Filer:
         if section == 'cba': return {'agree': 'a benefit', 'disagree': 'a cost'}.get(side or '', 'a cost or benefit')
         if section in K.INTEREST_SECTIONS: return 'an Interest row' if section == 'interest' else 'an At stake row'
         if section == 'topic_media': return 'a Topic work row'
-        what = K.THING.get(section, section.replace('_', ' '))
-        s = ('an ' if what[0] in 'aeiou' else 'a ') + what
-        return s + (f' ({"for" if side == "agree" else "against"})' if side in ('agree', 'disagree') else '')
+        return K.one_thing(section) + (f' ({"for" if side == "agree" else "against"})' if side in ('agree', 'disagree') else '')
 
     @staticmethod
     def said(n):
@@ -1359,10 +1360,9 @@ class _Filer:
             return typed, kind_line
         return N.tag_to_store(kid, did), None
 
-    def echo_entry(self, n, e, claim, words, kind=None):
+    def echo_entry(self, n, e, claim, words):
         """The line as the reply prints it back: its sign, its label, and '[key]: words', or its words when it has no page.
-        words after a [key] are the page's own unless the line named a page on the site and typed its own. kind is a new
-        dispute's kind when it was numbered (Empirical 2), so the reply reads back as the row it made."""
+        words after a [key] are the page's own unless the line named a page on the site and typed its own."""
         side = e.get('side') or ''
         rec, lab = n.label, None
         sign = '' if n.place else SIGN.get(side, '')
@@ -1372,7 +1372,7 @@ class _Filer:
             lab = rec.name
             if rec.takes_ref and n.label_ref: lab = f'{lab} [{self.resolve(n.label_ref) or n.label_ref["value"]}]'
             elif rec.detail == 'term' and n.term: lab = f'{lab} {n.term}'
-            elif rec.detail == 'kind' and n.detail: lab = f'{lab} ({kind or n.detail})'
+            elif rec.detail == 'kind' and n.detail: lab = f'{lab} ({n.detail})'
             elif rec.detail == 'category' and (n.category or n.detail): lab = f'{lab} ({n.category or n.detail})'
             elif rec.detail == 'xy': lab = f'{lab} ({side})'
         if claim:
@@ -1418,6 +1418,7 @@ class _Filer:
             fl = x.field
             if x.node is not None: self.drop.update(x.node.repairs)
             if (fl.store, fl.col) == ('extra', 'tag') or x.node is None: continue
+            if self.gone(n, x, section): continue
             if fl.store == 'row':
                 if claim: self.correction(x.node, row_about, 'Own page', 'yes', 'no')
                 continue
@@ -1440,6 +1441,13 @@ class _Filer:
                                                    (edited if edited is not None and section != 'stack' else typed))
         self.children(n, Ctx(claim, self.kind_of(claim) if claim else None, _Row(idx, n, idx in self.words_new), 'row'))
 
+    def gone(self, n, x, section):
+        """Whether a detail line is one that is read, because people have posted it, and filed nowhere."""
+        if x.field.store != 'extra' or x.field.col not in IT.RETIRED_DETAILS.get(section, ()): return False
+        where = {'why': "a reason for a criterion is posted on the criterion's own page", 'escalation': 'how far people go on a topic is posted under its Engagement Landscape'}
+        self.note(x.node or n, f'{x.field.name} is no longer filed: {where[x.field.col]}')
+        return True
+
     def row_pages(self, n, claim, pagel):
         """The claim page's cells written under a row: set on a page this post made, compared on one already there."""
         if not pagel: return
@@ -1455,6 +1463,7 @@ class _Filer:
         """A row the post adds, in the shape intake gives the rows of that section, with its details as cells."""
         by = {(x.field.store, x.field.col): x for x in rowl}
         val = lambda store, col: (by[(store, col)].value if (store, col) in by else None)
+        if not topic and not IT.holds(pkind, section): return self.no_part(n, page, pkind, section, side)
         if section == 'stack' and not any(x.field.col in LAYERS and x.value not in (None, '') for x in rowl):
             self.stop(n, 'E-FIELD-VALUE', f'Line {n.line_no}: a Stack cell is its layers. Write Worldview:, Political:, Causal: or Specific: under it.')
             return
@@ -1471,7 +1480,6 @@ class _Filer:
                                           f'({bracket}) in its brackets and {val("edge", "category")!r} on line {by[("edge", "category")].line}. Keep one.')
             return
         if not claim and words: self.dash_stops(n)
-        renamed = None
         if topic:
             f = {'page': page, 'section': section, 'side': side or 'agree', 'text': words, 'source': '', 'category': category}
             e = K.topic_row(f, claim)
@@ -1493,17 +1501,7 @@ class _Filer:
             if section == 'definition': e['extra'] = IT.fmt_extra({'term': K._cell(term), 'definition': K._cell(words)})
             if section == 'dispute':
                 kind = n.detail or val('edge', 'text')
-                if kind:
-                    # a page holds its disputes by kind (ise_tables), so a second of one kind would hide the first
-                    taken = {x.get('text') for x in self.t.edges if x.get('page') == page and x.get('section') == 'dispute'}
-                    k, named = 1, kind
-                    while named in taken: k += 1; named = f'{kind} {k}'
-                    if named != kind:
-                        self.notice(n, 'N-SECTION', f'Line {n.line_no}: [{page}] already has a dispute of the kind {kind}, so this one is '
-                                                    f'filed as {named}: a page shows one dispute of each kind, and would hide the other.')
-                        rowl = [x._replace(value=named) if (x.field.store, x.field.col) == ('edge', 'text') else x for x in rowl]
-                        renamed = named
-                    e['text'] = named
+                if kind: e['text'] = kind
             if section == 'cba':
                 cols, said = K.estimate(f, self.t)
                 for m in said:
@@ -1520,7 +1518,7 @@ class _Filer:
         ex = IT.parse_extra(e.get('extra'))
         for x in rowl:
             fl = x.field
-            if x.value in (None, ''): continue
+            if x.value in (None, '') or self.gone(n, x, section): continue
             if fl.use == 'request':
                 self.correction(x.node or n, claim or page, fl.name, '', x.value, maintainer=True); continue
             if fl.use == 'compare':
@@ -1560,8 +1558,7 @@ class _Filer:
             if x.node is not None: self.out.echo[x.line] = self.echo_field(x, stored=True)
             else: self.out.more.setdefault(n.line_no, []).append(self.echo_field(x, stored=True))
         self.out.keys[n.line_no] = claim
-        self.out.echo[n.line_no] = self.echo_entry(n, e, claim, (self.said(n) or None) if self.named_site(n) else (None if claim else words),
-                                                   kind=renamed)
+        self.out.echo[n.line_no] = self.echo_entry(n, e, claim, (self.said(n) or None) if self.named_site(n) else (None if claim else words))
         self.children(n, Ctx(claim, self.kind_of(claim) if claim else None, _Row(idx, n, not claim), 'row'))
 
     def section_notices(self, n, e, section, claim, rowl):

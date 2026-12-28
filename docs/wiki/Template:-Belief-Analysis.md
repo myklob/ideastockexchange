@@ -117,7 +117,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   6.  Cost-Benefit Analysis (Potential Benefits table + Potential Costs table:
 >       Claim / Category (Units) / Magnitude / Range / Likelihood / Expected
 >       Value), then Totals for Each Category, Net by Unit and Who Gains, Who Pays
->       (built site; Net by Unit only when something is priced, Who Gains, Who
+>       (built site; Net by Unit only when some unit is priced on both sides, Who Gains, Who
 >       Pays only when an interest collects a priced benefit or pays a priced
 >       cost), then Short vs. Long-Term (Short-Term (0-2 years) / Long-Term (5+
 >       years), with Scores)
@@ -132,7 +132,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          Drives / Score / Value; Score = Validity x Drives; under the side, a
 >          Pretextual or low validity line naming each interest whose validity
 >          reads 0.20 or lower, only when the side has one)
->       c. Interests and Motivations, the Opponents side (symmetric)
+>       c. Interests and Motivations, the Opponents side (symmetric); an interest
+>          filed with no side stands under both, headed Interests with No Side Yet
 >       d. Shared and Conflicting Interests (Shared Interests with Score + the
 >          computed Primary Conflict Pair line: the highest Validity x Drives
 >          interest on each side)
@@ -397,7 +398,7 @@ Counts always add. Expected values are added only when every priced row in the c
 |---|---|---|---|---|
 | [An interest from the tables below that collects a benefit or pays a cost] |   |   |   |   |
 
-Expected Value = Magnitude × Likelihood, where Likelihood is the truth score of the cost or benefit’s own page. Nets add only within one unit; a page priced in two units shows two nets and no single one. The band under a net takes every benefit at its low end and every cost at its high end. The estimate and its range are typed by the author. A row nobody has priced shows its Likelihood alone, and the readout counts the priced rows with no range, because a single number is not an estimate a decision can be checked against.
+Expected Value = Magnitude × Likelihood, where Likelihood is the truth score of the cost or benefit’s own page. Nets add only within one unit, so a page priced in more than one unit has no single net. A net needs an estimate on both sides, because a side nobody has priced is not worth 0, and a total with no estimate behind it is left blank. The band under a net takes every benefit at its low end and every cost at its high end. The estimate and its range are typed by the author. A row nobody has priced shows its Likelihood alone, and the readout counts the priced rows with no range, because a single number is not an estimate a decision can be checked against.
 
 ## 🎯 Short vs. Long-Term
 
@@ -656,7 +657,7 @@ Fallacy detection by pattern-matching the prose is not done: a score moved by a 
 |---|---|---|
 | Argument score / Evidence score / Prediction contribution / Belief score / Positive total / Negative total / Starting point / Weight of the starting point / Truth score, argued / Truth score / ReasonRank / Work value / Completeness |   | [One line each: the formula, with the numbers above filled in] |
 
-Every value here is computed from the tables above at build time. Typed by an author, not computed (name only what this page has): the position on the topic axis; the source type, replications and share agreeing for each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
+Every value here is computed from the tables above at build time. Typed by an author, not computed (name only what this page has, and only as widely as it is typed: each finding, or some findings): the position on the topic axis; the source type, replications and share agreeing for each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
 
 Cite this page: [Belief]. Idea Stock Exchange, belief page [Page_Key], truth [Truth_Score], confidence [Confidence]%, revision [Revision] of [Date].
 
