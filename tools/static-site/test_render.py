@@ -2772,20 +2772,9 @@ class TestAClaimHasTwoWordings(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        if not os.path.exists(ENTRY): raise unittest.SkipTest('no data workbook')
-        try:
-            import render_site
-        except ImportError as e:
-            raise unittest.SkipTest(f'openpyxl missing: {e}')
-        cls.dir = tempfile.mkdtemp(prefix='ise-wording-')
-        cls.c, _ = render_site.build(ENTRY, cls.dir)
-        cls.html = {}
-        for pid in cls.c.specs:
-            with open(os.path.join(cls.dir, 'p', cls.c.href(pid))) as fh: cls.html[pid] = fh.read()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(getattr(cls, 'dir', ''), ignore_errors=True)
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c, cls.dir = cls.parent.html, cls.parent.c, cls.parent.dir
 
     def _contextual(self):
         return [p for p in self.c.specs if self.c.contextual(p)]
