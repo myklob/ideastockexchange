@@ -64,6 +64,11 @@ Numbers quoted are from the build at revision `3eb69f1` (2026-11-28). Where a li
 - **Lives at:** [clash.html](https://myklob.github.io/ideastockexchange/beliefs/clash.html); [lists.html#clash](https://myklob.github.io/ideastockexchange/beliefs/lists.html#clash).
 - **Rule:** every reason or finding filed against a belief or claim where both have a truth score of 0.60 or more and the two truth scores and the linkage between them add up to more than 2, the largest sum first (`clashes()` in `integrity.py`). A claim, an objection to it and "this objection defeats the claim" cannot all be true. An objection can bear on a claim without defeating it, so a pair is a question to argue. It moves no score, and the claim's own page names its strongest pair under Structural Checks.
 
+### Argued on one side only
+
+- **Lives at:** [onesided.html](https://myklob.github.io/ideastockexchange/beliefs/onesided.html); [lists.html#onesided](https://myklob.github.io/ideastockexchange/beliefs/lists.html#onesided).
+- **Rule:** every belief with a reason, finding or prediction on one side and none on the other, the Score furthest from zero first (`onesided_rows()` in `render_site.py`). A Score weighs what has been filed, so these are the beliefs most likely to be priced too high or too low. Each line links the way to add to the empty side and to buy shares on it. It moves no score.
+
 ### What to argue next
 
 - **Lives at:** [next.html](https://myklob.github.io/ideastockexchange/beliefs/next.html); home card; [lists.html#next](https://myklob.github.io/ideastockexchange/beliefs/lists.html#next).

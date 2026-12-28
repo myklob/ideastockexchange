@@ -86,9 +86,9 @@ class ItReadsWhatThePageLists(unittest.TestCase):
         import method as M
         h = RS.render_compare(self.c, 'x')['compare.html']
         row = next(r for r in re.findall(r'<tr>.*?</tr>', h, re.S) if self.c.href(self.b) in r)
-        self.assertIn(f'<td>{RS.sf(self.c.tracker(self.b))}</td></tr>', row)
+        self.assertIn(f'<td>{RS.sf(self.c.tracker(self.b))}</td><td>{RS.sf(self.c.score(self.b))}</td><td>{RS.sf(self.c.limited(self.b))}</td></tr>', row)
         head = re.findall(r'<th\b[^>]*>(.*?)</th>', h)
-        self.assertEqual(head[-1], 'Reason Tracker'); self.assertEqual(len(head), len(re.findall(r'<td\b', row)))
+        self.assertEqual(head[-3:], ['Reason Tracker', 'Score', 'Score, limited']); self.assertEqual(len(head), len(re.findall(r'<td\b', row)))
         self.assertEqual(self.c.tracker_agrees(), (3, 3, 0), 'a belief with nothing listed is not compared')
         with mock.patch.object(self.c, 'tracker_agrees', lambda: (325, 220, 26)):
             page = M.render(self.c, RS.Html(self.c, 'p/'), RS.esc, RS.f2, RS.pct, RS.CONST, RS.CONST_MEANING, RS.WIKI, '')
