@@ -6364,7 +6364,7 @@ def meaning_links(c):
         for m in meanings:
             pid = at.get(strip_period(m).lower())
             go = (f'<a href="p/{c.href(pid)}">{esc(m)}</a> (Score {score_text(c, pid)})' if pid is not None else
-                  f'{esc(m)} <a href="{NEW_ISSUE}?{esc(_q([("template", "belief.yml"), ("labels", "belief"), ("title", "Belief: " + clip(m, 110)), ("text", m)]))}"{LEAVES}>Propose it as a belief to argue</a>')
+                  f'{esc(m)} <a href="{NEW_ISSUE}?{esc(_q([("template", "belief.yml"), ("labels", "belief"), ("title", f"Belief: {m} [belief]"), ("text", m)]))}"{LEAVES}>Propose it as a belief to argue</a>')
             said.append(f'<li>{go}</li>')
         out.append(f'<details data-value="{key}"><summary>What it can mean</summary><ul class="gaps">{"".join(said)}</ul></details>')
     return ''.join(out)
@@ -9485,6 +9485,7 @@ def render_vocab(c, title):
              'the fair test of which one ranks good ideas higher. <a href="data/conformance_expected.json">A small set of pages with the numbers '
              'this site&apos;s rule gives them</a> pins what the rule computes, so a copy can say exactly where its rule differs.</p></section>')
     o.append(VOCAB_JS)
+    o.append(contribute_script(''))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
@@ -9562,6 +9563,7 @@ def render_respond(c, title):
                     'A claim that is already on the site becomes a vote for the one already there.')],
         [('vocab.html', 'Everything you can post'), ('reading.html#take-part', 'How to take part')], heading='About responding'))
     o.append(RESPOND_JS)
+    o.append(contribute_script(''))
     o.append(stamp(c) + FOOT)
     return ''.join(o)
 
