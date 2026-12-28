@@ -87,16 +87,17 @@ def weight(row, strength=0.0, fw=None):
     that specific argument"). Truth is added so that a claim nobody has argued under still counts from the moment it
     is posted: without it every claim at the foot of a tree would score 0, and so would everything above it. A claim
     argued far enough below 0 counts against the side it was filed on. fw is the factor weights for the kind of
-    question the row is filed under (factor_weights); left out, every weight is 1."""
+    question the row is filed under (factor_weights); left out, every weight is 1. row['stood'] is the share of all that
+    the row counts for where a Score is taken for a set day (market.stood): it is on no row of a page's own Score."""
     if fw is None or fw == NEUTRAL:
-        return (row['truth'] + row.get('below', 0.0)) * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength)
+        return (row['truth'] + row.get('below', 0.0)) * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength) * row.get('stood', 1.0)
     return ((weighted_truth(row, fw) + row.get('below', 0.0)) * row['link'] ** fw['linkage'] * row['imp'] ** fw['importance']
-            * row['uniq'] ** fw['uniqueness'] * (1.0 + strength))
+            * row['uniq'] ** fw['uniqueness'] * (1.0 + strength) * row.get('stood', 1.0))
 
 
 def flat(row, strength=0.0):
     """The row's weight with nothing read from beneath it, never negative: what the share for is taken over."""
-    return row['truth'] * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength)
+    return row['truth'] * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength) * row.get('stood', 1.0)
 
 
 SIDES = ((('agree', 'pt'), 'for'), (('disagree', 'pf'), 'against'))

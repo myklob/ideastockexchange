@@ -126,4 +126,4 @@ def measure(line, now, gross, today, filed, findings, reasons_tested, reasons, l
         'reasons': dict(value=part(reasons_tested, reasons), need=REASONS, met=bool(reasons) and reasons_tested >= REASONS * reasons, n=reasons_tested, of=reasons),
     }
     met = sum(t['met'] for t in tests.values())
-    return dict(reached=met == len(tests), met=met, tests=tests, links=dict(n=links_argued, of=links), studies=studies([f[:4] for f in findings]))
+    return dict(reached=met == len(tests), met=met, tests=tests, filed=total, links=dict(n=links_argued, of=links), studies=studies([f[:4] for f in findings]))

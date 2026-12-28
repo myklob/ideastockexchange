@@ -34,6 +34,7 @@ from engagement import Engagement, HOME_FLOOR
 import publish as PUBLISH
 import views as VW
 import market as MARKET
+import next_rule as NEXT
 import exchanges as EXCH
 import issues as ISSUES
 import wars as WARS, site_api as API
@@ -101,7 +102,10 @@ def kind_label(c, kind, name=None, up='../'):
 
 # ------------------------------------------------------------------------------------------------ corpus
 class Corpus:
+    stands = None        # where a Score is taken for a set day: the share of its weight an entry added on a given day counts for (market.py)
+
     def __init__(self, entry_path, name):
+        self.entry_path = entry_path
         pages, edges = read_source(entry_path)
         self.specs, self.beliefs = tables_to_specs(pages, edges)
         # the third table: one row per topic page, the home a belief is filed under
@@ -134,7 +138,7 @@ class Corpus:
         self.votes = {}         # key -> counts from content/votes.csv, set by build(); shown, never scored
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
-        self.marks, self.posted = {}, {}         # the Score recorded for the day a bet on it settles, and who cannot win from it (content/marks.csv); shown, never scored
+        self.marks = {}         # the Score recorded for the day a bet on it settles (content/marks.csv); shown, never scored
         self.recounts = {}      # what a change in how Scores are counted did (content/recounts.csv); shown, never scored
         self.history, self.history_days = {}, []    # each page's Score day by day (content/history.csv, history.py); shown, read by consensus.py, never scored
         self.markets = []       # outside markets linked to a page (content/markets.csv, exchanges.py); shown, never scored
@@ -332,6 +336,7 @@ class Corpus:
         # what each listed claim brings with it: its own Score, the net of everything filed on its own page
         for sec in rows:
             for d, r in zip(ids[sec], rows[sec]):
+                if self.stands: r['stood'] = self.stands(str(d.get('added') or ''))
                 own = is_page(d.get('id')) and self.kind(d['id']) in ('belief', 'claim')
                 r['below'] = self.score(d['id']) if own else 0.0
                 if own:
@@ -345,7 +350,7 @@ class Corpus:
         # identical (similarity.MERGE, the bar for "probably one page") share one reason's worth. A row with a
         # uniqueness page keeps what that page says. The truth score does not read this: it has its own rule.
         for sec in ('agree', 'disagree'):
-            open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq'))]
+            open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq')) and rows[sec][i].get('stood', 1.0) > 0]
             group = {i: i for i in open_}
             def find(i):
                 while group[i] != i: i = group[i]
@@ -6597,7 +6602,7 @@ def market_question(H, c, pid):
     """A dated prediction worded as Kalshi and Polymarket ask for a suggested market: the cells its own row holds, as
     text to copy, and the way each exchange takes a suggestion. An exchange that already has a market linked to the
     page is not offered again, and with both linked the part is left off."""
-    if any(x['page'] == c.key[pid] for x in getattr(c, 'issues', [])): return score_question(H, c, pid)
+    if any(x['page'] == c.key[pid] for x in getattr(c, 'issues', [])): return score_question(H, c, pid) if ready_of(c, pid)[0] else ''
     q = questions_of(c).get(pid)
     if not q: return ''
     on = {m['exchange'] for m in markets_of(c, pid)}
@@ -6613,7 +6618,8 @@ def market_question(H, c, pid):
             + '<p class="fine">' + ' · '.join(ways) + '</p></section>')
 
 def score_question(H, c, pid):
-    """The same part on the page of an issue the exchanges take bets on: whether its Score will be above zero (issues.py)."""
+    """The same part on the page of an issue the exchanges take bets on: whether its Score will be above zero as next month
+    ends (issues.py). It is drawn only once the page is steady enough for real money (ready_of)."""
     address = PUBLIC + 'p/' + c.href(pid)
     q = ISSUES.question(c.standalone(pid), address, ISSUES.day_for(PRED.today_of(c)), PUBLIC)
     text = ISSUES.as_text(q)
@@ -6633,51 +6639,80 @@ def score_bet_links(c, pid, here=False):
 
 def bet_month(c):
     """The month the build was made in, by name, and the day its bets on a Score settle. A page is read long after it is
-    built, and a bet joins the pool of the month it is placed in, so a page never says "today" or "next month" about a
-    pool: it names the month, and stays true whenever it is read."""
+    built, so a page never says "today" or "next month" about a pool: it names the month and its days, and stays true
+    whenever it is read."""
     today = PRED.today_of(c)
     return today.strftime('%B %Y'), MARKET.due_of(today).isoformat()
+
+def opening_scores(c):
+    """{key: the Score each belief and claim began the build's month at}: everything filed before the 1st, counted by this
+    build (market.filed_before). It is the line a pool opened this month asks about, so a page can show it before
+    anybody has bet. The tables are read a second time for it, and no number of a page's own reads it."""
+    if getattr(c, '_opening', None) is None:
+        # tables read from a folder that is gone since (a test's) cannot be read again: a page then shows the Score it has
+        c._opening = opening_of(c.entry_path, MARKET.first_of(PRED.today_of(c))) if os.path.exists(c.entry_path) else {}
+    return c._opening
+
+def began_at(c, key):
+    """The Score a page began the build's month at, to show."""
+    return opening_scores(c).get(key, MARKET.shown(score_value(c, c.tabs[key])))
+
+def opening_of(content, first, key=None):
+    """The Scores the tables at `content` give for what was filed before `first`, or the one page's where `key` is given."""
+    o = Corpus(content, 'opening'); o.stands = MARKET.filed_before(first)
+    if key is not None: return MARKET.shown(score_value(o, o.tabs[key]))
+    return {o.key[p]: MARKET.shown(score_value(o, p)) for p in o.specs if o.kind(p) in ('belief', 'claim')}
+
+def beta_scores(c):
+    """{key: the Score each belief and claim would show under the change proposed for next month} (next_rule.py), from the
+    15th, and nothing while nothing is proposed. The tables are read again and counted with the proposed numbers in place."""
+    if getattr(c, '_beta', None) is None:
+        c._beta = {}
+        proposed = NEXT.shown(PRED.today_of(c))
+        if proposed and os.path.exists(c.entry_path):
+            with NEXT.trial(proposed):
+                o = Corpus(c.entry_path, 'beta')
+                c._beta = {o.key[p]: MARKET.shown(score_value(o, p)) for p in o.specs if o.kind(p) in ('belief', 'claim')}
+    return c._beta
 
 def pool_line(p):
     """The Score a pool asks about, and what it was before a change in how Scores are counted moved it (recount.py)."""
     return sf(p['line_now']) + (f' ({sf(p["line"])} before a change in how Scores are counted)' if p['left_out'] else '')
 
+def bet_days(c):
+    """The days of the build's month a reader needs for a bet on a Score, in words: the last day bets are taken, and the day
+    the next month's pools open."""
+    today = PRED.today_of(c)
+    return f'{today:%B} {MARKET.LAST_BET}', f'{MARKET.opens_next(today):%B} 1'
+
 def score_bets(c, pid):
-    """The line a belief or claim page carries for bets on its Score (market.py): the pool of the month the page was
-    built in, with its line once somebody has opened it, then any earlier pool that has yet to settle. A pool nobody
-    has opened shows no money, only the two links."""
-    book = book_of(c); key = c.key[pid]; month, due = bet_month(c)
-    now, links = book.line(key, due), score_bet_links(c, pid, here=True)
-    if now:
-        out = (f'Bets placed in {month}: will this Score be higher than {pool_line(now)} on {due}? In the pool: {pool_money(now)}. '
-               f'Bet that it will be: {links}.')
+    """The line a belief or claim page carries for bets on its Score (market.py): the month's question, with the Score the
+    month began at, the two links while bets are taken, the money once somebody has bet, and any earlier pool that has
+    yet to be paid."""
+    book = book_of(c); key = c.key[pid]; month, due = bet_month(c); last, opens = bet_days(c)
+    now = book.line(key, due)
+    line = pool_line(now) if now else sf(began_at(c, key))
+    if MARKET.takes_bets(PRED.today_of(c)):
+        out = (f'Bets for {month}: will this Score end the month higher or lower than {line}, where it began? Bet {score_bet_links(c, pid, here=True)}. '
+               f'Bets are taken to {last} and settle on {due}.')
     else:
-        out = (f'Bet that it will be {links} on the last day of the month after your bet than on the day the first bet of your month is '
-               f'recorded. A bet placed in {month} settles on {due}.')
+        out = (f'Bets for {month} closed on {last} and settle on {due}: higher or lower than {line}, where this Score began the month. '
+               f'The next bets open on {opens}.')
+    if now: out += f' In the pool: {pool_money(now)}.'
+    if key in beta_scores(c):
+        out += f' Under the rule proposed for {MARKET.opens_next(PRED.today_of(c)):%B} this Score would be {sf(beta_scores(c)[key])}.'
     for p in book.lines_on(key):
         if p['settled'] is None and p['due'] != due:
-            out += f' Closed to new bets: higher than {pool_line(p)} on {p["due"]}, with {pool_money(p)}.'
+            out += f' Waiting to be paid: higher than {pool_line(p)} on {p["due"]}, with {pool_money(p)}.'
     return out + ' <a href="../method.html#score-bets">The rules</a>.'
 
-def posted_since(c, key, opened_at, opened):
-    """The accounts that added anything to a page, or to a page beneath it, after a pool on its Score opened: an entry
-    past the count the edges table held then (entries are only ever appended, so its place says when it arrived, even
-    for one posted earlier and merged later), or, should the order ever be disturbed, one dated after the day the pool
-    opened. An entry already in the tables when the pool opened is in the Score the pool has to beat, so it bars
-    nobody, even one added earlier that same day. Such an account cannot win from that pool (market.py), so nobody
-    gains by posting to move a Score they have bet on."""
-    if key not in c.tabs: return set()
-    seen, todo = {c.tabs[key]}, [c.tabs[key]]
-    while todo:
-        for r in c.reads.get(todo.pop(), ()):
-            if r not in seen: seen.add(r); todo.append(r)
-    keys = {c.key[p] for p in seen if p in c.key}
-    out = set()
-    for i, e in enumerate(c.rows[1]):
-        if e.get('page') not in keys or 'added_by' not in (e.get('extra') or ''): continue
-        x = IT.parse_extra(e.get('extra'))
-        if x.get('added_by') and (i >= int(opened_at) or (x.get('added') or '') > str(opened)): out.add(x['added_by'])
-    return out
+def ready_of(c, pid):
+    """Whether a page's Score is steady enough to be offered to an exchange that takes real money (market.READY), as
+    (met, what is short). Until it is, bets on it are play money."""
+    m = consensus_of(c, pid)
+    paid = sum(1 for p in book_of(c).lines_on(c.key[pid]) if p['settled'] in MARKET.SIDES)
+    top = m['tests']['diversity']['value']
+    return MARKET.ready(m['tests']['people']['value'], 1.0 if top is None else top, m['filed'], paid)
 
 # ------------------------------------------------------------------------------------------------ a war of ideas
 # The owner's request (December 2026): "an API that would let people have a 'war of ideas' that allows them to start
@@ -7141,9 +7176,8 @@ def book_of(c):
         settled = {}
         for r in PRED.tracker(c)['resolved']:
             if r['outcome'] in ('came true', 'did not'): settled[c.key[r['page']]] = 'agree' if r['outcome'] == 'came true' else 'disagree'
-        marks, posted, recounts = getattr(c, 'marks', {}), getattr(c, 'posted', {}), getattr(c, 'recounts', {})
+        marks, recounts = getattr(c, 'marks', {}), getattr(c, 'recounts', {})
         c._book = MARKET.Book(getattr(c, 'stakes', []), truth_of, settled.get, lambda key, due: marks.get((key, due)),
-                              lambda key, due: posted.get((key, due), ()),
                               lambda key, due, commit: RECOUNT.left_out(recounts.get(RECOUNT.pool(key, due, commit), ())))
     return c._book
 
@@ -7261,7 +7295,11 @@ def render_should(c, title):
         for side, name in (('agree', 'Strongest argument for'), ('disagree', 'Strongest argument against')):
             best = strongest_line(c, pid, side)
             if best: under.append(f'{name}: {best}')
-        under.append(f'Bet that this Score will be {score_bet_links(c, pid)} · <a href="p/{c.href(pid)}#market-question">Market Question</a>')
+        now = book_of(c).line(x['page'], bet_month(c)[1])
+        began = pool_line(now) if now else sf(began_at(c, x['page']))
+        bet = (f'Bet that this Score ends {bet_month(c)[0]} {score_bet_links(c, pid)} than {began}, where it began' if MARKET.takes_bets(today) else
+               f'Bets for {bet_month(c)[0]} are closed, and the next open on {bet_days(c)[1]}')
+        under.append(bet + (f' · <a href="p/{c.href(pid)}#market-question">Market Question</a>' if ready_of(c, pid)[0] else ''))
         o.append(f'<tr id="{ISSUES.slug(x["issue"])}"><td class="rk">{i}</td><td class="t"><a href="p/{c.href(pid)}">{esc(c.standalone(pid))}</a>'
                  + ''.join(f'<div class="src">{u}</div>' for u in under)
                  + f'</td><td class="sc">{score_text(c, pid)}</td><td>{dollars(x["volume"])}</td></tr>')
@@ -7291,9 +7329,10 @@ def render_should(c, title):
                                             'and the short and long term on both sides.' + means),
         ('Truth is not a probability', 'A price is what bettors expect. Truth is how far the evidence filed here supports the claim, and 0.50 means nothing '
                                        'sourced has moved it yet, so a gap is a question to argue and not advice to buy or sell.'),
-        ('Betting on the argument', 'The two links under each belief bet play money that its Score will rise or fall. The Market Question on its page asks an '
-                                    'exchange to take bets on which side will be ahead.'),
-        ('What could go wrong with that', 'Anyone can move a Score by posting. The pools here pay no winnings to an account that posted; an outside exchange would need a rule of its own.' + (f' Whether exchanges should list such a bet is <a href="p/{c.href(c.tabs[SHOULD_BET])}">argued here too</a>.' if SHOULD_BET in c.tabs else ''))],
+        ('Betting on the argument', 'The two links under each belief bet play money that its Score will end the month higher or lower than it began it. Bets are taken '
+                                    'from the 1st to the 15th and paid on the last day.'),
+        ('Play money, for now', 'A bettor who argues can win, which is the reason to bet: it pays both sides to find the holes in the other&rsquo;s case. The pools here are play money, '
+                                'and a Score is offered to an exchange only once its page has enough people and arguments to be steady (<a href="method.html#score-bets">the bar</a>).' + (f' Whether exchanges should list such a bet is <a href="p/{c.href(c.tabs[SHOULD_BET])}">argued here too</a>.' if SHOULD_BET in c.tabs else ''))],
         [('invest.html', 'Investing'), ('bets.html', 'Betting'), ('predictions.html', 'Predictions')]))
     o.append(take_part_foot('a reason for or against any of these goes on its own page.'))
     o.append(stamp(c) + FOOT)
@@ -7321,8 +7360,9 @@ def render_bets(c, title):
              ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when what is '
               f'recorded weighs {PRED.SETTLED_AT:.2f} or more toward it happened, and did not when it weighs {PRED.SETTLED_AT:.2f} or more toward it did not; '
               'in between the pool stays open. The highest Truth first.'))
-    on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score be higher on the day the pool settles than the number to beat? That is the Score when it opened, unless a change in how Scores are counted has moved it. Soonest first.'),
-                 ('scored', 'On a Score, settled', 'The Score recorded for the day, beside the Score the pool opened at.'))
+    on_scores = (('scores', 'On a Score', 'Will the page&rsquo;s Score end the month higher than it began it? Bets are taken from the 1st to the 15th and paid on the Score written down for the last day. Soonest first.'),
+                 ('scored', 'On a Score, settled', 'The Score written down for the last day of the month, beside the Score the month began at.'))
+    last_bet, opens = bet_days(c)
     pools = book.lines_on()
     listed = ([(key, one_per_prediction(tr[src])) for key, src, _, _ in parts]
               + [('scores', [p for p in pools if p['settled'] is None]), ('scored', [p for p in pools if p['settled'] is not None])])
@@ -7332,8 +7372,8 @@ def render_bets(c, title):
     money = bool(tot['bet'])
     def score_table(rows, settled=False):
         """Pools on a Score. An open one shows the Score it opened at beside the Score now, and takes a bet while the
-        month it opened in lasts; a settled one shows the Score recorded for its day and what became of the money."""
-        h = ['<table class="scored"><thead><tr><th>Belief or claim</th><th>' + ('Settled' if settled else 'Settles') + '</th><th>Score when it opened</th>'
+        first fifteen days of its month last; a settled one shows the Score recorded for its day and what became of the money."""
+        h = ['<table class="scored"><thead><tr><th>Belief or claim</th><th>' + ('Settled' if settled else 'Settles') + '</th><th>Score as the month began</th>'
              '<th>' + ('Score on the day' if settled else 'Score now') + '</th><th>On higher</th><th>On lower</th>'
              '<th>' + ('Outcome' if settled else 'The pool says') + '</th></tr></thead><tbody>']
         for p in rows:
@@ -7346,18 +7386,15 @@ def render_bets(c, title):
                     last = 'returned'
                     under = ('The page was gone on the day' if p['mark'] == MARKET.GONE else
                              ('The Score was exactly that' if ruled else 'The Score was where it opened') if MARKET.shown(p['mark']) == p['line_now'] else
-                             'Nobody who could be paid backed the side that was right') + ', so every stake was returned.'
+                             'Nobody backed the side that was right') + ', so every stake was returned.'
                 else:
                     last = 'higher' if p['settled'] == 'agree' else 'lower'
-                    under = f'Paid out: {play(p["total"] - sum(v for k, v in p["paid_out"].items() if MARKET._who(k) in p["barred"]))} to the side that said {last}.'
-                    if p['barred']:
-                        under += (' Stake returned with no winnings, having added to the page or to a page beneath it after the pool opened: '
-                                  + ', '.join(esc(x) for x in p['barred']) + '.')
+                    under = f'Paid out: {play(p["total"])} to the side that said {last}.'
             else:
                 at = sf(score_value(c, pid)) if pid is not None else ''
                 last = f'{pct(p["share"])} higher' if p['share'] is not None else ''
-                under = (f'A bet placed in {month} joins this pool: {score_bet_links(c, pid)}' if p['due'] == this_month and pid is not None else
-                         'Closed to new bets.' if p['due'] >= today.isoformat() else
+                under = (f'Bets are taken to {last_bet}: {score_bet_links(c, pid)}' if p['due'] == this_month and MARKET.takes_bets(today) and pid is not None else
+                         f'Closed to new bets since {last_bet}.' if p['due'] == this_month else
                          'Its day has passed. The pool is paid when the Score for that day is written down, by a job that runs daily.')
             h.append(f'<tr><td class="t">{name}<div class="src">{ruled}{under}</div></td><td>{p["due"]}</td><td>{sf(p["line"])}</td><td>{at}</td>'
                      f'<td>{play(p["agree"])}</td><td>{play(p["disagree"])}</td><td class="sc">{last}</td></tr>')
@@ -7394,11 +7431,11 @@ def render_bets(c, title):
         ('One pool', 'All the money on a prediction is one pool. When what happened is recorded on the prediction&rsquo;s page, the whole pool goes to the side '
                      'that was right, split in proportion to what each person put in.'),
         ('When nobody was right', 'If nobody backed the right side, every stake is returned.'),
-        ('A bet on a Score', 'Every belief and claim page has two links to bet that its Score will be higher, or lower, on the last day of the month '
-                             'after the bet than on the day that month&rsquo;s first bet was recorded. The whole pool goes to the side that was right.'),
+        ('A bet on a Score', 'Every belief and claim page has two links to bet that its Score will end the month higher, or lower, than it began it. Bets are taken from the 1st '
+                             'to the 15th, and the whole pool goes to the side that was right on the last day (<a href="method.html#score-bets">the month, day by day</a>).'),
         ('Rule change', 'A change in how Scores are counted moves the number to beat as far as it moved the Score (<a href="method.html#recounts">how that is found</a>).'),
-        ('Nobody wins by posting', 'An account that adds anything to the page, or to a page beneath it, after the pool opens gets its stake back '
-                                   'when it was right, and no winnings.'),
+        ('Whoever argues can win', 'A bettor may add reasons and findings to the page and is paid like anyone else. What is added in the last week of a month '
+                                   'counts for part of its weight on the last day.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. No amount invested or bet moves a score.'),
         ('Placing a bet', GITHUB_FORM % 'Each link that places a bet' + ' An account here is that GitHub login.'),
@@ -10664,7 +10701,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     c.votes, c.vote_latest, c.vote_rows, c.relevance = read_votes(content, detail=True) if os.path.isdir(content) else ({}, {}, [], {})
     # play money staked on a page: shown on the investing and betting views, and read by no score (market.py)
     c.stakes = MARKET.read(content)
-    c.marks, c.posted = MARKET.read_marks(content), MARKET.read_posted(content)
+    c.marks = MARKET.read_marks(content)
     # what a change in how Scores are counted did to a belief, a war or a pool, which a war, a pool and a game leave out (recount.py)
     c.recounts = RECOUNT.read(content)
     # how each belief and claim page's Score has moved: shown on the page and in the files a game reads, and read by no score (history.py)
@@ -10740,6 +10777,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     for pid in c.specs: _write(os.path.join(outdir, 'p', c.key[pid] + '.txt'), OP.print_page(tables, c.key[pid], 1, 'words', now))
     for tkey in c.topics: _write(os.path.join(outdir, 't', tkey + '.txt'), OP.print_page(tables, tkey, 1, 'words', now))
     with open(os.path.join(outdir, 'method.html'), 'w') as fh:
+        c.steady = any(ready_of(c, p)[0] for p in c.beliefs)
         fh.write(finish(method.render(c, Html(c, 'p/'), esc, f2, pct, CONST, CONST_MEANING, WIKI, page_script(), help_line())))
     _write(os.path.join(outdir, 'ise.css'), CSS + ADS.CSS)
     _write(os.path.join(outdir, 'page.js'), page_js())

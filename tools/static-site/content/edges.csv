@@ -25403,3 +25403,9 @@ evid-about-twice-median-congress-already,argument,disagree,well-below-261-300-ce
 evid-about-twice-median-congress-already,argument,agree,,"A congressional salary is one person's pay, while the median household income counts everyone in the household.",,,,,,,,,,,,,,,tag: link.relevant
 argu-executive-branch-appointees-executive-branch,argument,disagree,federal-law-lets-officials-put,,26 U.S.C. 1043,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/1043 | checked: 2026-12-27 | tag: link.weaker-only
 argu-executive-branch-appointees-executive-branch,argument,agree,congress-could-extend-26-u,,,,,,,,,,,,,,,,tag: link.relevant
+prediction-markets-let-people-bet,argument,agree,well-informed-bet-score-argument,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+prediction-markets-let-people-bet,argument,agree,bets-score-argument-expose-every,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+prediction-markets-let-people-bet,argument,agree,bettor-who-can-win-posting,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+prediction-markets-let-people-bet,argument,agree,bet-settles-end-month-scoring,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-bettors-could-move-prediction-markets,argument,disagree,one-new-reason-moves-score,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-bettors-could-move-prediction-markets,argument,disagree,prediction-market-can-take-bets,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28

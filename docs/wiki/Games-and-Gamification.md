@@ -90,19 +90,27 @@ For example, Ann puts 100 on yes and Bob puts 300 on no. It comes true, and Ann 
 
 ### Bets on a Score
 
-- **The question.** Will this page's Score be higher or lower than it was when the pool opened?
-- **The pool.** Every bet placed on one page in one month is one pool. Its first bet fixes the Score to beat, at two decimals.
-- **The day.** It settles on the last day of the month after. A bet placed on 24 December 2026 settles on 31 January 2027.
-- **The record.** Once the day is over, `marks.py` writes the Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
-- **The payout.** The money on the wrong side is shared among the accounts on the right side, in proportion to their stakes.
-- **A change in the rule.** When the way a Score is counted changes, the number to beat moves as far as the change moved the page's Score, so a bet is decided by what was filed.
-- **Refunds.** Every stake is returned if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.
+- **The question.** Will this page's Score end the month higher or lower than it began it?
+- **The pool.** Every bet placed on one page in one month is one pool. The number to beat is the Score as the month began: everything filed before the 1st, at two decimals.
+- **The month.** Every day is a UTC day.
+  - The 1st: the rule for the month is in force, each page's Score is its line, and bets open.
+  - The 1st to the 15th: bets are taken.
+  - The 15th: bets close. The change proposed for next month's rule is shown beside every Score.
+  - The 25th: that proposal can no longer be changed.
+  - The last day: every pool is paid on the Score written down for that day.
+  - The 1st: the proposal becomes the rule and the next bets open.
+- **The Score it ends at.** Everything filed by the end of the last day, with each entry counted a seventh for each day it has stood and in full from the seventh. An entry posted on the last day counts a seventh, so whatever decides a pool has been there long enough to be answered.
+- **The record.** Once the day is over, `marks.py` writes that Score down in `marks.csv` and never rewrites it. The pool is paid from that record.
+- **The payout.** The whole pool goes to the side that was right, in proportion to stakes. With H on higher and W on lower, a dollar on higher pays (H + W) / H.
+- **What the pool says.** p = H / (H + W) is the pool's forecast that the Score rises. Somebody who thinks the chance is q expects q / p - 1 on a dollar bet on higher, so a bet pays only for being more right than the pool.
+- **A change in the rule.** How a Score is counted changes on the 1st and at no other time. If a fault has to be mended inside a month, the number to beat moves as far as the change moved the page's Score, so a bet is still decided by what was filed.
+- **Refunds.** Every stake is returned if the Score ends exactly where it began, if the page is gone, or if nobody backed the side that was right.
 
-**Nobody wins by posting.** A Score counts a reason from the day it is posted, so without a rule a player could bet "higher", post a reason and collect. An account that adds anything to the page, or to a page beneath it, between the opening of the pool and the end of its day gets a winning stake back with no winnings, and loses a losing one. Who had posted is written down with the Score, so nothing filed later takes back what was won. A bet from an account that has already posted since the pool opened is refused.
+**Whoever argues can win.** An account that bets "higher" and then files the reason that raises the Score is paid like any other. That is what the bet is for: it gives people on both sides a reason to do the work, to find the hole in a bad argument and say so on the page. The owner, December 2026: "Posters can win. That is the whole point." A bad argument posted to win a bet is answered by the people with money on the other side, and one posted in the last week counts for part of its weight.
 
-For example, Ann and Cat each put 100 on higher, and Bob puts 300 on lower. The Score goes from 1.50 to 1.75, but Cat posted a reason after the pool opened. Ann is paid 400, Cat gets her 100 back, and Bob loses his 300. The rule has one known gap: it cannot tell when two accounts act together.
+For example, Ann and Cat each put 100 on higher, and Bob puts 300 on lower. Cat files a sourced finding on the 10th, Bob's answer to it does not hold up, and the Score goes from 1.50 to 1.75. Ann and Cat are paid 250 each, and Bob loses his 300.
 
-A bet and a war treat posting in opposite ways, on purpose. In a war, posting is how you fight. In a bet, it is how you would cheat.
+A bettor is betting on which side has the better case as this month's rule counts it. Where a weak argument can move a Score, that is a fault in the rule. The pools are where it shows, and the fix goes into next month's rule, which everyone can try from the 15th.
 
 ## Kalshi and Polymarket
 
@@ -117,9 +125,9 @@ Neither exchange lets another site open a market. Both take suggestions from any
 
 ### Which Scores are offered there
 
-Only the Scores of the pages on [What should happen](https://myklob.github.io/ideastockexchange/beliefs/should.html): the issues with the most money bet on them at Polymarket, each with a page that argues what should be done about it. Each of those pages asks an exchange one more question: will its Score be above zero on a named day, a June 30 or a December 31? The nightly job writes that day's Score down once and never changes it, so there is one figure to settle by. The issues and their markets are rows of `content/issues.csv`, and the rule is `issues.py`.
+Only the Scores of the pages on [What should happen](https://myklob.github.io/ideastockexchange/beliefs/should.html): the issues with the most money bet on them at Polymarket, each with a page that argues what should be done about it. Each of those pages can ask an exchange one more question: will its Score be above zero on the last day of next month, which is which side is ahead when the month ends? The nightly job writes the Score of every such page down at the end of every month and never changes it, so there is one figure to settle by. The issues and their markets are rows of `content/issues.csv`, and the rule is `issues.py`.
 
-The weakness is that anyone can move a Score by posting. The site's own pools pay no winnings to a player who posted. An outside exchange would need a rule of its own, and the question says so. Neither exchange has listed one. Whether either should is [argued as a belief](https://myklob.github.io/ideastockexchange/beliefs/p/prediction-markets-let-people-bet.html), with reasons both ways.
+**Play money, for now.** A Score is worded for an exchange only once its page has 25 accounts filing on it or beneath it, none with more than a quarter of what is filed, 50 reasons, findings and predictions, and three monthly pools paid in play money (`market.READY`). With that many people watching, one new reason moves a Score by little and is answered quickly. The four numbers are this site's judgment. No page meets them yet, so every bet on a Score is play money. Whether an exchange should take such bets at all is [argued as a belief](https://myklob.github.io/ideastockexchange/beliefs/p/prediction-markets-let-people-bet.html), with reasons both ways.
 
 A prediction does not have that problem. Nobody can make a hurricane arrive by posting about it.
 

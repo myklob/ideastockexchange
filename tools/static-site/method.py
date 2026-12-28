@@ -7,7 +7,7 @@ cannot describe a rule the site is not running.
 The last section is the one that makes the rest credible. A methodology page without a limitations section is
 marketing.
 """
-import os, sys
+import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import evidence as EV
 import confidence as CF
@@ -484,21 +484,43 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         ('A correction', 'Editing the issue a stake was made with corrects the stake, until the day it was made is over (UTC). After that the stake stands, so nobody prices '
                          'shares again at a later day&rsquo;s price or takes a bet back out of a pool.'),
         ('The ledger', f'It is <code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>, and holds {len(getattr(c, "stakes", []))} today.')))
+    import next_rule as NEXT
+    R = MARKET.READY
+    proposed = NEXT.shown(PRED.today_of(c))
     o.append(ruled('score-bets', 'A bet on a Score',
-        ('The question', 'Whether the Score of a belief or claim page will be higher or lower on a set day than it was when the betting opened. The first '
-                         'bet fixes the number to beat: the Score that day, to the two decimals a page shows. The ledger carries it beside every bet in the pool.'),
-        ('The pool', 'Every bet placed on one page in one month is one pool. It settles on the last day of the month after, so the last bet into it still has a month to run.'),
-        ('The Score it ends at', 'Once the pool&rsquo;s day is over, in UTC, a job that runs every night works out the Score the page had when that day ended, from the tables as they '
-                                 'stood then and by the rule in force then. It writes the Score to <code>content/marks.csv</code>, one row per pool with the day it was taken, and '
-                                 'never rewrites it. Nothing filed after the day ended is in that number.'),
-        ('Who is paid', 'The money on the side that was wrong is shared among the accounts on the side that was right, in proportion to what each put in. Every stake is returned '
-                        'if the Score shows exactly the number to beat, if the page is gone, or if nobody who can be paid was right.'),
-        ('Nobody wins by posting', 'A Score counts every reason from the day it is posted. So an account that adds anything to the page, or to a page beneath it, between the opening '
-                                   'of the pool and the end of its day is paid no winnings from that pool: a stake that was right is returned, a stake that was wrong is lost, and a '
-                                   'bet from an account that has posted since the pool opened is refused. Who had posted is written down with the Score, from the same tables, so '
-                                   'nothing filed later takes back what was won. The rule stops one account doing both; it cannot tell when two accounts act together. A share remains '
-                                   'the way to gain by arguing, because its price is the truth score, which waits for evidence.'),
-        ('A change in how Scores are counted', 'The number to beat moves as far as the change moved the page&rsquo;s Score (<a href="#recounts">how that is found</a>).'),
+        ('The question', 'Will the Score of a belief or claim page end the month higher or lower than it began it? The number to beat is the Score as the month began: '
+                         'everything filed before the 1st, to the two decimals a page shows. It is the same for everyone in the pool, and the ledger carries it beside every bet.'),
+        ('The month', f'Every day is a UTC day. <strong>The 1st</strong>: the rule for the month is in force, each page&rsquo;s Score is its line, and bets open. '
+                      f'<strong>The 1st to the {MARKET.LAST_BET}th</strong>: bets are taken. <strong>The {NEXT.BETA}th</strong>: bets close, and the change proposed for next month '
+                      f'is shown beside every Score. <strong>The {NEXT.LOCK}th</strong>: that proposal can no longer be changed. <strong>The last day</strong>: every pool is paid on the Score '
+                      'written down for that day. <strong>The 1st</strong>: the proposal becomes the rule and the next bets open.'),
+        ('Why bets close on the 15th', 'A bet on the last day would be placed with the answer nearly known and would take a share from everyone who bet before it was. '
+                                       'After the 15th the arguing goes on and the money waits.'),
+        ('The Score it ends at', f'Everything filed by the end of the last day, with each reason, finding or prediction counted by how long it has stood: a seventh for each day, '
+                                 f'the day it was posted included, and in full from the {MARKET.FULL}th. In symbols, an entry posted <em>d</em> days before the month ends counts '
+                                 f'min(1, (<em>d</em> + 1) / {MARKET.FULL}) of what it weighs. An entry posted on the last day counts a seventh, so whatever decides a pool has been '
+                                 'on the page long enough to be answered. A job that runs every night writes that Score to <code>content/marks.csv</code> once the day is over and never rewrites it.'),
+        ('Who is paid', 'The whole pool goes to the side that was right, in proportion to what each account put in. With <em>H</em> play dollars on higher and <em>W</em> on lower, '
+                        'a dollar on higher pays (<em>H</em> + <em>W</em>) / <em>H</em> when the Score ends higher, and a dollar on lower pays (<em>H</em> + <em>W</em>) / <em>W</em> when it ends lower. '
+                        'Every stake is returned if the Score ends exactly where it began, if the page is gone, or if nobody backed the side that was right.'),
+        ('What the pool says', '<em>p</em> = <em>H</em> / (<em>H</em> + <em>W</em>) is the pool&rsquo;s own forecast that the Score will rise. Somebody who thinks the chance is <em>q</em> '
+                               'expects to make <em>q</em> / <em>p</em> &minus; 1 on each dollar bet on higher, which is more than nothing only when <em>q</em> is above <em>p</em>. '
+                               'So a bet pays for being more right than the pool, and the earlier a bet is placed the less it knows of where the pool will end.'),
+        ('Whoever argues can win', 'An account that bets and then files the reason or the finding that moves the Score is paid like any other. That is what the bet is for: '
+                                   'it gives people on both sides a reason to do the work, to find the hole in a bad argument and to say so on the page. The owner, December 2026: '
+                                   '&ldquo;Posters can win. That is the whole point.&rdquo; A bad argument posted to win a bet is answered by the people with money on the other side, '
+                                   'and one posted in the last week counts for part of its weight.'),
+        ('What a bet is on', 'The Score is counted by a published rule, and for one month the rule stands. A bettor is betting on which side has the better case as that rule '
+                             'counts it. Where a weak argument can move a Score, that is a fault in the rule, and the pools are where it shows; the fix goes into next month&rsquo;s.'),
+        ('Next month&rsquo;s rule', f'How a Score is counted changes on the 1st of a month and at no other time. From the {NEXT.BETA}th a page shows what its Score would be under the change '
+                                    'proposed for next month, beside the Score it has, so the change can be tried before any bet is placed under it. '
+                                    + (' '.join(f'Proposed for {datetime.date.fromisoformat(p["month"] + "-01"):%B %Y}: {esc(p["says"])}' for p in proposed) if proposed else '')),
+        ('A change inside a month', 'Should the count change inside a month all the same, to mend a fault, the number to beat moves as far as the change moved the page&rsquo;s Score '
+                                    '(<a href="#recounts">how that is found</a>), so the pool is still decided by what was filed.'),
+        ('Play money, for now', f'These pools are play money. A Score is worded as a question for an exchange that takes real money only once its page has {R["people"]} accounts filing on it or beneath it, '
+                                f'none of them with more than {R["share"]:.0%} of what is filed, {R["entries"]} reasons, findings and predictions, and {R["pools"]} monthly pools paid. '
+                                'With that many people watching, one new reason moves a Score by little and is answered quickly. The four numbers are this site&rsquo;s judgment.'
+                                + ('' if getattr(c, 'steady', False) else ' No page meets all four yet.')),
         ('One way only', 'No score reads the ledger or the record of Scores.')))
     import exchanges as EXCH
     K, P = EXCH.EXCHANGES['kalshi'], EXCH.EXCHANGES['polymarket']
@@ -522,10 +544,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                       'it stands. No such card of Kalshi&rsquo;s was found on December 27, 2026, and its developer agreement, read that day, keeps its prices for a member&rsquo;s own '
                       f'trading unless it agrees in writing ({out_link(EXCH.TERMS, "section 3")}), so a Kalshi link opens Kalshi.'),
         ('A question about a Score', 'One is worded for an exchange only on the pages that argue what should happen on the issues with the most money bet on them: will the Score be above '
-                                     'zero on the last day of the half year, which settles on the Score written down for that day. A Score counts every reason from the day it is posted, '
-                                     'so anyone can move it by posting, and the question says so. The site&rsquo;s own pools keep an account from winning that way; an outside exchange '
-                                     'would need a rule of its own, or real money on the number would pay people to post junk. That is this site&rsquo;s judgment, not something either '
-                                     'exchange has said.'),
+                                     'zero on the last day of next month, which is which side is ahead when the month ends, and settles on the Score written down for that day. '
+                                     'The Score of every such page is written down at the end of every month. The question is shown only once the page is steady enough for real money '
+                                     '(<a href="#score-bets">the bar</a>), and until then the bets on it are play money here.'),
         ('One way only', 'The site&rsquo;s questions go out. No price, volume or outcome on an exchange is read by any score, and a market&rsquo;s price is not copied onto a page.')))
     import wars as WARS
     o.append(ruled('wars', 'A war of ideas',
@@ -538,14 +559,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                             'hundredth of a point of Change.'),
         (f'Why {WARS.BASE:,} and {WARS.PER_POINT}', 'The two numbers are a judgment about what makes a game: one reason added to a belief moves its Score by about 0.25 to 0.33 on these tables and one finding '
                          f'by about 0.8, so a reason is worth about 30 of a side&rsquo;s {WARS.BASE:,} and a finding about 80.'),
-        ('Posting is how it is fought', 'This is the opposite of a bet on a Score, where an account that posts cannot win. A strength moves only with what is filed on the page or on a page '
+        ('Posting is how it is fought', 'As with a bet on a Score, whoever argues can win. A strength moves only with what is filed on the page or on a page '
                                         'beneath it, such as a reason, a finding or a prediction added, a source named for one already there, or one taken off. What is added counts from the '
                                         'day it is posted and is argued down like anything else on the page, so a side raises its strength by making its case where the other side can answer '
                                         'it. The war&rsquo;s page lists what has been added for each side since it began, and who added it.'),
         ('A recorded result', 'The part of the question it settles counts everything filed, on either side, for the side it came out on (<a href="#outcome">how</a>). So once more than half is '
                               'settled, a reason filed for the other side lowers that side&rsquo;s strength.'),
-        ('A last day', 'A war may be given one. Once that day is over, the daily job that records Scores for bets writes down the Score the page had on it, and the war reads that number '
-                       'from then on.'),
+        ('A last day', 'A war may be given one. Once that day is over, the daily job that records Scores for bets writes down the Score for it, and the war reads that number '
+                       'from then on. As for a bet, what was filed in the last week counts a seventh for each day it has stood, so a war is not won by what is posted in its last hour.'),
         ('Limits', f'An account can start {WARS.A_DAY} wars a day, and a second war over the same page with the same last day on the same day is the first one.'),
         ('For a game', 'Every war is a file a game or any other program can read, and once a day is enough: <a href="api.html">API</a> lists the addresses and fields.'),
         ('One way only', 'Scores go out; nothing a game does comes back, and no score reads a war.')))

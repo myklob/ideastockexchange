@@ -72,8 +72,8 @@ class Repository:
 def counted_here(case):
     """The job asks the code of a version for its Scores, and the repositories made up here hold none: for the length of a test the tables
     are counted by the code the tests stand beside. test_recount.TestTheCodeOfAVersion has the real thing."""
-    def ask(repo, code, content, into, pools=None):
-        try: return H.scores(content) if pools is None else H.posted(content, pools)
+    def ask(repo, code, content, into, day=None):
+        try: return H.scores(content) if day is None else H.settled(content, day)
         except Exception as e: return f'{type(e).__name__}: {e}'
     p = mock.patch.object(H.Repo, 'ask', ask); p.start(); case.addCleanup(p.stop)
 
@@ -914,7 +914,7 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
         import marks
         self.MARKS, self.r = marks, Repository(); self.addCleanup(self.r.close); counted_here(self)
 
-    def scores(self, today='2026-10-10'): return self.MARKS.asked(self.r.root, datetime.date.fromisoformat(today))[0]
+    def scores(self, today='2026-10-10'): return self.MARKS.asked(self.r.root, datetime.date.fromisoformat(today))
 
     def test_what_is_filed_after_the_day_is_over_is_not_in_it(self):
         said = []
@@ -990,44 +990,35 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
         finally: H.Repo.tables = real
         self.assertEqual(MK.read_marks(self.r.content), {})
 
-    def settled(self, today, bets, kinds=(), **typed):
-        """The job's step on `today`, and who is paid what by the pools `bets` are in, as (the day's Score, {login: won or lost})."""
+    def settled(self, today, bets):
+        """The job's step on `today`, and who is paid what by the pools `bets` are in, as (the Scores written down, {login: won or lost})."""
         MK.write(self.r.content, bets); day = datetime.date.fromisoformat(today)
-        with contextlib.redirect_stdout(io.StringIO()) as said: self.MARKS.take(self.r.content, day, *self.MARKS.asked(self.r.root, day))
-        self.said = said.getvalue(); marks, posted = MK.read_marks(self.r.content), MK.read_posted(self.r.content)
-        book = MK.Book(bets, lambda k: 0.5, None, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()))
-        return marks, posted, {l: round(a['won'] - a['lost'], 2) for l, a in book.accounts.items()}
+        with contextlib.redirect_stdout(io.StringIO()) as said: self.MARKS.take(self.r.content, day, self.MARKS.asked(self.r.root, day))
+        self.said = said.getvalue(); marks = MK.read_marks(self.r.content)
+        book = MK.Book(bets, lambda k: 0.5, None, lambda k, d: marks.get((k, d)))
+        return marks, {l: round(a['won'] - a['lost'], 2) for l, a in book.accounts.items()}
 
-    def test_who_had_posted_is_read_off_the_tables_of_the_pools_last_day_and_never_again(self):
-        """Who had added to the page was once read off the newest tables at every build: a winner who posted a year later lost what had been
-        won, and one who had been barred was paid once the page was folded into another."""
-        r = self.r; by = lambda who, day: dict(extra=f'added_by: {who} | added: {day}'); bet = lambda who, n, side, page='b': dict(key=page, login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date='2026-09-02', due='2026-10-31', line=-9.0, rows=2, commit=began)
-        early = ('b', 'argument', 'agree', 'r3', by('dan', '2026-09-01')); cat, ann = (*FOUND[:4], {**FOUND[4], **by('Cat', '2026-10-20')}), ('r1', 'argument', 'agree', 'g1', by('ann', '2026-11-01'))
-        began = r.commit('2026-09-01 08:00', [FOR, early]); r.commit('2026-10-20 08:00', [FOR, early, cat, BENEATH], e1='rct'); r.commit('2026-11-01 00:30', [FOR, early, cat, BENEATH, ann], e1='rct')
-        bets = [bet('ann', 1, 'agree'), bet('cat', 2, 'agree'), bet('dan', 3, 'agree'), bet('eve', 4, 'disagree'), bet('eve', 5, 'agree', 'r1'), bet('cat', 6, 'disagree', 'r1')]
-        want = {'ann': 5.0, 'cat': -10.0, 'dan': 5.0, 'eve': 0.0}
-        marks, posted, paid = self.settled('2026-11-01', bets)
-        self.assertEqual((set(marks), posted, paid), ({('b', '2026-10-31'), ('r1', '2026-10-31')}, {('b', '2026-10-31'): ('cat',)}, want))
-        # the page goes, and everybody who won posts: nobody is paid anything else
-        r.commit('2026-11-05 08:00', [('r1', 'argument', 'agree', 'g1', by('dan', '2026-11-05'))]); self.assertEqual(self.settled('2026-11-06', bets), (marks, posted, want))
+    def test_a_reason_filed_in_the_last_week_counts_by_the_days_it_has_stood_and_whoever_filed_it_is_paid(self):
+        """cat bets that the Score will rise and files a reason three days before the month ends. It counts three sevenths of what
+        it weighs in the Score the pool is paid on, cat is paid like anyone else, and what is filed afterwards changes nothing."""
+        r = self.r; late = ('b', 'argument', 'agree', 'r3', dict(extra='added_by: cat | added: 2026-10-29'))
+        raw = lambda: (lambda c: RS.score_value(c, c.tabs['b']))(RS.Corpus(r.content, 'x'))
+        began = r.commit('2026-09-01 08:00', [FOR]); before = raw()
+        r.commit('2026-10-29 08:00', [FOR, late]); after = raw()
+        self.assertGreater(after - before, 0.05, 'the reason has to move the Score for this to show anything')
+        bet = lambda who, n, side: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date='2026-10-02', due='2026-10-31', line=H.shown(before), rows=1, commit=began)
+        bets = [bet('cat', 1, 'agree'), bet('eve', 2, 'disagree')]
+        marks, paid = self.settled('2026-11-01', bets); got = marks['b', '2026-10-31']
+        self.assertAlmostEqual(got, before + (after - before) * 3 / 7, delta=0.006)
+        self.assertEqual(paid, {'cat': 10.0, 'eve': -10.0}, 'an account that argued for the side it bet on was not paid')
+        score_of = self.scores('2026-12-01')
+        self.assertEqual(score_of('b', '2026-11-04'), H.shown(after), 'from its seventh day a reason counts in full')
+        self.assertEqual(score_of('b', '2026-10-28'), H.shown(before))
+        r.commit('2026-11-05 08:00', [FOR, late, AGAINST]); self.assertEqual(self.settled('2026-11-06', bets), (marks, paid), 'a Score written down was written again')
 
-    def test_each_pool_on_a_page_bars_who_had_posted_since_it_opened_itself(self):
-        """One account adds a reason between the openings of two pools on one page. Asked with the count the later one opened at, the
-        earlier one would pay it."""
-        by = dict(extra='added_by: cat | added: 2026-09-10'); began = self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-10 08:00', [FOR, ('b', 'argument', 'agree', 'r3', by)])
-        bet = lambda who, n, side, date, due, rows: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date=date, due=due, line=-9.0, rows=rows, commit=began)
-        bets = [bet(who, n + k, side, *when) for n, when in ((1, ('2026-09-02', '2026-10-31', 1)), (3, ('2026-10-02', '2026-11-30', 2))) for k, (who, side) in enumerate((('cat', 'agree'), ('eve', 'disagree')))]
-        self.assertEqual(self.settled('2026-11-01', bets)[1], {('b', '2026-10-31'): ('cat',)}); self.assertEqual(self.settled('2026-12-01', bets)[1], {('b', '2026-10-31'): ('cat',)}, 'an entry the second pool opened with bars somebody')
-
-    def test_a_day_whose_code_cannot_say_who_had_posted_goes_on_waiting(self):
-        self.r.commit('2026-09-01 08:00', [FOR]); self.waits(self.r.content, ('b', '2026-10-31')); bets, here = MK.read(self.r.content), H.posted
-        def no(content, pools): raise KeyError('added_by')
-        with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[:2], ({}, {}))
-        self.assertIn('::warning::Who had added to the pages bet on by the end of 2026-10-31 cannot be told (KeyError: ', self.said)
-        with mock.patch.object(H, 'posted', here): self.assertEqual(set(self.settled('2026-11-01', bets)[0]), {('b', '2026-10-31')})
-        # a page that is gone pays every stake back whoever posted, so nobody needs to be told of
-        bets += [{**bets[0], 'key': 'x9'}]
-        with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[0]['x9', '2026-10-31'], MK.GONE)
+    def test_the_score_for_a_day_is_the_pages_own_where_nothing_is_newer_than_a_week(self):
+        self.r.commit('2026-09-01 08:00', [FOR, AGAINST, FOUND, BENEATH], e1='rct')
+        self.assertEqual(H.settled(self.r.content, '2026-09-30'), H.scores(self.r.content))
 
 
 class TestTheRecordOnTheSite(unittest.TestCase):
