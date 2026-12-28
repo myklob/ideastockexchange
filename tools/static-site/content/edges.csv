@@ -13106,7 +13106,7 @@ elon-musk-said-starship,argument,disagree,elon-musk-said-september-2026,,space.c
 every-starship-upper-stage-flown,argument,disagree,ship-42-launched-starship-flight,,cbsnews.com,,,,,,,,,,,,,,url: https://www.cbsnews.com/news/spacex-catch-starship-rocket/ | checked: 2026-11-21 | tag: truth.premise-false
 who-declared-nine-public,argument,disagree,who-s-director-general-determined,,who.int,,,,,,,,,,,,,,url: https://www.who.int/groups/h1n1-ihr-emergency-committee | checked: 2026-11-21 | tag: challenge.misquoted
 officials-financial-holdings-currently,evidence,agree,politicians-personal-wealth-interests,,"Tahoun and van Lent, Review of Finance 23(1), 37-74 (2019)",,,,,,,,,,,,,,url: https://doi.org/10.1093/rof/rfy015 | checked: 2026-12-05
-members-congress-president-barred,component,,barring-members-congress-president,,,,,,,,,,,,,,,,type: Causal | stated: N | lb: Y | tag: meaning.component
+members-congress-president-barred,argument,agree,barring-members-congress-president,,,,imp-barring-members-congress-members-congress,,,,,,,,,,,,tag: truth.reason-for
 members-congress-president-barred,argument,agree,disclosure-has-failed-check,,,argu-disclosure-has-failed-members-congress,,,,,,,,,,,,,tag: truth.reason-for
 members-congress-president-barred,argument,agree,trading-closed-briefing-almost,,,argu-trading-closed-briefing-members-congress,,,,,,,,,,,,,tag: truth.reason-for
 members-congress-president-barred,argument,disagree,members-keep-property-rights,,,argu-members-keep-property-members-congress,,,,,,,,,,,,,tag: truth.reason-against
@@ -25409,3 +25409,18 @@ prediction-markets-let-people-bet,argument,agree,bettor-who-can-win-posting,,,,,
 prediction-markets-let-people-bet,argument,agree,bet-settles-end-month-scoring,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
 argu-bettors-could-move-prediction-markets,argument,disagree,one-new-reason-moves-score,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
 argu-bettors-could-move-prediction-markets,argument,disagree,prediction-market-can-take-bets,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+members-congress-president-barred,argument,agree,barring-members-congress-president-owning,,,argu-barring-members-congress-members-congress-2,imp-barring-members-congress-members-congress-2,uniq-barring-members-congress-barring-members,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-barring-members-congress-members-congress-2,argument,agree,rule-rewards-officials-wrong-thing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,software-designer-fixes-bug-rewards,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,arguing-over-whether-members-congress,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,whether-official-used-public-office,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rule-rewards-officials-wrong-thing,argument,agree,rules-government-designed-produce-best,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+argu-barring-members-congress-members-congress-2,argument,agree,rules-keep-elected-officials-using,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+rules-keep-elected-officials-using,argument,agree,united-states-has-long-history,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+members-congress-president-barred,argument,agree,chance-own-trade-individual-stocks,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+members-congress-president-barred,argument,agree,owning-individual-stocks-unnecessary-temptation,,,,,uniq-owning-individual-stocks-barring-members,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+uniq-owning-individual-stocks-barring-members,argument,disagree,temptation-use-public-office-private,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28 | tag: uniq.overlap
+imp-barring-members-congress-members-congress,argument,disagree,case-barring-members-congress-president,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28 | tag: imp.side-issue
+case-barring-members-congress-president,argument,agree,rule-rewards-officials-wrong-thing,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28
+imp-barring-members-congress-members-congress-2,argument,agree,any-risk-policy-about-what,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28 | tag: imp.central
+uniq-barring-members-congress-barring-members,argument,agree,incentive-use-public-office-private,,,,,,,,,,,,,,,,added_by: myklob | added: 2026-12-28

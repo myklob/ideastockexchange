@@ -143,7 +143,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<h3 class="sub">Two kinds of page score themselves differently</h3>')
     o.append('<p class="blurb">A linkage, uniqueness, equivalence or driver page is argued like any other claim and scores by the rules above. Two are not.</p>')
     o.append('<p class="form" id="importance-page"><span class="lab">Importance page</span> max over the interests it lists of Truth(the interest) × Linkage(how much the row speaks to it)</p>')
-    o.append('<p class="blurb">A maximum and not a sum, because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important. That linkage is itself an argued page where one exists, and the labelled constant for linkage where none does. An importance page with nothing listed under it reads its own starting point, which is 0.50 unless it cites something.</p>')
+    o.append('<p class="blurb">A maximum and not a sum, because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important. That linkage is itself an argued page where one exists, and the labelled constant for linkage where none does. An importance page with nothing listed under it reads its own starting point, which is 0.50 unless it cites something. Reasons filed there that the row matters more or less are shown on the page and read by no score yet.</p>')
     o.append('<p class="form" id="media"><span class="lab">Media page</span> quality from its own argument rows, influence from its Influence Arguments rows, each by the argued-truth rule above</p>')
     o.append('<p class="blurb">Quality is craft: is the work accurate in its checkable facts, well reasoned, well made, built on primary sources. Influence is effect: is it cited, did it change minds on record, does a decision trace to it. Both start at 0.50 and stay there until somebody argues them. Neither says whether what the work backs is true; that is read from the belief pages that cite it, as each belief&rsquo;s truth on a scale from &minus;1 to +1 (turned around where the work argues against the belief), averaged with the work&rsquo;s linkage to each belief as the weight; that average is the work&rsquo;s Media truth score. A work&rsquo;s row on a belief page ends in Quality &times; Linkage &times; Influence &times; Importance and is shown, not counted: the belief&rsquo;s score is its reasons, findings and predictions, because a book is a container for reasons rather than a reason. The yardsticks the list of best works ranks by, and what each one means, are on <a href="lists.html#works">the lists page</a>.</p>')
     o.append('<h3 class="sub">The evidence tiers</h3>')
@@ -452,6 +452,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  + (f' {rep["reasons"]:,} more are a reason and the claim it argues, which share their subject and are never weighed '
                     f'side by side; such a pair is listed only at {MERGE:.2f} or more, where the reason says the claim again.'
                     if rep.get('reasons') else '')
+                 + (f' {rep["helping"]:,} more are an argument or its conclusion and a helping argument listed for that step, which '
+                    f'names the subject of both and is never weighed beside either; such a pair is listed only at {MERGE:.2f} or more.'
+                    if rep.get('helping') else '')
                  + '</p>')
     else:
         o.append('<p class="tot">Nothing in this corpus is above the flag.</p>')

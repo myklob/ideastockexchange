@@ -452,9 +452,22 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    share the values Christmas celebrates. They are filed on the reason's linkage page, because
    they belong to that one step; the linkage reads no higher than the weakest holds up; and a
    claim that only adds support, without which the reason would still bear on the belief, is a
-   reason to agree and not a helping argument. Whether the step needs one at all is argued from the
-   Respond link beside it on the linkage page, and showing that it does not loosens its hold. A reason
-   that needs none shows no line.
+   reason to agree and not a helping argument. Each helping argument is followed by its own
+   `Linkage`, how far the reason needs it: 1 until somebody files a reason that the reason bears on
+   the belief without it, and lower after (the owner, December 2026, of a claim listed as necessary
+   that he judged was not: "You would need linkage scores for these 'necessary' arguments"). That
+   number opens where such a reason is posted, on this page and on the linkage page alike, and
+   showing that the step does not need a helping argument loosens its hold. A reason that needs
+   none shows no line.
+   Under a reason that has them, a line reads `Similar arguments:` with the reasons on its side
+   that read nearly like it or that a uniqueness page compares with it (the uniqueness page says
+   how far the two make one point), each linked and followed by its `Total score` on this page, and ahead of it
+   `Better arguments:` with the ones whose Total score is higher than this reason's (the owner,
+   December 2026: "We can have separate arguments, but we should group similar arguments and link
+   to 'more important' or 'better questions' or 'better arguments.'"). Which argument is better
+   is read from the scores and never typed. On a claim's own page, Where This Page Is Used names
+   under each page that lists it as a reason up to three `Better arguments:` there, the reasons on
+   the same side with a higher Total score than it has.
 1b. **Contrast Class** *(only when the topic has a rival option set)*: the *external*
    denominator made visible: the mutually exclusive rivals this belief is priced against,
    each with its own argument-tree score `S` and an **opportunity-cost value**

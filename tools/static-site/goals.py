@@ -221,6 +221,7 @@ LEFT = [
     ('Argue how much each reason', 'rank'),
     ('Let the reasons that an argument', 'rank'),
     ('Decide how much logic and', 'truth'),
+    ('Count a reason that two', 'grouping'),
     ('Flag reasons that may make', 'grouping'),
     ('Find out whether each study', 'truth'),
     ('Fact-check the published entries that', 'truth'),

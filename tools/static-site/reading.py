@@ -265,7 +265,12 @@ def sections(min_voters=3):
             '<strong>Necessary helping arguments</strong>, where a reason has them, are the claims that have to be true before the reason '
             'bears on this page: that a film is built around killing counts against its being a Christmas movie only if a Christmas '
             'movie has to share the values Christmas celebrates. Each links to a page of its own, where it is argued and can need '
-            'helping arguments in turn, and the Linkage reads no higher than the weakest of them holds up. The Respond link adds one. '
+            'helping arguments in turn, and the Linkage reads no higher than the weakest of them holds up. The Linkage after each one is its '
+            'own: how far the reason needs it, 1 until somebody shows the reason bears on this page without it. A click on that number '
+            'opens where to say so, and each reason filed there loosens the hold. The Respond link adds one. '
+            '<strong>Similar arguments</strong>, where a reason has them, are the reasons on its side that read nearly like it or that '
+            'a uniqueness page compares with it, each with its Total score here; Uniqueness says how far two of them make one point. Those with a higher '
+            'Total score than this reason come first, as <strong>Better arguments</strong>: which is better is read from the scores and never typed. '
             'Under each reason that has a page of its own, the Feels true thumbs ask whether its claim feels true to you and the Linkage thumbs whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
             'it matters much or little to that claim. The last two pairs are named for the score each is a vote about. The Linkage thumbs say this page when the reason is filed '
@@ -467,7 +472,9 @@ def sections(min_voters=3):
             'Every page that reads this one, which table it sits in, and as what: a reason, the linkage of a reason, its '
             'importance, and so on. One claim, one home, every use visible. Where the page is listed as a reason, a '
             'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
-            'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
+            'listing alone: does it bear on that page, how much does it matter there, and is it a new point there. Under a page '
+            'that lists this one as a reason, Better arguments names up to three reasons on the same side of that page with a higher '
+            'Total score there than this one has.',
         ], None),
         ('history', 'Score History', [
             'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
@@ -706,7 +713,8 @@ OTHER_MORE = {
                 'and the conclusion does not move, so the linkage reads no higher than the weakest of them. How far one holds up is '
                 'counted from everything filed on its own page, from the moment it is posted: in full until somebody questions '
                 'it, half with one objection nobody has answered. A helping argument belongs here only if the reason fails without it; '
-                'one that merely adds support is a reason to agree. The Respond link under it takes a reason that it is not needed, which loosens its hold. A helping argument can rest on reasons that need helping '
+                'one that merely adds support is a reason to agree. The Linkage under each one says how far the reason needs it: 1 until somebody '
+                'files a reason that it does not, a half with one such reason nobody has answered. The Respond link under it takes that reason, which loosens its hold. A helping argument can rest on reasons that need helping '
                 'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
                    'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.',
