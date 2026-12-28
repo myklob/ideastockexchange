@@ -347,6 +347,9 @@ def everything():
     topics = [dict(key='t', name='Street trees', definition='Trees between the curb and the walk.', scope='Planting and care.', axis='more trees', dewey='635.9'),
               dict(key='t2', name='Paving', parent='t', axis='less paving'), dict(key='t3', name='History of streets', definition='How streets came to be.')]
     groups = [dict(key='g', name='Renters in the city', also='tenants', compare='People who own their home', size='About half of the city', size_source='Census, 2023', size_url='https://example.org/census', heading='Where people live')]
+    # each posted by somebody else, but a group's entries and the name of a unit, which no form files
+    for n, e in enumerate(edges):
+        if e['page'] != 'g' and e['section'] != 'category': e['extra'] = ' | '.join(filter(None, (e.get('extra'), f'added_by: reader-{n} | added: 2026-12-{1 + n % 28:02d}')))
     return pages, edges, topics, groups
 
 
@@ -438,6 +441,13 @@ class TheSmallSiteWhole(unittest.TestCase):
         self.assertEqual(found, []); self.assertGreater(len(self.html), 100)
         self.assertIn('Reasons to agree that this interest is real and legitimate', words(self.html['p/i1.html']))
 
+    def test_a_figure_stands_beside_the_claim_it_is_about(self):
+        """On 2,703 belief and claim pages and 21 topic pages a claim's figure came after its source and whoever added it, on a
+        line of its own (December 2026), so "Added by a contributor on a day" seemed to have a Total score of 0.25."""
+        below = {at: re.sub(r'<[^>]+>', ' ', h[max(0, m.start() - 160):m.end() + 60]) for at, h in self.html.items() for m in re.finditer(r'</div>\s*<span class="tn"', h)}
+        self.assertEqual(below, {})
+        for at in ('p/b.html', 'p/r1.html', 't/t.html'): self.assertRegex(self.html[at], r'</a>\s*<span class="tn"[^>]*>[^<]+</span><div class="src', at)
+
     def test_the_panel_the_score_opens_speaks_of_costs_only_where_there_are_some(self):
         """757 pages said there that no cost or benefit was listed yet, or that none was priced (December 2026)."""
         line = lambda key: next((words(p) for p in re.findall(r'<p\b[^>]*>.*?</p>', self.html[f'p/{key}.html'], re.S) if 'Whether acting on it is worth what it costs' in words(p)), '')
@@ -510,7 +520,7 @@ class WhateverIsLeftOut(unittest.TestCase):
             h = self.RS.finish(self.RS.render_topic(c, 't', 'x'))
         finally: shutil.rmtree(d, ignore_errors=True)
         at = h.index('Real Value Conflicts'); said = words(h[at:h.index('</table>', at)])
-        self.assertIn('1. What is conflict. 2. Whether the values part is settled', said)
+        self.assertRegex(said, r'1\. What is conflict\. Added by @reader-\d+ on [\d-]+ 2\. Whether the values part is settled')
         self.assertNotIn('empirical', said); self.assertNotRegex(said, r'\d\. Values\b')
 
     def test_no_page_shows_a_blank_or_hides_what_is_filed_whatever_is_left_out(self):
@@ -948,6 +958,108 @@ class WhatIsFiledIsShown(OneBelief, unittest.TestCase):
                        dict(key='f', kind='claim', text='A 2024 count found shaded streets cooler.', parent='b1', etype='observational', erq='4', erp='100')])
         h = self.RS.finish(self.RS.render_media(c, c.tabs['w']))
         self.assertEqual(('Every one reads the same' in h, 'Ranked by carried truth' in h), (False, True), 'two beliefs that read differently are not ranked')
+
+
+class WhatAFormTakesIsShown(unittest.TestCase):
+    """Every Add link on a page of every kind, pressed, with every box its form shows filled in, and filed the way the intake
+    workflow files a post. The first run (December 2026) found that whoever added an interest, a value, a dispute, a definition
+    or anything on a topic page was not named beside it, that a source given for an interest reached nobody but the
+    maintainer, and that the day a book's prediction was due was asked for and shown nowhere. The boxes for a source are
+    filled in for every table, because GitHub's own form, which a reader without scripts gets, has them for every table."""
+
+    @staticmethod
+    def site():
+        """A page of every kind with nothing on it but what it takes to be there."""
+        page = lambda key, kind, text='', parent='b', **more: dict(key=key, kind=kind, text=text, parent=parent, **more)
+        pages = [dict(key='b', kind='belief', text='The city should plant street trees.', topic='t'), page('r', 'claim', 'Shade cools a street.'), page('q', 'claim', 'Leaves clog drains.'),
+                 page('l', 'linkage', type='Argument', direction='Supports', x='r', y='b'), page('m', 'importance', rowkind='reason to agree', x='r', y='b'), page('u', 'uniqueness', x='r', y='q'),
+                 page('e', 'equivalence', x='r', y='q'), page('i', 'interest', 'Renters want a cooler street.'), page('d', 'driver', x='i', y='b'), page('w', 'media', 'The Shade Report', type='Report')]
+        edges = [dict(page='b', section='argument', side='agree', claim='r', link='l', imp='m', uniq='u'), dict(page='b', section='argument', side='disagree', claim='q'),
+                 dict(page='b', section='interest', side='agree', claim='i', drives='d'), dict(page='b', section='media', side='agree', claim='w'), dict(page='b', section='similar', side='moderate', claim='q', equiv='e')]
+        return pages, edges, [dict(key='t', name='Trees', axis='more trees'), dict(key='s', name='The history of streets', axis='')]
+
+    def built(self, pages, edges, topics):
+        """Every page of the site these tables make: {file: its markup}."""
+        import contextlib, io
+        src, out, got = tempfile.mkdtemp(), tempfile.mkdtemp(), {}
+        try:
+            IT.write_csv(pages, edges, src, topics=topics)
+            with contextlib.redirect_stdout(io.StringIO()): _, broken = self.RS.build(src, out)
+            self.assertEqual(broken, [])
+            for folder in ('p', 't'):
+                for fn in sorted(os.listdir(os.path.join(out, folder))):
+                    if not fn.endswith('.html'): continue
+                    with open(os.path.join(out, folder, fn), encoding='utf-8') as fh: got[f'{folder}/{fn}'] = fh.read()
+        finally: shutil.rmtree(src, ignore_errors=True); shutil.rmtree(out, ignore_errors=True)
+        return got
+
+    def said(self, html):
+        """The words of each page, its scripts and markup out."""
+        return {at: re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<script\b.*?</script>', '', h, flags=re.S)))) for at, h in html.items()}
+
+    def test_every_answer_to_an_argument_is_on_the_page_it_is_filed_on(self):
+        """The Respond link beside an argument, a finding, a prediction, a work and a helping argument: every kind of post its page
+        offers, on both sides where it takes either, lands on a page that shows its words, its source and who added it."""
+        try: import render_site as RS
+        except ImportError as e: raise unittest.SkipTest(str(e))
+        import intake as IN, vocab as V
+        type(self).RS = RS; kinds = {asked: ids for _, asked, ids in V.GROUPS}
+        pages, edges, topics, _ = everything()
+        linked = sorted({m.groups() for h in self.built(pages, edges, topics).values() for m in re.finditer(r'respond\.html\?page=([^&"]+)&amp;row=([^&"]+)&amp;as=(\w+)', h)})
+        first = {noun: (page, row) for page, row, noun in reversed(linked)}
+        self.assertEqual(set(first), {w for asks in RS.RESPOND for w in asks[0].split()})
+        d, typed = tempfile.mkdtemp(), []
+        try:
+            IT.write_csv(pages, edges, d, topics=topics); tables = IN.Tables(d)
+            for noun, (page, row) in sorted(first.items()):
+                offered = [k for who, _, asked, _, _ in RS.RESPOND if noun in who.split() for k in kinds[asked]]
+                if noun in ('argument', 'work'): offered += [k for family, _, ids in V.GROUPS if family == 'fallacy' for k in ids]
+                self.assertGreater(len(offered), 4, noun)
+                for k in offered:
+                    for side in (IN.SIDES if V.BY_ID[k]['side'] == 'either' else (V.BY_ID[k]['side'] or 'agree',)):
+                        n = len(typed); f = dict(dict.fromkeys(IN.FIELDS['contribution'].values(), ''), page=page, row=row, tag=k, side=side, text=f'Reader {n} says bridge {n} is blue.',
+                                                 source=f'Gazette, volume {n}', url=f'https://example.org/{n}', date='2026-12-20')
+                        sub = {'form': 'contribution', 'fields': f, 'number': n, 'login': f'reader-{n}', 'date': '2026-12-28', 'title': ''}
+                        IN.aim(sub, tables); tables.add(*IN.rows_for(sub, tables)[:2])
+                        typed.append((noun, k, f'p/{f["page"]}.html', f['url'], (f['text'].rstrip('.'), f['source'], f'@reader-{n} on 2026-12-28')))
+        finally: shutil.rmtree(d, ignore_errors=True)
+        after = self.built(tables.pages, tables.edges, topics); said = self.said(after)
+        self.assertEqual([(noun, k, at, v) for noun, k, at, _, want in typed for v in want if v not in said[at]], [])
+        self.assertEqual([(noun, k, at, url) for noun, k, at, url, _ in typed if f'href="{url}"' not in after[at]], [])
+
+    def test_every_box_of_every_form_is_on_the_page_it_was_posted_from(self):
+        try: import render_site as RS
+        except ImportError as e: raise unittest.SkipTest(str(e))
+        import intake as IN, json
+        type(self).RS = RS
+        pages, edges, topics = self.site(); d = tempfile.mkdtemp()
+        try: IT.write_csv(pages, edges, d, topics=topics); tables = IN.Tables(d)
+        finally: shutil.rmtree(d, ignore_errors=True)
+        posts, typed = [], []
+        for at, h in self.built(pages, edges, topics).items():
+            forms = {m.group(1): dict(re.findall(r'name="(\w+)" value="([^"]*)"', m.group(2))) for m in re.finditer(r'<form id="(\w+)"[^>]*>(.*?)</form>', h, re.S)}
+            for b in re.findall(r'<button class="addlink"[^>]*>', h):
+                a, o = dict(re.findall(r'(\w+)="([^"]*)"', b)), re.search(r"data-o='([^']*)'", b)
+                section, on = a['value'], forms[a['form']]; F = dict(RS.FORMS[section], **json.loads(htmlmod.unescape(o.group(1)) if o else '{}'))
+                for category in IN.CATEGORIES.get(section) or (('general', 'political', 'topic', 'A', 'B.1') if section == 'rung' else ('',)):
+                    n = len(posts); f = dict.fromkeys(IN.FIELDS['contribution'].values(), '')
+                    f.update(page=on['page'], section=section, side=on['side'], text=f'Reader {n} says bridge {n} is blue.', category=category)
+                    want = {'the claim': f['text'].rstrip('.'), 'who added it': f'@reader-{n} on 2026-12-28'}
+                    want[F['source'] or 'the source'] = f['source'] = f'Gazette, volume {n}'
+                    f['url'] = f'https://example.org/{n}'; f['date'] = f'2026-11-{1 + n % 28:02d}'; want['the day it was checked'] = f'checked {f["date"]}'
+                    if F['est']:
+                        f.update(magnitude=str(5000 + n), mag_low=str(4000 + n), mag_high=str(6000 + n), units=f'crates of paint {n}', who='Renters want a cooler street.')
+                        want.update({'the estimate': f'{5000 + n:,}', 'the low end': f'{4000 + n:,}', 'the high end': f'{6000 + n:,}', 'the units': f['units'], 'who gains or pays': f['who'].rstrip('.')})
+                    p, e, _ = IN.rows_for({'form': 'contribution', 'fields': f, 'number': n, 'login': f'reader-{n}', 'date': '2026-12-28', 'title': ''}, tables)
+                    posts.append((p, e)); typed.append((at, section, f['url'], want))
+        after = self.built(pages + [x for p, _ in posts for x in p], edges + [x for _, e in posts for x in e], topics); said = self.said(after)
+        lost = [(at, section, box, v) for at, section, _, want in typed for box, v in want.items() if v not in said[at]]
+        lost += [(at, section, 'the address', url) for at, section, url, _ in typed if f'href="{url}"' not in after[at]]
+        # a work's own page opens the address it was posted with
+        for (p, _), (_, _, url, _) in zip(posts, typed):
+            lost += [(x['key'], 'where to find it', url) for x in p if x['kind'] == 'media' and f'Where to find it: Gazette, volume {url.split("/")[-1]}, <a href="{url}"' not in after[f'p/{x["key"]}.html']]
+        self.assertEqual(lost, [])
+        self.assertEqual({s for _, s, _, _ in typed}, set(RS.FORMS) - {'belief'}, 'a form no page of this small site has a link to')
 
 
 class WhatStandsWhere(OneBelief, unittest.TestCase):

@@ -523,15 +523,11 @@ def topic_row(f, claim=None):
     e = {'page': f['page'], 'section': section}
     if section not in NO_SIDE: e['side'] = f['side']
     if f.get('category'): e['category'] = f['category']
-    if section == 'topic_values':
-        e['extra'] = IT.fmt_extra({'advertised': text})
-        return e
-    if claim: e['claim'] = claim
+    second = {'engagement': 'example', 'criteria': 'reading'}.get(section)
+    if source: e['extra' if second else 'source'] = IT.fmt_extra({second: source}) if second else source
+    if section == 'topic_values': e['extra'] = IT.fmt_extra({'advertised': text})
+    elif claim: e['claim'] = claim
     else: e['text'] = text
-    extra = {}
-    if section == 'engagement' and source: extra['example'] = source
-    if section == 'criteria' and source: extra['reading'] = source
-    if extra: e['extra'] = IT.fmt_extra(extra)
     return e
 
 
@@ -550,7 +546,6 @@ def page_row(f, tables, claim=None):
     elif section == 'dispute':
         e['text'] = 'Open question'
         e['extra'] = IT.fmt_extra({k: v for k, v in (('what', text), ('move', source)) if v})
-    elif section in ('evidence', 'law', 'person', 'falsify', 'media') and source: e['source'] = source
     elif section == 'cba':
         if source: e['source'] = source
         e.update(estimate(f, tables)[0])
@@ -559,6 +554,8 @@ def page_row(f, tables, claim=None):
     elif section == 'shared_interest' and source: e['extra'] = IT.fmt_extra({'direction': source})
     elif section == 'compromise' and source: e['extra'] = IT.fmt_extra({'premise': source})
     elif section == 'motive': e['extra'] = IT.fmt_extra({k: v for k, v in (('advertised', text), ('actual', source)) if v})
+    # everywhere else it is the source, as `Source:` is in a Reason Outline, though the site's own form asks for it in some tables alone
+    elif source: e['source'] = source
     return e
 
 
@@ -614,9 +611,6 @@ def rows_for(sub, tables):
             else: notes.append(NOTES['cba'])
         elif section in NOTES: notes.append(NOTES[section])
         if f['why']: notes.append('Why it bears on the page, in the submitter\'s words: ' + f['why'])
-        carried = section in ('cba', 'evidence', 'prediction', 'criterion', 'law', 'person', 'falsify', 'media', 'value', 'definition', 'dispute',
-                              'shared_interest', 'compromise', 'motive', 'engagement', 'criteria')
-        if f.get('source') and not carried: notes.append('Source given: ' + f['source'])
     elif form == 'belief':
         text = f['text']
         if not text: raise IntakeError('the belief is empty')

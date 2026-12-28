@@ -5601,7 +5601,8 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
         import outline_names as N, vocab as V
         with open(os.path.join(self.dir, 'data', 'outline-spec.json'), encoding='utf-8') as fh: d = json.load(fh)
         self.assertEqual(d['version'], N.VERSION)
-        self.assertEqual(sorted(N.fold(x['name']) for x in d['labels']), sorted(N.LABELS))
+        self.assertEqual(sorted(N.fold(w) for x in d['labels'] for w in [x['name']] + x['also']), sorted(N.LABELS))
+        self.assertEqual({x['name']: x['also'] for x in d['labels'] if x['also']}, {'Evidence': ['Finding']})
         self.assertEqual(sorted(N.fold(x['name']) for x in d['fields']), sorted(N.FIELDS))
         self.assertEqual(sorted(N.fold(w) for x in d['headings'] for w in [x['name']] + x['also']), sorted(N.HEADS))
         self.assertEqual({x['name']: x['also'] for x in d['headings'] if x['also']}, {'Linkage': ['Relevance'], 'Equivalence': ['Sameness']})
