@@ -373,10 +373,17 @@ def boxes(f, ids):
     return [f'{names[fid]} ("{t if len(t) <= 300 else t[:299].rstrip() + chr(0x2026)}")' for fid, t in typed.items() if t]
 
 
+def unused_row(f):
+    """The box that names a listed argument, where the post is not of a kind that is about one, so nothing reads it."""
+    kind = V.BY_ID.get((f.get('tag') or '').strip())
+    return ('row',) if kind is None or kind['target'] == 'page' else ()
+
+
 def left_out(f):
     """One line for the boxes somebody filled in that an entry of this kind has no place for, so that nothing typed is
     lost without a word. The site's own forms show no such box; GitHub's shows every box for every kind."""
-    return [f'{LEFT_OUT}{", ".join(boxes(f, ids))}. {why}' for ids, sections, why in ONLY_FOR if f.get('section') not in sections and boxes(f, ids)]
+    out = [f'{LEFT_OUT}{", ".join(boxes(f, ids))}. {why}' for ids, sections, why in ONLY_FOR if f.get('section') not in sections and boxes(f, ids)]
+    return out + [f'{LEFT_OUT}{x}. The Respond link beside an argument fills in that box and the Kind of post that goes with it.' for x in boxes(f, unused_row(f))]
 
 
 def typed_notes(f, tables):
@@ -1551,7 +1558,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
         hit = near[0]
         placed = place_existing(sub, tables, hit)
         # a claim that stands there already takes nothing else from the form, so what else was typed is named, with where it goes
-        rest = boxes(sub['fields'], [fid for fid in FIELDS[sub['form']].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')]) if placed is None else []
+        rest = boxes(sub['fields'], [fid for fid in FIELDS[sub['form']].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(sub['fields']))) if placed is None else []
         vote_for(hit['key'], 'agree', f'This is already on the site, so it is counted as your vote to agree with it '
                                        f'(you put it forward as true). Matched at {hit["score"]:.2f}.'
                                        + (f' {LEFT_OUT}{inert(", ".join(rest))}. What you typed can be added on the page of the claim: {page_link(hit["key"])}#take-part.' if rest else ''))

@@ -454,7 +454,7 @@ class TestTheListPages(Site):
         self.assertIn('Residents and local communities', t); self.assertIn('Taxpayers', t)
         self.assertIn('Primary interest: Residents need cool streets in summer', t)
         self.assertIn('Primary interest: Taxpayers need city budgets that hold', t)
-        self.assertIn('1 belief where nobody has mapped who wants what yet', t)
+        self.assertIn('1 belief where neither side has an interest with a page of its own yet', t)
         self.assertIn('href="p/b.html#add-interest"', h, 'the belief nobody has mapped does not link the form that maps it')
 
     def test_mutual_gain_and_the_other_factors_print_what_the_page_holds(self):

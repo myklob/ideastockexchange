@@ -270,7 +270,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<p class="form"><span class="lab">Importance of a belief</span> the highest validity among the interests listed on its page, on either side</p>')
     o.append('<p class="blurb">A row&rsquo;s importance page scores the most valid interest the row speaks to. A belief is given the same '
              'reading from the interests listed on its own page, for supporters and for opponents alike, because an interest is at stake whichever '
-             'side holds it. It is left blank when no interest is listed, and shown in grey while the leading interest&rsquo;s own page has '
+             'side holds it. It is left blank when no interest with a page of its own is listed, and shown in grey while the leading interest&rsquo;s own page has '
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '

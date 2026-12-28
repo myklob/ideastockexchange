@@ -184,15 +184,18 @@ NEVER_IN_ADDRESS = '\\s<>"\u201c\u201d\u201e\u00ab\u00bb`'
 _WHOLE = re.compile(rf'https?://(?=[\w-]+(?:\.[\w-]+)+)(?:(?![,;]+https?://)[^{NEVER_IN_ADDRESS}])+', re.I)
 _SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#][^{NEVER_IN_ADDRESS}]*)?', re.I)
 _DOI = re.compile(rf'(?:doi:)?(10\.\d{{4,9}}/[^{NEVER_IN_ADDRESS}]+)', re.I)
-_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|\*+\s{4,}\*+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
+_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|\*+\s{4,}\*+|_+\s{4,}_+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
 _FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'png', 'jpg', 'gif', 'json', 'xml', 'php'}
 
-def _trimmed(url):
-    """An address without what it was typed in: a list's comma, a closing quote or star, or a bracket that was opened before
-    it. A full stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!)."""
+def _trimmed(url, before=''):
+    """An address without what it was typed in: a list's comma, a closing quote, or a bracket that was opened before it. A full
+    stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!), and so does an
+    apostrophe, a star or an underscore unless the same mark stands right before the address (the words `before` it)."""
+    around = ''.join(q for q in "'*_" if q in re.search(rf'[^\w\s]*_*$', before).group())
     loose = lambda u: any(u.endswith(b) and u.count(a) < u.count(b) for a, b in ('()', '[]', '{}'))
     while True:
-        was, url = url, re.sub(r"(?:\.{3,}|[,;:?'\u2019*\u2026]\.?)$", '', url)
+        was, url = url, re.sub(r'(?:\.{3,}|[,;:?\u2019\u2026]\.?)$', '', url)
+        if url[-1:] and url[-1] in around: url = url[:-1]
         if loose(url) or url.endswith('.') and loose(url[:-1]): url = url[:-1]
         if url == was: return url
 
@@ -202,13 +205,13 @@ def web_addresses(typed):
     with a path, a DOI, or a name that is all there is."""
     typed, found = ' '.join(str(typed or '').split()), []
     def whole(m):
-        url = _trimmed(m.group())
+        url = _trimmed(m.group(), typed[:m.start()])
         found.append((m.start(), re.sub(r'^https?', lambda s: s.group().lower(), url, flags=re.I)))
         return ' ' * len(url) + m.group()[len(url):]
     rest = _WHOLE.sub(whole, typed)
     alone = rest.strip(' <>"\'()[]{}.,;*\u2018\u2019\u201c\u201d\u201e\u00ab\u00bb`')
     def short(m):
-        word = _trimmed(m.group().lstrip("'\u2018*([{."))
+        word = m.group().lstrip("'\u2018*_([{."); word = _trimmed(word, m.group()[:len(m.group()) - len(word)])
         if word == alone + '.': word = alone
         doi, name = _DOI.fullmatch(word), _SHORT.fullmatch(word)
         if doi: found.append((m.start(), 'https://doi.org/' + doi.group(1)))

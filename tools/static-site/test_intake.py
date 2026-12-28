@@ -353,6 +353,10 @@ class TestTheFlow(unittest.TestCase):
         # and it is on the site but not on this page: what the new entry takes is filed, and the rest is named
         done = self.go(contribute(page='b', text='Trees cool the streets beneath them.', number=9, **typed)); self.assertEqual(done['did'], 'placed')
         self.assertIn('Not filed: Category', self.run.ran('gh', 'issue', 'comment', '9')[-1][-1])
+        # the box that names a listed argument is read only with a kind of post that is about one
+        ev = contribute(text='Street trees hide the signs of shops.', number=11); ev['issue']['body'] += '\n\n### Argument listed on the page\n\nr1'
+        self.go(ev); self.assertIn('Not filed: Argument listed on the page ("r1"). The Respond link beside an argument fills in that box', self.run.ran('gh', 'issue', 'comment', '11')[-1][-1])
+        self.tagged('link.irrelevant', text='A cool street in one summer says nothing of the next.', number=12); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', '12')[-1][-1])
         # a form with no such box filled in is told nothing of the kind
         self.go(contribute(text='Street trees lift the sidewalk beside them.', source='City survey', number=10)); self.assertNotIn('Not filed', self.run.ran('gh', 'issue', 'comment', '10')[-1][-1])
 

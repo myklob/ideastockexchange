@@ -1351,6 +1351,7 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
                 ('https://en.wikipedia.org/wiki/Alien_(film)', ['https://en.wikipedia.org/wiki/Alien_(film)'], ''), ('https://example.org/Corp.', ['https://example.org/Corp.'], ''),
                 ('\u201chttps://example.org/a\u201d', ['https://example.org/a'], ''), ("'https://example.org/a'", ['https://example.org/a'], ''), ('\u2018example.org/a\u2019', ['https://example.org/a'], ''),
                 ('\u00abhttps://example.org/a\u00bb', ['https://example.org/a'], ''), ('`https://example.org/a`', ['https://example.org/a'], ''), ('**https://example.org/a**', ['https://example.org/a'], ''),
+                ("'https://example.org/a', page 3", ['https://example.org/a'], 'page 3'), ('_https://example.org/a_', ['https://example.org/a'], ''), ('https://web.archive.org/web/*/example.org/a*', ['https://web.archive.org/web/*/example.org/a*'], ''),
                 ('https://example.org/a?', ['https://example.org/a'], ''), ('https://example.org/a:', ['https://example.org/a'], ''), ('https://example.org/a...', ['https://example.org/a'], ''),
                 ('https://example.org/a\u2026', ['https://example.org/a'], ''), ('\u201c10.1000/182\u201d', ['https://doi.org/10.1000/182'], ''),
                 ('see \u201chttps://example.org/a\u201d and \u2018https://example.org/b\u2019', ['https://example.org/a', 'https://example.org/b'], ''),
@@ -1723,13 +1724,13 @@ class WhatAFourthReadFound(OneBelief, unittest.TestCase):
         """One filed in words was in the table, over a line that said no interest was listed and a count of 0."""
         in_words, paged = dict(page='m', section='interest_listing', text='Grocers want shade on the walk.'), dict(page='m', section='interest_listing', claim='i')
         why = dict(page='m', section='argument', side='agree', text='Heat kills.')
-        for extra, n, starts in (([], 0, True), ([in_words], 1, True), ([paged], 1, False), ([in_words, paged], 2, False)):
+        for extra, n, starts, said in (([], 0, True, ''), ([in_words], 1, True, ''), ([paged], 1, False, '1 interest listed. The most valid'), ([in_words, paged], 2, False, '2 interests listed, 1 with a page of its own. The most valid')):
             with self.subTest(listed=n, starts=starts):
                 c = self.site([dict(section='argument', side='agree', claim='r', imp='m'), why, *extra], self.AT_STAKE); h = self.RS.finish(self.RS.render_special(c, c.tabs['m']))
                 line = {words(k): words(v) for k, v in re.findall(r'<td class="t">(Interests listed|At least one interest)</td><td class="sc">(.*?)</td>', h)}
                 self.assertEqual(line, {'Interests listed': str(n), 'At least one interest': 'yes' if n else 'no'})
                 h = words(h); self.assertEqual(f'Interests listed {n} of 5' in h, n > 0); self.assertNotIn('No interest is listed', h)
-                self.assertEqual(('until an interest with a page of its own is listed' in h, 'No interest with a page of its own is listed yet' in h, '1 interest with a page of its own is listed' in h), (starts, starts, not starts))
+                self.assertEqual(('until an interest with a page of its own is listed' in h, 'No interest with a page of its own is listed yet' in h, 'The most valid at stake is' in h), (starts, starts, not starts)); self.assertIn(said, h)
 
     def test_the_lists_of_conflicts_count_an_interest_filed_in_words_or_on_no_side(self):
         paged = [dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b')]

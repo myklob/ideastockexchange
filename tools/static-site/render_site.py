@@ -588,7 +588,7 @@ def linked(text):
     for m in re.finditer(rf'https?://[^{IT.NEVER_IN_ADDRESS}]+', text):
         url = m.group(0)
         # the sentence's own punctuation is not part of the address, nor a bracket that was opened before it
-        while url[-1] in '.,;:!?])\'\u2019*\u2026' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
+        while url[-1] in '.,;:!?])\u2019\u2026' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
         out += esc(text[at:m.start()]) + f'<a href="{esc(url)}" rel="nofollow noopener">{esc(url)}</a>'; at = m.start() + len(url)
     return out + esc(text[at:])
 
@@ -3159,8 +3159,8 @@ def score_here(H, c, pid):
         if not s.get('interests'):
             return f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
         top, v, bears, e = max(s['interests'], key=lambda x: x[3])
-        n = len(s['interests'])
-        return (f'{n} interest{" with a page of its own is" if n == 1 else "s with pages of their own are"} listed. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
+        n, k = len(interests_listed(c.specs[pid])), len(s['interests'])
+        return (f'{n} interest{"" if n == 1 else "s"} listed{"" if k == n else f", {k} with a page of its own" if k == 1 else f", {k} with pages of their own"}. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
                 f'{f2(bears)} = {pct(e)}.')
     if s['pro'] + s['con'] <= 0:
         return f'Nothing argued here moves it yet, so its Score is where it starts, {pct(b["p0"])}: {start_why(sp)}.'
@@ -6009,7 +6009,7 @@ def score_notes():
         ('Total', 'The truth score: the average of logical validity and verification, each counted by the weight under it, so it '
                   'always lies between the two. A part with weight 0 moves nothing. A linkage, importance or interest page has '
                   'reasons and no tests, so it shows a Total alone. <a href="method.html#parts">How</a>.', 'n-total'),
-        ('Importance', 'How much a belief matters: how valid the most valid interest at stake in it is. Blank until an interest is listed. '
+        ('Importance', 'How much a belief matters: how valid the most valid interest at stake in it is. Blank until an interest with a page of its own is listed. '
                        '<a href="method.html#importance">How</a>.', 'n-importance'),
         ('Linkage and importance, under a claim', 'A claim used as a reason has a linkage there (how strongly it bears on that page) and an '
                                                   'importance there (how much it matters to it). The same claim can bear strongly on one page '

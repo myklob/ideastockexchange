@@ -1595,7 +1595,7 @@ class _Filer:
         elif section == 'interest' and any((x.field.col, bool(x.value)) == ('prevalence', True) for x in rowl) and not any((x.field.col, bool(x.value)) == ('prevalence_source', True) for x in rowl):
             self.notice(n, 'N-SECTION', f'Line {no}: Prevalence: is shown only beside its source; add Prevalence source: under it.')
         elif section == 'interest' and any((x.field.col, bool(x.value)) == ('prevalence_source', True) for x in rowl) and not any((x.field.col, bool(x.value)) == ('prevalence', True) for x in rowl):
-            self.notice(n, 'N-SECTION', f'Line {no}: Prevalence source: is shown only beside the share it is for; add Prevalence: above it.')
+            self.notice(n, 'N-SECTION', f'Line {no}: Prevalence source: is shown only beside the share it is for; add Prevalence: under it.')
         elif section == 'value' and not any(x.field.col in ('srank', 'orank') for x in rowl):
             self.notice(n, 'N-SECTION', f'Line {no}: {K.NOTES["value"]}')
         elif section in ('component', 'similar', 'upstream', 'downstream', 'motive') and section in K.NOTES:
