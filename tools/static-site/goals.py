@@ -103,10 +103,12 @@ GOALS = [
     dict(key='markets', name='Betting on belief scores',
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
-         built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after. A change in how Scores are counted decides none of those bets. The page also shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+         built='Every belief and claim page takes play-money bets on whether its Score will end the month higher or lower than it began it: bets from the 1st to the 15th, '
+               'paid on the last day, with whatever was filed in the last week counted by the days it has stood. Whoever bets can also argue, and win by it. How Scores are counted changes only on the 1st, '
+               'and from the 15th a page shows its Score under the change proposed for next month. A change in how Scores are counted decides none of those bets. The page also shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page, with a button for its price where it is a single market on Polymarket. Both exchanges decide for themselves what they '
-               'list. The pages that argue what should happen on the issues with the most money bet on them also word a question about their own Score. Neither exchange has listed one.',
+               'list. The pages that argue what should happen on the issues with the most money bet on them word a question about their own Score for an exchange once enough people have argued them for the Score to be steady, '
+               'which none has yet, so every bet on a Score is play money for now.',
          where=[('should.html', 'What should happen'), ('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
                 ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),

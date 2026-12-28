@@ -86,7 +86,7 @@ ASK = '''import json, os, sys
 sys.path.insert(0, os.getcwd())
 try:
     import history
-    got = (history.posted(sys.argv[1], json.loads(sys.argv[3])) if len(sys.argv) > 3 else
+    got = (history.settled(sys.argv[1], sys.argv[3]) if len(sys.argv) > 3 and hasattr(history, 'settled') else   # older code has no rule for a set day
            history.scores(sys.argv[1]) if hasattr(history, 'scores') else         # the versions of 26 and 27 December 2026 had measure() alone
            {page: history.shown(s.score) for page, s in history.measure(sys.argv[1]).pages.items()})
 except Exception as e:
@@ -132,13 +132,15 @@ def scores(content):
     return {c.key[p]: shown(RS.score_value(c, p)) for p in c.specs if c.kind(p) in ('belief', 'claim')}
 
 
-def posted(content, pools):
-    """For each of `pools`, as [the page it is on, how many entries the tables held as it opened, the day it opened], the accounts that have added
-    anything to the page or to a page beneath it since, in one version of the tables. It is asked of the version a pool's last day ended with
-    (Repo.posted), so like scores() it keeps its name, what it is given and what it gives back."""
-    import render_site as RS
+def settled(content, day):
+    """{page: the Score a bet or a war that ends on `day` is settled at} for every belief and claim page of one version of the tables:
+    everything filed, each entry counted by the days it has stood by the end of `day`, a seventh a day and in full from the seventh
+    (market.stood). It is asked of the version a day ended with (Repo.count), so like scores() it keeps its name, what it is given and
+    what it gives back."""
+    import market as MK, render_site as RS
     c = RS.Corpus(content, 'history')
-    return [sorted(RS.posted_since(c, *p)) for p in pools]
+    c.stands = MK.standing_on(day)
+    return {c.key[p]: shown(RS.score_value(c, p)) for p in c.specs if c.kind(p) in ('belief', 'claim')}
 
 
 def worth(side, entry, state):
@@ -458,22 +460,19 @@ class Repo:
         self.unpack(commit, into, where)
         return os.path.join(into, *where.split('/'))
 
-    def count(self, code, tables):
-        """scores() of the tables at one version by the code of another, or in words why that code cannot count them."""
-        if (code, tables) not in self.counted:
+    def count(self, code, tables, day=None):
+        """scores() of the tables at one version by the code of another, or settled() for `day` where one is given, or in words why
+        that code cannot count them."""
+        if (code, tables, day) not in self.counted:
             with tempfile.TemporaryDirectory(prefix='history-') as d:
-                self.counted[code, tables] = self.ask(code, self.tables(tables, os.path.join(d, 'tables')), d)
-        return self.counted[code, tables]
+                self.counted[code, tables, day] = self.ask(code, self.tables(tables, os.path.join(d, 'tables')), d, day)
+        return self.counted[code, tables, day]
 
-    def posted(self, code, tables, pools):
-        """posted() of the tables at one version by the code of another, or in words why that code cannot say."""
-        with tempfile.TemporaryDirectory(prefix='history-') as d: return self.ask(code, self.tables(tables, os.path.join(d, 'tables')), d, pools)
-
-    def ask(self, code, content, into, pools=None):
-        """scores() of tables that lie in a folder, or posted() where `pools` are given, by the code of a version, which is written under `into` and
+    def ask(self, code, content, into, day=None):
+        """scores() of tables that lie in a folder, or settled() for `day`, by the code of a version, which is written under `into` and
         run in a process of its own."""
         at, said = os.path.join(into, 'code'), os.path.join(into, 'said.json'); self.unpack(code, at, *BESIDE)
-        r = subprocess.run([sys.executable, '-B', '-c', ASK, content, said, *([] if pools is None else [json.dumps(pools)])], cwd=os.path.join(at, *AT.strip('/').split('/')),
+        r = subprocess.run([sys.executable, '-B', '-c', ASK, content, said, *([] if day is None else [str(day)])], cwd=os.path.join(at, *AT.strip('/').split('/')),
                            env={k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}, capture_output=True, text=True, timeout=LONG)
         if r.returncode or not os.path.exists(said): raise RuntimeError(f'The code at {code} ended without saying how it counts the tables: {r.stderr.strip()[-600:] or "it gave no reason"}')
         with open(said, encoding='utf-8') as fh: return json.load(fh)

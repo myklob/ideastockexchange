@@ -204,7 +204,7 @@ class TestABuildIsDatedByTheDayAWarEndsOn(unittest.TestCase):
         with mock.patch.object(RS, '__file__', os.path.join(r.root, 'tools', 'static-site', 'render_site.py')): c = types.SimpleNamespace(prov=RS.provenance())
         self.assertEqual((c.prov['date'], c.prov['time']), ('2027-01-01', '2027-01-01T05:30Z'))
         self.assertTrue(W.over(W.record([], 1, 'a', '2026-12-01', '2026-12-31', 1.0, 10, 'ann')[0], PRED.today_of(c)))
-        self.assertEqual(RS.bet_month(c), ('January 2027', '2027-02-28'))
+        self.assertEqual(RS.bet_month(c), ('January 2027', '2027-01-31'))
 
     def test_a_copy_that_is_no_checkout_goes_by_the_utc_day_as_well(self):
         import predictions as PRED

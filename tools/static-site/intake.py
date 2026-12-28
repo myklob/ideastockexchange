@@ -1210,8 +1210,8 @@ def process_stake(sub, tables, git, matcher, content):
     truth_of = lambda k: c.truth(c.tabs[k]) if k in c.tabs else None
     path = MK.path_of(content)
     def book_of(rows):
-        marks, posted, recounts = MK.read_marks(content), MK.read_posted(content), RC.read(content)
-        return MK.Book(rows, truth_of, settled.get, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()),
+        marks, recounts = MK.read_marks(content), RC.read(content)
+        return MK.Book(rows, truth_of, settled.get, lambda k, d: marks.get((k, d)),
                        lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v), ())))
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
@@ -1220,17 +1220,20 @@ def process_stake(sub, tables, git, matcher, content):
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
     due = line = opened_at = version = opened = asks = None
     if kind == MK.ON_SCORE:
-        # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
-        # question is the Score on the day its first bet was recorded, which later bets copy
+        # every bet placed on one page in one month is one pool: it settles on the last day of that month, and its question
+        # is the Score the month began at, everything filed before the 1st, which the first bet records and later bets copy
+        # A form counts by the day it was sent. A run that failed and was started again days later still takes it, into the pool of the month
+        # it was sent in, whose question does not depend on the day it is read; once that month is over the pool is too.
         day = git.day(sub['date'])
-        due = next(d for d in (MK.due_of(x).isoformat() for x in (sub['date'], day)) if d > day)
+        due = MK.due_of(sub['date']).isoformat()
+        if not MK.takes_bets(sub['date']) or day > due:
+            return refuse(f'Bets on a Score are taken from the 1st to the {MK.LAST_BET}th of a month, and this one was sent on {sub["date"]}. The next '
+                          f'bets open on {MK.opens_next(day).isoformat()}, on whether the Score ends that month higher or lower than it begins it.',
+                          'bets closed', again=False)
         pool = book.line(key, due)
         line, opened_at, opened, version = ((pool['line'], pool['opened_at'], pool['opened'], pool['commit']) if pool else
-                                            (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), day, git.version()))
+                                            (RS.opening_of(content, MK.first_of(sub['date']), key), len(c.rows[1]), day, git.version()))
         asks = pool['line_now'] if pool else line        # a change in how Scores are counted moves a pool's line with it
-        if MK._who(login) in {MK._who(x) for x in RS.posted_since(c, key, opened_at, opened)}:
-            return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
-                          f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
     if kind == 'sell':
         held = book.held(login, key, side)
         worth = held['shares'] * price
@@ -1260,13 +1263,15 @@ def process_stake(sub, tables, git, matcher, content):
                        f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {SLIP} {PLAY}')
     elif kind == MK.ON_SCORE:
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
-        asks = book_of(MK.read(content)).line(key, due)['line_now']         # as the ledger has it now that the bet is in it
-        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. The Score is '
-                       f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
-                       f'in proportion to what each person put in. If the Score reads exactly the number to beat, every stake is returned. That number is '
-                       f'{asks:+.2f}, and a change in how Scores are counted moves it as far as it moves the Score. If this account adds anything '
-                       f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
-                       f'{left:,.2f} play dollars left. {SLIP} It is play money and no score reads it.')
+        pool = book_of(MK.read(content)).line(key, due); asks = pool['line_now']         # as the ledger has it now that the bet is in it
+        began = (f'{asks:+.2f} is where the Score began the month, as a change in how Scores are counted since then has moved it' if pool['left_out'] else
+                 f'{asks:+.2f} is where the Score began the month')
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. '
+                       f'{began}. The Score is written down once {due} is over, with each reason, finding or '
+                       f'prediction counted a seventh for every day it has stood and in full from the seventh, and the whole pool then goes to the '
+                       f'side that was right, in proportion to what each person put in. If the Score is exactly {asks:+.2f}, every stake is returned. '
+                       f'You can win by arguing: add the reasons and findings for your side, and answer the other side\'s, on the page or beneath '
+                       f'it: {page_link(key)}#take-part. You have {left:,.2f} play dollars left. {SLIP} It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
