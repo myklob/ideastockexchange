@@ -34,7 +34,8 @@ jobs:
     # Only the eight forms, and only while the issue is open. A stake's issue is closed as soon as the stake is recorded, and
     # the stake can be corrected until its day is over, so an edit to that one is read all the same. The label is what the form
     # sets; the heading is the fallback for an issue whose label did not stick, which happens when the label does not exist in
-    # the repository yet.
+    # the repository yet. A post from GitHub's phone app has no headings, and its title ends in where it goes, in square
+    # brackets.
     if: >-
       (github.event.issue.state == 'open' || contains(github.event.issue.labels.*.name, 'stake')) && (
         contains(github.event.issue.labels.*.name, 'contribution') ||
@@ -52,7 +53,8 @@ jobs:
         contains(github.event.issue.body, '### Amount') ||
         contains(github.event.issue.body, '### Market address') ||
         contains(github.event.issue.body, '### Ends on') ||
-        contains(github.event.issue.body, '### Claim address')
+        contains(github.event.issue.body, '### Claim address') ||
+        endsWith(github.event.issue.title, ']')
       )
     runs-on: ubuntu-latest
     # A run takes a minute or two. One that is stuck would hold every later correction of its form behind it.
