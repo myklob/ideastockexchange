@@ -446,7 +446,7 @@ That is the deep reason this page matters (owner's judgment, as the template put
 
 ## Who gains, who pays (by interest)
 
-**Status: built on the published site.** Every cost and benefit on a belief page can name, in its `who` column, the interest that collects it or pays it. On the tables at revision `3eb69f1`, 411 of the 451 cost and benefit rows do (`who` column of `content/edges.csv`). The belief page then prints "Who gains, who pays (by interest)": for each interest, the expected value of the benefits it collects, of the costs it pays, and the net, in the rows' own units (marked "mixed units" when they do not add). The template's phrase for it: "A cost always has an address."
+**Status: built on the published site.** Every cost and benefit on a belief page can name, in its `who` column, the interest that collects it or pays it. On the tables at revision `3eb69f1`, 411 of the 451 cost and benefit rows do (`who` column of `content/edges.csv`). The belief page then prints "Who gains, who pays (by interest)": for each interest, the expected value of the benefits it collects, of the costs it pays, and the net, in the rows' own units (a side priced in more than one unit says in how many, and has no net). The template's phrase for it: "A cost always has an address."
 
 Media pages run the same idea in reverse, under "Who Gains if the Audience Believes It": for each belief a work backs, the interests listed on that belief's page for the side the work takes, each with its validity. "Listing them is not an accusation; it is how a reader checks whether a claim is carried because it is true or because it pays."
 

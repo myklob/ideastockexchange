@@ -230,6 +230,35 @@ class TestWhoHasAStakeIsCut(Built):
                 self.assertNotRegex(t, w, f'{name}: a reader meets {w}')
 
 
+class TestAGroupIsNamedInFull(unittest.TestCase):
+    """An interest is filed under the people it is about. Sixteen of them were filed under half a phrase ("Moviegoers who",
+    "Residents of districts whose economies"), because the name was cut at the first word that said what somebody wants, inside
+    the words that say which people (December 2026)."""
+
+    def name(self, text):
+        import render_site as RS
+        m = RS.STAKE.match(text)
+        return m and m.group(1)
+
+    def test_the_name_ends_at_what_the_group_wants_and_not_inside_it(self):
+        for text, name in (('Moviegoers who want new stories want studios to take risks.', 'Moviegoers who want new stories'),
+                           ('Residents of districts whose economies depend on federal bases want them kept open.', 'Residents of districts whose economies depend on federal bases'),
+                           ('Car makers that rely on imported chips want supply that does not stop.', 'Car makers that rely on imported chips'),
+                           ('Renters and owners who benefit from a flood wall, and people who need it, want it repaired.', 'Renters and owners who benefit from a flood wall, and people who need it,'),
+                           ('Parents want shaded playgrounds.', 'Parents'), ('Every city benefits from shade.', 'Every city'), ('Parents need schools that want them.', 'Parents')):
+            self.assertEqual(self.name(text), name)
+
+    def test_no_group_on_the_live_site_is_named_by_half_a_phrase(self):
+        import render_site as RS
+        here = os.path.dirname(os.path.abspath(__file__)); n = 0
+        for p in IT.read_csv(os.path.join(here, 'content'))[0]:
+            m = RS.STAKE.match(p.get('text') or '') if p.get('kind') == 'interest' else None
+            if not m: continue
+            n += 1
+            self.assertNotRegex(m.group(1), r'(?i)\b(?:who|whom|whose|that|which|and|or|of|the|who still)$', p['key'])
+        self.assertGreater(n, 100, 'too few interests were read for this to have checked anything')
+
+
 class TestAShortListIsOneFile(Built):
     """A list that fits on one file looks as it always did: no pager, no file after it, and every link to it plain."""
     PER = 1000

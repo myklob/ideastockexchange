@@ -313,8 +313,10 @@ anything, a row's position always traces to its score.
   range, a reading), a check nothing answers yet, a position on a topic page's scale with
   nothing filed at it, and a section or a side with no rows. A cell in a column other rows
   fill is blank, and says nothing. Words such as unpriced, none stated or not yet read are
-  never printed in place of a number. The link that adds a first row stays, under Add to
-  this page.
+  never printed in place of a number. A caption or a note names only the columns, parts and
+  typed answers that are there. The link that adds a first row stays, under Add to
+  this page. It works the other way too: one entry filed in any part puts that part on the
+  page, with the section it belongs to, whatever else the section lacks.
 - **Migrations preserve content.** When migrating an old page, keep its filled
   content somewhere on the new page (People lists → People on the Record;
   equivalent phrasings → Similar Beliefs prose) rather than deleting it.
@@ -576,15 +578,18 @@ are small, grey and right-aligned too, so the claims and their scores are what a
    counts the priced rows with no range. The published static site puts
    Potential Benefits on the left and Potential Costs on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
-   `Estimate` (the magnitude) and `Range`, each where it is typed, and `Likelihood`, with
+   `Estimate` (the magnitude) and `Range` (`Low end` or `High end` where only one is typed), each
+   where it is typed, and `Likelihood`, with
    `Expected value` at its end where there is an estimate in a unit (one with no unit is added to
    nothing until the unit is typed). On the built site **Totals for each category** (`Category /
-   Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
+   Benefits / Costs / Benefits, expected value / Costs, expected value / Net`; an entry with no
+   unit is in no category), **Net by
    unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each unit something is priced in;
    left off where each unit belongs to one interest the page lists, because Who gains, who pays
    then shows the same figures) and **Who gains, who pays (by interest)** (`Interest / Benefits,
    expected value / Costs, expected value / Net`, shown only when it has rows: an interest the
-   page lists that gains or pays something priced) follow, all computed. The readout, What the
+   page lists that gains or pays something priced; a side priced in more than one unit says in how
+   many and gives no net) follow, all computed. The readout, What the
    numbers are made of, carries a Net expected value line only when something is priced. Then
    **Short vs. Long-Term** (`Short-Term (0-2 years) / Score / Long-Term (5+ years) /
    Score`; the owner's own words, which the template had lengthened to "Short vs. Long-Term

@@ -182,11 +182,12 @@ _RULES = [(name, _matcher(words, where)) for name, _, words, where in RULES]
 
 
 def category_of(unit):
-    """The category a cost or benefit is filed under, from the words of the unit it is measured in."""
+    """The category a cost or benefit is filed under, from the words of the unit it is measured in. One with no unit
+    typed is in none: Other is for a unit the list does not know, and nobody has said what this one counts."""
     u = (unit or '').strip()
     for name, rx in _RULES:
         if u and rx.search(u): return name
-    return OTHER
+    return OTHER if u else ''
 
 
 def priced(row):
@@ -216,7 +217,7 @@ def most_likely(rows, side):
 
 
 def category_totals(rows):
-    """Totals for each category that has a row, in the published order. A count and an expected count always add
+    """Totals for each category that has a row, in the published order; a row with no unit is in none. A count and an expected count always add
     (the expected count is the sum of the likelihoods: how many of the rows are expected to hold). Expected values
     add only inside one unit, so each side carries its values by unit, and `net` is filled only when every priced
     row in the category shares one unit."""

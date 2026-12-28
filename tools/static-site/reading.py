@@ -390,8 +390,8 @@ def sections(min_voters=3):
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
             'two units gives no total. Net by unit adds up the costs and benefits within each unit, and is left off where '
             'each unit belongs to one interest, because Who gains, who pays then shows the same figures. Who gains, who '
-            'pays adds them by the interest each names, saying mixed units where an interest&rsquo;s are counted in more '
-            'than one. Short vs. Long-Term lists the effects expected '
+            'pays adds them by the interest each names, and says how many units they are in where an interest&rsquo;s are '
+            'counted in more than one. Short vs. Long-Term lists the effects expected '
             'within two years and from five years on, each a claim with its own truth.',
         ], ('costs and benefits', 'method.html#cba')),
         ('interests', 'Interests, Not Positions', [
@@ -611,8 +611,8 @@ def sections(min_voters=3):
         ('engine', 'Scoring Engine and Cite this page', [
             'Every value in the Scoring Engine table is computed at build time: the scores, totals, weights and parts from the '
             'tables above it, and how much of the site relies on the page, with what settling it would be worth, from the whole '
-            'site. A page shows the lines its kind has, and leaves out the totals of what is filed while nothing is. What it '
-            'reads but does not compute, because an author typed it, is listed under the table where the page has any.',
+            'site. A page shows the lines its kind has, and leaves out the totals of what is filed while nothing is. What an '
+            'author typed on the page is named under the table, where there is any.',
             engine_table,
             'Cite this page names the revision the numbers came from. The revision is what makes them quotable: the numbers '
             'move as the argument is worked on, and rebuilding that revision reproduces them exactly. The page&rsquo;s own '

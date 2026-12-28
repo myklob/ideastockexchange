@@ -239,6 +239,18 @@ class TestWorkbookFormulasMatchTheEngine(unittest.TestCase):
         self.assertIn('SUMIF', ws[f'J{tot}'].value)
         self.assertIn('SUMIF', ws[f'U{tot}'].value)
 
+    def test_an_estimate_with_no_unit_is_priced_nowhere(self):
+        """The site prices a cost or benefit only once its unit is typed; the workbook went on adding it to figures in dollars."""
+        ws, pg = self._build({'benefits': [{'text': 'Bills would fall.', 'category': 'dollars', 'magnitude': 100.0}, {'text': 'Nobody knows what.', 'magnitude': 999.0}],
+                              'costs': [{'text': 'Crews would prune.', 'magnitude': 50.0}]})
+        rows = pg.rows['cba']; heads = {ws.cell(row=rows[0] - 1, column=i).value: i for i in range(1, 25)}
+        self.assertTrue(rows)
+        for name, unit, size, value in (('Benefit (a claim that this happens)', 'D', 'F', 'H'), ('Cost or risk (a claim that this happens)', 'O', 'Q', 'S')):
+            words = ws.cell(row=rows[0], column=heads[name]).column_letter
+            self.assertEqual([ws[f'{x}{rows[0] - 1}'].value for x in (unit, size, value)], ['Category (units)', 'Magn.', 'Exp. value'])
+            for r in rows:
+                self.assertEqual(ws[f'{value}{r}'].value.split(',"",')[0], f'=IF(OR(${words}{r}="",${unit}{r}="",${size}{r}="")')
+
     def test_every_page_exposes_a_confidence_mirror(self):
         for kind in (None, 'linkage', 'importance', 'media'):
             ws, _ = self._build({'args': {'agree': [], 'disagree': []}}, kind=kind)

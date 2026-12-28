@@ -307,7 +307,7 @@ class Page:
                 self.id_cell(s, r, d); self.text_cell(s, r, d)
                 self.inp(f'{s["c1"]}{r}', self.val(d, 'category'), merge_to=f'{s["c2"]}{r}'); self.inp(f'{s["c3"]}{r}', self.val(d, 'magnitude'), align=CENTER)
                 self.truth_cell(f'{s["c4"]}{r}', s, r, d, note='Likelihood = the truth score of this row\'s own page. Never a typed probability.' if i == 0 else None)
-                self.f(f'{s["c5"]}{r}', f'=IF(OR({CELL(s, "text", r)}="",{CELL(s, "c3", r)}=""),"",{CELL(s, "c3", r)}*{CELL(s, "c4", r)})', fmt='#,##0', note='Expected value = Magnitude x Likelihood, the two cells to the left.' if i == 0 else None)
+                self.f(f'{s["c5"]}{r}', f'=IF(OR({CELL(s, "text", r)}="",{CELL(s, "c1", r)}="",{CELL(s, "c3", r)}=""),"",{CELL(s, "c3", r)}*{CELL(s, "c4", r)})', fmt='#,##0', note='Expected value = Magnitude x Likelihood, the two cells to the left. Blank until the unit is typed: a number of nobody knows what adds to nothing.' if i == 0 else None)
                 self.f(f'{s["c6"]}{r}', f'=IF({CELL(s, "c5", r)}="","",ABS({CELL(s, "c3", r)})*(1-ABS(2*{CELL(s, "c4", r)}-1)))', fmt='#,##0')
                 who = self.val(d, 'who')
                 if is_page(who): self.children.add(who)

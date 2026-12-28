@@ -7,7 +7,7 @@
 **Rendered by:** tools/static-site/render_site.py (a belief page on the built site); src/app/beliefs/[slug]/page.tsx with src/features/belief-analysis/components/*  
 **Live example:** https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -656,7 +656,7 @@ Fallacy detection by pattern-matching the prose is not done: a score moved by a 
 |---|---|---|
 | Argument score / Evidence score / Prediction contribution / Belief score / Positive total / Negative total / Starting point / Weight of the starting point / Truth score, argued / Truth score / ReasonRank / Work value / Completeness |   | [One line each: the formula, with the numbers above filled in] |
 
-Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it, naming only what this page has: a position on the topic axis; the source type, replications and share agreeing for each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
+Every value here is computed from the tables above at build time. Typed by an author, not computed (name only what this page has): the position on the topic axis; the source type, replications and share agreeing for each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges.
 
 Cite this page: [Belief]. Idea Stock Exchange, belief page [Page_Key], truth [Truth_Score], confidence [Confidence]%, revision [Revision] of [Date].
 

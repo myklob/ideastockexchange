@@ -6,7 +6,7 @@
 **Purpose:** One linkage: "If X were true, it would necessarily strengthen Y", argued pro and con. Its truth score is the Linkage factor of the row it belongs to; a row with no linkage page is presumed relevant (Linkage 1) until this page says otherwise.  
 **Rendered by:** tools/static-site/build_pages.py (the linkage page a row opens); src/app/arguments/[id]/linkage  
 
-**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
+**Currency rules.** `tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current names are Truth, Importance and Linkage), an em dash, an empty anchor, or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum. It also refuses a verdict to be typed by an author (a bottom line) and an interest written as what a group needs instead of wants. CI runs it on every change under `templates/`, and `tools/wiki_templates.py --check` refuses a wiki copy that differs from the HTML.
 
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
@@ -170,7 +170,7 @@ Drift is signed and computed by the engine: the linkage score under the rephrase
 
 # ✅ Check Table
 
-Every placement of evidence under a claim, or argument under a parent argument, passes through these steps, answered from the pages above. Only the one-sentence bridge is typed; everything else is read from the pages it names. A linkage score is only as defensible as the check that produced it.
+Every placement of evidence under a claim, or argument under a parent argument, passes through these steps, answered from the pages above. Typed by an author: how X bears on Y, in one sentence. Everything else is read from the pages it names. A linkage score is only as defensible as the check that produced it.
 
 | Step | Question | Answer for this placement |
 |---|---|---|
@@ -272,7 +272,7 @@ Every page that reads this linkage. One claim, one home, every use visible.
 |---|---|---|
 | Weight for / Weight against / Being listed / Weakest necessary helping argument / Linkage score / Argued reasons to agree, total / Argued reasons to disagree, total / Starting point / Weight of the starting point / Truth score’s reading / Relied on (ReasonRank) / Work value / Reasons on both sides |   | [One line each: the formula, with the numbers above filled in] |
 
-Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it: what kind of thing it connects (a reason, a finding, a prediction, an interest or a work) and the direction it pushes. Cite this page: [The linkage question]. Idea Stock Exchange, linkage page [Page_Key], truth [Linkage_Score], confidence [Confidence]%, revision [Revision] of [Date].
+Every value here is computed from the tables above at build time. Typed by an author, not computed (name only what this page has): the kind of thing it connects (a reason, a finding, a prediction, an interest or a work); the direction it pushes; how X bears on Y, in one sentence. Cite this page: [The linkage question]. Idea Stock Exchange, linkage page [Page_Key], truth [Linkage_Score], confidence [Confidence]%, revision [Revision] of [Date].
 
 # 🔬 Contribute
 

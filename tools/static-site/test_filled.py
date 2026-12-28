@@ -383,7 +383,6 @@ class TheSmallSiteWhole(unittest.TestCase):
 
     def test_the_panel_the_score_opens_speaks_of_costs_only_where_there_are_some(self):
         """757 pages said there that no cost or benefit was listed yet, or that none was priced (December 2026)."""
-        panel = lambda key: re.search(r'<div\b[^>]*\bpopover\b[^>]*\bclass="[^"]*pop[^"]*"[^>]*>.*?</div>', self.html[f'p/{key}.html'], re.S)
         line = lambda key: next((words(p) for p in re.findall(r'<p\b[^>]*>.*?</p>', self.html[f'p/{key}.html'], re.S) if 'Whether acting on it is worth what it costs' in words(p)), '')
         self.assertIn('they make no single net' if self.c.stats(self.c.tabs['b'])['mixed'] else 'net', line('b'))
         self.assertRegex(line('b2'), r'across everyone with a stake \( ?Cost-Benefit Analysis ?\)\.$', 'the one benefit there has no price, so nothing is said of a net')
@@ -611,7 +610,7 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         self.assertNotIn('typed', said, 'the line under the table names a typed answer that is not there')
         labels, said = self.checks('l1')
         self.assertIn('How X bears on Y, in one sentence', labels)
-        self.assertIn('Only the one-sentence bridge is typed.', said)
+        self.assertTrue(said.endswith('Typed by an author: how X bears on Y, in one sentence.'), said)
         with_a_row = self.part(self.page('l1'), 'Check table')
         self.assertEqual([r[0][0] for r in cells(with_a_row, 'td')], ['1', '2', '3', '4', '5'], 'the checks are not numbered one after another')
 
@@ -620,10 +619,10 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         labels, said = self.checks('i1')
         self.assertEqual(labels, ['If the belief is true, the measure should show', 'If the belief is false, the measure should show',
                                   'Basic test: do the two sides expect different readings?', 'Computed validity'])
-        self.assertIn('Yes: the readings differ', said); self.assertIn('Only the expected readings are typed.', said)
+        self.assertIn('Yes: the readings differ', said); self.assertTrue(said.endswith('Typed by an author: the expected readings.'), said)
         labels, said = self.checks('i2')
         self.assertIn('Latest reading (with source)', labels)
-        self.assertIn('No: both sides expect the same reading', said); self.assertIn('Only the expected readings and the latest reading are typed.', said)
+        self.assertIn('No: both sides expect the same reading', said); self.assertTrue(said.endswith('Typed by an author: the expected readings and the latest reading.'), said)
 
     def test_every_row_of_every_check_table_has_an_answer(self):
         seen_ = 0
@@ -648,19 +647,46 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
 
     def test_the_line_over_the_criteria_speaks_of_typed_labels_only_where_one_is_typed(self):
         labelled, bare = (words(self.part(self.page(k), '<span>Objective Criteria</span>')) for k in ('b', 'b3'))
-        self.assertIn('are typed by the author, not computed', labelled); self.assertIn('Validity', labelled)
+        self.assertIn('Validity is typed by the author, not computed, and no score reads it; Validity typed Low marks a criterion as failing.', labelled)
+        self.assertNotRegex(labelled, r'Reliability|Linkage|Importance', 'the caption names a label nobody typed')
         self.assertNotRegex(bare, r'typed|Validity|Reliability|Linkage|Importance|Latest reading')
         self.assertIn('How it is measured: Receipts', bare)
 
     def test_the_scoring_engine_names_only_what_somebody_typed(self):
-        """One list was written for every page of a kind, so thousands of claims named value rankings nobody had typed."""
-        line = lambda key: (re.findall(r'because an author typed it: (.*?)\.</', self.page(key), re.S) or [''])[0]
+        """One list was written for every page of a kind, so thousands of claims named value rankings nobody had typed. It also
+        said the engine reads them, over parts that say no score reads them."""
+        line = lambda key: (re.findall(r'Typed by an author, not computed: (.*?)\.</', self.page(key), re.S) or [''])[0]
         self.assertEqual({k: words(line(k)) for k in ('r', 'b', 'b2', 'b3', 'alone', 'i0', 'i1', 'i2', 'l0', 'l1')}, {
             'r': '', 'alone': '', 'b3': '', 'b2': 'the cost and benefit estimates', 'i0': 'the value it serves', 'i1': 'the expected readings',
             'b': 'the position on the topic axis; the four labels on each objective criterion; the cost and benefit estimates and their ranges',
             'i2': 'the expected readings; the latest reading', 'l0': 'the kind of thing it connects; the direction it pushes',
-            'l1': 'the kind of thing it connects; the direction it pushes; the one-sentence bridge'})
-        self.assertNotIn('because an author typed it', self.page('r'))
+            'l1': 'the kind of thing it connects; the direction it pushes; how X bears on Y, in one sentence'})
+        self.assertNotIn('Typed by an author', self.page('r'))
+
+    def test_a_sentence_an_author_typed_goes_by_the_name_of_its_line(self):
+        """Sixty-five pages said "Only the one-sentence bridge is typed" over a table with no line of that name."""
+        for kind, name in self.RS.BRIDGE.items():
+            self.assertIn((name, ('bridge',)), self.RS.TYPED_INPUTS[kind])
+            self.assertEqual(self.RS.bridge_label(kind).lower(), name.lower())
+        self.assertIn(self.RS.bridge_label('linkage'), self.checks('l1')[0])
+
+    def test_costs_with_no_unit_are_in_no_category(self):
+        """Seven beliefs whose costs name no unit had a table of totals with one line, Other: "Counted in a unit the word list
+        does not recognise"."""
+        import views as VW
+        self.assertEqual([VW.category_of(u) for u in ('', '  ', None)], ['', '', ''])
+        self.assertEqual((VW.category_of('zorkmids'), VW.category_of('dollars a year')), (VW.OTHER, 'Money'))
+        self.assertNotIn('Totals for each category', self.page('b2'))
+        self.assertNotIn(VW.CATEGORY_MEANING[VW.OTHER], words(self.page('b2')))
+        part = self.part(self.page('b'), 'Totals for each category')
+        self.assertTrue(words(part).split('Money')[1].startswith(' Dollars'), words(part)[:200])
+        self.assertIn('one with no unit is in no category', words(part))
+        counted = [[w for w, _ in r] for r in cells(re.search(r'<tbody>(.*?)</tbody>', part, re.S).group(1), 'td')]
+        self.assertEqual(sum(int(r[1]) + int(r[2]) for r in counted), 4, 'the four with a unit are not the four counted')
+        costs = ''.join(self.RS.render_costs(self.c, 'x').values())
+        self.assertIn('Every cost and benefit on the site with a unit, counted by category.', costs)
+        line = re.search(r'Most likely benefit: [^\n]*?A paved lot costs less to keep\.?</a>(.*?)</div>', costs, re.S).group(1)
+        self.assertEqual(words(line), '\u00b7 likelihood 0.50', 'a cost in no unit is given a category')
 
     def test_an_interest_page_defines_only_what_it_has(self):
         defs = lambda key: words(self.part(self.page(key), '<ul class="defs">', '</ul>'))
@@ -672,6 +698,195 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         part = self.part(self.page('alone'), 'Related Beliefs')
         self.assertNotIn('<ol', part); self.assertNotIn('(this page)', part)
         self.assertIn('add-belief', part, 'the way to add the first one went with the list')
+
+
+class WhatIsFiledIsShown(unittest.TestCase):
+    """The other half of the rule: a part nothing is filed in is not on the page, and the first entry filed in any part puts
+    it there. Two readers of the change (December 2026) found entries it did not hold for, on small sites like these."""
+
+    @classmethod
+    def setUpClass(cls):
+        try: import render_site as RS
+        except ImportError as e: raise unittest.SkipTest(str(e))
+        cls.RS = RS
+        cls.made = []
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in cls.made: shutil.rmtree(d, ignore_errors=True)
+
+    def site(self, edges, pages=(), topics=()):
+        """A site of one belief, b, with these entries and pages beside it."""
+        d = tempfile.mkdtemp(prefix='filled-one-'); self.made.append(d)
+        IT.write_csv([dict(key='b', kind='belief', text='The city should plant street trees.', topic='t'), *pages],
+                     [dict({'page': 'b'}, **e) for e in edges], d, topics=[*topics, *([] if any(t['key'] == 't' for t in topics) else [dict(key='t', name='Trees', axis='')])])
+        c = self.RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}
+        return c
+
+    def belief(self, c, key='b'): return self.RS.finish(self.RS.render_belief(c, c.tabs[key]))
+    def topic(self, c, key='t'): return self.RS.finish(self.RS.render_topic(c, key, 'x'))
+
+    def test_one_entry_in_any_part_of_a_belief_is_on_its_page(self):
+        """A compromise or a short-term effect filed first was on no page but a list, and the belief's own page went on
+        offering to add the first one."""
+        said = 'Fund saplings from the parking levy.'
+        for section, side, more in (('compromise', '', {}), ('shared_interest', '', {}), ('alternative', 'agree', {}), ('obstacle', 'disagree', {}), ('bias', 'agree', {}),
+                                    ('motive', 'agree', {'extra': 'actual: Votes'}), ('short_term', '', {}), ('long_term', '', {}), ('interest', 'agree', {}), ('cba', 'disagree', {})):
+            with self.subTest(section):
+                c = self.site([dict(section=section, side=side, claim='e', **more)], [dict(key='e', kind='interest' if section == 'interest' else 'claim', text=said)])
+                h = self.belief(c)
+                self.assertIn(said, h[:h.index('id="contribute"')], f'an entry filed as {section} is not on its page')
+                self.assertNotRegex(h, rf'data-section="{section}"[^>]*>Add the first', 'the page offers to add the first of what it has')
+                self.assertEqual(('Interests and Motivations' in h, 'Potential Benefits' in h or 'Potential Costs' in h), (section == 'interest', section == 'cba'))
+                self.assertNotIn('Totals for each category', h)
+                self.assertEqual(self.RS.at_interests(c, c.tabs['b']).endswith('#interests'), ' id="interests"' in h)
+
+    def test_a_value_ranked_by_one_side_is_not_said_to_be_ranked_by_two(self):
+        for extra, line in (('value: Shade | srank: 1 | orank: 3', 'The two rank columns are typed by the author.'), ('value: Shade | orank: 1', 'The ranks are typed by the author.'), ('value: Shade', None)):
+            c = self.site([dict(section='value', extra=extra)])
+            got = self.belief(c)
+            self.assertIn('Core Values Conflict', got)
+            self.assertEqual([x for x in ('The two rank columns are typed by the author.', 'The ranks are typed by the author.') if x in got], [line] if line else [])
+
+    def test_one_end_of_a_range_is_on_the_line_it_sets(self):
+        """The band beside an expected value was worked out from a low end the page showed nowhere."""
+        for typed, want in (({'mag_low': 60}, 'Estimate 100 Low end 60.00 Likelihood 0.50 Expected value 50.00 (30.00 to 50.00)'),
+                            ({'mag_high': 180}, 'Estimate 100 High end 180 Likelihood 0.50 Expected value 50.00 (50.00 to 90.00)'),
+                            ({'mag_low': 60, 'mag_high': 180}, 'Estimate 100 Range 60.00 to 180 Likelihood 0.50 Expected value 50.00 (30.00 to 90.00)'),
+                            ({}, 'Estimate 100 Likelihood 0.50 Expected value 50.00')):
+            c = self.site([dict(section='cba', side='agree', claim='e', category='dollars', magnitude=100, **typed)], [dict(key='e', kind='claim', text='Bills would fall.')])
+            h = self.belief(c)
+            self.assertEqual(words(re.search(r'<div class="fx">(.*?)</div>', h[h.index('Potential Benefits'):], re.S).group(1)), want)
+            self.assertEqual('the author types each estimate and its range,' in h, bool(typed), typed)
+
+    def test_who_gains_in_two_units_still_gains(self):
+        """The owners of three teams gained in dollars and in viewers and paid in one unit, and under Who gains, who pays the page
+        showed only what they pay."""
+        claims = [dict(key=k, kind='claim', text=t) for k, t in (('g1', 'Bills would fall.'), ('g2', 'More people would walk.'), ('p1', 'Crews would prune.'))]
+        c = self.site([dict(section='interest', side='agree', claim='i'),
+                       dict(section='cba', side='agree', claim='g1', category='dollars', magnitude=100, who='i'), dict(section='cba', side='agree', claim='g2', category='walkers', magnitude=10, who='i'),
+                       dict(section='cba', side='disagree', claim='p1', category='dollars', magnitude=20, who='i')], [*claims, dict(key='i', kind='interest', text='Shopkeepers want a busy street.')])
+        h = self.belief(c); table = re.search(r'Who gains, who pays.*?(<table.*?</table>)', h, re.S).group(1)
+        (head, line) = (seen(part)[0] for part in table.split('</thead>'))
+        self.assertEqual(head, ['Interest', 'Benefits, expected value', 'Costs, expected value'], 'a net that cannot be worked out has a column')
+        self.assertEqual(line[1:], ['in 2 units', '10.00'])
+
+    def test_a_topic_page_keeps_what_was_typed_when_a_scale_has_nothing_on_it(self):
+        """The line that says which side is Pro stood in the table of positions and went with it, while the scales under it kept
+        their Pro and Anti columns; a core split typed alone was on no page."""
+        tree = dict(key='t', name='Trees', axis='more trees')
+        c = self.site([dict(page='t', section='strength', side='agree', category='Strong', text='Every street needs shade.')], [dict(key='u', kind='belief', text='A river needs a name.', topic='t2')],
+                      [tree, dict(key='t2', name='Rivers', axis='')])
+        c.specs[c.tabs['b']]['topic'] = None
+        for b in c.beliefs: c.specs[b].pop('positivity', None)
+        page = self.topic(c)
+        self.assertIn('<strong>Positive means:</strong> more trees', page)
+        self.assertEqual(page.count('Positive means:'), 1)
+        split = self.topic(self.site([dict(page='t', section='stack', category='split', text='Whether shade is a public good.')], topics=[tree]))
+        part = split[split.index('Assumption Stack'):]
+        self.assertIn('Whether shade is a public good.', part[:part.index('<h2')])
+        self.assertNotIn('Continuum 3 sorts beliefs by altitude', split, 'the caption describes a list that is not there')
+
+    def test_a_topic_page_says_only_what_it_holds(self):
+        """Six topics opened with "0 findings listed, 0 with a source type named", and the closing words of others named an
+        Evidence Ledger, a list of works and labels that were not on the page."""
+        tree = dict(key='t', name='Trees', axis='more trees')
+        bare = self.topic(self.site([dict(page='t', section='common', category='conflict', text='Shade against views'), dict(page='t', section='criteria', text='July street temperature')], topics=[tree]))
+        for gone in ('Evidence Depth', 'findings listed', 'the labels on each criterion', 'the Evidence Ledger', 'Best Media', 'What both sides want', 'compromises people have proposed',
+                     'Criteria Score', 'Its author also labels it', 'Advertised values each side claims'):
+            self.assertNotIn(gone, bare)
+        self.assertIn('Where the two sides differ on values that no evidence settles.', bare)
+        self.assertIn('Controversy', bare); self.assertIn('1 belief and 0 pages beneath it.', bare)
+        full = self.topic(self.site([dict(page='t', section='common', category=k, text=x) for k, x in (('shared', 'Cooler streets'), ('conflict', 'Shade against views'), ('compromise', 'Shorter trees'))]
+                                    + [dict(page='t', section='criteria', claim='k', extra='validity: High | linkage: High'), dict(page='t', section='topic_values', side='agree', extra='advertised: Health | critics: Votes'),
+                                       dict(section='evidence', side='agree', claim='f'), dict(section='media', side='agree', claim='w')],
+                                    [dict(key='k', kind='claim', text='July street temperature is a fair yardstick.'), dict(key='f', kind='claim', text='A 2024 count found shaded streets cooler.', etype='observational'),
+                                     dict(key='w', kind='media', text='Trees, a book', type='Book')], topics=[tree]))
+        for there in ('1 finding listed', '1 with a source type named', 'the labels on each criterion', 'the Evidence Ledger and Best Media are read from the belief pages beneath this topic, so a finding or a work is added',
+                      'What both sides want, where the two sides differ on values that no evidence settles, and the compromises people have proposed.', 'as its Criteria Score',
+                      'Advertised values each side claims, and the motivation critics attribute.'):
+            self.assertIn(there, words(full))
+        self.assertRegex(words(full), r'Its author also labels it by Validity \(does it capture what we claim\?\) and Linkage \(how directly it connects to the claim\): typed')
+        self.assertNotIn('Reliability</strong> (', full)
+
+    def test_a_work_with_one_belief_is_not_said_to_tie(self):
+        """367 work pages said "Every one reads the same" under one belief, beside a caption that said how they are ranked."""
+        works = lambda n: self.site([dict(page=f'b{i}' if i else 'b', section='media', side='agree' if i != 2 else 'disagree', claim='w') for i in range(n)],
+                                    [dict(key='w', kind='media', text='Trees, a book', type='Book'), *(dict(key=f'b{i}', kind='belief', text=f'Street {i} should have trees.', topic='t') for i in range(1, n))])
+        got = {}
+        for n in (1, 2):
+            c = works(n); h = self.RS.finish(self.RS.render_media(c, c.tabs['w']))
+            got[n] = ('Every one reads the same' in h, 'Ranked by carried truth' in h)
+        self.assertEqual(got, {1: (False, False), 2: (True, False)})
+        c = self.site([dict(section='media', side='agree', claim='w'), dict(page='b1', section='media', side='agree', claim='w'), dict(page='b1', section='evidence', side='agree', claim='f')],
+                      [dict(key='w', kind='media', text='Trees, a book', type='Book'), dict(key='b1', kind='belief', text='A shaded street is cooler.', topic='t'),
+                       dict(key='f', kind='claim', text='A 2024 count found shaded streets cooler.', parent='b1', etype='observational', erq='4', erp='100')])
+        h = self.RS.finish(self.RS.render_media(c, c.tabs['w']))
+        self.assertEqual(('Every one reads the same' in h, 'Ranked by carried truth' in h), (False, True), 'two beliefs that read differently are not ranked')
+
+
+class ANoteGoesWithItsColumn(unittest.TestCase):
+    """A long list is cut into files, and each file ended in the same notes. The second costs file explained a predicted value
+    that no line on it had, and the last factors file four columns it did not draw (December 2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        try: import render_site as RS
+        except ImportError as e: raise unittest.SkipTest(str(e))
+        cls.RS = RS
+        said = lambda key, text, **more: dict(key=key, kind='claim', text=text, **more)
+        pages = [*(dict(key=k, kind='belief', text=t, topic='t') for k, t in (('b1', 'The city should plant street trees.'), ('b2', 'The city should pave fewer lots.'), ('b3', 'The city should fund a tree nursery.'))),
+                 said('g1', 'Bills would fall.'), said('g2', 'More people would walk.'), said('g3', 'Saplings would cost less.'), said('x1', 'Shade cools a street for everybody.'), said('x2', 'Everybody wants dry basements.'),
+                 said('m1', 'Plant where the city already waters.'), said('a1', 'Residents can plant their own yards.'), said('o1', 'The budget is spent.'), said('k1', 'July street temperature is a fair yardstick.'), said('f1', 'A 2024 count found nursery saplings lived longer.', etype='observational'),
+                 dict(key='i1', kind='interest', text='Renters want a cooler street.', value='Health'), dict(key='i2', kind='interest', text='Owners want a dry basement.')]
+        edges = [dict(page='b1', section='cba', side='agree', claim='g1', category='dollars a year', magnitude=1000), dict(page='b2', section='cba', side='agree', claim='g2', category='walkers a day'),
+                 dict(page='b3', section='cba', side='agree', claim='g3', magnitude=5),
+                 dict(page='b1', section='shared_interest', claim='x1'), dict(page='b1', section='compromise', claim='m1'), dict(page='b1', section='alternative', side='agree', claim='a1'),
+                 dict(page='b2', section='shared_interest', claim='x2'),
+                 dict(page='b1', section='value', extra='value: Thrift | srank: 3 | orank: 1'), dict(page='b1', section='obstacle', side='agree', claim='o1'), dict(page='b1', section='criterion', claim='k1'),
+                 dict(page='b2', section='bias', side='agree', text='Status quo bias'), dict(page='b3', section='dispute', text='Empirical', extra='what: How hot a street gets.'),
+                 dict(page='b3', section='evidence', side='agree', claim='f1'),
+                 dict(page='b1', section='interest', side='agree', claim='i1')]
+        cls.d = tempfile.mkdtemp(prefix='filled-notes-')
+        IT.write_csv(pages, edges, cls.d, topics=[dict(key='t', name='Trees', axis='')])
+        cls.c = RS.Corpus(cls.d, 'x'); cls.c.prov = {'rev': None, 'date': None, 'dirty': False}
+
+    @classmethod
+    def tearDownClass(cls): shutil.rmtree(cls.d, ignore_errors=True)
+
+    # what a note is called, and the column or the line of the list it is about
+    ABOUT = {'costs': {'Category': r'<th\b[^>]*>Categor(?:y|ies)<', 'Predicted value': r' \u00b7 predicted [\d\-]', 'What adds, and what does not': r'<th\b[^>]*>Net<'},
+             'gain': {'The number beside a compromise': r'"src">Best compromise: ', 'Best alternative': r'"src">Best alternative of ', 'Ease of resolution': r'<th\b[^>]*>Ease of resolution<'},
+             'factors': {n: rf'<th\b[^>]*>{n}<' for n in ('Kind of dispute', 'Value gap', 'Objective criteria', 'Obstacles', 'Biases')},
+             'interests': {'Listed on, and Beliefs': r'<th\b[^>]*>Beliefs<'}}
+
+    def files(self, name):
+        was = self.RS.LIST_PER
+        try:
+            self.RS.LIST_PER = 1
+            return {f: self.RS.finish(h) for f, h in getattr(self.RS, 'render_' + name)(self.c, 'x').items()}
+        finally: self.RS.LIST_PER = was
+
+    def test_a_note_is_on_the_files_that_show_what_it_is_about_and_no_other(self):
+        for name, about in self.ABOUT.items():
+            shown = {n: set() for n in about}
+            files = self.files(name)
+            for f, h in files.items():
+                at = h.index('<section class="about" id="about">')
+                notes = [words(x) for x in re.findall(r'<h3>(.*?)</h3>', h[at:], re.S)]
+                self.assertEqual(len(notes), len(set(notes)), f'{f} has a note twice')
+                for n, pattern in about.items():
+                    there = bool(re.search(pattern, h[:at]))
+                    self.assertEqual(n in notes, there, f'{f}: {"nothing it shows is" if n in notes else "something it shows is not"} explained by the note "{n}"')
+                    shown[n].add(there)
+                if name == 'interests': self.assertTrue(('Listed on' in notes) != ('Listed on, and Beliefs' in notes), f'{f}: {notes}')
+            for n, there in shown.items(): self.assertEqual(there, {True, False}, f'{name}: no file with, or none without, what the note "{n}" is about')
+
+    def test_the_line_over_the_costs_names_what_its_own_table_shows(self):
+        said = {re.search(r'(The city should .*?)\.', words(h[h.index('id="beliefs"'):])).group(1): words(re.search(r'<p class="blurb">(The beliefs with the most.*?)</p>', h, re.S).group(1)) for h in self.files('costs').values()}
+        ends = {k: v.split('its most likely cost')[1] for k, v in said.items()}
+        self.assertEqual(ends, {'The city should plant street trees': ', with the category and predicted value of each. Net is shown when everything priced on the page is in one unit.',
+                                'The city should pave fewer lots': ', with the category of each.', 'The city should fund a tree nursery': '.'})
 
 
 class WhatAPageRestsOn(unittest.TestCase):

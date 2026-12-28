@@ -992,10 +992,11 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
             return [words for words, names in {
                 'media': (('the type of work', ('type',)), ('the line on what it shows', ('bridge',))),
                 'interest': (('what the interest is measured by', ('measured_by',)), ('the value it serves', ('value',)), ('the expected readings', ('if_true', 'if_false')), ('the latest reading', ('latest',))),
-                'linkage': (('the kind of thing it connects', ('type',)), ('the direction it pushes', ('direction',)), ('the one-sentence bridge', ('bridge',))),
-                'importance': (('the kind of entry it weighs', ('rowkind',)), ('the one-sentence bridge', ('bridge',))),
-                'driver': (('the side the interest drives', ('direction',)), ('the one-sentence bridge', ('bridge',))),
-            }.get(kind, (('the one-sentence bridge', ('bridge',)),)) if cell(p, *names)]
+                'linkage': (('the kind of thing it connects', ('type',)), ('the direction it pushes', ('direction',)), ('how X bears on Y, in one sentence', ('bridge',))),
+                'importance': (('the kind of entry it weighs', ('rowkind',)), ('who is affected by what it says', ('bridge',))),
+                'driver': (('the side the interest drives', ('direction',)), ('what would show the position is driven by something else', ('bridge',))),
+                'uniqueness': (('what X says that Z does not', ('bridge',)),), 'equivalence': (('what separates them', ('bridge',)),),
+            }[kind] if cell(p, *names)]
         money = at.get('cba', [])
         found = [self.tables[0][e['claim']] for e in at.get('evidence', []) if e.get('claim') in self.tables[0]]
         return [w for w in (
@@ -1017,12 +1018,12 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
         said, wrong = {}, []
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
-            got = re.search(r'What it reads but does not compute, because an author typed it: (.*?)\.</', h, re.S)
+            got = re.search(r'Typed by an author, not computed: (.*?)\.</', h, re.S)
             want = self._typed(self.c.key[pid])
             for w in want or ['nothing']: said.setdefault(w, set()).add(self.c.kind(pid))
             if (readable(got.group(1)).split('; ') if got else []) != want: wrong.append((self.c.key[pid], got and got.group(1), want))
         self.assertEqual(wrong[:5], [], f'{len(wrong)} pages name something nobody typed there, or leave out something somebody did')
-        for w in ('nothing', 'the load-bearing flag on each component', 'the four labels on each objective criterion', 'the one-sentence bridge', 'the source type for this claim'):
+        for w in ('nothing', 'the load-bearing flag on each component', 'the four labels on each objective criterion', 'how X bears on Y, in one sentence', 'the source type for this claim'):
             self.assertIn(w, said, 'no page was read that shows this case')
 
     def test_an_interest_page_defines_only_what_it_has(self):

@@ -185,8 +185,10 @@ class TestCostsAndBenefitsAreFiledByUnit(unittest.TestCase):
         self.assertEqual(V.category_of('years of Senate seniority'), 'Time')
 
     def test_a_unit_the_list_does_not_know_is_other_and_never_guessed(self):
-        for unit in ('', None, 'cracked slabs', 'screenings', 'diners surprised by a menu category'):
+        for unit in ('cracked slabs', 'screenings', 'diners surprised by a menu category'):
             self.assertEqual(V.category_of(unit), 'Other')
+        for unit in ('', '  ', None):
+            self.assertEqual(V.category_of(unit), '', 'a cost whose unit nobody typed is filed as if it had one')
 
     def test_every_rule_names_a_category_that_has_a_meaning(self):
         for name, when, words, where in V.RULES:

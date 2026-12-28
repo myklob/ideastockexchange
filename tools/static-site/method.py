@@ -435,7 +435,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<p class="blurb">Every page should name at least one, because a list of yardsticks the belief passes, with no example it fails, does not show a reader where the line is. A page with criteria and none that fails is asked for one under What this page needs right now and noted in its structural checks. Neither moves a score.</p></section>')
 
     # ---------------------------------------------------------------- categories of cost and benefit
-    crow = [r for b in c.beliefs for r in VW.cba_rows(c, b)]
+    crow = [r for b in c.beliefs for r in VW.cba_rows(c, b) if r['unit']]
     per = {n: sum(1 for r in crow if r['category'] == n) for n in VW.CATEGORY_NAMES}
     o.append(sec('Categories of cost and benefit', 'Every cost and benefit is filed under a category by the unit it is counted in, and by nothing else.', a='categories'))
     o.append('<table class="plain"><thead><tr><th class="rk">#</th><th>Category</th><th>Filed here when</th><th>Words looked for in the unit</th></tr></thead><tbody>')
@@ -449,7 +449,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'lives, a stretch of time), because a dollar figure about schools still adds only to other dollar figures; what the row is about '
              'comes after. A word ending in a hyphen matches anything that starts with it. A unit no rule recognises is filed under Other rather '
              'than guessed at, and the fix for a row filed wrongly is a clearer unit or a word added to this list, both of which anyone can '
-             'propose. In this build: ' + ', '.join(f'{esc(n)} {per[n]}' for n in VW.CATEGORY_NAMES if per[n]) + f', of {len(crow)} rows.</p>')
+             'propose. In this build: ' + ', '.join(f'{esc(n)} {per[n]}' for n in VW.CATEGORY_NAMES if per[n]) + f', of {len(crow)} rows with a unit. A row with none is in no category.</p>')
     o.append('<p class="form"><span class="lab">Totals for a category</span> the number of benefits and of costs; expected values added only among rows that share a unit</p>')
     o.append('<p class="blurb">Counts always add. Expected values do not add across units, so a category whose rows are priced in more than one '
              'unit has no total, and the page says how many units it holds. The most likely benefit and the most likely cost of a belief are the rows '
@@ -721,7 +721,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         ('The sensitivity sweep stops a fixed number of levels down.', 'Each page says how deep it looked and how many pages sit below that. ' + deep_note + ' On a deeper graph a claim below the line can still be the thing the conclusion rests on, and the sweep will not have touched it.'),
         ('The duplicate detector has a work limit.', 'A word is skipped only when it carries no weight in the score, which is when almost every claim has it, so how common a word is cannot on its own hide a duplicate. What remains is a limit on how many candidate pairs are held at once and a bar on how little two claims may share before the expensive half of the score is computed for them. Both are stated, and whatever the limit stopped it from examining is named rather than left out.'),
         ('The price of a share is the truth score, not a market price.', 'Shares and bets are play money. A share is bought and sold at what the argument on the page is worth that day, so its price says nothing about what people expect and no amount of buying moves it. What people expect is the pool on a prediction, which is empty until somebody bets. No score reads either.'),
-        ('Cost and benefit categories are read off the words of a unit.', f'A row is filed under Money, Lives or Time by what its unit says it counts, and under the other categories by a short list of words. A unit the list does not recognise is filed under Other, which today holds {per[VW.OTHER]} of {len(crow)} rows, and a unit can be filed under a category a reader would not have chosen. Nothing is added across units, so a wrong category moves a row between lines of a table and changes no total that mixes units.'),
+        ('Cost and benefit categories are read off the words of a unit.', f'A row is filed under Money, Lives or Time by what its unit says it counts, and under the other categories by a short list of words. A unit the list does not recognise is filed under Other, which today holds {per[VW.OTHER]} of the {len(crow)} rows that have a unit, and a unit can be filed under a category a reader would not have chosen. Nothing is added across units, so a wrong category moves a row between lines of a table and changes no total that mixes units.'),
         ('A truth score is not a probability.', 'It is a share of argued weight around a starting point. It has the shape of a probability and does not have the calibration of one. Nothing here has been checked against outcomes.'),
         ('The corpus is small.', f'{len(c.specs)} pages, {len(c.beliefs)} of them beliefs, filed under {len(filed)} topics and written by very few people. A rule that behaves well here has not been shown to behave well at scale or on a topic where the evidence is worse.'),
     ]
