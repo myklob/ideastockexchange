@@ -66,6 +66,15 @@ def readable(h):
     return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
 
 
+def linked_words(h):
+    """The words of each link in a piece of a page, in order."""
+    return [htmlmod.unescape(re.sub(r'<[^>]+>', '', words)).strip() for words in re.findall(r'<a\b[^>]*>(.*?)</a>', h, re.S)]
+
+
+def own_stop(name):
+    """Whether a claim named in a line still ends in its own full stop, which only an abbreviation written with stops ("U.S.") keeps."""
+    return name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name)
+
 
 def add_links(h, page=None):
     """The Add links on a page, or in a part `h` of the page `page`, by id. A page carries a link under each table and not a form (the forms are written once,
@@ -267,6 +276,17 @@ class TestTheRenderedSite(unittest.TestCase):
                 self.assertNotRegex(h, r'<tbody>\s*</tbody>', f'{where} draws a table with no rows')
                 self.assertNotRegex(h, r'<\w+\b[^>]*\bclass="(?:[^"]* )?empty(?: [^"]*)?"', f'{where} carries a note that a part of it is empty')
                 for said in self.SAYS_EMPTY: self.assertNotIn(said, h, f'{where} says a part of it is empty')
+        self.assertGreater(read, len(self.c.specs), 'the pages were not read')
+
+    def test_no_page_shows_the_code_for_a_character(self):
+        """The caption over a market question read "this page&rsquo;s Score", code and all, on the five pages that ask one about a Score."""
+        code, read = re.compile(r'&amp;(?:#\w+|[A-Za-z]{2,8});'), 0
+        for folder, _, names in os.walk(self.dir):
+            for fn in names:
+                if not fn.endswith('.html'): continue
+                with open(os.path.join(folder, fn), encoding='utf-8') as fh: h = fh.read()
+                read += 1
+                self.assertIsNone(code.search(h), f'{os.path.join(os.path.relpath(folder, self.dir), fn)} shows the code for a character')
         self.assertGreater(read, len(self.c.specs), 'the pages were not read')
 
     def test_no_cost_or_benefit_unit_is_dropped_from_the_net(self):
@@ -1642,7 +1662,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         cells = re.findall(r'<td class="sc">([0-9.]+)&times;</td>', card)
         self.assertTrue(cells, 'the relied-on card prints no multiples')
         self.assertNotRegex(card, r'<td class="sc">[0-9.]+%</td>', 'a share is still printed as a percent on the card')
-        first = [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'][0]
+        first = RS.home_rows(self.c, [r['page'] for r in self.c.rank.top(len(self.c.specs)) if self.c.kind(r['page']) != 'belief'], 1)[0]
         self.assertEqual(RS.times_avg(self.c, self.c.rank.of(first)), cells[0] + '&times;')
         self.assertAlmostEqual(sum(self.c.rank.of(p) for p in self.c.specs), 1.0, places=6, msg='the shares do not add to 1, so 1x is not the average page')
 
@@ -2752,20 +2772,9 @@ class TestAClaimHasTwoWordings(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        if not os.path.exists(ENTRY): raise unittest.SkipTest('no data workbook')
-        try:
-            import render_site
-        except ImportError as e:
-            raise unittest.SkipTest(f'openpyxl missing: {e}')
-        cls.dir = tempfile.mkdtemp(prefix='ise-wording-')
-        cls.c, _ = render_site.build(ENTRY, cls.dir)
-        cls.html = {}
-        for pid in cls.c.specs:
-            with open(os.path.join(cls.dir, 'p', cls.c.href(pid))) as fh: cls.html[pid] = fh.read()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(getattr(cls, 'dir', ''), ignore_errors=True)
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c, cls.dir = cls.parent.html, cls.parent.c, cls.parent.dir
 
     def _contextual(self):
         return [p for p in self.c.specs if self.c.contextual(p)]
@@ -2818,6 +2827,51 @@ class TestAClaimHasTwoWordings(unittest.TestCase):
             with open(os.path.join(self.dir, 'p', f'{self.c.key[pid]}.json')) as fh: d = json.load(fh)
             self.assertEqual(d['text'], self.c.text(pid), f'{self.c.key[pid]}.json lost its in-context wording')
             self.assertEqual(d['standalone'], self.c.standalone(pid), f'{self.c.key[pid]}.json lost its standalone wording')
+
+
+class TestATableIsInTheOrderOfTheNumberItShows(unittest.TestCase):
+    """Rule 8 on the live pages: a table that shows a Truth beside each claim has the highest first, and one that shows a Gap the widest, with
+    what shows no number last. test_ranked.py files the lowest first in every table and holds each of them to it."""
+    # what heads a table with an order of its own: the parts of the logical form as typed, the oldest record first, the helping argument that
+    # limits the linkage first, the wording argued the same or reading most alike first, what a work moves, and what would change the answer
+    OWN = {'Component claim', 'When', 'Holds Linkage to', 'Equivalence', 'Alike', 'Carried truth', 'Move'}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c = cls.parent.html, cls.parent.c
+
+    @classmethod
+    def ranks(cls, table):
+        """The numbers a table goes by, one a line and None where the line shows none, or None for a table that goes by neither."""
+        heads = [readable(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)]
+        by = [x for x in ('Truth', 'Gap') if x in heads]
+        if not by or cls.OWN & set(heads): return None
+        lines = [re.findall(r'<td\b[^>]*>(.*?)</td>', x, re.S) for x in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, re.S)]
+        said = [readable(x[heads.index(by[0])]).strip() for x in lines if x]
+        return [float(x) if x else None for x in said]
+
+    def test_every_table_puts_what_shows_no_number_last_and_the_highest_first(self):
+        looked, varied, off = 0, 0, []
+        for pid, h in self.html.items():
+            if isinstance(pid, str): continue
+            for table in re.findall(r'<table\b.*?</table>', h, re.S):
+                got = self.ranks(table)
+                if not got or len(got) < 2: continue
+                looked += 1; varied += len(set(got)) > 1
+                want = sorted((x for x in got if x is not None), reverse=True) + [x for x in got if x is None]
+                if got != want: off.append((self.c.key[pid], got))
+        self.assertEqual(off, [])
+        self.assertGreater(looked, 500, 'hardly a table was looked at')
+        self.assertGreater(varied, 10, 'no table shows two different numbers, so nothing here is tested')
+
+    def test_the_reading_of_a_table_sees_one_that_is_out_of_order(self):
+        table = ('<table><thead><tr><th scope="col">Claim</th><th scope="col" title="x">Truth</th></tr></thead><tbody><tr><td class="t">One</td><td class="n1">'
+                 '<a href="a.html">0.05</a></td></tr><tr><td class="t">Two</td><td class="n1"></td></tr><tr><td>Three</td><td>0.95</td></tr></tbody></table>')
+        self.assertEqual(self.ranks(table), [0.05, None, 0.95])
+        self.assertIsNone(self.ranks(table.replace('Claim', 'Component claim')))
+        self.assertIsNone(self.ranks(table.replace('Truth', 'Words')))
 
 
 class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
@@ -2912,6 +2966,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         'cba': (re.escape('<span>Cost-Benefit Analysis</span>'), 'Potential Benefits', 'Potential Costs'),
         'interest': (r'<h3\b[^>]*>Interests and Motivations</h3>', 'Supporters', 'Opponents'),
         'motive': (r'<h3\b[^>]*>Advertised vs\. Actual Motivations</h3>', 'Supporters', 'Opponents'),
+        'alternative': (r'<h4\b[^>]*>Best Alternative to a Negotiated Agreement</h4>', 'Supporters', 'Opponents'),
         'obstacle': (r'<h4\b[^>]*>Primary Obstacles to Resolution</h4>', 'For supporters', 'For opponents'),
         'bias': (r'<h4\b[^>]*>Biases</h4>', 'Affecting Supporters', 'Affecting Opponents'),
         'media': (re.escape('<span>Media Resources</span>'), 'Supporting', 'Weakening'),
@@ -3451,8 +3506,8 @@ class TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow(unittest.TestCase):
         self.assertLess(c.truth(at['weak']), 0.5, 'the interest meant to be a little weak is not')
         lines = re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h)
         self.assertEqual(len(lines), 1)
-        self.assertIn('humiliated', lines[0])
-        self.assertNotIn('cool streets', lines[0])
+        self.assertEqual(linked_words(lines[0]), ['Rivals want the other side humiliated'], 'the interest argued low is named, without its own stop, and the weak one is not')
+        self.assertEqual(strip(lines[0])[-1], '.')
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -3753,7 +3808,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
 
     # every table a belief page carries, as the form ids: the arguments by side, then one per section
     SECTIONS = ('argument-agree', 'argument-disagree', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term',
-                'component', 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias',
+                'component', 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'alternative', 'motive', 'dispute', 'obstacle', 'bias',
                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person')
     CONTRIBUTE_FIELDS = {'template', 'labels', 'title', 'page', 'section', 'side', 'text', 'source', 'why', 'url', 'date', 'category',
                          'magnitude', 'mag_low', 'mag_high', 'units', 'who'}
@@ -4761,6 +4816,26 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         if not pair: return [[], []]
         return [re.findall(self.SCORED, half, re.S) for half in pair]
 
+    def test_the_ledger_shows_a_finding_once_and_names_each_place_it_bears_on(self):
+        """The same poll filed on a belief and under one of its reasons was two rows, so three polls read as five."""
+        both = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            sp, args = self.c.specs[pid], self.c.specs[pid]['args']
+            under = lambda sec, side: {e['id'] for d in args[side] if isinstance(d.get('id'), int) for e in self.c.specs[d['id']]['evid'][sec]
+                                       if isinstance(e.get('id'), int)}
+            for side, tables in enumerate(self._pair_tables(h, 'Evidence Ledger')):
+                rows = [x for t in tables for x in re.findall(r'<td class="t">(.*?)</td>', t, re.S)]
+                led = [re.search(r'href="([^"#]+)"', x).group(1) for x in rows]
+                self.assertEqual(sorted(led), sorted(set(led)), f'{self.c.key[pid]} shows a finding twice')
+                own = {e['id'] for e in sp['evid'][('for', 'against')[side]] if isinstance(e.get('id'), int)}
+                shared = own & (under(('for', 'against')[side], 'agree') | under(('against', 'for')[side], 'disagree'))
+                for f in shared:
+                    row = next(x for x in rows if f'href="{self.c.href(f)}"' in x)
+                    self.assertRegex(row, r'Bears on: this (?:belief|claim), and <a ', f'{self.c.key[f]} does not say that it is filed under a reason too')
+                    both += 1
+        self.assertGreater(both, 5, 'no finding filed both on a page and under one of its reasons was looked at')
+
     @staticmethod
     def _facts(line):
         """A row's factor line as {word: number}: Truth, Confidence, Linkage, Importance, Uniqueness, then the
@@ -4854,27 +4929,16 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
         "...what enriches the decider., Voters..." among the interests named as low validity. Each claim is named
-        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
-        names = 0
+        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S."). The second line is
+        on a page only while an interest is argued very low, so TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow builds one."""
+        named = []
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
             m = re.search(r'one-sided or empty\..*?<ol class="sibs">(.*?)</ol>', h, re.S)
-            for name in re.findall(r'<a\b[^>]*>(.*?)</a>', m.group(1), re.S) if m else []:
-                name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
-                                 f'{self.c.key[pid]}: "{name}" is listed with a stop the names beside it do not have')
-                names += 1
-            for marker in ('Pretextual or low validity</strong>',):
-                for m in re.finditer(re.escape(marker), h):
-                    end = min([k for k in (h.find(t, m.end()) for t in ('</p>', '</div>', '</li>', '</td>')) if k >= 0] or [len(h)])
-                    stop = h.find('</a>.', m.end(), end)
-                    if stop < 0: continue
-                    for name in re.findall(r'<a\b[^>]*>(.*?)</a>', h[m.end():stop + 4], re.S):
-                        name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                        self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
-                                         f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
-                        names += 1
-        self.assertGreater(names, 0, 'no line naming claims was found, so a doubled stop could not be seen')
+            for line in ([m.group(1)] if m else []) + re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h):
+                named += [(self.c.key[pid], name) for name in linked_words(line)]
+        self.assertGreater(len(named), 0, 'no line naming claims was found, so a doubled stop could not be seen')
+        self.assertEqual([(page, name) for page, name in named if own_stop(name)], [], 'named with a stop of its own')
 
     @staticmethod
     def _figures(cell):

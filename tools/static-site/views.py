@@ -271,14 +271,15 @@ def conflict(c, pid, UNARG=0.5):
     Interests: who wants what (sides() above). Mutual gain: the interests both sides share and the compromises
     proposed, each compromise read at the truth score of its own page. Other factors: the kind of dispute the
     tables show, how far apart the two sides rank the same values, how easy a settlement looks, and the obstacles
-    and biases listed. Every number is one the belief page already prints."""
+    and biases listed. A compromise is read beside the best alternative each side has to it. Every number is one the belief
+    page already prints."""
     sp, s = c.specs[pid], c.stats(pid)
     shared = _listed(sp.get('shared')); comp = _listed(sp.get('compromise'))
-    best = None
-    for d in comp:
-        t = c.pg(d.get('id'), UNARG)
-        if best is None or t > best[1]: best = (d, t)
-    return dict(sides=sides(c, pid), shared=shared, compromises=comp, best_compromise=best,
+    def best(rows):
+        """The first of the highest truth score, as (row, truth), or None when nothing is listed."""
+        return max(((d, c.pg(d.get('id'), UNARG)) for d in rows), key=lambda x: x[1], default=None)
+    return dict(sides=sides(c, pid), shared=shared, compromises=comp, best_compromise=best(comp),
+                alternatives={side: best(_listed(sp.get(at))) for side, at in (('agree', 'alt_sup'), ('disagree', 'alt_opp'))},
                 dispute=s.get('dispute') or '', value_gap=s.get('valgap'), ease=s.get('ease'),
                 values=len(sp.get('values') or []),
                 obstacles=len(_listed(sp.get('obst_sup')) + _listed(sp.get('obst_opp'))),

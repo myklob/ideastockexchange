@@ -3,7 +3,7 @@
 The thing under test is a redundancy detector, and a redundancy detector has exactly two ways to fail: it
 misses the duplicate, or it cries wolf until nobody reads it. Both are tested here.
 """
-import os, random, sys, unittest
+import csv, os, random, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import similarity as S
 
@@ -195,6 +195,59 @@ class TestOnTheCorpus(unittest.TestCase):
             half = self.s.blend(q, w_ces=0.5)
             if half['ces'] is not None:
                 self.assertAlmostEqual(half['es'], 0.5 * half['ces'] + 0.5 * half['ues'], places=12)
+
+
+class TestHowRareAWordIsWasCountedOnce(unittest.TestCase):
+    """Counted over the whole site at every build, how rare a word is let claims filed under one belief change how alike two reasons under
+    another read. Fourteen of them took a page from +4.72 to +3.30 with nothing filed on it, which would have decided a war of ideas and a bet."""
+
+    PAIR = ('Street trees lower summer temperatures on hot pavements downtown.', 'Street trees lower summer temperatures on hot pavements nearby.')
+    ELSEWHERE = ('Children who live downtown walk to school in winter.', 'Shops downtown open before the first bell.', 'Bakeries nearby sell breakfast to pupils.',
+                 'Parents who work nearby drop children off early.', 'Buses from downtown run late on Mondays.', 'A clinic nearby treats tired teenagers.')
+
+    def site(self, *under):
+        """The tables of two beliefs, `a` with the first of these lists of reasons and `z` with the second, and what is read from them."""
+        import ise_tables as IT, render_site as RS
+        pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'), dict(key='z', kind='belief', text='Schools should start later in the morning.', topic='t')]
+        pages += [dict(key=f'{p}{i}', kind='claim', text=t) for p, texts in zip('az', under) for i, t in enumerate(texts)]
+        edges = [dict(page=p, section='argument', side='agree', claim=f'{p}{i}') for p, texts in zip('az', under) for i in range(len(texts))]
+        d = tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup)
+        IT.write_csv(pages, edges, d.name, topics=[dict(key='t', name='Cities')])
+        return d.name, RS.Corpus(d.name, 'x')
+
+    def test_claims_filed_under_another_belief_move_nothing_on_a_page(self):
+        def afresh(c):
+            (x, y), texts = self.PAIR, c.sim.texts.values()
+            return 0.5 * S.wjaccard(S.words(x), S.words(y), S.idf([S.words(t) for t in texts])) + 0.5 * S.wcosine(S.grams(x), S.grams(y), S.idf([S.grams(t) for t in texts]))
+        alone, among = self.site(self.PAIR, ())[1], self.site(self.PAIR, self.ELSEWHERE)[1]
+        self.assertLess(afresh(alone), S.MERGE); self.assertGreater(afresh(among), S.MERGE, 'counted afresh these claims would have moved nothing either, so this test shows nothing')
+        alike, score = zip(*((c.sim.between(c.tabs['a0'], c.tabs['a1']), c.score(c.tabs['a'])) for c in (alone, among)))
+        self.assertEqual(alike[0], alike[1]); self.assertEqual(score[0], score[1])
+
+    def test_the_table_is_the_count_of_the_claims_in_the_tables(self):
+        content, c = self.site(self.PAIR, self.ELSEWHERE); path = os.path.join(content, S.KEPT)
+        self.assertEqual(S.keep(content, '2026-12-27', path), 10); day, claims, word, run = S.kept(path)
+        self.assertEqual((day, claims), ('2026-12-27', 10))
+        self.assertEqual({w: n for w, n in word.items() if w in ('downtown', 'nearby', 'trees', 'bakeries')}, {'downtown': 4, 'nearby': 4, 'trees': 3})
+        self.assertEqual((run['town'], run[' nea'], run.get('bake')), (4, 4, None), 'what a single claim holds is listed')
+        # with the table just made, the weights are what counting afresh gives, a word one claim holds and one that none does among them
+        texts = list(c.sim.texts.values()); w = S.idf([S.words(t) for t in texts])
+        self.assertEqual(S.weights(w, claims, word), w); self.assertEqual(S.weights(['quokka'], claims, word)['quokka'], w['bakeries'])
+
+    def test_the_table_with_the_code_is_one_the_count_could_have_written(self):
+        with open(os.path.join(S.HERE, S.KEPT), encoding='utf-8', newline='') as fh: head, first, *rows = csv.reader(fh)
+        day, claims, word, run = S.kept()
+        self.assertEqual((head, first), (['kind', 'text', 'claims'], ['claims', day, str(claims)])); self.assertRegex(day, r'^\d{4}-\d\d-\d\d$')
+        self.assertEqual(rows, sorted(rows, key=lambda r: (r[0] != 'word', r[1])), 'it is out of order, so it was written by hand')
+        self.assertEqual(len(rows), len(word) + len(run)); self.assertGreater(min(len(word), len(run)), 5000)
+        self.assertTrue(all(2 <= n <= claims for held in (word, run) for n in held.values()))
+        self.assertTrue(all(S.words(w) == [w] for w in word)); self.assertTrue(all(len(k) <= S.NGRAM for k in run))
+
+    def test_the_build_says_when_the_site_has_outgrown_the_count(self):
+        day, claims, _, _ = S.kept()
+        self.assertEqual(S.outgrown(claims), ''); self.assertEqual(S.outgrown(int(1.5 * claims) - 1), '')
+        self.assertIn(f'counted on {day} over {claims:,} claims', S.outgrown(int(1.5 * claims) + 1))
+
 
 class TestTheFullSweepIsTheMeasure(unittest.TestCase):
 

@@ -141,9 +141,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          or says none leads; the numbers it is computed from are a row of
 >          What the numbers are made of)
 >       g. Resolution (the owner's heading from his template of 2026-03-30,
->          over the three parts below; the built site's Resolution link lands
+>          over the four parts below; the built site's Resolution link lands
 >          here)
 >          Best Compromise Solutions (with Score: interests satisfied)
+>          Best Alternative to a Negotiated Agreement (Supporters /
+>          Opponents, with Truth): what each side would do if nothing is
+>          agreed. No score reads it; whether a compromise beats it is
+>          argued on the compromise's own page
 >          Primary Obstacles to Resolution (For Supporters / For Opponents,
 >          with Scores)
 >          Biases (Affecting Supporters / Affecting Opponents, with Scores)
@@ -468,6 +472,14 @@ The kind marked leading here is computed from the tables above. A definitional d
 | Shared Premise Both Sides Accept | Proposed Synthesis | Why This Is Difficult | Score (interests satisfied) |
 |---|---|---|---|
 |   |   |   |   |
+
+### 🚪 Best Alternative to a Negotiated Agreement
+
+| Supporters | Truth | Opponents | Truth |
+|---|---|---|---|
+|   |   |   |   |
+
+What each side would do if nothing is agreed. A compromise holds only if it beats both.
 
 ### 🚫 Primary Obstacles to Resolution
 
