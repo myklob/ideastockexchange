@@ -223,20 +223,53 @@ def form_of(labels, parsed):
     return None
 
 
+# where a post goes, at the end of the title a phone sends (contribute.js, phoneTitle): GitHub's app keeps the title and
+# drops the form's fields
+PLACE = re.compile(r'\s*\[(?:belief(?P<topic> (?!\+\])[^\[\]]+?)?|(?P<page>[a-z0-9-]+) (?P<section>[a-z_]+) (?P<side>agree|disagree)(?: =(?P<category>[^\[\]\s]+))?(?: (?P<tag>[a-z]+\.[a-z0-9-]+)(?: (?P<row>[a-z0-9-]+))?)?)(?P<more> \+)?\]\s*$')
+NOT_OURS = "did not come from one of the site's forms"
+DROPPED = ("GitHub's phone app drops the boxes of a form, so only the claim and where it goes came through. A source or anything "
+           'else typed on the site is not here: paste the copied post into the issue to add it')
+
+
+def from_title(title, form, body):
+    """The fields a phone's title holds, for an issue that arrived with none of the form's headings; None when the
+    title does not say where the post goes. Anything the sender typed in the empty box is kept as the note beside it."""
+    m = PLACE.search(title)
+    if form not in ('contribution', 'belief') or not m or bool(m['page']) != (form == 'contribution'): return None
+    typed = ' '.join((body or '').split())
+    head = title[:m.start()].rstrip()
+    # a title that ends in its colon says what the post is, and the claim was typed in the box
+    text = typed if head.endswith(':') else head.partition(':')[2].strip() or typed
+    if not text: return None
+    why = '' if typed == text else typed
+    if form == 'belief': return {'text': text, 'topic': (m['topic'] or '').strip(), 'why': why}, bool(m['more'])
+    return {'text': text, 'page': m['page'], 'section': m['section'], 'side': m['side'], 'why': why, 'category': m['category'] or '',
+            'tag': m['tag'] or '', 'row': m['row'] or ''}, bool(m['more'])
+
+
 def submission(issue):
     """The issue as the fields the forms define, plus who sent it and when."""
     parsed = parse_body(issue.get('body'))
     labels = {(l.get('name') if isinstance(l, dict) else l) for l in issue.get('labels') or []}
     form = form_of(labels, parsed)
-    if form is None: raise IntakeError("this issue did not come from one of the site's forms; nothing to do")
+    place = PLACE.search(issue.get('title') or '')
+    if form is None and place and not any(h in LABELS for h in parsed): form = 'contribution' if place['page'] else 'belief'
+    if form is None: raise IntakeError(f'this issue {NOT_OURS}; nothing to do')
     # a sentence, a source or a figure is one line in the tables however its box was typed; an outline, and a note to the maintainer, are as typed
     fields = {fid: v.strip() if form == 'outline' or fid == 'why' else ' '.join(v.split()) for fid, v in ((fid, parsed.get(label) or '') for label, fid in FIELDS[form].items())}
+    title, dropped = issue.get('title') or '', False
+    if not any(label in parsed for label in FIELDS[form]):
+        held = from_title(title, form, issue.get('body'))
+        if held:
+            fields.update(held[0])
+            dropped = held[1]
     fields.update({fid: key_typed(fields[fid]) for fid in ('page', 'row', 'on') if fid in fields})
+    title = PLACE.sub('', title)
     when = (issue.get('updated_at') or issue.get('created_at') or '')[:10]
     return {'form': form, 'fields': fields, 'number': int(issue.get('number') or 0),
             'login': (issue.get('user') or {}).get('login') or 'anonymous',
             'date': when if re.match(r'^\d{4}-\d{2}-\d{2}$', when) else today(),
-            'title': issue.get('title') or ''}
+            'title': title, 'dropped': dropped}
 
 
 def today(): return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -382,6 +415,7 @@ def boxes(f, ids):
     """The filled-in boxes among these field ids, as the form names them, with what was typed in each, on one line and cut
     where it runs long."""
     names = {fid: name for form in ('contribution', 'belief') for name, fid in FIELDS[form].items()}
+    if 'topic' in f: names['why'] = 'What you typed in the empty box'      # a belief's form has no box for it, and GitHub's phone app shows one with no name
     typed = {fid: ' '.join((f.get(fid) or '').split()) for fid in ids}
     return [f'{names[fid]} ("{t if len(t) <= 300 else t[:299].rstrip() + chr(0x2026)}")' for fid, t in typed.items() if t]
 
@@ -738,6 +772,7 @@ def rows_for(sub, tables, matcher=None):
         if not text: raise IntakeError('the belief is empty')
         key = tables.new_key(text)
         row = {'key': key, 'kind': 'belief', 'text': text}
+        if f.get('why'): notes.append('Typed with it, in the submitter\'s words: ' + f['why'])
         topic = tables.topic_key(f['topic'])
         if topic: row['topic'] = topic
         elif f['topic']: notes.append(f'No topic matches {f["topic"]!r} by key or name, so the topic is left empty.')
@@ -1745,12 +1780,13 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
                 if e.get('section') == section and section in ROW_TYPE: rest = ['To argue that it belongs on the other side, use the Respond link beside it on that page.', *rest]
         else:
             # a claim that stands there already takes nothing else from the form, so what else was typed is named, with where it goes
-            more = boxes(f, [fid for fid in FIELDS[form].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(f)))
+            more = boxes(f, [fid for fid in (*FIELDS[form].values(), 'why') if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(f)))
             if more: rest = [f'{LEFT_OUT}{", ".join(more)}. What you typed can be added on the page of the {thing}: {page_link(hit["key"])}#take-part.']
             its = tables.topic_of(hit['key'])
             if f.get('topic') and tables.topic_key(f['topic']) != its:
                 filed = f'It is filed under [{its}]({SITE}t/{its}.html)' if its else 'It is filed under no topic yet'
                 rest.append(f'{LEFT_OUT}{boxes(f, ("topic",))[0]}. {filed}. To ask for another topic, reply here.')
+        if sub['dropped']: rest.append(DROPPED + '.')
         if there: said = f'This is already listed on that page{other}, so {"it is counted as your vote to agree with it, and " if voted else ""}nothing was added.'
         else: said = f'This is already on the site, so it is counted as your vote to agree with it (you put it forward as true). Matched at {hit["score"]:.2f}.'
         # with something typed beside it that the entry does not hold, somebody has to read it: a post changes no entry
@@ -1762,10 +1798,11 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
         if git.has_branch(n):
             what = f'matches a{"n" * (thing[0] in "ie")} {thing} already on {"that page" if there else "the site"}'
             git.close_pr(n, f'#{n} was edited and now {what}{f", so it was counted as a vote for that {thing} and" if voted else ", so"} this pull request is closed.')
-        if not new:
+        open_still = bool(new or sub['dropped'])
+        if not open_still:
             git.label(n, 'duplicate')
             git.close(n)
-        return {'did': 'request' if new else 'duplicate', 'key': hit['key'] if hit else None, 'score': hit['score'] if hit else None, **({'asks': new} if new else {})}
+        return {'did': 'request' if open_still else 'duplicate', 'key': hit['key'] if hit else None, 'score': hit['score'] if hit else None, **({'asks': new} if new else {})}
     if placed:
         # on the site, but not on this page: the row the reader proposed is kept, pointing at the existing claim
         pages, edges = [], [placed]
@@ -1777,7 +1814,7 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
                                       f'Matched at {hit["score"]:.2f}.')
         git.label(n, 'duplicate')
     took = '' if voted else take_back()
-    notes = aimed + notes
+    notes = aimed + [DROPPED + '.'] * sub['dropped'] + notes
     tables.add(pages, edges)
     git.identity()
     git.branch(n)
@@ -1816,7 +1853,7 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
     if near and hit is None:
         comment.append('Some claims already on the site read alike; the pull request lists them so the maintainer can decide whether yours is one of them:')
         comment += [f'- {r["score"]:.2f} [{r["text"]}]({page_link(r["key"])})' for r in near]
-    comment += [x for x in notes if x.startswith((WORDING, LEFT_OUT, ALREADY))] + [took] * bool(took)
+    comment += [x for x in notes if x.startswith((WORDING, LEFT_OUT, ALREADY, DROPPED))] + [took] * bool(took)
     git.comment(n, '\n'.join(comment))
     return {'did': 'placed' if hit is not None else 'pr', 'key': hit['key'] if hit else None, 'pages': pages, 'edges': edges, 'near': near, 'url': url, 'notes': notes}
 
@@ -1832,10 +1869,12 @@ def tell_the_sender(event, error, run):
     and a comment that cannot be posted must not hide the error it was reporting."""
     issue = event.get('issue') or {}
     n = issue.get('number')
-    if not n or "did not come from one of the site's forms" in str(error): return False
+    if not n or NOT_OURS in str(error): return False
     repo = (event.get('repository') or {}).get('html_url') or REPO
+    why = str(error).rstrip('.')
+    if submission(issue)['dropped']: why += '. ' + DROPPED
     try:
-        Git(run, ROOT, repo).comment(n, NOT_FILED.format(why=inert(str(error).rstrip('.'))))
+        Git(run, ROOT, repo).comment(n, NOT_FILED.format(why=inert(why)))
     except Exception as e:  # noqa: BLE001
         print(f'::warning::could not comment on issue {n}: {e}')
         return False
@@ -1853,6 +1892,9 @@ def main(argv=None):
         done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner,
                        again=not a.dry_run and os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1')     # a dry run asks GitHub nothing
     except IntakeError as e:
+        if NOT_OURS in str(e):
+            print(e)
+            return 0
         print(f'::error::{e}')
         tell_the_sender(event, e, dry_runner if a.dry_run else subprocess_runner)
         return 1

@@ -35,9 +35,7 @@
 
   function words(text) {
     var out = [], parts = String(text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ');
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i] && STOP.indexOf(parts[i]) < 0) out.push(parts[i]);
-    }
+    for (var i = 0; i < parts.length; i++) if (parts[i] && STOP.indexOf(parts[i]) < 0) out.push(parts[i]);
     return out;
   }
 
@@ -120,9 +118,7 @@
   /* ---------------------------------------------------------------- GitHub issue URLs (section C) */
   function query(params) {
     var parts = [];
-    for (var i = 0; i < params.length; i++) {
-      if (params[i][1]) parts.push(params[i][0] + '=' + encodeURIComponent(params[i][1]));
-    }
+    for (var i = 0; i < params.length; i++) if (params[i][1]) parts.push(params[i][0] + '=' + encodeURIComponent(params[i][1]));
     return parts.join('&');
   }
 
@@ -189,27 +185,57 @@
     if (form === 'contribute.yml') return link.textContent.replace(/\s+/g, ' ') + ': ';
     return '';
   }
+  /* what a post is, before the one colon that ends it: intake takes what follows the first colon as the claim */
+  function lead(words) { return words.replace(/[:\s]*$/, '').replace(/\s*:\s*/g, ', ') + ': '; }
   /* gives a link to one of GitHub's forms its title, and a new tab, so the page being read is kept */
   function finish(link) {
     var href = link.getAttribute('href'), title;
     if (!link.getAttribute('target')) { link.setAttribute('target', '_blank'); link.setAttribute('rel', 'nofollow noopener'); }
+    if (onPhone(root.navigator) && field(href, 'template') === 'contribute.yml' && field(href, 'page')) {
+      /* the claim is typed on GitHub, in the app's one box, so the title says only where it goes and as what */
+      var place = ['page', 'section', 'side', 'tag', 'row'].map(function (k) { return field(href, k) || (k === 'side' ? 'agree' : ''); }).join(' ').trim();
+      title = (field(href, 'title') || titleFor(link)).replace(/\s*\[[^\[\]]*\]\s*$/, '');
+      link.setAttribute('href', href.replace(/&title=[^&]*/, '') + (/[?&]labels=/.test(href) ? '' : '&labels=contribution') +
+        '&title=' + encodeURIComponent(lead(title) + '[' + place + ']'));
+      return;
+    }
     if (/[?&]title=/.test(href)) return;
     title = titleFor(link);
     if (title) link.setAttribute('href', href + '&title=' + encodeURIComponent(title));
   }
 
+  /* GitHub's phone app takes over a link to one of its forms and keeps the title, but none of the fields. So on a phone
+     the title holds the whole claim and ends in where it goes, [page section side =category] or [belief topic], which
+     intake.from_title reads back when the fields are missing. A + says more was typed than a title carries. A claim too
+     long for GitHub's title gets no ending, so a cut claim is never filed as if it were whole. */
+  var TITLE_MAX = 250;
+  function onPhone(nav) {
+    return !!nav && (/Android|iPhone|iPad|iPod/.test(nav.userAgent || '') || (/Macintosh/.test(nav.userAgent || '') && nav.maxTouchPoints > 1));
+  }
+  function phoneTitle(prefix, text, section, side, page, fields) {
+    var belief = section === 'belief', more = false, k, whole, topic, category,
+      known = ['title', 'template', 'labels', 'text', 'page', 'section', 'side', belief ? 'topic' : 'category'];
+    topic = (fields.topic || '').replace(/[\[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
+    category = fields.category || '';
+    if (/[\s\[\]]/.test(category)) { more = true; category = ''; }
+    for (k in fields) if (fields[k] && known.indexOf(k) < 0) more = true;
+    whole = prefix + ': ' + text.replace(/\s+/g, ' ') + ' [' + (belief ? ['belief', topic] : [page, section, side, category && '=' + category]).join(' ').trim() + (more ? ' +' : '') + ']';
+    return text && whole.length <= TITLE_MAX ? whole : prefix + ': ' + text.slice(0, 60);
+  }
+
   /* fields: {text, source, why, topic, agree, disagree}. The free text is cut until the query fits GitHub's
      limit; the form has the rest typed by the person anyway. The one-line inputs are capped up front so the
      fixed part can never be over the limit on its own. */
-  function issueUrl(repo, section, side, page, fields) {
+  function issueUrl(repo, section, side, page, fields, phone) {
     var belief = section === 'belief', title = (fields.title || '').replace(/:\s*$/, '') || (belief ? TITLES.belief : TITLES[section]);
     if (typeof title === 'object') title = title[side] || title.agree;
     if (!title) title = section.charAt(0).toUpperCase() + section.slice(1).replace(/_/g, ' ');
     var text = fields.text || '', source = (fields.source || '').slice(0, 500), topic = (fields.topic || '').slice(0, 200);
+    var heading = phone ? phoneTitle(title, text, section, side, page, fields) : title + ': ' + text.slice(0, 60);
     var fixed = query(belief ?
-      [['template', 'belief.yml'], ['labels', 'belief'], ['title', title + ': ' + text.slice(0, 60)],
+      [['template', 'belief.yml'], ['labels', 'belief'], ['title', heading],
        ['topic', topic], ['source', source]] :
-      [['template', 'contribute.yml'], ['labels', 'contribution'], ['title', title + ': ' + text.slice(0, 60)],
+      [['template', 'contribute.yml'], ['labels', 'contribution'], ['title', heading],
        ['page', page], ['section', section], ['side', side], ['category', (fields.category || '').slice(0, 60)],
        ['source', source], ['url', (fields.url || '').slice(0, 500)], ['date', (fields.date || '').slice(0, 10)],
        ['magnitude', (fields.magnitude || '').slice(0, 30)], ['mag_low', (fields.mag_low || '').slice(0, 30)],
@@ -237,11 +263,10 @@
     var xhr = new XMLHttpRequest();
     xhr.open('GET', path, true);
     xhr.onload = function () {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        index.model = build(JSON.parse(xhr.responseText).claims);
-        var w = index.waiting; index.waiting = [];
-        for (var i = 0; i < w.length; i++) w[i](index.model);
-      }
+      if (xhr.status < 200 || xhr.status >= 300) return;
+      index.model = build(JSON.parse(xhr.responseText).claims);
+      var w = index.waiting; index.waiting = [];
+      for (var i = 0; i < w.length; i++) w[i](index.model);
     };
     xhr.send();
   }
@@ -282,11 +307,11 @@
     return out.join('\n\n') + '\n';
   }
 
-  function copyText(form, status) {
-    var text = issueText(form), done = function () { status.textContent = 'Copied. Paste it into an email or message to the maintainer, or into a new issue on GitHub.'; };
-    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-      root.navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-    } else fallback();
+  function copyText(form, status, told) {
+    while (status.firstChild) status.removeChild(status.firstChild);
+    var text = issueText(form), done = function () { status.textContent = told || 'Copied. Paste it into an email or message to the maintainer, or into a new issue on GitHub.'; };
+    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
     function fallback() {
       var ta = el('textarea', text, {'aria-label': 'Your submission as text', readonly: 'readonly', rows: '6'});
       status.textContent = 'Copy this text and send it to the maintainer:';
@@ -371,8 +396,7 @@
      figure beside a thumb stays the count everyone sees, so the note says where this vote is and links the filled-in
      GitHub form, the thumb's own address, for a reader who wants it counted there. With scripts off, or with a key
      held, the thumb is that link. */
-  var VOTES = 'ise-votes';
-  var RATINGS = 'ise-ratings';         /* page key -> 1 to 10, how much this reader supports it */
+  var VOTES = 'ise-votes', RATINGS = 'ise-ratings';         /* RATINGS: page key -> 1 to 10, how much this reader supports it */
   var held = {};                       /* what this visit chose, for a browser that will not store it */
   function parseVote(href) {
     var q = {}, parts = String(href || '').replace(/^[^?]*\??/, '').split('&');
@@ -470,13 +494,9 @@
     /* a proposed belief has one place on the site; any other claim can be listed on one page more */
     var section = form.getAttribute('data-section'), merged = matches[0].same && NOT_A_CLAIM.indexOf(section) < 0;
     var top = matches[0].claim, here = merged && (section === 'belief' || listedHere(top.key));
-    if (here) {
-      form.openPage = top.page ? site + top.page : null;
-      sayHere(form);
-    } else if (merged) {
-      /* on the site, but not on this page: submitting places the claim already here as a row on this page */
-      button.textContent = 'Already on the site; add it here as well';
-    }
+    if (here) { form.openPage = top.page ? site + top.page : null; sayHere(form); }
+    /* on the site, but not on this page: submitting places the claim already here as a row on this page */
+    else if (merged) button.textContent = 'Already on the site; add it here as well';
     dup.appendChild(el('span', merged ? 'Already on the site: ' : 'Is it one of these? '));
     var list = el('ul');
     for (var i = 0; i < matches.length; i++) {
@@ -506,7 +526,7 @@
     /* no account needed: the whole submission as text, on the clipboard */
     var status = el('span', '', {'class': 'copied', role: 'status'});
     var copy = el('button', 'Copy as text', {type: 'button', 'class': 'copy', title: 'Put this submission on the clipboard as text, to send without a GitHub account'});
-    copy.addEventListener('click', function () { while (status.firstChild) status.removeChild(status.firstChild); copyText(form, status); });
+    copy.addEventListener('click', function () { copyText(form, status); });
     button.parentNode.insertBefore(copy, button.nextSibling);
     copy.parentNode.insertBefore(status, copy.nextSibling);
     var wording = el('p', '', {'class': 'lean', role: 'status'});
@@ -526,7 +546,8 @@
       if (form.openPage && !typedBeside(form)) { window.location.href = form.openPage; return; }
       var fields = {}, inputs = form.querySelectorAll('[name]');
       for (var i = 0; i < inputs.length; i++) fields[inputs[i].name] = inputs[i].value.trim();
-      var url = issueUrl(form.getAttribute('data-repo'), section, form.getAttribute('data-side'), form.getAttribute('data-page'), fields);
+      var url = issueUrl(form.getAttribute('data-repo'), section, form.getAttribute('data-side'), form.getAttribute('data-page'), fields, onPhone(root.navigator));
+      if (onPhone(root.navigator)) copyText(form, status, 'If GitHub opens with an empty box, paste into it: your whole post is copied.');
       window.open(url, '_blank', 'noopener');
     });
   }
@@ -564,6 +585,14 @@
   function said(link, name) {
     var form = document.getElementById(link.getAttribute('form')), input = form && form.querySelector('input[name=' + name + ']');
     return input ? input.getAttribute('value') : '';
+  }
+
+  /* On a phone, a press the forms have not arrived for goes to GitHub with its title saying where the post goes. */
+  function placed(link) {
+    var foot = document.getElementById(link.getAttribute('form')), title = foot && foot.querySelector('input[name=title]');
+    if (!foot || !onPhone(root.navigator)) return;
+    if (!title) { title = el('input', '', {type: 'hidden', name: 'title'}); foot.appendChild(title); }
+    title.setAttribute('value', lead(link.textContent.replace(/\s+/g, ' ')) + '[' + [said(link, 'page'), link.getAttribute('value'), said(link, 'side') || 'agree'].join(' ') + ']');
   }
 
   /* The form a link opens, built on first use and kept, so what was typed is still there the next time. The link
@@ -658,7 +687,7 @@
       if (a) {
         /* with a key held the reader asked for a new tab or window, and GitHub's form opens in it */
         form = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey ? null : formFor(a);
-        if (!form) return;
+        if (!form) { placed(a); return; }
         ev.preventDefault();
         if (closing === a || isOpen(form)) { if (isOpen(form)) form.hidePopover(); } else show(form);
         closing = null;
@@ -680,7 +709,7 @@
   }
 
   var api = {FLAG: FLAG, words: words, grams: grams, idf: idf, score: score, build: build, fold: fold,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, onPhone: onPhone, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
     listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
