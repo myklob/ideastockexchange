@@ -18,6 +18,9 @@ and the page's own claim "isn't a very good argument... It doesn't matter if it 
   the honey trap; the unnecessary temptation, marked as overlapping the first. The second reader reworded five of nine. "Honey trap" is kept
   with what it draws said in the sentence, because alone it reads as a sting. Nothing was filed against them; the reader's objections were
   given to the owner in the reply.
+- The "should be barred" page listed "would reduce the use of public office for private gain" as a premise the belief fails without, so
+  What Would Change the Answer said that claim "breaks it alone". The owner's words are that it does not matter whether it would, so the
+  premise is kept and no longer marked load-bearing. No number moved: the hold was not binding.
 - Every helping argument now shows its own Linkage under the argument (`needed_fact`), which opens where a reason that it is not needed
   is posted. None of the 2,342 on the site has such a reason yet.
 - Marking two reasons as one point (`Repeats`, `Overlaps`) moves no Score until that reason has evidence behind it. A task line says to

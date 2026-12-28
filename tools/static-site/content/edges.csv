@@ -13106,7 +13106,7 @@ elon-musk-said-starship,argument,disagree,elon-musk-said-september-2026,,space.c
 every-starship-upper-stage-flown,argument,disagree,ship-42-launched-starship-flight,,cbsnews.com,,,,,,,,,,,,,,url: https://www.cbsnews.com/news/spacex-catch-starship-rocket/ | checked: 2026-11-21 | tag: truth.premise-false
 who-declared-nine-public,argument,disagree,who-s-director-general-determined,,who.int,,,,,,,,,,,,,,url: https://www.who.int/groups/h1n1-ihr-emergency-committee | checked: 2026-11-21 | tag: challenge.misquoted
 officials-financial-holdings-currently,evidence,agree,politicians-personal-wealth-interests,,"Tahoun and van Lent, Review of Finance 23(1), 37-74 (2019)",,,,,,,,,,,,,,url: https://doi.org/10.1093/rof/rfy015 | checked: 2026-12-05
-members-congress-president-barred,component,,barring-members-congress-president,,,,,,,,,,,,,,,,type: Causal | stated: N | lb: Y | tag: meaning.component
+members-congress-president-barred,component,,barring-members-congress-president,,,,,,,,,,,,,,,,type: Causal | stated: N | lb: N | tag: meaning.component
 members-congress-president-barred,argument,agree,disclosure-has-failed-check,,,argu-disclosure-has-failed-members-congress,,,,,,,,,,,,,tag: truth.reason-for
 members-congress-president-barred,argument,agree,trading-closed-briefing-almost,,,argu-trading-closed-briefing-members-congress,,,,,,,,,,,,,tag: truth.reason-for
 members-congress-president-barred,argument,disagree,members-keep-property-rights,,,argu-members-keep-property-members-congress,,,,,,,,,,,,,tag: truth.reason-against
