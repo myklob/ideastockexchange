@@ -1,0 +1,164 @@
+/* One reader's whole trip through accounts, in a real browser. signin_trip.py starts the practice copy and runs this
+   with the folder it wrote practice.json into; see that file for what it needs. Each step is one line, PASS or FAIL. */
+const { chromium } = require('playwright');
+const fs = require('fs');
+const P = JSON.parse(fs.readFileSync(process.argv[2] + '/practice.json'));
+const shots = process.argv[3] || null;      // a folder for pictures of each screen, when one is asked for
+if (shots) fs.mkdirSync(shots, { recursive: true });
+const shot = (page, name, full) => (shots ? page.screenshot({ path: shots + '/' + name + '.png', fullPage: !!full }) : null);
+const WHO = 'ann@practice.test', NAME = 'Ann of the Trees';
+const log = [];
+const ok = (what, pass, more) => { log.push((pass ? 'PASS ' : 'FAIL ') + what + (more ? '  [' + more + ']' : '')); if (!pass) process.exitCode = 1; };
+async function mail(to) {
+  for (let i = 0; i < 100; i++) {
+    const all = await (await fetch(P.api + '/_mail')).json();
+    const m = all.filter(x => x.to.includes(to)).pop();
+    if (m) return { code: (m.body.match(/id="code">(\w+)</) || [])[1], link: ((m.body.match(/id="link" href="([^"]+)"/) || [])[1] || '').replace(/&amp;/g, '&') };
+    await new Promise(r => setTimeout(r, 100));
+  }
+  throw new Error('no mail for ' + to);
+}
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const asked = [];
+  page.on('request', r => { if (r.url().startsWith(P.api)) asked.push(r.method() + ' ' + r.url().slice(P.api.length)); });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource.*403/.test(m.text())) errors.push(m.text()); });
+  const refused = [];
+  page.on('response', r => { if (r.url().startsWith(P.api) && r.status() >= 400) refused.push(r.status() + ' ' + r.url().slice(P.api.length).split('?')[0]); });
+
+  // 1. a visitor: nothing is asked of the account service, a thumb is kept in the browser
+  await page.goto(P.site + 'p/street-trees.html');
+  await page.waitForLoadState('networkidle');
+  ok('a visit without an account asks the account service for nothing', asked.length === 0, asked.join(', '));
+  const up = page.locator('h1 a.vote.up');
+  ok('the heading thumb shows the nightly count', (await up.locator('.vc').textContent()) === '2');
+  await up.click();
+  const note = page.locator('h1 .vn.mine');
+  ok('a thumb without an account is kept in the browser', /Saved in this browser only/.test(await note.textContent()), await note.textContent());
+  ok('the note offers the account, not the GitHub form', (await note.locator('a').textContent()) === 'Sign in to count it');
+  ok('still nothing asked of the account service', asked.length === 0, asked.join(', '));
+
+  // 2. sign in from that note, with the code from the email
+  await note.locator('a.signin').click();
+  await page.waitForSelector('dialog.acct[open]');
+  await shot(page, '1-sign-in');
+  ok('the sign-in box offers Google and an email code', (await page.locator('dialog.acct a.provider').count()) === 1 && (await page.locator('#acct-email').count()) === 1);
+  await page.fill('#acct-email', WHO);
+  await page.click('dialog.acct button[type=submit]');
+  await page.waitForSelector('#acct-code');
+  const m = await mail(WHO);
+  ok('the email carries a six-digit code and a link', /^\d{6}$/.test(m.code || '') && /\/auth\/v1\/verify\?/.test(m.link), m.code + ' ' + m.link.slice(0, 60));
+  await page.fill('#acct-code', '000000');
+  await page.click('dialog.acct button[type=submit]');
+  await page.waitForFunction(() => /wrong or has run out/.test(document.querySelector('dialog.acct .dup').textContent));
+  ok('a wrong code is refused in plain words', true);
+  await page.fill('#acct-code', m.code);
+  await page.click('dialog.acct button[type=submit]');
+  await page.waitForSelector('#acct-name');
+  await shot(page, '2-set-up');
+  ok('a new account is asked who sees its votes, with neither picked', (await page.locator('dialog.acct input[name=shows]:checked').count()) === 0);
+  ok('it offers to bring in the thumb this browser kept', /Bring in what this browser has kept: 1 thumb/.test(await page.locator('dialog.acct').textContent()));
+  await page.fill('#acct-name', NAME);
+  await page.click('dialog.acct button[type=submit]');
+  ok('it will not go on until the reader chooses', /Choose who sees your votes/.test(await page.locator('dialog.acct .dup').textContent()));
+  await page.check('dialog.acct input[name=shows][value=public]');
+  await page.click('dialog.acct button[type=submit]');
+  ok('nor until they say they are of age', /18 or older/.test(await page.locator('dialog.acct .dup').textContent()));
+  await page.check('#acct-age');
+  await page.check('#acct-bring');
+  await page.click('dialog.acct button[type=submit]');
+  await page.waitForFunction(() => /Counted for everyone/.test((document.querySelector('h1 .vn.mine') || {}).textContent || ''));
+  ok('the thumb is now in the account and public', new RegExp('Counted for everyone, under the name ' + NAME).test(await note.textContent()), await note.textContent());
+  ok('and counted: the figure is the live public count', (await up.locator('.vc').textContent()) === '1', await up.locator('.vc').textContent());
+  await shot(page, '3-signed-in');
+
+  // 3. make it private, change it, take it back
+  await note.locator('button[data-acct=shows]').click();
+  await page.waitForFunction(() => /Private: only you see it/.test(document.querySelector('h1 .vn.mine').textContent));
+  ok('made private, it leaves the count', (await up.locator('.vc').textContent()) === '0');
+  await page.locator('h1 a.vote.down').click();
+  await page.waitForFunction(() => document.querySelector('h1 a.vote.down').getAttribute('aria-pressed') === 'true');
+  ok('the other thumb changes the vote and keeps it private', /Feels false to you. Private/.test(await page.locator('h1 .vn.mine').textContent()), await page.locator('h1 .vn.mine').textContent());
+  await page.locator('h1 a.vote.down').click();
+  await page.waitForFunction(() => !document.querySelector('h1 .vn.mine'));
+  ok('the same thumb again takes the vote back', true);
+  await page.locator('h1 a.vote.up').click();
+  await page.waitForFunction(() => /Counted for everyone/.test((document.querySelector('h1 .vn.mine') || {}).textContent || ''));
+  ok('a new vote takes the account setting (public)', (await up.locator('.vc').textContent()) === '1');
+
+  // 4. a rating, a linkage vote
+  await page.locator('.rate button', { hasText: /^7$/ }).click();
+  await page.waitForFunction(() => /You said 7/.test(document.querySelector('.rate .said').textContent));
+  ok('a rating from 1 to 10 is kept in the account', new RegExp('You said 7. Listed under the name ' + NAME).test(await page.locator('.rate .said').textContent()), await page.locator('.rate .said').textContent());
+  const link = page.locator('.votes.rel a.vote.up').first();
+  await link.click();
+  await page.waitForFunction(() => document.querySelector('.votes.rel a.vote.up').getAttribute('aria-pressed') === 'true');
+  ok('a linkage thumb is counted apart', (await link.locator('.vc').textContent()) === '1');
+
+  // 5. the account page
+  await page.goto(P.site + 'account.html');
+  await page.waitForSelector('#votes table');
+  await page.waitForFunction(() => /Cities should plant/.test(document.querySelector('#votes').textContent));
+  await shot(page, '4-account', true);
+  const votes = await page.locator('#votes tbody tr').allTextContents();
+  ok('My account lists both votes with the claims in words', votes.length === 2 && votes.some(t => /Cities should plant more street trees/.test(t)) && votes.some(t => /Linkage: strong/.test(t)), votes.join(' | '));
+  ok('and the rating', /7/.test(await page.locator('#ratings tbody tr').first().textContent()));
+  ok('the signed-in address is shown to its owner', new RegExp('Signed in as ' + WHO).test(await page.locator('#me').textContent()));
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button[data-acct=download]')]);
+  const copy = JSON.parse(fs.readFileSync(await dl.path()));
+  ok('Download a copy gives everything kept', copy.account && copy.account.name === NAME && copy.votes.length === 2 && copy.ratings.length === 1, JSON.stringify(copy).slice(0, 200));
+
+  // 6. what anyone sees
+  const other = await (await browser.newContext()).newPage();
+  await other.goto(P.site + 'account.html?on=street-trees');
+  await other.waitForSelector('#voters');
+  ok('anyone can see who voted in public', new RegExp(NAME).test(await other.locator('#voters').textContent()), (await other.locator('#voters').textContent()).slice(0, 160));
+  await other.locator('#voters td a').first().click();
+  await other.waitForSelector('#voter');
+  ok('and what that account made public', new RegExp(NAME).test(await other.locator('#voter h2').textContent()) && (await other.locator('#voter tbody tr').count()) === 3, String(await other.locator('#voter tbody tr').count()));
+  await shot(other, '5-voter', true);
+
+  // 7. private everywhere, then nothing public is left
+  await page.click('button[data-acct=all-private]');
+  await page.waitForFunction(() => !/Everyone/.test(document.querySelector('#votes tbody').textContent));
+  await other.reload();
+  await other.waitForSelector('#voter');
+  ok('made private, the account shows nothing to anyone else', /no public votes/.test(await other.locator('#voter').textContent()));
+
+  // 8. sign out: the page is a visitor's again; sign in again by the link in a new email
+  await page.click('button[data-acct=signout]');
+  await page.waitForSelector('#signin');
+  ok('signed out, the account page offers Sign in', true);
+  await page.goto(P.site + 'p/street-trees.html');
+  await page.waitForLoadState('networkidle');
+  ok('signed out, the thumbs are the browser\'s own again', (await page.locator('h1 .vn.mine').count()) === 1 && /Saved in this browser only/.test(await page.locator('h1 .vn.mine').textContent()));
+  await page.goto(P.site + 'account.html');
+  await page.click('button[data-acct=signin]');
+  await page.fill('#acct-email', WHO);
+  await new Promise(r => setTimeout(r, 1200));
+  await page.click('dialog.acct button[type=submit]');
+  await page.waitForSelector('#acct-code');
+  const before = m.code;
+  let m2 = await mail(WHO);
+  for (let i = 0; i < 50 && m2.code === before; i++) { await new Promise(r => setTimeout(r, 100)); m2 = await mail(WHO); }
+  await page.goto(m2.link);
+  await page.waitForSelector('#votes');
+  ok('the link in the email signs in too, and lands on the page it was asked from', page.url().startsWith(P.site + 'account.html') && !/access_token/.test(page.url()), page.url());
+  ok('with the account as it was left', new RegExp(NAME).test(await page.locator('#me h2').textContent()));
+
+  // 9. delete the account
+  page.once('dialog', d => d.accept());
+  await page.click('button[data-acct=delete]');
+  await page.waitForSelector('#signin');
+  const left = await (await fetch(P.api + '/rest/v1/rpc/tally', { method: 'POST', headers: { apikey: P.key, 'Content-Type': 'application/json' }, body: '{}' })).json();
+  ok('deleting the account removes it and every vote', Array.isArray(left) && left.length === 0, JSON.stringify(left));
+
+  ok('no script error on any page', errors.length === 0, errors.join(' | '));
+  ok('the only call the service refused was the wrong code', refused.join(',') === '403 /auth/v1/verify', refused.join(','));
+  console.log(log.join('\n'));
+  await browser.close();
+})().catch(e => { console.log(log.join('\n')); console.error('STOPPED', e.message.split('\n').slice(0, 6).join('\n')); process.exit(1); });

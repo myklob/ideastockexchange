@@ -710,7 +710,7 @@ not in anybody else's count, and the note beside the thumb says so and links the
 never raise the figure beside a thumb for a vote nobody else can see. Asked about a
 service that counts one-click votes for everyone, the owner said "You would associate a vote with a user" (December 2026): a
 counted vote belongs to a named user, so never build an anonymous count. One-click votes tied to a user need a sign-in,
-which the task list carries. **Who sees a vote is the voter's choice** (the owner, December 2026: "I don't think we need to
+which is built and off (Reader accounts, below). **Who sees a vote is the voter's choice** (the owner, December 2026: "I don't think we need to
 keep upvotes or downvotes private. THe user should be able to decide"). He also wants a dating service in which a user can
 "prohibit connecting with other users who upvoted specific thing" and move others up a list by their votes or by rankings from
 1 to 10. It reads votes and is read by no scorer, and a vote its owner keeps private is never used to block, rank or explain a
@@ -721,6 +721,46 @@ a scale of 1 to 10" (`support_scale`, drawn by `wireRating`, kept in `ise-rating
 is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
 filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
 that people sincerely give reasons that were not the real cause of what they did, in a few patients.
+
+### Reader accounts (`signin.py`, `signin.sql`, `account.js`)
+
+The owner, December 2026, asked for Google or Facebook sign-in so that a vote is not "the clunky GitHub submit-text-looking
+tool", then said "Start accounts". They are built and **off until `signin.csv` holds a project**: the file ships with its
+heading only, and then no page mentions an account and the site is what it was. Only the build that publishes reads the file
+(`build(signin=SIGNIN.read())`, as with `advertise=True`); a test passes settings of its own.
+
+**The names.** The site already had accounts, the play-money ones of the market (`data/accounts.json`, which the Android app
+reads), and a trial build of this work wrote over that file. So in code everything of a reader's account is named **signin**
+(`signin.py`, `signin.csv`, `signin.sql`, `signin_rig.py`, `data/signin.json`, `test_signin.py`), and only what a reader sees
+says account (`account.html`, My account, `account.js`). Never name a file accounts for this.
+
+**Where it is kept.** There is no server, so accounts live in a Supabase project: its sign-in service and its PostgreSQL. A
+reader signs in with Google or with a six-digit code sent by email (the same email carries a link), and no password exists
+anywhere. At first sign-in the reader picks a name, says who sees their votes (public or private, neither picked in advance),
+says they are 18 or over (`age` in `signin.csv`) and may bring in the thumbs the browser kept. The key a page holds is public
+by design: `signin.read` refuses a secret key, and no secret goes in the file, a workflow or chat (the owner types Google's
+secret into Supabase himself, or uses the secure credential form).
+
+**The rules are the database's**, because anyone can call it with the public key. `signin.sql` is all of it and can be run
+again: a reader reads and changes only their own votes, ratings and account; everyone else learns only what four functions
+give (`counts`, `tally`, `voters`, `voter`), each of which reads public votes alone; **a private vote is in no count and no
+list**, because a count that moves by one gives its owner away; `close_account` removes the sign-in and everything under it;
+an account is held to 60 changes a minute, and the database stamps every time. `test_signin.py` loads the file into a real
+PostgreSQL that `signin_rig.py` starts and throws away, and holds each rule. Those tests are skipped on a machine with no
+PostgreSQL and fail on GitHub's runner if it has none, and a new function is closed to visitors until that file lists it.
+
+**What a page does.** `contribute.js`, on every page, knows only a flag on its own script tag (`data-acct`) and fetches
+`account.js` for a reader who is signed in, has come back from signing in, or uses Sign in to count it, so a visitor's browser
+asks the database for nothing. The repository keeps **counts only**: each night `.github/workflows/signin.yml` asks `tally()`
+and writes `content/account_votes.csv`, with no name and no account in it, so a vote made private or deleted leaves nothing
+behind in the history. Never write a voter's name or id into the repository. The build adds those counts to GitHub's for what a
+visitor sees (`SIGNIN.merged`); a thumb carries GitHub's part as `data-g`, and a signed-in reader sees that plus the live count.
+They add to Engagement as GitHub's votes do, and **no scorer reads any of it** (`TestNoScoreReadsAnAccount`).
+
+`signin_trip.py` is one reader's whole trip in a real browser against the real sign-in service. Run it by hand before
+anything about accounts is published: its first run found that the pace rule refused the first click after a reader brought
+their thumbs in, which no test of the rule alone had shown. Facebook is not built, because the work there is Meta's paperwork;
+the task list has every step to switch accounts on.
 
 ### A post sent from a phone (`contribute.js` `phoneTitle`, `intake.py` `from_title`)
 

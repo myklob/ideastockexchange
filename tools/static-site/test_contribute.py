@@ -404,7 +404,7 @@ function html(n) {
 }
 var body = new Node('body');
 global.document = {
-  currentScript: {getAttribute: function () { return job.script; }}, readyState: 'complete',
+  currentScript: {getAttribute: function (name) { return name === 'src' ? job.script : null; }}, readyState: 'complete',
   createElement: function (t) { return new Node(t); }, createTextNode: function (t) { return new Node(null, t); },
   getElementById: function (id) { return body.querySelector('[id="' + id + '"]'); },
   querySelector: function (s) { return body.querySelector(s); }, querySelectorAll: function (s) { return body.querySelectorAll(s); },
@@ -768,7 +768,9 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 720)
+        # every page loads this file, so it is held short. It grew by the two dozen lines that hand a signed-in reader's
+        # thumbs to account.js, which is fetched only for a reader who signs in and holds everything else about accounts
+        self.assertLessEqual(src.count('\n'), 735)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')
