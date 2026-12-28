@@ -801,9 +801,10 @@ class Git:
         self('git', 'add', '--', *paths); self('git', 'commit', '-m', message)
 
     def push_master(self, paths, message, reapply, tries=3):
-        """Straight to the default branch, and again after a rebase when another vote got there first, until
-        it lands or the tries run out. If a rebase itself cannot finish, the vote is applied again on top of
-        what is there, because latest wins makes that the same answer. A push made with the workflow's own
+        """Straight to the default branch, and again after a rebase when something else got there first, until
+        it lands or the tries run out. Where that changed one of these files too, the vote is applied again on top of
+        what is there, whether git could join the two or not: what a run writes is worked out from the whole file, and latest wins
+        makes it the same answer. A push made with the workflow's own
         token starts no push-triggered run, so the publish workflow is started by hand once the vote is in."""
         if self.start is None: self.start = self.version()
         self.commit(paths, message)
@@ -812,10 +813,14 @@ class Git:
             if code == 0: break
             self.rebased = True
             code, _ = self('git', 'pull', '--rebase', 'origin', self.base, ok=False)
-            if code != 0:
-                self('git', 'rebase', '--abort', ok=False)
+            if code != 0: self('git', 'rebase', '--abort', ok=False)
+            if code != 0 or self('git', 'diff', '--quiet', self.start, f'origin/{self.base}', '--', *paths, ok=False)[0] != 0:
                 self('git', 'reset', '--hard', f'origin/{self.base}')
-                reapply(); self.commit(paths, message)
+                reapply()
+                try: self.commit(paths, message)
+                except IntakeError:
+                    if self('git', 'diff', '--cached', '--quiet', ok=False)[0] != 0: raise
+                    break       # what landed is the very thing this run was about to write
         code, out = self('gh', 'workflow', 'run', 'pages.yml', '--ref', self.base, ok=False)
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '

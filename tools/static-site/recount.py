@@ -36,9 +36,9 @@ content/recounts.csv has a row for each change that moved the Score of one of th
     now       its Score on them as it is counted since
 
 A change that is taken back is a change of its own, and with nothing filed in between the two rows undo each other. Where the job cannot tell what
-a change did (history.left_out), a person can, with a row of their own: the job takes it as it stands, and the same number twice leaves nothing
-out. A row that was there when the job last wrote and has been lost since is put back (history.dropped), so what one says is changed by its numbers
-and never by taking it out. The table sits behind the same wall as
+a change did (history.left_out), a person can, with a row of their own: the job never writes over one, and the same number twice leaves nothing
+out. A row that was there when the job last wrote and has been lost since is put back (history.taken_up). So a wrong one is never taken out: its two
+numbers are put right and its `tables` is emptied, which makes it a person's. The table sits behind the same wall as
 marks.csv: Scores are read to write it, and no scorer reads it (test_recount.py)."""
 import collections, csv, os
 
@@ -95,11 +95,12 @@ def write(content, table):
 
 
 def met(table, which, row):
-    """The table takes in what one change did to a belief, a war or a pool, in place of what it had of the same change."""
+    """The table takes in what one change did to a belief, a war or a pool, among the others by its day, or in place of what it had of the same change
+    unless a person wrote that."""
     rows = table.setdefault(which, [])
     at = next((i for i, r in enumerate(rows) if r.code == row.code), None)
-    if at is None: rows.append(row)
-    else: rows[at] = row
+    if at is None: rows.append(row); rows.sort(key=lambda r: r.day)
+    elif rows[at].tables or not row.tables: rows[at] = row
 
 
 def left_out(rows):
