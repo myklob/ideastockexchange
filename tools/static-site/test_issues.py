@@ -90,6 +90,7 @@ class TestThePage(unittest.TestCase):
         self.assertIn('More &lt;b&gt;trees&lt;/b&gt; by 2031?', row, 'a market title is text and never markup')
         self.assertIn(self.RS.score_text(self.c, self.c.tabs['a']), row)
         self.assertRegex(h, r'id="prices"'); self.assertIn('href="p/p1.html"', h)
+        self.assertIn('the Truth furthest from 0.50 first', h[h.index('id="prices"'):], 'the list of prices does not say how it is ordered')
         self.assertIn('should.html#city-trees', self.page('index.html'))
 
     def test_only_an_issues_page_words_a_question_about_its_score(self):

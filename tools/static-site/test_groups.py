@@ -633,7 +633,7 @@ class TheFiler(unittest.TestCase):
             self.assertEqual(A.answered(v), '', v)
         for v in ('Most drivers', 'Drivers, though no survey found measures how many.', 'No group mostly rejects it; 41% of drivers do.',
                   'Drivers; no source found gives a figure.', 'Not all drivers: 30% agree with it.', '44% of riders; the source did not ask drivers.',
-                  'Nobody Rides Alone, a drivers\u2019 club', 'Notable drivers and their unions',
+                  'Nobody Rides Alone, a drivers\u2019 club', 'Notable drivers and their unions', 'No national survey was found; drivers in both counties said so.',
                   # a remark about a survey beside somebody named, a figure beside a remark, and names that open the way "nobody" does
                   "Most drivers, though Pew's January 2025 survey did not ask riders.", "A minority of drivers, since Pew's January 2025 survey did not ask other adults.",
                   'Drivers, who the survey did not ask.', 'No more than 9% of drivers in the survey read here said they would ride.',
@@ -646,16 +646,19 @@ class TheFiler(unittest.TestCase):
         from groups import apply as A
         story = lambda who: {'story': 'Many riders hold that the streets were built for cars.', 'rejected_by': who, 'evidence': FOUND['research']['stories'][0]['evidence']}
         found = json.loads(json.dumps(FOUND))
-        found['research']['stories'] = [story('Most drivers'), story('No survey was found.')]
+        found['research']['stories'] = [story('Most drivers'), story('No survey was found.'), story('')]
         found['research']['stories'][1]['story'] = 'Many riders hold that the city counts cars and not people.'
+        found['research']['stories'][2]['story'] = 'Many riders hold that a painted line protects nobody.'
         found['research']['arguments'][0]['weighed_less_by'] = 'Not measured in any survey found.'
         found['verdicts']['items'] = [dict(v, verdict='confirmed') if v['id'] == 's1' else v for v in found['verdicts']['items']]
+        found['verdicts']['items'].append(dict(next(v for v in found['verdicts']['items'] if v['id'] == 's1'), id='s2'))
         d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, d, True)
         done = A.trial(write(d, with_group=False), WAVE, found, AUDIT.get('riders'), '2026-12-19')
         by = {e['text']: IT.parse_extra(e.get('extra')) for e in done.edges if e['section'] in ('group_story', 'group_premise')}
         self.assertEqual(by['Many riders hold that the streets were built for cars.'].get('rejected_by'), 'Most drivers')
         self.assertNotIn('rejected_by', by['Many riders hold that the city counts cars and not people.'])
+        self.assertNotIn('rejected_by', by['Many riders hold that a painted line protects nobody.'], 'nobody was asked, so nothing is filed and the report below has no line for it')
         self.assertNotIn('weighed_less_by', by['Crash counts outweigh anecdotes about traffic.'])
         # what was not filed is said in the report the filer prints, so nobody's answer goes without a word
         left = [d for d in done.report['riders']['dropped'] if d['why'] == 'an answer that names nobody']

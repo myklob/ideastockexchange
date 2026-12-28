@@ -983,7 +983,7 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
         """The words the last line of a page's Scoring Engine should hold, read off the tables and not off the page's own code."""
         import ise_tables as IT
         p, at = self.tables[0][key], self.tables[1].get(key, {})
-        cell = lambda row, *names: any((row.get(n) or '').strip() for n in names)
+        cell = lambda row, *names: any(str('' if row.get(n) is None else row[n]).strip() for n in names)
         extra = lambda section, *names: any(cell(IT.parse_extra(e.get('extra')), *names) for e in at.get(section, []))
         source = lambda rows, whose: ('' if not any(cell(r, 'etype', 'erq', 'erp') for r in rows) else 'the source type'
                                       + (', replications and share agreeing' if any(cell(r, 'erq', 'erp') for r in rows) else '') + ' for ' + whose)
@@ -5556,7 +5556,18 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
     def test_no_word_in_a_table_is_cut_while_the_table_has_room(self):
         """A cell that may break a word anywhere counts one letter as its narrowest width, so a table handed the room to its other
         columns and cut words in half in the first one, on some 66 belief pages at the width of a laptop (December 2026)."""
-        self.assertRegex(self.read('ise.css'), r'td\.t\{[^}]*overflow-wrap:break-word')
+        css = self.read('ise.css')
+        self.assertRegex(css, r'td\.t\{[^}]*overflow-wrap:break-word')
+        # an address longer than the screen still breaks where the column has the whole width: the Scores lists, and any table on a phone
+        self.assertIn('table.all td.t{overflow-wrap:anywhere}', css)
+        self.assertRegex(css, r'@media \(max-width:640px\)\{table thead\{display:none\}[^@]*\}td\.t\{overflow-wrap:anywhere\}')
+
+    def test_a_column_heading_wraps_on_a_tablet(self):
+        """The rule for narrow screens let headings wrap and lost to a stronger one that keeps them on one line, so the list of
+        conflicts ran 49 pixels past a 768-pixel screen (December 2026). Named the same way inside thead, it wins."""
+        css = self.read('ise.css')
+        one_line = re.search(r'(table\.scored th[^,{]*)\{width:1%;white-space:nowrap\}', css).group(1)
+        self.assertRegex(css, r'@media \(max-width:1000px\)\{[^@]*' + re.escape(one_line.replace('table.scored ', 'table.scored thead ')) + r'\{white-space:normal\}')
 
     def test_a_printouts_first_lines_are_explained(self):
         post = self.page[self.page.index('id="post"'):self.page.index('id="reply"')]
@@ -5867,7 +5878,8 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         about = self.h.find('id="about"')
         self.assertGreater(about, self.h.find('Best Media and Resources'), 'what the page does is said before the page has shown it')
         after = _plain(self.h[about:self.h.find('id="related"')])
-        for words in ('Where the scores come from', 'Importance', 'What an author typed'): self.assertIn(words, after)
+        for words in ('Where the scores come from', 'What an author typed'): self.assertIn(words, after)
+        self.assertEqual('Importance' in _plain(box), 'Importance' in after, 'a figure is shown and not explained, or explained and not shown')
 
     def test_a_subject_page_lists_what_is_filed_before_it_says_why_it_has_no_scale(self):
         """A topic with beliefs and no axis is a subject nobody is for or against. The topic here has an axis, so it is

@@ -177,6 +177,25 @@ class AColumnWithNothingInIt(unittest.TestCase):
         self.assertEqual(self.RS.finish(table(['Claim', 'Range'], ['Bids', ''])), '<table><thead><tr><th scope="col">Claim</th></tr></thead><tbody><tr><td>Bids</td></tr></tbody></table>')
         once = re.findall(r'(?<!def )\bblurbs_below\(', src)
         self.assertEqual(len(once), 1, 'a page is finished somewhere without its empty columns being taken out')
+        # and every page of a site goes through it, whatever kind of page it is
+        import contextlib, io
+        pages, edges, topics, groups = everything(); d, out, real = tempfile.mkdtemp(), tempfile.mkdtemp(), self.RS.finish
+        try:
+            IT.write_csv(pages, edges, d, topics=topics, groups=groups)
+            self.RS.finish = lambda h: real(h) + '<!-- finished -->'
+            with contextlib.redirect_stdout(io.StringIO()): self.RS.build(d, out)
+            missed, n = [], 0
+            for folder, _, names in os.walk(out):
+                for fn in sorted(names):
+                    at = os.path.relpath(os.path.join(folder, fn), out)
+                    if not fn.endswith('.html') or at == os.path.join('data', 'forms.html'): continue
+                    n += 1
+                    with open(os.path.join(out, at), encoding='utf-8') as fh:
+                        if fh.read().count('<!-- finished -->') != 1: missed.append(at)
+        finally:
+            self.RS.finish = real
+            for x in (d, out): shutil.rmtree(x, ignore_errors=True)
+        self.assertEqual(missed, []); self.assertGreater(n, 100)
 
 
 class TheSearchBoxChoosesTheColumnsAgain(unittest.TestCase):
@@ -197,7 +216,7 @@ console.log(JSON.stringify({head: t.tHead.rows.map(shown), rows: rows.map(shown)
         if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
         try: import render_site as RS
         except ImportError as e: raise unittest.SkipTest(str(e))
-        script = RS.find_script()
+        cls.RS = RS; script = RS.find_script()
         src = re.search(r'function tidy\(s\)\{.*?\}\n', script).group(0) + re.search(r'function fit\(rows\)\{.*?\n(?=function keep)', script, re.S).group(0)
         cls.dir = tempfile.mkdtemp()
         cls.js, cls.run_js = os.path.join(cls.dir, 'fit.js'), os.path.join(cls.dir, 'run.js')
@@ -227,6 +246,15 @@ console.log(JSON.stringify({head: t.tHead.rows.map(shown), rows: rows.map(shown)
         self.assertEqual(every['head'], [['#', 'Page', ['Truth', 3], 'Importance'], ['Total', 'Logical validity', 'Verification']])
         none = self.fit(['1', 'Bids', ['+1.00', 1], '', '', ['', 1], '0.90'])
         self.assertEqual(none, {'head': [['#', 'Page', 'Score', 'Importance'], []], 'rows': [['1', 'Bids', '+1.00', '0.90']]})
+
+    def test_the_lines_the_box_brings_in_choose_the_columns(self):
+        with open(self.js, encoding='utf-8') as fh: src = fh.read()
+        put = re.search(r'function put\(rows\)\{.*?\}\n', self.RS.find_script()).group(0)
+        run = ('const calls=[],put_=[];const f={appendChild:r=>put_.push(r)};const document={createDocumentFragment:()=>f};'
+               'const body={firstChild:null,appendChild:()=>calls.push("shown")};\n' + put.replace('fit(rows)', 'fitted(rows)') + 'function fitted(rows){calls.push("columns for "+rows.length)}\n'
+               'put(["a","b"]);console.log(JSON.stringify([put_,calls]));')
+        r = subprocess.run(['node', '-e', run], capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.stdout.strip(), r.stderr), ('[["a","b"],["shown","columns for 2"]]', ''))
 
     def test_no_line_changes_nothing(self):
         self.assertEqual(self.fit()['head'], [['#', 'Page', ['Truth', 2], 'Importance'], ['Total', 'Logical validity']])
@@ -526,6 +554,8 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
                  dict(key='i0', kind='interest', text='Renters want a cooler street.', value='Health'),
                  dict(key='i1', kind='interest', text='Owners want a dry basement.', if_true='Fewer calls', if_false='The same calls'),
                  dict(key='i2', kind='interest', text='Walkers want shade.', if_true='Fewer calls', if_false='Fewer calls', latest='120 calls (City, 2025)'),
+                 dict(key='i3', kind='interest', text='Drivers want a clear road.', if_true='Shorter trips'),
+                 dict(key='m0', kind='importance', text='', x='r', y='b', rowkind='reason to agree', parent='b'),
                  dict(key='l0', kind='linkage', text='', x='r', y='b', type='Argument', direction='supports', parent='b'),
                  dict(key='l1', kind='linkage', text='', x='g', y='b', type='Argument', direction='supports', parent='b', bridge='A lower bill is a gain the city can count.')]
         edges = [dict(page='b', section='argument', side='agree', claim='r', link='l0'),
@@ -567,6 +597,15 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         self.assertEqual(got['Crews would spend hours pruning.'], 'Estimate 70,000 Likelihood 0.50', 'a number of nobody knows what has an expected value')
         self.assertEqual(list(got)[:3], ['Street trees would raise nearby home values.', 'Air conditioning bills would fall.', 'More people would walk to shops.'],
                          'a benefit nobody has priced has nothing to rank by, so it comes last')
+
+    def test_a_cost_nobody_priced_is_named_by_its_likelihood_and_nets_nothing(self):
+        RS = self.RS
+        self.assertEqual(RS.predicted({'ev': None, 'likelihood': .5, 'unit': 'dollars'}), 'likelihood 0.50')
+        self.assertNotIn('class="r"', RS.figure_line('Likelihood 0.50')); self.assertIn('<span class="r">Total 2</span>', RS.figure_line('', 'Total 2'))
+        h = next(iter(RS.render_costs(self.c, 'x').values())); lines = [r for r in seen(h) if 'The city should pave fewer lots.' in ' '.join(r)]
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertNotRegex(' '.join(line), r'[+\u2212-]?0\.00', 'a belief nobody priced has a net of nothing')
 
     def test_an_estimate_with_no_unit_is_priced_nowhere(self):
         """The form tells whoever files one that it cannot be priced until the unit is typed. The page priced it all the same
@@ -611,6 +650,7 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         labels, said = self.checks('l1')
         self.assertIn('How X bears on Y, in one sentence', labels)
         self.assertTrue(said.endswith('Typed by an author: how X bears on Y, in one sentence.'), said)
+        self.assertEqual(self.checks('m0')[0], ['The reason to agree, read from its page', 'The belief, read from its page'], 'an importance page with no interest answers for one')
         with_a_row = self.part(self.page('l1'), 'Check table')
         self.assertEqual([r[0][0] for r in cells(with_a_row, 'td')], ['1', '2', '3', '4', '5'], 'the checks are not numbered one after another')
 
@@ -620,6 +660,9 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         self.assertEqual(labels, ['If the belief is true, the measure should show', 'If the belief is false, the measure should show',
                                   'Basic test: do the two sides expect different readings?', 'Computed validity'])
         self.assertIn('Yes: the readings differ', said); self.assertTrue(said.endswith('Typed by an author: the expected readings.'), said)
+        labels, said = self.checks('i3')
+        self.assertEqual(labels, ['If the belief is true, the measure should show', 'Computed validity'], 'one reading typed cannot say whether the two sides differ')
+        self.assertTrue(said.endswith('Typed by an author: the expected readings.'), said)
         labels, said = self.checks('i2')
         self.assertIn('Latest reading (with source)', labels)
         self.assertIn('No: both sides expect the same reading', said); self.assertTrue(said.endswith('Typed by an author: the expected readings and the latest reading.'), said)
@@ -638,6 +681,8 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
         self.assertEqual(len(order), 3)
         self.assertNotEqual(order, list(c.topic_beliefs('t')), 'the Scores stand in the order the beliefs were filed, so no order was checked')
         self.assertEqual([c.key[b] for b in order], ['b3', 'b', 'b2'])
+        for line in listed('b'):
+            self.assertIn(' draft ', line, 'a draft is listed with no mark')
         for b in order:
             got = listed(c.key[b])
             self.assertEqual([x.split('.')[0] + '.' for x in got], [c.standalone(x) for x in order])
@@ -694,15 +739,22 @@ class ALineNamesNothingItHasNoValueFor(unittest.TestCase):
             self.assertIn('Validity', defs(key)); self.assertNotIn('Measured by:', defs(key), key)
             self.assertEqual('The readings in the check table' in defs(key), readings, key)
 
+    def test_two_beliefs_under_one_topic_list_each_other(self):
+        c = self.c; two = [c.tabs['b'], c.tabs['b2']]; was = c.topic_beliefs
+        c.topic_beliefs = lambda t: list(two) if t == 't' else was(t)
+        try: h = self.page('b')
+        finally: del c.topic_beliefs
+        self.assertEqual(re.findall(r'<li\b', self.part(h, '<span>Related Beliefs</span>')), ['<li'] * 2)
+        self.assertIn('The city should pave fewer lots.', self.part(h, '<span>Related Beliefs</span>'))
+
     def test_a_belief_alone_under_its_topic_lists_no_related_beliefs(self):
         part = self.part(self.page('alone'), 'Related Beliefs')
         self.assertNotIn('<ol', part); self.assertNotIn('(this page)', part)
         self.assertIn('add-belief', part, 'the way to add the first one went with the list')
 
 
-class WhatIsFiledIsShown(unittest.TestCase):
-    """The other half of the rule: a part nothing is filed in is not on the page, and the first entry filed in any part puts
-    it there. Two readers of the change (December 2026) found entries it did not hold for, on small sites like these."""
+class OneBelief:
+    """Small sites of one belief, b, each with the few entries a test is about."""
 
     @classmethod
     def setUpClass(cls):
@@ -725,6 +777,11 @@ class WhatIsFiledIsShown(unittest.TestCase):
 
     def belief(self, c, key='b'): return self.RS.finish(self.RS.render_belief(c, c.tabs[key]))
     def topic(self, c, key='t'): return self.RS.finish(self.RS.render_topic(c, key, 'x'))
+
+
+class WhatIsFiledIsShown(OneBelief, unittest.TestCase):
+    """The other half of the rule: a part nothing is filed in is not on the page, and the first entry filed in any part puts
+    it there. Two readers of the change (December 2026) found entries it did not hold for, on small sites like these."""
 
     def test_one_entry_in_any_part_of_a_belief_is_on_its_page(self):
         """A compromise or a short-term effect filed first was on no page but a list, and the belief's own page went on
@@ -780,6 +837,7 @@ class WhatIsFiledIsShown(unittest.TestCase):
         c.specs[c.tabs['b']]['topic'] = None
         for b in c.beliefs: c.specs[b].pop('positivity', None)
         page = self.topic(c)
+        self.assertNotIn('id="direction"', page, 'a scale with nothing on it keeps its heading')
         self.assertIn('<strong>Positive means:</strong> more trees', page)
         self.assertEqual(page.count('Positive means:'), 1)
         split = self.topic(self.site([dict(page='t', section='stack', category='split', text='Whether shade is a public good.')], topics=[tree]))
@@ -823,6 +881,92 @@ class WhatIsFiledIsShown(unittest.TestCase):
                        dict(key='f', kind='claim', text='A 2024 count found shaded streets cooler.', parent='b1', etype='observational', erq='4', erp='100')])
         h = self.RS.finish(self.RS.render_media(c, c.tabs['w']))
         self.assertEqual(('Every one reads the same' in h, 'Ranked by carried truth' in h), (False, True), 'two beliefs that read differently are not ranked')
+
+
+class WhatStandsWhere(OneBelief, unittest.TestCase):
+    """What a page draws and where, held after a reader broke the code on purpose, one line at a time (December 2026), and no
+    test noticed: the two sides of a scale turned round, an arrow drawn from nothing, a premise that reads truer listed under
+    one that does not."""
+    TREE = dict(key='t', name='Trees', axis='more trees')
+
+    def part(self, h, anchor):
+        i = h.index(f'id="{anchor}"') if f'id="{anchor}"' in h else h.index(anchor)
+        return h[i:h.find('<h2', i)]
+
+    def lines(self, h, anchor): return [r for r in cells(self.part(h, anchor), 'td') if r]
+
+    def at(self, c, **where):
+        """Give beliefs a position, as their pages' own cells do."""
+        for key, x in where.items(): c.specs[c.tabs[key]]['positivity'] = x
+        return c
+
+    def test_general_to_specific_has_for_on_the_left_and_an_arrow_only_between_two_things(self):
+        def rungs(*typed):
+            h = self.topic(self.site([dict(page='t', section='rung', side=s, category=at, text=x) for s, at, x in typed], topics=[self.TREE]))
+            return [[w for w, _ in line] for line in self.lines(h, 'specificity')]
+        self.assertEqual(rungs(('disagree', 'general', 'Cities spend too much.'), ('agree', 'general', 'Cities should be livable.'), ('agree', 'A.1', 'Plant oaks.')),
+                         [['Most General (Worldview)', 'Cities should be livable.', 'Cities spend too much.'], ['branches into subcategories \u2193'],
+                          ['\u251c\u2500 Subcategory A'], ['\u2514\u2500 Specific', 'Plant oaks.', '']])
+        self.assertEqual(rungs(('agree', 'A.1', 'Plant oaks.')), [['\u251c\u2500 Subcategory A'], ['\u2514\u2500 Specific', 'Plant oaks.']])
+
+    def test_beliefs_under_a_root_nobody_has_placed_have_no_arrow_above_them(self):
+        pages = [dict(key='k', kind='belief', text='The city should plant oaks.', topic='t', parent='b')]
+        self.assertNotIn('branches into', self.topic(self.at(self.site([], pages, [self.TREE]), k=60)))
+        self.assertIn('branches into the specific beliefs beneath', self.topic(self.at(self.site([], pages, [self.TREE]), k=60, b=80)))
+
+    def test_load_bearing_parts_go_by_truth(self):
+        pages = [dict(key='p1', kind='claim', text='Cooler is better.'), dict(key='p2', kind='claim', text='Shade cools a street.', etype='statistics', erq='4', erp='90')]
+        for placed, name in (({'b': 80}, 'Load-bearing parts of the beliefs here'), ({}, 'Load-bearing parts of beliefs with no position typed yet')):
+            h = self.topic(self.at(self.site([dict(section='component', claim=k, extra='lb: Y') for k in ('p1', 'p2')], pages, [self.TREE]), **placed))
+            said = words(self.part(h, 'Assumption Stack'))
+            self.assertRegex(said, name + r'.*Shade cools a street\. ?0\.\d\d ?; ?Cooler is better\. ?0\.50')
+
+    def test_a_rank_with_no_value_named_is_no_value(self):
+        h = self.topic(self.at(self.site([dict(section='value', extra='srank: 1 | why: It is what they say.')], topics=[self.TREE]), b=80))
+        self.assertNotIn('Core Values Conflict', h[:h.index('id="about"')])
+        h = self.topic(self.at(self.site([dict(section='value', extra='value: Health | srank: 1')], topics=[self.TREE]), b=80))
+        self.assertEqual([[w for w, _ in x] for x in self.lines(h, 'Core Values Conflict')], [['Advertised: 1. Health']])
+
+    def test_the_ledger_names_a_kind_of_source_only_where_one_is_typed(self):
+        pages = [dict(key='f', kind='claim', text='A 2024 count found shaded streets cooler.', etype='observational'), dict(key='f2', kind='claim', text='Neighbors say the shade helps.')]
+        c = self.site([dict(section='evidence', side='agree', claim=k) for k in ('f', 'f2')], pages, [self.TREE])
+        got = {line[0][0]: line[1][0] for line in self.lines(self.topic(self.at(c, b=80)), 'The Evidence Ledger')}
+        self.assertRegex(got['A 2024 count found shaded streets cooler.'], r'^0\.\d\d \([A-Z][^()]+\) Total score ')
+        self.assertRegex(got['Neighbors say the shade helps.'], r'^0\.50 Total score ')
+        page = self.belief(c)
+        rests = {words(x[0]): words(x[1]) for x in re.findall(r'<td class="t"><a [^>]*>(.*?)</a>(.*?)</td>', page[page.index('Evidence Ledger'):], re.S)}
+        self.assertIn('Rests on: ' + EV.rests({'etype': 'observational'}), rests['A 2024 count found shaded streets cooler.'])
+        self.assertNotIn('replication', rests['A 2024 count found shaded streets cooler.'])
+        self.assertNotIn('Rests on', rests['Neighbors say the shade helps.'])
+
+    def test_children_are_explained_only_where_there_are_some(self):
+        said, typed = 'column is where full subcategories from Continuum 3 go', [dict(page='t', section='common', category='shared', text='Cooler streets')]
+        up = dict(key='up', name='Cities', axis='')
+        self.assertNotIn(said, self.topic(self.site(typed, topics=[up, dict(self.TREE, parent='up')])))
+        self.assertIn(said, self.topic(self.site(typed, topics=[self.TREE, dict(key='oak', name='Oaks', parent='t', axis='')])))
+
+    def test_the_words_for_the_three_scales_open_the_part_of_this_page_where_it_has_one(self):
+        h = self.topic(self.at(self.site([dict(page='t', section='strength', side='agree', category='Strong', text='Every street needs shade.')], topics=[self.TREE]), b=80))
+        self.assertIn('id="direction"', h); self.assertIn('id="claim-strength"', h); self.assertIn('id="specificity"', h)
+        about = h[h.index('id="about"'):]
+        self.assertEqual(re.findall(r'<a href="([^"]+)">(?:Direction|Claim Strength|Specificity)</a>', about)[:3], ['#direction', '#claim-strength', '#specificity'])
+        c = self.site([dict(page='t', section='common', category='shared', text='Cooler streets')], [dict(key='o', kind='belief', text='A river needs a name.', topic='t2')], [self.TREE, dict(key='t2', name='Rivers', axis='')])
+        c.specs[c.tabs['b']]['topic'] = None
+        away = self.topic(c)
+        self.assertNotIn('id="direction"', away)
+        self.assertEqual(re.findall(r'<a href="([^"]+)">(?:Direction|Claim Strength|Specificity)</a>', away[away.index('id="about"'):])[:3],
+                         ['../grouping.html#direction', '../grouping.html#strength', '../grouping.html#specificity'])
+
+    def test_a_directory_marks_its_drafts(self):
+        h = self.topic(self.site([]))
+        self.assertIn('Beliefs filed beneath this topic', h)
+        self.assertRegex(words(self.part(h, 'Beliefs filed beneath this topic')), r'The city should plant street trees\. draft 0\.50 ')
+
+    def test_the_line_under_the_logical_form_names_a_weakest_part_only_where_there_is_one(self):
+        said = lambda c: words(re.search(r'<p class="tot">([^<]*validity as argued.*?)</p>', self.belief(c), re.S).group(1))
+        pages = [dict(key='p', kind='claim', text='Shade cools a street.'), dict(key='p2', kind='claim', text='Shade lowers a bill.', etype='statistics', erq='4', erp='90')]
+        self.assertRegex(said(self.site([dict(section='component', claim='p', extra='lb: Y')], pages)), r'^Logical validity as argued 0\.50, as counted 0\.50')
+        self.assertRegex(said(self.site([dict(section='component', claim='p2', extra='lb: Y')], pages)), r'^Weakest load-bearing component 0\.\d\d \u00b7 logical validity as argued')
 
 
 class ANoteGoesWithItsColumn(unittest.TestCase):
@@ -898,6 +1042,8 @@ class WhatAPageRestsOn(unittest.TestCase):
         self.assertNotRegex(bare, r'(?i)replication|no independent', 'nothing recorded is said to be missing')
         self.assertTrue(bare); self.assertTrue(one.startswith(bare), (bare, one))
         self.assertIn(bare, EV.label({'etype': 'observational'}))
+        self.assertIn(', no independent replication recorded, ', EV.label({'etype': 'observational'}), "a page's own account of its source says when nobody has recorded a replication")
+        self.assertIn('2 independent replications', EV.label({'etype': 'observational', 'erq': '2', 'erp': '100'})); self.assertNotIn('no independent', EV.label({'etype': 'observational', 'erq': '2', 'erp': '100'}))
 
 
 if __name__ == '__main__': unittest.main()

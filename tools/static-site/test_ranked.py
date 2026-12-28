@@ -161,8 +161,8 @@ class TestATopicPageGoesByScore(unittest.TestCase):
     """Every list of beliefs on a topic page shows and goes by the Score the belief's own page leads with, and each belief is
     in it once. The beliefs here are filed lowest first."""
     # key: (its parent, its position, how strongly it claims, reasons for less reasons against)
-    BELIEFS = {'low': ('', 80, 'Strong', -1), 'top': ('', 90, 'Strong', 2), 'unplaced': ('top', None, 'Strong', 1), 'deep': ('unplaced', 60, 'Strong', 0),
-               'near': ('top', 60, 'Strong', 3), 'against': ('', -80, 'Strong', 1), 'lost': ('', None, '', 0), 'kept': ('lost', 30, 'Modest', 1)}
+    BELIEFS = {'lost': ('', None, '', 0), 'low': ('', 80, 'Strong', -1), 'top': ('', 90, 'Strong', 2), 'unplaced': ('top', None, 'Strong', 1), 'deep': ('unplaced', 60, 'Strong', 0),
+               'near': ('top', 60, 'Strong', 3), 'against': ('', -80, 'Strong', 1), 'kept': ('lost', 30, 'Modest', 1)}
 
     @classmethod
     def setUpClass(cls):
@@ -170,7 +170,8 @@ class TestATopicPageGoesByScore(unittest.TestCase):
         cls.RS, cls.src = RS, tempfile.mkdtemp(prefix='ranked-t-')
         cls.addClassCleanup(shutil.rmtree, cls.src, True)
         pages, edges = [], [dict(page='t', section='strength', side='agree', claim='low', category='Strong'),
-                            dict(page='t', section='strength', side='agree', text='Trees always pay for themselves.', category='Strong')]
+                            dict(page='t', section='strength', side='agree', text='Trees always pay for themselves.', category='Strong'),
+                            dict(page='t', section='direction', category='+100', text='Nothing matters but trees.', extra='argument: Shade is life.')]
         for key, (parent, at, strength, net) in cls.BELIEFS.items():
             pages.append(dict(key=key, kind='belief', text=f'Trees are the {key} answer.', topic='t', parent=parent, strength=strength, **({'positivity': at} if at is not None else {})))
             for i in range(abs(net)):
@@ -215,6 +216,9 @@ class TestATopicPageGoesByScore(unittest.TestCase):
         at = [(re.sub(r'<[^>]+>', '', re.search(r'<td\b[^>]*>(.*?)</td>', x, re.S).group(1)).split('(')[0].strip(), self.keys(re.findall(r'<td\b[^>]*>(.*?)</td>', x, re.S)[1])) for x in self.part('direction')]
         self.assertEqual([(where, k[0]) for where, k in at if k], [('-100%', 'against'), ('+50%', 'near'), ('+50%', 'kept'), ('+50%', 'deep'), ('+100%', 'top'), ('+100%', 'low'),
                                                                    ('Not labelled yet', 'unplaced'), ('Not labelled yet', 'lost')])
+        self.assertEqual([where for where, k in at], ['-100%', *['+50%'] * 3, *['+100%'] * 3, *['Not labelled yet'] * 2])
+        self.assertEqual(at[6], ('+100%', []), 'words with no page have no Score, so they stand under the beliefs at their position')
+        self.assertIn('Nothing matters but trees.', self.part('direction')[6])
 
     def test_a_draft_says_so_beside_its_name(self):
         for part in ('direction', 'claim-strength', 'specificity'):
@@ -239,7 +243,7 @@ class TestSettledPredictionsGoByTheNumberBesideThem(unittest.TestCase):
             edges += [dict(page='b', section='prediction', side='agree', claim=key, **({'deadline': due} if due else {})),
                       dict(page=key, section='evidence', side='agree' if came else 'disagree', claim=f'{key}o', source='City report', extra=f'tag: test.came-{"true" if came else "false"}')]
             if forecast:
-                pages.append(dict(key=f'{key}f', kind='claim', text=f'A forester expected the {key} trees to live.', parent=key, etype='record', erq='3', erp='100'))
+                pages.append(dict(key=f'{key}f', kind='claim', text=f'A forester expected the {key} trees to live.', parent=key, etype='record', erq='3', erp='100' if key == 'undated' else '99.5'))
                 edges.append(dict(page=key, section='evidence', side='agree', claim=f'{key}f', source='Forester, 2023'))
         IT.write_csv(pages, edges, cls.src, topics=[dict(key='t', name='Trees', parent='', definition='', scope='', axis='more trees')])
         with open(ISSUES.path(cls.src), 'w', newline='', encoding='utf-8') as fh:
@@ -256,9 +260,11 @@ class TestSettledPredictionsGoByTheNumberBesideThem(unittest.TestCase):
         self.assertEqual(self.broken, [])
         truth = {k: round(self.c.truth(self.c.tabs[k]), 2) for k in ('early', 'undated', 'late', 'met')}
         self.assertGreater(truth['met'], truth['late']); self.assertGreater(truth['late'], truth['early']); self.assertEqual(truth['late'], truth['undated'])
+        self.assertLess(self.c.truth(self.c.tabs['late']), self.c.truth(self.c.tabs['undated']), 'the two read the same all the way down, so no rounding is tested')
         for name, anchor in (('predictions.html', 'resolved'), ('bets.html', 'settled')):
-            _, got = self.lines(name, anchor)
+            part, got = self.lines(name, anchor)
             self.assertEqual([k for k, _ in got], ['met', 'late', 'undated', 'early'], name)
+            self.assertRegex(part, '(?i)highest Truth first', f'{name} does not say how its list is ordered')
             for k, cells in got: self.assertIn(f'{truth[k]:.2f}', ' '.join(cells), f'{name}: {k} stands without the number it is ranked by')
 
     def test_the_ones_that_missed_go_by_the_day_they_were_due(self):
