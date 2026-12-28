@@ -898,15 +898,25 @@ class TestWhatAReviewFound(unittest.TestCase):
             self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []), name)
         _, f, _ = file(text.replace('not by feeling or understanding', 'not by feeling or understanding, in most cases'))
         self.assertEqual((f.edges, [c['cell'] for c in f.corrections]), ([], ['Specific']))
-        _, f, _ = file('Page: [animals]\n  Stack (support):\n  Stack (support):\n')
+        # what a topic nobody takes a side on holds already is read back, and nothing is added to a scale it does not have
+        _, f, _ = file(text + '  Stack (split): Whether a fish feels pain the way a person does.\n')
+        self.assertEqual([(m.line, m.code) for m in f.stops], [(7, 'E-WRONG-PAGE')])
+        _, f, _ = file('Page: [zq-groves]\n  Stack (support):\n  Stack (support):\n', self.groves(support='Groves matter'))
         self.assertEqual([(m.line, m.code) for m in f.stops], [(3, 'E-FIELD-VALUE')])
 
+    @staticmethod
+    def groves(**cells):
+        """The tables with a made-up topic people take a side on, holding these Stack cells."""
+        t = fresh(); t.topics.append(dict(key='zq-groves', name='Zq groves', axis='favors more groves')); t.keys.add('zq-groves')
+        t.edges += [dict(page='zq-groves', section='stack', category=k, extra=f'worldview: {v}') for k, v in cells.items()]
+        return t
+
     def test_a_stack_cell_can_be_one_sentence_as_the_sites_own_form_files_it(self):
-        for text in ('Page: [animals]\n  Stack (split): Whether a fish feels pain the way a person does.\n',
-                     'Page: [animals]\n  Stack (split):\n    Row text: Whether a fish feels pain the way a person does.\n'):
-            tables = fresh(); _, f, _ = file(text, tables)
-            self.assertEqual((f.stops, f.edges), ([], [{'page': 'animals', 'section': 'stack', 'category': 'split', 'text': 'Whether a fish feels pain the way a person does.', 'extra': STAMP}]))
-            for again in (text, printout('animals', cells='all', tables=tables)):
+        for text in ('Page: [zq-groves]\n  Stack (split): Whether a grove can be owned.\n',
+                     'Page: [zq-groves]\n  Stack (split):\n    Row text: Whether a grove can be owned.\n'):
+            tables = self.groves(); _, f, _ = file(text, tables)
+            self.assertEqual((f.stops, f.edges), ([], [{'page': 'zq-groves', 'section': 'stack', 'category': 'split', 'text': 'Whether a grove can be owned.', 'extra': STAMP}]))
+            for again in (text, printout('zq-groves', cells='all', tables=tables)):
                 _, f, _ = file(again, tables)
                 self.assertEqual((f.stops, f.edges, f.corrections), ([], [], []))
 

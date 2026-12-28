@@ -1549,7 +1549,7 @@ class _Filer:
                 if fl.col == 'text':
                     if section in ('dispute', 'stack'): continue
                     if not claim:
-                        self.stop(x.line, 'E-FIELD-PLACE', f'Line {x.line}: Row text: is for a row that has a page, and line {n.line_no} is only words.')
+                        self.stop(x.line, 'E-FIELD-PLACE', f'Line {x.line}: line {n.line_no} is only words, so what Row text: says goes on that line itself.')
                         return
                 e[fl.col] = x.value
             elif fl.col == 'blind':

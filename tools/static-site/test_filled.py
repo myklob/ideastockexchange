@@ -1502,13 +1502,21 @@ class WhatAThirdReadFound(OneBelief, unittest.TestCase):
         ledger = lambda edges, pages: words(self.part(self.belief(self.site(edges, pages)), 'evidence'))
         there = 'Each finding here is filed under a reason and counts on that reason’s page.'
         said = ledger(under, [reason, own]); self.assertIn('A 2023 survey found cooler blocks.', said); self.assertIn(there, said)
-        self.assertNotRegex(said, 'weigh |Verification Score|classified')
+        self.assertNotRegex(said, 'weigh |Verification Score|source type')
         two = dict(own, key='g', text='The city counted fewer hot days.', etype='')
         both = ledger([*under, dict(filed, claim='g')], [reason, own, two])
         self.assertRegex(both, r'Findings filed on this belief weigh \d\.\d\d for and 0\.00 against; one filed under a reason counts on that reason’s page')
-        self.assertIn('1 of 1 findings filed on this belief has no source type named yet', both); self.assertNotIn(there, both)
+        self.assertIn('The finding filed on this belief has no source type named yet', both); self.assertNotIn(there, both)
         alone = ledger([filed], [dict(own, parent='b')])
-        self.assertIn('Every finding here is classified and has a replication count.', alone); self.assertNotIn('under a reason', alone)
+        self.assertIn('The finding here has a source type and a replication count.', alone); self.assertNotIn('under a reason', alone)
+        # and in words that fit how many there are
+        found = lambda *typed: ledger([dict(filed, claim=f'f{i}') for i in range(len(typed))], [dict(key=f'f{i}', kind='claim', parent='b', text=f'Survey number {i} counted {i + 3} blocks.', **t) for i, t in enumerate(typed)])
+        known, bare = dict(etype='statistics', erq=2, erp=90), dict(etype='', erq='')
+        for typed, line in (((bare,), 'The finding here has no source type named yet and no replication count recorded, so it counts as one study.'),
+                            ((known, bare, dict(known, erq='')), '1 of the 3 findings here has no source type named yet; 2 of the 3 findings here have no replication count recorded, so each counts as one study.'),
+                            ((known, dict(known, erq='')), '1 of the 2 findings here has no replication count recorded, so it counts as one study.'),
+                            ((known, known), 'Every finding here has a source type and a replication count.')):
+            with self.subTest(line): self.assertIn(f'read by no score ( how ). {line}', found(*typed))
 
     def test_the_caption_on_components_is_there_where_a_component_is_listed(self):
         said, claim = 'weakest load-bearing component', dict(key='x', kind='claim', text='Trees survive on streets.')
@@ -1595,13 +1603,19 @@ class WhatAThirdReadFound(OneBelief, unittest.TestCase):
     def test_a_belief_with_one_entry_is_on_the_lists_of_conflicts_its_columns_speak_of(self):
         """One motive put a belief on the list of factors with nothing beside its name, and the list of conflicts said nothing had been started."""
         for section, side, more, factors in (('motive', 'agree', dict(extra='actual: Votes'), False), ('interest', 'agree', {}, False), ('obstacle', 'agree', {}, True), ('bias', 'disagree', {}, True),
-                                             ('alternative', 'agree', {}, False), ('compromise', '', {}, False), ('criterion', '', {}, True), ('value', '', dict(extra='value: Health'), False), ('dispute', '', dict(text='Empirical', extra='what: How many live'), False)):
+                                             ('alternative', 'agree', {}, False), ('compromise', '', {}, False), ('criterion', '', {}, True), ('value', '', dict(extra='value: Health'), False), ('dispute', '', dict(text='Empirical', extra='what: How many live'), True)):
             with self.subTest(section, side=side):
                 paged = {} if section in ('dispute', 'value') else {'claim': 'e'}
                 c = self.site([dict(dict(section=section, side=side, **paged), **more)], [dict(key='e', kind='interest' if section == 'interest' else 'claim', text='Grocers want shade on the walk.')])
                 h = words(''.join(self.RS.finish(x) for x in self.RS.render_resolve(c, 'x').values())); f = words(''.join(self.RS.finish(x) for x in self.RS.render_factors(c, 'x').values()))
                 self.assertNotRegex(h, 'No belief has been read|no part is started yet'); self.assertIn('Every belief with a part started', h)
-                self.assertEqual('with none of these filled in yet' in f, not factors)
+                self.assertEqual('with none of these filled in yet' in f, not factors); self.assertEqual('What is disputed: How many live' in f, section == 'dispute')
+
+    def test_an_outline_files_the_category_of_a_yardstick_the_best_works_page_reads(self):
+        for typed, read in (('entertaining', True), ('Most entertaining', True), ('funniest', False)):
+            with self.subTest(typed):
+                c = self.site([dict(page='w', section='criterion', text='Copies sold in a year.', category=typed)], [dict(key='w', kind='media', text='A book about shade.', type='Book')])
+                self.assertEqual('entertaining' in self.RS.work_criteria(c), read); self.assertEqual(IT.no_place('media', 'criterion', 'category', category=typed) == '', read)
 
     def test_entries_in_one_cell_are_apart_and_open_no_blank_line(self):
         S = self.RS.stacked; said = '<div class="src">City, 2024</div>'

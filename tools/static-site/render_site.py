@@ -1339,11 +1339,14 @@ def evidence_totals(c, pid, s, counting, bears):
     else:
         first = f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>'
     # where the table also shows findings its reasons bring, the counts say which findings they are about
-    those = f'findings filed {here}' if any(bears) else 'findings'
-    uncl, norep = s['no_source_type'], s['no_replications']
-    notes = [f'{k} of {n} {those} {"has" if k == 1 else "have"} no {what}' for k, what in (
-        (uncl, 'source type named yet'), (norep, f'replication count recorded, so {"it" if norep == 1 else "each"} counts as one study')) if k]
-    note = '; '.join(notes) if notes else f'Every finding {f"filed {here}" if any(bears) else "here"} is classified and has a replication count'
+    where, uncl, norep = f'filed {here}' if any(bears) else 'here', s['no_source_type'], s['no_replications']
+    if n == 1:
+        lacks = ['no source type named yet'] * uncl + ['no replication count recorded, so it counts as one study'] * norep
+        note = f'The finding {where} has {" and ".join(lacks) or "a source type and a replication count"}'
+    else:
+        lacks = [f'{k} of the {n} findings {where} {"has" if k == 1 else "have"} no {what}' for k, what in (
+            (uncl, 'source type named yet'), (norep, f'replication count recorded, so {"it" if norep == 1 else "each"} counts as one study')) if k]
+        note = '; '.join(lacks) or f'Every finding {where} has a source type and a replication count'
     return first + (f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
                     f'read by no score (<a href="../method.html#evs">how</a>). {note}.</p>')
 
@@ -6351,9 +6354,9 @@ def render_factors(c, title):
     exists; a hundred beliefs to a file."""
     cf = conflict_data(c)
     def any_(b):
-        """Whether a column of this list has something to show for the belief. A motive has none, nor a value nobody has ranked for both sides."""
+        """Whether this list has something to show for the belief. It has nothing for a motive, nor for a value nobody has ranked for both sides."""
         x = cf[b]
-        return bool(x['dispute'] or x['value_gap'] is not None or x['obstacles'] or x['biases'] or x['criteria'])
+        return bool(x['dispute'] or x['disputes'] or x['value_gap'] is not None or x['obstacles'] or x['biases'] or x['criteria'])
     order = dict(HARDEST)
     have = sorted((b for b in c.beliefs if any_(b)),
                   key=lambda b: (order.get(cf[b]['dispute'], len(order)), -(cf[b]['value_gap'] or 0.0), c.standalone(b).lower()))
@@ -6367,7 +6370,8 @@ def render_factors(c, title):
             for k, b in enumerate(pg['rows'], pg['first']):
                 x, under = cf[b], ''
                 for d in c.specs[b].get('disputes', []):
-                    if not x['dispute'] or dispute_name(d) != x['dispute']: continue
+                    # what the kind leading here is about, and every point typed where no kind can be worked out yet
+                    if x['dispute'] and dispute_name(d) != x['dispute']: continue
                     if d.get('what'): under += f'<div class="src">What is disputed: {esc(d["what"])}</div>'
                     if d.get('move'): under += f'<div class="src">What would move it: {esc(d["move"])}</div>'
                 kind = f'<a href="lists.html#hardest">{esc(x["dispute"])}</a>' if x['dispute'] else ''

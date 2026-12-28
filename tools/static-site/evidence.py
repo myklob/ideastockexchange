@@ -130,7 +130,7 @@ def classify(row):
     if key in ESIW:
         esiw, rank, meaning = ESIW[key]
     else:
-        key, esiw, rank, meaning = None, NOSOURCE, None, 'No evidence type named yet, so no pull either way'
+        key, esiw, rank, meaning = None, NOSOURCE, None, 'No source type named yet, so no pull either way'
         na.append('etype')
     erq = _num(row.get('erq'), None)
     if erq is None or erq < 1:

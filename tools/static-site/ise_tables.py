@@ -114,7 +114,7 @@ def no_place(kind, section, col, paged=False, category=''):
     """Where a detail goes that no page shows on an entry like this one, or '' where its page shows it. A Reason Outline names the
     detail for the entries that do show it, so a post can give it to one that does not; it is then read, answered and not filed."""
     if (section, kind, col) == ('criterion', 'media', 'category'):
-        return '' if str(category or '').strip().lower() == 'entertaining' else 'the one category of a yardstick is Entertaining, and any other yardstick goes by its own words'
+        return '' if str(category or '').strip().lower() in ('entertaining', 'most entertaining') else 'the one category of a yardstick is Entertaining, and any other yardstick goes by its own words'
     if col == 'category' and kind not in ('topic', 'subject') and section != 'cba':
         return 'a category is the unit of a cost or benefit, or where an entry stands on a topic page'
     if col == 'text' and paged and section != 'stack':
