@@ -271,7 +271,10 @@ words and place, `Necessary helping arguments:` between the thumbs and the Respo
 higher than the weakest of them holds up (`tally.held`; `standing`, every reason on the helper's own page counted from a start
 of 1), so listing one moves nothing and one unanswered objection to it halves the linkage. Whether it is needed at all is argued on
 the helping row's own linkage page, from the Respond link beside it, and what is shown there loosens the hold (`tally.limit`:
-1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. No truth score reads any of it.
+1 - Linkage x (1 - standing)), so nobody can sink an argument by naming a false claim it never needed. That Linkage is shown after each
+helping argument wherever it is listed and opens where a reason that it is not needed is posted (`needed_fact`): it had been on the linkage page
+alone, and the owner, reading a belief page (December 2026), could not tell a helping argument's necessity was scored at all ("You would need
+linkage scores for these 'necessary' arguments"). No truth score reads any of it.
 The test for necessary is to suppose the argument true and the helping argument false: if the argument would still move the
 page, it is a reason to agree and not a helping argument. Write it as weak as the step allows, or it is a straw man of the
 argument, and list none where the step needs nothing anyone would dispute. A reason beneath a helping argument can need its own, on
@@ -663,8 +666,9 @@ page needs to have a high engagement score"). It measures attention and never wo
 (`test_engagement.py::test_no_scorer_reads_it`). Every home page card takes the first pages of its own order that clear the
 bar (`render_index`'s `add`, `engaged()`): the top quarter of pages of the same kind and never fewer than `HOME_FLOOR`
 entries. A card none of whose pages clears it is left off; the full list it links stays whole. Each page shows its own score
-among its numbers, and `lists.html#engagement` explains it. Visits are not counted, because the site is static files with no
-visitor counter; counting them would take an outside service that records visits.
+among its numbers once something is filed on it or beneath it, or somebody has voted on it, and `lists.html#engagement` explains it.
+Visits are not counted, because the site is static files with no visitor counter; counting them would take an outside service that
+records visits.
 
 **The home page lists no claim that is losing its own argument** (the owner, December 2026, of a reason with one reason for
 it and two sourced reasons against it that stood first under "Short reasons that carry weight": "We can't have stupid
@@ -1656,6 +1660,31 @@ task list. A person row with `earliest: <date>` in its `extra` is shown under **
 each read at its source. A work that bears only partly is filed with the objection to its bearing on its linkage page, never
 stretched. A second reader checks every entry before it is filed: of the first 23, eight needed rewording and one was
 dropped.
+
+**Read the page's own sentence before judging what is under it** (December 2026). The stock-ban page claims the ban *would reduce* the
+use of public office for private gain; that officials *should* be barred is another page, a draft beneath it. The owner read the first as the
+case for the ban and objected that a helping argument was not needed ("We can't prove that and don't have to prove that") and that its
+claim "isn't a very good argument... It doesn't matter if it would reduce". For a claim about what would happen the helping argument is
+needed; for a claim about what should be done it is not, and a second reader found 12 of the page's 16 helping arguments unneeded or too
+strong once the conclusion is "should". Costs, rights and "fix a wrong incentive without waiting for proof" are reasons about a "should"
+claim: file them there, and never bolt a helping argument onto one to make it bear on a "would" claim. His arguments are on the "should"
+page in his words. Asked on 2026-12-28 whether the finished page should take that headline, he said no: "We can have separate arguments, but we should
+group similar arguments and link to 'more important' or 'better questions' or 'better arguments.'" So the two claims keep their pages.
+
+**Similar arguments are grouped under each other, and the better one is named by its score** (`similar_line`, `better_there`; that answer).
+Under an argument on a belief or claim page, `Similar arguments:` lists the arguments on its side that read nearly like it (the groups a
+Score already shares worth among, `same` on a row of `Corpus._counting`) or that a uniqueness page compares with it, each followed by its
+Total score there, and `Better arguments:` the ones that score higher at the two decimals a page shows. On a claim's own page, Where This
+Page Is Used names up to three better arguments under each page that lists it as a reason. It moves no number
+(`test_tally.py::TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed`). **Which argument is better is read from the Total scores and never
+typed**: the day it went in, "would reduce" (0.62) stood as the better argument over the owner's own "removes an incentive" (0.25), because
+one has findings under it and the other nothing yet. Never reorder or relabel that by hand, and say so to the owner in plain words; what
+changes it is something filed for the argument, or against the other. His reasons that one argument is a side issue and another central
+are on their importance pages and move nothing until importance reasons are counted, which is a change to how Scores are counted and so
+goes in on the 1st of a month (task list). His were the first two reasons ever filed on an importance page, which shows them under
+Reasons It Matters More or Less (`MATTERS_TITLE`, another session's work of the same day). `read_by_a_score` leaves a reason on an
+importance page out, so a war does not list one as having moved a Score: the test that holds a war to the pages the scorer reads
+failed on them, and would have stopped the publish for whoever posted the first one. On the "should" page "would reduce" is now one reason to agree and not a premise.
 
 **A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
 the correction filed against the old words goes where it still says something true (under the reworded reason as its finding, or on

@@ -267,6 +267,96 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
+class TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed(unittest.TestCase):
+    """The owner, December 2026, of two pages that argue nearly the same thing: "We can have separate arguments, but we
+    should group similar arguments and link to 'more important' or 'better questions' or 'better arguments.'" Which is
+    better is read from the Total scores on the page and never typed."""
+
+    SAME = TestTheSamePointSaidTwiceCountsOnce.SAME
+    ALIKE = r'<div class="src alike"><span class="vl"><abbr[^>]*>([^<]*)</abbr></span>(.*?)</div>'
+
+    def build(self, texts, stronger=None, filed=None):
+        """A belief with these reasons to agree. `stronger` gives that reason a reason of its own, so it weighs more;
+        `filed` (a, b) opens a uniqueness page on reason a that names reason b."""
+        pages, edges = belief(*[('argument', 'agree')] * len(texts))
+        for i, t in enumerate(texts): pages[1 + i]['text'] = t
+        if stronger is not None:
+            pages.append(dict(key='w', kind='claim', text='Thermal cameras measured cooler pavement under canopy in forty cities.', parent=f'r{stronger}'))
+            edges.append(dict(page=f'r{stronger}', section='argument', side='agree', claim='w'))
+        if filed:
+            a, b = filed
+            pages.append(dict(key='u', kind='uniqueness', text='', parent='b', x=f'r{a}', y=f'r{b}'))
+            edges[a]['uniq'] = 'u'
+        return corpus(pages, edges)
+
+    def lines(self, c, key='b'):
+        """Each grouping line on a page, as (its label, the pages it links in order)."""
+        return [(label, re.findall(r'<a href="([^"]*)\.html"', rest)) for label, rest in re.findall(self.ALIKE, RS.render_belief(c, c.tabs[key]), re.S)]
+
+    def test_arguments_that_say_one_thing_are_named_under_each_other(self):
+        c = self.build(self.SAME[:2] + ['Tree roots crack sidewalks and raise repair bills for the city.'])
+        self.assertEqual(sorted(self.lines(c)), [('Similar arguments:', ['r0']), ('Similar arguments:', ['r1'])],
+                         'the two that read alike name each other, the third is in no group, and a tie makes neither the better one')
+
+    def test_the_one_with_the_higher_total_score_is_named_as_the_better_argument(self):
+        c = self.build(self.SAME[:2], stronger=1)
+        self.assertEqual(sorted(self.lines(c)), [('Better arguments:', ['r1']), ('Similar arguments:', ['r0'])],
+                         'under the weaker one the stronger is the better argument; under the stronger one the other is only similar')
+        page = RS.render_belief(c, c.tabs['b'])
+        self.assertRegex(page, r'<abbr[^>]*>Total score</abbr> <span class="n">0\.\d\d</span>', 'each one named is followed by its Total score here')
+
+    def test_two_that_somebody_filed_as_overlapping_are_grouped_whatever_their_wording(self):
+        apart = [self.SAME[0], 'Shade from street trees keeps pavement cooler in July.']
+        self.assertEqual(self.lines(self.build(apart)), [], 'their wording alone does not group them')
+        self.assertEqual(sorted(self.lines(self.build(apart, filed=(1, 0)))), [('Similar arguments:', ['r0']), ('Similar arguments:', ['r1'])])
+
+    def test_an_arguments_own_page_links_the_better_arguments_where_it_is_listed(self):
+        c = self.build([self.SAME[0], 'Tree roots crack sidewalks and raise repair bills for the city.', 'Street trees raise the price of nearby homes.'], stronger=1)
+        self.assertEqual(self.lines(c, 'r0'), [('Better arguments:', ['r1'])], 'only the argument that outweighs it there is named')
+        self.assertEqual(self.lines(c, 'r1'), [], 'the strongest argument on the page has none better')
+        for code in ('Sa', 'Ba', 'Bt'): self.assertIn(code, RS.tips())
+
+    def test_naming_a_group_changes_what_no_argument_counts_for(self):
+        apart = [self.SAME[0], 'Shade from street trees keeps pavement cooler in July.']
+        plain, filed = self.build(apart), self.build(apart, filed=(1, 0))
+        rows = filed.stats(filed.tabs['b'])['rows']['agree']
+        self.assertEqual([r.get('same') for r in rows], [[1], [0]])
+        self.assertEqual([r['weight'] for r in rows], [r['weight'] for r in plain.stats(plain.tabs['b'])['rows']['agree']])
+        self.assertEqual(filed.score(filed.tabs['b']), plain.score(plain.tabs['b']))
+
+
+class TestNoScoreReadsAReasonOnAnImportancePage(unittest.TestCase):
+    """The respond page posts a reason that an argument matters more or less where it is listed, and intake files it on
+    the argument's importance page, which shows it under Reasons It Matters More or Less. The first two on the site were
+    the owner's (December 2026: "It doesn't matter if it would reduce the use of public office for private gain"), and a
+    war listed them as what a Score rests on, which no Score does until importance reasons are counted."""
+
+    MORE, LESS = 'Cooler pavement decides whether people walk in July.', 'Cooler pavement is a side issue beside the cost of planting.'
+
+    def build(self, reasons=True):
+        pages, edges = belief(('argument', 'agree'))
+        pages.append(dict(key='i', kind='importance', text='', parent='b', x='r0', y='b', rowkind='reason to agree'))
+        edges[0]['imp'] = 'i'
+        if reasons:
+            pages += [dict(key='m', kind='claim', text=self.MORE, parent='i'), dict(key='n', kind='claim', text=self.LESS, parent='i')]
+            edges += [dict(page='i', section='argument', side='agree', claim='m'), dict(page='i', section='argument', side='disagree', claim='n')]
+        return corpus(pages, edges)
+
+    def test_each_reason_is_under_its_side_and_the_page_says_no_score_reads_it(self):
+        c = self.build(); h = RS.render_special(c, c.tabs['i'])
+        part = h[h.index(f'<span>{RS.MATTERS_TITLE}</span>'):]; part = part[:part.index('</section>')]
+        more, less = part.index('Reasons it matters more'), part.index('Reasons it matters less')
+        self.assertLess(more, part.index(self.MORE)); self.assertLess(part.index(self.MORE), less); self.assertLess(less, part.index(self.LESS))
+        self.assertIn('No score reads these yet', part)
+
+    def test_no_number_reads_them_and_a_war_does_not_list_them(self):
+        with_, without = self.build(), self.build(reasons=False)
+        for c in (with_, without): self.assertEqual(c.stats(c.tabs['b'])['rows']['agree'][0]['imp'], RS.DEFIMP)
+        self.assertEqual(with_.score(with_.tabs['b']), without.score(without.tabs['b']))
+        self.assertEqual(with_.truth(with_.tabs['b']), without.truth(without.tabs['b']))
+        self.assertEqual(set(RS.rests_on(with_, 'b')), set(RS.rests_on(without, 'b')), 'a reason no Score reads is not what a Score rests on')
+
+
 class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):
     """The owner's direction (December 2026), of a reason to disagree that answered a softer claim than the one it was
     filed under: the two "are talking past each other and have different subjects", so "the linkage score would be
@@ -419,7 +509,22 @@ class TestAnArgumentListsTheHelpingArgumentsItNeeds(unittest.TestCase):
         self.assertAlmostEqual(self.link(c), 1 - 0.5 * 0.5)
         page = RS.render_special(c, c.tabs['l'])
         self.assertIn('as=helping" rel="nofollow">Respond to this helping argument</a>', page)
-        self.assertRegex(page, r'Linkage <a[^>]*href="n\.html"[^>]*>0\.50</a>')
+        self.assertRegex(page, r'<a class="nd" href="\.\./p/n\.html"><abbr[^>]*>Linkage</abbr> <span class="n">0\.50</span></a>')
+
+    def test_each_one_shows_how_far_the_argument_needs_it_wherever_it_is_listed(self):
+        """The owner, December 2026, of a claim listed as necessary that the argument did not need: "You would need linkage
+        scores for these 'necessary' arguments". Each has one, and it was shown only on a page a reader never lands on."""
+        needed = r'<a class="nd" href="([^"]*)"[^>]*><abbr[^>]*>Linkage</abbr> <span class="n[^"]*">([0-9.]+)</span></a>'
+        c = self.build(helpers=2, against=1)
+        line = re.search(r'<div class="src needs">.*?</div>', RS.render_belief(c, c.tabs['b']), re.S).group(0)
+        self.assertEqual(re.findall(needed, line), [('../respond.html?page=l&amp;row=h0&amp;as=helping', '1.00'),
+                                                     ('../respond.html?page=l&amp;row=h1&amp;as=helping', '1.00')],
+                         'nobody has argued either, so each reads 1.00 and opens where a reason that it is not needed is posted')
+        c = self.build(helpers=2, against=1, unneeded=True)
+        for page in (RS.render_belief(c, c.tabs['b']), RS.render_special(c, c.tabs['l'])):
+            self.assertIn(('../p/n.html', '0.50'), re.findall(needed, page), 'once argued, the number is that page\'s and opens it')
+        self.assertIn('(holds Linkage to 0.75)', RS.render_belief(c, c.tabs['b']))
+        for code in ('Hl', 'Hn'): self.assertIn(code, RS.tips())
 
     def test_every_one_that_ties_for_weakest_says_it_holds_the_linkage(self):
         c = self.build(helpers=2, against=1, second=True)
@@ -447,7 +552,7 @@ class TestAnArgumentListsTheHelpingArgumentsItNeeds(unittest.TestCase):
         cell = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r0.html"' in x)
         at = [cell.index(x) for x in ('Linkage:', 'Necessary helping arguments:', self.HELPERS[0], self.HELPERS[1], 'Respond to this argument')]
         self.assertEqual(at, sorted(at), 'the weakest first, after the thumbs and before the link')
-        self.assertRegex(cell, r'href="\.\./p/h0\.html">[^<]*</a> \(holds Linkage to 0\.50\)')
+        self.assertRegex(cell, r'href="\.\./p/h0\.html">[^<]*</a> <a class="nd"[^>]*>.*?</a> \(holds Linkage to 0\.50\)')
         self.assertEqual(cell.count('holds Linkage to'), 1)
         other = next(x for x in re.findall(r'<td class="t">.*?</td>', page, re.S) if 'href="r1.html"' in x)
         self.assertNotIn('Necessary helping', other, 'a reason that lists none shows no line')
