@@ -141,9 +141,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          or says none leads; the numbers it is computed from are a row of
 >          What the numbers are made of)
 >       g. Resolution (the owner's heading from his template of 2026-03-30,
->          over the three parts below; the built site's Resolution link lands
+>          over the four parts below; the built site's Resolution link lands
 >          here)
 >          Best Compromise Solutions (with Score: interests satisfied)
+>          Best Alternative to a Negotiated Agreement (Supporters /
+>          Opponents, with Truth): what each side would do if nothing is
+>          agreed. No score reads it; whether a compromise beats it is
+>          argued on the compromise's own page
 >          Primary Obstacles to Resolution (For Supporters / For Opponents,
 >          with Scores)
 >          Biases (Affecting Supporters / Affecting Opponents, with Scores)
@@ -469,6 +473,14 @@ The kind marked leading here is computed from the tables above. A definitional d
 |---|---|---|---|
 |   |   |   |   |
 
+### 🚪 Best Alternative to a Negotiated Agreement
+
+| Supporters | Truth | Opponents | Truth |
+|---|---|---|---|
+|   |   |   |   |
+
+What each side would do if nothing is agreed. A compromise holds only if it beats both.
+
 ### 🚫 Primary Obstacles to Resolution
 
 | For Supporters | Score | For Opponents | Score |
@@ -573,6 +585,24 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 | 1 | [Strongest missing counterargument, stated as the shape of the argument wanted, not a topic label] | [Table and column] | [Someone who holds the opposing position] |
 | 2 | [Evidence slot: a claim currently resting on argument alone that needs a study, record, or dataset] | Evidence Ledger | [Anyone with the source] |
 | 3 | [A criterion nobody has proposed, or a proposed criterion that needs its first reading] | Objective Criteria, Latest Reading | [Anyone who can name a measurement both sides would accept in advance] |
+
+> **Builder notes**
+>
+> CONSENSUS: built site. A belief has reached consensus when it passes all five tests: its Score
+>     has settled and enough different people have tested it. Every cell is computed. Votes are not
+>     counted, no score reads it, and it never says that people agree or that the belief is true.
+
+## Consensus
+
+| Test | Now | Needed | Passed |
+|---|---|---|---|
+| Days the Score has been steady |   | 90 or more |   |
+| People who have tested it |   | 5 or more |   |
+| Largest share filed by one person |   | 50% or less |   |
+| Sources checked |   | 90% or more |   |
+| Reasons tested |   | 75% or more |   |
+
+Linkages argued: [N of N] · Independent studies cited: [N] ([N] randomized, [N] blind)
 
 > **Builder notes**
 >

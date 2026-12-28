@@ -101,6 +101,8 @@ class TheMapping(unittest.TestCase):
             {'key': 'someone-said-so', 'kind': 'claim', 'text': 'Someone said so.'},
             {'key': 'firms-pass-on', 'kind': 'claim', 'text': 'Firms pass the cost on.'},
             {'key': 'cheap-energy', 'kind': 'interest', 'text': 'Households want cheap energy.'},
+            {'key': 'states-go-ahead', 'kind': 'claim', 'text': 'Without a national tax, supporters can win one state at a time.'},
+            {'key': 'firms-wait', 'kind': 'claim', 'text': 'Without a national tax, opponents keep the prices they have.'},
         ]
         self.edges = [
             {'page': 'tax-carbon', 'section': 'argument', 'side': 'agree', 'claim': 'taxes-cut-use'},
@@ -114,6 +116,8 @@ class TheMapping(unittest.TestCase):
             {'page': 'tax-carbon', 'section': 'similar', 'side': 'moderate', 'claim': 'taxes-cut-use'},
             {'page': 'tax-carbon', 'section': 'definition', 'extra': 'term: Carbon tax | definition: A levy per ton.'},
             {'page': 'tax-carbon', 'section': 'prediction', 'side': 'agree', 'claim': 'taxes-cut-use', 'deadline': 'By 2030'},
+            {'page': 'tax-carbon', 'section': 'alternative', 'side': 'agree', 'claim': 'states-go-ahead'},
+            {'page': 'tax-carbon', 'section': 'alternative', 'side': 'disagree', 'claim': 'firms-wait'},
         ]
         self.topics = [{'key': 'climate', 'name': 'Climate'}, {'key': 'carbon', 'name': 'Carbon pricing', 'parent': 'climate'}]
         self.doc = ET.fromstring(BX.Converter(self.pages, self.edges, self.topics).render('tax-carbon'))
@@ -158,6 +162,23 @@ class TheMapping(unittest.TestCase):
         pred = self.one('testable-predictions/prediction')
         self.assertEqual((pred.get('id'), pred.get('stance'), pred.get('deadline'), pred.get('page')),
                          ('pred-tax-carbon-001', 'supports', 'By 2030', 'bel-taxes-cut-use'))
+
+    def test_what_each_side_would_do_with_no_agreement_keeps_its_side_and_is_left_out_where_nobody_listed_one(self):
+        said = [(a.get('id'), a.get('side'), a.get('label')) for a in self.doc.findall('resolution/best-alternatives/alternative')]
+        self.assertEqual(said, [('res-tax-carbon-b01', 'supporters', 'Without a national tax, supporters can win one state at a time.'),
+                                ('res-tax-carbon-b02', 'opponents', 'Without a national tax, opponents keep the prices they have.')])
+        rest = [e for e in self.edges if e['section'] != 'alternative']
+        self.assertNotIn('best-alternatives', BX.Converter(self.pages, rest, self.topics).render('tax-carbon'))
+
+    @unittest.skipUnless(shutil.which('xmllint'), 'xmllint not installed')
+    def test_the_schema_takes_a_page_with_every_part_this_one_has(self):
+        d = tempfile.mkdtemp(prefix='ise-belief-xml-one-')
+        try:
+            path = os.path.join(d, 'one.xml')
+            with open(path, 'w', encoding='utf-8') as fh: fh.write(BX.Converter(self.pages, self.edges, self.topics).render('tax-carbon'))
+            r = subprocess.run(['xmllint', '--noout', '--schema', XSD, path], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        finally: shutil.rmtree(d)
 
     def test_a_section_the_schema_lacks_is_counted_not_written(self):
         conv = BX.Converter(self.pages, self.edges + [{'page': 'tax-carbon', 'section': 'brand_new', 'text': 'x'}], self.topics)

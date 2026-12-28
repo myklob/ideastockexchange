@@ -162,13 +162,16 @@ def sections(min_voters=3):
                     + '</tbody></table>')
     return [
         ('ranked', 'How every table is ranked', [
-            'Where a table is ranked, a number places what it holds, not a hand. Reasons, findings and predictions put the '
+            'A number places what a table holds, not a hand. Reasons, findings and predictions put the '
             'heaviest first on each side, by what each weighs, a tie keeping the order it was filed in. Interests, and books '
-            'and studies, put the strongest first by their Score, and costs and benefits rank by Expected value, with any '
-            'nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways of Saying the '
-            'Same Thing the shortest wording first. The other short tables, Objective Criteria and Logical Anatomy among '
-            'them, list what they hold in the order it was added, even where they show a Score or a truth beside each '
-            'entry.',
+            'and studies, put the strongest first by their Score. Costs and benefits rank by Expected value, with any '
+            'nobody has priced last, and Core Values Conflict puts the widest Gap first. Similar Beliefs puts the wording argued '
+            'most equivalent first, and Ways of Saying the Same Thing the shortest wording first. Every other table that shows '
+            'a Truth beside each claim puts the highest first: Objective Criteria, compromises, obstacles, laws and people on '
+            'the record among them.',
+            'Four keep an order of their own. Logical Anatomy follows the parts of the logical form above it, Earliest Found '
+            'puts the oldest first, Score History the latest day first, and a linkage page puts the weakest of its helping '
+            'arguments first, because that one limits the linkage.',
             'A table of more than five shows its top five and folds the rest under a Show all box, except '
             'the Scoring Engine, which is never folded. A factor with no page of its own reads, in grey, '
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
@@ -304,7 +307,8 @@ def sections(min_voters=3):
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, shown '
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. A finding filed in '
+            'more than one of these places is shown once and names each of them. Rests on, shown '
             'where the kind of source or more than one replication is recorded, names them; both are typed by the '
             'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
@@ -410,7 +414,10 @@ def sections(min_voters=3):
             'holds it; Drives is whether the interest is really why this side holds its position, settled by what the side '
             'does. They are different numbers.',
             'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
-            'Solutions, Primary Obstacles to Resolution and Biases are each listed with their truth beside them. Dispute types says what '
+            'Solutions, Best Alternative to a Negotiated Agreement, Primary Obstacles to Resolution and Biases are each listed with '
+            'their truth beside them. A best alternative is what a side would do if nothing is agreed: go to court, wait for the next '
+            'election, or live with things as they are. A compromise holds only if each side does better under it than that, and '
+            'whether it does is argued as a reason on the compromise&rsquo;s own page. No score reads it. Dispute types says what '
             'exactly is disputed and what would move it; the kind leading here is computed from the tables (evidence '
             'on both sides, linkages argued down, the value-ranking gap) and marked in the table, or named '
             'under it when no row it marks leads, and a definitional dispute is not computed.',
@@ -455,8 +462,8 @@ def sections(min_voters=3):
         ('history', 'Score History', [
             'The page&rsquo;s Score at the end of each day on which it moved, in UTC, the latest first, with a drawing of the whole record '
             'above it. A page whose Score has not moved since it was first recorded has no such part.',
-            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, each from the '
-            'tables the site held on that day, so a move here is always something filed on the page or beneath it and never a change in how '
+            'Every day is counted by the rule the Score uses now. When the rule changes, the past days are worked out again, usually within the hour and within a '
+            'week at the latest, each from the tables the site held on that day, so a move here is always something filed and never a change in how '
             'Scores are counted. A past Score can therefore differ from the one the page showed at the time.',
             'What moved it names the entries that did most: first the ones that moved the Score the way it went, then the ones that pushed the '
             'other way. An entry was filed, was taken off, or came to count for more or for less, and then every figure on its line that '
@@ -493,6 +500,18 @@ def sections(min_voters=3):
             'to this page. None of them requires agreeing with the page, and each one links to the form it goes in, or to '
             'Contribute when no form takes it (a criterion&rsquo;s first reading).',
         ], None),
+        ('consensus', 'Consensus', [
+            'A belief has reached consensus when its Score has settled and enough different people have tested it. Five tests '
+            'say whether that has happened, and all five have to be passed: the Score has been steady, enough people have filed '
+            'reasons, findings or predictions here or beneath, no one person filed most of them, the sources have been checked, and the reasons '
+            'have something filed on their own pages.',
+            'Consensus here means the question has been worked through, and never that people agree or that the belief is true. '
+            'A belief can reach it with a Score below zero. Votes are not counted, and no score reads any of this.',
+            'Two figures under the table make a consensus stronger without being needed for it: how many linkages have been '
+            'argued, and how many independent studies are cited, with how many of those were blind (the people taking part, or '
+            'the people judging the result, did not know who was in which group).',
+            'The number of days the Score has been steady opens the page&rsquo;s <a href="#history">Score History</a>, which it is read from.',
+        ], ('consensus', 'method.html#consensus')),
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
             'are read off the tables above; What this rests on is the source the page itself cites, Relied on reads the '
@@ -535,8 +554,9 @@ def sections(min_voters=3):
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
             'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
             'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
-            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page after '
-            'the pool opens gets a winning stake back and no winnings (<a href="method.html#score-bets">the rules</a>). '
+            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page, or to a page beneath it, after '
+            'the pool opens gets a winning stake back and no winnings, and a change in how Scores are counted moves the number to beat '
+            'as far as it moved the Score (<a href="method.html#score-bets">the rules</a>). '
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
@@ -563,7 +583,9 @@ def sections(min_voters=3):
             'and decide for themselves what to list; neither lets a site open one. Kalshi asks for a title, the case for it, a '
             'settlement source and a close date, and Polymarket for a title, a resolution source and evidence of demand. The box '
             'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
-            'row says it is checked, and the day it falls due. Nothing in the box is written for the page.',
+            'row says it is checked, and the day it falls due. Nothing in the box is written for the page. A belief that argues what '
+            'should happen on an issue those exchanges take many bets on has the same part, asking whether its Score will be above zero '
+            'on the last day of the half year.',
             '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
             '<strong>Post it to @Polymarket on X</strong> opens a post that tags Polymarket with the title, the close date and the '
             'page&rsquo;s address. <strong>Link a market that asks this</strong> is for a market already listed on either exchange: '
@@ -782,10 +804,15 @@ WAR_PAGE = [
     '<strong>Score at the start</strong> is the Score the page had on the day the war started, and it never changes. '
     '<strong>Score</strong> is the page&rsquo;s Score now; on a war that has ended it reads <strong>Score at the end</strong>, the '
     'Score the page had on the war&rsquo;s last day, written down once that day was over. <strong>Change</strong> is the second '
-    'less the first, both at the two decimals a page shows.',
+    'less the first, both at the two decimals a page shows, and less any <strong>Rule change</strong>: how far a change in the way Scores '
+    'are counted moved the page&rsquo;s Score while the war ran, with nobody having filed anything '
+    '(<a href="method.html#recounts">how that is found</a>). The line is there only on a war that has met one.',
+    'A war outlives the page it began on. When that page is folded into another that says the same, the war&rsquo;s title is the other '
+    'one, and when it is gone the title is the last part of its address. A war still running then has no Score to compare, and one that '
+    'was over keeps its numbers.',
     f'<strong>Player strength</strong> is what a game gives a player who has taken a side. Both sides start with {WARS.BASE:,}. The side '
-    'for the belief gains one point for every hundredth of a point the Score has risen since the start and loses one for every '
-    f'hundredth it has fallen; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
+    'for the belief gains one point for every hundredth of a point that Change is above 0 and loses one for every '
+    f'hundredth it is below; the side against it gets the opposite; neither goes below {WARS.FLOOR}. So a belief that was already well '
     'argued gives no head start: only what has changed since the war began counts.',
     '<strong>Added Since the War Began</strong> lists what was filed on the belief&rsquo;s page, or on a page beneath it, while the war '
     'ran, with who filed it and what it counts for on the page it was filed on. Each stands on the side of the war it was filed for: a '
@@ -795,9 +822,10 @@ WAR_PAGE = [
     'The side an entry was filed for is not always the way it moved the Score. Once a result is recorded, the part of the question it '
     'settles counts everything filed, on either side, for the side it came out on (<a href="method.html#outcome">how</a>), and an objection '
     'to a reason that has already lost its own argument helps the side that reason is on. The belief&rsquo;s own Score History says what '
-    'moved its Score, day by day.',
-    'A war is fought on the belief&rsquo;s own page. The only thing that moves a Score is a reason, a finding or a prediction '
-    'added there or to a page beneath it, and each can be answered and argued down like any other. <strong>This war as '
+    'moved its Score, day by day. It counts every day by the rule in use now. A war does not: where that rule changed while it ran, what had '
+    'been filed before the change stays as it was counted then, so the two can differ.',
+    'A war is fought on the belief&rsquo;s own page. A strength moves only with what is filed there or on a page beneath it, such as a '
+    'reason, a finding or a prediction added, a source named for one already there, or one taken off. What is added can be answered and argued down like anything else on the page. <strong>This war as '
     'data</strong> is the file a game reads, and <a href="api.html">API</a> explains it. No score reads a war.',
 ]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page

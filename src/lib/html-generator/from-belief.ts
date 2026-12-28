@@ -119,10 +119,12 @@ export function beliefToHtmlInput(
         }
       : undefined,
     resolution:
-      belief.compromises.length || belief.obstacles.length || belief.biases.length
+      belief.compromises.length || belief.obstacles.length || belief.alternatives.length || belief.biases.length
         ? {
             compromises: belief.compromises.map((c) => c.description),
             obstacles: belief.obstacles.map((o) => o.description),
+            supporterAlternatives: belief.alternatives.filter((a) => a.side === 'supporter').map((a) => a.description),
+            opponentAlternatives: belief.alternatives.filter((a) => a.side === 'opposition').map((a) => a.description),
             supporterBiases: belief.biases
               .filter((b) => b.side.includes('support'))
               .map((b) => b.biasType),

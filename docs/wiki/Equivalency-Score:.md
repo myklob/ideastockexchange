@@ -109,12 +109,7 @@ def ces(text_a, text_b):
 | Jaccard overlap of content words | the same words in a different order | lowercase, strip everything but letters and digits, drop the stop words, take set intersection over set union |
 | Cosine over character 4-grams | the same word in a different form, without a stemmer guessing | slide a 4-character window over the text, count each window, take the cosine of the two count vectors |
 
-Inside the site's `Similarity` class both halves are weighted by inverse document frequency over the corpus, `Similarity.between(a, b) = 0.5 x wjaccard(words, idf) + 0.5 x cosine(idf-weighted 4-gram vectors)`, with
-
-```python
-def idf(docs):
-    """log((N + 1) / (df + 1)) over the corpus, floored at 0. A term on every page tells you nothing."""
-```
+Inside the site's `Similarity` class both halves are weighted by inverse document frequency, `Similarity.between(a, b) = 0.5 x wjaccard(words, idf) + 0.5 x cosine(idf-weighted 4-gram vectors)`, where a word that `df` of the site's `N` claims hold counts for `log((N + 1) / (df + 1))`, floored at 0. How many claims hold each word was counted once, on a set day, and is kept in [`wording.csv`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/wording.csv): counted afresh at every build, it let a claim filed on one page change how alike two reasons on another page read, and so move that page's Score.
 
 Why that matters, from the docstring: "Every belief here contains 'the president and members of Congress'; unweighted, that boilerplate alone put three plainly different policy proposals above the flag and a list of false alarms is a list nobody reads. Weighted, a word carries what it tells you apart from the rest of the corpus, and the shared subject of every page in a corpus about one subject carries almost nothing." The test `test_common_words_are_discounted_by_document_frequency` pins that a word on every page carries weight exactly 0.
 

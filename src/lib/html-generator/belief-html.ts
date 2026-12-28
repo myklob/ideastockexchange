@@ -140,6 +140,9 @@ export interface CBASection {
 export interface ResolutionSection {
   compromises: string[]
   obstacles: string[]
+  /** What each side would do if nothing is agreed. */
+  supporterAlternatives?: string[]
+  opponentAlternatives?: string[]
   supporterBiases?: string[]
   opponentBiases?: string[]
 }
@@ -669,6 +672,10 @@ function renderResolution(r: ResolutionSection | undefined): string {
   let out = `<h2>&nbsp;</h2>
 <h1>&#x1F91D; Resolution</h1>
 ${twoColList('', 'Best Compromise Solutions', 'Primary Obstacles', r.compromises, r.obstacles)}`
+  if (r.supporterAlternatives?.length || r.opponentAlternatives?.length) {
+    out += `
+${twoColList('<h3>&#x1F6AA; Best Alternative to a Negotiated Agreement</h3>', 'Supporters', 'Opponents', r.supporterAlternatives ?? [], r.opponentAlternatives ?? [])}`
+  }
   if ((r.supporterBiases && r.supporterBiases.length) || (r.opponentBiases && r.opponentBiases.length)) {
     out += `
 ${twoColList('<h3>&#x1F9E0; Biases</h3>', 'Affecting Supporters', 'Affecting Opponents', r.supporterBiases ?? [], r.opponentBiases ?? [])}`

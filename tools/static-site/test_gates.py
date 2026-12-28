@@ -26,7 +26,8 @@ def _copy():
 
 
 def _run(work, *args):
-    r = subprocess.run([sys.executable] + list(args), cwd=work, capture_output=True, text=True, timeout=300)
+    # the limit ends a command that hangs. It is no measure of speed: one run on GitHub takes twice as long as the next.
+    r = subprocess.run([sys.executable] + list(args), cwd=work, capture_output=True, text=True, timeout=900)
     return r.returncode, (r.stdout + r.stderr)
 
 
@@ -99,7 +100,18 @@ class TestTheGatesFailWhenTheyShould(unittest.TestCase):
         exactly that and reported a defect that did not exist.
 
         A link can also name a part of a page that is there. If the part is missing, the browser opens the page at
-        its top and reports nothing, so the second link is one only this gate can catch."""
+        its top and reports nothing, so the second link is one only this gate can catch.
+
+        The site is one of two claims. The gate reads it as it reads the whole, which CI builds beside this suite, and
+        building the whole here once more took minutes, more with every page added, until it ran out of time."""
+        small, out_dir = os.path.join(self.work, 'small'), os.path.join(self.work, 'out'); os.makedirs(small)
+        IT.write_csv([dict(key='b', kind='belief', text='Cities should plant more street trees.', topic='t'),
+                      dict(key='r', kind='claim', text='Trees cool the streets beneath them.', parent='b')],
+                     [dict(page='b', section='argument', side='agree', claim='r')], small,
+                     topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+        code, out = _run(self.work, 'render_site.py', 'small/', out_dir)
+        self.assertEqual(code, 0, out[-500:])
+        self.assertIn('broken internal links: 0', out, 'this site has a dead link before one is planted, so the gate would speak up whatever is done here')
         p = os.path.join(self.work, 'render_site.py')
         s = io.open(p, encoding='utf-8').read()
         anchor = """    return re.sub(r'<th(?=[\\s>])(?![^>]*scope=)', '<th scope="col"', markup)"""
@@ -108,8 +120,7 @@ class TestTheGatesFailWhenTheyShould(unittest.TestCase):
             anchor,
             """    markup = markup.replace('</main>', '<a href="never-written.html">x</a><a href="#never-written">y</a></main>', 1)\n"""
             + anchor, 1))
-        out_dir = os.path.join(self.work, 'out')
-        code, out = _run(self.work, 'render_site.py', 'content/', out_dir, '--all')
+        code, out = _run(self.work, 'render_site.py', 'small/', out_dir)
         self.assertEqual(code, 0, out[-500:])
         self.assertNotIn('broken internal links: 0', out, 'the link gate passed on a link to nothing')
         self.assertIn('never-written.html', out, 'it does not name the link it could not resolve')

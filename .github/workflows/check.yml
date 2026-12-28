@@ -10,6 +10,7 @@ on:
       - 'templates/**'
       - 'tools/check_templates.py'
       - 'tools/wiki_templates.py'
+      - 'tools/check_front_page.py'
       - 'docs/wiki/**'
       - '.github/workflows/check.yml'
 
@@ -50,6 +51,9 @@ jobs:
         run: |
           git show HEAD^1:tools/static-site/content/edges.csv > "$RUNNER_TEMP/before.csv"
           python3 tools/static-site/integrity.py tools/static-site/content "$RUNNER_TEMP/before.csv"
+      - name: Refuse a line of the tables of wars and bets that the site cannot read
+        # the site leaves such a line out of every number, and it is somebody's bet or war
+        run: python3 tools/static-site/history.py --lines
       - name: Run the test suite
         run: python3 tools/static-site/run_tests.py
       - name: Check the page templates are the current ones
@@ -62,3 +66,7 @@ jobs:
         run: |
           python3 tools/static-site/render_site.py tools/static-site/ISE_Data_Entry.xlsx _site/beliefs | tee render.log
           grep -q 'broken internal links: 0' render.log
+      - name: Write the top of the site and check every link on its front page
+        run: |
+          python3 tools/static-site/front.py _site
+          python3 tools/check_front_page.py _site

@@ -98,8 +98,8 @@ BOT = ('github-actions[bot]', '41898282+github-actions[bot]@users.noreply.github
 # every table a page carries that takes a row from a form, in the page's own order, then the cells of a topic
 # page; the shapes are copied from the rows already in content/edges.csv (see rows_for)
 PAGE_SECTIONS = ('argument', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term', 'component',
-                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'bias',
-                 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
+                 'assumption', 'interest', 'value', 'shared_interest', 'compromise', 'motive', 'dispute', 'obstacle', 'alternative',
+                 'bias', 'media', 'law', 'upstream', 'downstream', 'similar', 'definition', 'person', 'impact', 'interest_listing')
 TOPIC_SECTIONS = tuple(k for k in IT.TOPIC_SECTIONS if k != 'topic_media')   # a media cell needs a media page, which a form cannot make
 SECTIONS = PAGE_SECTIONS + TOPIC_SECTIONS
 SIDES = ('agree', 'disagree')
@@ -150,7 +150,7 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
          'shared_interest': 'shared interest', 'compromise': 'compromise', 'motive': 'motive', 'dispute': 'dispute',
-         'obstacle': 'obstacle', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
+         'obstacle': 'obstacle', 'alternative': 'best alternative', 'bias': 'bias', 'media': 'work', 'law': 'law', 'upstream': 'broader belief',
          'downstream': 'narrower belief', 'similar': 'similar belief', 'definition': 'definition', 'person': 'person on the record',
          'impact': 'reason about influence', 'interest_listing': 'interest at stake', 'direction': 'position', 'strength': 'claim strength',
          'rung': 'rung', 'stack': 'assumption behind a position', 'topic_values': 'value', 'engagement': 'engagement',
@@ -158,6 +158,7 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
 PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
 PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
+SLIP = 'To correct this stake, edit this issue before the day ends in UTC. After that it stands.'
 # what the stake form's two dropdowns say, and what the ledger calls it
 STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree', 'higher': 'agree', 'lower': 'disagree'}
 
@@ -252,7 +253,7 @@ def submission(issue):
             'title': title, 'dropped': dropped}
 
 
-def today(): return datetime.date.today().isoformat()
+def today(): return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
 # ------------------------------------------------------------------------------------------- the tables
@@ -834,27 +835,43 @@ class Git:
         self('git', 'add', '--', *paths); self('git', 'commit', '-m', message)
 
     def push_master(self, paths, message, reapply, tries=3):
-        """Straight to the default branch, and again after a rebase when another vote got there first, until
-        it lands or the tries run out. If a rebase itself cannot finish, the vote is applied again on top of
-        what is there, because latest wins makes that the same answer. A push made with the workflow's own
+        """Straight to the default branch, and again after a rebase when something else got there first, until
+        it lands or the tries run out. Where that changed one of these files too, the vote is applied again on top of
+        what is there, whether git could join the two or not: what a run writes is worked out from the whole file, and latest wins
+        makes it the same answer. A push made with the workflow's own
         token starts no push-triggered run, so the publish workflow is started by hand once the vote is in."""
-        if self.start is None:
-            code, out = self('git', 'rev-parse', 'HEAD', ok=False)
-            self.start = out.strip() if code == 0 and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', out.strip()) else ''
+        if self.start is None: self.start = self.version()
         self.commit(paths, message)
         for n in range(tries):
             code, _ = self('git', 'push', 'origin', f'HEAD:{self.base}', ok=n == tries - 1)
             if code == 0: break
             self.rebased = True
             code, _ = self('git', 'pull', '--rebase', 'origin', self.base, ok=False)
-            if code != 0:
-                self('git', 'rebase', '--abort', ok=False)
+            if code != 0: self('git', 'rebase', '--abort', ok=False)
+            if code != 0 or self('git', 'diff', '--quiet', self.start, f'origin/{self.base}', '--', *paths, ok=False)[0] != 0:
                 self('git', 'reset', '--hard', f'origin/{self.base}')
-                reapply(); self.commit(paths, message)
+                reapply()
+                try: self.commit(paths, message)
+                except IntakeError:
+                    if self('git', 'diff', '--cached', '--quiet', ok=False)[0] != 0: raise
+                    break       # what landed is the very thing this run was about to write
         code, out = self('gh', 'workflow', 'run', 'pages.yml', '--ref', self.base, ok=False)
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '
                   f'shows it after the next push. The intake workflow needs "actions: write" for this.\n{out.strip()}')
+
+    def version(self):
+        """The version of the tables this run read, by its name in the repository, or '' where there is none to name."""
+        code, out = self('git', 'rev-parse', 'HEAD', ok=False)
+        return out.strip() if code == 0 and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', out.strip()) else ''
+
+    def day(self, sent):
+        """The day a Score read from these tables belongs to: the day the form was sent, or the day the tables were put there where
+        that is later. A form sent just before midnight is read after it, and a run that failed can be started again days later."""
+        code, out = self('git', 'log', '-1', '--format=%ct', ok=False)
+        if code or not out.strip().isdigit(): return sent
+        there = datetime.datetime.fromtimestamp(int(out), datetime.timezone.utc).date().isoformat()
+        return max(sent, min(there, today()))           # nothing was put there after today: a later date is a wrong clock's
 
     def with_body(self, args, body, ok=True):
         """A gh call that takes a body: as an argument when it is short enough to be one, and from a file when not."""
@@ -865,6 +882,10 @@ class Git:
             with open(path, 'w', encoding='utf-8') as fh: fh.write(body)
             return self(*args, '--body-file', path, ok=ok)
         finally: shutil.rmtree(d, ignore_errors=True)
+
+    def body(self, n):
+        """What the form says now. A run that is started again is given the form as it was when that run first began."""
+        return self('gh', 'api', f'repos/{{owner}}/{{repo}}/issues/{n}', '--jq', '.body')[1]
 
     def comment(self, n, body): self.with_body(('gh', 'issue', 'comment', str(n)), body)
     def label(self, n, name): self('gh', 'issue', 'edit', str(n), '--add-label', name, ok=False)
@@ -1124,13 +1145,19 @@ def process_stake(sub, tables, git, matcher, content):
     the Score a pool on a Score opens at is written the same way; nothing a scorer reads is touched. A stake that cannot
     be taken (no such page, a bet on something that is not a prediction, more than the account has left) is
     answered in a comment and the issue closed, because it is the sender's to correct and not a fault to fail on."""
-    import market as MK, predictions as PR, render_site as RS
+    import market as MK, predictions as PR, recount as RC, render_site as RS
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, kind = f['page'], f['kind'].strip().lower()
     side = STAKE_SIDE.get(f['side'].strip().lower())
+    everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
+    amount = None if everything else MK._num(f['amount'])
+    if amount is not None: amount = round(amount, 2)
+    name = f'[{(tables.by_key.get(key) or {}).get("text") or key}]({page_link(key)})'
+    words, way, outcome = ('for', 'higher', 'happens') if side == 'agree' else ('against', 'lower', 'does not happen')
 
     def refuse(why, code, again=True):
-        git.comment(n, f'{why} Nothing was recorded.' + (' Correct the form and submit it again.' if again else ''))
+        kept = 'Nothing was changed, so the stake this form recorded before still counts.' if earlier else 'Nothing was recorded.'
+        git.comment(n, f'{why} {kept}' + (' Correct the form and submit it again.' if again else ''))
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': code}
 
@@ -1142,21 +1169,27 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'This form already recorded a stake on {earlier.get("date") or "an earlier day"}. A stake can be corrected on the day '
                       f'it is made, and after that it stands. To stake again, use the link on the page, which opens a new form.',
                       'stake stands', again=False)
+    # A form that says what is recorded of it already was read before, by a run that failed afterwards and has been started again,
+    # maybe days later. Written down again, its stake would take that day's price, or open its pool at that day's Score.
+    if earlier and (earlier['key'], earlier['kind'], earlier['side']) == (key, kind, side) and (
+            today() > earlier['date'] if everything else amount is not None and abs(amount - earlier['amount']) <= MK.DUST):
+        what = {'invest': f'play dollars {words} {name}, at {earlier["price"] or 0:.2f} a share', 'bet': f'play dollars that {name} {outcome}',
+                'sell': f'play dollars of your shares {words} {name}, sold at {earlier["price"] or 0:.2f} a share',
+                MK.ON_SCORE: f'play dollars that the Score of {name} will be {way} on {earlier["due"]} than the number its page gives for that day'}[kind]
+        git.comment(n, f'Recorded on {earlier["date"]}, and it stands as it was recorded then: {earlier["amount"]:,.2f} {what}. {PLAY}')
+        git.close(n)
+        return {'did': 'nothing', 'why': 'already recorded'}
 
     # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
     said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
     if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell, bet or score, not {said(f["kind"])}.', 'unknown kind')
     if side is None: return refuse(f'Side must be for or against, or higher or lower for a bet on a Score, not {said(f["side"])}.', 'unknown side')
-    everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
-    amount = None if everything else MK._num(f['amount'])
     if not everything and (amount is None or amount < (0.01 if kind == 'sell' else MK.MIN_STAKE)):
         least = 'or the word all' if kind == 'sell' else f'at least {MK.MIN_STAKE:g}'
         return refuse(f'The amount must be a number of play dollars, {least}; {said(f["amount"])} is not.', 'bad amount')
-    if amount is not None: amount = round(amount, 2)
     c = (matcher or Matcher(content)).c
     pid = c.tabs[key]
-    name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
     settled = {}
     tracked = PR.tracker(c)
     for r in tracked['resolved']:
@@ -1176,22 +1209,26 @@ def process_stake(sub, tables, git, matcher, content):
             return refuse(f'{name} has already been settled, so its pool is closed.', 'already settled')
     truth_of = lambda k: c.truth(c.tabs[k]) if k in c.tabs else None
     path = MK.path_of(content)
+    def book_of(rows):
+        marks, posted, recounts = MK.read_marks(content), MK.read_posted(content), RC.read(content)
+        return MK.Book(rows, truth_of, settled.get, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()),
+                       lambda k, d, v: RC.left_out(recounts.get(RC.pool(k, d, v), ())))
     # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
     def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
-    marks = MK.read_marks(content)
-    posted_of = lambda k, opened_at, opened: RS.posted_since(c, k, opened_at, opened)
-    book = MK.Book(before(), truth_of, settled.get, lambda k, d: marks.get((k, d)), posted_of)
+    book = book_of(before())
     cash = book.cash(login)
     price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
-    words = 'for' if side == 'agree' else 'against'
-    due = line = opened_at = None
+    due = line = opened_at = version = opened = asks = None
     if kind == MK.ON_SCORE:
         # every bet placed on one page in one month is one pool: it settles on the last day of the month after, and its
         # question is the Score on the day its first bet was recorded, which later bets copy
-        due = MK.due_of(sub['date']).isoformat()
+        day = git.day(sub['date'])
+        due = next(d for d in (MK.due_of(x).isoformat() for x in (sub['date'], day)) if d > day)
         pool = book.line(key, due)
-        line, opened_at, opened = (pool['line'], pool['opened_at'], pool['opened']) if pool else (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), sub['date'])
-        if MK._who(login) in {MK._who(x) for x in posted_of(key, opened_at, opened)}:
+        line, opened_at, opened, version = ((pool['line'], pool['opened_at'], pool['opened'], pool['commit']) if pool else
+                                            (MK.shown(RS.score_value(c, pid)), len(c.rows[1]), day, git.version()))
+        asks = pool['line_now'] if pool else line        # a change in how Scores are counted moves a pool's line with it
+        if MK._who(login) in {MK._who(x) for x in RS.posted_since(c, key, opened_at, opened)}:
             return refuse(f'This account has added to {name} or to a page beneath it since the pool that settles on {due} opened, and an '
                           f'account that has cannot win from that pool, so a bet could only be lost or returned.', 'posted')
     if kind == 'sell':
@@ -1209,7 +1246,10 @@ def process_stake(sub, tables, git, matcher, content):
         return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
 
     def apply():
-        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date'], due, line, opened_at))
+        rows = before(); first = MK.opened_by(rows).get((key, due)) if kind == MK.ON_SCORE else None
+        # somebody else's bet can have opened the pool since this run read the tables, and then it is that pool this one joins
+        at = (first['line'], first['rows'], first['commit'], first['opened']) if first else (line, opened_at, version, opened)
+        MK.write(content, MK.record(rows, key, login, kind, side, amount, price, n, sub['date'], due, *at))
     apply()
     git.identity()
     left = cash + amount if kind == 'sell' else cash - amount
@@ -1217,26 +1257,26 @@ def process_stake(sub, tables, git, matcher, content):
         gain = amount - paid
         git.push_master([path], f'Record a stake from #{n}: {login} sells {amount:g} of {words} {key}', apply)
         git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
-                       f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
+                       f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {SLIP} {PLAY}')
     elif kind == MK.ON_SCORE:
-        way = 'higher' if side == 'agree' else 'lower'
-        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {line:+.2f} on {due}', apply)
-        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {line:+.2f} on {due}. The Score is '
+        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that the Score of {key} ends {way} than {asks:+.2f} on {due}', apply)
+        asks = book_of(MK.read(content)).line(key, due)['line_now']         # as the ledger has it now that the bet is in it
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that the Score of {name} will be {way} than {asks:+.2f} on {due}. The Score is '
                        f'written down once that day is over, and the money on the side that was wrong then goes to the side that was right, '
-                       f'in proportion to what each person put in. If the Score reads {line:+.2f} that day, every stake is returned. If this account adds anything '
+                       f'in proportion to what each person put in. If the Score reads exactly the number to beat, every stake is returned. That number is '
+                       f'{asks:+.2f}, and a change in how Scores are counted moves it as far as it moves the Score. If this account adds anything '
                        f'to that page or to a page beneath it before then, its stake can be lost or returned and cannot win. You have '
-                       f'{left:,.2f} play dollars left. It is play money and no score reads it.')
+                       f'{left:,.2f} play dollars left. {SLIP} It is play money and no score reads it.')
     elif kind == 'invest':
         git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
         git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
-                       f'They are worth more when the truth score moves your way, and the only thing that moves it is a better reason or a '
-                       f'finding on the page: {page_link(key)}#take-part. You have {left:,.2f} play dollars left. {PLAY}')
+                       f'They are worth more when the truth score moves your way. A better reason or a finding, on the page or beneath it, is what you can '
+                       f'do about that: {page_link(key)}#take-part. A change in how truth scores are counted can move it too. You have {left:,.2f} play dollars left. {SLIP} {PLAY}')
     else:
-        outcome = 'happens' if side == 'agree' else 'does not happen'
         git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
-        git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles when what happened is recorded on the '
-                       f'prediction\'s page, and the whole pool then goes to the side that was right, in proportion to what each person put '
-                       f'in. You have {left:,.2f} play dollars left. {PLAY}')
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles once what is recorded on the '
+                       f'prediction\'s page weighs {PR.SETTLED_AT:.2f} or more one way. '
+                       f'The whole pool then goes to the side that was right, in proportion to what each person put in. You have {left:,.2f} play dollars left. {SLIP} {PLAY}')
     git.close(n)
     return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
 
@@ -1389,31 +1429,31 @@ def process_war(sub, tables, git, matcher, content):
         git.close(n)
         return {'did': 'nothing', 'why': 'already started', 'war': str(n)}
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
-    ends = None
+    ends, day = None, git.day(sub['date'])
     if typed_end:
         ends = WARS._day(typed_end) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', typed_end) else None
         if ends is None: return refuse(f'The last day must be a date written as YYYY-MM-DD, and {said(typed_end)} is not one.', 'bad end day')
-        if ends.isoformat() <= sub['date']:
-            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {sub["date"]}.', 'end day passed')
+        if ends.isoformat() <= day:
+            return refuse(f'The last day must be after the day the war starts, and {ends.isoformat()} is not after {day}.', 'end day passed')
     c = matcher.c if matcher is not None else RS.Corpus(content, 'intake')
     pid = c.tabs[key]
     name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
     if c.kind(pid) not in ('belief', 'claim'):
         return refuse(f'A war of ideas is over a belief or a claim, and {name} is neither.', 'not a claim')
-    twin = WARS.same(rows, key, sub['date'], ends)
+    twin = WARS.same(rows, key, day, ends)
     if twin:
         git.comment(n, f'A war of ideas over {name} with the same last day was already started today, so no second one was: it is war '
                        f'{twin["war"]}. {links(twin["war"])}')
         git.close(n)
         return {'did': 'nothing', 'why': 'already running', 'war': twin['war']}
-    if login != 'anonymous' and WARS.started_by(rows, login, sub['date']) >= WARS.A_DAY:
+    if login != 'anonymous' and WARS.started_by(rows, login, day) >= WARS.A_DAY:
         return refuse(f'This account has started {WARS.A_DAY} wars of ideas today, which is the most one account can start in a day.',
                       'too many', again=False)
-    start, entries = MK.shown(RS.score_value(c, pid)), len(c.rows[1])
+    start, entries, version = MK.shown(RS.score_value(c, pid)), len(c.rows[1]), git.version()
     path = WARS.path(content)
 
     def apply():
-        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, sub['date'], ends, start, entries, login, n))
+        WARS.write(content, WARS.record([r for r in WARS.read(content) if r['war'] != str(n)], n, key, day, ends, start, entries, login, n, version))
     apply()
     git.identity()
     git.push_master([path], f'Start a war of ideas from #{n}: {login} over {key}, from a Score of {RS.sf(start)}', apply)
@@ -1421,17 +1461,19 @@ def process_war(sub, tables, git, matcher, content):
              else 'It has no last day.')
     git.comment(n, f'Started: war of ideas {n}, over {name}. Its Score today is {RS.sf(start)}, and that is the starting line. Both sides start '
                    f'with a Player strength of {WARS.BASE:,}. The side for it gains one point for every hundredth of a point the Score '
-                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. {until} The '
-                   f'only thing that moves the Score is a reason, a finding or a prediction added to the page or to a page beneath it: '
+                   f'rises from there and loses one for every hundredth it falls; the side against it gets the opposite. A change in how Scores '
+                   f'are counted is left out. {until} A '
+                   f'strength moves only with what is filed on the page or on a page beneath it, such as a reason, a finding or a prediction added: '
                    f'{page_link(key)}#take-part. {links(n)} Both appear once the site has been rebuilt, usually within the hour. No '
                    f'score reads a war.')
     git.close(n)
     return {'did': 'war', 'war': str(n), 'key': key, 'start': start, 'ends': ends.isoformat() if ends else ''}
 
 
-def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
+def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK, again=False):
     """One issue in, and out: a vote recorded, a duplicate turned into a vote, rows added and a pull request
-    opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests."""
+    opened, or an outline filed (process_outline). Returns what was done, for the log and for the tests. `again` is a run that
+    somebody has started again: it does nothing where the form has been corrected since, because it holds the form from before that."""
     issue = event.get('issue') or {}
     repo = (event.get('repository') or {}).get('html_url') or REPO
     branch = (event.get('repository') or {}).get('default_branch') or DEFAULT_BRANCH
@@ -1440,6 +1482,9 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     tables = Tables(content)
     votes_path = os.path.join(content, 'votes.csv')
     n, login = sub['number'], sub['login']
+    if again and parse_body(git.body(n)) != parse_body(issue.get('body')):
+        print(f'::notice::#{n} has been corrected since this run first began. The run of the correction reads it, and this one does nothing.')
+        return {'did': 'nothing', 'why': 'corrected since'}
 
     def vote_for(key, vote, why, on=''):
         def apply():
@@ -1597,7 +1642,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     with open(a.event, encoding='utf-8') as fh: event = json.load(fh)
     try:
-        done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner)
+        done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner,
+                       again=not a.dry_run and os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1')     # a dry run asks GitHub nothing
     except IntakeError as e:
         if NOT_OURS in str(e):
             print(e)

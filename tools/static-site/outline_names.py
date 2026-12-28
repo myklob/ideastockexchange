@@ -181,8 +181,8 @@ TABLES = {'argument': 'Reasons', 'evidence': 'Evidence', 'prediction': 'Predicti
           'criterion': 'Objective criteria', 'cba': 'Costs and benefits', 'short_term': 'Short-term effects',
           'long_term': 'Long-term effects', 'component': 'Components', 'assumption': 'Assumptions', 'interest': 'Interests',
           'interest_listing': 'Interests at stake', 'value': 'Shared values', 'shared_interest': 'Shared interests',
-          'compromise': 'Compromises', 'motive': 'Motives', 'dispute': 'Core disputes', 'obstacle': 'Obstacles', 'bias': 'Biases',
-          'media': 'Media', 'law': 'Laws', 'upstream': 'Broader beliefs', 'downstream': 'Narrower beliefs',
+          'compromise': 'Compromises', 'motive': 'Motives', 'dispute': 'Core disputes', 'obstacle': 'Obstacles',
+          'alternative': 'Best alternatives', 'bias': 'Biases', 'media': 'Media', 'law': 'Laws', 'upstream': 'Broader beliefs', 'downstream': 'Narrower beliefs',
           'similar': 'Similar beliefs', 'definition': 'Definitions', 'person': 'People on the record', 'impact': 'Influence',
           'category': 'Filed under', 'related': 'Related linkages'}
 TOPIC_TABLES = {'direction': 'Positions', 'strength': 'Claim strengths', 'rung': 'Rungs', 'stack': 'Stacks', 'topic_values': 'Topic values',
@@ -272,7 +272,7 @@ def _listed():
             ('Side effect', 'cba.side-effect'), ('Opportunity cost', 'cba.opportunity-cost'),
             ('Who gains', 'cba.who-pays', dict(side='agree')), ('Who pays', 'cba.who-pays', dict(side='disagree')),
             ('Likely', 'cba.likely'), ('Unlikely', 'cba.unlikely'), ('Short term', 'cba.short-term'), ('Long term', 'cba.long-term'),
-            ('Obstacle', 'cba.obstacle'), ('Compromise', 'cba.compromise'),
+            ('Obstacle', 'cba.obstacle'), ('Compromise', 'cba.compromise'), ('Best alternative', 'cba.alternative'),
             ('Interest', ('interest.served', 'interest.harmed'), E),
             ('Interest served', 'interest.served'), ('Interest harmed', 'interest.harmed'),
             ('Shared interest', 'interest.shared'), ('Legitimate', 'interest.valid'), ('Not legitimate', 'interest.not-valid'),
@@ -390,6 +390,7 @@ def _field_list():
     f('Source', 'edge', 'source', _ROWS)
     f(('Address', 'URL', 'Web address'), 'extra', 'url', _ROWS)
     f('Checked', 'extra', 'checked', _ROWS)
+    f('Blind', 'extra', 'blind', ('evidence',))
     f(('Settled by', 'Deadline'), 'edge', 'deadline', ('prediction',))
     f('Estimate', 'edge', 'magnitude', ('cba',))
     f('Low end', 'edge', 'mag_low', ('cba',))
@@ -736,6 +737,7 @@ _DEFAULT = {'impact': ('truth.impact-for', 'truth.impact-against'), 'prediction'
             'similar': ('meaning.stronger', 'meaning.weaker'),
             'upstream': 'truth.upstream', 'downstream': 'truth.downstream', 'criterion': 'test.criterion',
             'short_term': 'cba.short-term', 'long_term': 'cba.long-term', 'obstacle': 'cba.obstacle', 'compromise': 'cba.compromise',
+            'alternative': 'cba.alternative',
             'shared_interest': 'interest.shared', 'value': 'interest.value', 'motive': 'interest.motive', 'bias': 'interest.bias',
             'definition': 'meaning.definition', 'dispute': 'meaning.dispute', 'component': 'meaning.component',
             'person': 'source.person', 'law': 'source.law'}

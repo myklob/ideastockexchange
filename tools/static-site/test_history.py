@@ -2,6 +2,7 @@
 what moved it, and shown on the page, in its data file and in the file a game reads. The repositories here are made up,
 a few pages each, with commits dated by the test."""
 import ast, collections, contextlib, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -18,6 +19,11 @@ WORDS = dict(b='Cities should plant more trees.', n='Cities should pave their pa
              lk='Cooling a street is a reason to plant more trees in a city.', o1='A cooler street can be had without a single tree.',
              w1='The 2031 survey found planted blocks three degrees cooler.', p2='Paved blocks will read hotter by 2031.',
              w2='A local paper reported paved blocks two degrees hotter in 2031.', g1='Trees raise the price of the houses near them.')
+
+
+# No commit a test makes is signed: on a machine that signs every commit, signing took most of the time these tests need.
+_N = int(os.environ.get('GIT_CONFIG_COUNT') or 0)
+os.environ.update({'GIT_CONFIG_COUNT': str(_N + 1), f'GIT_CONFIG_KEY_{_N}': 'commit.gpgsign', f'GIT_CONFIG_VALUE_{_N}': 'false'})
 
 
 class Repository:
@@ -61,6 +67,15 @@ class Repository:
 
     def repo(self): return H.Repo(self.root)
     def close(self): shutil.rmtree(self.root, ignore_errors=True)
+
+
+def counted_here(case):
+    """The job asks the code of a version for its Scores, and the repositories made up here hold none: for the length of a test the tables
+    are counted by the code the tests stand beside. test_recount.TestTheCodeOfAVersion has the real thing."""
+    def ask(repo, code, content, into, pools=None):
+        try: return H.scores(content) if pools is None else H.posted(content, pools)
+        except Exception as e: return f'{type(e).__name__}: {e}'
+    p = mock.patch.object(H.Repo, 'ask', ask); p.start(); case.addCleanup(p.stop)
 
 
 FOR, AGAINST = ('b', 'argument', 'agree', 'r1'), ('b', 'argument', 'disagree', 'r2')
@@ -265,11 +280,11 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
     def test_a_version_dated_in_the_future_counts_from_the_one_after_it(self):
         """A machine with a wrong clock put it there. Counted from its own date it would hold back every version after it until that
         day came, and a bet or a war would settle for good on the tables from before it."""
-        first = self.r.commit('2026-09-01 08:00', [FOR]); wrong = self.r.commit('2099-06-01 08:00', [FOR, AGAINST])
+        counted_here(self); first = self.r.commit('2026-09-01 08:00', [FOR]); wrong = self.r.commit('2099-06-01 08:00', [FOR, AGAINST])
         self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first])], 'nothing has followed it, so it counts from today')
         right = self.r.commit('2026-09-10 08:00', [FOR, AGAINST, FOUND], e1='rct')
         self.assertEqual(self.r.repo().versions('2026-10-01'), [('2026-09-01', [first]), ('2026-09-10', [right, wrong])])
-        self.assertEqual(H.at_end_of(self.r.repo(), '2026-09-30')['b'].score, H.measure(self.r.content).pages['b'].score)
+        self.assertEqual(self.r.repo().count(*H.ended_with(self.r.repo(), '2026-09-30'))['b'], H.shown(H.measure(self.r.content).pages['b'].score))
 
     def test_a_day_on_which_only_entries_changed_is_a_day(self):
         self.r.commit('2026-09-01 08:00', [FOR, BENEATH]); pages = H.open_text(os.path.join(self.r.content, 'pages.csv'))
@@ -468,14 +483,14 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
             with contextlib.redirect_stdout(out): self.assertEqual(H.main(['--waiting', '--content', self.r.content, '--repo', self.r.root, '--today', today]), 0)
             return int(out.getvalue())
         self.assertGreater(waiting('2026-10-03'), 0)
-        self.update('2026-10-03', self.r.content); self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'record', at='2026-10-03 06:00 +0000')
-        self.assertEqual(waiting('2026-10-05'), 0, 'a night with nothing new installs and loads the tables')
-        self.assertEqual(waiting('2026-10-04'), 1, 'a Sunday works every day out again')
+        self.update('2026-10-03', self.r.content); self.r.put('2026-10-03 06:00', f'record\n\n{H.COUNTED_FROM}: ' + self.r.git('rev-parse', 'HEAD'))
+        self.assertEqual(waiting('2026-10-06'), 0, 'a night with nothing new installs and loads the tables')
+        for day in ('2026-10-04', '2026-10-05'): self.assertEqual(waiting(day), 1, 'a Sunday and a Monday work every day out again')
         # the site's code changed, so the rule may have: one day is worked out to see. A test is no rule
-        for name, found in (('test_tally.py', 0), ('tally.py', 1)):
+        for name, found in (('test_tally.py', 0), ('wording.csv', 1), ('tally.py', 1)):
             with open(os.path.join(self.r.root, 'tools', 'static-site', name), 'w', encoding='utf-8') as fh: fh.write('WEIGHT = 2\n')
             self.r.git('add', '-A'); self.r.git('commit', '-q', '-m', 'rule', at='2026-10-03 07:00 +0000')
-            self.assertEqual(waiting('2026-10-05'), found, name)
+            self.assertEqual(waiting('2026-10-06'), found, name)
         self.assertEqual(waiting('2026-10-04'), 1)
         with open(os.path.join(HERE, 'history.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertNotRegex(src, r'(?m)^(?:import|from)\s+(?:render_site|intake|openpyxl|ise_tables)\b', 'history.py loads the tables before it knows anything is waiting')
@@ -485,12 +500,12 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         def run(args, cwd=None): log.append(list(args)); return 0, ''
         done = H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root)
         self.assertEqual(len(done['days']), 6)
-        self.assertEqual([x for a in log if a[:2] == ['git', 'add'] for x in a[2:] if x != '--'], [os.path.join(self.r.content, f) for f in (H.FILE, H.DAYS)])
+        self.assertEqual([x for a in log if a[:2] == ['git', 'add'] for x in a[2:] if x != '--'], [os.path.join(self.r.content, f) for f in (H.FILE, H.DAYS, H.RECOUNT.FILE)])
         self.assertEqual([a[3] for a in log if a[:2] == ['git', 'commit']], ['Add 2026-09-01, 2026-09-03, 2026-09-05 and 3 more days to the Score history'])
         self.assertIn(['gh', 'workflow', 'run', 'pages.yml', '--ref', 'master'], log)
         again = len(log)
         self.assertIsNone(H.record(self.r.content, self.r.repo(), '2026-10-03', run=run, root=self.r.root))
-        self.assertEqual(len(log), again, 'with nothing to add the job still ran a command')
+        self.assertEqual(log[again:], [['git', 'rev-parse', 'HEAD']], 'with nothing to add the job did more than ask which version it has')
 
     def test_a_sunday_finds_what_the_last_day_does_not_show(self):
         """A change in the rule that moves no Score on the last day recorded can still move one on a day before it."""
@@ -499,11 +514,11 @@ class TestTheRecordIsWorkedOutFromTheRepository(unittest.TestCase):
         def save_as(text):
             with open(path, 'w', encoding='utf-8', newline='') as fh: fh.write(text)
         record('2026-10-03'); text = H.open_text(path); wrong = text.replace('2026-09-01,b,0.00', '2026-09-01,b,0.07'); self.assertNotEqual(wrong, text)
-        save_as(wrong); self.assertIsNone(record('2026-10-05')); self.assertEqual(H.open_text(path), wrong)
-        self.assertEqual(record('2026-10-04'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        save_as(wrong); self.assertIsNone(record('2026-10-06')); self.assertEqual(H.open_text(path), wrong)
+        self.assertEqual(record('2026-10-04'), dict(days=[], again=True, recounts=False)); self.assertEqual(H.open_text(path), text)
         self.assertIsNone(record('2026-10-04'), 'a Sunday that finds nothing wrong writes nothing')
         # and a file a program saved its own way is put back on any night
-        save_as(text.replace('\n', '\r\n')); self.assertEqual(record('2026-10-05'), dict(days=[], again=True)); self.assertEqual(H.open_text(path), text)
+        save_as(text.replace('\n', '\r\n')); self.assertEqual(record('2026-10-06'), dict(days=[], again=True, recounts=False)); self.assertEqual(H.open_text(path), text)
         self.assertEqual([a[3] for a in log if a[:2] == ['git', 'commit']][1:], ['Write every day of the Score history out again'] * 2)
 
     def test_a_push_that_loses_its_race_is_worked_out_again_on_top_of_what_got_there_first(self):
@@ -724,7 +739,10 @@ class TestThePageShowsHowItsScoreMoved(unittest.TestCase):
                 if not name.endswith('.json'): continue
                 with open(os.path.join(out, 'p', name), encoding='utf-8') as fh: a = json.load(fh)
                 b = json.loads(self.read('p', name))
-                for d in (a, b): d.pop('score_history', None); d.pop('cite', None)
+                for d in (a, b):
+                    d.pop('score_history', None); d.pop('cite', None)
+                    # how long the Score has been steady is a test of consensus, read from the record and by no score
+                    if 'consensus' in d: del d['consensus']['tests']['settled'], d['consensus']['passed'], d['consensus']['reached']
                 self.assertEqual(a, b, name); seen += 1
             self.assertGreater(seen, 6)
             with open(os.path.join(out, 'p', 'b.html'), encoding='utf-8') as fh: self.assertNotIn('id="history"', fh.read())
@@ -890,18 +908,18 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
 
     def setUp(self):
         import marks
-        self.MARKS, self.r = marks, Repository()
+        self.MARKS, self.r = marks, Repository(); self.addCleanup(self.r.close); counted_here(self)
 
-    def tearDown(self): self.r.close()
+    def scores(self, today='2026-10-10'): return self.MARKS.asked(self.r.root, datetime.date.fromisoformat(today))[0]
 
     def test_what_is_filed_after_the_day_is_over_is_not_in_it(self):
         said = []
         for at, rows in (('2026-09-01 08:00', [FOR]), ('2026-09-30 23:50', [FOR, AGAINST, FOUND]),
                          ('2026-10-01 01:00', [FOR, AGAINST, FOUND, ('b', 'argument', 'agree', 'r3')])):
             self.r.commit(at, rows, e1='rct')
-            c = RS.Corpus(self.r.content, 'x'); said.append(RS.score_value(c, c.tabs['b']))
+            c = RS.Corpus(self.r.content, 'x'); said.append(H.shown(RS.score_value(c, c.tabs['b'])))
         self.assertEqual(len(set(said)), 3, 'the three versions have to read differently for this to show anything')
-        score_of = self.MARKS.scores(self.r.root)
+        score_of = self.scores()
         self.assertEqual(score_of('b', '2026-09-30'), said[1], 'a reason filed an hour after the day ended is in the Score written down for it')
         self.assertEqual(score_of('b', '2026-10-01'), said[2])
         self.assertEqual(score_of('b', '2026-09-15'), said[0], 'a day nothing was filed on holds the Score of the day before')
@@ -909,7 +927,7 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
 
     def test_a_page_with_no_score_of_this_kind_is_recorded_as_gone(self):
         self.r.commit('2026-09-01 08:00', [LINKED, OBJECTION])
-        score_of = self.MARKS.scores(self.r.root)
+        score_of = self.scores()
         self.assertIsNone(score_of('lk', '2026-09-01')); self.assertEqual(score_of('r1', '2026-09-01'), 0.0)
 
     def test_the_number_written_down_is_the_one_the_page_showed(self):
@@ -925,38 +943,37 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
 
 
     def waits(self, d, *pools):
-        MK.write(d, [dict(key=k, login='u1', kind='score', side='agree', amount=5.0, price=None, issue=n, date='2026-09-02', due=due, line=0.0, rows=3) for n, (k, due) in enumerate(pools, 1)])
+        began = self.r.git('rev-parse', 'HEAD')
+        MK.write(d, [dict(key=k, login='u1', kind='score', side='agree', amount=5.0, price=None, issue=n, date='2026-09-02', due=due, line=0.0, rows=3, commit=began) for n, (k, due) in enumerate(pools, 1)])
 
     def test_a_day_whose_tables_cannot_be_read_is_worked_out_from_the_ones_the_pages_still_showed(self):
         r = self.r
-        r.commit('2026-09-28 08:00', [FOR]); r.commit('2026-09-30 08:00', [FOR, AGAINST, FOUND], e1='rct'); c = RS.Corpus(r.content, 'x'); shown = RS.score_value(c, c.tabs['b'])
+        r.commit('2026-09-28 08:00', [FOR]); r.commit('2026-09-30 08:00', [FOR, AGAINST, FOUND], e1='rct'); c = RS.Corpus(r.content, 'x'); shown = H.shown(RS.score_value(c, c.tabs['b']))
         r.broken('2026-09-30 20:00'); r.broken('2026-10-02 08:00')
-        score_of = self.MARKS.scores(r.root)
+        score_of = self.scores()
         with contextlib.redirect_stdout(io.StringIO()) as said:
             self.assertEqual(score_of('b', '2026-09-30'), shown, 'the last version of the day cannot be read, so the one before it is the day\'s')
             self.assertEqual(score_of('b', '2026-10-02'), shown, 'none of the day\'s own versions can be read, so the day before\'s is what the pages showed')
-        self.assertIn('::warning::The tables of 2026-10-02 cannot be read', said.getvalue())
-        self.assertEqual(shown, H.at_end_of(r.repo(), '2026-09-30')['b'].score)
+        self.assertIn('::warning::The last tables of 2026-10-02 cannot be counted by the code that stood there (', said.getvalue())
 
     def test_a_day_nothing_can_be_read_for_holds_up_its_own_bets_and_no_others(self):
         """One such day once stopped every bet and every war after it from settling, for good."""
-        r = self.r; r.commit('2026-08-20 08:00', [FOR])
-        for n in range(1, H.LOOK_BACK + 1): r.broken(f'2026-08-3{n - 1} 08:00' if n < 3 else '2026-09-02 08:00')
-        r.commit('2026-09-10 08:00', [FOR, FOUND], e1='rct')
+        r = self.r; r.commit('2026-08-20 08:00', [FOR]); r.git('update-ref', '-d', 'HEAD')          # the tables are on the disk, and in no version
+        r.broken('2026-08-31 08:00'); r.broken('2026-09-02 08:00'); r.commit('2026-09-10 08:00', [FOR, FOUND], e1='rct')
         self.waits(r.content, ('b', '2026-09-05'), ('b', '2026-09-20'))
         def record():
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 code = self.MARKS.main(['--record', '--dry-run', '--content', r.content, '--today', '2026-10-01'])
             return code, said.getvalue()
-        here = self.MARKS.scores
-        self.MARKS.scores = lambda root, ref='HEAD': here(r.root)
+        here = self.MARKS.asked
+        self.MARKS.asked = lambda root, today=None: here(r.root, today)
         try:
             code, said = record()
             self.assertEqual(list(MK.read_marks(r.content)), [('b', '2026-09-20')])
             self.assertEqual(code, 1, 'the job ends as if all were well, so nobody looks'); self.assertIn('::error::No Score could be written down for b on 2026-09-05', said)
             self.assertEqual(self.MARKS.waiting(r.content, datetime.date(2026, 10, 1)), [('b', '2026-09-05')], 'it is asked again the next night')
             self.waits(r.content, ('b', '2026-09-20')); self.assertEqual(record()[0], 0)
-        finally: self.MARKS.scores = here
+        finally: self.MARKS.asked = here
 
     def test_a_version_that_cannot_be_fetched_stops_the_job_before_anything_is_written(self):
         """A Score is written down once and never again, so a download that failed must not decide which tables it is read from."""
@@ -965,9 +982,48 @@ class TestTheScoreABetIsHeldToComesFromItsOwnDay(unittest.TestCase):
         def tables(repo, commit, into): raise RuntimeError('git archive failed: could not fetch from the promisor remote')
         H.Repo.tables = tables
         try:
-            with self.assertRaisesRegex(RuntimeError, 'could not fetch'): self.MARKS.take(self.r.content, datetime.date(2026, 10, 1), self.MARKS.scores(self.r.root))
+            with self.assertRaisesRegex(RuntimeError, 'could not fetch'): self.MARKS.take(self.r.content, datetime.date(2026, 10, 1), self.scores('2026-10-01'))
         finally: H.Repo.tables = real
         self.assertEqual(MK.read_marks(self.r.content), {})
+
+    def settled(self, today, bets, kinds=(), **typed):
+        """The job's step on `today`, and who is paid what by the pools `bets` are in, as (the day's Score, {login: won or lost})."""
+        MK.write(self.r.content, bets); day = datetime.date.fromisoformat(today)
+        with contextlib.redirect_stdout(io.StringIO()) as said: self.MARKS.take(self.r.content, day, *self.MARKS.asked(self.r.root, day))
+        self.said = said.getvalue(); marks, posted = MK.read_marks(self.r.content), MK.read_posted(self.r.content)
+        book = MK.Book(bets, lambda k: 0.5, None, lambda k, d: marks.get((k, d)), lambda k, d: posted.get((k, d), ()))
+        return marks, posted, {l: round(a['won'] - a['lost'], 2) for l, a in book.accounts.items()}
+
+    def test_who_had_posted_is_read_off_the_tables_of_the_pools_last_day_and_never_again(self):
+        """Who had added to the page was once read off the newest tables at every build: a winner who posted a year later lost what had been
+        won, and one who had been barred was paid once the page was folded into another."""
+        r = self.r; by = lambda who, day: dict(extra=f'added_by: {who} | added: {day}'); bet = lambda who, n, side, page='b': dict(key=page, login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date='2026-09-02', due='2026-10-31', line=-9.0, rows=2, commit=began)
+        early = ('b', 'argument', 'agree', 'r3', by('dan', '2026-09-01')); cat, ann = (*FOUND[:4], {**FOUND[4], **by('Cat', '2026-10-20')}), ('r1', 'argument', 'agree', 'g1', by('ann', '2026-11-01'))
+        began = r.commit('2026-09-01 08:00', [FOR, early]); r.commit('2026-10-20 08:00', [FOR, early, cat, BENEATH], e1='rct'); r.commit('2026-11-01 00:30', [FOR, early, cat, BENEATH, ann], e1='rct')
+        bets = [bet('ann', 1, 'agree'), bet('cat', 2, 'agree'), bet('dan', 3, 'agree'), bet('eve', 4, 'disagree'), bet('eve', 5, 'agree', 'r1'), bet('cat', 6, 'disagree', 'r1')]
+        want = {'ann': 5.0, 'cat': -10.0, 'dan': 5.0, 'eve': 0.0}
+        marks, posted, paid = self.settled('2026-11-01', bets)
+        self.assertEqual((set(marks), posted, paid), ({('b', '2026-10-31'), ('r1', '2026-10-31')}, {('b', '2026-10-31'): ('cat',)}, want))
+        # the page goes, and everybody who won posts: nobody is paid anything else
+        r.commit('2026-11-05 08:00', [('r1', 'argument', 'agree', 'g1', by('dan', '2026-11-05'))]); self.assertEqual(self.settled('2026-11-06', bets), (marks, posted, want))
+
+    def test_each_pool_on_a_page_bars_who_had_posted_since_it_opened_itself(self):
+        """One account adds a reason between the openings of two pools on one page. Asked with the count the later one opened at, the
+        earlier one would pay it."""
+        by = dict(extra='added_by: cat | added: 2026-09-10'); began = self.r.commit('2026-09-01 08:00', [FOR]); self.r.commit('2026-09-10 08:00', [FOR, ('b', 'argument', 'agree', 'r3', by)])
+        bet = lambda who, n, side, date, due, rows: dict(key='b', login=who, kind=MK.ON_SCORE, side=side, amount=10.0, price=None, issue=n, date=date, due=due, line=-9.0, rows=rows, commit=began)
+        bets = [bet(who, n + k, side, *when) for n, when in ((1, ('2026-09-02', '2026-10-31', 1)), (3, ('2026-10-02', '2026-11-30', 2))) for k, (who, side) in enumerate((('cat', 'agree'), ('eve', 'disagree')))]
+        self.assertEqual(self.settled('2026-11-01', bets)[1], {('b', '2026-10-31'): ('cat',)}); self.assertEqual(self.settled('2026-12-01', bets)[1], {('b', '2026-10-31'): ('cat',)}, 'an entry the second pool opened with bars somebody')
+
+    def test_a_day_whose_code_cannot_say_who_had_posted_goes_on_waiting(self):
+        self.r.commit('2026-09-01 08:00', [FOR]); self.waits(self.r.content, ('b', '2026-10-31')); bets, here = MK.read(self.r.content), H.posted
+        def no(content, pools): raise KeyError('added_by')
+        with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[:2], ({}, {}))
+        self.assertIn('::warning::Who had added to the pages bet on by the end of 2026-10-31 cannot be told (KeyError: ', self.said)
+        with mock.patch.object(H, 'posted', here): self.assertEqual(set(self.settled('2026-11-01', bets)[0]), {('b', '2026-10-31')})
+        # a page that is gone pays every stake back whoever posted, so nobody needs to be told of
+        bets += [{**bets[0], 'key': 'x9'}]
+        with mock.patch.object(H, 'posted', no): self.assertEqual(self.settled('2026-11-01', bets)[0]['x9', '2026-10-31'], MK.GONE)
 
 
 class TestTheRecordOnTheSite(unittest.TestCase):

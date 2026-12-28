@@ -41,14 +41,14 @@ GOALS = [
     dict(key='conflict', name='Automated conflict resolution',
          goal='Automating conflict resolution.',
          standing=PART,
-         built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed and '
-               'the obstacles to them. From those the site works out the kind of dispute, the primary interest on each side and '
+         built='A belief page can list who wants what on each side, the interests both sides share, the compromises proposed, '
+               'what each side would do if nothing is agreed, and the obstacles. From those the site works out the kind of dispute, the primary interest on each side and '
                'how easy a settlement looks. A prediction can show which interest each side has at stake in how it comes out. The site '
                'works out no compromise itself: each one is written in, as a claim to argue.',
          where=[('resolve.html', 'Conflict resolution'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'),
                 ('hardest.html', 'Hardest to resolve'), ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                 ('method.html#dispute', 'Kind of dispute')],
-         reads=[('data/ise.json', 'Every interest, shared interest, compromise and obstacle, as an entry of the belief it is listed on.')],
+         reads=[('data/ise.json', 'Every interest, shared interest, compromise, fallback if no deal is made and obstacle, as an entry of the belief it is listed on.')],
          code=['tools/static-site/render_site.py', 'tools/static-site/views.py', 'tools/static-site/groups/'],
          argued=['{topic:interests-not-positions}'],
          uses=['truth']),
@@ -87,15 +87,15 @@ GOALS = [
          standing=PART,
          built='Anyone can start a war of ideas over a belief. Both sides start level, each side&rsquo;s Player strength rises or '
                'falls with the belief&rsquo;s Score from that day on, and the war&rsquo;s page lists what has been added on each side and by whom. Every belief&rsquo;s Score, its Score on each day it changed, and every war '
-               'are files a game reads, as often as once a day. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
-               'own. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
+               'are files a game can read, and once a day is enough. By the same rule a game can give strength, speed, recovery and any other ability a belief of its '
+               'own. A change in how Scores are counted is left out of a war and of such an ability, so a player gains and loses only by what is filed. The site keeps no characters. The project&rsquo;s app, which is not published, has a prototype in which two beliefs '
                'fight, their attack and defense worked out mostly from the reasons and evidence filed on each and their speed partly from how '
                'many people vote on it. No game built here reads the site&rsquo;s files yet.',
          where=[('api.html', 'API'), ('api.html#character', 'A character with several abilities'), ('reading.html#war-page', 'A page for a war of ideas'),
                 ('method.html#wars', 'The rules of a war of ideas')],
          reads=[('api/v1/index.json', 'Every address a game reads, and the rule for Player strength with its numbers.'),
                 ('api/v1/beliefs.json', 'Every belief with its Score.'),
-                ('api/v1/history.json', 'Every belief with its Score on each day it changed.'),
+                ('api/v1/history.json', 'Every belief with its Score on each day it changed, and the number a game keeps for it.'),
                 ('api/v1/wars.json', 'Every war of ideas with each side&rsquo;s Player strength.')],
          code=['tools/static-site/wars.py', 'tools/static-site/site_api.py', 'src/lib/battlefield.ts'],
          argued=[],
@@ -104,15 +104,16 @@ GOALS = [
          goal='Integrating with Kalshi and Polymarket to let users bet on whether belief scores will increase or decrease.',
          standing=PART,
          built='Every belief and claim page takes play-money bets on whether its Score will be higher or lower at the end of the '
-               'month after, and shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
+               'month after. A change in how Scores are counted decides none of those bets. The page also shows each day its Score has moved and what moved it. Each dated prediction that is still open is worded as a question Kalshi or Polymarket could list, and '
                'a market that already asks a page&rsquo;s question is linked from the page, with a button for its price where it is a single market on Polymarket. Both exchanges decide for themselves what they '
-               'list. A Score is not offered to either as a question, because anyone can move a Score by posting.',
-         where=[('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
+               'list. The pages that argue what should happen on the issues with the most money bet on them also word a question about their own Score. Neither exchange has listed one.',
+         where=[('should.html', 'What should happen'), ('bets.html', 'Betting'), ('invest.html', 'Investing'), ('predictions.html', 'Predictions'), ('reading.html#history', 'Score History'),
                 ('moved.html', 'Scores that moved most'), ('reading.html#market-question', 'Market Question'), ('method.html#market', 'Play money: shares and bets')],
          reads=[('data/market_questions.csv', 'Every open dated prediction worded as a market question, with its settlement source and close date.'),
+                ('data/issues.csv', 'The issues with the most money bet on them, each with its markets and the page here that argues what should happen.'),
                 ('data/markets.csv', 'Every market on Kalshi or Polymarket that a page links.'),
                 ('data/accounts.json', 'Every play-money account, with what it holds and what it has bet.')],
-         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
+         code=['tools/static-site/market.py', 'tools/static-site/exchanges.py', 'tools/static-site/issues.py', 'tools/static-site/marks.py', 'tools/static-site/history.py'],
          argued=[],
          uses=['rank', 'truth']),
     dict(key='rank', name='Scoring an argument by the arguments beneath it',
@@ -201,10 +202,10 @@ LEFT = [
     ('Price a cost and a', 'costs party'),
     ('Give each cost and benefit', 'costs party'),
     ('Show how a political party', 'party'),
+    ('Bring the list of issues', 'markets'),
     ('Search Kalshi and Polymarket again for', 'markets'),
-    ('Decide whether a question about', 'markets'),
     ('Ask Kalshi whether what its', 'markets'),
-    ('Keep a change in how', 'game markets'),
+    ('Fix the outcome of a', 'markets'),
     ('Let a player save a', 'game'),
     ('Let a player join a', 'game'),
     ('Let a war of ideas', 'game'),
@@ -217,11 +218,11 @@ LEFT = [
     ('Argue how much each reason', 'rank'),
     ('Decide how much logic and', 'truth'),
     ('Flag reasons that may make', 'grouping'),
+    ('Find out whether each study', 'truth'),
     ('Fact-check the published entries that', 'truth'),
     ('Finish the draft beliefs.', 'conflict costs'),
     ("Choose between the app's two", 'rank'),
     ('Argue the reasons under the', 'party'),
-    ('Give each side its best', 'conflict'),
 ]
 
 

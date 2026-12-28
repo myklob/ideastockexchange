@@ -3,6 +3,23 @@
 The list of what is left to build is `tools/static-site/tasks.csv` (published as `tasks.html`), not this file. This file
 keeps what past sessions did and learned.
 
+## 2026-12-27: the 33 faults on eight popular belief pages (branch `claude/cool-curie-ia75ub`)
+
+The owner answered "Fix the other pages" to "Have you read the stock-ban page, so I can start fixing the other belief pages?". That was
+read as leave to fix faults on every page; new content on other beliefs is asked about in one more question (first line of `tasks.csv`).
+
+- Every fault on The Beatles, LeBron James, streaming pay, AI-written novels, school phone bans, film sequels, pineapple on pizza and
+  Colorado zoning is fixed where it stands, and the list of them is gone (it is in this branch's history as
+  `factcheck/page_faults.json`). Nine findings that repeated a fuller one are folded into it.
+- Two readings were needed. The first four readers, given the reworded entries and their sources and not told what had been wrong with
+  them, objected to about half, and most of the objections held when the source was opened: a study of poems cited for poems and
+  stories, "widely regarded" where the source says "called", an order that ranks grant applicants described as holding grants back, a
+  count of users written as accounts. The second three asked for seven smaller changes. So a reworded sentence needs a second
+  reader as much as a new one does.
+- The Evidence Ledger showed a finding filed on a belief and under one of its reasons as two rows. It is one row now, which names both.
+- Scores moved on seven of the eight and nowhere else. The Beatles, Colorado zoning and (just) school phone bans went from above zero to below it, because
+  findings that bore only partly on them have that argued on their linkage pages now; each page's Score History names what moved it.
+
 ## 2026-12-27: a linked Polymarket market can show its price (branch `claude/cool-curie-ia75ub`)
 
 The daily job took the task on showing what a linked market is trading at. Neither way it named was open: Kalshi's developer
@@ -105,6 +122,21 @@ The owner, told the site was near the size its host allows, answered "Make pages
 - Counting everything written for a page (its data file and its printout too), the site now reaches the limit near 29,000
   pages, not 20,000. The next largest parts of a bare claim page are
   its structured data and What the numbers are made of.
+
+## 2026-12-26: the bare address opens the home page (branch `claude/admiring-bardeen-o0syrg`)
+
+- What stood at the bare address was a page written by hand, with invented scores. It is the home page now (`front.py`),
+  with a page for an address that holds nothing. The workbook builder's links to the method page had left out a folder and
+  opened nothing; they are right now. The check that every assertion runs prints which test failed and why.
+- This branch first held a move of the site to ideastockexchange.org, with the blog going to blog.ideastockexchange.org,
+  on the owner's "Use my .org address". Later the same day, in another session, the owner said "Keep both", "Use the free
+  address" and "I want to work out some more kinks before I pay for an address", so the move was taken out before the merge.
+  If it is ever wanted, commit 4a3b434 has it, tried on a copy: the address said once, forwarding pages for the blog's
+  old addresses, and the owner's steps.
+- Learned: several sessions talk to the owner at once. Before merging anything that rests on an answer of the owner's,
+  read the other open pull requests for a later one.
+- The owner's DNS has a catch-all record: any name under ideastockexchange.org answers as the blog until it has a record
+  of its own, so a name that opens there proves nothing.
 
 ## 2026-12-25: ready for Google AdSense, with nothing turned on (branch `claude/admiring-bardeen-o0syrg`)
 

@@ -5,6 +5,7 @@ asked and answers what the test needs (a push rejected once, a pull request refu
 exercised, including the parts that only happen when GitHub says no, without a token or a repository.
 """
 import contextlib, io, json, os, re, shutil, sys, tempfile, unittest
+from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ise_tables as IT
 import intake as K
@@ -557,6 +558,7 @@ class TestTheFlow(unittest.TestCase):
             'compromise': ({'page': 'a', 'section': 'compromise', 'claim': '?', 'extra': 'premise: Plant where both agree'}, 'claim'),
             'motive': ({'page': 'a', 'section': 'motive', 'side': 'disagree', 'claim': '?', 'extra': 'advertised: TEXT | actual: Plant where both agree'}, 'claim'),
             'obstacle': ({'page': 'a', 'section': 'obstacle', 'side': 'agree', 'claim': '?'}, 'claim'),
+            'alternative': ({'page': 'a', 'section': 'alternative', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'bias': ({'page': 'a', 'section': 'bias', 'side': 'disagree', 'claim': '?'}, 'claim'),
             'media': ({'page': 'a', 'section': 'media', 'side': 'agree', 'claim': '?'}, 'media'),
             'law': ({'page': 'a', 'section': 'law', 'side': 'agree', 'claim': '?', 'source': 'Plant where both agree'}, 'claim'),
@@ -878,6 +880,24 @@ class TestTheFlow(unittest.TestCase):
         self.assertEqual(len(run.ran('git', 'pull', '--rebase', 'origin', 'master')), 1)
         kinds = [a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull')]
         self.assertEqual(kinds, ['push', 'pull', 'push'])
+        self.assertFalse(run.ran('git', 'reset'), 'what landed changed none of the files the vote is in, and it is applied twice')
+
+    def test_a_vote_is_applied_again_where_what_landed_changed_the_same_file_whether_or_not_git_could_join_the_two(self):
+        """Git joins two changes to different lines. What a run writes is worked out from the whole file, so lines taken out of it meanwhile are lines it has read."""
+        run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'diff', '--quiet'): 1}, say={('git', 'rev-parse', 'HEAD'): 'a' * 40})
+        self.go(event(VOTE.format(page='a', vote='agree', why=NONE), 'vote'), run=run); votes = os.path.join(self.d, 'votes.csv')
+        self.assertEqual(run.ran('git', 'diff', '--quiet'), [['git', 'diff', '--quiet', 'a' * 40, 'origin/master', '--', votes]])
+        self.assertEqual([a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull', 'rebase', 'reset', 'commit')], ['commit', 'push', 'pull', 'reset', 'commit', 'push'])
+        self.assertEqual([v['vote'] for v in K.read_votes(votes)], ['agree'])
+
+    def test_a_commit_that_fails_on_top_of_what_landed_is_an_error_unless_nothing_was_left_to_write(self):
+        """What landed can be the very thing the run was about to write, and git has nothing to commit then. A commit that fails for any other reason has put a vote nowhere."""
+        for left in (0, 1):
+            run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'pull', '--rebase'): 1, ('git', 'diff', '--cached'): left})
+            again = lambda args, cwd=None: (1, 'no') if args[:2] == ['git', 'commit'] and run(args, cwd) and len(run.ran('git', 'commit')) == 2 else run(args, cwd) if args[:2] != ['git', 'commit'] else (0, '')
+            with self.assertRaises(K.IntakeError) if left else contextlib.nullcontext(): self.go(event(VOTE.format(page='a', vote='agree', why=NONE), 'vote'), run=again)
+            self.assertEqual([a[1] for a in run.log if a[0] == 'git' and a[1] in ('push', 'pull', 'reset', 'commit', 'diff')], ['commit', 'push', 'pull', 'reset', 'commit', 'diff'])
+            self.assertEqual(len(run.ran('gh', 'workflow', 'run')), 1 - left, 'the site is not published with what landed' if not left else 'the run goes on as if the vote were in')
 
     def test_a_rebase_that_cannot_finish_reapplies_the_vote_on_top_of_master(self):
         run = Runner(fail={('git', 'push', 'origin', 'HEAD:master'): 1, ('git', 'pull', '--rebase'): 1})
@@ -1024,6 +1044,20 @@ class TestTheOutlineForm(unittest.TestCase):
         self.assertIn("contains(github.event.issue.labels.*.name, 'outline')", wf)
         self.assertIn("contains(github.event.issue.body, '### The outline')", wf)
         self.assertIn('gh label create outline', wf)
+
+    def test_two_readings_of_one_form_wait_for_each_other_and_two_forms_do_not(self):
+        """Corrected seconds after it was sent, a form is read twice. Side by side, the slower run wrote the form as it was first sent over its correction.
+        A run that will read nothing is in no line with them, or it would cancel the correction that waits. The issue of a stake is closed once the stake
+        is recorded, and an edit to it was read by nobody, though the page says a stake can be corrected on the day it is made."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'intake.yml')) as fh: wf = fh.read()
+        rest = re.search(r'(?m)^concurrency:\n  group: intake-\$\{\{ github\.event\.issue\.number \}\}\$\{\{ (.+) \}\}\n  cancel-in-progress: false\n', wf)[1]
+        read = re.search(r'(?m)^    if: >-\n      (.+) && \(\n', wf)[1]
+        def comes_to(text, state, label):
+            text = text.replace("contains(github.event.issue.labels.*.name, 'stake')", str(label == 'stake')).replace('github.event.issue.state', repr(state))
+            self.assertNotIn('github.', text); return eval(re.sub(r'!(?!=)', ' not ', text).replace('&&', ' and ').replace('||', ' or '), {})
+        for state, label, is_read in (('open', 'stake', True), ('closed', 'stake', True), ('open', 'vote', True), ('closed', 'vote', False)):
+            self.assertIs(comes_to(read, state, label), is_read, (state, label))
+            self.assertEqual(comes_to(rest, state, label), '' if is_read else '-unread', (state, label))
 
     # ---------------------------------------------------------------- filed
     def test_an_outline_files_its_rows_in_one_pull_request_whose_body_is_the_reply(self):
@@ -1337,7 +1371,7 @@ class TestTheOutlineForm(unittest.TestCase):
         self.assertEqual(K.fenced('a\n```\nb'), '````reasons\na\n```\nb\n````')
 
     def test_a_vote_push_rebased_onto_newer_rows_leaves_them_in_the_pull_request(self):
-        """The workflow has no concurrency group, so a run that pushes a vote can find the default branch moved on: a
+        """Two issues share no concurrency group, so a run that pushes a vote can find the default branch moved on: a
         pull request merged meanwhile. The outline's pull request must add rows to what it read and take none away."""
         import subprocess
         if not shutil.which('git'): self.skipTest('git is not installed')
@@ -1347,7 +1381,7 @@ class TestTheOutlineForm(unittest.TestCase):
                 r = subprocess.run(list(a), cwd=cwd, capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, f'{a}: {r.stdout}{r.stderr}')
                 return r.stdout
-            me = ['-c', 'user.name=t', '-c', 'user.email=t@example.org']
+            me = ['-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false']
             sh('git', 'init', '-q', '--bare', '-b', 'master', f'{g}/origin.git')
             sh('git', 'clone', '-q', f'{g}/origin.git', f'{g}/seed')
             shutil.copytree(self.d, f'{g}/seed/content')
@@ -1433,17 +1467,38 @@ class TestTheCommandLine(unittest.TestCase):
             K.subprocess.run = lambda *a, **k: calls.append(a) or real(*a, **k)
             out = io.StringIO()
             try:
-                with contextlib.redirect_stdout(out): code = K.main(['--event', path, '--dry-run', '--content', d])
+                with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, GITHUB_RUN_ATTEMPT='2'): code = K.main(['--event', path, '--dry-run', '--content', d])
             finally:
                 K.subprocess.run = real
             self.assertEqual(code, 0)
             self.assertEqual(calls, [], 'dry run must not start a process')
+            self.assertNotIn('gh api', out.getvalue(), 'a dry run in a job that was started again takes the form for one that has been corrected')
             text = out.getvalue()
             self.assertIn('would run: git push origin HEAD:master', text)
             self.assertIn('would run: gh issue close 7', text)
             self.assertIn('"did": "vote"', text)
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_run_started_again_does_nothing_once_its_form_has_been_corrected(self):
+        """GitHub gives a run that is started again the form as it was when that run first began. The first vote was put back over the one that corrected it."""
+        d = small_corpus(); self.addCleanup(shutil.rmtree, d, ignore_errors=True); path = os.path.join(d, 'event.json')
+        form = lambda vote: VOTE.format(page='a', vote=vote, why=NONE)
+        votes = lambda: [(v['login'], v['vote']) for v in K.read_votes(os.path.join(d, 'votes.csv'))]
+        def run(attempt, says, now):
+            with open(path, 'w') as fh: json.dump(event(form(says), 'vote'), fh)
+            r, out = Runner(say={('gh', 'api'): form(now) + '\n'}), io.StringIO()
+            with contextlib.redirect_stdout(out), mock.patch.object(K, 'subprocess_runner', r), mock.patch.dict(os.environ):
+                os.environ.pop('GITHUB_RUN_ATTEMPT', None)
+                if attempt: os.environ['GITHUB_RUN_ATTEMPT'] = attempt
+                self.assertEqual(K.main(['--event', path, '--content', d]), 0)
+            return r, out.getvalue()
+        for attempt in (None, '1'):
+            r, _ = run(attempt, 'disagree', 'disagree'); self.assertEqual((r.ran('gh', 'api'), votes()), ([], [('ann', 'disagree')]), 'a first run asks what it has just been told')
+        r, said = run('2', 'agree', 'disagree')
+        self.assertEqual(votes(), [('ann', 'disagree')]); self.assertEqual(r.log, [['gh', 'api', 'repos/{owner}/{repo}/issues/7', '--jq', '.body']])
+        self.assertIn('#7 has been corrected since this run first began', said); self.assertIn('"why": "corrected since"', said)
+        r, _ = run('2', 'agree', 'agree'); self.assertEqual(votes(), [('ann', 'agree')], 'a form nobody has corrected is not read by the run that was started again for it')
 
     def test_a_post_it_cannot_read_is_answered_on_the_issue(self):
         """Issue 252 came in labelled `contribution` with the claim and none of the form's fields. The run

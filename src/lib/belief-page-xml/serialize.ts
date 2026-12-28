@@ -210,6 +210,9 @@ export function serializeBeliefPage(p: BeliefPage): string {
     el('resolution', [], 1, [
       el('compromises', [], 2, labelledList('compromise', p.resolution.compromises, 3)),
       el('obstacles', [], 2, labelledList('obstacle', p.resolution.obstacles, 3)),
+      ...(p.resolution.alternatives.length
+        ? [el('best-alternatives', [], 2, p.resolution.alternatives.map((a) => el('alternative', [['id', a.id], ['label', a.label], ['side', a.side]], 3)))]
+        : []),
     ]),
     el('biases', [], 1, [
       el('affecting-supporters', [], 2, labelledList('bias', p.biases.supporters, 3)),

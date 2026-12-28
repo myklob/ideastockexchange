@@ -206,6 +206,7 @@ from collections import Counter, namedtuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import consensus as CONS
 import ise_tables as IT
 import intake as K
 import outline_names as N
@@ -1534,6 +1535,10 @@ class _Filer:
                         self.stop(x.line, 'E-FIELD-PLACE', f'Line {x.line}: Row text: is for a row that has a page, and line {n.line_no} is only words.')
                         return
                 e[fl.col] = x.value
+            elif fl.col == 'blind':
+                v = CONS.blind_as(x.value)
+                if v: ex['blind'] = v
+                else: self.notice(x.line, 'N-IGNORED', f'Line {x.line}: Blind: takes double, single, open or not reported, so {x.value!r} was not applied.')
             else: ex[fl.col] = K._cell(x.value)
         order = {c: i for i, c in enumerate(IT.EXTRA.get(section, []))}
         ex = dict(sorted(ex.items(), key=lambda kv: (order.get(kv[0], 100), _FIELD_ORDER.get(('extra', kv[0]), 999))))
