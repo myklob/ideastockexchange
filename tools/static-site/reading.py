@@ -560,10 +560,9 @@ def sections(min_voters=3):
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
             'score (<a href="method.html#market">the rules</a>). <strong>Bets on this Score</strong>: two links that bet play money '
-            'that the page&rsquo;s Score will be higher, or lower, on the last day of the month after the bet than on the day that '
-            'month&rsquo;s first bet is recorded, with the money already in the pool. An account that adds anything to the page, or to a page beneath it, after '
-            'the pool opens gets a winning stake back and no winnings, and a change in how Scores are counted moves the number to beat '
-            'as far as it moved the Score (<a href="method.html#score-bets">the rules</a>). '
+            'that the page&rsquo;s Score will end the month higher, or lower, than it began it, with the money already in the pool. '
+            'Bets are taken from the 1st to the 15th and paid on the Score written down for the last day, in which a reason counts a seventh for each day it has stood. '
+            'Whoever bets can also argue, and win by it (<a href="method.html#score-bets">the rules</a>). '
             '<strong>Truth score, counting what has happened first</strong> appears on a '
             'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
             'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>). '
@@ -592,7 +591,7 @@ def sections(min_voters=3):
             'holds the prediction in that shape, from cells the prediction already has: its sentence, the belief it tests, how its '
             'row says it is checked, and the day it falls due. Nothing in the box is written for the page. A belief that argues what '
             'should happen on an issue those exchanges take many bets on has the same part, asking whether its Score will be above zero '
-            'on the last day of the half year.',
+            'on the last day of next month, once the page is steady enough for a bet in real money (<a href="method.html#score-bets">the bar</a>).',
             '<strong>How Kalshi takes a suggestion</strong> opens Kalshi&rsquo;s own instructions, and the box is what to paste. '
             '<strong>Post it to @Polymarket on X</strong> opens a post that tags Polymarket with the title, the close date and the '
             'page&rsquo;s address. <strong>Link a market that asks this</strong> is for a market already listed on either exchange: '
