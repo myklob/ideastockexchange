@@ -99,6 +99,74 @@ def contribute(page='a', section='argument', side='agree', text='', source=NONE,
     return event(body, 'contribution', **kw)
 
 
+class TestAPostFromGitHubsPhoneApp(unittest.TestCase):
+    """The app keeps an issue's title and drops the form's fields, so a phone's title says where the post goes."""
+    CLAIM = 'Street trees drop limbs: parked cars pay for it [every] winter.'
+
+    def read(self, title, body=None, form='contribution'): return K.submission(event(body, form, title=title)['issue'])
+
+    def test_the_title_stands_in_for_the_missing_fields(self):
+        sub = self.read(f'Reason to disagree: {self.CLAIM} [a argument disagree]')
+        f = sub['fields']
+        self.assertEqual((f['text'], f['page'], f['section'], f['side'], f['why']), (self.CLAIM, 'a', 'argument', 'disagree', ''))
+        self.assertEqual(sub['title'], f'Reason to disagree: {self.CLAIM}', 'the ending would reach the commit message')
+        self.assertFalse(sub['dropped'])
+
+    def test_what_was_typed_in_the_empty_box_is_kept(self):
+        self.assertEqual(self.read(f'Reason to agree: {self.CLAIM} [a argument agree]', 'From my own street.')['fields']['why'], 'From my own street.')
+        self.assertEqual(self.read(f'Reason to agree: {self.CLAIM} [a argument agree]', self.CLAIM)['fields']['why'], '')
+        f = self.read('Its linkage is weak: [a argument disagree truth.reason-against r1]', 'It is about another street.')['fields']
+        self.assertEqual((f['text'], f['tag'], f['row'], f['why']), ('It is about another street.', 'truth.reason-against', 'r1', ''))
+
+    def test_what_a_link_calls_a_post_is_never_filed_as_the_claim(self):
+        for named in ('Reason to disagree: it is a straw man:', 'An official record: a statute, ruling or sworn filing:', 'Counterexample:'):
+            f = self.read(f'{named} [a argument disagree]', 'Oaks shed no limbs.')['fields']
+            self.assertEqual((f['text'], f['why']), ('Oaks shed no limbs.', ''))
+            self.assertEqual(self.read(f'{named} [a argument disagree]')['fields']['text'], '')
+
+    def test_a_category_comes_through_and_a_dropped_field_is_named_in_the_refusal(self):
+        f = self.read('Position: Cities should plant oaks. [t direction agree =+50 +]')
+        self.assertEqual((f['fields']['category'], f['dropped']), ('+50', True))
+        run = Runner()
+        self.assertTrue(K.tell_the_sender(event(None, 'contribution', title='Definition: Any place with a mayor. [a definition agree +]'),
+                                          K.IntakeError('a definition needs the term being defined'), run))
+        self.assertIn('paste the copied post', ' '.join(run.ran('gh', 'issue', 'comment')[0]))
+
+    def test_the_title_says_which_form_when_the_label_did_not_stick(self):
+        for title, form in (('Reason to agree: A claim. [a argument agree]', 'contribution'), ('Belief: A claim. [belief]', 'belief')):
+            self.assertEqual(K.submission({'number': 1, 'title': title, 'body': None, 'labels': []})['form'], form)
+        with self.assertRaisesRegex(K.IntakeError, K.NOT_OURS): K.submission({'number': 1, 'title': 'Search is slow [bug]', 'body': None, 'labels': []})
+
+    def test_a_belief_comes_through_with_its_topic(self):
+        f = self.read('Belief: Cities should plant oaks. [belief Food + farming +]', 'City survey, 2020', form='belief')
+        self.assertEqual((f['fields']['topic'], f['fields']['why'], f['dropped']), ('Food + farming', 'City survey, 2020', True))
+        f = self.read('Proposed belief: Cities should plant oaks. [belief Trees and parks]', form='belief')['fields']
+        self.assertEqual((f['text'], f['topic']), ('Cities should plant oaks.', 'Trees and parks'))
+
+    def test_the_fields_win_when_they_arrived(self):
+        sub = K.submission(contribute(text='The field.', side='agree', title='Reason to disagree: The title. [b evidence disagree +]')['issue'])
+        self.assertEqual((sub['fields']['text'], sub['fields']['page'], sub['fields']['side']), ('The field.', 'a', 'agree'))
+        self.assertFalse(sub['dropped'])
+
+    def test_a_title_that_does_not_say_where_is_not_guessed_at(self):
+        run = Runner()
+        for title in ('Reason to disagree: a claim cut at sixty lett', 'Reason to agree: [a argument agree]', 'Reason to agree: A claim. [belief]'):
+            with self.assertRaisesRegex(K.IntakeError, 'text is empty', msg=title):
+                K.process(event(None, 'contribution', title=title), content=small_corpus(), run=run)
+
+    def test_it_is_filed_and_the_sender_is_told_what_was_dropped(self):
+        for more in ('', ' +'):
+            with self.subTest(more=more):
+                run = Runner(say={('gh', 'pr', 'create'): 'https://github.com/x/y/pull/9'})
+                done = K.process(event(None, 'contribution', title=f'Reason to disagree: {self.CLAIM} [a argument disagree{more}]'),
+                                 content=small_corpus(), run=run)
+                self.assertEqual((done['did'], done['edges'][0]['page'], done['edges'][0]['side'], done['pages'][0]['text']),
+                                 ('pr', 'a', 'disagree', self.CLAIM))
+                said = ' '.join(' '.join(c) for c in run.ran('gh', 'issue', 'comment'))
+                self.assertIn('Thank you.', said)
+                self.assertEqual('phone app drops' in said, bool(more))
+
+
 class TestReadingTheForm(unittest.TestCase):
 
     def test_a_contribution_form_parses_into_its_fields(self):

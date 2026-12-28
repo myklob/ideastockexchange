@@ -546,7 +546,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
     table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
 
     LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'moved', 'relied', 'short',
-             'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
+             'hardest', 'clash', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
     REFERENCE = ('lists', 'vocab', 'types')
 
     def top(self, h):
@@ -834,6 +834,57 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
             self.assertEqual(fh.read().count('INSERT INTO proposal '), 2)
         with open(os.path.join(self.built(None)[2], 'data', 'ise.json'), encoding='utf-8') as fh:
             self.assertEqual(json.load(fh)['proposals'], [])
+
+
+
+class TestAClaimAndAnObjectionThatClashAreListed(unittest.TestCase):
+    """clash.html: a claim and an objection that both hold up on their own pages, on a site built to hold one such pair
+    for certain (a sourced claim and a sourced correction of it) and one pair that is close and does not belong."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        cls.src, cls.out = tempfile.mkdtemp(prefix='views-'), tempfile.mkdtemp(prefix='views-out-')
+        claim = lambda key, words, **kw: dict(key=key, kind='claim', text=words, parent='a', **kw)
+        pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 claim('r1', 'The 2020 city survey counted 900 street trees.', etype='record', erq='3', erp='100'),
+                 claim('x1', 'The 2020 city survey counted 700 street trees.', etype='record', erq='3', erp='100'),
+                 claim('r2', 'The city budget names a tree fund.', etype='record', erq='3', erp='100'),
+                 claim('x2', 'Few residents have heard of the tree fund.')]
+        edges = [dict(page='a', section='argument', side='agree', claim='r1'), dict(page='a', section='argument', side='agree', claim='r2'),
+                 dict(page='r1', section='evidence', side='disagree', claim='x1', source='City survey, 2020'),
+                 dict(page='r2', section='argument', side='disagree', claim='x2')]
+        IT.write_csv(pages, edges, cls.src, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+        cls.c, cls.broken = RS.build(cls.src, cls.out)
+        cls.read = lambda self, *p: open(os.path.join(cls.out, *p), encoding='utf-8').read()
+
+    @classmethod
+    def tearDownClass(cls):
+        for d in (cls.src, cls.out): shutil.rmtree(d, ignore_errors=True)
+
+    def test_the_list_holds_that_pair_and_no_other(self):
+        h = self.read('clash.html')
+        rows = re.findall(r'<tr><td class="rk">.*?</tr>', h, re.S)
+        self.assertEqual(self.broken, [])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(re.findall(r'<td class="t"[^>]*><a href="p/(\w+)\.html"', rows[0]), ['r1', 'x1'])
+        t, a = (round(self.c.truth(self.c.tabs[k]), 2) for k in ('r1', 'x1'))
+        self.assertIn(f'<td class="sc">{t + a + 1:.2f}</td>', rows[0])
+        self.assertIn('respond.html?page=r1&amp;row=x1&amp;as=finding', rows[0])
+        self.assertIn('linkage.html?page=r1&amp;row=x1&amp;side=disagree', rows[0])
+
+    def test_the_claims_own_page_says_so_and_the_other_claims_page_does_not(self):
+        from integrity import CLASH
+        self.assertIn(CLASH, self.read('p', 'r1.html'))
+        self.assertNotIn(CLASH, self.read('p', 'r2.html'))
+
+    def test_a_site_with_no_such_pair_draws_no_table(self):
+        import render_site as RS
+        found, self.c._clash = self.c._clash, []
+        try: page = RS.render_clash(self.c, 'test')['clash.html']
+        finally: self.c._clash = found
+        self.assertNotIn('<table', page)
+        self.assertIn('No claim clashes with an objection.', page)
 
 
 if __name__ == '__main__':

@@ -600,7 +600,8 @@ def sections(min_voters=3):
             'where the reasons beneath a claim lead back to it, and a claim that assumes its own conclusion, where a '
             'load-bearing premise rests on the claim or is argued to be the same claim. Worth checking: the same page '
             'listed more than once, two reasons that may make the same point, a page resting only on authority or '
-            'experience, findings filed above the premise they bear on, and costs and benefits given as single figures. '
+            'experience, findings filed above the premise they bear on, an objection that holds up as well as the claim does '
+            '(all of them are on <a href="clash.html">Claims and objections that clash</a>), and costs and benefits given as single figures. '
             'A note: a belief with no testable prediction, criteria none of which fails, and nobody arguing the other '
             'side. Below them, reasons whose wording suggests a named fallacy, and claims that read the same as this one '
             'with an accusation filed against them. The section appears only when one of these fires.',
@@ -637,6 +638,9 @@ def sections(min_voters=3):
             'of post</a> is listed, grouped by the question it answers, with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
             'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
+            'On a phone, GitHub&rsquo;s app may open with an empty box in place of the form. The title then says where your '
+            'post goes, so leave its last words as they are and send it. Your whole post is also copied, so you can paste it '
+            'into the box, which keeps a source or anything else you typed.',
             'If you would rather use git, everything here is stored in the '
             '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
             'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '

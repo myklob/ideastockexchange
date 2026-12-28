@@ -253,6 +253,14 @@ signpost prediction (a rate rise as a test of where rates will be a year later) 
 and no objection could lower it: on a trial build the Fed's December 2026 rise took two beliefs' Scores down by more than
 ten points each. When it went in no prediction with a recorded outcome had a linkage page with reasons, so it moved no number.
 
+**A claim and an objection that both hold up are listed** (`integrity.clashes`, `clash.html`, Claims and objections that clash; the owner,
+December 2026: "Build the conflict check", after asking what could be used from Carroll Markets, an MIT-licensed project whose one rule is
+that a claim, an objection and "this objection defeats the claim" cannot all be true). A pair is listed when both truth scores are 0.60 or
+more and, with the linkage between them, come to more than 2. A linkage here says a reason bears on a claim, which is less than that it
+defeats it, so a pair is a question to argue and never a fault, and no scorer reads it. No code was copied, so no notice is owed. **An
+argument has a score and never a price** (the owner, of that project's priced arguments: "I think arguments will have scores but not
+necessarily prices"): do not carry its trading into how an argument is scored.
+
 **An argument lists the helping arguments it needs** (the owner, December 2026: "Arguments with lower linkage scores that
 need connecting arguments should list necessary assumptions", of "Die Hard is an R-rated film built around killing" filed
 against its being a Christmas movie, which "needs helper arguments to have a strong 'linkage score'"). A necessary helping
@@ -716,6 +724,15 @@ a scale of 1 to 10" (`support_scale`, drawn by `wireRating`, kept in `ise-rating
 is true. The research is argued as a belief (`site-scores-arguments-never-let`), with the findings that crowds can judge well
 filed against it. Do not write that split-brain research shows neither half of the brain can tell what is logical: it shows
 that people sincerely give reasons that were not the real cause of what they did, in a few patients.
+
+### A post sent from a phone (`contribute.js` `phoneTitle`, `intake.py` `from_title`)
+
+GitHub's phone app opens the site's links to its forms, keeps the title and drops every field. Both posts the owner sent
+that way (November and December 2026) arrived as sixty letters of a claim with no page. So on a phone the title holds the whole claim and
+ends in where it goes, `[page section side =category tag row]` or `[belief topic]`, with a `+` when more was typed than a title
+carries, and intake reads it when the body has none of the form's headings. A claim too long for a title gets no ending, so a
+cut claim is never filed. What a link calls a post ends in the title's only colon, or the label would be filed as the claim. The
+whole post is also copied for the reader to paste. The ending and `PLACE` change together (`test_contribute.py` feeds one to the other).
 
 ### Advertising (`ads.py`, `ads.csv`, `privacy.html`)
 
