@@ -174,7 +174,7 @@ class TestOnTheCorpus(unittest.TestCase):
         self.assertGreater(len(near), len(self.s.pairs()) // 2, 'the sweep came back all but empty')
         full = {(a, b) for a, b in near if self.s.between(a, b) >= self.s.flag
                 and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b)
-                and not (self.s.between(a, b) < S.MERGE and self.s.reason_on(a, b))}
+                and not (self.s.between(a, b) < S.MERGE and (self.s.reason_on(a, b) or self.s.helping_of(a, b)))}
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
@@ -440,6 +440,36 @@ class TestAClaimAndTheFindingUnderItAreNotAPair(unittest.TestCase):
         self.assertTrue(0.3 <= found['shares'][2] < S.MERGE <= found['again'][2], found)
         self.assertEqual(found['shares'][:2], (set(), 1), 'a reason that shares its claim\'s subject is not a repeat of it, and the report says one was held back')
         self.assertEqual(found['again'][:2], ({('x', 'y')}, 0), 'a reason that says its claim again is')
+        self.assertEqual(found['beside'][:2], ({('x', 'y')}, 0), 'two reasons weighed side by side are flagged as before')
+
+
+    def test_a_helping_argument_is_flagged_against_its_argument_only_when_it_says_the_argument_again(self):
+        """A helping argument says what has to be true before an argument bears on its conclusion, so it shares words with
+        both. The helping arguments filed on every belief in December 2026 put 265 such pairs on a list of 2,211."""
+        import shutil, tempfile, ise_tables as IT, render_site as RS
+        belief = 'Cities should plant more trees along every street.'
+        claim = 'Street trees make summer afternoons safer for older residents.'
+        shares = 'Street trees make summer afternoons cooler for older residents who walk to the shops.'
+        again = 'Street trees make summer afternoons safer for the older residents.'
+        found = {}
+        for name, words, helps in (('shares', shares, True), ('again', again, True), ('beside', shares, False)):
+            pages = [dict(key='b', kind='belief', text=belief, topic='t'), dict(key='x', kind='claim', text=claim, parent='b'),
+                     dict(key='l', kind='linkage', text='', parent='b', x='x', y='b', type='Argument', direction='Supports'),
+                     dict(key='y', kind='claim', text=words, parent='l' if helps else 'b')]
+            edges = [dict(page='b', section='argument', side='agree', claim='x', link='l'),
+                     dict(page='l', section='assumption', side='agree', claim='y') if helps else
+                     dict(page='b', section='argument', side='agree', claim='y')]
+            d = tempfile.mkdtemp()
+            try:
+                IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+                c = RS.Corpus(d, 'x')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+            s = S.Similarity(c, flag=0.3)
+            found[name] = ({(c.key[r['a']], c.key[r['b']]) for r in s.pairs()}, s.report()['helping'], s.between(c.tabs['x'], c.tabs['y']))
+        self.assertTrue(0.3 <= found['shares'][2] < S.MERGE <= found['again'][2], found)
+        self.assertEqual(found['shares'][:2], (set(), 1), 'a helping argument that shares its argument\'s subject is not a repeat of it, and the report says one was held back')
+        self.assertEqual(found['again'][:2], ({('x', 'y')}, 0), 'a helping argument that says its argument again is')
         self.assertEqual(found['beside'][:2], ({('x', 'y')}, 0), 'two reasons weighed side by side are flagged as before')
 
 

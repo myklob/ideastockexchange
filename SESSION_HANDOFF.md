@@ -23,6 +23,11 @@ and the page's own claim "isn't a very good argument... It doesn't matter if it 
   premise is kept and no longer marked load-bearing. No number moved: the hold was not binding.
 - Every helping argument now shows its own Linkage under the argument (`needed_fact`), which opens where a reason that it is not needed
   is posted. None of the 2,342 on the site has such a reason yet.
+- The list of claims that read alike had reached its cap in `test_similarity` (one pair for every eight claims): master was four pairs
+  under it and the eleven new sentences added five. The cause was the helping arguments filed on every belief earlier in the month: 265
+  of 2,211 flagged pairs were a helping argument beside the argument or conclusion it was written for, which share words by design. Such
+  a pair is now flagged only at `MERGE`, as a reason beside its claim already was (`Similarity.helping_of`). The cap was not changed, and
+  no Score reads the list. A pair weighed side by side on some page is still flagged.
 - Marking two reasons as one point (`Repeats`, `Overlaps`) moves no Score until that reason has evidence behind it. A task line says to
   count it from the day it is posted, as linkage is.
 - ASKED the owner whether the finished page's headline should become the "should be barred" claim. The first task line has the steps.

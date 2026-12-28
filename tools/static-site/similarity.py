@@ -313,6 +313,7 @@ class Similarity:
         self._group_of = None
         self._held = 0
         self._reasons, self._argued = 0, None
+        self._helping, self._helped = 0, None
         self._uniq = None
         self._byparent = None
         self._scored = None
@@ -411,6 +412,7 @@ class Similarity:
                 if sc < self.flag: continue
                 if self.one_groups_cells(a, b): self._held += 1; continue
                 if sc < MERGE and self.reason_on(a, b): self._reasons += 1; continue
+                if sc < MERGE and self.helping_of(a, b): self._helping += 1; continue
                 out.append({'a': a, 'b': b, 'ces': sc,
                             'equiv': self.equivalence(a, b), 'uniq': self.uniqueness(a, b),
                             'shared_parent': self.shared_parent(a, b), 'scored_parent': self.scored_parent(a, b),
@@ -465,6 +467,20 @@ class Similarity:
             self._argued = {frozenset((e['page_id'], e['claim_id'])) for e in getattr(self.c, 'norm_edges', ())
                             if e.get('section') == 'argument' and e.get('claim_id') and e.get('page_id')}
         return frozenset((a, b)) in self._argued and not self.scored_parent(a, b)
+
+    def helping_of(self, a, b):
+        """Whether one of the two is listed as a necessary helping argument of the other: filed on the linkage page of
+        a listing whose argument or conclusion the other is. A helping argument says what has to be true before the
+        argument bears on the conclusion, so it names the subject of both, and no score weighs it beside either. Below
+        MERGE that is what a helping argument looks like and it is not flagged; at MERGE it says the argument or the
+        conclusion again, and it is. How many pairs this held back is in report()."""
+        if self._helped is None:
+            edges = getattr(self.c, 'norm_edges', ())
+            step = {e['link_id']: (e.get('claim_id'), e.get('page_id')) for e in edges if e.get('link_id')}
+            self._helped = {frozenset((e['claim_id'], end)) for e in edges
+                            if e.get('section') == 'assumption' and e.get('side') == 'agree' and e.get('claim_id')
+                            for end in step.get(e.get('page_id'), ()) if end}
+        return frozenset((a, b)) in self._helped and not self.scored_parent(a, b)
 
     def one_groups_cells(self, a, b):
         """Whether the two are cells of one group's page that no page weighs side by side: two of its needs, the
@@ -543,7 +559,7 @@ class Similarity:
         ps = self.pairs()
         return {'shown': ps[:limit], 'total': len(ps), 'hidden': max(0, len(ps) - limit),
                 'unguarded': len(self.unguarded()), 'claims': len(self.texts),
-                'candidates': self._candidates, 'compared': self._scored, 'paircap': self.paircap, 'one_group': self._held, 'reasons': self._reasons,
+                'candidates': self._candidates, 'compared': self._scored, 'paircap': self.paircap, 'one_group': self._held, 'reasons': self._reasons, 'helping': self._helping,
                 'unreached': sorted(self._unreached or ())}
 
     def unguarded(self):

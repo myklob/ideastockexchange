@@ -415,6 +415,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  + (f' {rep["reasons"]:,} more are a reason and the claim it argues, which share their subject and are never weighed '
                     f'side by side; such a pair is listed only at {MERGE:.2f} or more, where the reason says the claim again.'
                     if rep.get('reasons') else '')
+                 + (f' {rep["helping"]:,} more are an argument or its conclusion and a helping argument listed for that step, which '
+                    f'names the subject of both and is never weighed beside either; such a pair is listed only at {MERGE:.2f} or more.'
+                    if rep.get('helping') else '')
                  + '</p>')
     else:
         o.append('<p class="tot">Nothing in this corpus is above the flag.</p>')
