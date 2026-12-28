@@ -44,6 +44,8 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SEVERITY = ('serious', 'worth checking', 'a note')
+CLASH = 'An objection it may not be able to stand beside'
+CLASH_AT = 0.60       # the truth score a claim and the objection each need before the pair is worth a reader's time
 # Every check Integrity.of can report, with the shape that sets it off, for the method page. A title reported
 # that is not listed here is caught by test_render.
 CHECKS = (
@@ -53,6 +55,7 @@ CHECKS = (
     ('worth checking', 'Reasons that may be the same point twice', 'Two reasons on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
     ('worth checking', 'Rests only on authority or experience', 'Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch.'),
     ('worth checking', 'Evidence filed above the premise it bears on', 'The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing.'),
+    ('worth checking', CLASH, 'The claim and a reason or finding filed against it each have a truth score of 0.60 or more, and with the linkage between them the three add up to more than 2.'),
     ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit states one number and no range.'),
     ('a note', 'Nothing stated would show it false', 'A belief lists no testable prediction.'),
     ('a note', 'No criterion that fails', 'The page names objective criteria and none of them fails: none has its validity or linkage typed Low, and none is argued below 0.50.'),
@@ -76,6 +79,29 @@ def criteria_none_fail(c, sp):
     reader where the line is."""
     crit = [d for d in sp.get('criteria', []) if d.get('text') or _is(d.get('id'))]
     return bool(crit) and not any(failing_criterion(c, d) for d in crit)
+
+
+def clashes(c, pid):
+    """[(the row, its truth, its linkage, the sum)]: the reasons and findings filed against a page that may be unable to
+    stand beside it, the largest sum first.
+
+    A claim, an objection to it and "this objection defeats the claim" cannot all three be true. Whatever the chance of
+    each, the three chances then add up to 2 at most. The rule is the one Carroll Markets is built on
+    (github.com/connormcmk/carroll-markets, docs/mechanism.md, Coherence, read 2026-12-27); no code was taken from it.
+
+    A linkage here says that a reason bears on a claim, which is less than that it defeats it, so a pair over the line is
+    a question for a person and not a contradiction shown. That is why CLASH_AT is there as well: a linkage nobody has
+    questioned reads 1, so without it every pair a little above 0.50 would be listed. Every number is compared at the
+    two decimals a page shows. It moves no score, and no scorer reads it."""
+    if c.kind(pid) not in ('belief', 'claim'): return []
+    t, sp, out = round(c.truth(pid), 2), c.specs[pid], []
+    if t < CLASH_AT: return []
+    for d in sp.get('args', {}).get('disagree', []) + sp.get('evid', {}).get('against', []):
+        if not _is(d.get('id')) or d['id'] not in c.specs: continue
+        a, link = round(c.truth(d['id']), 2), round(c.link_shown(d.get('link')), 2)
+        total = round(t + a + link, 2)
+        if a >= CLASH_AT and total > 2: out.append((d, a, link, total))
+    return sorted(out, key=lambda x: (-x[3], x[0]['id']))
 
 
 def sccs_of(nodes, succ):
@@ -229,6 +255,14 @@ class Integrity:
                                 f'cite{"" if len(capping) != 1 else "s"} nothing. A conclusion cannot be better '
                                 f'argued than a premise it needs, so evidence placed here cannot lift that hold. '
                                 f'Put each finding on the premise it is a finding about.'))
+
+        against = clashes(c, pid)
+        if against:
+            d, a, link, total = against[0]
+            more = '' if len(against) == 1 else ' It is the strongest of several.'
+            out.append(('worth checking', CLASH,
+                        f'{c.brief(d["id"])[0]} That is filed against this claim, has a truth score of {a:.2f} beside this claim\u2019s '
+                        f'{c.truth(pid):.2f}, and has a linkage of {link:.2f}.{more} If it defeats this claim, the two cannot both be true.'))
 
         priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if isinstance(d.get('magnitude'), (int, float))]
         noband = [d for d in priced if not (isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float)))]
