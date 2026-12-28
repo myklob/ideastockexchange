@@ -583,13 +583,11 @@ def stacked(entries):
     return ''.join(e if e.endswith('</div>') else e + '<br>' for e in entries[:-1]) + ''.join(entries[-1:])
 
 def linked(text):
-    """Typed words with each full web address among them a link."""
+    """Typed words with each web address among them a link."""
     out, at = '', 0
-    for m in IT.WHOLE_ADDRESS.finditer(text):
-        url = m.group(0)
-        # the sentence's own punctuation is not part of the address, nor a bracket that was opened before it
-        while url[-1] in '.,;:!?])\u2019\u2026' and not (url[-1] == ')' and url.count('(') >= url.count(')')): url = url[:-1]
-        out += esc(text[at:m.start()]) + f'<a href="{esc(url)}" rel="nofollow noopener">{esc(url)}</a>'; at = m.start() + len(url)
+    for start, url in IT.addresses_in(text):
+        to = url if url.lower().startswith('http') else 'https://' + url
+        out += esc(text[at:start]) + f'<a href="{esc(to)}" rel="nofollow noopener">{esc(url)}</a>'; at = start + len(url)
     return out + esc(text[at:])
 
 
@@ -832,7 +830,7 @@ class Html:
     def filed(self, d):
         """What stands under an entry's words wherever it is drawn: the source given with it, where that can be read, and who
         added the entry and when."""
-        return (f'<div class="src">{esc(d["source"])}</div>' if d.get('source') else '') + provenance_line(d, self.up)
+        return (f'<div class="src">{linked(d["source"])}</div>' if d.get('source') else '') + provenance_line(d, self.up)
     def method(self, target):
         """A site-relative method-page link, resolved from wherever this page sits."""
         return target if target.startswith('http') else self.up + target
@@ -1800,7 +1798,7 @@ def render_belief(c, pid):
                 continue
             v, dr = c.truth(d['id']), c.pg(d.get('drives'), UNARG); isp = c.specs[d['id']]
             mb = f'<div class="src">Value it serves: {esc(isp["value"])}</div>' if (isp.get('value') or '').strip() else ''
-            if isp.get('measured'): mb += f'<div class="src">Measured by: {esc(isp["measured"])}</div>'
+            if isp.get('measured'): mb += f'<div class="src">Measured by: {linked(isp["measured"])}</div>'
             mb += share(d)
             line = figure_line(fact('Validity', H.num(v, d['id']), tip=GUIDE.INTEREST_COLUMNS['Validity'])
                                + fact('Drives', H.num(dr, d.get('drives'), const_label='No driver page yet, reads 0.5'), tip=GUIDE.INTEREST_COLUMNS['Drives']),
@@ -2653,7 +2651,7 @@ def render_special(c, pid):
     ylabel = ('Interest Y' if (sp.get('typ') or '') == 'Interest' else 'Conclusion Y') if k == 'linkage' else KD['ylabel']
     box = []
     if k == 'interest':
-        if (sp.get('measured') or '').strip(): box.append(f'<tr><td class="lab">Measured by</td><td class="t">{esc(sp["measured"])}</td></tr>')
+        if (sp.get('measured') or '').strip(): box.append(f'<tr><td class="lab">Measured by</td><td class="t">{linked(sp["measured"])}</td></tr>')
         held = interest_groups(c).get(pid, [])
         if held: box.append('<tr><td class="lab">Held by</td><td class="t">' + '; '.join(f'<a href="../g/{group_href(g)}">{esc(group_name(c, g))}</a>' for g in held) + '</td></tr>')
     elif is_page(x): box.append(f'<tr><td class="lab">{H.a(x, xlabel)}</td><td class="t"><span class="lab">Truth</span> {H.num(c.truth(x), x)}</td></tr>')
@@ -2685,7 +2683,7 @@ def render_special(c, pid):
         tot = sum(e for _, _, _, e in s['interests']) or 1
         for rank, (d, v, b, e) in enumerate(sorted(s['interests'], key=lambda t_: -t_[3]), 1):
             isp = c.specs[d['id']]
-            mb = f'<div class="src">Measured by: {esc(isp["measured"])}</div>' if isp.get('measured') else ''
+            mb = f'<div class="src">Measured by: {linked(isp["measured"])}</div>' if isp.get('measured') else ''
             o.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{mb}{vote_links(c, d["id"])}</td><td>{H.num(v, d["id"])}</td><td>{H.num(b, d.get("addresses"), const_label="No linkage page yet: presumed 1")}</td><td class="sc">{f2(e)}</td><td>{pct(e / tot)}</td><td class="u">{esc(isp.get("value") or "")}</td></tr>')
         # one filed in words has no page to argue it on, so no figure, and it follows those that have one
         o += [f'<tr><td class="rk"></td><td class="t">{H.rowtext(d)}</td>' + '<td></td>' * 5 + '</tr>' for d in in_words]
@@ -7945,7 +7943,7 @@ def group_name(c, gkey): return (c.groups.get(gkey) or {}).get('name') or gkey
 def source_line(e, x):
     """Where a typed line on a group page comes from: the source in words, then the address and the day it was
     checked, as every other row on the site shows them."""
-    src = f'<div class="src">{esc(e["source"])}</div>' if e.get('source') else ''
+    src = f'<div class="src">{linked(e["source"])}</div>' if e.get('source') else ''
     return src + provenance_line(x, '../')
 
 
@@ -8372,13 +8370,21 @@ def work_value(c, mp, key):
     if key == 'cited': return len(work_beliefs(c, mp))
     return None
 
+_DAY = re.compile(r'(?:of )?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b|[-/.]\d{1,2}[-/.]\d|\.\d')
+
 def reading_figure(typed):
     """The figure a typed reading opens with, and what it counts, up to the source that follows it; None where it opens with
-    words, a label or a year ('2024: 81%', '2024, 81%'). Two readings can be put in order only where they count the same
-    thing: 81% and 40% do, and 3 of 5 clubs and 40 of 100 readers do not."""
-    m = re.match(r'\s*(-?)([$\u00a3\u20ac]?)(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d:])([^(,;:]*)', str(typed or ''))
-    unit = ' '.join(m.group(4).casefold().replace('per cent', '%').replace('percent', '%').split()) if m else ''
-    if not m or not unit and re.fullmatch(r'(?:19|20)\d\d', m.group(3)): return None
+    words, a year or the label it stands in ('2024, 81%', '2024 survey: 81%'), a day (12 Dec) or a place on a list (24th). Two
+    readings can be put in order only where they count the same thing: 81% and 40% do, 1 award and 3 awards do, and 3 of 5
+    clubs and 40 of 100 readers do not."""
+    typed = str(typed or '')
+    m = re.match(r'\s*(-?)([$\u00a3\u20ac]?)(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d:])([^(,;:]*)', typed)
+    if not m: return None
+    unit = ' '.join(m.group(4).casefold().replace('per cent', '%').replace('percent', '%').split())
+    if re.fullmatch(r'(?:19|20)\d\d', m.group(3)) and (not unit or unit[0] == '-' or typed[m.end():m.end() + 1] == ':'): return None
+    if re.match(r'(?:st|nd|rd|th)\b', unit) or _DAY.match(unit): return None
+    # one award and three awards, a story and stories, are counted in one unit
+    unit = re.sub(r's*(?:ies?|ys?|es?|s)\b', '', unit.replace('people', 'person'))
     return float(m.group(1) + m.group(3).replace(',', '')), m.group(2) + ('%' if unit.startswith('%') else unit)
 
 def yardstick(c, d):

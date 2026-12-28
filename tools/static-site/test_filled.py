@@ -968,6 +968,13 @@ class WhatIsFiledIsShown(OneBelief, unittest.TestCase):
             h = self.RS.finish(self.RS.render_media(c, c.tabs['w'])); part = h[h.index('Beliefs This Work Carries'):]; rows = [r for r in cells(part[:part.index('</table>')], 'td') if len(r) == 6]
             self.assertEqual([r[0][0] for r in rows], ['1', '2']); one, two = ([float(r[i][0]) for i in (3, 5)] for r in rows)
             self.assertTrue(rows[0][1][0].startswith('The city should plant'), 'the larger product is not first'); self.assertLess(one[0], two[0], 'the fixture has the largest linkage first already'); self.assertGreater(abs(one[1]), abs(two[1]))
+        # and with a linkage argued down far enough the belief that reads further from the middle comes second
+        c = self.site([dict(section='media', side='agree', claim='w', link='l'), dict(section='evidence', side='agree', claim='f'), dict(page='b1', section='media', side='agree', claim='w'), dict(page='b1', section='evidence', side='agree', claim='h')],
+                      [dict(key='w', kind='media', text='Trees, a book', type='Book'), dict(key='b1', kind='belief', text='A shaded street is quieter.', topic='t'), dict(key='l', kind='linkage', x='w', y='b', parent='b', etype='observational', erq='4', erp='2'),
+                       found('f', 'b', erq='4', erp='100'), found('h', 'b1', erq='2', erp='90')])
+        h = self.RS.finish(self.RS.render_media(c, c.tabs['w'])); part = h[h.index('Beliefs This Work Carries'):]; rows = [r for r in cells(part[:part.index('</table>')], 'td') if len(r) == 6]
+        one, two = ([float(r[i][0]) for i in (3, 5)] for r in rows); self.assertTrue(rows[0][1][0].startswith('A shaded street'), 'the larger carried truth is first, whatever its linkage')
+        self.assertLess(abs(one[1]), abs(two[1]), 'the fixture has the largest carried truth first already'); self.assertGreater(abs(one[0] * one[1]), abs(two[0] * two[1]))
 
 
 class WhatAFormTakesIsShown(unittest.TestCase):
@@ -1336,10 +1343,13 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
     def test_a_box_stuffed_with_marks_is_read_at_once(self):
         """A post can hold 65,536 characters. An address with 6,000 commas after it once took five seconds to read and 60,000 many minutes."""
         import time
-        for name, mark in (('commas', ','), ('question marks', '?'), ('brackets', ')'), ('dots', 'a.'), ('semicolons and dots', ';.'), ('angle brackets', '<a>'), ('comma words', ',a.b'), ('turned brackets', '](')):
-            for start in ('https://example.org/a', '10.1000/182', ''):
-                began = time.perf_counter(); IT.tidy_address(start + mark * (20000 // len(mark)))
-                self.assertLess(time.perf_counter() - began, 10, f'{name} after {start!r}')
+        for name, mark in (('commas', ','), ('question marks', '?'), ('brackets', ')'), ('dots', 'a.'), ('semicolons and dots', ';.'), ('angle brackets', '<a>'), ('comma words', ',a.b'), ('turned brackets', ']('),
+                           ('stars', '*'), ('underscores', '_'), ('apostrophes', "'"), ('closings', ')!'), ('commas and DOIs', ',10.1000/1'), ('openings', '('), ('letters', 'a')):
+            for start in ('https://example.org/a', 'https://example.org/a ', '10.1000/182', ''):
+                typed = start + mark * (20000 // len(mark))
+                for what, read in (('the address box', IT.tidy_address), ('a reading', self.RS.linked)):
+                    began = time.perf_counter(); read(typed)
+                    self.assertLess(time.perf_counter() - began, 4, f'{name} after {start!r}, in {what}')
 
     def test_each_address_of_a_source_is_a_link_of_its_own(self):
         """Five links on three pages held two or three addresses run together, and opened nothing."""
@@ -1375,7 +1385,20 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
                 ('https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2', ['https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2'], ''),
                 ('10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2', ['https://doi.org/10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2'], ''),
                 ('<https://doi.org/10.1000/182>', ['https://doi.org/10.1000/182'], ''), ('[https://example.org/a](https://example.org/a)', ['https://example.org/a'], ''), ('example.org/a,example.com/b', ['https://example.org/a', 'https://example.com/b'], ''),
-                ("www.example.org'", ['https://www.example.org'], ''), ('bbc.co.uk', ['https://bbc.co.uk'], ''), ('home.cern', ['https://home.cern'], '')):
+                ("www.example.org'", ['https://www.example.org'], ''), ('bbc.co.uk', ['https://bbc.co.uk'], ''), ('home.cern', ['https://home.cern'], ''),
+                # a DOI ends in no full stop, and another begins a second source; past a question mark a comma stands between two answers
+                ('N Engl J Med. 2020 Dec 31;383(27):2603-2615. doi: 10.1056/NEJMoa2034577. Epub 2020 Dec 10. PMID: 33301246.', ['https://doi.org/10.1056/NEJMoa2034577'], 'N Engl J Med. 2020 Dec 31;383(27):2603-2615. Epub 2020 Dec 10. PMID: 33301246'),
+                ('https://doi.org/10.1086/660696.', ['https://doi.org/10.1086/660696'], ''), ('10.1086/660696. Accessed 2026-12-01.', ['https://doi.org/10.1086/660696'], 'Accessed 2026-12-01'),
+                ('https://www.nejm.org/doi/full/10.1056/NEJMoa2034577.', ['https://www.nejm.org/doi/full/10.1056/NEJMoa2034577'], ''),
+                ('10.1016/j.jpubeco.2004.07.012,10.1257/aer.20160001', ['https://doi.org/10.1016/j.jpubeco.2004.07.012', 'https://doi.org/10.1257/aer.20160001'], ''), ('page 4,10.1000/182', ['https://doi.org/10.1000/182'], 'page 4'),
+                ('doi:10.1000/182;doi:10.1000/183', ['https://doi.org/10.1000/182', 'https://doi.org/10.1000/183'], ''), ('https://example.org/a,example.com/b', ['https://example.org/a', 'https://example.com/b'], ''),
+                ('https://trends.google.com/trends/explore?date=all&q=amazon.com,ebay.com', ['https://trends.google.com/trends/explore?date=all&q=amazon.com,ebay.com'], ''),
+                ('trends.google.com/trends/explore?q=kialo.com,debatemap.app&hl=en,https://example.org/a', ['https://trends.google.com/trends/explore?q=kialo.com,debatemap.app&hl=en', 'https://example.org/a'], ''),
+                ('https://example.org/a?x=1,2,https://example.org/b?y=3;www.example.org/c', ['https://example.org/a?x=1,2', 'https://example.org/b?y=3', 'https://www.example.org/c'], ''),
+                # the name of a site holds no comma and ends in no full stop, and nothing is left of the word that led to an address
+                ('https://www.example.org,see page 4', ['https://www.example.org'], 'see page 4'), ('https://example.org.', ['https://example.org'], ''), ('https://example.org:8080/a', ['https://example.org:8080/a'], ''),
+                ('City survey, https://example.org/a, page 4', ['https://example.org/a'], 'City survey, page 4'), ('City survey (see https://example.org/a, page 4)', ['https://example.org/a'], 'City survey (page 4)'),
+                ('See https://example.org/a, page 4', ['https://example.org/a'], 'page 4'), ('John.Smith@example.org', [], 'John.Smith@example.org')):
             with self.subTest(typed):
                 self.assertEqual(IT.web_addresses(typed), (links, beside)); kept = IT.tidy_address(typed)
                 self.assertEqual((IT.tidy_address(kept), IT.web_addresses(kept)[0]), (kept, links), 'what the tables keep reads as something else')
@@ -1772,7 +1795,14 @@ class WhatAFourthReadFound(OneBelief, unittest.TestCase):
         for typed, order in ((('40% (Library count, 2024)', '81% (Library count, 2023)'), [1, 0]), (('81 percent, Library count', '9%'), [0, 1]), (('1,200 copies', '900 copies (Press, 2024)'), [0, 1]),
                              (('40%', 'Library count 2024: 81%'), None), (('Fewer than half (Library count, 2024)', '81%'), None), (('3 of 5 clubs', '40 of 100 readers'), None), (('2024, 81%', '2023, 90%'), None),
                              ((('How many laughs an hour, as a measure of how entertaining it is', '4 laughs an hour'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None),
-                             ((('Audience score, as a measure of how entertaining it is', '40%'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None)):
+                             ((('Audience score, as a measure of how entertaining it is', '40%'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None),
+                             # one award and three awards are counted in one unit
+                             (('1 award, the publisher, 2026', '3 awards, the publisher, 2026'), [1, 0]), (('4 stars', '1 star'), [0, 1]), (('1 story', '12 stories'), [1, 0]), (('1 copy sold', '3,000 copies sold'), [1, 0]),
+                             (('1 day', '40 days'), [1, 0]), (('1 person cried', '40 people cried'), [1, 0]), (('1 movie', '3 movies'), [1, 0]), (('3 awards', '40 readers'), None),
+                             # and a day, a place on a list or the year a survey was made in is no reading
+                             (('12 Dec 2026, 7.9 of 10 on IMDb', '3 Dec 2026, 8.4 of 10 on IMDb'), None), (('12/12/2026: 81%', '3/12/2026: 90%'), None), (('2026-12-12, 81%', '2026-12-12, 90%'), None), (('2026-12, 81%', '2026-12, 90%'), None), (('12.12.2026, 81%', '3.12.2026, 90%'), None),
+                             (('24th of 100, AFI list', '25th of 100, AFI list'), None), (('2024 survey: 81%', '2023 survey: 90%'), None), (('81%: City library survey', '90%: City library survey'), [1, 0]),
+                             (('2024 readers', '1998 readers'), [0, 1]), (('3 novels', '1 novel'), [0, 1]), (('81/100', '90/100'), [1, 0])):
             with self.subTest(typed):
                 c = self.readings(*typed); rows = next(rows for _, rows in self.RS.work_criteria(c).values() if rows); self.assertEqual(len(rows), 2); h = self.RS.typed_table(c, rows)
                 self.assertEqual('class="rk"' in h, order is not None); self.assertEqual('Listed by title, because these are not all figures on one yardstick in one unit.' in words(h), order is None)
@@ -1840,6 +1870,61 @@ class WhatAFilingReaderFound(OneBelief, unittest.TestCase):
                 self.assertGreaterEqual(shown.count(at), {'belief': 2, 'work': 2, 'interest': 1, 'topic': 1, 'list': 2}[name]); found += shown.count(at)
                 self.assertNotIn(at, re.sub(r'<a [^>]*>[^<]*</a>|<[^>]*>', ' ', htmlmod.unescape(h)), 'an address is there as plain words')
         self.assertGreaterEqual(found, 8)
+
+
+class WhatTheLastReadFound(OneBelief, unittest.TestCase):
+    """The last reader of the code (December 2026) typed what people paste: citations, addresses in quotation marks, a number in the workbook."""
+
+    LINKS = staticmethod(lambda h: [htmlmod.unescape(u) for u in re.findall(r'<a href="([^"]+)" rel="nofollow noopener"', h)])
+
+    def test_an_address_among_somebodys_words_is_a_link_without_the_marks_around_it(self):
+        """31 C ('https://example.org/heat') was a link that ended in the quotation mark, which opens nothing."""
+        n = 0
+        for typed, links in (("31 C ('https://example.org/heat')", ['https://example.org/heat']), ('31 C (**https://example.org/heat**)', ['https://example.org/heat']), ('31 C, www.example.org/heat.', ['https://www.example.org/heat']),
+                             ('It is on https://en.wikipedia.org/wiki/Alien_(film)!', ['https://en.wikipedia.org/wiki/Alien_(film)']), ('(see https://example.org/a!)', ['https://example.org/a']),
+                             ('https://example.org/a[1], then https://example.org/b;', ['https://example.org/a[1]', 'https://example.org/b']), ('english.www.gov.cn', []), ('81% of 3.5 million', [])):
+            h = self.RS.linked(typed); n += len(links)
+            self.assertEqual(self.LINKS(h), links, typed); self.assertEqual(htmlmod.unescape(re.sub(r'<[^>]+>', '', h)), typed, 'the words changed')
+        self.assertGreater(n, 5)
+
+    def test_an_address_typed_in_a_source_or_a_measure_is_a_link_wherever_it_shows(self):
+        a = 'https://example.org/heat-poll'; long = 'https://example.org/' + 'a' * 150
+        c = self.site([dict(section='argument', side='agree', claim='r', imp='m', source=f'City survey, 2024, {a}'), dict(section='interest', side='agree', claim='i'), dict(page='m', section='interest_listing', claim='i')],
+                      [dict(key='r', kind='claim', text='Shade cools a street.', parent='b'), dict(key='m', kind='importance', x='r', y='b', parent='b'),
+                       dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b', measured_by=f'The yearly heat poll, at {a}')])
+        for name, h, before in (('the belief', self.belief(c), 'Measured by: The yearly heat poll, at'), ('its source', self.belief(c), 'City survey, 2024,'), ('the interest', self.RS.finish(self.RS.render_special(c, c.tabs['i'])), 'The yearly heat poll, at'),
+                                ('the importance page', self.RS.finish(self.RS.render_special(c, c.tabs['m'])), 'Measured by: The yearly heat poll, at')):
+            self.assertRegex(h, re.escape(before) + rf' <a href="{re.escape(a)}" rel="nofollow noopener">', name)
+        self.assertIn(f'<a href="{long}"', self.RS.source_line(dict(source=f'Tenants union, {long}'), {}))
+
+    def test_a_number_or_a_day_typed_in_the_workbook_reads_as_in_the_tables(self):
+        """31 typed as an interest's latest reading is a number to a spreadsheet, and it stopped the whole build with an error that named no page."""
+        import datetime
+        from openpyxl import load_workbook
+        d = tempfile.mkdtemp(prefix='filled-one-'); self.made.append(d); x = os.path.join(d, 'wb.xlsx'); figures = set(IT.CSV_NUMERIC); n = 0
+        page, edge = {k: 'a' for k in IT.PAGE_COLS if k not in figures}, {k: 'a' for k in IT.EDGE_COLS if k not in figures and k != 'section'}
+        IT.write_entry([dict(page, key='i', kind='interest')], [dict(edge, page='i', section='argument')], x, topics=[{k: 'a' for k in IT.TOPIC_COLS}], groups=[{k: 'a' for k in IT.GROUP_COLS}])
+        for typed, kept in ((31, '31'), (0.81, '0.81'), (datetime.datetime(2026, 12, 31), '2026-12-31'), (datetime.datetime(2026, 12, 31, 8, 30), '2026-12-31 08:30:00')):
+            wb = load_workbook(x)
+            for name in ('pages', 'edges', 'topics', 'groups'):
+                for cell, head in zip(wb[name][2], wb[name][1]):
+                    if cell.value == 'a': cell.value = typed
+            wb.save(os.path.join(d, 'typed.xlsx')); path = os.path.join(d, 'typed.xlsx')
+            for row in (*IT.read_entry(path)[0], *IT.read_entry(path)[1], *IT.read_topics(path), *IT.read_groups(path)):
+                for k, v in row.items():
+                    if v in ('i', 'interest', 'argument'): continue
+                    self.assertEqual(v, kept, k); n += 1
+        self.assertGreater(n, 150)
+        # and the page is drawn
+        c = self.site([dict(section='interest', side='agree', claim='i')], [dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b', if_true='30', if_false='34', latest='31', measured_by='1')])
+        self.assertIn('Latest reading (with source) 31', words(self.RS.finish(self.RS.render_special(c, c.tabs['i']))))
+
+    def test_a_belief_with_only_an_interest_on_no_side_has_a_part_started(self):
+        """The list of conflicts takes a belief at its first entry, whatever side that is on, and the one with more parts started comes first."""
+        neither = dict(section='interest_listing', claim='i'); paged = [dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b'), dict(key='b1', kind='belief', text='A shaded street is cooler.', topic='t')]
+        listed = lambda *entries: re.findall(r'<td class="rk">\d+</td><td class="t"><a href="p/([\w-]+)\.html', self.RS.finish(''.join(self.RS.render_resolve(self.site(entries, paged), 'x').values())))
+        crews = lambda page: dict(page=page, section='obstacle', side='agree', text='No crews.')
+        self.assertEqual([listed(), listed(neither), listed(crews('b1')), listed(crews('b'), crews('b1')), listed(neither, crews('b'), crews('b1'))], [[], ['b'], ['b1'], ['b1', 'b'], ['b', 'b1']])
 
 
 class ASideNobodyPricedIsNotWorthNothing(OneBelief, unittest.TestCase):

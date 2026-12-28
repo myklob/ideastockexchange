@@ -304,13 +304,16 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         import ise_tables as IT, render_site as RS, score_reference as SR
         base = [dict(key='a', kind='belief', text='The city should plant street trees.'), dict(key='b', kind='claim', text='Shade cools a street.', parent='a'),
                 dict(key='l', kind='linkage', x='b', y='a', parent='a'), dict(key='m', kind='importance', x='b', y='a', parent='a'), dict(key='u', kind='uniqueness', x='b', y='a', parent='a'),
-                dict(key='i', kind='interest', text='Renters want a cooler street.', parent='a'), dict(key='n', kind='linkage', x='b', y='i', parent='a')]
+                dict(key='i', kind='interest', text='Renters want a cooler street.', parent='a'), dict(key='n', kind='linkage', x='b', y='i', parent='a'),
+                dict(key='w', kind='media', text='Trees, a book', type='Book'), dict(key='q', kind='claim', text='The book was read in every city hall.'), dict(key='g', kind='claim', text='The book is well made.')]
         listed = dict(page='a', section='argument', side='agree', claim='b', link='l', imp='m', uniq='u'); at_stake = dict(page='m', section='interest_listing', claim='i', bearing='n')
-        reads = lambda key, section='argument': dict(page=key, section=section, side='agree', claim='a')
+        influence, quality = (dict(page='w', section=s, side='agree', claim=k) for s, k in (('impact', 'q'), ('argument', 'g')))
+        reads = lambda key, section='argument', claim='a': dict(page=key, section=section, side='agree', claim=claim)
         for back, loop in ((reads('b'), True), (reads('b', 'evidence'), True), (reads('b', 'prediction'), True), (reads('l'), True), (reads('m'), False), (reads('u'), True), (reads('i'), True), (reads('n'), True),
-                           (dict(page='b', section='component', claim='a', extra='lb: Y'), True), (reads('i', 'evidence'), False), (reads('b', 'falsify'), False)):
-            with self.subTest(back['page'], section=back['section']):
-                edges, folder = [listed, at_stake, back], tempfile.mkdtemp()
+                           (dict(page='b', section='component', claim='a', extra='lb: Y'), True), (reads('i', 'evidence'), False), (reads('b', 'falsify'), False),
+                           (reads('q', claim='w'), True), (reads('g', claim='w'), True), (reads('b', claim='w'), False), (reads('a', 'media', claim='w'), False)):
+            with self.subTest(back['page'], section=back['section'], claim=back['claim']):
+                edges, folder = [listed, at_stake, influence, quality, back], tempfile.mkdtemp()
                 try:
                     IT.write_csv(base, edges, folder); refused = False
                     try:

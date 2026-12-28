@@ -272,7 +272,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'reading from the interests listed on its own page, for supporters and for opponents alike, because an interest is at stake whichever '
              'side holds it. It is left blank when no interest with a page of its own is listed, and shown in grey while the leading interest&rsquo;s own page has '
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
-             f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
+             f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest with a page of its own, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
              'page it is used on, and the Scores list shows them use by use. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
              'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '

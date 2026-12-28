@@ -193,21 +193,30 @@ SITE_ENDINGS = set('com org net edu gov mil int info biz name pro mobi app dev i
                    'nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc '
                    'td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw'.split())
 _IN = f'[^{NEVER_IN_ADDRESS}]'
-# an address goes on past a comma unless another begins there, and ends where a link written as [words](address) turns from one to the other
-_ON = rf'(?![,;]{{1,3}}(?:https?://|www\.|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
+# an address goes on past a comma unless another begins there (one typed whole, a DOI or the name of a site), and ends where a link
+# written as [words](address) turns from one to the other
+_ON = rf'(?![,;]{{1,3}}(?:https?://|www\.|(?:doi:)?10\.\d{{4,9}}/|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
+# past its question mark a comma stands between two answers (q=amazon.com,ebay.com), and only one typed whole begins another
+_ASKED = r'(?![,;]{1,3}(?:https?://|www\.)|\]\()'
 # a DOI given out before 2000 can hold angle brackets: 10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2
 _DOI = rf'10\.\d{{4,9}}/(?:{_ON}(?:{_IN}|<{_IN}+>(?={_IN})))+'
-WHOLE_ADDRESS = re.compile(rf'https?://(?:(?:dx\.)?doi\.org/{_DOI}|(?=[\w-]+(?:\.[\w-]+)+)(?:{_ON}{_IN})+)', re.I)
-_TYPED = re.compile(rf'(?:doi:)?{_DOI}|(?:{_ON}{_IN})+', re.I)
+# the name of a site, which holds no comma, and what may follow it
+_PLACE = rf'[\w-]+(?:\.[\w-]+)+(?::\d+)?(?:(?=[/?#])(?:{_ON}(?!\?){_IN})*(?:\?(?:{_ASKED}{_IN})*)?)?'
+_WHOLE = rf'https?://(?:(?:dx\.)?doi\.org/{_DOI}|{_PLACE})'
+WHOLE_ADDRESS = re.compile(_WHOLE, re.I)
+_IN_WORDS = re.compile(rf'{_WHOLE}|(?<![\w.@/-])(?=www\.){_PLACE}', re.I)
+_TYPED = re.compile(rf'(?:doi:)?{_DOI}|{_PLACE}|(?:{_ON}{_IN})+', re.I)
 _SHORT = re.compile(rf'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+([a-z]{{2,24}})(?::\d+)?([/?#]{_IN}*)?', re.I)
-_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|\*+\s{4,}\*+|_+\s{4,}_+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
+_EMPTY = re.compile(r'\(\s*\)|\[\s*\]|<\s*>|"\s{4,}"|\'\s{4,}\'|`\s{4,}`|(?<!\*)\*+\s{4,}\*+|(?<!_)_+\s{4,}_+|\u2018\s{4,}\u2019|[\u201c\u201e]\s{4,}[\u201c\u201d]|\u00ab\s{4,}\u00bb|(?<=\s{4})(?:[?:\u2026]|\.{3,})')
 _FILE = {'pdf', 'html', 'htm', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'png', 'jpg', 'jpeg', 'gif', 'json', 'xml', 'php'}
 
-def _trimmed(url, before=''):
+def _trimmed(url, before='', said=False):
     """An address without what it was typed in: a list's comma, a closing quote, or a bracket that was opened before it. A full
-    stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!), and so does an
-    apostrophe, a star or an underscore unless the same mark stands right before the address (the words `before` it)."""
+    stop or an exclamation mark stays, because an address can end in one (Martin_Luther_King_Jr., Jeopardy!), but a DOI ends in
+    no full stop, and in a sentence (`said`) either is the sentence's own. An apostrophe, a star or an underscore stays unless
+    the same mark stands right before the address (the words `before` it)."""
     around = ''.join(q for q in "'*_" if q in re.search(r'[^\w\s]*_*$', before[-9:]).group())
+    ends = '.!' if said else '.' if re.search(r'(?:^|[/:])10\.\d{4,9}/', url) else ''
     end, n = len(url), {c: url.count(c) for c in '()[]{}'}
     def off(k):
         nonlocal end
@@ -220,10 +229,16 @@ def _trimmed(url, before=''):
         while dots < end and url[end - 1 - dots] == '.': dots += 1
         if dots >= 3: off(dots)
         elif dots < 2 and url[max(0, end - 1 - dots):end - dots] in tuple(',;:?\u2019\u2026'): off(1 + dots)
+        elif url[end - 1] in ends: off(1)
         if end and url[end - 1] in around: off(1)
         if end and (loose(url[end - 1]) or end > 1 and url[end - 1] == '.' and loose(url[end - 2])): off(1)
         if end == was: break
     return url[:end]
+
+def addresses_in(text):
+    """Each web address among somebody's words, one typed whole or one that starts with www.: where it starts, and the address
+    without the marks it stands in or the punctuation of the sentence around it."""
+    return [(m.start(), _trimmed(m.group(), text[max(0, m.start() - 9):m.start()], said=True)) for m in _IN_WORDS.finditer(text)]
 
 def web_addresses(typed):
     """What somebody typed where a web address goes, read as ([each address, whole], what else was typed there). An address
@@ -253,6 +268,9 @@ def web_addresses(typed):
         # what an address was typed in, and the word that led to it, say nothing once it is a link. Only the place of one
         # taken out is four spaces wide, so a mark around anybody's words is left where it is
         for _ in range(3): beside = _EMPTY.sub(lambda m: ' ' * len(m.group()), beside)
+        beside = re.sub(r'(?:^|(?<=[\s([]))(?:see|source|at|from|via|doi|url):?(?=\s{4})', ' ', beside, flags=re.I)
+        # and of two marks with nothing left between them, one: "City survey, https://..., page 4"
+        beside = re.sub(r'\(\s{4,}[,;:.]*\s*', '(', re.sub(r'[,;:](?=\s{4,}[,;:.)])|\.(?=\s{4,}\.)', ' ', beside))
         beside = re.sub(r'[\[\]]', '', beside)
         beside = re.sub(r'\s+(?=[,;.)])', '', ' '.join(beside.split())).strip(' ,;.')
         beside = re.sub(r'^\(([^()]*)\)$', r'\1', beside).strip(' ,;.')
@@ -626,6 +644,13 @@ def _filled(v):
     return v is not None and str(v).strip() != ''
 
 
+def _as_csv(col, v):
+    """A cell of the workbook as the same cell of a CSV is read. A spreadsheet keeps 31 typed where words go as a number and a day
+    as a date, and a page that looks for an address in it, or drops its closing full stop, stops the build."""
+    if col in CSV_NUMERIC or isinstance(v, str): return v
+    return str(v)[:-9] if str(v).endswith(' 00:00:00') else str(v)
+
+
 def _csvnum(v):
     """A number from a spreadsheet comes back typed; the same number from a CSV comes back as text. Coerce the
     columns that are numbers so the two sources produce identical rows, and leave anything unparseable alone
@@ -707,7 +732,7 @@ def _read_table(path, name):
     ws = wb[name]; head = [c.value for c in ws[1]]
     rows = []
     for r in ws.iter_rows(min_row=2, values_only=True):
-        d = {h: v for h, v in zip(head, r) if h and _filled(v)}
+        d = {h: _as_csv(h, v) for h, v in zip(head, r) if h and _filled(v)}
         if d: rows.append(d)
     return _live(name, rows)
 
@@ -792,7 +817,7 @@ def read_entry(path):
         head = [c.value for c in ws[1]]
         rows = []
         for r in ws.iter_rows(min_row=2, values_only=True):
-            d = {h: v for h, v in zip(head, r) if h and _filled(v)}
+            d = {h: _as_csv(h, v) for h, v in zip(head, r) if h and _filled(v)}
             if d: rows.append(d)
         out.append(_live(name, rows))
     return out[0], out[1]
