@@ -707,15 +707,19 @@ Under its Contribute heading, at the foot, a page says once what a form does and
 `reading.html#take-part` for what happens next, the git path and the ways in without an account. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
 they type against every claim in `data/claims_index.json`, which `build()` writes from the FULL tables, drafts
 included, beliefs, claims and interests each with its kind (an interest form matches interests only). A
-near-identical claim (`similarity.MERGE`) that is already a row on the page turns the button into "open it and
-vote", or into "send what is new about it" once something is typed beside the claim; one that is elsewhere on the site turns it into "add it here as well"; a close one (`similarity.FLAG`) is
-shown with an agree and a disagree link while the button stays. "Copy as text" puts the submission on the
+claim whose very words were typed (`fold()`: capitals, spaces, the shape of a quotation mark and a full stop at the end
+aside) turns the button into "open it and vote" where the page lists it (`listedHere()`), or into "send what is new about it"
+once something is typed beside the claim, and into "add it here as well" where it is elsewhere on the site. One that only
+reads alike (`similarity.FLAG`) is shown with an agree and a disagree link and is sent as typed, because one word put for
+another turns a claim round as often as not, and which of the two it is takes the checks intake makes: a rule of the
+page's own at `similarity.MERGE` took 296 of 300 reasons turned round for the reasons they answered. "Copy as text" puts the submission on the
 clipboard, in the shape the intake parses, for a reader without an account. The intake Action (`intake.py`, on
-issue open or edit) re-checks with the Python engine and either records a vote in `content/votes.csv`, converts a
+issue open or edit) checks with the Python engine and either records a vote in `content/votes.csv`, converts a
 duplicate into a vote (and, when the claim is not yet a row on the page it was filed on, opens a pull request
 adding just that row; when it is and the form holds something the row does not, the issue stays open for the
 maintainer), or opens a pull request with the new rows. An edited issue brings its pull request up to
-date rather than opening a second; an issue edited into a duplicate closes the one its first version opened.
+date rather than opening a second; one edited into a duplicate, or refused, closes the one its first version opened, and
+a vote the first version counted and the new one does not cast is taken back.
 `.github/workflows/check.yml` runs the test suite, the templates check, the contract and a full render on every
 pull request that touches the site, so "merge when its checks pass" has a check to mean.
 

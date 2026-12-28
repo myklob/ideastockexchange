@@ -619,25 +619,7 @@ class _Filer:
                     else: self.unknown(n, r, where)
 
     # ----------------------------------------------------------------------------------------- the walk
-    def own_addresses(self):
-        """A web address inside a page's own words, on a line that carries those words, is the page's. The reader has no
-        tables, so it took the address for the line's source, and stopped where the line gives a source besides."""
-        moved = [n for n in self.post.nodes if n.moved_address]
-        if not moved: return
-        pages = {_wf(p.get('text')) for p in self.t.pages if '://' in str(p.get('text')) or 'www.' in str(p.get('text'))}
-        for n in moved:
-            if _wf(n.typed) not in pages: continue
-            n.words, n.moved_address = n.typed, None
-            if 'address' in n.fields and n.fields['address'].line == n.line_no: del n.fields['address']
-            ours = lambda m: m.line == n.line_no and m.code in ('E-TWO-ADDRESSES', 'N-ADDRESS')
-            if any(ours(m) for m in self.post.stops):
-                self.post.stops[:] = [m for m in self.post.stops if not ours(m)]
-                n.bad = any(m.line == n.line_no for m in self.post.stops)
-            self.post.notices[:] = [m for m in self.post.notices if not ours(m)]
-            n.repairs[:] = [m for m in n.repairs if not ours(m)]
-
     def run(self):
-        self.own_addresses()
         self.names()
         for n in self.post.orphans:
             if n.label is not None and n.label.id == 'house.new-topic' and not n.bad: self.request(n, None)
@@ -1694,10 +1676,23 @@ class _Row:
         self.idx, self.node, self.new = idx, node, new
 
 
+def _own_addresses(post, tables):
+    """A web address inside a page's own words, on a line that carries those words, is the page's. The reader has no tables, so it
+    took the address for the line's source, or stopped at a second one and read neither the side of the line nor anything
+    under it: the post is read again, told which of its sentences are a page's."""
+    holds = lambda v: '://' in str(v) or 'www.' in str(v)
+    typed = {n.typed for n in post.nodes if n.typed and holds(n.typed)} if not post.strict else ()
+    if not typed: return
+    pages = {_wf(p.get('text')) for p in tables.pages if holds(p.get('text'))}
+    own = {x for x in typed if _wf(x) in pages}
+    if own: vars(post).update(vars(R.read(post.text, post.asked, own=own)))
+
+
 def file(post, tables, matcher=None, login='anonymous', date=None, issue=0):
     """The rows a read post adds to an intake.Tables, and everything said about them (Filed). When the post has no
     stop the new pages and rows are added to `tables` and the opened cells filled; the caller writes them, and the
     votes with apply_votes. matcher is an intake.Matcher, built from tables.content when a line first needs one."""
+    _own_addresses(post, tables)
     level = {}
     for n in post.nodes: level[n.line_no] = level.get(n.parent.line_no, 0) + 1 if n.parent is not None else 0
     # the walk takes a few calls per step in, and a post may go as deep as its length allows (DEPTH WITHOUT LIMIT)

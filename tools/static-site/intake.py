@@ -12,13 +12,15 @@ submitted form as markdown, one "### Label" heading per field with the value und
 field was left empty), so the first job is to read that back.
 
 The second job is the one the owner asked for: a claim that is already on the site must not be added twice.
-The page checks as the reader types, with a port of the same measure, and this checks again with the real one
-(similarity.py, over the full tables, drafts included). At or above MERGE the submission is the existing claim
-and is counted as the submitter's vote for it; if that claim is not yet a row on the page it was submitted to,
+The page shows the claims that read alike as the reader types, with a port of the same measure, and stops a post only
+where the words are the very ones of a claim it lists; every other call is made here, with the real measure
+(similarity.py, over the full tables, drafts included). At or above MERGE, and saying neither the opposite nor another
+thing with one word put for another (same_claim), the submission is the existing claim and is counted as the submitter's vote for it; if that claim is not yet a row on the page it was submitted to,
 a pull request adds just that row, so the placement the reader proposed is kept. If it is a row there and the form
 holds something the row does not (a newer reading, another source), the vote is counted and the issue stays open for
 the maintainer, because no post changes a stored row (not_there_yet). A work is matched by its title and never with a
-claim, and words for a cell that is only words (CELLS_ONLY) are matched with nothing. Between FLAG and MERGE the rows
+claim, and words for a cell that is only words (CELLS_ONLY) are matched with nothing but the same words in the same part
+of that page (there_already). Between FLAG and MERGE the rows
 are added and the maintainer is shown the near matches to decide. A vote never moves a score; it is recorded in
 content/votes.csv, one row per (page, on, login), latest wins, and the site shows it next to the analysis as what
 people think. `on` is empty for a vote on whether a claim is true, and is the page a row sits on for a vote on
@@ -73,10 +75,11 @@ Decisions on the outline form, where the spec left a choice:
   rebased onto a newer default branch (Git.branch), so it adds rows and takes out none merged meanwhile. It may then
   need the conflict any two pull requests that add rows at one place need, and says so on GitHub, rather than
   removing a row nobody sees go.
-- An edited issue is the post. A vote an earlier version of it counted on the default branch that this version does
-  not cast is taken back in the same commit as this version's votes, and a version that stops takes back all of
-  them, since nothing in a stopped post counts. So a line that cast a vote by mistake (a denial read as the claim it
-  denies) can be undone by editing the issue.
+- An edited issue is the post, whichever form it came from. A vote an earlier version of it counted on the default
+  branch that this version does not cast is taken back in the same commit as this version's votes, and a version that is
+  refused or stops takes back all of them, since nothing in it counts, and closes the pull request the earlier one opened.
+  So a line that cast a vote by mistake (a denial read as the claim it denies) can be undone by editing the issue. A step
+  of the site's own that fails (StepFailed: a push, a check) is no answer to the sender, and undoes nothing.
 """
 import argparse, csv, datetime, json, math, os, re, shutil, subprocess, sys, tempfile
 
@@ -177,6 +180,10 @@ class IntakeError(Exception):
     """Something the workflow should fail on, with the message already fit to print."""
 
 
+class StepFailed(IntakeError):
+    """A step of the site's own that did not work (a git or gh command, a check of the tables), and no fault in what was sent."""
+
+
 # ------------------------------------------------------------------------------------------- the issue
 def parse_body(body):
     """The rendered issue form back into {label: value}. An empty field renders as _No response_. A line inside a
@@ -224,6 +231,7 @@ def submission(issue):
     if form is None: raise IntakeError("this issue did not come from one of the site's forms; nothing to do")
     # a sentence, a source or a figure is one line in the tables however its box was typed; an outline, and a note to the maintainer, are as typed
     fields = {fid: v.strip() if form == 'outline' or fid == 'why' else ' '.join(v.split()) for fid, v in ((fid, parsed.get(label) or '') for label, fid in FIELDS[form].items())}
+    fields.update({fid: key_typed(fields[fid]) for fid in ('page', 'row', 'on') if fid in fields})
     when = (issue.get('updated_at') or issue.get('created_at') or '')[:10]
     return {'form': form, 'fields': fields, 'number': int(issue.get('number') or 0),
             'login': (issue.get('user') or {}).get('login') or 'anonymous',
@@ -391,20 +399,62 @@ def left_out(f):
     return out + [f'{LEFT_OUT}{x}. The Respond link beside an argument fills in that box and the Kind of post that goes with it.' for x in boxes(f, unused_row(f))]
 
 
-def not_there_yet(f, tables, key):
-    """The filled-in boxes an entry of this kind takes and whose words are nowhere on the entry this claim already has on the
-    page: a newer reading, another source. None where the claim is not listed on that page."""
-    mine = [e for e in tables.edges if e.get('page') == f.get('page') and e.get('claim') == key]
-    mine = [e for e in mine if e.get('section') == f.get('section')] or mine
-    if not mine: return None
-    fold, page = _fold, tables.by_key.get(key) or {}
-    held = [page.get('where_found')]           # where a work is found is on the work's own page
-    for e in mine: held += [*(e.get(c) for c in IT.EDGE_COLS if c != 'extra'), *IT.parse_extra(e.get('extra')).values(), (tables.by_key.get(e.get('who')) or {}).get('text')]
-    held = {fold(v) for v in held} - {''}
-    figures = {_number(v) for v in held} - {None}
-    known = lambda v: not fold(v) or fold(v) in held or fold(_cell(IT.tidy_address(v))) in held or _number(v) in figures
-    other = {fid for ids, sections, _ in ONLY_FOR if f.get('section') not in sections for fid in ids}.union(('page', 'section', 'side', 'text', 'tag', 'row'))
-    return boxes(f, [fid for fid in FIELDS['contribution'].values() if fid not in other and not known(f.get(fid))])
+def cells(e):
+    """An entry as {the name of a cell: what it holds}: its own columns, and the details kept in the one called extra."""
+    return {**{c: e.get(c) for c in IT.EDGE_COLS if c != 'extra' and e.get(c) not in (None, '')},
+            **{f'extra {k}': v for k, v in IT.parse_extra(e.get('extra')).items()}}
+
+
+def cells_typed(f, tables, claim=None):
+    """The cells of the entry this form would add, without who sent it and when."""
+    e = topic_row(f, claim) if tables.is_topic(f['page']) else page_row(f, tables, claim)
+    more = provenance({'fields': f, 'login': '', 'date': ''})
+    return {**cells(e), **{f'extra {k}': more[k] for k in ('url', 'checked', 'tag') if k in more}}
+
+
+# the parts where a cell says whose an entry is, so that the same words can stand there once for each
+WHOSE = {**dict.fromkeys(('interest', 'assumption', 'alternative', 'motive', 'obstacle', 'bias', 'topic_values', 'engagement'), 'side'), 'stack': 'category'}
+
+
+def there_already(f, tables, key=None):
+    """The entries of the page that say what the form says: those that list the page `key`, the ones in the part the form is for
+    before any other (a topic can list a claim in several), or else those of that part that are only words, and the same ones."""
+    on = [e for e in tables.edges if e.get('page') == f['page']]
+    part = [e for e in on if e.get('section') == f['section']]
+    mine = [e for e in part if e.get('claim') == key] or [e for e in on if e.get('claim') == key and not tables.is_topic(f['page'])] if key else []
+    if mine: return mine
+    text, new, whose = _fold(f['text']), cells_typed(f, tables), WHOSE.get(f['section'])
+    cell = next((c for c, v in new.items() if _fold(v) == text), 'text')
+    # the values a side of a topic advertises stand in one cell, "fairness; player safety"
+    says = lambda held: text in map(_fold, str(held or '').split(';') if f['section'] == 'topic_values' else [held])
+    return [e for e in part if not e.get('claim') and (have := cells(e)) and says(have.get(cell)) and (not whose or have.get(whose) == new.get(whose))]
+
+
+def not_there_yet(f, tables, mine):
+    """The filled-in boxes an entry of this kind takes and whose words are not in the cell this form would put them in, on any of
+    `mine`, the entries the page already has for the claim: a newer reading, another source, a result reported in the words
+    of a forecast."""
+    import outline_names as N
+    page, section, key = f['page'], f['section'], mine[0].get('claim')
+    found = (tables.by_key.get(key) or {}).get('where_found') if section == 'media' else ''      # on the work's own page
+    have, typed = [cells(e) for e in mine], cells_typed(f, tables, key)
+    addresses = {a for h in have for v in (*h.values(), found) if isinstance(v, str) for a in (*IT.web_addresses(v)[0], *(a for _, a in IT.addresses_in(v)))}
+    # the kind a part's own form sends says no more than the part and the side do
+    where = ('topic' if tables.is_topic(page) else tables.kind(page), section, f['side'], *((tables.by_key.get(k) or {}).get('type') for k in (page, key)))
+    plain = {N.default_kind(*where, from_row=r)[0] for r in (False, True)}
+    within = lambda v, words: bool(_fold(v)) and re.search(rf'(?<!\w){re.escape(_fold(v))}(?!\w)', _fold(words)) is not None
+    def says(held, v):
+        a, b = _number(held), _number(v)
+        return a == b if a is not None and b is not None else _fold(held) == _fold(v)
+    def there(fid):
+        v = f[fid]
+        if fid == 'url' and IT.tidy_address(v) in addresses or fid == 'tag' and v in plain or fid in ('source', 'date') and within(v, found): return True
+        rest = cells_typed({**f, fid: ''}, tables, key)
+        its = {c: x for c, x in typed.items() if rest.get(c) != x}
+        if section == 'criteria' and fid in ('source', 'reading'): return any(within(v, h.get('extra reading')) for h in have)
+        return bool(its) and any(all(says(h.get(c), x) for c, x in its.items()) for h in have)
+    other = {fid for ids, sections, _ in ONLY_FOR if section not in sections for fid in ids}.union(('page', 'section', 'side', 'text', 'row'))
+    return boxes(f, [fid for fid in FIELDS['contribution'].values() if fid not in other and (f.get(fid) or '').strip() and not there(fid)])
 
 
 def typed_notes(f, tables):
@@ -420,8 +470,8 @@ def typed_notes(f, tables):
 
 
 def _fold(v):
-    """Typed words as they are compared: in small letters, with one space between them and no full stop at the end."""
-    return ' '.join(str(v or '').lower().split()).strip(' .')
+    """Typed words as they are compared: in small letters, with straight quotes, one space between them and no full stop at the end."""
+    return ' '.join(str(v or '').lower().translate({0x2018: "'", 0x2019: "'", 0x201c: '"', 0x201d: '"'}).split()).strip(' .')
 
 
 def _number(v):
@@ -435,7 +485,7 @@ def estimate(f, tables):
     row only when it is one; the units become the row's category, the column the page reads them from; who
     gains or pays becomes the row's interest when it names an interest page by key or by its words. A note on
     what was typed and not copied starts with LEFT_OUT, so the sender is told as well as the maintainer."""
-    cols, notes = {}, []
+    cols, notes, signed = {}, [], {}
     for fid, col in ESTIMATE:
         raw = (f.get(fid) or '').strip()
         if not raw: continue
@@ -444,8 +494,13 @@ def estimate(f, tables):
             alone = ' Write the number alone, and what it counts (dollars, for one) in Units.' if _number(re.sub(r'[^\d.,-]', '', raw)) is not None else ''
             notes.append(f'{LEFT_OUT}{boxes(f, (fid,))[0]}. It is not a number.{alone}'); continue
         if x < 0: notes.append(f'{raw} was typed as negative; magnitudes are written positive and the side says whether it is a cost.')
-        x = abs(x)
+        signed[col], x = x, abs(x)
         cols[col] = int(x) if x == int(x) else x
+    ends = [signed[c] for c in ('mag_low', 'mag_high') if c in signed]
+    if len(ends) == 2 and min(ends) < 0:
+        low, high = sorted((cols.pop('mag_low'), cols.pop('mag_high')))
+        if max(ends) <= 0: cols.update(mag_low=low, mag_high=high)      # -500 to -100 is 100 to 500
+        else: notes.append(f'{LEFT_OUT}{", ".join(boxes(f, ("mag_low", "mag_high")))}. One end is below zero and the other above it. Both are written positive, and the side says whether it is a cost.')
     lo, hi, mid = cols.get('mag_low'), cols.get('mag_high'), cols.get('magnitude')
     if lo is not None and hi is not None and lo > hi:
         notes.append(f'{LEFT_OUT}{", ".join(boxes(f, ("mag_low", "mag_high")))}. The low end is above the high end.')
@@ -660,10 +715,11 @@ NOTES = {
 }
 
 
-def rows_for(sub, tables):
+def rows_for(sub, tables, matcher=None):
     """The rows a submission adds, in the shape the existing rows of that section have, and the notes the PR
     should carry. A contribution to a page adds one page and one row (the text-only sections add a row alone);
-    a contribution to a topic cell adds one row with the topic as its page."""
+    a contribution to a topic cell adds one row with the topic as its page. A reason typed with a proposed belief that is a
+    claim the site has (matcher) is listed by the page it has."""
     f, form = sub['fields'], sub['form']
     pages, edges, notes = [], [], []
     if form == 'contribution':
@@ -691,13 +747,23 @@ def rows_for(sub, tables):
         notes.append('Strength and positivity are left empty; both are typed by a person, never scored.')
         notes.append('Who proposed the belief, and when, is one new line in content/proposals.csv: no row points at a new belief to carry it.')
         pages.append(row)
+        listed = {_fold(text): 'It is the belief itself'}
         for side in SIDES:
             reason = f[side]
             if not reason: continue
-            rk = tables.new_key(reason)
-            r = {'key': rk, 'kind': 'claim', 'text': reason, 'parent': key}
-            if topic: r['topic'] = topic
-            pages.append(r)
+            known = same_claim(reason, matcher.nearest(reason, kinds=('belief', 'claim'))) if matcher else None
+            rk = known['key'] if known else None
+            twice = listed.get(_fold(reason)) or listed.get(rk)
+            if twice:
+                notes.append(f'{LEFT_OUT}{boxes(f, (side,))[0]}. {twice}, and a page lists a claim once.')
+                continue
+            if known: notes.append(f'{ALREADY}the reason to {side} is the claim [{known["text"]}]({page_link(rk)}), so the belief lists that page and no second one is added.')
+            else:
+                rk = tables.new_key(reason)
+                r = {'key': rk, 'kind': 'claim', 'text': reason, 'parent': key}
+                if topic: r['topic'] = topic
+                pages.append(r)
+            listed[_fold(reason)] = listed[rk] = f'It is the reason to {side} as well'
             edges.append(stamp({'page': key, 'section': 'argument', 'side': side, 'claim': rk}, sub))
         if f['source']: notes.append('Source given: ' + f['source'])
     else:
@@ -707,6 +773,7 @@ def rows_for(sub, tables):
 
 
 WORDING = 'Wording: '
+ALREADY = 'Already on the site: '
 
 def wording_notes(pages, edges):
     """One note for each claim just typed that points outside itself (standalone.py). The post is still filed: the
@@ -718,6 +785,32 @@ def wording_notes(pages, edges):
         said = ST.why(text)
         if said: out.append(f'{WORDING}in "{text}", {said} The build does not pass until the sentence names it; edit the wording in this pull request.')
     return out
+
+
+def same_claim(text, near):
+    """The claim on the site that these words are, among the ones they read nearest to, or None: it reads alike and says the same,
+    not a denial of it, not turned round, not with one word swapped ('expand' for 'reduce')."""
+    hit = near[0] if near else None
+    if not hit or hit['score'] < MERGE or hit['opposite'] or reverses(text, hit['text']) or substitutes(text, hit['text']): return None
+    return hit
+
+
+def circle(tables, pages=(), edges=()):
+    """Refuses entries that would make an argument rest on itself, which no score could then be worked out for."""
+    loops = cycles_in_tables([*tables.pages, *pages], [*tables.edges, *edges])
+    if not loops: return
+    said = ' -> '.join(loops[0])
+    if cycles_in_tables(tables.pages, tables.edges): raise StepFailed('the tables already make a circular argument: ' + said)
+    raise IntakeError('adding these rows would make a circular argument: ' + said)
+
+
+def listed_as(e):
+    """What an entry is on its page, in plain words: a reason to agree, a cost, a weaker version."""
+    section, side = e.get('section'), e.get('side') or ''
+    own = {'argument': ('a reason to agree', 'a reason to disagree'), 'cba': ('a benefit', 'a cost')}.get(section)
+    if section == 'similar': return 'a stronger version' if side == 'extreme' else 'a weaker version'
+    if side not in SIDES: return one_thing(section)
+    return own[side == 'disagree'] if own else f'{one_thing(section)} on the side {"for" if side == "agree" else "against"} it'
 
 
 def place_existing(sub, tables, hit):
@@ -757,13 +850,36 @@ def record_vote(rows, key, login, vote, issue, date, on=''):
     return kept
 
 
+class Ballot:
+    """What one version of an issue does to content/votes.csv. An edited issue is the post, so a vote an earlier version of it
+    counted is taken back (`back`) unless this version casts it too (`keep`, as (key, on))."""
+
+    def __init__(self, path, sub, keep=()):
+        self.path, self.sub, self.keep = path, sub, set(keep)
+        self.back = [(r['key'], r.get('on', '')) for r in read_votes(path) if self.gone(r)]
+
+    def gone(self, r):
+        return r.get('issue') == str(self.sub['number']) and r['login'] == self.sub['login'] and (r['key'], r.get('on', '')) not in self.keep
+
+    def write(self, votes=()):
+        rows = [r for r in read_votes(self.path) if not self.gone(r)]
+        for v in votes: rows = record_vote(rows, v['key'], v['login'], v['vote'], v['issue'], v['date'], v.get('on', ''))
+        write_votes(self.path, rows)
+
+    def said(self):
+        """The sentence that tells the sender so, or ''."""
+        many = len(self.back) > 1
+        return (f'Taken back: {len(self.back)} vote{"s" if many else ""} an earlier version of this issue counted, which this '
+                f'version does not cast.') if self.back else ''
+
+
 # ------------------------------------------------------------------------------------------- duplicates
 class Matcher:
     """The real measure over exactly the claims the page sees. A submitted text is scored against every claim
     the way Similarity.between scores two pages, with the word and 4-gram weights built over the same list
     the page loads from claims_index.json (beliefs, claims and interests, drafts included). The site's own
-    Similarity weights over a different list, and a weight that differs by a hair is enough to put a text on
-    opposite sides of FLAG or MERGE here and on the page, which is the one thing the two must never do. A
+    Similarity weights over a different list, and a weight that differs by a hair is enough to put a claim on
+    opposite sides of FLAG here and on the page, so that the reader and the maintainer are shown different claims. A
     section matches only the kinds its rows point at (`kinds`), as the page does."""
 
     def __init__(self, content):
@@ -858,7 +974,7 @@ class Git:
     def __call__(self, *args, ok=True):
         code, out = self.run(list(args), cwd=self.root)
         self.log.append((list(args), code, out))
-        if ok and code != 0: raise IntakeError(f'{" ".join(args[:3])} failed:\n{out.strip()}')
+        if ok and code != 0: raise StepFailed(f'{" ".join(args[:3])} failed:\n{out.strip()}')
         return code, out
 
     def identity(self):
@@ -867,14 +983,22 @@ class Git:
     def commit(self, paths, message):
         self('git', 'add', '--', *paths); self('git', 'commit', '-m', message)
 
+    def commit_if_new(self, paths, message):
+        """Commits what changed in these files; False where nothing did, which is no fault of anybody's."""
+        self('git', 'add', '--', *paths)
+        if self('git', 'commit', '-m', message, ok=False)[0] == 0: return True
+        if self('git', 'diff', '--cached', '--quiet', ok=False)[0] != 0: raise StepFailed(f'what this run had to write to {self.base} could not be committed')
+        return False
+
     def push_master(self, paths, message, reapply, tries=3):
         """Straight to the default branch, and again after a rebase when something else got there first, until
         it lands or the tries run out. Where that changed one of these files too, the vote is applied again on top of
         what is there, whether git could join the two or not: what a run writes is worked out from the whole file, and latest wins
-        makes it the same answer. A push made with the workflow's own
+        makes it the same answer. A form corrected on the day it was sent casts the very vote it cast before, and then there is
+        nothing to push. A push made with the workflow's own
         token starts no push-triggered run, so the publish workflow is started by hand once the vote is in."""
         if self.start is None: self.start = self.version()
-        self.commit(paths, message)
+        if not self.commit_if_new(paths, message): return
         for n in range(tries):
             code, _ = self('git', 'push', 'origin', f'HEAD:{self.base}', ok=n == tries - 1)
             if code == 0: break
@@ -884,10 +1008,7 @@ class Git:
             if code != 0 or self('git', 'diff', '--quiet', self.start, f'origin/{self.base}', '--', *paths, ok=False)[0] != 0:
                 self('git', 'reset', '--hard', f'origin/{self.base}')
                 reapply()
-                try: self.commit(paths, message)
-                except IntakeError:
-                    if self('git', 'diff', '--cached', '--quiet', ok=False)[0] != 0: raise
-                    break       # what landed is the very thing this run was about to write
+                if not self.commit_if_new(paths, message): break       # what landed is the very thing this run was about to write
         code, out = self('gh', 'workflow', 'run', 'pages.yml', '--ref', self.base, ok=False)
         if code != 0:
             print(f'::warning::The vote is on {self.base} but the publish workflow could not be started, so the site '
@@ -957,8 +1078,8 @@ class Git:
             print(f'::error::GitHub Actions is not allowed to open pull requests in this repository. Open Settings, '
                   f'Actions, General, Workflow permissions, tick "{PR_SETTING}", save, and re-run this workflow '
                   f'(or edit the issue). The branch {head} is pushed; the pull request is not open.')
-            raise IntakeError(f'pull request refused by the repository setting "{PR_SETTING}"')
-        raise IntakeError(f'gh pr create failed:\n{out.strip()}')
+            raise StepFailed(f'pull request refused by the repository setting "{PR_SETTING}"')
+        raise StepFailed(f'gh pr create failed:\n{out.strip()}')
 
 
 # ------------------------------------------------------------------------------------------- an outline
@@ -1061,15 +1182,8 @@ def process_outline(sub, tables, git, matcher, content, workbook):
     votes_path = os.path.join(content, 'votes.csv')
     # an edited issue is the post: a vote an earlier version of it counted that this version does not cast is taken
     # back, and a post that stops casts none (H)
-    keep = set() if filed.stops else {(v['key'], v.get('on', '')) for v in filed.votes}
-    back = [(r['key'], r.get('on', '')) for r in read_votes(votes_path)
-            if r.get('issue') == str(n) and r['login'] == login and (r['key'], r.get('on', '')) not in keep]
-    def recorded(votes):
-        rows_ = [r for r in read_votes(votes_path) if not (r.get('issue') == str(n) and r['login'] == login and (r['key'], r.get('on', '')) in back)]
-        for v in votes: rows_ = record_vote(rows_, v['key'], v['login'], v['vote'], v['issue'], v['date'], v.get('on', ''))
-        write_votes(votes_path, rows_)
-    took = (f'Taken back: {len(back)} vote{"s" if len(back) > 1 else ""} an earlier version of this issue counted, which this '
-            f'version does not cast.') if back else ''
+    ballot = Ballot(votes_path, sub, () if filed.stops else {(v['key'], v.get('on', '')) for v in filed.votes})
+    back, recorded, took = ballot.back, ballot.write, ballot.said()
     if filed.stops:
         earlier = git.has_branch(n)
         if earlier:
@@ -1091,7 +1205,7 @@ def process_outline(sub, tables, git, matcher, content, workbook):
         return {'did': 'stops', 'stops': [m.text for m in filed.stops], 'reply': reply, 'filed': filed}
     rows, asks = bool(filed.pages or filed.edges or filed.changed), filed.requests + filed.corrections
     if rows and (loops := cycles_in_tables(tables.pages, tables.edges)):
-        raise IntakeError('the tables already make a circular argument: ' + ' -> '.join(loops[0]))
+        raise StepFailed('the tables already make a circular argument: ' + ' -> '.join(loops[0]))
     added = {p['key'] for p in filed.pages}
     now = [v for v in filed.votes if v['key'] not in added and (v.get('on') or '') not in added]
     later = [v for v in filed.votes if v not in now]
@@ -1214,7 +1328,7 @@ def process_stake(sub, tables, git, matcher, content):
         return {'did': 'nothing', 'why': 'already recorded'}
 
     # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
-    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
+    said = quoted
     if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
     if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell, bet or score, not {said(f["kind"])}.', 'unknown kind')
     if side is None: return refuse(f'Side must be for or against, or higher or lower for a bet on a Score, not {said(f["side"])}.', 'unknown side')
@@ -1323,7 +1437,7 @@ def process_market(sub, tables, git, content):
     import exchanges as EX
     f, n, login = sub['fields'], sub['number'], sub['login']
     key, exchange = key_typed(f['page']), f['exchange'].strip().lower()
-    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    said = quoted
 
     def withdraw():
         # an edited form is the request: the pull request its earlier version opened carries a link it no longer asks for
@@ -1380,7 +1494,7 @@ def process_elsewhere(sub, tables, git, content):
     import elsewhere as EL
     f, n, login = sub['fields'], sub['number'], sub['login']
     key = key_typed(f['page'])
-    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    said = quoted
     site = next((k for k, x in EL.SITES.items() if x['name'].lower() == f['site'].strip().lower()), None)
 
     def withdraw():
@@ -1426,11 +1540,18 @@ def process_elsewhere(sub, tables, git, content):
 
 
 def key_typed(v):
-    """A page's key from what was typed for it: the key itself, or the page's address on the site, with or without a
-    part after #. Anything else is handed back as typed, and is then no page."""
-    v = (v or '').strip()
-    m = re.fullmatch(ADDRESS.PAGE + r'p/([^/?#\s]+?)\.(?:html|json|txt)(?:[?#]\S*)?', v)
-    return m.group(1) if m else v
+    """A page's key from what was typed for it: the key itself, or the address of the page or topic on the site, whole or only
+    its file, with or without a part after #, and with or without marks around it. Any other words are handed back as typed, and are
+    then no page."""
+    typed = (v or '').strip(); v = typed.strip('<>`"\'\u201c\u201d')
+    m = re.fullmatch(r'(?:' + ADDRESS.PAGE + r'[pt]/([^/?#\s.]+)(?:\.(?:html|json|txt))?|(?:(?:\.\./)?[pt]/)?([^/?#\s.]+)\.html)(?:[?#]\S*)?', v)
+    if m: return m.group(1) or m.group(2)
+    return typed if re.search(r'\s', v) else v
+
+
+def quoted(v, room=60):
+    """What somebody typed for a page, as a reply shows it back: on one line, cut where it runs long, in a piece of code it cannot end."""
+    return '`' + re.sub(r'[`\s]+', ' ', v)[:room] + '`'
 
 
 def process_war(sub, tables, git, matcher, content):
@@ -1452,7 +1573,7 @@ def process_war(sub, tables, git, matcher, content):
         return (f'The war\'s page: {SITE}w/{war}.html. For a game or a program: {SITE}api/v1/wars/{war}.json, which '
                 f'{SITE}api.html explains.')
 
-    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:60] + '`'
+    said = quoted
     rows = WARS.read(content)
     mine = next((r for r in rows if r['war'] == str(n)), None)
     if mine:
@@ -1519,34 +1640,69 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
         print(f'::notice::#{n} has been corrected since this run first began. The run of the correction reads it, and this one does nothing.')
         return {'did': 'nothing', 'why': 'corrected since'}
 
+    def take_back():
+        """The votes an earlier version of this issue counted, taken back where this version casts none; the sentence that says so."""
+        ballot = Ballot(votes_path, sub)
+        if ballot.back:
+            ballot.write()
+            git.identity()
+            git.push_master([votes_path], f'Take back {len(ballot.back)} vote{"s" if len(ballot.back) > 1 else ""} from #{n}, which was edited', ballot.write)
+        return ballot.said()
+
+    def withdraw(now):
+        """What an earlier version of this issue asked for goes when this version asks for nothing that can be filed: its pull
+        request is closed, so it cannot be merged by mistake, and its votes are taken back. The sentences that say so."""
+        earlier = git.has_branch(n)
+        if earlier: git.close_pr(n, f'#{n} was edited and now {now}, so this pull request is closed.')
+        return ''.join(f' {x}' for x in ('The pull request an earlier version of this issue opened is closed, so it cannot be merged by mistake.' if earlier else '', take_back()) if x)
+
+    try:
+        if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
+        if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
+        if sub['form'] == 'market': return process_market(sub, tables, git, content)
+        if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
+        if sub['form'] == 'elsewhere': return process_elsewhere(sub, tables, git, content)
+        return process_form(sub, tables, git, matcher, content, workbook, take_back, withdraw)
+    except StepFailed: raise
+    except IntakeError as e:
+        raise IntakeError(f'{str(e).rstrip(".")}.{withdraw("cannot be filed as it stands")}')
+
+
+def process_form(sub, tables, git, matcher, content, workbook, take_back, withdraw):
+    """A contribution, a proposed belief or a vote: a vote recorded, a claim the site has counted as one, or entries added
+    through a pull request. take_back and withdraw undo what an earlier version of the issue did (process)."""
+    f, form, n, login = sub['fields'], sub['form'], sub['number'], sub['login']
+    votes_path = os.path.join(content, 'votes.csv')
+
     def vote_for(key, vote, why, on=''):
-        def apply():
-            write_votes(votes_path, record_vote(read_votes(votes_path), key, login, vote, n, sub['date'], on))
+        ballot = Ballot(votes_path, sub, [(key, on)])
+        apply = lambda: ballot.write([dict(key=key, login=login, vote=vote, issue=n, date=sub['date'], on=on)])
         apply()
         git.identity()
         name = lambda k: f'[{tables.by_key[k].get("text") or k}]({page_link(k)})'
+        why = ' '.join(x for x in (why, ballot.said(), NO_MOVE) if x)
         if on:
             git.push_master([votes_path], f'Record a vote from #{n}: {login} says {key} {"bears" if vote == "agree" else "does not bear"} on {on}', apply)
             git.comment(n, f'Counted: your vote that {name(key)} {"bears" if vote == "agree" else "does not bear"} on {name(on)}. '
-                           f'This is a vote on the argument as an argument, not on whether its claim is true. {why} {NO_MOVE}')
+                           f'This is a vote on the argument as an argument, not on whether its claim is true. {why}')
         else:
             git.push_master([votes_path], f'Record a vote from #{n}: {login} {vote}s with {key}', apply)
-            git.comment(n, f'Counted: your vote that {name(key)} feels {"true" if vote == "agree" else "false"} to you. {why} {NO_MOVE}')
+            git.comment(n, f'Counted: your vote that {name(key)} feels {"true" if vote == "agree" else "false"} to you. {why}')
 
-    if sub['form'] == 'vote':
-        key, vote, on = sub['fields']['page'], sub['fields']['vote'], sub['fields'].get('on', '')
+    if form == 'vote':
+        key, vote, on = f['page'], f['vote'], f.get('on', '')
         if vote not in SIDES: raise IntakeError(f'vote must be agree or disagree, not {vote!r}')
         for k in (key, on):
             if k and not tables.has(k):
-                git.comment(n, f'There is no page with the key `{k}`, so nothing was counted. Check the address of the page and open a new vote.')
+                git.comment(n, f'There is no page with the key {quoted(k)}, so nothing was counted. Check the address of the page and open a new vote.{withdraw("names no page of the site")}')
                 git.close(n, 'not planned')
                 return {'did': 'nothing', 'why': 'unknown page'}
         if on and not tables.on_page(on, key):
             git.comment(n, f'`{key}` is not a row on `{on}`, so there is no argument there to vote on, and nothing was counted. '
-                           f'To put it there, add it on that page with the form under the table it belongs in.')
+                           f'To put it there, add it on that page with the form under the table it belongs in.{withdraw("names an argument that is not on the page")}')
             git.close(n, 'not planned')
             return {'did': 'nothing', 'why': 'not a row there'}
-        said = sub['fields']['why']
+        said = f['why']
         why = 'Latest vote per person counts, so voting again replaces this one.'
         if said:
             # the reason is read back, not thrown away: quoted, with the form it would carry weight in
@@ -1558,65 +1714,73 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
         git.close(n)
         return {'did': 'vote', 'key': key, 'vote': vote, 'on': on}
 
-    if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
-    if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
-    if sub['form'] == 'market': return process_market(sub, tables, git, content)
-    if sub['form'] == 'war': return process_war(sub, tables, git, matcher, content)
-    if sub['form'] == 'elsewhere': return process_elsewhere(sub, tables, git, content)
-    text = sub['fields']['text']
+    text, section = f['text'], f.get('section')
     if not text: raise IntakeError('the submitted text is empty')
-    if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):
-        git.comment(n, f'There is no page with the key `{sub["fields"]["page"]}`, so nothing was added. Check the address of the page and submit again.')
+    typed = form == 'contribution'
+    if typed and not (tables.has(f['page']) or tables.is_topic(f['page'])):
+        git.comment(n, f'There is no page with the key {quoted(f["page"])}, so nothing was added. Check the address of the page and submit again.{withdraw("names no page of the site")}')
         git.close(n, 'not planned')
         return {'did': 'nothing', 'why': 'unknown page'}
     aimed = aim(sub, tables)
+    section = f.get('section')
     matcher = matcher or Matcher(content)
-    kinds = None
-    if sub['form'] == 'contribution':
-        kinds = ('interest',) if sub['fields']['section'] in INTEREST_SECTIONS else ('belief', 'claim')
-    if sub['form'] == 'contribution' and sub['fields']['section'] == 'media':
+    if section == 'media':
         # a work is known by its title, and one that reads like a claim is still a work
         near = [dict(p, score=1.0, opposite=False) for p in tables.pages if p.get('kind') == 'media' and _fold(p.get('text')) == _fold(text)][:1]
-    else: near = matcher.nearest(text, kinds=kinds)
-    pages, edges, notes = [], [], []
-    hit = None
-    # a denial of a claim is not that claim, and a variant filed under Similar Beliefs is meant to read alike
-    # reads alike and says the same: not a denial, not turned round, not one word swapped ('expand' for 'reduce')
-    same = near and near[0]['score'] >= MERGE and not near[0]['opposite'] and not reverses(text, near[0]['text']) \
-        and not substitutes(text, near[0]['text'])
-    if same and sub['fields'].get('section') not in ('similar', *CELLS_ONLY):
-        hit = near[0]; thing = {'media': 'work', 'interest': 'interest'}.get(hit['kind'], 'claim')
-        placed = place_existing(sub, tables, hit)
-        new = not_there_yet(sub['fields'], tables, hit['key']) if placed is None and sub['form'] == 'contribution' else None
-        if new:
-            # listed there already, with something typed beside it that the entry does not hold: a post changes no entry, so somebody reads it
-            vote_for(hit['key'], 'agree', f'This is already listed on that page, so it is counted as your vote to agree with it, and nothing was added. What you typed '
-                                          f'beside it is not on the entry yet: {inert(", ".join(new))}. A post changes no entry already there, so this is left on this issue '
-                                          f'for the maintainer, and the issue stays open.' + ''.join(f' {inert(x)}' for x in left_out(sub['fields'])))
-            if git.has_branch(n):
-                git.close_pr(n, f'#{n} was edited and now matches a{"n" * (thing[0] == "i")} {thing} already on that page, so it was counted as a vote for that {thing} and this pull request is closed.')
-            return {'did': 'request', 'key': hit['key'], 'score': hit['score'], 'asks': new}
-        # a claim that stands there already takes nothing else from the form, so what else was typed is named, with where it goes
-        rest = boxes(sub['fields'], [fid for fid in FIELDS[sub['form']].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(sub['fields']))) if placed is None and new is None else []
-        rest = [f'{LEFT_OUT}{", ".join(rest)}. What you typed can be added on the page of the {thing}: {page_link(hit["key"])}#take-part.'] if rest else left_out(sub['fields']) if new is not None else []
-        vote_for(hit['key'], 'agree', f'This is already on the site, so it is counted as your vote to agree with it '
-                                       f'(you put it forward as true). Matched at {hit["score"]:.2f}.' + ''.join(f' {inert(x)}' for x in rest))
-        git.label(n, 'duplicate')
-        if placed is None:
-            if git.has_branch(n):
-                git.close_pr(n, f'#{n} was edited and now matches a{"n" * (thing[0] == "i")} {thing} already on the site, so it was counted as a vote for that {thing} and this pull request is closed.')
+    else: near = matcher.nearest(text, kinds=(('interest',) if section in INTEREST_SECTIONS else ('belief', 'claim')) if typed else None)
+    # what a part holds as words is no claim's page, and a stronger or weaker version of a claim is meant to read alike, so it is a claim
+    # the site has only in the very same words
+    if section == 'similar': hit = next((r for r in near if _fold(r['text']) == _fold(text)), None)
+    else: hit = same_claim(text, near) if section not in CELLS_ONLY else None
+    if hit and section == 'similar' and hit['key'] == f['page']:
+        raise IntakeError('these are the words of the page itself, and a stronger or weaker version of it says more or less than it does')
+    thing = {'media': 'work', 'interest': 'interest'}.get(hit['kind'], 'claim') if hit else 'entry'
+    there = there_already(f, tables, hit['key'] if hit else None) if typed else []
+    placed = place_existing(sub, tables, hit) if hit and not there else None
+    voted = hit is not None and section != 'similar'        # who lists a stronger or weaker version does not say that it is true
+    if there or hit and not placed:
+        new, rest, other = not_there_yet(f, tables, there) if there else [], left_out(f) if there else [], ''
+        if there:
+            e, side = there[0], cells_typed(f, tables, there[0].get('claim')).get('side') or ''
+            if e.get('section') != section or (e.get('side') or '') != side:
+                other = f' as {listed_as(e)}, and a page lists a claim once'
+                if e.get('section') == section and section in ROW_TYPE: rest = ['To argue that it belongs on the other side, use the Respond link beside it on that page.', *rest]
+        else:
+            # a claim that stands there already takes nothing else from the form, so what else was typed is named, with where it goes
+            more = boxes(f, [fid for fid in FIELDS[form].values() if fid not in ('page', 'section', 'side', 'text', 'topic', 'tag', 'row')] + list(unused_row(f)))
+            if more: rest = [f'{LEFT_OUT}{", ".join(more)}. What you typed can be added on the page of the {thing}: {page_link(hit["key"])}#take-part.']
+            its = tables.topic_of(hit['key'])
+            if f.get('topic') and tables.topic_key(f['topic']) != its:
+                filed = f'It is filed under [{its}]({SITE}t/{its}.html)' if its else 'It is filed under no topic yet'
+                rest.append(f'{LEFT_OUT}{boxes(f, ("topic",))[0]}. {filed}. To ask for another topic, reply here.')
+        if there: said = f'This is already listed on that page{other}, so {"it is counted as your vote to agree with it, and " if voted else ""}nothing was added.'
+        else: said = f'This is already on the site, so it is counted as your vote to agree with it (you put it forward as true). Matched at {hit["score"]:.2f}.'
+        # with something typed beside it that the entry does not hold, somebody has to read it: a post changes no entry
+        if new: said += (f' What you typed beside it is not on the entry yet: {inert(", ".join(new))}. A post changes no entry already there, so this is left on '
+                         f'this issue for the maintainer, and the issue stays open.')
+        said += ''.join(f' {inert(x)}' for x in rest)
+        if voted: vote_for(hit['key'], 'agree', said)
+        else: git.comment(n, f'{said} {take_back()}'.strip())
+        if git.has_branch(n):
+            what = f'matches a{"n" * (thing[0] in "ie")} {thing} already on {"that page" if there else "the site"}'
+            git.close_pr(n, f'#{n} was edited and now {what}{f", so it was counted as a vote for that {thing} and" if voted else ", so"} this pull request is closed.')
+        if not new:
+            git.label(n, 'duplicate')
             git.close(n)
-            return {'did': 'duplicate', 'key': hit['key'], 'score': hit['score']}
+        return {'did': 'request' if new else 'duplicate', 'key': hit['key'] if hit else None, 'score': hit['score'] if hit else None, **({'asks': new} if new else {})}
+    if placed:
         # on the site, but not on this page: the row the reader proposed is kept, pointing at the existing claim
-        edges = [placed]
-        notes = [f'The {thing} already has a page, so no page is added; this row files it where the submitter put it.'] + typed_notes(sub['fields'], tables)
-    else:
-        pages, edges, notes = rows_for(sub, tables)
+        pages, edges = [], [placed]
+        notes = [f'The {thing} already has a page, so no page is added; this row files it where the submitter put it.'] + typed_notes(f, tables)
+    else: pages, edges, notes = rows_for(sub, tables, matcher)
+    circle(tables, pages, edges)
+    if voted:
+        vote_for(hit['key'], 'agree', f'This is already on the site, so it is counted as your vote to agree with it (you put it forward as true). '
+                                      f'Matched at {hit["score"]:.2f}.')
+        git.label(n, 'duplicate')
+    took = '' if voted else take_back()
     notes = aimed + notes
     tables.add(pages, edges)
-    loops = cycles_in_tables(tables.pages, tables.edges)
-    if loops:
-        raise IntakeError('adding these rows would make a circular argument: ' + ' -> '.join(loops[0]))
     git.identity()
     git.branch(n)
     tables.write()
@@ -1637,7 +1801,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     body += ['', f'Closes #{n}']
     # a title that is only the form's prefix ("Reason to agree:") is what a submission with no script arrives with
     title = sub['title'].strip()
-    if not title or title.endswith(':'): title = f'{THING.get(sub["fields"].get("section"), "belief").capitalize()}: {text[:60]}'
+    if not title or title.endswith(':'): title = f'{THING.get(section, "belief").capitalize()}: {text[:60]}'
     # the title is the commit message's first line, and on merge the default branch's: no issue reference or CI marker
     title = inert(title)
     paths = [os.path.join(content, f) for f in ('pages.csv', 'edges.csv', 'topics.csv') if os.path.exists(os.path.join(content, f))] + [workbook]
@@ -1647,14 +1811,14 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if existed:
         comment = [f'Updated: the pull request now carries the rows as you edited them: {url}.']
     elif hit is not None:
-        comment = [f'That {thing} is already on the site, so your submission counts as a vote for it, and a pull request now files it as a row '
-                   f'where you put it: {url}. The maintainer merges it and the site rebuilds. {NO_MOVE}']
+        comment = [f'That {thing} is already on the site, so {"your submission counts as a vote for it, and " if voted else ""}a pull request now files it as a row '
+                   f'where you put it: {url}. The maintainer merges it and the site rebuilds.{f" {NO_MOVE}" if voted else ""}']
     else:
         comment = [f'Thank you. A pull request now carries your rows: {url}. The maintainer merges it and the site rebuilds.']
     if near and hit is None:
         comment.append('Some claims already on the site read alike; the pull request lists them so the maintainer can decide whether yours is one of them:')
         comment += [f'- {r["score"]:.2f} [{r["text"]}]({page_link(r["key"])})' for r in near]
-    comment += [x for x in notes if x.startswith((WORDING, LEFT_OUT))]
+    comment += [x for x in notes if x.startswith((WORDING, LEFT_OUT, ALREADY))] + [took] * bool(took)
     git.comment(n, '\n'.join(comment))
     return {'did': 'placed' if hit is not None else 'pr', 'key': hit['key'] if hit else None, 'pages': pages, 'edges': edges, 'near': near, 'url': url, 'notes': notes}
 

@@ -193,11 +193,12 @@ SITE_ENDINGS = set('com org net edu gov mil int info biz name pro mobi app dev i
                    'nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc '
                    'td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw'.split())
 _IN = f'[^{NEVER_IN_ADDRESS}]'
-# an address goes on past a comma unless another begins there (one typed whole, a DOI or the name of a site), and ends where a link
-# written as [words](address) turns from one to the other
-_ON = rf'(?![,;]{{1,3}}(?:https?://|www\.|(?:doi:)?10\.\d{{4,9}}/|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
+# an address goes on past a comma unless another begins there (one typed whole, a DOI or the name of a site) or a place in what it
+# opens does (",page 4"), and ends where a link written as [words](address) turns from one to the other
+_NEXT = r'https?://|www\.|(?:pages?|pp?|tables?|figures?|chapters?|sections?)\.? \d'
+_ON = rf'(?![,;]{{1,3}}(?:{_NEXT}|(?:doi:)?10\.\d{{4,9}}/|(?:[a-z0-9-]+\.)+(?:{"|".join(sorted(SITE_ENDINGS))})(?![\w.-]))|\]\()'
 # past its question mark a comma stands between two answers (q=amazon.com,ebay.com), and only one typed whole begins another
-_ASKED = r'(?![,;]{1,3}(?:https?://|www\.)|\]\()'
+_ASKED = rf'(?![,;]{{1,3}}(?:{_NEXT})|\]\()'
 # a DOI given out before 2000 can hold angle brackets: 10.1002/(SICI)1097-0258(19980815/30)17:15/16<1661::AID-SIM968>3.0.CO;2-2
 _DOI = rf'10\.\d{{4,9}}/(?:{_ON}(?:{_IN}|<{_IN}+>(?={_IN})))+'
 # the name of a site, which holds no comma, and what may follow it
@@ -230,7 +231,7 @@ def _trimmed(url, before='', said=False):
         if dots >= 3: off(dots)
         elif dots < 2 and url[max(0, end - 1 - dots):end - dots] in tuple(',;:?\u2019\u2026'): off(1 + dots)
         elif url[end - 1] in ends: off(1)
-        if end and url[end - 1] in around: off(1)
+        if end and (url[end - 1] in around or end > 1 and url[end - 1] == '.' and url[end - 2] in around): off(1)
         if end and (loose(url[end - 1]) or end > 1 and url[end - 1] == '.' and loose(url[end - 2])): off(1)
         if end == was: break
     return url[:end]

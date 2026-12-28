@@ -1398,7 +1398,11 @@ class WhatTwoReadersFound(OneBelief, unittest.TestCase):
                 # the name of a site holds no comma and ends in no full stop, and nothing is left of the word that led to an address
                 ('https://www.example.org,see page 4', ['https://www.example.org'], 'see page 4'), ('https://example.org.', ['https://example.org'], ''), ('https://example.org:8080/a', ['https://example.org:8080/a'], ''),
                 ('City survey, https://example.org/a, page 4', ['https://example.org/a'], 'City survey, page 4'), ('City survey (see https://example.org/a, page 4)', ['https://example.org/a'], 'City survey (page 4)'),
-                ('See https://example.org/a, page 4', ['https://example.org/a'], 'page 4'), ('John.Smith@example.org', [], 'John.Smith@example.org')):
+                ('See https://example.org/a, page 4', ['https://example.org/a'], 'page 4'), ('John.Smith@example.org', [], 'John.Smith@example.org'),
+                # a page or a table named straight after a comma is where to look, and other words there are the address's own
+                ('https://example.org/a,page 4', ['https://example.org/a'], 'page 4'), ('https://example.org/a?x=1,pp. 4-6', ['https://example.org/a?x=1'], 'pp. 4-6'), ('10.1000/182,table 2', ['https://doi.org/10.1000/182'], 'table 2'),
+                ('https://example.org/a,b/section.4', ['https://example.org/a,b/section.4'], ''), ('https://example.org/a,12', ['https://example.org/a,12'], ''),
+                ('**https://example.org/a**.', ['https://example.org/a'], ''), ('(**https://example.org/a**).', ['https://example.org/a'], '')):
             with self.subTest(typed):
                 self.assertEqual(IT.web_addresses(typed), (links, beside)); kept = IT.tidy_address(typed)
                 self.assertEqual((IT.tidy_address(kept), IT.web_addresses(kept)[0]), (kept, links), 'what the tables keep reads as something else')
@@ -1798,10 +1802,10 @@ class WhatAFourthReadFound(OneBelief, unittest.TestCase):
                              ((('Audience score, as a measure of how entertaining it is', '40%'), ('Share who finish it, as a measure of how entertaining it is', '81%')), None),
                              # one award and three awards are counted in one unit
                              (('1 award, the publisher, 2026', '3 awards, the publisher, 2026'), [1, 0]), (('4 stars', '1 star'), [0, 1]), (('1 story', '12 stories'), [1, 0]), (('1 copy sold', '3,000 copies sold'), [1, 0]),
-                             (('1 day', '40 days'), [1, 0]), (('1 person cried', '40 people cried'), [1, 0]), (('1 movie', '3 movies'), [1, 0]), (('3 awards', '40 readers'), None),
+                             (('1 day', '40 days'), [1, 0]), (('1 person cried', '40 people cried'), [1, 0]), (('1 movie', '3 movies'), [1, 0]), (('3 awards', '40 readers'), None), (('5 m', '40 ms'), None),
                              # and a day, a place on a list or the year a survey was made in is no reading
                              (('12 Dec 2026, 7.9 of 10 on IMDb', '3 Dec 2026, 8.4 of 10 on IMDb'), None), (('12/12/2026: 81%', '3/12/2026: 90%'), None), (('2026-12-12, 81%', '2026-12-12, 90%'), None), (('2026-12, 81%', '2026-12, 90%'), None), (('12.12.2026, 81%', '3.12.2026, 90%'), None),
-                             (('24th of 100, AFI list', '25th of 100, AFI list'), None), (('2024 survey: 81%', '2023 survey: 90%'), None), (('81%: City library survey', '90%: City library survey'), [1, 0]),
+                             (('24th of 100, AFI list', '25th of 100, AFI list'), None), (('2024 survey: 81%', '2023 survey: 90%'), None), (('2024 poll of 900 readers, 81%', '2023 poll of 40 readers, 90%'), None), (('81%: City library survey', '90%: City library survey'), [1, 0]),
                              (('2024 readers', '1998 readers'), [0, 1]), (('3 novels', '1 novel'), [0, 1]), (('81/100', '90/100'), [1, 0])):
             with self.subTest(typed):
                 c = self.readings(*typed); rows = next(rows for _, rows in self.RS.work_criteria(c).values() if rows); self.assertEqual(len(rows), 2); h = self.RS.typed_table(c, rows)

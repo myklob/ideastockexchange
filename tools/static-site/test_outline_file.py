@@ -1522,6 +1522,23 @@ class TestWhatAFilingReaderFound(unittest.TestCase):
         _, f, _ = file(new + '    Address: https://example.org/zq-two\n', tables=self.cited())
         self.assertEqual([m.code for m in f.stops], ['E-TWO-ADDRESSES'])
 
+    def test_a_claim_with_two_addresses_in_its_words_keeps_its_side_and_what_stands_under_it(self):
+        """The line was read as one with two sources and stopped before its side was read. The stop was then taken back and the side
+        was not, so the entry was filed for neither side and the whole site could not be built."""
+        words = 'The zq counts of 2023 at https://example.org/zq-three and of 2024 at www.example.org/zq-four agree.'
+        def tables():
+            t = self.cited(); t.pages += [dict(key='zq-counts', kind='claim', text=words, parent='zq-home'), dict(key='zq-other', kind='belief', text='Zq counts settle nothing.')]
+            t.by_key.update((p['key'], p) for p in t.pages[-2:]); t.keys.update(('zq-counts', 'zq-other'))
+            t.edges.append(dict(page='zq-home', section='argument', side='agree', claim='zq-counts')); return t
+        for typed, section in ((f'  - {words}', 'argument'), (f'  - Evidence: {words}', 'evidence'), (f'  In argument disagree: {words}', 'argument')):
+            t = tables(); _, f, _ = file(f'Page: [zq-other]\n{typed}\n    + Two offices counted them apart.\n      Source: Zq office, 2025\n', tables=t)
+            self.assertEqual((f.stops, [(e['page'], e['section'], e['side'], e.get('claim')) for e in f.edges[:1]]), ([], [('zq-other', section, 'disagree', 'zq-counts')]), typed)
+            self.assertEqual([(e['page'], e['side'], e.get('source')) for e in f.edges[1:]], [('zq-counts', 'agree', 'Zq office, 2025')], typed)
+        for depth in (1, 2):
+            t = tables(); _, f, _ = file(printout('zq-home', depth=depth, cells='all', tables=t), tables=t); self.assertEqual(problems(f), {})
+        # words no page has still have to be told which of the two is their source
+        _, f, _ = file(f'Page: [zq-other]\n  - {words.replace("2023", "2022")}\n', tables=tables()); self.assertEqual([m.code for m in f.stops], ['E-TWO-ADDRESSES'])
+
     def test_a_branchs_name_is_corrected_on_an_entry_that_holds_it(self):
         def tables():
             t = TestWhatAReviewFound.groves()

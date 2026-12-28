@@ -907,7 +907,9 @@ class TestRepairs(unittest.TestCase):
                             ('The study found it. https://example.org/a, page 4', 'The study found it. page 4.'), ('The study found it: https://example.org/a!', 'The study found it!'),
                             *((f'The study found it. {a}https://example.org/a{b}{c}', 'The study found it.') for a, b in ('()', '[]', '<>', '""', "''", '**', '__', '``', '\u201c\u201d', '\u2018\u2019', '\u00ab\u00bb', ('**', '**'), ('("', '")'), ('( ', ' )')) for c in ('', '.')),
                             ('The study found it [(see https://example.org/a)].', 'The study found it.'), ('A 5 * https://example.org/a * 3 grid', 'A 5 * * 3 grid.'),
-                            ('Calling f() twice is slow, see https://example.org/a', 'Calling f() twice is slow.')):
+                            ('Calling f() twice is slow, see https://example.org/a', 'Calling f() twice is slow.'),
+                            # written as the words of a link, the words stay
+                            ('The study found it, see [the City survey](https://example.org/a).', 'The study found it, see the City survey.'), ('The study found it ([City survey](https://example.org/a), page 4).', 'The study found it (City survey, page 4).')):
             n, p = self.row(typed)
             self.assertEqual(n.words, want, typed)
             self.assertIn(n.fields['address'].value, ('https://example.org/a', 'www.example.org/a'), typed)

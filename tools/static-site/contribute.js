@@ -1,14 +1,16 @@
 /* Participation on the static site. As a reader types a claim, the page scores it against every claim already
-   in the tables (published or draft) with the same rule similarity.py uses, so a duplicate turns into a vote
-   for the existing claim instead of a second page: when the duplicate is already a row on this page the button
-   opens its page to vote there; when it is elsewhere on the site, submitting files it here as a row too.
-   Submitting opens a prefilled GitHub issue; the intake Action re-checks with the Python engine. Copy as text
+   in the tables (published or draft) with the measure similarity.py uses and shows the ones that read alike.
+   Words the site has already are a claim it has: when this page lists it the button opens its page to vote
+   there, and when it is elsewhere on the site, submitting lists it here too. Words that only read alike are
+   sent as typed, because one word put for another turns a claim round as often as not ("misses", "reaches"),
+   and the intake Action, which can tell, counts a duplicate as a vote for the claim already there.
+   Submitting opens a prefilled GitHub issue; the Action re-checks with the Python engine. Copy as text
    puts the same submission on the clipboard for a reader without an account. A page carries a link under each
    table and the forms are in data/forms.html, built into the page when a link is used. Plain ES5, no
    dependencies; loads under node for the tests. */
 (function (root) {
   'use strict';
-  var FLAG = 0.45, MERGE = 0.70, NGRAM = 4, QUERY_MAX = 6000, DEBOUNCE = 150;
+  var FLAG = 0.45, NGRAM = 4, QUERY_MAX = 6000, DEBOUNCE = 150;
   var STOP = ('the a an of to in on and or that is are be been being would should could for from it its they ' +
     'their them not no by with as at this these those was were has have had but than then so if when what ' +
     'which who whom whose there here about into over under more most less least any all each other such can ' +
@@ -98,10 +100,10 @@
     return model;
   }
 
-  /* a claim and its denial read alike (the negating words are stop words) but are never one claim; same rule as
-     similarity.negated */
-  var NEGATION = /\b(?:not|no|never|none|nobody|nothing|neither|nor|cannot)\b|n['\u2019]t\b/g;
-  function negated(t) { return (((t || '').toLowerCase().match(NEGATION) || []).length % 2) === 1; }
+  /* intake._fold: words as they are compared, in small letters, with straight quotes, one space between them and no full stop at the end */
+  function fold(t) {
+    return String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').replace(/^[ .]+|[ .]+$/g, '');
+  }
 
   function nearest(text, model, k, kinds) {
     var q = vec(text, model), out = [];
@@ -109,7 +111,7 @@
     for (var i = 0; i < model.claims.length; i++) {
       if (kinds && kinds.indexOf(model.claims[i].kind) < 0) continue;
       var s = score(q, model.vecs[i], model);
-      if (s >= FLAG) out.push({claim: model.claims[i], score: s, opposite: negated(text) !== negated(model.claims[i].text)});
+      if (s >= FLAG) out.push({claim: model.claims[i], score: s, same: fold(text) === fold(model.claims[i].text)});
     }
     out.sort(function (p, r) { return r.score - p.score || (p.claim.key < r.claim.key ? -1 : 1); });
     return out.slice(0, k || 5);
@@ -251,11 +253,18 @@
     return node;
   }
 
-  /* Is the matched claim already a row on the page the reader is on? Every row that is a page links it, so
-     the page itself is the record; nothing else has to be stored. */
-  function onThisPage(key) {
-    if (typeof document === 'undefined' || !document.querySelector) return false;
-    return !!document.querySelector('a[href$="/' + key + '.html"], a[href="' + key + '.html"]');
+  /* Does the page being read list the claim? An entry is the link its line opens with, in a part that takes entries,
+     so the page itself is the record. A claim the page only names (a related belief, what a reason rests on, a page
+     it is used on) can still be added to it. A topic's tables show what the beliefs beneath it hold in the same
+     cells as what is filed there, so there the answer is always no, and intake says what the topic has already. */
+  function listedHere(key) {
+    var links = document.querySelectorAll('a[href="' + key + '.html"]'), i, cell, part;
+    for (i = 0; i < links.length; i++) {
+      cell = links[i].parentNode;
+      part = cell.matches('td.t') && cell.querySelector('a') === links[i] && cell.closest('section');
+      if (part && part.querySelector(ADD)) return true;
+    }
+    return false;
   }
 
   /* The text a reader typed is the issue as GitHub renders a filled-in form: one "### Label" heading per
@@ -438,10 +447,11 @@
     showVotes(document);
   }
 
-  /* Whether anything is typed beside the claim itself: a source, a reading, an estimate. */
+  /* Whether anything is typed beside the claim itself: a source, a reading, an estimate. The topic a belief is proposed
+     for is nothing new about a belief the site has. */
   function typedBeside(form) {
     var inputs = form.querySelectorAll('input[name]');
-    for (var i = 0; i < inputs.length; i++) if (inputs[i].getAttribute('type') !== 'hidden' && inputs[i].name !== 'category' && inputs[i].value.trim()) return true;
+    for (var i = 0; i < inputs.length; i++) if (inputs[i].getAttribute('type') !== 'hidden' && inputs[i].name !== 'topic' && inputs[i].value.trim()) return true;
     return false;
   }
   /* The claim is listed on this page already: the button opens its own page, where the thumbs are, unless there is
@@ -457,9 +467,9 @@
     form.openPage = null;
     button.textContent = button.getAttribute('data-label') || button.textContent;
     if (!matches.length) return;
-    /* a variant typed into Similar Beliefs is meant to read alike, a denial is not the claim it denies, and what is only words is no claim's page */
-    var merged = matches[0].score >= MERGE && !matches[0].opposite && NOT_A_CLAIM.indexOf(form.getAttribute('data-section')) < 0;
-    var top = matches[0].claim, here = merged && onThisPage(top.key);
+    /* a proposed belief has one place on the site; any other claim can be listed on one page more */
+    var section = form.getAttribute('data-section'), merged = matches[0].same && NOT_A_CLAIM.indexOf(section) < 0;
+    var top = matches[0].claim, here = merged && (section === 'belief' || listedHere(top.key));
     if (here) {
       form.openPage = top.page ? site + top.page : null;
       sayHere(form);
@@ -669,9 +679,9 @@
     document.addEventListener('keydown', elsewhere);
   }
 
-  var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
+  var api = {FLAG: FLAG, words: words, grams: grams, idf: idf, score: score, build: build, fold: fold,
     nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
-    pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM};
+    listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

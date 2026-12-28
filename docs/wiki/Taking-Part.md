@@ -43,13 +43,13 @@ On the cost and benefit form, Estimate, Low end and High end are copied onto the
 
 The owner's rule is that a claim already on the site must not be added twice.
 
-**As you type**, `contribute.js` compares what you write with every claim in `data/claims_index.json`, which the build writes from the full tables, drafts included. It uses a port of the site's similarity measure with the same two thresholds (`FLAG = 0.45, MERGE = 0.70`, `contribute.js:10`; `similarity.py:48,52`):
+**As you type**, `contribute.js` compares what you write with every claim in `data/claims_index.json`, which the build writes from the full tables, drafts included. It uses a port of the site's similarity measure:
 
-- A near-identical claim (0.70 or more) that is already a row on this page turns the button into "open it and vote", or, once you have typed something beside it such as a newer reading or a source, into "send what is new about it".
-- A near-identical claim elsewhere on the site turns it into "add it here as well".
-- A close one (0.45 or more) is shown with an agree and a disagree link, and the button stays.
+- The very words of a claim this page already lists turn the button into "open it and vote", or, once you have typed something beside it such as a newer reading or a source, into "send what is new about it".
+- The very words of a claim elsewhere on the site turn it into "add it here as well".
+- A claim that reads alike (0.45 or more, `FLAG`) is shown with an agree and a disagree link, and the button stays. What you typed is sent as you typed it, because one word can turn a claim round: "misses the poorest families" and "reaches the poorest families" read almost the same.
 
-**When the issue arrives**, intake checks again with the real engine over the full tables (`process`, `intake.py:1138`). A match at 0.70 or more that is not a denial of the claim, not the claim turned round and not one word swapped ("expand" for "reduce") is counted as your vote to agree with the claim already there. If that claim is not yet a row on the page you submitted it to, a pull request files it there anyway, so the placement you proposed is kept. If the page lists it already and your form holds something the row does not, such as a newer reading or another source, the vote is counted and the issue stays open for the maintainer, because no post changes a row already on the site (`not_there_yet`). Anything less than that is added as new rows, and the pull request lists the near matches so the maintainer can decide. A row that would make a circular argument is refused by name.
+**When the issue arrives**, intake checks with the real engine over the full tables (`process_form` and `same_claim` in `intake.py`). A match at 0.70 or more that is not a denial of the claim, not the claim turned round and not one word swapped ("expand" for "reduce") is counted as your vote to agree with the claim already there. If that claim is not yet a row on the page you submitted it to, a pull request files it there anyway, so the placement you proposed is kept. If the page lists it already and your form holds something the row does not, such as a newer reading or another source, the vote is counted and the issue stays open for the maintainer, because no post changes a row already on the site (`not_there_yet`). Anything less than that is added as new rows, and the pull request lists the near matches so the maintainer can decide. A row that would make a circular argument is refused by name.
 
 A computed similarity never moves a score. It decides only whether a submission is a new claim or a vote for an old one, and the maintainer sees the near matches ([[The Redundancy Problem]]).
 
@@ -57,7 +57,7 @@ A computed similarity never moves a score. It decides only whether a submission 
 
 1. **A vote** is written to `content/votes.csv` and pushed straight to the default branch, and the issue is answered and closed. One row per page, per kind of vote and per person; the latest vote wins, so voting again replaces the earlier one (`record_vote`, `intake.py:644`). The answer ends with the sentence "A vote never moves a score; the page shows it next to what the analysis says, as what people think." (`NO_MOVE`, `intake.py:148`).
 2. **A contribution or a belief** becomes a branch and a pull request with the new rows in `content/pages.csv` and `content/edges.csv`, the workbook brought into step (`sync_content.py --to-workbook`, then `--check`) and the structural checks run. The issue gets a comment linking the pull request.
-3. **An edited issue** is read again while it is open. It brings its own pull request up to date rather than opening a second, and an issue edited into a duplicate closes the pull request its first version opened. For a Reason Outline, a vote an earlier version cast and the new version does not is taken back in the same commit.
+3. **An edited issue** is read again while it is open. It brings its own pull request up to date rather than opening a second. One edited into a duplicate, or into something that has to be refused, closes the pull request its first version opened, and a vote an earlier version cast and the new one does not is taken back.
 4. **The checks.** `.github/workflows/check.yml` runs the test suite, the templates check, the conformance contract and a full render on every pull request that touches the site.
 5. **The maintainer merges**, and `.github/workflows/pages.yml` rebuilds and publishes the site.
 

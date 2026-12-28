@@ -271,8 +271,9 @@ class Post:
     not read, as (line, text); dropped, the plain lines that stopped and are in no tree (E-WRAP, E-NOT-A-HEADER),
     which the reply still prints; notices and stops, Messages sorted by line."""
 
-    def __init__(self, mode='loose'):
+    def __init__(self, mode='loose', text='', asked=None, own=()):
         self.mode, self.version, self.frontmatter = mode, N.VERSION, {}
+        self.text, self.asked, self.own = text, asked, frozenset(own)
         self.blocks, self.orphans, self.nodes = [], [], []
         self.notes, self.loose_text, self.notices, self.stops, self.dropped = [], [], [], [], []
         self._tabbed, self.note_depth = set(), {}
@@ -978,6 +979,9 @@ def _addresses(n, s, post):
     # whole line for each address took time quadratic in a line of many addresses
     for start, end, a, site in reversed(found):
         before, after = _apart(out[:start], out[end:])
+        # of a link written as [words](address), the words stay without their brackets
+        at = before.rfind('[', max(0, len(before) - 300)) if before.endswith(']') and out[start - 1:start] == '(' else -1
+        if at >= 0: before = before[:at] + before[at + 1:-1]
         m = _LEAD.search(before, max(0, len(before.rstrip()) - 8))
         dropped = None
         if m: dropped = m.group(1); before, after = _apart(before[:m.start(1)], after)
@@ -1008,6 +1012,9 @@ def _addresses(n, s, post):
 
 def _repair_words(n, post):
     s = n.typed
+    if s in post.own:
+        n.words = s
+        return
     if post.strict:
         if _long_dash(s):
             n.repairs.append(Message(n.line_no, 'E-DASH', f'Line {n.line_no} has a long dash, or a dash with a space on each side. In '
@@ -1352,11 +1359,12 @@ def _finish(post):
 
 
 # ------------------------------------------------------------------------------------------- the whole post
-def read(text, mode=None):
+def read(text, mode=None, own=()):
     """The post as a tree (Post), every stop and notice found at once. mode 'strict' makes the post strict; None and
-    'loose' leave it to the post, which is loose unless its frontmatter or its first line says strict."""
+    'loose' leave it to the post, which is loose unless its frontmatter or its first line says strict. own holds the sentences,
+    as typed, that are words of a page already on the site: an address in one of those is the page's, and stays in it."""
     if mode not in (None, 'loose', 'strict'): raise ValueError(f'mode is loose or strict, not {mode!r}')
-    post = Post()
+    post = Post(text=text, asked=mode, own=own)
     lines = _prepass(text, mode, post)
     _tree([_line(no, s, brk, post) for no, s, brk in lines], post)
     _finish(post)

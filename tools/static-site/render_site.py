@@ -8370,21 +8370,23 @@ def work_value(c, mp, key):
     if key == 'cited': return len(work_beliefs(c, mp))
     return None
 
-_DAY = re.compile(r'(?:of )?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b|[-/.]\d{1,2}[-/.]\d|\.\d')
+_MONTH = r'(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b'
+_DAY = re.compile(rf'(?:of )?{_MONTH}|[-/.]\d{{1,2}}[-/.]\d|\.\d')
+_DATE = re.compile(rf'\b(?:19|20)\d\d(?:-\d\d?){{0,2}}\b|\b\d{{1,2}}(?:st|nd|rd|th)? (?:of )?{_MONTH}|\b{_MONTH}\.? \d{{1,2}}\b', re.I)
 
 def reading_figure(typed):
     """The figure a typed reading opens with, and what it counts, up to the source that follows it; None where it opens with
-    words, a year or the label it stands in ('2024, 81%', '2024 survey: 81%'), a day (12 Dec) or a place on a list (24th). Two
-    readings can be put in order only where they count the same thing: 81% and 40% do, 1 award and 3 awards do, and 3 of 5
-    clubs and 40 of 100 readers do not."""
+    words, a year (2024 with another figure after it is the year of that one: '2024 poll of 900 readers, 81%'), a day (12 Dec) or a
+    place on a list (24th). Two readings can be put in order only where they count the same thing: 81% and 40% do, 1 award and
+    3 awards do, and 3 of 5 clubs and 40 of 100 readers do not."""
     typed = str(typed or '')
     m = re.match(r'\s*(-?)([$\u00a3\u20ac]?)(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d:])([^(,;:]*)', typed)
     if not m: return None
     unit = ' '.join(m.group(4).casefold().replace('per cent', '%').replace('percent', '%').split())
-    if re.fullmatch(r'(?:19|20)\d\d', m.group(3)) and (not unit or unit[0] == '-' or typed[m.end():m.end() + 1] == ':'): return None
+    if re.fullmatch(r'(?:19|20)\d\d', m.group(3)) and not m.group(2) and (not unit or unit[0] == '-' or re.search(r'\d', _DATE.sub('', typed[m.end(3):]))): return None
     if re.match(r'(?:st|nd|rd|th)\b', unit) or _DAY.match(unit): return None
-    # one award and three awards, a story and stories, are counted in one unit
-    unit = re.sub(r's*(?:ies?|ys?|es?|s)\b', '', unit.replace('people', 'person'))
+    # one award and three awards, a story and stories, are counted in one unit; 5 m and 5 ms are not
+    unit = re.sub(r'(?<=[a-z]{2})s*(?:ies?|ys?|es?|s)\b', '', unit.replace('people', 'person'))
     return float(m.group(1) + m.group(3).replace(',', '')), m.group(2) + ('%' if unit.startswith('%') else unit)
 
 def yardstick(c, d):
@@ -9422,17 +9424,18 @@ def render_grouping(c, title):
              f'the check runs again when the submission arrives. The measure reads wording, not meaning: half of it is how many of the '
              f'informative words two claims share, and half is how many four-letter runs of their spelling they share, each weighted by how '
              f'rare it is, so a phrase on every page counts for almost nothing. Two claims that read {SIM.FLAG:.2f} alike or more are shown '
-             f'as possible matches. At {SIM.MERGE:.2f} or more the new text is treated as the claim already here: the submitter&apos;s '
+             f'as possible matches. A submission that reads {SIM.MERGE:.2f} alike or more is treated as the claim already here: the submitter&apos;s '
              f'agreement is recorded as a vote for it, and if it was offered on a page where that claim is not yet listed, it is listed there, '
              f'pointing at the existing page. Where it is listed there already, anything new in the submission, such as a newer reading or '
              f'another source, waits for the maintainer to add. A vote never moves a score.</p>')
     deny_a, deny_b = 'Officials should trade stocks.', 'Officials should not trade stocks.'
     o.append(f'<p>Some things are never merged. A denial is never the claim it denies, however alike they read: "{deny_a}" and '
              f'"{deny_b}" share every informative word and read {SIM.ces(deny_a, deny_b):.2f} alike, because words like not and no carry '
-             f'no weight in the measure, so the site counts the negating words and never merges two claims whose counts disagree. A '
+             f'no weight in the measure, so the site counts the negating words and never merges two claims whose counts disagree. Neither '
+             f'is a claim the one it turns round with a single word, as "reaches" does put in the place of "misses". A '
              f'variant filed under Similar Beliefs is meant to read alike, so it is never merged with the belief it varies. A book, a study '
              f'or another work is known by its title and never taken for a claim. And a value, a definition or a point of dispute is words '
-             f'on the page it was typed for, whatever claim reads like it.</p>')
+             f'on the page it was typed for, whatever claim reads like it, and stands there once.</p>')
     ex = next((r for r in pairs if not r['opposite'] and r['scored_parent']), None)
     if ex:
         on = ex['scored_parent'][0]
