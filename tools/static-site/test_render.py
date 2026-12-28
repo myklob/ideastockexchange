@@ -1537,7 +1537,15 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertIn('It never ranks by Most accurate', how)
         self.assertIn('The card leaves out a work that the arguments on its own page have moved below 0.50', how)
         self.assertIn('the full list keeps every work', how)
-        if key and not RS.share_first(c, on, key): self.assertIn(f'href="lists.html#works-{key}"', card(self.h))
+        # a card ranked by a yardstick links what it means, and one listed by title, or whose works all tie, names none
+        linked = lambda h, k: f'href="lists.html#works-{k}"' in card(h)
+        self.assertEqual(linked(self.h, key), bool(key) and not RS.share_first(c, on, key))
+        starts = RS.work_value
+        for k in RS.WORK_START:
+            RS.work_value = lambda c, mp, kk, k=k: RS.WORK_START[kk] + 0.3 * (mp == on[-1] and kk == k) if kk in RS.WORK_START else starts(c, mp, kk)
+            try: h = RS.render_index(c, 'Idea Stock Exchange')
+            finally: RS.work_value = starts
+            self.assertEqual((listed(h)[0], linked(h, k)), (on[-1], True), f'a work above the rest under {k} is not first, or the card does not say what {k} means')
         for p in on: self.assertTrue(RS.stands_as_best(c, p), f'{c.standalone(p)!r} is under a title that says best and its own page argues it down')
         # which side of a belief a work is filed on, and how that belief reads, moves nothing on the card
         real_acc = RS.work_accuracy

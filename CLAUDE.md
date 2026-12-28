@@ -1162,15 +1162,15 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
-  It counts an assertion as run when its line is reached, so one written on the line of its own `if` or `for` counts
-  even when it is skipped: give an assertion a line of its own. An assertion in a branch only a few live rows reach
+  It looks for the assertion's own call, so one on the line of its own `if` or `for` is named too when it is skipped.
+  An assertion in a branch only a few live rows reach
   passes until those rows' numbers move, and then fails the nightly check on content alone: state the rule as a
   function, hold every row to it with one assertion, and show each branch on numbers built to reach it
   (`test_engines.narrowed`), or build a small site that reaches it (`test_builders`, `test_similar`).
 - A helper inside a folder (`atomic/`, `factcheck/`, `groups/`, `kialo/`) is imported by the folder's name,
-  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and the nightly check runs
-  every test in one process, where the second test file to ask gets the first one's helper. 59 tests failed there that
-  passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
+  `from kialo import batches`, never `import batches`: four of the folders hold an `apply.py`, and where every test runs
+  in one process (`unittest discover`) the second test file to ask gets the first one's helper. 59 tests failed that way
+  that passed in `run_tests.py`, which gives each file a process of its own. `test_gates.py` holds every file to it.
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
@@ -1180,9 +1180,10 @@ menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is
   site borrows `TestTheRenderedSite` and must not write into its folder. The full comparison of every pair of claims in
   `test_similarity` is done as matrix products with scipy (30 seconds, 20 minutes without scipy), and its own test holds it to
   `Similarity.between`. Never answer a slow suite by checking a sample: both of these still check everything.
-  `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
-  in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
-  demand. Locally, run it in the background with a long timeout.
+  `check_assertions.py` runs the same suite with every assertion call written down and takes about as long, so before
+  merging a change to the tests it can stand in for the last run of `run_tests.py`. It is no publish step and no check of
+  a pull request, because content alone can stop an assertion from being reached: it runs in
+  `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on demand.
 - Recording what happened (December 2026): a result is a finding on the prediction's own page tagged `test.came-true` or
   `test.came-false`, read from the source its deadline names and never from an exchange. An official record or a published
   figure settles 0.90 of the belief's question and a news report 0.30, and the belief's Score moves by about that share of

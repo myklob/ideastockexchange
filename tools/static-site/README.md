@@ -863,9 +863,10 @@ failed two tests, which is how a mutation sweep run against copies scored a mean
 It says how many tests passed. It does not say how much was checked, and the difference is not academic here.
 An assertion inside a loop over a collection that turns out to be empty, or in a branch this corpus never
 reaches, reads in the file exactly like one that can fail and verifies nothing. `check_assertions.py` runs the
-suite under a line tracer and fails if any assertion did not execute. It takes close to an hour on CI, which
-made it most of every publish, so it runs in its own workflow (`assertions.yml`): on every push to master that
-changes a test or the checker, nightly, and on demand. A red run there means a test stopped checking what it says.
+suite, writes down every assertion call the first time it is made, and fails if any was never made, one on the line of
+its own `if` included. It costs about what the suite costs. It runs in its own workflow (`assertions.yml`), on every push
+to master that changes a test or the checker, nightly, and on demand, and not before a publish, because content alone can
+stop an assertion from being reached. A red run there means a test stopped checking what it says.
 
 Two were live the first time it ran, and both were in checks written to catch real defects. The sensitivity
 suite asserted that no input is ever reported as flipping a page whose range does not straddle the line; every

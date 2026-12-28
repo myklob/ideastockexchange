@@ -1,11 +1,11 @@
 name: Check every assertion runs
 
-# check_assertions.py traces the whole suite and names any assertion that never executes: an assertion in a loop
+# check_assertions.py runs the whole suite and names any assertion that never executes: an assertion in a loop
 # over an empty collection, or in a branch the corpus never reaches, passes and verifies nothing (two were live
-# when it was added). It took 55 to 85 minutes of every publish, so a merge landed before most publishes finished
-# and the live site fell hours behind master. It runs here instead: on every push to master that changes a test or
-# the checker, every night, and on demand. A red run means a test has stopped checking what it says; the site
-# keeps publishing while that is fixed.
+# when it was added). It runs here and not before a publish or on a pull request, because an assertion can stop being
+# reached when nothing but the content has changed: on every push to master that changes a test or the checker, every
+# night, and on demand. A red run means a test has stopped checking what it says; the site keeps publishing while that
+# is fixed. It costs about what the suite costs.
 on:
   push:
     branches: [master]
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   assertions:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
