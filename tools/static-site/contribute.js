@@ -261,7 +261,7 @@
     var links = document.querySelectorAll('a[href="' + key + '.html"]'), i, cell, part;
     for (i = 0; i < links.length; i++) {
       cell = links[i].parentNode;
-      part = cell.matches('td.t') && cell.querySelector('a') === links[i] && cell.closest('section');
+      part = cell.matches('td.t') && cell.closest('section');
       if (part && part.querySelector(ADD)) return true;
     }
     return false;

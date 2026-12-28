@@ -1685,7 +1685,7 @@ def _own_addresses(post, tables):
     if not typed: return
     pages = {_wf(p.get('text')) for p in tables.pages if holds(p.get('text'))}
     own = {x for x in typed if _wf(x) in pages}
-    if own: vars(post).update(vars(R.read(post.text, post.asked, own=own)))
+    if own: vars(post).update(vars(R.read(post.text, own=own)))
 
 
 def file(post, tables, matcher=None, login='anonymous', date=None, issue=0):

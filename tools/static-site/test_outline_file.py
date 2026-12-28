@@ -1539,6 +1539,15 @@ class TestWhatAFilingReaderFound(unittest.TestCase):
         # words no page has still have to be told which of the two is their source
         _, f, _ = file(f'Page: [zq-other]\n  - {words.replace("2023", "2022")}\n', tables=tables()); self.assertEqual([m.code for m in f.stops], ['E-TWO-ADDRESSES'])
 
+    def test_an_address_in_a_claims_own_words_is_the_claims_with_no_https_in_front_and_in_a_strict_post(self):
+        words = 'The zq register at www.example.org/zq-list is out of date.'
+        def tables():
+            t = self.cited(); t.pages.append(dict(key='zq-register', kind='claim', text=words, parent='zq-home')); t.by_key['zq-register'] = t.pages[-1]; t.keys.add('zq-register'); return t
+        t = tables(); post, f, _ = file(f'Page: [zq-home]\n  - {words}\n', tables=t); self.assertEqual((f.stops, [(e['claim'], e.get('extra', '').count('url:')) for e in f.edges]), ([], [('zq-register', 0)])); self.assertFalse(post.strict)
+        # a program that asks for the strict reading is still stopped at what the loose one mends
+        typed = f'Page: [zq-home]\n  - {words}\n\t+ A claim behind a tab.\n'; codes = lambda mode: [m.code for m in file(typed, tables=tables(), mode=mode)[1].stops]
+        self.assertIn('E-TAB', codes('strict')); self.assertNotIn('E-TAB', codes(None))
+
     def test_a_branchs_name_is_corrected_on_an_entry_that_holds_it(self):
         def tables():
             t = TestWhatAReviewFound.groves()

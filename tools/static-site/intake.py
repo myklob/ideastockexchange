@@ -428,7 +428,7 @@ def there_already(f, tables, key=None):
     # the values a side of a topic advertises stand in one cell, "fairness; player safety", and can be typed one or several at a time
     each = lambda v: set(map(_fold, str(v or '').split(';') if f['section'] == 'topic_values' else [v])) - {''}
     typed = each(f['text'])
-    return [e for e in part if not e.get('claim') and typed and (have := cells(e)) and typed <= each(have.get(cell)) and (not whose or have.get(whose) == new.get(whose))]
+    return [e for e in part if not e.get('claim') and (have := cells(e)) and typed <= each(have.get(cell)) and (not whose or have.get(whose) == new.get(whose))]
 
 
 def not_there_yet(f, tables, mine):
@@ -444,16 +444,13 @@ def not_there_yet(f, tables, mine):
     where = ('topic' if tables.is_topic(page) else tables.kind(page), section, f['side'], *((tables.by_key.get(k) or {}).get('type') for k in (page, key)))
     plain = {N.default_kind(*where, from_row=r)[0] for r in (False, True)}
     within = lambda v, words: bool(_fold(v)) and re.search(rf'(?<!\w){re.escape(_fold(v))}(?!\w)', _fold(words)) is not None
-    def says(held, v):
-        a, b = _number(held), _number(v)
-        return a == b if a is not None and b is not None else _fold(held) == _fold(v)
     def there(fid):
         v = f[fid]; links, beside = IT.web_addresses(v) if fid == 'url' else ([], '')
         if links and not beside and addresses.issuperset(links) or fid == 'tag' and v in plain or fid in ('source', 'date') and within(v, found): return True
         rest = cells_typed({**f, fid: ''}, tables, key)
         its = {c: x for c, x in typed.items() if rest.get(c) != x}
         if section == 'criteria' and fid in ('source', 'reading'): return any(within(v, h.get('extra reading')) for h in have)
-        return bool(its) and any(all(says(h.get(c), x) for c, x in its.items()) for h in have)
+        return bool(its) and any(all(_fold(h.get(c)) == _fold(x) for c, x in its.items()) for h in have)
     other = {fid for ids, sections, _ in ONLY_FOR if section not in sections for fid in ids}.union(('page', 'section', 'side', 'text', 'row'))
     return boxes(f, [fid for fid in FIELDS['contribution'].values() if fid not in other and (f.get(fid) or '').strip() and not there(fid)])
 
@@ -792,7 +789,7 @@ def same_claim(text, near):
     """The claim on the site that these words are, among the ones they read nearest to, or None: it reads alike and says the same,
     not a denial of it, not turned round, not with one word swapped ('expand' for 'reduce')."""
     hit = near[0] if near else None
-    if not hit or hit['score'] < MERGE or hit['opposite'] or reverses(text, hit['text']) or substitutes(text, hit['text']): return None
+    if not hit or hit['score'] < MERGE or reverses(text, hit['text']) or substitutes(text, hit['text']): return None
     return hit
 
 
@@ -1716,7 +1713,7 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
         return {'did': 'vote', 'key': key, 'vote': vote, 'on': on}
 
     text, section = f['text'], f.get('section')
-    if not text: raise IntakeError('the submitted text is empty')
+    if not re.search(r'\w', text): raise IntakeError('the submitted text has no words in it')
     typed = form == 'contribution'
     if typed and not (tables.has(f['page']) or tables.is_topic(f['page'])):
         git.comment(n, f'There is no page with the key {quoted(f["page"])}, so nothing was added. Check the address of the page and submit again.{withdraw("names no page of the site")}')
@@ -1727,7 +1724,7 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
     matcher = matcher or Matcher(content)
     if section == 'media':
         # a work is known by its title, and one that reads like a claim is still a work
-        near = [dict(p, score=1.0, opposite=False) for p in tables.pages if p.get('kind') == 'media' and _fold(p.get('text')) == _fold(text)][:1]
+        near = [dict(p, score=1.0) for p in tables.pages if p.get('kind') == 'media' and _fold(p.get('text')) == _fold(text)][:1]
     else: near = matcher.nearest(text, kinds=(('interest',) if section in INTEREST_SECTIONS else ('belief', 'claim')) if typed else None)
     # what a part holds as words is no claim's page, and a stronger or weaker version of a claim is meant to read alike, so it is a claim
     # the site has only in the very same words
@@ -1737,7 +1734,7 @@ def process_form(sub, tables, git, matcher, content, workbook, take_back, withdr
         raise IntakeError('these are the words of the page itself, and a stronger or weaker version of it says more or less than it does')
     thing = {'media': 'work', 'interest': 'interest'}.get(hit['kind'], 'claim') if hit else 'entry'
     there = there_already(f, tables, hit['key'] if hit else None) if typed else []
-    placed = place_existing(sub, tables, hit) if hit and not there else None
+    placed = place_existing(sub, tables, hit) if hit else None
     voted = hit is not None and section != 'similar'        # who lists a stronger or weaker version does not say that it is true
     if there or hit and not placed:
         new, rest, other = not_there_yet(f, tables, there) if there else [], left_out(f) if there else [], ''

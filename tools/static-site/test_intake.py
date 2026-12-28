@@ -483,7 +483,7 @@ class TestTheFlow(unittest.TestCase):
         for n, kw in ((307, dict(source='city heat map')), (308, dict(reading='31 percent of blocks')), (309, dict(reading='31 percent of blocks', source='City heat map, 2026'))): self.assertEqual(self.go(read(n, **kw))['did'], 'duplicate', kw)
         self.assertEqual(self.go(read(304, reading='40 percent of blocks'))['asks'], ['Latest reading ("40 percent of blocks")'])
         # the same words in another part are another entry
-        self.assertEqual(self.go(contribute(page='a', section='dispute', text='What nobody\u2019s part 0 holds', number=305))['did'], 'pr')
+        for n, (page, section, category, i) in enumerate([('a', 'dispute', '', 0), ('t', 'rung', 'A.1', 6), ('t', 'strength', 'Strong', 7)]): self.assertEqual(self.go(contribute(page=page, section=section, category=category or NONE, text=f'What nobody\u2019s part {i} holds', number=320 + n))['did'], 'pr', section)
         # one of several values in one cell, and a belief at another place on the scale, which somebody has to decide
         pages, edges = IT.read_csv(self.d); edges.append(dict(page='t', section='topic_values', side='agree', extra='advertised: fairness; public health')); IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d))
         for i, typed in enumerate(('Public health', 'Fairness; public health', 'public health ; Fairness.')): self.assertEqual(self.go(contribute(page='t', section='topic_values', text=typed, number=310 + 20 * i))['did'], 'duplicate', typed)
@@ -499,14 +499,17 @@ class TestTheFlow(unittest.TestCase):
     def test_what_is_typed_beside_a_listed_claim_is_compared_with_the_cell_it_goes_in(self):
         """An estimate of 500 beside a range that ends at 500, a day checked that was the day the entry was added, and the word that what was
         forecast has happened were each taken for something the entry says already."""
-        pages, edges = IT.read_csv(self.d); pages.append(dict(key='f1', kind='claim', text='The 2031 heat map shows planted blocks two degrees cooler.', parent='p1'))
+        pages, edges = IT.read_csv(self.d); pages += [dict(key='f1', kind='claim', text='The 2031 heat map shows planted blocks two degrees cooler.', parent='p1'), dict(key='f2', kind='claim', text='Bus stops without shade were the hottest places in the city.', parent='p1')]
+        edges.append(dict(page='p1', section='evidence', side='agree', claim='f2', source='City heat map, https://example.org/heat.'))
         edges.append(dict(page='p1', section='evidence', side='agree', claim='f1', source='City heat map', extra='url: https://example.org/map ; https://example.org/map2 | added: 2026-12-10'))
         for e in edges:
             if e['claim'] == 'k1': e.update(mag_low='300', mag_high='500')
         IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); self.matcher = K.Matcher(self.d); before = self.tables()
         cost, finding = dict(section='cba', text='Cooler streets reduce heat illness.'), dict(page='p1', section='evidence', text='The 2031 heat map shows planted blocks two degrees cooler.')
-        cases = [(dict(cost, estimate=dict(magnitude='500')), '', ['Estimate ("500")']), (dict(cost, estimate=dict(mag_high='500', mag_low='300.0')), '', []), (dict(finding, date='2026-12-10'), '', ['Date checked ("2026-12-10")']),
+        cases = [(dict(cost, estimate=dict(magnitude='500')), '', ['Estimate ("500")']), (dict(cost, estimate=dict(mag_high='500', mag_low='300.0')), '', []), (dict(cost, estimate=dict(mag_low='-500', mag_high='-300')), '', []),
+                 (dict(cost, estimate=dict(mag_low='-500', mag_high='-200')), '', ['Low end ("-500")', 'High end ("-200")']), (dict(finding, date='2026-12-10'), '', ['Date checked ("2026-12-10")']),
                  (finding, 'test.came-true', ['Kind of post ("test.came-true")']), (dict(finding, source='city heat map', url='www.example.org/map'), '', ['URL ("www.example.org/map")']),
+                 (dict(finding, text='Bus stops without shade were the hottest places in the city.', url='https://example.org/heat'), '', []),
                  (dict(finding, url='example.org/map.'), '', []), (dict(finding, url='https://example.org/map ; https://example.org/map2'), '', []),
                  (dict(finding, url='https://example.org/map https://example.org/map3'), '', ['URL ("https://example.org/map https://example.org/map3")']), (dict(finding, url='https://example.org/map, page 4'), '', ['URL ("https://example.org/map, page 4")']),
                  (dict(section='cba', text='Trees cool the streets beneath them.', estimate=dict(magnitude='40')), '', ['Estimate ("40")'])]
@@ -532,6 +535,8 @@ class TestTheFlow(unittest.TestCase):
             self.assertIn('Not filed: A reason to disagree ("Every city should plant lindens"). It is the belief itself, and a page lists a claim once.', text)
         done = self.go(belief(8, text='Every city should plant oaks.', agree='Oaks live longest of all.', disagree='oaks live longest of all'))
         self.assertEqual([(e['side'], e['claim']) for e in done['edges']], [('agree', done['pages'][1]['key'])]); self.assertIn('It is the reason to agree as well', self.told('8'))
+        done = self.go(belief(10, text='Every city should plant firs.', agree='Trees cool the streets beneath them.', disagree='The trees cool the city streets beneath them.'))
+        self.assertEqual([(e['side'], e['claim']) for e in done['edges']], [('agree', 'r1')]); self.assertIn('It is the reason to agree as well', self.told('10'))
         done = self.go(belief(9, text='Every city should plant elms.', agree='Trees do not cool the streets beneath them.')); self.assertEqual(len(done['pages']), 2, 'a denial of a claim is a claim of its own')
         self.assertFalse(self.votes())
 
@@ -542,7 +547,7 @@ class TestTheFlow(unittest.TestCase):
         new = contribute(text='Street trees hide the signs of shops.')
         cases = [('filed', new, None), ('refused', contribute(section='direction', text='Anything at all.', category='+50'), 'a cell of a topic page'), ('circular', contribute(page='r1', text='Cities should plant more trees.'), 'circular argument: a -> r1 -> a'),
                  ('no such page', contribute(page='nosuch', text='Anything at all.'), None), ('no such page to vote on', event(VOTE.format(page='nosuch', vote='agree', why=NONE), 'vote'), None),
-                 ('a vote for another', event(VOTE.format(page='s1', vote='agree', why=NONE), 'vote'), None), ('words there already', contribute(section='value', text='Shade'), None)]
+                 ('a vote for another', event(VOTE.format(page='s1', vote='agree', why=NONE), 'vote'), None), ('an argument that is not there', event(VOTE_ON.format(page='r1', vote='agree', on='b', why=NONE), 'vote'), None), ('no words', contribute(text='... !'), 'no words in it'), ('words there already', contribute(section='value', text='Shade'), None)]
         for name, ev, refused in cases:
             with self.subTest(version=name):
                 self.tearDown(); self.setUp(); run = Runner(say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-7\n', ('gh', 'pr', 'create'): 'https://github.com/x/y/pull/9\n'})
@@ -551,8 +556,16 @@ class TestTheFlow(unittest.TestCase):
                 told = str(said.exception) if refused else run.ran('gh', 'issue', 'comment', '7')[-1][-1]
                 self.assertIn('Taken back: 1 vote an earlier version of this issue counted', told)
                 self.assertEqual([v for v in self.votes() if v['key'] != 's1'], sorted(others, key=lambda v: v['key'])); self.assertEqual(len(run.ran('git', 'push', 'origin', 'HEAD:master')), 1)
-                gone = name in ('refused', 'circular', 'no such page', 'no such page to vote on', 'words there already'); self.assertEqual(len(run.ran('gh', 'pr', 'close')), gone)
+                gone = name in ('refused', 'circular', 'no such page', 'no such page to vote on', 'an argument that is not there', 'no words', 'words there already'); self.assertEqual(len(run.ran('gh', 'pr', 'close')), gone)
                 self.assertEqual('is closed, so it cannot be merged by mistake' in told, gone and name != 'words there already')
+        # the vote it casts again is the one it cast, whichever way it goes now, and nothing is taken back
+        self.tearDown(); self.setUp(); K.write_votes(self.path, [mine, *others]); self.go(event(VOTE.format(page='r1', vote='disagree', why=NONE), 'vote'))
+        self.assertEqual([v['vote'] for v in self.votes() if v['login'] == 'ann' and v['key'] == 'r1'], ['disagree']); self.assertNotIn('Taken back', self.run.ran('gh', 'issue', 'comment', '7')[-1][-1])
+        # tables that hold a circular argument already are no fault of the post
+        self.tearDown(); self.setUp(); pages, edges = IT.read_csv(self.d); edges.append(dict(page='r1', section='argument', side='agree', claim='a')); IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); K.write_votes(self.path, [mine])
+        run = Runner(say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-7\n'})
+        with self.assertRaisesRegex(K.StepFailed, 'the tables already make a circular argument: '): self.go(contribute(page='b', text='Parks flood in every storm.'), run=run)
+        self.assertEqual([v['key'] for v in self.votes()], ['r1']); self.assertFalse(run.ran('gh', 'pr', 'close'))
         # a step of the site's own that failed says nothing about the post, so nothing is undone
         self.tearDown(); self.setUp(); K.write_votes(self.path, [mine]); run = Runner(fail={('git', 'switch'): 9, ('git', 'checkout'): 9}, say={('git', 'ls-remote'): 'abc\trefs/heads/contrib/issue-7\n'})
         with self.assertRaises(K.StepFailed): self.go(contribute(page='b', text='Trees cool the streets beneath them.'), run=run)
@@ -569,7 +582,7 @@ class TestTheFlow(unittest.TestCase):
         try:
             sh('git', 'init', '-q', '--bare', '-b', 'master', f'{g}/origin.git'); sh('git', 'clone', '-q', f'{g}/origin.git', f'{g}/seed'); shutil.copytree(self.d, f'{g}/seed/content')
             with open(f'{g}/seed/wb.xlsx', 'w') as fh: fh.write('a workbook')
-            sh('git', *me, 'add', '-A', cwd=f'{g}/seed'); sh('git', *me, 'commit', '-qm', 'seed', cwd=f'{g}/seed'); sh('git', 'push', '-q', 'origin', 'HEAD:master', cwd=f'{g}/seed'); told = []
+            sh('git', *me, 'add', '-A', cwd=f'{g}/seed'); sh('git', *me, 'commit', '-qm', 'seed', cwd=f'{g}/seed'); sh('git', 'push', '-q', 'origin', 'HEAD:master', cwd=f'{g}/seed'); told, ran = [], []
             def send(n, ev):
                 root = f'{g}/run{n}'; sh('git', 'clone', '-q', f'{g}/origin.git', root)
                 for k, v in (('user.name', 't'), ('user.email', 't@example.org'), ('commit.gpgsign', 'false')): sh('git', 'config', k, v, cwd=root)
@@ -579,15 +592,34 @@ class TestTheFlow(unittest.TestCase):
                         return (0, 'https://github.com/x/y/pull/9\n') if args[1:3] == ['pr', 'create'] else (0, '')
                     if args[0] == 'python3': return 0, ''
                     r = subprocess.run(args, cwd=cwd, capture_output=True, text=True); return r.returncode, r.stdout + r.stderr
-                return K.process(ev, content=f'{root}/content', run=run, matcher=self.matcher, root=root, workbook=f'{root}/wb.xlsx')
+                ran.append([]); return K.process(ev, content=f'{root}/content', run=lambda args, cwd=None: (ran[-1].append(args[:3]), run(args, cwd))[1], matcher=self.matcher, root=root, workbook=f'{root}/wb.xlsx')
             there = lambda ref, name: sh('git', 'show', f'{ref}:content/{name}', cwd=f'{g}/origin.git')
             place = lambda source: contribute(page='b', text='Trees cool the streets beneath them.', source=source)
             self.assertEqual(send(1, place('City survey, 2020'))['did'], 'placed'); votes, before = there('master', 'votes.csv'), sh('git', 'rev-parse', 'master', cwd=f'{g}/origin.git')
             self.assertEqual(send(2, place('City survey, 2021'))['did'], 'placed'); self.assertIn('City survey, 2021', there('contrib/issue-7', 'edges.csv')); self.assertNotIn('City survey, 2020', there('contrib/issue-7', 'edges.csv').split('page,section')[-1].split('b,argument')[-1])
             self.assertEqual((there('master', 'votes.csv'), sh('git', 'rev-parse', 'master', cwd=f'{g}/origin.git')), (votes, before)); self.assertIn('r1,ann,agree,7,2026-09-29', votes)
+            self.assertEqual([['gh', 'workflow', 'run'] in r for r in ran], [True, False], 'the site is published again only where a vote changed')
             # and edited into something else, the vote is taken back where everybody counts it
             self.assertEqual(send(3, contribute(text='Street trees hide the signs of shops.'))['did'], 'pr'); self.assertNotIn('ann', there('master', 'votes.csv')); self.assertIn('Taken back: 1 vote', told[-1])
         finally: shutil.rmtree(g, ignore_errors=True)
+
+    def test_what_a_claim_is_on_the_page_already_is_said_in_its_own_words(self):
+        """A page lists a claim once, so the reply says what it is there, and points to the Respond link only where the entry has one and its side is what differs."""
+        pages, edges = IT.read_csv(self.d); edges += [dict(page='a', section='similar', side='extreme', claim='b'), dict(page='b', section='similar', side='moderate', claim='a')]; IT.write_csv(pages, edges, self.d, topics=IT.read_topics(self.d)); self.matcher = K.Matcher(self.d)
+        other = 'To argue that it belongs on the other side'
+        for i, (typed, said, sides) in enumerate([(dict(text='Cities should pave their parks.'), 'a stronger version', False), (dict(page='b', text='Cities should plant more trees.'), 'a weaker version', False), (dict(side='disagree', text='Shaded streets measure cooler than bare ones.'), 'a finding on the side for it', False),
+                                                  (dict(section='cba', side='disagree', text='Trees cool the streets beneath them.'), 'a reason to agree', False), (dict(section='cba', side='disagree', text='Cooler streets reduce heat illness.'), 'a benefit', False), (dict(side='disagree', text='Trees cool the streets beneath them.'), 'a reason to agree', True)]):
+            with self.subTest(typed=typed):
+                self.assertEqual(self.go(contribute(number=90 + i, **typed))['did'], 'duplicate'); told = self.told(str(90 + i)); self.assertIn(f'This is already listed on that page as {said}, and a page lists a claim once, so', told); self.assertEqual(other in told, sides)
+
+    def test_a_claim_turned_round_is_a_claim_of_its_own(self):
+        """The two sides of a comparison swapped read 0.93 alike, and say the opposite with no word that denies anything."""
+        text = 'Bare streets measure cooler than shaded ones.'; near = self.matcher.nearest(text); self.assertEqual((near[0]['key'], near[0]['opposite'], near[0]['score'] >= K.MERGE), ('e1', False, True))
+        self.assertEqual(self.go(contribute(side='disagree', text=text))['did'], 'pr'); self.assertFalse(self.votes())
+
+    def test_a_reply_to_an_argument_is_read_as_what_it_is_filed_as(self):
+        """A reply is filed where its kind says, and is compared with what stands in that part, whatever part the form it came from was for."""
+        done = self.tagged('link.irrelevant', section='interest', text='Residents need cool streets in summer.'); self.assertEqual((done['did'], [(p['kind'], p['text']) for p in done['pages']]), ('pr', [('claim', 'Residents need cool streets in summer.')]))
 
     def test_a_page_named_by_its_address_is_that_page(self):
         """GitHub's form asks for the page, and its address is what a reader has at hand. It was no page, and the issue was closed."""

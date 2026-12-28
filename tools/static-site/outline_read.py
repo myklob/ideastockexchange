@@ -271,9 +271,9 @@ class Post:
     not read, as (line, text); dropped, the plain lines that stopped and are in no tree (E-WRAP, E-NOT-A-HEADER),
     which the reply still prints; notices and stops, Messages sorted by line."""
 
-    def __init__(self, mode='loose', text='', asked=None, own=()):
+    def __init__(self, mode='loose', text='', own=()):
         self.mode, self.version, self.frontmatter = mode, N.VERSION, {}
-        self.text, self.asked, self.own = text, asked, frozenset(own)
+        self.text, self.own = text, frozenset(own)
         self.blocks, self.orphans, self.nodes = [], [], []
         self.notes, self.loose_text, self.notices, self.stops, self.dropped = [], [], [], [], []
         self._tabbed, self.note_depth = set(), {}
@@ -1364,7 +1364,7 @@ def read(text, mode=None, own=()):
     'loose' leave it to the post, which is loose unless its frontmatter or its first line says strict. own holds the sentences,
     as typed, that are words of a page already on the site: an address in one of those is the page's, and stays in it."""
     if mode not in (None, 'loose', 'strict'): raise ValueError(f'mode is loose or strict, not {mode!r}')
-    post = Post(text=text, asked=mode, own=own)
+    post = Post(text=text, own=own)
     lines = _prepass(text, mode, post)
     _tree([_line(no, s, brk, post) for no, s, brk in lines], post)
     _finish(post)
