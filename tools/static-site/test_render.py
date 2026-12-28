@@ -66,6 +66,15 @@ def readable(h):
     return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
 
 
+def linked_words(h):
+    """The words of each link in a piece of a page, in order."""
+    return [htmlmod.unescape(re.sub(r'<[^>]+>', '', words)).strip() for words in re.findall(r'<a\b[^>]*>(.*?)</a>', h, re.S)]
+
+
+def own_stop(name):
+    """Whether a claim named in a line still ends in its own full stop, which only an abbreviation written with stops ("U.S.") keeps."""
+    return name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name)
+
 
 def add_links(h, page=None):
     """The Add links on a page, or in a part `h` of the page `page`, by id. A page carries a link under each table and not a form (the forms are written once,
@@ -3462,8 +3471,8 @@ class TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow(unittest.TestCase):
         self.assertLess(c.truth(at['weak']), 0.5, 'the interest meant to be a little weak is not')
         lines = re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h)
         self.assertEqual(len(lines), 1)
-        self.assertIn('humiliated', lines[0])
-        self.assertNotIn('cool streets', lines[0])
+        self.assertEqual(linked_words(lines[0]), ['Rivals want the other side humiliated'], 'the interest argued low is named, without its own stop, and the weak one is not')
+        self.assertEqual(strip(lines[0])[-1], '.')
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -4885,27 +4894,16 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
         "...what enriches the decider., Voters..." among the interests named as low validity. Each claim is named
-        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
-        names = 0
+        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S."). The second line is
+        on a page only while an interest is argued very low, so TestAnInterestIsCalledPretextualOnlyWhenArguedThatLow builds one."""
+        named = []
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
             m = re.search(r'one-sided or empty\..*?<ol class="sibs">(.*?)</ol>', h, re.S)
-            for name in re.findall(r'<a\b[^>]*>(.*?)</a>', m.group(1), re.S) if m else []:
-                name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
-                                 f'{self.c.key[pid]}: "{name}" is listed with a stop the names beside it do not have')
-                names += 1
-            for marker in ('Pretextual or low validity</strong>',):
-                for m in re.finditer(re.escape(marker), h):
-                    end = min([k for k in (h.find(t, m.end()) for t in ('</p>', '</div>', '</li>', '</td>')) if k >= 0] or [len(h)])
-                    stop = h.find('</a>.', m.end(), end)
-                    if stop < 0: continue
-                    for name in re.findall(r'<a\b[^>]*>(.*?)</a>', h[m.end():stop + 4], re.S):
-                        name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                        self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
-                                         f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
-                        names += 1
-        self.assertGreater(names, 0, 'no line naming claims was found, so a doubled stop could not be seen')
+            for line in ([m.group(1)] if m else []) + re.findall(r'Pretextual or low validity</strong>: (.*?)</p>', h):
+                named += [(self.c.key[pid], name) for name in linked_words(line)]
+        self.assertGreater(len(named), 0, 'no line naming claims was found, so a doubled stop could not be seen')
+        self.assertEqual([(page, name) for page, name in named if own_stop(name)], [], 'named with a stop of its own')
 
     @staticmethod
     def _figures(cell):

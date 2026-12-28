@@ -29,6 +29,7 @@ on:
     paths:
       - 'tools/static-site/*.py'
       - '!tools/static-site/test_*.py'
+      - 'tools/static-site/wording.csv'
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:

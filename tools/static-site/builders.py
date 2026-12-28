@@ -250,6 +250,7 @@ FILES = [
     ('api/v1/beliefs.json', 'Every belief with its Score. Addresses under api/v1/ are never renamed.'),
     ('api/v1/history.json', 'Every belief with its Score on each day it changed, and its steady_score: the number for a game to keep, which a change in how Scores are counted does not move.'),
     ('data/history.csv', 'The same for every belief and claim page, with what moved the Score each day.'),
+    ('data/wording.csv', 'How many of the site&rsquo;s claims held each word and each run of four letters on the day that was counted. It weighs how alike two claims read.'),
     ('data/recounts.csv', 'What each change in how Scores are counted did to a belief, a war of ideas or an open bet on a Score: its Score on the same tables before the change and after it.'),
 ]
 
