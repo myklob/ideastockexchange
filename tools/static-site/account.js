@@ -93,6 +93,12 @@
     return 'That did not work. Try again in a moment.';
   }
 
+  /* A name that is taken is answered and not raised, so that the try stays counted (signin.sql). Read as a refusal. */
+  function took(answer) {
+    if (answer && answer.refused) { var e = new Error(String(answer.refused)); e.code = 'P0001'; e.status = 400; throw e; }
+    return answer;
+  }
+
   /* The item a thumb is about, as the database and the browser both name it: the page, or "page on" for a vote on
      whether the page bears on the page it is listed under. */
   function parseVote(href) {
@@ -257,7 +263,7 @@
     };
   }
 
-  var api = {client: client, returned: returned, cleaned: cleaned, claims: claims, said: said, embedded: embedded, parseVote: parseVote,
+  var api = {client: client, returned: returned, cleaned: cleaned, claims: claims, said: said, took: took, embedded: embedded, parseVote: parseVote,
     bringable: bringable, moved: moved, SESSION: SESSION, ASKED: ASKED, ITEM: ITEM, WHO: WHO};
   if (typeof module !== 'undefined') module.exports = api;
   if (!root || !root.document) return;
@@ -445,7 +451,7 @@
   }
 
   function askForCode(email) {
-    var f = panel('Check your email', 'An email is on its way to ' + email + '. Type the code from it here, or open its link in this same browser.');
+    var f = panel('Check your email', 'An email is on its way to ' + email + '. Type the code from it here. Its link works too, in this same browser, if it is opened within a few minutes.');
     var code = field(f, 'Code', {id: 'acct-code', inputmode: 'numeric', autocomplete: 'one-time-code', required: ''});
     add(f, el('button', 'Sign in', {type: 'submit', 'class': 'go'}), button('Use another address', 'signin'));
     var note = status(f);
@@ -462,7 +468,7 @@
   /* A new account: its name, who sees its votes (nothing chosen for the reader), and whether to take what this browser kept. */
   function askToSetUp() {
     var f = panel('Set up your account', ''), local = bringable(kept(VOTES), kept(RATINGS));
-    var name = field(f, 'Name', {id: 'acct-name', maxlength: '40', autocomplete: 'nickname', required: ''}, 'Shown beside the votes you make public. 2 to 40 characters.');
+    var name = field(f, 'Name', {id: 'acct-name', maxlength: '40', autocomplete: 'nickname', required: ''}, 'Shown beside the votes you make public. 2 to 40 letters and digits.');
     var set = add(el('fieldset'), el('legend', 'Who sees your votes?'));
     var choices = [['public', 'Everyone. Each vote is counted beside its thumb and listed under my name.'], ['private', 'Only me. My votes are kept for me and are in no count.']];
     for (var i = 0; i < choices.length; i++) {
@@ -486,7 +492,7 @@
       if (!age.checked) { note.textContent = 'An account is for people ' + (cfg.age || 18) + ' or older.'; return; }
       busy(f, true);
       note.textContent = 'Saving.';
-      C.rpc('open_account', {name: name.value, shows: picked.value, of_age: true}).then(function (m) {
+      C.rpc('open_account', {name: name.value, shows: picked.value, of_age: true}).then(took).then(function (m) {
         me = m;
         return bring && bring.checked ? C.rpc('bring', {votes: local.votes, ratings: local.ratings, shows: picked.value}) : null;
       }).then(function () { shut(); return settled(); }, function (e) { busy(f, false); note.textContent = said(e); });
@@ -543,7 +549,12 @@
     var note = link.closest('.mine'), a = note && note.parentNode.querySelector('a.vote.' + (note.getAttribute('data-vote') === 'agree' ? 'up' : 'down'));
     return want(a ? parseVote(a.getAttribute('href')) : null);
   }
+  /* An account does nothing on a page shown inside another site's page, where a click can be aimed by whoever drew
+     the page around it (Make every vote public is one click). */
+  function framed() { try { return root.top !== root.self; } catch (e) { return true; } }
+
   function signIn(then, message) {
+    if (framed()) return Promise.resolve();
     return config().then(function () {
       wanted = then || null;
       if (C.session()) return arrived();
@@ -607,6 +618,24 @@
       .then(function (d) { if (d && (d.standalone || d.text)) into.textContent = d.standalone || d.text; into.setAttribute('data-kind', (d && d.kind) || ''); });
     return into;
   }
+  /* whether the site has every page an item names: a vote can be cast on any address shaped like a page's, and a
+     public list shows none of those, or an account's votes could be made to read as a message from the site */
+  function has(id) {
+    var parts = ITEM.test(id) ? id.split(' ') : [], all = [], i;
+    if (!parts.length) return Promise.resolve(false);
+    for (i = 0; i < parts.length; i++) { title(parts[i], doc.createElement('span')); all.push(titles[parts[i]]); }
+    return Promise.all(all).then(function (found) { for (var j = 0; j < found.length; j++) if (!found[j]) return false; return true; });
+  }
+  function shownIfReal(tr, id) {
+    tr.hidden = true;
+    has(id).then(function (yes) {
+      if (yes) { tr.hidden = false; return; }
+      var body = tr.parentNode, t = body && body.parentNode;
+      if (body) body.removeChild(tr);
+      if (t && t.parentNode && !body.firstChild) { if (t.previousSibling && t.previousSibling.className === 'sub') t.parentNode.removeChild(t.previousSibling); t.parentNode.removeChild(t); }
+    });
+    return tr;
+  }
   function claim(id) {
     var parts = ITEM.test(id) ? id.split(' ') : ['no-such-page'], cell = el('td', '', {'class': 't'}), a = title(parts[0], el('a', '', {href: UP + 'p/' + parts[0] + '.html'}));
     add(cell, a);
@@ -638,7 +667,12 @@
     app.hidden = false;
     /* an address anyone can write: only an account's id or a page's own address is used from it, and nothing else of it is shown */
     if (q.who && WHO.test(q.who)) return C.rpc('voter', {who: q.who}, true).then(function (v) { showVoter(app, v); }, function () { showVoter(app, null); });
-    if (q.on && ITEM.test(q.on)) return C.rpc('voters', {id: q.on}, true).then(function (v) { showVoters(app, q.on, v || []); }, function () { showVoters(app, q.on, []); });
+    if (q.on && ITEM.test(q.on)) {
+      return has(q.on).then(function (yes) {
+        if (!yes) { showDoor(app); return null; }
+        return C.rpc('voters', {id: q.on}, true).then(function (v) { showVoters(app, q.on, v || []); }, function () { showVoters(app, q.on, []); });
+      });
+    }
     if (!C.session() || !me) { showDoor(app); return Promise.resolve(); }
     return C.rpc('mine', {}).then(function (all) { showMine(app, all || {votes: {}, ratings: {}}); });
   }
@@ -655,10 +689,10 @@
     app.textContent = '';
     var s = section('voter', v ? v.name : 'Nothing public'), i, rows = [];
     if (!v) { add(s, el('p', 'This account has no public votes.')); app.appendChild(s); return; }
-    for (i = 0; i < v.votes.length; i++) rows.push(add(el('tr'), claim(v.votes[i].id), cell(voteWords(v.votes[i].id, v.votes[i].vote)), cell(v.votes[i].day, 'day')));
+    for (i = 0; i < v.votes.length; i++) rows.push(shownIfReal(add(el('tr'), claim(v.votes[i].id), cell(voteWords(v.votes[i].id, v.votes[i].vote)), cell(v.votes[i].day, 'day')), v.votes[i].id));
     if (rows.length) add(s, table(['Claim', 'Vote', 'Day'], rows));
     rows = [];
-    for (i = 0; i < v.ratings.length; i++) rows.push(add(el('tr'), claim(v.ratings[i].page), cell(String(v.ratings[i].value)), cell(v.ratings[i].day, 'day')));
+    for (i = 0; i < v.ratings.length; i++) rows.push(shownIfReal(add(el('tr'), claim(v.ratings[i].page), cell(String(v.ratings[i].value)), cell(v.ratings[i].day, 'day')), v.ratings[i].page));
     if (rows.length) add(s, add(el('h3', 'Support, from 1 to 10', {'class': 'sub'})), table(['Claim', 'Support', 'Day'], rows));
     add(s, el('p', (v.votes.length >= 500 || v.ratings.length >= 500 ? 'The latest 500 are listed. ' : '') + 'A vote says what a person feels, and moves no score.', {'class': 'blurb'}));
     app.appendChild(s);
@@ -696,10 +730,10 @@
     var note = status(f);
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      C.rpc('set_account', {name: name.value}).then(function (m) { me = m; note.textContent = 'Saved.'; app.querySelector('#me h2 span').textContent = m.name; }, function (e) { note.textContent = said(e); });
+      C.rpc('set_account', {name: name.value}).then(took).then(function (m) { me = m; note.textContent = 'Saved.'; app.querySelector('#me h2 span').textContent = m.name; }, function (e) { note.textContent = said(e); });
     });
     set.addEventListener('change', function (ev) {
-      C.rpc('set_account', {shows: ev.target.value}).then(function (m) { me = m; note.textContent = 'Saved. It applies to votes from now on.'; }, function (e) { note.textContent = said(e); });
+      C.rpc('set_account', {shows: ev.target.value}).then(took).then(function (m) { me = m; note.textContent = 'Saved. It applies to votes from now on.'; }, function (e) { note.textContent = said(e); });
     });
     add(s, f, add(el('p', '', {'class': 'acts'}), button('Sign out', 'signout')));
     app.appendChild(s);
@@ -778,9 +812,12 @@
   /* As the page opens: finish a sign-in the service sent back, or pick up the one this browser holds. Whatever the
      service, or anyone posing as it, wrote into the address is taken out of it first, before anything is fetched. */
   function start() {
+    if (framed()) return Promise.resolve();
     var back = returned(root.location.hash, root.location.search);
     if (back && root.history && root.history.replaceState) {
-      root.history.replaceState(null, '', cleaned(root.location.pathname, root.location.search, root.location.hash));
+      /* with the site's own origin in front: a path that begins with two slashes would be read as another site's */
+      try { root.history.replaceState(null, '', root.location.origin + cleaned(root.location.pathname, root.location.search, root.location.hash)); }
+      catch (e) { /* an address that cannot be rewritten is left; nothing in it is ever taken for a session */ }
     }
     return config().then(function () {
       if (back && back.code) {

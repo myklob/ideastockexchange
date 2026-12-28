@@ -26,7 +26,9 @@ async function mail(to) {
   page.on('request', r => { if (r.url().startsWith(P.api)) asked.push(r.method() + ' ' + r.url().slice(P.api.length)); });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource.*403/.test(m.text())) errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource.*40[34]/.test(m.text())) errors.push(m.text()); });
+  const missing = [];        // every file the site was asked for and did not have
+  page.on('response', r => { if (r.status() === 404 && r.url().startsWith(P.site)) missing.push(r.url().slice(P.site.length)); });
   const refused = [];
   page.on('response', r => { if (r.url().startsWith(P.api) && r.status() >= 400) refused.push(r.status() + ' ' + r.url().slice(P.api.length).split('?')[0]); });
 
@@ -112,15 +114,29 @@ async function mail(to) {
   const copy = JSON.parse(fs.readFileSync(await dl.path()));
   ok('Download a copy gives everything kept', copy.account && copy.account.name === NAME && copy.votes.length === 2 && copy.ratings.length === 1, JSON.stringify(copy).slice(0, 200));
 
-  // 6. what anyone sees
+  // 6. what anyone sees. Ann has also voted in public, straight through the service, on addresses the site has no
+  // page at: an account's public votes must not be able to read as a message under the site's own heading.
+  const token = await page.evaluate(() => JSON.parse(localStorage.getItem('ise-session')).access_token);
+  const made = [];
+  for (const id of ['your-account-has-been-suspended', 'to-restore-it-visit-another-site', 'street-trees no-such-claim']) {
+    const r = await fetch(P.api + '/rest/v1/rpc/cast_vote', { method: 'POST', headers: { apikey: P.key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, vote: 'agree', shows: 'public' }) });
+    made.push(r.status);
+  }
   const other = await (await browser.newContext()).newPage();
   await other.goto(P.site + 'account.html?on=street-trees');
   await other.waitForSelector('#voters');
   ok('anyone can see who voted in public', new RegExp(NAME).test(await other.locator('#voters').textContent()), (await other.locator('#voters').textContent()).slice(0, 160));
   await other.locator('#voters td a').first().click();
   await other.waitForSelector('#voter');
-  ok('and what that account made public', new RegExp(NAME).test(await other.locator('#voter h2').textContent()) && (await other.locator('#voter tbody tr').count()) === 3, String(await other.locator('#voter tbody tr').count()));
+  await other.waitForFunction(() => document.querySelectorAll('#voter tbody tr').length === 3 && document.querySelectorAll('#voter tbody tr[hidden]').length === 0).catch(() => null);
+  const listed = await other.locator('#voter tbody tr').allTextContents();
+  ok('and what that account made public', new RegExp(NAME).test(await other.locator('#voter h2').textContent()) && listed.length === 3, String(listed.length));
+  ok('but not a vote on an address the site has no page at', made.join(',') === '200,200,200' && !/suspended|restore|no-such-claim/.test(await other.locator('#voter').textContent()), made.join(',') + ' ' + listed.join(' | ').slice(0, 200));
   await shot(other, '5-voter', true);
+  const madeUp = await (await browser.newContext()).newPage();
+  await madeUp.goto(P.site + 'account.html?on=your-account-has-been-suspended');
+  await madeUp.waitForSelector('#signin');
+  ok('and no list of voters is headed by an address the site has no page at', (await madeUp.locator('#voters').count()) === 0 && !/suspended/.test(await madeUp.locator('main').textContent()));
 
   // 7. private everywhere, then nothing public is left
   await page.click('button[data-acct=all-private]');
@@ -189,6 +205,22 @@ async function mail(to) {
   const still = await page.evaluate(() => ({ id: JSON.parse(localStorage.getItem('ise-session')).user.id, url: location.href }));
   ok('a code this browser did not ask for changes nothing for a signed-in reader', still.id === hers.user.id && still.url === P.site + 'p/street-trees.html' && asked.slice(callsBefore).every(a => !/grant_type=pkce/.test(a)), JSON.stringify(still));
 
+  // 8g. an address with a doubled slash is cleaned like any other, and the reader on it is still signed in
+  await page.goto(P.site + '/p/street-trees.html?code=11111111-2222-3333-4444-555555555555');
+  await page.waitForFunction(() => document.documentElement.hasAttribute('data-signed')).catch(() => null);
+  const doubled = await page.evaluate(() => ({ signed: document.documentElement.hasAttribute('data-signed'), url: location.href }));
+  ok('an address with a doubled slash is cleaned too', doubled.signed && doubled.url === P.site + '/p/street-trees.html', JSON.stringify(doubled));
+
+  // 8h. inside another page's frame an account does nothing: a click there can be aimed by whoever drew the page around it
+  await page.route(P.site + 'framed-by-somebody.html', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>x</title><iframe src="account.html" style="width:900px;height:700px"></iframe>' }));
+  const beforeFrame = asked.length;
+  await page.goto(P.site + 'framed-by-somebody.html');
+  await page.waitForTimeout(1500);
+  const inFrame = page.frames().find(f => /account\.html$/.test(f.url()));
+  const drawn = inFrame ? await inFrame.evaluate(() => ({ me: !!document.querySelector('#me'), buttons: document.querySelectorAll('button[data-acct]').length, held: !!localStorage.getItem('ise-session') })) : null;
+  ok('in a frame the account page draws nothing of the account and asks the service nothing', !!drawn && drawn.held && !drawn.me && drawn.buttons === 0 && asked.length === beforeFrame, JSON.stringify(drawn) + ' ' + asked.slice(beforeFrame).join(','));
+  await page.unroute(P.site + 'framed-by-somebody.html');
+
   // 8e. signing in with Google leaves the page with the hash of a new secret, and never the secret
   await stranger.goto(P.site + 'account.html');
   await stranger.click('button[data-acct=signin]');
@@ -222,10 +254,14 @@ async function mail(to) {
   page.once('dialog', d => d.accept());
   await page.click('button[data-acct=delete]');
   await page.waitForSelector('#signin');
-  const left = await (await fetch(P.api + '/rest/v1/rpc/tally', { method: 'POST', headers: { apikey: P.key, 'Content-Type': 'application/json' }, body: '{}' })).json();
-  ok('deleting the account removes it and every vote', Array.isArray(left) && left.length === 0, JSON.stringify(left));
+  const ask = (fn, body) => fetch(P.api + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: P.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+  const left = await ask('tally', { ids: ['street-trees', 'trees-cool-streets', 'trees-cost-money', 'trees-cool-streets street-trees', 'trees-cost-money street-trees', 'your-account-has-been-suspended'] });
+  const gone = await ask('voter', { who: hers.user.id });
+  ok('deleting the account removes it and every vote', Array.isArray(left) && left.length === 0 && gone === null, JSON.stringify(left) + ' ' + JSON.stringify(gone));
 
   ok('no script error on any page', errors.length === 0, errors.join(' | '));
+  const madeUpPages = /^\/?p\/(your-account-has-been-suspended|to-restore-it-visit-another-site|no-such-claim)\.json$/;
+  ok('the only files the site did not have were the pages of the made-up addresses she voted on', missing.length > 0 && missing.every(u => madeUpPages.test(u)), missing.filter(u => !madeUpPages.test(u)).join(' | '));
   ok('the only call the service refused was the wrong code', refused.join(',') === '403 /auth/v1/verify', refused.join(','));
   console.log(log.join('\n'));
   await browser.close();

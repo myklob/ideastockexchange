@@ -21,13 +21,15 @@ the repository's history says whose a vote was. Names stay in the database, wher
 
 No vote moves a score. This module imports nothing of the site's and no scorer imports it (test_signin.py).
 """
-import base64, csv, json, os, re, sys, urllib.request
+import base64, csv, datetime, json, os, re, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'signin.csv')
 COUNTS = 'account_votes.csv'
 COUNT_FIELDS = ['key', 'on', 'agree', 'disagree', 'latest']
-MOST = 16 * 1024 * 1024               # bytes of a nightly count that will be read: the whole site's is under two million
+GROUP = 5000                          # items asked about at once, which is as many as the database answers for
+MOST = 4 * 1024 * 1024                # bytes of one answer that will be read: 5,000 lines are under a million
+CEILING = 10 ** 7                     # more votes than this on one item is not a count anybody cast
 PAGE = 'account.html'
 TITLE = 'My account'
 SCRIPT = 'account.js'
@@ -94,14 +96,30 @@ def host(cfg):
 
 
 # ------------------------------------------------------------------------------------------- the nightly count
-def tally(cfg, opener=None):
-    """The public votes on every item, asked of the database's own function for it: rows of (key, on, agree, disagree,
-    latest). Anyone may ask; the answer holds no name."""
-    req = urllib.request.Request(cfg['project'] + '/rest/v1/rpc/tally', data=b'{}', method='POST',
-                                 headers={'apikey': cfg['key'], 'Authorization': 'Bearer ' + cfg['key'], 'Content-Type': 'application/json'})
-    with (opener or urllib.request.urlopen)(req, timeout=60) as r: body = r.read(MOST + 1)
-    if len(body) > MOST: raise ValueError(f'the count is more than {MOST} bytes, far more than the site has pages for: nothing was written')
-    return clean(json.loads(body.decode('utf-8') or '[]'))
+def tally(cfg, ids, opener=None):
+    """The public votes on the listed items (a page's address, or 'page other-page' for a page as it is listed on
+    another), asked of the database's own function for it 5,000 at a time: rows of (key, on, agree, disagree, latest).
+    Anyone may ask; the answer holds no name. The site asks about its own pages and never for everything there is,
+    because anybody with an account can vote on an address that is only shaped like a page's. An answer that is not
+    what was asked for (not a list, a line twice, a line for something not asked about, more than there is room for)
+    stops the count, so the file from the night before stands."""
+    ids, rows, seen = list(ids), [], set()
+    for at in range(0, len(ids), GROUP):
+        group = ids[at:at + GROUP]
+        req = urllib.request.Request(cfg['project'] + '/rest/v1/rpc/tally', data=json.dumps({'ids': group}).encode('utf-8'), method='POST',
+                                     headers={'apikey': cfg['key'], 'Authorization': 'Bearer ' + cfg['key'], 'Content-Type': 'application/json'})
+        with (opener or urllib.request.urlopen)(req, timeout=60) as r: body = r.read(MOST + 1)
+        if len(body) > MOST: raise ValueError(f'the count is more than {MOST} bytes for {len(group)} items: nothing was written')
+        try: answer = json.loads(body.decode('utf-8'))
+        except (ValueError, RecursionError) as e: raise ValueError(f'the count could not be read ({type(e).__name__}): nothing was written')
+        if not isinstance(answer, list): raise ValueError('the count is not a list of lines: nothing was written')
+        asked = set(group)
+        for d in clean(answer):
+            item = d['key'] + (' ' + d['on'] if d['on'] else '')
+            if item not in asked or item in seen: raise ValueError(f'the count has a line that was not asked for, or one twice ({item}): nothing was written')
+            seen.add(item)
+            rows.append(d)
+    return sorted(rows, key=lambda d: (d['key'], d['on']))
 
 
 def known(content):
@@ -118,6 +136,16 @@ def real(rows, pages, listed):
     return [d for d in rows if d['key'] in pages and (not d['on'] or (d['key'], d['on']) in listed)]
 
 
+DAY = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')          # the ten digits and no other script's
+
+
+def a_day(text):
+    """Whether the text is a day there has been: a real date, and not after tomorrow."""
+    try: day = datetime.date.fromisoformat(text)
+    except ValueError: return False
+    return day <= datetime.datetime.now(datetime.timezone.utc).date() + datetime.timedelta(days=1)
+
+
 def clean(rows):
     """Only rows this site could show: two page addresses, two counts and a day. The database is outside the
     repository, so what it answers is checked as anything typed by a stranger would be."""
@@ -126,8 +154,8 @@ def clean(rows):
         if not isinstance(r, list) or len(r) != 5: continue
         key, onto, agree, disagree, latest = r
         if not (isinstance(key, str) and KEY.fullmatch(key) and isinstance(onto, str) and (onto == '' or KEY.fullmatch(onto))): continue
-        if not all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n < 10**9 for n in (agree, disagree)) or agree + disagree == 0: continue
-        if not (isinstance(latest, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', latest)): continue
+        if not all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= CEILING for n in (agree, disagree)) or agree + disagree == 0: continue
+        if not (isinstance(latest, str) and DAY.fullmatch(latest) and a_day(latest)): continue
         out.append({'key': key, 'on': onto, 'agree': agree, 'disagree': disagree, 'latest': latest})
     return sorted(out, key=lambda d: (d['key'], d['on']))
 
@@ -226,10 +254,9 @@ def main(argv):
         if not on(cfg):
             print('accounts are off: nothing to count')
             return 0
-        answered = tally(cfg)
-        rows = real(answered, *known(argv[1]))
-        print(('written: ' if write_counts(argv[1], rows) else 'no change: ') + f'{len(rows)} items with a public vote'
-              + (f'; {len(answered) - len(rows)} left out, for addresses the site has no page at' if len(answered) != len(rows) else ''))
+        pages, listed = known(argv[1])
+        rows = real(tally(cfg, sorted(pages) + sorted(f'{claim} {page}' for claim, page in listed)), pages, listed)
+        print(('written: ' if write_counts(argv[1], rows) else 'no change: ') + f'{len(rows)} items with a public vote')
         return 0
     print(__doc__)
     return 2

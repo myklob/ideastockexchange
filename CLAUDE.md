@@ -786,15 +786,26 @@ the code is good only with a secret the same browser made when it asked (PKCE: `
 browser signs nobody in and says so; the typed code works anywhere. Whatever the service, or anyone posing as it, wrote into
 an address is taken out before anything is fetched, and `account.html?on=` and `?who=` use only a page's address or an
 account's id. Never put back a path that reads a session from an address. **A name is one reader's**: plain Latin letters,
-digits and `. ' _ -`, and two names that differ only in capitals, accents, spaces or marks are one name (`name_key`), because
-a public vote is listed under it; names that read as the site, a moderator or the maintainer are kept back from readers
-(`named`), and the project's owner gives the maintainer his in the SQL editor. The nightly count keeps only addresses the
-site has a page or a listing at (`SIGNIN.known`, `real`), since anybody with an account can vote on any address shaped like one.
+digits and `. ' _ -`, a dot only at the end of a word, and two names that differ only in capitals, accents, spaces, marks or
+letters drawn alike (i, l and 1; O and 0; rn and m; vv and w) are one name (`name_key`), because a public vote is listed under
+it; names that read as the site, a moderator or the maintainer are kept back from readers (`named`), and the project's owner
+gives the maintainer his in the SQL editor. That list will always miss some: a name that gets past it is changed by the owner
+in the same editor.
+
+**A third reader, told to break those fixes, could not break the sign-in** and found the edges, all closed since. A reader
+writes an account only through `open_account` and `set_account`, which count each try at a name before looking it up and
+answer a taken name (`{refused}`, read by `took` in `account.js`) and never raise it: a raised refusal undid its own count,
+so which names exist could be asked without end. One change at a time for an account, a removal included (`kept`, an advisory
+lock), or a vote put back during its own removal was counted by nobody. **Anybody with an account can vote on any address
+shaped like a page's**, so nothing public trusts such an address: the nightly count asks about the site's own pages, 5,000 at
+a time (`tally(ids)`; asking for everything, cut to the most voted, let made-up addresses push real ones out), stops with
+nothing written on an answer it did not ask for, and a list anyone can open shows a vote only where the site has the page
+(`has` in `account.js`). An account does nothing on a page shown inside another page's frame (`framed`).
 
 **What a page does.** `contribute.js`, on every page, knows only a flag on its own script tag (`data-acct`) and fetches
 `account.js` for a reader who is signed in, has come back from signing in, or uses Sign in to count it, so a visitor's browser
-asks the database for nothing. The repository keeps **counts only**: each night `.github/workflows/signin.yml` asks `tally()`
-and writes `content/account_votes.csv`, with no name and no account in it, so a vote made private or deleted leaves nothing
+asks the database for nothing. The repository keeps **counts only**: each night `.github/workflows/signin.yml` asks `tally`
+about the site's own pages and writes `content/account_votes.csv`, with no name and no account in it, so a vote made private or deleted leaves nothing
 behind in the history. Never write a voter's name or id into the repository. The build adds those counts to GitHub's for what a
 visitor sees (`SIGNIN.merged`); a thumb carries GitHub's part as `data-g`, and a signed-in reader sees that plus the live count.
 They add to Engagement as GitHub's votes do, and **no scorer reads any of it** (`TestNoScoreReadsAnAccount`).

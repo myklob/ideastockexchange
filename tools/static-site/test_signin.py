@@ -9,7 +9,7 @@ private must never go unchecked into a publish.
 
 Votes move no score, so no scorer may read any of this; the last class holds that by each file's parsed imports.
 """
-import ast, csv, io, json, os, re, shutil, subprocess, sys, tempfile, unittest, uuid
+import ast, csv, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, unittest, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -119,15 +119,15 @@ class TestTheNightlyCount(unittest.TestCase):
         from unittest import mock
         d = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, d, True)
         asked = []
-        with mock.patch.object(SIGNIN, 'read', lambda: dict(SIGNIN.OFF)), mock.patch.object(SIGNIN, 'tally', lambda cfg: asked.append(cfg) or []), mock.patch('sys.stdout', io.StringIO()):
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(SIGNIN.OFF)), mock.patch.object(SIGNIN, 'tally', lambda cfg, ids: asked.append(cfg) or []), mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['counts', d]), 0)
         self.assertEqual(asked, [])
         self.assertEqual(os.listdir(d), [])
         self.tables(d)
         rows = [dict(self.ROWS[0])]
-        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: asked.append(cfg) or rows), mock.patch('sys.stdout', io.StringIO()):
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg, ids: asked.append((cfg, ids)) or rows), mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['counts', d]), 0)
-        self.assertEqual(asked, [ON])
+        self.assertEqual(asked, [(ON, ['a-page', 'a-reason', 'a-reason a-page'])], 'asked about the pages the site has and the listings it draws, and nothing else')
         self.assertEqual(SIGNIN.read_counts(d), rows)
         with mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['count']), 2, 'anything else is answered with how to use it')
@@ -138,9 +138,9 @@ class TestTheNightlyCount(unittest.TestCase):
         with open(os.path.join(d, 'edges.csv'), 'w', encoding='utf-8', newline='') as fh: fh.write('page,section,side,claim\r\na-page,argument,agree,a-reason\r\na-page,argument,agree,\r\n')
 
     def test_a_vote_for_an_address_the_site_has_no_page_at_is_left_out(self):
-        """Anybody with an account can vote on any address shaped like a page's, so the database's answer can hold
-        addresses nobody ever published. The count the repository keeps is of the site's own pages and listings, which
-        also holds the file to the size of the site however many such votes there are."""
+        """Anybody with an account can vote on any address shaped like a page's. The count the repository keeps is of
+        the site's own pages and listings: those are what the database is asked about, and a line for anything else
+        is kept out even if it is answered."""
         from unittest import mock
         d = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, d, True)
         self.tables(d)
@@ -149,27 +149,80 @@ class TestTheNightlyCount(unittest.TestCase):
         junk = [{'key': 'no-such-page', 'on': '', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}, {'key': 'a-page', 'on': 'a-reason', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'},
                 {'key': 'a-reason', 'on': 'no-such-page', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}, {'key': 'a-page', 'on': 'a-page', 'agree': 9, 'disagree': 0, 'latest': '2026-12-27'}]
         self.assertEqual(SIGNIN.real(self.ROWS + junk, pages, listed), self.ROWS)
-        said = io.StringIO()
-        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: self.ROWS + junk), mock.patch('sys.stdout', said):
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg, ids: self.ROWS + junk), mock.patch('sys.stdout', io.StringIO()):
             self.assertEqual(SIGNIN.main(['counts', d]), 0)
         self.assertEqual(SIGNIN.read_counts(d), self.ROWS)
-        self.assertIn('4 left out', said.getvalue())
         empty = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, empty, True)
-        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg: self.ROWS), mock.patch('sys.stdout', io.StringIO()):
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch.object(SIGNIN, 'tally', lambda cfg, ids: self.ROWS), mock.patch('sys.stdout', io.StringIO()):
             with self.assertRaises(OSError, msg='with no tables to hold the count to, none is written'): SIGNIN.main(['counts', empty])
         self.assertEqual(os.listdir(empty), [])
 
-    def test_an_answer_too_long_to_be_the_sites_is_not_read(self):
-        from unittest import mock
+    class Answer(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
 
-        class Answer(io.BytesIO):
-            def __enter__(self): return self
-            def __exit__(self, *a): return False
-        body = json.dumps([['a-page', '', 3, 1, '2026-12-27']] * 40).encode()
-        self.assertEqual(len(SIGNIN.tally(ON, lambda req, timeout=None: Answer(body))), 40)
+    def answers(self, body):
+        """An opener that gives the same bytes to whoever asks, and keeps what each was asked."""
+        asked = []
+        def opener(req, timeout=None):
+            asked.append(json.loads(req.data.decode())['ids'])
+            return self.Answer(body if isinstance(body, bytes) else json.dumps(body).encode())
+        opener.asked = asked
+        return opener
+
+    def test_the_count_is_asked_for_five_thousand_items_at_a_time(self):
+        """The site asks about its own pages, in groups the database will answer for, and never for everything there
+        is: the answer for everything was cut to the items with the most votes, and accounts voting on made-up
+        addresses could fill it."""
+        ids = [f'page-{n}' for n in range(SIGNIN.GROUP * 2 + 7)]
+        asked = []
+        def opener(req, timeout=None):
+            group = json.loads(req.data.decode())['ids']
+            asked.append(group)
+            return self.Answer(json.dumps([[i, '', 1, 0, '2026-12-27'] for i in group[:2]]).encode())
+        rows = SIGNIN.tally(ON, ids, opener)
+        self.assertEqual([len(g) for g in asked], [SIGNIN.GROUP, SIGNIN.GROUP, 7])
+        self.assertEqual(sum(asked, []), ids, 'every item asked about once')
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(SIGNIN.tally(ON, [], opener), [], 'a site with no pages asks nothing')
+        self.assertEqual(len(asked), 3)
+
+    def test_an_answer_that_is_not_what_was_asked_for_stops_the_count(self):
+        """Whatever the database says, the file from the night before stands unless the answer is a list of lines for
+        the items asked about, each once. An empty object once emptied the file; a line repeated 260,000 times once
+        made a file of 13 MB."""
+        from unittest import mock
+        good = [['a-page', '', 3, 1, '2026-12-27'], ['a-reason', 'a-page', 1, 0, '2026-12-26']]
+        ids = ['a-page', 'a-reason a-page']
+        self.assertEqual(len(SIGNIN.tally(ON, ids, self.answers(good))), 2)
+        self.assertEqual(SIGNIN.tally(ON, ids, self.answers([])), [], 'no public vote on any of them is an answer')
+        for what, body in (('an object', {}), ('nothing', None), ('a number', 7), ('a word', 'ok'), ('no bytes', b''), ('not JSON', b'<html>'),
+                           ('bytes that are not text', b'\xff\xfe['), ('brackets without end', b'[' * 200000), ('a number with no end', b'[' + b'9' * 5000 + b']'),
+                           ('a line twice', good + good[:1]), ('a line nobody asked for', good + [['other-page', '', 1, 0, '2026-12-27']]),
+                           ('a listing nobody asked for', [['a-page', 'a-reason', 1, 0, '2026-12-27']])):
+            with self.subTest(what):
+                with self.assertRaisesRegex(ValueError, 'nothing was written'): SIGNIN.tally(ON, ids, self.answers(body))
+        body = json.dumps(good).encode()
         with mock.patch.object(SIGNIN, 'MOST', len(body) - 1):
-            with self.assertRaisesRegex(ValueError, 'nothing was written'): SIGNIN.tally(ON, lambda req, timeout=None: Answer(body))
-        self.assertGreater(SIGNIN.MOST, 4 * 1024 * 1024)
+            with self.assertRaisesRegex(ValueError, 'nothing was written'): SIGNIN.tally(ON, ids, self.answers(body))
+        self.assertGreaterEqual(SIGNIN.MOST, 1024 * 1024)
+        d = tempfile.mkdtemp(prefix='ise-signin-'); self.addCleanup(shutil.rmtree, d, True)
+        self.tables(d)
+        SIGNIN.write_counts(d, self.ROWS)
+        with mock.patch.object(SIGNIN, 'read', lambda: dict(ON)), mock.patch('urllib.request.urlopen', self.answers({})), mock.patch('sys.stdout', io.StringIO()):
+            with self.assertRaises(ValueError): SIGNIN.main(['counts', d])
+        self.assertEqual(SIGNIN.read_counts(d), self.ROWS, 'and what was there the night before is still there')
+
+    def test_a_count_nobody_cast_and_a_day_there_never_was_are_left_out(self):
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+        def kept(agree, day): return bool(SIGNIN.clean([['a-page', '', agree, 0, day]]))
+        self.assertTrue(kept(3, '2026-12-27'))
+        self.assertTrue(kept(SIGNIN.CEILING, today.isoformat()))
+        self.assertFalse(kept(SIGNIN.CEILING + 1, '2026-12-27'), 'more votes than there are readers')
+        self.assertFalse(kept(999999999, '2026-12-27'))
+        for day in ('9999-99-99', '2026-02-30', '2026-13-01', '\u0662\u0660\u0662\u0666-\u0661\u0662-\u0662\u0667', '\uff12\uff10\uff12\uff16-\uff11\uff12-\uff12\uff17',
+                    (today + datetime.timedelta(days=3)).isoformat(), '9999-12-31', '2026-12-27 ', '2026-12-27\n'):
+            with self.subTest(day=day): self.assertFalse(kept(3, day))
 
     def test_a_count_for_a_page_that_is_gone_is_not_shown(self):
         rows = self.ROWS + [{'key': 'gone-page', 'on': '', 'agree': 1, 'disagree': 0, 'latest': '2026-12-01'}, {'key': 'a-reason', 'on': 'gone-page', 'agree': 1, 'disagree': 0, 'latest': '2026-12-01'}]
@@ -257,8 +310,9 @@ class TestASiteWithAndWithoutAccounts(unittest.TestCase):
             self.assertRegex(pages[f], r'<script src="[^"]*contribute\.js" defer data-acct></script>', f)
         loads = sorted(f for f, h in pages.items() if 'account.js' in h)
         self.assertEqual(loads, [SIGNIN.PAGE], 'only the account page loads the account script itself; every other page leaves it to a reader who signs in')
-        holds = sorted(f for f in self.files('on') if not f.endswith(('.png', '.ico', '.sqlite', '.xlsx', '.db'))
-                       and PUBLIC in open(os.path.join(self.sites['on'], f), encoding='utf-8', errors='ignore').read())
+        def text(f):
+            with open(os.path.join(self.sites['on'], f), encoding='utf-8', errors='ignore') as fh: return fh.read()
+        holds = sorted(f for f in self.files('on') if not f.endswith(('.png', '.ico', '.sqlite', '.xlsx', '.db')) and PUBLIC in text(f))
         self.assertEqual(holds, ['data/' + SIGNIN.DATA], 'the project and its key are written once')
         told = json.loads(self.page('on', 'data/' + SIGNIN.DATA))
         self.assertEqual(sorted(told), ['age', 'github', 'key', 'project', 'signin'])
@@ -365,8 +419,21 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         self.assertEqual((status, out['code']), (400, 'P0001'), out)
         self.assertRegex(out['message'], says)
 
+    def taken(self, fn, args, who):
+        """A name that is somebody else's is answered and not raised, so that the try stays counted."""
+        out = self.ok(fn, args, who)
+        self.assertEqual(out, {'refused': 'That name is taken. Choose another.'})
+
     def page(self):
         return 'page-' + uuid.uuid4().hex[:12]
+
+    def minute(self, who, n):
+        """Put the count of this reader's changes in the current minute at n."""
+        self.db.run(f"insert into public.pace (account, minute, n) values ('{who}', date_trunc('minute', now()), {n}) "
+                    "on conflict (account) do update set minute = excluded.minute, n = excluded.n, batches = 0")
+
+    def this_minute(self, who):
+        return self.db.run(f"select minute = date_trunc('minute', now()) from public.pace where account = '{who}'") == [['t']]
 
     def test_the_file_loads_twice(self):
         """A project is brought up to date by running the whole file again, as one change: there is no moment at which
@@ -382,20 +449,33 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
 
     def test_a_name_cannot_pass_for_another_readers(self):
         """A public vote is listed under a name, so a name that looks like somebody else's is a vote put in their
-        mouth. A name is plain letters, and two that differ only in capitals, accents, spaces or marks are one name."""
+        mouth. A name is plain letters, and two that differ only in capitals, accents, spaces or marks, or in letters
+        that are drawn alike, are one name."""
         ann, bob = self.reader(False), self.reader(False)
         tail = uuid.uuid4().hex[:6]
         name = 'Renee O-Brien ' + tail
         self.assertEqual(self.ok('open_account', {'name': name, 'shows': 'public', 'of_age': True}, ann)['name'], name)
-        for alike in (name.lower(), name.replace('-', ' '), name.replace(' ', '.'), name.replace('Renee', 'Ren\u00e9e'), name.replace(' ', '_') + '.', name.replace('-', "'")):
-            self.refused('taken', 'open_account', {'name': alike, 'shows': 'public', 'of_age': True}, bob)
+        for alike in (name.lower(), name.replace('-', ' '), name.replace('Renee', 'Ren\u00e9e'), name.replace(' ', '_') + '.', name.replace('-', "'"),
+                      name.replace('O-Brien', '0-Brien'), name.upper(), name.replace('Brien', 'BrIen')):
+            self.minute(bob, 0)
+            self.taken('open_account', {'name': alike, 'shows': 'public', 'of_age': True}, bob)
         for unseen in ('Ann\u200b Lee', 'Ann\u00a0Lee', 'Ann\u202eeeL', 'Ann Le\u0435', 'Ann Lee\u0301', '\u0410nn Lee', 'Ann\tLee', 'Ann\nLee', 'Ann\u2028Lee',
-                       'Ann  Lee', ' ', '.Ann', '-Ann', 'Ann <b>', 'Ann & Lee', 'Ann "Lee"', 'A', 'Ann Lee \U0001F600', 'Ann/Lee', 'Ann@Lee'):
+                       'Ann  Lee', ' ', '.Ann', '-Ann', 'Ann <b>', 'Ann & Lee', 'Ann "Lee"', 'A', 'Ann Lee \U0001F600', 'Ann/Lee', 'Ann@Lee',
+                       'Ann.Lee', 'A.B. Lee', 'annlee.example', 'Ann.lee ' + tail):
+            self.minute(bob, 0)
             self.refused('2 to 40 letters', 'open_account', {'name': unseen, 'shows': 'public', 'of_age': True}, bob)
         for theirs in ('Admin', 'admin.', 'Site Admin', 'The-Moderator', 'Moderator 7', 'Admin7', 'STAFF', 'Official', 'Support', 'Idea Stock Exchange', 'IdeaStockExchange.org',
-                       'Mike Laub', 'mike.laub', 'M\u00efke Laub', 'myklob', 'Sysadmin', 'Anonymous', 'Nobody', 'Deleted', 'You', 'Private'):
-            self.refused('kept back', 'open_account', {'name': theirs, 'shows': 'public', 'of_age': True}, bob)
-        for fine in ('Badminton Fan ' + tail, 'Stafford ' + tail, "D'Arcy_" + tail, 'Zo\u00eb ' + tail):
+                       'Mike Laub', 'mike.laub', 'M\u00efke Laub', 'myklob', 'Sysadmin', 'Anonymous', 'Nobody', 'Deleted', 'You', 'Private',
+                       # spelled with letters that are drawn like the ones above, run together, or with a word beside them
+                       'OfficiaI', 'AdminTeam', 'TheAdmin', 'WebAdmin', 'Administration', 'ModeratorBob', 'ModTeam', 'SupportTeam', 'SiteOwner', 'Maintainers',
+                       'System', 'Root', 'Security', 'Webmaster', 'Helpdesk', 'ISE Team', 'ISE', 'ldea Stock Exchange', 'Idea St0ck Exchange', 'Mlke Laub',
+                       'Mike Iaub', 'MykIob', 'myk1ob', 'M Laub', 'M. Laub', 'Anon', 'Everybody', 'DeletedAccount', 'Go to www.evil-example.com now', 'Adm1n', 'adrnin'):
+            self.minute(bob, 0)
+            self.refused('kept back|2 to 40 letters', 'open_account', {'name': theirs, 'shows': 'public', 'of_age': True}, bob)
+        self.assertEqual(self.ok('me', None, bob), None, 'and none of those opened an account')
+        for fine in ('Badminton Fan ' + tail, 'Stafford ' + tail, "D'Arcy_" + tail, 'Zo\u00eb ' + tail, 'Tom Laub ' + tail, 'Rooted ' + tail, 'Modest Mouse ' + tail,
+                     'Teamster ' + tail, 'J. R. ' + tail, 'Dr. Okafor ' + tail):
+            self.minute(ann, 0)
             self.assertEqual(self.ok('set_account', {'name': fine}, ann)['name'], fine, 'a word that only holds one of those is nobody\'s')
         self.refused('kept back', 'set_account', {'name': 'Moderator'}, ann)
         # the maintainer is given his name by the project's owner, in the project's own editor, where no reader is
@@ -404,34 +484,99 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         self.assertEqual(self.ok('set_account', {'shows': 'private'}, ann)['name'], 'Mike Laub', 'and keeps it through a change to anything else')
         self.db.run(f"update public.account set name = 'Was Ann {tail}' where id = '{ann}'")
 
+    def test_letters_that_are_drawn_alike_are_one_name(self):
+        """A capital I, a small l and a 1; an O and a 0; rn and m; vv and w. Beside a Bill Miller nobody is BiII MiIIer."""
+        tail = uuid.uuid4().hex[:6]
+        letters = ''.join(c for c in tail if c.isalpha()) or 'q'
+        ann, bob = self.reader(False), self.reader(False)
+        for theirs, alike in (('Bill Miller', ('BiII MiIIer', 'Bi11 Mi11er', 'BILL MILLER', 'bill miller')), ('Olivia Moon', ('0livia Moon', 'OIivia Moon', 'Olivia M00n')),
+                              ('William Burns', ('VVilliam Burns', 'vvilliam bums', 'Wi11iam Burns')), ('Morna Kern', ('Moma Kem', 'M0rna Kern'))):
+            mine = f'{theirs} {letters}'
+            self.minute(ann, 0)
+            self.assertEqual(self.ok('set_account' if self.ok('me', None, ann) else 'open_account', {'name': mine, 'shows': 'public', 'of_age': True} if not self.ok('me', None, ann) else {'name': mine}, ann)['name'], mine)
+            for other in alike:
+                self.minute(bob, 0)
+                self.taken('open_account', {'name': f'{other} {letters}', 'shows': 'public', 'of_age': True}, bob)
+        self.assertEqual(self.db.run("select public.name_key('BiII MiIIer') = public.name_key('Bill Miller'), public.name_key('Ren\u00e9e') = public.name_key('renee'), "
+                                     "public.name_key('Bill') = public.name_key('Bell')"), [['t', 't', 'f']])
+
     def test_a_reader_sets_a_name_and_a_choice_and_nothing_else_of_an_account(self):
+        """And both through the two functions that count each try at a name. Written straight to the table, a refused
+        try would undo its own count."""
         ann, bob = self.reader(), self.reader(False)
-        for column, value in (('since', "'2001-01-01'"), ('of_age', 'false'), ('id', f"'{bob}'")):
-            with self.assertRaises(RIG.Refused, msg=column) as no:
-                self.db.ask(f"update public.account set {column} = {value} where id = '{ann}'", ann)
-            self.assertEqual(no.exception.code, '42501', column)
-        with self.assertRaises(RIG.Refused) as no:
-            self.db.ask(f"insert into public.account (id, name, shows, of_age, since) values ('{bob}', 'Old Hand {bob[:6]}', 'public', true, '2001-01-01')", bob)
-        self.assertEqual(no.exception.code, '42501')
-        self.db.ask(f"insert into public.account (id, name, shows, of_age) values ('{bob}', 'New Hand {bob[:6]}', 'public', true)", bob)
-        self.assertEqual(self.db.run(f"select since > now() - interval '1 minute' from public.account where id = '{bob}'"), [['t']])
-        self.db.ask(f"update public.account set name = 'Newer Hand {bob[:6]}', shows = 'private' where id = '{bob}'", bob)
-        self.assertEqual(self.ok('me', None, bob)['shows'], 'private')
+        for change in (f"update public.account set since = '2001-01-01' where id = '{ann}'", f"update public.account set of_age = false where id = '{ann}'",
+                       f"update public.account set id = '{bob}' where id = '{ann}'", f"update public.account set name = 'Straight In {ann[:6]}' where id = '{ann}'",
+                       f"update public.account set shows = 'private' where id = '{ann}'", f"delete from public.account where id = '{ann}'",
+                       f"insert into public.account (id, name, shows, of_age) values ('{bob}', 'New Hand {bob[:6]}', 'public', true)",
+                       f"insert into public.account (id, name, shows, of_age, since) values ('{bob}', 'Old Hand {bob[:6]}', 'public', true, '2001-01-01')"):
+            with self.assertRaises(RIG.Refused, msg=change) as no: self.db.ask(change, ann if 'insert' not in change else bob)
+            self.assertEqual(no.exception.code, '42501', change)
+        self.assertEqual(self.ok('open_account', {'name': 'New Hand ' + bob[:6], 'shows': 'public', 'of_age': True}, bob)['shows'], 'public')
+        self.assertEqual(self.db.run(f"select since > now() - interval '1 minute', of_age from public.account where id = '{bob}'"), [['t', 't']])
+        self.assertEqual(self.ok('set_account', {'name': 'Newer Hand ' + bob[:6], 'shows': 'private'}, bob)['shows'], 'private')
+        self.assertEqual(self.ok('me', None, bob)['name'], 'Newer Hand ' + bob[:6])
+        self.assertEqual(self.db.ask(f"select name from public.account", bob), [['Newer Hand ' + bob[:6]]], 'a reader still reads their own account, and only theirs')
 
     def test_a_change_of_name_counts_toward_the_pace(self):
         """Or names could be tried by the hundred to learn which are taken."""
         ann = self.reader()
         for attempt in range(3):
-            self.db.run(f"insert into public.pace (account, minute, n) values ('{ann}', date_trunc('minute', now()), 59) "
-                        "on conflict (account) do update set minute = excluded.minute, n = 59, batches = 0")
+            self.minute(ann, 59)
             sixtieth = self.call('set_account', {'name': 'Pace One ' + ann[:6]}, ann)
             next_one = self.call('set_account', {'name': 'Pace Two ' + ann[:6]}, ann)
-            same = self.call('set_account', {'shows': 'private'}, ann)
-            if self.db.run(f"select minute = date_trunc('minute', now()) from public.pace where account = '{ann}'") == [['t']]: break
+            same = self.call('set_account', {'name': 'Pace One ' + ann[:6], 'shows': 'public'}, ann)
+            choice = self.call('set_account', {'shows': 'private'}, ann)
+            if self.this_minute(ann): break
         self.assertEqual(sixtieth[0], 200)
         self.assertEqual((next_one[0], next_one[1]['code']), (400, 'P0001'))
         self.assertRegex(next_one[1]['message'], '60 changes in a minute')
-        self.assertEqual(same[0], 200, 'who sees the votes is no change of name')
+        self.assertEqual(same[0], 200, 'asking for what the account has already is no change')
+        self.assertEqual((choice[0], choice[1].get('code')), (400, 'P0001'), 'who sees the votes is a change like any other')
+
+    def test_a_try_at_a_name_that_is_taken_stays_counted(self):
+        """A refusal that was raised would undo its own count with everything else, and whether a name is in use could
+        be asked without end. A taken name is answered, so the try is kept, and the sixty-first in a minute is turned
+        away without being looked up. That holds before the reader has an account, and after they have closed it."""
+        theirs = 'Held Name ' + uuid.uuid4().hex[:6]
+        self.reader(theirs)
+        ann, bob = self.reader(), self.reader(False)
+        for who, fn, args in ((ann, 'set_account', {'name': theirs.upper()}), (bob, 'open_account', {'name': theirs.upper(), 'shows': 'public', 'of_age': True})):
+            for attempt in range(3):
+                self.minute(who, 57)
+                tries = [self.call(fn, args, who) for i in range(5)]
+                if self.this_minute(who): break
+            self.assertEqual([t[0] for t in tries], [200, 200, 200, 400, 400], fn)
+            self.assertEqual([t[1] for t in tries[:3]], [{'refused': 'That name is taken. Choose another.'}] * 3, fn)
+            for t in tries[3:]: self.assertRegex(t[1]['message'], '60 changes in a minute', 'and past the pace the answer no longer says whether the name is taken')
+        self.assertEqual(self.ok('me', None, bob), None)
+        # a reader who closed their account and still holds the sign-in is nobody: no name is looked up for them
+        gone = self.reader()
+        self.ok('close_account', None, gone)
+        for name in (theirs, 'Free Name ' + uuid.uuid4().hex[:6]):
+            self.refused('Sign in first', 'open_account', {'name': name, 'shows': 'public', 'of_age': True}, gone)
+        self.assertEqual(self.db.run(f"select count(*) from public.pace where account = '{gone}'"), [['0']])
+
+    def test_a_vote_put_back_while_its_removal_is_under_way_is_counted(self):
+        """One change at a time for an account. A vote put back while its removal had not yet finished was once taken
+        for one already there, so nobody counted it, and an account could come to hold more than its limit."""
+        import threading, time
+        ann, p = self.reader(), self.page()
+        self.ok('cast_vote', {'id': p, 'vote': 'agree'}, ann)
+        for attempt in range(3):
+            self.minute(ann, 0)
+            done = {}
+            def remove(): self.db.ask(f"delete from public.vote where account = '{ann}' and page = '{p}'; select pg_sleep(1.2)", ann); done['removed'] = time.monotonic()
+            t = threading.Thread(target=remove); t.start()
+            time.sleep(0.4)
+            self.db.ask(f"insert into public.vote (account, page, vote, shows) values ('{ann}', '{p}', 'agree', 'private')", ann)
+            back = time.monotonic()
+            t.join()
+            if self.this_minute(ann): break
+        self.assertGreaterEqual(back, done['removed'], 'the vote put back waited for the removal to finish')
+        self.assertEqual(self.db.run(f"select n from public.pace where account = '{ann}'"), [['1']], 'and was counted as the new vote it is')
+        self.assertEqual(self.db.run(f"select count(*) from public.vote where account = '{ann}'"), [['1']])
+        triggers = self.db.run("select c.relname, t.tgtype & 8 > 0 from pg_trigger t join pg_class c on c.oid = t.tgrelid where t.tgname = 'kept' order by 1")
+        self.assertEqual(triggers, [['support', 't'], ['vote', 't']], 'a removal passes the same gate on both tables')
 
     def test_an_account_holds_so_many_and_can_still_change_the_ones_it_has(self):
         """At the limit a reader can still change a vote or take one back; only a new one is turned away. And a row
@@ -484,7 +629,9 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         shown = self.ok('voter', {'who': ann})
         self.assertEqual((len(shown['votes']), len(shown['ratings'])), (500, 500))
         with open(RIG.SQL, encoding='utf-8') as fh: sql = fh.read()
-        self.assertIn('limit 50000) t', sql, 'the nightly count has a ceiling too')
+        self.refused('5,000', 'tally', {'ids': ['p'] * 5001})
+        self.assertEqual(self.ok('tally', {'ids': ['p'] * 5000}), [])
+        self.assertEqual(self.call('tally')[0], 404, 'and there is no asking for every item there is')
 
     def test_a_private_vote_is_in_no_count_and_no_list(self):
         ann, bob, p = self.reader('Ann ' + uuid.uuid4().hex[:6]), self.reader(shows='private'), self.page()
@@ -493,11 +640,11 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         self.ok('rate', {'page': p, 'value': 9}, bob)
         self.assertEqual(self.ok('counts', {'ids': [p]}), {p: [1, 0]})
         self.assertEqual([v['who'] for v in self.ok('voters', {'id': p})], [ann])
-        self.assertEqual([r[:4] for r in self.ok('tally') if r[0] == p], [[p, '', 1, 0]])
+        self.assertEqual([r[:4] for r in self.ok('tally', {'ids': [p]})], [[p, '', 1, 0]])
         self.assertIsNone(self.ok('voter', {'who': bob}), 'an account with nothing public shows nothing, not even its name')
         self.assertEqual(self.ok('mine', {'ids': [p]}, bob)['votes'][p][:2], ['disagree', 'private'], 'its owner still has it')
         for asker in (None, ann):
-            everything = json.dumps([self.ok('counts', {'ids': [p]}, asker), self.ok('voters', {'id': p}, asker), self.ok('tally', None, asker), self.ok('voter', {'who': bob}, asker)])
+            everything = json.dumps([self.ok('counts', {'ids': [p]}, asker), self.ok('voters', {'id': p}, asker), self.ok('tally', {'ids': [p]}, asker), self.ok('voter', {'who': bob}, asker)])
             self.assertNotIn(bob, everything)
 
     def test_making_a_vote_private_takes_it_out_of_the_count_at_once(self):
@@ -563,7 +710,7 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         ann, p = self.reader(), self.page()
         self.ok('cast_vote', {'id': p, 'vote': 'agree'}, ann)
         self.ok('rate', {'page': p, 'value': 4}, ann)
-        seen = json.dumps([self.ok('counts', {'ids': [p]}), self.ok('voters', {'id': p}), self.ok('voter', {'who': ann}), self.ok('tally')])
+        seen = json.dumps([self.ok('counts', {'ids': [p]}), self.ok('voters', {'id': p}), self.ok('voter', {'who': ann}), self.ok('tally', {'ids': [p]})])
         self.assertIn(ann, seen, 'the answers do name the account')
         self.assertNotIn('secret.example', seen)
         self.assertNotIn('@', seen)
@@ -585,7 +732,7 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         again = self.ok('open_account', {'name': 'Ann Again', 'shows': 'public', 'of_age': True}, who)
         self.assertEqual((again['name'], again['shows']), (name, 'private'), 'asked twice, the account is the one already there')
         other = self.reader(False)
-        self.refused('taken', 'open_account', {'name': name.upper(), 'shows': 'public', 'of_age': True}, other)
+        self.taken('open_account', {'name': name.upper(), 'shows': 'public', 'of_age': True}, other)
         self.assertEqual(self.ok('set_account', {'shows': 'public'}, who)['shows'], 'public')
         self.assertEqual(self.ok('set_account', {'name': 'Ann L.'}, who)['name'], 'Ann L.')
         with self.assertRaises(RIG.Refused, msg='the tables hold the same rule as the function'):
@@ -681,8 +828,8 @@ class TestTheDatabaseKeepsAPrivateVotePrivate(unittest.TestCase):
         seen = {}
         def opener(req, timeout=None):
             seen.update(url=req.full_url, key=req.get_header('Apikey'), auth=req.get_header('Authorization'), method=req.get_method())
-            return Answer(json.dumps(self.ok('tally')).encode())
-        rows = [d for d in SIGNIN.tally(ON, opener) if d['key'] == p]
+            return Answer(json.dumps(self.ok('tally', json.loads(req.data.decode()))).encode())
+        rows = [d for d in SIGNIN.tally(ON, [p, 'some-other-page'], opener) if d['key'] == p]
         self.assertEqual(seen, {'url': PROJECT + '/rest/v1/rpc/tally', 'key': PUBLIC, 'auth': 'Bearer ' + PUBLIC, 'method': 'POST'}, 'asked with the public key and nothing else')
         self.assertEqual([(d['on'], d['agree'], d['disagree']) for d in rows], [('', 1, 0)])
         self.assertRegex(rows[0]['latest'], r'^\d{4}-\d\d-\d\d$')
@@ -807,7 +954,8 @@ function store(first) { const m = Object.assign({}, first); return { getItem: k 
   await bob.rpc('cast_vote', { id: job.page, vote: 'disagree', shows: null });
   out.counts = await visitor.rpc('counts', { ids: [job.page] }, true);
   out.mine = Object.keys((await ann.rpc('mine', { ids: [job.page] })).votes);
-  out.taken = await bob.rpc('set_account', { name: job.name }).then(() => null, e => [e.status, e.code, A.said(e)]);
+  out.taken = await bob.rpc('set_account', { name: job.name }).then(A.took).then(() => null, e => [e.status, e.code, A.said(e)]);
+  out.took = [A.took({ id: 'x', name: 'Ann' }), A.took(null)];
   out.visitor = await visitor.rpc('mine', {}).then(() => null, e => e.status);
   out.wrongKey = await A.client({ project: job.cfg.project, key: 'not-the-key' }, { storage: store({}), fetch: fetch }).rpc('counts', { ids: [] }, true).then(() => null, e => e.status);
   process.stdout.write(JSON.stringify(out));
@@ -868,7 +1016,7 @@ class TestTheAccountScript(unittest.TestCase):
             self.assertNotIn(token, src, f'{token!r} is not what the other scripts of the site are written in')
         for never in ('service_role', 'sb_secret', 'supabase.co', 'innerHTML', 'eval(', 'document.write'):
             self.assertNotIn(never, src)
-        self.assertEqual(self.out['exports'], ['ASKED', 'ITEM', 'SESSION', 'WHO', 'bringable', 'claims', 'cleaned', 'client', 'embedded', 'moved', 'parseVote', 'returned', 'said'])
+        self.assertEqual(self.out['exports'], ['ASKED', 'ITEM', 'SESSION', 'WHO', 'bringable', 'claims', 'cleaned', 'client', 'embedded', 'moved', 'parseVote', 'returned', 'said', 'took'])
 
     def test_what_the_sign_in_service_sent_back(self):
         back = self.out['returned']
@@ -1018,7 +1166,8 @@ class TestTheAccountScript(unittest.TestCase):
         self.assertEqual(out['cast'], {'id': 'a-page', 'vote': 'agree', 'shows': 'public'})
         self.assertEqual(out['counts'], {'a-page': [1, 0]}, 'the private vote is not in it')
         self.assertEqual(out['mine'], ['a-page'])
-        self.assertEqual(out['taken'], [400, 'P0001', 'That name is taken. Choose another.'])
+        self.assertEqual(out['taken'], [400, 'P0001', 'That name is taken. Choose another.'], 'a name that is taken is answered, and the page reads the answer as a refusal')
+        self.assertEqual(out['took'], [{'id': 'x', 'name': 'Ann'}, None], 'and any other answer as what it is')
         self.assertEqual(out['visitor'], 401)
         self.assertEqual(out['wrongKey'], 401)
         names = {c[0] for c in api.calls}

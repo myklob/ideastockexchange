@@ -199,7 +199,8 @@ class Api:
                 if 'content-type' not in sent and body is not None: self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.send_header('Content-Length', str(len(raw)))
                 self.end_headers()
-                self.wfile.write(raw)
+                try: self.wfile.write(raw)
+                except (BrokenPipeError, ConnectionResetError): pass          # a browser that left the page before the answer
 
             def do_OPTIONS(self): self.answer(204)
             def do_GET(self): self.route()
@@ -222,7 +223,7 @@ class Api:
                 m = re.fullmatch(r'/rest/v1/rpc/(\w+)', path)
                 if not m or self.command != 'POST': return self.answer(404, {'message': 'not found'})
                 status, out = api.call(m.group(1), body, self.headers.get('Authorization', ''))
-                self.answer(status, out)
+                self.answer(status, b'null' if out is None and status == 200 else out)        # as the data API words no answer
 
             def forward(self, body):
                 req = urllib.request.Request(api.auth + self.path[len('/auth/v1'):], data=body or None, method=self.command)

@@ -25,21 +25,25 @@ create table if not exists public.account (
 
 -- A name is letters of the Latin alphabet with or without accents, digits, single spaces and . ' _ -, and nothing
 -- else: no character that cannot be seen, none that reads right to left, none from another alphabet that looks like
--- one of these. Two names are the same name when they differ only in capitals, accents, spaces or punctuation, so
--- nobody can vote beside another reader under what looks like that reader's name.
+-- one of these, and no dot inside a word, which is how a web address is written. Two names are the same name when
+-- they differ only in capitals, accents, spaces or punctuation, or in letters that are drawn alike (an i, an l and a
+-- 1, because a capital I is drawn as a small l and has to be the same letter as a small i; an O and a 0; rn and m; vv
+-- and w), so nobody can vote beside another reader under what looks like that reader's name.
 alter table public.account drop constraint if exists account_name;
 alter table public.account drop constraint if exists account_name_free;
 alter table public.account add constraint account_name check (char_length(name) between 2 and 40
   and name ~ '^[A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF]([A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF.''_-]| (?! ))*$'
-  and name !~ ' $');
+  and name !~ ' $' and name !~ '[.][^ ]');
 create or replace function public.name_plain(name text) returns text language sql immutable set search_path = '' as $$
-  select translate(lower(name), U&'\00C0\00C1\00C2\00C3\00C4\00C5\00C6\00C7\00C8\00C9\00CA\00CB\00CC\00CD\00CE\00CF\00D0\00D1\00D2\00D3\00D4\00D5\00D6\00D8\00D9\00DA\00DB\00DC\00DD\00DE\00DF\00E0\00E1\00E2\00E3\00E4\00E5\00E6\00E7\00E8\00E9\00EA\00EB\00EC\00ED\00EE\00EF\00F0\00F1\00F2\00F3\00F4\00F5\00F6\00F8\00F9\00FA\00FB\00FC\00FD\00FE\00FF', 'aaaaaaaceeeeiiiidnoooooouuuuytsaaaaaaaceeeeiiiidnoooooouuuuyty')
+  select replace(replace(translate(translate(lower(name), U&'\00C0\00C1\00C2\00C3\00C4\00C5\00C6\00C7\00C8\00C9\00CA\00CB\00CC\00CD\00CE\00CF\00D0\00D1\00D2\00D3\00D4\00D5\00D6\00D8\00D9\00DA\00DB\00DC\00DD\00DE\00DF\00E0\00E1\00E2\00E3\00E4\00E5\00E6\00E7\00E8\00E9\00EA\00EB\00EC\00ED\00EE\00EF\00F0\00F1\00F2\00F3\00F4\00F5\00F6\00F8\00F9\00FA\00FB\00FC\00FD\00FE\00FF', 'aaaaaaaceeeeiiiidnoooooouuuuytsaaaaaaaceeeeiiiidnoooooouuuuyty'), 'i01', 'lol'), 'rn', 'm'), 'vv', 'w')
 $$;
 create or replace function public.name_key(name text) returns text language sql immutable set search_path = '' as $$
   select regexp_replace(public.name_plain(name), '[^a-z0-9]', '', 'g')
 $$;
+-- made again each time, because what counts as one name may have changed since the index was made
 drop index if exists public.account_name_once;
-create unique index if not exists account_name_key on public.account (public.name_key(name));
+drop index if exists public.account_name_key;
+create unique index account_name_key on public.account (public.name_key(name));
 
 create table if not exists public.vote (
   account uuid not null references public.account (id) on delete cascade,
@@ -70,12 +74,15 @@ create table if not exists public.support (
 -- how many changes an account has made in the current minute, single ones and whole batches counted apart; nobody
 -- but the two functions below that hold an account to its pace reads or writes it
 create table if not exists public.pace (
-  account uuid primary key references public.account (id) on delete cascade,
+  account uuid primary key references auth.users (id) on delete cascade,
   minute timestamptz not null,
   n integer not null,
   batches integer not null default 0
 );
 alter table public.pace add column if not exists batches integer not null default 0;
+-- it is the sign-in that is paced, and not the account, so that trying names before an account exists counts too
+alter table public.pace drop constraint if exists pace_account_fkey;
+alter table public.pace add constraint pace_account_fkey foreign key (account) references auth.users (id) on delete cascade;
 
 alter table public.account enable row level security;
 alter table public.vote enable row level security;
@@ -83,9 +90,9 @@ alter table public.support enable row level security;
 alter table public.pace enable row level security;
 
 revoke all on public.account, public.vote, public.support, public.pace from public, anon, authenticated;
--- of an account its reader writes the name and who sees their votes, and nothing else: not the day it was opened
+-- A reader reads their own account and writes it only through open_account and set_account, which count each try at
+-- a name. Writing the table directly would let a refusal undo its own count, and names could be tried without end.
 grant select on public.account to authenticated;
-grant insert (id, name, shows, of_age), update (name, shows) on public.account to authenticated;
 grant select, insert, update, delete on public.vote, public.support to authenticated;
 
 drop policy if exists own on public.account;
@@ -119,6 +126,13 @@ end $$;
 create or replace function public.kept() returns trigger language plpgsql security definer set search_path = '' as $$
 declare who uuid := auth.uid(); k integer; there boolean := false; bulk boolean := coalesce(current_setting('ise.bulk', true), '') = '1';
 begin
+  -- One change at a time for an account, a removal included: a vote put back while its removal is still under way
+  -- would be taken for one already there, and so be counted by nobody.
+  if tg_op = 'DELETE' then
+    perform pg_advisory_xact_lock(hashtextextended(old.account::text, 42));
+    return old;
+  end if;
+  if who is not null then perform pg_advisory_xact_lock(hashtextextended(who::text, 42)); end if;
   if tg_op = 'UPDATE' then
     new.account := old.account; new.page := old.page;
     if tg_table_name = 'vote' then new.on_page := old.on_page; end if;
@@ -144,17 +158,19 @@ begin
   return new;
 end $$;
 drop trigger if exists kept on public.vote;
-create trigger kept before insert or update on public.vote for each row execute function public.kept();
+create trigger kept before insert or update or delete on public.vote for each row execute function public.kept();
 drop trigger if exists kept on public.support;
-create trigger kept before insert or update on public.support for each row execute function public.kept();
+create trigger kept before insert or update or delete on public.support for each row execute function public.kept();
 
 -- An account's name passes here. The day it was opened, its id and the age its reader gave are the database's to
--- keep. A name with a word in it that reads as the site, its maintainer or a moderator is kept back, from readers and
--- not from the project's owner, who gives the maintainer his name in the project's own editor:
+-- keep. A name that reads as the site, its maintainer or a moderator is kept back, however it is spelled: the name is
+-- split where a capital follows a small letter (AdminTeam), look-alike letters are read as one (name_plain, which is
+-- why the words below are spelled with l for i), and then a few words are looked for anywhere in it and a few more
+-- as whole words. It is kept back from readers
+-- and not from the project's owner, who gives the maintainer his name in the project's own editor:
 --   update public.account set name = 'Mike Laub' where id = '<the id of his account>';
--- A change of name counts toward the account's pace, so names cannot be tried by the hundred to find which are taken.
 create or replace function public.named() returns trigger language plpgsql security definer set search_path = '' as $$
-declare who uuid := auth.uid(); key text := public.name_key(new.name);
+declare who uuid := auth.uid(); skel text; flat text;
 begin
   if tg_op = 'UPDATE' then new.id := old.id; new.of_age := old.of_age; new.since := old.since; else new.since := now(); end if;
   if who is null then return new; end if;
@@ -162,12 +178,17 @@ begin
     raise exception 'new row violates row-level security policy for table "account"' using errcode = '42501';
   end if;
   if tg_op = 'INSERT' or new.name is distinct from old.name then
-    if key ~ '(ideastockexchange|mikelaub|michaellaub|myklob|siteadmin|sysadmin)' or key in ('you', 'me', 'public', 'private')
-       or exists (select 1 from unnest(regexp_split_to_array(public.name_plain(new.name), '[^a-z0-9]+')) w
-                  where w ~ '^(admins?|administrators?|moderators?|mods?|staff|official|support|owner|maintainer|anonymous|everyone|nobody|deleted)[0-9]*$') then
+    skel := public.name_plain(regexp_replace(new.name, '([a-z\u00DF-\u00FF])([A-Z\u00C0-\u00DE])', '\1 \2', 'g'));
+    flat := regexp_replace(skel, '[^a-z]', '', 'g');
+    if flat ~ '(moderator|offlclal|webmaster|helpdesk|ldeastockexchange|mlkelaub|mlchaellaub|myklob)'
+       or flat in ('you', 'me', 'publlc', 'prlvate', 'lse', 'laub', 'mlaub')
+       or exists (select 1 from unnest(regexp_split_to_array(skel, '[^a-z]+')) w
+                  -- admin at the start or the end of a word (Administrator, SiteAdmin), and not inside one (Badminton)
+                  where w ~ '^admln' or w ~ 'admlns?$' or w ~ '^sysop'
+                     or w in ('staff', 'support', 'owner', 'owners', 'malntalner', 'malntalners', 'mod', 'mods', 'team', 'system', 'root', 'securlty',
+                              'anon', 'anonymous', 'everyone', 'everybody', 'nobody', 'deleted', 'www', 'http', 'https')) then
       raise exception 'That name is kept back. Choose another.' using errcode = 'P0001';
     end if;
-    if tg_op = 'UPDATE' then perform public.paced(who); end if;
   end if;
   return new;
 end $$;
@@ -216,38 +237,56 @@ create or replace function public.me() returns jsonb language sql stable securit
           from public.account a where a.id = auth.uid())
 $$;
 
+-- Whether a name is somebody else's already, asked by the two functions below after they have counted the try. A
+-- name that is taken is answered ({"refused": ...}) and not raised, because an error would undo the count with
+-- everything else, and names could then be tried by the hundred to learn which readers have accounts.
 create or replace function public.open_account(name text, shows text, of_age boolean) returns jsonb
-language plpgsql security invoker set search_path = '' as $$
-declare who uuid := auth.uid();
+language plpgsql security definer set search_path = '' as $$
+declare who uuid := auth.uid(); want text := btrim(name);
 begin
-  if who is null then raise exception 'Sign in first.' using errcode = 'P0001'; end if;
+  if who is null or not exists (select 1 from auth.users u where u.id = who) then
+    raise exception 'Sign in first.' using errcode = 'P0001';
+  end if;
   if of_age is not true then raise exception 'Say that you are old enough for an account first.' using errcode = 'P0001'; end if;
   if shows is null or shows not in ('public', 'private') then
     raise exception 'Choose who sees your votes.' using errcode = 'P0001';
   end if;
+  if exists (select 1 from public.account a where a.id = who) then return public.me(); end if;
+  perform public.paced(who);
+  if exists (select 1 from public.account a where public.name_key(a.name) = public.name_key(want)) then
+    return jsonb_build_object('refused', 'That name is taken. Choose another.');
+  end if;
   begin
-    insert into public.account (id, name, shows, of_age) values (who, btrim(name), open_account.shows, true) on conflict (id) do nothing;
+    insert into public.account (id, name, shows, of_age) values (who, want, open_account.shows, true) on conflict (id) do nothing;
   exception
     when unique_violation then raise exception 'That name is taken. Choose another.' using errcode = 'P0001';
     when check_violation or not_null_violation then
-      raise exception 'A name is 2 to 40 letters, digits and single spaces, with . '' _ or - if you like.' using errcode = 'P0001';
+      raise exception 'A name is 2 to 40 letters, digits and single spaces, with '' _ or - if you like, and a . only at the end of a word.' using errcode = 'P0001';
   end;
   return public.me();
 end $$;
 
 create or replace function public.set_account(name text default null, shows text default null) returns jsonb
-language plpgsql security invoker set search_path = '' as $$
-declare who uuid := public.reader();
+language plpgsql security definer set search_path = '' as $$
+declare who uuid := public.reader(); want text := btrim(name); was public.account%rowtype;
 begin
   if shows is not null and shows not in ('public', 'private') then
     raise exception 'A vote is public or private.' using errcode = 'P0001';
   end if;
+  select * into was from public.account a where a.id = who;
+  if (want is not null and want is distinct from was.name) or (shows is not null and shows is distinct from was.shows) then
+    perform public.paced(who);
+  end if;
+  if want is not null and want is distinct from was.name
+     and exists (select 1 from public.account a where public.name_key(a.name) = public.name_key(want) and a.id <> who) then
+    return jsonb_build_object('refused', 'That name is taken. Choose another.');
+  end if;
   begin
-    update public.account a set name = coalesce(btrim(set_account.name), a.name), shows = coalesce(set_account.shows, a.shows)
+    update public.account a set name = coalesce(want, a.name), shows = coalesce(set_account.shows, a.shows)
       where a.id = who;
   exception
     when unique_violation then raise exception 'That name is taken. Choose another.' using errcode = 'P0001';
-    when check_violation then raise exception 'A name is 2 to 40 letters, digits and single spaces, with . '' _ or - if you like.' using errcode = 'P0001';
+    when check_violation then raise exception 'A name is 2 to 40 letters, digits and single spaces, with '' _ or - if you like, and a . only at the end of a word.' using errcode = 'P0001';
   end;
   return public.me();
 end $$;
@@ -312,6 +351,7 @@ begin
     raise exception 'That is more than 5,000 at once.' using errcode = 'P0001';
   end if;
   perform public.batch();
+  perform pg_advisory_xact_lock(hashtextextended(who::text, 42));
   -- how many of these the account does not hold yet, and whether it has room for them: asked once, here, in place of
   -- once for every row
   select count(*) into a from jsonb_each_text(votes) e
@@ -389,15 +429,21 @@ begin
       and (v.page, v.on_page) in (select split_part(i, ' ', 1), split_part(i, ' ', 2) from unnest(ids) i) group by 1) t), '{}'::jsonb);
 end $$;
 
--- the public votes on every item, with the day of the latest, for the site's nightly count: the 50,000 items with
--- the most votes, which is several times what the site has pages for
-create or replace function public.tally() returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce((select jsonb_agg(jsonb_build_array(t.page, t.on_page, t.agree, t.disagree, t.latest) order by t.page, t.on_page) from (
+-- The public votes on each listed item with the day of the latest, as rows, for the site's nightly count. The site
+-- asks about its own pages, 5,000 at a time. It once asked for every item there is, cut to the 50,000 with the most
+-- votes: anybody with an account can vote on an address that is only shaped like a page's, so a few accounts voting
+-- on made-up addresses could fill that answer and push the real pages out of it.
+drop function if exists public.tally();
+create or replace function public.tally(ids text[]) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  if cardinality(ids) > 5000 then raise exception 'That is more than 5,000 at once.' using errcode = 'P0001'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_array(t.page, t.on_page, t.agree, t.disagree, t.latest) order by t.page, t.on_page) from (
     select v.page, v.on_page, count(*) filter (where v.vote = 'agree') as agree, count(*) filter (where v.vote = 'disagree') as disagree,
            to_char(max(v.at) at time zone 'UTC', 'YYYY-MM-DD') as latest
-    from public.vote v where v.shows = 'public' group by v.page, v.on_page
-    order by count(*) desc, v.page, v.on_page limit 50000) t), '[]'::jsonb)
-$$;
+    from public.vote v where v.shows = 'public'
+      and (v.page, v.on_page) in (select split_part(i, ' ', 1), split_part(i, ' ', 2) from unnest(ids) i)
+    group by v.page, v.on_page) t), '[]'::jsonb);
+end $$;
 
 -- who voted in public on one item, the latest first
 create or replace function public.voters(id text) returns jsonb language sql stable security definer set search_path = '' as $$
@@ -426,12 +472,12 @@ $$;
 revoke all on function public.kept(), public.named(), public.paced(uuid), public.name_plain(text), public.name_key(text), public.batch(), public.reader(), public.shown(text, uuid), public.item(text, text), public.me(),
   public.open_account(text, text, boolean), public.set_account(text, text), public.mine(text[]), public.cast_vote(text, text, text),
   public.rate(text, integer, text), public.bring(jsonb, jsonb, text), public.show_all(text), public.everything(), public.close_account(),
-  public.counts(text[]), public.tally(), public.voters(text), public.voter(uuid) from public, anon, authenticated;
+  public.counts(text[]), public.tally(text[]), public.voters(text), public.voter(uuid) from public, anon, authenticated;
 grant execute on function public.name_plain(text), public.name_key(text), public.batch(), public.reader(), public.shown(text, uuid), public.item(text, text), public.me(),
   public.open_account(text, text, boolean), public.set_account(text, text), public.mine(text[]), public.cast_vote(text, text, text),
   public.rate(text, integer, text), public.bring(jsonb, jsonb, text), public.show_all(text), public.everything(), public.close_account()
   to authenticated;
-grant execute on function public.item(text, text), public.counts(text[]), public.tally(), public.voters(text), public.voter(uuid)
+grant execute on function public.item(text, text), public.counts(text[]), public.tally(text[]), public.voters(text), public.voter(uuid)
   to anon, authenticated;
 
 commit;
