@@ -200,6 +200,24 @@ async function mail(to) {
   await page.goto(P.site + 'account.html');
   await page.waitForSelector('#votes');
 
+  // 8f. a reader nobody has seen before signs in by the link alone, which is all the service's own email carries
+  const fresh = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  const freshAsked = [];
+  fresh.on('request', r => { if (r.url().startsWith(P.api)) freshAsked.push(r.method() + ' ' + r.url().slice(P.api.length)); });
+  fresh.on('pageerror', e => errors.push(String(e)));
+  await fresh.goto(P.site + 'p/street-trees.html');
+  await fresh.locator('h1 a.vote.up').click();
+  await fresh.locator('h1 .vn.mine a.signin').click();
+  await fresh.fill('#acct-email', 'bea@practice.test');
+  await fresh.click('dialog.acct button[type=submit]');
+  await fresh.waitForSelector('#acct-code');
+  const m4 = await mail('bea@practice.test');
+  await fresh.goto(m4.link);
+  await fresh.waitForSelector('#acct-name');
+  const came = await fresh.evaluate(() => ({ url: location.href, session: !!localStorage.getItem('ise-session'), secret: localStorage.getItem('ise-asked') }));
+  ok('a new reader is signed in by the link alone, in the browser that asked', came.session && came.secret === null && came.url === P.site + 'p/street-trees.html' && freshAsked.some(a => a.startsWith('POST /auth/v1/token?grant_type=pkce')), JSON.stringify(came));
+  ok('and is asked to set the account up, with the thumb they came from offered', /Bring in what this browser has kept: 1 thumb/.test(await fresh.locator('dialog.acct').textContent()));
+
   // 9. delete the account
   page.once('dialog', d => d.accept());
   await page.click('button[data-acct=delete]');
