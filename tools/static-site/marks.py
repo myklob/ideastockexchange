@@ -11,7 +11,7 @@ from what stood by then would hold what was filed, and any change in how Scores 
 that day is recorded with no Score, which returns every stake and leaves a war with no numbers. A day nothing can be counted for
 holds up the pools and wars that settle on it and nothing else: the rest are written down, and the job ends in an error, so
 somebody looks. While a line of one of the tables it goes by cannot be read nothing is written down at all (ledger.py): it may be a war or a bet
-that settles on the same row as another, or has to do with who cannot win.
+that settles on the same row as another.
 
 The Score written down is the one a pool is paid on: everything filed by the end of the day, each entry counted by the days it has
 stood, a seventh a day and in full from the seventh (market.stood, history.settled). So an entry posted on the last day counts a
