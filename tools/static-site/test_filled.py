@@ -1931,6 +1931,33 @@ class WhatTheLastReadFound(OneBelief, unittest.TestCase):
         self.assertEqual([listed(), listed(neither), listed(crews('b1')), listed(crews('b'), crews('b1')), listed(neither, crews('b'), crews('b1'))], [[], ['b'], ['b1'], ['b1', 'b'], ['b', 'b1']])
 
 
+class ACountOfNothingIsNotOnItsLine(OneBelief, unittest.TestCase):
+    """12,731 pages said "Engagement 0: 0 entries filed on this page and beneath it", 668 Scores opened their working with "0 independent
+    reasons for and 0 against", and the list that compares the two counts said "findings weigh 0.00 for and 0.00 against" under 212
+    beliefs with no finding (December 2026)."""
+
+    def test_a_line_counts_only_the_kinds_of_entry_a_page_has(self):
+        paged = [dict(key='r', kind='claim', text='Shade cools a street.', parent='b'), dict(key='f', kind='claim', text='A 2023 survey found cooler blocks.', parent='b', etype='statistics', erq=2, erp=90)]
+        reason, found, guess = dict(section='argument', side='agree', claim='r'), dict(section='evidence', side='agree', claim='f'), dict(section='prediction', side='agree', text='Summers will be cooler.')
+        for entries, reasons, findings in (((reason,), '1 independent reason for and 0 against', False), ((found,), '', True), ((reason, found), '1 independent reason for and 0 against', True), ((guess,), '', False),
+                                           ((reason, dict(reason, side='disagree', claim='', text='Leaves block drains.')), '1 independent reason for and 1 against', False)):
+            with self.subTest(entries):
+                c = self.site(entries, paged); h = self.belief(c)
+                working = words(re.search(r'<p><span class="lab">Score</span>(.*?)</p>', h, re.S).group(1))
+                self.assertTrue(working.startswith((reasons + '. ' if reasons else '') + 'Everything for weighs '), working)
+                line = re.search(r'<tr><td class="rk">1</td>.*?</tr>', self.RS.finish(''.join(self.RS.render_compare(c, 'x').values())), re.S).group(0)
+                under = words(line).split('street trees.')[1]
+                self.assertEqual((reasons in under, 'independent' in under, 'findings weigh' in under), (True, bool(reasons), findings), under)
+                self.assertEqual('<div class="src">' in line, bool(reasons or findings), 'a line with nothing on it')
+
+    def test_engagement_is_among_the_numbers_once_something_is_filed_or_somebody_votes(self):
+        line = lambda h: [words(m) for m in re.findall(r'<dt>Engagement</dt><dd>(.*?)</dd>', h, re.S)]
+        c = self.site([]); self.assertEqual(line(self.belief(c)), [])
+        c.votes = {'b': dict(agree=1, disagree=1)}; self.assertRegex(line(self.belief(c))[0], r'^2: 2 votes\. ')
+        c = self.site([dict(section='argument', side='agree', text='Shade cools a street.')]); self.assertRegex(line(self.belief(c))[0], r'^1: 1 entry filed on this page and beneath it\. ')
+        c.votes = {'b': dict(agree=1, disagree=0)}; self.assertRegex(line(self.belief(c))[0], r'^2: 1 entry filed on this page and beneath it and 1 vote\. ')
+
+
 class ASideNobodyPricedIsNotWorthNothing(OneBelief, unittest.TestCase):
     """A net needs an estimate on both sides, in the same unit. A side nobody had priced read 0.00, and the net beside it was the
     other side's estimate less nothing: all 11 nets the site gave for a whole belief in December 2026 were made that way."""

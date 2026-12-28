@@ -295,7 +295,7 @@ class TestTheRenderedSite(unittest.TestCase):
                   'no belief here lists an interest yet', '>not argued yet<', '>not recorded<', '>none yet<', '>none<', '>None.<',
                   'No reason on this side yet', 'has been added yet', 'nobody on record either way', '>unpriced<', '>not priced<', '>none stated<',
                   '>not yet read<', 'no estimate typed, likelihood', 'Not answered until both', 'Measured: no figure',
-                  'no cost or benefit is listed yet', 'costs and benefits is priced yet')
+                  'no cost or benefit is listed yet', 'costs and benefits is priced yet', '>0: 0 entries filed', '> 0 independent reasons for and 0 against')
 
     def test_a_part_with_nothing_filed_is_not_shown_and_not_announced(self):
         """The owner, December 2026, of a line that read "Evidence Ledger: no findings cited yet": "Don't do this. Just
