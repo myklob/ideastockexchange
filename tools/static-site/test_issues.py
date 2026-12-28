@@ -1,5 +1,6 @@
 """What should happen on the issues the exchanges take the most bets on (issues.py, should.html)."""
 import ast, csv, datetime, glob, os, re, shutil, sys, tempfile, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -36,15 +37,19 @@ class TestTheTable(unittest.TestCase):
             with self.assertRaises(ValueError, msg=str(bad)): I.read(table(self.d, dict(ROW, **bad)))
         with self.assertRaises(ValueError): I.read(table(self.d, ROW, dict(ROW, page='b')))
 
-    def test_a_question_runs_at_least_ninety_days_and_every_day_offered_is_written_down(self):
+    def test_a_question_is_about_the_whole_of_next_month_and_every_month_end_is_written_down(self):
         for n in range(800):
             t = datetime.date(2026, 1, 1) + datetime.timedelta(days=n)
-            d = I.day_for(t)
-            self.assertGreaterEqual((d - t).days, I.AHEAD); self.assertIn((d.month, d.day), ((6, 30), (12, 31)))
+            d = I.day_for(t); nxt = (t.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+            self.assertEqual((d.year, d.month), (nxt.year, nxt.month)); self.assertEqual((d + datetime.timedelta(days=1)).day, 1, 'the day is not the last of its month')
+            self.assertEqual(d, MK.due_of(nxt), 'the question an exchange is offered ends on another day than the pool here does')
         rows = I.read(table(self.d, ROW))
-        self.assertEqual(I.due_unmarked(rows, {}, '2027-06-30'), [], 'the day itself is not over')
-        self.assertEqual(I.due_unmarked(rows, {}, '2028-01-01'), [('a', '2027-06-30'), ('a', '2027-12-31')])
-        self.assertEqual(I.due_unmarked(rows, {('a', '2027-06-30'): 1.0}, '2027-07-01'), [])
+        self.assertEqual(I.due_unmarked(rows, {}, ROW['since'][:8] + '28'), [], 'the month an issue was listed in is not over')
+        first = I.month_end(ROW['since']).isoformat()
+        due = I.due_unmarked(rows, {}, '2028-01-01')
+        self.assertEqual(due[0], ('a', first)); self.assertIn(('a', '2027-06-30'), due); self.assertIn(('a', '2027-12-31'), due)
+        self.assertEqual(len(due), len({d for _, d in due})); self.assertTrue(all((datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).day == 1 for _, d in due))
+        self.assertNotIn(('a', '2027-06-30'), I.due_unmarked(rows, {('a', '2027-06-30'): 1.0}, '2027-07-01'))
         self.assertIn(('a', '2027-06-30'), MARKS.waiting(self.d, datetime.date(2027, 7, 1)))
 
     def test_a_scorer_never_reads_an_issue(self):
@@ -92,13 +97,26 @@ class TestThePage(unittest.TestCase):
         self.assertRegex(h, r'id="prices"'); self.assertIn('href="p/p1.html"', h)
         self.assertIn('should.html#city-trees', self.page('index.html'))
 
-    def test_only_an_issues_page_words_a_question_about_its_score(self):
-        box = re.search(r'<section\b[^>]*id="market-question".*?</section>', self.page('p/a.html'), re.S).group(0)
-        self.assertIn('be above zero at the end of', box); self.assertIn('anyone can add a reason', box)
-        self.assertIn('data/marks.csv', box); self.assertTrue(os.path.exists(os.path.join(self.out, 'data', 'marks.csv')))
-        self.assertIn('counted can change too', box, 'nothing leaves a change in how Scores are counted out of this number, so the question says it can come')
-        self.assertIn('data/recounts.csv', box); self.assertTrue(os.path.exists(os.path.join(self.out, 'data', 'recounts.csv')))
-        self.assertNotIn('be above zero', self.page('p/p1.html')); self.assertNotIn('id="market-question"', self.page('p/b.html'))
+    def test_a_question_about_a_score_waits_until_the_page_is_steady_enough_for_real_money(self):
+        """The owner, December 2026: "For now, we will only allow play money until we reach a certain level of stability." """
+        self.assertFalse(self.RS.ready_of(self.c, self.c.tabs['a'])[0])
+        self.assertNotIn('id="market-question"', self.page('p/a.html')); self.assertNotIn('#market-question', self.page('should.html'))
+        self.assertIn('Play money, for now', self.page('should.html'))
+
+    def test_only_a_steady_issues_page_words_a_question_about_its_score(self):
+        out = tempfile.mkdtemp(prefix='iss-r-'); self.addCleanup(shutil.rmtree, out, ignore_errors=True)
+        with mock.patch.dict(MK.READY, people=0, share=1.0, entries=0, pools=0): c, broken = self.RS.build(self.with_, out)
+        self.assertEqual(broken, [])
+        with open(os.path.join(out, 'p', 'a.html'), encoding='utf-8') as fh: a = fh.read()
+        box = re.search(r'<section\b[^>]*id="market-question".*?</section>', a, re.S).group(0)
+        self.assertRegex(box, r'be above zero at the end of [A-Z][a-z]+ \d{4}\?'); self.assertIn('anyone can add a reason', box)
+        self.assertIn('a seventh for each day it has stood', box)
+        self.assertIn('data/marks.csv', box); self.assertTrue(os.path.exists(os.path.join(out, 'data', 'marks.csv')))
+        self.assertIn('changes on the 1st of a month and at no other time', box)
+        self.assertIn('data/recounts.csv', box); self.assertTrue(os.path.exists(os.path.join(out, 'data', 'recounts.csv')))
+        with open(os.path.join(out, 'should.html'), encoding='utf-8') as fh: self.assertIn('p/a.html#market-question', fh.read())
+        for other in ('p1', 'b'):
+            with open(os.path.join(out, 'p', other + '.html'), encoding='utf-8') as fh: self.assertNotIn('be above zero', fh.read())
 
     def test_an_issue_with_no_page_stops_the_build(self):
         d = table(with_predictions(corpus()), dict(ROW, page='nobody-wrote-this'))
