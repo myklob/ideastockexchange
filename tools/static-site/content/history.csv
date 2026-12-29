@@ -4681,3 +4681,17 @@ day,page,score,moved
 2026-12-27,wall-street-journal-review-found,-0.25,
 2026-12-27,what-political-party-do-means,0.13,
 2026-12-27,white-house-says-president-donald,-0.25,
+2026-12-28,ban-members-congress-owning-stocks,1.80,
+2026-12-28,barring-members-congress-president,0.57,+0.12 changed against forced-divestiture-imposes-real truth 0.63 0.58 argument_score 0.83 0.37
+2026-12-28,case-barring-members-congress-president,0.75,
+2026-12-28,congress-already-far-wealthier-than,0.62,+0.37 added for about-twice-median-household-income
+2026-12-28,congress-could-extend-26-u,0.90,
+2026-12-28,executive-branch-appointees-already-use,0.17,-0.08 changed for executive-branch-appointees-already-use-2 linkage 1.00 0.67
+2026-12-28,federal-law-lets-officials-put,0.00,+0.25 removed against -
+2026-12-28,forced-divestiture-imposes-real,0.37,-0.46 added against trading-shares-exxon-shares-s; -0.30 changed for federal-law-lets-officials-put argument_score -0.25 0.00 linkage 1.00 0.41; +0.72 added for making-members-congress-sell-securities; -0.42 others 3
+2026-12-28,members-congress-president-barred,2.31,+0.62 added for barring-members-congress-president; +0.25 added for barring-members-congress-president-owning; +0.25 added for chance-own-trade-individual-stocks; +0.25 added for owning-individual-stocks-unnecessary-temptation
+2026-12-28,official-ordinary-salary-can-have,0.90,
+2026-12-28,prediction-markets-let-people-bet,1.01,+0.49 changed against bettors-could-move-score-argument linkage 1.00 0.33; +0.25 added for bet-settles-end-month-scoring; +0.25 added for bets-score-argument-expose-every; +0.50 others 2
+2026-12-28,representative-morgan-griffith-virginia-told,0.00,+0.25 removed against -
+2026-12-28,rule-rewards-officials-wrong-thing,1.00,
+2026-12-28,rules-keep-elected-officials-using,0.25,
