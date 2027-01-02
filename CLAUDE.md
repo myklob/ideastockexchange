@@ -1442,6 +1442,31 @@ those rows; `human-activity-clearly-main` has four, each argued, as the worked e
 `upstream` row of the conclusion's page, which is the direction the site's naming of factor pages gives it, and shows at both ends. The list of values and their label
 words is `personal.VALUES`; a value always lists more than one meaning, because what a value means is argued and never assumed.
 
+### Forecasting (`forecasting.py`, `forecast.js`, `forecast.html`)
+
+The owner, January 2027: "I would like to set up a page to help facilitate Superforecasting as described in The Art and Science
+of Prediction (2015)", then "We need to engage people in predictions that are actually happening". The page lists the dated
+predictions still open, takes a whole percent from 1 to 99 for each, keeps every change with its day, and once the site records
+what happened gives each forecast its Brier score on the book's scale (0 perfect, 0.5 for 50 percent, 2 the worst) and groups
+the forecasts by how sure they were. Its last table is the book's ten steps, reworded, each with what on this site does that
+step. `build()` writes `data/forecasts.json` (`forecasting.as_json`); `forecast.js` does the rest in the reader's browser, and
+the tests run that file under node. **Only a forecast made before the answer was on the site is scored**: the last one on or
+before the day the prediction fell due and before the day its result was filed. A forecast is kept in the reader's browser and
+sent nowhere, so it is combined with nobody else's (a task line says what combining them takes), no scorer imports the module,
+and the module imports nothing of the site's (`test_forecasting.py`). **A truth score is not a forecast and the page says so**;
+never show one as a chance that something happens.
+
+**The page states nothing the book found.** The owner's own summary (a top 2 percent of volunteers who "outperformed prediction
+markets and intelligence analysts who had access to classified information") was checked on 2027-01-02: the 2 percent is how
+superforecasters were chosen; the comparison with analysts reading classified material rests on a 2013 newspaper column and
+no published study; and the published comparison with a market (Atanasov and others, 2017) found that teams' forecasts beat a
+prediction market only once combined by a statistical algorithm, while the market beat their plain average. So the case for
+forecasting here is a belief, `idea-stock-exchange-used-forecast` (`forecasting.CASE`), under Uses of the Idea Stock Exchange,
+with the owner's reasons to agree ("We can have a 'meta' page with reasons to agree that this is a legitimate use of ISE",
+and "We need to be honest"), the reasons to disagree, and findings filed on the side each supports. A second reader opened
+every source before it was filed. Never raise that belief by leaving out a finding against it, and never write the case as
+sentences on `forecast.html`. The steps link the book's own wording and copy none of it.
+
 ### For builders of other argument tools (`builders.py`, `builders.html`, `aif.py`)
 
 The owner, December 2026, forwarding a note from Joel Keyser of the Collaborative Reasoning Tech community (it grew out of

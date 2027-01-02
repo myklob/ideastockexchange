@@ -54,6 +54,7 @@ import datetime
 import consensus as CONS
 import address as ADDRESS
 import personal as PERSONAL
+import forecasting as FORECAST
 from export_db import export as export_db
 import belief_xml as BELIEF_XML
 
@@ -5263,6 +5264,63 @@ def notes(items):
         return f'<div class="note"{at}><h3>{esc(h)}</h3><p>{b}</p></div>'
     return f'<div class="notes{three}">' + ''.join(one(*x) for x in items) + '</div>'
 
+def forecast_rows(c):
+    """Every dated prediction as forecasting.py wants it: its page, the belief it is listed on, the day it falls due,
+    how it is checked, what happened once that is recorded, and the day the record was filed."""
+    tr, rows = PRED.tracker(c), []
+    for part in ('soon', 'later', 'overdue', 'resolved'):
+        for r in tr[part]:
+            yes, no = OUTCOME.records(c, r['page']) if r['recorded'] else ([], [])
+            days = sorted(str(d.get('added') or d.get('checked') or '')[:10] for d in yes + no)
+            rows.append(dict(key=c.key[r['page']], text=c.standalone(r['page']), belief=c.key[r['belief']],
+                             belief_text=strip_period(c.short(r['belief'], 90)), side=r['side'], due=r['due'],
+                             how=PRED.said_once(r['deadline'], r['due']), outcome=r['outcome'], recorded=next((d for d in days if d), None)))
+    return rows
+
+def render_forecast(c, title):
+    """Forecasting (forecasting.py): the open predictions with a percent to give each, the forecasts waiting for a result,
+    the reader's record, and the book's ten steps beside what on this site does each. forecast.js fills the first three
+    from data/forecasts.json and from forecasts that never leave the reader's browser, so nothing here is a table until
+    there is something in it."""
+    F = FORECAST
+    o = [root_head(F.TITLE, [('Home', 'index.html'), (F.TITLE, '')], main_class='index')]
+    o.append(f'<h1>{F.TITLE}</h1>' + deck('Say how likely each dated prediction is, change your mind as the arguments come in, and see how close you were.', jump='About this page'))
+    o.append('<noscript><p class="take">Keeping a forecast here needs scripts turned on. Every prediction can be read without them, from '
+             '<a href="predictions.html">Predictions</a>.</p></noscript>')
+    o.append('<div id="forecast-app" hidden><p class="take" id="fc-note" role="status" hidden></p>')
+    o.append('<section id="open"><h2><span>Open predictions</span></h2>'
+             '<div class="filter"><label for="fc-find">Find a prediction</label><input id="fc-find" type="search" autocomplete="off"></div>'
+             '<p class="src"><label><input type="checkbox" id="fc-mine"> Only the ones I have forecast</label></p><div id="fc-open"></div>'
+             '<p class="blurb">My forecast is the chance, in percent, that the prediction happens by its day. The soonest first. <span id="fc-base"></span></p></section>')
+    o.append('<section id="waiting" hidden><h2><span>Waiting for a result</span></h2><div id="fc-waiting"></div>'
+             '<p class="blurb">The day has passed or a result is being weighed, so the forecast can no longer change. '
+             '<a href="predictions.html">Record what happened</a>.</p></section>')
+    o.append('<section id="record" hidden><h2><span>My record</span></h2><div id="fc-record"></div>'
+             '<p class="blurb">A Brier score of 0 is a perfect forecast, 0.5 is what 50% scores whatever happens, and 2 is the worst. The furthest off first.</p></section>')
+    o.append('<section id="keep"><h2><span>Keep my forecasts</span></h2><p class="acts"><button type="button" id="fc-save">Save to a file</button> '
+             '<label class="file">Open a saved file <input type="file" id="fc-file" accept="application/json,.json"></label> '
+             '<button type="button" id="fc-forget">Clear every forecast</button></p></section>')
+    o.append('</div>')
+    o.append('<section id="steps"><h2><span>The ten steps, and where each is done here</span></h2><table class="scored"><tbody>')
+    for i, (step, here, links) in enumerate(F.STEPS, 1):
+        go = ' · '.join(f'<a href="{esc(h)}"{LEAVES if h.startswith("https://") else ""}>{esc(t)}</a>' for h, t in links)
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><strong>{esc(step)}</strong><div class="src">{here}</div><div class="src">{go}</div></td></tr>')
+    o.append('</tbody></table></section>')
+    case = (f'Whether forecasting is a good use of this site is argued, for and against, at <a href="p/{c.href(c.tabs[F.CASE])}">'
+            f'{esc(strip_period(c.standalone(c.tabs[F.CASE])))}</a>.' if F.CASE in c.tabs else None)
+    o.append(about_foot([
+        ('Where the steps come from', f'They follow the ten steps that close {esc(F.BOOK)}, reworded here. '
+                                      f'<a href="{esc(F.WORDING)}"{LEAVES}>The book&rsquo;s own wording</a>.'),
+        ('How a forecast is scored', 'By the Brier score as the book gives it: the distance between the forecast and what happened, squared, and added over '
+                                     'both answers. Saying 90% of something that happens scores 0.02, and of something that does not, 1.62.'),
+        ('Which forecast counts', 'The last one made on or before the day the prediction fell due, and before the day its result was recorded here.'),
+        ('Where they are kept', 'In this browser, on this device, and nowhere else, so a forecast is combined with nobody else&rsquo;s. Save them to a file to keep them longer or move them.'),
+        ('Kept apart', 'A forecast changes no score on this site, and a truth score is not a forecast: it says how the arguments and evidence filed so far weigh, '
+                       'not how likely an event is.')] + ([('Why forecast here', case)] if case else []),
+        [('predictions.html', 'Predictions'), ('method.html#outcome', 'How a record is weighed'), ('bets.html', 'Betting'), ('privacy.html', PRIVACY_TITLE)], heading='About this page'))
+    o.append(stamp(c) + '<script src="forecast.js" defer></script>' + FOOT)
+    return ''.join(o)
+
 def goes(links):
     """The ways on from a page's foot, each a link to a longer account."""
     return '<p class="goes">' + ' · '.join(f'<a href="{h}">{esc(t)} &rarr;</a>' for h, t in links) + '</p>'
@@ -5417,6 +5475,9 @@ def faq(c):
         ('Can I work out what follows from my own beliefs?',
          'Yes. Answer the arguments under a belief, say what you value, and see what they add up to and why. Your answers stay in your own '
          f'browser and change nothing on the site. <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a>.'),
+        ('Can I practise forecasting here?',
+         'Yes. Say how likely each dated prediction is, change the number as arguments and evidence come in, and see how close you were once '
+         f'what happened is recorded. Your forecasts stay in your own browser. <a href="{FORECAST.PAGE}">{FORECAST.TITLE}</a>.'),
         ('Is the money real?',
          'No. It is play money: nothing can be paid in or taken out, and no amount invested or bet moves a score. '
          '<a href="invest.html">Investing</a> · <a href="bets.html">Betting</a>.'),
@@ -5466,7 +5527,7 @@ def site_map(c):
                         ('compare.html', 'Where counting every reason and the truth score disagree'), ('interests.html', 'Who has a stake'),
                         ('groups.html', 'Groups'), ('conflicts.html', 'Conflicts'),
                         ('media.html', 'Best books, studies and reports')] + ([('wars.html', WARS_TITLE)] if wars_of(c) else [])),
-        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE)] + ([(SIGNIN.PAGE, SIGNIN.TITLE)] if SIGNIN.on(ACCT) else []) + [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
+        ('Taking part', [(PERSONAL.PAGE, PERSONAL.TITLE), (FORECAST.PAGE, FORECAST.TITLE)] + ([(SIGNIN.PAGE, SIGNIN.TITLE)] if SIGNIN.on(ACCT) else []) + [('contributors.html', 'Contributors'), ('vocab.html', 'What a post can be'), ('outline.html', 'Reason Outline'),
                          ('types.html', 'What each kind of claim has to show'), (GOALS.PAGE, GOALS.TITLE), ('questions.html', QUESTIONS_TITLE), ('tasks.html', TASKS_TITLE)]),
         ('How it works', [(GUIDE.PAGE, 'How to read a belief page'), ('lists.html', 'What the lists mean'), (RANKING_PAGE, RANKING_TITLE), ('method.html', 'Method'),
                           ('grouping.html', 'How claims are grouped and placed'), ('method.html#data', 'The tables behind every page'),
@@ -5968,6 +6029,8 @@ def render_privacy(c, title):
                                    + ('sign in, which keeps it in your account instead.' if acct else 'choose to have it counted on GitHub.')),
         ('My answers', f'What you answer on <a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> is kept by your own browser, on your own device. It is sent '
                        'nowhere and no score reads it. Clear every answer on that page removes it.'),
+        ('My forecasts', f'What you forecast on <a href="{FORECAST.PAGE}">{FORECAST.TITLE}</a> is kept the same way: by your own browser, sent nowhere and read by '
+                         'no score. Clear every forecast on that page removes it.'),
         ('Who serves the files', 'GitHub Pages serves every page and records each visitor&rsquo;s IP address for security, under '
                                  '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow">'
                                  'GitHub&rsquo;s privacy statement</a>. The typefaces are loaded from Google Fonts, so a visit asks Google&rsquo;s servers for them.'),
@@ -6144,7 +6207,7 @@ def render_index(c, title):
              f'<a href="tasks.html">{TASKS_TITLE}</a>.</p>')
     # the reasons for and against the site itself, and what it is for, are beliefs under one topic, scored like the rest
     meta = (f'<a href="t/{c.topic_href(FOUNDATIONS)}">{esc(c.topics[FOUNDATIONS]["name"])}</a> · ' if FOUNDATIONS in c.topics else '')
-    o.append(f'<p class="under">{meta}<a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> · <a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
+    o.append(f'<p class="under">{meta}<a href="{PERSONAL.PAGE}">{PERSONAL.TITLE}</a> · <a href="{FORECAST.PAGE}">{FORECAST.TITLE}</a> · <a href="contributors.html">Contributors</a> · <a href="vocab.html">What a post can be</a> · '
              '<a href="outline.html">Reason Outline</a> · <a href="method.html#data">The tables behind every page</a> · '
              f'<a href="{RANKING_PAGE}">{RANKING_TITLE}</a> · <a href="similar.html">{SIMILAR_TITLE}</a> · <a href="{BUILDERS.PAGE}">{BUILDERS.TITLE}</a></p>')
     o.append(stamp(c))
@@ -7981,7 +8044,8 @@ def render_predictions(c, title):
         ('Recording what happened', 'It takes one form, which files a finding, with its source, on the prediction&rsquo;s own page. '
                                     + GITHUB_FORM % 'Each It happened and It did not link'),
         ('What a record does', 'The finding moves the prediction&rsquo;s truth score, and the belief above it, by the ordinary rules. Nobody types in a verdict.'),
-        ('Play money', 'What is riding on each prediction is on <a href="bets.html">Betting</a>.')],
+        ('Play money', 'What is riding on each prediction is on <a href="bets.html">Betting</a>.'),
+        ('My own forecast', f'Say how likely a prediction is, and see how close you were once it is settled, on <a href="{FORECAST.PAGE}">{FORECAST.TITLE}</a>.')],
         [('method.html#outcome', 'How a record is weighed')])
     out = {}
     for i, pg in enumerate(pages):
@@ -9233,6 +9297,9 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 .verdict{font-size:20px;margin:8px 0}.verdict .lab{display:block;margin:0 0 2px}.bar{height:12px;border-radius:6px;margin:0 0 12px;border:1px solid var(--line);background:linear-gradient(90deg,var(--agree-ink) var(--for,50%),var(--dis-ink) var(--for,50%))}
 .val{display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,2fr) 9em;align-items:center;gap:2px 14px;border-top:1px solid var(--line);padding:6px 2px;font-size:13.5px}.val .ans{margin:0}.val details{grid-column:1/-1}@media (max-width:640px){.val{grid-template-columns:1fr}}
 #mine-app .acts .file input{font:inherit;font-weight:400;max-width:100%}
+#forecast-app button,#forecast-app .acts .file{font:600 12.5px/1.3 var(--sans)}#forecast-app button{padding:6px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--navy);cursor:pointer}
+#forecast-app button:hover{border-color:var(--navy)}#forecast-app button:disabled{color:var(--mute);cursor:default}#forecast-app button:focus-visible,#forecast-app input:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+#forecast-app input[type=number]{font:inherit;width:4.6em;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}#forecast-app .acts .file input{font:inherit;font-weight:400;max-width:100%}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
 .tile{background:var(--tile);border-radius:5px;padding:10px 12px}.tile .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}.tile .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0}.tile .sub{font-size:12px;color:var(--ink2)}
@@ -11122,7 +11189,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
     # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('should', render_should), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
-                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('clash', render_clash), ('onesided', render_onesided), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('questions', render_questions), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('algorithms', render_algorithms), ('privacy', render_privacy)):
+                     ('best', render_best), ('contested', render_contested), ('moved', render_moved), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('clash', render_clash), ('onesided', render_onesided), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('groups', render_groups), ('conflicts', render_conflicts), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading), ('tasks', render_tasks), ('questions', render_questions), ('similar', render_similar), ('builders', render_builders), ('goals', render_goals), ('forecast', render_forecast), ('algorithms', render_algorithms), ('privacy', render_privacy)):
         made = fn(c, title)
         for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
             with open(os.path.join(outdir, fname), 'w') as fh: fh.write(finish(page))
@@ -11202,6 +11269,11 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
             json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
     _write(os.path.join(outdir, PERSONAL.PAGE), finish(render_mine(c, title)))
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'personal.js'), os.path.join(outdir, 'personal.js'))
+    # what a reader forecasts from (forecasting.py): every dated prediction and, once recorded, what happened; forecast.js keeps
+    # the forecasts in the reader's browser and scores them there, and no score reads one
+    with open(os.path.join(outdir, FORECAST.DATA), 'w', encoding='utf-8') as fh:
+        json.dump(FORECAST.as_json(forecast_rows(c), PRED.today_of(c), c.prov.get('rev')), fh, ensure_ascii=False, separators=(',', ':'))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'forecast.js'), os.path.join(outdir, 'forecast.js'))
     # reader accounts, only once a project is named: the page, the script a page loads for a reader who signs in, and
     # what that script is told. All of it is public; the project's secret key is never in the repository
     if SIGNIN.on(ACCT):
