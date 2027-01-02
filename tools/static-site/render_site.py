@@ -3291,12 +3291,9 @@ def score_button(c, pid):
     return (f'<button type="button" class="hs" popovertarget="score-how" title="How this score is worked out">'
             f'Score <b>{score_text(c, pid)}</b></button>')
 
-def start_why(c, pid):
+def start_why(sp):
     """Why a page starts where it does, in words: what its score reads before anything is filed on it, and why."""
-    sp = c.specs[pid]; b = EV.prior(sp, K)
-    if c.kind(pid) == 'importance' and c.from_the_day(pid):
-        top = max(c.stats(pid)['interests'], key=lambda x: x[3], default=None)
-        return ('what the most valid interest at stake gives' if top else 'because no interest with a page of its own is listed')
+    b = EV.prior(sp, K)
     if b['factor']:
         return 'because a reason is taken ' + {'linkage': 'to bear on the claim it is filed under until somebody shows it does not',
                                                'uniqueness': 'to be a new point until somebody shows it repeats another'}[sp['kind']]
@@ -3312,6 +3309,15 @@ def reasons_counted(t):
 def worded_alike(n):
     """That a reason is worded nearly as other reasons beside it are, in words."""
     return f'its wording is nearly that of {"another reason" if n == 2 else f"{n - 1} other reasons"} on the same side'
+
+def most_valid(H, c, pid):
+    """What an importance page's interests give, worked through, and nothing where none of them has a page of its own."""
+    s = c.stats(pid)
+    if not s.get('interests'): return ''
+    top, v, bears, e = max(s['interests'], key=lambda x: x[3])
+    n, k = len(interests_listed(c.specs[pid])), len(s['interests'])
+    return (f'{n} interest{"" if n == 1 else "s"} listed{"" if k == n else f", {k} with a page of its own" if k == 1 else f", {k} with pages of their own"}. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
+            f'{f2(bears)} = {pct(e)}.')
 
 def score_here(H, c, pid):
     """The rule worked through with this page's own numbers, so the Score can be checked without the method page."""
@@ -3334,24 +3340,25 @@ def score_here(H, c, pid):
                 f'counted, that holds this linkage to {pct(t["value"])}.' if by else
                 f' Nobody has filed a reason here that it is a new point, and {worded_alike(t["alike"])}, so the {t["alike"]} share the worth '
                 f'of one reason, which holds this uniqueness to {pct(t["value"])}.' if t.get('alike') else '')
-        if not (s['nagree'] + s['ndis']):
+        argued, lead = s['nagree'] + s['ndis'], ''
+        if c.kind(pid) == 'importance':
+            at_stake = most_valid(H, c, pid)
+            if not argued: return (f'{at_stake} Nobody has filed a reason that it matters more or less yet, so its Score is where it starts.' if at_stake else
+                                   f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(t["start"])}.')
+            lead = f'{at_stake} That is where it starts. ' if at_stake else f'No interest with a page of its own is listed yet, so it starts at {pct(t["start"])}. '
+        if not argued:
             return (f'Nobody has filed a reason for or against it yet, so {"it" if hold else "its Score"} {"starts at" if hold else "is where it starts,"} '
-                    f'{pct(t["start"])}: {start_why(c, pid)}.' + hold)
-        return (f'{reasons_n(s["nagree"])} filed for it and {s["ndis"]} against. Being listed counts as one reason nobody has argued '
+                    f'{pct(t["start"])}: {start_why(sp)}.' + hold)
+        return (f'{lead}{reasons_n(s["nagree"])} filed for it and {s["ndis"]} against. Being listed counts as one reason nobody has argued '
                 f'yet, {f2(t["listing"])}. Everything for weighs {f2(t["weight_for"])} and everything against '
                 f'{f2(t["weight_against"])}, each the sum of the Total scores shown under the reasons: ({f2(t["weight_for"])} + {held}) ÷ '
                 f'({f2(t["weight_for"])} + {f2(t["weight_against"])} + {f2(t["listing"])}) = {pct(t["unheld"])}.' + hold)
     if rule == 'importance':
-        if not s.get('interests'):
-            return f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
-        top, v, bears, e = max(s['interests'], key=lambda x: x[3])
-        n, k = len(interests_listed(c.specs[pid])), len(s['interests'])
-        return (f'{n} interest{"" if n == 1 else "s"} listed{"" if k == n else f", {k} with a page of its own" if k == 1 else f", {k} with pages of their own"}. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
-                f'{f2(bears)} = {pct(e)}.')
+        return most_valid(H, c, pid) or f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
     if s['pro'] + s['con'] <= 0:
-        return f'Nothing argued here moves it yet, so its Score is where it starts, {pct(b["p0"])}: {start_why(c, pid)}.'
+        return f'Nothing argued here moves it yet, so its Score is where it starts, {pct(b["p0"])}: {start_why(sp)}.'
     return (f'Reasons to agree add {f2(s["pro"])} and reasons to disagree {f2(s["con"])}. It starts at {p0} with weight {w}, '
-            f'{start_why(c, pid)}: ({f2(s["pro"])} + {w} × {p0}) ÷ ({f2(s["pro"])} + {f2(s["con"])} + {w}) = {pct(s["truth"])}.')
+            f'{start_why(sp)}: ({f2(s["pro"])} + {w} × {p0}) ÷ ({f2(s["pro"])} + {f2(s["con"])} + {w}) = {pct(s["truth"])}.')
 
 def score_panel(H, c, pid):
     """What the Score button opens: the kind of debate, the rule that scores it, this page's numbers in that rule, and,

@@ -1063,8 +1063,11 @@ class TestAWarLooksUnderEveryPageItsScoreRestsOn(unittest.TestCase):
             while todo:
                 p = todo.pop()
                 if p in want: continue
-                # a Score also reads what a linkage needs to be true, which no truth score does (tally.held)
+                # a Score also reads what a linkage needs to be true, which no truth score does (tally.held), and from the day they
+                # count the reasons on an importance page (tally.FROM_THE_DAY)
                 want.add(p); todo += list(c.model._reads(p)) + [q for h in c.helping(p) for q in (h.get('id'), h.get('link')) if RS.is_page(q)]
+                if c.kind(p) == 'importance' and c.from_the_day(p):
+                    todo += [d[x] for side in c.specs[p]['args'].values() for d in side for x in ('id', 'link', 'imp', 'uniq') if RS.is_page(d.get(x))]
             got = RS.rests_on(c, c.key[b])
             self.assertEqual({c.tabs[k] for k in got}, want, c.key[b])
             seen |= {e['section'] for k in got for _, e, *_ in RS.read_by_a_score(c).get(k, ())}

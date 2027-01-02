@@ -196,7 +196,7 @@ class TestTheScore(unittest.TestCase):
                       labelled(panel(self.html['e']), 'Score'))
         self.assertAlmostEqual(RS.score_value(c, l), c.truth(l))
         self.assertGreater(c.stats(l)['pro'], 0)
-        self.assertAlmostEqual(RS.score_value(c, i), c.truth(i))
+        self.assertAlmostEqual(RS.score_value(c, i), c.truth(i), msg='nobody has filed a reason that it matters more or less')
         self.assertIn('n.html', labelled(panel(self.html['i']), 'Score'))
 
     def test_a_belief_scored_by_counting_every_reason_shows_its_truth_score_in_the_panel(self):

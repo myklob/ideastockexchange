@@ -78,8 +78,8 @@ class TestCountingEveryReason(unittest.TestCase):
         edges.append(dict(page='u1', section='evidence', side='agree', claim='e1'))
         edges[1]['uniq'] = 'u'
         c, s = self.stats(pages, edges)
-        u = c.truth(c.tabs['u'])
-        self.assertLess(u, 1.0)
+        u = RS.score_value(c, c.tabs['u'])
+        self.assertLess(u, 1.0); self.assertLess(c.truth(c.tabs['u']), 1.0)
         self.assertAlmostEqual(s['tally']['reasons_for'], 1.0 + u)
 
     def test_evidence_outweighs_argument_with_no_ceiling(self):
@@ -273,7 +273,7 @@ class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
     def test_the_page_says_why_and_the_truth_score_is_untouched(self):
         c, s = self.build(self.SAME[:2])
         h = RS.render_belief(c, c.tabs['b'])
-        self.assertIn('Worded nearly the same as 1 other argument on this side, so each counts 1/2 until a uniqueness page argues otherwise', h)
+        self.assertIn(f'Worded nearly the same as 1 other argument on this side, so each counts 1/2 until {RS.new_point_said()}', h)
         self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
@@ -414,8 +414,11 @@ class TestAReasonOnAnImportancePage(unittest.TestCase):
             c = self.build(0, 1); page = RS.render_special(c, c.tabs['i'])
             self.assertEqual(RS.score_text(c, c.tabs['i']), '25%')
             self.assertIn('Weight for 0.00 · weight against 0.25 · being listed 0.25 · start 0.50 · importance score 0.25', page)
+            self.assertIn('No interest with a page of its own is listed yet, so it starts at 50%. 0 reasons filed for it and 1 against.', page)
             self.assertIn('(0.00 + 0.25 × 0.50) ÷ (0.00 + 0.25 + 0.25) = 25%', page)
             self.assertIn('Truth score&apos;s reading</span> 0.50', page)
+            staked = self.build(0, 1, interest=True)
+            self.assertRegex(RS.render_special(staked, staked.tabs['i']), r'The most valid at stake is <a [^>]*>City residents want relief from summer heat</a>: validity [\d.]+ × linkage 1\.00 = \d+%\. That is where it starts\. 0 reasons filed for it and 1 against\.')
             engine = RS.engine_table(RS.Html(c), c, c.tabs['i'])
             self.assertRegex(engine, r'<td\b[^>]*>Importance score</td><td\b[^>]*>0\.25</td>')
             j = RS.page_json(c, c.tabs['i'])
