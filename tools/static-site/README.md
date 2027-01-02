@@ -193,6 +193,9 @@ discount and is meant to be.
     personal.py          the file each belief's own-conclusions page is worked out from, written from scores already
                          worked out; personal.js does the arithmetic in the reader's browser, and no answer comes
                          back (docs/PERSONAL_CONCLUSIONS.md)
+    forecasting.py       the Forecasting page (forecast.html): every dated prediction and what happened, written to
+                         data/forecasts.json; forecast.js keeps a reader's own forecasts in the browser, scores each
+                         settled one by its Brier score, and no forecast comes back to any score.
     wars.py              a war of ideas: one belief or claim, the Score it had the day the war started, and each
                          side's Player strength, which follows how far the Score has moved since; the table is
                          content/wars.csv, and nothing that scores reads it
