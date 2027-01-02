@@ -737,7 +737,9 @@ row has none (`intake.aim`). The kind rides on the new row as `tag` in its `extr
 reason, finding, prediction and work row carries a "Respond to this argument" link (finding, prediction, work) to
 `respond.html?page=...&row=...&as=...`, which names the row and the page it is listed on, asks the questions a reader can
 ask of it (is it true, does it bear on the page, how much does it matter here, does it repeat another, is its reasoning
-flawed) with a post for and against each, and fills both keys into every post link. `vocab.html` lists every kind of post,
+flawed) with a post for and against each, and fills both keys into every post link. A post link that names a page
+opens the table's own form on the page (`postFor` in `contribute.js`), with the kind of post and the argument filled in, the
+check for a claim already on the site and Copy as text; until the forms have arrived it goes to GitHub's form. `vocab.html` lists every kind of post,
 grouped by the question it answers (`vocab.GROUPS`), for on the left and against on the right.
 
 Every number on an argument's line opens what argues it (`listing_href`, `TRUTH_AT`). Truth opens the argument's own page at

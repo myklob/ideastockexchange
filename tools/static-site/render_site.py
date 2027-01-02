@@ -9169,7 +9169,7 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .add button{max-width:100%;font:600 13px/1.3 var(--sans);padding:7px 12px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--paper);cursor:pointer}
 .add button:hover{background:var(--navy2);border-color:var(--navy2)}.add button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .add .lean{margin:6px 0 0;font-size:13px;color:var(--dis-ink)}.add .lean:empty{display:none}.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
-.add .fine{margin:8px 0 0}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
+.add .fine{margin:8px 0 0}.add .fine.about{margin:0 0 8px}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
 .forms{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}.forms .add{flex:1 1 100%;margin:0}.forms.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;margin-top:12px}
 table.engine{width:auto;min-width:min(100%,460px)}.addlink{display:block;width:fit-content;max-width:100%;margin:6px 0 0;padding:5px 0;border:0;background:none;color:var(--navy);font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
 .addlink::before{content:"+ "}.addlink:hover{text-decoration:underline}.addlink:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.forms .addlink{margin:0}
@@ -10195,7 +10195,8 @@ def vocab_files(t, sided):
 def vocab_kind(t, sided, shared, names=True, anchor=True, example=False):
     """One kind of post: its label, id and post link, its example, its critical questions, where it is filed unless its
     group says it once for all its kinds (`shared`), and its names in the published standards. With `example` the
-    example says it is one, for a page about one real argument, where an invented sentence could read as a post."""
+    example says it is one, for a page about one real argument, where an invented sentence could read as a post, and the
+    link that opens the kind's form reads add one, with no id beside it."""
     import vocab as V
     cq = ''
     if t.get('questions'):
@@ -10206,7 +10207,9 @@ def vocab_kind(t, sided, shared, names=True, anchor=True, example=False):
                                  f'schema.org {t["schema"]}' if t['schema'] else '') if x) if names else ''
     line = '' if shared else f'<div class="src">{vocab_files(t, sided)}</div>'
     at = f' id="{esc(t["id"])}"' if anchor else ''
-    return (f'<div class="vk"{at}><strong>{esc(t["label"])}</strong> <code>{esc(t["id"])}</code> {vocab_post(t)}'
+    # a page about one real argument is for a reader answering it: the kind's id is for an outline, and is on vocab.html
+    lead = f'{vocab_post(t, "add one")}' if example else f'<code>{esc(t["id"])}</code> {vocab_post(t)}'
+    return (f'<div class="vk"{at}><strong>{esc(t["label"])}</strong> {lead}'
             + (f'<div class="u ex">For example: {esc(t["example"])}</div>' if example else f'<div class="u">{esc(t["example"])}</div>')
             + f'{cq}{line}' + (f'<div class="src">{esc(std)}</div>' if std else '') + '</div>')
 
@@ -10370,8 +10373,9 @@ def render_respond(c, title):
                                 'and the same argument can be strong under one belief and weak under another.'),
         ('A post is a claim', 'Each post is a claim with a page of its own. It counts once people argue it, like everything else on the '
                               'site, and votes never move a score.'),
-        ('Posting', 'Each post link opens a form on GitHub, which needs a free account, with what you are answering filled in. '
-                    'A claim that is already on the site becomes a vote for the one already there.')],
+        ('Posting', 'Each add one link opens a short form on this page, with what you are answering filled in. As you type, it shows claims '
+                    'already on the site that say the same thing. Sending it opens GitHub, which needs a free account; Copy as text gives '
+                    'you the same post to send without one.')],
         [('vocab.html', 'Everything you can post'), ('reading.html#take-part', 'How to take part')], heading='About responding'))
     o.append(RESPOND_JS)
     o.append(contribute_script(''))
