@@ -1324,7 +1324,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             self.assertEqual(n, sorted(n), 'not shortest first')
         # the card takes the first of each list that clear the home page's bar (engagement.py); the full list has them all
         for rows, title in ((bs, 'Short beliefs that test as true'), (rs, 'Short reasons that test as true and relevant')):
-            shown = RS.engaged(self.c, rows)
+            shown = RS.engaged(self.c, rows) if rows is bs else [p for p in rows if RS.debate_clears(self.c, p)]
             self.assertTrue(shown, f'no page of {title} clears the bar, so its card is untested')
             self.assertIn(f'href="p/{self.c.href(shown[0])}"', self.card(title))
             self.assertIn(f'Score {RS.score_text(self.c, shown[0])}', self.card(title), 'the card does not show the number the page leads with')
@@ -1371,7 +1371,11 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             finally: del c.link_shown
             self.assertEqual(now is not None, stays, f'a reason whose Linkage shows {f2(value)} {"fails" if stays else "passes"} the relevance test')
         # the home card and the list both name the belief under each reason they show
-        on_card = RS.home_rows(c, rs, 3)
+        on_card = RS.home_reasons(c, 3)
+        # the card reads the engagement bar off the belief named under a reason, and states that rule at the page's foot
+        for p in on_card: self.assertTrue(c.engaged.home(RS.relevant_to(c, p)[0]), 'a reason is on the home page under a belief below the engagement bar')
+        self.assertTrue(any(not RS.debate_clears(c, p) for p in rs), 'every reason clears the bar, so it is untested')
+        self.assertIn('On Short reasons that test as true and relevant, the Engagement score is that of the belief named under each reason.', readable(self.h))
         self.assertTrue(on_card)
         card = self.card('Short reasons that test as true and relevant')
         i = page.find('id="reasons"'); part = page[i:page.find('</section>', i)]
@@ -1755,7 +1759,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         # and on the page as built: hold the first reason of a card to be losing, and the card must drop it
         name = '<span>Short reasons that test as true and relevant</span>'
         card = lambda h: h[h.find(name):h.find('</section>', h.find(name))]
-        victim = RS.home_rows(c, RS.short_reasons(c), 1)[0]
+        victim = RS.home_reasons(c, 1)[0]
         self.assertIn(f'href="p/{c.href(victim)}"', card(self.h))
         real = RS.argued_down
         RS.argued_down = lambda c, p: p == victim or real(c, p)

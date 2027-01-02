@@ -713,7 +713,11 @@ title says which test its entries pass and its bar checks that test. The two sho
 (`ahead()`) and Short reasons that test as true and relevant (`true_and_relevant()`): the relevance test is a Linkage above 0.50, at
 the two decimals a page shows, to a belief that lists a cost or a benefit (`relevant_to()`). **A reason on the home page or on
 `short.html` is shown with the belief it is a reason for or against** (`listed_under()`), the listing with the highest Linkage, because
-a reason read alone makes sense only to somebody who knows the debate. Important is not a bar of its own yet: nearly every cost and
+a reason read alone makes sense only to somebody who knows the debate. **On that one card the engagement bar is read off the belief
+named under the reason, not the reason's own page** (`debate_clears()`, `home_reasons()`; decided in a session and not in the owner's
+words, so change it back if he objects): every reason there has a cited source beneath it, and held to its own page the card showed the
+three driest reasons on the list. The owner, the same day: the site is "in advertising mode" for a visitor "who is only going to look at
+this site for 10 seconds", honest but making its case. Important is not a bar of its own yet: nearly every cost and
 benefit is unpriced, so "substantial" cannot be read from the tables, and no title says important until one can. The words are still
 used elsewhere on the site ("the strongest argument each way" on `should.html`, "what is popular and what is strong"); the task list
 has the sweep.
